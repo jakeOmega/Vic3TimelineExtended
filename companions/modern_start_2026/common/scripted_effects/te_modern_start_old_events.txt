@@ -54,27 +54,35 @@ te_modern_start_old_events_opening = {
 
 # No scope. History keeps vanilla's The Dictatorship of the Proletariat (communism.2) from the six council republics, whose revolutions
 # were over (tools/build_nations.py). That event is also the only way to State and Revolution, which holds the Five-Year Plans, so
-# each gets the entry here, without the event's anti-communist movement, its new ideology for the unions' leader and Social
-# Revolution, the remaking of a society that all six did decades ago.
+# Cuba, Eritrea and North Korea get the entry here, without the event's anti-communist movement, its new ideology for the unions'
+# leader and Social Revolution, the remaking of a society that all six did decades ago.
+# China, Laos and Vietnam don't. The entry is for a revolution that has just won: it opens at 75 of 100 on both its bars, puts the
+# AI on confrontation, and adds up to 0.38 to the activism of anti-communists. In the long test game Vietnam and Laos never got it
+# down and had civil wars in 2028. Their settlement with the market came in 1978 (China) and 1986, so the entry is over for them.
+# They don't get what the peaceful ending gives (half the hostility of other countries), which would be a reward of our own.
+# docs/old_events_method.md, "The three that settled".
 te_modern_start_settled_revolutions = {
-	te_modern_start_settled_revolution = { TAG = CHI }
+	te_modern_start_concluded_revolution = { TAG = CHI }
+	te_modern_start_concluded_revolution = { TAG = LAO }
+	te_modern_start_concluded_revolution = { TAG = VNM }
 	te_modern_start_settled_revolution = { TAG = CUB }
 	te_modern_start_settled_revolution = { TAG = ERI }
-	te_modern_start_settled_revolution = { TAG = LAO }
 	te_modern_start_settled_revolution = { TAG = NKO }
-	te_modern_start_settled_revolution = { TAG = VNM }
 	if = {
 		limit = {
-			c:CHI ?= {
+			c:CUB ?= {
 				has_journal_entry = je_state_and_revolution
 				NOT = { has_journal_entry = je_social_revolution }
 				NOT = { has_variable = rcw_russian_faction }
 			}
+			te_modern_start_revolution_over = { TAG = CHI }
+			te_modern_start_revolution_over = { TAG = LAO }
+			te_modern_start_revolution_over = { TAG = VNM }
 		}
 		debug_log = "TE_SELF_CHECK OK modern_start_settled_revolutions"
 	}
 	else = {
-		debug_log = "TE_SELF_CHECK BROKEN modern_start_settled_revolutions (China should have State and Revolution, not Social Revolution, and not the mark history sets around its council republic: add_journal_entry failed as the campaign opened, or The Dictatorship of the Proletariat came after all)"
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_settled_revolutions (Cuba should have State and Revolution, and China, Laos and Vietnam not; none of them Social Revolution or the mark history sets around a council republic: add_journal_entry failed as the campaign opened, or The Dictatorship of the Proletariat came after all)"
 	}
 }
 
@@ -90,6 +98,16 @@ te_modern_start_settled_revolution = {
 			# What the event's second answer sets: later leaders of the unions are Leninists too
 			ig:ig_trade_unions ?= { set_variable = chose_vanguardism }
 			add_journal_entry = { type = je_state_and_revolution }
+		}
+	}
+}
+
+# A council republic whose revolution is long settled: no journal entry, but later leaders of its unions are Leninists too
+te_modern_start_concluded_revolution = {
+	c:$TAG$ ?= {
+		if = {
+			limit = { has_law_or_variant = law_type:law_council_republic }
+			ig:ig_trade_unions ?= { set_variable = chose_vanguardism }
 		}
 	}
 }

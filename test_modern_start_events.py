@@ -47,9 +47,16 @@ class ModernStartOldEvents(unittest.TestCase):
         self.assertGreater(len(self.having("law_presidential_republic")), 90)
 
     def test_council_republics_keep_state_and_revolution(self):
-        """Only the event held back would have brought it, and only it leads to the Five-Year Plans."""
+        """Only the event held back would have brought it, and only it leads to the Five-Year Plans. In the long test game it drove
+        Vietnam and Laos into civil war, so the three that settled with the market long ago open without it."""
         settled = set(re.findall(r"te_modern_start_settled_revolution = \{ TAG = (\w+) \}", self.effects))
-        self.assertEqual(self.having("law_council_republic"), settled)
+        over = set(re.findall(r"te_modern_start_concluded_revolution = \{ TAG = (\w+) \}", self.effects))
+        self.assertEqual(over, {"CHI", "LAO", "VNM"})
+        self.assertFalse(over & settled)
+        self.assertEqual(self.having("law_council_republic"), settled | over)
+        self.assertNotIn("add_journal_entry", block(self.effects, "te_modern_start_concluded_revolution"))
+        checked = set(re.findall(r"te_modern_start_revolution_over = \{ TAG = (\w+) \}", self.effects))
+        self.assertEqual(checked, over)
 
     def test_the_opening_runs_them(self):
         opening = block(self.effects, "te_modern_start_old_events_opening")

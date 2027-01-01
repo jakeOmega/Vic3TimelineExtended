@@ -36,7 +36,7 @@ As a new game loads, giving a country its laws runs what each law does when it p
 
 | On the first day | Countries | Now |
 |---|---|---|
-| The Dictatorship of the Proletariat, a Social Revolution and a movement against communism | China, Laos, Vietnam, North Korea, Cuba, Eritrea | A mark around the law holds the event back. They keep State and Revolution, the only way to the Five-Year Plans |
+| The Dictatorship of the Proletariat, a Social Revolution and a movement against communism | China, Laos, Vietnam, North Korea, Cuba, Eritrea | A mark around the law holds the event back. Cuba, Eritrea and North Korea keep State and Revolution, the only way to the Five-Year Plans; for the other three it is over (below) |
 | Stamp Out Monarchism | 142 republics | A mark around the law. A republic that throws out a king in play still gets it |
 | Divided Monarchists (France), the search for a king (Spain) | 2 | Each country holds the law of monarchy for a moment as the game loads. The law now does this only after the first day (`common/laws/te_modern_start_monarchy.txt`) |
 | What kind of language reform? | China, Laos, Vietnam | History says which |
@@ -89,9 +89,25 @@ about our time and stay. Vanilla's others need a country, a law or a story that 
 
 The canal surveys stay closed because the canals stand: see `map_method.md`.
 
+## The three that settled
+
+China, Laos and Vietnam open without State and Revolution. The entry is for a revolution that has just won. It opens with both bars at
+75 of 100 and puts the AI on a confrontation agenda, and a quarter of the bars' sum goes to the activism of anti-communists
+(a civil war builds from 0.75). Contented people push its political bar up, so in the long test game Vietnam and Laos stayed near 50,
+never reached the 35 that ends it in peace, and had civil wars from July and September 2028. Cuba's and North Korea's entries ended in
+peace in 2027 and 2028, and their movements calmed down.
+
+What it changes on the first day, for these three only:
+
+- **Gone:** state trade advantage -75%, loan interest +37%, other countries' hostility to their government and economy +75%, infamy
+  -37%, laws passed 37% faster. All of it shrank as the bars fell (China's stood at 40 and 42 in January 2028).
+- **Not given:** the peaceful ending's lasting bonus, half the hostility of other countries. They open as any other country.
+- **A player** of the three has no button for a Five-Year Plan. The AI was kept off it until 2036 anyway.
+- **Unchanged:** laws, leaders, and the unions' approval, which the entry doesn't touch.
+
 ## Left open
 
-- **State and Revolution** in the six council republics, for the Five-Year Plans. The AI doesn't start one before 2036.
+- **State and Revolution** in Cuba, Eritrea and North Korea, for the Five-Year Plans. The AI doesn't start one before 2036.
 - **The Dictatorship of the Proletariat, Stamp Out Monarchism and The New Monarchy** for a revolution or a coronation during play.
 - **The Apparatus** (the rise of a nomenklatura), told as news in council republics.
 - **Oil!, Rubber Rush and Gold Rush!** Fields and plantations at work for decades open with a rush in about 70, 63 and 2 states. It makes
@@ -101,6 +117,8 @@ The canal surveys stay closed because the canals stand: see `map_method.md`.
 ## To check in a game
 
 - `TE_SELF_CHECK` lines `modern_start_settled_revolutions`, `modern_start_no_old_kings` and `modern_start_no_new_kings` say OK as the campaign opens.
+- By July 2027 the anti-communists of Vietnam and Laos stand under 0.75, and no civil war builds there (the saves' political movements).
+- China's trade, interest and budget through 2026, against a game before this change.
 - China opens without The Dictatorship of the Proletariat, France without Divided Monarchists or a choice of dynasty.
 - A save of February 2026 has no `flag=caudillo.1`, and no open `je_scotland_yard`, `je_urbanization_events_2` or `je_the_red_scare`.
 - Latin American governments hold: their armies lose a third of the strength vanilla gave them.
