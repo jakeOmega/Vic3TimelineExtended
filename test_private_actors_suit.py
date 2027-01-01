@@ -1501,6 +1501,14 @@ class HoverTest(unittest.TestCase):
                 self.assertIn(f"te_pa_press_{level}_btn", self.loc)
         self.assertIn("Not( GetMetaPlayer.IsObserver )", card[at:card.index("te_pa_press_none_sgui")])
         self.assertIn("ScriptValue('te_pa_page_case_pressable')", card)
+        # each button, and the pressed stand-in that shows in its place at its level (te_pa_current_mark)
+        self.assertEqual(card.count("te_pa_press_button = {"), 3)
+        self.assertEqual(card.count("te_pa_current_mark = {"), 3)
+        for n in range(3):
+            in_force = ("EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_press_level'), "
+                        f"'(CFixedPoint){n}' )")
+            self.assertEqual(card.count(f'visible = "[{in_force}]"'), 1)
+            self.assertEqual(card.count(f'visible = "[Not( {in_force} )]"'), 1)
         button = no_comments(gui_type("te_pa_press_button"))
         self.assertIn("size = { 150 28 }", button)
         self.assertIn("max_width = 142", button)
@@ -1521,7 +1529,7 @@ class HoverTest(unittest.TestCase):
                 else:
                     self.assertNotIn("te_pa_press_room_row", body)
         self.assertNotIn("te_pa_sa_press", sguis)
-        # the level in force is greyed: its own button is not valid
+        # the level in force is not valid: its stand-in shows in the button's place
         row = no_comments(block(ACTIONS_TRIGGERS, "te_pa_press_can_set_row"))
         self.assertIn("te_pa_case_press_at_$LEVEL$ = yes", row)
         self.assertIn("te_pa_case_pressable = yes", row)
