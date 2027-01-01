@@ -16,6 +16,7 @@
 #   restraint    0 .. +15    non-use pledges, arms-control treaties, former
 #                            nuclear states
 #   un           0 .. +18    the NPT (8), CPPNM (4) and the nuclear ban (6) in force, x UN authority / 100 (cap 20)
+#   church       -2.5 .. +5  the Catholic Church's answer on whether a nuclear war can be just
 #   ledger       -30 .. +10  the decaying record of acts (global_var:nd_taboo_ledger)
 #
 # Drift alone tops out at 55 (base + full tradition); the rest needs
@@ -47,6 +48,7 @@ nd_taboo_pledge_point = 1
 nd_taboo_pledge_cap = 5
 nd_taboo_renounced_point = 3
 nd_taboo_renounced_cap = 10
+nd_taboo_church_cap = 5	# the Catholic Church's word on nuclear war, by the weight of the Catholic powers
 nd_taboo_weight_great = 1
 nd_taboo_weight_major = 0.5
 nd_taboo_weight_minor = 0.25
@@ -514,6 +516,11 @@ nd_taboo_part_campaigns_value = {
 	value = ch_campaign_nuclear_effect
 }
 
+# A council of the Catholic Church has answered whether a nuclear war can be just (te_io_question_values.txt).
+nd_taboo_part_church_value = {
+	value = te_io_qu_taboo
+}
+
 # ---- THE TARGET AND THE STEP ---------------------------------------------------
 
 # The equilibrium, from the snapshots the monthly update has just written.
@@ -527,6 +534,10 @@ nd_taboo_target_sum = {
 	if = {
 		limit = { has_global_variable = nd_tb_campaigns }
 		add = global_var:nd_tb_campaigns
+	}
+	if = {
+		limit = { has_global_variable = nd_tb_church }
+		add = global_var:nd_tb_church
 	}
 	add = global_var:nd_tb_ledger
 	min = 0
@@ -614,6 +625,14 @@ nd_disp_tb_campaigns = {
 	if = {
 		limit = { has_global_variable = nd_tb_campaigns }
 		value = global_var:nd_tb_campaigns
+	}
+}
+
+nd_disp_tb_church = {
+	value = 0
+	if = {
+		limit = { has_global_variable = nd_tb_church }
+		value = global_var:nd_tb_church
 	}
 }
 

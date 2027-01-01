@@ -175,3 +175,6 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 71. A revolution in a member that has part of a milestone's reward (`te_io_saq_<m>`): the winner has its modifier once, with the same part.
 72. A joint project begun early (2027-01-01), an AI game past Directed Energy Defenses, or the 2026 start once it has ITER: `debug.log` has `project_research` with quarters 1 to 4, and the members'
     Fusion Power research jumps by about 2.5% each time. `project_done` comes only after the host has the technology, and a fully paid project is not given up after ten years.
+73. Questions of the age (2027-01-01), a new 1836 game run by the AI for 40 years: `debug.log` has a `council_open` and, twelve months later, a `council_closed` every ten to fifteen years, with both
+    answers among them. After one, a Catholic country's Devout show the answer among their ideologies once, and its modifier is in the list once.
+74. The organizations rule switched off after an answer: within a month no `te_io_mod_qu_*` modifier, no `ideology_te_qu_*` on a Devout and no `te_io_qu_*` global is left.

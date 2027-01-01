@@ -1,0 +1,316 @@
+﻿# ============================================================================
+# THE CHURCH'S QUESTIONS OF THE AGE: values
+# (docs/systems/mod_systems/catholic_church.md, "Questions of the age": also how to add one)
+# ============================================================================
+
+# ---- the cardinals -----------------------------------------------------------------
+# How likely, in a hundred, he is to say yes: his camp, where he comes from and what the pope has said.
+# Scope: cardinal, in scope:te_io_o while a council sits.
+te_io_qu_lean = {
+	value = te_io_qu_lean_temper
+	if = {
+		limit = { var:te_io_ca_c ?= { is_country_alive = yes } }
+		add = var:te_io_ca_c.te_io_qu_home
+	}
+	if = {
+		limit = { scope:te_io_o.var:te_io_qu_pv ?= 1 }
+		add = 15
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_qu_pv ?= 2 }
+		add = -15
+	}
+	min = 5
+	max = 95
+}
+# By his temper alone. Scope: cardinal, or the Church for its pope, in scope:te_io_o.
+te_io_qu_lean_temper = {
+	value = 50
+	if = {
+		limit = { te_io_ca_camp_trad = yes }
+		value = 25
+	}
+	else_if = {
+		limit = { te_io_ca_camp_new = yes }
+		value = 75
+	}
+	if = {
+		limit = { scope:te_io_o = { te_io_qu_old_yes = yes } }
+		multiply = -1
+		add = 100
+	}
+}
+# What his country would have him say, by its own laws: above 0 yes, below 0 no. Scope: country, in scope:te_io_o.
+te_io_qu_home = {
+	value = te_io_qu_home_1
+	if = {
+		limit = { scope:te_io_o.var:te_io_qu_c ?= 2 }
+		value = te_io_qu_home_2
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_qu_c ?= 3 }
+		value = te_io_qu_home_3
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_qu_c ?= 4 }
+		value = te_io_qu_home_4
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_qu_c ?= 5 }
+		value = te_io_qu_home_5
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_qu_c ?= 6 }
+		value = te_io_qu_home_6
+	}
+}
+# Is slavery a sin?
+te_io_qu_home_1 = {
+	value = 15
+	if = {
+		limit = { te_io_po_slavery = yes }
+		value = -25
+	}
+}
+# Can a state be separate from the Church?
+te_io_qu_home_2 = {
+	value = 0
+	if = {
+		limit = { has_law_or_variant = law_type:law_state_religion }
+		value = -20
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_total_separation }
+		value = 25
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_freedom_of_conscience }
+		value = 15
+	}
+}
+# Do workers have rights the Church defends?
+te_io_qu_home_3 = {
+	value = 20
+	if = {
+		limit = { has_law_or_variant = law_type:law_no_workers_rights }
+		value = -20
+	}
+}
+# May a couple plan its family?
+te_io_qu_home_4 = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_traditional_family_structure
+				has_law_or_variant = law_type:law_pro_natalist_subsidies
+			}
+		}
+		value = -15
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_state_sponsored_family_planning
+				has_law_or_variant = law_type:law_population_control_measures
+			}
+		}
+		value = 25
+	}
+}
+# Can a nuclear war be just?
+te_io_qu_home_5 = {
+	value = -10
+	if = {
+		limit = { nd_is_armed = yes }
+		value = 25
+	}
+}
+# May we remake the human body?
+te_io_qu_home_6 = {
+	value = 0
+	if = {
+		limit = { has_law_or_variant = law_type:law_human_purity }
+		value = -25
+	}
+	else_if = {
+		limit = { te_io_qu_remakes = yes }
+		value = 20
+	}
+}
+# How many say yes, and how many no. Scope: the Church.
+te_io_qu_count_1 = {
+	value = 0
+	every_in_list = {
+		variable = te_io_cas
+		limit = { var:te_io_ca_q ?= 1 }
+		add = 1
+	}
+}
+te_io_qu_count_2 = {
+	value = 0
+	every_in_list = {
+		variable = te_io_cas
+		limit = { var:te_io_ca_q ?= 2 }
+		add = 1
+	}
+}
+# How likely a pope who rules no player is to call a council this month, in a hundred.
+te_io_qu_chance = 3
+
+# ---- what the answers do -------------------------------------------------------------
+# To the Standing of a Catholic country, a part of te_io_ch_target. Scope: country.
+te_io_why_chcouncil = {
+	value = 0
+	if = {
+		limit = { te_io_ch_faithful = yes }
+		add = te_io_qu_st_1
+		add = te_io_qu_st_2
+		add = te_io_qu_st_3
+		add = te_io_qu_st_4
+		add = te_io_qu_st_5
+		add = te_io_qu_st_6
+	}
+}
+# Is slavery a sin?
+te_io_qu_st_1 = {
+	value = 0
+	# A sin: whoever keeps slaves lives in it.
+	if = {
+		limit = {
+			te_io_qu_says = { Q = 1 V = 1 }
+			te_io_po_slavery = yes
+		}
+		value = -15
+	}
+}
+# Can a state be separate from the Church?
+te_io_qu_st_2 = {
+	value = 0
+	# Yes: Total Separation no longer costs what it does (te_io_why_chstate), and freedom pleases. No: both cost more.
+	if = {
+		limit = { te_io_qu_says = { Q = 2 V = 1 } }
+		if = {
+			limit = { has_law_or_variant = law_type:law_total_separation }
+			value = 15
+		}
+		else_if = {
+			limit = { has_law_or_variant = law_type:law_freedom_of_conscience }
+			value = 5
+		}
+	}
+	else_if = {
+		limit = { te_io_qu_says = { Q = 2 V = 2 } }
+		if = {
+			limit = { has_law_or_variant = law_type:law_total_separation }
+			value = -10
+		}
+		else_if = {
+			limit = { has_law_or_variant = law_type:law_freedom_of_conscience }
+			value = -5
+		}
+	}
+}
+# Do workers have rights the Church defends?
+te_io_qu_st_3 = {
+	value = 0
+	if = {
+		limit = { te_io_qu_says = { Q = 3 V = 1 } }
+		if = {
+			limit = { has_law_or_variant = law_type:law_no_workers_rights }
+			value = -10
+		}
+		else = { value = 5 }
+	}
+}
+# May a couple plan its family?
+te_io_qu_st_4 = {
+	value = 0
+	if = {
+		limit = {
+			te_io_qu_says = { Q = 4 V = 2 }
+			OR = {
+				has_law_or_variant = law_type:law_state_sponsored_family_planning
+				has_law_or_variant = law_type:law_population_control_measures
+			}
+		}
+		value = -10
+	}
+}
+# Can a nuclear war be just?
+te_io_qu_st_5 = {
+	value = 0
+	# No: an armed country that plans to compel with its weapons or to fight with them.
+	if = {
+		limit = {
+			te_io_qu_says = { Q = 5 V = 2 }
+			nd_is_armed = yes
+			OR = {
+				var:nd_doctrine ?= 4
+				var:nd_doctrine ?= 5
+			}
+		}
+		value = -10
+	}
+}
+# May we remake the human body?
+te_io_qu_st_6 = {
+	value = 0
+	if = {
+		limit = {
+			te_io_qu_says = { Q = 6 V = 2 }
+			te_io_qu_remakes = yes
+		}
+		value = -10
+	}
+}
+# A nuclear war that can't be just strengthens the nuclear taboo (nd_taboo_part_church_value), by the weight of the
+# Catholic powers; one that can weakens it by half as much. Scope: any.
+te_io_qu_taboo = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_io_qu_says = { Q = 5 V = 1 }
+				te_io_qu_says = { Q = 5 V = 2 }
+			}
+		}
+		every_country = {
+			limit = { te_io_ch_faithful = yes }
+			add = nd_taboo_rank_weight
+		}
+		max = nd_taboo_church_cap
+		if = {
+			limit = { te_io_qu_says = { Q = 5 V = 1 } }
+			multiply = -0.5
+		}
+	}
+}
+
+# ---- the page --------------------------------------------------------------------------
+# 1 for the question the council is settling. Scope: a question.
+te_io_qu_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_qu_rs }
+		value = 1
+	}
+}
+# The answer our cardinals are to give, 0 for none. Scope: country.
+te_io_qu_sided = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_qu_w }
+		value = var:te_io_qu_w
+	}
+}
+# Years until another council can be called. Scope: the Church.
+te_io_qu_rest_years = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_qu_z }
+		value = var:te_io_qu_z
+		divide = 12
+		ceiling = yes
+	}
+}
