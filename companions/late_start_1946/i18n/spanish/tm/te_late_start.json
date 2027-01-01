@@ -1156,8 +1156,8 @@
   "es": "Control de precios y crédito"
  },
  "te_late_start_price_controls_desc": {
-  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending. An AI country's bank also keeps its rate where it was in 1946.",
-  "es": "Los organismos de guerra siguen fijando precios, repartiendo bienes y aprobando préstamos. Mientras lo hagan, un tipo de interés inferior a la inflación no estimula el crédito. Además, el banco de un país controlado por la IA mantiene su tipo donde estaba en 1946."
+  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending, and a central bank left to itself keeps its 1946 rate. When they end, inflation settles at 6% or less, unless the government sets the rate itself or prices are in hyperinflation.",
+  "es": "Los organismos de guerra siguen fijando precios, repartiendo bienes y aprobando préstamos. Mientras lo hagan, un tipo de interés inferior a la inflación no estimula el crédito, y un banco central al que se deja actuar por su cuenta mantiene su tipo de 1946. Cuando terminen, la inflación se estabilizará en un 6 % o menos, salvo que el gobierno fije el tipo por sí mismo o haya hiperinflación."
  },
  "te_late_start_red_army": {
   "en": "The Red Army Stays",

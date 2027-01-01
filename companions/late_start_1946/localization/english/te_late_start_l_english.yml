@@ -292,7 +292,7 @@
  te_late_start_treaty_dollar_peg:0 "The Dollar Parity"
  te_late_start_treaty_franc_zone:0 "The Franc Zone"
  te_late_start_price_controls:0 "Price and Credit Controls"
- te_late_start_price_controls_desc:0 "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending. An AI country's bank also keeps its rate where it was in 1946."
+ te_late_start_price_controls_desc:0 "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending, and a central bank left to itself keeps its 1946 rate. When they end, inflation settles at 6% or less, unless the government sets the rate itself or prices are in hyperinflation."
  te_late_start_pound_kept:0 "Dollars for Pounds"
  te_late_start_pound_kept_desc:0 "We went on paying dollars for pounds when others expected us to stop."
  te_late_start_loan_lent:0 "Britain may borrow from us the worth of 9% of its yearly GDP. It repays 3.7% of the loan each year for 50 years from December 1951."
