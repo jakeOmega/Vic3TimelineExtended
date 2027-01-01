@@ -231,3 +231,13 @@ un_food_reserve_can_be_drawn = {
 	un_food_reserve_can_pledge = yes
 	un_food_reserve_holds_grain = yes
 }
+
+# The AI keeps its grain for its own people: a famine at home, or grain this much above its base price.
+# Scope: country. Parameter: PRICE, a share of the base price
+un_fr_ai_needs_grain = {
+	OR = {
+		has_famine = yes
+		any_scope_state = { has_famine = yes }
+		market ?= { mg:grain ?= { market_goods_pricier >= $PRICE$ } }
+	}
+}

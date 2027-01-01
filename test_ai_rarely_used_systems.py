@@ -71,6 +71,16 @@ class RarelyUsedSystems(unittest.TestCase):
             group = will[will.index("any_interest_group"):]
             self.assertEqual(re.findall(r"ideology:ideology_(\w+)", group), ideologies, law)
 
+    def test_the_ai_pledges_any_grain_the_food_reserve_can_draw(self):
+        values = flat("common/script_values/un_economy_values.txt")
+        pledge = block(values, "un_food_reserve_pledge_ai_chance")
+        self.assertIn("limit = { un_food_reserve_holds_grain = yes } add = 25", pledge)
+        self.assertIn("un_fr_ai_needs_grain = { PRICE = 0.25 } } add = -50", pledge)
+        self.assertIn("un_fr_ai_needs_grain = { PRICE = 0.5 } } add = 40",
+                      block(values, "un_food_reserve_withdraw_ai_chance"))
+        needs = block(flat("common/scripted_triggers/un_economy_triggers.txt"), "un_fr_ai_needs_grain")
+        self.assertIn("any_scope_state = { has_famine = yes }", needs)
+
     def test_crackdowns_end_when_the_law_no_longer_discriminates(self):
         buttons = flat("common/scripted_buttons/civil_rights_buttons.txt")
         for name in ("cr_remove_suppression_crackdown", "cr_remove_segregationist_consolidation"):
