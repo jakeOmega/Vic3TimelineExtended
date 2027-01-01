@@ -953,7 +953,7 @@ These sections follow:
 
 | Section | Starts | Shows |
 |---|---|---|
-| Opportunity | Open | Only while an opportunity is open: the moment that brought it, who asks for which dedication, what the monument will be named for, a bar of the grandeur added against the target, the levels still to build at today's rate, the months left, what completing it gives, Raise It and Let It Pass. |
+| Opportunity | Open | Only while an opportunity is open: the moment that brought it, who asks for which dedication, what the monument will be named for, a bar of the grandeur added against the target, the levels still to build at today's rate, the months left, what completing it gives, Raise It, Let It Pass, and the Dedicate When Ready and Build Missing Levels checkboxes. |
 | Awaiting a Decision | Open | Only while a monument of yours is contested: its row, which names its Old Supporters and the group it is Resented By, with Pull Down, Rededicate and Keep as Heritage under it. A contested monument that stands beside a state's own has its row here too. |
 | Awaiting Dedication | Open | Only while one of your Grand Monuments is a construction site: a row for each site, with its levels built, the grandeur they come to and whether levels are still being built, and a Dedicate button under it. |
 | Archaeological Expeditions | Open | Only while you dig a buried site or one is open to you: the digs under way and the innovation they divert each week, each with its state, its weekly innovation and, abroad, its terms; then the sites you can dig, with the levels each will raise, the terms if you would dig it abroad, and a button for each method you can use. |
@@ -1186,7 +1186,8 @@ titled for the moment that brought it, and names the interest group that wants
 it, the dedication, where it stands and what completing it gives. Seize the
 Opportunity opens it; Seize It and Start Building opens it and queues the levels
 its grandeur takes at today's rate at once, as government construction, in the
-state its tooltip names; Let
+state its tooltip names; Seize It, Build It and Dedicate It When Ready does the
+same and turns on both choices below; Let
 It Pass closes it. Passing costs nothing, and an offer left unanswered is seized.
 Only one opportunity is open or on offer at a time; a moment that comes while
 one is open passes without one.
@@ -1196,10 +1197,19 @@ counts, the grandeur added, the months left and what completing it gives. Raise
 It queues the levels still missing on a Grand Monument under construction in the
 state its tooltip names, at 1,000 construction each, which count once it is
 dedicated; it is grayed while any of your Grand Monuments is under construction,
-so a second press can't queue them twice.
+so a second press can't queue them twice. Levels already finished on a site
+waiting to be dedicated are not queued again.
 
 Levels count only once they are finished, and the section says so while any are
 being built.
+
+Two checkboxes in the section work each month without a click, and stay on for
+later opportunities until you untick them. Dedicate When Ready dedicates a
+finished construction site as the opportunity asks once it has enough grandeur
+to complete it; you still choose its style and name. Build Missing Levels queues
+what is missing, at the usual cost, when a site stops short because the world
+has grown richer. It queues nothing during default, famine or recession. With
+only Dedicate When Ready on, a notice says how many levels the site lacks.
 
 Let It Pass closes the opportunity. A monument that counts toward it is marked
 Counts toward the opportunity in its row under Our Monuments and on its state
@@ -1235,7 +1245,8 @@ monument of another dedication; then it can be met anywhere.
 A monument that becomes contested stops counting, and a [buried
 site](#buried-sites) dug up while the opportunity is on offer or open never
 counts toward it, even one of its dedication. A new monument's levels count once
-it is dedicated, so press its Dedicate button before the deadline.
+it is dedicated, so press its Dedicate button before the deadline, or turn on
+Dedicate When Ready.
 
 When a new monument's dedication ceremony could answer the open opportunity, its
 first choice is "As the opportunity asks", with its dedication, and that is what

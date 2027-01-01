@@ -99,6 +99,10 @@ migration attraction, and a weekly loss of war support. More conscripts also
 means fewer workers. It ends with the war. You can end it sooner, but then you
 can't call another for a year.
 
+**AI defenders keep their armies.** An AI country fighting on its own soil
+doesn't close barracks to save money, as it does in other wars, until peace or
+until it goes bankrupt. Running it out of money is one way to shrink its army.
+
 ## New combat units
 
 Every unit line runs past the base game's last tier, and the new units appear
