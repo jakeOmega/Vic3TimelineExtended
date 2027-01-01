@@ -201,6 +201,8 @@ class ModernStartOrganizationsTest(unittest.TestCase):
         paid = {tag: int(pounds) for tag, pounds in re.findall(r"c:(\w+) \?= { set_variable = { name = te_io_jpy_6 value = (\d+)", text)}
         self.assertEqual(done, sum(paid.values()))
         self.assertAlmostEqual(0.6, done / bill, places=3)
+        years = int(re.search(r"name = te_io_jpn value = (\d+)", text)[1])
+        self.assertAlmostEqual(2034, 2026 + years * (1 - done / bill), places=2)
         row = self.rows["iter"]
         self.assertEqual({row["founder"], *row["members"].split()} - {"SWI"}, set(paid))
         self.assertEqual("FRA", max(paid, key=paid.get))

@@ -94,7 +94,7 @@ Alliance of Sahel States have defense treaties already. The main mod has names f
 
 ## ANZUS and Five Eyes
 
-Added January 1, 2027, at Jake's word, and not played yet.
+Added January 1, 2027, at Jake's word, and played in test game 37 (main mod of that day, no attack on a member came).
 
 - **The gap between the United States and New Zealand** is in the rules. In 1986 the United States suspended its obligations to New Zealand, over its ban on nuclear
   ships. Australia's ties to both stand, and New Zealand's own word to the United States was never withdrawn [9]. The alliance was never formally restored, but the
@@ -121,7 +121,7 @@ Added January 1, 2027, at Jake's word, and not played yet.
 
 ## The Gulf Cooperation Council, Mercosur, RCEP and the Red Cross
 
-Added January 1, 2027, picked by Jake from a longer list, and not played yet.
+Added January 1, 2027, picked by Jake from a longer list, and played in test game 37.
 
 - **Influence is there.** The lowest-ranked country has 600 by the game's own figures, 100 and at least 500 by its rank, and pays at most 150 for these seats. In test game 35 the AI
   took on far more by itself: by December China and Japan paid 300 each for seats, the United States and Britain 350. `TE_MODERN_START seat_influence` prints what five of them have left in April.
@@ -147,7 +147,7 @@ Added January 1, 2027, picked by Jake from a longer list, and not played yet.
 
 ## The European Space Agency
 
-Added January 1, 2027, on the main mod's shared space agencies ([space_agency.md](../../../docs/systems/mod_systems/space_agency.md)), and not played yet. Until then Germany, France, Italy and
+Added January 1, 2027, on the main mod's shared space agencies ([space_agency.md](../../../docs/systems/mod_systems/space_agency.md)). Played in test game 37. Until then Germany, France, Italy and
 Britain each had the whole reward for Europe's probes, and the other 19 had nothing.
 
 - **Years:** ten countries signed the Convention in May 1975 and Ireland that December; the rest have the year they ratified it [20]. Canada takes part by an agreement and sits nowhere.
@@ -161,16 +161,15 @@ Britain each had the whole reward for Europe's probes, and the other 19 had noth
   those, and keeps parts set by hand, which are the real figures.
 - **People in space are not shared.** Europe's astronauts fly on American and Russian ships, so nobody has those milestones.
 - **A seat takes no influence**, by the main mod's rule.
-- **Budgets can carry it.** The bill is 500 Launch Capacity, 100,000 to 175,000 a week before the program's throughput. Shared by size, at 178,000 a week, it is 0.4 to 0.6% of each member's
-  income in test game 35's December; the AI doubts it from 10%. By the main mod's rule since January 1, 2027, an AI member in deficit pays less once it owes over half its credit limit, and nothing at the
-  limit. None of the 23 was near that in December: Greece owed most, 35%. So all should pay in full, and France 13% of the bill beside the wages of 40,000. Under the rule before, which
-  asked for gold, six would have paid and France nearly three quarters.
+- **Budgets can carry it.** The bill is 500 Launch Capacity times the program's throughput, and each step of funding adds a quarter to that. Test game 37's France took its funding to 10 steps, and the price
+  of Launch Capacity rose from 200 to its most, 350: 104,000 a week in March 2026, 400,000 in April, 700,000 in January 2027. That was 1.6 to 2.7% of a member's income, more than the 0.4 to 0.6% first
+  worked out here, which left funding out. The AI stops adding funding at 10%. All 23 paid in full, with Croatia and Slovakia, which joined in the year, and France 12 to 13% of it.
 - **Members want their seats**, by what a seat is worth (35), a place on the list (20), years of membership (up to 30) and relations. Hungary's relations are the worst of the 23, and
   still not below 0 on average.
 
 ## ITER
 
-Added January 1, 2027, on the main mod's joint projects, which may begin before their technology is known ([joint_projects.md](../../../docs/systems/mod_systems/joint_projects.md)). Not played yet.
+Added January 1, 2027, on the main mod's joint projects, which may begin before their technology is known ([joint_projects.md](../../../docs/systems/mod_systems/joint_projects.md)). Played in test game 37, but for its new pace.
 
 - **Members:** seven signed in November 2006. The European Union sits here as its 27 countries, with Romania and Bulgaria since 2007 and Croatia since 2013. Switzerland took part until 2020 and is
   back from January 1, 2026 [22]. Britain left with Euratom and decided in 2024 not to return [23], so it has no seat. Nobody else may join but by a vote of all.
@@ -183,9 +182,9 @@ Added January 1, 2027, on the main mod's joint projects, which may begin before 
 - **Embargoes don't count in it.** The United States, Germany and Japan have one on Russia, which would have made the AI's Russia leave at once. In reality it stays and delivers.
   The main mod's `te_io_heeds_embargoes`, new with this, leaves out the collider and the reactor beside the Red Cross.
 - **They want their seats:** by the start's relations every member is at about 30 or more, India and Russia lowest.
-- **When it opens:** the rest is paid by about the autumn of 2027, since the main mod spreads a whole bill over four years, 2.5 million pounds a year, and four of the ten are left. Everyone pays by the size
-  of its economy, and an AI less only once it owes over half its credit limit (PR 3487). By test game 35's December none did (Greece, the highest, owed 35%), so all 34 should pay. France pays double as host:
-  about 6% of each year's bill, 0.05% of its income. Then it waits for France to have Fusion Power, over six years of its research. In reality operation is to begin in 2034 [23].
+- **When it opens:** not before 2034, when operation is to begin [23]. The main mod spreads a whole bill over four years, which would have had the four million left paid by the autumn of 2027 (test
+  game 37 had paid 2.3 million of it by January 2027). So `te_io_jpn` spreads this one over 20 years, half a million a year: about the pace so far, and eight more years. It needs France to have Fusion Power
+  too, over six years of its research. Everyone pays by the size of its economy, France double as host, and an AI less only once it owes over half its credit limit. In game 37 all 34 paid.
 
 ## Could Ukraine join NATO?
 
@@ -230,11 +229,11 @@ All of these are lines in `debug.log`.
 | February 1, 2026 | `TE_SELF_CHECK modern_start_anzus` | OK: the United States owes New Zealand nothing | `te_io_duty_suspend` found no seat to mark |
 | April 1, 2026 | `TE_SELF_CHECK modern_start_five_eyes` | OK, with five `TE_MODERN_START five_eyes` lines: influence left above 0, and capacity above 0 | The line with capacity 0 names who has no bonus. Influence near 0: such a member may leave, so lower `SEAT_INFLUENCE` for it |
 | April 1, 2026 | `TE_SELF_CHECK modern_start_newer_organizations` | OK, with five `TE_MODERN_START seat_influence` lines well above 0 | A bonus is missing in Kuwait or Brazil: the second purpose was lost in the draft, or `te_io_refresh` didn't run. No host: Switzerland is at war |
-| April 1, 2026 | `TE_SELF_CHECK modern_start_space_agency` | OK, with a `TE_MODERN_START space_agency` line for the bill, 100,000 to 250,000 a week, `paying=23`, and `host_part` about 0.13 | No program in France: the AI closed it for want of money. Then the agency should move to another host (`TE_ORGANIZATIONS agency_host`) |
-| April 1, 2026 | `TE_SELF_CHECK modern_start_iter` | OK, and the `TE_MODERN_START iter` line has a little over 6,000,000 paid of 10,000,000 | The main mod changed what the start set |
-| January 1, 2027 | `TE_MODERN_START iter` and `iter_paying` | About 8,300,000 paid, some 1,900,000 more than in April, 34 members and `paying=34` or near it | The same sum: `te_io_jp_collect` didn't run. Fewer paying: those members owe over half their credit limit. Fewer members: see `iter_hold`, Russia first |
-| January 1, 2027 | `TE_SELF_CHECK modern_start_iter_paid` | OK: France has paid since April, by `iter_host` some 100,000 | France is deep in debt, or no longer hosts |
-| Once 7,500,000 is paid | `TE_ORGANIZATIONS project_research` with quarter=3 | Members' Fusion Power moves on | The start's two quarters weren't counted as given, if quarter=1 or 2 appears |
+| April 1, 2026 | `TE_SELF_CHECK modern_start_space_agency` | OK, with a `TE_MODERN_START space_agency` line for the bill, about 400,000 a week in game 37, `paying=23` or more, and `host_part` about 0.13 | No program in France: the AI closed it for want of money. Then the agency should move to another host (`TE_ORGANIZATIONS agency_host`) |
+| April 1, 2026 | `TE_SELF_CHECK modern_start_iter` | OK, and the `TE_MODERN_START iter` line has about 6,080,000 paid of 10,000,000, with some 95 months left | 6,400,000 and 18 months, as in game 37: `te_io_jpn` isn't read |
+| January 1, 2027 | `TE_MODERN_START iter` and `iter_paying` | About 6,460,000 paid, 34 members and `paying=34` or near it | The same sum as in April: `te_io_jp_collect` didn't run. Fewer paying: those members owe over half their credit limit. Fewer members: see `iter_hold`, Russia first |
+| January 1, 2027 | `TE_SELF_CHECK modern_start_iter_paid` | OK: France has paid since April, by `iter_host` some 20,000 | France is deep in debt, or no longer hosts |
+| Once 7,500,000 is paid, about 2029 | `TE_ORGANIZATIONS project_research` with quarter=3 | Members' Fusion Power moves on | The start's two quarters weren't counted as given, if quarter=1 or 2 appears |
 | A month after members first pay | `TE_SELF_CHECK te_io_agency_repaid` | OK, ratio near 1 | The main mod's own check, `docs/testing/organizations-playtest.md` |
 | January 1, 2027 | `TE_MODERN_START space_agency` | `paying` is 23 still, or near it, and France has its program | A missing `pays` line names who stopped: its debt has passed half its credit limit, or it left. `host_part` says what that costs France |
 | Any time | `TE_ORGANIZATIONS agency_motion`, `agency_host`, and `founded` with purpose 10 | Members vote on a mission or a host now and then. An AI country outside Europe may found an agency of its own | Never seen in a game of the main mod either |
