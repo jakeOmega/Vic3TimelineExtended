@@ -46,6 +46,7 @@ BY_HAND = (
     "localization/english/te_ecw_l_english.yml",
     "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml", "localization/english/te_ls_notes_l_english.yml",
     "localization/english/te_ls_told_l_english.yml", "localization/english/te_ls_canada_l_english.yml",
+    "localization/english/te_ls_comecon_l_english.yml",
     "localization/english/te_ecw_quarrels_l_english.yml",
     "localization/english/te_ecw_fifties_l_english.yml",
     "common/character_templates/te_meaf46_characters.txt",

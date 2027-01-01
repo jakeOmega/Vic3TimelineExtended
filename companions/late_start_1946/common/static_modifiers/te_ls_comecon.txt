@@ -1,0 +1,17 @@
+﻿# On North Korea, once for each good it sells to the Soviet Union by treaty (te_ls_north_sells): what the treaty costs it
+te_ls_north_contracts = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_add = 10
+}
+
+# On both sides of a deal between Moscow and a member, once for each 25 influence it costs (te_ls_comecon_deals_now)
+te_ls_comecon_influence = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_add = 25
+}
+
+# On the Soviet Union for three years, if it founds no council (te_ls_comecon.1): it goes on naming the price
+te_ls_comecon_own_prices = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.05
+}

@@ -3,3 +3,5 @@
 concept_orbital_debris = {}
 # The anti-satellite strike (spec § 6): the term the Orbit section's strike rows link.
 concept_asat_strike = {}
+# What a strike is aimed at (docs/systems/mod_systems/satellites.md).
+concept_te_satellite_network = {}

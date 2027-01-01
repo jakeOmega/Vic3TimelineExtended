@@ -31,19 +31,19 @@ class CanadaTest(unittest.TestCase):
 
     def test_every_text_exists_and_is_used(self):
         self.assertEqual(self.loc_lines, len(self.loc), "a line of the file is no entry, or a key is there twice")
-        wanted = set(re.findall(r"\b(?:title|desc|flavor|custom_tooltip|name|text) = (te_ls_canada[\w.]*)", self.script))
+        wanted = set(re.findall(r"\b(?:title|desc|flavor|custom_tooltip|name|text|NAME) = (te_ls_canada[\w.]*)", self.script))
         wanted -= set(re.findall(r"_variable = \{\s+name = (\w+)", self.script))
         self.assertEqual(wanted | {"te_ls_canada_sells_south_desc"}, set(self.loc))
 
     def test_canada_sells_south_from_the_first_week(self):
         """Its oil has no buyer outside Britain's market. Overseas a goods treaty needs thousands of ships, so it goes by land."""
         self.assertIn("trigger_event = { id = te_ls_canada.8 days = 7 }", self.effects["te_ls_canada_free"])
-        self.assertIn("te_ls_canada_sell = { GOOD = oil }", self.effects["te_ls_canada_sell_south"])
-        sell = self.effects["te_ls_canada_sell"]
+        self.assertIn("te_ls_contract = { GOOD = oil WITH = USA ", self.effects["te_ls_canada_sell_south"])
+        sell = blocks(read(MOD / "common/scripted_effects/te_ls_contracts.txt"))["te_ls_contract"]
         self.assertIn("market_export_cap", sell)
         self.assertIn("market_import_cap", sell)
         self.assertLess(sell.index("withdraw = "), sell.index("create_treaty = "))
-        self.assertIn("te_ls_canada_can_sell_south = yes", self.effects["te_ls_canada_sell_south"])
+        self.assertIn("te_ls_can_sell_across = { WITH = USA }", self.effects["te_ls_canada_sell_south"])
         self.assertEqual(1, self.script.count("make_independent = yes"))
 
     def test_the_promised_trade_centers_are_the_ones_it_gets(self):

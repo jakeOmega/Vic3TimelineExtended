@@ -1,0 +1,68 @@
+﻿# The Council for Mutual Economic Assistance (common/scripted_effects/te_ls_comecon.txt).
+
+# Country scope: Communist, and Moscow's ally or subject
+te_ls_comecon_is_friend = {
+	is_country_alive = yes
+	is_revolutionary = no
+	te_ecw_in_moscows_camp = yes
+	te_ecw_is_communist = yes
+	NOT = { has_war_with = c:RUS }
+}
+
+# Country scope: one of the five that sat down with the Soviet Union in January 1949, if it still would
+te_ls_comecon_is_founder = {
+	OR = {
+		c:BUL ?= this
+		c:CZH ?= this
+		c:HUN ?= this
+		c:POL ?= this
+		c:ROM ?= this
+	}
+	te_ls_comecon_is_friend = yes
+}
+
+# Scope: the Soviet Union. The AI leaves an organization of fewer than three
+te_ls_comecon_may_found = {
+	is_country_alive = yes
+	is_subject = no
+	is_revolutionary = no
+	is_power_bloc_leader = yes
+	te_ecw_is_communist = yes
+	te_io_on = yes
+	any_country = {
+		count >= 2
+		te_ls_comecon_is_founder = yes
+	}
+}
+
+# Country scope, a member of scope:te_io_o: it and Moscow can favor each other's traders, and don't yet
+te_ls_comecon_may_sign = {
+	NOT = { c:RUS ?= this }
+	NOT = { has_variable = te_ls_comecon_signed }
+	is_subject = no
+	te_ls_comecon_is_friend = yes
+	country_has_isolationism = no
+	has_technology_researched = international_relations
+	has_variable_list = te_io_in
+	is_target_in_variable_list = { name = te_io_in target = scope:te_io_o }
+	c:RUS = {
+		country_has_isolationism = no
+		has_technology_researched = international_relations
+		has_variable_list = te_io_in
+		is_target_in_variable_list = { name = te_io_in target = scope:te_io_o }
+	}
+	te_ls_comecon_trades_with_moscow = no
+}
+
+# Country scope: a treaty of the kind stands already, in either form
+te_ls_comecon_trades_with_moscow = {
+	any_scope_treaty = {
+		binds = c:RUS
+		any_scope_article = {
+			OR = {
+				has_type = trade_privilege
+				has_type = te_favored_nation
+			}
+		}
+	}
+}

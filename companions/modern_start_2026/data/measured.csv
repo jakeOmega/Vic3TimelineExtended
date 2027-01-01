@@ -1,11 +1,11 @@
 tag,used,february,july,note
-CHI,0.70,0.87,0.91,"A country's share of the world's GDP in the census of February 1 and July 1, 2026, over its share by income (Territory.output with every factor at 1): the geometric mean of the twenty-fourth test game (files of 2757d935e) and of the row before it, a mean over the twenty-first to twenty-third, times the change in the factor since. used is the factor of the twenty-fourth. China's were 0.97 and 0.99, with 4% of its output from car plants that went from the oldest method to electric cars by February; they now open on modern ones, and figures of 0.92 and 0.93 gave the 4% back. In the twenty-sixth game (files of 324621565) that left China at 0.85 and 0.90, partly for rare earth mines on the oldest methods; the row is that game's, with 0.02 and 0.01 added since it ran without DLC"
+CHI,0.76,0.92,0.92,"China, India and Indonesia are of the thirty-third test game (files of 62e8582c3), the first in which the plan counted as many town centers as the game has: until then they came on top of the limit this sets. The other rows, and what follows, are older. A country's share of the world's GDP in the census of February 1 and July 1, 2026, over its share by income (Territory.output with every factor at 1): the geometric mean of the twenty-fourth test game (files of 2757d935e) and of the row before it, a mean over the twenty-first to twenty-third, times the change in the factor since. used is the factor of the twenty-fourth. China's were 0.97 and 0.99, with 4% of its output from car plants that went from the oldest method to electric cars by February; they now open on modern ones, and figures of 0.92 and 0.93 gave the 4% back. In the twenty-sixth game (files of 324621565) that left China at 0.85 and 0.90, partly for rare earth mines on the oldest methods; the row is that game's, with 0.02 and 0.01 added since it ran without DLC"
 USA,1.00,0.97,1.02,
-BHT,0.84,0.99,0.97,
+BHT,0.85,0.90,0.88,
 RUS,0.82,1.00,1.05,
 JAP,0.76,1.09,1.01,
 GER,1.52,1.00,0.99,
-IDN,0.84,1.02,1.01,
+IDN,0.83,0.92,0.91,
 BRZ,0.72,1.01,1.01,
 FRA,1.57,1.05,0.97,
 GBR,1.60,0.98,0.98,

@@ -6,7 +6,7 @@ railroading, sanity checks and alternatives throughout, journal entries where th
 
 Everything is in files whose names start with `te_ecw_` (events `te_ecw.1` to `.94`): the first three chains in
 `te_ecw_*`, then the shorter quarrels in `te_ecw_quarrels_*`, Korea in
-`te_ecw_korea_*` and the last five chains in `te_ecw_fifties_*`. The header of each file in
+`te_ecw_korea_*` and the last five chains in `te_ecw_fifties_*`. Comecon and North Korea's trade are in `te_ls_comecon*` and `te_ls_north_trade`. The header of each file in
 `common/scripted_effects/` lists its variables. `test_late_start_cold_war.py` checks that each event is
 sent, each text exists, and that both contests below run as history did on the script's own figures.
 
@@ -108,6 +108,34 @@ doesn't go back to interventionism or laissez-faire while it is Moscow's subject
 Korea become one-party states first, so they never met it. East Germany also got West Germany's Parliamentary Republic that day,
 through a law check that West Germany's founding had left in the event's scopes; the main mod's check now asks whose law it is.
 
+**Trade in the bloc.** Only Moscow's subjects, North Korea and East Germany, are in its market. Every independent member has a market of its
+own (save of April 1949), and the bloc's principles say nothing about trade. Two things were added on December 31, 2026, neither played yet:
+
+- **North Korea sells to Moscow by treaty** (`te_ls_north_sells`, `te_ls_north.1`), as Canada does to the United States, through the same script
+  (`te_ls_contracts.txt`; the reasons are in `independence_method.md`, "Canada"). On independence it leaves Moscow's market, and in game Q its GDP
+  went from 7.9 to 4.4 million in a quarter; in game T the weekly sales of its mines, ranches, wharves, forests and plantations fell from
+  108,700 to 35,500. It now sells nine tenths of the iron, lead, coal, wood, fish, meat, tobacco and opium that it can't use, from the first
+  week on, for ten years. It borders the Soviet Union by land, so no ships are needed. By hand that should bring back most of the 73,000 a
+  week. What its few factories lose stays lost, and so do the Soviet tools and steel it bought in the shared market.
+- **Comecon** (`te_ls_comecon.1`) is one of the main mod's International Organizations, for trade. The Soviet Union founds it in January
+  1949 with those of Bulgaria, Czechoslovakia, Hungary, Poland and Romania that are Communist and in its camp, two at least. Albania
+  joined in February 1949 and East Germany in September 1950. Yugoslavia and North Korea were never full members, so the script doesn't seat them.
+  - **What a member gets:** 10% trade advantage and 10% trade capacity, times the organization's strength and its share of the world's
+    economy (`te_io_power_2`), toward every country. In game Q the six had 8.9% of world GDP in January 1949, so at 200% strength that is about
+    +9% each. The strength comes from three rules: attacking a member or putting an embargo on one costs the seat (25 and 50), and leaving
+    costs infamy (25).
+  - **What members give each other:** Moscow and each independent member exchange Trade Privileges for ten years, in the members' cheaper
+    form (`te_favored_nation`), a month or so after a seat is taken. Moscow would pay 50 influence for each and a member 25; both are handed back
+    (`te_ls_comecon_influence`). They hold only between two that sit in one organization for trade.
+  - **A seat costs 25 influence**, whatever the rank (`te_io_sp`). In April 1949 of game S Czechoslovakia, Bulgaria and Yugoslavia each paid 100 for
+    another organization, so the AI can pay it. The founders are held until 1966 (`te_io_hy`), each for as long as it is Communist and
+    in Moscow's camp (`te_ls_comecon_let_go`).
+  - **East Germany gains little while it is a subject:** it is in Moscow's market already and has no trade centers. It gets its seat, and a deal once it is free.
+  - **Why not a shared market or the bloc's Market Unification:** Comecon was deals between pairs of countries, with no customs union. Even
+    so, about four fifths of the bloc's exports stayed inside it in 1953, and half of Eastern Europe's trade was with the Soviet Union.
+    Market Unification also stays closed to every AI until 1966.
+  - Moscow may decline (once in 21). It then names its price to each alone: +5% trade advantage for three years, and 10 relations lost with each.
+
 **Korea.** The south becomes a state a hundred days after the vote is called. From 1950 to 1953 the north asks itself each
 spring whether to attack. The AI asks Moscow in a little over half of those springs and Moscow agrees, or looks away,
 about two times in three, more often with the bomb and a Communist China next door, seldom while tension is low, and hardly ever if the
@@ -189,6 +217,9 @@ written from memory, dates included: the Straits, Prague, Italy, Tito, Korea and
 no less is quoted. Also from memory: the British note of February 21, 1947, the
 $400 million of March 12, and the details of the Long Telegram. The people who speak in the flavor texts are invented, apart from
 Churchill's and Marshall's lines, which are quoted.
+
+For trade in the bloc, read on December 31, 2026: [Comecon](https://en.wikipedia.org/wiki/Comecon) (the founding conference of January 5 to 8, 1949,
+the members and their dates) and the Council of Europe's [paper on East-West trade](https://rm.coe.int/09000016807991a1) (the shares of 1953).
 
 For the costs of each answer, read on December 27, 2026: the two currencies of Berlin
 ([June 1948](https://history.state.gov/historicaldocuments/frus1948v02/d552)), the

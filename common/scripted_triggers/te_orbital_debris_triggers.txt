@@ -29,40 +29,24 @@ te_debris_uses_orbit = {
 	}
 }
 
-# The country has something in orbit an anti-satellite strike can hit: a
-# Space Program or an orbital megaproject (spec § 6.3; an Extraplanetary Base
-# alone is not a target).
-# Scope: country
+# The country has satellites a strike can hit: a Space Program and a network
+# (te_satellite_effects.txt). Scope: country
 te_asat_has_orbital_assets = {
-	any_scope_building = {
-		OR = {
-			is_building_type = building_space_program
-			is_building_type = building_space_elevator
-			is_building_type = building_solar_collector
-			is_building_type = building_orbital_battlestation
-		}
-	}
+	has_variable = te_sat_net
+	var:te_sat_net > 0
 }
 
-# Struck within the last te_asat_cooldown_months: the action cannot be used
-# against it again yet, by anyone. Scope: the target
-te_asat_struck_recently = {
-	has_variable = te_asat_struck_month
-	te_asat_months_since_struck < te_asat_cooldown_months
-}
-
-# The AI's test for striking $ENEMY$ (spec § 6.3): only when the enemy has
-# more in orbit than we do (Space Program tier plus orbital megaproject
-# levels), so the strike costs it more than the debris costs us. An AI weight,
-# not a rule: the action's own `possible` is all a player faces. The restraint
-# at Hazardous debris and above is in the action's evaluation_chance.
+# The AI's test for a campaign against $ENEMY$: it would destroy at least a
+# quarter of the network at once, and can pay for the months after. An AI weight,
+# not a rule. The restraint at Hazardous debris and against nuclear powers is in
+# the action's evaluation_chance.
 # Scope: the AI (ROOT of the action's ai block)
 te_asat_ai_would_strike = {
 	has_war_with = $ENEMY$
 	in_default = no
-	$ENEMY$ = {
-		te_asat_orbital_investment > root.te_asat_orbital_investment
-	}
+	scaled_debt < 0.5
+	te_sat_fc_share >= 0.25
+	te_sat_fc_bill <= te_sat_ai_budget
 }
 
 # The best removal method this country has is not the one its Space Program

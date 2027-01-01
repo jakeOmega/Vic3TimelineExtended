@@ -254,6 +254,10 @@ te_modern_start_selfcheck_companies = {
 			debug_log = "TE_MODERN_START company gone: RUS company_gazprom"
 		}
 		if = {
+			limit = { NOT = { c:RUS ?= { has_company = company_type:company_izhevsk_arms_plant } } }
+			debug_log = "TE_MODERN_START company gone: RUS company_izhevsk_arms_plant"
+		}
+		if = {
 			limit = { NOT = { c:RUS ?= { has_company = company_type:company_rosatom } } }
 			debug_log = "TE_MODERN_START company gone: RUS company_rosatom"
 		}
@@ -367,7 +371,7 @@ te_modern_start_selfcheck_companies = {
 				c:NOR ?= { has_company = company_type:company_norsk_hydro }
 				c:PER ?= { has_company = company_type:company_national_iranian_oil }
 				c:PHI ?= { has_company = company_type:company_san_miguel }
-				c:RUS ?= { has_company = company_type:company_gazprom has_company = company_type:company_rosatom has_company = company_type:company_roscosmos has_company = company_type:company_sibur has_company = company_type:company_west_ural_petroleum }
+				c:RUS ?= { has_company = company_type:company_gazprom has_company = company_type:company_izhevsk_arms_plant has_company = company_type:company_rosatom has_company = company_type:company_roscosmos has_company = company_type:company_sibur has_company = company_type:company_west_ural_petroleum }
 				c:SKO ?= { has_company = company_type:company_hyundai has_company = company_type:company_samsung }
 				c:SPA ?= { has_company = company_type:company_secn }
 				c:SWE ?= { has_company = company_type:company_ericsson has_company = company_type:company_ikea has_company = company_type:company_lkab }

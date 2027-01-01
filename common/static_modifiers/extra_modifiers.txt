@@ -9224,6 +9224,12 @@ te_seat_program_purchase = {
 	goods_input_electricity_mult = 1
 }
 
+# Launch Capacity for satellites and for strikes on an enemy's, less the 1 the method buys.
+te_seat_launch_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_launch_capacity_mult = 1
+}
+
 te_seat_program_steel_purchase = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	goods_input_steel_mult = 1

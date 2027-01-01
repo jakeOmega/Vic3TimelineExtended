@@ -16,10 +16,6 @@
 #                                pulse.
 #
 # Timed modifiers:
-#   te_orbital_network_disrupted the anti-satellite strike's target, 12 months
-#                                (6 with a Space Program on the Mars Mission or
-#                                higher), multiplier 0.5 with an Orbital
-#                                Battlestation (te_asat_strike_effect).
 #   te_ribbon_strike_damage      on a Space Elevator building: the ribbon strike
 #                                event (te_orbital_debris.1), 6 months, or 2
 #                                after paying for the repair.
@@ -48,14 +44,13 @@ te_debris_removal_method_prestige = {
 	country_prestige_add = 1
 }
 
-te_orbital_network_disrupted = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
-	unit_offense_mult = -0.1
-	unit_defense_mult = -0.1
-	country_space_race_progress_mult = -0.2
-	building_space_elevator_throughput_add = -0.25
-	building_orbital_battlestation_throughput_add = -0.25
-	building_solar_receiver_throughput_add = -0.25
+# The Satellite Network, for each point our forces work with (te_sat_refresh, monthly).
+# What it does for air wings and nuclear command is read from te_sat_use.
+te_sat_network = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.002 # REVIEWED 2026-12-31: a unit modifier, x the network's strength: +20% at 100
+	unit_army_defense_mult = 0.002 # REVIEWED 2026-12-31: as above
+	building_electrics_industry_throughput_add = 0.002 # REVIEWED 2026-12-31: as above
 }
 
 te_ribbon_strike_damage = {
