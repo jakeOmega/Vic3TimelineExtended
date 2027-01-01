@@ -197,6 +197,10 @@ te_io_month = {
 		}
 	}
 	every_country = {
+		limit = { has_variable = te_io_sao }
+		te_io_sa_collect = yes
+	}
+	every_country = {
 		limit = {
 			is_player = no
 			te_io_can_act = yes
