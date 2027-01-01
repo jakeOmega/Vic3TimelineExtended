@@ -1922,7 +1922,8 @@ covert_ops_apply_all_phase_effects = {
 						limit = { te_grid_station_online = yes }
 						random = {
 							chance = te_grid_sabotage_chance
-							te_grid_cut_lines_effect = { WHY = sabotage DAYS = 90 }
+							# From the 1st, as the entries pulse: past three balancings (up to 92 days) and short of a fourth.
+							te_grid_cut_lines_effect = { WHY = sabotage DAYS = 100 }
 							owner = { post_notification = te_grid_cut_sabotage_notice }
 						}
 					}

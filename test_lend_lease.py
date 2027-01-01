@@ -64,6 +64,16 @@ class Shipments(unittest.TestCase):
 
 
 class LendLease(unittest.TestCase):
+    def test_a_refusal_is_remembered(self):
+        refusal = _read("events/te_ll_events.txt").split("name = te_ll.2.b", 1)[1]
+        self.assertIn("name = te_ll_declined days = 365", refusal)
+        self.assertIn("NOT = { has_variable = te_ll_declined }", _block(_read("common/scripted_triggers/te_ll_triggers.txt"), "te_ll_suitable"))
+
+    def test_signing_again_gives_no_more_approval(self):
+        button = _block(_read("common/scripted_buttons/world_war_buttons.txt"), "ww_lend_lease_button")
+        self.assertLess(button.index("NOT = { has_variable = te_ll_industry_pleased }"), button.index("ig_approval_positive_modifier"))
+        self.assertIn("name = te_ll_industry_pleased days = normal_modifier_time", button)
+
     def test_nothing_grants_the_old_modifier(self):
         for rel in ("common/scripted_buttons/world_war_buttons.txt", "events/world_war_events.txt"):
             self.assertNotIn("ww_lend_lease_modifier", _read(rel))
