@@ -204,8 +204,8 @@ def main() -> int:
             for building in model.FARMS:
                 if not any(building in regions[s]["grows"] for s in held[t]):
                     limit({i: 1 for i in mine if recipes[i].building == building}, 0)
-            limit({i: (model.URBANIZATION if recipes[i].building == "building_urban_center"
-                       else -model.urbanization(recipes[i].building)) for i in mine}, model.URBANIZATION)
+            limit({i: (model.town_size(t) if recipes[i].building == "building_urban_center"
+                       else -model.urbanization(recipes[i].building)) for i in mine}, model.town_size(t))
         a = lil_matrix((len(ub), size))
         for i, entries in enumerate(ub):
             for c, v in entries.items():
