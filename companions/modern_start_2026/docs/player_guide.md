@@ -187,7 +187,7 @@ None names a living person, and none says what must happen.
 
 | Story | Opens |
 |---|---|
-| Southern Yemen: does the government march? | January 2026 |
+| Southern Yemen: does the government march, and who runs the south afterwards? | January 2026 |
 | A crew around the Moon, and who lands next | April 2026 |
 | Venezuela's claim on Guyana, before the World Court | May 2026 |
 | Ethiopia's dam on the Nile | June 2026 |

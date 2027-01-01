@@ -160,8 +160,46 @@ te_dispute_yemen_joins = {
 			exists = c:SYE
 		}
 		c:YEM = {
+			remove_variable = te_dispute_yemen_people
 			trigger_event = { id = te_dispute.32 days = 5 popup = yes }
 			annex = c:SYE
+		}
+	}
+}
+
+# Scope: Yemen, which rules the south directly. Its movement needs the variable before it can form
+te_dispute_home_rule_begins = {
+	set_variable = te_modern_start_home_rule
+	if = {
+		limit = {
+			NOR = {
+				has_law = law_type:law_federal_system
+				has_law = law_type:law_devolution
+				any_political_movement = { is_political_movement_type = movement_home_rule }
+			}
+		}
+		create_political_movement = { type = movement_home_rule }
+	}
+}
+
+# No scope. Each month: a Home Rule Movement may take up arms by the main mod's rules for rebellions, whenever it formed
+te_dispute_home_rule_month = {
+	c:YEM ?= {
+		random_political_movement = {
+			limit = {
+				is_political_movement_type = movement_home_rule
+				owner = { has_variable = te_modern_start_home_rule }
+			}
+			set_variable = te_reb_may_fight
+			if = {
+				limit = { game_date < 2029.1.1 }
+				save_scope_as = te_dispute_mv
+				owner = {
+					set_variable = { name = te_dispute_mv_activism value = scope:te_dispute_mv.political_movement_radicalism }
+					set_variable = { name = te_dispute_mv_support value = scope:te_dispute_mv.political_movement_support }
+					debug_log = "TE_MODERN_START home rule movement activism=[THIS.GetCountry.MakeScope.Var('te_dispute_mv_activism').GetValue|2] support=[THIS.GetCountry.MakeScope.Var('te_dispute_mv_support').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
 		}
 	}
 }

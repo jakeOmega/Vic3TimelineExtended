@@ -22,6 +22,10 @@ te_ai_mod_law_group_offset = {
 					type = law_type:law_devolution
 				}
 			}
+			# Free to give a Home Rule Movement what it asks for
+			NOT = {
+				any_political_movement = { is_political_movement_type = movement_home_rule }
+			}
 		}
 		add = -1000
 	}

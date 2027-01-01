@@ -33,9 +33,11 @@ te_reb_is_seat = {
 
 # Scope: political movement. Its kind fights in the countryside: the peoples', the
 # faiths' and the national movements, land, the revolutionary left, radicals, and the
-# radical and dynastic right.
+# radical and dynastic right. A movement that a companion mod adds says so itself, by the
+# variable te_reb_may_fight: its type doesn't exist here.
 te_reb_kind_fights = {
 	OR = {
+		has_variable = te_reb_may_fight
 		te_reb_kind_of_people = yes
 		te_reb_kind_of_faith = yes
 		is_political_movement_type = movement_cultural_majority

@@ -52,6 +52,23 @@ them in the first days of January [8]. The map has the south as South Yemen. Yem
 land, the only one these events start: the game's Yemen is a single state region, so Hadhramaut can't change hands alone.
 The AI dissolves in 40% of cases, or 60% when its army is the weaker.
 
+**What follows is the same choice after either ending**, asked at once when the south dissolves and within about a month when it is taken in
+a war. A war is recognized by South Yemen being gone and Yemen's part of the region holding half as many people again as on January 1.
+
+- **Let the south run its own affairs:** Yemen becomes a state with Devolution, and the south stays calm. Going back on it later lets the movement form.
+- **One army, and one command:** a Home Rule Movement (`movement_home_rule`) forms and may become a rebellion by the main mod's own rules, which
+  need activism of 60% at two looks half a year apart. Activism grows by a hundredth a week at most, so none comes before 2027. Federal System or
+  Devolution ends the movement, and Yemen's AI, which otherwise leaves that law alone until 2031, may pass one while the movement stands. The AI picks this in a
+  third of cases after a dissolution and in half after a war.
+
+Why not a rebellion from the first day (Jake chose this on January 1, 2027): the south had its own government and army on January 1, 2026, and fell in about a week [12].
+Afterwards came protests, at least two deaths in Mukalla in April and an armed raid on an office in al-Dhalea [13], but no organized insurgency in the
+sources read. By November some southern factions refused to fight for the north [14].
+
+Limits: southerners share the government's culture and faith here, so the movement draws on people of every part of Yemen, soldiers, officers and civil servants
+first. Yemen is one state once the south is in it, so a rebellion stands on all its land. Unplayed: watch `TE_MODERN_START southern Yemen taken`,
+`TE_MODERN_START home rule movement` (activism and support each month until 2029) and `TE_REB start`.
+
 ## Back to the Moon
 
 An American crew flew around the Moon in April 2026. A landing is planned for 2028, and China means to land by 2030 [9]. The
@@ -78,3 +95,6 @@ once it has been promised.
 9. https://www.dawn.com/news/1990139
 10. https://www.lowyinstitute.org/the-interpreter/bougainville-independence-parliament-says-no-marape-says-not-yet
 11. https://pina.com.fj/2026/12/21/bougainville-leaders-reaffirm-2030-independence-roadmap-after-png-parliament-rejection/
+12. https://acleddata.com/qa/qa-southern-yemen-how-did-we-get-here-and-what-happens-next
+13. https://sanaacenter.org/the-yemen-review/april-june-2026/28062
+14. https://www.yahoo.com/news/world/articles/yemens-aden-divided-government-forces-150255586.html

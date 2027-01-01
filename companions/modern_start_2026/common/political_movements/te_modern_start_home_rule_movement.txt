@@ -1,0 +1,162 @@
+﻿# The 2026 start: a part of the country that had its own government wants it back, within the country. It has neither a
+# culture nor a faith of its own, so no minority's movement fits it. Only the country's variable te_modern_start_home_rule lets
+# one form: southern Yemen's events set it (docs/disputes_method.md)
+movement_home_rule = {
+	category = movement_category_ideological
+
+	ideology = ideology_home_rule_movement
+	character_ideologies = {
+		ideology_reformer
+	}
+
+	creation_trigger = {
+		has_variable = te_modern_start_home_rule
+		NOR = {
+			has_law = law_type:law_federal_system
+			has_law = law_type:law_devolution
+		}
+	}
+	creation_weight = {
+		value = 100
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+
+	# It has what it asked for
+	disband_trigger = {
+		OR = {
+			has_law = law_type:law_federal_system
+			has_law = law_type:law_devolution
+		}
+	}
+	on_disbanded = {
+	}
+
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_reformer
+			is_interest_group_type = ig_armed_forces
+			is_interest_group_type = ig_intelligentsia
+		}
+	}
+	character_support_weight = {
+		value = 50
+	}
+
+	pop_support_trigger = {
+		NOT = { is_pop_type = slaves }
+	}
+
+	pop_support_factors = {
+		movement_support_soldiers
+		movement_support_officers
+		movement_support_bureaucrats
+		movement_support_farmers
+		movement_support_peasants
+	}
+
+	# Who loses most when its offices and units are dissolved: soldiers, officers and civil servants
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
+		if = {
+			limit = { is_pop_type = soldiers }
+			add = { value = 20 desc = "POP_SOLDIERS" }
+		}
+		else_if = {
+			limit = { is_pop_type = officers }
+			add = { value = 20 desc = "POP_OFFICERS" }
+		}
+		else_if = {
+			limit = { is_pop_type = bureaucrats }
+			add = { value = 15 desc = "POP_BUREAUCRATS" }
+		}
+		else_if = {
+			limit = { is_pop_type = farmers }
+			add = { value = 10 desc = "POP_FARMERS" }
+		}
+		else_if = {
+			limit = { is_pop_type = peasants }
+			add = { value = 10 desc = "POP_PEASANTS" }
+		}
+		else = {
+			add = { value = 5 desc = "LOWER_NO_ICON" }
+		}
+	}
+
+	# It wants to rule at home, not to take the country over: it fights, if at all, as a rebellion (te_reb_may_fight)
+	revolution = {
+		possible = {
+			always = no
+		}
+
+		weight = {
+			value = 1
+		}
+
+		state_weight = {
+			value = 1
+		}
+	}
+
+	secession = {
+		possible = {
+			always = no
+		}
+
+		weight = {
+			value = 1
+		}
+
+		state_weight = {
+			value = 1
+		}
+	}
+
+	additional_radicalism_factors = {
+		if = {
+			limit = { owner ?= { has_modifier = te_dispute_one_command } }
+			add = {
+				value = 0.2
+				desc = "te_dispute_one_command"
+			}
+		}
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}
