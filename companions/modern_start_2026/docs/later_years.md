@@ -25,7 +25,7 @@ What this start holds in place for a time, and when each hold ends. Worked out o
 | its cause | 23 currencies tied to the euro | `te_modern_start_euro_ties` | each by itself: a currency crisis or a war (the main mod), a quarrel with Germany or a euro far too dear (the game's AI, below -50), or a new government that wants its own money for a year |
 | 2031 | the other currencies tied to another | `te_modern_start_money_treaties.txt` | four in February, the dollar's twenty on June 1 stop binding. The AI then leaves only for the same reasons |
 | January 1, 2031 | the AI leaves federal and unitary laws alone | `zz_te_modern_start_law_weights.txt` | at once |
-| January 2031 | the start's amendments on schools, language and party-led unions can't be repealed | `cooldown = 60` | each by vote, about seven school acts at once. Those on central banks have no date: see "Acts on banks and schools" |
+| January 2031 | the start's amendments on banks, schools, language and party-led unions can't be repealed | `cooldown = 60` | each by vote: about seven school acts at once, no bank act expected: see "Acts on banks and schools" |
 | January 1, 2036 | parties' groups, regional unions, new blocs, arsenals, threats over a war | `te_start_date_triggers.txt`, `te_modern_start_parties.txt`, forces values | see their own documents |
 | 2046 | national unions, irredentism, freeing empires, disarming | the same | |
 
@@ -67,22 +67,21 @@ on banks, and 30 of 103 on schools. The date only bunched them. The fault was th
 - **Schools.** Any group in government that dislikes public schools is enough, however small. All 29 acts on free tuition and adult education
   went where the Devout were in government.
 
-The main mod has since changed its rule for every start (PR 3571): a government repeals an act only when the groups that dislike the
-act's parent law hold over half of its clout. Worked out on the long game's yearly saves, by each group's and its leader's ideologies:
+The main mod has since changed its rule for every start (PRs 3571 and 3574), and the 2026 start follows it: a government repeals an act only
+when the groups against it hold over half of its clout. A school act asks who dislikes the act's parent law, a bank act who dislikes Central
+Bank Independence. Worked out on the long game's yearly saves, by each group's and its leader's ideologies:
 
 | Acts | In force at the start | Against on February 1, 2026 | Against on January 1, 2031 | New ones in between |
 |---|---|---|---|---|
-| Inflation target | 114 | 39 | 28 of 88 | 43 |
-| Dual mandate | 9 | 6 | 4 of 12 | 5 |
+| Inflation target | 114 | 0 | 0 of 88 | 0 |
+| Dual mandate | 9 | 0 | 0 of 12 | 0 |
 | Free tuition | 51 | 6 | 4 of 51 | 3 |
 | Adult education | 51 | 0 | 3 of 49 | 4 |
 | Guaranteed places | 2 | 0 | 0 of 3 | 0 |
 
-- **Schools follow the main mod's rule.** One or two new reasons a year is believable. They keep the five years of protection, because six of the
-  governments against free tuition on the first day, of the Gulf, Morocco and Iran, have lived with it for years. About seven acts then go in January 2031.
-- **Banks don't.** The governments of Britain, Germany and Canada would count as against their own bank's target on the first day, since an
-  inflation target stands for the gold standard. So `common/amendments/zz_te_modern_start_acts.txt` keeps its own reason for the two bank acts:
-  a powerful group in government against the bank's independence. No government in the six saves had one, so these acts end only in a real turn,
-  such as communists coming to power, and they have no date. If the main mod asked about independence too, this file could go.
+- **Schools:** one or two new reasons a year is believable. The five years of protection matter here, because six of the governments against free
+  tuition on the first day, of the Gulf, Morocco and Iran, have lived with it for years. About seven acts then go in January 2031.
+- **Banks:** these acts end only in a real turn, such as communists coming to power. Had the rule asked about the gold standard, the inflation target's
+  parent, 39 governments would have been against their own bank's target on the first day, Britain's and Germany's among them.
 
 Not yet played. Look for the number of these acts in a save of 2028: nearly all should still stand.
