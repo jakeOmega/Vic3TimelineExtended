@@ -28,6 +28,13 @@ te_declare_non_alignment = {
 			is_secessionist = no
 			NOT = { is_country_type = decentralized }
 		}
+		trigger_if = {
+			limit = { te_occ_on = yes }
+			custom_tooltip = {
+				text = te_spr_need_not_occupied_tt
+				te_spr_occupied = no
+			}
+		}
 	}
 
 	when_taken = {
