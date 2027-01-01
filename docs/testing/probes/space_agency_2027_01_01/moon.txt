@@ -1,0 +1,28 @@
+debug_log = "QA ran: moon"
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			te_io_is_agency = yes
+			var:te_io_f ?= c:GBR
+		}
+		save_scope_as = te_io_o
+		if = {
+			limit = { has_variable = te_io_sah }
+			var:te_io_sah = {
+				add_technology_researched = space_exploration
+				if = {
+					limit = { NOT = { has_variable = sr_completed_orbital } }
+					debug_log = "QA moon HOST HAS NO ORBITAL"
+				}
+				save_scope_as = te_io_mover
+				save_scope_as = te_io_subj
+			}
+			if = {
+				limit = { var:te_io_mt = 0 }
+				te_io_sa_move = { C = 12 }
+			}
+			else = { debug_log = "QA moon ANOTHER VOTE IS OPEN" }
+		}
+	}
+}
