@@ -70,7 +70,7 @@ The Deep-Sea Mine (`building_ocean_mine`) and the Extraplanetary Base (`building
 | Mining Colony (12, Space Colonization) | | 1,000 flat | 37,000 (33%) | 65,800 | 94,600 |
 | Self-Replicating Miners (13, Von Neumann Machines) | | 500 flat | 104,050 (127%) | 123,250 | 142,450 |
 
-- `pm_ocean_mine` mines the polymetallic-nodule mix and covers every output of the Asteroid Mine but Tech-Critical Metals on lower inputs, with a level's staff the size of the base's whole crew. The era-12 methods produce twice its output on their own inputs. The base method's margin stays under the late land tech-metal mines' (Smart Miners, 172%) on either tender; of the era-12 ones only Advanced Deep-Sea Mining exceeds it since the deposit mix (spec § 11 #3 had both).
+- `pm_ocean_mine` mines the polymetallic-nodule mix and covers every output of the Asteroid Mine but Tech-Critical Metals on lower inputs, with a level's staff the size of the base's whole crew. The era-12 methods produce twice its output on their own inputs. For each point of construction the base method earns under a quarter of what the late land tech-metal mines do (Smart Miners: 14,800 a level for 800; the base method 14,100 to 15,100 for 5,000). Until those mines bought their processing (below), the rule was about the margin on inputs (spec § 11 #3); now the base method's margin is the higher one.
 - **The deposit mix** (owner, 2026-11-15, with the pools' fivefold: `global_commons.md` § Pools): a level makes 320 Structural, 230 Conductive and 70 Tech-Critical Metals, with the 50 Base Metals, 50 minerals and 50 gold it made before. Until then it was 260 Structural, 260 Tech-Critical and 100 Conductive. The proportions are the seabed's deposits booked the way the land mines book the same metals (the Manganese Mine nine tenths Structural, the Nickel and Cobalt Mine three quarters Structural by units, the Copper Mine all Conductive): about half Structural, three eighths Conductive and a ninth Tech-Critical. The three metals still sum to 620 a level, so 5,000 licences land on the deposits' total; more of them sell at 40 than at 80, so a level's sales fell from 44,700 to 37,100 and its profit by a third. What that moved: a Deep-Sea Mine level earns about twice an Asteroid Mine level (three times before) and eight times as much per point of construction (twelve); the Asteroid Mine now makes more Tech-Critical Metals a level (175 against 70 since the ground types' basket), one of the two goods where the base leads, with Glass and Plastics, which the seabed doesn't make; an Asteroid Mine with both logistics upgrades (21,650, the second needing an era-13 technology) passes an era-11 Deep-Sea Mine, where before it stayed behind; and a Mining Colony with Fusion Tugs (65,800) is a third ahead of an Advanced Deep-Sea Mine, where they were level. `te_seabed_level_output_value` (the royalty's and the holding fee's base) and the AI's price weights restate the method; `DeepSeaMineMix` holds both to it. The rule-off family (`pm_ocean_mine_uncapped` and its twins) is untouched.
 - **The mining methods' basket** (the figures: owner, 2026-11-15 and 2026-11-21): a level of the Asteroid Mine makes 250 Structural Metals, 175 Tech-Critical Metals, 95 Conductive Metals, 70 Glass and Plastics, 50 gold, 25 Chemical and Industrial Minerals and 10 Base Metals; the Mining Colony makes four times each, Self-Replicating Miners five times, and Regolith Processing the same shares scaled to its £16,600, to two decimals (111.41 Structural Metals and so on), so every site's ground type scales the four alike (ground types design § 7; `ebase_ground.BASKET`). The 70 Glass and Plastics came out of Tech-Critical Metals at equal value on 2026-11-21 (35 at 80 for 70 at 40), as the 80 Conductive Metals had on 2026-11-15: Conductive Metals were 15 (a 60/40 split of the Conductive and Base Metals figure from before vanilla 1.15's copper, never sized against demand): in a hand-played game's 1958 save, a country fed by 3,699 base levels covered 156% of its Tech-Critical demand and 11% of its Conductive, with Conductive Metals at the price cap (#1834 has the save). those 80 came out of Tech-Critical Metals at equal value (40 at 80 for 80 at 40), so every profit above stands, and the Asteroid Mine stays under the Deep-Sea Mine's Conductive Metals (100 then, 230 since the deposit mix). Base Metals and the minerals have the same shape and were left as they were. `ExtraplanetaryBaseMix` holds the shared mix and Conductive Metals at a tenth of each method's sales; that floor and the four-times rule are the test's own, read off the figures. `test_ebase_ground.Basket` holds the four methods to one basket, and the era-11 Deep-Sea comparison excepts Glass and Plastics with Tech-Critical Metals.
 - **Support vessels** (`pmg_support_vessels_building_ocean_mine`, methods after the mine's in `extra_pms.txt`): the mine's ships, for every extraction method of both families, which carry none. Motor Ship Tenders (default, 40 Motor Ships a level, 3,600) and Magnetic Drive Tenders (`modern_material_science`, 20 Magnetic Drive Ships, 2,600). That technology makes Magnetic Drive Ships and gives ports, fishing wharves and whaling stations their magnetic-drive methods, but it is on a separate branch from Abyssal Plain Mining, so the mine starts on Motor Ships. A switch retools the mine (260 construction a level on `pm_maintenance_intensive`'s 0.2 a week), about 5 years of the 1,000 saving at base prices. Both methods only cost, so the group takes `ai_selection = most_productive` and the methods `ai_value` 1000 / 3000, `pmg_emissions_control`'s pattern for moving the AI up and never back (unconfirmed in game: `docs/testing/global-commons-playtest.md`).
@@ -124,6 +124,40 @@ Phosphate, Potash and Industrial Mineral and Salt are unchanged: nearly all phos
 - **Shared methods that unlock on a pump** (`pm_tailings_treatment`, `pm_maintenance_mechanized_mine`, `pm_rail_transport_mine_infrastructure_4`) also name the copies, in a generated tail of their `unlocking_production_methods` after the generator's `# AUTO-GENERATED` marker. The rest of each list is hand-written.
 - **Carbon capture**: each copied group gets its own capture group from `gen_carbon_capture_pms.py`, with the template's fuel classes.
 - **Supply.** With every deposit worked, these ten mines make about 20% less Tech-Critical Metals by value than before (Nickel and Cobalt holds 35% of the four tech metals mines' deposit levels) and about a fifth more Structural Metals. Late Tech-Critical Metals prices are on the play-test list (`docs/testing/mine-coproducts-playtest.md`); the Nickel and Cobalt line is the lever if they climb too far.
+
+### What the tech metals mines buy for processing (owner, 2026-12-31)
+
+The four mines of the tech metals family (Nickel and Cobalt, Lithium, Rare Earth Metals, Platinum Group Metals) had the iron mine's inputs, staff and construction cost, and sold about half as much again by value. In the 2026 start's test game 34 a rare earth level earned 44,000 to 45,000 a week in the US and China against 20,000 to 21,000 for a copper level. So the AI kept opening them, 40 more in California and 75 in China in eight months, while the world's surplus of Tech-Critical Metals grew from 25% to 67%.
+
+The owner didn't want their output cut, because these metals run short around era 10, before deep-sea and space mining. So their pumps buy what real processing takes: acids (Chemical and Industrial Minerals, `sulfur`), reagents (Chemicals, `fertilizer`), heat, power, and machines or control. Output is unchanged. Extra inputs a level, in the `pm_*_building_tech_metals_mine` templates:
+
+| Pump | `sulfur` | `fertilizer` | `oil` | `electricity` | Other | Worth |
+|---|---|---|---|---|---|---|
+| Condensing engine | 4 | 8 | | | 12 `tools` | 920 |
+| Diesel | 6 | 12 | 9 | | 12 `tools` | 1,500 |
+| High-pressure hydraulic | 6 | 12 | 11 | 10 | 5 `tools` | 1,600 |
+| Continuous miners | 14 | 30 | 35 | 20 | 15 `engines` | 4,500 |
+| Smart miners | 30 | 60 | 45 | 40 | 42 `digital_assets` | 10,500 |
+
+Profit a level at base prices before wages, with the usual explosives and automation from hydraulic pumps on:
+
+| Equipment | Iron, copper | Before | Now | Now, with these metals 50% dearer |
+|---|---|---|---|---|
+| Diesel pump alone | 2,000 | 4,000 | 2,500 | |
+| Hydraulic | 2,550 | 6,550 | 4,950 | nickel 7,000, rare earths 9,100, lithium 9,600 |
+| Continuous miners | 3,500 | 11,300 | 6,800 | 10,600, 14,500, 15,400 |
+| Smart miners | 11,500 | 27,400 | 16,900 | 25,800, 34,700, 36,900 |
+
+- **Two thirds of the gap, not all.** Closing it would put nickel in Indonesia, the Philippines and Brazil and rare earths in Burma at a loss at 2026's prices, and then output would fall after all.
+- **The older pumps buy it too.** Without that the diesel pump would earn more than the hydraulic one, and the AI would stay on it. It counts only 0.9 of a newer method's profit, so each pump has to earn 11% more than the one before (`test_tech_metals_mine_equipment.py`).
+- **Little power**, because it can't be shipped between states: China's largest mining state makes 30,000 and would need 18,500 more for 40 a level.
+- **Only some `fertilizer`**, because it is 63 to 69% of a grain farm's sales. This adds about 4% to the world's use and, by the price formula, 3 to 4 points to its price until chemical plants follow.
+- **`sulfur`** is already short in 2026 (24% more used than made), and this adds about 12%.
+- **In a shortage** these mines still earn two to three times what an iron mine does.
+
+The 2026 start runs its own copies of these methods (`zz_te_modern_start_free_methods.txt`), which follow with it.
+
+None of this has been played. To look for: the metals' price and surplus, grain farms' profit, and old saves, where running mines lose this at once.
 
 ### Livestock ranches and plantations (Workshop request, 2026-11-15)
 
