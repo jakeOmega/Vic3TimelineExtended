@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent
 TRIGGERS = code("common/scripted_triggers/te_io_joint_triggers.txt")
 VALUES = code("common/script_values/te_io_joint_values.txt")
 EFFECTS = code("common/scripted_effects/te_io_joint_effects.txt")
+IO_VALUES = code("common/script_values/te_io_values.txt")
 EVENTS = code("events/te_io_events.txt")
 MODIFIER_VALUES = VALUES + code("common/script_values/te_io_values.txt")
 
@@ -128,7 +129,16 @@ class EarlyTest(unittest.TestCase):
             self.assertIn(key, CUSTOM, name)
         for value in ("te_io_jp_level", "te_io_jp_level_now"):
             self.assertRegex(flat(block(VALUES, value)), r"te_io_jp_hosts(_now)? = yes \} value = 2")
+        self.assertIn("is_player = no } value = te_io_sa_means if = { limit = { te_io_jp_hosts = yes } multiply = 2 }", flat(block(VALUES, "te_io_jp_level")))
         self.assertIn('text = "te_io_jp_btn_host"', GUI)
+
+    def test_an_ai_pays_by_its_debt_and_not_its_gold(self):
+        # Members with any gold were 3% of a 2026 ITER's economy, and its host had none (2027-01-01).
+        for text in (VALUES, TRIGGERS, block(IO_VALUES, "te_io_why_joint")):
+            self.assertNotIn("gold_reserves", text)
+        self.assertIn("value = te_io_sa_means subtract = 1 multiply = 40", flat(block(IO_VALUES, "te_io_why_joint")))
+        for name in ("te_io_jp_ai_stands", "te_io_jp_ai_any", "te_io_jp_ai_early"):
+            self.assertIn("te_io_sa_means >= 1", block(TRIGGERS, name), name)
 
 
 class SeatTest(unittest.TestCase):
