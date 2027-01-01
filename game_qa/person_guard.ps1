@@ -2,8 +2,11 @@
 # game on a computer someone may come back to: the harness types into the game itself, above all while `start` waits
 # for the console, and Windows' input clock doesn't say whose input it was (docs/guides/python_tools.md).
 #   powershell -ExecutionPolicy Bypass -File person_guard.ps1 [-StopFile PATH] [-MaxMinutes N]
+#              [-LogFolder PATH [-StillMinutes N]]
+# With LogFolder (the game's logs folder) it is also an alarm for a game that stands still: one line and exit 4 once
+# none of the logs has changed size for StillMinutes. Not for a session left paused on purpose, whose logs are still.
 # Exits 0 once StopFile exists or the minutes are up. It only reads, and stops nothing itself.
-param([string]$StopFile = '', [double]$MaxMinutes = 720, [string]$SentFile = (Join-Path $env:TEMP 'te_qa_last_sent_input.json'))
+param([string]$StopFile = '', [double]$MaxMinutes = 720, [string]$LogFolder = '', [double]$StillMinutes = 20, [string]$SentFile = (Join-Path $env:TEMP 'te_qa_last_sent_input.json'))
 Add-Type @'
 using System;
 using System.Runtime.InteropServices;
@@ -28,6 +31,19 @@ function Ours([uint32]$at) {
     }
     return $false
 }
+# The logs' sizes, read through an open file: a folder listing shows a log the game holds open at its old size.
+function LogSizes {
+    $sizes = foreach ($name in 'debug.log', 'error.log', 'dedicated_server.log') {
+        try {
+            $f = [IO.File]::Open((Join-Path $LogFolder $name), 'Open', 'Read', 'ReadWrite, Delete')
+            try { $f.Length } finally { $f.Dispose() }
+        } catch { 'none' }
+    }
+    return ($sizes -join ' ')
+}
+$sizes = ''
+$movedAt = Get-Date
+$lookAt = Get-Date
 # Input before the guard began is nobody's business here.
 $known = [TeQaInput]::Last()
 $end = (Get-Date).AddMinutes($MaxMinutes)
@@ -42,6 +58,15 @@ while ((Get-Date) -lt $end) {
             exit 3
         }
         $known = $input32
+    }
+    if ($LogFolder -and (Get-Date) -ge $lookAt) {
+        $lookAt = (Get-Date).AddSeconds(15)
+        $now = LogSizes
+        if ($now -ne $sizes) { $sizes = $now; $movedAt = Get-Date }
+        elseif (((Get-Date) - $movedAt).TotalMinutes -ge $StillMinutes) {
+            "still: no game log has changed since $($movedAt.ToUniversalTime().ToString('HH:mm:ss')) UTC"
+            exit 4
+        }
     }
     Start-Sleep -Milliseconds 500
 }

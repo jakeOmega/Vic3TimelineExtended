@@ -116,6 +116,10 @@ class FakeBackend:
         self.lose_focus_after_sleep = False
         self.desk = ("other.exe", False, "Default")     # the program in front, a screen saver, the input desktop
         self.awake = 0                          # the times the display was asked to stay on
+        self.display_kept: bool | None = None   # whether the last of them asked for the display too
+        self.saver_ends_on: str | None = "mouse"        # which way ends a screen saver: mouse, shift, close or None
+        self.input_blocked = False              # Windows refuses the input meant to end it
+        self.wake_tries: list[str] = []
         self.focus_succeeds = True
         self.needs_alt = True                   # the plain SetForegroundWindow fails until ALT has been tapped
         self.alt_taps = 0
@@ -188,8 +192,27 @@ class FakeBackend:
     def input_desktop(self) -> str | None:
         return self.desk[2]
 
-    def keep_awake(self) -> None:
+    def keep_awake(self, display: bool = True) -> None:
         self.awake += 1
+        self.display_kept = display
+
+    def _wake_try(self, way: str) -> None:
+        self.wake_tries.append(way)
+        if way != "close":
+            if self.input_blocked:
+                raise OSError("SendInput sent 0 of 1 events")
+            self.last_input = self.now
+        if way == self.saver_ends_on:
+            self.desk = ("victoria3.exe", False, "Default")
+
+    def nudge_mouse(self) -> None:
+        self._wake_try("mouse")
+
+    def tap_shift(self) -> None:
+        self._wake_try("shift")
+
+    def close_saver(self) -> None:
+        self._wake_try("close")
 
     def set_foreground(self, hwnd: int) -> tuple[bool, int | None]:
         """Like the real one: a plain attempt, then (only if needed) an ALT tap and a second attempt.
@@ -364,6 +387,7 @@ class FakeHelper:
         self.typed = ""                         # text typed since the last Enter
         self.desk_is = Desk("other.exe", False, "Default")
         self.awake = False                      # the display was asked to stay on
+        self.wakes, self.saver_ends = False, True       # a screen saver is to be ended; whether it does end
         self.click_takes_keyboard = False       # a click (not at input_line) gives the keyboard to a tool window
         self.input_line: tuple[int, int] | None = None  # client pixels: a click here gives it back to the console
         self.keyboard_elsewhere = False         # the keys go to a tool window, not the console
@@ -517,8 +541,12 @@ class FakeHelper:
         left, top, _width, _height = self.client
         self.cursor = self.helper_cursor = (left + x2, top + y2)
 
-    def desk(self, keep_awake: bool = False) -> Desk:
+    def desk(self, keep_awake: bool = False, wake: bool = False) -> Desk:
         self.awake = self.awake or keep_awake
+        self.wakes = self.wakes or wake
+        if wake and self.desk_is.screensaver and self.saver_ends:
+            self.desk_is = Desk(self.desk_is.front, False, self.desk_is.desktop)
+            return Desk(self.desk_is.front, False, self.desk_is.desktop, True)
         return self.desk_is
 
     def presence(self) -> Presence:
