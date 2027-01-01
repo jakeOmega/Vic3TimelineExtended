@@ -38,6 +38,10 @@ te_io_events.1 = {
 				desc = te_io_events.1.d_std
 			}
 			triggered_desc = {
+				trigger = { scope:te_io_o ?= { te_io_is_peace = yes } }
+				desc = te_io_events.1.d_pm
+			}
+			triggered_desc = {
 				trigger = { scope:te_io_o ?= { te_io_is_league = yes } }
 				desc = te_io_events.1.d_lg
 			}

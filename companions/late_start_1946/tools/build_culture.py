@@ -315,7 +315,17 @@ def monument_lines() -> list[str]:
                      f"SITE = STATE_{row['site']} SITE_TAG = {row['site_tag']} DEDICATION = {facts['dedication']} FORM = {facts['form']} "
                      f"SHARE = {'whole' if facts['form'] in WHOLE else 'piece'} LEVELS = {row['levels']} YEAR = {row['year']} "
                      f"BUILT = {facts['built']} }}")
+    lines += ["}", "", "# No scope, from history: whom the two lists above give something, so that Grand Monuments opens on the first day",
+              "# (je_grand_monuments.txt in the main mod, which takes the mark off two days in).", "te_late_start_mark_monument_owners = {",
+              "\tevery_country = {", "\t\tlimit = {", "\t\t\tOR = {"]
+    lines += [f"\t\t\t\tc:{tag} ?= this" for tag in monument_owners()]
+    lines += ["\t\t\t}", "\t\t}", "\t\tset_variable = gm_opens_with_monuments", "\t}"]
     return [*lines, "}", ""]
+
+
+def monument_owners() -> list[str]:
+    standing = {row["tag"] for row in monuments() if row["place"] == "stands"}
+    return sorted(standing | {row[side] for row in table("trophies") for side in ("origin_tag", "site_tag")})
 
 
 def outputs() -> dict[Path, str]:

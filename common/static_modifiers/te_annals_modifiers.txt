@@ -90,3 +90,138 @@ te_annals_oilseed_estates = {
 	building_group_bg_agriculture_throughput_add = 0.1
 	building_group_bg_plantations_throughput_add = 0.2
 }
+
+te_annals_booklet = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_bureaucracy_mult = -0.05
+	state_mortality_mult = -0.02
+	state_death_cause_chr_mult = -0.02
+}
+
+te_annals_dry = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_mortality_mult = -0.03
+	state_death_cause_chr_mult = -0.03
+	building_food_industry_throughput_add = -0.1
+	state_tax_collection_mult = -0.03
+	state_turmoil_effects_mult = 0.1
+}
+
+te_annals_matches_banned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_mortality_mult = -0.01
+	state_death_cause_chr_mult = -0.01
+	building_chemical_plant_throughput_add = -0.05
+	country_legitimacy_base_add = 3
+}
+
+te_annals_matches_inspected = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_mortality_mult = -0.005
+	state_death_cause_chr_mult = -0.005
+	country_bureaucracy_mult = -0.02
+}
+
+te_annals_matches_left = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_chemical_plant_throughput_add = 0.03
+	country_legitimacy_base_add = -3
+}
+
+te_annals_no_sunday = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_group_bg_manufacturing_throughput_add = 0.05
+	state_lower_strata_standard_of_living_add = -1
+	building_railway_throughput_add = -0.05
+}
+
+te_annals_sixth_day = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.02
+}
+
+te_annals_one_register = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_collection_mult = 0.05
+	state_assimilation_mult = 0.1
+	country_bureaucracy_mult = -0.03
+}
+
+te_annals_own_names = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_collection_mult = 0.03
+	country_bureaucracy_mult = -0.03
+}
+
+te_annals_guano_claimed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.05
+	country_prestige_mult = 0.02
+}
+
+te_annals_guano_bought = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.03
+}
+
+te_annals_moresnet_taken = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	building_group_bg_mining_throughput_add = 0.03
+	country_prestige_mult = 0.02
+}
+
+te_annals_moresnet_divided = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_mining_throughput_add = 0.02
+}
+
+te_annals_red_flag = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	building_automotive_industry_throughput_add = -0.15
+	building_railway_throughput_add = 0.05
+}
+
+te_annals_open_road = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_automotive_industry_throughput_add = 0.1
+	state_mortality_mult = 0.005
+	state_death_cause_ext_mult = 0.005
+	building_railway_throughput_add = -0.03
+}
+
+te_annals_licensed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_automotive_industry_throughput_add = 0.05
+	country_bureaucracy_mult = -0.03
+}
+
+te_annals_to_the_right = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_automotive_industry_throughput_add = 0.05
+	state_infrastructure_mult = 0.03
+}
+
+te_annals_asked_and_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	state_infrastructure_mult = -0.02
+}
+
+te_annals_advisers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_mult = -0.05
+	country_law_enactment_success_add = 0.1
+	country_bureaucracy_mult = 0.05
+}
+
+te_annals_officials_gone = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+	country_influence_mult = 0.03
+}
+
+te_annals_stood_alone = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_influence_mult = -0.1
+	country_legitimacy_base_add = 3
+}

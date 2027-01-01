@@ -650,3 +650,10 @@ te_ls_note_north_plan = {
 	notification_type = feed
 	color = good
 }
+
+te_ls_note_habsburg = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}

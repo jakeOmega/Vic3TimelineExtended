@@ -447,6 +447,10 @@ te_io_name = {
 		localization_key = te_io_nm_604
 	}
 	text = {
+		trigger = { var:te_io_nm = 606 }
+		localization_key = te_io_nm_606
+	}
+	text = {
 		trigger = { var:te_io_nm = 605 }
 		localization_key = te_io_nm_605
 	}
@@ -1058,6 +1062,10 @@ te_io_ev_name = {
 	text = {
 		trigger = { var:te_io_ev_nm ?= 604 }
 		localization_key = te_io_nm_604
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 606 }
+		localization_key = te_io_nm_606
 	}
 	text = {
 		trigger = { var:te_io_ev_nm ?= 605 }
@@ -2160,6 +2168,10 @@ te_io_kind_t = {
 		localization_key = te_io_lg_c_4
 	}
 	text = {
+		trigger = { var:te_io_lg ?= 5 }
+		localization_key = te_io_lg_c_5
+	}
+	text = {
 		trigger = { te_io_is_relief = yes }
 		localization_key = te_io_kind_7
 	}
@@ -2725,6 +2737,10 @@ te_io_for_t = {
 	text = {
 		trigger = { var:te_io_b = 7 }
 		localization_key = te_io_for_faith
+	}
+	text = {
+		trigger = { te_io_is_peace = yes }
+		localization_key = te_io_for_peace
 	}
 	text = {
 		trigger = { var:te_io_b = 8 }
@@ -4141,6 +4157,10 @@ te_io_rule_t = {
 		localization_key = te_io_sa_m_16
 	}
 	text = {
+		trigger = { var:te_io_mt ?= 11 var:te_io_ms ?= 17 }
+		localization_key = te_io_jp_m_17
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_io_blank
 	}
@@ -4312,6 +4332,10 @@ te_io_odds_t = {
 	text = {
 		trigger = { has_variable = te_io_ro var:te_io_ro = { te_io_is_church = yes } }
 		localization_key = te_io_odds_faith
+	}
+	text = {
+		trigger = { has_variable = te_io_ro var:te_io_ro = { te_io_is_peace = yes } }
+		localization_key = te_io_odds_peace
 	}
 	text = {
 		trigger = { has_variable = te_io_ro var:te_io_ro = { te_io_is_league = yes } }
@@ -6564,6 +6588,10 @@ te_io_ev_rule_t = {
 		localization_key = te_io_sa_m_16
 	}
 	text = {
+		trigger = { var:te_io_ev_mt ?= 11 var:te_io_ev_ms ?= 17 }
+		localization_key = te_io_jp_ev_m_17
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_io_blank
 	}
@@ -6860,6 +6888,10 @@ te_io_ask_rule_t = {
 		localization_key = te_io_sa_m_16
 	}
 	text = {
+		trigger = { var:te_io_aqm ?= 11 var:te_io_aqn ?= 17 }
+		localization_key = te_io_jp_ask_m_17
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_io_blank
 	}
@@ -6918,6 +6950,10 @@ te_io_gives_6_t = {
 	type = container
 	random_valid = no
 	text = {
+		trigger = { te_io_is_peace = yes }
+		localization_key = te_io_gives_6_pm
+	}
+	text = {
 		trigger = { te_io_is_league = yes }
 		localization_key = te_io_gives_6_s
 	}
@@ -6930,6 +6966,10 @@ te_io_offers_6_t = {
 	type = container
 	random_valid = no
 	text = {
+		trigger = { te_io_is_peace = yes }
+		localization_key = te_io_offers_6_pm
+	}
+	text = {
 		trigger = { te_io_is_league = yes }
 		localization_key = te_io_offers_6_s
 	}
@@ -6941,6 +6981,10 @@ te_io_offers_6_t = {
 te_io_acts_6_t = {
 	type = container
 	random_valid = no
+	text = {
+		trigger = { te_io_is_peace = yes }
+		localization_key = te_io_acts_6_pm
+	}
 	text = {
 		trigger = { te_io_is_league = yes }
 		localization_key = te_io_acts_6_s
@@ -6976,6 +7020,18 @@ te_io_lg_end_t = {
 	type = container
 	random_valid = no
 	text = {
+		trigger = { te_io_is_peace = yes has_variable = te_io_pm_a }
+		localization_key = te_io_pm_end_sits
+	}
+	text = {
+		trigger = { te_io_is_peace = yes te_io_pm_honor > 0 }
+		localization_key = te_io_pm_end_honor
+	}
+	text = {
+		trigger = { te_io_is_peace = yes }
+		localization_key = te_io_pm_end
+	}
+	text = {
 		trigger = { te_io_lg_can_win = yes }
 		localization_key = te_io_lg_end
 	}
@@ -6984,10 +7040,26 @@ te_io_lg_end_t = {
 		localization_key = te_io_lg_guard
 	}
 }
+te_io_lg_about_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_is_peace = yes }
+		localization_key = te_io_pm_line_tt
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_lg_line_tt
+	}
+}
 # Whose world it counts: a league for one faith has its countries alone.
 te_io_lg_line_t = {
 	type = container
 	random_valid = no
+	text = {
+		trigger = { te_io_is_peace = yes }
+		localization_key = te_io_pm_line
+	}
 	text = {
 		trigger = { var:te_io_lg ?= 3 }
 		localization_key = te_io_lg_line_faith
@@ -7307,6 +7379,14 @@ te_io_jp_line_t = {
 		localization_key = te_io_jp_line_new
 	}
 	text = {
+		trigger = { te_io_jp_waits = yes var:te_io_jp ?= 5 }
+		localization_key = te_io_jp_line_waits_5
+	}
+	text = {
+		trigger = { te_io_jp_waits = yes }
+		localization_key = te_io_jp_line_waits_6
+	}
+	text = {
 		trigger = { has_variable = te_io_jpr var:te_io_jpr > 0 }
 		localization_key = te_io_jp_line_pace
 	}
@@ -7326,6 +7406,14 @@ te_io_jp_ours_t = {
 	text = {
 		trigger = { has_variable = te_io_vo var:te_io_vo = { te_io_jp_done = yes } }
 		localization_key = te_io_jp_ours_done
+	}
+	text = {
+		trigger = { var:te_io_vo = { te_io_jp_full = yes } }
+		localization_key = te_io_jp_ours_full
+	}
+	text = {
+		trigger = { te_io_jp_hosts_now = yes }
+		localization_key = te_io_jp_ours_host
 	}
 	text = {
 		trigger = { te_io_jp_level_now <= 0 }
