@@ -970,20 +970,6 @@ types te_grid_widget_types
 		}
 	}
 
-	### The grids' cards: a datamodel of te_grid_hubs, the slice given.
-	type te_grid_card_rows = flowcontainer {
-		direction = vertical
-		ignoreinvisible = yes
-		spacing = 4
-		block "rows_datamodel" {}
-
-		item = {
-			te_grid_card = {
-				datacontext = "[Scope.GetState]"
-			}
-		}
-	}
-
 	type te_grid_grids_panel = flowcontainer {
 		direction = vertical
 		minimumsize = { 520 -1 }
@@ -1003,53 +989,15 @@ types te_grid_widget_types
 				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_grid_tab_grids_disp'), '(CFixedPoint)0' ) )]"
 				text = "te_grid_grids_none"
 			}
-			### The first five, and the rest under Show All, in the Stations
-			### table's form (GUI review C6, #2706): seventeen cards made a long
-			### column. The rest's container has the table's size guard, and for
-			### its reason.
 			flowcontainer = {
-				visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_grid_hubs') ) )]"
 				direction = vertical
 				ignoreinvisible = yes
 				spacing = 4
+				datamodel = "[Country.MakeScope.GetList('te_grid_hubs')]"
 
-				te_grid_card_rows = {
-					blockoverride "rows_datamodel" {
-						datamodel = "[DataModelFirst( Country.MakeScope.GetList('te_grid_hubs'), '(int32)5' )]"
-					}
-				}
-				flowcontainer = {
-					visible = "[And( GetVariableSystem.Exists('te_grid_grids_all_open'), GreaterThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_grid_hubs') ), '(int32)5' ) )]"
-					direction = vertical
-					ignoreinvisible = yes
-
-					te_grid_card_rows = {
-						blockoverride "rows_datamodel" {
-							datamodel = "[DataModelSkipFirst( Country.MakeScope.GetList('te_grid_hubs'), '(int32)5' )]"
-						}
-					}
-				}
-				flowcontainer = {
-					visible = "[GreaterThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_grid_hubs') ), '(int32)5' )]"
-					direction = vertical
-					ignoreinvisible = yes
-					minimumsize = { 480 -1 }
-
-					button = {
-						using = default_button_action
-						size = { 240 28 }
-						parentanchor = hcenter
-						onclick = "[GetVariableSystem.Toggle('te_grid_grids_all_open')]"
-						tooltip = "te_grid_grids_show_tt"
-
-						textbox = {
-							parentanchor = center
-							align = center|nobaseline
-							autoresize = yes
-							max_width = 230
-							using = te_grid_fontsize_row
-							text = "[SelectLocalization( Not( GetVariableSystem.Exists('te_grid_grids_all_open') ), 'te_grid_grids_show_all', 'te_grid_grids_show_first' )]"
-						}
+				item = {
+					te_grid_card = {
+						datacontext = "[Scope.GetState]"
 					}
 				}
 			}

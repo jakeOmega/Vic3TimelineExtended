@@ -407,20 +407,8 @@ class StructureTest(unittest.TestCase):
 
     def test_lists_read_the_record(self):
         grids = _type_body(self.gui, "te_grid_grids_panel")
-        # The first five and the rest under Show All (GUI review C6, #2706), as the Stations table's ten.
-        hubs = "Country.MakeScope.GetList('te_grid_hubs')"
-        more = f"GreaterThan_int32( GetDataModelSize( {hubs} ), '(int32)5' )"
-        for form in ("DataModelFirst", "DataModelSkipFirst"):
-            self.assertEqual(grids.count(f"datamodel = \"[{form}( {hubs}, '(int32)5' )]\""), 1)
-        rest = _block_from(grids, grids.rindex("flowcontainer = {", 0, grids.index("DataModelSkipFirst(")))
-        self.assertIn(f"visible = \"[And( GetVariableSystem.Exists('te_grid_grids_all_open'), {more} )]\"", rest)
-        self.assertIn(f'visible = "[{more}]"', grids)
-        loc = _all_loc()
-        self.assertIn(f"GetDataModelSize( {hubs} )", loc["te_grid_grids_show_all"])
-        for key in ("te_grid_grids_show_first", "te_grid_grids_show_tt"):
-            self.assertRegex(loc[key], r"\b5\b")
-        self.assertRegex(_type_body(self.gui, "te_grid_card_rows"),
-                         r'te_grid_card = \{\s*datacontext = "\[Scope\.GetState\]"')
+        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_grid_hubs')]\"", grids)
+        self.assertRegex(grids, r'te_grid_card = \{\s*datacontext = "\[Scope\.GetState\]"')
         stations = _type_body(self.gui, "te_grid_stations_panel")
         for form in ("DataModelFirst", "DataModelSkipFirst"):
             self.assertIn(f"datamodel = \"[{form}( Country.MakeScope.GetList('te_grid_stations'), '(int32)10' )]\"",
@@ -543,19 +531,17 @@ class StructureTest(unittest.TestCase):
     def test_no_control_in_the_tab(self):
         """The tab shows another country all of it (National Info), so it has
         no control: no scripted GUI's Execute, no onclick but the "?" and the
-        Grids list's and Stations table's Show All, which only toggle what the panel shows (a
+        Stations table's Show All, which only toggles what the panel shows (a
         GetVariableSystem key, client-side)."""
         for name in ("te_grid_overview_panel", "te_grid_mix_panel", "te_grid_national_heading", "te_grid_mix_row",
-                     "te_grid_grids_panel", "te_grid_stations_panel", "te_grid_card", "te_grid_card_rows", "te_grid_card_mix_chip",
+                     "te_grid_grids_panel", "te_grid_stations_panel", "te_grid_card", "te_grid_card_mix_chip",
                      "te_grid_station_row", "te_grid_station_rows", "te_grid_station_cells"):
             with self.subTest(type=name):
                 body = _type_body(self.gui, name)
                 self.assertNotIn("Execute", body)
                 clicks = re.findall(r'onclick = "([^"]*)"', body)
-                flag = {"te_grid_stations_panel": "te_grid_stations_all_open",
-                        "te_grid_grids_panel": "te_grid_grids_all_open"}.get(name)
-                if flag:
-                    self.assertEqual(clicks, [f"[GetVariableSystem.Toggle('{flag}')]"])
+                if name == "te_grid_stations_panel":
+                    self.assertEqual(clicks, ["[GetVariableSystem.Toggle('te_grid_stations_all_open')]"])
                 else:
                     self.assertEqual(clicks, [])
 
