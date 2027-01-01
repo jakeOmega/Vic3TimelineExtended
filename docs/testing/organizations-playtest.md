@@ -42,6 +42,7 @@ until the next month, and three of four conclaves ended on the first ballot. Not
 |---|---|---|
 | `te_io_pope_rules` | A week after a conclave the pope's country is ruled by him, a character script made (`te_io_po_make`). `create_character` might refuse `age`, or the seat go to another | In `te_io_po_born`, leave out `age`; if the seat is lost, create him with `ruler = yes` |
 | `te_io_joint_built` | Two days after a joint project is finished, the building stands in the host's land. `create_building` might honor a building's `possible`, which the organizations rule closes | In `te_io_jp_alone`, let a host with `te_io_jpc` through and set that before `te_io_jp_raise` |
+| `te_io_agency_repaid` | A month after members first pay a space agency, its host's repayments are what they were billed, within 5% | `te_io_apply` rounds or drops the sum: read `ratio`, and set the modifier from `te_io_sa_split` instead |
 | `te_io_backers` | A day after a member answered a call, it stands on the target's side of the play. Once a game for one with no part in the play (`undecided=0`), once for a neighbor that was still undecided in it (`undecided=1`) | `add_target_backers` refuses it: have `te_io_answer` wait and use `join_war` when the war starts |
 
 **Passed, twice in each of three games** (read from the full logs on 2026-12-28; staged attack on Paraguay, March 1947): a day
@@ -167,6 +168,11 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     (no `lost` line). If it is gone, the engine ends embargoes by a rule script can't waive: end the treaty in the start instead.
 68. Motions to expel (2027-01-01), an AI game of 20 years or more: `debug.log` has some `TE_ORGANIZATIONS expel_moved`, never the same member of the same organization twice within five years of a refusal.
     None at all means the AI weighs the cost too heavily: raise the 0 in `te_io_ai_move`'s `te_io_ai_expel`.
+69. Shared space agencies (2027-01-01), an AI game past Guided Missiles: `debug.log` has some `founded` of purpose 10 and, years later, `agency_milestone`. None founded: raise the 40 in `te_io_ai_found`.
+    Nobody but great powers alone in the race: lower the 15 in `te_io_why_agency`.
+70. The host is annexed (leaving was seen 2027-01-01) with a milestone half done: `agency_host` names another member, which has a Space Program the same month and the same progress within two (`sr_progress_<m>` against
+    `te_io_sap_<m>`). Progress back at 0: its entry opened after the copy was given, so give it again in `te_io_sa_count`.
+71. A revolution in a member that has part of a milestone's reward (`te_io_saq_<m>`): the winner has its modifier once, with the same part.
 69. Questions of the age (2027-01-01), a new 1836 game run by the AI for 40 years: `debug.log` has a `council_open` and, twelve months later, a `council_closed` every ten to fifteen years, with both
     answers among them. After one, a Catholic country's Devout show the answer among their ideologies once, and its modifier is in the list once.
 70. The organizations rule switched off after an answer: within a month no `te_io_mod_qu_*` modifier, no `ideology_te_qu_*` on a Devout and no `te_io_qu_*` global is left.

@@ -742,6 +742,47 @@ te_nation_src_shared_intelligence_count = {
 	}
 }
 
+# Used by: the monthly pulse, for te_nation_src_space_agency
+te_nation_src_space_agency_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_io_mod_sag }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sagx }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sai }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_saj }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sap }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sapx }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sr_mars_landing }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sr_moon_landing }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sr_probe }
+		add = 1
+	}
+}
+
 # Used by: the monthly pulse, for te_nation_src_caused_sanctions
 te_nation_src_caused_sanctions_count = {
 	value = 0
@@ -1446,7 +1487,7 @@ te_nation_src_treaty_aid_count = {
 te_nation_list_governance_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_5b8294e7 }
+		limit = { has_variable = te_nation_src_set_7936ca96 }
 		if = {
 			limit = { var:te_nation_src_governance > 0 }
 			add = te_nation_src_governance_count
@@ -1462,7 +1503,7 @@ te_nation_list_governance_count = {
 te_nation_list_society_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_5b8294e7 }
+		limit = { has_variable = te_nation_src_set_7936ca96 }
 		if = {
 			limit = { var:te_nation_src_living_standards > 0 }
 			add = te_nation_src_living_standards_count
@@ -1525,7 +1566,7 @@ te_nation_list_society_count = {
 te_nation_list_economy_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_5b8294e7 }
+		limit = { has_variable = te_nation_src_set_7936ca96 }
 		if = {
 			limit = { var:te_nation_src_construction > 0 }
 			add = te_nation_src_construction_count
@@ -1569,7 +1610,22 @@ te_nation_list_economy_count = {
 te_nation_list_science_and_space_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_5b8294e7 }
+		limit = { has_variable = te_nation_src_set_7936ca96 }
+		if = {
+			limit = { var:te_nation_src_space_agency > 0 }
+			if = {
+				limit = { has_modifier = te_io_mod_sr_mars_landing }
+				add = 1
+			}
+			if = {
+				limit = { has_modifier = te_io_mod_sr_moon_landing }
+				add = 1
+			}
+			if = {
+				limit = { has_modifier = te_io_mod_sr_probe }
+				add = 1
+			}
+		}
 		if = {
 			limit = { var:te_nation_src_luminaries > 0 }
 			add = te_nation_src_luminaries_count
@@ -1596,7 +1652,7 @@ te_nation_list_science_and_space_count = {
 te_nation_list_international_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_5b8294e7 }
+		limit = { has_variable = te_nation_src_set_7936ca96 }
 		if = {
 			limit = { var:te_nation_src_nuclear_order > 0 }
 			add = te_nation_src_nuclear_order_count
@@ -1628,6 +1684,33 @@ te_nation_list_international_count = {
 		if = {
 			limit = { var:te_nation_src_shared_intelligence > 0 }
 			add = te_nation_src_shared_intelligence_count
+		}
+		if = {
+			limit = { var:te_nation_src_space_agency > 0 }
+			if = {
+				limit = { has_modifier = te_io_mod_sag }
+				add = 1
+			}
+			if = {
+				limit = { has_modifier = te_io_mod_sagx }
+				add = 1
+			}
+			if = {
+				limit = { has_modifier = te_io_mod_sai }
+				add = 1
+			}
+			if = {
+				limit = { has_modifier = te_io_mod_saj }
+				add = 1
+			}
+			if = {
+				limit = { has_modifier = te_io_mod_sap }
+				add = 1
+			}
+			if = {
+				limit = { has_modifier = te_io_mod_sapx }
+				add = 1
+			}
 		}
 		if = {
 			limit = { var:te_nation_src_caused_sanctions > 0 }
@@ -5365,6 +5448,34 @@ te_nation_types_science_and_space_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_sag }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sagx }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sai }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_saj }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sr_mars_landing }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sr_moon_landing }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sr_probe }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_lum_astronauts }
 		add = 1
 	}
@@ -5510,6 +5621,34 @@ te_nation_group_research_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_sag }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sagx }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sai }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_saj }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sr_mars_landing }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sr_moon_landing }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sr_probe }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_lum_scientists }
 		add = 1
 	}
@@ -5615,6 +5754,18 @@ te_nation_type_country_tech_research_speed_mult_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_sr_mars_landing }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sr_moon_landing }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sr_probe }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_lum_scientists }
 		add = 1
 	}
@@ -5623,6 +5774,22 @@ te_nation_type_country_tech_research_speed_mult_count = {
 # Used by: the country_weekly_innovation_add row
 te_nation_type_country_weekly_innovation_add_count = {
 	value = 0
+	if = {
+		limit = { has_modifier = te_io_mod_sag }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sagx }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sai }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_saj }
+		add = 1
+	}
 	if = {
 		limit = { has_modifier = te_ta_innovation_given }
 		add = 1
@@ -5734,6 +5901,14 @@ te_nation_type_country_weekly_innovation_max_add_count = {
 	}
 	if = {
 		limit = { has_modifier = te_antarctic_station_whalers }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sag }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sagx }
 		add = 1
 	}
 }
@@ -6155,6 +6330,14 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_sap }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sapx }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_io_mod_xcon }
 		add = 1
 	}
@@ -6468,6 +6651,14 @@ te_nation_group_standing_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_sap }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sapx }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_io_mod_xcon }
 		add = 1
 	}
@@ -6574,6 +6765,14 @@ te_nation_type_country_prestige_add_count = {
 	}
 	if = {
 		limit = { has_modifier = te_io_mod_rch }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sap }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_sapx }
 		add = 1
 	}
 }
