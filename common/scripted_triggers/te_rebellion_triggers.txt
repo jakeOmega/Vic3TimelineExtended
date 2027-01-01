@@ -37,7 +37,7 @@ te_reb_is_seat = {
 # variable te_reb_may_fight: its type doesn't exist here.
 te_reb_kind_fights = {
 	OR = {
-		has_variable = te_reb_may_fight
+		has_variable = te_reb_may_fight # REVIEWED 2027-01-01: the 2026 start (companions/modern_start_2026) sets it
 		te_reb_kind_of_people = yes
 		te_reb_kind_of_faith = yes
 		is_political_movement_type = movement_cultural_majority

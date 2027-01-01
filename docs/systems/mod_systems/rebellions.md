@@ -1,4 +1,4 @@
-﻿# Rebellions
+# Rebellions
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
