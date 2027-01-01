@@ -1,0 +1,182 @@
+﻿# ============================================================================
+# CONGRESSES AND THE BERLIN CONFERENCE: triggers
+# (docs/systems/mod_systems/congresses.md)
+# ============================================================================
+# te_cong_ is the meeting, whatever it is about. te_bc_ is the agenda for Africa.
+
+# Scope: any. The one switch for the whole system. Off until the owner turns it on.
+# THIS BUILD MOVES NOTHING: with the switch on, the conference is drafted once and
+# written to debug.log, and no land, money, claim or relation changes.
+te_bc_on = {
+	always = no
+}
+
+# ---- the meeting --------------------------------------------------------------
+
+# Scope: country. A country that can sit at a congress.
+te_cong_sovereign = {
+	is_country_alive = yes
+	is_subject = no
+	is_revolutionary = no
+	is_country_type = recognized
+}
+
+# Scope: country. Could take land two others can't agree on. The sides are in the
+# global list te_cong_sides; te_cong_stake is what a country has at stake.
+te_cong_neutral = {
+	te_cong_sovereign = yes
+	country_rank >= rank_value:minor_power
+	NOT = { country_rank >= rank_value:great_power }
+	is_coastal = yes
+	NOT = { has_variable = te_cong_stake }
+	is_at_war = no
+	in_default = no
+	NOT = {
+		any_in_global_list = {
+			variable = te_cong_sides
+			OR = {
+				has_diplomatic_pact = { who = prev type = rivalry }
+				prev = { has_diplomatic_pact = { who = prev type = rivalry } }
+			}
+		}
+	}
+}
+
+# ---- who holds what -----------------------------------------------------------
+
+# Scope: state. $POWER$ or a subject of it owns this.
+te_bc_of = {
+	owner = {
+		OR = {
+			this = $POWER$
+			top_overlord ?= $POWER$
+		}
+	}
+}
+
+# Scope: state. Held by a recognized power or by a subject of one.
+te_bc_of_any_power = {
+	owner = {
+		OR = {
+			AND = {
+				is_subject = no
+				is_country_type = recognized
+			}
+			top_overlord ?= { is_country_type = recognized }
+		}
+	}
+}
+
+# Scope: state. Held by a power itself or by its colony, so a conference could move
+# it. A protected kingdom's or a settler republic's land never moves.
+te_bc_colonial_land = {
+	owner = {
+		OR = {
+			AND = {
+				is_subject = no
+				is_country_type = recognized
+			}
+			is_country_type = colonial
+		}
+	}
+}
+
+# Scope: state.
+te_bc_stateless = {
+	owner = { is_country_type = decentralized }
+}
+
+# ---- the agenda for Africa ----------------------------------------------------
+
+# Scope: country. It may colonize, so it can stake a region.
+te_bc_colonizes = {
+	OR = {
+		has_law_or_variant = law_type:law_colonial_resettlement
+		has_law_or_variant = law_type:law_colonial_exploitation
+		has_law_or_variant = law_type:law_colonial_slavery
+	}
+	institution_investment_level = { institution = institution_colonial_affairs value >= 1 }
+}
+
+# Scope: country. Holds land, itself or through a subject, in $COUNT$ regions or more.
+te_bc_in_regions = {
+	save_temporary_scope_as = te_bc_who
+	any_state_region_in_subsaharan_africa = {
+		count >= $COUNT$
+		any_scope_state = { te_bc_of = { POWER = scope:te_bc_who } }
+	}
+}
+
+# Scope: country. Invited.
+te_bc_invited = {
+	te_cong_sovereign = yes
+	OR = {
+		te_bc_in_regions = { COUNT = 1 }
+		AND = {
+			country_rank >= rank_value:great_power
+			te_bc_colonizes = yes
+		}
+	}
+}
+
+# Scope: none. Is it time? No date: half the regions have a foothold, two powers hold
+# land in three or more, and one of them knows Civilizing Mission.
+te_bc_ripe = {
+	NOT = { has_global_variable = te_bc_held }
+	NOT = { has_global_variable = un_founded }
+	any_country = {
+		has_technology_researched = civilizing_mission
+		te_cong_sovereign = yes
+		te_bc_in_regions = { COUNT = 3 }
+	}
+	any_country = {
+		count >= 2
+		te_cong_sovereign = yes
+		te_bc_in_regions = { COUNT = 3 }
+	}
+	any_state_region_in_subsaharan_africa = {
+		percent >= 0.5
+		any_scope_state = { te_bc_of_any_power = yes }
+	}
+}
+
+# Scope: state region. scope:te_bc_c could bid for it: it has a foothold or land next
+# door, or it holds nothing in Africa and this is a coast nobody has touched.
+te_bc_may_bid_here = {
+	NOT = { has_variable = te_bc_holder }
+	NOT = { has_variable = te_bc_disputed }
+	OR = {
+		te_bc_near > 0
+		AND = {
+			NOT = { has_variable = te_bc_foot }
+			any_scope_state = { is_coastal = yes }
+			NOT = {
+				any_state_region_in_subsaharan_africa = { var:te_bc_holder ?= scope:te_bc_c }
+			}
+		}
+	}
+}
+
+# Scope: state region. scope:te_bc_c could object to the stake on it. Great powers may
+# object anywhere, others only next door, and only where there is a foothold to hand over.
+te_bc_may_object_here = {
+	has_variable = te_bc_staked
+	NOT = { has_variable = te_bc_objected }
+	NOT = { var:te_bc_holder = scope:te_bc_c }
+	var:te_bc_foot ?= var:te_bc_holder
+	OR = {
+		te_bc_near > 0
+		scope:te_bc_c = { country_rank >= rank_value:great_power }
+	}
+	# An AI objects to a rival, or to whoever holds the most unless they are friends
+	var:te_bc_holder = {
+		OR = {
+			has_diplomatic_pact = { who = scope:te_bc_c type = rivalry }
+			scope:te_bc_c = { has_diplomatic_pact = { who = prev type = rivalry } }
+			AND = {
+				this = global_var:te_cong_largest
+				"relations(scope:te_bc_c)" < 50
+			}
+		}
+	}
+}

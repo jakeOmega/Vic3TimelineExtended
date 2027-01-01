@@ -839,17 +839,13 @@
   "en": "Advanced Materials",
   "zh": "先进材料"
  },
- "aerosol_injection_cost_modifier_desc": {
-  "en": "What Stratospheric Aerosol Injection costs each week: one percent of GDP a year for the whole fleet, paid only for the share of it that flies.",
-  "zh": "平流层气溶胶注入每周的花费：整个机队每年相当于GDP的百分之一，只需按实际出动的部分支付。"
- },
  "aerosol_injection_modifier": {
   "en": "Stratospheric Aerosol Injection",
   "zh": "平流层气溶胶注入"
  },
  "aerosol_injection_modifier_desc": {
-  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. Paid for by a standing government expense of up to one percent of GDP a year.",
-  "zh": "飞机向平流层喷洒硫酸盐气溶胶，将少量阳光反射回太空。它对气候的影响体现在世界的[concept_temperature_anomaly]上（被气溶胶遮蔽所压低），而不在这里。其费用来自一项每年至多相当于GDP百分之一的常设政府开支。"
+  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. The @sulfur! $sulfur$, @oil! $oil$, @aeroplanes! $aeroplanes$ and @engines! $engines$ for it are bought by our [GetBuildingType('building_te_seat_of_government').GetName].",
+  "zh": "飞机向平流层喷洒硫酸盐气溶胶，将少量阳光反射回太空。它对气候的影响体现在世界的[concept_temperature_anomaly]上（被气溶胶遮蔽所压低），而不在这里。所需的@sulfur! $sulfur$、@oil! $oil$、@aeroplanes! $aeroplanes$和@engines! $engines$由我国的[GetBuildingType('building_te_seat_of_government').GetName]采购。"
  },
  "agdiff_biotechnology": {
   "en": "Agricultural Biotechnology Diffusion",
@@ -956,8 +952,8 @@
   "zh": "一项[concept_amendment]：对遗产征收赋税，向每个年轻成年人发放一笔资本，正如托马斯·潘恩在1797年所提议的。它自己征收这笔税，因此会取代遗产税。由于税收用于发放这笔资本，它使[concept_inheritance_concentration]的目标降低#v 20#!，幅度小于遗产税。"
  },
  "amendment_cb_dual_mandate_desc": {
-  "en": "An [concept_amendment] making the independent central bank answer for jobs as well as prices, as the Federal Reserve has since 1978. The bank moves to the $banking_dash_mon_mandate_dual$ 12 months after the act passes, and leans against booms and slumps as they come. On a convertible gold standard it defends the peg instead.",
-  "zh": "一项[concept_amendment]：让独立的央行既对就业负责，也对物价负责，正如联邦储备系统自1978年以来所做的那样。法案通过12个月后，央行转为$banking_dash_mon_mandate_dual$，并随时逆着繁荣与衰退的方向调节。在可兑换的金本位下，它转而捍卫挂钩。"
+  "en": "An [concept_amendment] making the independent central bank answer for jobs as well as prices, as the Federal Reserve has since 1977. The bank moves to the $banking_dash_mon_mandate_dual$ 12 months after the act passes, and leans against booms and slumps as they come. On a convertible gold standard it defends the peg instead.",
+  "zh": "一项[concept_amendment]：让独立的央行既对就业负责，也对物价负责，正如联邦储备系统自1977年以来所做的那样。法案通过12个月后，央行转为$banking_dash_mon_mandate_dual$，并随时逆着繁荣与衰退的方向调节。在可兑换的金本位下，它转而捍卫挂钩。"
  },
  "amendment_cb_inflation_targeting_desc": {
   "en": "An [concept_amendment] giving the independent central bank a narrow mandate: it answers for prices alone, as the Bundesbank did. The bank moves to $banking_dash_mon_mandate_inflation$ 12 months after the act passes, and lenders come to believe it more than any other rule. On a convertible gold standard it defends the peg instead.",
@@ -1055,6 +1051,10 @@
   "en": "The merchant houses govern as peers and watch the head they elect closely. It stands while the capital is Venice, or a port with a Ministry of Commerce at level 5.",
   "zh": "商业世家以同侪身份治理国家，并严密监督他们选出的首脑。只要首都是威尼斯，或是拥有5级商务部的港口，该制度便会存续。"
  },
+ "amendment_common_currency_opt_out_desc": {
+  "en": "An [concept_amendment] that records our right to keep our own money while our [concept_power_bloc] uses a [concept_banking_common_currency]. The bloc's leader has agreed to it and cannot press us to adopt. The right ends if we leave the bloc or give it up in the Banking tab.",
+  "zh": "一项[concept_amendment]，载明当我们的[concept_power_bloc]使用[concept_banking_common_currency]时，我们有权保留本国货币。集团领袖已同意这一点，不能向我们施压要求采用。如果我们退出集团，或在银行业标签页中放弃该权利，这一权利即告终止。"
+ },
  "amendment_community_service": {
   "en": "Community Service Alternative",
   "zh": "社区服务替代方案"
@@ -1106,6 +1106,14 @@
  "amendment_first_past_the_post_desc": {
   "en": "An [concept_amendment] giving each seat to whoever tops the poll. A vote for a party that can't win is wasted, so interest groups crowd into the two largest parties, which become broad coalitions. Disagreement inside the government costs less [concept_legitimacy], but the voters left without a winning party cost it some.",
   "zh": "一项[concept_amendment]：每个席位归得票最多者。给无法获胜的政党投票等于浪费，因此利益集团会涌入两个最大的政党，使其成为广泛的联盟。政府内部的分歧损失的[concept_legitimacy]更少，但没有获胜政党可投的选民会使其损失一些。"
+ },
+ "amendment_general_mobilization": {
+  "en": "General Mobilization",
+  "zh": "总动员"
+ },
+ "amendment_general_mobilization_desc": {
+  "en": "An [concept_amendment] that calls up civilians for the duration of a war. Many more can be drafted, but the people tire of the war faster: we lose 0.75 [concept_war_support] a week, or 0.25 where we defend our own soil.",
+  "zh": "一项[concept_amendment]，在战争期间征召平民。可征召的人数大大增加，但人民会更快厌倦战争：我们每周损失0.75[concept_war_support]，在保卫我们自己的国土时则为0.25。"
  },
  "amendment_green_party_dominance_desc": {
   "en": "This country has a single-party political system, dominated by the $party_green$.",
@@ -1327,6 +1335,10 @@
   "en": "An [concept_amendment] establishing the most widely spoken minority language as a co-official language alongside the national tongue, with all government services available in both.",
   "zh": "一项[concept_amendment]：将使用最广泛的少数民族语言确立为与国语并列的共同官方语言，所有政府服务均以两种语言提供。"
  },
+ "amendment_party_led_unions_desc": {
+  "en": "An [concept_amendment] letting the ruling party appoint the leaders of the unions. Each month, the Trade Unions' [concept_approval] moves to the average of the other groups in government, weighted by [concept_clout]. It can move by up to 10 points, up or down. When the ruling party is unhappy, its unions are too. Workers with no union to complain to turn to political movements. The amendment ends when the country is no longer a [GetLawType('law_single_party_state').GetName].",
+  "zh": "一项[concept_amendment]，让执政党任命工会领导人。每个月，工会的[concept_approval]向政府中其他集团的平均值靠拢，该平均值按[concept_clout]加权。每月最多变动10点，可升可降。当执政党不满时，它的工会也不满。无处向工会申诉的工人会转向政治运动。当国家不再实行[GetLawType('law_single_party_state').GetName]时，该修正案终止。"
+ },
  "amendment_peoples_tribunals": {
   "en": "People’s Tribunals",
   "zh": "人民法庭"
@@ -1362,6 +1374,14 @@
  "amendment_religious_exemption_desc": {
   "en": "An [concept_amendment] exempting religious institutions from LGBTQ protections, a compromise that gets the devout on board but limits the law's reach.",
   "zh": "一项[concept_amendment]：使宗教机构免于遵守对LGBTQ群体的保护，这是一项能争取虔诚信徒支持的妥协，但限制了法律的适用范围。"
+ },
+ "amendment_sanctions_act": {
+  "en": "Sanctions Act",
+  "zh": "制裁法案"
+ },
+ "amendment_sanctions_act_desc": {
+  "en": "An [concept_amendment] that writes [concept_te_sanctions] into law. They cost no [concept_influence], and stay in force when their cause is gone. Neither the government nor an organization can lift them while the amendment stands.",
+  "zh": "将[concept_te_sanctions]写入法律的[concept_amendment]。制裁不花费[concept_influence]，并且在起因消失后依然有效。只要该修正案存在，政府和任何组织都无法解除制裁。"
  },
  "amendment_small_donor_matching_desc": {
   "en": "An [concept_amendment] requiring the government to match small individual campaign donations, boosting grassroots political participation.",
@@ -2139,10 +2159,6 @@
   "en": "Investment in cultural institutions is boosting our creative output and research capabilities.",
   "zh": "对文化机构的投资正在提升我们的创造产出和研究能力。"
  },
- "ch_cultural_program_funding_cost_desc": {
-  "en": "State patronage for cultural programs carries a recurring financial cost for each funding level, scaled to the size of the economy.",
-  "zh": "国家对文化项目的赞助，每个资助水平都带来一笔经常性的财政成本，与经济规模成比例。"
- },
  "ch_cultural_program_funding_desc": {
   "en": "The state is directly funding cultural production, creating a flat increase in [concept_cultural_pull] that scales with the chosen funding level.",
   "zh": "国家直接资助文化生产，使[concept_cultural_pull]获得固定的增长，增幅与所选资助水平成比例。"
@@ -2539,10 +2555,6 @@
   "en": "Tourism",
   "zh": "旅游业"
  },
- "ch_sponsor_orgs_cost_desc": {
-  "en": "The running cost of funding kindred organizations abroad.",
-  "zh": "资助海外同类组织的运行成本。"
- },
  "ch_spv_coffeehouse": {
   "en": "The Coffeehouse",
   "zh": "咖啡馆"
@@ -2630,10 +2642,6 @@
  "ch_world_exposition": {
   "en": "International Cultural Outreach",
   "zh": "国际文化交流"
- },
- "ch_world_exposition_cost_desc": {
-  "en": "Sustained spending on touring shows, foreign cultural centers, and sponsored translations.",
-  "zh": "对巡回展演、海外文化中心和赞助翻译的持续开支。"
  },
  "ch_world_exposition_desc": {
   "en": "Active state-sponsored projection of our culture abroad — touring exhibitions, foreign cultural centers, sponsored translations — drawing international attention, migration, and prestige while it runs.",
@@ -3060,8 +3068,8 @@
   "zh": "反卫星打击"
  },
  "concept_asat_strike_desc": {
-  "en": "An anti-satellite strike is a hostile diplomatic action, taken from the Diplomacy panel, against a country at war with the striker. The striker needs Guided Missiles and a Space Program. The target needs a Space Program or an orbital megaproject, and must not have been struck by anyone in the last 12 months.\\n\\nA strike has these effects:\\n• The target's orbital network is disrupted for a year, or for six months from the Mars Mission on. An Orbital Battlestation makes the disruption half as bad.\\n• The strike adds [concept_orbital_debris] that every country in orbit flies through.\\n• The striker pays infamy, relations and case strength at the UN.\\n\\nA party to the Moratorium on Destructive Anti-Satellite Tests pays twice the infamy and twice the case strength.",
-  "zh": "反卫星打击是一项敌对的外交行动，在外交面板中对与打击方处于战争状态的国家发动。打击方需要制导导弹和太空计划。目标需要有太空计划或轨道巨型工程，且过去12个月内不得被任何人打击过。\\n\\n一次打击有以下效果：\\n• 目标的轨道网络被扰乱一年，从火星任务起为六个月。轨道战斗空间站使扰乱的严重程度减半。\\n• 打击会增加[concept_orbital_debris]，所有在轨道上的国家都要从中穿行。\\n• 打击方要在联合国承担恶名、关系和案件强度的代价。\\n\\n破坏性反卫星试验暂停令的缔约方要承担两倍的恶名和两倍的案件强度。"
+  "en": "An anti-satellite strike opens a campaign against the [concept_te_satellite_network] of a country at war with the striker. It is a diplomatic action, and needs Guided Missiles and a Space Program.\\n\\nThe first strike destroys attack ÷ (attack + defense) of the network. Each month after, the campaign destroys 0.3 times that share of what is left, until it is halted or the war ends.\\n\\nAttack: Guided Missiles 1, Missile Defense Systems 2, Directed Energy Weapons 4, Orbital Weapon Platforms 8.\\nDefense: 1 without protection, Missile Defense Systems 2, Directed Energy Defenses 4, Orbital Weapon Platforms 8, and twice that with an Orbital Battlestation.\\n\\nEvery point destroyed leaves [concept_orbital_debris]. The striker pays infamy, relations and case strength at the UN.",
+  "zh": "反卫星打击对与打击方处于战争状态的国家的[concept_te_satellite_network]发起一场攻势。它是一项外交行动，需要制导导弹和太空计划。\\n\\n首次打击摧毁该网络中攻击÷（攻击+防御）的部分。此后每个月，攻势摧毁剩余部分中该比例的0.3倍，直到被叫停或战争结束。\\n\\n攻击：制导导弹1，导弹防御系统2，定向能武器4，轨道武器平台8。\\n防御：无保护时1，导弹防御系统2，定向能防御4，轨道武器平台8，拥有轨道战斗空间站时加倍。\\n\\n每摧毁1点都会留下[concept_orbital_debris]。打击方要在联合国承担恶名、关系和案件强度的代价。"
  },
  "concept_asset_relief_program_desc": {
   "en": "Government purchase of distressed financial assets from private banks during a [concept_banking_crash], intended to restore solvency and confidence. Politically toxic — taxpayers fund what is widely perceived as a bailout of the financial sector.",
@@ -3114,6 +3122,10 @@
  "concept_banking_currency_reach_desc": {
   "en": "Currency Reach measures how far a [concept_banking_common_currency] extends beyond the economy that issues it. It runs from 0 toward 1.\\n\\nReach is the GDP of the countries using the currency, divided by that GDP plus #v 15%#! of the leader's own GDP. Reach is 0.5 when those countries' GDP comes to 15% of the leader's GDP, and 0.75 at 45%. Reach never gets to 1. Therefore the first adopters count most.\\n\\nThe leader's seigniorage and cut in risk premium are the principle's figures times its reach. Under $principle_monetary_union_5$, once a member has adopted, every country anchored on the money counts, treaty peggers included. The Monetary Union row of the Banking tab shows the leader's reach.",
   "zh": "货币覆盖范围衡量一种[concept_banking_common_currency]在发行它的经济体之外延伸得有多远。它从0向1变化。\\n\\n覆盖范围等于使用该货币的各国GDP，除以该GDP加上领袖自身GDP的#v 15%#!。当这些国家的GDP相当于领袖GDP的15%时，覆盖范围为0.5，达到45%时为0.75。覆盖范围永远达不到1。因此最先的采用国影响最大。\\n\\n领袖的铸币税和风险溢价削减，等于该原则的数值乘以其覆盖范围。在$principle_monetary_union_5$下，一旦有成员采用，所有以该货币为锚的国家都计算在内，包括通过条约挂钩的国家。银行业标签页中的货币联盟一行会显示领袖的覆盖范围。"
+ },
+ "concept_banking_currency_support_desc": {
+  "en": "Support for the Common Currency is the share of a country's people who would give up their own money for the money of their [concept_power_bloc_leader]. A country that has not adopted the [concept_banking_common_currency] sees it in the tooltip of its Monetary Union row.\\n\\nIt starts at 50%, and these things move it:\\n• [Concept('concept_interest_group', 'Interest groups')] that approve of $law_free_trade$ or $law_multicultural$ raise it by their [concept_clout], and those that disapprove lower it.\\n• A trusted central bank lowers it, and high [concept_banking_inflation] at home raises it.\\n• High inflation in the leader's country lowers it.\\n• Years in the bloc, members already using the currency and good relations with the leader raise it.\\n• Leaving the currency, refusing it under pressure and being refused an opt-out lower it. This fades by 2 points a year.\\n\\nBelow 50%, adopting turns people radical: 2% of them for every 10 points missing. A country below 50% can also ask the leader for an opt-out.",
+  "zh": "对共同货币的支持是一国人民中愿意放弃本国货币、改用其[concept_power_bloc_leader]货币者所占的比例。尚未采用[concept_banking_common_currency]的国家可在其货币联盟一行的提示框中看到它。\\n\\n它从50%起步，受以下因素影响：\\n• 赞成$law_free_trade$或$law_multicultural$的[Concept('concept_interest_group', '利益集团')]按其[concept_clout]提高它，反对的则降低它。\\n• 受信任的中央银行会降低它，国内[concept_banking_inflation]高则提高它。\\n• 领袖国家的通胀高会降低它。\\n• 在集团中的年数、已在使用该货币的成员以及与领袖的良好关系会提高它。\\n• 退出该货币、在施压下拒绝它以及被拒绝退出条款会降低它。这一影响每年消退2点。\\n\\n低于50%时，采用货币会使人们变得激进：每缺10点，就有2%的人口激进化。支持低于50%的国家也可以向领袖请求退出条款。"
  },
  "concept_banking_cycle": {
   "en": "Banking Cycle",
@@ -3200,8 +3212,8 @@
   "zh": "你国内短期信贷的价格，也是其他一切借贷成本所构建的底线。有央行来设定它的地方，它每月向[concept_banking_rate_target]靠拢一点，因此调整方向需要数个季度，而不是数周。"
  },
  "concept_banking_policy_stance_desc": {
-  "en": "The Policy Stance says whether our [concept_banking_policy_rate] is loose or tight against what our economy can bear right now, as our central bank reads it. A loose stance adds to the [concept_banking_cycle]'s [concept_banking_momentum] and builds [concept_bubble_pressure]. A tight stance drains both. This is how the rate reaches the cycle at all.",
-  "zh": "政策立场说明，按央行的判断，我们的[concept_banking_policy_rate]相对于我们的经济此刻所能承受的水平是宽松还是紧缩。宽松立场会增加[concept_banking_cycle]的[concept_banking_momentum]并累积[concept_bubble_pressure]。紧缩立场则会消耗两者。利率正是这样才作用到周期上的。"
+  "en": "The Policy Stance says whether our [concept_banking_policy_rate] is loose or tight against what our economy can bear right now, as our central bank reads it.\\n\\nFast growth lets us bear a higher rate, and an old population a lower one.\\n\\nA loose stance adds to the [concept_banking_cycle]'s [concept_banking_momentum] and builds [concept_bubble_pressure]. A tight stance drains both. This is how the rate reaches the cycle at all.",
+  "zh": "政策立场说明，按央行的判断，我们的[concept_banking_policy_rate]相对于我们的经济此刻所能承受的水平是宽松还是紧缩。\\n\\n快速增长使我们能承受更高的利率，人口老龄化则只能承受更低的利率。\\n\\n宽松立场会增加[concept_banking_cycle]的[concept_banking_momentum]并累积[concept_bubble_pressure]。紧缩立场则会消耗两者。利率正是这样才作用到周期上的。"
  },
  "concept_banking_rate_paid_desc": {
   "en": "The Rate Paid is the yearly interest on our government's debt. The rate is the market yield, our [concept_banking_credit_standing] and our [concept_banking_risk_premium], less the inflation that actually happened. The rate never falls below 0.5%.",
@@ -3312,8 +3324,8 @@
   "zh": "文化机构"
  },
  "concept_ch_institute_desc": {
-  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n• 0.05 less [concept_liberty_desire] a week, if the host is the opener's direct subject\\n\\nTwo have no upkeep, three at level 3 of the Ministry's institution, and four at level 5. Each institute beyond those makes every institute cost 0.5 more [concept_ch_soft_power] a month. Upkeep can take the stock into debt, which raises infamy gained and slows its decay. At a debt of a year's income, the newest institute closes.\\n\\nOnly a country with the [GetLawType('law_ministry_of_culture').GetName] can open or keep one. It closes if the two go to war, or if the host enacts Cultural Protectionism.",
-  "zh": "一个国家通过另一国的外交行动在该国开设的机构。存续期间，它占用50点[concept_influence]，并提供：\\n• 对东道国的[concept_ch_reach] +0.4\\n• 开设国的吸引力倍率 +3%\\n• 缓慢改善关系\\n• 开设国在当地的其他[concept_ch_soft_power]行动减价25%\\n• 若东道国是开设国的直接附属国，其[concept_liberty_desire]每周减少0.05\\n\\n两家机构免维护费，该部门的机构达到3级时为三家，5级时为四家。超出部分每多一家，每家机构的月费用就增加0.5点[concept_ch_soft_power]。维护费可能使存量陷入负债，这会提高所获恶名并减缓其消退。当负债达到一年收入时，最新的机构关闭。\\n\\n只有设有[GetLawType('law_ministry_of_culture').GetName]的国家才能开设或维持该机构。若两国开战，或东道国颁行文化保护主义，该机构即告关闭。"
+  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n• 0.05 less [concept_liberty_desire] a week, if the host is the opener's direct subject\\n\\nTwo have no upkeep, three at level 3 of the Ministry's institution, and four at level 5. Each institute beyond those makes every institute cost 0.5 more [concept_ch_soft_power] a month. Upkeep can take the stock into debt, which raises infamy gained and slows its decay. At a debt of a year's income, the newest institute closes.\\n\\nOnly a country with the [GetLawType('law_ministry_of_culture').GetName] can open or keep one. It closes if the two go to war, or if the host enacts Cultural Protectionism. If we then occupy the host, its people remember the institute, and their [concept_te_resistance] is lower.",
+  "zh": "一个国家通过另一国的外交行动在该国开设的机构。存续期间，它占用50点[concept_influence]，并提供：\\n• 对东道国的[concept_ch_reach] +0.4\\n• 开设国的吸引力倍率 +3%\\n• 缓慢改善关系\\n• 开设国在当地的其他[concept_ch_soft_power]行动减价25%\\n• 若东道国是开设国的直接附属国，其[concept_liberty_desire]每周减少0.05\\n\\n两家机构免维护费，该部门的机构达到3级时为三家，5级时为四家。超出部分每多一家，每家机构的月费用就增加0.5点[concept_ch_soft_power]。维护费可能使存量陷入负债，这会提高所获恶名并减缓其消退。当负债达到一年收入时，最新的机构关闭。\\n\\n只有设有[GetLawType('law_ministry_of_culture').GetName]的国家才能开设或维持该机构。若两国开战，或东道国颁行文化保护主义，该机构即告关闭。若我们其后占领东道国，当地人民会记得这所机构，他们的[concept_te_resistance]会较低。"
  },
  "concept_ch_lingua_franca_desc": {
   "en": "The Lingua Franca is the language the world has learned from its leading cultural power. It adds to the [concept_ch_reach] of every power that speaks it, in every country.\\n\\nIts strength rises by 1 point each year while the leading cultural power speaks it, up to 30 points. Each point adds 0.01 Reach. While a power of another language leads, the strength falls by 0.5 points each year. At zero, the new leader's language takes its place.\\n\\nThe [concept_ch_soft_power] act Spread the Language speeds the rise, holds off the fall, or hastens it for a leader whose language is still waiting.",
@@ -3580,8 +3592,8 @@
   "zh": "指挥冗余"
  },
  "concept_command_redundancy_desc": {
-  "en": "Command redundancy is how many warheads a country's chain of command can absorb before a strike has any chance of cutting it. The warheads count when they land on the country's command, which is its capital and the other states a Leadership salvo strikes. Only [Concept('concept_launch_authority','Central Authorization')] risks the chain being cut.\\n\\nRedundancy starts at 1 and is never below 1. These factors change it:\\n• Each ten warheads the country holds: #v +1#!\\n• [GetTechnology('satellite_communications').GetName]: #v +2#!\\n• [GetTechnology('mainframe_computers').GetName]: #v +1#!\\n• Each 20 survivability: #v +1#!\\n• Each staffed level of a $sr_mq_module_bunker$ on a colony: #v +2#!, at most #v +6#!\\n• Command reliability: #v +1#! for each 10 above 50, #v −1#! for each 10 below\\n\\nOnce more warheads land than the redundancy, divide the redundancy by the warheads, square the result and take it from 1. This gives the chance of cutting the chain. Twice the redundancy gives 75%, and 25 warheads against a redundancy of 6 give 94%.\\n\\nA command that has been cut off cannot order a launch for two to four weeks.",
-  "zh": "指挥冗余是指一国的指挥链在打击有机会将其切断之前，能够承受多少枚弹头。弹头数量按其落在该国指挥中枢上的数量计算，指挥中枢即首都以及“斩首”齐射所打击的其他地区。只有[Concept('concept_launch_authority','中央授权')]会带来指挥链被切断的风险。\\n\\n冗余起始为1，且不会低于1。以下因素会改变它：\\n• 该国每持有十枚弹头：#v +1#!\\n• [GetTechnology('satellite_communications').GetName]：#v +2#!\\n• [GetTechnology('mainframe_computers').GetName]：#v +1#!\\n• 每20点生存能力：#v +1#!\\n• 殖民地上每一个有人员配备的$sr_mq_module_bunker$等级：#v +2#!，至多#v +6#!\\n• 指挥可靠性：超过50的部分每10点#v +1#!，低于50的部分每10点#v −1#!\\n\\n一旦落下的弹头多于冗余值，就用冗余值除以弹头数，将结果平方，再用1减去它。这就是指挥链被切断的几率。弹头数为冗余值的两倍时几率为75%，25枚弹头打击冗余值为6的指挥中枢时几率为94%。\\n\\n被切断的指挥中枢在两到四周内无法下令发射。"
+  "en": "Command redundancy is how many warheads a country's chain of command can absorb before a strike has any chance of cutting it. The warheads count when they land on the country's command, which is its capital and the other states a Leadership salvo strikes. Only [Concept('concept_launch_authority','Central Authorization')] risks the chain being cut.\\n\\nRedundancy starts at 1 and is never below 1. These factors change it:\\n• Each ten warheads the country holds: #v +1#!\\n• [GetTechnology('satellite_communications').GetName]: #v +2#!, less as the [concept_te_satellite_network] falls short of its ceiling\\n• [GetTechnology('mainframe_computers').GetName]: #v +1#!\\n• Each 20 survivability: #v +1#!\\n• Each staffed level of a $sr_mq_module_bunker$ on a colony: #v +2#!, at most #v +6#!\\n• Command reliability: #v +1#! for each 10 above 50, #v −1#! for each 10 below\\n\\nOnce more warheads land than the redundancy, divide the redundancy by the warheads, square the result and take it from 1. This gives the chance of cutting the chain. Twice the redundancy gives 75%, and 25 warheads against a redundancy of 6 give 94%.\\n\\nA command that has been cut off cannot order a launch for two to four weeks.",
+  "zh": "指挥冗余是指一国的指挥链在打击有机会将其切断之前，能够承受多少枚弹头。弹头数量按其落在该国指挥中枢上的数量计算，指挥中枢即首都以及“斩首”齐射所打击的其他地区。只有[Concept('concept_launch_authority','中央授权')]会带来指挥链被切断的风险。\\n\\n冗余起始为1，且不会低于1。以下因素会改变它：\\n• 该国每持有十枚弹头：#v +1#!\\n• [GetTechnology('satellite_communications').GetName]：#v +2#!，[concept_te_satellite_network]距其上限越远，加成越少\\n• [GetTechnology('mainframe_computers').GetName]：#v +1#!\\n• 每20点生存能力：#v +1#!\\n• 殖民地上每一个有人员配备的$sr_mq_module_bunker$等级：#v +2#!，至多#v +6#!\\n• 指挥可靠性：超过50的部分每10点#v +1#!，低于50的部分每10点#v −1#!\\n\\n一旦落下的弹头多于冗余值，就用冗余值除以弹头数，将结果平方，再用1减去它。这就是指挥链被切断的几率。弹头数为冗余值的两倍时几率为75%，25枚弹头打击冗余值为6的指挥中枢时几率为94%。\\n\\n被切断的指挥中枢在两到四周内无法下令发射。"
  },
  "concept_consortium_guarantee": {
   "en": "Consortium Guarantee",
@@ -3624,8 +3636,8 @@
   "zh": "秘密资金"
  },
  "concept_covert_funding_desc": {
-  "en": "Covert funding is what your intelligence agency spends, from level 0 (Dormant) to 5 (Deep State). Every operation needs level 1 or more, so level 0 ends them all.\\n\\nEach level from 2 up has these effects:\\n• It adds [concept_funding_stealth], which cuts every operation's [concept_operation_detection].\\n• It adds [concept_intelligence_capacity].\\n• It raises the [concept_operation_detection] of every foreign operation against you.\\n\\nThe weekly cost grows with your [Concept('concept_gdp', 'GDP')], the level and the operations running.",
-  "zh": "秘密资金是你的情报机构的开支，从0级（休眠）到5级（深层国家）。每项行动都需要1级或以上，因此0级会终止所有行动。\\n\\n从2级起，每一级都有以下效果：\\n• 增加[concept_funding_stealth]，降低每项行动的[concept_operation_detection]。\\n• 增加[concept_intelligence_capacity]。\\n• 提高所有针对你的外国行动的[concept_operation_detection]。\\n\\n每周成本随你的[Concept('concept_gdp', 'GDP')]、资金等级和在运行的行动数量而增长。"
+  "en": "Covert funding is the size of your intelligence agency, from level 0 (Dormant) to 5 (Deep State). Every operation needs level 1 or more, so level 0 ends them all.\\n\\nEach level from 2 up has these effects:\\n• It adds [concept_funding_stealth], which cuts every operation's [concept_operation_detection].\\n• It adds [concept_intelligence_capacity].\\n• It raises the [concept_operation_detection] of every foreign operation against you.\\n\\nFunding is paid in [concept_bureaucracy]. The cost grows with the people in your incorporated states, the level and the operations running.",
+  "zh": "秘密资金是你的情报机构的规模，从0级（休眠）到5级（深层国家）。每项行动都需要1级或以上，因此0级会终止所有行动。\\n\\n从2级起，每一级都有以下效果：\\n• 增加[concept_funding_stealth]，降低每项行动的[concept_operation_detection]。\\n• 增加[concept_intelligence_capacity]。\\n• 提高所有针对你的外国行动的[concept_operation_detection]。\\n\\n资金以[concept_bureaucracy]支付。成本随你的已整合地区中的人口、资金等级和在运行的行动数量而增长。"
  },
  "concept_covert_operations": {
   "en": "Covert Operations",
@@ -3964,8 +3976,8 @@
   "zh": "核计划"
  },
  "concept_nuclear_program_desc": {
-  "en": "A country's nuclear weapons development effort, tracked by a [concept_journal_entry] with a progress bar. Research of the Nuclear Weapons technology and continued funding advances the program. A complete [concept_nuclear_program] enables the use of [Concept('concept_diplomatic_action', 'diplomatic actions')] for strategic and tactical [concept_nuclear_strike]s, and is a major factor in [concept_nuclear_stockpile] size and deterrence.",
-  "zh": "一国的核武器研发工作，通过带有进度条的[concept_journal_entry]追踪。研究核武器科技并持续投入资金会推进该计划。完成的[concept_nuclear_program]可使用[Concept('concept_diplomatic_action', '外交行动')]发动战略和战术[concept_nuclear_strike]，并且是决定[concept_nuclear_stockpile]规模和威慑力的主要因素。"
+  "en": "A country's nuclear weapons development effort, tracked by a [concept_journal_entry] with a progress bar. With $nuclear_weapons$ researched, funding designs the first bomb and $building_te_plutonium_works$ make the plutonium for it. After that, plutonium alone makes warheads, and funding develops the hydrogen bomb, ICBMs or missile submarines. A nuclear weapon enables the use of [Concept('concept_diplomatic_action', 'diplomatic actions')] for strategic and tactical [concept_nuclear_strike]s.",
+  "zh": "一国的核武器研发工作，通过带有进度条的[concept_journal_entry]追踪。$nuclear_weapons$研究完成后，资金用于设计首枚炸弹，$building_te_plutonium_works$则为其生产钚。此后，仅凭钚即可制造弹头，资金则用于研制氢弹、洲际导弹或导弹潜艇。拥有核武器后即可使用[Concept('concept_diplomatic_action', '外交行动')]发动战略和战术[concept_nuclear_strike]。"
  },
  "concept_nuclear_readiness": {
   "en": "Nuclear Readiness",
@@ -3980,8 +3992,8 @@
   "zh": "核储备"
  },
  "concept_nuclear_stockpile_desc": {
-  "en": "The quantity of nuclear weapons a country possesses. Only its [concept_nuclear_program] builds them: funding advances the program's progress, and each time the progress bar fills, one warhead is added. A strike spends one, and a disarmament treaty takes them all. A larger stockpile increases deterrence value but may provoke international concern.",
-  "zh": "一国拥有的核武器数量。只有其[concept_nuclear_program]能够制造它们：资金推进计划的进度，每当进度条填满，就增加一枚弹头。一次打击消耗一枚，裁军条约则会拿走全部。更大的库存提高威慑价值，但可能引起国际关注。"
+  "en": "The quantity of nuclear weapons a country possesses. After the first, each is made from the plutonium of its $building_te_plutonium_works$, and each uses up a little more every year. A strike spends one, and a disarmament treaty takes them all. A larger stockpile increases deterrence value but may provoke international concern.",
+  "zh": "一国拥有的核武器数量。首枚之后，每一枚都由其$building_te_plutonium_works$生产的钚制成，且每一枚每年还会再消耗少量钚。一次打击消耗一枚，裁军条约则会拿走全部。更大的库存提高威慑价值，但可能引起国际关注。"
  },
  "concept_nuclear_strike": {
   "en": "Nuclear Strike",
@@ -4092,8 +4104,8 @@
   "zh": "电网"
  },
  "concept_power_grid_desc": {
-  "en": "A power grid is a set of Grid Transfer Stations that share their $electricity$. A grid starts as one country's stations in one [concept_market_area]. It then joins another group of stations in one of these ways:\\n• Across the sea, where both ends have an undersea cable (an $building_grid_hvdc_interconnector$) and either end's $building_grid_undersea_cable_range_add$ reaches the other.\\n• Across a border, where another country's stations link under a $grid_interconnection_agreement$.\\n• Across a border, through a [concept_power_bloc] that holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V.\\n\\nThe joined stations can be in our [concept_market] or in another.\\n\\nOnce a month, the grid moves $electricity$ from where it is cheap to where it is expensive, until it sells at one price in the states that send it. Some power is lost on the way. Therefore, in the states that receive it, the power sells at that price divided by their owner's #b Grid Transmission Efficiency#!.\\n\\nStations settle in $grid_power$, whose price is fixed:\\n• A sending station is paid for its power at the grid's price.\\n• A receiving station pays what its power sells for.\\n\\nThis settlement covers each station's goods, unless the grid is so short that its receivers' price can rise no further. Power that crosses between markets is paid for at the grid's price too.",
-  "zh": "电网是一组共用其$electricity$的电网转换站。电网起初是一个国家在一个[concept_market_area]内的站点。随后它通过以下方式之一与另一组站点连接：\\n• 跨海：两端都有海底电缆（$building_grid_hvdc_interconnector$），且任一端的$building_grid_undersea_cable_range_add$能够到达另一端。\\n• 跨越边界：另一国的站点依据$grid_interconnection_agreement$相连。\\n• 跨越边界：通过持有$principle_group_market_unification$或$principle_group_internal_trade$IV或V的[concept_power_bloc]。\\n\\n相连的站点可以在我们的[concept_market]内，也可以在另一个市场内。\\n\\n每月一次，电网把$electricity$从价格低的地方转移到价格高的地方，直到在输出地区以同一价格出售。途中会损失一些电力。因此，在接收地区，电力的售价是该价格除以其所有者的#b 电网传输效率#!。\\n\\n各站点在价格固定的$grid_power$中结算：\\n• 输出站点按电网价格获得其电力的付款。\\n• 接收站点按其电力的售价付款。\\n\\n这一结算涵盖每个站点的商品，除非电网短缺到接收方的价格已无法再涨。跨市场输送的电力同样按电网价格付款。"
+  "en": "A power grid is a set of Grid Transfer Stations that share their $electricity$. A grid starts as one country's stations in one [concept_market_area]. It then joins another group of stations in one of these ways:\\n• Across the sea, where both ends have an undersea cable (an $building_grid_hvdc_interconnector$) and either end's $building_grid_undersea_cable_range_add$ reaches the other.\\n• Across a border, where another country's stations link under a $grid_interconnection_agreement$.\\n• Across a border, through a [concept_power_bloc] that holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V.\\n\\nThe joined stations can be in our [concept_market] or in another.\\n\\nOnce a month, the grid moves $electricity$ from where it is cheap to where it is expensive, until it sells at one price in the states that send it. Some power is lost on the way. Therefore, in the states that receive it, the power sells at that price divided by their owner's #b Grid Transmission Efficiency#!.\\n\\nStations settle in $grid_power$, whose price is fixed:\\n• A sending station is paid for its power at the grid's price.\\n• A receiving station pays what its power sells for.\\n\\nThis settlement covers each station's goods, unless the grid is so short that its receivers' price can rise no further. Power that crosses between markets is paid for at the grid's price too.\\n\\nRaids on infrastructure cut what a state's lines carry. Rebels, saboteurs, great heat and extreme winds can take a state off its grid for a while.",
+  "zh": "电网是一组共用其$electricity$的电网转换站。电网起初是一个国家在一个[concept_market_area]内的站点。随后它通过以下方式之一与另一组站点连接：\\n• 跨海：两端都有海底电缆（$building_grid_hvdc_interconnector$），且任一端的$building_grid_undersea_cable_range_add$能够到达另一端。\\n• 跨越边界：另一国的站点依据$grid_interconnection_agreement$相连。\\n• 跨越边界：通过持有$principle_group_market_unification$或$principle_group_internal_trade$IV或V的[concept_power_bloc]。\\n\\n相连的站点可以在我们的[concept_market]内，也可以在另一个市场内。\\n\\n每月一次，电网把$electricity$从价格低的地方转移到价格高的地方，直到在输出地区以同一价格出售。途中会损失一些电力。因此，在接收地区，电力的售价是该价格除以其所有者的#b 电网输送效率#!。\\n\\n各站点在价格固定的$grid_power$中结算：\\n• 输出站点按电网价格获得其电力的付款。\\n• 接收站点按其电力的售价付款。\\n\\n这一结算涵盖每个站点的商品，除非电网短缺到接收方的价格已无法再涨。跨市场输送的电力同样按电网价格付款。\\n\\n对基础设施的空袭会削减一个地区线路的输送量。叛军、破坏者、酷热和强风可能使一个地区暂时脱离电网。"
  },
  "concept_religious_revival": {
   "en": "Religious Revival",
@@ -4164,8 +4176,8 @@
   "zh": "技能"
  },
  "concept_skills_desc": {
-  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. Accepted, literate, comfortable people in ordinary jobs reach about 1 in most of them.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession. Skills that most people share also give the country the bonuses of a [concept_skilled_public].",
-  "zh": "技能衡量一个地区的人民会做什么。人口普查记录六项技能：人文、科学、机械、手工艺、商业和指挥。从事普通工作、被接纳、识字且生活宽裕的人，大多数技能大约能达到1。\\n\\n识字率和财富决定每项技能趋向的水平。学校和政府部门能提高它。每项技能每年只向该水平移动一点，因为人们大多在开始工作之前学习。\\n\\n掌握技能的人也会迁移。前往其他地区或国家的人会把技能一并带走。\\n\\n一个地区的技能决定其各职业的[concept_trained_workforce]。大多数人共同掌握的技能还会为国家带来[concept_skilled_public]的加成。"
+  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. Accepted, literate, comfortable people in ordinary jobs reach about 1 in most of them.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it, and so do universities, by how many of the state's people they teach. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession. Skills that most people share also give the country the bonuses of a [concept_skilled_public].",
+  "zh": "技能衡量一个地区的人民会做什么。人口普查记录六项技能：人文、科学、机械、手工艺、商业和指挥。从事普通工作、被接纳、识字且生活宽裕的人，大多数技能大约能达到1。\\n\\n识字率和财富决定每项技能趋向的水平。学校和政府部门能提高它，大学也能，其效果取决于它们教授的本地区人口有多少。每项技能每年只向该水平移动一点，因为人们大多在开始工作之前学习。\\n\\n掌握技能的人也会迁移。前往其他地区或国家的人会把技能一并带走。\\n\\n一个地区的技能决定其各职业的[concept_trained_workforce]。大多数人共同掌握的技能还会为国家带来[concept_skilled_public]的加成。"
  },
  "concept_sol_expectations": {
   "en": "Adaptive SoL Expectations",
@@ -4448,12 +4460,12 @@
   "zh": "军队政变是军队出于自身原因发动的[concept_coup]。谁能发动政变、政变如何进行，由原版游戏的规则决定：指挥官的忠诚度须低于25，其[concept_coup_strength]须足以对抗该国的[concept_coup_resistance]。\\n\\n出现以下情况时，军队就有了理由：\\n• 该国在过去5年内输掉过战争，除非它有[concept_te_new_government]\\n• 一场革命的爆发进程过半\\n• 军队与叛军作战已达2年\\n• 该国处于债务违约状态\\n• 外国在该国的政权更迭行动已全面展开\\n\\n每个理由使这样的指挥官每月有5%的几率动手，合计至多15%。一场政变结束后，该国在5年内是安全的。"
  },
  "concept_te_aw_campaign_desc": {
-  "en": "A Bombing Campaign sends a country's [concept_te_aw_wing] over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left.\\n\\nInterceptors, Military Bases and Radar stop bombers. A state's damage can't pass the share of bombers that gets through. A Missile Defense System halves the damage in its state.\\n\\nBombers fly from states with an $building_air_base$, ours and those of countries fighting on our side. They do full damage in the base's own [concept_strategic_region], in states next to the base's state, and across a sea from it. A raid does 70% of its damage in the other states of a region they reach that way. States farther away need $jet_engine_technology$, and take more damage from wings with later aircraft or fuels.\\n\\nBombing cities costs [concept_infamy]. Bombing industry and railways doesn't.",
-  "zh": "轰炸行动派一国的[concept_te_aw_wing]越过前线，打击与之交战的敌国地区。\\n\\n空袭每月进行一次。它们优先打击航程内价值最高的地区，地区内每百万人出动一支联队，然后依次打击下一个，直到没有可用的联队。\\n\\n拦截机、军事基地和雷达会拦阻轰炸机。地区所受破坏不会超过突防轰炸机所占的比例。导弹防御系统使其所在地区受到的破坏减半。\\n\\n轰炸机从建有$building_air_base$的地区起飞，包括我方和并肩作战国家的基地。在基地所在的[concept_strategic_region]、与基地所在地区相邻的地区以及隔海相望的地区，空袭造成全部破坏。在以这种方式到达的区域内的其他地区，空袭造成70%的破坏。更远的地区需要$jet_engine_technology$，且使用更新式飞机或燃料的联队会使其受损更重。\\n\\n轰炸城市会带来[concept_infamy]。轰炸工业和铁路则不会。"
+  "en": "A Bombing Campaign sends a country's [concept_te_aw_wing] over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left.\\n\\nInterceptors, Military Bases and Radar stop bombers. A state's damage can't pass the share of bombers that gets through. A missile battery on a Military Base doubles what that base adds to the defense, a directed energy battery triples it, and either halves the damage in its state.\\n\\nBombers fly from states with an $building_air_base$, ours and those of countries fighting on our side. They do full damage in the base's own [concept_strategic_region], in states next to the base's state, and across a sea from it. A raid does 70% of its damage in the other states of a region they reach that way. States farther away need $jet_engine_technology$, and take more damage from wings with later aircraft or fuels.\\n\\nBombing cities costs [concept_infamy]. Bombing industry and infrastructure doesn't.",
+  "zh": "轰炸行动派一国的[concept_te_aw_wing]越过前线，打击与之交战的敌国地区。\\n\\n空袭每月进行一次。它们优先打击航程内价值最高的地区，地区内每百万人出动一支联队，然后依次打击下一个，直到没有可用的联队。\\n\\n拦截机、军事基地和雷达会拦阻轰炸机。地区所受破坏不会超过突防轰炸机所占的比例。军事基地上的导弹连使该基地对防御的加成翻倍，定向能武器连使之增至三倍，两者都会使所在地区受到的破坏减半。\\n\\n轰炸机从建有$building_air_base$的地区起飞，包括我方和并肩作战国家的基地。在基地所在的[concept_strategic_region]、与基地所在地区相邻的地区以及隔海相望的地区，空袭造成全部破坏。在以这种方式到达的区域内的其他地区，空袭造成70%的破坏。更远的地区需要$jet_engine_technology$，且使用更新式飞机或燃料的联队会使其受损更重。\\n\\n轰炸城市会带来[concept_infamy]。轰炸工业和基础设施则不会。"
  },
  "concept_te_aw_effectiveness_desc": {
-  "en": "Wing Effectiveness measures what a country's [concept_te_aw_wing] are worth. At 200%, a wing bombs, intercepts and covers states as two would.\\n\\nThese technologies raise it, each replacing the one before: $jet_engine_technology$ by 50%, $supersonic_aircraft$ by 75%, $stealth_technology$ by 150%, $space_militarization$ by 250% and $orbital_weapon_platforms$ by 400%. The wings rearm over two years, and buy more aeroplanes, by half the bonus. Military Bases gain the same bonus in air defense.\\n\\nA change of air doctrine lowers it for a year.",
-  "zh": "联队效能衡量一国[concept_te_aw_wing]的战力。效能为200%时，一支联队的轰炸、拦截和掩护地区能力相当于两支。\\n\\n以下科技可提高效能，后者取代前者：$jet_engine_technology$提高50%，$supersonic_aircraft$提高75%，$stealth_technology$提高150%，$space_militarization$提高250%，$orbital_weapon_platforms$提高400%。联队在两年内换装，所购飞机数量按加成的一半增加。军事基地在防空方面获得相同加成。\\n\\n更改航空学说会使效能降低一年。"
+  "en": "Wing Effectiveness measures what a country's [concept_te_aw_wing] are worth. At 200%, a wing bombs, intercepts and covers states as two would.\\n\\nThese technologies raise it, each replacing the one before: $jet_engine_technology$ by 50%, $supersonic_aircraft$ by 75%, $stealth_technology$ by 150%, $space_militarization$ by 250% and $orbital_weapon_platforms$ by 400%. The wings rearm over two years, and buy more aeroplanes, by half the bonus. Military Bases gain the same bonus in air defense.\\n\\nA [concept_te_satellite_network] multiplies the total, by up to 1.5.\\n\\nA change of air doctrine lowers it for a year.",
+  "zh": "联队效能衡量一国[concept_te_aw_wing]的战力。效能为200%时，一支联队的轰炸、拦截和掩护地区能力相当于两支。\\n\\n以下科技可提高效能，后者取代前者：$jet_engine_technology$提高50%，$supersonic_aircraft$提高75%，$stealth_technology$提高150%，$space_militarization$提高250%，$orbital_weapon_platforms$提高400%。联队在两年内换装，所购飞机数量按加成的一半增加。军事基地在防空方面获得相同加成。\\n\\n[concept_te_satellite_network]会使总效能成倍提高，最多乘以1.5。\\n\\n更改航空学说会使效能降低一年。"
  },
  "concept_te_aw_wing_desc": {
   "en": "An Air Wing is a force of aircraft and the people who fly and serve them. Each level of an $building_air_base$ forms one in three months and then keeps it. Aircraft in armies are not part of it.\\n\\nA wing is either a bomber or an interceptor wing. Bombers fly the raids of a [concept_te_aw_campaign], and interceptors meet the enemy's. A neighbor's interceptors help an ally in the same war at half strength.\\n\\nThe wings lost on raids grow with the defense they meet, from 2% to 50% a month. The 300 people who fly a lost wing die with it, and its base forms another.",
@@ -4470,6 +4482,14 @@
  "concept_te_backing_police_desc": {
   "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
   "zh": "警方支持衡量安全部门在多大程度上只为领导人效力。\\n\\n它每月至多向#v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!移动2点。该目标值以35为起点，再加上：\\n• $institution_home_affairs$每级：+5\\n• $law_secret_police$：+15\\n• 个人统治：+10\\n• 集体领导：-10\\n• 安全部门得到加强：+15\\n• 过去3年内举行过公审大会：+10\\n• 清洗过整个党政机关：+15\\n• 有[concept_te_party_rival]在警方立足：-10至-35\\n• 领导人年龄超过70岁后每多一岁：-1.5"
+ },
+ "concept_te_conduct": {
+  "en": "Conduct",
+  "zh": "战争行为"
+ },
+ "concept_te_conduct_desc": {
+  "en": "Conduct is what a country has done in a war, from 0 to 100. Our people object to ours, less 67% of the worst enemy's.\\n\\nIt rises by up to 10 a month toward the sum of:\\n• 1 for each 500 civilians our raids kill in a month, up to 60\\n• 1 for each 250,000 people living under Reprisals, up to 40\\n• 20 for six months after a raid breaks open a reactor\\n\\nIt falls by 3 a month at home, but enemies forget only 1 a month. Against an enemy, we also count:\\n• 40 for each nuclear strike\\n• 15 if it started this war\\n• 1 for each percent of our country it occupies, up to 30\\n• 1 for each 5 [concept_infamy], up to 20\\n• 10 if the $united_nations$ condemned it",
+  "zh": "战争行为记录一国在战争中的所作所为，从0到100。我国人民对我方战争行为的反感，要减去最恶劣敌人战争行为的67%。\\n\\n它每月最多上升10点，趋向以下各项之和：\\n• 我方空袭一个月内每杀死500名平民计1点，至多60点\\n• 每有250,000人生活在报复之下计1点，至多40点\\n• 空袭炸毁反应堆后的六个月内计20点\\n\\n它在国内每月下降3点，而敌人每月只忘记1点。针对某一敌人时，我们还计入：\\n• 每次核打击40点\\n• 若是它发动了这场战争，15点\\n• 它每占领我国1%计1点，至多30点\\n• 每5[concept_infamy]计1点，至多20点\\n• 若$united_nations$谴责了它，10点"
  },
  "concept_te_construction_market_desc": {
   "en": "In Timeline Extended, [concept_construction] is a tradeable good rather than a fixed national pool of points. Each $building_construction_sector$ buys wood, iron, steel and the like, and sells construction on the [concept_market].\\n\\nThe construction market works as follows:\\n• Every week the government buys some construction, paid from the [concept_treasury].\\n• Every week private investors buy some from the [concept_investment_pool].\\n• Construction Sites turn what is bought into construction points. The game places them automatically where construction is under way.\\n• Factories and infrastructure also use a little construction as upkeep.\\n• The price rises when buyers want more than is on sale.\\n\\nThe Help page, #b $TE_CM_HOW_IT_WORKS$#!, has the detail. The \\\"?\\\" at the right of the construction panel's $TE_CM_SECTION_HEADER$ header opens it.\\n\\nAt game setup, the Free Market Construction game rule can waive the retooling cost or all upkeep. It can instead turn all of this off for base-game construction. In that case the Construction Site becomes our construction sector, built and expanded like any government building.",
@@ -5224,8 +5244,8 @@
   "zh": "当一国的地区差异低于50，即各地区相似到一套行政体系足以涵盖时，该国获得的加成。\\n\\n数值为0时，在完全采纳它的法律下：\\n- 行政力：#v +10%#!\\n- 运动激进程度：#v −10%#!\\n\\n国家权力法律会取走其中一部分，在单一制国家下取走全部，在联邦制下取走一半，因此地区相似会奖励中央集权的国家。"
  },
  "concept_te_reb_campaign_desc": {
-  "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
-  "zh": "长期作战是一个政府镇压[concept_te_rebellion]时在国内付出的代价，从0到18。每1点使[concept_legitimacy]降低1，并使和平运动多吸引4%的人。\\n\\n当我们动用机动纵队或设防村庄时，它从3开始，每持续一年增加2，至多12。若我们镇压的叛乱位于海外，它再高出50%。一旦停止，它每月消退0.6。"
+  "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement. Both are halved when people see nothing of the fighting, and 50% higher at 100% [concept_te_war_reporting].\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
+  "zh": "长期作战是一个政府镇压[concept_te_rebellion]时在国内付出的代价，从0到18。每1点使[concept_legitimacy]降低1，并使和平运动多吸引4%的人。当人们对战事一无所见时，两者减半；当[concept_te_war_reporting]达到100%时，两者高出50%。\\n\\n当我们动用机动纵队或设防村庄时，它从3开始，每持续一年增加2，至多12。若我们镇压的叛乱位于海外，它再高出50%。一旦停止，它每月消退0.6。"
  },
  "concept_te_reb_garrison_desc": {
   "en": "A garrison is soldiers quartered in a state to keep it from rebelling. It is a building, $building_garrison$, and we pay for its people and supplies.\\n\\nA state needs one after it has rebelled, or after we took it in a war. A full garrison is 10 soldiers for every 1,000 [concept_te_unwilling_people] there. The need falls over twenty years to 20% of what it was. The rest lasts until fewer than 10,000 are unwilling.\\n\\nGarrisons take up the newest infantry weapons we know by themselves. Better weapons cost more to supply, and each soldier holds more people: 1.5 times as many with Squad Infantry's, twice with Armored Infantry's and four times with Robotic Soldiers'. The people are harder to hold in the same way, by the weapons their country had when we took the state, or ours when it last rebelled. So equals always need 10 soldiers for every 1,000, a far more advanced country needs fewer, and a less advanced one needs more.\\n\\nWith a full garrison, a [concept_te_rebellion] is 70% less likely. With none, it is up to 60% more likely, it starts at lower [Concept('concept_activism','Activism')], and it holds more ground from the start. A garrison in any other state also makes a [concept_te_rebellion] less likely there.",
@@ -5252,16 +5272,40 @@
   "zh": "抵抗"
  },
  "concept_te_resistance_desc": {
-  "en": "Resistance is how strongly the people of a state fight an enemy who occupies it, from 0 to 100. A state is occupied once enemies hold half of it. A country's Resistance is the average of its occupied states.\\n\\nThe occupied nation's own people, mountains and forests, a stronger occupier, a legitimate government, $law_national_militia$, the $decree_te_arm_guerrillas$ [concept_decree] and arms sent by other countries raise it. Foreign arms land on coasts and at the senders' borders, and spread inland by up to 3 points a month. The occupier's own people living there, its posture and its military police lower it.\\n\\nIt helps the occupied country defend its land. It costs the occupier [concept_war_support], supplies and morale. A state taken in the peace needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years: it pays less tax, and [concept_turmoil] there does more harm. From 60 it may rebel within the year.",
-  "zh": "抵抗表示一个地区的人民与占领当地的敌人作战的激烈程度，从0到100。敌人控制一个地区的一半时，该地区即被占领。一个国家的抵抗程度是其被占领地区的平均值。\\n\\n被占领国本族人民、山地与森林、更强大的占领者、合法的政府、$law_national_militia$、$decree_te_arm_guerrillas$[concept_decree]以及他国输送的武器会使其上升。外国武器在海岸和输送国边境登陆，并以每月至多3点的速度向内陆扩散。居住在当地的占领国本族人、占领方针和占领方宪兵会使其下降。\\n\\n它帮助被占领国保卫国土。它使占领方损失[concept_war_support]、补给和士气。在和约中被夺走的地区，抵抗越激烈，需要的[concept_te_reb_garrison]越大。达到40起，该地区怨愤五年不散：缴税减少，当地[concept_turmoil]的危害加重。达到60起，它可能在一年内叛乱。"
+  "en": "Resistance is how strongly the people of a state fight an enemy who occupies it, from 0 to 100. A state is occupied once enemies hold half of it. A country's Resistance is the average of its occupied states.\\n\\nThe occupied nation's own people, mountains and forests, a stronger occupier, a legitimate government, $law_national_militia$, the $decree_te_arm_guerrillas$ [concept_decree] and arms sent by other countries raise it. Foreign arms land on coasts and at the senders' borders, and spread inland by up to 3 points a month. The occupier's own people living there, its culture, its posture and its military police lower it. Its culture takes off up to 15: its [concept_cultural_pull_share] times its [concept_ch_reach] into the country, and 5 more where it kept a [concept_ch_institute] until the war. Raids on cities and reprisals use that up.\\n\\nIt helps the occupied country defend its land. It costs the occupier [concept_war_support], supplies and morale. A state taken in the peace needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years: it pays less tax, and [concept_turmoil] there does more harm. From 60 it may rebel within the year.",
+  "zh": "抵抗表示一个地区的人民与占领当地的敌人作战的激烈程度，从0到100。敌人控制一个地区的一半时，该地区即被占领。一个国家的抵抗程度是其被占领地区的平均值。\\n\\n被占领国本族人民、山地与森林、更强大的占领者、合法的政府、$law_national_militia$、$decree_te_arm_guerrillas$[concept_decree]以及他国输送的武器会使其上升。外国武器在海岸和输送国边境登陆，并以每月至多3点的速度向内陆扩散。居住在当地的占领国本族人、占领国的文化、占领方针和占领方宪兵会使其下降。其文化最多减去15：即它的[concept_cultural_pull_share]乘以它对该国的[concept_ch_reach]，若它直到开战前仍在当地保有[concept_ch_institute]，则再减5。对城市的空袭和报复会耗尽这一效果。\\n\\n它帮助被占领国保卫国土。它使占领方损失[concept_war_support]、补给和士气。在和约中被夺走的地区，抵抗越激烈，需要的[concept_te_reb_garrison]越大。达到40起，该地区怨愤五年不散：缴税减少，当地[concept_turmoil]的危害加重。达到60起，它可能在一年内叛乱。"
+ },
+ "concept_te_sanctions": {
+  "en": "Sanctions",
+  "zh": "制裁"
+ },
+ "concept_te_sanctions_desc": {
+  "en": "An [concept_embargo] on a country that has given cause for one. A cause is one of these:\\n• It holds land it took by war from a recognized country that still claims it, or took such a country whole in the last ten years\\n• It ran a nuclear weapons program in the last year, with no freeze or disarmament\\n• It has not paid the embargoing country for property it seized\\n• Its [concept_infamy] reached Pariah and has not fallen below Infamous since\\n\\nSanctions cost 25% of an embargo's [concept_influence]. They need no diplomatic relevance and stay while the cause does, however relations change. The larger the share of the world's economy that keeps them, the worse the target's trade and the interest it pays.",
+  "zh": "针对给出制裁理由的国家实施的[concept_embargo]。理由为以下之一：\\n• 它占有通过战争从某个仍对该土地提出宣称的受承认国家夺取的土地，或在过去十年内整个吞并了这样一个国家\\n• 它在过去一年内推行过核武器计划，且未冻结或裁军\\n• 它没有就没收的财产向实施禁运的国家作出赔偿\\n• 它的[concept_infamy]曾达到国际弃儿级别，此后一直未降至臭名昭著级别以下\\n\\n制裁花费禁运所需[concept_influence]的25%。制裁不需要外交关联性，只要理由存在就持续有效，无论关系如何变化。坚持制裁的国家在世界经济中所占份额越大，目标国的贸易状况越差，支付的利息越高。"
+ },
+ "concept_te_satellite_network_desc": {
+  "en": "A country with a Space Program has a Satellite Network, with a strength from 0 to 100. Technologies raise its ceiling up to the last era, and [concept_orbital_debris] lowers it. The network regains 5% of the ceiling each month, and extra launches bring it back faster.\\n\\nIt makes air wings and armies stronger, guides raids away from homes, helps electronics industries, and serves nuclear command. A country without a better network of its own uses half of the best network among those who fight beside it.\\n\\nAn enemy can destroy it with an [concept_asat_strike].",
+  "zh": "拥有太空计划的国家即拥有卫星网络，其强度从0到100。科技提高其上限，直至最后一个时代，[concept_orbital_debris]则降低上限。网络每月恢复上限的5%，额外发射可使其更快恢复。\\n\\n它使航空联队和陆军更强，引导空袭避开民居，助益电子工业，并服务于核指挥。自身没有更好网络的国家，可使用与其并肩作战的国家中最佳网络的一半。\\n\\n敌人可以用[concept_asat_strike]将其摧毁。"
+ },
+ "concept_te_shared_threat_desc": {
+  "en": "A Shared Threat measures how much the members of a [concept_power_bloc] fear one strong outsider together. It runs from #v 0#! to #v 100#!.\\n\\nA member fears the outsider in these cases:\\n• The two are at war.\\n• The outsider is on the attacking side of a war with a country on the member's border.\\n• The outsider is a [Concept('concept_rivalry', 'rival')] of the member, or their [concept_relations] are cold or worse. This counts half as much.\\n• The outsider is an infamous neighbor. This counts half as much too.\\n\\nThe threat grows with the share of the members, by [concept_prestige], that fear the outsider, and with its power projection beside theirs. An outsider with less than #v 15%#! of theirs is no threat. The threat rises at once and takes five years to fade from #v 100#! to #v 0#!.\\n\\nIn a $identity_diplomatic$, a threat of #v 100#! adds #v 20#! to [concept_power_bloc_cohesion].",
+  "zh": "共同威胁衡量一个[concept_power_bloc]的成员国对某个强大外部国家的共同恐惧程度。其范围从#v 0#!到#v 100#!。\\n\\n在以下情况中，成员国会惧怕该外部国家：\\n• 两者正在交战。\\n• 该外部国家在一场对成员国邻国的战争中属于进攻方。\\n• 该外部国家是成员国的[Concept('concept_rivalry', '宿敌')]，或两者的[concept_relations]为冷淡或更差。此项计半。\\n• 该外部国家是一个恶名昭彰的邻国。此项同样计半。\\n\\n惧怕该外部国家的成员国所占份额（按[concept_prestige]计）越大，其力量投射相对成员国越强，威胁就越大。力量投射不足成员国#v 15%#!的外部国家不构成威胁。威胁会立即上升，而从#v 100#!消退到#v 0#!需要五年。\\n\\n在$identity_diplomatic$中，#v 100#!的威胁使[concept_power_bloc_cohesion]增加#v 20#!。"
  },
  "concept_te_spr_strain_desc": {
   "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
   "zh": "对立度衡量两个超级大国之间关系的恶劣程度，范围为0至100。这两国是相互敌对的最强大的两个国家集团领袖。\\n\\n对立度每月向一个目标值移动1点。该目标值从25起算。两国关系值每高3点，目标值降低1；每低于0达3点，目标值增加1。意识形态对立增加15。不使用核武器的保证减少5，军备限制条约减少10。\\n\\n两国交战时，对立度每月上升2点。彼此的其他举动会立即抬高对立度：\\n  两国之间的核危机：15\\n  与对方集团成员开战：10\\n  向对方友邦的敌人提供军火：8\\n  秘密行动败露：5\\n\\n高对立度使两国获得更多筹码，但军用商品更昂贵、影响力更少。低于40时，两国获得合法性，恶名消退更快。在30或以下时，两国处于缓和状态。"
  },
+ "concept_te_union_consent_desc": {
+  "en": "The Members' Consent is how a $identity_diplomatic$ takes in a country: its members decide, and [concept_power_bloc_leverage] plays no part. At least #v 66%#! of them must be in favor. The [concept_power_bloc_leader] puts the question and counts as in favor, and a [concept_subject] has no vote.\\n\\nThese things decide how a member votes:\\n• Its [concept_relations] with the candidate count most.\\n• A rivalry with the candidate counts against it, as does the candidate's [concept_infamy] above #v 25#!.\\n• A candidate that fears the same outsider is more welcome, and the outsider itself is not.\\n• Each country let in during the last three years makes the members more reluctant.\\n\\nWe can also declare our vote on a country beforehand from its diplomacy menu.",
+  "zh": "成员同意是$identity_diplomatic$接纳一个国家的方式：由其成员决定，[concept_power_bloc_leverage]不起任何作用。其中至少#v 66%#!必须赞成。[concept_power_bloc_leader]提出议题并算作赞成，[concept_subject]没有表决权。\\n\\n以下因素决定成员如何投票：\\n• 它与候选国的[concept_relations]分量最重。\\n• 与候选国的敌对对其不利，候选国超过#v 25#!的[concept_infamy]也是如此。\\n• 与成员惧怕同一个外部国家的候选国更受欢迎，而那个外部国家本身则不受欢迎。\\n• 过去三年内每接纳一个国家，都使成员更加犹豫。\\n\\n我们也可以事先通过某国的外交菜单宣布我们对它的投票。"
+ },
  "concept_te_unwilling_people_desc": {
   "en": "Unwilling people are those in a state who do not want us there. They decide how large a [concept_te_reb_garrison] it needs.\\n\\nEveryone we accept too little counts, in part: someone whose [concept_acceptance] is 0 counts whole, at 30 by half, and at 60 or more not at all. For twenty years after a state rebels, its [Concept('concept_radical', 'radicals')] count instead if there are more of them.\\n\\nThe number falls as people assimilate or convert, and when our laws accept more cultures and religions. Once fewer than 10,000 are left in a state, it no longer needs a garrison.",
   "zh": "不愿受统治者是一个地区中不欢迎我们的人。他们的数量决定该地区需要多大的[concept_te_reb_garrison]。\\n\\n凡是我们接纳不足的人都按比例计入：[concept_acceptance]为0者全额计算，30者计一半，60及以上者完全不计。地区叛乱后的二十年内，若其[Concept('concept_radical', '激进派')]人数更多，则改按激进派计算。\\n\\n随着人们同化或改宗，以及我国法律接纳更多文化和宗教，这一数字会下降。一个地区剩下不到10,000人时，便不再需要驻军。"
+ },
+ "concept_te_war_reporting_desc": {
+  "en": "War Reporting is how much of a war a country's people see at home. When they see their own side behave worse than its enemy, they tire of the war.\\n\\nThese technologies raise it: $mass_media$ by 20%, $television_broadcasting$ by 40%, $satellite_communications$ by 10% and $social_media$ by 30%. Laws on speech, information and the internet then raise or lower it, as does our order for the cameras in the Nation tab. It can't pass 125%, and no law hides more than 90% of what the technologies show.\\n\\nAt 100%, a people that objects fully costs us #R 0.5#! [concept_war_support] a week and draws #R 40%#! more people to the peace movement. How much it objects depends on our [concept_te_conduct] and the enemy's.",
+  "zh": "战争报道表示一国人民在国内能看到多少战事。当他们看到己方的行为比敌方更恶劣时，就会厌倦战争。\\n\\n以下科技会提高它：$mass_media$提高20%，$television_broadcasting$提高40%，$satellite_communications$提高10%，$social_media$提高30%。言论、信息和互联网方面的法律随后会提高或降低它，我们在国家标签页中对摄像机下达的指令也是如此。它不能超过125%，任何法律都无法掩盖科技所呈现内容的90%以上。\\n\\n在100%时，完全反对战事的人民使我们每周损失#R 0.5#![concept_war_support]，并使和平运动多吸引#R 40%#!的人。他们反对到什么程度，取决于我方和敌方的[concept_te_conduct]。"
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
@@ -5944,8 +5988,8 @@
   "zh": "在$rule_assimilation_cultures_rule$游戏规则的每种设置下，无论现行的$lawgroup_bodily_autonomy$法律如何，这都成立。在$setting_assimilation_cultures_hybrid$下，人群仍会在混合文化中接受多数群体的语言。"
  },
  "country_gw_aerosol_injection_bool_desc": {
-  "en": "Unlocks the Stratospheric Aerosol Injection [Concept('concept_climate_policy','climate policy')] in the Global Warming journal entry, once there is #v 1.0 °C#! of warming beneath any haze already flying. The countries running it mask a degree of the world's warming for each fifth of world GDP among them, at most #v 2 °C#!, at a running cost of one percent of GDP a year.",
-  "zh": "在已有雾霾之外，一旦变暖达到#v 1.0 °C#!，即可在全球变暖日志条目中解锁平流层气溶胶注入[Concept('concept_climate_policy','气候政策')]。实施该政策的国家，每占世界GDP的五分之一，就能掩盖世界变暖的一度，最多#v 2 °C#!，运行成本为每年GDP的百分之一。"
+  "en": "Unlocks the Stratospheric Aerosol Injection [Concept('concept_climate_policy','climate policy')] in the Global Warming journal entry, once there is #v 1.0 °C#! of warming beneath any haze already flying. The countries running it buy goods for their aircraft and mask at most #v 2 °C#! among them. A degree takes the same goods whoever hides it, so a large economy can do it alone and a small one hardly at all.",
+  "zh": "在已有雾霾之外，一旦变暖达到#v 1.0 °C#!，即可在全球变暖日志条目中解锁平流层气溶胶注入[Concept('concept_climate_policy','气候政策')]。实施该政策的国家为其飞机采购商品，合计最多能掩盖#v 2 °C#!。无论由谁来掩盖，每一度所需的商品都相同，因此大型经济体可以独力完成，小型经济体则几乎做不到。"
  },
  "country_homelands_can_change_bool_desc": {
   "en": "Allows [concept_homeland] assignments to shift over time based on which cultures predominantly inhabit a state.",
@@ -6456,20 +6500,20 @@
   "zh": "[INITIATOR_COUNTRY.GetName]已发起核计划破坏行动。"
  },
  "covert_nuclear_sabotage_action_desc": {
-  "en": "Infiltrate a foreign nuclear weapons program and quietly sabotage it — faulty parts, failed centrifuges, scientists who stop coming to work — slowing its progress towards the bomb, or towards its next warhead. Requires the target to be running a funded program and an agency of at least #bold Seasoned#! Tradecraft.\\n$iw_exposure_tier_severe_note$",
-  "zh": "渗透外国的核武器计划并暗中加以破坏——零件有缺陷、离心机失灵、科学家不再上班——拖慢其研制核弹或下一枚弹头的进度。要求目标正在运行有资金支持的计划，且我方机构的谍报技巧至少达到#bold 训练有素#!。\\n$iw_exposure_tier_severe_note$"
+  "en": "Infiltrate a foreign nuclear weapons program and quietly sabotage it — faulty parts, failed centrifuges, scientists who stop coming to work — slowing its progress toward the bomb, or toward its next warhead. Requires a target that is funding a program or adding to its arsenal, and an agency of at least #bold Seasoned#! Tradecraft.\\n$iw_exposure_tier_severe_note$",
+  "zh": "渗透外国的核武器计划并暗中加以破坏——零件有缺陷、离心机失灵、科学家不再上班——拖慢其研制核弹或下一枚弹头的进度。要求目标正在资助一项计划或扩充核武库，且我方机构的谍报技巧至少达到#bold 训练有素#!。\\n$iw_exposure_tier_severe_note$"
  },
  "covert_nuclear_sabotage_desc": {
-  "en": "Centrifuges fail, parts arrive faulty and scientists disappear. Our nuclear weapons program progresses #R 20%#! more slowly at the operation's base strength, and up to [GetPlayer.MakeScope.ScriptValue('covert_op_mult_p3_pri3')|1] times that at its strongest.",
-  "zh": "离心机失灵，零件出现缺陷，科学家不见踪影。在行动的基础强度下，我国核武器计划的推进速度会放慢#R 20%#!，在最强时可达该数值的[GetPlayer.MakeScope.ScriptValue('covert_op_mult_p3_pri3')|1]倍。"
+  "en": "Centrifuges fail, parts arrive faulty and scientists disappear. Our nuclear weapons program and our $building_te_plutonium_works$ work #R 20%#! more slowly at the operation's base strength, and up to [GetPlayer.MakeScope.ScriptValue('covert_op_mult_p3_pri3')|1] times that at its strongest.",
+  "zh": "离心机失灵，零件出现缺陷，科学家不见踪影。在行动的基础强度下，我国核武器计划和$building_te_plutonium_works$的工作速度会放慢#R 20%#!，在最强时可达该数值的[GetPlayer.MakeScope.ScriptValue('covert_op_mult_p3_pri3')|1]倍。"
  },
  "covert_op_heightened_vigilance_modifier_desc": {
   "en": "A detected espionage operation has prompted a comprehensive review of counterintelligence measures.",
   "zh": "一次间谍行动被发现，促使我们对反间谍措施进行全面审查。"
  },
  "covert_operation_funding_cost_desc": {
-  "en": "The cost of maintaining active covert intelligence operations against foreign targets.",
-  "zh": "针对外国目标维持正在进行的秘密情报行动的开销。"
+  "en": "The staff of our intelligence agency, at home and on its operations abroad.",
+  "zh": "我国情报机构在国内和海外行动中的人员。"
  },
  "covert_regime_change": {
   "en": "Foreign-Backed Regime Change",
@@ -7434,6 +7478,34 @@
  "financial_commission": {
   "en": "International Financial Commission",
   "zh": "国际金融委员会"
+ },
+ "financial_cycle_econ_bureaucracy_desc": {
+  "en": "The planning offices fall behind while the planning cycle is low, and keep pace while it is high.",
+  "zh": "计划周期低迷时，计划部门跟不上进度；周期高涨时则能跟上。"
+ },
+ "financial_cycle_econ_construction_desc": {
+  "en": "State construction wastes more goods while the planning cycle is low, and fewer while it is high.",
+  "zh": "计划周期低迷时，国家建设浪费的商品更多；高涨时浪费更少。"
+ },
+ "financial_cycle_econ_contribution_desc": {
+  "en": "Capitalists put less of their income into the investment pool in a bust, and more in a boom.",
+  "zh": "衰退时资本家投入投资池的收入减少，繁荣时增加。"
+ },
+ "financial_cycle_econ_coop_pool_desc": {
+  "en": "The cooperative investment pool takes in less while the cooperative cycle is low, and more while it is high.",
+  "zh": "合作周期低迷时，合作投资池吸纳较少；高涨时吸纳更多。"
+ },
+ "financial_cycle_econ_factories_desc": {
+  "en": "Manufacturing follows the financial cycle, slowing in a bust and speeding up in a boom.",
+  "zh": "制造业随金融周期起伏，衰退时放缓，繁荣时加快。"
+ },
+ "financial_cycle_econ_risk_desc": {
+  "en": "Lenders ask for a higher premium while the financial cycle is low.",
+  "zh": "金融周期低迷时，放贷者要求更高的溢价。"
+ },
+ "financial_cycle_econ_services_desc": {
+  "en": "Services output follows the financial cycle, falling in a bust and rising in a boom.",
+  "zh": "服务业产出随金融周期起伏，衰退时下降，繁荣时上升。"
  },
  "financial_cycle_government_fiscal_policy_effect_desc": {
   "en": "Represents the effect of current government fiscal policy on the financial cycle.",
@@ -8884,8 +8956,8 @@
   "zh": "以贿赂、勒索和秘密媒体干扰一国政府的独立性。行动期间，在基础强度下，其目标带有：\\n[GetStaticModifier('covert_influence_campaign').GetDesc]"
  },
  "iw_op_exposed_desc_infrastructure_sabotage": {
-  "en": "Sabotage of industry and transport: each month it also strikes one of the target's states, costing it [concept_infrastructure] and [concept_throughput] for a time. While it runs, at base strength, its target carries:\\n[GetStaticModifier('covert_infra_sabotage_morale').GetDesc]",
-  "zh": "破坏工业和交通：每月还会打击目标的一个地区，使其在一段时间内损失[concept_infrastructure]和[concept_throughput]。行动期间，在基础强度下，其目标带有：\\n[GetStaticModifier('covert_infra_sabotage_morale').GetDesc]"
+  "en": "Sabotage of industry and transport: each month it also strikes one of the target's states, costing it [concept_infrastructure] and [concept_throughput] for a time, and sometimes its place on a [concept_power_grid]. While it runs, at base strength, its target carries:\\n[GetStaticModifier('covert_infra_sabotage_morale').GetDesc]",
+  "zh": "破坏工业和交通：每月还会打击目标的一个地区，使其在一段时间内损失[concept_infrastructure]和[concept_throughput]，有时还会使其脱离[concept_power_grid]。行动期间，在基础强度下，其目标带有：\\n[GetStaticModifier('covert_infra_sabotage_morale').GetDesc]"
  },
  "iw_op_exposed_desc_military_espionage": {
   "en": "Intelligence-gathering on a country's armed forces: the country running it gains progress toward military technologies its target has researched. While it runs, at base strength, its target carries:\\n[GetStaticModifier('covert_military_espionage_detected').GetDesc]",
@@ -10136,8 +10208,8 @@
   "zh": "我国核力量的演习、紧急升空和应急维修的开支。"
  },
  "nd_fallout_tt": {
-  "en": "Fallout settles on every neighboring state, whoever owns it, killing 1% of its people and adding #b Nuclear Fallout#! for a year. A neighbor that is neither side loses #R 15#! relations with the striker. The smoke and dust darken the sky worldwide, cooling the climate for a year or two.",
-  "zh": "辐射尘降落在每个相邻地区，无论其归属，使其1%的人口死亡，并增加为期一年的#b 核辐射尘#!。既非交战一方的邻国，与打击方的关系下降#R 15#!。烟尘遮蔽全球天空，使气候在一两年内转冷。"
+  "en": "Fallout settles on every neighboring state, whoever owns it, killing 1% of its people and adding #b Nuclear Fallout#! for a year. A neighbor that is neither side loses #R 15#! relations with the striker. The smoke and dust darken the sky worldwide and cool the climate for years, cutting harvests in every country. The more warheads land, the worse the famine.",
+  "zh": "辐射尘降落在每个相邻地区，无论其归属，使其1%的人口死亡，并增加为期一年的#b 核辐射尘#!。既非交战一方的邻国，与打击方的关系下降#R 15#!。烟尘遮蔽全球天空，使气候多年转冷，各国收成减少。落下的弹头越多，饥荒越严重。"
  },
  "nd_focus_terms_icbms_desc": {
   "en": "What an intercontinental missile force gives once it is fielded.",
@@ -10340,12 +10412,16 @@
   "zh": "核威慑维持费"
  },
  "nd_upkeep_cost_desc": {
-  "en": "Custody, readiness, safeguards and hardening of our nuclear forces.",
-  "zh": "我国核力量的保管、战备、保障措施和加固所需的开支。"
+  "en": "The staff and goods that keep our nuclear forces: custody, readiness, safeguards, hardening, missile fields and submarines.",
+  "zh": "维持我国核力量的人员和商品：保管、战备、保障措施、加固、导弹阵地和潜艇。"
  },
  "nd_weapons_accident_contamination_desc": {
   "en": "An accident with nuclear weapons has contaminated this state.",
   "zh": "一起核武器事故污染了该地区。"
+ },
+ "nd_wf_support_desc": {
+  "en": "Fears a nuclear war",
+  "zh": "害怕核战争"
  },
  "nd_withdraw_umbrella_action_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] counts us under its nuclear umbrella again.",
@@ -10472,8 +10548,8 @@
   "zh": "一国据以拆解其[concept_nuclear_program]并放弃核武器的协议。"
  },
  "nuclear_disarmament_effects_desc": {
-  "en": "• The disarming country's [concept_nuclear_stockpile] is destroyed over 12 to 36 months, longer for a larger one. None of it can be used meanwhile.\\n• It loses its missiles, its missile submarines and all [concept_nuclear_program] progress at once, and its program funding drops to zero.\\n• While the treaty stands inspectors stay in the country, which cannot run a nuclear program or launch a [concept_nuclear_strike].\\n• If the treaty ends early, the warheads not yet destroyed return to active service. If the disarming country breaks it within its binding period, that costs 5 to 20 [concept_infamy], more the longer the period had left, and adds #R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#! to its [Concept('concept_un_case', 'case strength')] at the United Nations.\\n• Can be enforced as a war goal.",
-  "zh": "• 裁军国的[concept_nuclear_stockpile]在12到36个月内销毁，储备越大耗时越长。期间任何核弹头都不能使用。\\n• 该国立即失去其导弹、导弹潜艇和所有[concept_nuclear_program]进度，计划经费降为零。\\n• 条约有效期间，核查人员驻留该国，该国不能推行核计划，也不能发动[concept_nuclear_strike]。\\n• 若条约提前终止，尚未销毁的核弹头重新服役。若裁军国在约束期内违约，将付出5到20点[concept_infamy]的代价（剩余期限越长代价越高），并使其在联合国的[Concept('concept_un_case', '案件强度')]增加#R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#!。\\n• 可作为战争目标强制执行。"
+  "en": "• The disarming country's [concept_nuclear_stockpile] is destroyed over 12 to 36 months, longer for a larger one. None of it can be used meanwhile.\\n• It loses its plutonium, its missiles, its missile submarines and all [concept_nuclear_program] progress at once, and its program funding drops to zero.\\n• While the treaty stands inspectors stay in the country, which cannot run a nuclear program or launch a [concept_nuclear_strike].\\n• If the treaty ends early, the warheads not yet destroyed return to active service. If the disarming country breaks it within its binding period, that costs 5 to 20 [concept_infamy], more the longer the period had left, and adds #R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#! to its [Concept('concept_un_case', 'case strength')] at the United Nations.\\n• Can be enforced as a war goal.",
+  "zh": "• 裁军国的[concept_nuclear_stockpile]在12到36个月内销毁，储备越大耗时越长。期间任何核弹头都不能使用。\\n• 该国立即失去其钚、导弹、导弹潜艇和所有[concept_nuclear_program]进度，计划经费降为零。\\n• 条约有效期间，核查人员驻留该国，该国不能推行核计划，也不能发动[concept_nuclear_strike]。\\n• 若条约提前终止，尚未销毁的核弹头重新服役。若裁军国在约束期内违约，将付出5到20点[concept_infamy]的代价（剩余期限越长代价越高），并使其在联合国的[Concept('concept_un_case', '案件强度')]增加#R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#!。\\n• 可作为战争目标强制执行。"
  },
  "nuclear_fallout": {
   "en": "Nuclear Fallout",
@@ -10532,8 +10608,8 @@
   "zh": "[concept_nuclear_program]援助允许一国向另一国提供协助，帮助其发展核计划。"
  },
  "nuclear_program_aid_effects_desc": {
-  "en": "• Provides [concept_nuclear_program] assistance to the target country, enabling them to develop nuclear weapons.\\n• The program makes #v 100%#! more progress at aid level 1. Each level above the first adds #v 25%#!, up to #v 200%#! at level 5.\\n• Each level above the first costs the donor #v 50#! weekly [concept_innovation].",
-  "zh": "• 向目标国提供[concept_nuclear_program]协助，使其能够研制核武器。\\n• 1级援助时，该计划的进展加快#v 100%#!。1级以上的每个等级再增加#v 25%#!，5级时最高#v 200%#!。\\n• 1级以上的每个等级使援助国每周花费#v 50#![concept_innovation]。"
+  "en": "• Provides [concept_nuclear_program] assistance to the target country, enabling them to develop nuclear weapons.\\n• The program makes #v 100%#! more progress and plutonium at aid level 1. Each level above the first adds #v 25%#!, up to #v 200%#! at level 5.\\n• Each level above the first costs the donor #v 50#! weekly [concept_innovation].",
+  "zh": "• 向目标国提供[concept_nuclear_program]协助，使其能够研制核武器。\\n• 1级援助时，该计划的进展和钚产量增加#v 100%#!。1级以上的每个等级再增加#v 25%#!，5级时最高#v 200%#!。\\n• 1级以上的每个等级使援助国每周花费#v 50#![concept_innovation]。"
  },
  "nuclear_program_pause": {
   "en": "Nuclear Program Freeze",
@@ -10548,8 +10624,8 @@
   "zh": "一国据以停止对其[concept_nuclear_program]投入的协议。已经造出的武器和已取得的进度予以保留。"
  },
  "nuclear_program_pause_effects_desc": {
-  "en": "• The frozen country's [concept_nuclear_program] funding is set to zero and cannot be raised, so the program makes no progress.\\n• Its existing [concept_nuclear_stockpile] and program progress are kept.\\n• The freeze lasts as long as the treaty.\\n• Can be enforced as a war goal.$te_pa_gen_ps_sys_nuclear_freeze$",
-  "zh": "• 被冻结国的[concept_nuclear_program]经费设为零且无法提高，因此计划没有进展。\\n• 其现有的[concept_nuclear_stockpile]和计划进度予以保留。\\n• 冻结与条约同期。\\n• 可作为战争目标强制执行。$te_pa_gen_ps_sys_nuclear_freeze$"
+  "en": "• The frozen country's [concept_nuclear_program] funding is set to zero and cannot be raised, so the program makes no progress. Its $building_te_plutonium_works$ stop, so its warheads slowly decay once its plutonium store is empty.\\n• Its existing [concept_nuclear_stockpile] and program progress are kept.\\n• The freeze lasts as long as the treaty.\\n• Can be enforced as a war goal.$te_pa_gen_ps_sys_nuclear_freeze$",
+  "zh": "• 被冻结国的[concept_nuclear_program]经费设为零且无法提高，因此计划没有进展。其$building_te_plutonium_works$停工，因此一旦钚储备耗尽，其弹头会缓慢衰减。\\n• 其现有的[concept_nuclear_stockpile]和计划进度予以保留。\\n• 冻结与条约同期。\\n• 可作为战争目标强制执行。$te_pa_gen_ps_sys_nuclear_freeze$"
  },
  "nuclear_safety_review": {
   "en": "Nuclear Safety Review",
@@ -11588,16 +11664,16 @@
   "zh": "外国传教士在该地区十分活跃，吸引了定居者，并逐渐影响当地人口的宗教构成。"
  },
  "renewable_investment_cost_modifier_desc": {
-  "en": "What Renewable Investment costs each week: half a percent of GDP a year, paid for as long as the policy is in force.",
-  "zh": "可再生能源投资每周的开支：每年GDP的0.5%，只要该政策生效就持续支付。"
+  "en": "What Renewable Investment costs each week: 10% of the value of the electricity our $building_renewable_energy_plant$s sell, and home heating grants of @money!#v 50#! for each million people.",
+  "zh": "可再生能源投资每周的开支：我们的$building_renewable_energy_plant$所售电力价值的10%，以及每百万人@money!#v 50#!的家庭供暖补贴。"
  },
  "renewable_investment_modifier": {
   "en": "Renewable Energy Investment",
   "zh": "可再生能源投资"
  },
  "renewable_investment_modifier_desc": {
-  "en": "State investment in renewable energy: boosts renewable plant output while reducing conventional power plant [concept_throughput], speeds the construction of clean power plants, and cuts greenhouse gas emissions by 15%. Paid for by a standing government expense of half a percent of GDP a year.",
-  "zh": "国家对可再生能源的投资：提高可再生能源电厂的产出，同时降低传统发电厂[concept_throughput]，加快清洁能源电厂的建造，并将温室气体排放削减15%。由每年GDP的0.5%的固定政府开支支付。"
+  "en": "State investment in renewable energy: boosts renewable plant output while reducing conventional power plant [concept_throughput], speeds the construction of clean power plants, and helps households replace fossil heating. Paid for by a subsidy on the plants' electricity and by home heating grants.",
+  "zh": "国家对可再生能源的投资：提高可再生能源电厂的产出，同时降低传统发电厂[concept_throughput]，加快清洁能源电厂的建造，并帮助家庭替换化石燃料供暖。由对这些电厂电力的补贴和家庭供暖补贴支付。"
  },
  "reproductive_rights_progressive_modifier_desc": {
   "en": "Progressive reproductive rights legislation has improved women's health outcomes and earned international [concept_prestige].",
@@ -14648,32 +14724,48 @@
   "zh": "该国在南极冰原上设有一座研究站。"
  },
  "te_antarctic_station_upkeep_desc": {
-  "en": "A research station on the Antarctic ice costs 0.1% of GDP a year to keep, billed each week. The cost is never less than 1,000 a week.",
-  "zh": "南极冰原上的研究站每年维护费用为GDP的0.1%，按周收取。费用每周不低于1,000。"
+  "en": "What the research station on the Antarctic ice costs each week.",
+  "zh": "南极冰原上的研究站每周的花费。"
  },
  "te_antarctic_station_whalers_desc": {
   "en": "Our station on the Antarctic ice grew out of a whaling harbor. The scientists travel south with the fleet and report where the whales are.",
   "zh": "我们在南极冰原上的考察站由一处捕鲸港发展而来。科学家随船队南下，报告鲸群的所在。"
  },
+ "te_arms_shipment": {
+  "en": "Arms Shipment",
+  "zh": "军火运送"
+ },
+ "te_arms_shipment_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] ships arms to [TARGET_COUNTRY.GetNameNoFormatting]",
+  "zh": "[SOURCE_COUNTRY.GetNameNoFormatting]向[TARGET_COUNTRY.GetNameNoFormatting]运送军火"
+ },
+ "te_arms_shipment_desc": {
+  "en": "Weapons sent under $te_lend_lease$ or $te_px_arms_action$.",
+  "zh": "依据$te_lend_lease$或$te_px_arms_action$运送的武器。"
+ },
+ "te_arms_shipment_effects_desc": {
+  "en": "• The source country gets back 10 [concept_influence] of what the goods transfer costs.\\n• The shipment is made, changed and ended by $te_lend_lease$ or $te_px_arms_action$. A shipment canceled by itself is sent again a month later.",
+  "zh": "• 来源国返还商品输送花费中的10点[concept_influence]。\\n• 该运送由$te_lend_lease$或$te_px_arms_action$发起、变更和终止。单独取消的运送会在一个月后重新发出。"
+ },
  "te_asat_strike_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has destroyed our satellites with interceptor missiles. Our orbital network is disrupted until replacements are up.",
-  "zh": "[INITIATOR_COUNTRY.GetName]用拦截导弹摧毁了我们的卫星。在替代卫星升空之前，我们的轨道网络陷入瘫痪。"
+  "en": "[INITIATOR_COUNTRY.GetName] has begun to destroy our satellites with interceptor missiles.",
+  "zh": "[INITIATOR_COUNTRY.GetName]已开始用拦截导弹摧毁我们的卫星。"
  },
  "te_asat_strike_action_action_notification_third_party_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has destroyed the satellites of [TARGET_COUNTRY.GetName] with interceptor missiles. The debris is a hazard to every country in orbit.",
-  "zh": "[INITIATOR_COUNTRY.GetName]用拦截导弹摧毁了[TARGET_COUNTRY.GetName]的卫星。碎片对轨道上的每个国家都是威胁。"
+  "en": "[INITIATOR_COUNTRY.GetName] has begun to destroy the satellites of [TARGET_COUNTRY.GetName]. The debris is a hazard to every country in orbit.",
+  "zh": "[INITIATOR_COUNTRY.GetName]已开始摧毁[TARGET_COUNTRY.GetName]的卫星。碎片对轨道上的每个国家都是威胁。"
  },
  "te_asat_strike_action_desc": {
-  "en": "Destroy their satellites with interceptor missiles. Their forces and their space program lose their eyes and links in orbit for a year, but the debris stays up for everyone, us included, and the world will hold it against us.",
-  "zh": "用拦截导弹摧毁其卫星。其部队和太空计划将在一年内失去轨道上的耳目和通信链路，但碎片会留在轨道上，对包括我们在内的所有国家都有影响，世界也会因此记恨我们。"
+  "en": "Destroy their satellites, a large share at once and more each month until we halt. Their wings and armies lose their eyes and links in orbit, but the debris stays up for everyone, us included, and the world will hold it against us.",
+  "zh": "摧毁其卫星：起初一次摧毁大部分，此后每月继续摧毁，直到我们停手。其航空联队和陆军会失去轨道上的耳目和通信链路，但碎片会留在轨道上，对包括我们在内的所有国家都有影响，世界也会因此记恨我们。"
  },
  "te_asat_strike_action_effect_desc_first": {
   "en": "[COUNTRY.GetAdjectiveNoFlag] interceptors destroy the satellites of [TARGET_COUNTRY.GetName]",
   "zh": "[COUNTRY.GetAdjectiveNoFlag]的拦截导弹摧毁了[TARGET_COUNTRY.GetName]的卫星"
  },
  "te_asat_strike_action_effect_desc_global": {
-  "en": "Destroys their satellites and leaves debris in orbit",
-  "zh": "摧毁其卫星并在轨道上留下碎片"
+  "en": "Destroys their satellites month after month, and leaves debris in orbit",
+  "zh": "月复一月地摧毁其卫星，并在轨道上留下碎片"
  },
  "te_asat_strike_action_effect_desc_third": {
   "en": "[COUNTRY.GetName] has destroyed the satellites of [TARGET_COUNTRY.GetName]",
@@ -14735,6 +14827,10 @@
   "en": "Wings that are forming or flying raids need more electricity than wings standing by.",
   "zh": "组建中或执行空袭的联队比待命的联队需要更多电力。"
  },
+ "te_aw_buys_electronic_components_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more electronic components than wings standing by.",
+  "zh": "正在组建或执行空袭的联队比待命的联队需要更多电子元件。"
+ },
  "te_aw_buys_oil_modifier_desc": {
   "en": "Wings that are forming or flying raids need more fuel than wings standing by.",
   "zh": "组建中或执行空袭的联队比待命的联队需要更多燃料。"
@@ -14751,13 +14847,25 @@
   "en": "Factories here work under broken roofs and stop whenever the sirens sound.",
   "zh": "这里的工厂在残破的屋顶下开工，警报一响就停工。"
  },
+ "te_aw_meltdown_modifier_desc": {
+  "en": "Bombs broke a reactor open here. Farmers plow the topsoil under, and the children are kept indoors.",
+  "zh": "炸弹炸开了这里的一座反应堆。农民将表土翻埋到地下，孩子们被留在室内。"
+ },
  "te_aw_rail_damage_modifier_desc": {
-  "en": "Bridges and rail yards here have been hit, and trains wait for the line to be mended.",
-  "zh": "这里的桥梁和铁路货场遭到打击，列车等待线路修复。"
+  "en": "Bridges, rail yards and power stations here have been hit. Trains wait for the line to be mended, and the lights go out at night.",
+  "zh": "这里的桥梁、铁路货场和发电站遭到打击。列车等待线路修复，夜里灯火尽熄。"
+ },
+ "te_aw_reactors_shut_modifier_desc": {
+  "en": "The rods are in and the turbines are still. The plant waits for the bombers to stop coming.",
+  "zh": "控制棒已经插入，汽轮机静止不动。电站正等着轰炸机不再前来。"
  },
  "te_aw_retraining_modifier_desc": {
   "en": "Our crews are learning a new doctrine, and it will be a year before they fly as well as they did.",
   "zh": "我方机组正在学习新的学说，要一年后才能恢复原有的飞行水平。"
+ },
+ "te_aw_slowed_program_modifier_desc": {
+  "en": "The works that supply our nuclear program are on the bombers' maps too.",
+  "zh": "为我国核计划供料的工厂，也标在了轰炸机的地图上。"
  },
  "te_cede_colony": {
   "en": "Cede Colony",
@@ -15200,8 +15308,8 @@
   "zh": "我们的安全方针占用的权威力。"
  },
  "te_ct_doctrine_cost_desc": {
-  "en": "The weekly cost of our security doctrine.",
-  "zh": "我们的安全方针每周的花费。"
+  "en": "The officials our security doctrine takes.",
+  "zh": "我们的安全方针所需的官员。"
  },
  "te_ct_doctrine_intelligence_desc": {
   "en": "We put informants among the groups. Each level of [concept_te_ct_effort], once ready, adds #v 12%#! to the [concept_te_ct_foil], 4% to the chance that an organization is exposed, and #v 0.3#! [concept_te_ct_resentment] a month. The Resentment is doubled under $law_guaranteed_liberties$ or $law_strong_privacy_rights$, and halved under $law_intrusive_surveillance$.",
@@ -15286,6 +15394,22 @@
  "te_declare_non_alignment_desc": {
   "en": "[GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName] each lead a camp, and both would like us in theirs. We can declare [concept_te_non_alignment] and deal with both.",
   "zh": "[GetGlobalVariable('te_spr_a').GetCountry.GetName]和[GetGlobalVariable('te_spr_b').GetCountry.GetName]各领一个阵营，都希望我们加入自己这一边。我们可以宣布[concept_te_non_alignment]，同时与双方打交道。"
+ },
+ "te_df_back_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has declared that it will vote for us if we ask to join its union.",
+  "zh": "[INITIATOR_COUNTRY.GetName]已宣布，如果我们请求加入其联盟，它将投赞成票。"
+ },
+ "te_df_back_action_desc": {
+  "en": "Declare that we will vote for this country if it asks to join our union. It joins only with the [concept_te_union_consent].",
+  "zh": "宣布如果该国请求加入我们的联盟，我们将投赞成票。它只有获得[concept_te_union_consent]才能加入。"
+ },
+ "te_df_oppose_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has declared that it will vote against us if we ask to join its union.",
+  "zh": "[INITIATOR_COUNTRY.GetName]已宣布，如果我们请求加入其联盟，它将投反对票。"
+ },
+ "te_df_oppose_action_desc": {
+  "en": "Declare that we will vote against this country if it asks to join our union. It joins only with the [concept_te_union_consent].",
+  "zh": "宣布如果该国请求加入我们的联盟，我们将投反对票。它只有获得[concept_te_union_consent]才能加入。"
  },
  "te_direct_construction_base_modifier_desc": {
   "en": "With the Free Market Construction game rule off, every country gets this construction on top of what its Construction Sites provide, so a country without any can still build them.",
@@ -15523,6 +15647,18 @@
   "en": "• When the treaty enters into force, the whole sum moves from the source country's treasury to the target country's.\\n• The target country then pays back the sum in equal monthly parts over #v 20#! years, with interest. The interest rate is set at signing and never changes: the source country's own rate plus #v 1#! percentage point, between #v 2%#! and #v 9%#!. The treaty draft shows the rate and the first payment.\\n• The debt remains if the treaty ends.\\n• While the target country is in [concept_default], it pays nothing, and the interest is added to the debt.\\n• While the two countries are at war, nothing is paid and no interest is charged.",
   "zh": "• 条约生效时，全部款项从来源国的国库转入目标国的国库。\\n• 此后目标国在#v 20#!年内每月等额偿还本金，并支付利息。利率在签署时确定且永不变动：来源国自身的利率加#v 1#!个百分点，最低#v 2%#!，最高#v 9%#!。条约草案会显示利率和首次付款。\\n• 即使条约终止，债务依然存在。\\n• 目标国处于[concept_default]状态时不支付任何款项，利息计入债务。\\n• 两国交战期间，不支付任何款项，也不计利息。"
  },
+ "te_grid_cut_rebels_modifier_desc": {
+  "en": "Rebels have felled the pylons, and repair crews won't go out without an escort.",
+  "zh": "叛军砍倒了输电铁塔，没有护卫，抢修队不肯出工。"
+ },
+ "te_grid_cut_sabotage_modifier_desc": {
+  "en": "Somebody knew which towers to bring down, and when nobody would be watching.",
+  "zh": "有人知道该放倒哪几座铁塔，也知道什么时候无人看守。"
+ },
+ "te_grid_cut_weather_modifier_desc": {
+  "en": "Overloaded lines sagged and failed, and the crews are still finding the breaks.",
+  "zh": "超负荷的线路下垂、断电，抢修队还在查找断点。"
+ },
  "te_hist_since": {
   "en": "#lore History available since [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!",
   "zh": "#lore 自[Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0]起可查阅历史。#!"
@@ -15626,6 +15762,10 @@
  "te_io_title": {
   "en": "International Organizations",
   "zh": "国际组织"
+ },
+ "te_io_vetoed": {
+  "en": "\\nVetoed by [ScriptContainer.MakeScope.Var('te_io_vt').GetCountry.GetNameNoFlag].",
+  "zh": "\\n被[ScriptContainer.MakeScope.Var('te_io_vt').GetCountry.GetNameNoFlag]否决。"
  },
  "te_jmap_area": {
   "en": "Area",
@@ -15864,8 +16004,8 @@
   "zh": "为某一组织着色。成员为深绿色，随成员加入的附属国为浅绿色，组织所针对的国家为红色。琥珀色条纹标示组织正在表决接纳、开除或采取行动的国家。在组织窗口中某个组织页面上点击地图按钮即可选中该组织。在选中组织之前此按钮不可用。"
  },
  "te_jmap_pick_ownership_desc": {
-  "en": "Color each state by who holds most of its capital, the levels of the buildings that earn for an owner: private owners gold, their own workers green, the state red. The color is full where one holds them all and pale at 40%. Subsistence farms, government buildings and the ownership buildings (financial districts, manor houses, company headquarters) are left out. Counted once a year.",
-  "zh": "按谁持有各地区的大部分资本着色，即为所有者带来收益的建筑的等级：私人所有者为金，其自己的工人为绿，国家为红。某一方全部持有时为全色，降至40%时为淡色。自给农场、政府建筑和所有权建筑（金融区、庄园宅邸、公司总部）不计入。每年统计一次。"
+  "en": "Color each state by who holds most of its capital, the levels of the buildings that earn for an owner: private owners gold, their own workers green, the state red. The color is full where one holds them all and pale at 40%. Subsistence farms, government buildings, Urban Centers and the ownership buildings (financial districts, manor houses, company headquarters) are left out. Counted once a year.",
+  "zh": "按谁持有各地区的大部分资本着色，即为所有者带来收益的建筑的等级：私人所有者为金，其自己的工人为绿，国家为红。某一方全部持有时为全色，降至40%时为淡色。自给农场、政府建筑、城市中心和所有权建筑（金融区、庄园宅邸、公司总部）不计入。每年统计一次。"
  },
  "te_jmap_pick_political_models_desc": {
   "en": "Color each country by its political model at the last census of models, in the colors of the Cultural Hegemony panel's model chart.",
@@ -15916,8 +16056,8 @@
   "zh": "按各地区在$te_pa_system_name$下与本国其余地区最大的不同之处着色：农业为绿，工业为蓝，城镇工作为橙，奴隶为暗红，其他文化为紫罗兰，其他信仰为金。地区与本国相近时颜色较淡，其分歧达到1时为全色，超过之后它会承受离群地区的拖累。每年统计一次，适用于拥有四个及以上已整合地区的国家。"
  },
  "te_jmap_pick_resistance_desc": {
-  "en": "Color each occupied country by its Resistance, pale to deep violet, on a fixed scale from 0 to 100. From 20 it costs the occupier [concept_war_support], supplies and morale. States taken from a country at 40 or more stay bitter for years. A country that isn't resisting an occupier is pale.\\nAmber stripes mark a country at war that others are sending arms.",
-  "zh": "按各被占领国家的抵抗着色，由浅色至深紫色，刻度固定为0至100。自20起，它会使占领国损失[concept_war_support]、补给和士气。抵抗达到40或更高时从某国夺取的地区，会怨恨多年。没有抵抗占领国的国家为淡色。\\n琥珀色条纹标示他国正向其输送武器的交战国。"
+  "en": "Color each occupied state by its own Resistance, pale to deep violet, on a fixed scale from 0 to 100. From 20 it costs the occupier [concept_war_support], supplies and morale. A state taken in the peace at 40 or more stays bitter for years. Every other state is pale.\\nAmber stripes mark an occupied state that foreign arms have reached.",
+  "zh": "按各被占领地区自身的抵抗着色，由浅色至深紫色，刻度固定为0至100。自20起，它会使占领国损失[concept_war_support]、补给和士气。在和约中被夺走时抵抗达到40或更高的地区，会怨恨多年。其他地区均为淡色。\\n琥珀色条纹标示外国武器已经抵达的被占领地区。"
  },
  "te_jmap_pick_sex_balance_desc": {
   "en": "Color each state by its men per 100 women aged 20 to 59 in the last census. The midpoint is even, 100.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sex_lo')|0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sex_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sex_balance_colors', 'te_jmap_color_in_force_mid' )]",
@@ -16343,6 +16483,22 @@
   "en": "Public Confidence Shaken",
   "zh": "公众信心受到动摇"
  },
+ "te_lend_lease": {
+  "en": "Lend-Lease",
+  "zh": "租借"
+ },
+ "te_lend_lease_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] sends weapons to [TARGET_COUNTRY.GetNameNoFormatting] and asks no payment",
+  "zh": "[SOURCE_COUNTRY.GetNameNoFormatting]向[TARGET_COUNTRY.GetNameNoFormatting]运送武器，分文不取"
+ },
+ "te_lend_lease_desc": {
+  "en": "A country outside the world war supplies one that is fighting it with weapons, and leaves the bill unpaid.",
+  "zh": "一个置身世界大战之外的国家向参战国供应武器，账款暂不结清。"
+ },
+ "te_lend_lease_effects_desc": {
+  "en": "• The source country ships small arms, ammunition, artillery, tanks and aeroplanes to the target's [concept_market]. The target gets up to [GetPlayer.MakeScope.ScriptValue('te_sh_share')|%0] of what its market uses of each, and the source sends no more than [GetPlayer.MakeScope.ScriptValue('te_sh_made_share')|%0] of what its own market makes.\\n• The source buys the goods at home. What they sell for in the target's market goes back to the target's [concept_treasury] each month. A year of goods is worth at most [GetPlayer.MakeScope.ScriptValue('te_ll_budget_rate')|%0] of the source's [concept_gdp], shared by all the countries it lends to.\\n• The goods need a route: a port on each side or a common border, and two separate markets. The amounts are reviewed each month.\\n• The agreement ends when the target leaves the world war or the source joins it.",
+  "zh": "• 来源国将轻武器、弹药、火炮、坦克和飞机运往目标国的[concept_market]。每种商品目标国最多可得到其市场使用量的[GetPlayer.MakeScope.ScriptValue('te_sh_share')|%0]，来源国送出的数量不超过本国市场产量的[GetPlayer.MakeScope.ScriptValue('te_sh_made_share')|%0]。\\n• 来源国在国内购买这些商品。它们在目标国市场上的售价所得每月归还目标国的[concept_treasury]。一年的商品价值至多为来源国[concept_gdp]的[GetPlayer.MakeScope.ScriptValue('te_ll_budget_rate')|%0]，由其出借对象共享。\\n• 商品需要运输路线：双方各有港口或拥有共同边界，并分属两个独立市场。数量每月复核。\\n• 当目标国退出世界大战或来源国参战时，协议终止。"
+ },
  "te_lum_artists": {
   "en": "Resident Artists",
   "zh": "常驻艺术家"
@@ -16527,9 +16683,25 @@
   "en": "While a singer of note lives in a country, it has #P +5%#! $state_loyalists_from_political_movements_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
   "zh": "一位知名歌手居住在一国时，该国获得#P +5%#! $state_loyalists_from_political_movements_mult$。这是在每位同类[concept_te_luminary]所提供加成之外的加成。"
  },
+ "te_mob_call_decision_desc": {
+  "en": "Our army is built from trained soldiers and guided weapons, and few civilians are drafted. In a long war we can call up the rest.",
+  "zh": "我军由训练有素的士兵和制导武器组成，很少征召平民。若战争旷日持久，我们可以征召其余的人。"
+ },
+ "te_mob_end_decision_desc": {
+  "en": "The men and women called up for this war can go home before it is over.",
+  "zh": "为这场战争应征入伍的男女可以在战争结束前回家。"
+ },
  "te_month_may": {
   "en": "May",
   "zh": "5月"
+ },
+ "te_mw_breakthrough_modifier_desc": {
+  "en": "Our side's armies are far stronger than all our enemies' together, and with guided weapons we take more ground after each victory.",
+  "zh": "我方陆军远强于所有敌军的总和，凭借制导武器，我们每次胜利后能攻占更多土地。"
+ },
+ "te_nct_first_traders_desc": {
+  "en": "Merchants use the new Trade Centers before their offices are fully staffed.",
+  "zh": "商人们在办事处尚未满员时就用上了新的贸易中心。"
  },
  "te_neutrality": {
   "en": "Neutrality",
@@ -16771,10 +16943,6 @@
   "en": "Debris in Earth orbit makes every launch riskier, every mission slower and every orbital building less productive. It scales with the [concept_orbital_debris] index and clears as the debris does.",
   "zh": "地球轨道上的碎片使每次发射风险更高，每项任务更慢，每座轨道建筑生产率更低。其强度随[concept_orbital_debris]指数而变，碎片清除后随之消退。"
  },
- "te_orbital_network_disrupted_desc": {
-  "en": "An anti-satellite strike destroyed our satellites. Our forces have lost their reconnaissance and links, and our space program its tracking network, until replacements are launched.",
-  "zh": "一次反卫星打击摧毁了我们的卫星。在替代卫星发射之前，我们的部队失去了侦察和通信链路，太空计划失去了跟踪网络。"
- },
  "te_party_apra": {
   "en": "APRA",
   "zh": "阿普拉党"
@@ -16823,6 +16991,10 @@
   "en": "Kuomintang",
   "zh": "国民党"
  },
+ "te_party_led_unions_shift_desc": {
+  "en": "The ruling party appoints the leaders of the unions, and they answer to it.",
+  "zh": "工会领导人由执政党任命，并对其负责。"
+ },
  "te_party_left": {
   "en": "Left Party",
   "zh": "左翼党"
@@ -16862,6 +17034,10 @@
  "te_party_united": {
   "en": "United Party",
   "zh": "统一党"
+ },
+ "te_party_views": {
+  "en": "Views of its leader and members on the party's positions",
+  "zh": "其领袖与党员对本党立场的看法"
  },
  "te_party_vvd": {
   "en": "VVD",
@@ -16939,6 +17115,10 @@
   "en": "The bloc's scientific congress set its members' laboratories a common program of research.",
   "zh": "集团的科学大会为成员的实验室制定了共同的研究计划。"
  },
+ "te_plutonium_works_idle_desc": {
+  "en": "The works make only the plutonium that is needed now, and buy fewer goods.",
+  "zh": "钚工厂只生产当前所需的钚，采购的商品也减少。"
+ },
  "te_pm_retooling": {
   "en": "Production Method Retooling",
   "zh": "生产方式更换中"
@@ -17012,8 +17192,8 @@
   "zh": "[INITIATOR_COUNTRY.GetName]正在为[TARGET_COUNTRY.GetName]的战争输送武器和金钱。"
  },
  "te_px_arms_action_desc": {
-  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
-  "zh": "不参战而武装一个正在交战的国家。战争持续期间，受援国的军队以外国军火作战，其[concept_treasury]每月从我方收到资金。若它遭到占领，这些武器还会提高其[concept_te_resistance]。所有人都能看到是谁在输送。一个国家同一时间只能武装一个其他国家或一场[concept_te_rebellion]。"
+  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. Part of the help is weapons, shipped from our market where goods can reach it. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "zh": "不参战而武装一个正在交战的国家。战争持续期间，受援国的军队以外国军火作战，其[concept_treasury]每月从我方收到资金。援助的一部分是武器，在商品能够运达的情况下从我方市场运出。若它遭到占领，这些武器还会提高其[concept_te_resistance]。所有人都能看到是谁在输送。一个国家同一时间只能武装一个其他国家或一场[concept_te_rebellion]。"
  },
  "te_px_arms_action_effect_desc_first": {
   "en": "[COUNTRY.GetAdjectiveNoFlag] sends arms to [TARGET_COUNTRY.GetName]",
@@ -17036,8 +17216,8 @@
   "zh": "我们战争之外的国家正向我们送来武器、弹药和教官。"
  },
  "te_px_offer_action_desc": {
-  "en": "Offer to arm a country that is at war, without joining the war. If it accepts, its army fights with Foreign Arms while the war lasts, and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
-  "zh": "不参战而向一个正在交战的国家提议提供武器。若对方接受，战争持续期间其军队以外国军火作战，其[concept_treasury]每月从我方收到资金。若它遭到占领，这些武器还会提高其[concept_te_resistance]。所有人都能看到是谁在输送。一个国家同一时间只能武装一个其他国家或一场[concept_te_rebellion]。"
+  "en": "Offer to arm a country that is at war, without joining the war. If it accepts, its army fights with Foreign Arms while the war lasts, and its [concept_treasury] receives money from ours each month. Part of the help is weapons, shipped from our market where goods can reach it. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "zh": "不参战而向一个正在交战的国家提议提供武器。若对方接受，战争持续期间其军队以外国军火作战，其[concept_treasury]每月从我方收到资金。援助的一部分是武器，在商品能够运达的情况下从我方市场运出。若它遭到占领，这些武器还会提高其[concept_te_resistance]。所有人都能看到是谁在输送。一个国家同一时间只能武装一个其他国家或一场[concept_te_rebellion]。"
  },
  "te_px_offer_action_effect_desc_first": {
   "en": "We offer arms to [TARGET_COUNTRY.GetName]",
@@ -17391,6 +17571,14 @@
   "en": "Debris cut into the elevator's tether. The climbers run on the undamaged strands at half their rate until the ribbon is re-laid.",
   "zh": "碎片割伤了太空电梯的缆索。在缆索重新铺设之前，攀升器只能以一半的速度沿完好的缆股运行。"
  },
+ "te_sat_network": {
+  "en": "Satellite Network",
+  "zh": "卫星网络"
+ },
+ "te_sat_network_desc": {
+  "en": "Satellites show the armies where the enemy is and carry their orders.",
+  "zh": "卫星向陆军指明敌人的位置，并传达他们的命令。"
+ },
  "te_seabed_administer_claims_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] no longer administers our [concept_seabed_claim]s. We keep our own share again from the next sharing. Licenses it built on our claims still count against our share.",
   "zh": "[INITIATOR_COUNTRY.GetName]不再管理我们的[concept_seabed_claim]。从下一次分配起，我们重新保有自己的份额。其在我们的主张上建立的许可仍计入我们的份额。"
@@ -17558,6 +17746,38 @@
  "te_seabed_tender_inquiry_desc": {
   "en": "The mine's support fleet is in port while an inquiry looks into the loss of one of its vessels.",
   "zh": "矿场的支援船队停在港内，等待一场针对其一艘船只损失的调查。"
+ },
+ "te_seat_art_purchase_desc": {
+  "en": "What the state's cultural programs buy, set by how many of them run.",
+  "zh": "国家的文化项目采购的商品，数额取决于运行中的项目数量。"
+ },
+ "te_seat_haze_fuel_purchase_desc": {
+  "en": "What our Aerosol Injection fleet buys, set by how much of it flies.",
+  "zh": "我国气溶胶注入机队采购的商品，数额取决于其出动规模。"
+ },
+ "te_seat_haze_purchase_desc": {
+  "en": "What our Aerosol Injection fleet buys, set by how much of it flies.",
+  "zh": "我国气溶胶注入机队采购的商品，数额取决于其出动规模。"
+ },
+ "te_seat_nuclear_purchase_desc": {
+  "en": "What the upkeep of our nuclear weapons buys, set by the arsenal and its posture.",
+  "zh": "维护我国核武器所需采购的商品，数额取决于核武库及其态势。"
+ },
+ "te_seat_program_purchase_desc": {
+  "en": "What our nuclear weapons program buys, set by its funding steps.",
+  "zh": "我国核武器计划采购的商品，数额取决于其经费档次。"
+ },
+ "te_seat_program_steel_purchase_desc": {
+  "en": "What our nuclear weapons program buys, set by its funding steps.",
+  "zh": "我国核武器计划采购的商品，数额取决于其经费档次。"
+ },
+ "te_seat_shelter_purchase_desc": {
+  "en": "What our civil defense buys to build and stock its shelters, set by our population.",
+  "zh": "我国民防系统为修建和储备防空洞而采购的商品，数额取决于人口。"
+ },
+ "te_seat_station_purchase_desc": {
+  "en": "What our Antarctic research station takes to keep running.",
+  "zh": "维持我国南极研究站运转所需的商品。"
  },
  "te_security_cooperation": {
   "en": "Security Cooperation",
@@ -17735,6 +17955,34 @@
   "en": "• $te_support_for_entry_tt$\\n• Improves relations over time (at most +20).\\n• Ends once the target country sits in every organization where the source country could vote for it, or if the two go to war.",
   "zh": "• $te_support_for_entry_tt$\\n• 关系逐渐改善（最多+20）。\\n• 一旦目标国家已加入来源国家本可为其投票的所有组织，或两国开战，即告终止。"
  },
+ "te_sx_bite": {
+  "en": "Sanctioned",
+  "zh": "受到制裁"
+ },
+ "te_sx_bite_desc": {
+  "en": "Other countries keep [concept_te_sanctions] on this one. The larger their share of the world's economy, the stronger this is.",
+  "zh": "其他国家对该国维持[concept_te_sanctions]。这些国家在世界经济中所占份额越大，此效果越强。"
+ },
+ "te_sx_defiant": {
+  "en": "Defying the Sanctions",
+  "zh": "无视制裁"
+ },
+ "te_sx_defiant_desc": {
+  "en": "The government has told the country that it will not be moved by sanctions.",
+  "zh": "政府已告知全国，绝不会因制裁而动摇。"
+ },
+ "te_sx_seeks_terms_desc": {
+  "en": "The government has asked those who sanction us for their terms.",
+  "zh": "政府已向制裁我们的国家询问条件。"
+ },
+ "te_sx_upkeep": {
+  "en": "Sanctions with a Cause",
+  "zh": "有正当理由的制裁"
+ },
+ "te_sx_upkeep_desc": {
+  "en": "[concept_te_sanctions] cost 25% of what an [concept_embargo] does. This is the rest, given back.",
+  "zh": "[concept_te_sanctions]的花费是[concept_embargo]的25%。此处是返还的其余部分。"
+ },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",
   "zh": "我国陆军超过了我们在$forced_disarmament$中接受的营数上限。和平时期超出上限的每个月都会增加[concept_infamy]：军队达到上限两倍时为#v 1#!，最多#v 1.5#!，直到我国恶名达到#v 50#!。我国恶名的消退也更慢。缩减兵营即可遵守条约。"
@@ -17806,6 +18054,22 @@
  "te_ta_un_support_paid_desc": {
   "en": "We pay for United Nations missions abroad under our $te_un_mission_support$ treaties.",
   "zh": "我们依据$te_un_mission_support$条约为海外的联合国特派团出资。"
+ },
+ "te_tv_away_modifier_desc": {
+  "en": "No camera goes to the front without the government's leave.",
+  "zh": "未经政府许可，任何摄像机不得上前线。"
+ },
+ "te_tv_protest_modifier_desc": {
+  "en": "Our people see how we fight this war, and more of them join the peace movement.",
+  "zh": "我国人民看到了我们如何打这场战争，越来越多的人加入和平运动。"
+ },
+ "te_tv_reporters_modifier_desc": {
+  "en": "Reporters travel with our troops and see what the officers show them.",
+  "zh": "记者随我军行动，看到军官让他们看的东西。"
+ },
+ "te_tv_row": {
+  "en": "War in the News: [Country.MakeScope.ScriptValue('te_tv_cost')|+=2] [concept_war_support] a week",
+  "zh": "新闻中的战争：每周[Country.MakeScope.ScriptValue('te_tv_cost')|+=2][concept_war_support]"
  },
  "te_ui_cancel": {
   "en": "Cancel",

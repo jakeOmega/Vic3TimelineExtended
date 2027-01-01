@@ -125,6 +125,7 @@ types te_luminaries_types
 				elide = right
 				align = left|nobaseline
 				using = te_nation_fontsize_row
+				fontsize_min = 13
 				tooltip = "te_lum_gives_tt"
 				text = "te_lum_effect"
 			}
@@ -136,10 +137,12 @@ types te_luminaries_types
 				elide = right
 				align = left|nobaseline
 				using = te_nation_fontsize_row
+				fontsize_min = 13
 				tooltip = "te_lum_gives_tt"
 				text = "te_lum_effect_now"
 			}
 			textbox = {
+				visible = "[Not( EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_state').GetValue, '(CFixedPoint)3' ) )]"
 				position = { 94 66 }
 				autoresize = yes
 				max_width = 362
@@ -147,6 +150,19 @@ types te_luminaries_types
 				align = left|nobaseline
 				using = te_nation_fontsize_row
 				fontsize_min = 13
+				text = "te_lum_status"
+			}
+			### Kept In: what keeps them, and what they give, on hover.
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_state').GetValue, '(CFixedPoint)3' )]"
+				position = { 94 66 }
+				autoresize = yes
+				max_width = 362
+				elide = right
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				tooltip = "te_lum_status_kept_tt"
 				text = "te_lum_status"
 			}
 		}
@@ -500,7 +516,7 @@ types te_luminaries_types
 					}
 					blockoverride "fig" {
 						fontsize_min = 11
-						text = "te_lum_ov_pio_fig"
+						text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_lum_bonus_astro'), '(CFixedPoint)0' ), 'te_lum_ov_pio_fig', 'te_lum_empty' )]"
 					}
 				}
 				te_nation_ov_cell = {
@@ -1206,17 +1222,12 @@ types te_luminaries_types
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).End )]"
 							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).End )]"
 							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_pay_now'), '(CFixedPoint)1' )]"
-							tooltip = "[Concatenate( Localize('te_lum_pay_soft_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).End ) )]"
+							tooltip = "[Concatenate( Localize('te_lum_pay_soft_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).End ) ) )]"
 						}
 						blockoverride "view_text" {
 							text = "te_lum_pay_soft"
 						}
 					}
-				}
-				te_nation_note = {
-					minimumsize = { 1050 -1 }
-					maximumsize = { 1050 -1 }
-					text = "te_lum_note"
 				}
 				widget = {
 					size = { 1050 30 }

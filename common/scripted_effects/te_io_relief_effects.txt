@@ -201,11 +201,6 @@ te_io_rc_appeal = {
 		}
 		save_scope_as = te_io_c
 	}
-	every_in_list = {
-		variable = te_io_m
-		limit = { is_player = no }
-		te_io_rc_ai_gives = yes
-	}
 	te_io_rc_send = yes
 	te_io_rc_tell = { MSG = te_io_msg_appeal }
 	# Those struck hear of it too, members or not.
@@ -236,9 +231,15 @@ te_io_rc_kind = {
 # A month of it: what comes in, and what that does. Each giver and the country helped think better of each other.
 # Scope: organization with an appeal, saved as te_io_o.
 te_io_rc_send = {
+	var:te_io_rca = { save_scope_as = te_io_rc_to }  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_rc_month and te_io_rc_appeal test it first
+	# Every month: a war may have begun since the last, or an enemy joined.
+	every_in_list = {
+		variable = te_io_m
+		limit = { is_player = no }
+		te_io_rc_ai_gives = yes
+	}
 	set_variable = { name = te_io_rcw value = te_io_rc_share }
 	set_variable = { name = te_io_rcm value = te_io_rc_met }
-	var:te_io_rca = { save_scope_as = te_io_rc_to }  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_rc_month and te_io_rc_appeal test it first
 	every_in_list = {
 		variable = te_io_m
 		limit = { te_io_rc_gives = yes }

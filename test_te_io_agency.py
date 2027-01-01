@@ -228,6 +228,15 @@ class MeansTest(unittest.TestCase):
         self.assertIn("name = te_io_saq_$M$ value = te_io_sa_start_part", flat(block(EFFECTS, "te_io_sa_start_milestone")))
 
 
+class ChoiceTest(unittest.TestCase):
+    def test_a_choice_to_pay_counts_from_the_next_month(self):
+        """Paying double on the last day of a month alone counted as a month of it."""
+        buttons = (ROOT / "common/scripted_guis/te_io_agency_sguis.txt").read_text(encoding="utf-8-sig")
+        self.assertNotIn("te_io_sa_split", buttons)
+        for button in ("none", "share", "double"):
+            self.assertIn("from next month", LOC[f"te_io_sa_btn_{button}_tt"])
+
+
 class ProgramTest(unittest.TestCase):
     def test_the_running_programs_figures_are_the_methods(self):
         for name, mission, tier in (("earth_orbit", 1, "= 1"), ("moon_mission", 2, "= 2"), ("mars_mission", 3, ">= 3")):
@@ -252,7 +261,7 @@ class ProgramTest(unittest.TestCase):
             self.assertIn(f"name = te_io_sap_{m} value = 0", block(EFFECTS, "te_io_sa_draft"))
             self.assertIn(f"te_io_sa_part_{m} = {{ value = var:te_io_saq_{m} }}", VALUES)
             self.assertIn(f"divide = sr_{m}_goal", VALUES)
-            self.assertIn(f"te_io_sa_ms_{m}_t", LOC["te_io_sa_marks"])
+            self.assertIn(f"te_io_sa_ms_{m}_t", LOC[f"te_io_sa_ms_{m}_line"])  # a cell with a bar for each since 2027-01-01, no more one line for all
 
     def test_research_speed_comes_in_full_beside_the_part(self):
         """part x the reward's own speed + the rest of it, in hundredths."""
@@ -285,6 +294,24 @@ class HookTest(unittest.TestCase):
         self.assertEqual(DECISIONS.count("te_io_sa_may_run = yes"), 1)
         self.assertIn("te_io_sa_hosts = no", DECISIONS)
         self.assertIn("is_ai = no", block(TRIGGERS, "te_io_sa_past_mars"))
+
+    def test_a_host_gets_its_progress_after_the_agency_has_ended(self):
+        drop = block(EFFECTS, "te_io_sa_drop")
+        self.assertLess(drop.index("te_io_sa_forget"), drop.index("te_io_sa_owe"), "forgetting takes what it is owed")
+        for m in MILESTONES:
+            self.assertIn(f"te_io_sa_owe = {{ M = {m} }}", drop)
+            self.assertIn(f"te_io_sa_collect_one = {{ M = {m} }}", block(EFFECTS, "te_io_sa_collect"))
+            self.assertIn(f"N = te_io_sao_{m} }}", block(EFFECTS, "te_io_sa_forget"))
+        self.assertIn("has_variable = sr_active_$M$", block(EFFECTS, "te_io_sa_collect_one"))
+        month = block(IO_EFFECTS, "te_io_month")
+        self.assertLess(month.index("te_io_dissolve = yes"), month.index("te_io_sa_collect = yes"))
+
+    def test_a_member_is_judged_by_the_agencys_mission(self):
+        """Its own program is closed, so by its own the next one is always Earth Orbit."""
+        self.assertIn("te_io_sa_next_room_with < 0", block(IO_VALUES, "te_io_why_agency"))
+        room = flat(block(VALUES, "te_io_sa_next_room_with"))
+        self.assertIn("te_io_outsider = no", room)
+        self.assertIn("limit = { scope:te_io_o.var:te_io_sam <= 1 } value = sr_ai_mission_room_moon", room)
 
     def test_an_organization_without_a_host_ends(self):
         self.assertIn("te_io_sa_over = yes", block(IO_EFFECTS, "te_io_month"))

@@ -60,7 +60,9 @@ sized to the first twelve. They are events `.13`–`.17`, after which `.20` and 
 nineteenth needs an event number of its own.
 
 A case is **moot** when its subject is gone before the ruling (Segregation repealed, the trust-busting law replaced) or the
-court no longer hears such cases. It leaves the docket and may be filed again. The war ending doesn't moot The Seized Mills.
+court no longer hears such cases. It leaves the docket and may be filed again. The war ending doesn't moot The Seized Mills,
+but Command Economy or Cooperative Ownership does, and leaving Public Schools moots The Separate Schools Case (2027-01-01).
+A notice tells the country that its case was dropped.
 A precedent also ends early once its subject is gone.
 
 ## 4. Which way the court leans

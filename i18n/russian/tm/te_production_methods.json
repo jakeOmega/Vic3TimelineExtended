@@ -1523,19 +1523,35 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "ru": "Частичное улавливание углерода (нефть: 10)"
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 14)"
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil14_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "ru": "Частичное улавливание углерода (нефть: 5)"
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 21)"
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil21_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 45)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil45_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 55)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil55_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
@@ -1571,35 +1587,67 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "ru": "Частичное улавливание углерода (нефть: 10)"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 14)"
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil14_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "ru": "Частичное улавливание углерода (нефть: 5)"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 21)"
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil21_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "ru": "Частичное улавливание углерода (нефть: 10)"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 45)"
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil45_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "ru": "Частичное улавливание углерода (нефть: 5)"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 55)"
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil55_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 14)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil14_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 21)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 45)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 55)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil55_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
@@ -1635,19 +1683,35 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "ru": "Частичное улавливание углерода (нефть: 10)"
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 14)"
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil14_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "ru": "Частичное улавливание углерода (нефть: 5)"
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 21)"
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 45)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 55)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil55_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
@@ -2819,19 +2883,35 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "ru": "Улавливание и хранение углерода (нефть: 10)"
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 14)"
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil14_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "ru": "Улавливание и хранение углерода (нефть: 5)"
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 21)"
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil21_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 45)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil45_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 55)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil55_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
@@ -2867,35 +2947,67 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "ru": "Улавливание и хранение углерода (нефть: 10)"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 14)"
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil14_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "ru": "Улавливание и хранение углерода (нефть: 5)"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 21)"
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil21_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "ru": "Улавливание и хранение углерода (нефть: 10)"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 45)"
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil45_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "ru": "Улавливание и хранение углерода (нефть: 5)"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 55)"
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil55_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 14)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil14_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 21)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 45)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 55)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil55_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
@@ -2931,19 +3043,35 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "ru": "Улавливание и хранение углерода (нефть: 10)"
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 14)"
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil14_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "ru": "Улавливание и хранение углерода (нефть: 5)"
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 21)"
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 45)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 55)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil55_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
@@ -4115,19 +4243,35 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "ru": "Усовершенствованное улавливание углерода (нефть: 10)"
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 14)"
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil14_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "ru": "Усовершенствованное улавливание углерода (нефть: 5)"
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 21)"
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil21_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 45)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil45_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 55)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil55_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
@@ -4163,35 +4307,67 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "ru": "Усовершенствованное улавливание углерода (нефть: 10)"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 14)"
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil14_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "ru": "Усовершенствованное улавливание углерода (нефть: 5)"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 21)"
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil21_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "ru": "Усовершенствованное улавливание углерода (нефть: 10)"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 45)"
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil45_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "ru": "Усовершенствованное улавливание углерода (нефть: 5)"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 55)"
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil55_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 14)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil14_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 21)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 45)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 55)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil55_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
@@ -4227,19 +4403,35 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "ru": "Усовершенствованное улавливание углерода (нефть: 10)"
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 14)"
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil14_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "ru": "Усовершенствованное улавливание углерода (нефть: 5)"
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 21)"
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 45)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 55)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil55_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
@@ -5258,6 +5450,54 @@
  "pm_continuous_processing": {
   "en": "Continuous Processing",
   "ru": "Непрерывная обработка"
+ },
+ "pm_contracted_services_building_automotive_industry": {
+  "en": "Contracted Services",
+  "ru": "Услуги по договору"
+ },
+ "pm_contracted_services_building_electrics_industry": {
+  "en": "Contracted Services",
+  "ru": "Услуги по договору"
+ },
+ "pm_contracted_services_building_electrics_industry_appliances": {
+  "en": "Contracted Services",
+  "ru": "Услуги по договору"
+ },
+ "pm_contracted_services_building_electrics_industry_radio": {
+  "en": "Contracted Services",
+  "ru": "Услуги по договору"
+ },
+ "pm_contracted_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Contracted Services",
+  "ru": "Услуги по договору"
+ },
+ "pm_contracted_services_building_food_industry": {
+  "en": "Contracted Services",
+  "ru": "Услуги по договору"
+ },
+ "pm_contracted_services_building_motor_industry": {
+  "en": "Contracted Services",
+  "ru": "Услуги по договору"
+ },
+ "pm_contracted_services_building_robotics_industry": {
+  "en": "Contracted Services",
+  "ru": "Услуги по договору"
+ },
+ "pm_contracted_services_building_software_industry": {
+  "en": "Contracted Services",
+  "ru": "Услуги по договору"
+ },
+ "pm_contracted_services_building_steel_mill": {
+  "en": "Contracted Services",
+  "ru": "Услуги по договору"
+ },
+ "pm_contracted_services_building_synthetics_plant_opium": {
+  "en": "Contracted Services",
+  "ru": "Услуги по договору"
+ },
+ "pm_contracted_services_building_tooling_workshop": {
+  "en": "Contracted Services",
+  "ru": "Услуги по договору"
  },
  "pm_cordoba_railway_alta_gracia_works": {
   "en": "Córdoba Railway Alta Gracia Works",
@@ -6355,6 +6595,54 @@
   "en": "Integrated Optical Chip Networks",
   "ru": "Интегральные оптические чиповые сети"
  },
+ "pm_integrated_services_building_automotive_industry": {
+  "en": "Integrated Services",
+  "ru": "Интегрированные услуги"
+ },
+ "pm_integrated_services_building_electrics_industry": {
+  "en": "Integrated Services",
+  "ru": "Интегрированные услуги"
+ },
+ "pm_integrated_services_building_electrics_industry_appliances": {
+  "en": "Integrated Services",
+  "ru": "Интегрированные услуги"
+ },
+ "pm_integrated_services_building_electrics_industry_radio": {
+  "en": "Integrated Services",
+  "ru": "Интегрированные услуги"
+ },
+ "pm_integrated_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Integrated Services",
+  "ru": "Интегрированные услуги"
+ },
+ "pm_integrated_services_building_food_industry": {
+  "en": "Integrated Services",
+  "ru": "Интегрированные услуги"
+ },
+ "pm_integrated_services_building_motor_industry": {
+  "en": "Integrated Services",
+  "ru": "Интегрированные услуги"
+ },
+ "pm_integrated_services_building_robotics_industry": {
+  "en": "Integrated Services",
+  "ru": "Интегрированные услуги"
+ },
+ "pm_integrated_services_building_software_industry": {
+  "en": "Integrated Services",
+  "ru": "Интегрированные услуги"
+ },
+ "pm_integrated_services_building_steel_mill": {
+  "en": "Integrated Services",
+  "ru": "Интегрированные услуги"
+ },
+ "pm_integrated_services_building_synthetics_plant_opium": {
+  "en": "Integrated Services",
+  "ru": "Интегрированные услуги"
+ },
+ "pm_integrated_services_building_tooling_workshop": {
+  "en": "Integrated Services",
+  "ru": "Интегрированные услуги"
+ },
  "pm_intel_ronler_acres": {
   "en": "Intel Ronler Acres Campus",
   "ru": "Кампус Intel «Ронлер-Эйкрс»"
@@ -7291,6 +7579,10 @@
   "en": "Local Recognition",
   "ru": "Местная узнаваемость"
  },
+ "pm_no_business_services": {
+  "en": "In-House Services",
+  "ru": "Собственные службы"
+ },
  "pm_no_carbon_capture_aeroplanes": {
   "en": "No Carbon Capture",
   "ru": "Без улавливания углерода"
@@ -7850,6 +8142,54 @@
  "pm_oriental_dev_kunsan_granary": {
   "en": "Oriental Development Kunsan Granary",
   "ru": "Зернохранилище «Ориентал Девелопмент» в Кунсане"
+ },
+ "pm_outsourced_services_building_automotive_industry": {
+  "en": "Outsourced Services",
+  "ru": "Услуги на аутсорсинге"
+ },
+ "pm_outsourced_services_building_electrics_industry": {
+  "en": "Outsourced Services",
+  "ru": "Услуги на аутсорсинге"
+ },
+ "pm_outsourced_services_building_electrics_industry_appliances": {
+  "en": "Outsourced Services",
+  "ru": "Услуги на аутсорсинге"
+ },
+ "pm_outsourced_services_building_electrics_industry_radio": {
+  "en": "Outsourced Services",
+  "ru": "Услуги на аутсорсинге"
+ },
+ "pm_outsourced_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Outsourced Services",
+  "ru": "Услуги на аутсорсинге"
+ },
+ "pm_outsourced_services_building_food_industry": {
+  "en": "Outsourced Services",
+  "ru": "Услуги на аутсорсинге"
+ },
+ "pm_outsourced_services_building_motor_industry": {
+  "en": "Outsourced Services",
+  "ru": "Услуги на аутсорсинге"
+ },
+ "pm_outsourced_services_building_robotics_industry": {
+  "en": "Outsourced Services",
+  "ru": "Услуги на аутсорсинге"
+ },
+ "pm_outsourced_services_building_software_industry": {
+  "en": "Outsourced Services",
+  "ru": "Услуги на аутсорсинге"
+ },
+ "pm_outsourced_services_building_steel_mill": {
+  "en": "Outsourced Services",
+  "ru": "Услуги на аутсорсинге"
+ },
+ "pm_outsourced_services_building_synthetics_plant_opium": {
+  "en": "Outsourced Services",
+  "ru": "Услуги на аутсорсинге"
+ },
+ "pm_outsourced_services_building_tooling_workshop": {
+  "en": "Outsourced Services",
+  "ru": "Услуги на аутсорсинге"
  },
  "pm_panama_company_culebra_cut": {
   "en": "Panama Company Culebra Cut",
@@ -8983,6 +9323,10 @@
   "en": "Tata Jamshedpur Works",
   "ru": "Заводы Тата в Джамшедпуре"
  },
+ "pm_te_automated_reprocessing": {
+  "en": "Automated Reprocessing",
+  "ru": "Автоматизированная переработка"
+ },
  "pm_te_construction_market_base": {
   "en": "Basic Construction Market",
   "ru": "Базовый рынок строительства"
@@ -8994,6 +9338,18 @@
  "pm_te_pa_works_none": {
   "en": "No Works Purchasing",
   "ru": "Без закупок для строительных работ"
+ },
+ "pm_te_production_piles": {
+  "en": "Production Piles",
+  "ru": "Промышленные атомные котлы"
+ },
+ "pm_te_production_reactors": {
+  "en": "Production Reactors",
+  "ru": "Реакторы-наработчики"
+ },
+ "pm_te_seat_of_government": {
+  "en": "Government Offices",
+  "ru": "Правительственные учреждения"
  },
  "pm_teletype_communications": {
   "en": "Teletype Communications",
@@ -9746,6 +10102,54 @@
  "pmg_bunge_born_buenos_aires_grain_silo": {
   "en": "Bunge & Born Buenos Aires Grain Silo",
   "ru": "Зерновой элеватор «Бунге и Борн» в Буэнос-Айресе"
+ },
+ "pmg_business_services_building_automotive_industry": {
+  "en": "Business Services",
+  "ru": "Деловые услуги"
+ },
+ "pmg_business_services_building_electrics_industry": {
+  "en": "Business Services",
+  "ru": "Деловые услуги"
+ },
+ "pmg_business_services_building_electrics_industry_appliances": {
+  "en": "Business Services",
+  "ru": "Деловые услуги"
+ },
+ "pmg_business_services_building_electrics_industry_radio": {
+  "en": "Business Services",
+  "ru": "Деловые услуги"
+ },
+ "pmg_business_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Business Services",
+  "ru": "Деловые услуги"
+ },
+ "pmg_business_services_building_food_industry": {
+  "en": "Business Services",
+  "ru": "Деловые услуги"
+ },
+ "pmg_business_services_building_motor_industry": {
+  "en": "Business Services",
+  "ru": "Деловые услуги"
+ },
+ "pmg_business_services_building_robotics_industry": {
+  "en": "Business Services",
+  "ru": "Деловые услуги"
+ },
+ "pmg_business_services_building_software_industry": {
+  "en": "Business Services",
+  "ru": "Деловые услуги"
+ },
+ "pmg_business_services_building_steel_mill": {
+  "en": "Business Services",
+  "ru": "Деловые услуги"
+ },
+ "pmg_business_services_building_synthetics_plant_opium": {
+  "en": "Business Services",
+  "ru": "Деловые услуги"
+ },
+ "pmg_business_services_building_tooling_workshop": {
+  "en": "Business Services",
+  "ru": "Деловые услуги"
  },
  "pmg_bytedance_data_fortress": {
   "en": "TikTok Data Fortress",
@@ -11406,6 +11810,14 @@
  "pmg_te_pa_works": {
   "en": "Build Works",
   "ru": "Строительные работы"
+ },
+ "pmg_te_plutonium_works": {
+  "en": "Plutonium Production",
+  "ru": "Производство плутония"
+ },
+ "pmg_te_seat_of_government": {
+  "en": "State Purchases",
+  "ru": "Государственные закупки"
  },
  "pmg_tencent_seafront_towers": {
   "en": "Tencent Seafront Towers",

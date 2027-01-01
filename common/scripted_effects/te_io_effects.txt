@@ -197,6 +197,10 @@ te_io_month = {
 		}
 	}
 	every_country = {
+		limit = { has_variable = te_io_sao }
+		te_io_sa_collect = yes
+	}
+	every_country = {
 		limit = {
 			is_player = no
 			te_io_can_act = yes
@@ -1398,6 +1402,7 @@ te_io_part = {
 }
 # It gives its seat up, at the price rule 7 puts on it.
 te_io_leave = {
+	te_io_jp_walk_out = yes
 	te_io_seat_empty = yes
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_7 >= 2 }
@@ -1787,12 +1792,11 @@ te_io_ask_in = {
 		te_io_motion = { M = 1 }
 	}
 }
-# scope:te_io_mover moves that rule scope:te_io_rn become scope:te_io_rc.
-te_io_rule_move = {
+# What a motion that rule scope:te_io_rn become scope:te_io_rc would change, before it is moved.
+te_io_rule_set = {
 	scope:te_io_o = {
 		set_variable = { name = te_io_mr value = scope:te_io_rn }
 		set_variable = { name = te_io_mv value = scope:te_io_rc }
-		debug_log = "TE_ORGANIZATIONS rule_moved rule=[THIS.Var('te_io_mr').GetValue|0] to=[THIS.Var('te_io_mv').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 		te_io_rule_gain = yes
 		set_variable = { name = te_io_wx value = 0 }
 		if = {
@@ -1807,7 +1811,54 @@ te_io_rule_move = {
 			}
 		}
 	}
+}
+# scope:te_io_mover moves that rule scope:te_io_rn become scope:te_io_rc.
+te_io_rule_move = {
+	te_io_rule_set = yes
+	scope:te_io_o = {
+		debug_log = "TE_ORGANIZATIONS rule_moved rule=[THIS.Var('te_io_mr').GetValue|0] to=[THIS.Var('te_io_mv').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
 	te_io_motion = { M = 6 }
+}
+# The same by an AI member: only where the votes might carry it (te_io_ai_motion).
+te_io_ai_rule_move = {
+	te_io_rule_set = yes
+	te_io_motion_kind = { M = 6 }
+	te_io_forecast = yes
+	if = {
+		limit = {
+			scope:te_io_o = { te_io_margin_best >= 0 }
+		}
+		scope:te_io_o = { te_io_forecast_clear = yes }
+		te_io_rule_move = yes
+	}
+	else = {
+		scope:te_io_o = { te_io_forecast_clear = yes }
+		te_io_motion_kind = { M = 0 }
+		scope:te_io_o = {
+			te_io_var_forget = { N = te_io_mr }
+			te_io_var_forget = { N = te_io_mv }
+			te_io_var_forget = { N = te_io_mg }
+			te_io_var_forget = { N = te_io_wx }
+		}
+	}
+}
+# An AI's motion of kind $M$ on scope:te_io_subj: not where no split of the undecided would carry it, or the
+# members' votes go on motions that were lost before they were moved. Scope: none, with scope:te_io_o idle.
+te_io_ai_motion = {
+	te_io_motion_kind = { M = $M$ }
+	te_io_forecast = yes
+	if = {
+		limit = {
+			scope:te_io_o = { te_io_margin_best >= 0 }
+		}
+		scope:te_io_o = { te_io_forecast_clear = yes }
+		te_io_motion = { M = $M$ }
+	}
+	else = {
+		scope:te_io_o = { te_io_forecast_clear = yes }
+		te_io_motion_kind = { M = 0 }
+	}
 }
 # A member that stayed out of a call is put to the vote (rule 5), by nobody in particular.
 # Scope: organization, idle, saved as te_io_o.
@@ -2101,45 +2152,21 @@ te_io_ask_refused = {
 # Admitting, loosening and lifting an embargo take more votes for than against; deepening, expelling
 # and acting against take two for each one against. A motion about a country that
 # is no more, or is no longer where the motion found it, lapses unsaid, and so does
-# one to admit a country under an embargo with a member.
+# one to admit a country under an embargo with a member, and a league's campaign against a
+# country that no longer gives it cause (te_io_lapses). No veto is used on one that lapses.
 te_io_motion_close = {
 	set_variable = { name = te_io_mc value = 3 }
-	te_io_veto_settle = yes
 	if = {
 		limit = { var:te_io_mw ?= { is_country_alive = yes } }
 		var:te_io_mw = { save_scope_as = te_io_c }  # REVIEWED 2026-12-25 (tooltip_walk_new): the limit above tests it
 		if = {
-			limit = {
-				OR = {
-					AND = {
-						OR = {
-							var:te_io_mt = 4  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
-							var:te_io_mt = 9  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
-							var:te_io_mt = 10  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
-							var:te_io_mt = 11  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
-						}
-						NOT = { te_io_is_member = yes }
-					}
-					AND = {
-						OR = {
-							var:te_io_mt = 1  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
-							var:te_io_mt = 5  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
-							var:te_io_mt = 7  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
-						}
-						te_io_is_member = yes
-						te_io_is_church = no
-					}
-					AND = {
-						var:te_io_mt = 1  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
-						scope:te_io_c = {
-							OR = {
-								te_io_embargoed = yes
-								te_io_unbound = no
-							}
-						}
-					}
-				}
-			}
+			limit = { te_io_lapses = no }
+			te_io_veto_settle = yes
+		}
+		# The veto saves each great power it asks as te_io_c.
+		var:te_io_mw = { save_scope_as = te_io_c }  # REVIEWED 2027-01-01 (tooltip_walk_new): the limit above tests it
+		if = {
+			limit = { te_io_lapses = yes }
 			set_variable = { name = te_io_mc value = 1 }
 		}
 		else_if = {
@@ -2916,7 +2943,7 @@ te_io_ai_rule = {
 			}
 		}
 		save_scope_value_as = { name = te_io_rc value = scope:te_io_dt }
-		te_io_rule_move = yes
+		te_io_ai_rule_move = yes
 	}
 	else_if = {
 		limit = {
@@ -2930,7 +2957,7 @@ te_io_ai_rule = {
 				subtract = 1
 			}
 		}
-		te_io_rule_move = yes
+		te_io_ai_rule_move = yes
 	}
 	else = {
 		scope:te_io_o = { remove_variable = te_io_mr }
@@ -3037,7 +3064,7 @@ te_io_ai_move = {
 							}
 							save_scope_as = te_io_c
 							save_scope_as = te_io_subj
-							te_io_motion = { M = 5 }
+							te_io_ai_motion = { M = 5 }
 						}
 					}
 				}
@@ -3106,7 +3133,7 @@ te_io_ai_move = {
 							}
 							save_scope_as = te_io_c
 							save_scope_as = te_io_subj
-							te_io_motion = { M = 7 }
+							te_io_ai_motion = { M = 7 }
 						}
 					}
 				}
@@ -3142,12 +3169,12 @@ te_io_ai_move = {
 							limit = {
 								scope:te_io_mover = { te_sx_ai_cares_fully = yes }
 							}
-							te_io_motion = { M = 7 }
+							te_io_ai_motion = { M = 7 }
 						}
 						else = {
 							random = {
 								chance = te_sx_ai_claim_share
-								te_io_motion = { M = 7 }
+								te_io_ai_motion = { M = 7 }
 							}
 						}
 					}
@@ -3530,6 +3557,29 @@ te_io_call_again = {
 			save_scope_as = te_io_again
 		}
 	}
+	# That attack is over, but an earlier one may still go on: te_io_pa holds only the latest. Who
+	# was called already stays on te_io_pc, so nobody is asked twice.
+	if = {
+		limit = { NOT = { exists = scope:te_io_again } }
+		random_diplomatic_play = {
+			limit = {
+				target ?= { this = scope:te_io_target }
+				te_io_play_no_attack = no
+				initiator ?= {
+					is_country_alive = yes
+					is_revolutionary = no
+					is_secessionist = no
+					NOT = { is_subject_of = scope:te_io_target }
+				}
+			}
+			save_scope_as = te_io_again
+			initiator = { save_scope_as = te_io_att }
+		}
+		if = {
+			limit = { exists = scope:te_io_again }
+			set_variable = { name = te_io_pa value = scope:te_io_att }
+		}
+	}
 	if = {
 		limit = { exists = scope:te_io_again }
 		scope:te_io_again = { save_scope_as = te_io_play }
@@ -3585,33 +3635,36 @@ te_io_answer = {
 	}
 }
 
-# scope:te_io_c stays out, at the price te_io_duty puts on it.
+# scope:te_io_c stays out, at the price te_io_duty puts on it: none if it has suspended that duty.
 te_io_refuse = {
 	scope:te_io_c = {
 		if = {
-			limit = { scope:te_io_o ?= { te_io_duty = 1 } }
-			change_relations = { country = scope:te_io_target value = -5 }
-		}
-		else_if = {
-			limit = { scope:te_io_o ?= { te_io_duty >= 2 } }
-			change_relations = { country = scope:te_io_target value = -25 }
-			te_io_seat_shaken = yes
-		}
-		if = {
-			limit = { scope:te_io_o ?= { te_io_duty >= 3 } }
+			limit = { te_io_unsworn = no }
 			if = {
-				limit = { has_modifier = te_io_forsaken }
-				remove_modifier = te_io_forsaken
+				limit = { scope:te_io_o ?= { te_io_duty = 1 } }
+				change_relations = { country = scope:te_io_target value = -5 }
 			}
-			add_modifier = { name = te_io_forsaken months = 60 }
-		}
-		if = {
-			limit = {
-				scope:te_io_o ?= { te_io_duty >= 4 }
-				te_io_held = no
+			else_if = {
+				limit = { scope:te_io_o ?= { te_io_duty >= 2 } }
+				change_relations = { country = scope:te_io_target value = -25 }
+				te_io_seat_shaken = yes
 			}
-			scope:te_io_o = {
-				add_to_variable_list = { name = te_io_q target = scope:te_io_c }
+			if = {
+				limit = { scope:te_io_o ?= { te_io_duty >= 3 } }
+				if = {
+					limit = { has_modifier = te_io_forsaken }
+					remove_modifier = te_io_forsaken
+				}
+				add_modifier = { name = te_io_forsaken months = 60 }
+			}
+			if = {
+				limit = {
+					scope:te_io_o ?= { te_io_duty >= 4 }
+					te_io_held = no
+				}
+				scope:te_io_o = {
+					add_to_variable_list = { name = te_io_q target = scope:te_io_c }
+				}
 			}
 		}
 	}
@@ -3786,6 +3839,15 @@ te_io_repair_after_civil_war = {
 							set_variable = { name = te_io_v_seat value = 0 }
 						}
 					}
+				}
+				# The Red Cross's appeal for the nation, and its host.
+				if = {
+					limit = { var:te_io_rca ?= scope:te_cw_loser }
+					set_variable = { name = te_io_rca value = scope:te_io_c }
+				}
+				if = {
+					limit = { var:te_io_rch ?= scope:te_cw_loser }
+					set_variable = { name = te_io_rch value = scope:te_io_c }
 				}
 				if = {
 					limit = {
@@ -4464,6 +4526,24 @@ te_io_row = {
 					}
 				}
 				set_variable = { name = te_io_rv value = 2 }
+			}
+		}
+		# Another member has suspended its duty to this one.
+		if = {
+			limit = {
+				te_io_is_member = yes
+				scope:te_io_o = { has_variable_list = te_io_se }
+			}
+			scope:te_io_o = {
+				every_in_list = {
+					variable = te_io_se
+					limit = {
+						var:te_io_sx ?= scope:te_io_c
+						te_io_seat_suspended = yes
+					}
+					save_scope_as = te_io_st
+					scope:te_io_rw = { set_variable = { name = te_io_ru value = scope:te_io_st.var:te_io_sz } }
+				}
 			}
 		}
 		# A member yet to vote: how it leans, by its parts.

@@ -53,14 +53,26 @@ te_meaf46.43 = {
 		ai_chance = {
 			base = 18
 			modifier = {
-				trigger = { te_meaf46_officers_govern = no }
+				trigger = {
+					te_meaf46_officers_govern = no
+					te_meaf46_british_in_egypt = yes
+				}
 				add = -8
+			}
+			# A king's ministers need the money for the dam as badly, and no British soldier is there to stop them
+			modifier = {
+				trigger = {
+					te_meaf46_officers_govern = no
+					te_meaf46_british_in_egypt = no
+				}
+				add = -3
 			}
 		}
 	}
 
 	option = {
 		name = te_meaf46.43.b
+		hidden_effect = { debug_log = "TE_LATE_START Suez: Egypt asks for half of the tolls [TimeKeeper.GetCurrentDate.GetString]" }
 		custom_tooltip = {
 			text = te_meaf46_tt_canal_stays
 			set_global_variable = { name = te_meaf46_suez value = 3 }
@@ -78,6 +90,7 @@ te_meaf46.43 = {
 
 	option = {
 		name = te_meaf46.43.c
+		hidden_effect = { debug_log = "TE_LATE_START Suez: Egypt wants a board for the canal [TimeKeeper.GetCurrentDate.GetString]" }
 		custom_tooltip = {
 			text = te_meaf46_tt_canal_board
 			set_global_variable = { name = te_meaf46_suez value = 3 }
@@ -224,6 +237,26 @@ te_meaf46.46 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				desc = te_meaf46.46.d_early_israel
+				trigger = {
+					has_global_variable = te_meaf46_left_in_1946
+					has_global_variable = te_meaf46_suez_israel
+				}
+			}
+			triggered_desc = {
+				desc = te_meaf46.46.d_early_france
+				trigger = {
+					has_global_variable = te_meaf46_left_in_1946
+					has_global_variable = te_meaf46_suez_france
+				}
+			}
+			triggered_desc = {
+				desc = te_meaf46.46.d_early
+				trigger = {
+					has_global_variable = te_meaf46_left_in_1946
+				}
+			}
+			triggered_desc = {
 				desc = te_meaf46.46.d_israel
 				trigger = { has_global_variable = te_meaf46_suez_israel }
 			}
@@ -260,6 +293,13 @@ te_meaf46.46 = {
 		}
 		change_infamy = 10
 		add_treasury = { value = gdp multiply = -0.005 }
+		# Without a base there and a right to return, everything comes by sea and nothing excuses it
+		if = {
+			limit = { has_global_variable = te_meaf46_left_in_1946 }
+			custom_tooltip = te_meaf46_tt_no_base_in_egypt
+			change_infamy = 5
+			add_treasury = { value = gdp multiply = -0.005 }
+		}
 		te_ecw_raise_tension = { BY = 5 }
 		te_meaf46_relations = { TAG = EGY VALUE = -50 }
 		te_meaf46_relations = { TAG = USA VALUE = -30 }
@@ -273,6 +313,10 @@ te_meaf46.46 = {
 			modifier = {
 				trigger = { is_at_war = yes }
 				add = -10
+			}
+			modifier = {
+				trigger = { has_global_variable = te_meaf46_left_in_1946 }
+				add = -12
 			}
 		}
 	}
@@ -291,7 +335,13 @@ te_meaf46.46 = {
 		te_ls_notice = { TAG = FRA NOTE = suez_no_landing }
 		te_ls_notice = { TAG = ISR NOTE = suez_no_landing }
 		te_ls_notice = { TAG = EGY NOTE = suez_no_landing }
-		ai_chance = { base = 2 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { has_global_variable = te_meaf46_left_in_1946 }
+				add = 3
+			}
+		}
 	}
 
 	option = {
@@ -539,6 +589,11 @@ te_meaf46.49 = {
 			te_ls_pay_for_suez = { POINTS = 10 }
 			add_treasury = { value = gdp multiply = -0.03 }
 		}
+		if = {
+			limit = { has_global_variable = te_meaf46_left_in_1946 }
+			custom_tooltip = te_meaf46_tt_new_base_in_egypt
+			add_treasury = { value = gdp multiply = -0.01 }
+		}
 		add_modifier = { name = te_meaf46_holds_the_canal months = 60 }
 		change_infamy = 15
 		te_meaf46_relations = { TAG = EGY VALUE = -50 }
@@ -554,6 +609,10 @@ te_meaf46.49 = {
 			modifier = {
 				trigger = { OR = { global_var:te_meaf46_suez_us ?= 2 global_var:te_meaf46_suez_us ?= 3 } }
 				add = 12
+			}
+			modifier = {
+				trigger = { has_global_variable = te_meaf46_left_in_1946 OR = { global_var:te_meaf46_suez_us ?= 2 global_var:te_meaf46_suez_us ?= 3 } }
+				add = -6
 			}
 		}
 	}

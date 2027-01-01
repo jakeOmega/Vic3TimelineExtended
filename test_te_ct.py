@@ -130,6 +130,21 @@ class DoctrineTest(unittest.TestCase):
         self.assertEqual(value("te_ct_soft_now", doctrine=RECONCILIATION, effort=2, fear=30), 2)
 
 
+class AiTest(unittest.TestCase):
+    def effort(self, threat, doctrine, bureaucracy=100, authority=100, debt=0):
+        ev = CtEval(threat=threat, doctrine=doctrine, effort=2, ready=66)
+        ev.env |= {"in_default": False, "scaled_debt": debt, "te_pa_free_authority": authority, "bureaucracy": bureaucracy}
+        return ev.num("te_ct_ai_effort")
+
+    def test_it_eases_when_short_of_what_its_doctrine_takes(self):
+        for doctrine in (PROTECTION, INTELLIGENCE, POWERS, RECONCILIATION):
+            self.assertEqual([self.effort(t, doctrine) for t in (10, 20, 40, 70)], [0, 1, 2, 3])
+            self.assertEqual(self.effort(70, doctrine, debt=0.6), 2)
+            self.assertEqual(self.effort(70, doctrine, bureaucracy=-5), 3 if doctrine == POWERS else 2)
+            self.assertEqual(self.effort(70, doctrine, authority=-5), 2 if doctrine in (INTELLIGENCE, POWERS) else 3)
+        self.assertEqual(self.effort(10, PROTECTION, bureaucracy=-5), 0)
+
+
 class ThreatTest(unittest.TestCase):
     def test_target(self):
         got = value("te_ct_threat_target", groups=29, radicals=0.1, resent=40, arms=4, money=6)
@@ -259,8 +274,22 @@ class EventTest(unittest.TestCase):
         self.assertAlmostEqual(value("te_ct_bur_now", grants=["hunt"], unit=400), 100, delta=1)
         self.assertEqual(value("te_ct_fear_cut", grants=["vow"]), 1.25)
         self.assertEqual(value("te_ct_soft_now", grants=["soft"]), 2)
-        self.assertEqual(value("te_ct_credit_now", grants=["credit"]), 5)
+        self.assertEqual(value("te_ct_credit_now", grants=["credit"], effort=3), 5)
+        self.assertEqual(value("te_ct_credit_now", grants=["home"], effort=0), 5)
+        self.assertEqual(value("te_ct_credit_now", grants=["home", "credit"], effort=0), 5)
+        self.assertEqual(value("te_ct_credit_now", grants=["home"], effort=1), 0)
+        self.assertRegex(code(EFFECTS), r"has_variable = te_ct_home_until\s+te_ct_v_effort > 0\s+\}\s+remove_variable = te_ct_home_until")
         self.assertAlmostEqual(value("te_ct_firm_fear", fear=50, legitimacy=60), -12)
+
+    def test_a_grant_never_cuts_a_longer_one_short(self):
+        """Standing firm (a year's vow) inside the two years that saying nothing (te_ct.2) costs left only the year."""
+        body = code(EFFECTS).split("\nte_ct_grant = {", 1)[1].split("\n}", 1)[0]
+        self.assertRegex(body, r"has_variable = te_ct_\$G\$_until \} min = var:te_ct_\$G\$_until")
+
+    def test_calls_for_action_never_lower_effort(self):
+        """The event can wait for months, in which Effort may have gone to 3."""
+        option = code("events/te_ct_events.txt").split("text = te_ct.6.a_tt", 1)[1].split("ai_chance", 1)[0]
+        self.assertRegex(option, r"limit = \{ te_ct_v_effort < 2 \}\s*set_variable = \{ name = te_ct_effort value = 2 \}")
 
     def test_every_grant_is_read(self):
         read = set(re.findall(r"te_ct_granted = \{ G = (\w+)", code(VALUES) + code(EFFECTS)))

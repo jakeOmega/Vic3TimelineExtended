@@ -9,6 +9,7 @@
 #   te_occ_bitter    Resistance as the war ended
 #   te_occ_course    0 or none Hold, 1 Punish, 2 Rebuild
 #   te_occ_course_lock, te_occ_asked       timed
+#   te_occ_was_punished                    it was punished at some time
 #   te_occ_law_rule, te_occ_law_vote       law types: the settlement
 #   te_occ_old_rule, te_occ_old_vote       law types: what the Regime Change replaced,
 #                    where we know them (a script that opens one says nothing of them)
@@ -61,7 +62,7 @@ te_occ_note_regime_change = {
 			set_variable = { name = te_occ_due value = scope:te_occ_winner days = te_occ_due_days }
 			if = {
 				limit = { has_variable = te_ins_level }
-				set_variable = { name = te_occ_new_bitter value = var:te_ins_level }
+				set_variable = { name = te_occ_new_bitter value = var:te_ins_level days = te_occ_due_days }
 			}
 			else = {
 				remove_variable = te_occ_new_bitter
@@ -80,6 +81,20 @@ te_occ_note_regime_change = {
 		debug_log = "TE_OCC: Regime Change enforced by [THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		scope:target_country = { debug_log = "TE_OCC: Regime Change enforced on [THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]" }
 	}
+	# The army doesn't blame the government it brings in for this war or an older campaign
+	# (coups_recognition.md). The goal can come long before the peace, so the war's end is
+	# told apart from the next lost war's (te_coup_lost_war).
+	if = {
+		limit = {
+			te_coup_on = yes
+			exists = scope:target_country
+		}
+		scope:target_country = {
+			set_variable = te_coup_war_old
+			set_variable = { name = te_coup_war_ending days = 365 }
+			set_variable = { name = te_coup_campaign_old days = 730 }
+		}
+	}
 }
 
 # Scope: country with te_occ_due, ROOT of its monthly pulse. A new winner ends the
@@ -95,6 +110,7 @@ te_occ_ask_winner = {
 		limit = {
 			NOT = { exists = var:te_occ_due }
 		}
+		te_occ_break = yes
 		te_occ_drop_due = yes
 	}
 	else_if = {
@@ -129,6 +145,14 @@ te_occ_ask_winner = {
 		}
 		else = {
 			debug_log = "TE_OCC: nobody is asked about [THIS.GetCountry.GetNameNoFormatting]: it is held already, or can't be date=[TimeKeeper.GetCurrentDate.GetString]"
+			# It may be the subject of its older occupier, which the winner can't take it from. The
+			# settlement that one rested on is gone all the same.
+			if = {
+				limit = {
+					NOT = { te_occ_is_held_by = { POWER = scope:te_occ_w } }
+				}
+				te_occ_break = yes
+			}
 			te_occ_drop_due = yes
 		}
 	}
@@ -173,6 +197,7 @@ te_occ_open = {
 			te_occ_note_laws = yes
 			set_variable = { name = te_occ_unseen value = 0 }
 			remove_variable = te_occ_course
+			remove_variable = te_occ_was_punished
 			remove_variable = te_occ_stance
 			remove_variable = te_occ_worn
 			remove_variable = te_occ_left
@@ -216,6 +241,12 @@ te_occ_month = {
 		save_scope_as = te_occ_l
 		change_variable = { name = te_occ_months add = 1 }
 		change_variable = { name = te_occ_unseen add = 1 }
+		# A law it has taken from its occupier stays part of the settlement when the occupier later
+		# changes its own.
+		if = {
+			limit = { te_occ_settlement_holds = yes }
+			te_occ_note_laws = yes
+		}
 		set_variable = { name = te_occ_consent value = te_occ_consent_next }
 		change_variable = { name = te_occ_rooted add = te_occ_rooted_step }
 		clamp_variable = { name = te_occ_rooted min = 0 max = 100 }
@@ -267,10 +298,10 @@ te_occ_month = {
 }
 
 # Scope: the occupied country, once a month; scope:te_occ_p, the occupier. An occupier
-# in default gives nothing.
+# in default gives nothing, and nothing is taken from a country in default.
 te_occ_money = {
 	if = {
-		limit = { te_occ_punished = yes }
+		limit = { te_occ_is_levied = yes }
 		add_treasury = {
 			value = te_occ_punish_pay
 			multiply = -1
@@ -476,11 +507,10 @@ te_occ_finish = {
 		set_variable = { name = te_occ_result value = 3 days = te_occ_result_days }
 	}
 	else_if = {
-		# Gone within half a year: there was hardly an occupation to judge.
 		limit = {
 			OR = {
 				var:te_occ_rooted >= te_occ_rooted_fair
-				var:te_occ_months < te_occ_too_short
+				te_occ_too_short_to_judge = yes
 			}
 		}
 		set_variable = { name = te_occ_result value = 2 days = te_occ_result_days }
@@ -563,6 +593,9 @@ te_occ_leave_reward = {
 		limit = {
 			scope:te_occ_l = { var:te_occ_result ?= 3 }
 		}
+		# Another country's may still run: a fresh one takes its place, or six small countries would
+		# give +30% prestige.
+		hidden_effect = { remove_modifier_if_exists_effect = { MODIFIER = te_occ_rebuilder_modifier } }
 		add_modifier = {
 			name = te_occ_rebuilder_modifier
 			days = long_modifier_time
@@ -572,6 +605,7 @@ te_occ_leave_reward = {
 		limit = {
 			scope:te_occ_l = { var:te_occ_result ?= 1 }
 		}
+		hidden_effect = { remove_modifier_if_exists_effect = { MODIFIER = te_occ_wasted_modifier } }
 		add_modifier = {
 			name = te_occ_wasted_modifier
 			days = normal_modifier_time
@@ -589,6 +623,7 @@ te_occ_clear = {
 	remove_variable = te_occ_left
 	remove_variable = te_occ_bitter
 	remove_variable = te_occ_course
+	remove_variable = te_occ_was_punished
 	remove_variable = te_occ_course_lock
 	remove_variable = te_occ_asked
 	remove_variable = te_occ_law_rule
@@ -607,8 +642,8 @@ te_occ_clear_power = {
 }
 
 # ROOT = the winner of a civil war (te_civil_war_on_won). A revolution in an occupied
-# country has thrown the new order over, so the occupation is over and the winner
-# inherits no record of it. One in the occupier's country continues the nation: the
+# country has thrown the new order over, so the occupation is over, its occupier has failed as
+# if it had left a government nobody defends, and the winner inherits no record of it. One in the occupier's country continues the nation: the
 # occupied countries name the new government.
 te_occ_repair_after_civil_war = {
 	if = {
@@ -619,10 +654,18 @@ te_occ_repair_after_civil_war = {
 		save_scope_as = te_occ_x
 		if = {
 			limit = { has_variable = te_occ_power }
+			save_scope_as = te_occ_l
 			var:te_occ_power ?= {
 				change_relations = { country = scope:te_occ_x value = -30 }
+				remove_modifier_if_exists_effect = { MODIFIER = te_occ_wasted_modifier }
+				add_modifier = {
+					name = te_occ_wasted_modifier
+					days = normal_modifier_time
+				}
+				post_notification = te_occ_overthrown_notice
 			}
-			te_occ_break = yes
+			post_notification = te_occ_broken_notice
+			te_occ_clear = yes
 		}
 		te_occ_drop_due = yes
 		every_country = {

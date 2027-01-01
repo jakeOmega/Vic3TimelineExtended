@@ -1090,8 +1090,9 @@ te_pa_tip_more_against = {
 # ---------------------------------------------------------------------------
 
 # Who may ask: the goal's score and the Connections (§ 8.4).
-te_pa_pt_score = 70
-te_pa_pt_conn = 40
+# 70 and 40 until 2027-01-01: goals rarely score 70, so almost no firm could ask.
+te_pa_pt_score = 50
+te_pa_pt_conn = 30
 # A refusal (§ 8.4): the petitioner's Connections lost, every kind's refusal's since 2026-11-29 (te_pa_move_refuse_conn,
 # te_pa_moves_values.txt: this name reads it for the readers of the law's figure, a pledge broken among them), and each
 # firm on the other side's gain.

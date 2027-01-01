@@ -388,6 +388,9 @@ law_universal_basic_income = {
 			limit = { te_ai_law_brings_unstaffed_institution = { INSTITUTION = institution_social_security } }
 			add = te_ai_unstaffed_institution_law_weight
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -456,6 +459,9 @@ law_post-scarcity = {
 			limit = { te_ai_law_brings_unstaffed_institution = { INSTITUTION = institution_social_security } }
 			add = te_ai_unstaffed_institution_law_weight
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -5559,6 +5565,13 @@ law_protected_class = {
 		state_natural_fertility_mult = -0.15	# the census's natural fertility (demographics phase 2 step 4)
 		state_dependent_political_participation_add = 0.5
 	}
+
+	ai_enact_weight_modifier = {
+		value = 0
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
+	}
 }
 
 law_neocameralism = {
@@ -5621,10 +5634,20 @@ law_neocameralism = {
 		country_pv_seat_cost_mult = -0.25
 	}
 
+	# Under such a ruler, or while a powerful interest group in government is led
+	# by such a leader (2027-01-01: almost no AI ruler ever held the ideology).
 	ai_will_do = {
-		exists = ruler
-		ruler = {
-			has_ideology = ideology:ideology_corporate
+		OR = {
+			ruler ?= {
+				has_ideology = ideology:ideology_corporate
+			}
+			any_interest_group = {
+				is_in_government = yes
+				is_powerful = yes
+				leader ?= {
+					has_ideology = ideology:ideology_corporate
+				}
+			}
 		}
 	}
 
@@ -5635,6 +5658,9 @@ law_neocameralism = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 
 	ai_impose_chance = {
@@ -5802,6 +5828,9 @@ law_direct_democracy = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 
 	# Same weight as before: the old Council Republic multiplier could never
@@ -5863,6 +5892,9 @@ law_neocolonialism = {
 			limit = { te_ai_law_brings_unstaffed_institution = { INSTITUTION = institution_colonial_affairs } }
 			add = te_ai_unstaffed_institution_law_weight
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 
 	ai_impose_chance = {
@@ -5963,6 +5995,9 @@ law_contracted_administration = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -6038,6 +6073,9 @@ law_automated_bureaucracy = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -6143,10 +6181,24 @@ law_algorithmic_governance = {
 		country_court_challenges_ignored_bool = yes
 	}
 
+	# Under such a ruler, or while a powerful interest group in government is led
+	# by such a leader (2027-01-01: almost no AI ruler ever held the ideology).
 	ai_will_do = {
-		exists = ruler
-		ruler = {
-			has_ideology = ideology:ideology_optimist_transhumanist
+		OR = {
+			ruler ?= {
+				has_ideology = ideology:ideology_optimist_transhumanist
+			}
+			any_interest_group = {
+				is_in_government = yes
+				is_powerful = yes
+				leader ?= {
+					OR = {
+						has_ideology = ideology:ideology_optimist_transhumanist
+						has_ideology = ideology:ideology_positivist
+						has_ideology = ideology:ideology_technocratic
+					}
+				}
+			}
 		}
 	}
 
@@ -6157,6 +6209,9 @@ law_algorithmic_governance = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 
 	ai_impose_chance = {
@@ -6285,6 +6340,9 @@ law_liquid_democracy = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 
 	# Spread from Universal Suffrage only, as vanilla's egalitarian agenda
@@ -6380,6 +6438,9 @@ law_private_military_contractors = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 400
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -6452,6 +6513,9 @@ law_littoral_defense = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 400
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -6527,6 +6591,9 @@ law_auxiliary_fleet = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 400
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }
 
@@ -6645,5 +6712,8 @@ law_private_policing = {
 			limit = { te_ai_law_brings_unstaffed_institution = { INSTITUTION = institution_police } }
 			add = te_ai_unstaffed_institution_law_weight
 		}
+
+		# An interest group's bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_ig_bonus_law_weight
 	}
 }

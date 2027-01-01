@@ -33,6 +33,7 @@ te_ai_literacy_law_weight = {
 		limit = { te_ai_research_at_innovation_cap = yes }
 		value = TE_AI_LITERACY_LAW_WEIGHT
 	}
+	add = te_ai_ig_bonus_law_weight
 }
 
 # Compulsory Primary School: the same, but never from Compulsory Secondary Education, which would be a step back.
@@ -45,6 +46,7 @@ te_ai_primary_school_law_weight = {
 		}
 		value = TE_AI_LITERACY_LAW_WEIGHT
 	}
+	add = te_ai_ig_bonus_law_weight
 }
 
 # Restricted Child Labor: only while the country still allows child labour. Vanilla's ai_will_do lets an AI with a
@@ -58,6 +60,7 @@ te_ai_end_child_labor_weight = {
 		}
 		value = TE_AI_LITERACY_LAW_WEIGHT
 	}
+	add = te_ai_ig_bonus_law_weight
 }
 
 # ---- Trap 4: the mod's own law groups weigh half while a country still holds an unreformed social law ----
@@ -95,5 +98,63 @@ te_ai_mod_law_group_offset = {
 	if = {
 		limit = { te_ai_social_laws_unreformed = yes }
 		value = TE_AI_MOD_LAW_GROUP_CUT
+	}
+	add = te_ai_ig_bonus_law_weight
+}
+
+# ---- Interest groups' bonuses: a law that would cost one weighs a little less ----
+#
+# Happy Trade Unions give +10% manufacturing throughput (ig_trait_industrial_organizers), twice that while they are
+# powerful and half while they count as marginal. The engine's weight for a law doesn't read it, so in the 2026
+# start's AI-only year Germany, France, the Netherlands and Czechia took up inheritance laws their unions hate and lost
+# it, about 14% of output a level in Germany (2027-01-01). te_ai_law_costs_ig_bonus says when a law would do
+# that, and the cut then follows the size of the bonus: -40, -80 under powerful unions, -20 under marginal ones. It
+# nudges and never blocks (owner, 2027-01-01: "we shouldn't make these effects *too* strong - countries certainly did
+# piss off interest groups in real life"): even -80 is under the +100 that one favoured ideology brings, so a law
+# somebody in favour wants keeps a weight of its own, and the AI often enough still angers its unions.
+#
+# Every law reads it: the mod's own groups through te_ai_mod_law_group_offset, the three laws above through their
+# own weight, and every other law on a line of its field (vanilla's: ai_ig_bonus_law_injections.txt, generated).
+TE_AI_UNION_BONUS_LAW_CUT = -40
+
+# The other seven groups' happy bonuses are worth less than the unions' output (10% on agriculture's output, one kind of
+# research, influence, bureaucracy or authority), so each weighs half as much: -20, -40 powerful, -10 marginal.
+TE_AI_IG_BONUS_LAW_CUT = -20
+
+# All groups together take at most this. It is under the +100 of one favoured ideology, so however many
+# groups a law would anger, one that somebody in favour wants keeps a positive weight.
+TE_AI_IG_BONUS_LAW_FLOOR = -80
+
+# What a law a group opposes does to its approval once it passes: -5, or -10 if it strongly opposes it
+# (vanilla's law_approval_including_negative_hit), and 1 or 2 more for as long as it is in force. At or above these two
+# approvals the group would still be happy (5) afterwards, so the law costs nothing here.
+TE_AI_IG_BONUS_SAFE_APPROVAL = 11
+TE_AI_IG_BONUS_SAFE_APPROVAL_STRONG = 17
+
+te_ai_ig_bonus_law_weight = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			te_ai_law_costs_ig_bonus = yes
+		}
+		add = te_ai_ig_bonus_law_cut
+	}
+	min = TE_AI_IG_BONUS_LAW_FLOOR
+}
+
+# Interest group scope: the cut for this group's bonus, at the strength the game gives a trait (x2 powerful, x0.5 marginal).
+te_ai_ig_bonus_law_cut = {
+	value = TE_AI_IG_BONUS_LAW_CUT
+	if = {
+		limit = { is_interest_group_type = ig_trade_unions }
+		value = TE_AI_UNION_BONUS_LAW_CUT
+	}
+	if = {
+		limit = { is_powerful = yes }
+		multiply = 2
+	}
+	else_if = {
+		limit = { ig_counts_as_marginal = yes }
+		multiply = 0.5
 	}
 }

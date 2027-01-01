@@ -26,6 +26,8 @@ on_monthly_pulse = {
 		te_late_start_party_rule_ends
 		te_ls_germany_monthly
 		te_ls_standing_monthly
+		te_ls_licenses_monthly
+		te_ls_reserves_read_back
 		te_late_start_appointments
 	}
 }
@@ -109,6 +111,14 @@ te_ls_standing_country = {
 	effect = {
 		te_ls_standing_month_here = yes
 	}
+}
+
+te_ls_licenses_monthly = {
+	effect = { te_ls_licenses_month = yes }
+}
+
+te_ls_reserves_read_back = {
+	effect = { te_ls_reserves_check = yes }
 }
 
 te_ls_germany_monthly = {
@@ -270,7 +280,30 @@ on_monthly_pulse_country = {
 		te_late_start_new_country
 		te_late_start_caudillos_again
 		te_ls_standing_country
+		te_ls_plan_orders
+		te_ls_plan_checked
+		te_ls_reserves_called_up
 	}
+}
+
+# Reserves don't stay called up for years of peace (docs/systems_method.md, "Standing")
+te_ls_reserves_called_up = {
+	trigger = {
+		is_player = no
+		te_ls_reserves_out = yes
+	}
+	effect = { te_ls_reserves_month = yes }
+}
+
+# A planned economy under the AI builds with what it can't spend otherwise (docs/economy_method.md, "The plan")
+te_ls_plan_orders = {
+	trigger = { te_ls_plan_has_money = yes }
+	effect = { te_ls_plan_month = yes }
+}
+
+te_ls_plan_checked = {
+	trigger = { c:RUS ?= this }
+	effect = { te_ls_plan_check = yes }
 }
 
 # A Latin American country founded during play, or the winner of a revolution there, gets vanilla's caudillos anew
@@ -933,10 +966,19 @@ te_late_start_settlements = {
 			set_global_variable = te_late_start_sent_1
 			c:RUS = { trigger_event = { id = te_late_start.1 popup = yes } }
 		}
+		# The truce was signed on October 14, 1946, and the talks at Linggadjati began on November 11
+		if = {
+			limit = {
+				game_date >= 1946.9.20
+				te_ls_indonesia_to_be_asked = yes
+			}
+			te_ls_ask_indonesia = { WHICH = indonesia EVENT = te_ls_indonesia.1 DAYS = 13 }
+		}
 		if = {
 			limit = {
 				game_date >= 1946.10.20
 				NOT = { has_global_variable = te_late_start_sent_8 }
+				NOT = { has_global_variable = te_ls_indonesia_answering }
 				exists = c:NET
 				NOT = { c:IDN ?= { has_war_with = c:NET } }
 				NOT = { c:DEI ?= { has_war_with = c:NET } }
@@ -1028,10 +1070,20 @@ te_late_start_settlements = {
 			set_global_variable = te_late_start_sent_6
 			c:USA = { trigger_event = { id = te_late_start.6 popup = yes } }
 		}
+		# The conference at The Hague sat from August 23 to November 2, 1949
+		if = {
+			limit = {
+				game_date >= 1949.7.20
+				te_ls_the_hague_to_be_asked = yes
+			}
+			te_ls_ask_indonesia = { WHICH = the_hague EVENT = te_ls_indonesia.2 DAYS = 22 }
+		}
 		if = {
 			limit = {
 				game_date >= 1949.10.20
 				NOT = { has_global_variable = te_late_start_sent_9 }
+				NOT = { has_global_variable = te_late_start_later_indies }
+				NOT = { has_global_variable = te_ls_indonesia_answering }
 				exists = c:NET
 				NOT = { c:IDN ?= { has_war_with = c:NET } }
 				NOT = { c:DEI ?= { has_war_with = c:NET } }
@@ -1140,11 +1192,15 @@ te_late_start_settlements = {
 			limit = {
 				game_date >= 1949.3.20
 				NOT = { has_global_variable = te_late_start_sent_10 }
+				NOT = { has_global_variable = te_late_start_later_nato }
 				has_dlc_feature = power_bloc_features
 				# Nobody founds it against a friend, and after ten years the world has gone its own way
 				# In a world as calm as this it waits until the two powers fall out (te_ecw_effects.txt)
 				te_ecw_is_calm = no
-				game_date < 1956.1.1
+				OR = {
+					game_date < 1956.1.1
+					has_global_variable = te_late_start_refused_nato
+				}
 				c:USA ?= {
 					is_subject = no
 					c:RUS ?= {

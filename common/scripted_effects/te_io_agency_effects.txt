@@ -27,6 +27,7 @@
 #   te_io_saq_<m>, te_io_saf_<m>, te_io_sax_<m>   the part of the reward it has; it was the world's first; the research speed
 #                beside it, as a part of the reward's. They outlive its seat.
 #   te_io_san_<m>, te_io_sa_won   it has just been reached, and our part of its reward in hundredths: the notice's (te_io_events.15)
+#   te_io_sao, te_io_sao_<m>   its agency ended before it was given the progress: what it gets once its entry opens, within a year
 #   te_io_sa_gone   its own program closed as it joined, so nobody reports a loss
 #   te_io_sa_k   the missions rule picked on the founding page: 1 a vote each time, 2 always the most advanced
 # ============================================================================
@@ -422,7 +423,7 @@ te_io_sa_gain = {
 	set_variable = { name = te_io_sap_$M$ value = scope:te_io_sac.var:sr_progress_$M$ }
 	remove_variable = te_io_sag
 }
-# The bill and everyone's part of it. Again as a player changes what it pays. Scope: organization, saved as te_io_o.
+# The bill and everyone's part of it, for the month to come. What a player has chosen to pay counts from here. Scope: organization, saved as te_io_o.
 te_io_sa_split = {
 	if = {
 		limit = { te_io_sa_hosted = yes }
@@ -556,8 +557,15 @@ te_io_sa_forget = {
 	te_io_var_forget = { N = te_io_say_moon_landing }
 	te_io_var_forget = { N = te_io_say_probe }
 	te_io_var_forget = { N = te_io_say_mars_landing }
+	te_io_var_forget = { N = te_io_sao }
+	te_io_var_forget = { N = te_io_sao_suborbital }
+	te_io_var_forget = { N = te_io_sao_orbital }
+	te_io_var_forget = { N = te_io_sao_moon_landing }
+	te_io_var_forget = { N = te_io_sao_probe }
+	te_io_var_forget = { N = te_io_sao_mars_landing }
 }
-# It is dissolved: the host keeps the program and all its progress. Scope: organization.
+# It is dissolved: the host keeps the program and all its progress, also what it has still to be given. Scope: organization, saved as
+# te_io_o.
 te_io_sa_drop = {
 	if = {
 		limit = { te_io_is_agency = yes }
@@ -565,6 +573,51 @@ te_io_sa_drop = {
 			variable = te_io_m
 			te_io_sa_forget = yes
 		}
+		if = {
+			limit = {
+				var:te_io_sah ?= { is_country_alive = yes }
+			}
+			te_io_sa_owe = { M = suborbital }
+			te_io_sa_owe = { M = orbital }
+			te_io_sa_owe = { M = moon_landing }
+			te_io_sa_owe = { M = probe }
+			te_io_sa_owe = { M = mars_landing }
+		}
+	}
+}
+te_io_sa_owe = {
+	if = {
+		limit = {
+			has_variable = te_io_sae_$M$
+			NOT = { has_variable = te_io_sad_$M$ }
+		}
+		var:te_io_sah = {
+			set_variable = { name = te_io_sao value = 1 days = 365 }
+			set_variable = { name = te_io_sao_$M$ value = scope:te_io_o.var:te_io_sap_$M$ days = 365 }
+		}
+	}
+}
+# The last host of an agency that has ended, each month (te_io_month). Not before its entry is open: the Space Race's own month clears
+# the progress of a milestone with no entry (sr_cleanup_milestone_if_inactive_base). Scope: country.
+te_io_sa_collect = {
+	te_io_sa_collect_one = { M = suborbital }
+	te_io_sa_collect_one = { M = orbital }
+	te_io_sa_collect_one = { M = moon_landing }
+	te_io_sa_collect_one = { M = probe }
+	te_io_sa_collect_one = { M = mars_landing }
+}
+te_io_sa_collect_one = {
+	if = {
+		limit = {
+			has_variable = te_io_sao_$M$
+			has_variable = sr_active_$M$
+			has_variable = sr_progress_$M$
+		}
+		if = {
+			limit = { var:sr_progress_$M$ < var:te_io_sao_$M$ }
+			set_variable = { name = sr_progress_$M$ value = var:te_io_sao_$M$ }
+		}
+		remove_variable = te_io_sao_$M$
 	}
 }
 # The rule switched off. Scope: none.

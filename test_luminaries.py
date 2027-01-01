@@ -102,7 +102,7 @@ class StatedFiguresTest(unittest.TestCase):
     def test_an_answer_comes_within_six_months(self):
         months = [int(n) for n in re.findall(r"name = te_lum_ofr_m value = (\d+)", block(EFFECTS, "te_lum_offer"))]
         self.assertEqual((min(months), max(months)), (2, 6))
-        self.assertIn("within six months", LOC["te_lum_note"])
+        self.assertIn("within six months", LOC["te_lum_offer_tt"])
 
     def test_a_year_to_leave(self):
         self.assertEqual(constant("te_lum_leave_months"), 12)

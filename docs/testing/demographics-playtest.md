@@ -370,7 +370,7 @@ of millions to around 10¹⁵ came before 1917.
 
 3. **The guards are built** (#1476, 2026-11-06), each at the tripwire's bound for the same sign, so a sane game meets
    none: the census clears its terms when its own figures are out of range (people's sum wrapped or over 500 million,
-   life expectancy under 5, a model rate below 0), crowding's infection factor stops at a pull of 5, and the births
+   life expectancy under 5, a model rate below 0), crowding's infection factor stops at a pull of 1 (5 until 2027-01-01, #2172), and the births
    term at +10. A line with `guard=` is a state the census handed to the engine's own rates. Check in the next saves
    that it stops running away: its Census: Births and Census: Deaths lines gone from its birth rate and mortality
    tooltips (`te_dg_mb` absent, `te_dg_rate_guard` set), its Laws and Institutions lines back within a month, and its

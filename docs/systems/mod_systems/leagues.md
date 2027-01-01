@@ -58,7 +58,7 @@ The window's button is a second one on the same row (op 5 of `te_io_row_sgui`), 
 
 Cause 5 (`te_io_is_peace`), asked for by the owner on 2026-12-30. `te_io_peace_effects.txt` lists its variables.
 
-- **The seat is conduct** (`te_io_lg_holds_5`). `on_diplo_play_war_start` notes who opened a war (`te_io_pm_w`, on whom; `te_io_pm_y`, the year, set again when it ends), league or
+- **The seat is conduct** (`te_io_lg_holds_5`). `on_diplo_play_war_start` notes who opened a war (`te_io_pm_w`, on whom; `te_io_pm_y`, the year, set again when the last it opened ends), league or
   none, so that one founded later knows. What counts is `te_io_pm_attack`: not a civil war, a subject's bid for freedom, a unification or a UN mandate. Wars from before the patch don't count.
 - **The promise** is the mark of Renunciation of War (`te_io_mod_pmb` carries `country_te_renounced_plays_bool`), so the two scripted rules on plays and the mod's own plays already obey it. To attack, a
   member leaves first. A war some event opens for it costs the seat within the month.

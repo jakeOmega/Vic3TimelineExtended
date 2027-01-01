@@ -15,7 +15,7 @@ What is in it:
   ratings, by one rule for every country ([docs/governments_method.md](docs/governments_method.md)), with technology by income.
   The game's "unrecognized" type goes to eleven governments that few others recognize or that fight for the capital; every other
   country is recognized.
-- **Research under way:** `data/research.csv`, 25 head starts of eleven countries on technologies they lead in, such as AI Agents
+- **Research under way:** `data/research.csv`, 30 head starts of twelve countries, most on technologies they lead in, such as AI Agents
   for the United States ([docs/research_method.md](docs/research_method.md)).
 - **Leaders:** `data/leaders/`, the 369 people who were head of state, head of government or heir that day, by one written rule
   ([docs/leaders_method.md](docs/leaders_method.md)). No event says or does anything in their name.
@@ -39,7 +39,8 @@ What is in it:
 - **Buildings:** `data/economy/`, from those people and the IMF's incomes. Oil, gold and other minerals are those of 2025
   ([docs/resources_method.md](docs/resources_method.md)). What each country makes, from power to phones, is in
   `data/industry.csv` ([docs/industry_method.md](docs/industry_method.md)), for placing them
-  ([docs/economy_method.md](docs/economy_method.md)).
+  ([docs/economy_method.md](docs/economy_method.md)). Why China makes half its real part of the world's electricity:
+  [docs/china_electricity.md](docs/china_electricity.md).
 - **Landmarks:** the 74 monuments and wonders that stood that day, from the Eiffel Tower to CERN, with the main mod's Grand Monuments
   and what museums abroad hold (`data/landmarks/`, written by `tools/build_landmarks.py`, which runs at any time
   without game files; [docs/landmarks_method.md](docs/landmarks_method.md)).
@@ -66,7 +67,8 @@ What is in it:
 - **UN, climate, space and expectations:** the UN with its members, permanent five and conventions, 1.4 °C of warming, who did what
   in space, no collapse of today's overseas territories, and people who expect the living standards they have. Defense treaties
   outside NATO, Russia's alliance among them ([docs/systems_method.md](docs/systems_method.md)).
-- **Organizations:** NATO, the CSTO, ASEAN and the African Union in the main mod's International Organizations, which this start
+- **Organizations:** NATO, the CSTO, ASEAN, the African Union, ANZUS, Five Eyes, the Gulf Cooperation Council, Mercosur, RCEP, the
+  Red Cross, the European Space Agency and ITER in the main mod's International Organizations, which this start
   switches on whatever the game rule says ([docs/organizations_method.md](docs/organizations_method.md)).
 - **Disputes in motion** as events: Venezuela's claim on Guyana, the Nile dam, the treaty of Armenia and Azerbaijan,
   southern Yemen, the return to the Moon, and Bougainville
