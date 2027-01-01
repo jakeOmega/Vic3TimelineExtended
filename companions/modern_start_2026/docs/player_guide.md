@@ -107,8 +107,8 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
 - **The Red Cross** seats the whole world for free, with Switzerland as [host](../../../docs/player_guide/09-diplomacy.md#the-red-cross). All three conventions are in force, and no country's law keeps the third yet:
   each convention you fall short of costs 2% prestige.
 - **The European Space Agency** is a [shared space agency](../../../docs/player_guide/09-diplomacy.md#space-agencies) of 23 countries, with France as host. Its Space Program flies in Earth orbit, and
-  each member has a part, by the size of its economy, of the reward for the deep-space probes it has sent. Going on to the Moon takes a vote. An AI member in debt pays nothing toward
-  the bill, and France covers most of what is missing. It isn't there with the Space Race off.
+  each member has a part, by the size of its economy, of the reward for the deep-space probes it has sent. Going on to the Moon takes a vote. An AI member deep in debt
+  pays less of the bill, and France covers most of what is missing. It isn't there with the Space Race off.
 - **ITER** is a [joint project](../../../docs/player_guide/09-diplomacy.md#joint-projects) under way in Provence: the European Union's 27 countries, the United States, China, Russia, Japan, South Korea, India and Switzerland,
   with France as host. Three fifths are paid, and its members have some of the research for Fusion Power. Sanctions don't keep Russia out. It opens once it is paid for and France has the technology.
 - **The Catholic Church** has Leo XIV as its pope, a Reformer. Thirty-eight countries, Italy, Germany and Brazil among them, open with a concordat.

@@ -157,14 +157,16 @@ Britain each had the whole reward for Europe's probes, and the other 19 had noth
   Convention has it (Article XXII, from memory), and other decisions take two for each against.
 - **The deep-space probe is shared**, for Giotto, Huygens at Titan, Rosetta and JUICE [21]. Each member has a part of the ordinary reward by the size of its economy, as each
   pays for the real science program by its national product [21]: Germany 18%, France and Britain 13%, Italy 11%, Estonia 0.2%. Each has the 1% of research speed in full.
-  The parts are worked out in `tools/build_systems.py` from `data/economy/`, because on January 2 of a test game 15 of the 23 still had a GDP of 0, and Germany would have had 61%.
+  The parts are worked out in `tools/build_systems.py` from `data/economy/`, because on January 2 of a test game 15 of the 23 still had a GDP of 0. The main mod now goes by population for
+  those, and keeps parts set by hand, which are the real figures.
 - **People in space are not shared.** Europe's astronauts fly on American and Russian ships, so nobody has those milestones.
 - **A seat takes no influence**, by the main mod's rule.
 - **Budgets can carry it.** The bill is 500 Launch Capacity, 100,000 to 175,000 a week before the program's throughput. Shared by size, at 178,000 a week, it is 0.4 to 0.6% of each member's
-  income in test game 35's December; the AI doubts it from 10%. But **an AI in debt pays nothing**, and by December only the Netherlands, Switzerland, Sweden, Norway, Ireland and Czechia had
-  gold: 14% of the members' GDP. Each then pays at most double, so France is left with nearly three quarters of the bill, about 2.4% of its income, and the wages of 40,000. Its surplus was 5%.
-- **Members in debt still want their seat.** Debt takes 40 points, which a seat's own worth (35), a place on the list (20), years of membership (up to 30) and relations
-  outweigh. Hungary, with the worst relations, is at about 30.
+  income in test game 35's December; the AI doubts it from 10%. By the main mod's rule since January 1, 2027, an AI member in deficit pays less once it owes over half its credit limit, and nothing at the
+  limit. None of the 23 was near that in December: Greece owed most, 35%. So all should pay in full, and France 13% of the bill beside the wages of 40,000. Under the rule before, which
+  asked for gold, six would have paid and France nearly three quarters.
+- **Members want their seats**, by what a seat is worth (35), a place on the list (20), years of membership (up to 30) and relations. Hungary's relations are the worst of the 23, and
+  still not below 0 on average.
 
 ## ITER
 
@@ -227,12 +229,12 @@ All of these are lines in `debug.log`.
 | February 1, 2026 | `TE_SELF_CHECK modern_start_anzus` | OK: the United States owes New Zealand nothing | `te_io_duty_suspend` found no seat to mark |
 | April 1, 2026 | `TE_SELF_CHECK modern_start_five_eyes` | OK, with five `TE_MODERN_START five_eyes` lines: influence left above 0, and capacity above 0 | The line with capacity 0 names who has no bonus. Influence near 0: such a member may leave, so lower `SEAT_INFLUENCE` for it |
 | April 1, 2026 | `TE_SELF_CHECK modern_start_newer_organizations` | OK, with five `TE_MODERN_START seat_influence` lines well above 0 | A bonus is missing in Kuwait or Brazil: the second purpose was lost in the draft, or `te_io_refresh` didn't run. No host: Switzerland is at war |
-| April 1, 2026 | `TE_SELF_CHECK modern_start_space_agency` | OK, with a `TE_MODERN_START space_agency` line for the bill, 100,000 to 250,000 a week, and one for each member that pays | No program in France: the AI closed it for want of money. Then the agency should move to another host (`TE_ORGANIZATIONS agency_host`) |
+| April 1, 2026 | `TE_SELF_CHECK modern_start_space_agency` | OK, with a `TE_MODERN_START space_agency` line for the bill, 100,000 to 250,000 a week, `paying=23`, and `host_part` about 0.13 | No program in France: the AI closed it for want of money. Then the agency should move to another host (`TE_ORGANIZATIONS agency_host`) |
 | April 1, 2026 | `TE_SELF_CHECK modern_start_iter` | OK, and the `TE_MODERN_START iter` line has a little over 6,000,000 paid of 10,000,000 | The main mod changed what the start set |
 | January 1, 2027 | `TE_MODERN_START iter` | More paid than in April, and 34 members | The same sum: no member has gold. Fewer members: see `iter_hold`, Russia first |
 | Once 7,500,000 is paid | `TE_ORGANIZATIONS project_research` with quarter=3 | Members' Fusion Power moves on | The start's two quarters weren't counted as given, if quarter=1 or 2 appears |
 | A month after members first pay | `TE_SELF_CHECK te_io_agency_repaid` | OK, ratio near 1 | The main mod's own check, `docs/testing/organizations-playtest.md` |
-| January 1, 2027 | `TE_MODERN_START space_agency` | More members pay than in April, or as many, and France has its program still | Only France pays: the main mod's rule that an AI in debt pays nothing leaves the agency to its host |
+| January 1, 2027 | `TE_MODERN_START space_agency` | `paying` is 23 still, or near it, and France has its program | A missing `pays` line names who stopped: its debt has passed half its credit limit, or it left. `host_part` says what that costs France |
 | Any time | `TE_ORGANIZATIONS agency_motion`, `agency_host`, and `founded` with purpose 10 | Members vote on a mission or a host now and then. An AI country outside Europe may found an agency of its own | Never seen in a game of the main mod either |
 | Any milestone of the agency, as a member that isn't the host | The notice | It names the European Space Agency and says how large our part is | Mended by the main mod since its test, and not seen since |
 | February 1, 2026 | `TE_SELF_CHECK modern_start_seats` | OK: Estonia and Egypt pay for their seats and have the bonus | The main mod's `te_io_refresh` didn't run for a member |
