@@ -76,6 +76,10 @@ class Ties(unittest.TestCase):
         self.assertGreater(full, none)
         self.assertIn("subtract = te_wa_ties_none", _block(VALUES, "te_wa_points"))
 
+    def test_paying_does_not_feed_itself(self):
+        mark = re.sub(r"#.*", "", _block(ARTICLES, "te_war_aid_payment"))
+        self.assertNotIn("relations_progress_per_day", mark)
+
     def test_a_neighbor_gives_only_if_it_fears_the_attacker(self):
         self.assertNotIn("is_adjacent_to_country", _block(VALUES, "te_wa_ties"))
         self.assertLess(num("te_wa_border_cold"), 0)
