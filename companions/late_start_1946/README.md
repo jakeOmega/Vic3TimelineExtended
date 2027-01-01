@@ -5,7 +5,7 @@ mods, this one to `Vic3TimelineExtended_1946Start` beside the main mod's folder:
 `python3 companions/late_start_1946/tools/build_mod.py OUT` writes this one alone to the mod folder `OUT`.
 
 How to play it: [docs/player_guide.md](docs/player_guide.md). A new dated event, journal entry or AI limit gets its row there in the
-same change.
+same change, except for the events from little-known laws (`te_annals`), which the guide only mentions.
 The draft of its Workshop page, and what to do before the first upload: [docs/workshop_description.md](docs/workshop_description.md).
 
 The repository holds the English text only, as for the main mod. The game shows raw keys for text the player's language
