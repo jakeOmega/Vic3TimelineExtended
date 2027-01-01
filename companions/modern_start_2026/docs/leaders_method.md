@@ -11,7 +11,37 @@ Wikidata entry.
 
 **The ruler** is the monarch, or the governor-general in the 14 other realms of the British monarch; the president where the
 office governs; the prime minister in parliamentary republics; and the supreme or party leader where that person stands above the state. The
-other office holder leads an interest group. Parties have no leaders yet.
+other office holder leads an interest group.
+
+## Leaders of the interest groups
+
+130 more people lead interest groups in 29 countries: the 26 the plan covers in most detail, and Italy, Spain and Argentina. With
+those above and the heads of the armed forces, 200 of their 232 groups open under a real person. The same steps fill the groups
+of every country, in this order:
+
+1. **Whoever is above** keeps their group.
+2. **The deputy:** the vice president or the first deputy prime minister. They are left out where their party has no free group.
+3. **The leaders of the parties that have groups** in `data/parties.csv`, among them the official leader of the opposition. Each takes the group of
+   their party's position, else the landowners, else the party's first free group. The unions go to their own head where the party has
+   another group free. A party that has someone in the game already gets its head in as the landowners' leader only. Italy, Spain and Argentina
+   have no row there, so their parties with a tenth of the lower house count. In Russia and Turkey, whose other parties have no groups, the head of the largest of
+   them leads the group of its position.
+4. **The head of the body that speaks for such people:** the largest union confederation, the main employers' federation, the largest farmers' union, the largest
+   religious body, the small firms' association, the landowners' association, the national academy of sciences.
+5. **The head of the armed forces** leads the armed forces' group wherever nobody above does, in every country: 169 people. Vanilla has 41 such officers of its own.
+
+- **Politicians** stand for what the table below gives their party, and have the trait for their years in office. Heads of other bodies are
+  moderates without traits, because their bodies speak for members of many views; professors are erudite. The exception to the table is Russia's Gennady Zyuganov, a communist by his party's name.
+- **Nobody is put in where it isn't clear who it was.** The game makes up a leader for the other 32 groups. Among them are Israel's unions,
+  whose chairman was suspended; Nigeria's People's Democratic and Labour parties, where the post was in dispute; the small firms of Australia, whose chair changed
+  on a day we couldn't date; and the landowners of eleven countries, where no body speaks for them or none was found.
+- **The least certain** are Pakistan's Khalid Khokhar, Ukraine's Andriy Dykun and Spain's Pedro Barato, whose sources are some months
+  from January 1, and South Korea's Kim Dong-myeong, whose source is of May 2025.
+- **They don't move the parties.** A group stays in the party of `data/parties.csv` until 2036, whoever leads it ([parties_method.md](parties_method.md)).
+  After that, leaders' views count: by `scripts/analysis/party_model.py modern`, which leaves our tie out, 73 of 147 groups would pick the same party
+  with these leaders, and 76 would with moderates in their place.
+- `TE_SELF_CHECK OK|BROKEN modern_start_group_leaders` on February 1 counts the groups under someone else, and a `TE_LATE_START leader lost` line
+  names each. Not seen in a game yet.
 
 ## Titles
 
@@ -82,7 +112,7 @@ Only facts of a career, never character, health or conduct.
   Wikipedia). The game has one entry for having no religion, "atheist", so it also stands for agnostics and the non-religious.
   Everyone else has the largest faith of their culture's people in the country, or of the whole country where the population table
   has none of that culture. That is a guess by rule too. The game's own default would be the faith of 1836, animist for most of Africa.
-- Birth dates are Wikidata's. A year alone becomes July 1 and a month alone the 15th. Five people with no published date are
+- Birth dates are Wikidata's. A year alone becomes July 1 and a month alone the 15th. People with no published date are
   60 years old; their notes say so.
 
 ## Heads of the armed forces

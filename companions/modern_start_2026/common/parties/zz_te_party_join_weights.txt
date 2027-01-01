@@ -859,7 +859,7 @@ REPLACE:agrarian_party = {
 		if = {
 			limit = { te_modern_start_home_agrarian_party = yes }
 			add = {
-				value = 80
+				value = 100
 				desc = "te_modern_start_party_home"
 			}
 		}
@@ -2270,7 +2270,7 @@ REPLACE:communist_party = {
 		if = {
 			limit = { te_modern_start_home_communist_party = yes }
 			add = {
-				value = 80
+				value = 100
 				desc = "te_modern_start_party_home"
 			}
 		}
@@ -4262,7 +4262,7 @@ REPLACE:conservative_party = {
 		if = {
 			limit = { te_modern_start_home_conservative_party = yes }
 			add = {
-				value = 80
+				value = 100
 				desc = "te_modern_start_party_home"
 			}
 		}
@@ -7875,7 +7875,7 @@ REPLACE:liberal_party = {
 		if = {
 			limit = { te_modern_start_home_liberal_party = yes }
 			add = {
-				value = 80
+				value = 100
 				desc = "te_modern_start_party_home"
 			}
 		}
@@ -9529,7 +9529,7 @@ REPLACE:radical_party = {
 		if = {
 			limit = { te_modern_start_home_radical_party = yes }
 			add = {
-				value = 80
+				value = 100
 				desc = "te_modern_start_party_home"
 			}
 		}
@@ -10447,7 +10447,7 @@ REPLACE:religious_party = {
 		if = {
 			limit = { te_modern_start_home_religious_party = yes }
 			add = {
-				value = 80
+				value = 100
 				desc = "te_modern_start_party_home"
 			}
 		}
@@ -11645,7 +11645,7 @@ REPLACE:socialist_party = {
 		if = {
 			limit = { te_modern_start_home_socialist_party = yes }
 			add = {
-				value = 80
+				value = 100
 				desc = "te_modern_start_party_home"
 			}
 		}
@@ -12790,7 +12790,7 @@ REPLACE:populist_party = {
 		if = {
 			limit = { te_modern_start_home_populist_party = yes }
 			add = {
-				value = 80
+				value = 100
 				desc = "te_modern_start_party_home"
 			}
 		}

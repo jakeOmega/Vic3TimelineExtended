@@ -206,7 +206,9 @@ None names a living person, and none says what must happen.
 | A treaty for Armenia and Azerbaijan | July 2026 |
 | Bougainville's independence | December 2026 |
 
-Leaders, commanders, scientists and artists who were alive that day are in the game by one rule for every country. They are there for
+Leaders, commanders, scientists and artists who were alive that day are in the game by one rule for every country. In 29 of the largest and
+most detailed countries nearly every interest group has its real leader too: the deputy, the heads of the parties, and the heads of unions,
+employers, farmers and churches. Elsewhere the head of the armed forces leads the armed forces' group. They are there for
 what they do in the game's systems. No event puts words in their mouths.
 
 ## What is still rough
