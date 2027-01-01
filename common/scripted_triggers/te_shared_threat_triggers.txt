@@ -13,7 +13,9 @@ te_thr_is_trusted = {
 	}
 }
 
-# It fights us, or a country on our border that we are not fighting ourselves.
+# It fights us, whoever began it, or it is on the attacking side of a war with a country on our border that we are not fighting
+# ourselves. A country that defends itself next door is no danger for that (Ukraine to the neighbors of Russia); where it is an
+# enemy of ours for other reasons, te_thr_is_our_enemy still counts it.
 te_thr_war_reaches_us = {
 	save_temporary_scope_as = te_thr_m
 	scope:te_thr_o = { is_at_war = yes }
@@ -22,9 +24,19 @@ te_thr_war_reaches_us = {
 		AND = {
 			te_thr_is_trusted = no
 			scope:te_thr_o = {
-				any_enemy_in_war = {
-					NOT = { has_war_with = scope:te_thr_m }
-					is_adjacent_to_country = scope:te_thr_m
+				any_scope_war = {
+					# Whoever opened the war, or fights beside it.
+					attacker_warleader ?= {
+						OR = {
+							this = scope:te_thr_o
+							NOT = { has_war_with = scope:te_thr_o }
+						}
+					}
+					any_war_participant = {
+						has_war_with = scope:te_thr_o
+						NOT = { has_war_with = scope:te_thr_m }
+						is_adjacent_to_country = scope:te_thr_m
+					}
 				}
 			}
 		}
