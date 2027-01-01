@@ -2392,8 +2392,7 @@ nd_fire_incident_family = {
 					if = { limit = { nd_crisis_stage_at_least = { STAGE = 2 } } add = 20 }
 				}
 			}
-			nd_log_context = yes
-			debug_log = "TE_NUCLEAR: type=incident; family=unconfirmed_warning; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+			# Logged once believable: nd_start_unconfirmed_warning.
 			nd_start_unconfirmed_warning = yes
 		}
 		0 = {
@@ -2417,9 +2416,12 @@ nd_fire_incident_family = {
 					}
 				}
 			}
-			nd_log_context = yes
-			debug_log = "TE_NUCLEAR: type=incident; family=isolated_commander; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
-			trigger_event = { id = nuclear_incident.20 }
+			random = {
+				chance = nd_alarm_credible_percent
+				nd_log_context = yes
+				debug_log = "TE_NUCLEAR: type=incident; family=isolated_commander; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+				trigger_event = { id = nuclear_incident.20 }
+			}
 		}
 	}
 }
@@ -2466,8 +2468,38 @@ nd_start_unconfirmed_warning = {
 			save_scope_as = nd_warning_suspect
 		}
 	}
+	# Most false warnings are caught before anyone who could launch hears of
+	# them: the few that are not are the believable ones.
+	set_variable = { name = nd_warning_believable value = 0 }
+	random = {
+		chance = nd_alarm_credible_percent
+		set_variable = { name = nd_warning_believable value = 1 }
+	}
 	if = {
-		limit = { exists = scope:nd_warning_suspect }
+		limit = {
+			has_variable = nd_debug_incident_odds
+			exists = scope:nd_warning_suspect
+		}
+		set_variable = { name = nd_warning_believable value = 1 }
+	}
+	else_if = {
+		limit = {
+			var:nd_warning_believable ?= 1
+			scope:nd_warning_suspect ?= { nd_has_only_bombers = yes }
+		}
+		set_variable = { name = nd_warning_believable value = 0 }
+		random = {
+			chance = nd_alarm_credible_bombers_percent
+			set_variable = { name = nd_warning_believable value = 1 }
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:nd_warning_suspect
+			var:nd_warning_believable ?= 1
+		}
+		nd_log_context = yes
+		debug_log = "TE_NUCLEAR: type=incident; family=unconfirmed_warning; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
 		# The hidden cause. 5 (sunlight on high cloud) needs satellites; 7 (a
 		# research rocket) needs somebody else to have launched one.
 		random_list = {
@@ -2496,75 +2528,160 @@ nd_start_unconfirmed_warning = {
 			}
 			10 = { set_variable = { name = nd_warning_cause value = 8 } }   # swans, a fighter escort and an exercise at once
 		}
-		set_variable = { name = nd_warning_suspect value = scope:nd_warning_suspect }
-		set_variable = { name = nd_warning_launched value = 0 }
-		# Our survivors against the suspect, for the government's order's
-		# weight (nuclear_incident.1.c).
-		scope:nd_warning_suspect = { save_scope_as = nd_sv_enemy }
-		set_variable = { name = nd_survivors_vs_suspect value = nd_survivors_vs_saved }
-		# Who decides (§8.1). Under launch on warning — or delegated authority
-		# in a war with the suspect — the warning reaches the launch crews
-		# before it reaches the government, and the outcome is rolled with no
-		# further veto: someone in the chain halts it (.2) or nobody does and
-		# the standing orders are executed. Otherwise the government decides
-		# (.1), and a launch happens only if it is ordered. An AI's government
-		# decides on a warning of bombers whatever its authority: it may have
-		# delegated for another rival's missiles (owner, 2026-12-31).
-		if = {
-			limit = {
-				NOT = {
-					AND = {
-						is_ai = yes
-						scope:nd_warning_suspect = { nd_has_only_bombers = yes }
-					}
-				}
-				OR = {
-					nd_authority_launch_on_warning = yes
-					# Delegation hands the decision to a commander who has lost
-					# contact (Silence from the Capital, .20), not to the warning:
-					# outside a war with the suspect the government still decides,
-					# even in an Acute crisis.
-					AND = {
-						nd_authority_delegated_or_warning = yes
-						has_war_with = scope:nd_warning_suspect
-					}
-				}
-			}
-			scope:nd_warning_suspect = { save_scope_as = nd_hold_suspect }
-			nd_roll_launch_hold = yes
-			if = {
-				limit = { var:nd_launch_held = 1 }
-				trigger_event = { id = nuclear_incident.2 popup = yes }
-			}
-			else = {
-				set_variable = { name = nd_warning_launched value = 1 }
-				nd_launch_or_intercept = { VICTIM = scope:nd_warning_suspect NARRATE = yes KIND = warning }
-				trigger_event = { id = nuclear_incident.3 days = 10 }
-			}
-		}
-		else = {
-			# In a war outside a crisis the surcharge draws little but this
-			# event, so the next one waits ten weeks (#1904). A warning the
-			# launch crews execute sets no mark. The AI's order weighs more in
-			# such a war (nuclear_incident.1.c), which keeps the war-year risk
-			# of rework spec §2.1 (test_nuclear_incident_risk.TestSpecBands).
-			if = {
-				limit = {
-					has_war_with = scope:nd_warning_suspect
-					nd_in_crisis = no
-				}
-				set_variable = { name = nd_warning_quiet value = 1 days = 70 }
-			}
-			trigger_event = { id = nuclear_incident.1 popup = yes }
-		}
+		nd_answer_warning = yes
 	}
-	else = {
+	else_if = {
+		limit = { NOT = { exists = scope:nd_warning_suspect } }
 		# No plausible attacker after all (the eligibility test saw one this
 		# month; the pick can still come up empty if relations moved): a routine
 		# mishap instead of an impossible warning, unless one is on cooldown.
 		if = {
 			limit = { NOT = { has_variable = nd_mishap_cooldown_months } }
 			trigger_event = { id = nuclear_incident.40 }
+		}
+	}
+}
+
+# A warning of an attack by scope:nd_warning_suspect has reached us: who decides,
+# and what they do. Country scope = the warned country, saved as
+# scope:nd_warning_country, with var:nd_warning_cause set: 1 to 8 a false warning
+# (nd_start_unconfirmed_warning), 9 a true one (nuclear_incident.7). Nothing
+# here or in .1 and .2 may tell the two apart to the player.
+nd_answer_warning = {
+	set_variable = { name = nd_warning_suspect value = scope:nd_warning_suspect }
+	set_variable = { name = nd_warning_launched value = 0 }
+	# Our survivors against the suspect, for the government's order's
+	# weight (nuclear_incident.1.c).
+	scope:nd_warning_suspect = { save_scope_as = nd_sv_enemy }
+	set_variable = { name = nd_survivors_vs_suspect value = nd_survivors_vs_saved }
+	# And what waiting stakes on it, if the warning is true.
+	set_variable = { name = nd_warning_at_risk value = nd_warning_at_risk_value }
+	if = {
+		limit = { has_variable = nd_warning_alerted }
+		remove_variable = nd_warning_alerted
+	}
+	# Who decides (§8.1). Under launch on warning — or delegated authority
+	# in a war with the suspect — the warning reaches the launch crews
+	# before it reaches the government, and the outcome is rolled with no
+	# further veto: someone in the chain halts it (.2) or nobody does and
+	# the standing orders are executed. Otherwise the government decides
+	# (.1), and a launch happens only if it is ordered. An AI's government
+	# decides on a warning of bombers whatever its authority: it may have
+	# delegated for another rival's missiles (owner, 2026-12-31).
+	if = {
+		limit = {
+			NOT = {
+				AND = {
+					is_ai = yes
+					scope:nd_warning_suspect = { nd_has_only_bombers = yes }
+				}
+			}
+			OR = {
+				nd_authority_launch_on_warning = yes
+				# Delegation hands the decision to a commander who has lost
+				# contact (Silence from the Capital, .20), not to the warning:
+				# outside a war with the suspect the government still decides,
+				# even in an Acute crisis.
+				AND = {
+					nd_authority_delegated_or_warning = yes
+					has_war_with = scope:nd_warning_suspect
+				}
+			}
+		}
+		scope:nd_warning_suspect = { save_scope_as = nd_hold_suspect }
+		nd_roll_launch_hold = yes
+		if = {
+			limit = { var:nd_launch_held = 1 }
+			trigger_event = { id = nuclear_incident.2 popup = yes }
+		}
+		else = {
+			set_variable = { name = nd_warning_launched value = 1 }
+			nd_launch_on_warning = yes
+			trigger_event = { id = nuclear_incident.3 days = 10 }
+		}
+	}
+	else = {
+		# In a war outside a crisis the surcharge draws little but this
+		# event, so the next one waits ten weeks (#1904). A warning the
+		# launch crews execute sets no mark. The AI's order weighs more in
+		# such a war (nuclear_incident.1.c), which keeps the war-year risk
+		# of rework spec §2.1 (test_nuclear_incident_risk.TestSpecBands).
+		if = {
+			limit = {
+				has_war_with = scope:nd_warning_suspect
+				nd_in_crisis = no
+			}
+			set_variable = { name = nd_warning_quiet value = 1 days = 70 }
+		}
+		trigger_event = { id = nuclear_incident.1 popup = yes }
+	}
+}
+
+# The launch a warning led to. Country scope = the launcher, with the warned-of
+# country as scope:nd_warning_suspect. If that country would see it coming, it
+# gets a warning of its own tomorrow, and this time a true one (owner,
+# 2027-01-01): it decides before the strike lands, in five days
+# (nuclear_incident.7 and .8). Such launches follow a quarter to a half of all
+# false warnings, so about one warning in four is true. Our launch on a true
+# warning lands after theirs, which came first: it is an answer
+# (nd_was_struck_by). Otherwise the strike lands now.
+nd_launch_on_warning = {
+	custom_tooltip = nd_tt_launch_or_intercept
+	hidden_effect = {
+		save_scope_as = nd_incoming_launcher
+		if = {
+			limit = { nd_warning_cause_is = { C = 9 } }
+			scope:nd_warning_suspect = { save_scope_as = nd_incoming_victim }
+			trigger_event = { id = nuclear_incident.8 days = 6 }
+		}
+		else_if = {
+			limit = {
+				nd_is_armed = yes
+				nd_reaches_country = { TARGET = scope:nd_warning_suspect }
+				scope:nd_warning_suspect = { nd_sees_incoming = yes }
+			}
+			scope:nd_warning_suspect = {
+				save_scope_as = nd_incoming_victim
+				trigger_event = { id = nuclear_incident.7 days = 1 }
+			}
+			trigger_event = { id = nuclear_incident.8 days = 5 }
+		}
+		else = {
+			nd_launch_or_intercept = { VICTIM = scope:nd_warning_suspect NARRATE = yes KIND = warning }
+		}
+	}
+}
+
+# The warheads a true warning's strike catches on the ground: what the country it
+# hit stood to lose (var:nd_warning_at_risk), half of it if its forces were on
+# alert, nothing if it launched. The launcher spends half as many, and keeps one.
+# Country scope = the launcher, after its strike, with scope:nd_incoming_victim.
+nd_true_warning_losses = {
+	if = {
+		limit = {
+			scope:nd_incoming_victim = {
+				nd_is_armed = yes
+				nd_warning_cause_is = { C = 9 }
+				var:nd_warning_launched = 0
+				has_variable = nd_warning_at_risk
+				has_variable = nuked_by_country
+				var:nuked_by_country ?= scope:nd_incoming_launcher
+			}
+		}
+		scope:nd_incoming_victim = {
+			if = {
+				limit = { has_variable = nd_warning_alerted }
+				set_variable = { name = nd_warning_at_risk value = nd_warning_at_risk_alerted }
+			}
+			change_variable = { name = nuclear_weapon_stockpile subtract = var:nd_warning_at_risk }
+			clamp_variable = { name = nuclear_weapon_stockpile min = 0 max = 1000000 }
+			hidden_effect = { nd_ledger_refresh = yes }
+		}
+		if = {
+			limit = { nd_is_armed = yes }
+			change_variable = { name = nuclear_weapon_stockpile subtract = scope:nd_incoming_victim.nd_warning_at_risk_alerted }
+			clamp_variable = { name = nuclear_weapon_stockpile min = 1 max = 1000000 }
+			hidden_effect = { nd_ledger_refresh = yes }
 		}
 	}
 }

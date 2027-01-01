@@ -549,10 +549,10 @@ and Central Authorization's your Command Redundancy. With Delegation or Launch
 on Warning in force, the Safeguards tooltip gives the same strike one level
 higher, against now.
 
-For an AI government, which sometimes gives the launch order on a false
-warning, Delegation with full safeguards is about as risky as Central
-Authorization with none, and makes it harder to coerce. Under Central
-Authorization your own country launches only when you give the order.
+An AI government gives the launch order on a quarter to a half of the false
+warnings it has to judge, so delegation costs it little extra risk and makes it
+harder to coerce. Under Central Authorization your own country launches only
+when you give the order.
 
 Hardening is the slow, costly, safe way to the same end, and a faster launch
 authority saves less the more secure your forces are: against a full first
@@ -562,7 +562,7 @@ bombers and Radar, 25 with silos as well, and about 13 with submarines too.
 The Forces section's Chance of a halt row is the chance that someone in the
 chain halts a launch begun under delegation or launch on warning, or an
 accident that Automatic Retaliation reads as an attack. Under Central
-Authorization it reads "not delegated". It starts from 53 plus half your
+Authorization it reads "not delegated". It starts from 23 plus half your
 command reliability and rises by 25 points at peace with no crisis and by 10 in
 a Warning or Confrontation, since a sudden attack makes little sense then; an
 Acute crisis or a war gives no such benefit of the doubt.
@@ -571,8 +571,7 @@ It also rises 20 when the suspected attacker's warheads are in storage and 10
 while crisis talks are open, and falls 5 when the suspect is at High Alert and
 up to 10 when your own forces could not ride out a strike.
 
-Nothing makes a halt certain: it is at most 97% at peace, 92% in a Warning or
-Confrontation and 85% in an Acute crisis or a war. Automatic Retaliation never
+Nothing makes a halt certain: it is never above 75%. Automatic Retaliation never
 answers a retaliation, and answers a given attacker at most once in six months.
 
 ### How interest groups judge your posture
@@ -1146,32 +1145,38 @@ takes six tenths of that addition and Routine one quarter.
 This crisis exposure only ever produces a misreading (a false warning, a
 mistaken exercise or a commander cut off), never a weapons accident, so it
 needs one of those to be possible: none is at Recessed, and at Routine only a
-cut-off commander under delegation or launch on warning is. In a war outside a
-crisis, a false warning that your government had to decide on is followed by
-ten weeks without another.
+cut-off commander under delegation or launch on warning is.
 
-Meaningful exposure is capped at 35% per country per week. The Nuclear Posture
-section's incident exposure reads Extreme in a dangerous crisis. Two High Alert
-countries at danger 75 or higher, with reliability 60, no strain and
-Existential Deterrence, have about a 28% chance of at least one meaningful
-incident over two weekly checks each.
+Most false warnings and cut-off commanders are caught low in the chain, and
+nobody hears of them. What gets through is believable: 12% of them at peace, 7%
+in a crisis and 2% in a war outside one. A false warning that your government
+had to decide on in such a war is followed by ten weeks without another.
 
-No posture is safe. Over an eight-week Acute crisis between two AI powers at
-High Alert, the chance that one of them launches when nobody attacked runs from
-about 2% (Central Authorization with full safeguards) through about 5%
-(Delegation with full safeguards, or Central with none) to about 27% (Launch on
-Warning with none). A year of war between two AI powers under Central
-Authorization at High Alert carries about 11%, about 19% when the war threatens
-either side. Under Central Authorization those figures come from the AI
-governments' launch orders; a player's government launches only on its own
-order.
+Meaningful exposure is capped at 35% per country per week, before that sifting.
+The Nuclear Posture section's incident exposure reads Extreme in a dangerous
+crisis.
+
+No posture is safe. False warnings are rare, and a quarter to a half of those
+that reach an AI government or its launch crews end in a launch. The chance
+that either of two AI powers launches when nobody attacked:
+
+| Between two AI powers | A launch nobody meant |
+|---|---|
+| A calm year, both at Heightened | 0.4% |
+| An eight-week Acute crisis at High Alert, Central Authorization | 3% |
+| The same under Launch on Warning with no safeguards | 5% |
+| A year of war at High Alert, Central Authorization | 4% |
+| The same when the war threatens either side | 10% |
+| The same, both sides on Conditional Delegation | 14% |
+
+Under Central Authorization those figures come from the AI governments' launch
+orders; a player's government launches only on its own order.
 
 Those figures are for the missile age. Bombers take hours and can be called
-back, so an AI is a fifth as likely to answer a warning of an enemy that has
-neither ICBMs nor missile submarines, and never leaves that order to anyone
-else. Between two AI powers with only bombers and no satellites, a year of war
-carries about 7%, or 12% when it threatens either side, and an eight-week Acute
-crisis about 2%.
+back, so against an enemy that has neither ICBMs nor missile submarines a fifth
+as many warnings are believable, and an AI never leaves the order to anyone
+else. Between two AI powers with only bombers, a year of war carries about 1.5%,
+or 3.5% when it threatens either side, and an eight-week Acute crisis about 1%.
 
 Routine mishaps have their own monthly roll: 0.2% at Recessed, 0.5% at Routine,
 1% at Heightened and 2% at High Alert. After one, no other comes for five years.
@@ -1179,7 +1184,7 @@ They do not replace a meaningful incident.
 
 | Incident | Can happen when | What it is |
 |---|---|---|
-| A false warning ("Conflicting Indications") | Radar, Heightened or higher, and a plausible armed opponent | An early warning that no second source confirms. Launch on Warning, or delegation in a war with the suspected attacker, can execute it without another order; otherwise the government decides |
+| A warning of an attack ("Conflicting Indications") | Radar, Heightened or higher, and a plausible armed opponent | An early warning that no second source confirms. About three in four are false. Launch on Warning, or delegation in a war with the suspected attacker, can execute it without another order; otherwise the government decides |
 | The Exercise They Mistook | A crisis at Confrontation or beyond, Heightened or higher | Your opponent reads your exercise as cover for an attack |
 | Silence from the Capital | Delegation or Launch on Warning, assembled weapons, and war, an Acute crisis or a heightened force facing a plausible attacker | A commander cut off from the capital; another officer refuses, or the unit fires. Slightly likelier in the incident draw in a war or an Acute crisis |
 | A Weapons Accident | Any armed posture; six times more weight after six months at High Alert or strain of 60 or more | Crashes, silo explosions, lost weapons, a contaminated state or failed maintenance. With [Nuclear Basing](#range-and-nuclear-basing), a third of crashes and silo explosions happen in a host, and can't be classified |
@@ -1190,16 +1195,23 @@ professional skepticism make launch sequences easier to halt. A buried incident
 has a 3% chance each month of coming out (Nuclear Cover-Up Exposed: −10 legitimacy,
 −10% authority, −5% prestige).
 
-When the government decides on a false warning, Give the launch order needs a
-war with the suspected attacker or an Acute crisis against it, and every test
-for a deliberate strike except the doctrine, which only No First Use blocks. If
-the warning was false, the launch is a first use, unless the suspect has
-already struck you: then it counts as an answer.
+When the government decides on a warning, Give the launch order needs every test
+for a deliberate strike except the doctrine, which only No First Use blocks. It
+can be given at peace. If the warning was false, the launch is a first use,
+unless the suspect has already struck you: then it counts as an answer.
 
-The event gives how many of your warheads would survive to answer if the strike
-is real and you hold, and what a launch costs if the warning is false: a first
-strike's infamy and relations, and 30 credibility and 10 infamy more under No
-First Use, or, against a country that has struck you, that it costs neither.
+About one warning in four is true. When another country launches on a false
+warning of its own, you get the same event a day later if you have Radar and
+your forces are at Heightened or higher, and nothing in it says that this one is
+real. You decide before the strike lands. If you wait, it also catches warheads
+on the ground: half of what a full strike by that country would destroy, or a
+quarter if you put the forces on alert. If you launch, none are caught, and your
+launch counts as an answer.
+
+The event gives how many of your warheads waiting puts at risk, and what a
+launch costs if the warning is false: a first strike's infamy and relations,
+and 30 credibility and 10 infamy more under No First Use, or, against a country
+that has struck you, that it costs neither.
 
 Central Authorization cannot launch without this decision. Launch on Warning
 and isolated delegated commanders can fire without it, including at peace.
