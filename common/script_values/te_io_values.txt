@@ -777,9 +777,22 @@ te_io_why_joint = {
 		else_if = {
 			limit = {
 				te_io_outsider = yes
-				scope:te_io_o = { te_io_jp_done = yes }
+				scope:te_io_o = {
+					OR = {
+						te_io_jp_done = yes
+						te_io_jp_full = yes
+					}
+				}
 			}
 			add = -85
+		}
+		# The research on the way.
+		if = {
+			limit = {
+				te_io_jp_learns = yes
+				scope:te_io_o = { te_io_jp_full = no }
+			}
+			add = 15
 		}
 		if = {
 			limit = {
@@ -825,9 +838,11 @@ te_io_why_agency = {
 			limit = { sr_may_race = no }
 			add = -100
 		}
-		if = {
-			limit = { gold_reserves <= 0 }
-			add = -40
+		# By degree as its debt grows (te_io_sa_means).
+		add = {
+			value = te_io_sa_means
+			subtract = 1
+			multiply = 40
 		}
 		if = {
 			limit = { has_variable = sr_completed_mars_landing }
@@ -1822,6 +1837,7 @@ te_io_op_need = {
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 11 }
 		add = te_io_sa_view
+		add = te_io_jp_view
 	}
 	# An applicant to shared intelligence is worth what its agency knows.
 	else_if = {

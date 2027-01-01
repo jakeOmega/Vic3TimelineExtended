@@ -126,7 +126,7 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 37. A campaign: the target's enactment and movement support show the modifier, each member's budget the dues, and both are gone the month it takes the
     law (`campaign_won`) or five years are up. If the AI campaigns without pause, lower the +15 of `te_io_lg_view` or the weight in `te_io_ai_move`.
 38. A member that passes the rival's law, and the winner of a revolution that does: the seat, the legitimacy and the year it joined are gone in a month.
-39. The organizations rule switched off mid-game: within a month no country has a World Tide modifier left.
+74. The organizations rule switched off mid-game: within a month no country has a World Tide modifier left.
 40. The Red Cross (2026-12-30), AI game from about 1860: it is founded within some years of Modern Nursing, and `debug.log` has `TE_ORGANIZATIONS appeal` lines
     with `met` above 0. If `met` is nearly always 1 or below 0.1, change `te_io_rc_need`.
 41. An appeal for a player's country: the struck states show Red Cross Relief at the figure on the page, and it is gone the month the appeal ends.
@@ -153,7 +153,7 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     than about one in eight means the 15 of `te_io_po_pull` is too low; `ballots=1` in more than about one in four, that a cardinal's temper (`te_io_ca_liking`) weighs too much.
 56. The pope's age on the Church's page is his age as a ruler, also after an election, and `error.log` stays the same size with the page open (`var:te_io_po_ch.age`, new since the game below).
 58. A Papal States that gives up Theocracy, or has a revolution won against it: its ruler isn't replaced by the pope again, and the old pope isn't left immortal once he has died on the page.
-59. The organizations rule switched off mid-conclave: no `te_io_cardinal` container and no `te_io_pe_*` variable is left within a month.
+74. The organizations rule switched off mid-conclave: no `te_io_cardinal` container and no `te_io_pe_*` variable is left within a month.
 60. Sanctions with a cause (2026-12-31), an AI game past International Trade: `debug.log` has `TE_SANCTIONS land_taken` with `cause=1` after a conquest from a recognized country
     (never 1: the play can't be read as the goal is enforced; fall back to `on_diplo_play_war_start`), and later some `laid`. Few `lost` lines.
 61. The influence: a country with sanctions shows an embargo at 100 or more and Sanctions with a Cause giving back three quarters of it, no more, also after its rank changed.
@@ -173,9 +173,11 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 70. The host is annexed (leaving was seen 2027-01-01) with a milestone half done: `agency_host` names another member, which has a Space Program the same month and the same progress within two (`sr_progress_<m>` against
     `te_io_sap_<m>`). Progress back at 0: its entry opened after the copy was given, so give it again in `te_io_sa_count`.
 71. A revolution in a member that has part of a milestone's reward (`te_io_saq_<m>`): the winner has its modifier once, with the same part.
-72. Questions of the age (2027-01-01), a new 1836 game run by the AI for 40 years: `debug.log` has a `council_open` and, twelve months later, a `council_closed` every ten to fifteen years, with both
+72. A joint project begun early (2027-01-01), an AI game past Directed Energy Defenses, or the 2026 start once it has ITER: `debug.log` has `project_research` with quarters 1 to 4, and the members'
+    Fusion Power research jumps by about 2.5% each time. `project_done` comes only after the host has the technology, and a fully paid project is not given up after ten years.
+73. Questions of the age (2027-01-01), a new 1836 game run by the AI for 40 years: `debug.log` has a `council_open` and, twelve months later, a `council_closed` every ten to fifteen years, with both
     answers among them. After one, a Catholic country's Devout show the answer among their ideologies once, and its modifier is in the list once.
-73. The organizations rule switched off after an answer: within a month no `te_io_mod_qu_*` modifier, no `ideology_te_qu_*` on a Devout and no `te_io_qu_*` global is left.
-74. The league for peace (2027-01-01), a new 1836 game run by the AI for 40 years: some AI countries found one, mostly lesser powers (`census` lines with cause 5), no member opens a play, and
+74. The organizations rule switched off after an answer: within a month no `te_io_mod_qu_*` modifier, no `ideology_te_qu_*` on a Devout and no `te_io_qu_*` global is left.
+75. The league for peace (2027-01-01), a new 1836 game run by the AI for 40 years: some AI countries found one, mostly lesser powers (`census` lines with cause 5), no member opens a play, and
     `debug.log` has a few `congress_called` with both `congress_kept` and `congress_refused` after them. More than half kept means the AI comes too readily: lower the 50 in `te_io_pm_yes`.
-75. A campaign of the league for peace in an attacker: its war support breakdown has a line The League for Peace in the war it opened and not in others, and both are gone the month after the war.
+76. A campaign of the league for peace in an attacker: its war support breakdown has a line The League for Peace in the war it opened and not in others, and both are gone the month after the war.

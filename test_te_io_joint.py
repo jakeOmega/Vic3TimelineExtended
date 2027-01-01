@@ -22,6 +22,8 @@ WORKS = {
     5: ("wonder_large_hadron_collider", "world_wide_web"),
     6: ("wonder_iter", "fusion_power"),
 }
+# The two that may begin early, by the cost of their technology's era.
+RESEARCH = {5: "era_9", 6: "era_11"}
 WONDERS = code("common/buildings/08_zz_te_wonders.txt")
 
 
@@ -38,7 +40,8 @@ class WorkTest(unittest.TestCase):
         tech, scan, raised = (flat(block(TRIGGERS, "te_io_jp_tech")), block(EFFECTS, "te_io_jp_scan"), block(EFFECTS, "te_io_jp_finish"))
         for p, (building, technology) in WORKS.items():
             with self.subTest(work=p):
-                self.assertIn(f"var:te_io_jp_k = {p} has_technology_researched = {technology} ", tech)
+                begins = f"te_io_jp_begins_{p} = yes" if p in RESEARCH else f"has_technology_researched = {technology}"
+                self.assertIn(f"var:te_io_jp_k = {p} {begins} ", tech)
                 self.assertIn(f"te_io_jp_scan_one = {{ P = {p} B = {building} }}", scan)
                 self.assertIn(f"te_io_jp_stand = {{ P = {p} B = {building} }}", block(EFFECTS, "te_io_jp_over"))
                 self.assertIn(f"te_io_jp_raise = {{ P = {p} B = {building} T = {technology} }}", raised)
@@ -70,6 +73,62 @@ class WorkTest(unittest.TestCase):
             self.assertIn(f"te_io_var_forget = {{ N = {name} }}", forget)
         for name in ("te_io_jp_drop", "te_io_jp_teardown"):
             self.assertTrue(set(re.findall(r"P = (\d)", block(EFFECTS, name))) == set("123456"), name)
+
+
+class EarlyTest(unittest.TestCase):
+    """The collider and the reactor begin before their technology is known, and bring research toward it."""
+
+    def test_what_leads_to_each_is_what_its_technology_asks(self):
+        technologies = "".join(code(str(p.relative_to(ROOT))) for p in sorted(ROOT.glob("common/technology/technologies/era_*.txt")))
+        eras = code("common/technology/eras/00_eras.txt")
+        for p, era in RESEARCH.items():
+            with self.subTest(work=p):
+                technology = WORKS[p][1]
+                body = block(technologies, technology)
+                self.assertIn(f"era = {era}", body)
+                asked = set(re.search(r"unlocking_technologies = \{([^}]*)\}", body).group(1).split())
+                leads = re.search(rf"^te_io_jp_leads_{p} = \{{(.*?)\}}", TRIGGERS, re.M | re.S).group(1)
+                self.assertEqual(asked, set(re.findall(r"has_technology_researched = (\w+)", leads)))
+                for lead in asked | {technology}:
+                    self.assertIn(f"GetTechnology('{lead}')", LOC[f"te_io_jp_c_{p}_tt"])
+                cost = float(re.search(r"technology_cost = (\d+)", block(eras, era)).group(1))
+                self.assertIn(f"te_io_jp_teach_one = {{ P = {p} T = {technology} N = {cost * 0.0025:g} }}", EFFECTS)
+                self.assertIn(f"te_io_jp_ai_early_open = {{ P = {p} T = {technology} }}", TRIGGERS)
+
+    def test_the_texts_give_the_research(self):
+        quarter = number("te_io_jp_research_steps") * 0.25
+        self.assertIn(f"+{quarter:g}%", LOC["te_io_jp_ours_tt"])
+        self.assertIn(f"+{number('te_io_jp_research_most') * 0.25:g}%", LOC["te_io_jp_ours_tt"])
+        self.assertEqual(number("te_io_jp_research_most"), 4 * number("te_io_jp_research_steps") * number("te_io_jp_part_most"))
+        for p in RESEARCH:
+            self.assertIn(f"+{4 * quarter:g}%", LOC[f"te_io_jp_c_{p}_tt"])
+
+    def test_a_steady_member_has_the_whole_and_no_second_project_gives_more(self):
+        def given(share, had=0):
+            for quarter in range(1, 5):
+                effort = min(share * quarter / 4, number("te_io_jp_part_most"))
+                steps = round(min(effort * 4 / quarter, number("te_io_jp_part_most")) * number("te_io_jp_research_steps"))
+                had += min(steps, number("te_io_jp_research_most") - had)
+            return had * 0.25
+        self.assertEqual(given(1), 10)
+        self.assertEqual(given(2), 15)
+        self.assertEqual(given(0), 0)
+        self.assertEqual(given(1, had=40), 15)
+        self.assertNotIn("te_io_jpe", block(EFFECTS, "te_io_jp_forget"))
+
+    def test_it_opens_only_once_the_host_knows(self):
+        month = flat(block(EFFECTS, "te_io_jp_month"))
+        self.assertLess(month.index("te_io_jp_waits = yes"), month.index("te_io_jp_finish = yes"))
+        self.assertIn("else_if = { limit = { has_variable = te_io_jpb var:te_io_jpd >= var:te_io_jpb te_io_jp_hosted = yes }", month)
+
+    def test_the_host_is_voted_on_and_pays_double(self):
+        self.assertIn("te_io_jp_adopt = yes", block(IO_EFFECTS, "te_io_motion_close"))
+        self.assertIn("te_io_jp_ai_bid = yes", block(IO_EFFECTS, "te_io_ai_move"))
+        for name, key in (("te_io_motion_rule_t", "te_io_jp_m_17"), ("te_io_ev_rule_t", "te_io_jp_ev_m_17"), ("te_io_ask_rule_t", "te_io_jp_ask_m_17")):
+            self.assertIn(key, CUSTOM, name)
+        for value in ("te_io_jp_level", "te_io_jp_level_now"):
+            self.assertRegex(flat(block(VALUES, value)), r"te_io_jp_hosts(_now)? = yes \} value = 2")
+        self.assertIn('text = "te_io_jp_btn_host"', GUI)
 
 
 class SeatTest(unittest.TestCase):

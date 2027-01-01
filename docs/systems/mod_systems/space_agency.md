@@ -39,7 +39,7 @@ progress become the agency's (`te_io_sa_open`); the founder gets a program if it
 for each dearer mission, or always the most advanced (`te_io_saa`). `te_io_sa_aim` sets the host's program to it each month, never down. With the
 second rule an AI weighs the dearest mission open to the host before it joins.
 
-Motion 11 has a code in `te_io_ms`: 12 the Moon Mission, 13 the Mars Mission, 14 another host, 15 a vote each time, 16 always the most advanced.
+Motion 11 has a code in `te_io_ms`: 12 the Moon Mission, 13 the Mars Mission, 14 another host, 15 a vote each time, 16 always the most advanced; 17 is a joint project's (joint_projects.md).
 
 ## The Bill
 
@@ -47,7 +47,8 @@ Motion 11 has a code in `te_io_ms`: 12 the Moon Mission, 13 the Mars Mission, 14
 Launch Capacity. The members repay the host their part by the size of their economies, so the total is what one country would pay. The host
 pays the building's wages itself.
 
-- A player's member pays nothing, its share or double; an AI its share, or nothing without gold reserves.
+- A player's member pays nothing, its share or double; an AI its share while it is in surplus or owes less than half its credit limit, then
+  less by degrees, and nothing at the limit or in default (`te_io_sa_means`). Gold doesn't count: most members of a 2026 agency have none.
 - The others cover a shortfall up to twice what their share would be if all paid (`te_io_sa_rate`), and the host the rest.
 - The bill stops at the mission agreed to, and at Mars. A host flying further pays the difference.
 - **Innovation** for funding and approaches is split the same way.
@@ -79,7 +80,7 @@ A member that attacks another loses its seat that month.
 ## The AI
 
 - **Founds** where its next mission costs more than it would spend alone (`te_io_sa_ai_would`); picks the most advanced rule in 1 case of 4.
-- **Joins** by `te_io_why_agency`: +15, +20 if it couldn't pay for the next mission alone; -50 for a great power that could, -40 without gold reserves, -40 or
+- **Joins** by `te_io_why_agency`: +15, +20 if it couldn't pay for the next mission alone; -50 for a great power that could, down to -40 as its debt grows, -40 or
   -100 if its share is over 10% or 20% of fixed income, -100 for an outsider that has been to Mars. Rivals among the members count as for defense.
 - **Votes** by `te_io_sa_view`: for a dearer mission only if its part is within 10% of fixed income.
 - **As host**, its mission budget counts only its own part of the bill (`te_io_sa_own_part`) and flies what was agreed to ([ai.md](ai.md) § Space Program Mission Budget).
@@ -95,7 +96,7 @@ For a start date with an agency already running, in the companion's own script; 
 3. **Mission.** `te_io_sam`, 1 to 3. The host's technologies and completed milestones must allow it.
 4. **Missions rule.** `te_io_saa` = 1 for always the most advanced; no variable for a vote each time. An AI founder's draft draws it at random, so set or remove it.
 5. **Members and joining years.** Seat each with `te_io_join` while no member has a program it should keep: joining closes it. `te_io_members_refresh` at the end.
-6. **Milestones reached together.** Once the members sit, `te_io_sa_start_milestone = { M = probe }` on the agency (saved as `te_io_o`), for each. It gives every member
+6. **Milestones reached together** (safe on the first day, when many countries' GDP still reads 0: such a member's size is its people at the others' GDP a head, `te_io_sa_start_part`). Once the members sit, `te_io_sa_start_milestone = { M = probe }` on the agency (saved as `te_io_o`), for each. It gives every member
    without it the milestone and a part of the ordinary reward by the size of its economy. To set a member's part by hand, set `te_io_saq_<m>` (0 to 1) on it
    first. A milestone the host completed before the start keeps the host's whole reward unless the host is left without it until this call.
 7. **Progress under way.** `sr_progress_<m>` on the host before `te_io_activate`; it counts as the host's own payment. For the members' parts, set `te_io_say_<m>` on them
