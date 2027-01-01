@@ -200,10 +200,9 @@
 		}
 	}
 
-	# Renewable Investment's running cost, 0.5% of GDP a year (weekly; Budget
-	# Breakdown: Climate Policy), while the policy is in force. It sat on the
-	# country before, because a modifier's multiplier on the entry could not
-	# read gdp; a declared value's root is the country, so it lives here now.
+	# Renewable Investment's running cost, a tenth of the plants' electricity
+	# sales and the heating grants (weekly; Budget Breakdown: Climate Policy),
+	# while the policy is in force. The monthly pulse stores the sales.
 	# Aerosol Injection's cost is goods (te_seat_haze_refresh).
 	scaling_modifiers_while_active = {
 		modifier = renewable_investment_cost_modifier
@@ -353,6 +352,11 @@
 
 	on_monthly_pulse = {
 		effect = {
+			# What our Renewable Energy Plants' electricity sells for a week, which
+			# Renewable Investment's subsidy is a tenth of: stored with or without
+			# the policy, for the adopt tooltip (global_warming_cost_values.txt).
+			set_variable = { name = te_gw_renewable_sales value = gw_renewable_power_sales_now }
+
 			# History for the widget's two charts: one sample a year, up to 100
 			# (te_history_yearly_effects.txt), refilled each month so a
 			# year's bar ends at its last reading. Gated on the game rule here and

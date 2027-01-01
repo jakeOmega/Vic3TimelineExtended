@@ -30,7 +30,8 @@ gw_effect_remove_carbon_tax = {
 	}
 }
 
-# The running cost (renewable_investment_cost_modifier, 0.5% of GDP a year) is
+# The running cost (renewable_investment_cost_modifier: the plants' subsidy
+# and the heating grants, global_warming_cost_values.txt) is
 # a scaling modifier je_global_warming declares while the policy is in force,
 # so adopting and repealing the policy moves it, a few days later.
 # The adopt tooltip previews it outside the custom_tooltip, so its scaled
