@@ -78,3 +78,10 @@ te_may_be_given_leadership = {
 te_start_runs_organizations = {
 	always = no
 }
+
+# Any scope. Is a real company kept for its home country until 1966, or until the year it was really founded if that is later
+# (te_company_home_first, te_company_triggers.txt)? A start close to those years says yes, since history has had no time to
+# diverge. Here anyone who meets a company's conditions may found it.
+te_start_keeps_companies_home = {
+	always = no
+}

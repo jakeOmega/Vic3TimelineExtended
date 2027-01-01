@@ -31,28 +31,38 @@ colonial_state_indigenous_min_share = 0.1
 # colonial_territory_primary_share_value; the panel's hovers print it.
 colonial_settler_majority_share = 0.5
 
-# The acceptance terms' weight per state and the overreach term's scale and
-# free ratio (colonial_stability_term_low_acceptance / _high_acceptance /
-# _overreach and colonial_overreach_ratio). Named so the Colonial Holdings
-# list's per-territory weight (colonial_territory_disp_weight) reads the same
-# numbers as the bar.
-# Set again on 2026-12-28, from -0.4, when people came to count by degree: with
-# it a country of 1946 Britain's prestige and colonies still loses them, and the
-# first country keeps even an empire that large and that unaccepted
-# (docs/systems/mod_systems/decolonization.md, "Acceptance counts people").
-colonial_low_acceptance_per_colony = -0.1
-# The people accepted below acceptance_status_3, vanilla's 40, whom a colony
-# needs to drain the bar by all of colonial_low_acceptance_per_colony. Fewer
-# drain it in proportion (owner, 2026-12-28: "count people"; until then one pop
-# drained it whole, and the United States lost as much over Ryukyu as over
-# Puerto Rico). And they drain it by how far below 40 they are on average:
-# whole at 0, half at 20 (colonial_state_low_acceptance_weight). A line at 20
-# in place of that dropped Britain's drift from 0 to -11 the day one law took
-# 20 acceptance from everybody (the 1946 start's test game to 1961).
-colonial_low_acceptance_full_people = 1000000
-colonial_high_acceptance_per_state = 0.5
-colonial_overreach_per_ratio = -0.4
-colonial_overreach_free_ratio = 1.5
+# The acceptance term's two ends and the overreach term's
+# (colonial_stability_term_low_acceptance / _high_acceptance / _overreach). Named so the panel's per-territory figures read the
+# same numbers as the bar.
+#
+# The acceptance term is an average over the people of our overseas territories
+# (colonial_overseas_people), so an empire's size doesn't enter it (the owner,
+# 2027-01-01: "Large empires should probably lean a bit towards collapse, but it
+# should be through that overextension term, not through the acceptance of their
+# people term"). Until then each colony took up to -0.1 by its unaccepted people
+# and each well accepted one gave a flat +0.5: France's 27 gave +13.5 a month
+# the day they passed 60 (the 1946 start's test game T, January 1951).
+#
+# A month at the low end: what the bar loses if every person overseas stands at
+# an acceptance of 0. Nothing at acceptance_status_3, vanilla's 40, half at 20.
+# By degree since 2026-12-28: a line at 20 dropped Britain's drift from 0 to -11
+# the day one law took 20 acceptance from everybody.
+colonial_low_acceptance_full = -2
+# And at the high end: what it gains if every person overseas stands at
+# acceptance_status_5, vanilla's 80, or more. Nothing at acceptance_status_4, 60.
+colonial_high_acceptance_full = 1
+# Overreach is where an empire's size counts (the owner, 2027-01-01), by people:
+# how far those living in its colonies outnumber everybody else in the country.
+# Nothing while they don't, half of this at twice as many, and at most all of it
+# (colonial_overreach_degree). -0.4 a month for each step past 1.5 colonies for
+# every other state until then, though Texas and Rhode Island are one state each.
+colonial_overreach_full = -1.5
+# How much of a colonial subject's people counts with the colonies there (the
+# owner, 2027-01-01): a quarter where we run the country, a tenth where it runs
+# itself under our eye (colonial_subject_counted_people). Small, because liberty
+# desire is a subject's own way out and a dominion, at nothing, should be relief.
+colonial_subject_governed_share = 0.25
+colonial_subject_overseen_share = 0.1
 
 # Count of colonies (is_overseas_colonial_state: non-homeland, 100k+ pop,
 # separated, distinct, subordinated, not settled land)
@@ -76,6 +86,15 @@ te_jmap_ce_colony_count = {
 	}
 }
 
+# Their people, read from the same marks: the overreach term's colonial side for the panel. Country scope.
+te_jmap_ce_colony_people = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_jmap_ce_colony }
+		add = state_population
+	}
+}
+
 # Count of overseas colonial states with very low acceptance pops (< acceptance_status_2, i.e. 20)
 colonial_low_acceptance_count = {
 	value = 0
@@ -85,26 +104,35 @@ colonial_low_acceptance_count = {
 	}
 }
 
-# Every colony by its unaccepted people and how unaccepted they are: 1 for
-# colonial_low_acceptance_full_people or more at an acceptance of 0. The bar's term reads this; the AI's
-# weights read the count above.
+# The people of our overseas territories (colonial_state_overseas_territory):
+# what the acceptance term is averaged over. Colonies and well accepted
+# territories are both among them.
+colonial_overseas_people = {
+	value = 0
+	every_scope_state = {
+		limit = { colonial_state_overseas_territory = yes }
+		add = state_population
+	}
+}
+
+# The people in our colonies accepted below 40, each by how far below. Divided
+# by colonial_overseas_people it is how unaccepted the people overseas are on
+# average, 0 to 1.
 colonial_low_acceptance_weight = {
 	value = 0
 	every_scope_state = {
 		limit = { colonial_state_acceptance_weighs = yes }
-		add = colonial_state_low_acceptance_weight
+		add = colonial_acceptance_weighted_people
 	}
 }
 
-# Scope: state. How far below 40 its unaccepted people are, as a share of 40,
-# times their number over colonial_low_acceptance_full_people (at most 1). The
-# number is capped, not the product, so acceptance counts in a colony of nine
-# million as in one of one million.
-colonial_state_low_acceptance_weight = {
-	value = colonial_acceptance_weighted_people
-	divide = {
-		value = colonial_acceptance_unaccepted_people
-		min = colonial_low_acceptance_full_people
+# The people in the territories where everyone is well accepted, each by how far
+# above 60, all from 80.
+colonial_high_acceptance_weight = {
+	value = 0
+	every_scope_state = {
+		limit = { colonial_state_high_acceptance = yes }
+		add = colonial_acceptance_raised_people
 	}
 }
 
@@ -306,27 +334,57 @@ colonial_maintenance_bureaucracy_cost = {
 	min = -0.25
 }
 
-# Metropole state count: total states minus overseas colonial states.
-# Floored at 1 to avoid divide-by-zero when an empire is wholly colonial.
-metropole_state_count = {
+# The people of our colonies (is_overseas_colonial_state). Subjects aren't in it:
+# colonial_subject_people.
+colonial_people = {
 	value = 0
 	every_scope_state = {
-		limit = {
-			NOT = { is_overseas_colonial_state = yes }
-		}
-		add = 1
+		limit = { is_overseas_colonial_state = yes }
+		add = state_population
 	}
-	min = 1
 }
 
-# Overreach ratio: how much your colonial holdings exceed ~1.5x your metropole.
-# 0 (or below) means no penalty; positive values feed the bar's overreach drain.
-# A larger metropole tolerates a larger empire proportionally — France can hold
-# more before overreach than Belgium, Belgium can hold its small empire freely.
-colonial_overreach_ratio = {
-	value = colonial_state_count
-	divide = metropole_state_count
-	subtract = colonial_overreach_free_ratio
+# The part of our direct subjects' people that weighs with the colonies'. A
+# subject's own subjects are its strain, not ours.
+colonial_subject_people = {
+	value = 0
+	every_direct_subject = {
+		add = colonial_subject_counted_people
+	}
+}
+# Country scope: a subject. 0 for a dominion, and for a neighbor or a kindred
+# people held in any other way (colonial_subject_is_apart).
+colonial_subject_counted_people = {
+	value = 0
+	if = {
+		limit = { colonial_subject_is_governed = yes }
+		value = total_population
+		multiply = colonial_subject_governed_share
+	}
+	else_if = {
+		limit = { colonial_subject_is_overseen = yes }
+		value = total_population
+		multiply = colonial_subject_overseen_share
+	}
+}
+# How far an empire is overextended, 0 to 1: 1 less the people at home over the
+# people in the colonies, colonial subjects' share included. 0 while the colonies' people don't outnumber the rest,
+# 0.5 at twice as many, and never quite 1, so nine times as many (Britain with
+# India) is bad and not hopeless. Everybody outside the colonies counts as home,
+# a territory whose people are accepted, incorporated and as well off as the
+# rest among them: it is no colony by the same test.
+colonial_overreach_degree = {
+	value = 1
+	subtract = {
+		value = total_population
+		subtract = colonial_people
+		min = 0
+		divide = {
+			value = colonial_people
+			add = colonial_subject_people
+			min = 1
+		}
+	}
 	min = 0
 }
 
@@ -741,7 +799,7 @@ colonial_state_sol_qualifying_floor = {
 #
 # SCOPE: country. The bar's monthly_progress runs in journal_entry scope and
 # reaches these as `owner.colonial_stability_term_X` -- the same idiom the bar
-# already used for colonial_overreach_ratio and the acceptance counts.
+# already used for the acceptance counts.
 #
 # EDITING RULE: to retune a term, change ONLY the leaf here. Do not add a
 # number to the bar, the widget, the charts or any loc string. To add a term:
@@ -794,13 +852,10 @@ colonial_stability_term_ig_unions = {
 	}
 }
 
-# --- Imperial overreach (colonies vs metropole size) ---
+# --- Imperial overreach (people in the colonies vs people at home) ---
 colonial_stability_term_overreach = {
-	# The ratio once (it walks the states twice), scaled, then capped at 0:
-	# the same as the former `if ratio > 0` (2026-10-03 script profile).
-	value = colonial_overreach_ratio
-	multiply = colonial_overreach_per_ratio
-	max = 0
+	value = colonial_overreach_degree
+	multiply = colonial_overreach_full
 }
 
 # --- Prestige against the first country's (owner, 2026-12-28) ---
@@ -925,17 +980,24 @@ colonial_stability_term_invest = {
 }
 
 # --- Colonial acceptance ---
+# Averages over the people overseas; no `> 0` test on the sums, which would walk
+# every state's pops a second time (2026-10-03 script profile).
 colonial_stability_term_low_acceptance = {
-	# A weight is never negative, so no `> 0` test: it walked every state's
-	# pops a second time (2026-10-03 script profile).
 	value = colonial_low_acceptance_weight
-	multiply = colonial_low_acceptance_per_colony
+	divide = {
+		value = colonial_overseas_people
+		min = 1
+	}
+	multiply = colonial_low_acceptance_full
 }
 
 colonial_stability_term_high_acceptance = {
-	# See colonial_stability_term_low_acceptance.
-	value = colonial_high_acceptance_count
-	multiply = colonial_high_acceptance_per_state
+	value = colonial_high_acceptance_weight
+	divide = {
+		value = colonial_overseas_people
+		min = 1
+	}
+	multiply = colonial_high_acceptance_full
 }
 
 # --- Domestic disruption ---
@@ -1062,7 +1124,7 @@ colonial_stability_drift_igs = {
 	add = colonial_stability_term_ig_unions
 }
 
-# Iterates states (via colonial_state_count / metropole_state_count) -- snapshotted.
+# Iterates states (via colonial_people) -- snapshotted.
 colonial_stability_drift_overreach = {
 	value = colonial_stability_term_overreach
 }
@@ -1607,10 +1669,9 @@ colonial_pillar_policies_max = 6
 colonial_pillar_domestic_min = -3.5
 colonial_pillar_domestic_max = 0
 
-# colonial_stability_term_overreach: (colonial states / other states - 1.5)
-# x -0.4, unbounded below. -2 is five colonial states per metropole state
-# beyond the 1.5 allowance; a larger drain fills the bar. Never positive.
-colonial_pillar_overreach_min = -2
+# colonial_stability_term_overreach: colonial_overreach_full at worst. Never
+# positive.
+colonial_pillar_overreach_min = -1.5
 colonial_pillar_overreach_max = 0
 
 # colonial_stability_term_gp_*: each condemning great power -0.45 x its
@@ -1621,12 +1682,10 @@ colonial_pillar_overreach_max = 0
 colonial_pillar_gp_min = -4.5
 colonial_pillar_gp_max = 2
 
-# colonial_stability_term_{low,high}_acceptance: -0.1 per colony with a
-# million people at an acceptance of 0, +0.5 per overseas state where everyone
-# is well accepted, both unbounded. Thirty such colonies are -3 (Britain's 40
-# of 1952, under Cultural Citizenship, -2.4); six well-integrated states +3.
-colonial_pillar_acceptance_min = -3
-colonial_pillar_acceptance_max = 3
+# colonial_stability_term_{low,high}_acceptance: colonial_low_acceptance_full to
+# colonial_high_acceptance_full.
+colonial_pillar_acceptance_min = -2
+colonial_pillar_acceptance_max = 1
 
 # colonial_stability_term_overlord_support / _support_given (Support Colonial
 # Empire): +0.5 at most from a great-power overlord (decol_support_full_term),
@@ -2139,35 +2198,87 @@ colonial_territory_sol_population = {
 
 # The territory's weight on the bar's monthly change, before the monthly
 # limit: what holding it adds (positive) or takes away (negative), and so what
-# releasing it would remove. Its own acceptance term, plus the overreach term
-# now less the term without it (a colony leaves the colonies, any other
-# territory the metropole: metropole_state_count counts every state that is
-# not a colony). The overreach half reads the monthly counts the refresh
-# stores on the owner, so a hover walks no states; 0 until they exist.
+# releasing it would remove. Two terms, each now less the same term without it:
+# acceptance, an average over the people overseas, and overreach (a colony's
+# people leave the colonies, any other territory's the people at home). Both read the monthly figures the
+# refresh stores on the owner, so a hover walks no states; 0 until they exist.
 colonial_territory_disp_weight = {
 	value = colonial_territory_disp_weight_acceptance
 	add = colonial_territory_disp_weight_overreach
 }
 
+# Releasing one territory changes the average of the rest. With T the term, P
+# the people overseas, and t and p this territory's part of each, the rest's
+# average is P / (P - p) * (T - t): so a territory accepted as well as the rest
+# weighs nothing, and one accepted worse weighs it down.
+# The quotient stops at 20: where one territory holds nearly everybody, it would
+# blow up the rounding in T - t, which is then next to nothing.
 colonial_territory_disp_weight_acceptance = {
 	value = 0
 	if = {
-		limit = { colonial_state_acceptance_weighs = yes }
-		add = {
-			value = colonial_state_low_acceptance_weight
-			multiply = colonial_low_acceptance_per_colony
+		limit = {
+			owner ?= {
+				has_variable = colonial_empire_d_acceptance
+				has_variable = colonial_empire_overseas_people
+			}
+		}
+		value = owner.var:colonial_empire_d_acceptance
+		subtract = {
+			value = owner.var:colonial_empire_overseas_people
+			divide = {
+				value = owner.var:colonial_empire_overseas_people
+				subtract = colonial_territory_overseas_people
+				min = 1
+			}
+			max = 20
+			multiply = {
+				value = owner.var:colonial_empire_d_acceptance
+				subtract = colonial_territory_acceptance_part
+			}
 		}
 	}
+}
+
+# The territory's own part of the acceptance term: its people over all those
+# overseas, by how far below 40 or above 60 they are. The parts add up to the
+# term. 0 until the monthly refresh has stored the people overseas.
+colonial_territory_acceptance_part = {
+	value = 0
 	if = {
-		limit = { colonial_state_high_acceptance = yes }
-		add = colonial_high_acceptance_per_state
+		limit = { owner ?= { has_variable = colonial_empire_overseas_people } }
+		if = {
+			limit = { colonial_state_acceptance_weighs = yes }
+			add = {
+				value = colonial_acceptance_weighted_people
+				multiply = colonial_low_acceptance_full
+			}
+		}
+		if = {
+			limit = { colonial_state_high_acceptance = yes }
+			add = {
+				value = colonial_acceptance_raised_people
+				multiply = colonial_high_acceptance_full
+			}
+		}
+		divide = {
+			value = owner.var:colonial_empire_overseas_people
+			min = 1
+		}
+	}
+}
+
+colonial_territory_overseas_people = {
+	value = 0
+	if = {
+		limit = { colonial_state_overseas_territory = yes }
+		value = state_population
 	}
 }
 
 # ---- Acceptance by State: a state behind the bar's acceptance term ----
 # colonial_acceptance_mark_state (colonial_empire_display_effects.txt) stores
-# these figures on each state whose colonial_territory_disp_weight_acceptance
-# is not 0; a row reads them through the guarded colonial_acceptance_disp_*.
+# these figures on each state whose colonial_territory_acceptance_part is not
+# next to 0; a row reads them through the guarded colonial_acceptance_disp_*.
 
 # SCOPE: pop. Its acceptance, and the order that puts the least accepted first.
 colonial_acceptance_pop_level = {
@@ -2191,7 +2302,7 @@ colonial_acceptance_unaccepted_people = {
 
 # The same people, each by how far below that line: the size times
 # (40 - acceptance) / 40, so a law that moves everybody's acceptance moves the
-# bar in proportion and not at a line (colonial_state_low_acceptance_weight).
+# bar in proportion and not at a line (colonial_low_acceptance_weight).
 colonial_acceptance_weighted_people = {
 	value = 0
 	every_scope_pop = {
@@ -2206,8 +2317,26 @@ colonial_acceptance_weighted_people = {
 	}
 }
 
-# The state's part of the acceptance term: up to colonial_low_acceptance_per_colony
-# by its unaccepted people, or colonial_high_acceptance_per_state.
+# The people of a territory where everyone is well accepted, each by how far
+# above acceptance_status_4: nothing at 60, all at acceptance_status_5, 80.
+colonial_acceptance_raised_people = {
+	value = 0
+	every_scope_pop = {
+		limit = { pop_acceptance > acceptance_status_4 }
+		add = {
+			value = pop_acceptance
+			subtract = acceptance_status_4
+			divide = {
+				value = acceptance_status_5
+				subtract = acceptance_status_4
+			}
+			max = 1
+			multiply = total_size
+		}
+	}
+}
+
+# The state's part of the acceptance term (colonial_territory_acceptance_part).
 colonial_acceptance_disp_term = {
 	value = 0
 	if = {
@@ -2255,58 +2384,43 @@ colonial_territory_disp_weight_overreach = {
 	if = {
 		limit = {
 			owner ?= {
-				has_variable = colonial_empire_colony_count
-				has_variable = colonial_empire_metropole_count
+				has_variable = colonial_empire_d_overreach
+				has_variable = colonial_empire_colony_people
+				has_variable = colonial_empire_home_people
 			}
 		}
-		value = owner.var:colonial_empire_colony_count
-		divide = {
-			value = owner.var:colonial_empire_metropole_count
-			min = 1
-		}
-		subtract = colonial_overreach_free_ratio
-		min = 0
-		multiply = colonial_overreach_per_ratio
+		value = owner.var:colonial_empire_d_overreach
 		subtract = colonial_territory_overreach_without
 	}
 }
 
-# The overreach term without this territory (see above). Read only behind
+# The overreach term without this territory (see above), colonial_overreach_degree
+# from the stored figures. Read only behind
 # colonial_territory_disp_weight_overreach's guard.
 colonial_territory_overreach_without = {
+	value = 1
+	subtract = {
+		value = owner.var:colonial_empire_home_people
+		subtract = state_population
+		add = colonial_territory_colony_people
+		min = 0
+		divide = {
+			value = owner.var:colonial_empire_colony_people
+			subtract = colonial_territory_colony_people
+			min = 1
+		}
+	}
+	min = 0
+	multiply = colonial_overreach_full
+}
+
+# Its people if it is a colony, else 0.
+colonial_territory_colony_people = {
 	value = 0
 	if = {
-		limit = {
-			is_overseas_colonial_state = yes
-			owner ?= {
-				has_variable = colonial_empire_colony_count
-				has_variable = colonial_empire_metropole_count
-			}
-		}
-		value = owner.var:colonial_empire_colony_count
-		subtract = 1
-		divide = {
-			value = owner.var:colonial_empire_metropole_count
-			min = 1
-		}
+		limit = { is_overseas_colonial_state = yes }
+		value = state_population
 	}
-	else_if = {
-		limit = {
-			owner ?= {
-				has_variable = colonial_empire_colony_count
-				has_variable = colonial_empire_metropole_count
-			}
-		}
-		value = owner.var:colonial_empire_colony_count
-		divide = {
-			value = owner.var:colonial_empire_metropole_count
-			subtract = 1
-			min = 1
-		}
-	}
-	subtract = colonial_overreach_free_ratio
-	min = 0
-	multiply = colonial_overreach_per_ratio
 }
 
 # 1 when the signal or the test holds, else 0.
@@ -2500,9 +2614,9 @@ colonial_bloc_disp_colony = {
 }
 
 # The bloc's weight on the bar's monthly change, as
-# colonial_territory_disp_weight is one territory's: its states' acceptance
-# terms, plus the overreach term now less the term without the bloc (its
-# colonies leave the colonies, its other states the metropole). Exact, not a
+# colonial_territory_disp_weight is one territory's: the acceptance and the
+# overreach term now, less each without the bloc (its
+# colonies' people leave the colonies, its other people home). Exact, not a
 # sum of each state's own overreach change, which would miscount a bloc of
 # several colonies.
 colonial_bloc_disp_weight = {
@@ -2510,11 +2624,32 @@ colonial_bloc_disp_weight = {
 	add = colonial_bloc_disp_weight_overreach
 }
 
+# As colonial_territory_disp_weight_acceptance, with the bloc's parts summed.
 colonial_bloc_disp_weight_acceptance = {
 	value = colonial_territory_disp_weight_acceptance
 	if = {
-		limit = { has_variable = colonial_bloc_acceptance }
-		value = var:colonial_bloc_acceptance
+		limit = {
+			has_variable = colonial_bloc_acceptance
+			has_variable = colonial_bloc_overseas_people
+			owner ?= {
+				has_variable = colonial_empire_d_acceptance
+				has_variable = colonial_empire_overseas_people
+			}
+		}
+		value = owner.var:colonial_empire_d_acceptance
+		subtract = {
+			value = owner.var:colonial_empire_overseas_people
+			divide = {
+				value = owner.var:colonial_empire_overseas_people
+				subtract = var:colonial_bloc_overseas_people
+				min = 1
+			}
+			max = 20
+			multiply = {
+				value = owner.var:colonial_empire_d_acceptance
+				subtract = var:colonial_bloc_acceptance
+			}
+		}
 	}
 }
 
@@ -2522,21 +2657,15 @@ colonial_bloc_disp_weight_overreach = {
 	value = colonial_territory_disp_weight_overreach
 	if = {
 		limit = {
-			has_variable = colonial_bloc_colonies
-			has_variable = colonial_bloc_others
+			has_variable = colonial_bloc_colony_people
+			has_variable = colonial_bloc_population
 			owner ?= {
-				has_variable = colonial_empire_colony_count
-				has_variable = colonial_empire_metropole_count
+				has_variable = colonial_empire_d_overreach
+				has_variable = colonial_empire_colony_people
+				has_variable = colonial_empire_home_people
 			}
 		}
-		value = owner.var:colonial_empire_colony_count
-		divide = {
-			value = owner.var:colonial_empire_metropole_count
-			min = 1
-		}
-		subtract = colonial_overreach_free_ratio
-		min = 0
-		multiply = colonial_overreach_per_ratio
+		value = owner.var:colonial_empire_d_overreach
 		subtract = colonial_bloc_overreach_without
 	}
 }
@@ -2544,17 +2673,20 @@ colonial_bloc_disp_weight_overreach = {
 # The overreach term without the bloc. Read only behind
 # colonial_bloc_disp_weight_overreach's guard.
 colonial_bloc_overreach_without = {
-	value = owner.var:colonial_empire_colony_count
-	subtract = var:colonial_bloc_colonies
-	min = 0
-	divide = {
-		value = owner.var:colonial_empire_metropole_count
-		subtract = var:colonial_bloc_others
-		min = 1
+	value = 1
+	subtract = {
+		value = owner.var:colonial_empire_home_people
+		subtract = var:colonial_bloc_population
+		add = var:colonial_bloc_colony_people
+		min = 0
+		divide = {
+			value = owner.var:colonial_empire_colony_people
+			subtract = var:colonial_bloc_colony_people
+			min = 1
+		}
 	}
-	subtract = colonial_overreach_free_ratio
 	min = 0
-	multiply = colonial_overreach_per_ratio
+	multiply = colonial_overreach_full
 }
 
 # SCOPE: country. Whether the list holds a row yet (colonial_empire_blocs,

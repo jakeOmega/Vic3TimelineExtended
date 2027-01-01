@@ -1542,6 +1542,20 @@ class SystemsTest(unittest.TestCase):
         self.assertEqual({"GBR", "FRA", "NET"}, shaken)
         self.assertEqual(shaken | {"USA"}, {tag for tag, known in self.known.items() if "decolonization" in known})
 
+    def test_the_peoples_of_frances_colonies_open_lower(self):
+        """Not those of the four old colonies, citizens since 1848; docs/systems_method.md, "The peoples of France's colonies"."""
+        start = re.search(r"te_late_start_colonial_peoples_start = (-?\d+)",
+                          (MOD / "common/script_values/te_late_start_values.txt").read_text(encoding="utf-8-sig"))
+        self.assertEqual("-15", start[1])
+        body = re.search(r"^te_late_start_colonial_peoples = \{(.*?)^\}", self.effects, re.M | re.S)[1]
+        self.assertEqual({"WEST_INDIES", "GUAYANA", "INDIAN_OCEAN_TERRITORY"}, set(re.findall(r"state_region = s:STATE_(\w+)", body)))
+        opening = self.pulse[self.pulse.index("te_late_start_selfcheck_start = {"):self.pulse.index("te_late_start_selfcheck_month = {")]
+        self.assertIn("te_late_start_colonial_peoples = yes", opening)
+        self.assertIn("te_late_start_check_colonial_peoples = yes", self.pulse)
+        # It takes back what separation of church and state gives, so France has that law and the other empires don't
+        separated = {tag for tag in ("FRA", "GBR", "NET", "BEL") if "law_total_separation" in self.laws[tag].values()}
+        self.assertEqual({"FRA"}, separated)
+
     def test_every_service_with_a_network_has_its_law(self):
         services = set(re.findall(r"te_late_start_(?:plant_network|train_spies) = { TAG = (\w+)", self.effects))
         targets = set(re.findall(r"te_late_start_plant_network = { TAG = \w+ TARGET = (\w+)", self.effects))

@@ -170,7 +170,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   it keeps the AI from uniting India, Indonesia, China or Germany and from taking in a country of its own nation (Austria,
   say) before 1966 (`te_ai_may_found_unions`), and from freeing all its colonies at once before 1956 (`te_ai_may_free_whole_empire`). The main mod's AI founds a regional union, such as the
   Atlantic, only with partners of ten years in its bloc. Those years count from 1956 (`te_ai_may_count_bloc_years`), since
-  the blocs of the first day carry the years of their real founding.
+  the blocs of the first day carry the years of their real founding. And it keeps the main mod\'s real companies for their
+  home countries until 1966, or until the year each was founded if that is later (`te_start_keeps_companies_home`).
 - `common/scripted_effects/te_late_start_conquest.txt`: until 1956 the AI drops its plans to conquer a neighbor once a month,
   except where a war was on its way in fact (`te_late_start_may_fight`). In the eighteenth test game the Soviet Union had
   annexed Persia and Brazil Uruguay by 1948.

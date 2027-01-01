@@ -33,7 +33,7 @@ the things only the game can show. Strike a fixed item through with the commit t
 | Check | Expect | If it fails |
 |---|---|---|
 | **AI defenders.** Observer run. | AIs hold `iw_known_ops` records and expose most within months; none watches forever (25% a month once its network reaches 75). | |
-| **AI funding in bureaucracy (2026-12-31).** Observer run, a year or more, 1970 or later. | AI great powers still hold funding 3 and majors 2, with no new bureaucracy shortage, and launch operations. | Levels sit at 1: their spare bureaucracy never covers a level (`covert_ai_funding_staffed`). Lower `covert_bur_home_share`. |
+| **AI funding in bureaucracy (2026-12-31).** Observer run, a year or more, 1970 or later. | AI great powers still hold funding 3 and majors 2, with no new bureaucracy shortage, and launch operations. | Levels sit at 1, or drop: the `TE_COVERT_FUNDING short_of_bureaucracy` lines in `debug.log` give the level before, wanted and staffed, the spare bureaucracy and what a level costs. If spare bureaucracy never covers a level, lower `covert_bur_home_share`. A drop without a line has another cause (default, borrowing, no rival left). In the 2026 game of 2026-12-31, before the lines, six of seven great powers held 3 or more all year; Germany fell to 1 on July 1 and August 1. |
 | **Revolution.** A watching government is overthrown. | Its records are lost; a month later the operation can be caught again (`iw_known` cleared). | |
 ## Domestic backlash
 

@@ -369,6 +369,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_people` | US and Indian population | `common/history/pops` |
 | `late_start_settled_revolutions` | As the campaign opens, the Soviet Union has State and Revolution without The Dictatorship of the Proletariat having come | `add_journal_entry` failed that early: call `te_late_start_settled_revolutions` from the first monthly pulse. If the event came after all, the variable around the law in `common/history/countries` didn't hold |
 | `late_start_no_old_kings` | As the campaign opens, no country has Stamp Out Monarchism (`je_abolish_monarchy`) | `activate_law` in history runs a law's `on_activate` later than the mark around it: give the entry a hidden outcome that ends it before 1946.1.2, as `je_spain_provisional_government` has |
+| `late_start_colonial_peoples` | In February 1946 the Mossi of Upper Volta stand about 15 points below what France's laws give them; the line prints that and their acceptance, about 22 | No community exists yet as the campaign opens: the check adds the penalty again, so read a save of March. In a save after a French law that raises acceptance, a delta near -25 says the law's phase-in adds to the penalty; one near -15 or -10 that it replaces it, and the peoples get near 60 sooner than `systems_method.md` says |
 | `late_start_no_caudillos` | Two weeks in or later, no country has vanilla's caudillos: the ideology, the bonus or The Age of Caudillos (`je_caudillo`) | Vanilla's armed forces group gives them after the campaign opens: leave it to `te_late_start_caudillos_again` on the monthly pulse, or empty `age_of_caudillos_modifier` with a `REPLACE` |
 | `late_start_married` | George VI and Olav carry `is_married`, so they can't have a royal wedding | `on_created` in `common/history/characters` doesn't keep the variable: set it as the campaign opens instead |
 | `late_start_free_elections` | Sweden and the United States hold the Tradition of Free Elections, so no government there is asked to rig a vote (The Right Result) | The amendment given in `extra_history.txt` doesn't stay on the voting law: give it as the campaign opens instead |
@@ -412,6 +413,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_ports` | In January 1948 at most three countries with a market of their own and three ports have less than a quarter of them staffed while ships cost a quarter over base. Idle ports with cheap ships are no fault: every coastal state gets one. BROKEN in the twenty-fifth game, before the price was asked. The `TE_LATE_START ports` lines beside each census give levels, staff, ports short of an input and the prices of steamers and merchant marine; `read_census.py` lists the idle ones | The shipyards stopped too (no steel or engines), or oil is what's missing. Then start ports there on a method that needs no steamers |
 | `late_start_builders` | In January 1950 at least two thirds of Nationalist China's construction sectors have staff. Silent if it has under 20 or a player | See the `TE_LATE_START builders` lines. Mostly on steel frames: the AI still doesn't go by profit, or the main mod's `13_construction.txt` won over the companion's. Then give the methods an `ai_value`, or keep steel frames from poor countries. On iron frames and empty: another cause |
 | `late_start_israel` | Two months after it is founded Israel still has nine of its twelve barracks; `army_size` on the line counts the battalions with men in them | The AI closed them: see whether `te_ai_army_floor` is set and read by the main mod's `wanted_army_size_script_value`. Twelve gone at once: `create_military_formation` in `te_late_start_partition_palestine` was refused |
+| `late_start_german_firms` | In January 1950 West Germany still has Volkswagen, Bayer and the steel trust, each if the British zone had it when it joined | No free company slot, or `add_company` right after `annex` does nothing. See "Volkswagen and Bayer in 1949" below |
 | `late_start_west_germany` | In January 1950 West Germany is its own country under the Occupation Statute, guaranteed by America, Britain and France | The three `West Germany guaranteed by` lines before it say whose treaty is missing. A guarantee ends if its giver ranks below West Germany, and may be refused where relations are poor |
 | `late_start_austria` | In January 1947 Austria is occupied, in no bloc or alliance, and paid the Soviet Union last month; `pays=` is the sum | An alliance: `country_disallow_aggressive_plays_bool` came too late to stop it. A bloc: 1,000 leverage resistance wasn't enough. Neither: `te_ecw_austria_month` |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
@@ -451,6 +453,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 
 ## Look for
 
+- **Volkswagen and Bayer in 1949** (from January 1, 2027, unplayed). The line `founded again in West Germany` should come for each, and
+  for the steel trust, as the zones join, and all three should still stand a year later with at least five levels. With neither that line nor the company, `add_company`
+  doesn't work in the same effect as `annex`: move `te_ls_british_zone_firms_after` to the next monthly pulse.
 - **Party rule in the Communist states** (from December 28, unplayed). `TE_LATE_START single-party rule ended in` and
   `Cooperative Ownership in` date the change in the Soviet Union, Yugoslavia, Communist China, Mongolia and Albania. In an AI game
   neither should come for the Soviet Union before 1956 in most games. `party appoints` lines name the new leaders: none at all by 1950
@@ -467,6 +472,14 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Ways to the sea** (from December 31, unplayed). Each January `TE_LATE_START ways to the sea` counts the ten transit treaties and
   Switzerland's ships, 11 in all, and 10 once the western zones are one country and the American one no longer needs Britain's ports, after a `tie gone` line for each that is missing. `FRA SWI` should stand past October 1959 and `ITA AUS` and
   `POL CZH` past December 1965, and Swiss GDP shouldn't drop. A war or a revolution may still end one: does the AI sign it again?
+- **Companies at home** (from January 1, 2027, unplayed). In a save from a long game,
+  `scripts/analysis/pa_save_scan.py SAVE --csv OUT` lists every company and its owner. Before 1967 only a Korea may have Hyundai, and
+  before 1982 only India JSW Steel: France had the first from January 1946 in two games, and the Soviet Union or America the second.
+  A stranger with either means that the test in `attainable` doesn't hold the AI back. The same goes for Samsung and Ferrari, which
+  Britain had in 1965, before 1966. What did France found in Hyundai's place?
+- **The seven more that start** (from January 1, 2027, unplayed): Toyota, Ajinomoto, Pfizer, Dassault, Jardine Matheson, IKEA and the
+  steel trust. Do they still stand in 1950? America and Japan are at a limit that counts their trust-busting law: does either repeal
+  it and then sit over the limit, where all its companies lose their bonuses?
 - **Yugoslavia's merge** (from December 28, unplayed). It is worked out at about 38 to 44 years, with "Memories of the War" on
   Yugoslavia from the start. After a Yugoslav civil war, does the winner still have the modifier, at about the strength the
   loser's had reached?
