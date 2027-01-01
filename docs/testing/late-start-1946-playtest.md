@@ -287,6 +287,45 @@ pace says nothing about the mod. A test mod made the Soviet Union attack Turkey 
 - **Organizations:** one founded, by America with 20 Latin American countries in 1947. None called anybody into a war.
 - **Not reached:** NATO, 1948, and a bombing war between equals.
 
+**The long game T** (December 31, 2026, build 3b318796c, to February 15, 1966, 1 h 57 min on the desktop, no crash, memory 67.7 of 76.1 GB at the highest) is the first whose quarterly saves were
+read next to two earlier long games with other draws, Q (build 1172341c0) and S (build ef53944d with the branches of PRs 3377, 3381 and 3386), both to early 1966.
+
+- **Britain and the Soviet Union.** The Soviet Union had more prestige than Britain every January from 1946 to 1960, 2.2 times as much in 1958, as it should; in S it was ahead only until 1948 and in 1950. Prestige in January,
+  Q / S / T:
+
+  | | 1950 | 1955 | 1960 | 1966 |
+  |---|---|---|---|---|
+  | America | 32,235 / 32,510 / 30,462 | 43,009 / 35,387 / 46,246 | 46,878 / 42,578 / 54,258 | 51,362 / 57,219 / 43,758 |
+  | Soviet Union | 8,196 / 10,674 / 8,078 | 11,125 / 3,340 / 13,021 | 13,785 / 8,461 / 12,133 | 18,237 / 1,121 / 8,187 |
+  | Britain | 9,181 / 9,249 / 7,879 | 12,026 / 13,837 / 9,276 | 12,983 / 16,021 / 7,294 | 11,940 / 24,119 / 11,283 |
+  | France | 2,171 / 2,543 / 2,805 | 3,280 / 3,456 / 5,254 | 4,861 / 5,709 / 12,618 | 6,645 / 8,482 / 19,918 |
+
+  Luck had a part: Moscow threatened Britain over its bomb on August 1, 1950, Britain gave way, and its program stood still for ten years.
+- **Two bankruptcies.** Communist China went to war over Xinjiang on May 25, 1957, with the Soviet Union and East Germany, against Xinjiang and America. The war ran until the third quarter of 1961. The Soviet Union went bankrupt on
+  October 24, 1960 and America on July 29, 1961, and each lost about half its prestige within a quarter. Xinjiang ended independent. No save says why America joined; it stood at 88 with Xinjiang and -54 with China.
+- **The bomb:** the Soviet Union on June 1, 1950, France in March 1962, Britain in April 1963. Warheads in January 1966: America 36, the Soviet Union 35, Britain 11, France 3. One nuclear crisis (August 1950), no launch, and 22 false
+  warnings from November 1957 to May 1962, none of which led to a crisis: 20 while America and the Soviet Union were at war over Xinjiang (October 11, 1957 to late 1960), 10 to 18 weeks apart for each but for one gap, and 2 outside it, in 1962. Britain's stopped program still gained 12 points on January 22, 1959: "Crash development priority" in `nuclear_weapon_events.18` doesn't ask about the freeze.
+- **France kept its empire.** In January 1966 it held 91 million people, against 46 million in S, where its African colonies left from January 1962 on. Its acceptance term went from 0 to +13.5 between October 1950 and January 1951:
+  all 27 colonies counted as highly accepted (everybody at 60 or more), 0.5 each. Nothing in its laws changed in that quarter. The UN's Declaration of Human Rights did take effect, which raises the acceptance of peoples
+  sharing no language trait by 10 and of those in the same language group by 5, both times the UN's strength, and is the likely cause. It passed in neither Q nor S by 1957. The bar rose by its most, 1 a month, from 25 in January 1951 to 100
+  by December 1956, held for 60 months, and the entry ended on December 2, 1961 with "Quiet Assimilation" (`decolonization_events.205`), which makes every colony a homeland. So one vote decided it, all or nothing, as Britain's law did in M.
+- **France's GDP** went from 317 to 580 million between January 1957 and January 1961 (Q: 240 to 309, S: 278 to 353). Car plants grew from 63 to 202 levels and gave about a third of the gain; in S they went from 55 to 62. No new law, market
+  partner or land explains it. Two companies owned nearly all of them: Renault 33 levels in 1957 and 101 in 1961, Hyundai 30 and 93 (S: 34 and 41, 21 and 21). Both were prosperous by 1959, but in S by 1961 too, so why T built so
+  many more isn't known. Hyundai has been French since January 13, 1946 in both games: nothing keeps a Korean company in Korea. American spending wasn't checked.
+- **Soviet farmers** stayed content: the Rural Folk's approval was 3 or more in every line to December 1955 and 20 in January 1966 (S: 0), and the Soviet Union never took Communal Child-Rearing. Bureaucracy was short on November 1, 1955.
+- **Canada** had 8.9% of America's GDP in 1955, 9.0% in 1960 and 11.7% in 1965 (really 7.3, 7.8 and 8.1). Its trade centers were staffed at 14 of 30 levels in 1960 and 26 of 37 in 1966. `late_start_canada_trade_centers` BROKEN.
+- **Korea and Germany.** The planned economies of North Korea and East Germany were undone a day after they were given (`late_start_soviet_zone_*` BROKEN). Fixed the same day, unplayed. North Korea was free by October 1948, and its GDP fell from 8.3 to 4.0
+  million, mostly for want of Moscow's market. East Germany was still a puppet in January 1966, at a liberty desire of 100.
+- **Suez:** the British left Egypt on June 11, 1956, the canal was taken on July 26, and Britain landed on October 24 and held it.
+- **NATO** wasn't founded, as in S. America founded it in Q.
+- `late_start_iran_oil` read BROKEN wrongly. Iran's AI asked for half the profits on March 15, 1951 and never took the wells, which stayed with the British company. The check looked however the
+  quarrel began. Fixed the same day, unplayed: it looks only where Iran took the wells (`te_ecw_oil_taken`), so a game where Iran asks for half prints no line.
+- **Wars of independence:** two checks of the main mod were BROKEN. North Borneo was won back in September 1960, about two weeks after it rose, with no war seen (`decol_iw_war_started`). North Cameroon had no army two months into its war in 1962, nor a
+  Barracks in the save of July 1 (`decol_iw_rebels_armed`), and Britain won it back in September.
+- Also BROKEN: `late_start_air_wings`, `late_start_small_places_later`, `enact_law` (East Germany's Parliamentary Republic, May 1949) and `delayed_state_event` (expected). The first two were not looked into.
+
+For the next long game: whether the Soviet Union stays ahead of Britain without the threat of 1950, and whether the Declaration of Human Rights, when it passes, again carries a whole empire to the top of the bar.
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72
@@ -393,7 +432,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_koreas` | In 1949 South Korea is nobody's subject | `te_ecw.47` didn't reach South Korea, or `make_independent` failed |
 | `late_start_korea_war` | The north's play became a war | BROKEN: the engine refused `dp_te_ecw_korean_war`. See `te_ecw_korea_open_play`, and China's `late_start_china_war`, which works the same way |
 | `late_start_korea_peace` | The day after an armistice or a victory the two are at peace | `end_play` didn't stop the war: use Vietnam's way, dropping both goals and the war support |
-| `late_start_iran_oil` | A month or two after Iran takes its oil, the wells of Khuzestan are the state's | `te_ecw_rebuild_rig`: the `country` block of `add_ownership`, or a field over 12 levels. The quarrel runs all the same |
+| `late_start_iran_oil` | A month or two after Iran takes its oil, the wells of Khuzestan are the state's. No line where Iran asks for half or leaves the concession alone | `te_ecw_rebuild_rig`: the `country` block of `add_ownership`, or a field over 12 levels. The quarrel runs all the same |
 | `late_start_stalins_heir` | A month after Stalin's death the man chosen in `te_ecw.79` rules | `te_ecw_seat_heir`: seat him a day after making him |
 | `late_start_japan_peace` | Prints OK with the terms when Japan's treaty takes effect. No BROKEN line: `Japan: the occupation is closed, result 4` means that something else freed it first | Find what freed Japan; look for a war or a revolt |
 | `late_start_kashmir_line` | After a line is drawn Pakistan holds a part of Kashmir | `set_owner_of_provinces` in `te_asia46_kashmir_draw_line` |
