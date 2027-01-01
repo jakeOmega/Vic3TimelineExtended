@@ -999,6 +999,22 @@
   "en": "A Year Left on the Opportunity",
   "ko": "기회까지 1년 남음"
  },
+ "notification_gm_com_short_notice_desc": {
+  "en": "Building has stopped on the monument in [SCOPE.sState('gm_com_auto_site').GetName] before it has the [concept_grandeur] the opportunity asks for. Levels still needed at today's rate: #v [SCOPE.sState('gm_com_auto_site').MakeScope.ScriptValue('gm_state_com_site_levels_short')|0]#!. Raise It on the Grand Monuments tab queues them.",
+  "ko": "[SCOPE.sState('gm_com_auto_site').GetName]의 기념물이 기회가 요구하는 [concept_grandeur]에 이르기 전에 건설이 멈췄습니다. 오늘의 비율로 아직 필요한 레벨: #v [SCOPE.sState('gm_com_auto_site').MakeScope.ScriptValue('gm_state_com_site_levels_short')|0]#!. 대기념물 탭의 '세우기'를 누르면 대기열에 추가됩니다."
+ },
+ "notification_gm_com_short_notice_name": {
+  "en": "The Monument Falls Short",
+  "ko": "모자란 기념물"
+ },
+ "notification_gm_com_topped_up_notice_desc": {
+  "en": "The monument in [SCOPE.sState('gm_com_auto_site').GetName] stopped short of the [concept_grandeur] the opportunity asks for. The missing levels have been queued as government construction.",
+  "ko": "[SCOPE.sState('gm_com_auto_site').GetName]의 기념물이 기회가 요구하는 [concept_grandeur]에 못 미쳤습니다. 빠진 레벨이 관영 건설로 대기열에 추가되었습니다."
+ },
+ "notification_gm_com_topped_up_notice_name": {
+  "en": "More Levels for the Opportunity",
+  "ko": "기회를 위한 추가 레벨"
+ },
  "notification_gm_tr_home_reach_notice_desc": {
   "en": "We hold a trophy taken from [SCOPE.sState('gm_tr_notice_state').GetName], one of our own states. Bring It Home, on its row under Trophies, rebuilds it where it stood.",
   "ko": "우리는 우리 주 중 하나인 [SCOPE.sState('gm_tr_notice_state').GetName]에서 가져간 전리품을 손에 넣었습니다. '전리품'의 해당 줄에 있는 '본국으로 환수'를 누르면 원래 있던 곳에 다시 세웁니다."
@@ -1118,6 +1134,14 @@
  "notification_gw_haze_bill_refused_notice_name": {
   "en": "Our Claim Over the Haze Is Refused",
   "ko": "연무 피해 보상 거부"
+ },
+ "notification_headlines_nd_hydrogen_fielded_desc": {
+  "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has set off the world's first hydrogen bomb. A warhead of this kind takes less than half the plutonium of the older design.",
+  "ko": "[SCOPE.sCountry('nd_leg_fielder').GetName](이)가 세계 최초의 수소폭탄을 터뜨렸습니다. 이런 핵탄두에는 이전 설계의 절반에도 못 미치는 플루토늄이 듭니다."
+ },
+ "notification_headlines_nd_hydrogen_fielded_name": {
+  "en": "#b THE FIRST HYDROGEN BOMB IS TESTED #!",
+  "ko": "#b 최초의 수소폭탄 실험 #!"
  },
  "notification_headlines_nd_icbms_fielded_desc": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put the world's first intercontinental missiles in silos. A nuclear warhead launched from one can reach any country in the world.",
@@ -2719,6 +2743,22 @@
   "en": "Forces Still on High Alert",
   "ko": "여전히 고도 경계 태세"
  },
+ "notification_nd_pu_warhead_lost_notice_desc": {
+  "en": "We do not have the plutonium to keep all of our warheads, and the oldest has been taken out of service. More $building_te_plutonium_works$ would stop this, and so would a smaller arsenal.",
+  "ko": "핵탄두를 모두 유지할 플루토늄이 없어 가장 오래된 것이 퇴역했습니다. $building_te_plutonium_works$(을)를 늘리거나 핵전력을 줄이면 이를 막을 수 있습니다."
+ },
+ "notification_nd_pu_warhead_lost_notice_name": {
+  "en": "A Warhead Goes Out of Service",
+  "ko": "핵탄두 퇴역"
+ },
+ "notification_nd_pu_works_given_notice_desc": {
+  "en": "Warheads are now made from plutonium, and each uses up a little every year. We have been given $building_te_plutonium_works$ large enough to keep the arsenal we hold. Further warheads need more plutonium, and the program's funding now goes to projects only.",
+  "ko": "이제 핵탄두는 플루토늄으로 만들며, 각각 해마다 플루토늄을 조금 소모합니다. 우리는 보유한 핵전력을 유지할 만큼 큰 $building_te_plutonium_works$(을)를 받았습니다. 핵탄두를 더 늘리려면 플루토늄이 더 필요하며, 이제 계획 예산은 사업에만 투입됩니다."
+ },
+ "notification_nd_pu_works_given_notice_name": {
+  "en": "Plutonium Works for Our Arsenal",
+  "ko": "핵전력을 위한 플루토늄 공장"
+ },
  "notification_nd_raze_foreign_assets_lost_desc": {
   "en": "A nuclear weapon has destroyed buildings in [SCOPE.sCountry('nd_raze_owner').GetName] in which our investors held shares, and its government has taken every level still standing into state ownership. Our investors' shares in those buildings are gone.",
   "ko": "핵무기가 [SCOPE.sCountry('nd_raze_owner').GetName]에서 우리 투자자들이 지분을 보유한 건물을 파괴했고, 해당 국가의 정부는 아직 남아 있는 모든 레벨을 국유화했습니다. 그 건물들에 대한 우리 투자자들의 지분은 사라졌습니다."
@@ -2987,6 +3027,22 @@
   "en": "The Antarctic Treaty Lapses",
   "ko": "남극 조약 실효"
  },
+ "notification_te_aw_reactor_opened_notice_desc": {
+  "en": "Our raid on [SCOPE.sState('te_aw_rx_state').GetName] broke a nuclear reactor open. The world blames us: we gain #N 5#! [concept_infamy].",
+  "ko": "[SCOPE.sState('te_aw_rx_state').GetName]에 대한 우리의 공습으로 원자로가 깨졌습니다. 세계는 우리를 비난하며, 우리는 [concept_infamy] #N 5#!를 얻습니다."
+ },
+ "notification_te_aw_reactor_opened_notice_name": {
+  "en": "Our Bombs Hit a Reactor",
+  "ko": "우리 폭탄이 원자로를 타격함"
+ },
+ "notification_te_aw_reactors_reached_notice_desc": {
+  "en": "Enemy bombers can reach our reactor in [SCOPE.sState('te_aw_rx_state').GetName]. A raid could break it open. The Air War tab of the Military panel can shut down every reactor in reach.",
+  "ko": "적 폭격기가 [SCOPE.sState('te_aw_rx_state').GetName]에 있는 우리 원자로에 닿을 수 있습니다. 공습으로 원자로가 깨질 수 있습니다. 군사 패널의 항공전 탭에서 사정권 내의 모든 원자로 가동을 중단할 수 있습니다."
+ },
+ "notification_te_aw_reactors_reached_notice_name": {
+  "en": "Reactors in Bombing Range",
+  "ko": "폭격 사정권에 든 원자로"
+ },
  "notification_te_cfl_ally_refused_notice_desc": {
   "en": "[SCOPE.sCountry('te_cfl_ally').GetName] has refused to agree to the armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName]. The war goes on, and neither of the two can offer the other an armistice for six months.",
   "ko": "[SCOPE.sCountry('te_cfl_ally').GetName](이)가 [SCOPE.sCountry('te_cfl_a').GetName](와)과 [SCOPE.sCountry('te_cfl_b').GetName] 사이의 정전 협정에 동의하기를 거부했습니다. 전쟁은 계속되며, 두 나라는 6개월 동안 서로에게 정전 협정을 제안할 수 없습니다."
@@ -3019,6 +3075,14 @@
   "en": "A Rival Government",
   "ko": "경쟁 정부"
  },
+ "notification_te_cfl_no_line_notice_desc": {
+  "en": "The armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName] is in force, and the land has changed hands. No cease-fire line was drawn, because one of the two already stands at a line that divides its own people.",
+  "ko": "[SCOPE.sCountry('te_cfl_a').GetName](와)과 [SCOPE.sCountry('te_cfl_b').GetName]의 휴전이 발효되어 땅의 주인이 바뀌었습니다. 두 나라 중 하나가 이미 자국민을 가르는 휴전선을 두고 있어 휴전선은 그어지지 않았습니다."
+ },
+ "notification_te_cfl_no_line_notice_name": {
+  "en": "An Armistice Without a Line",
+  "ko": "휴전선 없는 휴전"
+ },
  "notification_te_cfl_offer_lapsed_notice_desc": {
   "en": "The armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName] was not signed. Either their war is no longer one that an armistice can end, or an ally that must agree was never reached. The war goes on.",
   "ko": "[SCOPE.sCountry('te_cfl_a').GetName](와)과 [SCOPE.sCountry('te_cfl_b').GetName] 사이의 정전 협정이 서명되지 않았습니다. 두 나라의 전쟁이 더는 정전 협정으로 끝낼 수 있는 전쟁이 아니거나, 동의해야 하는 동맹국에 끝내 연락이 닿지 않았습니다. 전쟁은 계속됩니다."
@@ -3050,6 +3114,14 @@
  "notification_te_cfl_reunited_notice_name": {
   "en": "One Country Again",
   "ko": "다시 하나의 나라"
+ },
+ "notification_te_cfl_war_notice_desc": {
+  "en": "We are at war with [SCOPE.sCountry('te_cfl_them').GetName] again. The cease-fire line between us is gone.",
+  "ko": "[SCOPE.sCountry('te_cfl_them').GetName](와)과 다시 전쟁 중입니다. 우리 사이의 휴전선은 사라졌습니다."
+ },
+ "notification_te_cfl_war_notice_name": {
+  "en": "War Across the Line",
+  "ko": "휴전선을 넘은 전쟁"
  },
  "notification_te_cfl_ward_notice_desc": {
   "en": "[SCOPE.sCountry('te_cfl_x').GetName] has ended its truce with [SCOPE.sCountry('te_cfl_y').GetName], which is under our protection, and demands land from it.",
@@ -3122,6 +3194,14 @@
  "notification_te_ct_strike_serious_name": {
   "en": "Serious Attack in [SCOPE.sState('te_ct_state').GetName]",
   "ko": "[SCOPE.sState('te_ct_state').GetName]의 심각한 공격"
+ },
+ "notification_te_debris_climb_notice_desc": {
+  "en": "[concept_orbital_debris] has climbed to #v [GetPlayer.MakeScope.ScriptValue('te_debris_index')|0]#!. It costs every country in orbit #v [GetPlayer.MakeScope.ScriptValue('te_debris_disp_pace_pct')|0]%#! of its space race pace, and as much as #v [GetPlayer.MakeScope.ScriptValue('te_sat_debris_takes')|0]#! points of our network.",
+  "ko": "[concept_orbital_debris]가 #v [GetPlayer.MakeScope.ScriptValue('te_debris_index')|0]#!까지 늘었습니다. 궤도에 있는 모든 국가의 우주 경쟁 속도를 #v [GetPlayer.MakeScope.ScriptValue('te_debris_disp_pace_pct')|0]%#! 깎고, 우리 위성망에서는 최대 #v [GetPlayer.MakeScope.ScriptValue('te_sat_debris_takes')|0]#!포인트를 앗아갑니다."
+ },
+ "notification_te_debris_climb_notice_name": {
+  "en": "Orbital Debris Climbs",
+  "ko": "궤도 잔해 증가"
  },
  "notification_te_demog_ms_crash_campaign_over_desc": {
   "en": "The Crash Campaign has run its five years and ended. It can't return for ten years.",
@@ -3219,6 +3299,46 @@
   "en": "Sex Education Ended",
   "ko": "성교육 종료"
  },
+ "notification_te_df_msg_admitted_desc": {
+  "en": "The members of the union led by [SCOPE.sCountry('te_df_host').GetName] have agreed to take us in.",
+  "ko": "[SCOPE.sCountry('te_df_host').GetName](이)가 이끄는 연합의 회원국들이 우리를 받아들이기로 동의했습니다."
+ },
+ "notification_te_df_msg_admitted_name": {
+  "en": "Admitted to the Union",
+  "ko": "연합 가입 승인"
+ },
+ "notification_te_df_msg_entry_desc": {
+  "en": "[SCOPE.sCountry('te_df_host').GetName] has brought [SCOPE.sCountry('te_df_cand').GetName] into our union, with #v [GetPlayer.MakeScope.Var('te_df_for').GetValue|0]#! of #v [GetPlayer.MakeScope.Var('te_df_of').GetValue|0]#! members in favor.",
+  "ko": "[SCOPE.sCountry('te_df_host').GetName](이)가 #v [GetPlayer.MakeScope.Var('te_df_of').GetValue|0]#!개 회원국 중 #v [GetPlayer.MakeScope.Var('te_df_for').GetValue|0]#!개국의 찬성으로 [SCOPE.sCountry('te_df_cand').GetName](을)를 우리 연합에 받아들였습니다."
+ },
+ "notification_te_df_msg_entry_name": {
+  "en": "New Member of the Union",
+  "ko": "연합의 새 회원국"
+ },
+ "notification_te_df_msg_feared_desc": {
+  "en": "The union led by [SCOPE.sCountry('te_df_host').GetName] has come to fear us. Its [concept_te_shared_threat] holds its members closer together while it lasts.",
+  "ko": "[SCOPE.sCountry('te_df_host').GetName](이)가 이끄는 연합이 우리를 두려워하게 되었습니다. [concept_te_shared_threat]이 지속되는 동안 그 회원국들은 더 긴밀히 뭉칩니다."
+ },
+ "notification_te_df_msg_feared_name": {
+  "en": "A Union Against Us",
+  "ko": "우리에 맞선 연합"
+ },
+ "notification_te_df_msg_low_leader_desc": {
+  "en": "[SCOPE.sCountry('te_df_host').GetName] is no longer a major power. Our union stands on the combined [concept_prestige] of its members, and stays together under the same [concept_power_bloc_leader] for as long as that is enough.",
+  "ko": "[SCOPE.sCountry('te_df_host').GetName](은)는 더 이상 강대국이 아닙니다. 우리 연합은 회원국의 [concept_prestige] 합계에 기반하며, 그것이 충분한 한 같은 [concept_power_bloc_leader] 아래 계속 뭉칩니다."
+ },
+ "notification_te_df_msg_low_leader_name": {
+  "en": "The Union Outlives Its Leader",
+  "ko": "대표국을 넘어 존속하는 연합"
+ },
+ "notification_te_df_msg_threat_desc": {
+  "en": "The members of our union have come to fear [SCOPE.sCountry('te_df_foe').GetName]. The [concept_te_shared_threat] holds us closer together while it lasts.",
+  "ko": "우리 연합의 회원국들이 [SCOPE.sCountry('te_df_foe').GetName](을)를 두려워하게 되었습니다. [concept_te_shared_threat]이 지속되는 동안 우리는 더 긴밀히 뭉칩니다."
+ },
+ "notification_te_df_msg_threat_name": {
+  "en": "A Danger We Share",
+  "ko": "공동의 위험"
+ },
  "notification_te_gar_taken_notice_desc": {
   "en": "People in [SCOPE.sState('te_gar_taken').GetName], which we took in the war, do not want us there. Without a [concept_te_reb_garrison], they may rebel.",
   "ko": "우리가 전쟁으로 차지한 [SCOPE.sState('te_gar_taken').GetName]의 사람들은 우리를 원치 않습니다. [concept_te_reb_garrison]이 없으면 반란을 일으킬 수 있습니다."
@@ -3227,6 +3347,30 @@
   "en": "Conquered Land Needs a Garrison",
   "ko": "정복지에 필요한 주둔군"
  },
+ "notification_te_grid_cut_rebels_notice_desc": {
+  "en": "Rebels have blown up pylons in [SCOPE.sState('te_grid_cut_state').GetName]. From the next monthly balancing, it is off its [concept_power_grid] for three months.",
+  "ko": "반군이 [SCOPE.sState('te_grid_cut_state').GetName]의 송전탑을 폭파했습니다. 다음 월간 수급 조정부터 해당 주는 석 달 동안 [concept_power_grid]에서 빠집니다."
+ },
+ "notification_te_grid_cut_rebels_notice_name": {
+  "en": "Rebels Cut the Lines",
+  "ko": "반군이 송전선을 끊음"
+ },
+ "notification_te_grid_cut_sabotage_notice_desc": {
+  "en": "Someone has brought down the power lines in [SCOPE.sState('te_grid_cut_state').GetName]. From the next monthly balancing, it is off its [concept_power_grid] for three months.",
+  "ko": "누군가 [SCOPE.sState('te_grid_cut_state').GetName]의 송전선을 무너뜨렸습니다. 다음 월간 수급 조정부터 해당 주는 석 달 동안 [concept_power_grid]에서 빠집니다."
+ },
+ "notification_te_grid_cut_sabotage_notice_name": {
+  "en": "Saboteurs Cut the Lines",
+  "ko": "파괴 공작원이 송전선을 끊음"
+ },
+ "notification_te_grid_cut_weather_notice_desc": {
+  "en": "The grid was already short of power when the weather brought down its lines in [SCOPE.sState('te_grid_cut_state').GetName]. It is off its [concept_power_grid] for a month.",
+  "ko": "전력망에 이미 전기가 부족하던 차에 악천후로 [SCOPE.sState('te_grid_cut_state').GetName]의 송전선이 끊겼습니다. 해당 주는 한 달 동안 [concept_power_grid]에서 빠집니다."
+ },
+ "notification_te_grid_cut_weather_notice_name": {
+  "en": "Weather Brings Down the Lines",
+  "ko": "악천후로 송전선 단절"
+ },
  "notification_te_io_msg_against_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to act against us for five years.",
   "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 5년 동안 우리를 제재하기로 의결했습니다."
@@ -3234,6 +3378,22 @@
  "notification_te_io_msg_against_name": {
   "en": "Organization Against Us",
   "ko": "우리를 향한 기구의 제재"
+ },
+ "notification_te_io_msg_alarm_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName] caught an operation by [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]. The members of the [GetPlayer.GetCustom('te_io_ev_name')] watch for its agents for two years.",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName](이)가 [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]의 작전을 적발했습니다. [GetPlayer.GetCustom('te_io_ev_name')]의 회원국이 2년 동안 그 요원을 경계합니다."
+ },
+ "notification_te_io_msg_alarm_name": {
+  "en": "Members on Watch",
+  "ko": "회원국 경계 태세"
+ },
+ "notification_te_io_msg_appeal_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] appeals for [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName], struck by [GetPlayer.GetCustom('te_io_ev_rc_kind_t')]. Its members pay for relief there for a year.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName](을)를 위한 모금을 시작했습니다. 재난: [GetPlayer.GetCustom('te_io_ev_rc_kind_t')]. 회원국은 1년 동안 그곳의 구호 비용을 냅니다."
+ },
+ "notification_te_io_msg_appeal_name": {
+  "en": "Red Cross Appeal",
+  "ko": "적십자 모금"
  },
  "notification_te_io_msg_called_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has asked its members to stand with us against [SCOPE.sCountry('te_io_att').GetName].",
@@ -3251,6 +3411,70 @@
   "en": "Motion Carried",
   "ko": "안건 가결"
  },
+ "notification_te_io_msg_cause_gone_desc": {
+  "en": "The cause of the embargo by the members of the [GetPlayer.GetCustom('te_io_ev_name')] is gone, so it has ended.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')] 회원국의 통상 금지는 명분이 사라져 종료되었습니다."
+ },
+ "notification_te_io_msg_cause_gone_name": {
+  "en": "A Joint Embargo Ends",
+  "ko": "공동 통상 금지 종료"
+ },
+ "notification_te_io_msg_cause_won_desc": {
+  "en": "The law that the [GetPlayer.GetCustom('te_io_ev_name')] stands for holds over 90% of the world. The league has closed, and its members are honored for ten years, the longest seated the most.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 지지하는 법이 세계의 90% 이상에서 시행됩니다. 연맹은 해산했고, 회원국은 10년 동안 영예를 얻으며, 가장 오래 가입한 국가가 가장 큰 영예를 얻습니다."
+ },
+ "notification_te_io_msg_cause_won_name": {
+  "en": "A Cause Won",
+  "ko": "이룬 대의"
+ },
+ "notification_te_io_msg_chair_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_ch').GetCountry.GetName] has taken the chair of the [GetPlayer.GetCustom('te_io_ev_name')].",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_ch').GetCountry.GetName](이)가 [GetPlayer.GetCustom('te_io_ev_name')]의 의장을 맡았습니다."
+ },
+ "notification_te_io_msg_chair_name": {
+  "en": "A New Chair",
+  "ko": "새 의장"
+ },
+ "notification_te_io_msg_concordat_desc": {
+  "en": "[GetPlayer.GetCustom('te_io_ch_broke_t')], so our concordat with Rome is over. Rome holds #negative_value 20#! Standing against us.",
+  "ko": "[GetPlayer.GetCustom('te_io_ch_broke_t')]. 이에 따라 로마와의 정교 협약이 끝났습니다. 로마의 신임이 #negative_value 20#! 깎입니다."
+ },
+ "notification_te_io_msg_concordat_name": {
+  "en": "Concordat Broken",
+  "ko": "정교 협약 파기"
+ },
+ "notification_te_io_msg_congress_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has invited [GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] to a congress. Each answers in two weeks.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 [GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName](와)과 [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName](을)를 회의에 초청했습니다. 각국은 2주 안에 답합니다."
+ },
+ "notification_te_io_msg_congress_failed_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] did not both come to the congress of the [GetPlayer.GetCustom('te_io_ev_name')]. Their crisis goes on.",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName](와)과 [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName](이)가 [GetPlayer.GetCustom('te_io_ev_name')]의 회의에 함께 참석하지 않았습니다. 위기는 계속됩니다."
+ },
+ "notification_te_io_msg_congress_failed_name": {
+  "en": "A Congress Fails",
+  "ko": "회의 결렬"
+ },
+ "notification_te_io_msg_congress_kept_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] both came to the congress of the [GetPlayer.GetCustom('te_io_ev_name')]. Their crisis is over without a war.",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName](와)과 [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName](이)가 모두 [GetPlayer.GetCustom('te_io_ev_name')]의 회의에 참석했습니다. 위기는 전쟁 없이 끝났습니다."
+ },
+ "notification_te_io_msg_congress_kept_name": {
+  "en": "A Congress Keeps the Peace",
+  "ko": "회의가 지켜 낸 평화"
+ },
+ "notification_te_io_msg_congress_name": {
+  "en": "A Peace Congress Is Called",
+  "ko": "평화 회의 소집"
+ },
+ "notification_te_io_msg_council_desc": {
+  "en": "The Catholic Church's council has said whether a nuclear war can be just. Its answer is #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!, and the [concept_nuclear_taboo] moves with it.",
+  "ko": "천주교회의 공의회가 핵전쟁이 정의로울 수 있는지에 답했습니다. 답은 #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!이며, [concept_nuclear_taboo]도 그에 따라 달라집니다."
+ },
+ "notification_te_io_msg_council_name": {
+  "en": "The Church on Nuclear War",
+  "ko": "핵전쟁에 관한 교회의 답"
+ },
  "notification_te_io_msg_embargo_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to embargo us. Every member that voted for it takes part.",
   "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 우리에 대한 통상 금지를 의결했습니다. 찬성한 모든 회원국이 참여합니다."
@@ -3267,6 +3491,14 @@
   "en": "Organization Dissolved",
   "ko": "기구 해체"
  },
+ "notification_te_io_msg_expel_moved_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_mb').GetCountry.GetName] has moved to expel us from the [GetPlayer.GetCustom('te_io_ev_name')]. Our relations with it fall by #negative_value 25#!.",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_mb').GetCountry.GetName](이)가 [GetPlayer.GetCustom('te_io_ev_name')]에서 우리를 제명하자는 안건을 냈습니다. 해당 국가와의 관계가 #negative_value 25#! 감소합니다."
+ },
+ "notification_te_io_msg_expel_moved_name": {
+  "en": "A Motion to Expel Us",
+  "ko": "우리에 대한 제명 안건"
+ },
  "notification_te_io_msg_expelled_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has expelled us for moving against [SCOPE.sCountry('te_io_target').GetName], a fellow member.",
   "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 동료 회원국인 [SCOPE.sCountry('te_io_target').GetName]에 맞서 움직인 우리를 제명했습니다."
@@ -3276,8 +3508,8 @@
   "ko": "침략 행위로 제명"
  },
  "notification_te_io_msg_failed_desc": {
-  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].",
-  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')] 부결했습니다."
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].[GetPlayer.GetCustom('te_io_ev_vetoed_t')]",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')] 부결했습니다.[GetPlayer.GetCustom('te_io_ev_vetoed_t')]"
  },
  "notification_te_io_msg_failed_name": {
   "en": "Motion Defeated",
@@ -3291,6 +3523,22 @@
   "en": "Organization Founded",
   "ko": "기구 창설"
  },
+ "notification_te_io_msg_great_war_desc": {
+  "en": "Two great powers are at war. The [GetPlayer.GetCustom('te_io_ev_name')] counts its years of peace from the beginning again, and its members lose the [concept_prestige] the last ones earned.",
+  "ko": "두 열강이 전쟁 중입니다. [GetPlayer.GetCustom('te_io_ev_name')](은)는 평화의 햇수를 처음부터 다시 세며, 회원국은 그동안 얻은 [concept_prestige]을 잃습니다."
+ },
+ "notification_te_io_msg_great_war_name": {
+  "en": "Great Powers at War",
+  "ko": "열강의 전쟁"
+ },
+ "notification_te_io_msg_host_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] now hosts the [GetPlayer.GetCustom('te_io_ev_name')].",
+  "ko": "이제 [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName](이)가 [GetPlayer.GetCustom('te_io_ev_name')](을)를 유치합니다."
+ },
+ "notification_te_io_msg_host_name": {
+  "en": "A New Host",
+  "ko": "새 유치국"
+ },
  "notification_te_io_msg_joined_desc": {
   "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] has taken a seat in the [GetPlayer.GetCustom('te_io_ev_name')].",
   "ko": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName](이)가 [GetPlayer.GetCustom('te_io_ev_name')]에 회원국으로 가입했습니다."
@@ -3299,6 +3547,54 @@
   "en": "New Member",
   "ko": "신규 회원국"
  },
+ "notification_te_io_msg_lapsed_desc": {
+  "en": "We no longer keep what our seat in the [GetPlayer.GetCustom('te_io_ev_name')] asks of us, so the seat is gone.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')]의 회원 자격이 요구하는 조건을 더는 지키지 않아 자격을 잃었습니다."
+ },
+ "notification_te_io_msg_lapsed_name": {
+  "en": "Seat Lost with the Cause",
+  "ko": "대의와 함께 잃은 자격"
+ },
+ "notification_te_io_msg_leak_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has found a network of [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] inside [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName], which had been reading what the members share.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName] 안에서 [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]의 조직망을 발견했습니다. 이 조직망은 회원국이 공유하는 정보를 읽고 있었습니다."
+ },
+ "notification_te_io_msg_leak_name": {
+  "en": "Hostile Network Found",
+  "ko": "적대 조직망 발견"
+ },
+ "notification_te_io_msg_leak_ours_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has found our network in [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName] and arrested many of our agents. Its members watch for us for two years.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName]에서 우리 조직망을 발견하고 우리 요원 다수를 체포했습니다. 회원국이 2년 동안 우리를 경계합니다."
+ },
+ "notification_te_io_msg_leak_ours_name": {
+  "en": "Our Network Was Found",
+  "ko": "우리 조직망 발각"
+ },
+ "notification_te_io_msg_long_peace_desc": {
+  "en": "No two great powers have been at war for ten years. Each member of the [GetPlayer.GetCustom('te_io_ev_name')] has #positive_value +1%#! [concept_prestige], and more for every further year.",
+  "ko": "열강끼리의 전쟁이 10년 동안 없었습니다. [GetPlayer.GetCustom('te_io_ev_name')]의 각 회원국은 [concept_prestige]이 #positive_value +1%#!이며, 해가 지날수록 더 늘어납니다."
+ },
+ "notification_te_io_msg_long_peace_name": {
+  "en": "Ten Years of Peace",
+  "ko": "평화의 10년"
+ },
+ "notification_te_io_msg_question_desc": {
+  "en": "The Church has a question to answer: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! The pope may call a council to settle it. What each answer would do is on the Church's page.",
+  "ko": "교회가 답해야 할 물음이 있습니다. #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! 교황은 공의회를 소집해 매듭지을 수 있습니다. 각 답의 영향은 교회 화면에 있습니다."
+ },
+ "notification_te_io_msg_question_name": {
+  "en": "A Question for the Church",
+  "ko": "교회에 던져진 물음"
+ },
+ "notification_te_io_msg_spy_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] was caught spying on [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName], though both share intelligence in the [GetPlayer.GetCustom('te_io_ev_name')]. It has lost its seat.",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName](이)가 [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName](을)를 염탐하다 발각되었습니다. 두 나라는 [GetPlayer.GetCustom('te_io_ev_name')]에서 정보를 공유하는 사이입니다. 해당 국가는 자격을 잃었습니다."
+ },
+ "notification_te_io_msg_spy_name": {
+  "en": "Spy among the Members",
+  "ko": "회원국 속의 첩자"
+ },
  "notification_te_io_msg_turned_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has expelled us for our embargo on a fellow member.",
   "ko": "[GetPlayer.GetCustom('te_io_ev_name')](이)가 동료 회원국에 대한 통상 금지를 이유로 우리를 제명했습니다."
@@ -3306,6 +3602,54 @@
  "notification_te_io_msg_turned_name": {
   "en": "Expelled for an Embargo",
   "ko": "통상 금지로 제명"
+ },
+ "notification_te_io_msg_war_over_desc": {
+  "en": "The war that [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] opened is over, and so is the campaign of the [GetPlayer.GetCustom('te_io_ev_name')] against it.",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName](이)가 일으킨 전쟁이 끝났고, 이에 맞선 [GetPlayer.GetCustom('te_io_ev_name')]의 캠페인도 끝났습니다."
+ },
+ "notification_te_io_msg_war_over_name": {
+  "en": "The War Is Over",
+  "ko": "전쟁 종결"
+ },
+ "notification_te_io_msg_won_over_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] has taken up the law that the [GetPlayer.GetCustom('te_io_ev_name')] stands for. The campaign there is over.",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName](이)가 [GetPlayer.GetCustom('te_io_ev_name')](이)가 지지하는 법을 받아들였습니다. 그곳의 캠페인은 끝났습니다."
+ },
+ "notification_te_io_msg_won_over_name": {
+  "en": "A Country Won Over",
+  "ko": "설득에 성공한 국가"
+ },
+ "notification_te_io_msg_work_done_desc": {
+  "en": "The work of the [GetPlayer.GetCustom('te_io_ev_name')] is finished, in [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]. Its members share what it gives by how well each paid.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')]의 사업이 [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]에서 완공되었습니다. 회원국은 낸 정도에 따라 성과를 나눕니다."
+ },
+ "notification_te_io_msg_work_done_name": {
+  "en": "Joint Project Finished",
+  "ko": "공동 사업 완료"
+ },
+ "notification_te_io_msg_work_gone_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] is no more: the work it built has been destroyed. Any organization may build it again.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](은)는 더 이상 존재하지 않습니다. 건설한 사업이 파괴되었습니다. 어느 기구든 다시 건설할 수 있습니다."
+ },
+ "notification_te_io_msg_work_gone_name": {
+  "en": "Joint Project Destroyed",
+  "ko": "공동 사업 파괴"
+ },
+ "notification_te_io_msg_work_lost_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] holds the work of the [GetPlayer.GetCustom('te_io_ev_name')] and isn't a member. Those who paid for it have nothing from it until that changes.",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName](이)가 [GetPlayer.GetCustom('te_io_ev_name')]의 사업을 보유하고 있으나 회원국이 아닙니다. 상황이 바뀌기 전까지 비용을 낸 국가는 아무것도 얻지 못합니다."
+ },
+ "notification_te_io_msg_work_lost_name": {
+  "en": "Joint Project Out of Reach",
+  "ko": "손이 닿지 않는 공동 사업"
+ },
+ "notification_te_io_msg_work_over_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] is no more: its work stands already, or no host was found for it in ten years.",
+  "ko": "[GetPlayer.GetCustom('te_io_ev_name')](은)는 더 이상 존재하지 않습니다. 사업이 이미 세워져 있거나, 10년 동안 유치국을 찾지 못했습니다."
+ },
+ "notification_te_io_msg_work_over_name": {
+  "en": "Joint Project Given Up",
+  "ko": "공동 사업 포기"
  },
  "notification_te_law_replaced_notice_desc": {
   "en": "One of our laws could no longer stand with our other laws or with what we have researched. [SCOPE.sLaw('te_law_sweep_new_law').GetName] has taken its place.",
@@ -3427,6 +3771,22 @@
   "en": "An Athlete Retires",
   "ko": "운동선수의 은퇴"
  },
+ "notification_te_mob_enemy_notice_desc": {
+  "en": "[SCOPE.sCountry('te_mob_who').GetName] has called a General Mobilization. It can draft many more soldiers until the war ends.",
+  "ko": "[SCOPE.sCountry('te_mob_who').GetName](이)가 총동원을 선포했습니다. 전쟁이 끝날 때까지 훨씬 많은 병사를 징집할 수 있습니다."
+ },
+ "notification_te_mob_enemy_notice_name": {
+  "en": "Enemy Mobilization",
+  "ko": "적의 동원"
+ },
+ "notification_te_mob_over_notice_desc": {
+  "en": "The war is over, and those called up for it go home.",
+  "ko": "전쟁이 끝나 소집된 이들이 집으로 돌아갑니다."
+ },
+ "notification_te_mob_over_notice_name": {
+  "en": "General Mobilization Ends",
+  "ko": "총동원 종료"
+ },
  "notification_te_mon_swap_repaid_notice_desc": {
   "en": "Our $swap_line$ to [SCOPE.sCountry('te_mon_swap_settle_recipient').GetName] has ended, and it has repaid the whole balance it had drawn in one payment: @money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!.",
   "ko": "[SCOPE.sCountry('te_mon_swap_settle_recipient').GetName](와)과의 $swap_line$(이)가 종료되었으며, 해당 국가는 인출한 잔액 전액을 일시에 상환했습니다: @money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!."
@@ -3442,6 +3802,30 @@
  "notification_te_mon_swap_settled_notice_name": {
   "en": "Swap Line Called In",
   "ko": "통화 스와프 상환 요구"
+ },
+ "notification_te_nct_closed_notice_desc": {
+  "en": "No merchants came to some of the Trade Centers opened after independence. The state has closed #v [GetPlayer.MakeScope.Var('te_nct_taken').GetValue|0]#! empty levels, so we no longer pay for their upkeep.",
+  "ko": "독립 후 개설한 일부 무역소에 상인이 오지 않았습니다. 국가가 빈 레벨 #v [GetPlayer.MakeScope.Var('te_nct_taken').GetValue|0]#!개를 폐쇄하여 더 이상 유지비를 내지 않습니다."
+ },
+ "notification_te_nct_closed_notice_name": {
+  "en": "Empty Trade Centers Close",
+  "ko": "빈 무역소 폐쇄"
+ },
+ "notification_te_nct_given_notice_desc": {
+  "en": "Our country is independent and has a market of its own. The state has opened #v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#! levels of Trade Centers, so that goods can cross the new border. In a year, more will open if these have staff, profit and cash. Given levels that stay empty will close in later years.",
+  "ko": "우리나라는 독립하여 자체 시장을 갖게 되었습니다. 상품이 새 국경을 넘을 수 있도록 국가가 무역소 #v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#!레벨을 열었습니다. 1년 안에 이들이 인력, 이윤, 현금을 갖추면 더 열립니다. 계속 비어 있는 레벨은 나중에 폐쇄됩니다."
+ },
+ "notification_te_nct_given_notice_name": {
+  "en": "Trade Centers for a New Market",
+  "ko": "새 시장을 위한 무역소"
+ },
+ "notification_te_nct_more_notice_desc": {
+  "en": "Our first Trade Centers are staffed and profitable, and there is trade left for more. The state has opened #v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#! more levels.",
+  "ko": "첫 무역소들이 인력을 채우고 이윤을 내며, 아직 교역할 여지가 남아 있습니다. 국가가 #v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#!레벨을 더 열었습니다."
+ },
+ "notification_te_nct_more_notice_name": {
+  "en": "More Trade Centers Open",
+  "ko": "무역소 추가 개설"
  },
  "notification_te_nz_claim_dropped_desc": {
   "en": "Nobody claims anything from us any longer for the foreign property we nationalized.",
@@ -4023,6 +4407,14 @@
   "en": "Rights Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Fall Due",
   "ko": "[SCOPE.sCompany('te_pa_note_firm').GetName]에 공약한 권리의 기한 도래"
  },
+ "notification_te_party_split_notice_desc": {
+  "en": "Many members of the [SCOPE.gsInterestGroup('te_split_group').GetName] disagree with their leader, [SCOPE.sCharacter('te_split_leader').GetFullName]. They are campaigning for the [SCOPE.sParty('te_split_party').GetName], which gains [concept_momentum] in this election.",
+  "ko": "[SCOPE.gsInterestGroup('te_split_group').GetName]의 많은 구성원이 지도자 [SCOPE.sCharacter('te_split_leader').GetFullName](와)과 의견을 달리합니다. 그들은 [SCOPE.sParty('te_split_party').GetName](을)를 위해 선거 운동을 하고 있으며, 해당 정당은 이번 선거에서 [concept_momentum]를 얻습니다."
+ },
+ "notification_te_party_split_notice_name": {
+  "en": "[SCOPE.gsInterestGroup('te_split_group').GetName] Split",
+  "ko": "[SCOPE.gsInterestGroup('te_split_group').GetName] 분열"
+ },
  "notification_te_pb_regime_swapped_desc": {
   "en": "Our form of government has changed, and our [concept_power_bloc] has replaced its regime principle with the new government's own at the same tier.",
   "ko": "우리의 정부 형태가 바뀌어, 우리 [concept_power_bloc]이 체제 원칙을 같은 단계의 새 정부 원칙으로 교체했습니다."
@@ -4151,6 +4543,22 @@
   "en": "A Rebellion Begins",
   "ko": "반란의 시작"
  },
+ "notification_te_sat_answer_notice_desc": {
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName] has answered our strikes and begun to destroy our satellites.",
+  "ko": "[SCOPE.sCountry('te_asat_striker').GetName](이)가 우리의 타격에 응수해 우리 위성을 파괴하기 시작했습니다."
+ },
+ "notification_te_sat_answer_notice_name": {
+  "en": "They Strike Our Satellites Too",
+  "ko": "상대도 우리 위성을 타격"
+ },
+ "notification_te_sat_campaign_notice_desc": {
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName] has begun to destroy the satellites of [SCOPE.sCountry('te_asat_target').GetName]. Every point of their network leaves debris in the orbits we use. The index is now #v [SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('te_debris_index')|0]#!.",
+  "ko": "[SCOPE.sCountry('te_asat_striker').GetName](이)가 [SCOPE.sCountry('te_asat_target').GetName]의 위성을 파괴하기 시작했습니다. 그 위성망이 잃는 포인트마다 우리가 쓰는 궤도에 잔해가 남습니다. 현재 지수는 #v [SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('te_debris_index')|0]#!입니다."
+ },
+ "notification_te_sat_campaign_notice_name": {
+  "en": "Satellites Under Attack",
+  "ko": "공격받는 위성"
+ },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
   "ko": "$te_seabed_basin_arctic$의 모든 [concept_seabed_licence]는 건설되었거나 대기 중인 $building_ocean_mine$ 레벨이 보유하고 있습니다. 레벨이 축소되거나 파괴될 때까지 누구에게도 그곳의 [concept_seabed_claim]이 남아 있지 않습니다. 이 해역의 해안에 새로 짓는 우리의 $building_ocean_mine$(은)는 우리에게 청구권이 있는 다른 해분의 면허를 가져오며, 처리율이 낮아집니다. $te_systems_window_title$ 창의 해저 탭을 확인하십시오."
@@ -4270,6 +4678,14 @@
  "notification_te_spr_summit_notice_name": {
   "en": "The Summit Is Held",
   "ko": "정상회담 개최"
+ },
+ "notification_te_sx_msg_lifted_desc": {
+  "en": "Nobody keeps [concept_te_sanctions] on us any longer.",
+  "ko": "이제 아무도 우리에게 [concept_te_sanctions]를 유지하지 않습니다."
+ },
+ "notification_te_sx_msg_lifted_name": {
+  "en": "Sanctions Lifted",
+  "ko": "제재 해제"
  },
  "notification_te_we_host_chosen_cup_desc": {
   "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_cup_name$. $ch_we_award_other_tt$",

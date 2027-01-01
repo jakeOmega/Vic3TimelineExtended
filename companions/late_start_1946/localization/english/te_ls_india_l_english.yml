@@ -1,0 +1,23 @@
+﻿l_english:
+ te_ls_india.1.t:0 "What Will India Accept?"
+ te_ls_india.1.d:0 "The viceroy has asked our leaders up to Simla, and wants to know by the end of the week what they would sign. The Congress wants one country, and the Muslim League wants Pakistan. Last year a mission from London proposed something between the two: one India, in which three groups of provinces govern themselves and the center keeps defense, foreign affairs and the railways. Both parties accepted that plan, and both took it back. London will decide. It has promised to listen first." # REVIEWED 2027-01-01 (faith_scene): names the party and the people the event is about, not the reader's faith
+ te_ls_india.1.d_again:0 "London put us off, and now it asks again. The viceroy wants to know by the end of the week what our leaders would sign. The Congress wants one country, and the Muslim League wants Pakistan. The plan that lies between the two is still in the drawer: one India, in which three groups of provinces govern themselves and the center keeps defense, foreign affairs and the railways. London will decide. It has promised to listen first." # REVIEWED 2027-01-01 (faith_scene): names the party and the people the event is about, not the reader's faith
+ te_ls_india.1.f:0 "The viceroy's house had been cold in the night, and the guests came down to breakfast in their shawls. There were two drafts on the sideboard, one under the toast rack. A secretary had been told to let nobody see the second one yet. He stood in front of it and recommended the eggs. \"Which page are we on?\" asked one of the guests, reaching past him for the marmalade. He had read four pages, upside down, before anyone thought of moving the toast."
+ te_ls_india.1.a:0 "Two countries. We would rather divide the land than fight over it."
+ te_ls_india.1.b:0 "One India, with the provinces in three groups."
+ te_ls_india.1.c:0 "One India, with a government that can govern."
+ te_ls_india.2.t:0 "London Names No Date"
+ te_ls_india.2.d:0 "London has put off our independence. The viceroy read the statement on the radio, and it gave no date. The Congress and the Muslim League agree on very little, and both call it a broken promise. London says that it will look at the question again in a year. Our leaders sit in the viceroy's government and could go on sitting there. They could also walk out, and ask the country to stop paying and stop working, as it did in 1942." # REVIEWED 2027-01-01 (faith_scene): names the party and the people the event is about, not the reader's faith
+ te_ls_india.2.f:0 "\"Did you hear it?\"\n\"The radio was on. The dog barked through the middle.\"\n\"Was there a date?\"\n\"That was where the dog barked.\"\nThey asked the man at the tea stall, who had heard all of it. He wiped two glasses and thought about it. There had been a great deal about responsibility, he said, and something about the king. He hadn't heard a date either, and he had been listening for one."
+ te_ls_india.2.a:0 "A year, then. We'll hold them to it."
+ te_ls_india.2.b:0 "No taxes, no trains and no clerks until they name a date."
+ te_ls_tt_say_two:0 "London hears that our leaders will accept two countries. It decides next month."
+ te_ls_tt_say_groups:0 "London hears that our leaders will work the plan of three groups, and may now choose it. It decides next month. If it agrees, India is independent and whole, and has for ten years:\n[GetStaticModifier('te_ls_provinces_first').GetDesc]"
+ te_ls_tt_say_center:0 "London hears that our leaders want one country and no groups. It decides next month, and may divide India all the same. The Muslim League calls its people into the streets in Sindh, the Punjab and Bengal, where 15% of the people turn radical." # REVIEWED 2027-01-01 (faith_scene): names the party and the people the event is about, not the reader's faith
+ te_ls_tt_india_refuses:0 "London looks at the question again in four months, not in a year."
+ te_ls_tt_india_groups:0 "India becomes independent in one piece, without a Pakistan. Three groups of provinces govern themselves, and India's government has for ten years:\n[GetStaticModifier('te_ls_provinces_first').GetDesc]"
+ te_ls_tt_india_has_groups:0 "The country stays whole. Three groups of provinces govern themselves, and we have for ten years:\n[GetStaticModifier('te_ls_provinces_first').GetDesc]"
+ te_ls_provinces_first:0 "Provinces First"
+ te_ls_provinces_first_desc:0 "Our constitution leaves the center with defense, foreign affairs and the railways. After ten years a province may ask to change it."
+ te_ls_india_refuses:0 "No Taxes, No Trains"
+ te_ls_india_refuses_desc:0 "Our leaders have left the viceroy's government, and much of the country has stopped paying and working for it."

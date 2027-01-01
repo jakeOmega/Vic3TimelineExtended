@@ -284,8 +284,8 @@
   "es": "#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#! de #v [Country.MakeScope.ScriptValue('ch_prog_max_display')|0]#! en marcha"
  },
  "je_ch_ov_prog_tt_list": {
-  "en": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFunding: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/week",
-  "es": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFinanciación: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! de #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/semana"
+  "en": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFunding: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @fine_art! #R [Country.MakeScope.ScriptValue('ch_program_funding_art')|1]#!/week",
+  "es": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFinanciación: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! de #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @fine_art! #R [Country.MakeScope.ScriptValue('ch_program_funding_art')|1]#!/semana"
  },
  "je_ch_ov_rank_label": {
   "en": "World Rank",
@@ -340,16 +340,16 @@
   "es": "La financiación y todos los programas requieren la ley [GetLawType('law_ministry_of_culture').GetName]."
  },
  "je_ch_prog_outreach_tt": {
-  "en": "#title International Cultural Outreach#!\\nWhile it runs:\\n[GetStaticModifier('ch_world_exposition').GetDesc]\\nCost: @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_step_cost_display')|D]#!/week, the price of one funding step",
-  "es": "#title Difusión cultural internacional#!\\nMientras está en marcha:\\n[GetStaticModifier('ch_world_exposition').GetDesc]\\nCoste: @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_step_cost_display')|D]#!/semana, el precio de un escalón de financiación"
+  "en": "#title International Cultural Outreach#!\\nWhile it runs:\\n[GetStaticModifier('ch_world_exposition').GetDesc]\\nCost: @fine_art! #R [Country.MakeScope.ScriptValue('ch_program_art_step')|1]#! $fine_art$ a week, about @money![Country.MakeScope.ScriptValue('ch_program_art_step_money')|D], as much as one funding step",
+  "es": "#title Difusión cultural internacional#!\\nMientras está en marcha:\\n[GetStaticModifier('ch_world_exposition').GetDesc]\\nCoste: @fine_art! #R [Country.MakeScope.ScriptValue('ch_program_art_step')|1]#! de $fine_art$ a la semana, unos @money![Country.MakeScope.ScriptValue('ch_program_art_step_money')|D], lo mismo que un escalón de financiación"
  },
  "je_ch_prog_protectionism_tt": {
   "en": "#title $je_ch_widget_prog_protectionism$#!\\nWhile it runs:\\n[GetStaticModifier('ch_cultural_protectionism_program').GetDesc]",
   "es": "#title $je_ch_widget_prog_protectionism$#!\\nMientras está en marcha:\\n[GetStaticModifier('ch_cultural_protectionism_program').GetDesc]"
  },
  "je_ch_prog_sponsor_orgs_tt": {
-  "en": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nOrganizations backed now: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nRequires the Private Actors rule. While it runs it costs one funding step's money a week and:\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]",
-  "es": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nOrganizaciones respaldadas ahora: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nRequiere la regla de Agentes privados. Mientras está en marcha, cuesta cada semana el dinero de un paso de financiación y:\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]"
+  "en": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nOrganizations backed now: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nRequires the Private Actors rule. While it runs it takes @fine_art! [Country.MakeScope.ScriptValue('ch_sponsor_art_step')|1] $fine_art$ a week and:\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]",
+  "es": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nOrganizaciones respaldadas ahora: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nRequiere la regla de Agentes privados. Mientras está en marcha, consume cada semana @fine_art! [Country.MakeScope.ScriptValue('ch_sponsor_art_step')|1] de $fine_art$ y:\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]"
  },
  "je_ch_softpower_abroad_note": {
   "en": "#lore Charm Offensive, Champion a Movement, Scholarships, Court a Bloc Member, Offer Mediation and Institute as Cover are launched from the target country's diplomatic actions. One of each runs at a time, for five years.#!",
@@ -904,8 +904,8 @@
   "es": "Mensual"
  },
  "je_colonial_empire_acceptance_head_effect_tt": {
-  "en": "What the state adds to or takes from [concept_colonial_stability] each month, before the monthly limit. A colony takes away more the more of its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, counting up to #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full_people')|D]#! of them, and the further below that they are on average. What an overseas state adds is the same whatever its size.",
-  "es": "Lo que el estado suma o resta a la [concept_colonial_stability|l] cada mes, antes del límite mensual. Una colonia resta más cuantos más de sus habitantes estén aceptados por debajo de #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, contando como máximo #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full_people')|D]#! de ellos, y cuanto más por debajo estén de media. Lo que suma un estado de ultramar es igual sea cual sea su tamaño."
+  "en": "What the state adds to or takes from [concept_colonial_stability] each month, before the monthly limit. Each state counts by its share of the people in our overseas states, so a large one moves it more than a small one. If all of them had an [concept_acceptance] of #v 0#!, they would move it by #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full')|=+2]#! in all. If all of them were accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#! or more, they would move it by #v [GetPlayer.MakeScope.ScriptValue('colonial_high_acceptance_full')|=+2]#!.",
+  "es": "Lo que el estado suma o resta a la [concept_colonial_stability|l] cada mes, antes del límite mensual. Cada estado cuenta según su parte de la población de nuestros estados de ultramar, así que uno grande la mueve más que uno pequeño. Si todos tuvieran una [concept_acceptance|l] de #v 0#!, la moverían en #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full')|=+2]#! en total. Si todos estuvieran aceptados con #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#! o más, la moverían en #v [GetPlayer.MakeScope.ScriptValue('colonial_high_acceptance_full')|=+2]#!."
  },
  "je_colonial_empire_acceptance_head_name": {
   "en": "State",
@@ -928,16 +928,16 @@
   "es": "Aceptación por estado"
  },
  "je_colonial_empire_acceptance_header_tt": {
-  "en": "#header Acceptance by State#!\\nEvery state behind the Colonial [concept_acceptance] row. A colony lowers stability by how many of its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, and how far below. A colony where this comes to almost nothing is not listed. A colony whose own ministers govern it on a promised date does not count. An overseas state raises stability while all of its people are accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more. A state between the two does neither and is not listed. Updated monthly.",
-  "es": "#header Aceptación por estado#!\\nTodos los estados detrás de la fila [concept_acceptance] colonial. Una colonia reduce la estabilidad según cuántos de sus habitantes estén aceptados por debajo de #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, y cuánto por debajo. Una colonia en la que esto equivale a casi nada no aparece. Una colonia gobernada por sus propios ministros con una fecha prometida no cuenta. Un estado de ultramar aumenta la estabilidad mientras todos sus habitantes estén aceptados con #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! o más. Un estado entre ambos casos no hace ni una cosa ni otra y no aparece. Se actualiza cada mes."
+  "en": "#header Acceptance by State#!\\nEvery state behind the Colonial [concept_acceptance] row, by its share of the people overseas. A colony lowers stability by how far its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, unless its own ministers govern it on a promised date. An overseas state raises it while all its people are accepted above #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!, by how far above. A state that does neither, or next to nothing, is not listed. Updated monthly.",
+  "es": "#header Aceptación por estado#!\\nTodos los estados detrás de la fila [concept_acceptance] colonial, según su parte de la población de ultramar. Una colonia reduce la estabilidad según lo lejos que estén sus habitantes por debajo de #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#! de aceptación, salvo que sus propios ministros la gobiernen con una fecha prometida. Un estado de ultramar la aumenta mientras todos sus habitantes estén aceptados por encima de #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!, según cuánto lo superen. Un estado que no hace ni una cosa ni otra, o casi nada, no aparece. Se actualiza cada mes."
  },
  "je_colonial_empire_acceptance_row_lowering_tt": {
   "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\n#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_unaccepted')|D]#! people here are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This shrinks as their acceptance rises, and stops once nobody here is below that line.",
   "es": "#header [State.GetName]#!\\nLos habitantes menos aceptados de aquí son #v $je_colonial_empire_acceptance_people$#!, con una [concept_acceptance|l] de #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\n#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_unaccepted')|D]#! personas de aquí están aceptadas por debajo de #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, así que el estado cambia la [concept_colonial_stability|l] en #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! al mes. Este efecto se reduce a medida que sube su aceptación y cesa cuando nadie aquí esté por debajo de ese umbral."
  },
  "je_colonial_empire_acceptance_row_raising_tt": {
-  "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nEveryone here is accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This stops if anybody here falls below that line.",
-  "es": "#header [State.GetName]#!\\nLos habitantes menos aceptados de aquí son #v $je_colonial_empire_acceptance_people$#!, con una [concept_acceptance|l] de #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nTodos aquí están aceptados con #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! o más, así que el estado cambia la [concept_colonial_stability|l] en #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! al mes. Esto cesa si alguien de aquí cae por debajo de ese umbral."
+  "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nEveryone here is accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This grows until they are accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#!, and stops if anybody here falls below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!.",
+  "es": "#header [State.GetName]#!\\nLos habitantes menos aceptados de aquí son #v $je_colonial_empire_acceptance_people$#!, con una [concept_acceptance|l] de #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nTodos aquí están aceptados con #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! o más, así que el estado cambia la [concept_colonial_stability|l] en #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! al mes. Esto aumenta hasta que estén aceptados con #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#!, y cesa si alguien de aquí cae por debajo de #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!."
  },
  "je_colonial_empire_act_civilizing_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded when we adopted the #b Civilizing Mission Compact#!",
@@ -1092,8 +1092,8 @@
   "es": "$je_colonial_empire_drift_acceptance_tt_theirs$ $je_colonial_empire_acceptance_header$, bajo esta tabla, los enumera."
  },
  "je_colonial_empire_drift_acceptance_tt_theirs": {
-  "en": "Colonies drain stability by how many unaccepted people they have, and how unaccepted those are. Overseas states where everyone is well accepted add to it.",
-  "es": "Las colonias drenan la estabilidad según cuántas personas no aceptadas tengan y lo poco aceptadas que estén. Los estados de ultramar donde todos están bien aceptados la aumentan."
+  "en": "This is an average over everyone in the overseas states, however many states there are. Unaccepted people in the colonies drain stability by how unaccepted they are. Overseas states where everyone is well accepted add to it.",
+  "es": "Es una media de todos los habitantes de los estados de ultramar, sea cual sea el número de estados. Las personas no aceptadas de las colonias drenan la estabilidad según lo poco aceptadas que estén. Los estados de ultramar donde todos están bien aceptados la aumentan."
  },
  "je_colonial_empire_drift_actors": {
   "en": "Private actors",
@@ -1143,6 +1143,18 @@
   "en": "Condemnation and support from great powers, each weighed by its [concept_prestige] against the country's.",
   "es": "La condena y el apoyo de las grandes potencias, cada uno ponderado por su [concept_prestige|l] frente al del país."
  },
+ "je_colonial_empire_drift_held": {
+  "en": "Held steady",
+  "es": "Se mantiene estable"
+ },
+ "je_colonial_empire_drift_held_tt_empty": {
+  "en": "No territory is left for a collapse to free, so stability can rise but doesn't fall. This is what the hold takes off the rows above.",
+  "es": "No queda ningún territorio que un colapso pueda liberar, así que la estabilidad puede subir pero no baja. Esto es lo que la retención resta de las filas de arriba."
+ },
+ "je_colonial_empire_drift_held_tt_start": {
+  "en": "For the first years of this start, the AI keeps its empires together. While this country's stability is under #v 20#!, it can rise but doesn't fall. This is what the hold takes off the rows above.",
+  "es": "Durante los primeros años de este comienzo, la IA mantiene unidos sus imperios. Mientras la estabilidad de este país esté por debajo de #v 20#!, puede subir pero no baja. Esto es lo que la retención resta de las filas de arriba."
+ },
  "je_colonial_empire_drift_igs_tt": {
   "en": "Powerful Landowners and Armed Forces steady the empire. Powerful Intelligentsia and Trade Unions erode it.",
   "es": "Unos Terratenientes y unas Fuerzas armadas con mucho poder afianzan el imperio. Una Élite intelectual y unos Sindicatos con mucho poder lo erosionan."
@@ -1164,8 +1176,8 @@
   "es": "#header Leyes, tecnologías y eventos#!\\nLo que suman o restan las leyes del país, algunas tecnologías y los modificadores que dejaron los eventos recientes."
  },
  "je_colonial_empire_drift_overreach_tt": {
-  "en": "Holding more colonies than the metropole can support.",
-  "es": "Mantener más colonias de las que la metrópoli puede sostener."
+  "en": "Holding colonies with more people than live at home.",
+  "es": "Mantener colonias con más habitantes que la metrópoli."
  },
  "je_colonial_empire_drift_policies": {
   "en": "Programs",
@@ -1360,8 +1372,8 @@
   "es": "Cómo funciona el imperio colonial"
  },
  "je_colonial_empire_how_moves": {
-  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by how many unaccepted people they have and how unaccepted those are, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
-  "es": "Nuestro [concept_prestige|l] frente al del primer país llena la barra o la drena. Las leyes, algunas tecnologías, los eventos recientes y los grupos de interés poderosos también suman o restan. La guerra, la revolución, la [concept_turmoil|l] y la [concept_colonial_overreach|l] drenan la barra. Las colonias la drenan según cuántas personas no aceptadas tengan y lo poco aceptadas que estén, y los estados de ultramar donde todos están bien aceptados la aumentan. La evaluación mensual cuenta la sobreextensión, la presión de las grandes potencias y la aceptación. Los demás grupos cambian en cuanto cambia su causa. La barra de cada fila bajo Por qué se mueve la estabilidad abarca el rango habitual de ese término, y la cifra que figura a su lado es exacta."
+  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by the share of our overseas people who are unaccepted and by how unaccepted those are, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
+  "es": "Nuestro [concept_prestige|l] frente al del primer país llena la barra o la drena. Las leyes, algunas tecnologías, los eventos recientes y los grupos de interés poderosos también suman o restan. La guerra, la revolución, la [concept_turmoil|l] y la [concept_colonial_overreach|l] drenan la barra. Las colonias la drenan según la proporción de nuestros habitantes de ultramar que no están aceptados y lo poco aceptados que estén, y los estados de ultramar donde todos están bien aceptados la aumentan. La evaluación mensual cuenta la sobreextensión, la presión de las grandes potencias y la aceptación. Los demás grupos cambian en cuanto cambia su causa. La barra de cada fila bajo Por qué se mueve la estabilidad abarca el rango habitual de ese término, y la cifra que figura a su lado es exacta."
  },
  "je_colonial_empire_how_pressure": {
   "en": "Each [concept_great_power] may condemn colonialism, back the colonial powers or stay out. Each power counts in proportion to its [concept_prestige] against ours, from 25% of a peer's weight up to double. When the condemning powers hold 33% of the prestige of all great powers and ourselves, we face diplomatic isolation. At 67%, an international consensus forms against us. Each is a further monthly loss, and they stack. Support adds to stability every month but does not count against these thresholds.",
@@ -2100,20 +2112,20 @@
   "es": "#header [State.GetCountry.GetNameNoFormatting]#!\\nCapital: [State.GetName]\\n[State.GetCountry.GetCustom('colonial_subject_reason_custom')]"
  },
  "je_colonial_empire_subject_reason_colony": {
-  "en": "A colony. Release frees it. Dominion makes it a dominion, a looser tie that no longer counts as colonial.",
-  "es": "Una colonia. Liberar la deja libre. Dominio la convierte en un dominio, un vínculo más laxo que ya no cuenta como colonial."
+  "en": "A colony. Release frees it. Dominion makes it a dominion, a looser tie that no longer counts as colonial. #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! of its people count toward its overlord's [concept_colonial_overreach].",
+  "es": "Una colonia. Liberar la deja libre. Dominio la convierte en un dominio, un vínculo más laxo que ya no cuenta como colonial. El #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! de sus habitantes cuenta para la [concept_colonial_overreach|l] de su soberano."
  },
  "je_colonial_empire_subject_reason_company": {
-  "en": "A chartered company. A company has no looser kind of subject to become, so its way out is independence.",
-  "es": "Una compañía privilegiada. Una compañía no tiene un tipo de súbdito más laxo al que pasar, así que su salida es la independencia."
+  "en": "A chartered company. A company has no looser kind of subject to become, so its way out is independence. #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#! of its people count toward its overlord's [concept_colonial_overreach].",
+  "es": "Una compañía privilegiada. Una compañía no tiene un tipo de súbdito más laxo al que pasar, así que su salida es la independencia. El #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#! de sus habitantes cuenta para la [concept_colonial_overreach|l] de su soberano."
  },
  "je_colonial_empire_subject_reason_other": {
   "en": "A colonial subject.",
   "es": "Un súbdito colonial."
  },
  "je_colonial_empire_subject_reason_protectorate": {
-  "en": "A protectorate separated from our capital by sea, whose people share no [concept_heritage_trait] with ours. A protectorate has no looser kind of subject to become, so its way out is independence.",
-  "es": "Un protectorado separado de nuestra capital por mar, cuyo pueblo no comparte [concept_heritage_trait|l] con el nuestro. Un protectorado no tiene un tipo de súbdito más laxo al que pasar, así que su salida es la independencia."
+  "en": "A protectorate separated from our capital by sea, whose people share no [concept_heritage_trait] with ours. A protectorate has no looser kind of subject to become, so its way out is independence. #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#! of its people count toward its overlord's [concept_colonial_overreach].",
+  "es": "Un protectorado separado de nuestra capital por mar, cuyo pueblo no comparte [concept_heritage_trait|l] con el nuestro. Un protectorado no tiene un tipo de súbdito más laxo al que pasar, así que su salida es la independencia. El #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#! de sus habitantes cuenta para la [concept_colonial_overreach|l] de su soberano."
  },
  "je_colonial_empire_subjects_none": {
   "en": "[SelectLocalization( Country.IsLocalPlayer, 'je_colonial_empire_subjects_none_ours', 'je_colonial_empire_subjects_none_theirs' )]",
@@ -2504,8 +2516,8 @@
   "es": "#bold Calentamiento:#! #R Catastrófico#! - Las temperaturas han superado los 3°C. Los fallos ecológicos en cascada ya son irreversibles."
  },
  "je_global_warming_status_inactive": {
-  "en": "Global temperatures remain near pre-industrial levels. The entry opens once the world has warmed by #v 0.1 °C#!, or once we adopt [GetLawType('law_fossil_expansion_moratorium').GetName] or [GetLawType('law_managed_fossil_phaseout').GetName]. Its climate policies open at #v 0.5 °C#!.",
-  "es": "Las temperaturas globales se mantienen cerca de los niveles preindustriales. La anotación se abre cuando el mundo se haya calentado #v 0,1 °C#!, o cuando adoptemos [GetLawType('law_fossil_expansion_moratorium').GetName] o [GetLawType('law_managed_fossil_phaseout').GetName]. Sus políticas climáticas se abren a los #v 0,5 °C#!."
+  "en": "Global temperatures remain near pre-industrial levels. The entry opens once the world has warmed by #v 0.1 °C#!, once smoke from nuclear strikes cools it, or once we adopt [GetLawType('law_fossil_expansion_moratorium').GetName] or [GetLawType('law_managed_fossil_phaseout').GetName]. Its climate policies open at #v 0.5 °C#!.",
+  "es": "Las temperaturas globales se mantienen cerca de los niveles preindustriales. La anotación se abre cuando el mundo se haya calentado #v 0,1 °C#!, cuando el humo de los ataques nucleares lo enfríe o cuando adoptemos [GetLawType('law_fossil_expansion_moratorium').GetName] o [GetLawType('law_managed_fossil_phaseout').GetName]. Sus políticas climáticas se abren a los #v 0,5 °C#!."
  },
  "je_global_warming_status_moderate": {
   "en": "#bold Warming:#! #bold;yellow Moderate#! - The planet has warmed noticeably. Crop disruptions and erratic weather become common.",
@@ -2700,8 +2712,8 @@
   "es": "[Concept('concept_intelligence_capacity','Capacidad')]"
  },
  "je_iw_fund_tbl_head_cost": {
-  "en": "Cost/week",
-  "es": "Coste/semana"
+  "en": "[Concept('concept_bureaucracy','Cost')]",
+  "es": "[Concept('concept_bureaucracy','Coste')]"
  },
  "je_iw_fund_tbl_head_level": {
   "en": "Level",
@@ -2724,8 +2736,8 @@
   "es": "En este nivel, nuestras [concept_tradecraft|l] mantienen su puntuación mientras no haya ninguna operación en marcha contra otro país. Por tanto, no bajan."
  },
  "je_iw_funding_cost_tt": {
-  "en": "The weekly cost grows with our [Concept('concept_gdp', 'GDP')], the funding level and the operations running, each weighted by its priority. A base share is paid even with no operation running: the defensive benefits are part of what funding buys.",
-  "es": "El coste semanal crece con nuestro [Concept('concept_gdp', 'PIB')], el nivel de financiación y las operaciones en curso, cada uno ponderado por su prioridad. Se paga una parte base incluso sin ninguna operación en marcha: los beneficios defensivos forman parte de lo que compra la financiación."
+  "en": "Funding is paid in [concept_bureaucracy], the agency's staff. Each level takes #v [GetPlayer.MakeScope.ScriptValue('covert_bur_home')|0]#! for the service at home, which grows with the people in our incorporated states, and #v [GetPlayer.MakeScope.ScriptValue('covert_bur_operation')|0]#! for each operation, more at a higher priority.",
+  "es": "La financiación se paga en [concept_bureaucracy|l], el personal de la agencia. Cada nivel consume #v [GetPlayer.MakeScope.ScriptValue('covert_bur_home')|0]#! para el servicio en casa, que crece con la población de nuestros estados incorporados, y #v [GetPlayer.MakeScope.ScriptValue('covert_bur_operation')|0]#! por cada operación, más con una prioridad más alta."
  },
  "je_iw_funding_dormant_banner": {
   "en": "@warning! #R Funding is at zero.#! No operation runs, none can be launched, and any pact still standing will lapse.",
@@ -2764,8 +2776,8 @@
   "es": "Cada operación contra otro país tiene su propio [concept_operation_detection|l] mensual, que se muestra en su fila. El Apoyo de contrainteligencia es público y no tiene ninguno. El riesgo parte del riesgo base. Baja con el [concept_funding_stealth|l] y con nuestra red en el objetivo. Sube con la prioridad, con la propia [concept_covert_funding|l] del objetivo, con la contrainteligencia del objetivo y con cualquier red que el objetivo tenga dentro de nuestro propio servicio. La contrainteligencia del objetivo es su [concept_intelligence_capacity|l] más sus [concept_target_defenses|l] contra ese tipo de operación, comparadas con las nuestras. Después, nuestro [concept_covert_efficiency|l] escala la suma. Este factor compara nuestra eficiencia encubierta con la del objetivo. Como máximo se descubre una operación al mes.\\n\\nUna operación expuesta termina. Cuesta [concept_infamy|l] y relaciones, más cuanto más hostil sea la operación y cuanto más tiempo lleve en marcha. También cuesta [concept_tradecraft|l], y su red pierde #R [GetPlayer.MakeScope.ScriptValue('covert_net_burn_loss')|0]#! de fuerza."
  },
  "je_iw_how_funding": {
-  "en": "Every operation needs [concept_covert_funding] of at least 1, so stepping down to 0 ends them all. The step down warns first. Each level from 2 up adds [concept_funding_stealth], which cuts every operation's [concept_operation_detection]. It also adds [concept_intelligence_capacity], as the Funding Levels table shows. Each level from 2 up also raises the risk of every foreign operation against us, as the Counterintelligence section shows. The weekly cost grows with our [Concept('concept_gdp', 'GDP')], the level and the operations running, each weighted by its priority. A base share is paid even with no operation running, because the defensive benefits are part of what funding buys. From level [GetPlayer.MakeScope.ScriptValue('covert_net_maintain_funding_level')|0], idle networks decay half as fast. From level [GetPlayer.MakeScope.ScriptValue('covert_tradecraft_hold_funding_level')|0], idle [concept_tradecraft] doesn't drift down.",
-  "es": "Toda operación necesita una [concept_covert_funding|l] de al menos 1, así que bajar a 0 las termina todas. El botón de bajar avisa antes. Cada nivel a partir del 2 añade [concept_funding_stealth|l], que reduce el [concept_operation_detection|l] de cada operación. También añade [concept_intelligence_capacity|l], como muestra la tabla de Niveles de financiación. Cada nivel a partir del 2 también aumenta el riesgo de toda operación extranjera contra nosotros, como muestra la sección de contrainteligencia. El coste semanal crece con nuestro [Concept('concept_gdp', 'PIB')], el nivel y las operaciones en curso, cada uno ponderado por su prioridad. Se paga una parte base incluso sin ninguna operación en marcha, porque los beneficios defensivos forman parte de lo que compra la financiación. A partir del nivel [GetPlayer.MakeScope.ScriptValue('covert_net_maintain_funding_level')|0], las redes inactivas decaen a la mitad de velocidad. A partir del nivel [GetPlayer.MakeScope.ScriptValue('covert_tradecraft_hold_funding_level')|0], las [concept_tradecraft|l] inactivas no bajan."
+  "en": "Every operation needs [concept_covert_funding] of at least 1, so stepping down to 0 ends them all. The step down warns first. Each level from 2 up adds [concept_funding_stealth], which cuts every operation's [concept_operation_detection]. It also adds [concept_intelligence_capacity], as the Funding Levels table shows. Each level from 2 up also raises the risk of every foreign operation against us, as the Counterintelligence section shows. Funding is paid in [concept_bureaucracy]: it grows with the people in our incorporated states, the level and the operations running, each weighted by its priority. The service at home takes its share even with no operation running. From level [GetPlayer.MakeScope.ScriptValue('covert_net_maintain_funding_level')|0], idle networks decay half as fast. From level [GetPlayer.MakeScope.ScriptValue('covert_tradecraft_hold_funding_level')|0], idle [concept_tradecraft] doesn't drift down.",
+  "es": "Toda operación necesita una [concept_covert_funding|l] de al menos 1, así que bajar a 0 las termina todas. El botón de bajar avisa antes. Cada nivel a partir del 2 añade [concept_funding_stealth|l], que reduce el [concept_operation_detection|l] de cada operación. También añade [concept_intelligence_capacity|l], como muestra la tabla de Niveles de financiación. Cada nivel a partir del 2 también aumenta el riesgo de toda operación extranjera contra nosotros, como muestra la sección de contrainteligencia. La financiación se paga en [concept_bureaucracy|l]: crece con la población de nuestros estados incorporados, el nivel y las operaciones en curso, cada una ponderada por su prioridad. El servicio en casa se lleva su parte incluso sin ninguna operación en marcha. A partir del nivel [GetPlayer.MakeScope.ScriptValue('covert_net_maintain_funding_level')|0], las redes inactivas decaen a la mitad de velocidad. A partir del nivel [GetPlayer.MakeScope.ScriptValue('covert_tradecraft_hold_funding_level')|0], las [concept_tradecraft|l] inactivas no bajan."
  },
  "je_iw_how_header": {
   "en": "How Covert Warfare Works",
@@ -3068,8 +3080,8 @@
   "es": "Nuestra [concept_intelligence_capacity|l] #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#! frente a la suya, #R [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#!, más #R [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#! de [concept_target_defenses|l]. El desglose completo llegará con la próxima revisión mensual de nuestro servicio."
  },
  "je_iw_op_row_det_table": {
-  "en": "#bold [concept_operation_detection]: [ScriptContainer.GetVariableValue('iw_detect')|1]% a month#!\\nBase: #R [GetPlayer.MakeScope.ScriptValue('covert_detection_base_display')|0]#! points\\nTheir counterintelligence: #R +[ScriptContainer.GetVariableValue('iw_det_ci')|1]#!\\n  their [concept_intelligence_capacity] #v [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#! and [concept_target_defenses] #v [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#!, against our #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#!\\nTheir network inside our service: #R +[ScriptContainer.GetVariableValue('iw_det_their_net')|1]#!\\nOur network there: #G -[ScriptContainer.GetVariableValue('iw_det_net')|1]#!\\nOur Cultural Institute as cover: #G -[ScriptContainer.GetVariableValue('iw_det_cover')|0]#!\\n[concept_funding_stealth]: #G -[ScriptContainer.GetVariableValue('iw_det_fund')|0]#!\\nTheir [concept_covert_funding]: #R +[ScriptContainer.GetVariableValue('iw_det_tgt_fund')|1]#!\\n  Matched funding cancels out. Their lead counts at half.\\nPriority: #R +[ScriptContainer.GetVariableValue('iw_det_prio')|0]#!\\n[concept_covert_efficiency]: #v ×[ScriptContainer.GetVariableValue('iw_det_eff')|2]#!\\n  our #v [ScriptContainer.GetVariableValue('iw_our_eff')|0]%#! against their #v [ScriptContainer.GetVariableValue('iw_tgt_eff')|0]%#!\\n#lore The points add up, then efficiency scales them. The risk stays between [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_floor')|1]% and [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_ceiling')|0]% a month.#!",
-  "es": "#bold [concept_operation_detection]: [ScriptContainer.GetVariableValue('iw_detect')|1]% al mes#!\\nBase: #R [GetPlayer.MakeScope.ScriptValue('covert_detection_base_display')|0]#! puntos\\nSu contrainteligencia: #R +[ScriptContainer.GetVariableValue('iw_det_ci')|1]#!\\n  su [concept_intelligence_capacity|l] #v [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#! y sus [concept_target_defenses|l] #v [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#!, frente a nuestros #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#!\\nSu red dentro de nuestro servicio: #R +[ScriptContainer.GetVariableValue('iw_det_their_net')|1]#!\\nNuestra red allí: #G -[ScriptContainer.GetVariableValue('iw_det_net')|1]#!\\nNuestro Instituto cultural como tapadera: #G -[ScriptContainer.GetVariableValue('iw_det_cover')|0]#!\\n[concept_funding_stealth]: #G -[ScriptContainer.GetVariableValue('iw_det_fund')|0]#!\\nSu [concept_covert_funding|l]: #R +[ScriptContainer.GetVariableValue('iw_det_tgt_fund')|1]#!\\n  La financiación igualada se anula. Su ventaja cuenta a la mitad.\\nPrioridad: #R +[ScriptContainer.GetVariableValue('iw_det_prio')|0]#!\\n[concept_covert_efficiency]: #v ×[ScriptContainer.GetVariableValue('iw_det_eff')|2]#!\\n  el nuestro, #v [ScriptContainer.GetVariableValue('iw_our_eff')|0]%#!, frente al suyo, #v [ScriptContainer.GetVariableValue('iw_tgt_eff')|0]%#!\\n#lore Los puntos se suman y luego la eficiencia los escala. El riesgo se mantiene entre el [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_floor')|1]% y el [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_ceiling')|0]% al mes.#!"
+  "en": "#bold [concept_operation_detection]: [ScriptContainer.GetVariableValue('iw_detect')|1]% a month#!\\nBase: #R [GetPlayer.MakeScope.ScriptValue('covert_detection_base_display')|0]#! points\\nTheir counterintelligence: #R +[ScriptContainer.GetVariableValue('iw_det_ci')|1]#!\\n  their [concept_intelligence_capacity] #v [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#! and [concept_target_defenses] #v [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#!, against our #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#!\\nTheir network inside our service: #R +[ScriptContainer.GetVariableValue('iw_det_their_net')|1]#!\\nOur network there: #G -[ScriptContainer.GetVariableValue('iw_det_net')|1]#!\\nThose they share intelligence with, on watch: #R +[ScriptContainer.GetVariableValue('iw_det_watch')|0]#!\\nOur Cultural Institute as cover: #G -[ScriptContainer.GetVariableValue('iw_det_cover')|0]#!\\n[concept_funding_stealth]: #G -[ScriptContainer.GetVariableValue('iw_det_fund')|0]#!\\nTheir [concept_covert_funding]: #R +[ScriptContainer.GetVariableValue('iw_det_tgt_fund')|1]#!\\n  Matched funding cancels out. Their lead counts at half.\\nPriority: #R +[ScriptContainer.GetVariableValue('iw_det_prio')|0]#!\\n[concept_covert_efficiency]: #v ×[ScriptContainer.GetVariableValue('iw_det_eff')|2]#!\\n  our #v [ScriptContainer.GetVariableValue('iw_our_eff')|0]%#! against their #v [ScriptContainer.GetVariableValue('iw_tgt_eff')|0]%#!\\n#lore The points add up, then efficiency scales them. The risk stays between [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_floor')|1]% and [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_ceiling')|0]% a month.#!",
+  "es": "#bold [concept_operation_detection]: [ScriptContainer.GetVariableValue('iw_detect')|1]% al mes#!\\nBase: #R [GetPlayer.MakeScope.ScriptValue('covert_detection_base_display')|0]#! puntos\\nSu contrainteligencia: #R +[ScriptContainer.GetVariableValue('iw_det_ci')|1]#!\\n  su [concept_intelligence_capacity|l] #v [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#! y sus [concept_target_defenses|l] #v [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#!, frente a nuestros #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#!\\nSu red dentro de nuestro servicio: #R +[ScriptContainer.GetVariableValue('iw_det_their_net')|1]#!\\nNuestra red allí: #G -[ScriptContainer.GetVariableValue('iw_det_net')|1]#!\\nQuienes comparten inteligencia con ellos, en guardia: #R +[ScriptContainer.GetVariableValue('iw_det_watch')|0]#!\\nNuestro Instituto cultural como tapadera: #G -[ScriptContainer.GetVariableValue('iw_det_cover')|0]#!\\n[concept_funding_stealth]: #G -[ScriptContainer.GetVariableValue('iw_det_fund')|0]#!\\nSu [concept_covert_funding|l]: #R +[ScriptContainer.GetVariableValue('iw_det_tgt_fund')|1]#!\\n  La financiación igualada se anula. Su ventaja cuenta a la mitad.\\nPrioridad: #R +[ScriptContainer.GetVariableValue('iw_det_prio')|0]#!\\n[concept_covert_efficiency]: #v ×[ScriptContainer.GetVariableValue('iw_det_eff')|2]#!\\n  el nuestro, #v [ScriptContainer.GetVariableValue('iw_our_eff')|0]%#!, frente al suyo, #v [ScriptContainer.GetVariableValue('iw_tgt_eff')|0]%#!\\n#lore Los puntos se suman y luego la eficiencia los escala. El riesgo se mantiene entre el [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_floor')|1]% y el [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_ceiling')|0]% al mes.#!"
  },
  "je_iw_op_row_detection": {
   "en": "[concept_operation_detection]: #R [ScriptContainer.GetVariableValue('iw_detect')|1]%#! a month",
@@ -3296,8 +3308,8 @@
   "es": "Financiación [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_level_display')|0]"
  },
  "je_iw_ov_funding_tt": {
-  "en": "#bold [concept_covert_funding]: level [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_level_display')|0] of [JournalEntry.GetCountry.MakeScope.ScriptValue('iw_funding_level_max')|0], [JournalEntry.GetCountry.GetCustom('covert_funding_level_name')]#!\\n[JournalEntry.GetCountry.GetCustom('covert_funding_state_line')]\\nCost: @money!#R [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_operation_cost_display')|D]#!/week",
-  "es": "#bold [concept_covert_funding]: nivel [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_level_display')|0] de [JournalEntry.GetCountry.MakeScope.ScriptValue('iw_funding_level_max')|0], [JournalEntry.GetCountry.GetCustom('covert_funding_level_name')]#!\\n[JournalEntry.GetCountry.GetCustom('covert_funding_state_line')]\\nCoste: @money!#R [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_operation_cost_display')|D]#!/semana"
+  "en": "#bold [concept_covert_funding]: level [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_level_display')|0] of [JournalEntry.GetCountry.MakeScope.ScriptValue('iw_funding_level_max')|0], [JournalEntry.GetCountry.GetCustom('covert_funding_level_name')]#!\\n[JournalEntry.GetCountry.GetCustom('covert_funding_state_line')]\\nCost: @bur!#R [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_operation_cost_display')|0]#! [concept_bureaucracy]",
+  "es": "#bold [concept_covert_funding]: nivel [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_level_display')|0] de [JournalEntry.GetCountry.MakeScope.ScriptValue('iw_funding_level_max')|0], [JournalEntry.GetCountry.GetCustom('covert_funding_level_name')]#!\\n[JournalEntry.GetCountry.GetCustom('covert_funding_state_line')]\\nCoste: @bur!#R [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_operation_cost_display')|0]#! de [concept_bureaucracy|l]"
  },
  "je_iw_ov_standing_0": {
   "en": "Vulnerable",
@@ -3572,8 +3584,8 @@
   "es": "La postura se compone de tres elecciones independientes:\\n• [concept_nuclear_doctrine|l]: cuándo decimos que usaríamos la bomba.\\n• [concept_nuclear_readiness|l]: con qué rapidez pueden responder nuestras fuerzas.\\n• [concept_launch_authority|l]: quién puede lanzar cuando una alerta es incierta.\\n\\nCada elección tiene un precio en dinero, en reputación en el exterior o en riesgo en casa. Cada una solo puede cambiarse cada cierto tiempo, y una línea sobre sus opciones en Postura nuclear indica cuándo podrá hacerse de nuevo.\\n\\nLas fuerzas que sustentan la postura evolucionan mes a mes. La capacidad de supervivencia evoluciona con lo que gastamos en blindaje, la fiabilidad del mando con las salvaguardas y la tensión de las dotaciones con la preparación. La capacidad de supervivencia sube hacia un objetivo que fijan sus partes. Cada parte deja expuesta una proporción de lo que un primer ataque aún podría alcanzar, de modo que cada una aporta menos que la anterior. El crédito de lanzamiento es la proporción de las ojivas que destruiría un primer ataque que una autoridad de lanzamiento rápida consigue poner en el aire primero. Ahorra menos cuanta más fuerza sobreviviría de todos modos. La descripción emergente de cada autoridad de lanzamiento y de cada nivel de preparación indica cuántas de nuestras ojivas destruiría con ella un ataque total de nuestro principal rival. Un arsenal pequeño y capaz de sobrevivir disuade mejor que uno grande y vulnerable.\\n\\nCon Lanzamiento ante alerta, Delegación condicional o Represalia automática, un incidente puede acabar en un lanzamiento sin más órdenes, tanto en paz como en guerra. Un intercambio nuclear en tiempo de paz termina sin una guerra convencional solo si ambos gobiernos aceptan la desescalada que se ofrece cuando cesan los lanzamientos."
  },
  "je_nuclear_how_programme": {
-  "en": "Each step of funding spends weekly [concept_innovation] on the program, and the bar below the program shows its progress. Until the first device exists, all of it goes into that device. After it, the program's focus says what funding builds. Warheads come [GetPlayer.MakeScope.ScriptValue('nuclear_weapon_program_additional_nuke_progress_multiplier')|0] times as fast as the first device did.\\n\\nA delivery project, the ICBM force or missile submarines, runs at the first device's rate. It keeps its progress while another focus runs. Once finished, it fields its leg and the focus returns to warheads. A fielded leg stays until the Nuclear Disarmament article or a completed dismantling takes it away. Missile submarines lapse while we hold no coastal state, and return with one.\\n\\nProgram aid from another power speeds the work. Sabotage and United Nations inspections slow it. A pause treaty, a crisis freeze or dismantling stops all of it. An arsenal ceiling stops only warheads.",
-  "es": "Cada nivel de financiación gasta [concept_innovation|l] semanal en el programa, y la barra bajo el programa muestra su avance. Hasta que existe el primer artefacto, todo va a ese artefacto. Después, el enfoque del programa dice qué construye la financiación. Las ojivas avanzan [GetPlayer.MakeScope.ScriptValue('nuclear_weapon_program_additional_nuke_progress_multiplier')|0] veces más rápido que el primer artefacto.\\n\\nUn proyecto de entrega, la fuerza de misiles intercontinentales o los submarinos de misiles, avanza al ritmo del primer artefacto. Conserva su progreso mientras corre otro enfoque. Una vez terminado, despliega su vector y el enfoque vuelve a las ojivas. Un vector desplegado permanece hasta que el artículo Desarme nuclear o un desmantelamiento completado se lo lleva. Los submarinos de misiles caducan mientras no tengamos ningún estado costero, y vuelven con uno.\\n\\nLa ayuda al programa de otra potencia acelera el trabajo. El sabotaje y las inspecciones de las Naciones Unidas lo frenan. Un tratado de pausa, una congelación por crisis o el desmantelamiento lo detienen todo. Un tope de arsenal solo detiene las ojivas."
+  "en": "The first bomb needs two things. Funding, paid in weekly [concept_innovation] and goods, finishes its design. $building_te_plutonium_works$ make the plutonium for it, and the government can order them once the design is [GetPlayer.MakeScope.ScriptValue('nd_pu_design_third')|0]% done.\\n\\nAfter the first bomb, warheads are made from plutonium alone, one each time the store holds enough, and at most one a week. Each warhead also uses up [GetPlayer.MakeScope.ScriptValue('nd_pu_upkeep_share')|%0] of its plutonium a year. A country whose works can't replace that slowly loses warheads.\\n\\nFunding then goes to a project: the hydrogen bomb, the ICBM force or missile submarines. A project keeps its progress while we work on another. The hydrogen bomb cuts the plutonium in each warhead to [GetPlayer.MakeScope.ScriptValue('nd_pu_hydrogen_part')|%0], and without it ICBMs take twice as long. Fielded missiles and submarines stay until the Nuclear Disarmament article or a completed dismantling takes them away. Missile submarines lapse while we hold no coastal state, and return with one.\\n\\nProgram aid from another power speeds the work and the plutonium. Sabotage and United Nations inspections slow both. A pause treaty, a crisis freeze or a disarmament stops both. An arsenal ceiling stops only new warheads.",
+  "es": "La primera bomba necesita dos cosas. La financiación, pagada en [concept_innovation|l] semanal y bienes, completa su diseño. La $building_te_plutonium_works$ produce el plutonio para ella, y el gobierno puede encargarla una vez que el diseño está al [GetPlayer.MakeScope.ScriptValue('nd_pu_design_third')|0]%.\\n\\nTras la primera bomba, las ojivas se fabrican solo con plutonio, una cada vez que el almacén tiene suficiente y como máximo una a la semana. Cada ojiva consume además el [GetPlayer.MakeScope.ScriptValue('nd_pu_upkeep_share')|%0] de su plutonio al año. Un país cuyas plantas no pueden reponerlo pierde ojivas poco a poco.\\n\\nDespués, la financiación va a un proyecto: la bomba de hidrógeno, la fuerza de ICBM o los submarinos de misiles. Un proyecto conserva su progreso mientras trabajamos en otro. La bomba de hidrógeno reduce el plutonio de cada ojiva al [GetPlayer.MakeScope.ScriptValue('nd_pu_hydrogen_part')|%0], y sin ella los ICBM tardan el doble. Los misiles y submarinos desplegados permanecen hasta que el artículo Desarme nuclear o un desmantelamiento completado se los llevan. Los submarinos de misiles caducan mientras no tengamos ningún estado costero, y vuelven con uno.\\n\\nLa ayuda al programa de otra potencia acelera el trabajo y la producción de plutonio. El sabotaje y las inspecciones de las Naciones Unidas frenan ambos. Un tratado de pausa, una congelación por crisis o un desarme detienen ambos. Un tope de arsenal solo detiene las ojivas nuevas."
  },
  "je_nuclear_how_strike": {
   "en": "A single city is the [concept_nuclear_strike] diplomatic action. The Strike section orders a salvo: several warheads at one country we are at war with, or in a peacetime nuclear exchange with, by mission. Cities spreads them over the states a single strike would choose. Forces aims at their arsenal, and each warhead that lands destroys some of it before it can fly, unless it would ride out a strike or flies first under Launch on Warning. Leadership aims half its warheads at the capital and the rest at other states, the military sites first, and against Central Authorization enough warheads cut the chain of command for two to four weeks. However many warheads it fires, a salvo is one use: its record grows with the square root of the warheads that land. Under each mission, an Estimate row gives what the salvo as set would do. An order is confirmed before it is carried out.",
@@ -3707,9 +3719,13 @@
   "en": "Sub Project",
   "es": "Proyecto de submarinos"
  },
+ "je_nuclear_ov_prog_11": {
+  "en": "H-Bomb Project",
+  "es": "Proyecto de bomba H"
+ },
  "je_nuclear_ov_prog_2": {
-  "en": "Producing",
-  "es": "En producción"
+  "en": "No Project",
+  "es": "Sin proyecto"
  },
  "je_nuclear_ov_prog_3": {
   "en": "Frozen",
@@ -3856,8 +3872,8 @@
   "es": "Financiación del programa"
  },
  "je_nuclear_program_widget_funding_tt": {
-  "en": "#tooltip_header Program Funding#!\\n$TOOLTIP_DELIMITER$\\nEach step of funding is paid for out of weekly [concept_innovation]. It adds one unit of progress every four weeks toward the first device or a delivery project. It adds #v [Country.MakeScope.ScriptValue('nuclear_weapon_program_additional_nuke_progress_multiplier')|0]#! units toward each warhead after the first device. These figures are before aid, sabotage or inspections. Funding now goes to [Country.GetCustom('nd_prog_focus_object')]. One step is worth:\\n[GetStaticModifier('nuclear_weapon_program_funding').GetDesc]",
-  "es": "#tooltip_header Financiación del programa#!\\n$TOOLTIP_DELIMITER$\\nCada nivel de financiación se paga con [concept_innovation|l] semanal. Suma una unidad de avance cada cuatro semanas hacia el primer artefacto o un proyecto de entrega. Suma #v [Country.MakeScope.ScriptValue('nuclear_weapon_program_additional_nuke_progress_multiplier')|0]#! unidades hacia cada ojiva después del primer artefacto. Estas cifras son antes de la ayuda, el sabotaje o las inspecciones. La financiación va ahora a [Country.GetCustom('nd_prog_focus_object')]. Un nivel vale:\\n[GetStaticModifier('nuclear_weapon_program_funding').GetDesc]"
+  "en": "#tooltip_header Program Funding#!\\n$TOOLTIP_DELIMITER$\\nEach step of funding is paid for out of weekly [concept_innovation], and buys goods. It goes to the first bomb's design, then to the project we choose. It never builds warheads after the first: our $building_te_plutonium_works$ do. Funding with nothing to build costs nothing.\\n\\nFunding now goes to [Country.GetCustom('nd_prog_focus_object')]. One step is worth:\\n[GetStaticModifier('nuclear_weapon_program_funding').GetDesc]",
+  "es": "#tooltip_header Financiación del programa#!\\n$TOOLTIP_DELIMITER$\\nCada nivel de financiación se paga con [concept_innovation|l] semanal y compra bienes. Va al diseño de la primera bomba y después al proyecto que elijamos. Nunca fabrica ojivas después de la primera: eso lo hace nuestra $building_te_plutonium_works$. Financiar sin nada que construir no cuesta nada.\\n\\nLa financiación va ahora a [Country.GetCustom('nd_prog_focus_object')]. Un nivel vale:\\n[GetStaticModifier('nuclear_weapon_program_funding').GetDesc]"
  },
  "je_nuclear_program_widget_funding_value": {
   "en": "Step #v [Country.MakeScope.ScriptValue('nuclear_program_display_funding')|0]#! · @innovation! #N [Country.MakeScope.ScriptValue('nuclear_program_display_weekly_cost')|0]#!/week",
@@ -3868,8 +3884,8 @@
   "es": "Próxima ojiva en"
  },
  "je_nuclear_program_widget_next_tt": {
-  "en": "#tooltip_header Time to Finish#!\\n$TOOLTIP_DELIMITER$\\nThe remaining #v [Country.MakeScope.ScriptValue('nuclear_program_display_progress_remaining')|1]#! of progress toward [Country.GetCustom('nd_prog_focus_object')], at the current rate. The bar below this panel draws the same figure against the #v [Country.MakeScope.ScriptValue('nuclear_weapon_program_goal_value')|0]#! it takes.",
-  "es": "#tooltip_header Tiempo hasta terminar#!\\n$TOOLTIP_DELIMITER$\\nFaltan #v [Country.MakeScope.ScriptValue('nuclear_program_display_progress_remaining')|1]#! de avance hacia [Country.GetCustom('nd_prog_focus_object')], al ritmo actual. La barra bajo este panel representa la misma cifra frente a los #v [Country.MakeScope.ScriptValue('nuclear_weapon_program_goal_value')|0]#! que requiere."
+  "en": "#tooltip_header Time to Finish#!\\n$TOOLTIP_DELIMITER$\\nHow long it takes at the current rate. The first bomb waits for the slower of two things, its design and one warhead's plutonium.\\n\\nThe bar below shows our progress toward [Country.GetCustom('nd_prog_focus_object')], with #v [Country.MakeScope.ScriptValue('nuclear_program_display_progress_remaining')|1]#! of #v [Country.MakeScope.ScriptValue('nuclear_weapon_program_goal_value')|0]#! to go.",
+  "es": "#tooltip_header Tiempo hasta terminar#!\\n$TOOLTIP_DELIMITER$\\nCuánto se tarda al ritmo actual. La primera bomba espera a la más lenta de dos cosas: su diseño y el plutonio de una ojiva.\\n\\nLa barra de abajo muestra nuestro avance hacia [Country.GetCustom('nd_prog_focus_object')]; faltan #v [Country.MakeScope.ScriptValue('nuclear_program_display_progress_remaining')|1]#! de #v [Country.MakeScope.ScriptValue('nuclear_weapon_program_goal_value')|0]#!."
  },
  "je_nuclear_program_widget_odds_header": {
   "en": "Delivery and Defense",
@@ -3878,6 +3894,14 @@
  "je_nuclear_program_widget_odds_note": {
   "en": "#lore A strike's chance of landing is our delivery capability less the defender's interception, held inside a floor and a ceiling so that neither side is ever certain.#!",
   "es": "#lore La probabilidad de que un ataque dé en el blanco es nuestra capacidad de lanzamiento menos la intercepción del defensor, mantenida entre un suelo y un techo para que ninguno de los bandos tenga nunca certeza.#!"
+ },
+ "je_nuclear_program_widget_plutonium_label": {
+  "en": "Plutonium in store",
+  "es": "Plutonio almacenado"
+ },
+ "je_nuclear_program_widget_plutonium_tt": {
+  "en": "#tooltip_header Plutonium#!\\n$TOOLTIP_DELIMITER$\\nOne unit is the plutonium of one first-generation warhead. We can store #v [Country.MakeScope.ScriptValue('nd_pu_store_cap')|0]#!.\\n\\n• A warhead takes #v [Country.MakeScope.ScriptValue('nd_pu_display_need')|1]#!. Once we have the bomb, each is assembled by itself.\\n• Our warheads use up #v [Country.MakeScope.ScriptValue('nd_pu_need')|2]#! a year, #v [Country.MakeScope.ScriptValue('nd_pu_upkeep_share')|%0]#! of what is in them. If we run out, the oldest warheads go out of service.",
+  "es": "#tooltip_header Plutonio#!\\n$TOOLTIP_DELIMITER$\\nUna unidad es el plutonio de una ojiva de primera generación. Podemos almacenar #v [Country.MakeScope.ScriptValue('nd_pu_store_cap')|0]#!.\\n\\n• Una ojiva requiere #v [Country.MakeScope.ScriptValue('nd_pu_display_need')|1]#!. Una vez que tenemos la bomba, cada una se monta sola.\\n• Nuestras ojivas consumen #v [Country.MakeScope.ScriptValue('nd_pu_need')|2]#! al año, el #v [Country.MakeScope.ScriptValue('nd_pu_upkeep_share')|%0]#! de lo que contienen. Si nos quedamos sin plutonio, las ojivas más antiguas quedan fuera de servicio."
  },
  "je_nuclear_program_widget_powers_head_country": {
   "en": "Country",
@@ -3912,8 +3936,8 @@
   "es": "Producción de ojivas"
  },
  "je_nuclear_program_widget_rate_tt": {
-  "en": "#tooltip_header Rate of Progress#!\\n$TOOLTIP_DELIMITER$\\nProgress toward [Country.GetCustom('nd_prog_focus_object')], per month.[Country.GetCustom('nuclear_program_rate_note')][Country.GetCustom('nuclear_program_aid_note')]",
-  "es": "#tooltip_header Ritmo de avance#!\\n$TOOLTIP_DELIMITER$\\nAvance hacia [Country.GetCustom('nd_prog_focus_object')], por mes.[Country.GetCustom('nuclear_program_rate_note')][Country.GetCustom('nuclear_program_aid_note')]"
+  "en": "#tooltip_header Rate of Progress#!\\n$TOOLTIP_DELIMITER$\\nProgress toward [Country.GetCustom('nd_prog_focus_object')], per month.[Country.GetCustom('nuclear_program_rate_note')][Country.GetCustom('nuclear_program_shortage_note')][Country.GetCustom('nuclear_program_aid_note')]",
+  "es": "#tooltip_header Ritmo de avance#!\\n$TOOLTIP_DELIMITER$\\nAvance hacia [Country.GetCustom('nd_prog_focus_object')], por mes.[Country.GetCustom('nuclear_program_rate_note')][Country.GetCustom('nuclear_program_shortage_note')][Country.GetCustom('nuclear_program_aid_note')]"
  },
  "je_nuclear_program_widget_rate_value": {
   "en": "#v [Country.MakeScope.ScriptValue('nuclear_program_display_monthly_progress')|1]#! / month",
@@ -3986,6 +4010,14 @@
  "je_nuclear_program_widget_taboo_threat_value": {
   "en": "#R +[Country.MakeScope.ScriptValue('nd_taboo_infamy_threat')|0]#! infamy",
   "es": "#R +[Country.MakeScope.ScriptValue('nd_taboo_infamy_threat')|0]#! de infamia"
+ },
+ "je_nuclear_program_widget_works_label": {
+  "en": "Plutonium Works",
+  "es": "Planta de plutonio"
+ },
+ "je_nuclear_program_widget_works_tt": {
+  "en": "#tooltip_header $building_te_plutonium_works$#!\\n$TOOLTIP_DELIMITER$\\nOur works can make plutonium for #v [Country.MakeScope.ScriptValue('nd_pu_capacity')|2]#! first-generation warheads a year, and run at #v [Country.MakeScope.ScriptValue('nd_pu_display_run_pct')|0]#!%. Too few workers or scarce goods lower the first figure. When the store is full they make only what our warheads use up, and buy fewer goods.\\n\\nThe government can build $building_te_plutonium_works$ in any state once our first bomb's design is #v [Country.MakeScope.ScriptValue('nd_pu_design_third')|0]#!% done. A freeze or a disarmament stops them.",
+  "es": "#tooltip_header $building_te_plutonium_works$#!\\n$TOOLTIP_DELIMITER$\\nNuestras plantas pueden producir plutonio para #v [Country.MakeScope.ScriptValue('nd_pu_capacity')|2]#! ojivas de primera generación al año, y funcionan al #v [Country.MakeScope.ScriptValue('nd_pu_display_run_pct')|0]#!%. La falta de trabajadores o la escasez de bienes reducen la primera cifra. Cuando el almacén está lleno, producen solo lo que consumen nuestras ojivas y compran menos bienes.\\n\\nEl gobierno puede construir una $building_te_plutonium_works$ en cualquier estado una vez que el diseño de nuestra primera bomba está al #v [Country.MakeScope.ScriptValue('nd_pu_design_third')|0]#!%. Una congelación o un desarme las detienen."
  },
  "je_opium_fail_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded with the #b International Opium Convention#!",
@@ -7672,8 +7704,8 @@
   "es": "Cómo funciona la carrera espacial"
  },
  "je_space_race_widget_how_orbit": {
-  "en": "An [concept_asat_strike] disrupts a country's orbital network and leaves [concept_orbital_debris] that every country in orbit flies through. The tab's Orbit section shows the debris, our satellites, the strikes so far, the Moratorium on Destructive Anti-Satellite Tests and whether we could strike now.",
-  "es": "Un [concept_asat_strike|l] interrumpe la red orbital de un país y deja [concept_orbital_debris|l] que todos los países en órbita deben atravesar. La sección Órbita de la pestaña muestra la basura, nuestros satélites, los ataques hasta ahora, la Moratoria de pruebas antisatélite destructivas y si podríamos atacar ahora."
+  "en": "A [concept_te_satellite_network] helps a country's air wings and armies. An [concept_asat_strike] destroys an enemy's, and leaves [concept_orbital_debris] that every country in orbit flies through.\\n\\nThe tab's Orbit section shows our network and the enemy's, with last month's losses. Its buttons order extra launches: each point a month takes 100 Launch Capacity a week, and only what the network needs is bought. Full buys whatever keeps it at its ceiling.",
+  "es": "Una [concept_te_satellite_network|l] ayuda a las alas aéreas y a los ejércitos de un país. Un [concept_asat_strike|l] destruye la del enemigo y deja [concept_orbital_debris|l] que todos los países en órbita deben atravesar.\\n\\nLa sección Órbita de la pestaña muestra nuestra red y la del enemigo, con las pérdidas del mes pasado. Sus botones encargan lanzamientos adicionales: cada punto al mes requiere 100 de Capacidad de lanzamiento a la semana, y solo se compra lo que la red necesita. «Completo» compra lo que haga falta para mantenerla en su tope."
  },
  "je_space_race_widget_how_powers": {
   "en": "The Space Race tab of the Timeline Extended window opens with our first milestone. It stays open whether or not a milestone is under way. Its Space Powers section shows our program, then every other power in the race, furthest along first. As in the program row, each entry is lit once achieved, half-lit while under way, and faint otherwise. Each power's row shows its furthest milestone under way, with its progress. Our own progress is exact. A rival's is an estimate, in the same band as the Rivals list. The other powers are listed afresh at the start of each month.",
@@ -8338,14 +8370,6 @@
  "je_space_race_widget_orbit_moratorium_label": {
   "en": "Anti-Satellite Moratorium",
   "es": "Moratoria antisatélite"
- },
- "je_space_race_widget_orbit_satellites_label": {
-  "en": "Our Satellites",
-  "es": "Nuestros satélites"
- },
- "je_space_race_widget_orbit_satellites_ni_label": {
-  "en": "Satellites",
-  "es": "Satélites"
  },
  "je_space_race_widget_orbit_strike_label": {
   "en": "Our Anti-Satellite Strike",
@@ -10876,8 +10900,8 @@
   "es": "No tenemos [concept_te_aw_wing|l] propias. Solo nuestras bases militares y las alas de los vecinos que luchan a nuestro lado defienden nuestros estados."
  },
  "je_te_air_war_reason": {
-  "en": "Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide how many of its [concept_te_aw_wing] will bomb an enemy, and how many will stay home to meet the enemy's.\\n\\nTheir missions are set in the Military panel's $te_military_tab_air_war$ tab.",
-  "es": "Los bombarderos pueden pasar por encima de los ejércitos y golpear las fábricas, los ferrocarriles y las ciudades que hay detrás. Cada gobierno debe decidir cuántas de sus [concept_te_aw_wing|l] bombardearán a un enemigo y cuántas se quedarán para hacer frente a las del enemigo.\\n\\nSus misiones se fijan en la pestaña $te_military_tab_air_war$ del panel Ejército."
+  "en": "Bombers can pass over the armies and strike the factories, railways, power stations and cities behind them. Each government must decide how many of its [concept_te_aw_wing] will bomb an enemy, and how many will stay home to meet the enemy's.\\n\\nTheir missions are set in the Military panel's $te_military_tab_air_war$ tab.",
+  "es": "Los bombarderos pueden pasar por encima de los ejércitos y golpear las fábricas, los ferrocarriles, las centrales eléctricas y las ciudades que hay detrás. Cada gobierno debe decidir cuántas de sus [concept_te_aw_wing|l] bombardearán a un enemigo y cuántas se quedarán para hacer frente a las del enemigo.\\n\\nSus misiones se fijan en la pestaña $te_military_tab_air_war$ del panel Ejército."
  },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",
@@ -11154,6 +11178,10 @@
  "je_te_occupation_invalid_conclusion_desc": {
   "en": "We no longer hold land whose people resist us.",
   "es": "Ya no ocupamos tierras cuyo pueblo se nos resista."
+ },
+ "je_te_occupation_news": {
+  "en": "Our people see how we fight. War in the News: [concept_war_support] [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2] a week in the war they object to most. See [concept_te_conduct].",
+  "es": "Nuestro pueblo ve cómo combatimos. La guerra en las noticias: [concept_war_support|l] [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2] a la semana en la guerra a la que más se opone. Véase [concept_te_conduct|l]."
  },
  "je_te_occupation_over": {
   "en": "The war is over, and so is what the occupation cost us. This entry closes within a few days.",
