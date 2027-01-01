@@ -8649,6 +8649,28 @@
  te_union.4.t:0 "The Answer on Our Currency"
 
 #
+# TE_WA
+#
+ te_wa.1.a:0 "Tell them yes, and thank them."
+ te_wa.1.a_after_tt:0 "The sums are reviewed each month and grow as our [concept_credit] runs out. Foreign money never pays more than 67% of our military spending.\nWhile they pay, these countries gain [concept_power_bloc_leverage] over us. At peace our [concept_relations] with them improve. We owe an [concept_obligation] to each one that paid at least 10% of the aid for six months or more."
+ te_wa.1.a_tt:0 "We accept $te_war_aid$ for as long as our land is under attack. To begin with we would get:"
+ te_wa.1.b:0 "We will pay for our own war."
+ te_wa.1.b_tt:0 "No friend sends money or asks us again for a year."
+ te_wa.1.d:0 "We are borrowing @money!#v [ROOT.GetCountry.MakeScope.Var('te_wa_gap').GetValue|K]#! a week to hold the enemy off, and at that rate our [concept_credit] lasts another #v [ROOT.GetCountry.MakeScope.Var('te_wa_weeks').GetValue|0]#! weeks. [SCOPE.sCountry('te_wa_first').GetName] has asked what we need. It and the other governments that want us to hold would together send about @money!#v [ROOT.GetCountry.MakeScope.Var('te_wa_offer').GetValue|K]#! a week."
+ te_wa.1.f:0 "\"I have sat across from lenders all my working life, so I will tell you what is strange about this paper. There is no rate in it. There is no date on which it falls due. I turned it over to see if they had put those on the back.\n\nI asked their envoy where the rest of it was. The envoy said that was all of it, and that if we lost there would be nobody to send a bill to. I said, and if we win? The envoy thought about that for some time and said that their government hoped we would remember them kindly.\n\nI have not signed it. I wanted you to read it first.\""
+ te_wa.1.t:0 "Friends Offer to Pay"
+ te_wa.2.a:0 "Send it. Better their front than ours."
+ te_wa.2.a_after_tt:0 "While we pay, we gain [concept_power_bloc_leverage] over [SCOPE.sCountry('te_wa_c').GetName], and our [concept_relations] with the attacker fall by 1 to 6 a month, down to -40.\nAt peace our relations with [SCOPE.sCountry('te_wa_c').GetName] improve. If we paid at least 10% of all its $te_war_aid$ for six months or more, it owes us an [concept_obligation]."
+ te_wa.2.a_tt:0 "We sign a treaty with $te_war_aid$. We pay [SCOPE.sCountry('te_wa_c').GetName] up to @money!#v [ROOT.GetCountry.MakeScope.Var('te_wa_offer').GetValue|K]#! a week, and less when it needs less. We can change the sum or end the pledge in the treaty."
+ te_wa.2.b:0 "We have bills of our own."
+ te_wa.2.b_tt:0 "We pay nothing and are not asked again for a year. We can still pledge $te_war_aid$ in a treaty."
+ te_wa.2.d:0 "[SCOPE.sCountry('te_wa_c').GetName] is fighting for its own land, and the war costs it @money!#v [SCOPE.sCountry('te_wa_c').MakeScope.Var('te_wa_gap').GetValue|K]#! a week more than it takes in. Its [concept_credit] will be gone in about #v [SCOPE.sCountry('te_wa_c').MakeScope.Var('te_wa_weeks').GetValue|0]#! weeks. Its envoy has asked whether we will help to pay. "
+ te_wa.2.d_alone:0 "So far nobody else does."
+ te_wa.2.d_others:0 "Others already send @money!#v [SCOPE.sCountry('te_wa_c').MakeScope.ScriptValue('te_wa_ui_sum')|K]#! a week."
+ te_wa.2.f:0 "Notes of the treasury's officials, for the government.\n\nWhat was asked: money, weekly, until the war is over.\n\nWhat was asked about it: whether it would be repaid. The envoy said no, and did not soften it.\n\nWhat we could find: the sum on the attached sheet. It is less than they want. It can be paid without a new tax this year. We have not looked further ahead than that, because nobody can tell us how long it will be needed.\n\nWhat we were not asked, and mention for completeness: the other side also has an embassy here, and it reads the newspapers."
+ te_wa.2.t:0 "A Friend Runs Short"
+
+#
 # TE_WORLD_PRIZE_EVENTS
 #
  te_world_prize_events.1.a:0 "May it go to the deserving."

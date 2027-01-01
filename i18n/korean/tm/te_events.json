@@ -23611,6 +23611,362 @@
   "en": "Inside Our Networks",
   "ko": "우리 전산망 안에서"
  },
+ "te_annals.1.a": {
+  "en": "Those without children will pay a little more.",
+  "ko": "자녀 없는 이들은 조금 더 내야 한다."
+ },
+ "te_annals.1.b": {
+  "en": "If we want children, we can help to feed them.",
+  "ko": "아이를 원한다면, 먹여 키우는 것을 도우면 된다."
+ },
+ "te_annals.1.c": {
+  "en": "Leave their bedrooms alone.",
+  "ko": "남의 침실은 내버려 두자."
+ },
+ "te_annals.1.d": {
+  "en": "The country is short of people, and the newspapers have found someone to blame: the bachelor, and the couple who never got around to it. A bill before us would take a share of the wages of every grown man and married woman without a child, and stop taking it on the day one is born. The Treasury likes it. We could also pay families to have more children, which costs money, or decide that this is nobody's business.",
+  "ko": "나라에 사람이 모자라고, 신문들은 탓할 상대를 찾아냈다. 독신 남성, 그리고 어쩌다 아이를 갖지 못한 채 지내는 부부다. 우리 앞에 올라온 법안은 자녀 없는 모든 성인 남성과 기혼 여성의 임금 일부를 거두고, 아이가 태어나는 날부터는 거두지 않으려 한다. 재무부는 이 법안을 마음에 들어 한다. 돈이 들더라도 자녀를 더 낳도록 가족에게 지원할 수도 있고, 이는 누구도 상관할 일이 아니라고 정할 수도 있다."
+ },
+ "te_annals.1.f": {
+  "en": "Letters received at the ministry since the bill was printed:\\n- A man of 44 asks if a long engagement counts. His has lasted nineteen years.\\n- A woman of 45 asks whether the tax ends on her birthday or the day after.\\n- Two brothers keep their widowed mother, and want her entered as a dependent.\\n- A couple whose son died in the spring ask which line of the form is theirs.\\n- A schoolteacher has thirty-one children from eight until three, and encloses their names.\\n- A landlord would like to see the list of those who apply.",
+  "ko": "법안이 인쇄된 뒤 부처에 도착한 편지들:\\n- 44세 남성이 긴 약혼도 인정되느냐고 묻는다. 그의 약혼은 19년째다.\\n- 45세 여성이 세금이 생일날 끝나는지, 다음 날 끝나는지 묻는다.\\n- 홀어머니를 모시는 두 형제가 어머니를 피부양자로 올려 달라고 한다.\\n- 봄에 아들을 잃은 부부가 서식의 어느 줄이 자기들 것이냐고 묻는다.\\n- 한 교사는 8시부터 3시까지 아이가 서른한 명이라며 이름을 동봉했다.\\n- 한 집주인은 신청자 명단을 보고 싶어 한다."
+ },
+ "te_annals.1.t": {
+  "en": "A Tax on the Childless",
+  "ko": "무자녀세"
+ },
+ "te_annals.10.a": {
+  "en": "Everyone picks from our list, in our language.",
+  "ko": "모두가 우리말로 된 우리 목록에서 고른다."
+ },
+ "te_annals.10.b": {
+  "en": "Any name they like, in any language they speak.",
+  "ko": "어떤 이름이든, 어느 말이든 원하는 대로."
+ },
+ "te_annals.10.c": {
+  "en": "They have always known who they are.",
+  "ko": "사람들은 자기가 누구인지 늘 알고 있었다."
+ },
+ "te_annals.10.d": {
+  "en": "Most of our people have a name of their own and no other. In a large town there may be four hundred men whom the tax office can tell apart only by their fathers, their trades or their limps. The registrars want a law that gives every family two years to choose a surname and hand it down. They would also like to say what a proper name sounds like. Those who speak another language at home have noticed that part.",
+  "ko": "우리 국민 대부분은 이름만 있고 다른 것은 없다. 큰 읍내에는 세무서가 아버지나 생업이나 걸음걸이의 절뚝임으로만 구별할 수 있는 남자가 400명쯤 될 수도 있다. 호적 담당관들은 모든 가족에게 2년 안에 성을 골라 대물림하게 하는 법을 원한다. 제대로 된 이름이 어떤 소리를 내야 하는지도 정하고 싶어 한다. 집에서 다른 말을 쓰는 사람들은 이 대목을 놓치지 않았다."
+ },
+ "te_annals.10.f": {
+  "en": "A registrar writes to the district office.\\n\\\"I have done eleven villages and send you the lists. In the first the headman chose for everybody, and there are now sixty families called Headman. In the third they asked me for ideas, and I regret to say that I was hungry. You will find Bread, Plum, Goat and two kinds of Onion. One old man wished to be called what his wife calls him. I have left the space empty and would be glad of advice.\\\"",
+  "ko": "한 호적 담당관이 군청에 보낸 편지.\\n\\\"마을 열한 곳을 마치고 명부를 보냅니다. 첫 마을에서는 촌장이 모두의 성을 골라 주어, 지금 '촌장'이라는 성을 가진 집이 예순입니다. 셋째 마을에서는 제게 좋은 생각이 없느냐고 묻기에, 송구스럽게도 저는 배가 고팠습니다. 빵, 자두, 염소, 그리고 두 종류의 양파가 보일 겁니다. 한 노인은 아내가 자기를 부르는 그대로 불리고 싶어 했습니다. 그 칸은 비워 두었으니 조언을 주시면 좋겠습니다.\\\""
+ },
+ "te_annals.10.t": {
+  "en": "Everyone Needs a Surname",
+  "ko": "누구에게나 성이 필요하다"
+ },
+ "te_annals.11.a": {
+  "en": "Raise our flag on it, birds and all.",
+  "ko": "새까지 몽땅, 그 위에 우리 국기를 올린다."
+ },
+ "te_annals.11.b": {
+  "en": "Pay [SCOPE.sCountry('te_annals_rival').GetName] for the right to dig.",
+  "ko": "[SCOPE.sCountry('te_annals_rival').GetName]에 채굴권료를 낸다."
+ },
+ "te_annals.11.c": {
+  "en": "It is theirs. Let them have it.",
+  "ko": "그들의 것이다. 가지라고 하자."
+ },
+ "te_annals.11.d": {
+  "en": "A captain has come home with a sack of gray powder from an island where nobody lives except birds. It is their droppings, many meters deep, and there is hardly a better fertilizer to be had. He asks us to declare the island ours, so that no one can chase his men off it. [SCOPE.sCountry('te_annals_rival').GetName] says that the island is its own. We could take it, or buy the digging rights, or tell the captain to look for other birds.",
+  "ko": "한 선장이 새 말고는 아무도 살지 않는 섬에서 잿빛 가루 한 자루를 가지고 돌아왔다. 새똥이 몇 미터 깊이로 쌓인 것인데, 이보다 좋은 비료는 구하기 어렵다. 선장은 아무도 자기 사람들을 쫓아내지 못하도록 그 섬을 우리 영토로 선언해 달라고 한다. [SCOPE.sCountry('te_annals_rival').GetName](은)는 그 섬이 자기 것이라고 말한다. 우리는 섬을 차지할 수도, 채굴권을 살 수도, 선장에게 다른 새를 찾아보라고 할 수도 있다."
+ },
+ "te_annals.11.f": {
+  "en": "Report of the ship's surgeon on the island.\\n1. It can be smelled before it can be seen.\\n2. It is about a mile long. I walked around it in an hour with a cloth over my face.\\n3. Nothing grows. There is no water. The men who dig would have to be brought everything, including the wish to stay.\\n4. The birds do not move aside.\\n5. I brought some of it home and put it on my wife's roses. She says I may go again.",
+  "ko": "섬에 관한 선의의 보고.\\n1. 섬은 보이기 전에 냄새가 납니다.\\n2. 길이는 1마일쯤입니다. 얼굴에 천을 두르고 한 시간 만에 한 바퀴 돌았습니다.\\n3. 아무것도 자라지 않습니다. 물도 없습니다. 채굴할 사람들에게는 모든 것을 가져다주어야 하며, 거기 남고 싶은 마음까지 가져다주어야 합니다.\\n4. 새들은 비켜 주지 않습니다.\\n5. 조금 집에 가져가 아내의 장미에 뿌렸습니다. 아내는 또 가도 좋다고 합니다."
+ },
+ "te_annals.11.t": {
+  "en": "An Island of Droppings",
+  "ko": "새똥의 섬"
+ },
+ "te_annals.12.a": {
+  "en": "Leave it alone. It has never done any harm.",
+  "ko": "그냥 두자. 해를 끼친 적이 없다."
+ },
+ "te_annals.12.b": {
+  "en": "All of it is ours, and always was.",
+  "ko": "전부 우리 것이고, 늘 그랬다."
+ },
+ "te_annals.12.c": {
+  "en": "Draw the line through the middle, and pay for the mine.",
+  "ko": "가운데로 선을 긋고, 광산값을 치른다."
+ },
+ "te_annals.12.d": {
+  "en": "Between us and Belgium lies a village that belongs to neither. When the border was drawn nobody would give up its zinc mine, so it was left out, with a mayor, one policeman and a few hundred families who pay hardly any tax. It was meant to last for a year or two. The mine has less in it every year, and young men who don't care to be soldiers have been moving in. Officials on both sides ask whether it is time to settle the matter.",
+  "ko": "우리와 벨기에 사이에는 어느 쪽에도 속하지 않는 마을이 있다. 국경을 그을 때 아무도 아연 광산을 내놓으려 하지 않아서 마을은 국경에서 빠졌고, 면장 한 명과 경찰 한 명, 세금을 거의 내지 않는 수백 가구가 남았다. 한두 해만 그렇게 둘 작정이었다. 광산의 산출은 해마다 줄고, 군인이 되기 싫은 젊은이들이 옮겨 들어오고 있다. 양쪽 관리들은 이 문제를 매듭지을 때가 아니냐고 묻는다."
+ },
+ "te_annals.12.f": {
+  "en": "\\\"How do you arrest a man there?\\\"\\n\\\"You ask the policeman.\\\"\\n\\\"And if he won't?\\\"\\n\\\"Then you wait until the man goes to the shop. The shop is ours.\\\"\\n\\\"Whose law do they have?\\\"\\n\\\"The French Emperor's. Nobody has given them a newer one.\\\"\\n\\\"And what do they want to be?\\\"\\n\\\"The doctor wants them to have a country of their own, with a language that he learned from a book. The others would like to be left as they are.\\\"",
+  "ko": "\\\"거기서는 사람을 어떻게 체포하지?\\\"\\n\\\"경찰에게 부탁합니다.\\\"\\n\\\"경찰이 안 하겠다면?\\\"\\n\\\"그럼 그 사람이 가게에 갈 때까지 기다립니다. 가게는 우리 땅이니까요.\\\"\\n\\\"거기 사람들은 어느 나라 법을 쓰나?\\\"\\n\\\"프랑스 황제의 법입니다. 아무도 더 새 것을 주지 않았거든요.\\\"\\n\\\"그럼 그들은 뭐가 되고 싶어 하나?\\\"\\n\\\"의사는 책에서 배운 언어를 쓰는 자기들만의 나라를 갖게 하고 싶어 합니다. 나머지는 그냥 이대로 두었으면 합니다.\\\""
+ },
+ "te_annals.12.t": {
+  "en": "The Village Nobody Owned",
+  "ko": "주인 없는 마을"
+ },
+ "te_annals.13.a": {
+  "en": "Every car goes behind a man with a red flag.",
+  "ko": "모든 자동차는 붉은 깃발을 든 사람 뒤를 따라간다."
+ },
+ "te_annals.13.b": {
+  "en": "Let them drive. The horses will get used to it.",
+  "ko": "달리게 두자. 말들도 익숙해질 것이다."
+ },
+ "te_annals.13.c": {
+  "en": "Number plates, a license, and a limit on their speed.",
+  "ko": "번호판과 면허, 그리고 속도 제한."
+ },
+ "te_annals.13.d": {
+  "en": "There are motorcars on the roads now, a few hundred of them, and there have been complaints. Horses bolt. Hens die. The railway companies and the coachmen ask us for a law they have admired elsewhere. Each car would keep to a walking pace, and a man on foot would go ahead of it with a red flag. The car makers say that nobody will buy a machine that has to follow a man. Some officials suggest number plates and a speed limit.",
+  "ko": "이제 도로에 자동차가 수백 대 다니고, 불만이 들어왔다. 말이 놀라 달아난다. 암탉이 죽는다. 철도 회사와 마부들은 다른 곳에서 보고 감탄한 법을 만들어 달라고 한다. 모든 자동차는 걷는 속도를 지켜야 하고, 한 사람이 붉은 깃발을 들고 그 앞에서 걸어야 한다는 것이다. 자동차 제조업자들은 사람 뒤를 따라가야 하는 기계는 아무도 사지 않을 거라고 말한다. 일부 관리는 번호판과 속도 제한을 제안한다."
+ },
+ "te_annals.13.f": {
+  "en": "Statement of Constable 41.\\nAt ten past four I saw a motorcar come down the hill at what I took to be fifteen miles an hour. I raised my hand. The driver raised his. I pursued on foot as far as the bridge, and then borrowed the baker's bicycle. I found the car stopped at the ford with two hens on the seat. The driver said that they had got in by themselves. He asked me to push. I did push, and it went.",
+  "ko": "41번 순경의 진술.\\n4시 10분에 본관은 자동차 한 대가 시속 15마일로 짐작되는 속도로 언덕을 내려오는 것을 보았습니다. 본관은 손을 들었습니다. 운전자도 손을 들었습니다. 본관은 다리까지 걸어서 추격한 뒤 빵집 주인의 자전거를 빌렸습니다. 차는 여울에 멈춰 있었고 좌석에 암탉 두 마리가 있었습니다. 운전자는 닭들이 제 발로 탔다고 말했습니다. 그는 본관에게 밀어 달라고 했습니다. 본관이 밀었고, 차는 갔습니다."
+ },
+ "te_annals.13.t": {
+  "en": "A Man With a Red Flag",
+  "ko": "붉은 깃발을 든 사람"
+ },
+ "te_annals.14.a": {
+  "en": "All of us, on one night, at five in the morning.",
+  "ko": "모두 함께, 하룻밤에, 새벽 5시에."
+ },
+ "te_annals.14.b": {
+  "en": "Ask the voters first, and do as they say.",
+  "ko": "먼저 유권자에게 묻고, 그 뜻을 따른다."
+ },
+ "te_annals.14.c": {
+  "en": "The left will do. Paint arrows at the border.",
+  "ko": "왼쪽이면 된다. 국경에 화살표를 그리자."
+ },
+ "te_annals.14.d": {
+  "en": "We drive on the left. Our neighbors drive on the right, and where the roads meet, everyone has to change over and some forget. Most of the cars sold here have the wheel on the wrong side for our roads, so nobody can see around a truck. The road engineers want us to change in a single night. Every sign, bus door and tram stop would have to be moved. Most voters, if asked, would say that the left has always been good enough.",
+  "ko": "우리는 왼쪽으로 다닌다. 이웃 나라들은 오른쪽으로 다니니, 길이 만나는 곳에서는 모두가 바꿔 타야 하고 더러는 깜빡한다. 이 나라에서 팔리는 차는 대부분 운전대가 우리 도로와 맞지 않는 쪽에 있어, 아무도 화물차 너머를 볼 수 없다. 도로 기술자들은 하룻밤 사이에 바꾸자고 한다. 모든 표지판과 버스 문과 전차 정류장을 옮겨야 한다. 유권자에게 묻는다면 대부분은 왼쪽으로도 늘 충분했다고 말할 것이다."
+ },
+ "te_annals.14.f": {
+  "en": "Notice to everyone who uses the roads.\\nAt one o'clock all cars leave the roads, except ambulances and the trucks with the signs. At ten to five everything stops where it is. It then crosses slowly to the other side and waits. At five it may go on. Drivers are asked not to be clever. Cows that are walked to milking along a public road should be walked on the other side too, and may take some days to agree.",
+  "ko": "도로를 이용하는 모든 분께 알립니다.\\n1시에 구급차와 표지를 단 화물차를 뺀 모든 차량은 도로에서 나갑니다. 5시 10분 전에 모든 것은 있는 자리에 멈춥니다. 그다음 천천히 반대편으로 건너가 기다립니다. 5시에 다시 출발할 수 있습니다. 운전자는 꾀를 부리지 마시기 바랍니다. 젖을 짜러 공용 도로를 걸어 다니는 소도 반대편으로 걷게 해야 하며, 소가 동의하기까지 며칠이 걸릴 수 있습니다."
+ },
+ "te_annals.14.t": {
+  "en": "Everyone to the Right",
+  "ko": "모두 오른쪽으로"
+ },
+ "te_annals.15.a": {
+  "en": "Let their advisers in, and open the files.",
+  "ko": "고문들을 들이고, 서류를 연다."
+ },
+ "te_annals.15.b": {
+  "en": "The officials they name will go. We will do the rest ourselves.",
+  "ko": "거명된 관리들은 내보낸다. 나머지는 우리가 알아서 한다."
+ },
+ "te_annals.15.c": {
+  "en": "No foreigner will tell us how our people work.",
+  "ko": "우리 국민이 어떻게 일하는지 외국인이 이래라저래라 할 수 없다."
+ },
+ "te_annals.15.d": {
+  "en": "Three strangers spent four months in our country for the United Nations, and their report has been printed. It says that people here are held to labor they can't leave, and that officials take money for handing them over. It names the officials. It gives the price of a man. Newspapers abroad have copied out the worst pages. The commission wants foreign advisers in our ministries, and some governments hint that they would stop knowing us if we refuse.",
+  "ko": "낯선 이 셋이 국제 연합을 대신해 우리나라에서 넉 달을 보냈고, 그들의 보고서가 인쇄되었다. 보고서는 이곳 사람들이 벗어날 수 없는 노동에 묶여 있으며, 관리들이 사람을 넘기는 대가로 돈을 받는다고 말한다. 관리들의 이름도 밝힌다. 사람 하나의 값도 적혀 있다. 해외 신문들은 가장 나쁜 대목을 베껴 실었다. 위원회는 우리 부처에 외국인 고문을 두기를 원하며, 몇몇 정부는 우리가 거절하면 우리와의 관계를 끊을 수도 있다고 넌지시 말한다."
+ },
+ "te_annals.15.f": {
+  "en": "From the evidence, witness 31.\\n\\\"The soldiers came to the village and told the chief they wanted twelve. We hid in the swamp for two days. Then they took the chief, and his brother asked us to come out. We walked for six days. I was told it was for a road. I worked on a farm for a man I never saw. It was fourteen months. When I came home they asked me for the tax for the year I was away.\\\"",
+  "ko": "증언 기록, 31번 증인.\\n\\\"군인들이 마을에 와서 촌장에게 열두 명이 필요하다고 했습니다. 우리는 이틀 동안 늪에 숨었습니다. 그러자 그들은 촌장을 잡아갔고, 촌장의 동생이 우리에게 나오라고 부탁했습니다. 우리는 엿새를 걸었습니다. 도로 공사라고 들었습니다. 저는 한 번도 본 적 없는 사람의 농장에서 일했습니다. 열넉 달이었습니다. 집에 돌아오니 제가 없던 해의 세금을 내라고 하더군요.\\\""
+ },
+ "te_annals.15.t": {
+  "en": "The Commission's Report",
+  "ko": "위원회의 보고서"
+ },
+ "te_annals.2.a": {
+  "en": "Those who still have a house will help those who don't.",
+  "ko": "아직 집이 있는 이들이 집 없는 이들을 돕는다."
+ },
+ "te_annals.2.b": {
+  "en": "A fund for the worst cases, and nothing more.",
+  "ko": "가장 딱한 이들을 위한 기금, 그 이상은 없다."
+ },
+ "te_annals.2.c": {
+  "en": "Everyone bears what the war did to them.",
+  "ko": "전쟁이 남긴 일은 각자가 감당한다."
+ },
+ "te_annals.2.d": {
+  "en": "The war flattened some streets and missed others. One family still has its house and its workshop, and the family across the road has a receipt for furniture that burned. A bill would put a value on everything that came through the war, take half of it from the owners in small installments over many years, and give it to those who lost theirs. The owners say that they fired on nobody's house. A fund for the worst cases would cost us money and them nothing.",
+  "ko": "전쟁은 어떤 거리는 쓸어버리고 어떤 거리는 비껴갔다. 한 가족은 아직 집과 작업장이 있고, 길 건너 가족은 불타 버린 가구의 영수증만 가지고 있다. 법안은 전쟁을 견디고 남은 모든 것의 값을 매겨 그 절반을 여러 해에 걸쳐 조금씩 소유자에게서 거두고, 재산을 잃은 이들에게 주려 한다. 소유자들은 자기들이 누구의 집에 포를 쏜 적은 없다고 말한다. 가장 딱한 이들을 위한 기금은 우리에게는 돈이 들고 그들에게는 아무것도 들지 않는다."
+ },
+ "te_annals.2.f": {
+  "en": "Heard in the line outside a valuation office.\\n\\\"We lost the shop and the stock. I have the ledger, if they will take a ledger.\\\"\\n\\\"My roof is whole because I was up on it with buckets of sand for eleven nights.\\\"\\n\\\"He said half. I asked him which half, and he wrote that down.\\\"\\n\\\"My sister's husband sold his place the week before. Ask him how he knew.\\\"\\n\\\"I only want the price of a stove.\\\"",
+  "ko": "평가 사무소 앞 줄에서 들은 말.\\n\\\"우리는 가게와 물건을 잃었어요. 장부는 있는데, 장부를 받아 준다면 말이지요.\\\"\\n\\\"우리 지붕이 멀쩡한 건 내가 열하루 밤을 모래 양동이를 들고 그 위에 있었기 때문이오.\\\"\\n\\\"절반이라더군. 어느 쪽 절반이냐고 물었더니 그걸 받아 적었어.\\\"\\n\\\"우리 매부는 일주일 전에 집을 팔았다네. 어떻게 알았는지 물어보게.\\\"\\n\\\"난 난로 하나 값만 있으면 돼요.\\\""
+ },
+ "te_annals.2.t": {
+  "en": "Half of Everything",
+  "ko": "모든 것의 절반"
+ },
+ "te_annals.3.a": {
+  "en": "The bill goes forward as it is written.",
+  "ko": "법안을 쓰인 그대로 밀고 나간다."
+ },
+ "te_annals.3.b": {
+  "en": "Add a test of means, and keep the peace.",
+  "ko": "자산 조사를 넣고, 평화를 지키자."
+ },
+ "te_annals.3.c": {
+  "en": "Withdraw it. We can't fight the clergy over this.",
+  "ko": "철회한다. 이런 일로 성직자와 싸울 수는 없다."
+ },
+ "te_annals.3.d": {
+  "en": "The health bill now going through would let anybody walk into a hospital and be treated, without paying and without proving that they are poor. Many of those hospitals belong to the clergy, who run them on gifts. Their leaders have written to us. They ask who will decide what a public doctor tells a young mother, and they say the state should leave families who can pay to look after themselves. Doctors with private patients agree. A test of means would satisfy all of them.",
+  "ko": "지금 심의 중인 보건 법안은 누구든 병원에 걸어 들어가 돈을 내지 않고, 가난하다는 것을 증명하지도 않고 치료받게 하려 한다. 그런 병원 가운데 상당수는 성직자의 것으로, 기부금으로 운영된다. 성직자 지도자들이 우리에게 편지를 보냈다. 공직 의사가 젊은 어머니에게 하는 말을 누가 정하느냐고 묻고, 국가는 돈을 낼 수 있는 가족은 스스로 돌보게 내버려 두어야 한다고 말한다. 개인 환자를 보는 의사들도 같은 생각이다. 자산 조사를 두면 이들 모두가 만족할 것이다."
+ },
+ "te_annals.3.f": {
+  "en": "\\\"I have the admissions desk. My first question is what hurts, and my second is what they earn. Under a certain wage they go up the left-hand stairs and pay nothing. Over it they go up the right-hand stairs and are sent a bill. People lie about it in both directions. A man told me in the autumn that he was doing well, because his wife was standing next to him, and she sold the clock to pay us.\\\"",
+  "ko": "\\\"저는 접수 창구를 맡고 있습니다. 첫 질문은 어디가 아프냐이고, 둘째는 얼마를 버느냐입니다. 일정 임금 아래면 왼쪽 계단으로 올라가 돈을 내지 않습니다. 그보다 많으면 오른쪽 계단으로 올라가 청구서를 받습니다. 사람들은 양쪽 모두로 거짓말을 합니다. 가을에 한 남자는 벌이가 괜찮다고 말했는데, 아내가 옆에 서 있어서였지요. 아내는 우리에게 돈을 내려고 시계를 팔았습니다.\\\""
+ },
+ "te_annals.3.t": {
+  "en": "The Clergy and the Minister",
+  "ko": "성직자와 장관"
+ },
+ "te_annals.4.a": {
+  "en": "Order the tractors. We can test the soil as we go.",
+  "ko": "트랙터를 주문한다. 토양 검사는 해 나가면서 하면 된다."
+ },
+ "te_annals.4.b": {
+  "en": "One trial plot first.",
+  "ko": "시험 재배지 하나부터."
+ },
+ "te_annals.4.c": {
+  "en": "Pay the farmers who are already there.",
+  "ko": "이미 거기 있는 농민들에게 돈을 준다."
+ },
+ "te_annals.4.d": {
+  "en": "Cooking oil costs more than people like to pay, and a company director back from [SCOPE.sState('te_annals_state').GetName] has an answer. There is empty land there, he says. With enough tractors we could clear the bush, plant peanuts by the million acres and have oil for every kitchen in two years. The soil has not been tested. Our own agricultural officers would rather begin with a trial plot, or pay the farmers already there to grow more.",
+  "ko": "식용유값은 사람들이 치르고 싶은 것보다 비싼데, [SCOPE.sState('te_annals_state').GetName]에서 돌아온 어느 회사 중역에게 답이 있다. 거기에는 빈 땅이 있다고 한다. 트랙터만 충분하면 덤불을 걷어 내고 100만 에이커 단위로 땅콩을 심어, 2년 안에 모든 부엌에 기름을 댈 수 있다는 것이다. 토양은 검사한 적이 없다. 우리 농업 담당관들은 시험 재배지로 시작하거나, 이미 그곳에 있는 농민들에게 돈을 주어 더 많이 기르게 하는 편을 택하려 한다."
+ },
+ "te_annals.4.f": {
+  "en": "From the report of the survey party.\\nWe were in the country for nine weeks and saw most of it from the road. The soil is red, and it was soft when we came, after the rains. We are told that it sets hard in the dry months, but we could not stay for them. Water was brought to us in drums. The local farmers grow peanuts on small plots and move the plots every few years. We did not learn why. We recommend eighty farms of thirty thousand acres each, and that the tractors be ordered now, as there is a long wait for them.",
+  "ko": "답사대의 보고서에서.\\n우리는 그 땅에 9주 머물렀고 대부분을 길에서 보았다. 흙은 붉으며, 우리가 갔을 때는 비가 온 뒤라 부드러웠다. 건기에는 단단하게 굳는다고 들었으나, 그때까지 머물 수는 없었다. 물은 드럼통으로 공급받았다. 현지 농민들은 작은 밭에 땅콩을 기르고 몇 해마다 밭을 옮긴다. 그 까닭은 알아내지 못했다. 각 3만 에이커의 농장 80곳을 권고하며, 트랙터는 대기가 기므로 지금 주문할 것을 권고한다."
+ },
+ "te_annals.4.t": {
+  "en": "Peanuts by the Million Acres",
+  "ko": "100만 에이커의 땅콩"
+ },
+ "te_annals.5.a": {
+  "en": "Write it off, and say so before the newspapers do.",
+  "ko": "손실로 처리하고, 신문보다 먼저 우리가 말한다."
+ },
+ "te_annals.5.b": {
+  "en": "One more season, and the same money again.",
+  "ko": "한 철 더, 같은 돈을 다시."
+ },
+ "te_annals.5.c": {
+  "en": "Leave the cleared land to the farmers next door.",
+  "ko": "개간한 땅은 이웃 농민에게 맡긴다."
+ },
+ "te_annals.5.d": {
+  "en": "The first harvest from [SCOPE.sState('te_annals_state').GetName] is in, and it weighs less than the seed we planted. Roots broke the plows. The ground set hard as soon as the rains stopped, and there are more tractors in the repair yard than in the fields. The director asks for one more season and the same sum again. The Treasury asks us to stop. We could also leave the cleared land to the farmers who live beside it, with a little money for wells.",
+  "ko": "[SCOPE.sState('te_annals_state').GetName]에서 첫 수확이 들어왔는데, 우리가 심은 종자보다 가볍다. 뿌리가 쟁기를 부러뜨렸다. 비가 그치자마자 땅은 단단히 굳었고, 밭보다 수리장에 트랙터가 더 많다. 책임자는 한 철 더, 같은 금액을 다시 달라고 한다. 재무부는 그만두자고 한다. 개간한 땅을 그 옆에 사는 농민들에게 우물 팔 돈 약간과 함께 맡길 수도 있다."
+ },
+ "te_annals.5.f": {
+  "en": "\\\"How many are running?\\\"\\n\\\"Out of how many?\\\"\\n\\\"Out of all of them.\\\"\\n\\\"Six. Seven, if you count the one that tows the others.\\\"\\n\\\"The minister's office wants a figure for acres cleared.\\\"\\n\\\"Cleared, or cleared and still clear? It grows back.\\\"\\n\\\"There is only one box on the form.\\\"\\n\\\"Then put down the first one, and the date.\\\"",
+  "ko": "\\\"몇 대나 돌아가나?\\\"\\n\\\"몇 대 중에서요?\\\"\\n\\\"전부 중에서.\\\"\\n\\\"여섯 대입니다. 나머지를 끄는 놈까지 치면 일곱 대고요.\\\"\\n\\\"장관실에서 개간한 에이커 수를 달라는데.\\\"\\n\\\"개간한 것 말입니까, 개간해서 아직도 개간된 상태인 것 말입니까? 다시 자라거든요.\\\"\\n\\\"서식에 칸이 하나뿐이야.\\\"\\n\\\"그럼 앞의 것을 쓰고, 날짜를 적으세요.\\\""
+ },
+ "te_annals.5.t": {
+  "en": "Less Than the Seed",
+  "ko": "종자보다 적다"
+ },
+ "te_annals.6.a": {
+  "en": "Keep the farms public, and keep clearing.",
+  "ko": "농장은 국유로 두고, 개간을 계속한다."
+ },
+ "te_annals.6.b": {
+  "en": "Sell while the price is good.",
+  "ko": "값이 좋을 때 판다."
+ },
+ "te_annals.6.d": {
+  "en": "The peanuts came up. The rains in [SCOPE.sState('te_annals_state').GetName] arrived on time, the plows held, and the first ships are loading more than the planners had promised us. The managers want to keep the farms in public hands and go on clearing. Private companies would buy the land from us now, at a good price. They mean to move off the people who graze their cattle along its edge.",
+  "ko": "땅콩이 잘 자랐다. [SCOPE.sState('te_annals_state').GetName]의 비는 제때 왔고, 쟁기는 버텼으며, 첫 배들은 계획 당국이 우리에게 약속한 것보다 많은 양을 싣고 있다. 관리자들은 농장을 국가 소유로 두고 개간을 계속하기를 원한다. 민간 회사들은 지금 좋은 값에 이 땅을 사겠다고 한다. 이들은 그 가장자리에서 소를 치는 사람들을 내보낼 작정이다."
+ },
+ "te_annals.6.f": {
+  "en": "The mill at the port runs all night. Men white with dust to the elbows tip sacks into the hopper, and the sacks still to come are stacked four deep along the quay. Boys go around them with brooms, because the clerk pays by weight for whatever is swept up. Somebody has kept the tally in chalk on the wall of the shed. The first columns are neat. Farther along the figures are larger and the writing is worse, and at the corner they have started on the door.",
+  "ko": "항구의 착유소는 밤새 돌아간다. 팔꿈치까지 하얗게 가루를 뒤집어쓴 사내들이 자루를 투입구에 쏟고, 기다리는 자루는 부두를 따라 네 겹으로 쌓여 있다. 서기가 쓸어 담은 것을 무게로 쳐서 값을 주기 때문에 아이들이 빗자루를 들고 그 주위를 돈다. 누군가 창고 벽에 분필로 장부를 적어 왔다. 첫 줄들은 반듯하다. 갈수록 숫자는 커지고 글씨는 나빠지며, 모퉁이에 이르러서는 문에까지 쓰기 시작했다."
+ },
+ "te_annals.6.t": {
+  "en": "Oil for Every Kitchen",
+  "ko": "모든 부엌에 기름을"
+ },
+ "te_annals.7.a": {
+  "en": "A booklet for each of them, and a stamp for each bottle.",
+  "ko": "각자에게 수첩을 주고, 병마다 도장을 찍는다."
+ },
+ "te_annals.7.b": {
+  "en": "Ban it. A little poison is still poison.",
+  "ko": "금지한다. 조금이라도 독은 독이다."
+ },
+ "te_annals.7.c": {
+  "en": "What a man drinks is not our business.",
+  "ko": "남이 무엇을 마시든 우리가 상관할 일이 아니다."
+ },
+ "te_annals.7.d": {
+  "en": "The temperance societies want spirits banned. The distillers, and most of the men who drink, want to be left alone. A doctor has proposed something in between. Everyone allowed to buy spirits would get a booklet, a clerk would stamp it at each purchase, and after so much in a month the shop would serve them no more. A committee in each town would decide who gets a booklet and how large a ration. We would need a good many clerks.",
+  "ko": "금주 단체들은 증류주를 금지하기를 원한다. 양조업자들과 술을 마시는 남자 대부분은 내버려 두기를 원한다. 한 의사가 절충안을 내놓았다. 증류주를 살 수 있는 사람에게는 모두 수첩을 주고, 살 때마다 서기가 도장을 찍으며, 한 달에 일정량이 넘으면 가게에서 더는 팔지 않는다는 것이다. 읍마다 위원회를 두어 누구에게 수첩을 주고 얼마를 배정할지 정한다. 서기가 아주 많이 필요할 것이다."
+ },
+ "te_annals.7.f": {
+  "en": "Decisions of a town committee, first week.\\nMr. A., carpenter, two liters. Mr. B., director of the savings bank, four liters, since he entertains. Mr. C., widower, two liters, to be looked at again if the neighbors write again. Mrs. D., refused, as her husband has a booklet. Mr. D., her husband, one liter. He was asked who had drunk the rest. Miss E., teacher, half a liter for cherries. She brought the cherries.",
+  "ko": "어느 읍 위원회의 결정, 첫 주.\\n목수 A 씨, 2리터. 저축은행장 B 씨, 손님 접대를 하므로 4리터. 홀아비 C 씨, 2리터, 이웃이 또 편지를 보내면 재심. D 부인, 남편에게 수첩이 있으므로 불허. 남편 D 씨, 1리터. 나머지는 누가 마셨느냐는 질문을 받음. 교사 E 양, 버찌 담금용 반 리터. 버찌를 가져왔음."
+ },
+ "te_annals.7.t": {
+  "en": "The Drinker's Booklet",
+  "ko": "음주 수첩"
+ },
+ "te_annals.8.a": {
+  "en": "No more white phosphorus, whatever a match costs.",
+  "ko": "성냥값이 얼마가 되든 백린은 더는 안 된다."
+ },
+ "te_annals.8.b": {
+  "en": "Washrooms, a dentist, and an inspector twice a year.",
+  "ko": "세면장과 치과의사, 그리고 1년에 두 번 오는 감독관."
+ },
+ "te_annals.8.c": {
+  "en": "People need matches, and people need work.",
+  "ko": "사람들에게는 성냥도 필요하고 일자리도 필요하다."
+ },
+ "te_annals.8.d": {
+  "en": "Most of our matches are tipped with white phosphorus, which lights on any wall and costs next to nothing. The people who dip them breathe its fumes, and after some years of that their teeth loosen and the jawbone rots. Doctors have asked us to forbid it. There is a safer kind of phosphorus, but matches made with it cost more and strike only on the box. The owners offer washrooms and a dentist instead.",
+  "ko": "우리 성냥은 대부분 머리에 백린을 쓰는데, 어느 벽에 그어도 불이 붙고 값이 거의 들지 않는다. 성냥개비에 백린을 묻히는 사람들은 그 증기를 들이마시고, 몇 해가 지나면 이가 흔들리고 턱뼈가 썩는다. 의사들은 이를 금지해 달라고 요청했다. 인에는 더 안전한 종류도 있지만, 그것으로 만든 성냥은 더 비싸고 성냥갑에 그어야만 켜진다. 업주들은 대신 세면장과 치과의사를 두겠다고 한다."
+ },
+ "te_annals.8.f": {
+  "en": "\\\"They look at our teeth on the first Monday. If you have a bad one you're sent home until it is out, without pay, so we don't say. My sister had a toothache in March. By summer she kept a scarf round her face, and nobody would sit by her at table because of the smell. At night, when she took it off, her chin shone a little. I thought it was the lamp.\\\"",
+  "ko": "\\\"매달 첫 월요일에 우리 이를 검사해요. 상한 이가 있으면 뽑을 때까지 무급으로 집에 보내니까, 다들 말을 안 해요. 언니는 3월에 이가 아팠어요. 여름이 되자 얼굴에 목도리를 두르고 다녔고, 냄새 때문에 아무도 식탁에서 곁에 앉지 않았지요. 밤에 목도리를 풀면 턱이 희미하게 빛났어요. 등잔 불빛인 줄 알았어요.\\\""
+ },
+ "te_annals.8.t": {
+  "en": "The Match Factory",
+  "ko": "성냥 공장"
+ },
+ "te_annals.9.a": {
+  "en": "Five colors, and the machines never stop.",
+  "ko": "다섯 가지 색, 그리고 멈추지 않는 기계."
+ },
+ "te_annals.9.b": {
+  "en": "One day of rest in six, the same for everybody.",
+  "ko": "엿새에 하루 휴일, 모두가 같은 날."
+ },
+ "te_annals.9.c": {
+  "en": "They keep their Sunday, and the machines rest too.",
+  "ko": "사람들은 일요일을 지키고, 기계도 쉰다."
+ },
+ "te_annals.9.d": {
+  "en": "Once a week every machine in the country stands still, and the planners hate to see it. They propose to do away with the common day of rest. The workers would be divided into five groups, each with a color of its own. Every day one group would rest and the other four would work, so that no factory ever stopped. Husbands and wives in different factories would not often rest on the same day. The machines would have no rest at all.",
+  "ko": "일주일에 한 번 나라의 모든 기계가 멈추는데, 계획 당국은 그 꼴을 보기 싫어한다. 이들은 다 함께 쉬는 휴일을 없애자고 제안한다. 노동자를 다섯 조로 나누고 조마다 색을 정해 준다. 날마다 한 조는 쉬고 네 조는 일하므로 어떤 공장도 멈추지 않는다. 서로 다른 공장에 다니는 부부는 같은 날 쉬는 일이 드물 것이다. 기계는 전혀 쉬지 못한다."
+ },
+ "te_annals.9.f": {
+  "en": "A notice on a factory gate.\\nYellow rests today. Pink rests tomorrow. Anyone who doesn't know their color should ask the timekeeper.\\nRequests to change color so as to match a wife or husband go to Window 3. Window 3 is closed today, as the clerk is Yellow.\\nThe choir will meet when a day can be found on which it has both tenors and basses.\\nWhoever uses Lathe 14 on Green's day is to stop adjusting it. Its own operator can't get it back.",
+  "ko": "공장 정문의 게시문.\\n오늘은 노랑이 쉰다. 내일은 분홍이 쉰다. 자기 색을 모르는 사람은 시간 기록원에게 물을 것.\\n아내나 남편과 맞추기 위한 색 변경 신청은 3번 창구로. 담당 서기가 노랑이므로 3번 창구는 오늘 닫음.\\n합창단은 테너와 베이스가 모두 있는 날을 찾는 대로 모임.\\n초록이 쉬는 날에 14번 선반을 쓰는 사람은 조정 장치에 손대지 말 것. 원래 작업자가 되돌려 놓지 못함."
+ },
+ "te_annals.9.t": {
+  "en": "The Week Without Sunday",
+  "ko": "일요일 없는 한 주"
+ },
  "te_aw.1.a": {
   "en": "Dig shelters in every city.",
   "ko": "모든 도시에 방공호를 파라."

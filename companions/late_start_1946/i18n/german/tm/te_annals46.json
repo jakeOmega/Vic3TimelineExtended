@@ -1,0 +1,1201 @@
+{
+ "FAR": {
+  "en": "Faroe Islands",
+  "de": "Färöer"
+ },
+ "FAR_ADJ": {
+  "en": "Faroese",
+  "de": "Färöisch"
+ },
+ "FAR_AKK": {
+  "en": "Faroe Islands",
+  "de": "die Färöer",
+  "base": "FAR"
+ },
+ "FAR_DAT": {
+  "en": "Faroe Islands",
+  "de": "den Färöern",
+  "base": "FAR"
+ },
+ "FAR_GEN": {
+  "en": "Faroe Islands",
+  "de": "der Färöer",
+  "base": "FAR"
+ },
+ "FAR_IN": {
+  "en": "Faroe Islands",
+  "de": "auf den Färöern",
+  "base": "FAR"
+ },
+ "FAR_NACH": {
+  "en": "Faroe Islands",
+  "de": "auf die Färöer",
+  "base": "FAR"
+ },
+ "FAR_NOM": {
+  "en": "Faroe Islands",
+  "de": "die Färöer",
+  "base": "FAR"
+ },
+ "FAR_VON": {
+  "en": "Faroe Islands",
+  "de": "von den Färöern",
+  "base": "FAR"
+ },
+ "te_annals46.1.a": {
+  "en": "Two rolls where the settlers want them, one elsewhere.",
+  "de": "Zwei Listen, wo die Siedler sie wollen, sonst eine."
+ },
+ "te_annals46.1.b": {
+  "en": "One roll everywhere. They are all citizens.",
+  "de": "Überall eine Liste. Sie sind alle Staatsbürger."
+ },
+ "te_annals46.1.c": {
+  "en": "Settle nothing before the next election.",
+  "de": "Vor der nächsten Wahl nichts festlegen."
+ },
+ "te_annals46.1.d": {
+  "en": "The people of the overseas territories are French citizens now, and we must decide how they vote. In West Africa and Togo all the voters will share one roll. In Equatorial Africa, Cameroon and Madagascar the settlers want a roll of their own. A few thousand people under French civil law would choose some of the deputies there, and everyone else would share the rest. The African deputies in Paris want one roll everywhere.",
+  "de": "Die Menschen in den überseeischen Territorien sind nun französische Staatsbürger, und wir müssen entscheiden, wie sie wählen. In Westafrika und Togo werden alle Wähler auf einer gemeinsamen Liste stehen. In Äquatorialafrika, Kamerun und Madagaskar wollen die Siedler eine eigene Liste. Ein paar Tausend Menschen unter französischem Zivilrecht würden dort einen Teil der Abgeordneten wählen, und alle anderen teilten sich den Rest. Die afrikanischen Abgeordneten in Paris wollen überall nur eine Liste."
+ },
+ "te_annals46.1.f": {
+  "en": "To the officers in charge of polling in Chad, a draft instruction.\\nTwo boxes will stand on the table. The first is for voters of the first roll and the second is for voters of the second. No paper may pass from one to the other, and a paper found in the wrong box is void. The first roll has 835 names and elects ten members of the council. The second has 27,919 names and elects twenty. An officer who is asked about this should answer that the rolls are laid down by law.",
+  "de": "An die mit der Wahl betrauten Beamten im Tschad, Entwurf einer Anweisung.\\nAuf dem Tisch stehen zwei Urnen. Die erste ist für die Wähler der ersten Liste, die zweite für die Wähler der zweiten. Kein Zettel darf von der einen in die andere gelangen, und ein Zettel, der in der falschen Urne gefunden wird, ist ungültig. Die erste Liste zählt 835 Namen und wählt zehn Mitglieder des Rates. Die zweite zählt 27.919 Namen und wählt zwanzig. Wird ein Beamter danach gefragt, so hat er zu antworten, dass die Listen gesetzlich festgelegt sind."
+ },
+ "te_annals46.1.t": {
+  "en": "One Roll or Two",
+  "de": "Eine Liste oder zwei"
+ },
+ "te_annals46.10.a": {
+  "en": "Let the minister go, and the scheme with him.",
+  "de": "Den Minister gehen lassen, und den Plan mit ihm."
+ },
+ "te_annals46.10.b": {
+  "en": "Pass it as he wrote it, and answer the bishops.",
+  "de": "Wie vorgelegt beschließen und den Bischöfen antworten."
+ },
+ "te_annals46.10.c": {
+  "en": "Keep the scheme, with a test of means.",
+  "de": "Den Plan behalten, mit Bedürftigkeitsprüfung."
+ },
+ "te_annals46.10.d": {
+  "en": "The Minister for Health, a young doctor, wants free care for every mother and for every child under sixteen, whatever the family earns. The bishops have written to the Taoiseach. They hold that the state may help those who can't pay and should leave the rest to their families, and they worry about what a public doctor might tell a mother. The doctors worry about their fees. Most of the cabinet would let the minister go. A test of means would bring the bishops around.",
+  "de": "Der Gesundheitsminister, ein junger Arzt, will kostenlose Versorgung für jede Mutter und jedes Kind unter sechzehn, ganz gleich, was die Familie verdient. Die Bischöfe haben an den Taoiseach geschrieben. Sie meinen, der Staat dürfe denen helfen, die nicht zahlen können, und solle den Rest den Familien überlassen, und sie sorgen sich, was ein Amtsarzt einer Mutter sagen könnte. Die Ärzte sorgen sich um ihre Honorare. Das Kabinett würde den Minister mehrheitlich ziehen lassen. Eine Bedürftigkeitsprüfung würde die Bischöfe umstimmen."
+ },
+ "te_annals46.10.f": {
+  "en": "Remarks on the church steps after Mass.\\n\\\"Free for everybody. Even the Hanlons, with the two motorcars.\\\"\\n\\\"My first was born in the kitchen, with the pump frozen.\\\"\\n\\\"His Lordship knows more about it than I do. I have only had the seven.\\\"\\n\\\"I paid the doctor four pounds, and he came when it was over.\\\"\\n\\\"They should ask the midwife. She has been in all our kitchens.\\\"",
+  "de": "Bemerkungen auf den Kirchenstufen nach der Messe.\\n„Kostenlos für alle. Sogar für die Hanlons mit den zwei Automobilen.“\\n„Mein erstes kam in der Küche zur Welt, und die Pumpe war eingefroren.“\\n„Seine Exzellenz versteht davon mehr als ich. Ich habe ja nur sieben bekommen.“\\n„Ich habe dem Doktor vier Pfund bezahlt, und er kam, als alles vorbei war.“\\n„Sie sollten die Hebamme fragen. Die war in allen unseren Küchen.“"
+ },
+ "te_annals46.10.t": {
+  "en": "The Bishops and the Doctor",
+  "de": "Die Bischöfe und der Doktor"
+ },
+ "te_annals46.11.a": {
+  "en": "Clear all of it, and start this year.",
+  "de": "Alles roden, und noch dieses Jahr anfangen."
+ },
+ "te_annals46.11.b": {
+  "en": "One farm first. Then we shall see.",
+  "de": "Erst eine Farm. Dann sehen wir weiter."
+ },
+ "te_annals46.11.c": {
+  "en": "Lend the money to Tanganyika's own farmers.",
+  "de": "Das Geld Tanganjikas eigenen Bauern leihen."
+ },
+ "te_annals46.11.d": {
+  "en": "Fats are still rationed, and housewives are tired of it. A plan on the cabinet table would clear three million acres of bush in Tanganyika, plant them with peanuts and ship the oil home. It would take about 25 million pounds and as many war-surplus tractors as we can find. The mission that drew it up was in Africa for nine weeks. Some of the officers in Tanganyika would begin with a single farm. Others would lend the money to the people who farm there already.",
+  "de": "Fett ist noch immer rationiert, und die Hausfrauen haben es satt. Ein Plan auf dem Kabinettstisch sieht vor, in Tanganjika drei Millionen Acres Busch zu roden, sie mit Erdnüssen zu bepflanzen und das Öl nach Hause zu verschiffen. Das würde etwa 25 Millionen Pfund kosten und so viele Traktoren aus Heeresbeständen, wie wir auftreiben können. Die Kommission, die den Plan entworfen hat, war neun Wochen in Afrika. Einige Beamte in Tanganjika würden mit einer einzigen Farm beginnen. Andere würden das Geld denen leihen, die dort schon Landwirtschaft treiben."
+ },
+ "te_annals46.11.f": {
+  "en": "Men wanted for East Africa.\\nDrivers, fitters and foremen are needed for two years to clear land for the groundnut scheme. Former tank crews are welcome, as some of the tractors used to be tanks. There will be tents until the houses are built. Water comes by road. The beer has not arrived, but it has left Mombasa. Applicants should say whether they have seen a groundnut growing. It is not a condition of employment.",
+  "de": "Männer für Ostafrika gesucht.\\nFahrer, Schlosser und Vorarbeiter für zwei Jahre gebraucht, um Land für das Erdnussprojekt zu roden. Ehemalige Panzerbesatzungen willkommen, da einige der Traktoren einmal Panzer waren. Bis die Häuser gebaut sind, gibt es Zelte. Wasser kommt über die Straße. Das Bier ist noch nicht eingetroffen, hat aber Mombasa verlassen. Bewerber sollen angeben, ob sie schon einmal eine Erdnuss haben wachsen sehen. Es ist keine Einstellungsbedingung."
+ },
+ "te_annals46.11.t": {
+  "en": "Three Million Acres of Peanuts",
+  "de": "Drei Millionen Acres Erdnüsse"
+ },
+ "te_annals46.12.a": {
+  "en": "Write it off, and say so in the House.",
+  "de": "Abschreiben, und das dem Unterhaus auch sagen."
+ },
+ "te_annals46.12.b": {
+  "en": "One more try, with more money.",
+  "de": "Noch ein Versuch, mit mehr Geld."
+ },
+ "te_annals46.12.c": {
+  "en": "Stop, and leave the cleared land to local farmers.",
+  "de": "Aufhören und das gerodete Land den Bauern dort überlassen."
+ },
+ "te_annals46.12.d": {
+  "en": "The groundnut scheme has used up more than 36 million pounds. Three million acres were to be cleared in Tanganyika, and not one in ten has been. The soil sets hard when the rains stop, and it wore the plows away. Most of the surplus tractors broke down in their first year. All the harvests together come to less than the seed we sent out. The minister has to tell the House of Commons something.",
+  "de": "Das Erdnussprojekt hat mehr als 36 Millionen Pfund verschlungen. Drei Millionen Acres sollten in Tanganjika gerodet werden, und nicht einmal ein Zehntel ist es. Der Boden wird hart, wenn der Regen aufhört, und er hat die Pflüge verschlissen. Die meisten Traktoren aus Heeresbeständen sind im ersten Jahr liegen geblieben. Alle Ernten zusammen ergeben weniger als das Saatgut, das wir hinausgeschickt haben. Der Minister muss dem Unterhaus irgendetwas sagen."
+ },
+ "te_annals46.12.f": {
+  "en": "\\\"I drove a tank from Normandy to the Elbe, and then they gave me a tractor that had been one. You lean on a baobab with it and nothing happens, and then it all goes at once, and there are bees in it. The bees were the worst. In the wet the ground is soup, and in the dry it rings when you hit it. I kept one nut from the first harvest. My mother has it on the mantelpiece in an egg cup.\\\"",
+  "de": "„Ich bin mit einem Panzer von der Normandie bis an die Elbe gefahren, und dann gaben sie mir einen Traktor, der mal einer gewesen war. Man drückt mit dem gegen einen Affenbrotbaum, und nichts passiert, und dann gibt er auf einmal nach, und Bienen sind drin. Die Bienen waren das Schlimmste. In der Regenzeit ist der Boden Suppe, und in der Trockenzeit klingt er, wenn man draufhaut. Eine Nuss von der ersten Ernte habe ich behalten. Meine Mutter hat sie auf dem Kaminsims, in einem Eierbecher.“"
+ },
+ "te_annals46.12.t": {
+  "en": "Thirty-Six Million Pounds",
+  "de": "Sechsunddreißig Millionen Pfund"
+ },
+ "te_annals46.13.a": {
+  "en": "Strike out the penalty. Let them call in Arabic.",
+  "de": "Die Strafe streichen. Sie sollen auf Arabisch rufen."
+ },
+ "te_annals46.13.b": {
+  "en": "It stays in Turkish, and the penalty stays too.",
+  "de": "Es bleibt beim Türkischen, und die Strafe bleibt auch."
+ },
+ "te_annals46.13.c": {
+  "en": "Keep the law, and tell the police to be deaf.",
+  "de": "Das Gesetz behalten, und die Polizei soll taub sein."
+ },
+ "te_annals46.13.d": {
+  "en": "Since 1932 the call to prayer has been given in Turkish. It has sounded from every minaret in words that the state wrote for it, and since 1941 a man who calls it in Arabic can be sent to prison for it. Ramadan is about to begin. Deputies from the villages have brought in a bill that would strike out the penalty and let each mosque choose. The army and the schoolteachers see in it the first stone taken out of the wall that Atatürk built.",
+  "de": "Seit 1932 wird der Gebetsruf auf Türkisch gesprochen. Von jedem Minarett erklingt er in Worten, die der Staat für ihn geschrieben hat, und seit 1941 kann ein Mann, der ihn auf Arabisch ruft, dafür ins Gefängnis kommen. Der Ramadan steht bevor. Abgeordnete aus den Dörfern haben einen Gesetzentwurf eingebracht, der die Strafe streichen und jede Moschee selbst wählen lassen würde. Die Armee und die Lehrer sehen darin den ersten Stein, der aus der Mauer gebrochen wird, die Atatürk errichtet hat."
+ },
+ "te_annals46.13.f": {
+  "en": "\\\"My father was the muezzin here, and he was fined twice. He used to go up, call it in Turkish as he was told, and come down. Then he stood in the yard and said the old words to the wall, quite low. I learned them from behind the door. Now they say that I may have to call it on Friday in front of everybody. I know it well. I have only ever whispered it.\\\"",
+  "de": "„Mein Vater war hier der Muezzin, und er ist zweimal bestraft worden. Er stieg immer hinauf, rief auf Türkisch, wie man es ihm befohlen hatte, und kam wieder herunter. Dann stand er im Hof und sagte die alten Worte zur Wand, ganz leise. Ich habe sie hinter der Tür gelernt. Jetzt heißt es, ich müsse sie vielleicht am Freitag vor allen rufen. Ich kann sie gut. Ich habe sie nur immer geflüstert.“"
+ },
+ "te_annals46.13.t": {
+  "en": "The Call to Prayer",
+  "de": "Der Gebetsruf"
+ },
+ "te_annals46.14.a": {
+  "en": "Nine of them, and three from the losing side.",
+  "de": "Neun, und drei davon von den Verlierern."
+ },
+ "te_annals46.14.b": {
+  "en": "One president. Somebody has to decide.",
+  "de": "Ein Präsident. Irgendjemand muss entscheiden."
+ },
+ "te_annals46.14.c": {
+  "en": "Nine, but all of them from the winning party.",
+  "de": "Neun, aber alle von der Siegerpartei."
+ },
+ "te_annals46.14.d": {
+  "en": "Uruguay has been thinking about presidents. It has had strong ones and would like to have no more of them. The two large parties have agreed on a new constitution in which nine people would do the president's work together. Six would come from the party that wins and three from the party that loses. The chair would go around among the winners. The voters are to decide this month. Critics ask who will answer the telephone when there is a fire.",
+  "de": "Uruguay hat über Präsidenten nachgedacht. Es hatte starke und möchte keine mehr davon. Die beiden großen Parteien haben sich auf eine neue Verfassung geeinigt, nach der neun Personen gemeinsam die Arbeit des Präsidenten erledigen würden. Sechs kämen aus der Partei, die gewinnt, und drei aus der Partei, die verliert. Den Vorsitz würden die Gewinner der Reihe nach führen. Die Wähler sollen noch diesen Monat entscheiden. Kritiker fragen, wer ans Telefon geht, wenn es brennt."
+ },
+ "te_annals46.14.f": {
+  "en": "A joke going around the cafés on the avenue.\\nNine councillors are in a boat and it begins to sink. The chairman asks for a motion. The majority is for bailing and the minority is for swimming. A compromise is found, which is to form a committee on boats. An old man at the next table has heard it. \\\"Laugh,\\\" he says. \\\"I have lived under one man who made up his mind very quickly.\\\"",
+  "de": "Ein Witz, der in den Cafés an der Avenida umgeht.\\nNeun Ratsmitglieder sitzen in einem Boot, und es beginnt zu sinken. Der Vorsitzende bittet um einen Antrag. Die Mehrheit ist für Schöpfen, die Minderheit für Schwimmen. Man findet einen Kompromiss, nämlich einen Ausschuss für Bootsfragen zu bilden. Ein alter Mann am Nebentisch hat es gehört. „Lacht nur“, sagt er. „Ich habe unter einem Mann gelebt, der sich sehr schnell entschieden hat.“"
+ },
+ "te_annals46.14.t": {
+  "en": "A Country Without a President",
+  "de": "Ein Land ohne Präsidenten"
+ },
+ "te_annals46.15.a": {
+  "en": "Every family gets its land, as we promised.",
+  "de": "Jede Familie bekommt ihr Land, wie versprochen."
+ },
+ "te_annals46.15.b": {
+  "en": "Get them land, and pay the owners what it is worth.",
+  "de": "Land beschaffen und die Eigentümer nach Wert bezahlen."
+ },
+ "te_annals46.15.c": {
+  "en": "Build houses in the towns. We need workers there.",
+  "de": "In den Städten Häuser bauen. Dort brauchen wir Arbeiter."
+ },
+ "te_annals46.15.d": {
+  "en": "Finland gave up Karelia, and the people of Karelia came with us. More than four hundred thousand of them left their farms behind. The law promises them land, and the soldiers who came home as well. To find it, the state takes fields and forest from large estates, parishes and companies, and pays with bonds that prices are eating up. The owners say that this is robbery with a receipt. Cutting good farms into small ones will cost us some grain as well.",
+  "de": "Finnland hat Karelien abgetreten, und die Menschen Kareliens sind mit uns gegangen. Mehr als vierhunderttausend von ihnen haben ihre Höfe zurückgelassen. Das Gesetz verspricht ihnen Land, und den heimgekehrten Soldaten ebenso. Um es zu beschaffen, nimmt der Staat Felder und Wald von Großgütern, Kirchengemeinden und Gesellschaften und zahlt mit Obligationen, die die Teuerung auffrisst. Die Eigentümer sagen, das sei Raub mit Quittung. Gute Höfe in kleine zu zerschneiden, wird uns auch etwas Getreide kosten."
+ },
+ "te_annals46.15.f": {
+  "en": "Lot 17. Four hectares of field, nine of forest, a share in the ditch.\\nGiven to a family of six from Salmi parish, with one horse and two cows. They have built the sauna and live in it. The house will come next, if there are nails.\\nThe former owner came by and said where the field floods. Then he stood for a while.\\nThe grandmother asks if the lake has a name. She had another one and would like to know what to call this.",
+  "de": "Los 17. Vier Hektar Acker, neun Wald, ein Anteil am Graben.\\nZugeteilt einer sechsköpfigen Familie aus der Gemeinde Salmi, mit einem Pferd und zwei Kühen. Sie haben die Sauna gebaut und wohnen darin. Als Nächstes kommt das Haus, wenn es Nägel gibt.\\nDer frühere Eigentümer kam vorbei und sagte, wo das Feld unter Wasser steht. Dann blieb er noch eine Weile stehen.\\nDie Großmutter fragt, ob der See einen Namen hat. Sie hatte einen anderen und wüsste gern, wie sie diesen nennen soll."
+ },
+ "te_annals46.15.t": {
+  "en": "Land for the Karelians",
+  "de": "Land für die Karelier"
+ },
+ "te_annals46.16.a": {
+  "en": "Discharge them. They can wait in the camps.",
+  "de": "Entlassen. Sie können in den Lagern warten."
+ },
+ "te_annals46.16.b": {
+  "en": "They served us. Give them houses, work and passports.",
+  "de": "Sie haben uns gedient. Häuser, Arbeit und Pässe für sie."
+ },
+ "te_annals46.16.c": {
+  "en": "Tell Jakarta to let Ambon go.",
+  "de": "Jakarta sagen, es soll Ambon ziehen lassen."
+ },
+ "te_annals46.16.d": {
+  "en": "The Dutch army in the Indies had soldiers from the Moluccas, and they fought for us to the end. Indonesia is free now, and they will not serve it. They want a republic of their own on Ambon, and Jakarta has sent troops against it. We have brought 12,500 of them, with their wives and children, to Rotterdam. Everyone has been told that it is for a few months. The barracks that stand empty were camps in the war.",
+  "de": "Die niederländische Armee in Indien hatte Soldaten von den Molukken, und sie haben bis zuletzt für uns gekämpft. Indonesien ist jetzt frei, und dem wollen sie nicht dienen. Sie wollen eine eigene Republik auf Ambon, und Jakarta hat Truppen dagegen geschickt. Wir haben 12.500 von ihnen mit ihren Frauen und Kindern nach Rotterdam gebracht. Allen wurde gesagt, es sei für ein paar Monate. Die Baracken, die leer stehen, waren im Krieg Lager."
+ },
+ "te_annals46.16.f": {
+  "en": "Notice handed out on the gangway.\\nWelcome to the Netherlands. You will go by bus. Keep your children by the hand.\\nYou are discharged from the army as of today. Your sergeant has the papers.\\nThere is a stove in each room. Coal is given out on Tuesdays.\\nYou don't need to look for work, as your stay is temporary.\\nA word is written at the bottom in pencil, in a child's hand. It is the Malay for snow, with a question mark.",
+  "de": "Merkblatt, an der Gangway verteilt.\\nWillkommen in den Niederlanden. Sie fahren mit dem Bus. Nehmen Sie Ihre Kinder an die Hand.\\nSie sind mit dem heutigen Tag aus der Armee entlassen. Ihr Sergeant hat die Papiere.\\nIn jedem Zimmer steht ein Ofen. Kohle wird dienstags ausgegeben.\\nSie brauchen keine Arbeit zu suchen, da Ihr Aufenthalt vorübergehend ist.\\nUnten steht mit Bleistift ein Wort, in Kinderschrift. Es ist das malaiische Wort für Schnee, mit einem Fragezeichen."
+ },
+ "te_annals46.16.t": {
+  "en": "The Soldiers From Ambon",
+  "de": "Die Soldaten aus Ambon"
+ },
+ "te_annals46.17.a": {
+  "en": "We have no colonies. We have provinces.",
+  "de": "Wir haben keine Kolonien. Wir haben Provinzen."
+ },
+ "te_annals46.17.b": {
+  "en": "Then the people in them are citizens, all of them.",
+  "de": "Dann sind die Menschen dort Staatsbürger, alle."
+ },
+ "te_annals46.17.c": {
+  "en": "A colony is nothing to be ashamed of. Keep the word.",
+  "de": "Eine Kolonie ist keine Schande. Das Wort bleibt."
+ },
+ "te_annals46.17.d": {
+  "en": "The United Nations has begun to ask about colonies, and Portugal has been looking for an answer. The ministry of colonies has found one. We have none. A law would turn Angola, Mozambique and the rest into overseas provinces, as much a part of Portugal as the Algarve. Very little else would change there. A few thousand Africans have papers that make them citizens, and millions have not. Some officers in Lisbon ask whether a province can have people in it who aren't citizens.",
+  "de": "Die Vereinten Nationen haben begonnen, nach Kolonien zu fragen, und Portugal hat nach einer Antwort gesucht. Das Kolonialministerium hat eine gefunden. Wir haben keine. Ein Gesetz würde Angola, Mosambik und den Rest in Überseeprovinzen verwandeln, ebenso Teil Portugals wie die Algarve. Sonst würde sich dort sehr wenig ändern. Ein paar Tausend Afrikaner haben Papiere, die sie zu Staatsbürgern machen, Millionen haben keine. Einige Offiziere in Lissabon fragen, ob in einer Provinz Menschen leben können, die keine Staatsbürger sind."
+ },
+ "te_annals46.17.f": {
+  "en": "Circular to all offices.\\nFrom the first of the month the word \\\"colony\\\" is not to be used. Write \\\"province\\\". For \\\"colonial\\\" write \\\"overseas\\\". The Colonial School, the Colonial Garden and the Colonial Bulletin have new names, listed below. Stamps in stock may be used up. Forms in stock may be used up, if the word is crossed out with a ruler.\\nThe rules on labor are not affected.",
+  "de": "Rundschreiben an alle Dienststellen.\\nAb dem Ersten des Monats ist das Wort „Kolonie“ nicht mehr zu verwenden. Man schreibe „Provinz“. Statt „kolonial“ schreibe man „überseeisch“. Die Kolonialschule, der Kolonialgarten und das Kolonialbulletin haben neue Namen, siehe unten. Vorrätige Stempel dürfen aufgebraucht werden. Vorrätige Vordrucke dürfen aufgebraucht werden, wenn das Wort mit dem Lineal durchgestrichen wird.\\nDie Arbeitsvorschriften sind nicht betroffen."
+ },
+ "te_annals46.17.t": {
+  "en": "No More Colonies",
+  "de": "Keine Kolonien mehr"
+ },
+ "te_annals46.18.a": {
+  "en": "Repeal it, and pass a law on repeat offenders.",
+  "de": "Aufheben und ein Gesetz über Wiederholungstäter erlassen."
+ },
+ "te_annals46.18.b": {
+  "en": "Repeal it, and give them land and schools.",
+  "de": "Aufheben und ihnen Land und Schulen geben."
+ },
+ "te_annals46.18.c": {
+  "en": "Repeal it, and put nothing in its place.",
+  "de": "Aufheben, und nichts an seine Stelle setzen."
+ },
+ "te_annals46.18.d": {
+  "en": "In 1871 the British wrote a law that made whole communities criminals by birth. Thirteen million people in India are under it today, in well over a hundred communities. Grown men have to report to the police every week and may not travel without a pass, whether or not they have ever done anything. The law is to go. The provinces' police chiefs want another that would let them watch anyone convicted more than once. Most of those to be released have no land and no schooling.",
+  "de": "1871 erließen die Briten ein Gesetz, das ganze Gemeinschaften durch Geburt zu Verbrechern machte. Dreizehn Millionen Menschen in Indien stehen heute darunter, in weit über hundert Gemeinschaften. Erwachsene Männer müssen sich jede Woche bei der Polizei melden und dürfen ohne Pass nicht reisen, ob sie je etwas getan haben oder nicht. Das Gesetz soll fallen. Die Polizeichefs der Provinzen wollen ein anderes, das ihnen erlaubt, jeden zu überwachen, der mehr als einmal verurteilt wurde. Die meisten, die freikommen sollen, haben weder Land noch Schulbildung."
+ },
+ "te_annals46.18.f": {
+  "en": "Register of a police station, one page.\\nName. Father's name. Tribe. Offense: none. Reported Monday. Reported Monday. Reported Monday. Absent, wife in labor, warned. Reported Monday.\\nSon entered at the age of fifteen. Offense: none. Reported Monday.\\nThe page goes back to 1931. In the column for remarks somebody wrote, in the third year, \\\"Quiet man. Mends our chairs.\\\"",
+  "de": "Meldebuch einer Polizeiwache, eine Seite.\\nName. Name des Vaters. Stamm. Vergehen: keines. Montag gemeldet. Montag gemeldet. Montag gemeldet. Abwesend, Frau in den Wehen, verwarnt. Montag gemeldet.\\nSohn mit fünfzehn Jahren eingetragen. Vergehen: keines. Montag gemeldet.\\nDie Seite reicht bis 1931 zurück. In der Spalte für Bemerkungen hat jemand im dritten Jahr geschrieben: „Stiller Mann. Flickt unsere Stühle.“"
+ },
+ "te_annals46.18.t": {
+  "en": "Born Criminals",
+  "de": "Als Verbrecher geboren"
+ },
+ "te_annals46.19.a": {
+  "en": "Carry it out, tribe by tribe.",
+  "de": "Durchführen, Stamm für Stamm."
+ },
+ "te_annals46.19.b": {
+  "en": "We signed treaties. We will keep them.",
+  "de": "Wir haben Verträge unterzeichnet. Wir halten sie."
+ },
+ "te_annals46.19.c": {
+  "en": "Only where the tribe itself votes for it.",
+  "de": "Nur wo der Stamm selbst dafür stimmt."
+ },
+ "te_annals46.19.d": {
+  "en": "The House has passed a resolution on the Indian tribes, and the Senate has agreed. It says that they should be freed from federal supervision as soon as possible, and it names the first of them. What would end is the recognition of the tribe itself. With it would go the clinics, the schools and the protection of its land, which could then be taxed and sold. Much of that land is good timber. The treaties had promised all this for good. Most of the tribes have not been asked.",
+  "de": "Das Repräsentantenhaus hat eine Resolution über die Indianerstämme angenommen, und der Senat hat zugestimmt. Darin heißt es, sie sollten so bald wie möglich aus der Bundesaufsicht entlassen werden, und die ersten werden genannt. Enden würde die Anerkennung des Stammes selbst. Mit ihr verschwänden die Kliniken, die Schulen und der Schutz seines Landes, das dann besteuert und verkauft werden könnte. Viel von diesem Land trägt gutes Nutzholz. Die Verträge hatten all dies für immer versprochen. Die meisten Stämme sind nicht gefragt worden."
+ },
+ "te_annals46.19.f": {
+  "en": "A woman speaks at a hearing in Wisconsin.\\n\\\"We have a sawmill. We have a hospital, and we pay for it from the sawmill. We cut so much each year, and the forest is as big as it was when my grandfather signed. You say that this will make us free. I have read it three times and I can't find the part where we get something. I would like you to show me the page.\\\"",
+  "de": "Eine Frau spricht bei einer Anhörung in Wisconsin.\\n„Wir haben ein Sägewerk. Wir haben ein Krankenhaus, und wir bezahlen es aus dem Sägewerk. Wir schlagen jedes Jahr so und so viel, und der Wald ist so groß wie damals, als mein Großvater unterschrieb. Sie sagen, das macht uns frei. Ich habe es dreimal gelesen und finde die Stelle nicht, an der wir etwas bekommen. Ich möchte, dass Sie mir die Seite zeigen.“"
+ },
+ "te_annals46.19.t": {
+  "en": "The End of the Tribes",
+  "de": "Das Ende der Stämme"
+ },
+ "te_annals46.2.a": {
+  "en": "Pass the code. Wages stay where they are.",
+  "de": "Das Gesetzbuch annehmen. Die Löhne bleiben."
+ },
+ "te_annals46.2.b": {
+  "en": "Pass the code, and raise the lowest wages by a fifth.",
+  "de": "Annehmen und die niedrigsten Löhne um ein Fünftel erhöhen."
+ },
+ "te_annals46.2.c": {
+  "en": "Wait for them to go back to work.",
+  "de": "Warten, bis sie wieder zur Arbeit gehen."
+ },
+ "te_annals46.2.d": {
+  "en": "The labor code for the overseas territories has been before parliament for years. Dockers, railwaymen and clerks across French West Africa have now gone on strike to have it passed. It would cut the working week from 48 hours to 40, give paid leave and let unions bargain. The unions also want the lowest wages raised by a fifth, so that nobody takes home less for working shorter hours. The trading companies say that they can afford neither.",
+  "de": "Das Arbeitsgesetzbuch für die überseeischen Territorien liegt seit Jahren beim Parlament. Nun sind Hafenarbeiter, Eisenbahner und Büroangestellte in ganz Französisch-Westafrika in den Streik getreten, damit es verabschiedet wird. Es würde die Arbeitswoche von 48 auf 40 Stunden verkürzen, bezahlten Urlaub gewähren und den Gewerkschaften Tarifverhandlungen erlauben. Die Gewerkschaften wollen außerdem die niedrigsten Löhne um ein Fünftel angehoben sehen, damit niemand für kürzere Arbeit weniger nach Hause bringt. Die Handelsgesellschaften sagen, sie könnten sich weder das eine noch das andere leisten."
+ },
+ "te_annals46.2.f": {
+  "en": "Heard at a union meeting in Dakar.\\n\\\"They work forty hours in Marseille and forty-eight here. It is the same crane.\\\"\\n\\\"If they cut the hours and leave the wage, I go home with less. My wife can count.\\\"\\n\\\"The foreman says that he is with us. He said it very quietly.\\\"\\n\\\"Who feeds the children on the third day? I want that written down first.\\\"\\n\\\"Put the railway on the list. Without the railway they will just wait.\\\"",
+  "de": "Auf einer Gewerkschaftsversammlung in Dakar gehört.\\n„In Marseille arbeiten sie vierzig Stunden und hier achtundvierzig. Es ist derselbe Kran.“\\n„Wenn sie die Stunden kürzen und den Lohn so lassen, gehe ich mit weniger nach Hause. Meine Frau kann rechnen.“\\n„Der Vorarbeiter sagt, er steht auf unserer Seite. Er hat es sehr leise gesagt.“\\n„Wer ernährt die Kinder am dritten Tag? Das will ich zuerst aufgeschrieben haben.“\\n„Setzt die Eisenbahn auf die Liste. Ohne die Eisenbahn warten die einfach ab.“"
+ },
+ "te_annals46.2.t": {
+  "en": "The Forty-Hour Week",
+  "de": "Die Vierzigstundenwoche"
+ },
+ "te_annals46.20.a": {
+  "en": "Move the families. They can hold the islands for us.",
+  "de": "Die Familien verlegen. Sie halten die Inseln für uns."
+ },
+ "te_annals46.20.b": {
+  "en": "Send police and a supply ship. Leave the families at home.",
+  "de": "Polizei und Versorgungsschiff schicken. Familien bleiben daheim."
+ },
+ "te_annals46.20.c": {
+  "en": "Leave the islands as they are.",
+  "de": "Die Inseln lassen, wie sie sind."
+ },
+ "te_annals46.20.d": {
+  "en": "There are islands in the High Arctic where no Canadian lives, and American airmen come and go. Officials in Ottawa would like to see people there. They propose to take some Inuit families from Inukjuak, where hunting has been poor, and land them about 2,000 kilometers to the north. The families would be told that the game is plentiful and that they can come home after two years. They have never lived where the sun is gone for months. A police post with a ship to supply it would cost far more.",
+  "de": "In der Hohen Arktis gibt es Inseln, auf denen kein Kanadier lebt und wo amerikanische Flieger kommen und gehen. Beamte in Ottawa möchten dort Menschen sehen. Sie schlagen vor, einige Inuit-Familien aus Inukjuak, wo die Jagd schlecht war, mitzunehmen und etwa 2.000 Kilometer weiter nördlich an Land zu setzen. Den Familien würde man sagen, es gebe reichlich Wild und sie könnten nach zwei Jahren heimkehren. Sie haben noch nie dort gelebt, wo die Sonne monatelang fort ist. Ein Polizeiposten mit einem Versorgungsschiff würde weit mehr kosten."
+ },
+ "te_annals46.20.f": {
+  "en": "A woman remembers.\\n\\\"They said there would be animals. They said that we would all be together. On the ship they told us that some would go to one place and some to another, and the women began to cry, and then the dogs. They left us on a beach of stones. We had tents. It got dark in November and stayed dark. After two years my father asked about going home. They said that he could, if he found somebody else to take his place.\\\"",
+  "de": "Eine Frau erinnert sich.\\n„Sie sagten, es gebe Tiere. Sie sagten, wir würden alle beisammen sein. Auf dem Schiff erklärten sie uns, manche kämen an den einen Ort und manche an einen anderen, und die Frauen fingen an zu weinen, und dann die Hunde. Sie ließen uns an einem steinigen Strand zurück. Wir hatten Zelte. Im November wurde es dunkel und blieb dunkel. Nach zwei Jahren fragte mein Vater, wie es mit der Heimkehr stehe. Sie sagten, er könne fahren, wenn er jemand anderen finde, der seinen Platz einnimmt.“"
+ },
+ "te_annals46.20.t": {
+  "en": "Families Moved North",
+  "de": "Familien nach Norden verlegt"
+ },
+ "te_annals46.21.a": {
+  "en": "Two hundred miles, and everything that swims in them.",
+  "de": "Zweihundert Meilen, und alles, was darin schwimmt."
+ },
+ "te_annals46.21.b": {
+  "en": "Three miles are enough. We need friends with navies.",
+  "de": "Drei Meilen reichen. Wir brauchen Freunde mit Flotten."
+ },
+ "te_annals46.21.c": {
+  "en": "Claim a little more, and sell licenses to fish there.",
+  "de": "Etwas mehr beanspruchen und Fischereilizenzen verkaufen."
+ },
+ "te_annals46.21.d": {
+  "en": "Foreign ships are fishing and whaling off our coast, and by the old rule there is nothing to be done about it. A country owns the sea for three miles, which is as far as a cannon once could shoot. Our lawyers propose to claim two hundred. They found the figure on a map in a magazine, which showed how far out the neutral zone of the last war had run. No other country has ever asked for so much. The great naval powers will not like it.",
+  "de": "Fremde Schiffe fischen und jagen Wale vor unserer Küste, und nach der alten Regel lässt sich nichts dagegen tun. Einem Land gehört das Meer drei Meilen weit, so weit, wie einst eine Kanone schießen konnte. Unsere Juristen schlagen vor, zweihundert zu beanspruchen. Die Zahl haben sie auf einer Karte in einer Illustrierten gefunden, die zeigte, wie weit die neutrale Zone im letzten Krieg hinausreichte. Noch nie hat ein Land so viel verlangt. Den großen Seemächten wird das nicht gefallen."
+ },
+ "te_annals46.21.f": {
+  "en": "\\\"Three miles I can see. What's at two hundred?\\\"\\n\\\"Water.\\\"\\n\\\"And how will they know that it's ours?\\\"\\n\\\"We'll tell them.\\\"\\n\\\"Who will? There's the one patrol boat, and Hernández is painting it.\\\"\\n\\\"They will have it in writing.\\\"\\n\\\"Well, I am for it. My father used to fill the boat before breakfast. Now there are lights out there all night, like a town.\\\"",
+  "de": "„Drei Meilen kann ich sehen. Was ist bei zweihundert?“\\n„Wasser.“\\n„Und woher sollen die wissen, dass es unseres ist?“\\n„Wir sagen es ihnen.“\\n„Wer denn? Es gibt das eine Patrouillenboot, und Hernández streicht es gerade.“\\n„Sie bekommen es schriftlich.“\\n„Na, ich bin dafür. Mein Vater hatte das Boot vor dem Frühstück voll. Jetzt sind da draußen die ganze Nacht Lichter, wie eine Stadt.“"
+ },
+ "te_annals46.21.t": {
+  "en": "Two Hundred Miles",
+  "de": "Zweihundert Meilen"
+ },
+ "te_annals46.22.a": {
+  "en": "Close them all, from midnight.",
+  "de": "Alle schließen, ab Mitternacht."
+ },
+ "te_annals46.22.b": {
+  "en": "Leave them open. The tables pay for hospitals.",
+  "de": "Offen lassen. Die Spieltische bezahlen Krankenhäuser."
+ },
+ "te_annals46.22.c": {
+  "en": "Spare the spa hotels and close the rest.",
+  "de": "Die Kurhotels verschonen, den Rest schließen."
+ },
+ "te_annals46.22.d": {
+  "en": "Brazil has about seventy casinos, and the best singers in the country sing in them. The church wants them closed. So, it is said, does the President's wife. A decree lies ready that would end all gambling at midnight. About 55,000 people work in them as waiters, croupiers, cooks and musicians, and they would be out of work tomorrow. The states would lose what they take from the tables. Some deputies would spare a few hotels at the hot springs.",
+  "de": "Brasilien hat etwa siebzig Kasinos, und die besten Sänger des Landes treten dort auf. Die Kirche will sie geschlossen sehen. Die Frau des Präsidenten, heißt es, auch. Ein Dekret liegt bereit, das um Mitternacht jedes Glücksspiel beenden würde. Etwa 55.000 Menschen arbeiten dort als Kellner, Croupiers, Köche und Musiker, und sie stünden morgen ohne Arbeit da. Den Bundesstaaten ginge verloren, was sie von den Spieltischen einnehmen. Einige Abgeordnete würden ein paar Hotels an den Thermalquellen verschonen."
+ },
+ "te_annals46.22.f": {
+  "en": "At the roulette table nearest the door a man had won eleven times and would not leave. The band had been told to stop at midnight, and the bandleader had taken off his watch and put it in the piano. A cook came out in her apron to look at the chandeliers. She had worked under them for nine years, she said, and had never seen them from this side. At ten past twelve somebody asked the croupier what he would do now. He was still holding the ball.",
+  "de": "Am Roulettetisch gleich bei der Tür hatte ein Mann elfmal gewonnen und wollte nicht gehen. Der Kapelle hatte man gesagt, um Mitternacht sei Schluss, und der Kapellmeister hatte seine Uhr abgenommen und ins Klavier gelegt. Eine Köchin kam in der Schürze heraus, um sich die Kronleuchter anzusehen. Neun Jahre habe sie darunter gearbeitet, sagte sie, und sie noch nie von dieser Seite gesehen. Um zehn nach zwölf fragte jemand den Croupier, was er nun tun werde. Er hielt noch immer die Kugel in der Hand."
+ },
+ "te_annals46.22.t": {
+  "en": "The Last Night of the Casinos",
+  "de": "Die letzte Nacht der Kasinos"
+ },
+ "te_annals46.23.a": {
+  "en": "A kingdom, and the king can wait.",
+  "de": "Ein Königreich, und der König kann warten."
+ },
+ "te_annals46.23.b": {
+  "en": "Talk to Don Juan. He may be worth something abroad.",
+  "de": "Mit Don Juan reden. Im Ausland kann er nützen."
+ },
+ "te_annals46.23.c": {
+  "en": "The Movement needs no king, now or later.",
+  "de": "Die Bewegung braucht keinen König, jetzt nicht und später nicht."
+ },
+ "te_annals46.23.d": {
+  "en": "Spain has no king, and the government would like it to be a kingdom. A law is to be put to the vote. It would make the head of state ruler for life and let him name a king to follow him, when he sees fit. The royal heir, Don Juan, lives by the sea in Portugal and has written against it. The men of the Falange did not fight for any king. Abroad it is hoped that the whole question will end in something easier to shake hands with.",
+  "de": "Spanien hat keinen König, und die Regierung möchte, dass es ein Königreich ist. Ein Gesetz soll zur Abstimmung gestellt werden. Es würde das Staatsoberhaupt auf Lebenszeit zum Herrscher machen und ihm erlauben, einen König als Nachfolger zu benennen, wann es ihm passt. Der Thronerbe, Don Juan, lebt in Portugal am Meer und hat dagegen geschrieben. Die Männer der Falange haben für keinen König gekämpft. Im Ausland, so hofft man, endet die ganze Frage in etwas, dem man leichter die Hand geben kann."
+ },
+ "te_annals46.23.f": {
+  "en": "The ballot paper asks whether the citizen approves of the law. It has a space for yes. In the village school the teacher sits behind the glass bowl with two guards and the list. A man asks who the king will be. The teacher says that it isn't known yet. He asks when it will be known. The teacher says that this isn't known either. The man thinks about it, votes, and has his ration card stamped to show that he did.",
+  "de": "Der Stimmzettel fragt, ob der Bürger dem Gesetz zustimmt. Er hat ein Feld für Ja. In der Dorfschule sitzt der Lehrer hinter der Glasschale, mit zwei Polizisten und der Liste. Ein Mann fragt, wer der König sein wird. Der Lehrer sagt, das sei noch nicht bekannt. Der Mann fragt, wann es bekannt sein werde. Der Lehrer sagt, auch das sei nicht bekannt. Der Mann denkt darüber nach, stimmt ab und lässt sich die Lebensmittelkarte stempeln, zum Beweis, dass er es getan hat."
+ },
+ "te_annals46.23.t": {
+  "en": "A Kingdom Without a King",
+  "de": "Ein Königreich ohne König"
+ },
+ "te_annals46.24.a": {
+  "en": "Crown the grandson. He is the king now.",
+  "de": "Den Enkel krönen. Er ist jetzt der König."
+ },
+ "te_annals46.24.b": {
+  "en": "Bring the king home, and share the government.",
+  "de": "Den König zurückholen und die Regierung teilen."
+ },
+ "te_annals46.24.c": {
+  "en": "Send the uncles to talk to him, and some money.",
+  "de": "Die Onkel zum Reden schicken, und etwas Geld."
+ },
+ "te_annals46.24.d": {
+  "en": "King Tribhuvan set out this morning to shoot tigers, with his sons and a picnic. On the way his cars turned in at the gate of the Indian embassy, and it was closed behind them. He is a king who signs what the Rana prime ministers put before him, as his fathers did for a hundred years. One small grandson was left behind in the palace. India will not give the others back. In Delhi they would like to see the king, his Congress party and the Ranas share a government.",
+  "de": "König Tribhuvan ist heute Morgen mit seinen Söhnen und einem Picknick aufgebrochen, um Tiger zu schießen. Unterwegs bogen seine Wagen durch das Tor der indischen Botschaft ein, und es wurde hinter ihnen geschlossen. Er ist ein König, der unterschreibt, was die Premierminister aus dem Haus Rana ihm vorlegen, wie es seine Väter hundert Jahre lang taten. Ein kleiner Enkel blieb im Palast zurück. Indien wird die anderen nicht herausgeben. In Delhi möchte man den König, seine Kongresspartei und die Ranas in einer gemeinsamen Regierung sehen."
+ },
+ "te_annals46.24.f": {
+  "en": "Report of the officer of the escort.\\nWe were told the hunt would go by the embassy road, which is not the way to any tiger. His Majesty drove himself. At the gate he sounded his horn twice, and it opened at once. The crown prince waved to us. We waited for an hour. Then a servant came out with the lunch baskets and said that we should eat them, as it would be a pity. I have brought back the baskets and count all of them correct.",
+  "de": "Bericht des Offiziers der Eskorte.\\nMan sagte uns, die Jagd gehe über die Botschaftsstraße, die zu keinem Tiger führt. Seine Majestät fuhr selbst. Am Tor hupte er zweimal, und es öffnete sich sofort. Der Kronprinz winkte uns zu. Wir warteten eine Stunde. Dann kam ein Diener mit den Proviantkörben heraus und sagte, wir sollten sie essen, es wäre sonst schade. Ich habe die Körbe zurückgebracht und vollzählig befunden."
+ },
+ "te_annals46.24.t": {
+  "en": "The King's Hunting Trip",
+  "de": "Der Jagdausflug des Königs"
+ },
+ "te_annals46.25.a": {
+  "en": "Put it to the men, and let them answer.",
+  "de": "Den Männern vorlegen und sie antworten lassen."
+ },
+ "te_annals46.25.b": {
+  "en": "Campaign for it in every valley.",
+  "de": "In jedem Tal dafür werben."
+ },
+ "te_annals46.25.c": {
+  "en": "Let each canton decide for itself.",
+  "de": "Jeder Kanton soll selbst entscheiden."
+ },
+ "te_annals46.25.d": {
+  "en": "Women in Switzerland work, pay taxes and manage farms, and they can't vote. The federal council has proposed to let them. It needs the consent of the voters and the cantons, and all the voters are men. Nobody expects it to pass. In the small valleys they still vote by raising a hand in the square, and say that there is no room for more hands. Two or three cantons in the west would let women vote at home, whatever the country decides.",
+  "de": "Die Frauen in der Schweiz arbeiten, zahlen Steuern und führen Höfe, und wählen dürfen sie nicht. Der Bundesrat hat vorgeschlagen, es ihnen zu erlauben. Dafür braucht es die Zustimmung der Stimmberechtigten und der Kantone, und alle Stimmberechtigten sind Männer. Niemand erwartet, dass die Vorlage angenommen wird. In den kleinen Tälern stimmt man noch mit erhobener Hand auf dem Dorfplatz ab und sagt, für mehr Hände sei kein Platz. Zwei oder drei Kantone im Westen würden die Frauen bei sich wählen lassen, was immer das Land entscheidet."
+ },
+ "te_annals46.25.f": {
+  "en": "Overheard at a polling place, by the women serving the coffee.\\n\\\"I'm for it, but my wife says she has enough to do.\\\"\\n\\\"Did you ask her, or did you tell her?\\\"\\n\\\"If they come to the assembly, who will cook on Sundays?\\\"\\n\\\"Mine runs the post office. I vote on her wages.\\\"\\n\\\"So what will you put?\\\"\\n\\\"It's a secret ballot.\\\"\\n\\\"Your wife is standing behind you.\\\"",
+  "de": "In einem Wahllokal mitgehört, von den Frauen, die den Kaffee ausschenken.\\n„Ich bin dafür, aber meine Frau sagt, sie hat genug zu tun.“\\n„Hast du sie gefragt oder ihr das gesagt?“\\n„Wenn die an die Landsgemeinde kommen, wer kocht dann am Sonntag?“\\n„Meine führt das Postamt. Ich stimme über ihren Lohn ab.“\\n„Und was schreibst du nun hin?“\\n„Die Wahl ist geheim.“\\n„Deine Frau steht hinter dir.“"
+ },
+ "te_annals46.25.t": {
+  "en": "The Men Vote",
+  "de": "Die Männer stimmen ab"
+ },
+ "te_annals46.26.a": {
+  "en": "Find it, bring it back, and prosecute nobody.",
+  "de": "Finden, zurückbringen und niemanden anklagen."
+ },
+ "te_annals46.26.b": {
+  "en": "Find them, and put them before a judge.",
+  "de": "Die Täter finden und vor einen Richter stellen."
+ },
+ "te_annals46.26.c": {
+  "en": "Stop the search. It was theirs to begin with.",
+  "de": "Die Suche einstellen. Er gehörte von Anfang an ihnen."
+ },
+ "te_annals46.26.d": {
+  "en": "Somebody has stolen the Stone of Scone. It lay under the coronation chair in Westminster Abbey for 650 years, since Edward I carried it off from Scotland, and on Christmas morning it was gone. There are scratches across the floor and a wristwatch left behind. The police have closed the border with Scotland, which hasn't been done in four centuries, and are searching the cars. In Glasgow they are singing about it. It weighs as much as two men and can't have gone far.",
+  "de": "Jemand hat den Stein von Scone gestohlen. 650 Jahre lang lag er unter dem Krönungsstuhl in der Westminster Abbey, seit Eduard I. ihn aus Schottland fortgeschafft hatte, und am Weihnachtsmorgen war er fort. Auf dem Boden sind Kratzspuren, und eine Armbanduhr ist liegen geblieben. Die Polizei hat die Grenze zu Schottland geschlossen, was seit vier Jahrhunderten nicht mehr geschehen ist, und durchsucht die Autos. In Glasgow singt man davon. Er wiegt so viel wie zwei Männer und kann nicht weit gekommen sein."
+ },
+ "te_annals46.26.f": {
+  "en": "Items handed in to the police since Christmas Day:\\n- A stone, from a garden in Perth. Too small.\\n- A stone, from a lady in Leeds, who says that it hums.\\n- Eleven letters confessing to the theft, four of them from the same man.\\n- A drawing of the thieves, by a boy of seven. All of them have beards and one is a horse.\\n- A stone, left on the steps of the police station at night, with a note that says \\\"Not this one either.\\\"",
+  "de": "Seit dem ersten Weihnachtstag bei der Polizei abgegeben:\\n- Ein Stein aus einem Garten in Perth. Zu klein.\\n- Ein Stein von einer Dame in Leeds, die sagt, er summe.\\n- Elf Briefe, in denen der Diebstahl gestanden wird, vier davon vom selben Mann.\\n- Eine Zeichnung der Diebe von einem siebenjährigen Jungen. Alle haben Bärte, und einer ist ein Pferd.\\n- Ein Stein, nachts auf den Stufen der Polizeiwache abgelegt, mit einem Zettel: „Der hier auch nicht.“"
+ },
+ "te_annals46.26.t": {
+  "en": "The Stolen Stone",
+  "de": "Der gestohlene Stein"
+ },
+ "te_annals46.3.a": {
+  "en": "Give the card to those who pass the visit.",
+  "de": "Den Ausweis bekommt, wer den Besuch besteht."
+ },
+ "te_annals46.3.b": {
+  "en": "Anyone who has finished school gets it. No visits.",
+  "de": "Wer die Schule abgeschlossen hat, bekommt ihn. Keine Besuche."
+ },
+ "te_annals46.3.c": {
+  "en": "No card. The law stays as it is.",
+  "de": "Kein Ausweis. Das Gesetz bleibt, wie es ist."
+ },
+ "te_annals46.3.d": {
+  "en": "A Congolese clerk or teacher has no way to be judged under the same law as a Belgian. A draft decree would allow it to those who can show that they live as Belgians do. A commission would visit the home, as it has already done in a few trial cases. It would look at the linen and the silverware, and ask which language the children hear and whether husband and wife eat together. Congolese associations say that a school certificate should be enough.",
+  "de": "Ein kongolesischer Schreiber oder Lehrer hat keine Möglichkeit, nach demselben Recht gerichtet zu werden wie ein Belgier. Ein Dekretentwurf würde das jenen erlauben, die nachweisen können, dass sie wie Belgier leben. Eine Kommission würde die Wohnung besuchen, wie sie es in ein paar Probefällen schon getan hat. Sie würde sich Wäsche und Besteck ansehen und fragen, welche Sprache die Kinder hören und ob Mann und Frau gemeinsam essen. Kongolesische Vereinigungen sagen, ein Schulzeugnis sollte genügen."
+ },
+ "te_annals46.3.f": {
+  "en": "\\\"They came on a Tuesday, three of them, and the lady went straight into the kitchen. My wife had borrowed nothing. I want that understood. They counted the forks. They unfolded the sheets. They asked my son in French what he had eaten at noon, and when he told them they wrote down fish. I have kept the company's books for fourteen years. The chairman shook my hand at the door and said that there would be a letter.\\\"",
+  "de": "„Sie kamen an einem Dienstag, zu dritt, und die Dame ging geradewegs in die Küche. Meine Frau hatte sich nichts geborgt. Das möchte ich klargestellt haben. Sie haben die Gabeln gezählt. Sie haben die Laken auseinandergefaltet. Sie haben meinen Sohn auf Französisch gefragt, was er zu Mittag gegessen habe, und als er es sagte, schrieben sie Fisch auf. Ich führe seit vierzehn Jahren die Bücher der Gesellschaft. Der Vorsitzende gab mir an der Tür die Hand und sagte, es werde ein Brief kommen.“"
+ },
+ "te_annals46.3.t": {
+  "en": "The Silverware Inspection",
+  "de": "Die Besteckkontrolle"
+ },
+ "te_annals46.4.a": {
+  "en": "Dissolve the Løgting. Home rule can come after the election.",
+  "de": "Das Løgting auflösen. Eigenverwaltung nach der Wahl."
+ },
+ "te_annals46.4.b": {
+  "en": "They have voted. Let them go.",
+  "de": "Sie haben abgestimmt. Lasst sie gehen."
+ },
+ "te_annals46.4.c": {
+  "en": "Offer them home rule now, without another vote.",
+  "de": "Jetzt Eigenverwaltung anbieten, ohne neue Abstimmung."
+ },
+ "te_annals46.4.d": {
+  "en": "The Faroe Islands have voted to leave Denmark by 5,660 votes to 5,499. Another 481 papers were blank or spoiled. The islands' parliament, the Løgting, is as divided as the voters, and its speaker takes the result for independence. The King can dissolve it and call an election, which the parties that want to stay expect to win, and we could talk about home rule afterward. We could also accept the count, or offer home rule now and ask nobody to vote again.",
+  "de": "Die Färöer haben mit 5.660 zu 5.499 Stimmen beschlossen, Dänemark zu verlassen. Weitere 481 Zettel waren leer oder ungültig. Das Parlament der Inseln, das Løgting, ist so gespalten wie die Wähler, und sein Präsident wertet das Ergebnis als Entscheidung für die Unabhängigkeit. Der König kann es auflösen und eine Wahl ausschreiben, die die Parteien, die bleiben wollen, zu gewinnen hoffen, und über die Eigenverwaltung könnten wir danach reden. Wir könnten auch die Auszählung anerkennen oder jetzt die Eigenverwaltung anbieten und niemanden noch einmal wählen lassen."
+ },
+ "te_annals46.4.f": {
+  "en": "Papers set aside by the counters:\\n- One with a cross against both answers.\\n- One with a cross against neither, and a drawing of a sheep.\\n- One that says, in a clear hand, that this was not the question.\\n- One signed by all nine men of a fishing boat, who add that they are agreed.\\n- One folded around a receipt for rope.\\nAll of them are void. With the blank papers they come to 481.",
+  "de": "Von den Zählern beiseitegelegte Zettel:\\n- Einer mit einem Kreuz gegen beide Antworten.\\n- Einer mit einem Kreuz gegen keine und der Zeichnung eines Schafs.\\n- Einer, auf dem in sauberer Schrift steht, dies sei nicht die Frage gewesen.\\n- Einer, unterschrieben von allen neun Männern eines Fischerboots, die hinzufügen, sie seien sich einig.\\n- Einer, um eine Quittung für Tauwerk gefaltet.\\nAlle sind ungültig. Mit den leeren Zetteln sind es 481."
+ },
+ "te_annals46.4.t": {
+  "en": "By 161 Votes",
+  "de": "Mit 161 Stimmen"
+ },
+ "te_annals46.5.a": {
+  "en": "Offer them the gold, for all of it.",
+  "de": "Ihnen das Gold anbieten, für die ganze Insel."
+ },
+ "te_annals46.5.b": {
+  "en": "Ask only for a lease on the bases.",
+  "de": "Nur die Pacht der Stützpunkte verlangen."
+ },
+ "te_annals46.5.c": {
+  "en": "The island is Danish. Ask for nothing.",
+  "de": "Die Insel ist dänisch. Nichts verlangen."
+ },
+ "te_annals46.5.d": {
+  "en": "American airmen and weathermen have been in Greenland since 1941, when Denmark was occupied and its envoy in Washington signed an agreement on his own authority. The Danes now ask when we are leaving. Our generals would rather stay. The State Department has drafted an offer for the Danish foreign minister, who is in New York: a hundred million dollars in gold for the whole island. We could also ask only for the land around the bases, on a lease of 99 years.",
+  "de": "Amerikanische Flieger und Meteorologen sind seit 1941 in Grönland, als Dänemark besetzt war und sein Gesandter in Washington aus eigener Vollmacht ein Abkommen unterzeichnete. Nun fragen die Dänen, wann wir abziehen. Unsere Generäle würden lieber bleiben. Das State Department hat ein Angebot an den dänischen Außenminister entworfen, der in New York weilt: hundert Millionen Dollar in Gold für die ganze Insel. Wir könnten auch nur das Land rings um die Stützpunkte verlangen, auf 99 Jahre gepachtet."
+ },
+ "te_annals46.5.f": {
+  "en": "From a planning paper, what the island is good for:\\n- Weather. A storm over its coast is over the North Atlantic shipping lanes two days later.\\n- Airfields. The short way between Moscow and New York passes near it.\\n- Cryolite, which aluminum smelters need. The mine at Ivigtut is the only large one.\\n- About twenty thousand people live there. The paper has no heading for them, and they are entered here.\\n- Ice, which covers more than four-fifths of it and has no known use.",
+  "de": "Aus einem Planungspapier, wozu die Insel gut ist:\\n- Wetter. Ein Sturm über ihrer Küste ist zwei Tage später über den Schifffahrtswegen des Nordatlantiks.\\n- Flugfelder. Der kurze Weg zwischen Moskau und New York führt nahe an ihr vorbei.\\n- Kryolith, den die Aluminiumhütten brauchen. Das Bergwerk in Ivigtut ist das einzige große.\\n- Etwa zwanzigtausend Menschen leben dort. Das Papier hat für sie keine Überschrift, daher stehen sie hier.\\n- Eis, das mehr als vier Fünftel bedeckt und keinen bekannten Nutzen hat."
+ },
+ "te_annals46.5.t": {
+  "en": "A Price for Greenland",
+  "de": "Ein Preis für Grönland"
+ },
+ "te_annals46.6.a": {
+  "en": "We owe the Americans a great deal, but not this.",
+  "de": "Wir schulden den Amerikanern viel, aber nicht das."
+ },
+ "te_annals46.6.b": {
+  "en": "They may lease the bases. The island stays Danish.",
+  "de": "Sie dürfen die Stützpunkte pachten. Die Insel bleibt dänisch."
+ },
+ "te_annals46.6.bases": {
+  "en": "Our foreign minister has brought home a memorandum from the Americans. They want a lease of 99 years on the land around their bases in Greenland. Their airfields and weather stations have been there since 1941, and we had expected them to go home after the war. They offer to pay. The Greenlanders have not been asked.",
+  "de": "Unser Außenminister hat ein Memorandum der Amerikaner mit nach Hause gebracht. Sie wollen das Land rings um ihre Stützpunkte in Grönland auf 99 Jahre pachten. Ihre Flugfelder und Wetterstationen stehen dort seit 1941, und wir hatten erwartet, dass sie nach dem Krieg heimkehren. Sie bieten an zu zahlen. Die Grönländer sind nicht gefragt worden."
+ },
+ "te_annals46.6.c": {
+  "en": "Sell it. We can't guard it, and we can use the gold.",
+  "de": "Verkaufen. Wir können sie nicht schützen, und das Gold hilft."
+ },
+ "te_annals46.6.d": {
+  "en": "Our foreign minister has brought home a memorandum from the Americans. They offer a hundred million dollars in gold for Greenland. If we won't sell, they would take a lease of 99 years on the land around their bases. Their airfields and weather stations have been there since 1941, and we had expected them to go home after the war. The Greenlanders have not been asked.",
+  "de": "Unser Außenminister hat ein Memorandum der Amerikaner mit nach Hause gebracht. Sie bieten hundert Millionen Dollar in Gold für Grönland. Wenn wir nicht verkaufen, würden sie das Land rings um ihre Stützpunkte auf 99 Jahre pachten. Ihre Flugfelder und Wetterstationen stehen dort seit 1941, und wir hatten erwartet, dass sie nach dem Krieg heimkehren. Die Grönländer sind nicht gefragt worden."
+ },
+ "te_annals46.6.f": {
+  "en": "\\\"How large is it?\\\"\\n\\\"About fifty times Denmark.\\\"\\n\\\"And how many people?\\\"\\n\\\"Twenty thousand or so, all along the coast.\\\"\\n\\\"Then what do the Americans want with it?\\\"\\n\\\"The air above it, as far as I can tell.\\\"\\n\\\"Can we lease them that?\\\"\\n\\\"They would need somewhere to land.\\\"",
+  "de": "„Wie groß ist es?“\\n„Ungefähr fünfzigmal so groß wie Dänemark.“\\n„Und wie viele Menschen?“\\n„Zwanzigtausend oder so, alle an der Küste entlang.“\\n„Was wollen dann die Amerikaner damit?“\\n„Die Luft darüber, soweit ich sehe.“\\n„Können wir ihnen die verpachten?“\\n„Sie bräuchten irgendwo einen Platz zum Landen.“"
+ },
+ "te_annals46.6.t": {
+  "en": "The Memorandum From Washington",
+  "de": "Das Memorandum aus Washington"
+ },
+ "te_annals46.7.a": {
+  "en": "Send word to the men at the airfield.",
+  "de": "Den Männern am Flugfeld Bescheid geben."
+ },
+ "te_annals46.7.d": {
+  "en": "Denmark won't part with Greenland, by sale or by lease. Its foreign minister was polite about it. Our airmen and weathermen are still on the island under the agreement of 1941, and nobody in Copenhagen has told them to pack.",
+  "de": "Dänemark will sich von Grönland nicht trennen, weder durch Verkauf noch durch Pacht. Sein Außenminister war dabei höflich. Unsere Flieger und Meteorologen sind nach dem Abkommen von 1941 noch auf der Insel, und niemand in Kopenhagen hat ihnen gesagt, sie sollten packen."
+ },
+ "te_annals46.7.f": {
+  "en": "At the airfield the wind has taken the roof off the mess hall again. Two men lean on the new sheet while a third drives in the nails with his mittens on. The mail plane is nine days late. Inside, by the stove, hangs a calendar from a feed store in Ohio. The days are crossed out up to the middle of last week. Under it the cook has set out every pot that he owns, and the snow is melting into them.",
+  "de": "Auf dem Flugfeld hat der Wind wieder das Dach der Kantine fortgetragen. Zwei Männer stemmen sich gegen das neue Blech, während ein dritter mit Fäustlingen die Nägel einschlägt. Das Postflugzeug ist neun Tage überfällig. Drinnen beim Ofen hängt ein Kalender von einer Futtermittelhandlung in Ohio. Die Tage sind bis Mitte voriger Woche durchgestrichen. Darunter hat der Koch jeden Topf aufgestellt, den er besitzt, und der Schnee schmilzt hinein."
+ },
+ "te_annals46.7.leased": {
+  "en": "Denmark has agreed to a lease on our bases in Greenland. The island stays Danish, and our planes, weather stations and troops stay where they are. The first payment has been made. Denmark asks that its flag fly beside ours at each of the airfields.",
+  "de": "Dänemark hat der Pacht für unsere Stützpunkte in Grönland zugestimmt. Die Insel bleibt dänisch, und unsere Flugzeuge, Wetterstationen und Truppen bleiben, wo sie sind. Die erste Zahlung ist geleistet. Dänemark bittet darum, dass seine Flagge auf jedem Flugfeld neben der unseren weht."
+ },
+ "te_annals46.7.sold": {
+  "en": "Denmark has sold us Greenland. The gold has been moved to its account, and the island is ours, with its ice, its airfields and some twenty thousand people who were Danish subjects last week. The Department of the Interior asks which of its offices is to answer their letters.",
+  "de": "Dänemark hat uns Grönland verkauft. Das Gold ist auf sein Konto gebracht, und die Insel gehört uns, mit ihrem Eis, ihren Flugfeldern und etwa zwanzigtausend Menschen, die vorige Woche noch dänische Untertanen waren. Das Innenministerium fragt, welches seiner Ämter ihre Briefe beantworten soll."
+ },
+ "te_annals46.7.t": {
+  "en": "Copenhagen's Answer",
+  "de": "Die Antwort aus Kopenhagen"
+ },
+ "te_annals46.8.a": {
+  "en": "Keep it. We need the children and the money.",
+  "de": "Beibehalten. Wir brauchen die Kinder und das Geld."
+ },
+ "te_annals46.8.b": {
+  "en": "The war is over. Strike the tax out.",
+  "de": "Der Krieg ist vorbei. Die Steuer streichen."
+ },
+ "te_annals46.8.c": {
+  "en": "Replace it with allowances for mothers.",
+  "de": "Durch Beihilfen für Mütter ersetzen."
+ },
+ "te_annals46.8.d": {
+  "en": "Since November 1941 men of 20 to 50 and women of 20 to 45 who have no children have paid a tax on their wages. It was raised to 6 percent in 1944, and parents of one or two now pay a little as well. The war is over, and many of those who pay lost a husband, a wife or the years in which they would have had a child. The planners would like to keep the money. Allowances for mothers would do more, and would cost us instead.",
+  "de": "Seit November 1941 zahlen Männer von 20 bis 50 und Frauen von 20 bis 45 Jahren, die keine Kinder haben, eine Steuer auf ihren Lohn. 1944 wurde sie auf 6% erhöht, und auch Eltern von einem oder zwei Kindern zahlen jetzt ein wenig. Der Krieg ist vorbei, und viele, die zahlen, haben den Mann, die Frau oder die Jahre verloren, in denen sie ein Kind bekommen hätten. Die Planer möchten das Geld behalten. Beihilfen für Mütter würden mehr bewirken und stattdessen uns etwas kosten."
+ },
+ "te_annals46.8.f": {
+  "en": "\\\"We have been married for six years, and he was away for four of them. Now he sleeps in the day and I work in the day. They take it out at the pay office, before I see the envelope. The girl at the window is sorry about it, because she pays it too. I asked her how long it goes on. She looked it up for me, and said that in my case it would be until I am forty-five.\\\"",
+  "de": "„Wir sind seit sechs Jahren verheiratet, und vier davon war er fort. Jetzt schläft er am Tag, und ich arbeite am Tag. Sie ziehen es im Lohnbüro ab, bevor ich die Tüte sehe. Dem Mädchen am Schalter tut es leid, sie zahlt es ja auch. Ich habe sie gefragt, wie lange das so geht. Sie hat für mich nachgesehen und gesagt, in meinem Fall, bis ich fünfundvierzig bin.“"
+ },
+ "te_annals46.8.poland": {
+  "en": "Since the first of January grown men and women who are unmarried or have no children have paid more income tax than their neighbors. Poland lost about a sixth of its people in the war, and the government wants cradles filled. Many of those who pay lost a husband, a wife or the years in which they would have had a child. Allowances for mothers would do more, and would cost us instead.",
+  "de": "Seit dem ersten Januar zahlen erwachsene Männer und Frauen, die unverheiratet sind oder keine Kinder haben, mehr Einkommensteuer als ihre Nachbarn. Polen hat im Krieg etwa ein Sechstel seiner Menschen verloren, und die Regierung will volle Wiegen sehen. Viele, die zahlen, haben den Mann, die Frau oder die Jahre verloren, in denen sie ein Kind bekommen hätten. Beihilfen für Mütter würden mehr bewirken und stattdessen uns etwas kosten."
+ },
+ "te_annals46.8.t": {
+  "en": "The Childless Pay Six Percent",
+  "de": "Kinderlose zahlen sechs Prozent"
+ },
+ "te_annals46.9.a": {
+  "en": "Half of it, over thirty years.",
+  "de": "Die Hälfte, über dreißig Jahre."
+ },
+ "te_annals46.9.b": {
+  "en": "A small fund, for those in real need.",
+  "de": "Ein kleiner Fonds für die wirklich Bedürftigen."
+ },
+ "te_annals46.9.c": {
+  "en": "Nobody can be paid back for a war.",
+  "de": "Für einen Krieg kann man niemanden entschädigen."
+ },
+ "te_annals46.9.d": {
+  "en": "Some families came through the war with a house and a workshop. Others were bombed out, or were driven from the east with what they could carry, and many of them still live in barracks. A bill before the Bundestag would value all the property that survived and take half of it, in installments over thirty years, for those who lost theirs. Farmers and factory owners call it confiscation. A smaller fund would spare them and leave most of the claims unpaid.",
+  "de": "Manche Familien haben den Krieg mit Haus und Werkstatt überstanden. Andere wurden ausgebombt oder aus dem Osten vertrieben, mit dem, was sie tragen konnten, und viele von ihnen leben noch in Baracken. Ein Gesetzentwurf vor dem Bundestag würde das gesamte erhaltene Vermögen schätzen und die Hälfte davon in Raten über dreißig Jahre einziehen, für jene, die ihres verloren haben. Bauern und Fabrikbesitzer nennen das Enteignung. Ein kleinerer Fonds würde sie verschonen und die meisten Ansprüche unbezahlt lassen."
+ },
+ "te_annals46.9.f": {
+  "en": "Claim for loss. Sheet 3, household goods.\\nKitchen, complete. Sewing machine, Singer, bought in 1931. Four beds with bedding. Eleven hens.\\nForty fruit trees, pears and plums. Officer's note: trees are land, see Sheet 5.\\nOne bicycle. Officer's note: two were claimed on Sheet 2.\\nOne piano, which was not ours. We were keeping it for the Levy family and nobody came for it. Officer's note: not claimable. Ask the claimant for the address.",
+  "de": "Schadensantrag. Blatt 3, Hausrat.\\nKüche, vollständig. Nähmaschine, Singer, 1931 gekauft. Vier Betten mit Bettzeug. Elf Hennen.\\nVierzig Obstbäume, Birnen und Pflaumen. Vermerk des Beamten: Bäume sind Grundvermögen, siehe Blatt 5.\\nEin Fahrrad. Vermerk des Beamten: Auf Blatt 2 wurden zwei geltend gemacht.\\nEin Klavier, das nicht unseres war. Wir haben es für die Familie Levy aufbewahrt, und niemand hat es abgeholt. Vermerk des Beamten: nicht erstattungsfähig. Antragsteller nach der Anschrift fragen."
+ },
+ "te_annals46.9.t": {
+  "en": "The Equalization of Burdens",
+  "de": "Der Lastenausgleich"
+ },
+ "te_annals46_a_fifth_more": {
+  "en": "A Fifth More Pay",
+  "de": "Ein Fünftel mehr Lohn"
+ },
+ "te_annals46_a_fifth_more_desc": {
+  "en": "The lowest wages rose by a fifth when the hours were cut.",
+  "de": "Die niedrigsten Löhne wurden um ein Fünftel erhöht, als die Arbeitszeit gekürzt wurde."
+ },
+ "te_annals46_ambon_quarrel": {
+  "en": "The Quarrel Over Ambon",
+  "de": "Der Streit um Ambon"
+ },
+ "te_annals46_ambon_quarrel_desc": {
+  "en": "We asked Jakarta to give up Ambon, and it took offense.",
+  "de": "Wir haben Jakarta gebeten, Ambon aufzugeben, und man hat es übel genommen."
+ },
+ "te_annals46_arctic_posts": {
+  "en": "Arctic Police Posts",
+  "de": "Polizeiposten in der Arktis"
+ },
+ "te_annals46_arctic_posts_desc": {
+  "en": "Police and a supply ship keep up our claim to the northern islands.",
+  "de": "Polizei und ein Versorgungsschiff halten unseren Anspruch auf die nördlichen Inseln aufrecht."
+ },
+ "te_annals46_by_canton": {
+  "en": "Votes for Women by Canton",
+  "de": "Frauenwahlrecht je nach Kanton"
+ },
+ "te_annals46_by_canton_desc": {
+  "en": "Women vote in a few western cantons, and nowhere else.",
+  "de": "Frauen wählen in einigen Kantonen im Westen und sonst nirgends."
+ },
+ "te_annals46_by_consent": {
+  "en": "Termination by Consent",
+  "de": "Termination mit Zustimmung"
+ },
+ "te_annals46_by_consent_desc": {
+  "en": "A tribe's recognition ends only if its members vote for it, and few do.",
+  "de": "Die Anerkennung eines Stammes endet nur, wenn seine Mitglieder dafür stimmen, und das tun wenige."
+ },
+ "te_annals46_camps": {
+  "en": "The Moluccan Camps",
+  "de": "Die Molukkerlager"
+ },
+ "te_annals46_camps_desc": {
+  "en": "Moluccan soldiers and their families wait in camps for a journey home that nobody is planning.",
+  "de": "Molukkische Soldaten und ihre Familien warten in Lagern auf eine Heimreise, die niemand plant."
+ },
+ "te_annals46_casinos_few": {
+  "en": "Casinos at the Springs Only",
+  "de": "Kasinos nur an den Quellen"
+ },
+ "te_annals46_casinos_few_desc": {
+  "en": "The casinos in the city are closed. Those at the hot springs are full.",
+  "de": "Die Kasinos in der Stadt sind geschlossen. Die an den Thermalquellen sind voll."
+ },
+ "te_annals46_casinos_shut": {
+  "en": "The Casinos Closed",
+  "de": "Die Kasinos geschlossen"
+ },
+ "te_annals46_casinos_shut_desc": {
+  "en": "Waiters, croupiers and musicians are looking for other work.",
+  "de": "Kellner, Croupiers und Musiker suchen sich andere Arbeit."
+ },
+ "te_annals46_childless_tax": {
+  "en": "Tax on the Childless",
+  "de": "Steuer für Kinderlose"
+ },
+ "te_annals46_childless_tax_desc": {
+  "en": "The wartime tax on people without children is still collected.",
+  "de": "Die Kriegssteuer für Menschen ohne Kinder wird weiter erhoben."
+ },
+ "te_annals46_citizens_overseas": {
+  "en": "Citizens Overseas",
+  "de": "Staatsbürger in Übersee"
+ },
+ "te_annals46_citizens_overseas_desc": {
+  "en": "Everyone here is a citizen of Portugal and can't be made to work.",
+  "de": "Jeder hier ist Staatsbürger Portugals und darf nicht zur Arbeit gezwungen werden."
+ },
+ "te_annals46_cleared_land": {
+  "en": "Cleared Land Given Out",
+  "de": "Gerodetes Land verteilt"
+ },
+ "te_annals46_cleared_land_desc": {
+  "en": "Local farmers have taken over the land cleared for groundnuts.",
+  "de": "Hiesige Bauern haben das für Erdnüsse gerodete Land übernommen."
+ },
+ "te_annals46_clearing": {
+  "en": "The Groundnut Army",
+  "de": "Die Erdnussarmee"
+ },
+ "te_annals46_clearing_desc": {
+  "en": "Tractors are clearing bush here, and the hands come from the farms nearby.",
+  "de": "Traktoren roden hier den Busch, und die Arbeiter kommen von den Höfen der Umgebung."
+ },
+ "te_annals46_dissolved": {
+  "en": "A Vote Set Aside",
+  "de": "Eine übergangene Abstimmung"
+ },
+ "te_annals46_dissolved_desc": {
+  "en": "The King dissolved the Faroese parliament after its islands voted to leave.",
+  "de": "Der König hat das färöische Parlament aufgelöst, nachdem die Inseln für den Austritt gestimmt hatten."
+ },
+ "te_annals46_envoys": {
+  "en": "Envoys to the Embassy",
+  "de": "Gesandte zur Botschaft"
+ },
+ "te_annals46_envoys_desc": {
+  "en": "The king is still abroad, and the palace keeps sending him uncles.",
+  "de": "Der König ist noch immer außer Landes, und der Palast schickt ihm fortwährend Onkel."
+ },
+ "te_annals46_equal_before_the_judge": {
+  "en": "Equal Before the Judge",
+  "de": "Gleich vor dem Richter"
+ },
+ "te_annals46_equal_before_the_judge_desc": {
+  "en": "Anyone here who has finished school is tried under the same law as a Belgian.",
+  "de": "Wer hier die Schule abgeschlossen hat, steht vor Gericht unter demselben Recht wie ein Belgier."
+ },
+ "te_annals46_ezan_arabic": {
+  "en": "The Call in Arabic",
+  "de": "Der Gebetsruf auf Arabisch"
+ },
+ "te_annals46_ezan_arabic_desc": {
+  "en": "The minarets are heard in Arabic again.",
+  "de": "Von den Minaretten ist wieder Arabisch zu hören."
+ },
+ "te_annals46_ezan_turkish": {
+  "en": "The Call in Turkish",
+  "de": "Der Gebetsruf auf Türkisch"
+ },
+ "te_annals46_ezan_turkish_desc": {
+  "en": "Calling to prayer in Arabic is still punished.",
+  "de": "Wer auf Arabisch zum Gebet ruft, wird noch immer bestraft."
+ },
+ "te_annals46_ezan_unpunished": {
+  "en": "A Law Nobody Enforces",
+  "de": "Ein Gesetz, das keiner durchsetzt"
+ },
+ "te_annals46_ezan_unpunished_desc": {
+  "en": "The law forbids the call in Arabic, and the police don't hear it.",
+  "de": "Das Gesetz verbietet den Ruf auf Arabisch, und die Polizei hört ihn nicht."
+ },
+ "te_annals46_gambling_banned": {
+  "en": "Gambling Banned",
+  "de": "Glücksspiel verboten"
+ },
+ "te_annals46_gambling_banned_desc": {
+  "en": "The roulette wheels have been sold or sunk.",
+  "de": "Die Rouletteräder sind verkauft oder versenkt."
+ },
+ "te_annals46_hardship_fund": {
+  "en": "War Hardship Fund",
+  "de": "Härtefonds für Kriegsopfer"
+ },
+ "te_annals46_hardship_fund_desc": {
+  "en": "A small fund helps those whom the war left with least.",
+  "de": "Ein kleiner Fonds hilft denen, denen der Krieg am wenigsten gelassen hat."
+ },
+ "te_annals46_home_rule": {
+  "en": "Faroese Home Rule",
+  "de": "Färöische Eigenverwaltung"
+ },
+ "te_annals46_home_rule_desc": {
+  "en": "The islands keep most of their taxes and run their own affairs.",
+  "de": "Die Inseln behalten den Großteil ihrer Steuern und regeln ihre Angelegenheiten selbst."
+ },
+ "te_annals46_infant_king": {
+  "en": "The Infant King",
+  "de": "Der Kinderkönig"
+ },
+ "te_annals46_infant_king_desc": {
+  "en": "A small boy wears the crown, and no other country has recognized him.",
+  "de": "Ein kleiner Junge trägt die Krone, und kein anderes Land hat ihn anerkannt."
+ },
+ "te_annals46_kingdom": {
+  "en": "A Kingdom Without a King",
+  "de": "Ein Königreich ohne König"
+ },
+ "te_annals46_kingdom_desc": {
+  "en": "Spain is a kingdom by law, and its king is to be named later.",
+  "de": "Spanien ist laut Gesetz ein Königreich, und sein König wird später benannt."
+ },
+ "te_annals46_labor_code": {
+  "en": "The Overseas Labor Code",
+  "de": "Das Arbeitsgesetzbuch für Übersee"
+ },
+ "te_annals46_labor_code_desc": {
+  "en": "The working week is 40 hours here, with paid leave and the right to bargain.",
+  "de": "Die Arbeitswoche hat hier 40 Stunden, mit bezahltem Urlaub und dem Recht auf Tarifverhandlungen."
+ },
+ "te_annals46_land_and_schools": {
+  "en": "Land and Schools for the Released",
+  "de": "Land und Schulen für die Entlassenen"
+ },
+ "te_annals46_land_and_schools_desc": {
+  "en": "Communities once listed as criminal are getting fields and schoolrooms.",
+  "de": "Gemeinschaften, die einst als verbrecherisch geführt wurden, bekommen Felder und Klassenzimmer."
+ },
+ "te_annals46_leased": {
+  "en": "American Bases in Greenland",
+  "de": "Amerikanische Stützpunkte in Grönland"
+ },
+ "te_annals46_leased_desc": {
+  "en": "Foreign planes land in Greenland, and we learn of it afterward.",
+  "de": "Fremde Flugzeuge landen in Grönland, und wir erfahren es hinterher."
+ },
+ "te_annals46_let_them_go": {
+  "en": "The Faroes Let Go",
+  "de": "Die Färöer entlassen"
+ },
+ "te_annals46_let_them_go_desc": {
+  "en": "Denmark accepted a vote that it had lost by 161 papers.",
+  "de": "Dänemark hat eine Abstimmung hingenommen, die es mit 161 Zetteln verloren hatte."
+ },
+ "te_annals46_letters_printed": {
+  "en": "The Minister’s Letters",
+  "de": "Die Briefe des Ministers"
+ },
+ "te_annals46_letters_printed_desc": {
+  "en": "The minister gave the bishops' letters to the newspapers as he left.",
+  "de": "Der Minister hat beim Abschied die Briefe der Bischöfe den Zeitungen gegeben."
+ },
+ "te_annals46_licences": {
+  "en": "Fishing Licenses",
+  "de": "Fischereilizenzen"
+ },
+ "te_annals46_licences_desc": {
+  "en": "Foreign boats pay us to fish off our coast.",
+  "de": "Fremde Boote zahlen uns dafür, vor unserer Küste zu fischen."
+ },
+ "te_annals46_local_farmers": {
+  "en": "Loans to Local Farmers",
+  "de": "Kredite für hiesige Bauern"
+ },
+ "te_annals46_local_farmers_desc": {
+  "en": "The farmers here have been lent money for seed, tools and wells.",
+  "de": "Den Bauern hier wurde Geld für Saatgut, Werkzeug und Brunnen geliehen."
+ },
+ "te_annals46_means_test": {
+  "en": "Free Care for Poor Mothers",
+  "de": "Kostenlose Versorgung für arme Mütter"
+ },
+ "te_annals46_means_test_desc": {
+  "en": "Mothers and children are treated free if the family earns little.",
+  "de": "Mütter und Kinder werden kostenlos behandelt, wenn die Familie wenig verdient."
+ },
+ "te_annals46_men_said_no": {
+  "en": "The Men Said No",
+  "de": "Die Männer sagten Nein"
+ },
+ "te_annals46_men_said_no_desc": {
+  "en": "Swiss men voted against letting Swiss women vote.",
+  "de": "Die Schweizer Männer haben dagegen gestimmt, die Schweizer Frauen wählen zu lassen."
+ },
+ "te_annals46_mothers_grants": {
+  "en": "Allowances for Mothers",
+  "de": "Beihilfen für Mütter"
+ },
+ "te_annals46_mothers_grants_desc": {
+  "en": "The state pays mothers for each child.",
+  "de": "Der Staat zahlt Müttern für jedes Kind."
+ },
+ "te_annals46_moved_north": {
+  "en": "Families in the High Arctic",
+  "de": "Familien in der Hohen Arktis"
+ },
+ "te_annals46_moved_north_desc": {
+  "en": "Inuit families were landed on the northern islands and have not been taken home.",
+  "de": "Inuit-Familien wurden auf den nördlichen Inseln an Land gesetzt und nicht heimgebracht."
+ },
+ "te_annals46_new_farms": {
+  "en": "Small Farms for Karelians",
+  "de": "Kleine Höfe für Karelier"
+ },
+ "te_annals46_new_farms_desc": {
+  "en": "Karelians and veterans are clearing small farms of their own.",
+  "de": "Karelier und Kriegsheimkehrer roden eigene kleine Höfe."
+ },
+ "te_annals46_new_streets": {
+  "en": "Houses for Karelians",
+  "de": "Häuser für Karelier"
+ },
+ "te_annals46_new_streets_desc": {
+  "en": "Karelian farmers live in new streets in the towns and work in the factories.",
+  "de": "Karelische Bauern wohnen in neuen Straßen in den Städten und arbeiten in den Fabriken."
+ },
+ "te_annals46_nine": {
+  "en": "The Council of Nine",
+  "de": "Der Rat der Neun"
+ },
+ "te_annals46_nine_desc": {
+  "en": "Nine people share the president's work, and three of them lost the election.",
+  "de": "Neun Personen teilen sich die Arbeit des Präsidenten, und drei von ihnen haben die Wahl verloren."
+ },
+ "te_annals46_offenders_law": {
+  "en": "Watching Repeat Offenders",
+  "de": "Überwachung von Wiederholungstätern"
+ },
+ "te_annals46_offenders_law_desc": {
+  "en": "The old list of criminal tribes is gone, and a new list of offenders has many of the same names.",
+  "de": "Die alte Liste der Verbrecherstämme ist fort, und auf der neuen Liste der Straftäter stehen viele derselben Namen."
+ },
+ "te_annals46_oilseed_farms": {
+  "en": "The Kongwa Farms",
+  "de": "Die Farmen von Kongwa"
+ },
+ "te_annals46_oilseed_farms_desc": {
+  "en": "The last attempt worked, and groundnuts are shipped from here at last.",
+  "de": "Der letzte Versuch ist geglückt, und endlich werden von hier Erdnüsse verschifft."
+ },
+ "te_annals46_one_president": {
+  "en": "One President",
+  "de": "Ein Präsident"
+ },
+ "te_annals46_one_president_desc": {
+  "en": "The country kept its president when it might have had nine.",
+  "de": "Das Land hat seinen Präsidenten behalten, obwohl es neun hätte haben können."
+ },
+ "te_annals46_one_roll": {
+  "en": "One Roll Overseas",
+  "de": "Eine Wählerliste in Übersee"
+ },
+ "te_annals46_one_roll_desc": {
+  "en": "Africans and settlers choose their deputies together, and those deputies now hold the balance in Paris.",
+  "de": "Afrikaner und Siedler wählen ihre Abgeordneten gemeinsam, und diese sind jetzt in Paris das Zünglein an der Waage."
+ },
+ "te_annals46_own_losses": {
+  "en": "No Equalization",
+  "de": "Kein Lastenausgleich"
+ },
+ "te_annals46_own_losses_desc": {
+  "en": "The bombed out and the expelled were told to manage by themselves.",
+  "de": "Den Ausgebombten und Vertriebenen wurde gesagt, sie sollten selbst zurechtkommen."
+ },
+ "te_annals46_provinces": {
+  "en": "Overseas Provinces",
+  "de": "Überseeprovinzen"
+ },
+ "te_annals46_provinces_desc": {
+  "en": "The colonies have been renamed, and our delegates can say that there are none.",
+  "de": "Die Kolonien sind umbenannt, und unsere Delegierten können sagen, es gebe keine."
+ },
+ "te_annals46_scheme_kept": {
+  "en": "Free Care for Mothers",
+  "de": "Kostenlose Versorgung für Mütter"
+ },
+ "te_annals46_scheme_kept_desc": {
+  "en": "Mothers and children are treated free, whatever the family earns.",
+  "de": "Mütter und Kinder werden kostenlos behandelt, ganz gleich, was die Familie verdient."
+ },
+ "te_annals46_settled_soldiers": {
+  "en": "Moluccan Veterans Settled",
+  "de": "Molukkische Veteranen angesiedelt"
+ },
+ "te_annals46_settled_soldiers_desc": {
+  "en": "The Moluccan soldiers have houses, work and passports.",
+  "de": "Die molukkischen Soldaten haben Häuser, Arbeit und Pässe."
+ },
+ "te_annals46_shared_burden": {
+  "en": "Equalization of Burdens",
+  "de": "Lastenausgleich"
+ },
+ "te_annals46_shared_burden_desc": {
+  "en": "Owners whose property survived the war are paying half its value to those who lost theirs.",
+  "de": "Wessen Eigentum den Krieg überstanden hat, der zahlt die Hälfte seines Werts an jene, die ihres verloren haben."
+ },
+ "te_annals46_shared_cabinet": {
+  "en": "A Shared Cabinet",
+  "de": "Ein geteiltes Kabinett"
+ },
+ "te_annals46_shared_cabinet_desc": {
+  "en": "The king is home, and the Ranas share the ministries with his friends.",
+  "de": "Der König ist wieder da, und die Ranas teilen sich die Ministerien mit seinen Freunden."
+ },
+ "te_annals46_sold": {
+  "en": "Greenland Sold",
+  "de": "Grönland verkauft"
+ },
+ "te_annals46_sold_desc": {
+  "en": "The government sold most of the kingdom's land for gold.",
+  "de": "Die Regierung hat den größten Teil des Landes im Königreich für Gold verkauft."
+ },
+ "te_annals46_still_colonies": {
+  "en": "Colonies by Name",
+  "de": "Kolonien beim Namen"
+ },
+ "te_annals46_still_colonies_desc": {
+  "en": "We still call them colonies, and other delegates ask about them.",
+  "de": "Wir nennen sie noch immer Kolonien, und andere Delegierte fragen nach ihnen."
+ },
+ "te_annals46_stone_back": {
+  "en": "The Stone Returned",
+  "de": "Der Stein ist zurück"
+ },
+ "te_annals46_stone_back_desc": {
+  "en": "The Stone of Scone is back in the Abbey, mended with cement.",
+  "de": "Der Stein von Scone ist wieder in der Abbey, mit Zement geflickt."
+ },
+ "te_annals46_stone_gone": {
+  "en": "The Stone in Scotland",
+  "de": "Der Stein in Schottland"
+ },
+ "te_annals46_stone_gone_desc": {
+  "en": "The Stone of Scone is somewhere in Scotland, and nobody in London is looking for it.",
+  "de": "Der Stein von Scone ist irgendwo in Schottland, und niemand in London sucht nach ihm."
+ },
+ "te_annals46_strikes": {
+  "en": "Strikes for the Labor Code",
+  "de": "Streiks für das Arbeitsgesetzbuch"
+ },
+ "te_annals46_strikes_desc": {
+  "en": "Dockers, railwaymen and plantation hands stop work again and again.",
+  "de": "Hafenarbeiter, Eisenbahner und Plantagenarbeiter legen immer wieder die Arbeit nieder."
+ },
+ "te_annals46_struck_off": {
+  "en": "Struck Off the Register",
+  "de": "Aus dem Meldebuch gestrichen"
+ },
+ "te_annals46_struck_off_desc": {
+  "en": "Thirteen million people no longer report to the police.",
+  "de": "Dreizehn Millionen Menschen melden sich nicht mehr bei der Polizei."
+ },
+ "te_annals46_talks_in_estoril": {
+  "en": "Talks With Don Juan",
+  "de": "Gespräche mit Don Juan"
+ },
+ "te_annals46_talks_in_estoril_desc": {
+  "en": "Envoys have been seen at the house of the royal heir in Portugal.",
+  "de": "Gesandte sind am Haus des Thronerben in Portugal gesehen worden."
+ },
+ "te_annals46_termination": {
+  "en": "Termination",
+  "de": "Termination"
+ },
+ "te_annals46_termination_desc": {
+  "en": "Tribes named by Congress are losing their recognition, and their land can be sold.",
+  "de": "Vom Kongress benannte Stämme verlieren ihre Anerkennung, und ihr Land darf verkauft werden."
+ },
+ "te_annals46_the_card": {
+  "en": "Equality by Inspection",
+  "de": "Gleichheit nach Inspektion"
+ },
+ "te_annals46_the_card_desc": {
+  "en": "Congolese who want equal rights must first show an official their kitchen.",
+  "de": "Kongolesen, die gleiche Rechte wollen, müssen zuerst einem Beamten ihre Küche zeigen."
+ },
+ "te_annals46_three_miles": {
+  "en": "Three Miles of Sea",
+  "de": "Drei Meilen Meer"
+ },
+ "te_annals46_three_miles_desc": {
+  "en": "Foreign fleets fish just outside the three miles that we claim.",
+  "de": "Fremde Flotten fischen knapp außerhalb der drei Meilen, die wir beanspruchen."
+ },
+ "te_annals46_treaty_greenland": {
+  "en": "The Greenland Bases",
+  "de": "Die Stützpunkte in Grönland"
+ },
+ "te_annals46_trial_plot": {
+  "en": "Groundnut Trial Farm",
+  "de": "Erdnuss-Versuchsfarm"
+ },
+ "te_annals46_trial_plot_desc": {
+  "en": "Agricultural officers are finding out what grows here.",
+  "de": "Landwirtschaftsbeamte finden heraus, was hier wächst."
+ },
+ "te_annals46_tt_ask_for_bases": {
+  "en": "Denmark will be asked to lease the land around the bases. If it agrees, we pay.",
+  "de": "Dänemark wird gebeten, das Land rings um die Stützpunkte zu verpachten. Stimmt es zu, zahlen wir."
+ },
+ "te_annals46_tt_ask_nothing": {
+  "en": "Denmark keeps Greenland and isn't asked.",
+  "de": "Dänemark behält Grönland und wird nicht gefragt."
+ },
+ "te_annals46_tt_ask_to_buy": {
+  "en": "Denmark will be asked to sell Greenland, or to lease the bases. If it agrees, we pay.",
+  "de": "Dänemark wird gebeten, Grönland zu verkaufen oder die Stützpunkte zu verpachten. Stimmt es zu, zahlen wir."
+ },
+ "te_annals46_tt_greenland_sold": {
+  "en": "#v Greenland#! becomes American.",
+  "de": "#v Grönland#! wird amerikanisch."
+ },
+ "te_annals46_tt_groundnuts": {
+  "en": "In four years we will see what came of it.",
+  "de": "In vier Jahren werden wir sehen, was daraus geworden ist."
+ },
+ "te_annals46_tt_no_rolls": {
+  "en": "The voting rules overseas stay as they are.",
+  "de": "Die Wahlregeln in Übersee bleiben, wie sie sind."
+ },
+ "te_annals46_tt_one_roll": {
+  "en": "Settlers and Africans vote for the same deputies everywhere.",
+  "de": "Siedler und Afrikaner wählen überall dieselben Abgeordneten."
+ },
+ "te_annals46_tt_two_rolls": {
+  "en": "In Equatorial Africa, Cameroon and Madagascar the settlers vote for deputies of their own. West Africa and Togo have one roll.",
+  "de": "In Äquatorialafrika, Kamerun und Madagaskar wählen die Siedler eigene Abgeordnete. Westafrika und Togo haben eine gemeinsame Wählerliste."
+ },
+ "te_annals46_two_hundred_miles": {
+  "en": "Two Hundred Miles of Sea",
+  "de": "Zweihundert Meilen Meer"
+ },
+ "te_annals46_two_hundred_miles_desc": {
+  "en": "Foreign boats are told to leave, as far out as our one patrol boat can go.",
+  "de": "Fremde Boote werden fortgeschickt, so weit hinaus, wie unser einziges Patrouillenboot kommt."
+ },
+ "te_annals46_winners_council": {
+  "en": "The Winners’ Council",
+  "de": "Der Rat der Sieger"
+ },
+ "te_annals46_winners_council_desc": {
+  "en": "The winning party fills all nine seats, and the other half of the country has none.",
+  "de": "Die Siegerpartei besetzt alle neun Sitze, und die andere Hälfte des Landes hat keinen."
+ },
+ "te_annals46_written_off": {
+  "en": "The Groundnut Scandal",
+  "de": "Der Erdnussskandal"
+ },
+ "te_annals46_written_off_desc": {
+  "en": "The government spent a fortune on peanuts and has none to show.",
+  "de": "Die Regierung hat ein Vermögen für Erdnüsse ausgegeben und hat keine vorzuweisen."
+ }
+}
