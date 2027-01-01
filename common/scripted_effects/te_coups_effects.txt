@@ -5,9 +5,15 @@
 #   te_coup_paid       the country whose Regime Change operation here is fully
 #                      operational, for 45 days (covert_warfare_effects.txt renews it)
 #   te_coup_reason     why the army's last coup began, 1 to 5 (te_coup.1's text)
+#   te_coup_war_old    the last lost war was an earlier government's; until the next one
+#                      (te_coup_lost_war)
+#   te_coup_war_ending a Regime Change was enforced here, and its war may not be over yet
+#   te_coup_campaign_old  two years after a change of government: the long campaign was
+#                      an earlier government's
 #   te_rec_new         five years after a coup, a revolution or a secession
 #   te_rec_vote_gone   the coup ended the vote here, and it hasn't come back
-#   te_rec_coup_seen   the coup whose modifier still runs has been dealt with
+#   te_rec_coup_seen   1: the coup whose modifier still runs has been dealt with;
+#                      2: and another has begun since
 #   te_rec_ruler_before  who ruled while the coup entry was open
 # Lists on the refused country, of countries:
 #   te_rec_sponsors    paid for the coup that is running
@@ -72,6 +78,8 @@ te_rec_open = {
 	if = {
 		limit = { te_coup_on = yes }
 		set_variable = { name = te_rec_new days = 1825 }
+		set_variable = te_coup_war_old
+		set_variable = { name = te_coup_campaign_old days = 730 }
 		te_rec_clear_list = { LIST = te_rec_settled }
 		te_rec_clear_list = { LIST = te_rec_turned_down }
 		# Whoever paid for it can't refuse it.
@@ -98,7 +106,7 @@ te_rec_clear_list = {
 }
 
 # Scope: country, monthly. A coup that won is known by the base game's modifier, so
-# one that an event stages with it counts too. Where a monarch still reigns, a coup
+# one that an event stages with it counts too. Where the same ruler stays, a coup
 # only changed the ministers: nobody abroad has a new government to refuse, unless
 # it ended the vote.
 te_rec_watch_coups = {
@@ -115,6 +123,15 @@ te_rec_watch_coups = {
 		if = {
 			limit = { exists = var:coup_sponsor }
 			add_to_variable_list = { name = te_rec_sponsors target = var:coup_sponsor }
+		}
+		# A second coup while the first one's modifier runs: the base game's mark of a
+		# win, which lasts a year, tells whether this one wins as well.
+		if = {
+			limit = {
+				has_variable = te_rec_coup_seen
+				NOT = { has_variable = coup_aftermath_var }
+			}
+			set_variable = { name = te_rec_coup_seen value = 2 }
 		}
 	}
 	if = {
@@ -139,17 +156,32 @@ te_rec_watch_coups = {
 	if = {
 		limit = {
 			has_modifier = modifier_government_recently_couped
-			NOT = { has_variable = te_rec_coup_seen }
+			OR = {
+				NOT = { has_variable = te_rec_coup_seen }
+				AND = {
+					var:te_rec_coup_seen ?= 2
+					has_variable = coup_aftermath_var
+				}
+			}
 		}
-		set_variable = te_rec_coup_seen
+		set_variable = { name = te_rec_coup_seen value = 1 }
 		if = {
 			limit = {
-				OR = {
-					country_has_monarchy_law = no
-					AND = {
-						# Not exists = var:...: a ruler the coup removed may be gone altogether.
-						has_variable = te_rec_ruler_before
-						NOT = { var:te_rec_ruler_before ?= ruler }
+				# Not exists = var:...: a ruler the coup removed may be gone altogether.
+				trigger_if = {
+					limit = { has_variable = te_rec_ruler_before }
+					NOT = { var:te_rec_ruler_before ?= ruler }
+				}
+				# Over within the month, or staged by an event: nobody noted who ruled. The laws
+				# under which the base game seats the winner (ip4_coup_victory_government_effects).
+				trigger_else = {
+					OR = {
+						has_law = law_type:law_parliamentary_republic
+						has_law = law_type:law_presidential_republic
+						has_law = law_type:law_council_republic
+						has_law = law_type:law_corporate_state
+						has_law = law_type:law_colonial_administration
+						has_gov_regency = yes
 					}
 				}
 			}

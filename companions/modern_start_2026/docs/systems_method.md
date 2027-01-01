@@ -77,10 +77,11 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
 |---|---|---|
 | A person in space, and in orbit | Russia (Gagarin, 1961) | United States, China: the only others to launch their own crews |
 | Moon landing | United States (Apollo 11, 1969) | nobody |
-| Deep-space probe | United States (Pioneer 10, past Jupiter in 1973) | Russia, China, Japan, India, and Germany, France, Italy and Britain for Europe's agency [4] |
+| Deep-space probe | United States (Pioneer 10, past Jupiter in 1973) | Russia, China, Japan, India, and the 23 members of the European Space Agency together [4] |
 
 Russia, the United States and China open with a Space Program, on its cheapest mission. It employs 40,000 and costs a lot,
-so the AI may close one it can't afford. India and others can found theirs.
+so the AI may close one it can't afford. India and others can found theirs. France runs the European Space Agency's, and its members share
+the cost and what it gives ([organizations_method.md](organizations_method.md)).
 
 ## Colonial empires
 
@@ -110,7 +111,7 @@ highest, at more than 3 points. The IMF has no figure for Syria or Cuba, and Ven
 
 ## Alliances
 
-NATO and the CSTO are also organizations whose members are asked to defend each other ([organizations_method.md](organizations_method.md)); the
+NATO, the CSTO, ANZUS and the Gulf Cooperation Council are also organizations whose members are asked to defend each other ([organizations_method.md](organizations_method.md)); the
 treaties here stay beside them, because the game's AI knows an ally by its treaty. NATO has all 31 allies of the United States and the EU all 27 members, so neither is touched. `te_modern_start_treaties_other.txt` adds
 defense treaties, one a pair, in the same form:
 
