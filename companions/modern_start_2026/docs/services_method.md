@@ -69,7 +69,7 @@ ago, so all three count as asked everywhere (`te_modern_start_schooling`). Each 
 Tuition-Free Higher Education adds 15% to what universities do and to what the schools cost, Adult Education 10% to the schools' cost, and
 Guaranteed Places 30%.
 
-The AI repeals one only when a powerful group against it comes to power: see `later_years.md`, "Acts on banks and schools".
+From 2031 the AI may repeal one, when most of its government is against it: see `later_years.md`, "Acts on banks and schools".
 
 China, Vietnam and Laos have State-Led Language Reform, where the main mod also asks who keeps the standard and how to treat minority
 languages. China has a law on the standard language that the state enforces, and since January 1, 2026 no longer allows schooling in a

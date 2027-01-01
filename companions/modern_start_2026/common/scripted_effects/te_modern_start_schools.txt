@@ -18,18 +18,7 @@ te_modern_start_schooling = {
 te_modern_start_schooling_act = {
 	c:$TAG$ ?= {
 		active_law:lawgroup_education_system ?= {
-			add_amendment = { type = amendment_$ACT$ sponsor = PREV.ig:$SPONSOR$ cooldown = 0 }
-		}
-	}
-}
-
-# No scope, as the campaign opens. The groups that govern have lived with their country's school acts, so they don't repeal them; a
-# group that comes to power later may (common/amendments/zz_te_modern_start_acts.txt). A group that loses power keeps the mark
-te_modern_start_lived_with_acts = {
-	every_country = {
-		every_interest_group = {
-			limit = { is_in_government = yes }
-			set_variable = te_modern_start_lived_with_acts
+			add_amendment = { type = amendment_$ACT$ sponsor = PREV.ig:$SPONSOR$ cooldown = 60 }
 		}
 	}
 }
