@@ -19,6 +19,7 @@ DECISIONS = code("common/decisions/extra_decisions.txt")
 EVENTS = code("events/te_io_events.txt")
 IO_VALUES = code("common/script_values/te_io_values.txt")
 
+DEBT_LINE = float(re.search(r"^sr_ai_space_debt_line = ([\d.]+)", code("common/script_values/sr_ai_mission_budget_values.txt"), re.M).group(1))
 MILESTONES = ("suborbital", "orbital", "moon_landing", "probe", "mars_landing")
 PARTS = ("sam", "sah", "sai", "saj", "sag", "sap", "sagx", "sapx")
 
@@ -29,9 +30,10 @@ class Org:
 
 
 class Country:
-    def __init__(self, gdp, level=1, host=False, program=None):
+    def __init__(self, gdp, level=1, host=False, program=None, people=0, debt=0, balance=0, trouble=False):
         self.gdp, self.level, self.host = gdp, level, host
         self.program = host if program is None else program
+        self.people, self.debt, self.balance, self.trouble = people, debt, balance, trouble
         self.vars = {}
 
 
@@ -54,14 +56,20 @@ class Sums:
             return c.vars[token[4:]]
         if token == "gdp":
             return c.gdp
+        if token == "total_population":
+            return c.people
+        if token == "scaled_debt":
+            return c.debt
+        if token == "sr_ai_space_debt_line":
+            return DEBT_LINE
         if token == "te_io_sa_level":
             return c.level
         if token == "te_io_jp_wealth":
             return sum(m.gdp for m in self.org.members) / 1000
         return self.steps(parse(self.defs[token]), c)
 
-    def steps(self, body, c):
-        result, taken = 0.0, False
+    def steps(self, body, c, result=0.0):
+        taken = False
         for key, _, value in body:
             if key in ("limit", "variable"):
                 continue
@@ -78,9 +86,7 @@ class Sums:
                 limit = next((v for k, _, v in value if k == "limit"), [])
                 if not taken and all(self.true(*p, c) for p in limit):
                     taken = True
-                    for k, _, v in value:
-                        if k != "limit":
-                            result = self.step(result, k, self.value(v, c))
+                    result = self.steps(value, c, result)
             else:
                 result = self.step(result, key, self.value(value, c))
         return result
@@ -114,6 +120,13 @@ class Sums:
             return value in c.vars
         if key == "te_io_brought":
             return value == "no"
+        if key == "any_in_list":
+            return any(all(self.true(*p, m) for p in value if p[0] != "variable") for m in self.org.members)
+        if key in ("gdp", "net_fixed_income"):
+            have = c.gdp if key == "gdp" else c.balance
+            return {">": have > float(value), "<": have < float(value), "<=": have <= float(value)}[op]
+        if key == "sr_ai_space_budget_in_trouble":
+            return c.trouble == (value == "yes")
         if key == "te_io_sa_counts":
             return c.host or not c.program
         assert key.startswith("scope:te_io_o.var:"), key
@@ -181,6 +194,38 @@ class BillTest(unittest.TestCase):
         host, other, apart = Country(100e6, host=True), Country(100e6), Country(200e6, program=True)
         org = split(host, other, apart)
         self.assertAlmostEqual(org.vars["te_io_saz"], 0.5, places=6)
+
+
+class MeansTest(unittest.TestCase):
+    """What an AI pays by its debt, and a start's first day (both found while building the 2026 agency, 2027-01-01)."""
+
+    def means(self, **country):
+        c = Country(1e9, host=True, **country)
+        return Sums(Org([c])).value("te_io_sa_means", c)
+
+    def test_an_ai_pays_by_what_its_debt_leaves_it(self):
+        self.assertEqual(self.means(), 1)
+        self.assertEqual(self.means(debt=0.9, balance=5), 1)        # in surplus it is paying its debt down
+        self.assertEqual(self.means(debt=0.4, balance=-5), 1)
+        self.assertAlmostEqual(self.means(debt=0.75, balance=-5), 0.5)
+        self.assertEqual(self.means(debt=1, balance=-5), 0)
+        self.assertEqual(self.means(debt=1.2, balance=-5), 0)
+        self.assertEqual(self.means(trouble=True), 0)
+        level = flat(block(VALUES, "te_io_sa_level"))
+        self.assertIn("limit = { is_player = no } value = te_io_sa_means", level)
+        self.assertNotIn("gold_reserves", VALUES + TRIGGERS + block(IO_VALUES, "te_io_why_agency"))
+
+    def parts(self, *members):
+        org = Org(list(members))
+        return [Sums(org).value("te_io_sa_start_part", c) for c in members]
+
+    def test_a_start_splits_by_size_on_a_day_gdp_reads_nothing(self):
+        self.assertEqual(self.parts(Country(300e6, host=True, people=6e6), Country(100e6, people=9e6)), [0.75, 0.25])
+        parts = self.parts(Country(300e6, host=True, people=6e6), Country(0, people=2e6), Country(100e6, people=2e6))
+        self.assertAlmostEqual(parts[1], 0.2)       # two million at 50 a head, like the others
+        self.assertAlmostEqual(sum(parts), 1)
+        self.assertEqual(self.parts(Country(0, host=True, people=3e6), Country(0, people=1e6)), [0.75, 0.25])
+        self.assertIn("name = te_io_saq_$M$ value = te_io_sa_start_part", flat(block(EFFECTS, "te_io_sa_start_milestone")))
 
 
 class ProgramTest(unittest.TestCase):

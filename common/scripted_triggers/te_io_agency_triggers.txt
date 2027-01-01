@@ -126,7 +126,7 @@ te_io_sa_ai_would = {
 	sr_space_race_on = yes
 	sr_may_race = yes
 	is_at_war = no
-	gold_reserves > 0
+	te_io_sa_means >= 1
 	te_io_tech_for = { K = 10 }
 	te_io_free_for = { K = 10 }
 	NOT = { has_variable = sr_completed_mars_landing }
