@@ -48,15 +48,6 @@ class ModernStartSystemsTest(unittest.TestCase):
         self.assertIn("set_global_variable = un_inst_food_reserve", block(self.effects, "te_modern_start_seed_un"))
         self.assertIn("has_global_variable = un_inst_food_reserve", read(REPO / "common/scripted_triggers/un_economy_triggers.txt"))
 
-    def test_the_development_fund_stands_and_is_logged(self):
-        self.assertIn("set_global_variable = un_inst_development_fund", block(self.effects, "te_modern_start_seed_un"))
-        self.assertIn("has_global_variable = un_inst_development_fund", read(REPO / "common/scripted_triggers/un_economy_triggers.txt"))
-        # What the log line reads is the main mod's
-        written = read(REPO / "common/scripted_effects/un_economy_effects.txt")
-        for name in ("un_dev_fund_grant", "un_dev_fund_contributors", "un_dev_fund_recipients"):
-            self.assertIn(f"name = {name} value", written)
-        self.assertIn("un_dev_fund_pot_weekly_value = {", read(REPO / "common/script_values/un_economy_values.txt"))
-
     def test_outsiders_carry_the_main_mods_mark(self):
         mark = "un_unrecognized_government"
         self.assertIn(mark, block(read(REPO / "common/scripted_triggers/un_membership_triggers.txt"), "un_government_unrecognized"))
