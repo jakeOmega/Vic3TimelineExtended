@@ -37,7 +37,7 @@ An AI giver's limit is 4% of its `fixed_income`, times three factors:
 | Tie | Points |
 |---|---|
 | Relations with the defender | 1 for every 2, up to 40 |
-| Alliance, defensive pact, guarantee, one power bloc, or a border with the attacker | 30, once |
+| Alliance, defensive pact, guarantee or stationed forces, one power bloc, or a border with the attacker | 30, once |
 | None of those, and its defense organization fears the attacker | 15 |
 | Relations with the attacker below 0 | 1 for every 5, up to 20 |
 | It sits in an organization with the defender | 10 |

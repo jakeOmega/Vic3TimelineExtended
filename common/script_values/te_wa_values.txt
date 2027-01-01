@@ -181,7 +181,7 @@ te_wa_points = {
 				has_treaty_defensive_pact_with = { TARGET = scope:te_wa_c }
 				any_scope_treaty = {
 					binds = scope:te_wa_c
-					any_scope_article = { has_type = guarantee_independence }
+					any_scope_article = { te_md_is_guarantee = yes }
 				}
 				AND = {
 					exists = scope:te_wa_e
