@@ -1,0 +1,28 @@
+﻿# The real organizations of 1946 to 1955 (common/scripted_effects/te_ls_orgs.txt)
+on_game_started_after_lobby = {
+	on_actions = {
+		te_ls_orgs_start
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_ls_orgs_monthly
+	}
+}
+
+te_ls_orgs_start = {
+	effect = {
+		te_ls_orgs_day_one = yes
+	}
+}
+
+te_ls_orgs_monthly = {
+	trigger = {
+		game_date < 1966.1.1
+		te_io_on = yes
+	}
+	effect = {
+		te_ls_orgs_month = yes
+	}
+}
