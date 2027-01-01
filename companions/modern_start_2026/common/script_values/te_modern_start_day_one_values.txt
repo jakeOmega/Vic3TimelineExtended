@@ -1,0 +1,6 @@
+﻿# Company scope. What its starting Funds lack (te_modern_start_day_one.3)
+te_modern_start_funds_owed = {
+	value = te_pa_funds_starting
+	subtract = var:te_pa_funds
+	min = 0
+}

@@ -1,0 +1,52 @@
+﻿# The systems ready on the first day: common/scripted_effects/te_modern_start_day_one.txt. This file's name keeps it after the air
+# forces and before the landmarks and the luminaries, whose openings and months follow in that order
+on_game_started_after_lobby = {
+	on_actions = {
+		te_modern_start_day_one_opening
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_day_one_month
+	}
+}
+
+te_modern_start_day_one_opening = {
+	effect = {
+		# The marks te_modern_start_day_one_setup set while history loaded, before the monuments are placed
+		every_country = {
+			limit = { has_variable = te_modern_start_monument_mark }
+			remove_variable = te_modern_start_monument_mark
+			remove_variable = gm_com_offered
+		}
+		if = {
+			limit = { NOT = { has_game_rule = nuclear_weapons_enabled } }
+			remove_global_variable = nd_taboo
+		}
+		# A country event, because what the main mod's month does reads ROOT as the country
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = te_modern_start_day_one.1 }
+			trigger_event = { id = te_modern_start_day_one.2 days = 2 }
+			trigger_event = { id = te_modern_start_day_one.3 days = 10 }
+		}
+		c:USA ?= { trigger_event = { id = te_modern_start_day_one.4 days = 2 } }
+	}
+}
+
+te_modern_start_day_one_month = {
+	effect = {
+		# The taboo founded in history read a world still being built, and it moves slowly: on February 1 it is founded again, once, as the main
+		# mod would have founded it. Before te_modern_start_remember_1945, or the clock of years without use would start at 0
+		if = {
+			limit = {
+				has_global_variable = nd_taboo
+				NOT = { has_global_variable = te_modern_start_taboo_founded }
+			}
+			set_global_variable = te_modern_start_taboo_founded
+			remove_global_variable = nd_taboo
+			nd_taboo_monthly_update = yes
+		}
+	}
+}

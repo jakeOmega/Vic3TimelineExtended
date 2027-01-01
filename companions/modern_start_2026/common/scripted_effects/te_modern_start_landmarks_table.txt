@@ -177,3 +177,61 @@ te_modern_start_trophies = {
 	gm_seed_trophy = { LANDMARK = troy_hisarlik ORIGIN = STATE_HUDAVENDIGAR ORIGIN_TAG = TUR SITE = STATE_MOSCOW SITE_TAG = RUS DEDICATION = civic FORM = gate SHARE = piece LEVELS = 3 YEAR = 1945 BUILT = -1250 }
 	gm_seed_trophy = { LANDMARK = sidon_necropolis ORIGIN = STATE_LEBANON ORIGIN_TAG = LEB SITE = STATE_EASTERN_THRACE SITE_TAG = TUR DEDICATION = civic FORM = mausoleum SHARE = piece LEVELS = 2 YEAR = 1887 BUILT = -330 }
 }
+
+# No scope, while history loads (te_modern_start_day_one.txt). Everyone who will own a monument, a dig or a trophy, or have one abroad.
+te_modern_start_mark_monument_owners = {
+	c:AFG ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:ALD ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:AUS ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:BEN ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:BHT ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:BRZ ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:CHI ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:CRO ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:DEN ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:EGY ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:EOT ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:EST ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:ETH ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:FRA ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:GBR ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:GER ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:GRE ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:GUA ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:HAI ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:HOU ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:IDN ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:IRQ ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:ISR ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:ITA ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:JAP ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:LBE ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:LBY ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:LEB ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:MEX ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:NEP ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:NET ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:NIG ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:NKO ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:NOR ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:PAK ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:PER ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:PEU ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:POR ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:RUS ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:SIA ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:SKO ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:SPA ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:SUD ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:SWI ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:SYE ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:SYR ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:TRC ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:TUN ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:TUR ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:UKR ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:USA ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:UZB ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:VNM ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+	c:ZIM ?= { set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }
+}

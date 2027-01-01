@@ -1,0 +1,53 @@
+﻿# What the main mod would set up over the first weeks, ready as the campaign opens. What waits on purpose, and why: docs/day_one_method.md
+
+# No scope. While history loads: a journal entry whose conditions hold by then opens at once, and a later one waits two weeks for its turn
+te_modern_start_day_one_setup = {
+	# Nuclear Program is every country's once the nuclear taboo exists, which the main mod founds on February 1
+	nd_taboo_monthly_update = yes
+	# Grand Monuments: the monuments are placed after the lobby, so their owners count as having a commission on offer until then
+	te_modern_start_mark_monument_owners = yes
+}
+
+# A player's country, ROOT. The Strategic Air War page, with the orders the main mod gives at the first month. Wings are not formed, no
+# raid is flown and nothing is bought: that stays with the month
+te_modern_start_day_one_air = {
+	if = {
+		limit = {
+			te_air_war_on = yes
+			te_aw_has_bases = yes
+		}
+		save_scope_as = te_aw_a
+		if = {
+			limit = { NOT = { has_variable = te_aw_share_1 } }
+			te_aw_set_split = { ALL = 1 IND = 25 RAIL = 10 CITY = 0 }
+		}
+		set_variable = te_aw_in
+		if = {
+			limit = { is_at_war = yes }
+			te_aw_war_changed = yes
+		}
+		else = {
+			te_aw_note_panel = yes
+		}
+	}
+}
+
+# A player's country, ROOT. A record for each company, so that Private Actors lists them. Turns are not counted: the month does that
+te_modern_start_day_one_firms = {
+	if = {
+		limit = {
+			te_pa_on = yes
+			exists = market
+		}
+		save_scope_as = te_pa_home
+		# Without it the first month would take the records for those of an older version
+		set_variable = { name = te_pa_gen_ver value = te_pa_gen_version }
+		every_company = {
+			limit = {
+				NOT = { has_variable = te_pa_init }
+				te_pa_gen_excluded_type = no
+			}
+			te_pa_make_record = yes
+		}
+	}
+}

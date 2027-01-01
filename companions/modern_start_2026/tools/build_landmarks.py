@@ -236,6 +236,11 @@ def trophy_problems() -> list[str]:
     return found
 
 
+def monument_owners() -> list[str]:
+    tags = {row["tag"] for row in monuments() if row["place"] == "stands"}
+    return sorted(tags.union(*((row["origin_tag"], row["site_tag"]) for row in table("trophies"))))
+
+
 def monument_lines() -> list[str]:
     lines = [STAMP, "# No scope. The main mod's landmarks under their owners of 2026, those built since 1836, and the sites dug by then.",
              "te_modern_start_landmarks = {"]
@@ -253,6 +258,10 @@ def monument_lines() -> list[str]:
                      f"SITE = STATE_{row['site']} SITE_TAG = {row['site_tag']} DEDICATION = {facts['dedication']} FORM = {facts['form']} "
                      f"SHARE = {'whole' if facts['form'] in WHOLE else 'piece'} LEVELS = {row['levels']} YEAR = {row['year']} "
                      f"BUILT = {facts['built']} }}")
+    lines += ["}", "", "# No scope, while history loads (te_modern_start_day_one.txt). Everyone who will own a monument, a dig or a trophy, or have one abroad.",
+              "te_modern_start_mark_monument_owners = {"]
+    for tag in monument_owners():
+        lines.append(f"\tc:{tag} ?= {{ set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }}")
     return [*lines, "}", ""]
 
 
