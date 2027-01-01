@@ -168,6 +168,15 @@ je_frontier_ai = {
 				}
 			}
 			triggered_desc = {
+				desc = je_frontier_ai_status_grace
+				trigger = {
+					te_fai_can_set_posture = yes
+					te_fai_cap_value >= 70
+					te_fai_gap > 45
+					has_variable = te_fai_grace
+				}
+			}
+			triggered_desc = {
 				desc = je_frontier_ai_status_danger
 				trigger = {
 					te_fai_can_set_posture = yes

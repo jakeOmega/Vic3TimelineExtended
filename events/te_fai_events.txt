@@ -28,6 +28,9 @@ te_fai_events.1 = {
 
 	duration = 3
 
+	# Nothing left to answer in a crisis or with a superintelligence at work.
+	cancellation_trigger = { NOT = { te_fai_can_set_posture = yes } }
+
 	option = { # Study it
 		name = te_fai_events.1.a
 		default_option = yes
@@ -73,6 +76,9 @@ te_fai_events.2 = {
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
 	duration = 3
+
+	# Nothing left to answer in a crisis or with a superintelligence at work.
+	cancellation_trigger = { NOT = { te_fai_can_set_posture = yes } }
 
 	option = { # Study it
 		name = te_fai_events.2.a
@@ -120,6 +126,9 @@ te_fai_events.3 = {
 
 	duration = 3
 
+	# Nothing left to answer in a crisis or with a superintelligence at work.
+	cancellation_trigger = { NOT = { te_fai_can_set_posture = yes } }
+
 	option = { # Study it
 		name = te_fai_events.3.a
 		default_option = yes
@@ -165,6 +174,9 @@ te_fai_events.4 = {
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
 	duration = 3
+
+	# Nothing left to answer in a crisis or with a superintelligence at work.
+	cancellation_trigger = { NOT = { te_fai_can_set_posture = yes } }
 
 	option = { # Study it
 		name = te_fai_events.4.a
@@ -212,6 +224,9 @@ te_fai_events.5 = {
 
 	duration = 3
 
+	# Sent months ahead, and the switch may have gone off since.
+	trigger = { te_fai_has_program = yes } # REVIEWED 2027-01-01 (delayed_trigger): cancels when the system is switched off; an incident is only hushed in a country with a program, so it holds when queued
+
 	option = { # Publish the file
 		name = te_fai_events.5.a
 		default_option = yes
@@ -249,6 +264,9 @@ te_fai_events.6 = {
 
 	duration = 3
 
+	# Nothing left to answer in a crisis or with a superintelligence at work.
+	cancellation_trigger = { NOT = { te_fai_can_set_posture = yes } }
+
 	option = { # Safety First
 		name = te_fai_events.6.a
 		custom_tooltip = {
@@ -283,6 +301,9 @@ te_fai_events.7 = {
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
 	duration = 3
+
+	# Nothing left to answer in a crisis or with a superintelligence at work.
+	cancellation_trigger = { NOT = { te_fai_can_set_posture = yes } }
 
 	option = { # Safety First
 		name = te_fai_events.7.a
@@ -327,6 +348,9 @@ te_fai_events.10 = {
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
 	duration = 3
+
+	# The button can open several, and an incident can take capability under 100.
+	cancellation_trigger = { NOT = { te_fai_can_activate = yes } }
 
 	option = { # Shared
 		name = te_fai_events.10.a
@@ -572,6 +596,17 @@ te_fai_events.31 = {
 
 	duration = 3
 
+	# The crisis ended, its country is gone, or it stopped asking.
+	cancellation_trigger = {
+		NOT = {
+			scope:te_fai_troubled ?= {
+				is_country_alive = yes
+				has_variable = te_fai_spread
+				var:te_fai_response ?= 1
+			}
+		}
+	}
+
 	option = { # Send them
 		name = te_fai_events.31.a
 		custom_tooltip = te_fai_send_help_tt
@@ -582,7 +617,10 @@ te_fai_events.31 = {
 	option = { # Refuse
 		name = te_fai_events.31.b
 		default_option = yes
-		change_relations = { country = scope:te_fai_troubled value = -10 }
+		if = {
+			limit = { scope:te_fai_troubled ?= { is_country_alive = yes } }
+			change_relations = { country = scope:te_fai_troubled value = -10 }
+		}
 		ai_chance = { base = 1 }
 	}
 }
@@ -600,6 +638,13 @@ te_fai_events.32 = {
 				trigger = { scope:te_fai_holder ?= { var:te_fai_use ?= 1 } }
 			}
 			triggered_desc = {
+				desc = te_fai_events.32.d_advantage_peer
+				trigger = {
+					has_variable = te_fai_use
+					scope:te_fai_holder ?= { var:te_fai_use ?= 2 }
+				}
+			}
+			triggered_desc = {
 				desc = te_fai_events.32.d_advantage
 				trigger = { scope:te_fai_holder ?= { var:te_fai_use ?= 2 } }
 			}
@@ -609,7 +654,18 @@ te_fai_events.32 = {
 			}
 		}
 	}
-	flavor = te_fai_events.32.f
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_fai_events.32.f_peer
+				trigger = { has_variable = te_fai_use }
+			}
+			triggered_desc = {
+				desc = te_fai_events.32.f
+				trigger = { always = yes }
+			}
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/ai_governance_system.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -620,16 +676,37 @@ te_fai_events.32 = {
 	option = { # Note it
 		name = te_fai_events.32.a
 		default_option = yes
+		trigger = { NOT = { has_variable = te_fai_use } }
 		if = {
 			limit = { scope:te_fai_holder ?= { var:te_fai_use ?= 1 } }
 			custom_tooltip = te_fai_shared_received_tt
 		}
 		else_if = {
 			limit = { scope:te_fai_holder ?= { var:te_fai_use ?= 2 } }
-			custom_tooltip = te_fai_advantage_abroad_tt
+			if = {
+				limit = { country_rank >= rank_value:great_power }
+				custom_tooltip = te_fai_advantage_relations_tt
+			}
+			if = {
+				limit = { te_fai_has_program = yes }
+				custom_tooltip = te_fai_advantage_abroad_tt
+			}
 		}
 		else = {
 			custom_tooltip = te_fai_activate_service_tt
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Note it, with one of our own at work
+		name = te_fai_events.32.b
+		trigger = { has_variable = te_fai_use }
+		if = {
+			limit = { scope:te_fai_holder ?= { var:te_fai_use ?= 1 } }
+			custom_tooltip = te_fai_shared_received_peer_tt
+		}
+		else = {
+			custom_tooltip = te_fai_advantage_relations_tt
 		}
 		ai_chance = { base = 1 }
 	}

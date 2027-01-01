@@ -497,6 +497,15 @@ te_fai_loss_chance = {
 	divide = 30
 }
 
+# Months before control can be lost, for the entry's status line.
+te_fai_grace_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fai_grace }
+		value = var:te_fai_grace
+	}
+}
+
 # `random` may cut a chance's fraction, so each roll is nested: 10% outside, ten
 # times the chance inside (scripting_best_practices.md, "A Per-Mille Chance").
 te_fai_incident_roll = {

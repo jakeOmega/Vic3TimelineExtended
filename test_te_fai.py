@@ -197,7 +197,7 @@ class ScriptTest(unittest.TestCase):
         effects = code(EFFECTS)
         month = block(effects, "te_fai_risk_month")
         self.assertLess(month.index("te_fai_lose_control = yes"), month.index("te_fai_warnings = yes"))
-        self.assertRegex(block(effects, "te_fai_warnings"), r"te_fai_grace value = yes days = 180")
+        self.assertRegex(block(effects, "te_fai_warnings"), r"te_fai_grace value = 6 ")
 
     def test_events_go_to_players_only(self):
         """Every send outside the button and the cover-up's follow-up sits behind is_player."""
@@ -209,6 +209,50 @@ class ScriptTest(unittest.TestCase):
                 continue
             with self.subTest(event=match.group(1)):
                 self.assertIn("is_player = yes", text[:match.start()][-420:])
+
+    def test_waits_are_counted_in_months(self):
+        """A revolution's winner inherits the variable; whether its `days` still run out there is unread."""
+        effects = code(EFFECTS)
+        timed = set(re.findall(r"set_variable = \{ name = (te_fai_\w+) value = yes days", effects))
+        self.assertEqual(timed, {"te_fai_was_administered"})
+        month = block(effects, "te_fai_monthly")
+        for name in ("te_fai_ai_wait", "te_fai_grace", "te_fai_help_asked"):
+            with self.subTest(name=name):
+                self.assertGreater(month.index("te_fai_tick = { V = %s }" % name),
+                                   month.index("te_fai_risk_month = yes"))
+
+    def test_the_spillover_waits_for_the_software_maximum(self):
+        """Compute read in the loop that builds te_fai_w_software makes a small country look like the largest."""
+        world = block(code(EFFECTS), "te_fai_world_update")
+        first, second = world.split("every_country = {")[1:]
+        self.assertIn("name = te_fai_w_software value = var:te_fai_software", first)
+        self.assertNotIn("te_fai_compute", first)
+        self.assertIn("name = te_fai_w_spill value = te_fai_compute", second)
+
+    def test_ready_means_able_to_activate(self):
+        """A country in a crisis, or done, keeps capability 100 and is no rival at the switch."""
+        world = block(code(EFFECTS), "te_fai_world_update")
+        self.assertRegex(world, r"te_fai_can_activate = yes \}\s*change_global_variable = \{ name = te_fai_w_ready")
+
+    def test_an_advantage_ends_with_its_holder(self):
+        world = block(code(EFFECTS), "te_fai_world_update")
+        self.assertRegex(world, r"any_country = \{\s*is_country_alive = yes\s*var:te_fai_use \?= 2")
+
+    def test_a_halted_release_never_stacks(self):
+        effects = code(EFFECTS)
+        for name in ("te_fai_incident_study", "te_fai_clear"):
+            self.assertIn("remove_modifier = te_fai_release_halted", block(effects, name))
+        self.assertIn("add_modifier = { name = te_fai_release_halted", block(effects, "te_fai_incident"))
+
+    def test_an_event_closes_when_its_question_is_gone(self):
+        events = code(EVENTS)
+        for number, gone in ((1, "te_fai_can_set_posture"), (2, "te_fai_can_set_posture"),
+                             (3, "te_fai_can_set_posture"), (4, "te_fai_can_set_posture"),
+                             (6, "te_fai_can_set_posture"), (7, "te_fai_can_set_posture"),
+                             (10, "te_fai_can_activate"), (31, "te_fai_spread")):
+            with self.subTest(event=number):
+                body = block(events, "te_fai_events.%d" % number)
+                self.assertIn(gone, body.split("cancellation_trigger = {")[1].split("option = {")[0])
 
 
 def crisis_months(gap: float, ctl: float, automation: float, answer: str) -> int | None:
