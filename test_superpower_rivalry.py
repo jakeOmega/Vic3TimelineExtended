@@ -192,11 +192,11 @@ class TestFigures(unittest.TestCase):
 
     def test_courting_goes_round(self):
         court = EFFECTS["te_spr_court"]
-        self.assertIn("NOT = { global_var:te_spr_courted ?= this }", court)
-        wait, rest = (int(re.search(rf"name = {n}\b.* days = (\d+)", court).group(1)) for n in ("te_spr_courting", "te_spr_courted"))
+        self.assertIn("NOT = { global_var:te_spr_last_asked ?= this }", court)
+        wait, rest = (int(re.search(rf"name = {n}\b.* days = (\d+)", court).group(1)) for n in ("te_spr_courting", "te_spr_last_asked"))
         # Longer than one turn, so that it covers the next pick, and shorter than two.
         self.assertTrue(wait + 31 < rest < 2 * wait)
-        for name in ("te_spr_courted", "te_spr_thaw"):
+        for name in ("te_spr_last_asked", "te_spr_thaw"):
             self.assertRegex(EFFECTS["te_spr_clear"], rf"remove_global_variable = {name}\b")
 
     def test_forced_into_a_bloc_is_free(self):

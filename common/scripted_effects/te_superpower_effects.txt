@@ -428,7 +428,7 @@ te_spr_court = {
 		ordered_country = {
 			limit = {
 				has_variable = te_spr_lean
-				NOT = { global_var:te_spr_courted ?= this }
+				NOT = { global_var:te_spr_last_asked ?= this }
 				OR = {
 					AND = {
 						var:te_spr_lean >= te_spr_lean_line
@@ -447,7 +447,7 @@ te_spr_court = {
 		if = {
 			limit = { exists = scope:te_spr_n }
 			set_global_variable = { name = te_spr_courting days = 730 }
-			set_global_variable = { name = te_spr_courted value = scope:te_spr_n days = 1095 }
+			set_global_variable = { name = te_spr_last_asked value = scope:te_spr_n days = 1095 }
 			if = {
 				limit = { scope:te_spr_n.var:te_spr_lean > 0 }
 				scope:te_spr_a = { save_scope_as = te_spr_ahead }
@@ -638,7 +638,7 @@ te_spr_clear = {
 	remove_global_variable = te_spr_scare
 	remove_global_variable = te_spr_met
 	remove_global_variable = te_spr_courting
-	remove_global_variable = te_spr_courted
+	remove_global_variable = te_spr_last_asked
 	remove_global_variable = te_spr_thaw
 }
 

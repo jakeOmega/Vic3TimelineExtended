@@ -89,7 +89,7 @@ world's).
 
 **Courting.** With Strain at 45 or more, about every two years, the side that is behind in the largest neutral leaning to the other is asked: send help
 (0.1% of our GDP goes to it, relations +25), lean on it, or leave it. A neutral at war with either of the two is passed over, and so is one whose
-government the side that would be asked refuses. The one asked about last time sits the next turn out (`te_spr_courted`, three years; owner, 2027-01-01). Either event closes, and nothing is paid, once the neutral, the other superpower or the rivalry is gone. A neutral leaned on gives way (relations −20 with the
+government the side that would be asked refuses. The one asked about last time sits the next turn out (`te_spr_last_asked`, three years; owner, 2027-01-01). Either event closes, and nothing is paid, once the neutral, the other superpower or the rivalry is gone. A neutral leaned on gives way (relations −20 with the
 other, +15 with the one that asked) or stands firm (relations −25, and +5% prestige for three years).
 
 ### The AI
