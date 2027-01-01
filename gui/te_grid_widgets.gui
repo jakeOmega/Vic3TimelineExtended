@@ -1485,18 +1485,19 @@ types te_grid_widget_types
 					spacing = 8
 
 					textbox = {
-						minimumsize = { 372 -1 }
-						maximumsize = { 372 -1 }
+						minimumsize = { 332 -1 }
+						maximumsize = { 332 -1 }
 						autoresize = yes
 						multiline = yes
 						parentanchor = vcenter
 						align = left|nobaseline
 						using = te_grid_fontsize_row
+						tooltip = "te_grid_private_tt"
 						text = "te_grid_private_line"
 					}
 					button = {
 						using = default_button_action
-						size = { 100 28 }
+						size = { 140 28 }
 						parentanchor = vcenter
 						enabled = "[GetScriptedGui('te_grid_renationalize_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
 						onclick = "[GetScriptedGui('te_grid_renationalize_sgui').Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
@@ -1506,7 +1507,7 @@ types te_grid_widget_types
 							parentanchor = center
 							align = center|nobaseline
 							autoresize = yes
-							max_width = 90
+							max_width = 130
 							using = te_grid_fontsize_row
 							text = "te_grid_private_button"
 						}

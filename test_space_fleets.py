@@ -867,6 +867,19 @@ class PauseTest(unittest.TestCase):
         self.assertIn("in_default = no", build)
         self.assertIn("net_fixed_income > 0", build)
 
+    def test_the_ai_places_its_yards_and_bases_itself(self):
+        order = re.sub(r"\s+", " ", _block(self.effects, "sr_ai_order_space_forces"))
+        for may in ("sr_sc_may_build_government = yes", "sr_pers_may_build_government = yes"):
+            self.assertIn(may, order)
+        # every level placed is paid for
+        self.assertEqual(order.count("sr_ai_place_level ="), 2)
+        for cost in ("sr_sc_ai_level_build", "sr_pers_ai_level_build"):
+            self.assertIn(f"add_treasury = {{ value = {cost} multiply = -1 }}", order)
+        # the level helper sets levels, so what stands there is counted in
+        self.assertIn("add = b:$BUILDING$.level", _block(self.effects, "sr_ai_place_level"))
+        pulse = (ROOT / "common/on_actions/space_race_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertLess(pulse.index("sr_ai_order_space_forces = yes"), pulse.index("sr_fl_country_month = yes"))
+
     def test_the_ai_resumes_out_of_it_six_months_on(self):
         resume = _block(self.triggers, "sr_sc_ai_may_resume")
         self.assertRegex(resume, r"^\s*in_default = no\s*OR = \{\s*net_fixed_income > 0\s*is_at_war = yes\s*\}\s*"

@@ -1,0 +1,7 @@
+﻿# JUDICIARY, the landmark docket: a case left the docket without a ruling (te_jud_lc_monthly).
+te_jud_lc_case_dropped = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = neutral
+}

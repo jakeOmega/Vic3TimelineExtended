@@ -2789,7 +2789,8 @@ class UsabilityTests(unittest.TestCase):
     def test_the_panel_says_where_and_what_counts(self):
         sec = squash(raw_block_at(read(WIDGET), r"type te_gm_sec_commission\s*=\s*flowcontainer\s*\{"))
         self.assertIn('text = "gm_je_com_where_line"', sec)
-        self.assertIn("ScriptValue('gm_disp_com_building'), '(CFixedPoint)1' )]\" text = \"gm_je_com_building\"", sec)
+        self.assertIn("ScriptValue('gm_disp_com_building'), '(CFixedPoint)1' )]\" tooltip = \"gm_je_com_building_tt\" "
+                      "text = \"gm_je_com_building\"", sec)
         L = loc()
         self.assertIn("'gm_je_com_where_line_fixed', 'gm_je_com_where_line_any'", L["gm_je_com_where_line"])
         for rel in (WIDGET, "gui/te_state_panel_widgets.gui"):
@@ -6140,7 +6141,9 @@ class SignatureNameTests(unittest.TestCase):
         line = ('gm_tr_line = { visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('
                 "'gm_tr_disp_has_sig'), '(CFixedPoint)1' )]\" "
                 'tooltip = "gm_tr_sig_tt" text = "gm_tr_row_sig" }')
-        self.assertEqual(squash(gui).count(line), 4, "the three trophy rows and a monument beside another")
+        self.assertEqual(squash(gui).count(line), 3, "the three trophy rows")
+        # A monument beside another is laid out as a state's own (gm_row_line, 364 wide).
+        self.assertEqual(squash(gui).count(line.replace("gm_tr_line", "gm_row_line")), 1, "a monument beside another")
         self.assertEqual(L["gm_tr_row_sig"], "[ScriptContainer.GetCustom('gm_tr_sig_line')]")
         for key in ("gm_tr_sig_line_on", "gm_tr_sig_line_dormant", "gm_tr_sig_tt"):
             self.assertNotIn("State.", L[key].replace("GetState.", ""), key)

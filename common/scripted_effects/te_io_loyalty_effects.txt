@@ -5,6 +5,7 @@
 # On an organization, the Church apart, which has its own Standing:
 #   te_io_se   list: its members' seats, containers tagged te_io_seat with te_io_sx, the member, and
 #              te_io_sy, the year it sat down; te_io_sf, the same while the list is rebuilt
+#   te_io_sz   on a seat: the one member that has suspended its duty to defend this one. Only a start sets it
 #   te_io_th, te_io_tn   for defense: how much the members fear an outsider together, 0 to 100, and whom
 # Every effect here reads scope:te_io_o.
 
@@ -38,6 +39,20 @@ te_io_seat_since = {
 			}
 			scope:te_io_o = {
 				add_to_variable_list = { name = te_io_se target = scope:te_io_st }
+			}
+		}
+	}
+}
+# $BY$ has suspended its duty to defend $WHO$, though both keep their seats: the United States toward New Zealand since 1986.
+# A start calls it, after te_io_activate. Until their relations reach te_io_duty_back a call for $WHO$ asks $BY$, which owes nothing if it stays out.
+te_io_duty_suspend = {
+	scope:te_io_o = {
+		if = {
+			limit = { has_variable_list = te_io_se }
+			every_in_list = {
+				variable = te_io_se
+				limit = { var:te_io_sx ?= $WHO$ }
+				set_variable = { name = te_io_sz value = $BY$ }
 			}
 		}
 	}

@@ -624,6 +624,13 @@ te_occ_begun_notice = {
 	color = bad
 }
 
+te_occ_overthrown_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = toast
+	color = bad
+}
+
 te_occ_broken_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/military.dds"

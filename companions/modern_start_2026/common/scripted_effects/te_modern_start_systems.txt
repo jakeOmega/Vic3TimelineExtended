@@ -99,11 +99,7 @@ te_modern_start_seed_space = {
 	}
 	c:JAP ?= { te_modern_start_did = { MILESTONE = probe } }
 	c:BHT ?= { te_modern_start_did = { MILESTONE = probe } }
-	# Europe's shared agency, by its four largest payers
-	c:GER ?= { te_modern_start_did = { MILESTONE = probe } }
-	c:FRA ?= { te_modern_start_did = { MILESTONE = probe } }
-	c:ITA ?= { te_modern_start_did = { MILESTONE = probe } }
-	c:GBR ?= { te_modern_start_did = { MILESTONE = probe } }
+	# Europe's probes are its shared agency's: te_modern_start_found_organizations gives each member a part, after te_modern_start_award_milestones
 }
 
 # Country scope: as sr_complete_milestone_effect_base, without telling the world
