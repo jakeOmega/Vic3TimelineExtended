@@ -4,9 +4,9 @@
 # A colony that declares independence (decolonization_events.70: from the
 # event pool below bar 40, from Blood in the Colonies' Fight, or in the
 # collapse's wave) can be let go, negotiated with or fought. Fight forms the
-# rebels as a country, and the next day they open a play against us
-# (dp_te_independence_war, their goal te_colonial_independence, ours
-# te_colonial_reconquest) that breaks into war in three weeks or so. Neither
+# rebels as a country, and the next day they raise an army and are at war with
+# us (dp_te_independence_war, their goal te_colonial_independence, ours
+# te_colonial_reconquest). Neither
 # goal self-enforces: holding the territory does not end the war, only a
 # capitulation or a peace does. A colonial subject's independence war and the
 # secession of a colony are recorded as the same kind of war
@@ -26,8 +26,7 @@
 #   decol_iw_year_N      months into the current year (0-11): the yearly
 #                        interest-group reactions
 #   decol_iw_war_N       set once the war has been seen
-#   decol_iw_pending_N   60 days: the war has not had time to start (the
-#                        rebels' play opens at escalation 80)
+#   decol_iw_pending_N   60 days: .71 is still trying to start the war
 #   decol_iw_won_N       our goal was enforced (te_colonial_reconquest)
 #   decol_iw_red_N       consecutive months our war support has been at the
 #                        red line or below
@@ -179,19 +178,122 @@ decol_iw_open_slot = {
 }
 
 # ---------------------------------------------------------------------------
-# THE WAR BEGINS (the rebels' play, from decolonization_events.71 the day
+# THE WAR BEGINS (the rebels' army and play, from decolonization_events.71 the day
 # after Fight)
 # ---------------------------------------------------------------------------
 
+# The rebels' first army, raised in their capital the day after they form, so
+# that they can fight the war they declared. A territory with no Barracks left
+# them none (Ryukyu 1954 and North Cameroon 1962, in games from 1946: two
+# months at war with no army). Sized by the capital's people, and nothing where
+# they already have as many battalions. Battalions raised this way bring their
+# own Barracks, as vanilla's Heavenly Kingdom's do (assign_taiping_states).
+# Scope: the rebels; scope:decol_iw_seed_state is their capital.
+decol_iw_raise_first_army = {
+	if = {
+		limit = { capital.state_population < 500000 }
+		if = {
+			limit = { army_size < 3 }
+			create_military_formation = {
+				type = army
+				hq_region = scope:decol_iw_seed_state.region
+				combat_unit = {
+					type = unit_type:combat_unit_type_$TYPE$
+					state_region = scope:decol_iw_seed_state.state_region
+					count = 3
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { capital.state_population < 2000000 }
+		if = {
+			limit = { army_size < 6 }
+			create_military_formation = {
+				type = army
+				hq_region = scope:decol_iw_seed_state.region
+				combat_unit = {
+					type = unit_type:combat_unit_type_$TYPE$
+					state_region = scope:decol_iw_seed_state.state_region
+					count = 6
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { capital.state_population < 8000000 }
+		if = {
+			limit = { army_size < 12 }
+			create_military_formation = {
+				type = army
+				hq_region = scope:decol_iw_seed_state.region
+				combat_unit = {
+					type = unit_type:combat_unit_type_$TYPE$
+					state_region = scope:decol_iw_seed_state.state_region
+					count = 12
+				}
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { army_size < 20 }
+			create_military_formation = {
+				type = army
+				hq_region = scope:decol_iw_seed_state.region
+				combat_unit = {
+					type = unit_type:combat_unit_type_$TYPE$
+					state_region = scope:decol_iw_seed_state.state_region
+					count = 20
+				}
+			}
+		}
+	}
+}
+
+# The newest foot soldiers the rebels know how to field, once a country.
+# Scope: the rebels.
+decol_iw_arm_rebels = {
+	if = {
+		limit = {
+			exists = capital
+			NOT = { has_variable = decol_iw_first_army }
+		}
+		set_variable = decol_iw_first_army
+		capital = { save_scope_as = decol_iw_seed_state }
+		if = {
+			limit = { has_technology_researched = nco_training }
+			decol_iw_raise_first_army = { TYPE = squad_infantry }
+		}
+		else_if = {
+			limit = { has_technology_researched = trench_works }
+			decol_iw_raise_first_army = { TYPE = trench_infantry }
+		}
+		else_if = {
+			limit = { has_technology_researched = general_staff }
+			decol_iw_raise_first_army = { TYPE = skirmish_infantry }
+		}
+		else_if = {
+			limit = { has_technology_researched = line_infantry }
+			decol_iw_raise_first_army = { TYPE = line_infantry }
+		}
+		else = {
+			decol_iw_raise_first_army = { TYPE = irregular_infantry }
+		}
+	}
+}
+
 # Open the war of record $N$, a territory's rebels' (kind 1) that has not
-# begun. The rebels open dp_te_independence_war against us at escalation 80
-# (vanilla dp_sepoy_mutiny's), with our te_colonial_reconquest added as our
-# primary demand (vanilla's Ezo republic play), so the war breaks out in three
-# weeks or so and the settle sees it. They open it from their own scope:
-# `initiator =` is rejected (scripting_best_practices.md). The first build
-# opened dp_te_colonial_war from our scope with `war = yes` at escalation 100,
-# and in the owner's first game an AI empire's never became a war
-# (te_colonial_war_play.txt).
+# begun. The rebels open dp_te_independence_war against us as a war already
+# (war = yes, as vanilla's Texan War of Independence), with our
+# te_colonial_reconquest added as our primary demand (vanilla's Ezo republic
+# play). They open it from their own scope: `initiator =` is rejected
+# (scripting_best_practices.md). Until 2027-01-01 it opened at escalation 80
+# with three weeks to run, and an AI that thinks it will lose always backs down
+# from a play before the war (NAI DIPLO_PLAY_BACK_DOWN_GUARANTEED_THRESHOLD):
+# North Borneo's rebels did in fifteen days, which handed us the territory
+# without a fight. A play still not a war (an old save's) is made one.
+# .71 calls this again every few days until the war is seen.
 decol_iw_open_war = {
 	if = {
 		limit = {
@@ -200,7 +302,10 @@ decol_iw_open_war = {
 			NOT = { has_variable = decol_iw_war_$N$ }
 			var:decol_iw_rebels_$N$ ?= { is_country_alive = yes }
 		}
-		var:decol_iw_rebels_$N$ = { save_scope_as = decol_iw_target }
+		var:decol_iw_rebels_$N$ = {
+			save_scope_as = decol_iw_target
+			decol_iw_arm_rebels = yes
+		}
 		if = {
 			limit = {
 				NOT = { has_war_with = scope:decol_iw_target }
@@ -211,7 +316,8 @@ decol_iw_open_war = {
 					name = decol_iw_war_name
 					type = dp_te_independence_war
 					target_country = scope:decol_iw_self
-					escalation = 80
+					war = yes # REVIEWED 2027-01-01: create_diplomatic_play parameter, effects.log 1.14.5 section create_diplomatic_play
+					escalation = 100
 					add_war_goal = {
 						holder = scope:decol_iw_self
 						type = te_colonial_reconquest
@@ -221,23 +327,40 @@ decol_iw_open_war = {
 				}
 			}
 		}
+		else_if = {
+			limit = { NOT = { has_war_with = scope:decol_iw_target } }
+			scope:decol_iw_target = {
+				random_diplomatic_play = {
+					limit = {
+						is_diplomatic_play_type = dp_te_independence_war
+						initiator ?= { this = scope:decol_iw_target }
+					}
+					set_war = yes
+				}
+			}
+		}
 		if = {
 			limit = { has_war_with = scope:decol_iw_target }
 			decol_iw_war_begins = { N = $N$ }
 		}
-		# Self-check (docs/testing/colonial-wars-playtest.md): the play exists
-		# once it has been created. Once a game.
+		# Self-check (docs/testing/colonial-wars-playtest.md): read on .71's second
+		# look, three days on, since neither the war nor the play need read true in
+		# the effect that made them. Once a game.
 		else_if = {
-			limit = { NOT = { has_global_variable = te_selfcheck_decol_iw_play_created } }
-			set_global_variable = te_selfcheck_decol_iw_play_created
+			limit = {
+				var:decol_iw_rebels_$N$ = { has_variable = decol_iw_play_asked }
+				NOT = { has_global_variable = te_selfcheck_decol_iw_play_created_v2 }
+			}
+			set_global_variable = te_selfcheck_decol_iw_play_created_v2
 			if = {
 				limit = { decol_iw_slot_has_play = { N = $N$ } }
 				debug_log = "TE_SELF_CHECK OK decol_iw_play_created metropole=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN decol_iw_play_created metropole=[THIS.GetCountry.GetNameNoFormatting] (the rebels' play against us does not exist once created: open it with its type's goal alone, no add_war_goal, to find what the engine refuses, docs/testing/colonial-wars-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK BROKEN decol_iw_play_created metropole=[THIS.GetCountry.GetNameNoFormatting] (three days on, neither the rebels' war nor their play against us exists: we were in another play, or the engine refused it; open it with its type's goal alone, no add_war_goal, to find which, docs/testing/colonial-wars-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
+		scope:decol_iw_target = { set_variable = decol_iw_play_asked }
 	}
 }
 
@@ -294,15 +417,15 @@ decol_iw_war_begins = {
 		}
 	}
 	# Self-check (docs/testing/colonial-wars-playtest.md): the rebels' play,
-	# opened the day after they form, becomes a war. Once a game; the BROKEN
+	# opened as a war the day after they form, is one. Once a game; the BROKEN
 	# halves are in the settle, decol_iw_end_won and decol_iw_end_unstarted
-	# (marker _v2: the first build's check had already fired in a save).
+	# (marker _v3: an earlier build's check may have fired in a save).
 	if = {
 		limit = {
 			var:decol_iw_kind_$N$ = 1
-			NOT = { has_global_variable = te_selfcheck_decol_iw_war_started_v2 }
+			NOT = { has_global_variable = te_selfcheck_decol_iw_war_started_v3 }
 		}
-		set_global_variable = te_selfcheck_decol_iw_war_started_v2
+		set_global_variable = te_selfcheck_decol_iw_war_started_v3
 		debug_log = "TE_SELF_CHECK OK decol_iw_war_started metropole=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
@@ -447,10 +570,10 @@ decol_iw_settle_slot = {
 				limit = {
 					NOT = { has_variable = decol_iw_pending_$N$ }
 					var:decol_iw_kind_$N$ = 1
-					NOT = { has_global_variable = te_selfcheck_decol_iw_war_started_v2 }
+					NOT = { has_global_variable = te_selfcheck_decol_iw_war_started_v3 }
 				}
-				set_global_variable = te_selfcheck_decol_iw_war_started_v2
-				debug_log = "TE_SELF_CHECK BROKEN decol_iw_war_started metropole=[THIS.GetCountry.GetNameNoFormatting] reason=still_a_play (60 days after Fight the rebels' play has not become a war: create it with war = yes, docs/testing/colonial-wars-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				set_global_variable = te_selfcheck_decol_iw_war_started_v3
+				debug_log = "TE_SELF_CHECK BROKEN decol_iw_war_started metropole=[THIS.GetCountry.GetNameNoFormatting] reason=still_a_play (60 days after Fight the rebels' play has not become a war: set_war = yes did not take, docs/testing/colonial-wars-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		else_if = {
@@ -624,9 +747,9 @@ decol_iw_war_month = {
 		limit = {
 			var:decol_iw_kind_$N$ = 1
 			var:decol_iw_months_$N$ = 2
-			NOT = { has_global_variable = te_selfcheck_decol_iw_rebels_armed }
+			NOT = { has_global_variable = te_selfcheck_decol_iw_rebels_armed_v2 }
 		}
-		set_global_variable = te_selfcheck_decol_iw_rebels_armed
+		set_global_variable = te_selfcheck_decol_iw_rebels_armed_v2
 		# The rebels' name from their own scope: a saved scope's name printed
 		# blank here (#1729).
 		scope:decol_iw_month_rebels = {
@@ -635,7 +758,7 @@ decol_iw_war_month = {
 				debug_log = "TE_SELF_CHECK OK decol_iw_rebels_armed rebels=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN decol_iw_rebels_armed rebels=[THIS.GetCountry.GetNameNoFormatting] (two months in, the rebels have no army: seed one with create_military_formation, docs/testing/colonial-wars-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK BROKEN decol_iw_rebels_armed rebels=[THIS.GetCountry.GetNameNoFormatting] (two months in, the rebels have no army, though decol_iw_arm_rebels raised one: a unit type they can't field, or no Barracks came with it, docs/testing/colonial-wars-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 	}
@@ -679,17 +802,17 @@ decol_iw_write_row = {
 # We won record $N$: .72, then the record ends.
 decol_iw_end_won = {
 	decol_iw_save_end_scopes = { N = $N$ }
-	# Self-check: a territory's rebels annexed back before any settle saw a war
-	# most likely backed down from their play (their back-down concedes our
-	# demand); a war that began and ended inside one month reads the same.
+	# Self-check: a territory's rebels annexed back before .71 or a settle saw a
+	# war most likely backed down from their play (their back-down concedes our
+	# demand).
 	if = {
 		limit = {
 			var:decol_iw_kind_$N$ = 1
 			NOT = { has_variable = decol_iw_war_$N$ }
-			NOT = { has_global_variable = te_selfcheck_decol_iw_war_started_v2 }
+			NOT = { has_global_variable = te_selfcheck_decol_iw_war_started_v3 }
 		}
-		set_global_variable = te_selfcheck_decol_iw_war_started_v2
-		debug_log = "TE_SELF_CHECK BROKEN decol_iw_war_started metropole=[THIS.GetCountry.GetNameNoFormatting] reason=won_unfought (the rebels were annexed back and no settle saw a war: they backed down from their play, so a Fight wins without fighting, or a war began and ended inside a month; create the play with war = yes, docs/testing/colonial-wars-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		set_global_variable = te_selfcheck_decol_iw_war_started_v3
+		debug_log = "TE_SELF_CHECK BROKEN decol_iw_war_started metropole=[THIS.GetCountry.GetNameNoFormatting] reason=won_unfought (the rebels were annexed back and no settle saw a war: they backed down from their play, so a Fight won without fighting, though the play opens as a war, docs/testing/colonial-wars-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 	trigger_event = { id = decolonization_events.72 }
 	decol_iw_post_end_notices = yes
@@ -750,10 +873,10 @@ decol_iw_end_unstarted = {
 		limit = {
 			var:decol_iw_kind_$N$ = 1
 			is_ai = yes
-			NOT = { has_global_variable = te_selfcheck_decol_iw_war_started_v2 }
+			NOT = { has_global_variable = te_selfcheck_decol_iw_war_started_v3 }
 		}
-		set_global_variable = te_selfcheck_decol_iw_war_started_v2
-		debug_log = "TE_SELF_CHECK BROKEN decol_iw_war_started metropole=[THIS.GetCountry.GetNameNoFormatting] reason=no_play_no_war (the play ended without a war and the rebels are free: the AI defender backed down, or the rebels did without conceding our demand, or the play was never made (decol_iw_play_created); create the play with war = yes, docs/testing/colonial-wars-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		set_global_variable = te_selfcheck_decol_iw_war_started_v3
+		debug_log = "TE_SELF_CHECK BROKEN decol_iw_war_started metropole=[THIS.GetCountry.GetNameNoFormatting] reason=no_play_no_war (the play ended without a war and the rebels are free: the AI defender backed down, or the rebels did without conceding our demand, or the play was never made (decol_iw_play_created); the play should have opened as a war, docs/testing/colonial-wars-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 	save_scope_as = decolonizing_parent
 	scope:decol_iw_end_rebels ?= {
@@ -832,6 +955,8 @@ decol_iw_clear_slot = {
 		}
 		remove_variable = te_pa_ce_iw_wing
 		remove_variable = decol_iw_metropole
+		remove_variable = decol_iw_first_army
+		remove_variable = decol_iw_play_asked
 		remove_variable = decol_iw_settlers
 		remove_variable = decol_iw_conceded
 		remove_variable = decol_iw_arms_weight
@@ -889,6 +1014,7 @@ decol_iw_settle_won_slot = {
 decol_iw_aftermath_bloody = {
 	save_scope_as = decolonized_new_country
 	decol_mark_former_colony = { OVERLORD = scope:decolonizing_parent }
+	te_nct_begin = yes # Trade Centers for its new market (te_new_trade_effects.txt)
 	add_modifier = {
 		name = bloody_decolonization_legacy_modifier
 		days = long_modifier_time
@@ -1425,8 +1551,8 @@ decol_iw_choice_negotiate = {
 	decol_iw_after_choice = yes
 }
 
-# Fight: the rebels form, and their play against us becomes a war in some
-# three weeks. The caller checks a record is free (decol_iw_has_free_slot).
+# Fight: the rebels form, and are at war with us the next day. The caller
+# checks a record is free (decol_iw_has_free_slot).
 decol_iw_choice_fight = {
 	custom_tooltip = {
 		text = decolonization_events.70.c_tt

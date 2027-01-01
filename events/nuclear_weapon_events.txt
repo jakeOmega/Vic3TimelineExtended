@@ -1523,14 +1523,23 @@ nuclear_weapon_events.18 = {
 	# action could be taken against them over their bomb. The crisis charges
 	# the ultimatum's infamy and relations itself, and a yield freezes their
 	# programme for ten years; the flat setback below would double it. The
-	# AI issues it only when the crisis system's AI would.
+	# AI has the option only when the crisis system's AI would issue it. That
+	# test is in the trigger, not a weight of 0: with its other answers at 0
+	# or below as well, an AI can still take an option that weighs 0 (the
+	# Soviet Union and Britain's bomb at a taboo of 22, 1946 test game,
+	# 2026-12-31).
 	option = {
 		name = nuclear_weapon_events.18.opt_a
 		trigger = {
 			exists = scope:proliferating_country
 			nd_can_issue_proliferation_ultimatum = { TARGET = scope:proliferating_country }
+			OR = {
+				is_ai = no
+				nd_ai_would_issue_ultimatum = { TARGET = scope:proliferating_country }
+			}
 		}
 		highlighted_option = yes
+		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_weapon_events.18.opt_a; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
 		nd_crisis_open = { TARGET = scope:proliferating_country PUBLIC = yes }
 		add_radicals = {
 			value = small_radicals
@@ -1554,21 +1563,23 @@ nuclear_weapon_events.18 = {
 				trigger = { ruler_is_cautious = yes }
 				add = -6
 			}
-			modifier = {
-				trigger = { NOT = { nd_ai_would_issue_ultimatum = { TARGET = scope:proliferating_country } } }
-				factor = 0
-			}
 		}
 	}
 
 	# Option A, where no crisis can be opened (no dispute over their bomb, a
 	# crisis already running, the cooldown, a pledge, no warheads to hand):
 	# the one-off public warning this option always was, under an honest
-	# name. It opens no crisis and stakes nothing on it (#430).
+	# name. It opens no crisis and stakes nothing on it (#430). It is a threat
+	# over a programme all the same, so the AI makes it only at the taboo that
+	# such threats wait for (nd_ai_upholds_nonproliferation).
 	option = {
 		name = nuclear_weapon_events.18.opt_a_sabre
 		trigger = {
 			has_modifier = nuclear_power
+			OR = {
+				is_ai = no
+				nd_ai_upholds_nonproliferation = yes
+			}
 			NOT = {
 				AND = {
 					exists = scope:proliferating_country
@@ -1577,6 +1588,7 @@ nuclear_weapon_events.18 = {
 			}
 		}
 		highlighted_option = yes
+		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_weapon_events.18.opt_a_sabre; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
 		custom_tooltip = {
 			text = NW_PROLIF_ULTIMATUM_TT
 			if = {
@@ -1658,14 +1670,12 @@ nuclear_weapon_events.18 = {
 		name = nuclear_weapon_events.18.opt_b
 		trigger = {
 			NOT = { has_modifier = nuclear_power }
-			nuclear_program_has_programme = yes
-			has_variable = nuclear_weapon_program_progress
-			has_variable = nuclear_weapons_program_funding
+			nuclear_program_may_advance = yes
 		}
 		highlighted_option = yes
 		custom_tooltip = {
 			text = NW_PROLIF_CRASH_TT
-			change_variable = { name = nuclear_weapon_program_progress add = 12 }
+			nw_program_progress_gain = { AMOUNT = 12 }
 		}
 		add_radicals = {
 			value = medium_radicals
@@ -1711,13 +1721,12 @@ nuclear_weapon_events.18 = {
 		name = nuclear_weapon_events.18.opt_c
 		trigger = {
 			NOT = { has_modifier = nuclear_power }
-			nuclear_program_has_programme = yes
-			has_variable = nuclear_weapon_program_progress
-			has_variable = nuclear_weapons_program_funding
+			nuclear_program_may_advance = yes
+			var:nuclear_weapons_program_funding >= 1 # a course to stay
 		}
 		custom_tooltip = {
 			text = NW_PROGRESS_ADD_5_TT
-			change_variable = { name = nuclear_weapon_program_progress add = 5 }
+			nw_program_progress_gain = { AMOUNT = 5 }
 		}
 		ai_chance = {
 			base = 4
@@ -1824,18 +1833,22 @@ nuclear_weapon_events.18 = {
 			base = 5
 			modifier = { trigger = { ruler_is_cautious = yes } add = 6 }
 			# A rival would rather act than lobby, unless lobbying means
-			# building the case against them at the Assembly (#448).
+			# building the case against them at the Assembly (#448); so would
+			# a country with the arsenal it wants. One term, so the weight
+			# never falls below 1: this is the answer left when every other
+			# one weighs 0, and an AI with no weight above 0 picks one anyway.
 			modifier = {
 				trigger = {
-					any_rival_country = { THIS = scope:proliferating_country }
-					NOT = { nuclear_program_can_refer_npt = yes }
-				}
-				add = -10
-			}
-			modifier = {
-				trigger = {
-					has_variable = nuclear_weapon_stockpile
-					var:nuclear_weapon_stockpile >= nuclear_ai_desired_stockpile
+					OR = {
+						AND = {
+							any_rival_country = { THIS = scope:proliferating_country }
+							NOT = { nuclear_program_can_refer_npt = yes }
+						}
+						AND = {
+							has_variable = nuclear_weapon_stockpile
+							var:nuclear_weapon_stockpile >= nuclear_ai_desired_stockpile
+						}
+					}
 				}
 				add = -4
 			}
@@ -3330,10 +3343,9 @@ nuclear_weapon_events.34 = {
 # fielder: its own text and option, or the world's. Fielding is public and
 # isn't use, so neither writes the taboo's ledger. No trigger: the sender's
 # test is the recipient list, and a delayed event whose trigger is false when
-# it is queued is dropped. The fielder's text says when an arsenal ceiling
-# holds the warheads its focus returns to (d_own_held; the 2a review), and
-# .35's flavor splits as its text does: the crews for the fielder, remarks
-# about another country's missiles for the rest.
+# it is queued is dropped. .35's flavor splits as its text does: the crews for
+# the fielder, remarks about another country's missiles for the rest. .37, the
+# hydrogen bomb, is built the same way (nd_leg_notices_hydrogen).
 nuclear_weapon_events.35 = {
 	type = country_event
 	placement = root
@@ -3353,14 +3365,6 @@ nuclear_weapon_events.35 = {
 					nd_mf_free_levels_left > 0
 				}
 				desc = nuclear_weapon_events.35.d_own_place
-			}
-			triggered_desc = {
-				trigger = {
-					THIS = scope:nd_leg_fielder
-					nd_taboo_has_ceiling = yes
-					nd_stockpile >= nd_taboo_effective_ceiling_value
-				}
-				desc = nuclear_weapon_events.35.d_own_held
 			}
 			triggered_desc = {
 				trigger = { THIS = scope:nd_leg_fielder }
@@ -3420,14 +3424,6 @@ nuclear_weapon_events.36 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = {
-					THIS = scope:nd_leg_fielder
-					nd_taboo_has_ceiling = yes
-					nd_stockpile >= nd_taboo_effective_ceiling_value
-				}
-				desc = nuclear_weapon_events.36.d_own_held
-			}
-			triggered_desc = {
 				trigger = { THIS = scope:nd_leg_fielder }
 				desc = nuclear_weapon_events.36.d_own
 			}
@@ -3450,6 +3446,61 @@ nuclear_weapon_events.36 = {
 
 	option = {
 		name = nuclear_weapon_events.36.b
+		trigger = { NOT = { THIS = scope:nd_leg_fielder } }
+		default_option = yes
+		ai_chance = { base = 1 }
+	}
+}
+
+# The hydrogen bomb is built (nd_leg_notices_hydrogen): the builder at once, its
+# rivals, every armed country and its neighbors a week later.
+nuclear_weapon_events.37 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/nuclear_test_mushroom.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/mushroom_cloud.dds"
+
+	title = nuclear_weapon_events.37.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { THIS = scope:nd_leg_fielder }
+				desc = nuclear_weapon_events.37.d_own
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = nuclear_weapon_events.37.d_world
+			}
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { THIS = scope:nd_leg_fielder }
+				desc = nuclear_weapon_events.37.f_own
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = nuclear_weapon_events.37.f_world
+			}
+		}
+	}
+
+	duration = 3
+
+	option = {
+		name = nuclear_weapon_events.37.a
+		trigger = { THIS = scope:nd_leg_fielder }
+		default_option = yes
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = nuclear_weapon_events.37.b
 		trigger = { NOT = { THIS = scope:nd_leg_fielder } }
 		default_option = yes
 		ai_chance = { base = 1 }

@@ -102,5 +102,56 @@ class LaborAssociationLawTests(unittest.TestCase):
         self.assertAlmostEqual(number(law, "building_minimum_wage_mult") + number(pact, "building_minimum_wage_mult"), 0)
 
 
+
+class PartyLedUnionsTests(unittest.TestCase):
+    """amendment_party_led_unions: the Trade Unions' approval follows the ruling party's."""
+
+    _block = LaborAssociationLawTests._block
+
+    def test_every_way_in_restates_the_amendment(self):
+        amendment = self._block("common/amendments/extra_amendments.txt", "amendment_party_led_unions")
+        hosts = set(re.findall(r"law_\w+", re.search(r"allowed_laws = \{(.*?)\}", amendment, re.S).group(1)))
+        possible = re.search(r"^\tpossible = \{\n\t\t(.*?)\n\t\}", amendment, re.M | re.S).group(1)
+        fit = self._block("common/scripted_triggers/te_party_led_unions_triggers.txt", "te_plu_laws_fit")
+        self.assertEqual(set(re.findall(r"has_law = law_type:(\w+)", fit)), hosts)
+        self.assertIn(possible, fit)
+        debate = self._block("events/extra_law_events.txt", r"extra_law_events\.97")
+        self.assertEqual(set(re.findall(r"is_enacting_law = law_type:(\w+)", debate)), hosts)
+        self.assertIn(possible, debate)
+        self.assertIn("te_plu_laws_fit = yes", self._block("common/scripted_triggers/amendment_petition_triggers.txt",
+                                                           "te_ap_law_ok_party_led_unions"))
+
+    def test_only_the_country_pulse_applies_the_shift(self):
+        """ROOT holds the multiplier's variable, and a second run on one day would count the shift twice."""
+        adds = [p.relative_to(ROOT).as_posix() for folder in ("common", "events") for p in (ROOT / folder).rglob("*.txt")
+                if re.search(r"add_modifier = \{ name = te_party_led_unions_shift", p.read_text(encoding="utf-8-sig"))]
+        self.assertEqual(adds, ["common/on_actions/te_labor_on_actions.txt"])
+        text = _read("common/on_actions/te_labor_on_actions.txt")
+        hook = re.search(r"^(\w+) = \{\n\ton_actions = \{\n\t\tte_party_led_unions_monthly", text, re.M)
+        self.assertEqual(hook.group(1), "on_monthly_pulse_country")
+
+    def test_a_multiplier_on_an_interest_group_names_the_variables_holder(self):
+        """A bare var: is read on the interest group, which lacks it, and the modifier counts as 1 (2026-12-31)."""
+        bare = re.compile(r"\big:\w+ \??= \{\s*(?:remove_modifier = \w+\s*)?add_modifier = \{[^{}]*multiplier = var:")
+        found = [p.relative_to(ROOT).as_posix() for folder in ("common", "events") for p in (ROOT / folder).rglob("*.txt")
+                 if bare.search(p.read_text(encoding="utf-8-sig"))]
+        self.assertEqual(found, [])
+        self.assertIn("multiplier = root.var:te_plu_shift", _read("common/on_actions/te_labor_on_actions.txt"))
+
+    def test_the_limit_is_the_same_both_ways_and_in_the_text(self):
+        values = _read("common/script_values/te_party_led_unions_values.txt")
+        cap = re.search(r"^te_plu_max = (\d+)", values, re.M).group(1)
+        due = self._block("common/script_values/te_party_led_unions_values.txt", "te_plu_shift_due")
+        self.assertIn(f"min = -{cap}\n", due)
+        self.assertIn("max = te_plu_max\n", due)
+        self.assertRegex(_read("localization/english/te_concepts_l_english.yml"),
+                         rf"amendment_party_led_unions_desc:0 .*by up to {cap} points")
+
+    def test_no_country_is_named(self):
+        for rel in ("common/script_values/te_party_led_unions_values.txt",
+                    "common/scripted_triggers/te_party_led_unions_triggers.txt", "common/on_actions/te_labor_on_actions.txt"):
+            self.assertNotRegex(_read(rel), r"\bc:[A-Z]{3}\b", rel)
+
+
 if __name__ == "__main__":
     unittest.main()

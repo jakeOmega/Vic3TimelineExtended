@@ -1,0 +1,122 @@
+﻿namespace = te_sx_events
+
+# Sanctions with a cause (docs/systems/mod_systems/sanctions.md). .1 tells the target, .2 asks a player whose cause is gone,
+# .3 and .4 are hidden.
+
+# ---- 1: they sanction us -------------------------------------------------------
+# From te_sx_record, once a year at most. ROOT = the target.
+te_sx_events.1 = {
+	type = country_event
+	placement = root
+
+	title = te_sx_events.1.t
+	desc = te_sx_events.1.d
+	flavor = te_sx_events.1.f
+
+	event_image = { texture = "gfx/event_pictures/trade_embargo.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): te_sx_record adds to te_sx_by before the call; a filter for sanctions lifted within the two days [1 call]
+		has_variable_list = te_sx_by
+	}
+
+	# Let them
+	option = {
+		name = te_sx_events.1.a
+		default_option = yes
+		add_modifier = { name = te_sx_defiant days = normal_modifier_time }
+		te_sx_answer = { POINTS = -10 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { country_rank >= rank_value:great_power }
+				add = 2
+			}
+		}
+	}
+
+	# Ask what it would take
+	option = {
+		name = te_sx_events.1.b
+		add_modifier = { name = te_sx_seeks_terms days = normal_modifier_time }
+		te_sx_answer = { POINTS = 15 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_sx_share >= 0.3 }
+				add = 2
+			}
+		}
+	}
+}
+
+# ---- 2: the cause is gone ---------------------------------------------------------
+# From te_sx_end. ROOT = a player, scope:te_sx_t = whom it sanctioned.
+te_sx_events.2 = {
+	type = country_event
+	placement = root
+
+	title = te_sx_events.2.t
+	desc = te_sx_events.2.d
+	flavor = te_sx_events.2.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = scope:te_sx_t
+		has_diplomatic_pact = { who = scope:te_sx_t type = embargo is_initiator = yes }
+	}
+
+	# Lift them
+	option = {
+		name = te_sx_events.2.a
+		default_option = yes
+		remove_diplomatic_pact = { country = scope:te_sx_t type = embargo }
+		change_relations = { country = scope:te_sx_t value = 10 }
+		ai_chance = { base = 1 }
+	}
+
+	# Keep them, at an embargo's full price
+	option = {
+		name = te_sx_events.2.b
+		custom_tooltip = te_sx_events.2.b.tt
+		change_relations = { country = scope:te_sx_t value = -10 }
+		ai_chance = { base = 0 }
+	}
+}
+
+# ---- 3: whose land was taken --------------------------------------------------------
+te_sx_events.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_sx_land_read = yes }
+}
+
+# ---- 4: whom it attacked ------------------------------------------------------------
+# From te_sx_war_opened, a day later, when the war can be read. ROOT = who opened it, scope:target = on whom.
+te_sx_events.4 = {
+	type = country_event
+	hidden = yes
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): only drops a target gone within the day [1 call]
+		scope:target ?= { is_country_alive = yes }
+	}
+
+	immediate = {
+		te_sx_attacked = { WHOM = scope:target }
+		te_sx_causes = yes
+		debug_log = "TE_SANCTIONS attacked by=[THIS.GetCountry.GetTagName] on=[THIS.Var('te_sx_av').GetCountry.GetTagName] war=[THIS.GetCountry.MakeScope.Var('te_sx_aw').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}

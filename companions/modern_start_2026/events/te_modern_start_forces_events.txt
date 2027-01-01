@@ -32,3 +32,12 @@ te_modern_start_forces.2 = {
 		}
 	}
 }
+
+te_modern_start_forces.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_nuclear_odds = yes
+	}
+}

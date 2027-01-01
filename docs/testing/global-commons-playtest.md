@@ -247,10 +247,15 @@ decision Begin Orbital Debris Removal and wait a month.
    country modifiers scale with throughput; if they don't, the Battlestation's penalty only
    saves upkeep, and should move to a unit modifier instead). A country with none of those
    buildings has no Orbital Debris modifier.
-7. **The AI and the strike.** In an observer run with a late war between space powers: an AI
-   strikes only an enemy with more in orbit than itself, rarely, and almost never once the
-   index is 50 or more unless it is losing. An AI should never strike a country with no
-   Space Program or orbital megaproject (the action's `possible` forbids it).
+7. **The Satellite Network** (`docs/systems/mod_systems/satellites.md`), from a save of 1974 or later:
+   - *The order is bought.* With Extra Launches on and the network below its ceiling, the Seat of
+     Government buys 100 Launch Capacity a week for each point ordered, and nothing in a country that
+     orders none (a country that buys 1 unit has lost `te_seat_launch_purchase`).
+   - *The AI.* In a war between space powers, an AI opens a campaign now and then, its bill stays within
+     its means, it halts at 50 debris unless it is losing, and a struck AI launches replacements.
+   - *The end.* After the peace, the striker stops buying within a month or two and the next war with the
+     same enemy opens with a full strike.
+   - *The rule switched off mid-game* takes the network, its modifier and the purchase away.
 8. **The AI and removal (watch item).** In the same run, once the index reaches 25: AI orbit
    users take Begin Orbital Debris Removal. Watch whether the AI's own production-method
    choice then holds the method, flips it back to No Debris Removal (`ai_selection =
@@ -258,8 +263,5 @@ decision Begin Orbital Debris Removal and wait a month.
    a low index. Either flip-back or always-on is survivable; flip-back with re-taking every
    month is the one to fix (a `cooldown` on the decision, or `ai_value` on the methods).
 11. **A revolution.** A country holding Orbital Debris and Orbital Cleanup loses a civil war
-    to its rebels: the winner has both back after its next monthly pulse, and a struck
-    country's 12-month cooldown carries over. A country still under Orbital Network Disrupted
-    that loses one has it back the next month, at the strike's strength, expiring within a month
-    of when the strike's would have (`te_asat_rebuild_disruption`'s ladder of 30-day literals;
-    it passed a computed duration, read as 0 days, until 2026-10-23).
+    to its rebels: the winner has both back after its next monthly pulse, and
+    keeps its Satellite Network and its order for launches.

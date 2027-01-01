@@ -1,0 +1,54 @@
+﻿# What a country is sanctioned for: the first cause that stands (te_sx_causes). Scope: the target.
+te_sx_cause_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_sx_c1
+			var:te_sx_v ?= { is_country_alive = yes }
+		}
+		localization_key = te_sx_cause_1
+	}
+	text = {
+		trigger = { has_variable = te_sx_c1 }
+		localization_key = te_sx_cause_1_gone
+	}
+	text = {
+		trigger = {
+			has_variable = te_sx_c5
+			has_variable = te_sx_aw
+		}
+		localization_key = te_sx_cause_5
+	}
+	text = {
+		trigger = { has_variable = te_sx_c5 }
+		localization_key = te_sx_cause_5_over
+	}
+	text = {
+		trigger = {
+			has_variable = te_sx_c2
+			nuclear_program_is_proliferating = no
+			te_sx_bomb_breach = yes
+		}
+		localization_key = te_sx_cause_2_breach
+	}
+	text = {
+		trigger = { has_variable = te_sx_c2 }
+		localization_key = te_sx_cause_2
+	}
+	text = {
+		trigger = {
+			has_variable = te_sx_c3
+			var:te_nz_claimant ?= { is_country_alive = yes }
+		}
+		localization_key = te_sx_cause_3
+	}
+	text = {
+		trigger = { has_variable = te_sx_c4 }
+		localization_key = te_sx_cause_4
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_sx_cause_none
+	}
+}

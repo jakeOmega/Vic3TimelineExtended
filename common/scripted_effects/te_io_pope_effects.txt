@@ -1,0 +1,1472 @@
+﻿# ============================================================================
+# THE POPE, HIS CARDINALS AND THE CONCLAVE: effects
+# (docs/systems/mod_systems/catholic_church.md)
+# ============================================================================
+# The pope is written on the Church (global_var:te_io_church), a cardinal is a container of his own:
+#   te_io_ca_t  temper, 1 to 11: 1 Conservative, 2 Reformer, 3 Diplomat, 4 Ultramontane, 5 Liberal,
+#               6 Scholar, 7 Missionary, 8 Mystic, 9 Christian Democrat, 10 Liberationist, 11 Steward
+#   te_io_ca_c  the country he comes from, te_io_ca_s the state
+#   te_io_ca_b  the year he was born; te_io_ca_d the month he dies (te_history_month_index)
+#   te_io_ca_v  on a cardinal: whom he votes for, 1 to 3; te_io_ca_l1 to 3 how he likes each
+# On the Church besides:
+#   te_io_cas   the College, a list; te_io_po_id the pope's name, hundreds for the name and the number after it
+#   te_io_po_y  the year he was elected; te_io_po_ch the character, while he rules or ruled a country
+#   te_io_po_f1 to 12  the last number each name has had; te_io_po_maj the rule that lets a majority elect
+# While the chair is empty te_io_po_v counts the months, and te_io_ca_t is 0:
+#   te_io_po_x1 to 3 the candidates, te_io_po_n1 to 3 their votes, te_io_po_k the ballots so far,
+#   te_io_po_xc, xt and xa their country, temper and age for the page, te_io_po_door and te_io_po_roof what the city did
+# On a country: te_io_ca_n its cardinals, te_io_po_w whom it backs, te_io_po_ct it courted the others this month,
+#   te_io_pe_* what an event's text names.
+# ============================================================================
+
+# ---- the College -----------------------------------------------------------------
+# How likely each country is to be the home of a new cardinal, before any are drawn. Scope: the Church, saved as te_io_o.
+te_io_ca_weigh = {
+	set_variable = { name = te_io_ca_wt value = 0 }
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = te_io_ca_w
+				te_io_ch_concerned = yes
+			}
+		}
+		if = {
+			limit = { te_io_ch_concerned = yes }
+			set_variable = { name = te_io_ca_w value = te_io_ca_weight }
+			save_scope_as = te_io_ca_try
+			scope:te_io_o = {
+				change_variable = { name = te_io_ca_wt add = scope:te_io_ca_try.var:te_io_ca_w }
+			}
+		}
+		else = { remove_variable = te_io_ca_w }
+	}
+}
+# A new cardinal, as scope:te_io_new, from $HOW$: te_io_ca_first (the College of 1836 and after) or te_io_ca_next (one
+# more). He isn't in the College yet. Scope: the Church, saved as te_io_o.
+te_io_ca_draw = {
+	# Each country in turn has its share of the weight not yet passed over (te_io_ca_weigh).
+	set_variable = { name = te_io_ca_wl value = var:te_io_ca_wt }
+	set_variable = { name = te_io_ca_won value = 0 }
+	every_country = {
+		limit = { has_variable = te_io_ca_w }
+		if = {
+			limit = { scope:te_io_o.var:te_io_ca_won = 0 }
+			save_scope_as = te_io_ca_try
+			random = {
+				chance = te_io_ca_draw_chance
+				scope:te_io_o = {
+					set_variable = { name = te_io_ca_won value = 1 }
+					set_variable = { name = te_io_ca_from value = scope:te_io_ca_try }
+				}
+			}
+			scope:te_io_o = {
+				change_variable = { name = te_io_ca_wl subtract = scope:te_io_ca_try.var:te_io_ca_w }
+			}
+		}
+	}
+	if = {
+		limit = { var:te_io_ca_won = 1 }
+		var:te_io_ca_from = { save_scope_as = te_io_ca_home }
+		create_container = {
+			tags = { te_io_cardinal }
+			save_scope_as = te_io_new
+		}
+		scope:te_io_new ?= {
+			set_variable = { name = te_io_ca_c value = scope:te_io_ca_home }
+			set_variable = { name = te_io_ca_t value = 1 }
+			set_variable = { name = te_io_ca_b value = year }
+			set_variable = { name = te_io_ca_v value = 0 }
+			scope:te_io_ca_home.capital ?= { save_scope_as = te_io_ca_town }
+			if = {
+				limit = { exists = scope:te_io_ca_town }
+				set_variable = { name = te_io_ca_s value = scope:te_io_ca_town }
+			}
+			$HOW$ = yes
+			te_io_ca_life = yes
+			te_io_ca_temper = yes
+		}
+	}
+}
+# His age. Scope: cardinal.
+te_io_ca_next = {
+	random_list = {
+		10 = { change_variable = { name = te_io_ca_b add = -48 } }
+		20 = { change_variable = { name = te_io_ca_b add = -53 } }
+		30 = { change_variable = { name = te_io_ca_b add = -57 } }
+		25 = { change_variable = { name = te_io_ca_b add = -61 } }
+		15 = { change_variable = { name = te_io_ca_b add = -66 } }
+	}
+}
+te_io_ca_first = {
+	random_list = {
+		20 = { change_variable = { name = te_io_ca_b add = -52 } }
+		20 = { change_variable = { name = te_io_ca_b add = -58 } }
+		20 = { change_variable = { name = te_io_ca_b add = -64 } }
+		20 = { change_variable = { name = te_io_ca_b add = -69 } }
+		20 = { change_variable = { name = te_io_ca_b add = -75 } }
+	}
+}
+# The month he dies, drawn from the years a man of his age has left. Scope: cardinal, or the Church for a pope.
+te_io_ca_life = {
+	set_variable = { name = te_io_ca_d value = te_io_ca_left }
+	random_list = {
+		10 = { change_variable = { name = te_io_ca_d multiply = 0.1 } }
+		10 = { change_variable = { name = te_io_ca_d multiply = 0.3 } }
+		10 = { change_variable = { name = te_io_ca_d multiply = 0.5 } }
+		10 = { change_variable = { name = te_io_ca_d multiply = 0.7 } }
+		10 = { change_variable = { name = te_io_ca_d multiply = 0.85 } }
+		10 = { change_variable = { name = te_io_ca_d multiply = 1 } }
+		10 = { change_variable = { name = te_io_ca_d multiply = 1.15 } }
+		10 = { change_variable = { name = te_io_ca_d multiply = 1.35 } }
+		10 = { change_variable = { name = te_io_ca_d multiply = 1.6 } }
+		10 = { change_variable = { name = te_io_ca_d multiply = 2 } }
+	}
+	random_list = {
+		25 = { change_variable = { name = te_io_ca_d add = 1 } }
+		25 = { change_variable = { name = te_io_ca_d add = 4 } }
+		25 = { change_variable = { name = te_io_ca_d add = 7 } }
+		25 = { change_variable = { name = te_io_ca_d add = 10 } }
+	}
+	change_variable = { name = te_io_ca_d add = te_history_month_index }
+}
+# Half of them share the pope's temper, one in six has a rare one that the times suit, the rest a common one.
+# Scope: cardinal, with te_io_ca_c set, in scope:te_io_o.
+te_io_ca_temper = {
+	random_list = {
+		50 = {
+			trigger = {
+				scope:te_io_o = { te_io_po_vacant = no }
+			}
+			set_variable = { name = te_io_ca_t value = scope:te_io_o.var:te_io_ca_t }
+		}
+		33 = { te_io_ca_common = yes }
+		17 = { te_io_ca_rare = yes }
+	}
+}
+te_io_ca_common = {
+	random_list = {
+		40 = { set_variable = { name = te_io_ca_t value = 1 } }
+		30 = { set_variable = { name = te_io_ca_t value = 2 } }
+		30 = { set_variable = { name = te_io_ca_t value = 3 } }
+	}
+}
+te_io_ca_rare = {
+	random_list = {
+		10 = {
+			modifier = {
+				if = {
+					limit = { NOT = { has_global_variable = te_io_ch_lead } }
+					add = 15
+				}
+			}
+			set_variable = { name = te_io_ca_t value = 4 }
+		}
+		10 = { set_variable = { name = te_io_ca_t value = 5 } }
+		10 = { set_variable = { name = te_io_ca_t value = 6 } }
+		10 = {
+			trigger = { te_io_ca_age_known = { T = colonization } }
+			set_variable = { name = te_io_ca_t value = 7 }
+		}
+		10 = {
+			modifier = {
+				if = {
+					limit = { var:te_io_ca_c ?= { is_at_war = yes } }
+					add = 15
+				}
+			}
+			set_variable = { name = te_io_ca_t value = 8 }
+		}
+		15 = {
+			trigger = { te_io_ca_age_known = { T = socialism } }
+			set_variable = { name = te_io_ca_t value = 9 }
+		}
+		20 = {
+			trigger = { te_io_ca_age_known = { T = decolonization } }
+			set_variable = { name = te_io_ca_t value = 10 }
+		}
+		20 = {
+			trigger = { te_io_ca_age_known = { T = environmental_movement } }
+			set_variable = { name = te_io_ca_t value = 11 }
+		}
+	}
+}
+# scope:te_io_new takes his seat. Scope: the Church, saved as te_io_o.
+te_io_ca_seat = {
+	if = {
+		limit = {
+			exists = scope:te_io_new
+			NOT = { is_target_in_variable_list = { name = te_io_cas target = scope:te_io_new } }
+		}
+		add_to_variable_list = { name = te_io_cas target = scope:te_io_new }
+	}
+}
+# The month's dead leave the College, whose country is gone finds another, and one seat in two is filled while there is a
+# pope to fill it. Nobody dies in a conclave. Scope: the Church, saved as te_io_o.
+te_io_ca_month = {
+	if = {
+		limit = { has_variable = te_io_ca_c }
+		te_io_ca_mend = yes
+	}
+	if = {
+		limit = { has_variable_list = te_io_cas }
+		every_in_list = {
+			variable = te_io_cas
+			te_io_ca_mend = yes
+		}
+		every_in_list = {
+			variable = te_io_cas
+			limit = {
+				scope:te_io_o = { te_io_po_vacant = no }
+				var:te_io_ca_d <= te_history_month_index
+			}
+			add_to_temporary_list = te_io_ca_dead
+		}
+		every_in_list = {
+			list = te_io_ca_dead
+			save_scope_as = te_io_gone
+			scope:te_io_o = {
+				remove_list_variable = { name = te_io_cas target = scope:te_io_gone }
+			}
+			destroy_container = yes
+		}
+	}
+	if = {
+		limit = {
+			te_io_po_vacant = no
+			te_io_ca_seats < 20
+		}
+		random = {
+			chance = 50
+			te_io_ca_name_one = yes
+		}
+	}
+}
+# A country that is gone leaves him to whoever holds the town he comes from, or to one of the members.
+# Scope: cardinal, or the Church for its pope.
+te_io_ca_mend = {
+	if = {
+		limit = { NOT = { var:te_io_ca_c ?= { is_country_alive = yes } } }
+		save_scope_as = te_io_mend
+		if = {
+			limit = {
+				var:te_io_ca_s ?= {
+					owner ?= { NOT = { is_country_type = decentralized } }
+				}
+			}
+			var:te_io_ca_s.owner = { save_scope_as = te_io_ca_home }
+			set_variable = { name = te_io_ca_c value = scope:te_io_ca_home }
+		}
+		else = {
+			random_country = {
+				limit = { te_io_ch_concerned = yes }
+				scope:te_io_mend = { set_variable = { name = te_io_ca_c value = PREV } }
+			}
+		}
+	}
+}
+# The pope names one more. A player whose country he rules picks from three (te_io_pope_events.6).
+# Scope: the Church, saved as te_io_o.
+te_io_ca_name_one = {
+	te_io_ca_weigh = yes
+	if = {
+		limit = {
+			global_var:te_io_ch_lead ?= {
+				is_player = yes
+				NOT = { has_variable = te_io_ca_asked }
+			}
+		}
+		te_io_ca_nominee = { N = 1 }
+		te_io_ca_nominee = { N = 2 }
+		te_io_ca_nominee = { N = 3 }
+		global_var:te_io_ch_lead = {
+			if = {
+				limit = {
+					has_variable = te_io_ca_no1
+					has_variable = te_io_ca_no2
+					has_variable = te_io_ca_no3
+				}
+				set_variable = { name = te_io_ca_asked value = 1 days = 60 }
+				trigger_event = { id = te_io_pope_events.6 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = {
+				global_var:te_io_ch_lead ?= { is_player = yes }
+			}
+		}
+		te_io_ca_draw = { HOW = te_io_ca_next }
+		te_io_ca_seat = yes
+	}
+}
+te_io_ca_nominee = {
+	te_io_ca_draw = { HOW = te_io_ca_next }
+	if = {
+		limit = { exists = scope:te_io_new }
+		scope:te_io_new = {
+			save_scope_as = te_io_no$N$
+			global_var:te_io_ch_lead = {
+				if = {
+					limit = {
+						var:te_io_ca_no$N$ ?= { has_tag = te_io_cardinal }
+					}
+					var:te_io_ca_no$N$ = { destroy_container = yes }
+				}
+				set_variable = { name = te_io_ca_no$N$ value = scope:te_io_no$N$ }
+				set_variable = { name = te_io_pe_c$N$ value = scope:te_io_no$N$.var:te_io_ca_c }
+				set_variable = { name = te_io_pe_t$N$ value = scope:te_io_no$N$.var:te_io_ca_t }
+				set_variable = { name = te_io_pe_a$N$ value = scope:te_io_no$N$.te_io_ca_age }
+			}
+		}
+	}
+}
+# The one picked takes his seat, and the other two are forgotten. Scope: the pope's country.
+te_io_ca_pick = {
+	global_var:te_io_church ?= {
+		save_scope_as = te_io_o
+		root.var:te_io_ca_no$N$ ?= { save_scope_as = te_io_new }
+		te_io_ca_seat = yes
+		te_io_ca_tally = yes
+	}
+	remove_variable = te_io_ca_no$N$
+	te_io_ca_drafts_clear = yes
+}
+# Scope: country.
+te_io_ca_drafts_clear = {
+	te_io_ca_draft_clear = { N = 1 }
+	te_io_ca_draft_clear = { N = 2 }
+	te_io_ca_draft_clear = { N = 3 }
+	te_io_var_forget = { N = te_io_ca_asked }
+}
+te_io_ca_draft_clear = {
+	if = {
+		limit = { has_variable = te_io_ca_no$N$ }
+		var:te_io_ca_no$N$ ?= { destroy_container = yes }
+		remove_variable = te_io_ca_no$N$
+	}
+}
+# How many each country has. Scope: the Church, saved as te_io_o.
+te_io_ca_tally = {
+	every_country = {
+		limit = { has_variable = te_io_ca_n }
+		remove_variable = te_io_ca_n
+	}
+	if = {
+		limit = { has_variable_list = te_io_cas }
+		every_in_list = {
+			variable = te_io_cas
+			var:te_io_ca_c ?= {
+				if = {
+					limit = { NOT = { has_variable = te_io_ca_n } }
+					set_variable = { name = te_io_ca_n value = 0 }
+				}
+				change_variable = { name = te_io_ca_n add = 1 }
+			}
+		}
+	}
+	set_variable = { name = te_io_ca_size value = te_io_ca_seats }
+	set_variable = { name = te_io_ca_trad value = te_io_ca_seats_trad }
+	set_variable = { name = te_io_ca_mid value = te_io_ca_seats_mid }
+	set_variable = { name = te_io_ca_new value = te_io_ca_seats_new }
+}
+
+# ---- the first pope ----------------------------------------------------------------
+# With the Church, or in the month a game made before there were popes is loaded: a College, and Gregory XVI, who
+# rules the Papal States in 1836, Pius XII in 1946, or whoever is drawn. Scope: the Church, saved as te_io_o.
+te_io_po_start = {
+	set_variable = { name = te_io_po_f1 value = 16 }
+	set_variable = { name = te_io_po_f2 value = 8 }
+	set_variable = { name = te_io_po_f3 value = 12 }
+	set_variable = { name = te_io_po_f4 value = 14 }
+	set_variable = { name = te_io_po_f5 value = 14 }
+	set_variable = { name = te_io_po_f6 value = 13 }
+	set_variable = { name = te_io_po_f7 value = 8 }
+	set_variable = { name = te_io_po_f8 value = 22 }
+	set_variable = { name = te_io_po_f9 value = 5 }
+	set_variable = { name = te_io_po_f10 value = 5 }
+	set_variable = { name = te_io_po_f11 value = 6 }
+	set_variable = { name = te_io_po_f12 value = 0 }
+	set_variable = { name = te_io_ca_t value = 1 }
+	set_variable = { name = te_io_po_y value = year }
+	te_io_ca_weigh = yes
+	while = {
+		count = 20
+		te_io_ca_draw = { HOW = te_io_ca_first }
+		te_io_ca_seat = yes
+	}
+	if = {
+		limit = {
+			global_var:te_io_ch_lead ?= {
+				ruler ?= { has_template = PAP_gregorius_cappellari }
+			}
+		}
+		global_var:te_io_ch_lead.ruler = {
+			save_scope_as = te_io_po_who
+			set_variable = te_io_po_is
+			set_character_immortal = yes
+		}
+		global_var:te_io_ch_lead = { save_scope_as = te_io_ca_home }
+		set_variable = { name = te_io_po_ch value = scope:te_io_po_who }
+		set_variable = { name = te_io_po_id value = 116 }
+		set_variable = { name = te_io_po_y value = 1831 }
+		set_variable = { name = te_io_ca_b value = 1765 }
+		set_variable = { name = te_io_ca_c value = scope:te_io_ca_home }
+		te_io_ca_life = yes
+	}
+	else = {
+		# The names as our own history had used them by then.
+		if = {
+			limit = { year >= 1939 }
+			set_variable = { name = te_io_po_f2 value = 12 }
+			set_variable = { name = te_io_po_f3 value = 13 }
+			set_variable = { name = te_io_po_f4 value = 15 }
+		}
+		if = {
+			limit = { year >= 2000 }
+			set_variable = { name = te_io_po_f3 value = 14 }
+			set_variable = { name = te_io_po_f4 value = 16 }
+			set_variable = { name = te_io_po_f8 value = 23 }
+			set_variable = { name = te_io_po_f9 value = 6 }
+			set_variable = { name = te_io_po_f12 value = 1 }
+		}
+		random_in_list = {
+			variable = te_io_cas
+			limit = { te_io_ca_age <= 72 }
+			save_scope_as = te_io_cx
+		}
+		if = {
+			limit = { exists = scope:te_io_cx }
+			te_io_po_become = yes
+			if = {
+				limit = {
+					year >= 1939
+					year < 1958
+				}
+				set_variable = { name = te_io_po_id value = 212 }
+				set_variable = { name = te_io_po_y value = 1939 }
+				set_variable = { name = te_io_ca_b value = 1876 }
+				set_variable = { name = te_io_ca_t value = 3 }
+				te_io_ca_life = yes
+			}
+			else = { te_io_po_name = yes }
+		}
+	}
+	te_io_po_seat = yes
+	te_io_ca_tally = yes
+	debug_log = "TE_ORGANIZATIONS pope_first id=[THIS.Var('te_io_po_id').GetValue|0] temper=[THIS.Var('te_io_ca_t').GetValue|0] cardinals=[THIS.Var('te_io_ca_size').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# ---- the Church's month --------------------------------------------------------------
+# Before the rest of te_io_ch_month. Scope: the Church, saved as te_io_o.
+te_io_po_month = {
+	if = {
+		limit = {
+			NOT = { has_variable = te_io_po_id }
+			te_io_po_vacant = no
+		}
+		te_io_po_start = yes
+	}
+	te_io_ca_month = yes
+	if = {
+		limit = {
+			te_io_po_vacant = no
+			has_variable = te_io_ca_d
+			var:te_io_ca_d <= te_history_month_index
+		}
+		te_io_po_dies = yes
+	}
+	if = {
+		limit = { te_io_po_vacant = yes }
+		te_io_po_vacant_month = yes
+	}
+	else = { te_io_po_seat = yes }
+	te_io_ca_tally = yes
+}
+# The chair is empty: from the month's step, or on_character_death. Scope: the Church, saved as te_io_o.
+te_io_po_dies = {
+	set_variable = { name = te_io_po_v value = 0 }
+	set_variable = { name = te_io_ca_t value = 0 }
+	if = {
+		limit = {
+			var:te_io_po_ch ?= { is_character_alive = yes }
+		}
+		var:te_io_po_ch = {
+			save_scope_as = te_io_po_who
+			owner ?= { set_variable = { name = hide_ruler_change_notification days = 3 } }
+			set_character_immortal = no
+			kill_character = yes
+		}
+	}
+	if = {
+		limit = { has_variable = te_io_po_ch }
+		remove_variable = te_io_po_ch
+	}
+	debug_log = "TE_ORGANIZATIONS pope_dead id=[THIS.Var('te_io_po_id').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# ---- the conclave ---------------------------------------------------------------------
+# Scope: the Church without a pope, saved as te_io_o.
+te_io_po_vacant_month = {
+	if = {
+		limit = { NOT = { has_variable = te_io_po_x1 } }
+		te_io_po_open = yes
+	}
+	else = {
+		change_variable = { name = te_io_po_v add = 1 }
+		every_country = {
+			limit = { has_variable = te_io_po_ct }
+			remove_variable = te_io_po_ct
+		}
+		te_io_po_locked_month = yes
+	}
+	if = {
+		limit = {
+			te_io_po_vacant = yes
+			has_variable = te_io_po_x1
+			has_variable_list = te_io_m
+		}
+		# Four ballots a month, a week apart. If this country goes under, the next month sends its own.
+		random_in_list = {
+			variable = te_io_m
+			trigger_event = { id = te_io_pope_events.7 days = 7 }
+			trigger_event = { id = te_io_pope_events.7 days = 14 }
+			trigger_event = { id = te_io_pope_events.7 days = 21 }
+			trigger_event = { id = te_io_pope_events.7 days = 27 }
+		}
+	}
+}
+# Three candidates, of three tempers if there are, and each cardinal's first choice.
+te_io_po_open = {
+	te_io_ca_weigh = yes
+	while = {
+		count = 20
+		limit = { te_io_ca_seats < 6 }
+		te_io_ca_draw = { HOW = te_io_ca_first }
+		te_io_ca_seat = yes
+	}
+	te_io_ca_tally = yes
+	set_variable = { name = te_io_po_k value = 0 }
+	te_io_po_stand = { N = 1 }
+	te_io_po_stand = { N = 2 }
+	te_io_po_stand = { N = 3 }
+	every_in_list = {
+		variable = te_io_cas
+		te_io_ca_choose = yes
+	}
+	te_io_po_count = yes
+	every_country = {
+		limit = {
+			is_player = yes
+			te_io_ch_faithful = yes
+		}
+		te_io_po_brief = yes
+		trigger_event = { id = te_io_pope_events.1 }
+	}
+	debug_log = "TE_ORGANIZATIONS conclave_open cardinals=[THIS.Var('te_io_ca_size').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+te_io_po_stand = {
+	random_in_list = {
+		variable = te_io_cas
+		limit = {
+			te_io_ca_age < 80
+			te_io_po_fresh = yes
+		}
+		save_scope_as = te_io_x$N$
+	}
+	if = {
+		limit = { NOT = { exists = scope:te_io_x$N$ } }
+		random_in_list = {
+			variable = te_io_cas
+			limit = { te_io_po_stands = no }
+			save_scope_as = te_io_x$N$
+		}
+	}
+	set_variable = { name = te_io_po_x$N$ value = scope:te_io_x$N$ }
+	set_variable = { name = te_io_po_n$N$ value = 0 }
+	set_variable = { name = te_io_po_xc$N$ value = scope:te_io_x$N$.var:te_io_ca_c }
+	set_variable = { name = te_io_po_xt$N$ value = scope:te_io_x$N$.var:te_io_ca_t }
+	set_variable = { name = te_io_po_xa$N$ value = scope:te_io_x$N$.te_io_ca_age }
+}
+# How he likes each: his own temper first, then the country he comes from and what it thinks of theirs, and chance.
+# Scope: cardinal, in scope:te_io_o.
+te_io_ca_choose = {
+	te_io_ca_like = { N = 1 }
+	te_io_ca_like = { N = 2 }
+	te_io_ca_like = { N = 3 }
+	te_io_ca_favor = yes
+}
+te_io_ca_like = {
+	scope:te_io_o.var:te_io_po_x$N$ = { save_scope_as = te_io_cx }
+	scope:te_io_o.var:te_io_po_xc$N$ = { save_scope_as = te_io_cxc }
+	set_variable = { name = te_io_ca_l$N$ value = te_io_ca_liking }
+	random_list = {
+		20 = { change_variable = { name = te_io_ca_l$N$ add = 0 } }
+		20 = { change_variable = { name = te_io_ca_l$N$ add = 10 } }
+		20 = { change_variable = { name = te_io_ca_l$N$ add = 20 } }
+		20 = { change_variable = { name = te_io_ca_l$N$ add = 30 } }
+		20 = { change_variable = { name = te_io_ca_l$N$ add = 40 } }
+	}
+}
+# He votes for whom he likes best of those still standing. Scope: cardinal, in scope:te_io_o.
+te_io_ca_favor = {
+	set_variable = { name = te_io_ca_top value = -1000 }
+	te_io_ca_favor_one = { N = 1 }
+	te_io_ca_favor_one = { N = 2 }
+	te_io_ca_favor_one = { N = 3 }
+	remove_variable = te_io_ca_top
+}
+te_io_ca_favor_one = {
+	if = {
+		limit = {
+			scope:te_io_o = { has_variable = te_io_po_x$N$ }
+			var:te_io_ca_l$N$ > var:te_io_ca_top
+		}
+		set_variable = { name = te_io_ca_top value = var:te_io_ca_l$N$ }
+		set_variable = { name = te_io_ca_v value = $N$ }
+	}
+}
+# Scope: the Church, saved as te_io_o. te_io_po_l is whoever leads.
+te_io_po_count = {
+	te_io_po_count_one = { N = 1 }
+	te_io_po_count_one = { N = 2 }
+	te_io_po_count_one = { N = 3 }
+	set_variable = { name = te_io_po_need value = te_io_po_need_now }
+	set_variable = { name = te_io_po_l value = 3 }
+	if = {
+		limit = {
+			var:te_io_po_n1 >= var:te_io_po_n2  # REVIEWED 2026-12-31 (tooltip_walk_new): set by te_io_po_stand before anyone can back a candidate
+			var:te_io_po_n1 >= var:te_io_po_n3  # REVIEWED 2026-12-31 (tooltip_walk_new): set by te_io_po_stand before anyone can back a candidate
+		}
+		set_variable = { name = te_io_po_l value = 1 }
+	}
+	else_if = {
+		limit = { var:te_io_po_n2 >= var:te_io_po_n3 }  # REVIEWED 2026-12-31 (tooltip_walk_new): set by te_io_po_stand before anyone can back a candidate
+		set_variable = { name = te_io_po_l value = 2 }
+	}
+}
+te_io_po_count_one = {
+	set_variable = { name = te_io_po_n$N$ value = 0 }
+	every_in_list = {
+		variable = te_io_cas
+		limit = { var:te_io_ca_v = $N$ }  # REVIEWED 2026-12-31 (tooltip_walk_new): every cardinal has it from te_io_ca_draw
+		scope:te_io_o = {
+			change_variable = { name = te_io_po_n$N$ add = 1 }
+		}
+	}
+}
+# One ballot (te_io_pope_events.7). Scope: the Church, saved as te_io_o.
+te_io_po_ballot = {
+	if = {
+		limit = {
+			te_io_po_vacant = yes
+			has_variable = te_io_po_x1
+		}
+		change_variable = { name = te_io_po_k add = 1 }
+		if = {
+			limit = { var:te_io_po_k > 1 }
+			te_io_po_sway = yes
+		}
+		te_io_po_count = yes
+		if = {
+			limit = { te_io_po_votes_led >= var:te_io_po_need }
+			te_io_po_win = yes
+		}
+		else_if = {
+			limit = { var:te_io_po_k = 1 }
+			te_io_po_drop = yes
+		}
+	}
+}
+# Votes move toward whoever leads, and now and then away. Scope: the Church, saved as te_io_o.
+te_io_po_sway = {
+	every_in_list = {
+		variable = te_io_cas
+		if = {
+			limit = {
+				NOT = { var:te_io_ca_v = scope:te_io_o.var:te_io_po_l }
+			}
+			random = {
+				chance = te_io_po_pull
+				set_variable = { name = te_io_ca_v value = scope:te_io_o.var:te_io_po_l }
+			}
+		}
+		else = {
+			random = {
+				chance = 5
+				set_variable = { name = te_io_ca_v value = scope:te_io_o.te_io_po_second }
+			}
+		}
+	}
+}
+# After the first ballot the one with the fewest votes stands down, and his voters choose again.
+te_io_po_drop = {
+	if = {
+		limit = {
+			var:te_io_po_n3 <= var:te_io_po_n1
+			var:te_io_po_n3 <= var:te_io_po_n2
+		}
+		te_io_po_drop_one = { N = 3 }
+	}
+	else_if = {
+		limit = { var:te_io_po_n2 <= var:te_io_po_n1 }
+		te_io_po_drop_one = { N = 2 }
+	}
+	else = { te_io_po_drop_one = { N = 1 } }
+	te_io_po_count = yes
+}
+te_io_po_drop_one = {
+	# te_io_po_x1 says that the conclave sits, so its number stays with nobody behind it.
+	set_variable = { name = te_io_po_out value = $N$ }
+	every_in_list = {
+		variable = te_io_cas
+		limit = { var:te_io_ca_v = $N$ }
+		set_variable = { name = te_io_ca_l$N$ value = -2000 }
+		te_io_ca_favor = yes
+	}
+	every_country = {
+		limit = { var:te_io_po_w ?= $N$ }
+		remove_variable = te_io_po_w
+	}
+}
+te_io_po_win = {
+	if = {
+		limit = { var:te_io_po_l = 1 }
+		var:te_io_po_x1 = { save_scope_as = te_io_cx }
+	}
+	else_if = {
+		limit = { var:te_io_po_l = 2 }
+		var:te_io_po_x2 = { save_scope_as = te_io_cx }
+	}
+	else = {
+		var:te_io_po_x3 = { save_scope_as = te_io_cx }
+	}
+	te_io_po_elect = { HOW = 0 }
+}
+# scope:te_io_cx is the pope. $HOW$ 1: neither side's man, after a long conclave. Scope: the Church, saved as te_io_o.
+te_io_po_elect = {
+	set_variable = { name = te_io_po_last value = var:te_io_po_v }
+	set_variable = { name = te_io_po_cmp value = $HOW$ }
+	if = {
+		limit = {
+			var:te_io_po_v >= 4
+			NOT = { has_variable = te_io_po_maj }
+		}
+		random = {
+			chance = 50
+			set_variable = { name = te_io_po_maj value = 1 }
+		}
+	}
+	te_io_po_shut = yes
+	te_io_po_become = yes
+	te_io_po_name = yes
+	# A council his predecessor called goes on, and he has a mind of his own.
+	if = {
+		limit = { has_variable = te_io_qu_c }
+		set_variable = { name = te_io_qu_pv value = 2 }
+		random = {
+			chance = te_io_qu_lean_temper
+			set_variable = { name = te_io_qu_pv value = 1 }
+		}
+	}
+	te_io_po_seat = yes
+	te_io_ca_tally = yes
+	every_country = {
+		limit = {
+			is_player = yes
+			te_io_ch_concerned = yes
+		}
+		te_io_po_brief = yes
+		trigger_event = { id = te_io_pope_events.2 }
+	}
+	global_var:te_io_ch_lead ?= {
+		trigger_event = { id = te_io_pope_events.9 days = 7 }
+	}
+	debug_log = "TE_ORGANIZATIONS pope_elected id=[THIS.Var('te_io_po_id').GetValue|0] temper=[THIS.Var('te_io_ca_t').GetValue|0] ballots=[THIS.Var('te_io_po_k').GetValue|0] months=[THIS.Var('te_io_po_last').GetValue|0] compromise=[THIS.Var('te_io_po_cmp').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+# The conclave is over: nothing of it is left but the count of ballots. Scope: the Church.
+te_io_po_shut = {
+	te_io_po_shut_one = { N = 1 }
+	te_io_po_shut_one = { N = 2 }
+	te_io_po_shut_one = { N = 3 }
+	te_io_var_forget = { N = te_io_po_v }
+	te_io_var_forget = { N = te_io_po_need }
+	te_io_var_forget = { N = te_io_po_l }
+	te_io_var_forget = { N = te_io_po_out }
+	te_io_var_forget = { N = te_io_po_door }
+	te_io_var_forget = { N = te_io_po_roof }
+	te_io_var_forget = { N = te_io_po_plea }
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = te_io_po_w
+				has_variable = te_io_po_ct
+			}
+		}
+		te_io_var_forget = { N = te_io_po_w }
+		te_io_var_forget = { N = te_io_po_ct }
+	}
+}
+te_io_po_shut_one = {
+	te_io_var_forget = { N = te_io_po_x$N$ }
+	te_io_var_forget = { N = te_io_po_n$N$ }
+	te_io_var_forget = { N = te_io_po_xc$N$ }
+	te_io_var_forget = { N = te_io_po_xt$N$ }
+	te_io_var_forget = { N = te_io_po_xa$N$ }
+}
+# scope:te_io_cx leaves the College for the chair. Scope: the Church, saved as te_io_o.
+te_io_po_become = {
+	set_variable = { name = te_io_ca_t value = scope:te_io_cx.var:te_io_ca_t }
+	set_variable = { name = te_io_ca_c value = scope:te_io_cx.var:te_io_ca_c }
+	set_variable = { name = te_io_ca_b value = scope:te_io_cx.var:te_io_ca_b }
+	set_variable = { name = te_io_ca_d value = scope:te_io_cx.var:te_io_ca_d }
+	if = {
+		limit = { scope:te_io_cx = { has_variable = te_io_ca_s } }
+		set_variable = { name = te_io_ca_s value = scope:te_io_cx.var:te_io_ca_s }
+	}
+	set_variable = { name = te_io_po_y value = year }
+	# Nobody is elected to die the same week.
+	if = {
+		limit = { te_io_po_months_left < 6 }
+		set_variable = { name = te_io_ca_d value = te_history_month_index }
+		change_variable = { name = te_io_ca_d add = 6 }
+	}
+	remove_list_variable = { name = te_io_cas target = scope:te_io_cx }
+	scope:te_io_cx = { destroy_container = yes }
+}
+# His name says something of his mind. Scope: the Church, with te_io_ca_t set.
+te_io_po_name = {
+	if = {
+		limit = { te_io_ca_camp_trad = yes }
+		random_list = {
+			40 = {
+				trigger = { var:te_io_po_f2 < 16 }
+				te_io_po_take = { N = 2 }
+			}
+			15 = {
+				trigger = { var:te_io_po_f1 < 24 }
+				te_io_po_take = { N = 1 }
+			}
+			15 = {
+				trigger = { var:te_io_po_f3 < 20 }
+				te_io_po_take = { N = 3 }
+			}
+			10 = {
+				trigger = { var:te_io_po_f4 < 22 }
+				te_io_po_take = { N = 4 }
+			}
+			8 = {
+				trigger = { var:te_io_po_f5 < 22 }
+				te_io_po_take = { N = 5 }
+			}
+			5 = {
+				trigger = { var:te_io_po_f6 < 21 }
+				te_io_po_take = { N = 6 }
+			}
+			5 = {
+				trigger = { var:te_io_po_f7 < 16 }
+				te_io_po_take = { N = 7 }
+			}
+			5 = {
+				trigger = { var:te_io_po_f10 < 13 }
+				te_io_po_take = { N = 10 }
+			}
+			2 = {
+				trigger = { var:te_io_po_f11 < 14 }
+				te_io_po_take = { N = 11 }
+			}
+		}
+	}
+	else = {
+		random_list = {
+			20 = {
+				trigger = { var:te_io_po_f3 < 20 }
+				te_io_po_take = { N = 3 }
+			}
+			20 = {
+				trigger = { var:te_io_po_f4 < 22 }
+				te_io_po_take = { N = 4 }
+			}
+			20 = {
+				trigger = { var:te_io_po_f9 < 13 }
+				te_io_po_take = { N = 9 }
+			}
+			15 = {
+				trigger = { var:te_io_po_f8 < 30 }
+				te_io_po_take = { N = 8 }
+			}
+			15 = {
+				trigger = { var:te_io_po_f2 < 16 }
+				te_io_po_take = { N = 2 }
+			}
+			10 = {
+				trigger = { var:te_io_po_f5 < 22 }
+				te_io_po_take = { N = 5 }
+			}
+			5 = {
+				trigger = { var:te_io_po_f7 < 16 }
+				te_io_po_take = { N = 7 }
+			}
+			5 = {
+				trigger = { var:te_io_po_f11 < 14 }
+				te_io_po_take = { N = 11 }
+			}
+			5 = {
+				trigger = { var:te_io_po_f12 < 8 }
+				te_io_po_take = { N = 12 }
+			}
+		}
+	}
+}
+te_io_po_take = {
+	change_variable = { name = te_io_po_f$N$ add = 1 }
+	set_variable = { name = te_io_po_id value = $N$ }
+	change_variable = { name = te_io_po_id multiply = 100 }
+	change_variable = { name = te_io_po_id add = var:te_io_po_f$N$ }
+}
+
+# ---- what countries do about it -----------------------------------------------------------
+# Scope: country. Its own cardinals follow it, three in four. An event's answer may come when the conclave is over, or
+# the man has been sent away: then it counts for nothing.
+te_io_po_back = {
+	save_scope_as = te_io_c
+	global_var:te_io_church ?= {
+		save_scope_as = te_io_o
+		if = {
+			limit = {
+				te_io_po_vacant = yes
+				has_variable_list = te_io_cas
+				te_io_po_in = { N = $N$ }
+			}
+			scope:te_io_c = { set_variable = { name = te_io_po_w value = $N$ } }
+			every_in_list = {
+				variable = te_io_cas
+				limit = { var:te_io_ca_c ?= scope:te_io_c }
+				random = {
+					chance = 75
+					set_variable = { name = te_io_ca_v value = $N$ }
+				}
+			}
+			te_io_po_count = yes
+		}
+	}
+}
+# Those of other countries, $CHANCE$ in a hundred. Scope: country that backs somebody.
+te_io_po_urge = {
+	save_scope_as = te_io_c
+	global_var:te_io_church ?= {
+		save_scope_as = te_io_o
+		if = {
+			limit = {
+				te_io_po_vacant = yes
+				has_variable_list = te_io_cas
+				scope:te_io_c = { has_variable = te_io_po_w }
+			}
+			every_in_list = {
+				variable = te_io_cas
+				limit = { NOT = { var:te_io_ca_c ?= scope:te_io_c } }
+				random = {
+					chance = $CHANCE$
+					set_variable = { name = te_io_ca_v value = scope:te_io_c.var:te_io_po_w }
+				}
+			}
+			te_io_po_count = yes
+		}
+	}
+}
+# Its own cardinals all hold, and some of the rest come over. Scope: country.
+te_io_po_press = {
+	te_io_po_side = yes
+	if = {
+		limit = { var:te_io_po_w ?= 1 }
+		te_io_po_back = { N = 1 }
+	}
+	else_if = {
+		limit = { var:te_io_po_w ?= 2 }
+		te_io_po_back = { N = 2 }
+	}
+	else = { te_io_po_back = { N = 3 } }
+	te_io_po_urge = { CHANCE = $CHANCE$ }
+}
+te_io_po_court = {
+	change_variable = { name = ch_soft_power add = te_io_po_court_owed }
+	set_variable = { name = te_io_po_ct value = 1 }
+	te_io_po_urge = { CHANCE = 25 }
+}
+# An AI country, or a player who hasn't said, backs whoever it likes: the man from its own country, or from the friendliest.
+# Scope: country.
+te_io_po_side = {
+	if = {
+		limit = { NOT = { has_variable = te_io_po_w } }
+		save_scope_as = te_io_c
+		global_var:te_io_church ?= { save_scope_as = te_io_o }
+		if = {
+			limit = { te_io_po_side_second = yes }
+			set_variable = { name = te_io_po_w value = scope:te_io_o.te_io_po_second }
+		}
+		else = {
+			set_variable = { name = te_io_po_w value = scope:te_io_o.var:te_io_po_l }
+		}
+	}
+}
+
+# ---- the locked conclave ---------------------------------------------------------------------
+# From its second month without a pope. Scope: the Church, saved as te_io_o.
+te_io_po_locked_month = {
+	if = {
+		limit = { var:te_io_po_v = 2 }
+		te_io_po_find_rome = yes
+		scope:te_io_po_host ?= {
+			te_io_po_brief = yes
+			trigger_event = { id = te_io_pope_events.3 }
+		}
+		debug_log = "TE_ORGANIZATIONS conclave_locked first=[THIS.Var('te_io_po_n1').GetValue|0] second=[THIS.Var('te_io_po_n2').GetValue|0] third=[THIS.Var('te_io_po_n3').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else_if = {
+		limit = { var:te_io_po_v = 3 }
+		set_variable = { name = te_io_po_plea value = 0 }
+		every_country = {
+			limit = { has_variable = te_io_ca_n }
+			te_io_po_brief = yes
+			trigger_event = { id = te_io_pope_events.4 }
+		}
+	}
+	if = {
+		limit = {
+			var:te_io_po_v >= 5
+			has_variable_list = te_io_m
+		}
+		every_in_list = {
+			variable = te_io_m
+			add_radicals = { value = very_small_radicals religion = rel:catholic }
+		}
+	}
+	if = {
+		limit = { var:te_io_po_v >= 6 }
+		te_io_po_settle = yes
+	}
+	else_if = {
+		limit = {
+			var:te_io_po_v >= 4
+			te_io_po_plea_chance > 0
+		}
+		random = {
+			chance = te_io_po_plea_chance
+			te_io_po_settle = yes
+		}
+	}
+	# Only if they haven't settled just now.
+	if = {
+		limit = {
+			te_io_po_vacant = yes
+			var:te_io_po_v ?= 4
+		}
+		te_io_po_find_rome = yes
+		scope:te_io_po_host ?= {
+			te_io_po_brief = yes
+			trigger_event = { id = te_io_pope_events.5 }
+		}
+	}
+}
+# Whoever holds Rome, as scope:te_io_po_host. Scope: the Church, saved as te_io_o.
+te_io_po_find_rome = {
+	if = {
+		limit = { has_global_variable = te_io_ch_lead }
+		global_var:te_io_ch_lead = { save_scope_as = te_io_po_host }
+	}
+	else = {
+		random_country = {
+			limit = {
+				te_io_ch_holds_rome = yes
+				NOT = { is_country_type = decentralized }
+				is_revolutionary = no
+			}
+			save_scope_as = te_io_po_host
+		}
+	}
+}
+# Someone neither side wanted: the oldest there, or a man of a rare temper. Scope: the Church, saved as te_io_o.
+te_io_po_settle = {
+	random_in_list = {
+		variable = te_io_cas
+		limit = {
+			te_io_po_stands = no
+			OR = {
+				te_io_ca_age >= 75
+				te_io_ca_is_rare = yes
+			}
+		}
+		save_scope_as = te_io_cy
+	}
+	if = {
+		limit = { NOT = { exists = scope:te_io_cy } }
+		random_in_list = {
+			variable = te_io_cas
+			limit = { te_io_po_stands = no }
+			save_scope_as = te_io_cy
+		}
+	}
+	if = {
+		limit = { exists = scope:te_io_cy }
+		scope:te_io_cy = { save_scope_as = te_io_cx }
+		te_io_po_elect = { HOW = 1 }
+	}
+	else = { te_io_po_win = yes }
+}
+
+# ---- the pope as a ruler -----------------------------------------------------------------------
+# Puts him in charge of his own country, unless he is already. Whoever the game seated there steps back.
+# Scope: the Church with a pope, saved as te_io_o.
+te_io_po_seat = {
+	if = {
+		limit = {
+			te_io_po_vacant = no
+			has_variable = te_io_po_id
+			global_var:te_io_ch_lead ?= { te_io_ch_leads = yes }
+		}
+		global_var:te_io_ch_lead = { save_scope_as = te_io_po_land }
+		if = {
+			limit = {
+				NOT = {
+					var:te_io_po_ch ?= {
+						is_character_alive = yes
+						is_ruler_of_own_country = yes
+						owner = scope:te_io_po_land
+					}
+				}
+			}
+			scope:te_io_po_land = {
+				set_variable = { name = hide_ruler_change_notification days = 3 }
+				set_variable = { name = keep_current_ruler_var days = 7 }
+			}
+			# He was put out, but not out of the country.
+			if = {
+				limit = {
+					var:te_io_po_ch ?= {
+						is_character_alive = yes
+						owner = scope:te_io_po_land
+					}
+				}
+				var:te_io_po_ch = {
+					set_character_as_ruler = yes
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						var:te_io_po_ch ?= { is_character_alive = yes }
+					}
+					var:te_io_po_ch = {
+						set_character_immortal = no
+						remove_variable = te_io_po_is
+					}
+				}
+				te_io_po_make = yes
+			}
+		}
+	}
+}
+# A character of his age, people and mind in scope:te_io_po_land. Scope: the Church, saved as te_io_o.
+te_io_po_make = {
+	var:te_io_ca_c ?= {
+		random_primary_culture = { save_scope_as = te_io_po_cu }
+	}
+	if = {
+		limit = { NOT = { exists = scope:te_io_po_cu } }
+		scope:te_io_po_land = {
+			random_primary_culture = { save_scope_as = te_io_po_cu }
+		}
+	}
+	if = {
+		limit = { te_io_ca_age < 48 }
+		te_io_po_born = { AGE = 45 }
+	}
+	else_if = {
+		limit = { te_io_ca_age < 53 }
+		te_io_po_born = { AGE = 50 }
+	}
+	else_if = {
+		limit = { te_io_ca_age < 58 }
+		te_io_po_born = { AGE = 55 }
+	}
+	else_if = {
+		limit = { te_io_ca_age < 63 }
+		te_io_po_born = { AGE = 60 }
+	}
+	else_if = {
+		limit = { te_io_ca_age < 68 }
+		te_io_po_born = { AGE = 65 }
+	}
+	else_if = {
+		limit = { te_io_ca_age < 73 }
+		te_io_po_born = { AGE = 70 }
+	}
+	else_if = {
+		limit = { te_io_ca_age < 78 }
+		te_io_po_born = { AGE = 75 }
+	}
+	else_if = {
+		limit = { te_io_ca_age < 83 }
+		te_io_po_born = { AGE = 80 }
+	}
+	else_if = {
+		limit = { te_io_ca_age < 88 }
+		te_io_po_born = { AGE = 85 }
+	}
+	else = { te_io_po_born = { AGE = 90 } }
+	if = {
+		limit = { exists = scope:te_io_po_new }
+		set_variable = { name = te_io_po_ch value = scope:te_io_po_new }
+		scope:te_io_po_new = {
+			set_variable = te_io_po_is
+			set_character_immortal = yes
+		}
+		te_io_po_mind = yes
+		te_io_po_style = yes
+		scope:te_io_po_new = { set_character_as_ruler = yes }
+	}
+}
+te_io_po_born = {
+	scope:te_io_po_land = {
+		create_character = {
+			culture = scope:te_io_po_cu
+			religion = rel:catholic
+			interest_group = ig_devout
+			female = no
+			historical = no
+			age = $AGE$
+			save_scope_as = te_io_po_new
+		}
+	}
+}
+te_io_po_mind = {
+	te_io_po_mind_one = { T = 1 I = ideology_traditionalist }
+	te_io_po_mind_one = { T = 2 I = ideology_reformer }
+	te_io_po_mind_one = { T = 3 I = ideology_moderate }
+	te_io_po_mind_one = { T = 4 I = ideology_theocrat }
+	te_io_po_mind_one = { T = 5 I = ideology_liberal_leader }
+	te_io_po_mind_one = { T = 6 I = ideology_moderate }
+	te_io_po_mind_one = { T = 7 I = ideology_theocrat }
+	te_io_po_mind_one = { T = 8 I = ideology_theocrat }
+	te_io_po_mind_one = { T = 9 I = ideology_humanitarian }
+	te_io_po_mind_one = { T = 10 I = ideology_land_reformer }
+	te_io_po_mind_one = { T = 11 I = ideology_humanitarian }
+}
+te_io_po_mind_one = {
+	if = {
+		limit = { var:te_io_ca_t = $T$ }
+		scope:te_io_po_new = { set_ideology = ideology:$I$ }
+	}
+}
+# The number is part of the name (as vanilla's Leopold_I), because the game counts only the popes who rule.
+te_io_po_style = {
+	te_io_po_style_one = { N = 116 }
+	te_io_po_style_one = { N = 117 }
+	te_io_po_style_one = { N = 118 }
+	te_io_po_style_one = { N = 119 }
+	te_io_po_style_one = { N = 120 }
+	te_io_po_style_one = { N = 121 }
+	te_io_po_style_one = { N = 122 }
+	te_io_po_style_one = { N = 123 }
+	te_io_po_style_one = { N = 124 }
+	te_io_po_style_one = { N = 209 }
+	te_io_po_style_one = { N = 210 }
+	te_io_po_style_one = { N = 211 }
+	te_io_po_style_one = { N = 212 }
+	te_io_po_style_one = { N = 213 }
+	te_io_po_style_one = { N = 214 }
+	te_io_po_style_one = { N = 215 }
+	te_io_po_style_one = { N = 216 }
+	te_io_po_style_one = { N = 313 }
+	te_io_po_style_one = { N = 314 }
+	te_io_po_style_one = { N = 315 }
+	te_io_po_style_one = { N = 316 }
+	te_io_po_style_one = { N = 317 }
+	te_io_po_style_one = { N = 318 }
+	te_io_po_style_one = { N = 319 }
+	te_io_po_style_one = { N = 320 }
+	te_io_po_style_one = { N = 415 }
+	te_io_po_style_one = { N = 416 }
+	te_io_po_style_one = { N = 417 }
+	te_io_po_style_one = { N = 418 }
+	te_io_po_style_one = { N = 419 }
+	te_io_po_style_one = { N = 420 }
+	te_io_po_style_one = { N = 421 }
+	te_io_po_style_one = { N = 422 }
+	te_io_po_style_one = { N = 515 }
+	te_io_po_style_one = { N = 516 }
+	te_io_po_style_one = { N = 517 }
+	te_io_po_style_one = { N = 518 }
+	te_io_po_style_one = { N = 519 }
+	te_io_po_style_one = { N = 520 }
+	te_io_po_style_one = { N = 521 }
+	te_io_po_style_one = { N = 522 }
+	te_io_po_style_one = { N = 614 }
+	te_io_po_style_one = { N = 615 }
+	te_io_po_style_one = { N = 616 }
+	te_io_po_style_one = { N = 617 }
+	te_io_po_style_one = { N = 618 }
+	te_io_po_style_one = { N = 619 }
+	te_io_po_style_one = { N = 620 }
+	te_io_po_style_one = { N = 621 }
+	te_io_po_style_one = { N = 709 }
+	te_io_po_style_one = { N = 710 }
+	te_io_po_style_one = { N = 711 }
+	te_io_po_style_one = { N = 712 }
+	te_io_po_style_one = { N = 713 }
+	te_io_po_style_one = { N = 714 }
+	te_io_po_style_one = { N = 715 }
+	te_io_po_style_one = { N = 716 }
+	te_io_po_style_one = { N = 823 }
+	te_io_po_style_one = { N = 824 }
+	te_io_po_style_one = { N = 825 }
+	te_io_po_style_one = { N = 826 }
+	te_io_po_style_one = { N = 827 }
+	te_io_po_style_one = { N = 828 }
+	te_io_po_style_one = { N = 829 }
+	te_io_po_style_one = { N = 830 }
+	te_io_po_style_one = { N = 906 }
+	te_io_po_style_one = { N = 907 }
+	te_io_po_style_one = { N = 908 }
+	te_io_po_style_one = { N = 909 }
+	te_io_po_style_one = { N = 910 }
+	te_io_po_style_one = { N = 911 }
+	te_io_po_style_one = { N = 912 }
+	te_io_po_style_one = { N = 913 }
+	te_io_po_style_one = { N = 1006 }
+	te_io_po_style_one = { N = 1007 }
+	te_io_po_style_one = { N = 1008 }
+	te_io_po_style_one = { N = 1009 }
+	te_io_po_style_one = { N = 1010 }
+	te_io_po_style_one = { N = 1011 }
+	te_io_po_style_one = { N = 1012 }
+	te_io_po_style_one = { N = 1013 }
+	te_io_po_style_one = { N = 1107 }
+	te_io_po_style_one = { N = 1108 }
+	te_io_po_style_one = { N = 1109 }
+	te_io_po_style_one = { N = 1110 }
+	te_io_po_style_one = { N = 1111 }
+	te_io_po_style_one = { N = 1112 }
+	te_io_po_style_one = { N = 1113 }
+	te_io_po_style_one = { N = 1114 }
+	te_io_po_style_one = { N = 1201 }
+	te_io_po_style_one = { N = 1202 }
+	te_io_po_style_one = { N = 1203 }
+	te_io_po_style_one = { N = 1204 }
+	te_io_po_style_one = { N = 1205 }
+	te_io_po_style_one = { N = 1206 }
+	te_io_po_style_one = { N = 1207 }
+	te_io_po_style_one = { N = 1208 }
+}
+te_io_po_style_one = {
+	if = {
+		limit = { var:te_io_po_id = $N$ }
+		scope:te_io_po_new = { set_first_name = te_io_pn_$N$ }
+	}
+}
+# The self-check, a week after a pope was first put in: he rules, and by name. Scope: the Church.
+te_io_po_check = {
+	if = {
+		limit = {
+			te_io_po_vacant = no
+			NOT = { has_global_variable = te_io_po_checked }
+			global_var:te_io_ch_lead ?= { te_io_ch_leads = yes }
+			has_variable = te_io_po_cmp
+		}
+		set_global_variable = te_io_po_checked
+		if = {
+			limit = {
+				var:te_io_po_ch ?= {
+					is_ruler_of_own_country = yes
+					owner = global_var:te_io_ch_lead
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK te_io_pope_rules id=[THIS.Var('te_io_po_id').GetValue|0]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN te_io_pope_rules id=[THIS.Var('te_io_po_id').GetValue|0]"
+		}
+	}
+}
+
+# ---- texts, and the rule switched off -----------------------------------------------------------
+# What the events say, kept on the reader (a container can't be read there). Scope: country, in scope:te_io_o.
+te_io_po_brief = {
+	te_io_po_brief_one = { N = 1 }
+	te_io_po_brief_one = { N = 2 }
+	te_io_po_brief_one = { N = 3 }
+	if = {
+		limit = { scope:te_io_o = { has_variable = te_io_po_id } }
+		set_variable = { name = te_io_pe_id value = scope:te_io_o.var:te_io_po_id }
+	}
+	set_variable = { name = te_io_pe_t value = scope:te_io_o.var:te_io_ca_t }
+	set_variable = { name = te_io_pe_a value = scope:te_io_o.te_io_ca_age }
+	if = {
+		limit = { scope:te_io_o = { has_variable = te_io_ca_c } }
+		set_variable = { name = te_io_pe_c value = scope:te_io_o.var:te_io_ca_c }
+	}
+}
+te_io_po_brief_one = {
+	if = {
+		limit = { scope:te_io_o = { has_variable = te_io_po_x$N$ } }
+		set_variable = { name = te_io_pe_c$N$ value = scope:te_io_o.var:te_io_po_xc$N$ }
+		set_variable = { name = te_io_pe_t$N$ value = scope:te_io_o.var:te_io_po_xt$N$ }
+		set_variable = { name = te_io_pe_a$N$ value = scope:te_io_o.var:te_io_po_xa$N$ }
+		set_variable = { name = te_io_pe_n$N$ value = scope:te_io_o.var:te_io_po_n$N$ }
+	}
+}
+# From te_io_teardown, before the organizations go. The pope stays the ruler he is, and mortal. Scope: none.
+te_io_po_teardown = {
+	global_var:te_io_church ?= {
+		te_io_po_shut = yes
+		var:te_io_po_ch ?= {
+			remove_variable = te_io_po_is
+			set_character_immortal = no
+		}
+		if = {
+			limit = { has_variable_list = te_io_cas }
+			every_in_list = {
+				variable = te_io_cas
+				add_to_temporary_list = te_io_ca_dead
+			}
+			clear_variable_list = te_io_cas
+			every_in_list = {
+				list = te_io_ca_dead
+				destroy_container = yes
+			}
+		}
+	}
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = te_io_ca_n
+				has_variable = te_io_ca_w
+				has_variable = te_io_pe_t
+				has_variable = te_io_pe_t1
+				has_variable = te_io_ca_asked
+			}
+		}
+		te_io_ca_drafts_clear = yes
+		te_io_var_forget = { N = te_io_ca_n }
+		te_io_var_forget = { N = te_io_ca_w }
+		te_io_po_unbrief = yes
+	}
+}
+te_io_po_unbrief = {
+	te_io_var_forget = { N = te_io_pe_id }
+	te_io_var_forget = { N = te_io_pe_t }
+	te_io_var_forget = { N = te_io_pe_a }
+	te_io_var_forget = { N = te_io_pe_c }
+	te_io_var_forget = { N = te_io_pe_c1 }
+	te_io_var_forget = { N = te_io_pe_t1 }
+	te_io_var_forget = { N = te_io_pe_a1 }
+	te_io_var_forget = { N = te_io_pe_n1 }
+	te_io_var_forget = { N = te_io_pe_c2 }
+	te_io_var_forget = { N = te_io_pe_t2 }
+	te_io_var_forget = { N = te_io_pe_a2 }
+	te_io_var_forget = { N = te_io_pe_n2 }
+	te_io_var_forget = { N = te_io_pe_c3 }
+	te_io_var_forget = { N = te_io_pe_t3 }
+	te_io_var_forget = { N = te_io_pe_a3 }
+	te_io_var_forget = { N = te_io_pe_n3 }
+}

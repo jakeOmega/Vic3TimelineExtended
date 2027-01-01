@@ -2996,8 +2996,8 @@
   "ko": "질서 유지를 위해 식민 영토에 군대를 주둔시켜, 가용 군사 투사력이 줄어듭니다."
  },
  "colonial_overreach_tt": {
-  "en": "Imperial overreach (colonies vs. metropole size)",
-  "ko": "제국의 과잉 확장 (식민지 대 본국 규모)"
+  "en": "Imperial overreach (people in colonies vs. people at home)",
+  "ko": "제국의 과잉 확장 (식민지 인구 대 본국 인구)"
  },
  "colonial_pressure_movement_radicalism_desc": {
   "en": "Colonial [concept_ch_instability] is radicalizing civil rights advocates, who see the empire's weakness as an opportunity for change.",
@@ -3544,8 +3544,8 @@
   "ko": "제국의 과잉 확장"
  },
  "concept_colonial_overreach_desc": {
-  "en": "The strain of holding more overseas colonies than the metropole can support. Once our colonial states outnumber our other states by too wide a margin, the excess drains [concept_colonial_stability] every month. A larger metropole can hold a larger empire.",
-  "ko": "본국이 감당할 수 있는 것보다 많은 해외 식민지를 보유하는 데 따르는 부담입니다. 식민 주의 수가 나머지 주의 수를 지나치게 넘어서면, 초과분이 매월 [concept_colonial_stability]를 깎습니다. 본국이 클수록 더 큰 제국을 지탱할 수 있습니다."
+  "en": "The strain of holding larger colonies than the metropole can support. Once more people live in our colonies than in the rest of our country, it drains [concept_colonial_stability] every month. At twice as many it takes half of #v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!, and it never takes more than the full amount. The number and size of states do not matter.\\n\\nColonial [Concept('concept_subject','subjects')] add to the strain. We count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! of the people in a colony, or in a puppet or vassal overseas whose people are unlike ours. In a chartered company, or a protectorate of that kind, we count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!. Dominions add nothing.",
+  "ko": "본국이 감당할 수 있는 것보다 큰 식민지를 보유하는 데 따르는 부담입니다. 우리 식민지에 사는 인구가 나머지 국토에 사는 인구보다 많아지면, 매월 [concept_colonial_stability]를 깎습니다. 두 배가 되면 #v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!의 절반을 깎으며, 아무리 많아도 그 전체 값보다 더 깎지는 않습니다. 주의 수와 크기는 상관없습니다.\\n\\n식민지 [Concept('concept_subject','종속국')]도 부담을 더합니다. 식민지, 또는 주민이 우리와 다른 해외의 괴뢰국이나 속국은 그 인구의 #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#!를 셉니다. 특허 회사, 또는 그런 피보호국은 #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!를 셉니다. 자치령은 아무것도 더하지 않습니다."
  },
  "concept_colonial_stability": {
   "en": "Colonial Stability",
@@ -14474,6 +14474,170 @@
  "tactical_nuke_aftermath_desc": {
   "en": "The aftermath of a tactical [concept_nuclear_strike].",
   "ko": "전술 [concept_nuclear_strike]의 여파입니다."
+ },
+ "te_annals_advisers": {
+  "en": "Foreign Advisers",
+  "ko": "외국인 고문"
+ },
+ "te_annals_advisers_desc": {
+  "en": "Foreign advisers sit in our ministries and read the files.",
+  "ko": "외국인 고문들이 우리 부처에 앉아 서류를 읽습니다."
+ },
+ "te_annals_asked_and_no_desc": {
+  "en": "The voters were asked, and they will go on driving on the left.",
+  "ko": "유권자에게 물었고, 그들은 계속 왼쪽으로 다닐 것입니다."
+ },
+ "te_annals_booklet": {
+  "en": "Spirits by Booklet",
+  "ko": "수첩으로 사는 술"
+ },
+ "te_annals_booklet_desc": {
+  "en": "Every bottle of spirits is stamped into its buyer's booklet, and a clerk adds it up.",
+  "ko": "증류주는 한 병마다 산 사람의 수첩에 도장이 찍히고, 서기가 이를 더합니다."
+ },
+ "te_annals_child_grants_desc": {
+  "en": "The state pays families a little for each child.",
+  "ko": "국가가 자녀 한 명마다 가족에게 약간의 돈을 지급합니다."
+ },
+ "te_annals_childless_tax_desc": {
+  "en": "People who have no children pay part of their wages for it.",
+  "ko": "자녀가 없는 사람은 이를 위해 임금의 일부를 냅니다."
+ },
+ "te_annals_cleared_land_desc": {
+  "en": "Local farmers have taken over the land cleared for peanuts.",
+  "ko": "현지 농민들이 땅콩을 심으려고 개간한 땅을 넘겨받았습니다."
+ },
+ "te_annals_clearing": {
+  "en": "Bush Being Cleared",
+  "ko": "개간 중인 덤불"
+ },
+ "te_annals_clearing_desc": {
+  "en": "Tractors are clearing land here for peanuts, and the hands come from the farms nearby.",
+  "ko": "이곳에서는 트랙터가 땅콩을 심을 땅을 개간하고, 일손은 인근 농장에서 옵니다."
+ },
+ "te_annals_dry": {
+  "en": "A Dry Country",
+  "ko": "금주의 나라"
+ },
+ "te_annals_dry_desc": {
+  "en": "Spirits are banned. They are still to be had, at the back door and at a price.",
+  "ko": "증류주는 금지되었습니다. 그래도 뒷문에서 웃돈을 주면 구할 수 있습니다."
+ },
+ "te_annals_guano_bought_desc": {
+  "en": "Ships bring home fertilizer from an island that we pay to dig on.",
+  "ko": "우리가 채굴료를 내는 섬에서 배가 비료를 실어 옵니다."
+ },
+ "te_annals_guano_claimed_desc": {
+  "en": "Ships bring home fertilizer from an island of birds that we took.",
+  "ko": "우리가 차지한 새들의 섬에서 배가 비료를 실어 옵니다."
+ },
+ "te_annals_hardship_fund_desc": {
+  "en": "A small fund helps the families whom the war left with least.",
+  "ko": "작은 기금이 전쟁으로 가장 적게 남은 가족들을 돕습니다."
+ },
+ "te_annals_licensed": {
+  "en": "Number Plates and Licenses",
+  "ko": "번호판과 면허"
+ },
+ "te_annals_licensed_desc": {
+  "en": "Every car has a number, and every driver has a paper to show.",
+  "ko": "모든 자동차에는 번호가 있고, 모든 운전자에게는 내보일 증서가 있습니다."
+ },
+ "te_annals_local_farmers_desc": {
+  "en": "The farmers here have been lent money for seed, tools and wells.",
+  "ko": "이곳의 농민들은 종자, 연장, 우물을 위한 돈을 빌렸습니다."
+ },
+ "te_annals_matches_banned_desc": {
+  "en": "Matches cost a little more, and the people who make them keep their jaws.",
+  "ko": "성냥값이 조금 오르고, 성냥을 만드는 사람들은 턱뼈를 지킵니다."
+ },
+ "te_annals_matches_inspected_desc": {
+  "en": "The match factories have washrooms, a dentist and an inspector who sends word before he comes.",
+  "ko": "성냥 공장에는 세면장과 치과의사, 그리고 오기 전에 미리 알려 주는 감독관이 있습니다."
+ },
+ "te_annals_matches_left_desc": {
+  "en": "White phosphorus is still used in the match factories.",
+  "ko": "성냥 공장에서는 여전히 백린을 씁니다."
+ },
+ "te_annals_means_test_desc": {
+  "en": "Patients are asked what they earn before anyone asks what hurts.",
+  "ko": "환자는 어디가 아프냐는 말을 듣기 전에 얼마를 버느냐는 질문을 받습니다."
+ },
+ "te_annals_moresnet_divided_desc": {
+  "en": "The line runs through the village, and half of the mine is ours.",
+  "ko": "경계선이 마을을 가로지르고, 광산의 절반은 우리 것입니다."
+ },
+ "te_annals_moresnet_taken_desc": {
+  "en": "The zinc mine that nobody owned has an owner now.",
+  "ko": "주인 없던 아연 광산에 이제 주인이 생겼습니다."
+ },
+ "te_annals_no_sunday_desc": {
+  "en": "The factories never stop, and families have no day of rest together.",
+  "ko": "공장은 멈추지 않고, 가족이 함께 쉬는 날은 없습니다."
+ },
+ "te_annals_officials_gone_desc": {
+  "en": "The officials whom the commission named have been dismissed.",
+  "ko": "위원회가 이름을 든 관리들은 해임되었습니다."
+ },
+ "te_annals_oilseed_estates_desc": {
+  "en": "Companies bought the cleared land and run it as estates.",
+  "ko": "회사들이 개간지를 사들여 대농장으로 운영합니다."
+ },
+ "te_annals_oilseed_farms_desc": {
+  "en": "The state grows peanuts here on a great scale.",
+  "ko": "국가가 이곳에서 땅콩을 대규모로 재배합니다."
+ },
+ "te_annals_one_register_desc": {
+  "en": "Every family has a surname now, chosen from the state's own list.",
+  "ko": "이제 모든 가족에게 국가의 목록에서 고른 성이 있습니다."
+ },
+ "te_annals_open_road_desc": {
+  "en": "Cars may go as fast as they can, and some of them do.",
+  "ko": "자동차는 낼 수 있는 만큼 빨리 달려도 되며, 실제로 그러는 차도 있습니다."
+ },
+ "te_annals_own_losses_desc": {
+  "en": "Those who lost their homes in the war were told to manage by themselves.",
+  "ko": "전쟁에서 집을 잃은 이들은 알아서 살아가라는 말을 들었습니다."
+ },
+ "te_annals_own_names_desc": {
+  "en": "Every family has a surname now, in whatever language it speaks.",
+  "ko": "이제 모든 가족에게는 저마다 쓰는 말로 된 성이 있습니다."
+ },
+ "te_annals_red_flag_desc": {
+  "en": "Cars follow a man on foot, and the trains are faster.",
+  "ko": "자동차는 걷는 사람을 따라가고, 기차는 더 빠릅니다."
+ },
+ "te_annals_scheme_agreed_desc": {
+  "en": "The clergy have stopped opposing the health bill.",
+  "ko": "성직자들은 보건 법안에 대한 반대를 거두었습니다."
+ },
+ "te_annals_scheme_unchanged_desc": {
+  "en": "The government stands by its health bill against the clergy.",
+  "ko": "정부는 성직자들에 맞서 보건 법안을 고수합니다."
+ },
+ "te_annals_shared_burden_desc": {
+  "en": "Those who kept their property through the war pay half its value to those who lost theirs.",
+  "ko": "전쟁에서 재산을 지킨 이들이 그 가치의 절반을 재산을 잃은 이들에게 치릅니다."
+ },
+ "te_annals_sixth_day_desc": {
+  "en": "Everybody rests on the same day, once in six.",
+  "ko": "모두가 엿새에 한 번, 같은 날에 쉽니다."
+ },
+ "te_annals_stood_alone_desc": {
+  "en": "The government threw out the commission's report, and it is being read abroad.",
+  "ko": "정부는 위원회의 보고서를 내쳤고, 그 보고서는 해외에서 읽히고 있습니다."
+ },
+ "te_annals_to_the_right_desc": {
+  "en": "Cars and trucks cross the border without changing sides.",
+  "ko": "승용차와 화물차가 차선을 바꾸지 않고 국경을 넘습니다."
+ },
+ "te_annals_trial_plot_desc": {
+  "en": "Our agricultural officers are finding out what grows here.",
+  "ko": "우리 농업 담당관들이 이곳에서 무엇이 자라는지 알아보고 있습니다."
+ },
+ "te_annals_written_off_desc": {
+  "en": "The government spent a fortune on peanuts and has none to show.",
+  "ko": "정부는 땅콩에 거금을 쓰고도 내보일 것이 없습니다."
  },
  "te_antarctic_station_heroic_desc": {
   "en": "Our station on the Antarctic ice carries on the work of the first winterers, whose names the world still knows.",

@@ -1,0 +1,121 @@
+﻿# ============================================================================
+# DIPLOMATIC FRAMEWORK (identity_diplomatic): triggers
+# docs/systems/mod_systems/power_blocs.md § "Diplomatic Framework".
+# ============================================================================
+
+# SCOPE: country.
+te_df_in_union = {
+	power_bloc ?= { has_identity = identity:identity_diplomatic }
+}
+te_df_leads_union = {
+	is_power_bloc_leader = yes
+	te_df_in_union = yes
+}
+# SCOPE: country. It is a member of the union that $L$ leads.
+te_df_sits_with = {
+	is_in_same_power_bloc = $L$
+	te_df_in_union = yes
+}
+
+# SCOPE: country, a member; scope:te_df_fellow, another. Nothing real stands between them: no war, no rivalry, and relations
+# better than poor.
+te_df_on_fair_terms = {
+	NOT = { has_war_with = scope:te_df_fellow }
+	NOT = { has_diplomatic_pact = { who = scope:te_df_fellow type = rivalry } }
+	"relations(scope:te_df_fellow)" > relations_threshold:poor
+}
+# ...and yet the AI has it down to conquer or dominate. It picks whom by strategy and culture, whatever the bloc.
+te_df_schemes_against_fellow = {
+	NOT = { this = scope:te_df_fellow }
+	OR = {
+		has_secret_goal = { who = scope:te_df_fellow secret_goal = conquer }
+		has_secret_goal = { who = scope:te_df_fellow secret_goal = dominate }
+	}
+	te_df_on_fair_terms = yes
+}
+
+# SCOPE: country, the leader. The members' prestige together is at least that of the least of the powers at $RANK$
+# (major_power, great_power) or above. The scripted rules ask it (common/scripted_rules/00_scripted_rules.txt), of a
+# leader below the rank only.
+te_df_stands_together = {
+	te_df_leads_union = yes
+	save_temporary_scope_as = te_df_st
+	any_country = {
+		country_rank >= rank_value:$RANK$
+		prestige <= scope:te_df_st.te_df_combined_prestige
+	}
+}
+
+# SCOPE: country, a member. The bloc's common currency is its money: it has adopted it, or issues it.
+te_df_uses_common_currency = {
+	OR = {
+		te_mon_is_union_adopter = yes
+		te_mon_union_is_issuer = yes
+	}
+}
+
+# SCOPE: country, the leader. A start may hold its union closed for some years (te_df_close_union).
+te_df_is_open = {
+	OR = {
+		NOT = { has_variable = te_df_closed_until }
+		year >= var:te_df_closed_until
+	}
+}
+
+# SCOPE: country, a member.
+te_df_has_vote = {
+	is_subject = no
+}
+# SCOPE: country, a member; scope:te_df_cand, the candidate. The leader puts the question, so it is for. A player may
+# say where it stands beforehand (te_diplomatic_framework_stance.txt); otherwise a member goes by te_df_opinion.
+te_df_would_admit = {
+	trigger_if = {
+		limit = { is_power_bloc_leader = yes }
+		always = yes
+	}
+	trigger_else_if = {
+		limit = { te_df_has_said = { S = opposed C = scope:te_df_cand } }
+		always = no
+	}
+	trigger_else_if = {
+		limit = { te_df_has_said = { S = backed C = scope:te_df_cand } }
+		always = yes
+	}
+	trigger_else = {
+		te_df_opinion >= 0
+	}
+}
+te_df_has_said = {
+	has_variable_list = te_df_$S$
+	is_target_in_variable_list = { name = te_df_$S$ target = $C$ }
+}
+
+# SCOPE: country, a candidate. Nothing bars it from every bloc, as an occupation or a neutrality may. Its leverage resistance
+# says nothing of that: every country has 250 to 1,000 by rank, and more for its people.
+te_df_may_enter = {
+	NOT = { modifier:country_cannot_join_power_bloc_bool = yes }
+}
+# SCOPE: any. $L$ leads a union, $C$ would come in. Enough of the members agree.
+te_df_has_consent = {
+	$C$ = {
+		save_temporary_scope_as = te_df_cand
+	}
+	$L$ = {
+		power_bloc ?= { te_df_votes_share >= te_df_consent_share }
+	}
+}
+
+# SCOPE: country, a member with te_df_menace. $C$, an outsider, is afraid of it too.
+te_df_fears_the_same = {
+	var:te_df_menace ?= { save_temporary_scope_as = te_thr_o }
+	$C$ = { te_thr_fear > 0 }
+}
+# SCOPE: country. It is afraid of whatever $L$'s union fears.
+te_df_fears_menace_of = {
+	$L$ = {
+		has_variable = te_df_menace
+		var:te_df_menace ?= { save_temporary_scope_as = te_thr_o }
+	}
+	NOT = { this = scope:te_thr_o }
+	te_thr_fear > 0
+}

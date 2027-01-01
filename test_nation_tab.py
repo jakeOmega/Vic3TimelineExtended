@@ -1401,13 +1401,14 @@ class ForeignViewTest(unittest.TestCase):
     """Another country's Nation tab, in National Info (spec
     2026-11-02-charts-help-national-info § 6.4: Nation shows another country
     everything; its Hidden column is empty), except Luminaries' controls and
-    its advice on keeping one, and the button to the Organizations window,
-    which are the player's (GUARDED). test_te_system_tab_bodies.py's
+    its advice on keeping one, the order for the cameras at the front, and the
+    button to the Organizations window, which are the player's (GUARDED). test_te_system_tab_bodies.py's
     BindingTest holds its reads to the shown Country and GuardTest its
     controls to te_own_country_only; this holds the tab to having nothing to
     hide and nothing that acts."""
 
-    GUARDED = {"te_lum_card", "te_nation_section_luminaries", "te_lum_view_button", "te_nation_organizations"}
+    GUARDED = {"te_lum_card", "te_nation_section_luminaries", "te_lum_view_button", "te_nation_organizations",
+               "te_nation_cameras"}
 
     def test_nothing_is_hidden_and_nothing_acts(self):
         from gui_test_helpers import CONTROL, GUARD, mod_types, type_closure

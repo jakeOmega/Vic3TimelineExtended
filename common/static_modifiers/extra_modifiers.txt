@@ -485,12 +485,12 @@ tourism_throughput = {
 #     months. The panic +1 was the owner's own edit (2026-09-21).
 #   * the _cmd / _coop variants are scaled in proportion; the simulation only
 #     runs a market economy, so treat those as unmeasured.
+# They carry only what drives the cycle itself (bubble pressure, momentum, cycle
+# value), which changes at the phase's edges. What the cycle does to the economy
+# slides with the cycle value instead: the financial_cycle_econ_* modifiers below
+# (2027-01-01, banking_cycle_simulation.md §32).
 financial_cycle_phase_panic = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_risk_premium_add = 0.02
-	state_capitalists_investment_pool_contribution_add = -0.25
-	goods_output_services_mult = -0.5
-	building_group_bg_manufacturing_throughput_add = -0.2
 	country_bubble_pressure_monthly_add = -7
 	country_finance_momentum_monthly_add = 0.2
 	country_finance_value_monthly_add = 1 # Shouldn't last long
@@ -498,10 +498,6 @@ financial_cycle_phase_panic = {
 
 financial_cycle_phase_downturn = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_risk_premium_add = 0.01
-	state_capitalists_investment_pool_contribution_add = -0.1
-	goods_output_services_mult = -0.25
-	building_group_bg_manufacturing_throughput_add = -0.1
 	country_bubble_pressure_monthly_add = -3
 	country_finance_momentum_monthly_add = 0.3
 	country_finance_value_monthly_add = 0.5
@@ -509,9 +505,6 @@ financial_cycle_phase_downturn = {
 
 financial_cycle_phase_stagnation = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_risk_premium_add = 0.004
-	goods_output_services_mult = -0.10
-	building_group_bg_manufacturing_throughput_add = -0.05
 	country_bubble_pressure_monthly_add = -1
 	country_finance_momentum_monthly_add = 0.15
 	country_finance_value_monthly_add = 0.5
@@ -519,27 +512,18 @@ financial_cycle_phase_stagnation = {
 
 financial_cycle_phase_expansion = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	state_capitalists_investment_pool_contribution_add = 0.05
-	goods_output_services_mult = 0.25
-	building_group_bg_manufacturing_throughput_add = 0.05
 	country_bubble_pressure_monthly_add = 3
 	country_finance_momentum_monthly_add = -0.05
 }
 
 financial_cycle_phase_boom = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	state_capitalists_investment_pool_contribution_add = 0.1
-	goods_output_services_mult = 0.35
-	building_group_bg_manufacturing_throughput_add = 0.1
 	country_bubble_pressure_monthly_add = 4
 	country_finance_momentum_monthly_add = -0.1
 }
 
 financial_cycle_phase_frenzy = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	state_capitalists_investment_pool_contribution_add = 0.15
-	goods_output_services_mult = 0.5
-	building_group_bg_manufacturing_throughput_add = 0.15
 	# BUBBLE 20 -> 8 (2026-09-22). Nearly every frenzy starts with bubble
 	# already past 60 (it is filled in boom), so this line decides how fast a
 	# frenzy locks in, not whether crashes happen: crash frequency moved ~1%.
@@ -548,6 +532,47 @@ financial_cycle_phase_frenzy = {
 	# none (banking_cycle_simulation.md §10). _cmd / _coop scaled x0.4 alike.
 	country_bubble_pressure_monthly_add = 8
 	country_finance_momentum_monthly_add = -0.2
+}
+
+# ----- What the cycle does to the economy, by cycle value -----
+#
+# One modifier per figure, each worth one percentage point a unit. je_banking.txt
+# declares it at banking_phase_<figure>_pct (te_banking_phase_values.txt), which
+# slides in straight lines between the phases' midpoints, so crossing a phase's
+# edge moves nothing at once.
+financial_cycle_econ_services = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	goods_output_services_mult = 0.01
+}
+
+financial_cycle_econ_factories = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.01
+}
+
+financial_cycle_econ_contribution = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_capitalists_investment_pool_contribution_add = 0.01
+}
+
+financial_cycle_econ_risk = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_risk_premium_add = 0.01
+}
+
+financial_cycle_econ_construction = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	goods_input_construction_mult = 0.01
+}
+
+financial_cycle_econ_bureaucracy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_bureaucracy_mult = 0.01
+}
+
+financial_cycle_econ_coop_pool = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_weekly_investment_pool_mult = 0.01
 }
 
 # Safe-haven inflow, per index point of inflow (je_banking.txt declares it, to 10):
@@ -566,9 +591,6 @@ financial_cycle_government_fiscal_policy_effect = {
 # ----- Cycle phases: Command Economy variants -----
 financial_cycle_phase_panic_cmd = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	goods_input_construction_mult = 0.1
-	country_bureaucracy_mult = -0.15
-	building_group_bg_manufacturing_throughput_add = -0.2
 	country_bubble_pressure_monthly_add = -7
 	country_finance_momentum_monthly_add = 0.2
 	country_finance_value_monthly_add = 1 # Shouldn't last long
@@ -576,9 +598,6 @@ financial_cycle_phase_panic_cmd = {
 
 financial_cycle_phase_downturn_cmd = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	goods_input_construction_mult = 0.05
-	country_bureaucracy_mult = -0.08
-	building_group_bg_manufacturing_throughput_add = -0.1
 	country_bubble_pressure_monthly_add = -3
 	country_finance_momentum_monthly_add = 0.3
 	country_finance_value_monthly_add = 0.5
@@ -586,9 +605,6 @@ financial_cycle_phase_downturn_cmd = {
 
 financial_cycle_phase_stagnation_cmd = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	goods_input_construction_mult = 0.02
-	country_bureaucracy_mult = -0.04
-	building_group_bg_manufacturing_throughput_add = -0.05
 	country_bubble_pressure_monthly_add = -1
 	country_finance_momentum_monthly_add = 0.15
 	country_finance_value_monthly_add = 0.5
@@ -596,34 +612,27 @@ financial_cycle_phase_stagnation_cmd = {
 
 financial_cycle_phase_expansion_cmd = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	goods_input_construction_mult = -0.03
-	country_bureaucracy_mult = 0.04
-	building_group_bg_manufacturing_throughput_add = 0.05
 	country_bubble_pressure_monthly_add = 1.5
 	country_finance_momentum_monthly_add = -0.05
 }
 
 financial_cycle_phase_boom_cmd = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	goods_input_construction_mult = -0.05
-	country_bureaucracy_mult = 0.08
-	building_group_bg_manufacturing_throughput_add = 0.1
 	country_bubble_pressure_monthly_add = 3.5
 	country_finance_momentum_monthly_add = -0.1
 }
 
 financial_cycle_phase_frenzy_cmd = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	goods_input_construction_mult = -0.08
-	country_bureaucracy_mult = 0.12
-	building_group_bg_manufacturing_throughput_add = 0.15
 	country_bubble_pressure_monthly_add = 7.6
 	country_finance_momentum_monthly_add = -0.2
 }
 
 # ----- Cycle phases: Cooperative Ownership variants -----
 #
-# country_weekly_investment_pool_mult is a share of the pool's weekly gross
+# The cooperative pool's share, country_weekly_investment_pool_mult, is carried by
+# financial_cycle_econ_coop_pool and its figures are in banking_phase_coop_pool_pct
+# (te_banking_phase_values.txt). It is a share of the pool's weekly gross
 # income, added each week (investment_pool_banking_cycle_income_add). Until
 # 2026-10-05 it was a share of the pool's BALANCE (-0.015 / -0.0075 / -0.003 /
 # +0.003 / +0.006 / +0.01 a week), which compounded (banking_cycle_simulation.md
@@ -632,9 +641,6 @@ financial_cycle_phase_frenzy_cmd = {
 # Frenzy adds a quarter of the pool's income and Panic takes a third of it.
 financial_cycle_phase_panic_coop = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_weekly_investment_pool_mult = -0.36
-	goods_output_services_mult = -0.35
-	building_group_bg_manufacturing_throughput_add = -0.2
 	country_bubble_pressure_monthly_add = -7
 	country_finance_momentum_monthly_add = 0.2
 	country_finance_value_monthly_add = 1 # Shouldn't last long
@@ -642,9 +648,6 @@ financial_cycle_phase_panic_coop = {
 
 financial_cycle_phase_downturn_coop = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_weekly_investment_pool_mult = -0.18
-	goods_output_services_mult = -0.20
-	building_group_bg_manufacturing_throughput_add = -0.1
 	country_bubble_pressure_monthly_add = -3
 	country_finance_momentum_monthly_add = 0.3
 	country_finance_value_monthly_add = 0.5
@@ -652,9 +655,6 @@ financial_cycle_phase_downturn_coop = {
 
 financial_cycle_phase_stagnation_coop = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_weekly_investment_pool_mult = -0.072
-	goods_output_services_mult = -0.10
-	building_group_bg_manufacturing_throughput_add = -0.05
 	country_bubble_pressure_monthly_add = -1
 	country_finance_momentum_monthly_add = 0.15
 	country_finance_value_monthly_add = 0.5
@@ -662,27 +662,18 @@ financial_cycle_phase_stagnation_coop = {
 
 financial_cycle_phase_expansion_coop = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	country_weekly_investment_pool_mult = 0.072
-	goods_output_services_mult = 0.15
-	building_group_bg_manufacturing_throughput_add = 0.05
 	country_bubble_pressure_monthly_add = 2.5
 	country_finance_momentum_monthly_add = -0.05
 }
 
 financial_cycle_phase_boom_coop = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	country_weekly_investment_pool_mult = 0.144
-	goods_output_services_mult = 0.25
-	building_group_bg_manufacturing_throughput_add = 0.1
 	country_bubble_pressure_monthly_add = 4
 	country_finance_momentum_monthly_add = -0.1
 }
 
 financial_cycle_phase_frenzy_coop = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	country_weekly_investment_pool_mult = 0.24
-	goods_output_services_mult = 0.35
-	building_group_bg_manufacturing_throughput_add = 0.15
 	country_bubble_pressure_monthly_add = 6.4
 	country_finance_momentum_monthly_add = -0.2
 }
@@ -1467,21 +1458,22 @@ carbon_tax_modifier = {
 	country_environmental_movement_radicalism_add = -0.10	# read by movement_environmental (GW-3)
 }
 
+# No flat cut to industrial emissions since 2026-12-31 (it had -15%): they fall as
+# the plants it pays for replace coal and oil.
 renewable_investment_modifier = {
 	country_household_greenhouse_gas_emissions_mult = -0.25 # Household heating transition
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
 	building_renewable_energy_plant_throughput_add = 0.20                     # direct boost to clean energy output
 	building_power_plant_throughput_add = -0.10                               # transition away from conventional power
 	building_group_bg_clean_power_construction_efficiency_add = 0.25          # hydro, nuclear, fusion and renewable plants only (bg_clean_power); the coal and oil plant is not sped up
-	country_greenhouse_gas_emissions_mult = -0.15                             # 15% direct emissions reduction
 	country_environmental_movement_radicalism_add = -0.10	# read by movement_environmental (GW-3)
 }
 
 # Renewable Investment's running cost, in place of the forced plant subsidies it
 # used to carry (country_building_renewable_energy_plant_require_subsidies_bool,
 # retired 2026-10-20). A scaling modifier on je_global_warming at
-# gw_renewable_investment_cost_value (0.5% of GDP a year, per week) while the
-# policy is in force. Budget Breakdown: Climate Policy.
+# gw_renewable_investment_cost_value (a tenth of the plants' electricity sales and
+# the home heating grants) while the policy is in force. Budget Breakdown: Climate Policy.
 renewable_investment_cost_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1
@@ -1530,16 +1522,6 @@ carbon_removal_modifier = {
 aerosol_injection_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
 	country_environmental_movement_radicalism_add = 0.10	# read by movement_environmental (GW-3)
-}
-
-# Stratospheric Aerosol Injection's running cost: 1% of GDP a year, per week
-# (gw_aerosol_injection_cost_value). A scaling modifier on je_global_warming
-# while the policy is in force, as Renewable Investment's is. Budget
-# Breakdown: Climate Policy.
-aerosol_injection_cost_modifier = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
-	country_expenses_add = 1
-	country_te_budget_expense_climate_add = 1
 }
 
 # The haze weakens the summer monsoons (Geoengineering). A scaling modifier on
@@ -7088,11 +7070,10 @@ covert_comms_disruption = {
 	unit_defense_mult = -0.10
 }
 
-# Cost modifier applied to the country running covert operations (scales with GDP)
+# What the agency costs the country running it, in bureaucracy (covert_operation_cost_mult)
 covert_operation_funding_cost = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
-	country_expenses_add = 1
-	country_te_budget_expense_covert_add = 1
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_cost_add = 1
 }
 
 # Defensive bonus from intelligence capacity
@@ -7345,13 +7326,6 @@ ch_cultural_program_funding = {
 	country_influence_cost_add = 75
 }
 
-# Cultural Hegemony JE funding ladder: GDP-scaled recurring cost
-ch_cultural_program_funding_cost = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
-	country_expenses_add = 1
-	country_te_budget_expense_culture_add = 1
-}
-
 # Cultural Hegemony JE button: use mass media for deliberate global projection.
 # Soft power abroad, so it costs influence (owner, 2026-10-12; it was 100 authority).
 # ch_global_media_influence_cost restates the figure for the gate.
@@ -7379,13 +7353,6 @@ ch_world_exposition = {
 	country_mass_migration_attraction_mult = 0.10
 	# ch_program_influence_cost restates it for the gate
 	country_influence_cost_add = 50
-}
-
-# Cultural Hegemony active button: recurring cost of staging a world exposition
-ch_world_exposition_cost = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
-	country_expenses_add = 1
-	country_te_budget_expense_culture_add = 1
 }
 
 # Cultural Hegemony TEST CONSOLE ONLY (`event te_debug_ch.1`, option A). Grants a
@@ -9222,12 +9189,103 @@ te_pa_ob_bar_backlash = {
 	country_legitimacy_base_add = -5
 }
 
-# Cultural Hegemony: the running cost of Sponsor Kindred Organizations (Private Actors' foreign backing, PR 3), one
-# funding step's worth, as International Cultural Outreach's (je_cultural_hegemony declares it).
-ch_sponsor_orgs_cost = {
+# The Seat of Government's art, on the building: the units a week less the 1 its
+# method buys (te_seat_refresh). -1 is no purchase.
+te_seat_art_purchase = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
-	country_expenses_add = 1
-	country_te_budget_expense_culture_add = 1
+	goods_input_fine_art_mult = 1
+}
+
+# The nuclear deterrent's goods, on the same building: the goods sets a week less
+# the 1 its method buys (te_seat_nuclear_refresh).
+te_seat_nuclear_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_steel_mult = 1
+	goods_input_oil_mult = 1
+	goods_input_explosives_mult = 1
+	goods_input_electronic_components_mult = 1
+}
+
+# A nuclear program's goods, on the same building: the goods sets a week less the
+# 1 its method buys, and the steel, whose 1 is taken off above
+# (te_seat_program_refresh).
+te_seat_program_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_engines_mult = 1
+	goods_input_tools_mult = 1
+	goods_input_electricity_mult = 1
+}
+
+# Launch Capacity for satellites and for strikes on an enemy's, less the 1 the method buys.
+te_seat_launch_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_launch_capacity_mult = 1
+}
+
+te_seat_program_steel_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_steel_mult = 1
+}
+
+# Aerosol Injection's goods, on the same building: the haze's sets a week less the
+# 1 its method buys. Its oil and engines share others' lines, whose 1 is taken
+# off above, and a set holds 8 oil against that line's 5 and 2 engines against 5
+# (te_seat_haze_refresh).
+te_seat_haze_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_sulfur_mult = 1
+	goods_input_aeroplanes_mult = 1
+}
+
+te_seat_haze_fuel_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_oil_mult = 1.6
+	goods_input_engines_mult = 0.4
+}
+
+# A world event's goods, on the same building while we host one: the sets a week
+# less the 1 the method buys. Its steel and fine art share others' lines, whose 1 is
+# taken off above: 6 steel a set against that line's 4 (te_seat_event_refresh).
+te_seat_event_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_glass_mult = 1
+	goods_input_services_mult = 1
+}
+
+te_seat_event_art_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_steel_mult = 1.5
+	goods_input_fine_art_mult = 1
+}
+
+# An Antarctic station's goods and the bomb shelters', on the same building, at
+# their sets a week. Every line is another purchase's, whose 1 is taken off above:
+# a station's set is 10 oil, 5 engines, 2.5 tools and 2.5 electronic components, a
+# shelters' set 12 steel and 10 tools (te_seat_civil_refresh).
+te_seat_station_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_oil_mult = 2
+	goods_input_engines_mult = 1
+	goods_input_tools_mult = 0.5
+	goods_input_electronic_components_mult = 0.5
+}
+
+te_seat_shelter_purchase = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_steel_mult = 3
+	goods_input_tools_mult = 2
+}
+
+# A Plutonium Works that doesn't need its full output, on the building, x the
+# share it runs at less 1, so always 0 or less (nd_pu_monthly).
+te_plutonium_works_idle = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	goods_input_steel_mult = 1
+	goods_input_tools_mult = 1
+	goods_input_lead_mult = 1
+	goods_input_electricity_mult = 1
+	goods_input_sulfur_mult = 1
+	goods_input_explosives_mult = 1
 }
 
 # Sponsor Kindred Organizations' influence, declared at 1 while it runs;

@@ -159,3 +159,52 @@ te_modern_start_day_electric = {
 		}
 	}
 }
+
+# How far below the laws' acceptance a community opens where people still meet discrimination (te_modern_start_people_communities).
+# A judgment, not a measurement: under today's American laws it leaves Afro-Americans short of full acceptance for some ten to fifteen years
+te_modern_start_community_start = -20
+
+# State scope; reads scope:te_modern_start_community, a culture. How far its community here stands from that acceptance
+te_modern_start_community_delta = { value = "cultural_acceptance_delta(scope:te_modern_start_community)" }
+
+# Country scope: the approval of the trade unions
+te_modern_start_unions_show = {
+	value = 0
+	ig:ig_trade_unions ?= { add = ig_approval }
+}
+
+# Country scope, with Party-Led Unions: the same if te_modern_start_party_unions (9 points) were gone and the party made up what it can
+te_modern_start_unions_without_bonus = {
+	value = te_plu_unions_own
+	if = {
+		limit = { ig:ig_trade_unions ?= { has_modifier = te_modern_start_party_unions } }
+		subtract = 9
+	}
+	add = {
+		value = te_plu_party_approval
+		subtract = te_plu_unions_own
+		if = {
+			limit = { ig:ig_trade_unions ?= { has_modifier = te_modern_start_party_unions } }
+			add = 9
+		}
+		min = -10
+		max = te_plu_max
+	}
+}
+
+# Country scope, for the log (te_modern_start_log_euro): 1 when the main mod lets it join the euro, and 1 when it has
+te_modern_start_euro_may = {
+	value = 0
+	if = {
+		limit = { te_mon_union_can_adopt = yes }
+		add = 1
+	}
+}
+
+te_modern_start_euro_in = {
+	value = 0
+	if = {
+		limit = { te_mon_is_union_member = yes }
+		add = 1
+	}
+}

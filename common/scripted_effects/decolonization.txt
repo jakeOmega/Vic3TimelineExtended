@@ -90,6 +90,8 @@ apply_decolonization_path = {
 		# is false while those figures settle, and a delayed event whose trigger
 		# is false when queued seems to be dropped (#1596).
 		trigger_event = { id = decolonization_events.81 days = 7 }
+		# Trade Centers for its new market (te_new_trade_effects.txt).
+		te_nct_begin = yes
 	}
 }
 
@@ -1054,6 +1056,7 @@ colonial_empire_je_cleanup_effect = {
 	remove_variable = colonial_empire_d_overreach
 	remove_variable = colonial_empire_d_gp
 	remove_variable = colonial_empire_d_acceptance
+	remove_variable = colonial_empire_overseas_people
 	remove_variable = colonial_empire_acceptance_lowering
 	remove_variable = colonial_empire_acceptance_raising
 	remove_variable = colonial_empire_condemner_share
@@ -1061,7 +1064,8 @@ colonial_empire_je_cleanup_effect = {
 	remove_variable = colonial_empire_pressure_level
 	remove_variable = colonial_empire_d_total
 	remove_variable = colonial_empire_colony_count
-	remove_variable = colonial_empire_metropole_count
+	remove_variable = colonial_empire_colony_people
+	remove_variable = colonial_empire_home_people
 	remove_variable = colonial_empire_subject_count
 	remove_variable = colonial_empire_eligible_count
 	remove_variable = colonial_empire_bloc_count

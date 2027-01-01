@@ -74,18 +74,27 @@ Capabilities run 0–100 and are updated monthly in `nd_monthly_update`:
 - **Strain** rises 5 a month at high alert. At heightened readiness it rises 1.5, or falls 1 if it is above 40. At routine it falls 6.
 - **Credibility** starts at 50 and drifts 2 % of the gap back toward 50 each month. Crises, pledges and guarantees move it.
 
-Upkeep is a single JE-scoped modifier, `nd_upkeep_cost` (`country_expenses_add = 1`), multiplied by `nd_upkeep_weekly_cached`, which is refreshed monthly and after every panel change. The cost is counted in units of 1/100,000 of GDP per week:
+Upkeep is a single JE-scoped modifier, `nd_upkeep_cost` (`country_expenses_add = 1`), at `nd_upkeep_charged_weekly`: the bill (`nd_upkeep_weekly_cached`, refreshed monthly and after every panel change) less the goods the Seat of Government buys for it. Since 2026-12-31 (owner: price things in real terms, not as a share of GDP) each part takes staff and goods (`nuclear_deterrence_values.txt`, UPKEEP):
 
-| Component | Units |
-|---|---|
-| Custody | 0.2 per warhead, counting at most 50 (0.1 at Recessed) |
-| Heightened readiness | 4 × size factor |
-| High alert | 12 × size factor |
-| Safeguards | 2 per level |
-| Hardening | 3 per level |
-| Automatic Retaliation | 3 |
+| Component | Staff (thousands) | Goods sets |
+|---|---|---|
+| A warhead, every one | 1 | 0.25 |
+| Missile submarines | 10 + 0.05 a warhead | 22 + 0.06 a warhead |
+| Hardening level, Missile Field level (× remoteness), Automatic Retaliation | 1.5 | 2.5 |
+| Safeguards level | 0 | 1 |
 
-The size factor runs from 0.4 to 1.0 with arsenal size, and the total is capped at 40 units, about 2 % of GDP a year. Every armed country pays it, whatever the funding or rank of its programme, because the entry is gated on the arsenal.
+Readiness multiplies the warheads' part: 0.5 Recessed, 1.4 Heightened, 2.2 High Alert. A thousand staff cost 1.5 × GDP a head (`nd_upkeep_staff_price`); a goods set is 1,000 at base price, at the country's market prices (`nd_upkeep_goods_price`). There is no cap. The [Seat of Government](mod_systems/seat_of_government.md) buys the goods in the market, `nd_upkeep_goods_sets` in the exact amount for the true arsenal, and their cost comes off the money charged (owner, 2026-12-31: a rival who opens the building and does the sums may learn our warheads). The panel shows the whole bill. The AI starts no submarine project above 1.5% of GDP a year and keeps hardening to one level where a level costs over 0.5%.
+
+The prices are fitted to 2025's real spending (ICAN's figures over the IMF's GDP), with the 2026 start's arsenals, one safeguards level, no hardening, Routine, and GDP from a 2026 test game (July: US 4,336, Russia 1,070, China 5,605, Britain 653, in millions):
+
+| Percent of GDP a year | Real | Share-of-GDP formula | Staff and goods |
+|---|---|---|---|
+| United States | 0.22 | 1.01 | 0.14 |
+| Russia | 0.37 | 1.04 | 0.53 |
+| China | 0.07 | 0.73 | 0.04 |
+| Britain | 0.31 | 0.34 | 0.24 |
+
+Each AI's posture review logs `TE_NUCLEAR: type=upkeep` with the bill and its share of GDP, for the next tuning. Every armed country pays it, whatever the funding or rank of its programme, because the entry is gated on the arsenal.
 
 Domestic stance (§7) is refreshed in one place, `nd_refresh_domestic_stance`. It gives each interest group at most one of four modifiers (`nd_posture_approval_plus_2`, `plus_1`, `minus_1`, `minus_2`). Since 2026-09-25 (`docs/superpowers/archive/specs/2026-09-25-nuclear-crisis-communication-design.md` §4) a group's class comes from its type or its Rules of War stance, which already folds in its leader's ideology:
 - **Professional officers**: the Armed Forces, whatever their politics. They want flexible deterrence at heightened readiness, and dislike no first use, warfighting, Recessed readiness, routine readiness against a plausible attacker, and a high alert with strain of 50 or more.
@@ -138,6 +147,15 @@ A crisis has three stages: 1, a private warning; 2, confrontation (a public ulti
 **Transit and the notice (owner rulings 2026-10-06).** The opening threat reaches the target 14, 17 or 21 days after it is made (`nd_crisis_send_event_in_transit`, a literal delay per `random_list` branch: `trigger_event` takes one integer). For `nd_crisis_transit_weeks_value` (3) weekly ticks the clock waits: `nd_crisis_weeks` and `nd_crisis_pressure_weeks` don't advance, so the deadline, the pressure cadence and the year's expiry all start from the delivery. Revalidation, the figures and the acute check still run. Why: an AI target answered `nuclear_crisis.1` the moment it arrived, so in the 2026-10-06 observer run 23 of 31 yields came the same day, too fast for guarantors, the UN or a player to react. At the opening, every other armed country gets a notice (`nd_crisis_notify_nuclear_powers`): `nd_crisis_ultimatum_issued` for a public ultimatum, `nd_crisis_warning_reported` (an intelligence report) for a private warning. The notice names what a third party can do in the transit weeks: a Nuclear Guarantee for the target from an armed country lowers its yield pressure (`nd_yp_protector_value`, recomputed weekly). It can't open a crisis of its own against the issuer, which is already in one.
 
 **The taboo in coercion and execution (owner rulings 2026-10-06).** Both opening actions' `evaluation_chance` is multiplied by `nd_taboo_ai_use_factor` (×2 at 0, ×1 at 35, ×0.3 at 100), as the strike actions' is; a dispute in defence of a guaranteed country, our survival or our core is exempt, as retaliation is from the strike actions' factor. `nuclear_crisis.4.g` (carry out the threat) applies the same factor in literal rungs, adds +6 more under Warfighting below a taboo of 25 (the owner: a power that had just built the bomb used it at once), and is ×0.2 against a revolutionary or secessionist target (the run's one deliberate use was Germany's on Revolutionary Senegal, 1986, taboo 22). `nd_log_strike_eligibility` records, once per enemy per war, the first week the AI's wartime strategic strike is open to an armed country: the run had no deliberate wartime first strike in 45 years, so the next run should show whether that path ever opens.
+
+**The AI's threats that aren't in defence (owner, 2026-12-31).** Asked whether a claim on a nuclear power's land should be enough to open a crisis, after Russia's AI threatened Japan over Sakhalin in a 2026 test game, the owner kept it open to the player and ruled that the AI should do it "extremely rarely and only if everything else about the situation favors them/makes it likely to work". `nd_ai_would_warn` keeps its licences and then asks one of two things. `nd_ai_threat_is_defensive`: a guaranteed country, a peacetime strike, our existence (in a play or a war) or our core, which go out as before. Otherwise `nd_ai_coercion_favored`, for every other dispute, a play the target merely started included:
+- the taboo, at our price, below `nd_taboo_ai_loosen_line` (30), or, for a threat over a program and nothing weightier (`nd_ai_threat_is_over_program`), the world's taboo at `nd_taboo_ai_nonproliferation_line` (50) or more. The owner the same day: "why not tie it to nuclear taboo? i.e. only make the threat at high taboo?" A freeze lasts ten years, so a threat in a new nuclear age decided who ever got the bomb. The AI's treaty and war-goal demands to end a program wait for the same 50;
+- the target not believed armed, and with no armed friend (`nd_has_armed_friend_against`: the crisis's own protectors, or an armed ally, defensive-pact or bloc partner, subject, or country on friendly relations);
+- the target's rank no higher than ours, our infamy below Infamous, no restraint government, no war with anyone else;
+- the threat backed (`nd_threat_backed`; outside a war that takes Compellence or Warfighting), and the pressure on the target at `nd_ai_coercion_pressure_line` (55) or more before the crisis opens, about 65 once the backed threat's +10 counts;
+- `nd_ai_coercion_window` set: a 180-day variable the monthly update rolls at `nd_ai_coercion_window_percent` (5%) after each half-yearly posture review. It is a variable, not a factor in `evaluation_chance`, because nothing shows that block can see `scope:target_country` (vanilla never reads it there).
+
+The two events that let an AI open a crisis by choice, `nuclear_weapon_events.18` (a rival's bomb) and `nuclear_incident.50` (the monopoly window), read the same gate through `nd_ai_would_issue_ultimatum`. In the first it is in the option's trigger, since a weight of 0 didn't hold: in a 1946 test game the Soviet AI opened a crisis over Britain's program at a taboo of 22, its other answers weighing 0 or less too. That event's denunciation (`opt_a_sabre`) also waits for a taboo of 50 with the AI. The answer to a recalled launch (`nuclear_incident.5`), a guarantor's ultimatum after a strike and backing another country's demand don't.
 
 Every decision event is keyed to the crisis it was sent for. The sender writes `nd_crisis_event_token = nd_crisis_id` on the recipient, the event's `trigger` requires the token to still match, and every option re-checks it (`nd_crisis_event_valid`), because a popup that has already fired is never re-triggered. The crisis buttons in the panel and the event options call the same effects, `nd_crisis_act_*`.
 
@@ -473,7 +491,7 @@ The tenures, deadlines, cooldowns and locks sit in the top block of `common/scri
 
 1. On a **new game**, "Nuclear Weapons" activates for a great power with the `nuclear_weapons` tech; the posture panel and the upkeep event appear the week its first warhead exists. A demoted power holding warheads keeps the entry and its upkeep, but its programme panel disappears and its funding (and the funding modifier) drops to zero. A non-nuclear crisis target gets the entry for the crisis and loses it when the crisis ends. The entry goes away on disarmament unless the country is in a crisis. In a save that had the old `je_nuclear_deterrence` entry, the posture modifiers (and upkeep) are back on the merged entry within a week (`nd_rebuild_posture_modifiers`), and in a save older than that, an armed country with the programme entry is put under a posture for the first time. The container-4 sections draw in the order `nuclear_layout_widget.gui` sets (crisis first while there is one, then posture, forces, at home, reputation, the taboo, delivery and defence, the nuclear powers; How Nuclear Weapons Work is the Help page, behind the "?").
 2. The posture panel's buttons work, grey out with the right reason, and show the upkeep a change would cost.
-3. The weekly figure on `nd_upkeep_cost` matches `nd_upkeep_weekly_cached` and follows a readiness change within the same month.
+3. The weekly figure on `nd_upkeep_cost`, plus the goods the Seat of Government buys for the deterrent, matches `nd_upkeep_weekly_cached` and follows a readiness change within the same month.
 4. AI nuclear powers settle on varied postures, not all warfighting and not all routine.
 5. A private warning over a diplomatic play reaches the target, and "yield" ends the play in our favour through `resolve_play_for`. **This is the one engine hook here with no vanilla precedent.**
 6. `on_diplo_play_back_down` closes a play crisis with the right winner, and a play that turns into a war asks the issuer to honour a public ultimatum (`.7`).
@@ -597,7 +615,7 @@ One world score, `global_var:nd_taboo` (0-100), for how unthinkable nuclear weap
 | `common/scripted_buttons/nuclear_program_buttons.txt` | proliferation restraint |
 | `common/decisions/extra_decisions.txt` | Resume the Nuclear Programme |
 | `common/script_values/zz_te_war_support_injections.txt` | civil defence halves the nuclear shadow |
-| `common/scripted_guis/nuclear_deterrence_sguis.txt`, `gui/journal_entry_widgets/nuclear_deterrence_widget.gui` | ops 60–64 and the Arsenal rows |
+| `common/scripted_guis/nuclear_deterrence_sguis.txt`, `gui/journal_entry_widgets/nuclear_deterrence_widget.gui` | ops 60–66 and the Arsenal rows |
 | `common/scripted_guis/nuclear_program_sguis.txt`, `gui/journal_entry_widgets/nuclear_program_widget.gui` | the taboo panel, breakdown (base/tradition/postures/restraint/UN/World Campaigns/ledger/target), chart |
 | `common/customizable_localization/nuclear_program_custom_loc.txt` | status line, band name, burden hint, rate note, the Warheads row's treaty branch (`nd_taboo_arsenal_treaty`) |
 | `events/te_debug_nuclear_events.txt` | `te_debug_nuclear.3` |
@@ -830,7 +848,7 @@ Built from the delivery spec's §4 (`docs/superpowers/specs/2026-11-20-nuclear-d
 - **The legs follow the fielded variables** (D7, D8). `nd_fields_icbms` reads `nd_icbms_fielded`, and `nd_fields_missile_submarines` reads `nd_subs_fielded` and still asks for a coastal state, so a leg without a coast lapses and returns with one. Each keeps a bridge to its technology until the global flag `nd_delivery_migrated` is set, so a save's ICBM powers keep reach, Launch on Warning and the ICBM force until the migration runs. `nd_delivery_migrate` runs once, from the new `common/on_actions/nuclear_delivery_on_actions.txt` on the global `on_monthly_pulse` (rule-gated). It gives `nd_icbms_fielded` to every country with `ICBMs` and `nd_subs_fielded` to every one with `advanced_submarine_technology` and a coast, armed or not, except a country that gave its arsenal up and hasn't armed again (`nd_delivery_given_up`: renounced, or under the Nuclear Disarmament article). A migrated leg drops a project for it in focus. If any leg migrated it sets the headline flags, since the world already had the leg, and it logs `TE_NUCLEAR: type=delivery_migrated` with both counts. The phase 1 self-check `nd_icbm_force_sum` is unaffected: it waits on `nd_fields_icbms`, true on both sides of the migration.
 - **A treaty destroys the warheads over time** (#286). `nuclear_disarmament`'s entry into force calls `nd_treaty_disarm_begin`: the launchers, progress, funding and `nuclear_power` go at once, and the stock follows on a voluntary dismantling's schedule (12 to 36 months) in `nd_treaty_disarm_step`, from the country pulse because a disarmed country may not have the entry. `nd_is_armed` reads the treaty's `country_nuclear_disarmament_bool`, so no warhead can be used or counted meanwhile; the entry's weekly cleanup leaves the stock alone while `nd_treaty_disarm_left` stands. Inspections are the article's −5 legitimacy and a public estimate kept exact each month. If the treaty ends early, what is left is an arsenal again, and the next monthly pass books the breakout; the disarming side breaking it in the binding period also writes `un_dos_points_npt_breach`. The UN's own disarmament still takes the warheads at once.
 - **Removal and the authority fallback** (D10). `nd_delivery_remove_legs` removes both legs, the parked project slots and a project focus, loading the warheads' parked progress back to the bar; the Nuclear Disarmament article's `on_entry_into_force` (before it zeroes progress) and the end of a dismantling call it (owner call 9). `nd_authority_bind_check` is the one writer of the fallback: Launch on Warning or Automatic Retaliation without what it needs goes to Central through `nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }`, with `nd_authority_months` put back as it was, and a human gets `nd_authority_bound_by_delivery`. The removal calls it, and so does `nd_weekly_update`, as a backstop.
-- **Submarine upkeep** (D9). `nd_upkeep_units_submarines`, `nd_upkeep_size_factor` × 6 while `nd_fields_missile_submarines` (2.4–6 units, about 0.12–0.3% of GDP a year; owner call 11, to tune), is part of `nd_upkeep_units_fixed`, so every per-level preview counts it. The cap is the named value `nd_upkeep_units_cap`, raised from 40 to 46 (the sum of the parts), at all seven clamps; the ceiling stepper's previews take the submarines at their own size. The Upkeep row's hover names their part (`nd_upkeep_subs_line`).
+- **Submarine upkeep** (D9; repriced 2026-12-31, the upkeep table above, so the units and the cap here are gone). `nd_upkeep_units_submarines`, `nd_upkeep_size_factor` × 6 while `nd_fields_missile_submarines` (2.4–6 units, about 0.12–0.3% of GDP a year; owner call 11, to tune), is part of `nd_upkeep_units_fixed`, so every per-level preview counts it. The cap is the named value `nd_upkeep_units_cap`, raised from 40 to 46 (the sum of the parts), at all seven clamps; the ceiling stepper's previews take the submarines at their own size. The Upkeep row's hover names their part (`nd_upkeep_subs_line`).
 - **Custody and revolutions** (D13) need no code: the legs, the focus and the slots are country variables, so a revolution's winner keeps them, and warheads seized, annexed or handed on arrive without delivery (owner call 3). A test holds that nothing in the custody and civil-war files writes them.
 - **The panel** (D11). "What Funding Builds" at the end of The Programme, from the first device on: three `nd_choice_row`s (ops 1–3 of `nuclear_program_focus_sgui`, `ai_is_valid = { always = no }`), the focus tinted, each giving its share and months to finish at current funding (`nd_display_proj_share_*`, `_months_*`), "held at our ceiling", "not available" with the grayed button listing why, "not progressing" (`nuclear_program_display_progressing`), or the year a leg was fielded. The rate and time rows, their hovers and the bar's label (`progress_desc`, `je_nuclear_program_progress`, through the accessor-free `nd_prog_focus_object`) follow the focus. Status codes 9 and 10 are the ICBM and submarine projects, on the developing icon; the hold (4), the freeze (3) and dismantling (5) are now read from their causes (`nd_taboo_programme_should_be_held`, the new `nuclear_program_is_frozen`, `nd_taboo_is_dismantling`), not from the hold's modifier or the pause flag, which a click changes in its own block. The ceiling's hover, the held status and the Help page's programme topic say a ceiling holds warheads only.
 - **The notices** (D12). `nuclear_weapon_events.35` ("Missiles in Their Silos", `missile_parade.dds`) and `.36` ("Submarines at Sea", `missile_launch_crew.dds`, a stand-in: there is no submarine picture), through `nd_leg_notices_icbms` / `_subs`. The fielder gets its own text at once; a week later its rivals either way, every country believed armed and its neighbors get the world's text. The world's first fielder of each leg also posts a headline to every human (`headlines_nd_icbms_fielded`, `headlines_nd_subs_fielded`, `extra_messages.txt`), under `nd_headline_*_fielded`. Neither writes the taboo's ledger: deployment isn't use.
@@ -841,7 +859,7 @@ Built from the delivery spec's §4 (`docs/superpowers/specs/2026-11-20-nuclear-d
   - **The AI under arms control.** Step 2 (warheads below half the desired stockpile) is skipped while a ceiling would hold a Warheads focus, so the walk goes on to range and submarines, the one thing a ceiling doesn't bind (spec §2).
   - **One hold refresh a block.** The AI's pick goes through `nd_focus_set_core`, which leaves the hold to the monthly pass its review runs in; `nd_focus_set` (the click, a fielding, the weekly check, the migration, the removal) refreshes it and marks the block (local `nd_focus_hold_refreshed`). Status 4 follows the hold in force (`has_modifier`, on a Warheads focus) except in a marked block, where it reads the hold's cause.
   - **Before the migration** no project is offered: both availability triggers ask for `nd_delivery_migrated` (its own requirement line). A migrated leg holds 0, not the update's year, and its row prints no year.
-  - **The rows and texts.** The Warheads row says "held at our ceiling" whatever the focus; a submarine leg with no coast reads "in port, no coast". `.35`/`.36` no longer say the missiles are "on alert" (readiness is tracked) and say when a ceiling holds the warheads the focus returns to (`d_own_held`); `.35`'s flavor splits as its text does. The Help topic no longer says a leg is kept "for good"; the funding hover follows the focus; the Upkeep hover's cap comes from `nd_display_upkeep_cap_gdp_pct`. `.36` has a pending picture entry (`missile_submarine_departure`).
+  - **The rows and texts.** The Warheads row says "held at our ceiling" whatever the focus; a submarine leg with no coast reads "in port, no coast". `.35`/`.36` no longer say the missiles are "on alert" (readiness is tracked) and say when a ceiling holds the warheads the focus returns to (`d_own_held`); `.35`'s flavor splits as its text does. The Help topic no longer says a leg is kept "for good"; the funding hover follows the focus. `.36` has a pending picture entry (`missile_submarine_departure`).
 - **What phase 2b consumes:** the fielded variables (public), `nd_reach_refresh` for the stored reach counts, and the Focus rows for what each focus grants in figures.
 
 ### 0.20 Delivery projects, phase 2b: what the panel tells (2026-11-21)
@@ -851,7 +869,7 @@ Built from the delivery spec's §5.3 Programme focus row and §5.4's Nuclear Pow
 - **What each focus grants** (D16). The ICBM and missile submarine rows' hovers (`nd_w_focus_2_tt`, `_3_tt`) list what fielding the leg would change as never-added display modifiers:
   - `nd_focus_terms_icbms`: −30% share exposed to a first strike (`country_nd_exposure_mult`, from the named factor `nd_exposure_factor_icbms_held`), reach to every country (`country_nd_reach_every_state_bool`), and the two authorities it opens (`country_nd_unlocks_launch_on_warning_bool`, `_automatic_retaliation_bool`, each with what else it needs);
   - `nd_focus_terms_submarines`: −50% (`nd_exposure_factor_submarines_held`) and reach to every coastal state (`country_nd_reach_every_coast_bool`).
-  The ICBM row adds `nd_icbm_force`'s own lines (attack success, counterforce ratio). Then the survivability target now and with the leg (`nd_survivability_target_with_icbms` / `_with_submarines`), the countries in reach now and with it, the submarines' upkeep at sea in money a week (`nd_display_upkeep_submarines_with_weekly`, from `nd_upkeep_units_submarines_fielded`; the spec's display type for upkeep units was dropped for the money figure, as the Upkeep row prints), and the warheads the months in focus won't build (`nd_proj_forgone_warheads_2` / `_3`: the months to finish × the Warheads focus's warheads a month, capped at the weekly limit's 13 a month and by the room under an arsenal ceiling). A fielded leg's figures give way to "these terms are in force", or for submarines with no coast, that they are in port. "At the first device's rate" moved off these hovers to fit 500 characters; the rate row and the Choose button say it.
+  The ICBM row adds `nd_icbm_force`'s own lines (attack success, counterforce ratio). Then the survivability target now and with the leg (`nd_survivability_target_with_icbms` / `_with_submarines`), the countries in reach now and with it, the submarines' upkeep at sea in money a week (`nd_display_upkeep_submarines_with_weekly`, from the warheads and `nd_upkeep_weekly_submarines_base`; the spec's display type for upkeep units was dropped for the money figure, as the Upkeep row prints), and the warheads the months in focus won't build (`nd_proj_forgone_warheads_2` / `_3`: the months to finish × the Warheads focus's warheads a month, capped at the weekly limit's 13 a month and by the room under an arsenal ceiling). A fielded leg's figures give way to "these terms are in force", or for submarines with no coast, that they are in port. "At the first device's rate" moved off these hovers to fit 500 characters; the rate row and the Choose button say it.
 - **Reach counts** (D17). `nd_reach_refresh` stores `nd_reach_count_now`, `_with_subs` and `_every` on a human's country, from the first device on (the AI never reads them), weekly and at fielding; the hovers read them through `nd_display_reach_count_*`. On an AI country the refresh removes them, so a country a player takes later, or a save from before 2b, shows the `_uncounted` form of the hover (no reach line; "counted at the next weekly update") rather than 0 or the counts from the last time a human held it. The Nuclear Disarmament article runs the refresh again once the stockpile is zeroed, since `nd_delivery_remove_legs` runs before the zeroing (phase 2b review). A country with no coastal state gets no submarine figures at all (`nd_w_focus_grants_no_coast`).
 - **Privacy** (D18). The focus and the project slots are the country's own until it fields: `test_nuclear_layout.py`'s `TRUE_VARS` gains `nd_prog_focus` and `nd_proj_\w+`, so `PrivateTest` holds another country's panel off them and everything that reads them (`TestProjectsArePrivate`). The fielded legs are public, as missile tests and boats at sea are (spec §2), and so are the reach counts, which follow from the legs and the map.
 - **Others' delivery** (D19). `nd_display_leg_icbms` and `_subs` (1 or 0) read only `nd_fields_icbms` / `nd_fields_missile_submarines`, so a leg shows from the bridge or the fielded variable and a submarine leg lapses without a coast.
@@ -877,6 +895,86 @@ The owner: intentional first use against a nuclear power, at a high taboo, witho
 - **A strike that can't disarm takes only the last resort:** the tactical action's `will_propose`, and `.4.g` / `.7.a` (one warhead on the top-scored state), refuse a restrained first use that isn't one. A disarming strike is a Forces salvo whatever the doctrine (`nd_ai_strike_must_disarm` in `nd_ai_salvo_mission_value`, which also keeps it from Leadership), of `nd_ai_disarm_need` = ceil(Forces need ÷ `nd_ai_capital_hit_share`) within the spare, so the warheads expected to land cover the believed arsenal. `nd_order_salvo` sets no doctrine limit on the mission.
 - **The existence bug** (owner, 2026-12-02): `nd_enemy_threatens_existence` held on the goal alone, so a war we were winning read as one for our survival in the doctrine licence (Existential Deterrence), the AI's reserve and cautious-ruler rules, its crisis warnings and ultimatums, the 70 line, and the halt to dismantling. It now also needs the enemy not to be losing the war to us. The crisis pressure keeps an annexation at −30: the war part drops its −15 and the stakes part keeps its full figure. The Rules of War exception still reads the goal alone (`nd_fighting_for_existence`), as its law text says.
 - **Tests:** `test_nuclear_taboo.TestAnswerableEnemy` (structure), `test_nuclear_survivors.TestDisarmingStrike` and `TestAiSalvo` (figures through `RiskModel`, which answers `nd_ai_strike_must_disarm` from the posture's `must_disarm`). In-game: `docs/testing/nuclear-playtest.md`.
+
+### 0.23 How often the AI strikes first (2026-12-31)
+
+The owner: nuclear use should be somewhat rare, not extraordinarily rare: about 1% a year that anyone uses a weapon, averaged over decades (10% is too high, 0.1% may be too low), with calm years below it and crisis years above. The restraint should come from the taboo, the target's guarantors, the Non-Proliferation Treaty and rivals' arsenals, for every country, so that no start date needs a hold of its own.
+
+- **Before:** `nd_ai_nuclear_use_justified` was a yes or no. Once it held, the strike actions asked it many times a year and the Monopoly Window every month at 8%, so a war that passed it soon saw a strike. The world's odds were then the odds of such a war, by estimate 2 to 10% a year (one deliberate use in the 45 years of the 2026-10-06 observer run, through a crisis; one in the first month of a 2026 test game).
+- **Now a first use is decided once, on a rare roll.** `nd_ai_first_use_open` keeps every old condition: the line the AI does not cross. `nd_ai_first_use_monthly` (from `nd_monthly_update`) rolls `nd_ai_weigh_first_use` for each enemy that passes it, at `nd_ai_fu_month` in 100,000. A success sets `nd_ai_first_use_on` to the enemy for two months, which `nd_ai_nuclear_use_justified` now also needs. The strike actions may act on it at once; if none has by the next monthly update, the script gives the order itself, so a decision is a strike and the total can be computed. Retaliation needs no decision.
+- **A crisis's deadline** (`nuclear_crisis.4`, and `.7` when the target chose war) rolls once more, at `nd_ai_fu_deadline` (25 times the month's chance, 50% at most). The options' `ai_chance` only reads the result: the taboo rungs and the insurgency's fifth moved into the value.
+- **The chance** (`nuclear_first_use_values.txt`): what is at stake, times the taboo's use factor squared, times the target's guarantor or armed friend, the treaty on either side (`un_nonproliferation_modifier_on`), everyone's arsenals that might answer (`nd_ai_fu_rivals_factor`), the last resort's tenth (§0.22), and who decides.
+- **The total** (`scripts/analysis/nuclear_first_use_odds.py`, which `test_nuclear_first_use.py` holds to the script and to the 1%): about 0.8% a year, 0.25% of it deliberate and 0.6% launches nobody meant (§8's incidents); 0.3% in a calm year, 6% in a year with an Acute crisis between nuclear powers, 15% in a year of war between two; about 2.5% in the bomb's first decade, at a taboo of 20. The 6% and 15% are for the missile age, and the 15% for two sides under Central Authorization; §0.24 has the bomber age and delegation in a war. The chance per war is read from the script. How many wars, crises and rivals a world has is a guess, and moves the total from 0.2% to 2.5%.
+- **The rarer threats of 2026-12-31** (`nd_ai_coercion_favored`) take away most uses through a coercive crisis. They don't push the total too low, since most of it comes from wars and from launches nobody meant.
+
+### 0.24 False alarms in the bomber age (2026-12-31)
+
+The estimate in §0.23 first assumed missile-age forces on both sides and nobody delegating in a war. Before missiles few of an AI's warheads would survive a strike, so it delegated and its government gave the order more readily, and no satellite could check a warning: the risk was several times the estimate, highest in the years when a warning leaves the most time to check it. The owner, for every start date: turn false alarms down there, not off.
+
+Against an attacker with neither missile leg (`nd_has_only_bombers`), an AI:
+
+- never delegates: `nd_ai_review_posture` takes neither Delegation nor Launch on Warning while the main rival has only bombers (`nd_ai_main_rival_only_bombers`) and returns from them to Central. Automatic Retaliation stays open, since it answers a strike and not a warning. An AI that has delegated for another rival's missiles still decides on a warning of bombers itself (`nd_start_unconfirmed_warning`);
+- orders a launch on a warning a fifth as often (`nuclear_incident.1.c`'s `ai_chance`).
+
+A player's choices are unchanged. Either side launching at a false alarm, both at High Alert with one level of safeguards, no satellites and two surviving warheads (a guess):
+
+| Bombers only | Year of war | War that threatens either side | Eight-week Acute crisis |
+|---|---|---|---|
+| Before, neither had delegated | 27% | 44% | 9% |
+| Before, one had | 36% | 63% | 10% |
+| Before, both had | 45% | 75% | 12% |
+| Now | 6.5% | 11.5% | 2% |
+
+A bomber age with a war between nuclear powers every 14 years and an Acute crisis every 10 (a guess for a 1946 start) then has about 0.8% a year of false-alarm launches, where it had about 4.5%.
+
+**Since 2027-01-01** §0.25 replaces these rates, moves the fifth from the order's weight to the filter, and settles the missile age too.
+
+### 0.25 Warnings rare, dangerous and sometimes true (2027-01-01)
+
+Supersedes the rates of §0.12 and §0.24. The owner wanted far fewer false
+warnings, a quarter to a half of them ending in a launch, since only the most
+credible-looking alarm is worth an event; and about one warning in four to be
+true, so that waiting isn't always right.
+
+- **The filter.** The weekly roll and its weights are unchanged. A false warning
+  or an isolated commander drawn from it reaches anyone only
+  `nd_alarm_credible_percent` of the time: 12 in calm, 6 in a crisis, 2 in a war
+  outside one, times `nd_alarm_credible_bombers_percent` (20) when the suspect has
+  only bombers. That last replaces §0.24's fifth on the order's weight. An alarm
+  filtered out does nothing and logs nothing.
+- **The danger.** The order (`nuclear_incident.1.c`) weighs 55 and up against 80
+  for its rivals, may be given at peace, and a halt (`nd_hold_chance`) runs from
+  23 plus half the reliability to 75 at most.
+- **Calibration.** The 1946 game of 2026-12-31 drew 20 warnings in 73
+  country-months of a US-Soviet war, 3.3 a year for each side, where the model
+  gives 1.1 to 2.1 for a rested force under Existential Deterrence. Strain near 75
+  and Compellence or bolder bring it to what was seen (`RiskModel.as_played`), so
+  the filters are set for that. A calmer force runs at about half the risk.
+
+| Two AI powers, as played, central authority | Warnings | Launched on | Risk | Before |
+|---|---|---|---|---|
+| Calm year at Heightened | 0.016 | 26% | 0.4% | 0.13 warnings, 0% |
+| Acute crisis, eight weeks | 0.09 | 33% | 2.9% | 1.5 warnings, 7% |
+| War-year, neither side threatened | 0.14 | 29% | 4% | 4.2 warnings, 23% |
+| War-year, a side threatened | 0.34 | 29% | 10% | 6.4 warnings, 34% |
+| War-year, both delegated | 0.08 to 0.2 | 42% | 6 to 14% | 4 to 10 warnings, 66 to 93% |
+| War-year, bombers only | 0.03 to 0.07 | 52% | 1.5 to 3.5% | 4.3 to 6.7 warnings, 13 to 20% |
+
+World total, with `nuclear_first_use_odds.py`'s guesses at how many wars and
+crises there are: about 1.3% a year that anyone uses a weapon (0.3 to 4%).
+
+**True warnings.** `nd_launch_on_warning` replaces the immediate strike when the
+target would see it coming (`nd_sees_incoming`: armed, command intact, Radar,
+Heightened or higher, no warning already open). Hidden `nuclear_incident.7` warns
+the target a day later with `nd_warning_cause` 9, through the same
+`nd_answer_warning` as a false warning; `.8` lands the strike on day 5, after the
+target's three days to decide. The target's own launch lands on day 7, never
+before the strike, so it books as an answer. Waiting costs warheads
+(`nd_true_warning_losses`): half of what a full strike would destroy, a quarter
+after option b, none after a launch; the launcher spends half as many. The stake
+is shown for every warning, true or false. Nothing the player can read before the
+strike tells the two apart, and `test_nuclear_incident_risk.TestTrueWarnings`
+holds `.1`, `.2` and `nd_answer_warning` to that.
 
 ## 1. Intent and owner requirements
 

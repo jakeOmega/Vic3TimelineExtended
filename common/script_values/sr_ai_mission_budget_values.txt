@@ -35,6 +35,27 @@ sr_ai_mission_share_up = 0.1
 sr_ai_mission_share_down = 0.2
 sr_ai_mission_over_months_limit = 6
 
+# Debt (2026-12-31). A government whose surplus doesn't cover the Earth Orbit
+# bill founded nothing, however large its economy and however little it owed:
+# in a 1946 start the United States, in deficit, had none by 1966, four years
+# after Japan's. In deficit it may now found one whose bill is within
+# sr_ai_space_deficit_share of its fixed income with no debt, less in
+# proportion to its debt, nothing at sr_ai_space_debt_line of its credit limit
+# and less again in proportion to its deficit, nothing at
+# sr_ai_space_deficit_limit of its fixed income (sr_ai_space_deficit_room). So
+# a big economy, for which Earth Orbit is a percent or two, still founds with
+# some debt, and a small one doesn't. That game's United States (weekly, in
+# millions: income 11.9, balance -0.75, debt 22% of its limit in 1964) has room
+# for 0.25 against a bill of 0.1; a year on, with a balance of -5.9, none.
+# - The share is half the climbing share, since every pound of it is borrowed.
+# - The line is the one the AI's other big outlays use (te_ll_ai_debt_ceiling,
+#   banking_ai_rescue_debt_line, gw_ai_policy_debt_keep). In deficit past it, or
+#   past the deficit limit, a country is overstretched (sr_ai_space_overstretched)
+#   and its program climbs no further and funds nothing more.
+sr_ai_space_deficit_share = 0.05
+sr_ai_space_debt_line = 0.5
+sr_ai_space_deficit_limit = 0.25
+
 # A program even Earth Orbit is too dear for: an AI country whose Earth Orbit
 # bill has been over the step-down share at this many monthly reviews in a row
 # pulls its Space Program down (owner, 2026-11-16), and founds or builds none
@@ -68,9 +89,16 @@ sr_ai_funding_throughput_per_level = 0.25
 # separately, 00_default_strategy.txt: fixed_income and investment_pool_income).
 # The transfer only repays private construction and is not the government's
 # to spend.
+# Nothing to climb with while overstretched (sr_ai_space_overstretched): no new program, no
+# dearer mission and no more funding. A mission already running is held, as
+# anywhere under the step-down share.
 sr_ai_mission_budget_up = {
 	value = fixed_income
 	multiply = sr_ai_mission_share_up
+	if = {
+		limit = { sr_ai_space_overstretched = yes }
+		value = 0
+	}
 }
 
 sr_ai_mission_budget_down = {
@@ -151,6 +179,7 @@ sr_ai_program_throughput_funded = {
 sr_ai_mission_bill_earth_orbit = {
 	value = sr_mission_units_earth_orbit
 	multiply = sr_ai_program_throughput_unfunded
+	multiply = te_io_sa_own_part
 	add = sr_ccost_lc_now
 	multiply = sr_launch_capacity_unit_price
 }
@@ -191,6 +220,36 @@ sr_ai_mission_room_earth_orbit = {
 	value = sr_ai_mission_budget_up
 	subtract = sr_ai_mission_bill_earth_orbit
 }
+
+# How much of the deficit limit is left: 1 with the budget balanced or better,
+# falling evenly to 0 at a deficit of sr_ai_space_deficit_limit of fixed income.
+sr_ai_space_deficit_slack = {
+	value = net_fixed_income
+	max = 0
+	divide = {
+		value = fixed_income
+		multiply = sr_ai_space_deficit_limit
+		min = 1
+	}
+	add = 1
+	min = 0
+}
+
+# What a government in deficit may borrow a week for a program, less the Earth
+# Orbit bill: 0 or more, it may found one (te_decision_found_space_program). The
+# share of fixed income falls evenly from sr_ai_space_deficit_share with no debt
+# to nothing at sr_ai_space_debt_line, and with the deficit (the slack above).
+sr_ai_space_deficit_room = {
+	value = sr_ai_space_debt_line
+	subtract = scaled_debt
+	min = 0
+	divide = sr_ai_space_debt_line
+	multiply = sr_ai_space_deficit_slack
+	multiply = sr_ai_space_deficit_share
+	multiply = fixed_income
+	subtract = sr_ai_mission_bill_earth_orbit
+}
+
 sr_ai_mission_room_moon = {
 	value = sr_ai_mission_budget_up
 	subtract = sr_ai_mission_bill_moon
@@ -325,6 +384,11 @@ sr_ai_mission_affordable_tier = {
 	if = {
 		limit = { sr_ai_mission_room_interstellar >= 0 }
 		value = 6
+	}
+	# The host of a shared space agency flies what its members have agreed to (te_io_sa_aim).
+	if = {
+		limit = { has_variable = te_io_sa_h }
+		value = var:te_io_sa_h
 	}
 }
 
@@ -536,6 +600,7 @@ sr_ai_mission_target_tier = {
 sr_ai_mission_bill_current = {
 	value = sr_ai_mission_units_current
 	multiply = sr_ai_program_throughput_unfunded
+	multiply = te_io_sa_own_part
 	add = sr_ccost_lc_now
 	multiply = sr_launch_capacity_unit_price
 }
@@ -543,6 +608,7 @@ sr_ai_mission_bill_current = {
 sr_ai_mission_bill_now = {
 	value = sr_ai_mission_units_current
 	multiply = sr_ai_program_throughput_funded
+	multiply = te_io_sa_own_part
 	add = sr_ccost_lc_now
 	multiply = sr_launch_capacity_unit_price
 }
@@ -577,6 +643,7 @@ sr_ai_mission_fund_up_room = {
 		value = sr_ai_mission_units_current
 		multiply = sr_ai_funding_throughput_per_level
 		multiply = sr_launch_capacity_unit_price
+		multiply = te_io_sa_own_part
 	}
 }
 

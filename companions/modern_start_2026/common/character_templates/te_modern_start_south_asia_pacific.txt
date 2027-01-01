@@ -135,8 +135,8 @@ te_modern_start_BHT_anil_chauhan = {
 	ideology = ideology_moderate
 }
 te_modern_start_BRU_sultan_hassanal_bolkiah = {
-	first_name = te_modern_start_sultan
-	last_name = te_modern_start_hassanal_bolkiah
+	first_name = te_modern_start_hassanal
+	last_name = te_modern_start_bolkiah
 	historical = yes
 	birth_date = 1946.7.15
 	noble = yes
@@ -149,8 +149,8 @@ te_modern_start_BRU_sultan_hassanal_bolkiah = {
 	traits = { expert_political_operator }
 }
 te_modern_start_BRU_crown_prince_al_muhtadee_billah = {
-	first_name = te_modern_start_crown_prince
-	last_name = te_modern_start_al_muhtadee_billah
+	first_name = te_modern_start_al_muhtadee_billah
+	last_name = te_modern_start_bolkiah
 	historical = yes
 	birth_date = 1974.2.17
 	noble = yes
@@ -364,8 +364,8 @@ te_modern_start_MLD_ibrahim_hilmy = {
 	home_region = STATE_CEYLON
 }
 te_modern_start_MLY_sultan_ibrahim_iskandar = {
-	first_name = te_modern_start_sultan
-	last_name = te_modern_start_ibrahim_iskandar
+	first_name = te_modern_start_ibrahim
+	last_name = te_modern_start_iskandar
 	historical = yes
 	birth_date = 1958.11.22
 	noble = yes
@@ -676,8 +676,8 @@ te_modern_start_TLS_falur_rate_laek = {
 	home_region = STATE_SUNDA_ISLANDS
 }
 te_modern_start_TNG_king_tupou_vi = {
-	first_name = te_modern_start_king
-	last_name = te_modern_start_tupou_vi
+	first_name = te_modern_start_tupou_vi
+	last_name = te_modern_start_of_tonga
 	historical = yes
 	birth_date = 1959.7.12
 	noble = yes
@@ -701,8 +701,8 @@ te_modern_start_TNG_fatafehi_fakafanua = {
 	traits = { experienced_political_operator }
 }
 te_modern_start_TNG_crown_prince_tupoutoa_ulukalala = {
-	first_name = te_modern_start_crown_prince
-	last_name = te_modern_start_tupoutoa_ulukalala
+	first_name = te_modern_start_tupoutoa_ulukalala
+	last_name = te_modern_start_of_tonga
 	historical = yes
 	birth_date = 1985.9.17
 	noble = yes

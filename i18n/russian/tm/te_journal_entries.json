@@ -904,8 +904,8 @@
   "ru": "За месяц"
  },
  "je_colonial_empire_acceptance_head_effect_tt": {
-  "en": "What the state adds to or takes from [concept_colonial_stability] each month, before the monthly limit. A colony takes away more the more of its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, counting up to #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full_people')|D]#! of them, and the further below that they are on average. What an overseas state adds is the same whatever its size.",
-  "ru": "Сколько область добавляет к [Concept('concept_colonial_stability','колониальной стабильности')] или отнимает от неё каждый месяц, до применения месячного предела. Колония отнимает тем больше, чем больше её жителей приняты ниже #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, причём учитываются не более #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full_people')|D]#! из них, и чем дальше в среднем они от этой отметки. Заморская область добавляет одинаково, каков бы ни был её размер."
+  "en": "What the state adds to or takes from [concept_colonial_stability] each month, before the monthly limit. Each state counts by its share of the people in our overseas states, so a large one moves it more than a small one. If all of them had an [concept_acceptance] of #v 0#!, they would move it by #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full')|=+2]#! in all. If all of them were accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#! or more, they would move it by #v [GetPlayer.MakeScope.ScriptValue('colonial_high_acceptance_full')|=+2]#!.",
+  "ru": "Сколько область добавляет к [Concept('concept_colonial_stability','колониальной стабильности')] или отнимает от неё каждый месяц, до применения месячного предела. Каждая область учитывается по своей доле в населении наших заморских областей, так что большая сдвигает стабильность сильнее малой. Если бы [concept_acceptance|l] во всех них равнялась #v 0#!, в сумме они сдвинули бы её на #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full')|=+2]#!. Если бы все они были приняты на уровне #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#! или выше, они сдвинули бы её на #v [GetPlayer.MakeScope.ScriptValue('colonial_high_acceptance_full')|=+2]#!."
  },
  "je_colonial_empire_acceptance_head_name": {
   "en": "State",
@@ -928,16 +928,16 @@
   "ru": "Терпимость по областям"
  },
  "je_colonial_empire_acceptance_header_tt": {
-  "en": "#header Acceptance by State#!\\nEvery state behind the Colonial [concept_acceptance] row. A colony lowers stability by how many of its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, and how far below. A colony where this comes to almost nothing is not listed. A colony whose own ministers govern it on a promised date does not count. An overseas state raises stability while all of its people are accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more. A state between the two does neither and is not listed. Updated monthly.",
-  "ru": "#header Терпимость по областям#!\\nВсе области, стоящие за строкой «Колониальное [concept_acceptance|l]». Колония понижает стабильность в зависимости от того, сколько её жителей приняты ниже #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#! и насколько ниже. Колония, где это почти ничего не даёт, не указана. Колония, которой до назначенной даты управляют её собственные министры, не учитывается. Заморская область повышает стабильность, пока все её жители приняты на уровне #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! или выше. Область между этими двумя случаями не даёт ни того ни другого и не указана. Обновляется ежемесячно."
+  "en": "#header Acceptance by State#!\\nEvery state behind the Colonial [concept_acceptance] row, by its share of the people overseas. A colony lowers stability by how far its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, unless its own ministers govern it on a promised date. An overseas state raises it while all its people are accepted above #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!, by how far above. A state that does neither, or next to nothing, is not listed. Updated monthly.",
+  "ru": "#header Терпимость по областям#!\\nВсе области, стоящие за строкой «Колониальное [concept_acceptance|l]», по их доле в заморском населении. Колония понижает стабильность в зависимости от того, насколько ниже #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#! приняты её жители, если только ею не управляют до назначенной даты её собственные министры. Заморская область повышает стабильность, пока все её жители приняты выше #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!, в зависимости от того, насколько выше. Область, которая не делает ни того ни другого или делает это в ничтожной мере, не указана. Обновляется ежемесячно."
  },
  "je_colonial_empire_acceptance_row_lowering_tt": {
   "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\n#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_unaccepted')|D]#! people here are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This shrinks as their acceptance rises, and stops once nobody here is below that line.",
   "ru": "#header [State.GetName]#!\\nНаименее принятые жители здесь — #v $je_colonial_empire_acceptance_people$#!, [concept_acceptance|l] к ним — #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nЖителей, принятых здесь ниже #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!: #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_unaccepted')|D]#!, поэтому область меняет [Concept('concept_colonial_stability','колониальную стабильность')] на #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! в месяц. Это значение уменьшается по мере роста их принятия и обнуляется, когда никто здесь не остаётся ниже этой черты."
  },
  "je_colonial_empire_acceptance_row_raising_tt": {
-  "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nEveryone here is accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This stops if anybody here falls below that line.",
-  "ru": "#header [State.GetName]#!\\nНаименее принятые жители здесь — #v $je_colonial_empire_acceptance_people$#!, [concept_acceptance|l] к ним — #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nВсе здесь приняты на уровне #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! или выше, поэтому область меняет [Concept('concept_colonial_stability','колониальную стабильность')] на #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! в месяц. Это прекратится, если кто-то здесь окажется ниже этой черты."
+  "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nEveryone here is accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This grows until they are accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#!, and stops if anybody here falls below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!.",
+  "ru": "#header [State.GetName]#!\\nНаименее принятые жители здесь — #v $je_colonial_empire_acceptance_people$#!, [concept_acceptance|l] к ним — #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nВсе здесь приняты на уровне #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! или выше, поэтому область меняет [Concept('concept_colonial_stability','колониальную стабильность')] на #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! в месяц. Эта величина растёт, пока они не будут приняты на уровне #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#!, и всё прекратится, если кто-то здесь окажется ниже #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!."
  },
  "je_colonial_empire_act_civilizing_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded when we adopted the #b Civilizing Mission Compact#!",
@@ -1092,8 +1092,8 @@
   "ru": "$je_colonial_empire_drift_acceptance_tt_theirs$ Они перечислены под этой таблицей в разделе «$je_colonial_empire_acceptance_header$»."
  },
  "je_colonial_empire_drift_acceptance_tt_theirs": {
-  "en": "Colonies drain stability by how many unaccepted people they have, and how unaccepted those are. Overseas states where everyone is well accepted add to it.",
-  "ru": "Колонии истощают стабильность в зависимости от того, сколько в них непринятых жителей и насколько они не приняты. Заморские области, где все хорошо приняты, добавляют к ней."
+  "en": "This is an average over everyone in the overseas states, however many states there are. Unaccepted people in the colonies drain stability by how unaccepted they are. Overseas states where everyone is well accepted add to it.",
+  "ru": "Это среднее по всем жителям заморских областей, сколько бы областей ни было. Непринятые жители колоний истощают стабильность в зависимости от того, насколько они не приняты. Заморские области, где все хорошо приняты, добавляют к ней."
  },
  "je_colonial_empire_drift_actors": {
   "en": "Private actors",
@@ -1156,8 +1156,8 @@
   "ru": "#header Законы, технологии и события#!\\nЧто добавляют или отнимают законы страны, некоторые технологии и модификаторы, оставшиеся после недавних событий."
  },
  "je_colonial_empire_drift_overreach_tt": {
-  "en": "Holding more colonies than the metropole can support.",
-  "ru": "Больше колоний, чем может содержать метрополия."
+  "en": "Holding colonies with more people than live at home.",
+  "ru": "В наших колониях живёт больше людей, чем внутри страны."
  },
  "je_colonial_empire_drift_policies": {
   "en": "Programs",
@@ -1336,8 +1336,8 @@
   "ru": "Как работает колониальная империя"
  },
  "je_colonial_empire_how_moves": {
-  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by how many unaccepted people they have and how unaccepted those are, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
-  "ru": "Наш [concept_prestige|l] в сравнении с ведущей державой пополняет или истощает шкалу. Законы, некоторые технологии, недавние события и влиятельные группы интересов тоже добавляют или отнимают. Война, революция, [concept_turmoil|l] и [concept_colonial_overreach|l] истощают шкалу. Колонии истощают её в зависимости от того, сколько в них непринятых жителей и насколько они не приняты, а заморские области, где все хорошо приняты, добавляют. Перенапряжение, давление великих держав и принятие учитываются при ежемесячной оценке. Остальные группы меняются сразу, как только меняется их причина. Шкала каждой строки в «Почему меняется стабильность» охватывает обычный диапазон этого слагаемого, а стоящая рядом цифра точна."
+  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by the share of our overseas people who are unaccepted and by how unaccepted those are, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
+  "ru": "Наш [concept_prestige|l] в сравнении с ведущей державой пополняет или истощает шкалу. Законы, некоторые технологии, недавние события и влиятельные группы интересов тоже добавляют или отнимают. Война, революция, [concept_turmoil|l] и [concept_colonial_overreach|l] истощают шкалу. Колонии истощают её в зависимости от того, какая доля нашего заморского населения не принята и насколько она не принята, а заморские области, где все хорошо приняты, добавляют. Перенапряжение, давление великих держав и принятие учитываются при ежемесячной оценке. Остальные группы меняются сразу, как только меняется их причина. Шкала каждой строки в «Почему меняется стабильность» охватывает обычный диапазон этого слагаемого, а стоящая рядом цифра точна."
  },
  "je_colonial_empire_how_pressure": {
   "en": "Each [concept_great_power] may condemn colonialism, back the colonial powers or stay out. Each power counts in proportion to its [concept_prestige] against ours, from 25% of a peer's weight up to double. When the condemning powers hold 33% of the prestige of all great powers and ourselves, we face diplomatic isolation. At 67%, an international consensus forms against us. Each is a further monthly loss, and they stack. Support adds to stability every month but does not count against these thresholds.",
@@ -2048,20 +2048,20 @@
   "ru": "#header [State.GetCountry.GetNameNoFormatting]#!\\nСтолица: [State.GetName]\\n[State.GetCountry.GetCustom('colonial_subject_reason_custom')]"
  },
  "je_colonial_empire_subject_reason_colony": {
-  "en": "A colony. Release frees it. Dominion makes it a dominion, a looser tie that no longer counts as colonial.",
-  "ru": "Колония. «Освободить» делает её свободной. «Доминион» делает её доминионом — более слабой связью, которая больше не считается колониальной."
+  "en": "A colony. Release frees it. Dominion makes it a dominion, a looser tie that no longer counts as colonial. #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! of its people count toward its overlord's [concept_colonial_overreach].",
+  "ru": "Колония. «Освободить» делает её свободной. «Доминион» делает её доминионом — более слабой связью, которая больше не считается колониальной. В [Concept('concept_colonial_overreach','имперском перенапряжении')] сюзерена учитываются #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! её жителей."
  },
  "je_colonial_empire_subject_reason_company": {
-  "en": "A chartered company. A company has no looser kind of subject to become, so its way out is independence.",
-  "ru": "Привилегированная компания. У компании нет более слабого вида зависимого государства, в который она могла бы превратиться, поэтому ей остаётся независимость."
+  "en": "A chartered company. A company has no looser kind of subject to become, so its way out is independence. #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#! of its people count toward its overlord's [concept_colonial_overreach].",
+  "ru": "Привилегированная компания. У компании нет более слабого вида зависимого государства, в который она могла бы превратиться, поэтому ей остаётся независимость. В [Concept('concept_colonial_overreach','имперском перенапряжении')] сюзерена учитываются #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#! её жителей."
  },
  "je_colonial_empire_subject_reason_other": {
   "en": "A colonial subject.",
   "ru": "Колониальное зависимое государство."
  },
  "je_colonial_empire_subject_reason_protectorate": {
-  "en": "A protectorate separated from our capital by sea, whose people share no [concept_heritage_trait] with ours. A protectorate has no looser kind of subject to become, so its way out is independence.",
-  "ru": "Протекторат, отделённый от нашей столицы морем, чей народ не делит с нашим ни одной [Concept('concept_heritage_trait','черты наследия')]. У протектората нет более слабого вида зависимого государства, в который он мог бы превратиться, поэтому ему остаётся независимость."
+  "en": "A protectorate separated from our capital by sea, whose people share no [concept_heritage_trait] with ours. A protectorate has no looser kind of subject to become, so its way out is independence. #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#! of its people count toward its overlord's [concept_colonial_overreach].",
+  "ru": "Протекторат, отделённый от нашей столицы морем, чей народ не делит с нашим ни одной [Concept('concept_heritage_trait','черты наследия')]. У протектората нет более слабого вида зависимого государства, в который он мог бы превратиться, поэтому ему остаётся независимость. В [Concept('concept_colonial_overreach','имперском перенапряжении')] сюзерена учитываются #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#! его жителей."
  },
  "je_colonial_empire_subjects_none_ours": {
   "en": "#lore We hold no colonial subject.#!",

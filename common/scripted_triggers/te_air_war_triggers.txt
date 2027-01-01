@@ -176,7 +176,7 @@ te_aw_ai_needs_wings = {
 }
 
 # Scope: state. An AI country may order an Air Base here: the building's own rule, copied,
-# since start_building_construction may not ask it.
+# since create_building doesn't ask it.
 te_aw_base_site = {
 	is_incorporated = yes
 	owner = { save_temporary_scope_as = te_aw_base_owner }
@@ -241,5 +241,50 @@ te_aw_ai_can_afford_base = {
 			te_aw_ai_needs_wings = yes
 			gold_reserves >= te_aw_ai_reserve_price
 		}
+	}
+}
+
+# Scope: country. An AI country that can pay for one more Military Base with a battery: te_aw_ai_can_afford_base's rule, at this
+# building's price.
+te_aw_ai_can_afford_battery = {
+	in_default = no
+	is_construction_paused = no
+	scaled_debt < te_aw_ai_debt_max
+	OR = {
+		AND = {
+			te_aw_ai_battery_week <= te_aw_ai_surplus_part
+			te_aw_ai_battery_build <= te_aw_ai_surplus_build
+		}
+		gold_reserves >= te_aw_ai_battery_reserve
+	}
+}
+
+# Scope: state. A Military Base can go up here.
+te_aw_battery_site = {
+	te_aw_base_site = yes
+	can_construct_building = building_military_base
+}
+
+# Scope: state. It has a Nuclear Plant or a Plutonium Works, which runs reactors too.
+te_aw_has_reactor = {
+	OR = {
+		b:building_nuclear_plant ?= { level >= 1 }
+		b:building_te_plutonium_works ?= { level >= 1 }
+	}
+}
+
+# Scope: state. One that isn't shut down for the war.
+te_aw_reactor_runs = {
+	te_aw_has_reactor = yes
+	NOT = { has_modifier = te_aw_reactors_shut_modifier }
+}
+
+# Scope: country. A reactor has melted down in recent years, or a raid has just opened one.
+te_aw_has_meltdown = {
+	OR = {
+		has_variable = te_aw_rx_open
+		has_modifier = ste_meltdown_evacuate
+		has_modifier = ste_meltdown_contain
+		has_modifier = ste_meltdown_institutional_response
 	}
 }

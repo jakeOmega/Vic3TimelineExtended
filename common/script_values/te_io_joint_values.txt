@@ -1,0 +1,621 @@
+﻿# ============================================================================
+# JOINT PROJECTS: script values
+# (docs/systems/mod_systems/joint_projects.md)
+# ============================================================================
+
+# ---- tuning ---------------------------------------------------------------------
+te_io_jp_years = 4 # a work takes at least
+te_io_jp_most = 5 # a share is never more than this many thousandths of a member's economy a year
+te_io_jp_patience = 120 # months without a host before the members give up
+te_io_jp_part_most = 1.5 # the most a member's reward can be, for one that paid well past its part
+te_io_jp_breach_relations = -50 # a host that walks out with the finished work, with each member
+te_io_jp_breach_infamy = 10
+te_io_jp_research_steps = 10 # of a quarter of a percent of the technology (te_io_jp_teach), for a full share at each quarter of the bill
+te_io_jp_research_most = 60 # of them a country can ever have from one work: 15%
+
+# ---- the bill ---------------------------------------------------------------------
+# In construction: what a canal or a wonder costs, and twice that for the three meant to be shared. Scope: organization.
+te_io_jp_points = {
+	value = 5000
+	if = {
+		limit = { var:te_io_jp >= 4 }
+		value = 10000
+	}
+}
+# In pounds, at the host's price for construction. Scope: organization, with scope:te_io_jp_host.
+te_io_jp_bill = {
+	value = te_io_jp_points
+	multiply = scope:te_io_jp_host.te_construction_market_price
+	min = 1000
+	round = yes
+}
+# A quarter of it. Scope: organization with a bill.
+te_io_jp_quarter = {
+	value = var:te_io_jpb
+	multiply = 0.25
+}
+# The paid sum at which the next quarter's research is given. Scope: organization with a bill and te_io_jpg.
+te_io_jp_next_quarter = {
+	value = var:te_io_jpg
+	add = 1
+	multiply = te_io_jp_quarter
+}
+te_io_jp_gdp_half = {
+	value = gdp
+	multiply = 0.5
+}
+# What a member chose: 0 nothing, 1 its share, 2 double. An AI pays what its debt leaves of its share (te_io_sa_means, which a
+# shared space agency asks too). The host of the collider or the reactor pays double, a player too. Scope: country, with scope:te_io_o.
+te_io_jp_level = {
+	value = 1
+	if = {
+		limit = { is_player = no }
+		value = te_io_sa_means
+		if = {
+			limit = { te_io_jp_hosts = yes }
+			multiply = 2
+		}
+	}
+	else_if = {
+		limit = { te_io_jp_hosts = yes }
+		value = 2
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 1
+			has_variable = te_io_jpl_1
+		}
+		value = var:te_io_jpl_1
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 2
+			has_variable = te_io_jpl_2
+		}
+		value = var:te_io_jpl_2
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 3
+			has_variable = te_io_jpl_3
+		}
+		value = var:te_io_jpl_3
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 4
+			has_variable = te_io_jpl_4
+		}
+		value = var:te_io_jpl_4
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 5
+			has_variable = te_io_jpl_5
+		}
+		value = var:te_io_jpl_5
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 6
+			has_variable = te_io_jpl_6
+		}
+		value = var:te_io_jpl_6
+	}
+}
+# The payers' economies in thousands, each as often as it pays. Scope: organization, saved as te_io_o.
+te_io_jp_pledged = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		limit = { te_io_brought = no }
+		add = {
+			value = gdp
+			divide = 1000
+			multiply = te_io_jp_level
+		}
+	}
+}
+te_io_jp_wealth = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		limit = { te_io_brought = no }
+		add = {
+			value = gdp
+			divide = 1000
+		}
+	}
+	min = 1
+}
+# One share, in thousandths of an economy a year: the bill over te_io_jp_years, or the most they can be asked for. With nobody
+# paying it is 0. Scope: organization, saved as te_io_o.
+te_io_jp_rate = {
+	value = 0
+	if = {
+		limit = { te_io_jp_pledged > 0 }
+		value = var:te_io_jpb
+		divide = te_io_jp_years
+		divide = {
+			value = te_io_jp_pledged
+			min = 1
+		}
+		max = te_io_jp_most
+	}
+}
+# A share in pounds a week, and what the country pays. Scope: country, with scope:te_io_o.
+te_io_jp_part = {
+	value = gdp
+	divide = 52000
+	multiply = scope:te_io_o.var:te_io_jpr
+}
+te_io_jp_due = {
+	value = te_io_jp_part
+	multiply = te_io_jp_level
+}
+te_io_jp_month_paid = {
+	value = te_io_jp_due
+	multiply = 52
+	divide = 12
+}
+# What the country has paid in, in pounds. Scope: country, with scope:te_io_o.
+te_io_jp_paid = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 1
+			has_variable = te_io_jpy_1
+		}
+		value = var:te_io_jpy_1
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 2
+			has_variable = te_io_jpy_2
+		}
+		value = var:te_io_jpy_2
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 3
+			has_variable = te_io_jpy_3
+		}
+		value = var:te_io_jpy_3
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 4
+			has_variable = te_io_jpy_4
+		}
+		value = var:te_io_jpy_4
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 5
+			has_variable = te_io_jpy_5
+		}
+		value = var:te_io_jpy_5
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 6
+			has_variable = te_io_jpy_6
+		}
+		value = var:te_io_jpy_6
+	}
+}
+# How well it paid its part: 1 where that is its share of the bill by the size of its economy. Scope: country, with scope:te_io_o.
+te_io_jp_effort = {
+	value = te_io_jp_paid
+	divide = {
+		value = scope:te_io_o.var:te_io_jpb
+		min = 1
+	}
+	multiply = scope:te_io_o.te_io_jp_wealth
+	divide = {
+		value = gdp
+		divide = 1000
+		min = 0.01
+	}
+	min = 0
+	max = te_io_jp_part_most
+}
+# The steps of research a member has at this quarter of the bill (te_io_jpg), by how well it has paid its part so far, and no more than
+# are left to it. Scope: country, with scope:te_io_o.
+te_io_jp_research_now = {
+	value = te_io_jp_effort
+	multiply = 4
+	divide = {
+		value = scope:te_io_o.var:te_io_jpg
+		min = 1
+	}
+	max = te_io_jp_part_most
+	multiply = te_io_jp_research_steps
+	round = yes
+	max = te_io_jp_research_left
+}
+te_io_jp_research_left = {
+	value = te_io_jp_research_most
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 5
+			has_variable = te_io_jpe_5
+		}
+		subtract = var:te_io_jpe_5
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 6
+			has_variable = te_io_jpe_6
+		}
+		subtract = var:te_io_jpe_6
+	}
+	min = 0
+}
+# The state a host would give it: its universities for the collider, its nuclear plants for the reactor, which are what each improves.
+# Scope: state, with scope:te_io_o.
+te_io_jp_site_worth = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 5
+			has_building = building_university
+		}
+		add = b:building_university.level
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 6
+			has_building = building_nuclear_plant
+		}
+		add = b:building_nuclear_plant.level
+	}
+}
+# What a member thinks of another's wish to host (motion 11, code 17), beside its relations with it. Scope: member, with
+# scope:te_io_o and scope:te_io_subj.
+te_io_jp_view = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o.var:te_io_ms ?= 17 }
+		if = {
+			limit = { this = scope:te_io_subj }
+			add = 40
+		}
+		else_if = {
+			limit = { te_io_jp_holds = yes }
+			add = -40
+		}
+		# te_io_op_base has a fifth of the relations already.
+		else = {
+			add = {
+				value = "relations(scope:te_io_subj)"
+				multiply = 0.3
+			}
+			subtract = 10
+		}
+	}
+}
+# The part of the reward it holds, fixed as the work was finished. Scope: country, with scope:te_io_o.
+te_io_jp_reward = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 1
+			has_variable = te_io_jpq_1
+		}
+		value = var:te_io_jpq_1
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 2
+			has_variable = te_io_jpq_2
+		}
+		value = var:te_io_jpq_2
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 3
+			has_variable = te_io_jpq_3
+		}
+		value = var:te_io_jpq_3
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 4
+			has_variable = te_io_jpq_4
+		}
+		value = var:te_io_jpq_4
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 5
+			has_variable = te_io_jpq_5
+		}
+		value = var:te_io_jpq_5
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = 6
+			has_variable = te_io_jpq_6
+		}
+		value = var:te_io_jpq_6
+	}
+}
+# Months to go at this pace, 0 with no money coming in. Scope: organization, saved as te_io_o: the page reads te_io_jpm.
+te_io_jp_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_jpr
+			var:te_io_jpr > 0
+			te_io_jp_pledged > 0
+		}
+		value = var:te_io_jpb
+		subtract = var:te_io_jpd
+		divide = {
+			value = te_io_jp_pledged
+			multiply = var:te_io_jpr
+			divide = 12
+			min = 1
+		}
+		ceiling = yes
+		min = 1
+	}
+}
+# Kept for the pattern of the others: a project has no strength of its own. Scope: organization.
+te_io_power_8 = { value = 1 }
+
+# ---- the page ------------------------------------------------------------------------
+# 1 for a joint project. Scope: organization.
+te_io_is_work = {
+	value = 0
+	if = { limit = { te_io_is_joint = yes } value = 1 }
+}
+te_io_jp_show_done = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_jpb }
+		value = var:te_io_jpd
+		multiply = 100
+		divide = var:te_io_jpb
+		max = 100
+		floor = yes
+	}
+}
+# Of the organization on our page: what a share and double cost us a week, what we have paid, our part. Scope: country.
+te_io_jp_share_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_vo
+			var:te_io_vo = { has_variable = te_io_jpr }
+		}
+		value = gdp
+		divide = 52000
+		multiply = var:te_io_vo.var:te_io_jpr
+	}
+}
+te_io_jp_double_now = {
+	value = te_io_jp_share_now
+	multiply = 2
+}
+te_io_jp_level_now = {
+	value = 1
+	if = {
+		limit = { te_io_jp_hosts_now = yes }
+		value = 2
+	}
+	else_if = {
+		limit = {
+			has_variable = te_io_vo
+			var:te_io_vo = { has_variable = te_io_jp }
+		}
+		if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 1
+				has_variable = te_io_jpl_1
+			}
+			value = var:te_io_jpl_1
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 2
+				has_variable = te_io_jpl_2
+			}
+			value = var:te_io_jpl_2
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 3
+				has_variable = te_io_jpl_3
+			}
+			value = var:te_io_jpl_3
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 4
+				has_variable = te_io_jpl_4
+			}
+			value = var:te_io_jpl_4
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 5
+				has_variable = te_io_jpl_5
+			}
+			value = var:te_io_jpl_5
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 6
+				has_variable = te_io_jpl_6
+			}
+			value = var:te_io_jpl_6
+		}
+	}
+}
+te_io_jp_paid_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_vo
+			var:te_io_vo = { has_variable = te_io_jp }
+		}
+		if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 1
+				has_variable = te_io_jpy_1
+			}
+			value = var:te_io_jpy_1
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 2
+				has_variable = te_io_jpy_2
+			}
+			value = var:te_io_jpy_2
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 3
+				has_variable = te_io_jpy_3
+			}
+			value = var:te_io_jpy_3
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 4
+				has_variable = te_io_jpy_4
+			}
+			value = var:te_io_jpy_4
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 5
+				has_variable = te_io_jpy_5
+			}
+			value = var:te_io_jpy_5
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 6
+				has_variable = te_io_jpy_6
+			}
+			value = var:te_io_jpy_6
+		}
+	}
+}
+te_io_jp_reward_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_vo
+			var:te_io_vo = { has_variable = te_io_jp }
+		}
+		if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 1
+				has_variable = te_io_jpq_1
+			}
+			value = var:te_io_jpq_1
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 2
+				has_variable = te_io_jpq_2
+			}
+			value = var:te_io_jpq_2
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 3
+				has_variable = te_io_jpq_3
+			}
+			value = var:te_io_jpq_3
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 4
+				has_variable = te_io_jpq_4
+			}
+			value = var:te_io_jpq_4
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 5
+				has_variable = te_io_jpq_5
+			}
+			value = var:te_io_jpq_5
+		}
+		else_if = {
+			limit = {
+				var:te_io_vo.var:te_io_jp = 6
+				has_variable = te_io_jpq_6
+			}
+			value = var:te_io_jpq_6
+		}
+	}
+	multiply = 100
+	round = yes
+}
+# The founding page. Scope: country.
+te_io_pk_8_now = {
+	value = 0
+	if = { limit = { has_variable = te_io_pk_8 } add = 1 }
+}
+te_io_jp_k_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_pk_8
+			has_variable = te_io_jp_k
+		}
+		value = var:te_io_jp_k
+	}
+}
+# The first project it could start, else the first. Scope: country.
+te_io_jp_first = {
+	value = 1
+	if = {
+		limit = { te_io_jp_ai_open = { P = 6 T = fusion_power } }
+		value = 6
+	}
+	else_if = {
+		limit = { te_io_jp_ai_open = { P = 5 T = world_wide_web } }
+		value = 5
+	}
+	else_if = {
+		limit = { te_io_jp_ai_open = { P = 4 T = satellite_communications } }
+		value = 4
+	}
+	else_if = {
+		limit = { te_io_jp_ai_open = { P = 3 T = globalization } }
+		value = 3
+	}
+	else_if = {
+		limit = { te_io_jp_ai_open = { P = 2 T = civilizing_mission } }
+		value = 2
+	}
+	else_if = {
+		limit = { te_io_jp_ai_open = { P = 1 T = colonization } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_io_jp_ai_early_open = { P = 6 T = fusion_power } }
+		value = 6
+	}
+	else_if = {
+		limit = { te_io_jp_ai_early_open = { P = 5 T = world_wide_web } }
+		value = 5
+	}
+}
+
+# ---- multipliers ------------------------------------------------------------------------
+# Read against ROOT, as te_io_mult_def and the rest.
+te_io_mult_jpd = { value = var:te_io_v_jpd }
+te_io_mult_jp1 = { value = var:te_io_v_jp1 }
+te_io_mult_jp2 = { value = var:te_io_v_jp2 }
+te_io_mult_jp3 = { value = var:te_io_v_jp3 }
+te_io_mult_jp4 = { value = var:te_io_v_jp4 }
+te_io_mult_jp5 = { value = var:te_io_v_jp5 }
+te_io_mult_jp6 = { value = var:te_io_v_jp6 }

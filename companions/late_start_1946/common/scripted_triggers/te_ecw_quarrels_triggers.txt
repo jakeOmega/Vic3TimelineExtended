@@ -19,6 +19,29 @@ te_ecw_korea_is_split = {
 	te_ecw_powers_at_war = no
 }
 
+# Country scope: a Soviet zone whose laws are still nobody's in particular. The base game adds 1 liberty desire a week to a subject
+# without a council republic or a planned economy under an overlord with both, and nothing else in North Korea or East Germany
+# outweighs it: in the test game of December 31, 2026 the north stood at 98 by April 1949 and went to war to be free
+te_ecw_zone_without_a_plan = {
+	is_subject = yes
+	has_radical_leftist_government = no
+	has_radical_leftist_economy = no
+	overlord ?= {
+		c:RUS ?= this
+		has_radical_leftist_economy = yes
+	}
+}
+
+# Country scope: such a zone once it has its plan. Its AI doesn't bring private industry back while Moscow rules it
+te_ecw_zone_keeps_its_plan = {
+	is_subject = yes
+	has_law_or_variant = law_type:law_command_economy
+	overlord ?= {
+		c:RUS ?= this
+		has_radical_leftist_economy = yes
+	}
+}
+
 te_ecw_koreas_stand = {
 	c:SKO ?= { is_subject = no }
 	c:NKO ?= { is_subject = no }

@@ -204,3 +204,33 @@ te_late_start_central_america_crowding = {
 		subtract = 1000000
 	}
 }
+
+# Country scope: what te_late_start_log_soviet_farmers prints
+te_late_start_farmers_approval = {
+	value = 0
+	if = {
+		limit = { exists = ig:ig_rural_folk }
+		add = ig:ig_rural_folk.ig_approval
+	}
+}
+te_late_start_farmers_clout = {
+	value = 0
+	if = {
+		limit = { exists = ig:ig_rural_folk }
+		add = ig:ig_rural_folk.ig_clout
+	}
+}
+te_late_start_has_city_planning = {
+	value = 0
+	if = {
+		limit = { has_law_or_variant = law_type:law_ministry_of_urban_planning }
+		add = 1
+	}
+}
+
+# How far below the laws' acceptance the peoples of France's colonies open (te_late_start_colonial_peoples). It takes back the 15 that
+# separation of church and state gives every faith, and leaves them where the laws of Britain, Belgium and the Netherlands leave theirs
+te_late_start_colonial_peoples_start = -15
+
+# State scope; reads scope:te_late_start_community, a culture. How far its community here stands from the laws' acceptance
+te_late_start_community_delta = { value = "cultural_acceptance_delta(scope:te_late_start_community)" }

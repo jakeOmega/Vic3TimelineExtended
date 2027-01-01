@@ -1,0 +1,22 @@
+﻿# A game's first days (docs/systems/mod_systems/first_days.md): what would otherwise wait for a first monthly pulse, which
+# reaches a country on any day of its first month and the world on the first of the second.
+# The players' countries on the first day; every country two and ten days in, once the laws' modifier sums, living
+# standards and then the week's budgets read. The events are events/te_first_days_events.txt.
+on_game_started_after_lobby = {
+	on_actions = {
+		te_first_days_opening
+	}
+}
+
+te_first_days_opening = {
+	effect = {
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = te_first_days.1 }
+		}
+		every_country = {
+			trigger_event = { id = te_first_days.2 days = 2 }
+			trigger_event = { id = te_first_days.3 days = 10 }
+		}
+	}
+}

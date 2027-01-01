@@ -240,6 +240,8 @@ te_late_start_partition_palestine = {
 			limit = { is_subject = yes }
 			make_independent = yes
 		}
+		# The country would keep the monarchy of the one it is cut from
+		te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
 		# The Haganah: some 30,000 men in May 1948 and almost 65,000 by July (Wikipedia, 1948 Palestine war). A battalion here is
 		# 5,000 men, as in data/forces. Without one Israel had no army at all in three test games, and in the twentieth Syria annexed it
 		create_military_formation = {
@@ -291,21 +293,25 @@ te_late_start_one_palestine = {
 			limit = { is_subject = yes }
 			make_independent = yes
 		}
+		# The country would keep the monarchy of the one it is cut from
+		te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
 		trigger_event = { id = te_late_start.34 days = 1 }
 	}
 }
 
-# Any scope: the American zone takes in the British and French ones, or the one of them that is still in those hands
+# Any scope: the American zone takes in the British and French ones, or the one of them that is still in those hands and may go
 te_late_start_join_western_zones = {
 	c:GUS ?= {
 		if = {
-			limit = { te_late_start_zone_is_held = { TAG = GUK BY = GBR } }
+			limit = { te_ls_zone_will_join = { TAG = GUK BY = GBR } }
+			hidden_effect = { te_ls_british_zone_firms_before = yes }
 			annex = c:GUK
+			hidden_effect = { te_ls_british_zone_firms_after = yes }
 			# Hamburg is ours now
 			hidden_effect = { te_ls_leave_treaties = { WITH = c:GBR ARTICLE = transit_rights } }
 		}
 		if = {
-			limit = { te_late_start_zone_is_held = { TAG = GFR BY = FRA } }
+			limit = { te_ls_zone_will_join = { TAG = GFR BY = FRA } }
 			annex = c:GFR
 		}
 	}
@@ -323,7 +329,10 @@ te_late_start_two_germanies = {
 		}
 	}
 	c:GSV ?= { set_variable = te_late_start_divided_germany }
-	hidden_effect = { te_ls_told_two_germanies = yes }
+	hidden_effect = {
+		te_ls_carry_out_terms = yes
+		te_ls_told_two_germanies = yes
+	}
 }
 
 te_late_start_one_germany = {
@@ -344,6 +353,9 @@ te_late_start_one_germany = {
 		hidden_effect = {
 			te_ls_statute_ends = yes
 			te_ls_may_have_army = yes
+			te_ls_forget_terms = yes
+			te_ls_end_ruhr_authority = yes
+			te_ls_end_dismantling = yes
 			te_ls_leave_treaties = { WITH = c:USA ARTICLE = guarantee_independence }
 			te_ls_leave_treaties = { WITH = c:GBR ARTICLE = guarantee_independence }
 			te_ls_leave_treaties = { WITH = c:FRA ARTICLE = guarantee_independence }
@@ -587,6 +599,13 @@ te_late_start_log_ties = {
 	te_late_start_start_count = yes
 	te_late_start_count_commitments = yes
 	debug_log = "TE_LATE_START commitments standing=[GetGlobalVariable('te_late_start_ties_stand').GetValue|0] of [GetGlobalVariable('te_late_start_ties_due').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# No scope, once a year: which countries without a coast still have their transit treaty, and Switzerland its ships
+te_late_start_log_ways_out = {
+	te_late_start_start_count = yes
+	te_late_start_count_ways_out = yes
+	debug_log = "TE_LATE_START ways to the sea standing=[GetGlobalVariable('te_late_start_ties_stand').GetValue|0] of [GetGlobalVariable('te_late_start_ties_due').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
 # Country scope (a dominion): its overlord can't make a colony of it

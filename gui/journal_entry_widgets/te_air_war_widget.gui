@@ -599,6 +599,11 @@ types te_aw_widget_types
 				}
 			}
 		}
+		te_ct_line = {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_sat_use_now'), '(CFixedPoint)0' )]"
+			tooltip = "te_aw_sat_tt"
+			text = "te_aw_sat_line"
+		}
 	}
 
 	### The orders: whom we bomb, the missions of our wings, and the doctrine.
@@ -706,6 +711,38 @@ types te_aw_widget_types
 						elide = right
 						fontsize = 17
 						text = "te_aw_next_enemy"
+					}
+				}
+			}
+			### Reactors in reach, theirs and ours, and the order for ours.
+			te_ct_line = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_rx_foe_shown'), '(CFixedPoint)0' )]"
+				tooltip = "te_aw_rx_foe_tt"
+				text = "te_aw_rx_foe_line"
+			}
+			te_ct_line = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_rx_ours_shown'), '(CFixedPoint)0' )]"
+				tooltip = "te_aw_rx_ours_tt"
+				text = "te_aw_rx_ours_line"
+			}
+			widget = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_rx_box'), '(CFixedPoint)0' )]"
+				size = { 480 34 }
+
+				button_checkbox_label = {
+					parentanchor = left|vcenter
+					datacontext = "[GetScriptedGui('te_aw_reactors_sgui')]"
+					enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+
+					blockoverride "checkbox" {
+						checked = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_rx_ordered'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "text" {
+						text = "te_aw_rx_shut_label"
+						max_width = 430
+						fontsize = 17
 					}
 				}
 			}
@@ -889,6 +926,14 @@ types te_aw_widget_types
 					blockoverride "mission_cost" {
 						text = "te_aw_order_cities_infamy"
 					}
+				}
+				### War in the News (common/script_values/te_war_news_values.txt): what our people make of the raids.
+				te_ct_line = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_tv_row_on'), '(CFixedPoint)0' )]"
+					minimumsize = { 480 -1 }
+					maximumsize = { 480 -1 }
+					tooltip = "te_tv_row_tt"
+					text = "te_tv_row"
 				}
 				te_aw_share_row = {
 					tooltip = "te_aw_share_tt"

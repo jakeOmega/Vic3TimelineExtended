@@ -860,6 +860,7 @@ banking_mon_union_adopt = {
 	is_valid = { te_mon_union_can_adopt = yes }
 	effect = {
 		custom_tooltip = te_mon_union_adopt_effect_tt
+		te_mon_effect_union_adopt_radicals = yes
 		hidden_effect = { te_mon_effect_union_adopt = yes }
 	}
 }
@@ -872,8 +873,38 @@ banking_mon_union_leave = {
 	# it would print as raw script (button_reason_audit).
 	is_valid = { hidden_trigger = { te_mon_is_union_member = yes } }
 	effect = {
-		custom_tooltip = te_mon_union_leave_effect_tt
+		if = {
+			limit = { te_mon_has_valid_peg_article = yes }
+			custom_tooltip = te_mon_union_leave_pegged_effect_tt
+		}
+		else = { custom_tooltip = te_mon_union_leave_effect_tt }
 		hidden_effect = { te_mon_effect_union_exit = yes }
+	}
+}
+
+banking_mon_union_ask_opt_out = {
+	scope = country
+	is_shown = {
+		te_mon_union_is_holdout = yes
+		has_variable = te_mon_union_opt_cooldown
+	}
+	ai_is_valid = { always = no }
+	is_valid = { te_mon_union_can_ask_opt_out = yes }
+	effect = {
+		custom_tooltip = te_mon_union_ask_opt_out_effect_tt
+		hidden_effect = { te_mon_effect_union_ask_opt_out = yes }
+	}
+}
+
+banking_mon_union_drop_opt_out = {
+	scope = country
+	is_shown = { te_mon_union_has_opt_out = yes }
+	ai_is_valid = { always = no }
+	# is_shown's own test, hidden as the two above.
+	is_valid = { hidden_trigger = { te_mon_union_has_opt_out = yes } }
+	effect = {
+		custom_tooltip = te_mon_union_drop_opt_out_effect_tt
+		hidden_effect = { te_mon_effect_union_drop_opt_out = yes }
 	}
 }
 

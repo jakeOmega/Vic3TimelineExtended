@@ -108,8 +108,8 @@ Warming does not wear off. The anomaly falls only in a year when the world as a
 whole captures more carbon than it emits. Cutting your emissions slows the rise;
 it does not undo what is already there.
 
-Industrial policy reductions come from each country's Carbon Tax, Renewable
-Investment, Emission Standards, Ministry of the Environment (−5% per level),
+Industrial policy reductions come from each country's Carbon Tax, Emission
+Standards, Ministry of the Environment (−5% per level),
 Environmental Sustainability principle (−5% to −25% by tier) and a few event and
 United Nations outcomes, such as Climate Summit Leadership.
 
@@ -183,7 +183,8 @@ part.
 
 With the Global Warming rule on, the entry is listed, grayed out, for every
 country from the start of the game, with a line saying that it opens once the
-world has warmed by 0.1 °C and its climate policies at 0.5 °C.
+world has warmed by 0.1 °C (or once a nuclear war's smoke cools it), and its
+climate policies at 0.5 °C.
 
 The entry activates for everyone once the anomaly reaches 0.1 °C and then stays
 active: it never completes and never goes away, even if the world cools again.
@@ -263,12 +264,14 @@ Each country is adapted to some temperature, and each year it closes 5% of the
 gap between that and the warming it feels, or 10% under Climate Adaptation.
 While a gap remains it carries Climate Dislocation: for each degree of gap, −4%
 throughput in every building, −15% farm and plantation output, and −5%
-construction and infrastructure, counting at most 2 °C.
+construction and infrastructure, counting at most 2 °C. A nuclear war's smoke
+raises that limit by as many degrees as it cools the world.
 
 Steady warming holds the gap near 0.6 °C without Climate Adaptation and 0.3 °C
-with it. A sudden change, such as the aerosols ending or a nuclear war's dust,
-opens a wide gap that takes decades to close, and a sudden cooling costs as much
-as a sudden warming. The Climate Dislocation box on the dashboard gives yours.
+with it. A sudden change, such as the aerosols ending, opens a wide gap that
+takes decades to close, and a sudden cooling costs as much as a sudden warming.
+No country adapts to a nuclear war's smoke, so its gap closes only as the sky
+clears. The Climate Dislocation box on the dashboard gives yours.
 
 ## The climate dashboard
 
@@ -379,7 +382,7 @@ traded synthetic coal and oil, which use the same goods as fossil fuels.
 |---|---|---|---|
 | Fossil-Fuel Tariffs | Market leader | 100 | Coal and oil import/export tariffs +2.5/+5/+10 percentage points at Low/High/Maximum Tariffs; No Tariffs or Subventions stays tariff-free. |
 | Carbon Tax | National | none | Industrial emissions −20%; coal and oil output −10%; taxes on oil extraction doubled, manufacturing taxes +10%. |
-| Renewable Investment | National | none | Industrial emissions −15%; household emissions −25%; Renewable Energy Plants +20% throughput; conventional power plants −10% throughput; hydro, nuclear, fusion and renewable plants built 25% faster. Costs 0.5% of GDP a year, listed under Climate Policy in the Budget panel's Breakdown tab. |
+| Renewable Investment | National | none | Household emissions −25%; Renewable Energy Plants +20% throughput; conventional power plants −10% throughput; hydro, nuclear, fusion and renewable plants built 25% faster. Pays Renewable Energy Plants a tenth of the value of the electricity they sell, and home heating grants of £50 a week for each million people, listed under Climate Policy in the Budget panel's Breakdown tab. |
 | Emission Standards | National | 200 | Industrial emissions −10%; generated pollution −25%; −5% throughput for every building. |
 | Climate Adaptation | National | 250 | Climate Dislocation's gap closes 10% a year instead of 5%; droughts, heatwaves and floods 25% less harmful. |
 | Reforestation Subsidies | National | 100 | Farm throughput +5%; droughts and floods 25% weaker and shorter. |
@@ -388,7 +391,7 @@ traded synthetic coal and oil, which use the same goods as fossil fuels.
 | Public Transit | National | 150 | Transportation output +10%; oil input −5%; infrastructure built 10% faster; pops' automobiles add less infrastructure. |
 | Fossil-Fuel Divestment | National | 200 | Taxes on oil extraction +25%; coal and oil input −5%; household emissions −15%. |
 | Green Building Codes | National | 100 | Construction goods input +5%; electricity input −2.5%; household emissions −60%. |
-| Aerosol Injection | National | none | Masks warming for every country (below); Environmental Movement radicalism +10 percentage points. Costs 1% of GDP a year, listed under Climate Policy in the Budget panel's Breakdown tab. |
+| Aerosol Injection | National | none | Masks warming for every country (below); Environmental Movement radicalism +10 percentage points. Takes sulfur, oil, aeroplanes and engines, at most about 1% of GDP a year at base prices. |
 
 Carbon Removal Support funds the works in your own country, whether you lead
 your market or joined it. The policy itself removes no CO₂: staffed works must
@@ -404,7 +407,7 @@ a standard costs you through your industry rather than in authority. A method
 that burns no eligible fuel keeps Capture Not Applicable. Turning the Global
 Warming rule off lifts the standard.
 
-Carbon Tax, Renewable Investment and Emission Standards cut your own industrial emissions directly. Green
+Carbon Tax and Emission Standards cut your own industrial emissions directly. Renewable Investment cuts them only as clean plants replace your coal and oil ones. Green
 Building Codes, Renewable Investment and Fossil-Fuel Divestment cut your own household footprint.
 Other national measures protect people and calm the Environmental Movement ([The Environmental
 Movement](#the-environmental-movement)). Climate Adaptation and Reforestation
@@ -426,9 +429,16 @@ coal and oil producers. Watch the actual emissions figure when judging them.
 
 Stratospheric Aerosol Injection hides warming instead of preventing it. Aircraft
 keep a haze of sulfate aerosols in the stratosphere, and the haze masks part of
-the warming for every country in the world. The countries running it together
-mask 1 °C for each fifth of world GDP among them, at most 2 °C and never more
-than the warming there is.
+the warming for every country in the world. All the fleets together mask at most
+2 °C, and never more than the warming there is.
+
+The cost is goods, which your Seat of Government buys. A degree takes 4,000
+sulfur, 4,000 oil, 500 aeroplanes and 1,000 engines a week, about £500,000 at
+base prices, whoever flies it. A fleet grows with its country's economy, one
+degree for each £2.6 billion of GDP, so a great power can cool the world alone
+for well under 1% of GDP a year and a small country can't make a difference.
+Where several countries fly, they share the work and the bill. Shortages of the
+goods thin your part of the haze by up to 60%.
 
 The mask builds up over a year or two, about two thirds of the way in the first
 year. The temperature the entry shows, the Climate Warming modifier, the tiers
@@ -448,14 +458,14 @@ is expensive unless others keep flying.
 A nuclear war's smoke and dust join the same haze
 ([What a nuclear strike does](14-nuclear.md#what-a-nuclear-strike-does)). They
 are not limited by the warming there is, so a large exchange can cool the world
-below its 1836 climate for a year or two. The Climate Warming modifier and the
-tiers stop at no warming, but Climate Dislocation counts the whole cooling. A
-year of dust shocks little when it clears, because your country barely adapts
-to it in that time.
+below its 1836 climate for years. The Climate Warming modifier and the
+tiers stop at no warming, but Climate Dislocation counts the whole cooling. The
+smoke thins more slowly than the aerosol haze, about a sixth a year, and brings no
+Termination Shock when it clears.
 
 The haze has two more costs. A country whose capital lies in South Asia, the
 Himalayas, Indochina, Indonesia, southern China or West Africa carries Weakened
-Monsoon while any mask is up: for each degree masked, −5% farm throughput and
+Monsoon while any mask is up: for each degree masked, up to 4 °C, −5% farm throughput and
 droughts 25% worse and longer. That takes back part of the farm relief the
 mask brings there, through cooler hot days, and all of its drought relief. And
 other countries object: those in the monsoon regions, and those that would not
@@ -520,8 +530,8 @@ The capture equipment's cost counts against the standard too: 4 points for each
 1% of GDP the first tier would take, at most 30, so a poor country that burns
 much coal and oil usually holds back.
 
-The AI doesn't start Aerosol Injection in default or once the haze is as thick
-as it can get, and stops it in default.
+The AI doesn't start Aerosol Injection in default, with a fleet that would hide
+less than 0.05 °C, or once the haze is as thick as it can get. It stops in default.
 
 A restless Environmental Movement moves the AI too. Once the movement's activism
 passes 50%, the AI adds up to 30 points, the full 30 at 75%, to one of the seven

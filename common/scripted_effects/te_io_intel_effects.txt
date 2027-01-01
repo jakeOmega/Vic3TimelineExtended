@@ -1,0 +1,383 @@
+﻿# ============================================================================
+# SHARED INTELLIGENCE: effects
+# (docs/systems/mod_systems/shared_intelligence.md)
+# ============================================================================
+# An organization like the others (te_io_effects.txt), with purpose 9 and no other beside it. It replaces the treaty article
+# intelligence_sharing_pact. A seat asks for the Ministry of Intelligence and Security, and the Covert Warfare rule.
+#
+# On an organization: te_io_si_lk, the member a hostile network was found in, for two years.
+#   For the length of te_io_si_hunt alone: te_io_si_b, te_io_si_bn, te_io_si_bt, te_io_si_bc, the strongest hostile network,
+#   itself, the member it is in and whose it is.
+# On a country: te_io_si_guard, it shares half; te_io_si_al, the organization whose members watch for it, for two years;
+#   te_io_v_int with te_io_a_int (te_io_apply), its bonus; te_io_si_ic, the capacity in that;
+#   te_io_si_wt and te_io_si_s, for the length of a covert_op_refresh_detection alone.
+# ============================================================================
+
+# ---- founding ---------------------------------------------------------------
+# The founding page. Scope: the player.
+te_io_si_pick = {
+	# Those were for everyone, or for whoever has a law.
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pk_6
+				has_variable = te_io_pk_7
+				has_variable = te_io_pk_8
+			}
+		}
+		set_variable = { name = te_io_pb value = 1 }
+	}
+	te_io_var_forget = { N = te_io_pk_1 }
+	te_io_var_forget = { N = te_io_pk_2 }
+	te_io_var_forget = { N = te_io_pk_3 }
+	te_io_var_forget = { N = te_io_pk_4 }
+	te_io_var_forget = { N = te_io_pk_6 }
+	te_io_var_forget = { N = te_io_pk_7 }
+	te_io_var_forget = { N = te_io_pk_8 }
+	te_io_var_forget = { N = te_io_pk_10 }
+	set_variable = { name = te_io_pk_9 value = 1 }
+	set_variable = { name = te_io_pk value = 9 }
+	te_ta_world_totals_refresh = yes
+}
+# Its name is by its continent, or for everyone; any other is its founder's. Scope: organization, a draft.
+te_io_si_name = {
+	if = {
+		limit = {
+			var:te_io_b = 1
+			te_io_one_region = yes
+			var:te_io_rg <= 5
+		}
+		set_variable = { name = te_io_nm value = var:te_io_rg }
+	}
+	else_if = {
+		limit = { var:te_io_b = 5 }
+		set_variable = { name = te_io_nm value = 9 }
+	}
+}
+
+# ---- the bonus ----------------------------------------------------------------
+# From te_io_refresh, for each seat. Scope: country, saved as te_io_c, with scope:te_io_o.
+te_io_si_seat = {
+	if = {
+		limit = {
+			scope:te_io_o = { te_io_is_intel = yes }
+			var:te_io_v_int < te_io_si_gain
+		}
+		set_variable = { name = te_io_v_int value = te_io_si_gain }
+	}
+}
+te_io_si_put = {
+	te_io_apply = { N = int }
+	if = {
+		limit = { var:te_io_v_int > 0 }
+		set_variable = { name = te_io_si_ic value = te_io_si_capacity }
+	}
+	else = {
+		te_io_var_forget = { N = te_io_si_ic }
+	}
+}
+
+# ---- its month ------------------------------------------------------------------
+# A member that gave up its ministry loses its seat with this month's te_io_prune, and is told. Scope: organization, saved
+# as te_io_o.
+te_io_si_lapse = {
+	if = {
+		limit = {
+			te_io_is_intel = yes
+			has_variable_list = te_io_m
+		}
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				is_country_alive = yes
+				is_player = yes
+				te_io_si_service = no
+			}
+			te_io_tell = { MSG = te_io_msg_lapsed }
+		}
+	}
+}
+te_io_si_month = {
+	if = {
+		limit = { te_io_is_intel = yes }
+		te_ta_world_totals_refresh = yes
+		te_io_si_hunt = yes
+	}
+}
+# Some months the members find the strongest hostile network in one of them. Scope: organization, saved as te_io_o.
+te_io_si_hunt = {
+	set_variable = { name = te_io_si_b value = 0 }
+	every_country = {
+		limit = {
+			has_variable_list = iw_nets
+			te_io_outsider = yes
+		}
+		save_scope_as = te_io_si_a
+		every_in_list = {
+			variable = iw_nets
+			limit = {
+				var:iw_net_strength >= te_io_si_deep
+				var:iw_target ?= {
+					is_country_alive = yes
+					te_io_outsider = no
+				}
+			}
+			save_scope_as = te_io_si_n
+			var:iw_target = { save_scope_as = te_io_si_t }  # REVIEWED 2026-12-31 (tooltip_walk_new): the limit above tests it
+			scope:te_io_o = {
+				if = {
+					limit = { var:te_io_si_b < scope:te_io_si_n.var:iw_net_strength }
+					set_variable = { name = te_io_si_b value = scope:te_io_si_n.var:iw_net_strength }
+					set_variable = { name = te_io_si_bn value = scope:te_io_si_n }
+					set_variable = { name = te_io_si_bt value = scope:te_io_si_t }
+					set_variable = { name = te_io_si_bc value = scope:te_io_si_a }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = te_io_si_bn }
+		random = {
+			chance = te_io_si_find_chance
+			te_io_si_found = yes
+		}
+	}
+	te_io_var_forget = { N = te_io_si_b }
+	te_io_var_forget = { N = te_io_si_bn }
+	te_io_var_forget = { N = te_io_si_bt }
+	te_io_var_forget = { N = te_io_si_bc }
+}
+# One line of debug.log: the spying country, scope:te_io_si_a, and the member, scope:te_io_si_t, which goes through a
+# variable, since a scope that script saved prints blank (scripting_best_practices.md, debug_log).
+te_io_si_note = {
+	scope:te_io_si_a = {
+		set_variable = { name = te_io_si_lo value = scope:te_io_si_t }
+		debug_log = "TE_ORGANIZATIONS $WHAT$ by=[THIS.GetCountry.GetTagName] member=[THIS.Var('te_io_si_lo').GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		remove_variable = te_io_si_lo
+	}
+}
+te_io_si_found = {
+	var:te_io_si_bn = {  # REVIEWED 2026-12-31 (tooltip_walk_new): te_io_si_hunt tests it
+		covert_net_loss = { AMOUNT = te_io_si_find_loss }
+	}
+	var:te_io_si_bt = { save_scope_as = te_io_si_t }  # REVIEWED 2026-12-31 (tooltip_walk_new): set with te_io_si_bn
+	var:te_io_si_bc = { save_scope_as = te_io_si_a }  # REVIEWED 2026-12-31 (tooltip_walk_new): set with te_io_si_bn
+	set_variable = { name = te_io_si_lk value = scope:te_io_si_t days = te_io_si_leak_days }
+	te_io_si_watch = yes
+	te_io_si_note = { WHAT = network_found }
+	te_io_si_tell_all = { MSG = te_io_msg_leak }
+	scope:te_io_si_a = {
+		if = {
+			limit = { is_player = yes }
+			te_io_si_tell = { MSG = te_io_msg_leak_ours }
+		}
+	}
+}
+# scope:te_io_o's members watch for scope:te_io_si_a.
+te_io_si_watch = {
+	scope:te_io_si_a = {
+		set_variable = { name = te_io_si_al value = scope:te_io_o days = te_io_si_alert_days }
+	}
+}
+# A notice about scope:te_io_si_a, whose work it was, and scope:te_io_si_t, the member. Scope: country, a player.
+te_io_si_tell = {
+	te_io_ev_set = yes
+	set_variable = { name = te_io_ev_s value = scope:te_io_si_a }
+	set_variable = { name = te_io_ev_sit value = scope:te_io_si_t }
+	post_notification = $MSG$
+}
+te_io_si_tell_all = {
+	scope:te_io_o = {
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				is_player = yes
+				NOT = { this = scope:te_io_si_a }
+			}
+			te_io_si_tell = { MSG = $MSG$ }
+		}
+	}
+}
+
+# ---- covert operations ------------------------------------------------------------
+# From covert_op_refresh_detection. $W$'s network in $T$ is staged on the operator as $V$; it counts for no less than half of
+# - the network one of $W$'s fellow members has there, by what both of them share, and
+# - $W$'s own in one of $T$'s fellow members, by what $T$ shares.
+# Not between two members of one pool: they'd be reading each other. Scope: scope:iw_operator.
+te_io_si_lend = {
+	if = {
+		limit = {
+			$W$ = {
+				te_io_si_member = yes
+				NOT = { te_io_si_fellow = { C = $T$ } }
+			}
+		}
+		$W$ = {
+			every_in_list = {
+				variable = te_io_in
+				limit = { te_io_is_intel = yes }
+				every_in_list = {
+					variable = te_io_m
+					limit = {
+						NOT = { this = $W$ }
+						has_variable_list = iw_nets
+					}
+					save_scope_as = te_io_si_x
+					random_in_list = {
+						variable = iw_nets
+						limit = { var:iw_target ?= $T$ }
+						scope:iw_operator = { set_variable = { name = te_io_si_s value = PREV.var:iw_net_strength } }
+					}
+					te_io_si_count = {
+						V = $V$
+						A = $W$
+						B = scope:te_io_si_x
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			$W$ = { has_variable_list = iw_nets }
+			$T$ = {
+				te_io_si_member = yes
+				NOT = { te_io_si_fellow = { C = $W$ } }
+			}
+		}
+		$T$ = {
+			every_in_list = {
+				variable = te_io_in
+				limit = { te_io_is_intel = yes }
+				every_in_list = {
+					variable = te_io_m
+					limit = { NOT = { this = $T$ } }
+					save_scope_as = te_io_si_x
+					$W$ = {
+						random_in_list = {
+							variable = iw_nets
+							limit = { var:iw_target ?= scope:te_io_si_x }
+							scope:iw_operator = { set_variable = { name = te_io_si_s value = PREV.var:iw_net_strength } }
+						}
+					}
+					te_io_si_count = {
+						V = $V$
+						A = $T$
+						B = $T$
+					}
+				}
+			}
+		}
+	}
+}
+# The network just read (te_io_si_s), at half and by what $A$ and $B$ share, against the best so far.
+te_io_si_count = {
+	scope:iw_operator = {
+		if = {
+			limit = { has_variable = te_io_si_s }
+			change_variable = { name = te_io_si_s multiply = te_io_si_lent }
+			change_variable = { name = te_io_si_s multiply = $A$.te_io_si_level }
+			if = {
+				limit = { NOT = { $A$ = $B$ } }
+				change_variable = { name = te_io_si_s multiply = $B$.te_io_si_level }
+			}
+			if = {
+				limit = { var:$V$ < var:te_io_si_s }
+				set_variable = { name = $V$ value = var:te_io_si_s }
+			}
+			remove_variable = te_io_si_s
+		}
+	}
+}
+# From covert_op_burn: $T$ caught an operation of the country in scope. $T$'s fellow members watch for it, and one of their
+# own loses its seat. Scope: country, the operator.
+te_io_si_burned = {
+	if = {
+		limit = {
+			$T$ = { te_io_si_member = yes }
+		}
+		save_scope_as = te_io_si_a
+		save_scope_as = te_io_c
+		$T$ = {
+			save_scope_as = te_io_si_t
+			random_in_list = {
+				variable = te_io_in
+				limit = { te_io_is_intel = yes }
+				save_scope_as = te_io_o
+			}
+			# Theirs, if they share one.
+			random_in_list = {
+				variable = te_io_in
+				limit = {
+					te_io_is_intel = yes
+					is_target_in_variable_list = { name = te_io_m target = scope:te_io_si_a }
+				}
+				save_scope_as = te_io_o
+			}
+		}
+		te_io_si_watch = yes
+		if = {
+			limit = { te_io_is_member = yes }
+			te_io_si_note = { WHAT = spy_expelled }
+			te_io_part = yes
+			te_io_si_tell_all = { MSG = te_io_msg_spy }
+		}
+		else = {
+			te_io_si_tell_all = { MSG = te_io_msg_alarm }
+		}
+	}
+}
+
+# ---- the yearly shield --------------------------------------------------------------
+# From update_intel_sharing_defense: the members' shields count as a pact partner's, between two that share everything.
+# Scope: country, ROOT.
+te_io_si_shield = {
+	if = {
+		limit = {
+			te_io_si_member = yes
+			te_io_si_open = yes
+		}
+		every_in_list = {
+			variable = te_io_in
+			limit = { te_io_is_intel = yes }
+			every_in_list = {
+				variable = te_io_m
+				limit = {
+					NOT = { this = ROOT }
+					te_io_si_open = yes
+				}
+				intel_shield_candidate = yes
+			}
+		}
+	}
+}
+
+# ---- the AI -------------------------------------------------------------------------
+# A member moves that the one a hostile network was found in go, unless they are good friends. Scope: organization, saved as te_io_o, idle, with
+# scope:te_io_mover.
+te_io_si_ai_cut = {
+	if = {
+		limit = {
+			var:te_io_si_lk ?= {
+				is_country_alive = yes
+				NOT = { this = scope:te_io_mover }
+				te_io_outsider = no
+				te_io_brought = no
+				te_io_held = no
+			}
+		}
+		var:te_io_si_lk = {  # REVIEWED 2026-12-31 (tooltip_walk_new): the limit above tests it
+			save_scope_as = te_io_c
+			save_scope_as = te_io_subj
+		}
+		te_io_ai_expel = { BELOW = 50 }
+	}
+}
+
+te_io_si_teardown = {
+	every_country = {
+		te_io_var_forget = { N = te_io_si_guard }
+		te_io_var_forget = { N = te_io_si_al }
+		te_io_var_forget = { N = te_io_si_ic }
+	}
+}

@@ -216,15 +216,20 @@ un_authority_monthly_update = {
 		set_global_variable = { name = un_model_version value = 2 }
 	}
 
-	# 5. Step toward the target.
-	set_global_variable = { name = un_authority_step value = un_authority_step_value }
-	change_global_variable = { name = un_authority add = global_var:un_authority_step }
-	un_authority_clamp = yes
+	# 5 and 6 are the month's. A start that opens with a UN takes its first
+	# figures without them (te_first_days_world).
+	if = {
+		limit = { NOT = { has_global_variable = un_first_figures } }
+		# 5. Step toward the target.
+		set_global_variable = { name = un_authority_step value = un_authority_step_value }
+		change_global_variable = { name = un_authority add = global_var:un_authority_step }
+		un_authority_clamp = yes
 
-	# 6. The ladder (phase 2, un_ladder_effects.txt): the tier and its
-	#    enforcement, the charter's reform clock, and the crisis. Dissolution
-	#    itself is checked last in un_global_authority_on_action.
-	un_ladder_monthly_update = yes
+		# 6. The ladder (phase 2, un_ladder_effects.txt): the tier and its
+		#    enforcement, the charter's reform clock, and the crisis. Dissolution
+		#    itself is checked last in un_global_authority_on_action.
+		un_ladder_monthly_update = yes
+	}
 
 }
 

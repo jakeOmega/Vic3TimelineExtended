@@ -112,6 +112,17 @@ te_io_mod_pact = {
 	country_authority_cost_add = 50
 }
 # Supporting the missions: pounds a week.
+# What a Mystic pope, and a Liberationist one, does in every Catholic country (te_io_ch_temper).
+te_io_mod_mystic = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_devout_pol_str_mult = 0.1
+}
+te_io_mod_poor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_trade_unions_approval_add = 1
+	interest_group_ig_rural_folk_approval_add = 1
+	interest_group_ig_landowners_approval_add = -2
+}
 te_io_mod_gift = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_expenses_add = 1
@@ -182,6 +193,50 @@ te_io_mod_xlg4 = {
 	state_pop_support_movement_religious_minority_mult = 0.25
 	country_enactment_success_chance_law_freedom_of_conscience_add = 0.1
 	country_enactment_success_chance_law_total_separation_add = 0.1
+}
+# The league for peace: a member's seat, a campaign in a country that opened a war (te_io_pm_tire takes its war support
+# as well), the bond every member is under, and the honor of a long peace, a hundredth for each year (te_io_pm_honor).
+te_io_mod_lg5 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 3
+	state_pop_support_movement_anti_war_mult = 0.25
+	interest_group_ig_intelligentsia_approval_add = 1
+	interest_group_ig_armed_forces_approval_add = -2
+	country_war_support_casualties_mult = 0.1
+}
+te_io_mod_xlg5 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+	state_pop_support_movement_anti_war_mult = 0.25
+	country_war_support_casualties_mult = 0.25
+}
+te_io_mod_pmb = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_te_renounced_plays_bool = yes
+}
+te_io_mod_pmh = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.01
+}
+# After a peace congress: who came and settled, who stayed away, and its host either way.
+te_io_pm_kept = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+	interest_group_ig_armed_forces_approval_add = -2
+}
+te_io_pm_refused = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+	interest_group_ig_intelligentsia_approval_add = -2
+	country_war_support_casualties_mult = 0.15
+}
+te_io_pm_hosted = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.1
+}
+te_io_pm_failed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
 }
 # Our part of our leagues' campaigns: pounds a week.
 te_io_mod_lgc = {
@@ -278,4 +333,106 @@ te_io_rc_relief = {
 	state_mortality_mult = -0.3
 	# Causes of Death: counted under infection and hunger, as other aid is (DEATH_CAUSE_TAGS)
 	state_death_cause_inf_mult = -0.3
+}
+
+# ---- joint projects (te_io_joint_effects.txt) ----
+# What it pays for the works in hand: pounds a week.
+te_io_mod_jpd = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_expenses_add = 1
+	country_te_budget_expense_culture_add = 1
+}
+# Each finished work, times how well the member paid its part (te_io_jp_effort).
+te_io_mod_jp1 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_capacity_mult = 0.1
+	country_prestige_mult = 0.02
+}
+te_io_mod_jp2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_capacity_mult = 0.1
+	country_prestige_mult = 0.02
+}
+te_io_mod_jp3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_advantage_mult = 0.1
+	country_prestige_mult = 0.02
+}
+te_io_mod_jp4 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_space_race_progress_add = 0.3
+	country_prestige_mult = 0.02
+}
+te_io_mod_jp5 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_mult = 0.1
+	country_prestige_mult = 0.02
+}
+te_io_mod_jp6 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_mult = 0.05
+	country_prestige_mult = 0.02
+}
+
+# ---- shared intelligence (te_io_intel_effects.txt) ----
+# At most what the treaty article of old gave (te_ta_intelligence_sharing), times te_io_si_gain. The 12 is written again in
+# te_io_si_capacity.
+te_io_mod_int = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_intelligence_capacity_add = 12
+	country_institution_impact_institution_ministry_of_intelligence_and_security_mult = 0.2
+	country_institution_cost_institution_ministry_of_intelligence_and_security_mult = 0.2
+}
+
+# ---- shared space agencies (te_io_agency_effects.txt) ----
+# One of each, times what te_io_sa_seat works out: a member's payments and the host's repayments, in money and in innovation, and
+# what the running program gives, which the host's building has in full, so the members' part comes off the host's.
+te_io_mod_sam = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_space_add = 1
+}
+te_io_mod_sah = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_tax_income_add = 1
+	country_te_budget_income_space_agency_add = 1
+}
+te_io_mod_sai = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_weekly_innovation_add = -1
+}
+te_io_mod_saj = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_add = 1
+}
+te_io_mod_sag = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_add = 1
+	country_weekly_innovation_max_add = 1
+}
+te_io_mod_sap = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_add = 1
+}
+te_io_mod_sagx = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_weekly_innovation_add = -1
+	country_weekly_innovation_max_add = -1
+}
+te_io_mod_sapx = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_add = -1
+}
+# The research speed a part of a milestone's reward leaves out, in hundredths (te_io_sa_research_<m>).
+te_io_mod_sr_moon_landing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.01
+}
+te_io_mod_sr_probe = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.01
+}
+te_io_mod_sr_mars_landing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.01
 }

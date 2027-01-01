@@ -1,0 +1,66 @@
+﻿# Hungary, Italy and Greece and their crowns in 1946 (events/te_crown46_events.txt)
+
+# Country scope
+te_crown46_hungary_can_choose = {
+	c:HUN ?= this
+	is_revolutionary = no
+	te_ecw_is_communist = no
+	has_law = law_type:law_monarchy
+}
+
+# Country scope: the throne is empty, and nobody in Moscow or at a front decides who sits on it
+te_crown46_hungary_may_crown = {
+	te_crown46_hungary_can_choose = yes
+	is_subject = no
+	is_at_war = no
+	te_ecw_in_moscows_camp = no
+	NOT = { has_variable = te_crown46_has_king }
+}
+
+# Country scope. Umberto is the one who was voted on
+te_crown46_italy_can_choose = {
+	te_ecw_italy_votes = yes
+	has_law = law_type:law_monarchy
+	ruler ?= { has_template = te_late_start_ITA_prince_umberto }
+}
+
+# Country scope: the king is abroad and somebody else rules
+te_crown46_greece_can_choose = {
+	c:GRE ?= this
+	te_ecw_greece_stands = yes
+	has_law = law_type:law_monarchy
+	NOT = { ruler ?= { has_template = te_late_start_GRE_king_george_ii } }
+	NOT = { ruler ?= { has_template = te_crown46_GRE_paul } }
+}
+
+# Country scope
+te_crown46_george_reigns = {
+	c:GRE ?= this
+	has_law = law_type:law_monarchy
+	ruler ?= { has_template = te_late_start_GRE_king_george_ii }
+	heir ?= { has_template = te_crown46_GRE_paul }
+}
+
+# State scope: Naples and the south voted for the king
+te_crown46_in_the_south = {
+	OR = {
+		state_region = s:STATE_CAMPANIA
+		state_region = s:STATE_APULIA
+		state_region = s:STATE_CALABRIA
+		state_region = s:STATE_SICILY
+		state_region = s:STATE_SARDINIA
+		state_region = s:STATE_ABRUZZO
+	}
+}
+
+# State scope
+te_crown46_in_the_north = {
+	OR = {
+		state_region = s:STATE_PIEDMONT
+		state_region = s:STATE_LOMBARDY
+		state_region = s:STATE_VENETIA
+		state_region = s:STATE_EMILIA
+		state_region = s:STATE_ROMAGNA
+		state_region = s:STATE_TUSCANY
+	}
+}

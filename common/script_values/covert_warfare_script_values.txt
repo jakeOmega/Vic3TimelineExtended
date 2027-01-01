@@ -426,7 +426,7 @@ covert_secure_material_base_chance = 3
 covert_net_intel_tier_1_strength = 50
 covert_net_intel_tier_2_strength = 75
 # ---- AI target selection ----
-# An operation's upkeep scales with the operator's GDP (covert_operations_cost_scale),
+# An operation takes a slot, influence and officials whatever its target's size,
 # so against a much smaller country it costs more than the target is worth.
 # The AI launches the operations whose payoff scales with the target's size
 # against a country this many times smaller in GDP only with money to burn
@@ -691,9 +691,87 @@ covert_priority_cost_units = {
 	}
 }
 
-covert_operations_cost_scale = {
-	value = gdp
-	multiply = 0.00005 # small, but multiplied by funding level and number of ops, so it adds up for big economies
+# ---- What the agency costs: bureaucracy (2026-12-31, was 0.26% of GDP a year for each unit and level) ----
+# Bureaucracy grows with the people a country administers, so the price is in shares of one institution level's
+# (te_pa_pv_bur_unit_now: 1 for each 100,000 people in incorporated states, at least 10; the owner's rule for grants,
+# 2026-12-08). The entries that charge by it store it each month as te_institution_level_bur, so no frame walks the
+# states; before the first month it is read off the whole population.
+# Scope: country
+te_institution_level_bur_value = {
+	value = total_population
+	divide = te_pa_pv_bur_pop_per
+	if = {
+		limit = { has_variable = te_institution_level_bur }
+		value = var:te_institution_level_bur
+	}
+	min = te_pa_pv_bur_unit_min
+}
+
+# A funding level costs a home service, half an institution level, and a staff for each operation: 10 for anyone
+# (about 45 officials under a late administration) and a tenth of an institution level. Without the tenth another
+# operation or a higher priority would cost a large country next to nothing; without the 10 a tiny country could run
+# as many as a great power.
+covert_bur_home_share = 0.5
+covert_bur_operation_base = 10
+covert_bur_operation_share = 0.1
+# Scope: country
+covert_bur_home = {
+	value = te_institution_level_bur_value
+	multiply = covert_bur_home_share
+}
+covert_bur_operation = {
+	value = te_institution_level_bur_value
+	multiply = covert_bur_operation_share
+	add = covert_bur_operation_base
+}
+# A level of funding, with the operations running now.
+covert_bur_per_level = {
+	value = covert_priority_cost_units
+	multiply = covert_bur_operation
+	add = covert_bur_home
+}
+# The highest level an AI can staff: the one it pays for now and what its spare bureaucracy adds, or less when it is
+# short. Never below 1 by this rule while it has operations or a war (the entry's pulse), so a shortage thins the
+# service and doesn't end it.
+covert_ai_funding_staffed = {
+	value = bureaucracy
+	divide = covert_bur_per_level
+	add = covert_ai_funding_paid_level
+	floor = yes
+	min = 0
+	if = {
+		limit = {
+			OR = {
+				covert_operations_active >= 1
+				is_at_war = yes
+			}
+		}
+		min = 1
+	}
+}
+# The level its bureaucracy is charged for as the pulse opens: the one before this month's branch
+# (covert_funding_stage_raise), or a held raise when higher. Not covert_funding_charged_level: by then
+# iw_funding_level is the level the AI wants, which would count as paid for, and a raise would never ask whether
+# the bureaucracy is there (as it did until 2027-01-01).
+covert_ai_funding_paid_level = {
+	value = 0
+	if = {
+		limit = { has_variable = iw_funding_level_before }
+		add = var:iw_funding_level_before
+	}
+	else_if = {
+		limit = { has_variable = iw_funding_level }
+		add = var:iw_funding_level
+	}
+	min = covert_funding_held_level
+}
+# For the log line of a cut (TE_COVERT_FUNDING, the entry's pulse).
+covert_log_spare_bureaucracy = { value = bureaucracy }
+# What an operation more costs an AI at its level, or at 1 (covert_ai_can_spare_influence).
+covert_ai_launch_bureaucracy = {
+	value = covert_funding_charged_level
+	min = 1
+	multiply = covert_bur_operation
 }
 
 # ---- The funding hold (covert_funding_hold_days, Section 1) ----
@@ -809,28 +887,25 @@ covert_funding_charged_level = {
 	min = covert_funding_held_level
 }
 
-# Funding cost: strength of the covert_operation_funding_cost modifier, declared
+# Funding cost, in bureaucracy: strength of the covert_operation_funding_cost modifier, declared
 # on je_covert_warfare (0 at funding 0 with no raise held, where the old pulse
 # removed it).
-# Scales with the priority-weighted operation count + 1 (base maintenance) and
-# the funding level charged (covert_funding_charged_level: the level, or one
+# The home service (paid even with no operation, for the defensive benefits) and
+# the priority-weighted operations (covert_bur_per_level), times the funding level charged (covert_funding_charged_level: the level, or one
 # raised to within covert_funding_hold_days when higher)
 covert_operation_cost_mult = {
 	value = 0
 	owner = {
-		add = covert_priority_cost_units
-		add = 1 # base maintenance — you pay for defensive benefits even with no ops
+		add = covert_bur_per_level
 		# Scale by the funding level charged (0-5); 0 means no cost
 		multiply = covert_funding_charged_level
-		# Scale with GDP so big economies pay proportionally
-		multiply = covert_operations_cost_scale
 	}
 	min = 0
 }
 
 # Detection chance per month for active operations
 # Factors: base risk, funding reduction, the target's funding counter, target counterintelligence (IC + type defense), operation priority, efficiency lead
-# Formula: raw = base - funding_reduction + target_funding_counter - network + target_defense_penalty + their_network + priority_penalty,
+# Formula: raw = base - funding_reduction + target_funding_counter - network + target_defense_penalty + their_network + watch_points + priority_penalty,
 # final = raw × covert_detection_efficiency_factor (1 - (our efficiency - theirs), 0.2 to 1.5), clamped [covert_ops_detection_floor, covert_ops_detection_ceiling]
 # var:target_max_ic, var:target_type_defense, var:iw_tgt_funding_staging and var:iw_tgt_eff_staging must be set before evaluating.
 covert_operation_detection_chance = {
@@ -879,6 +954,8 @@ covert_operation_detection_chance = {
 	# hears of the operation. Staged per operation by
 	# covert_op_refresh_detection; 0 without one.
 	add = covert_net_catch_penalty
+	# Those the target shares intelligence with watch for us (shared_intelligence.md).
+	add = te_io_si_watch_points
 	# Priority: a busier operation is more exposed (before efficiency, so
 	# better tradecraft still hides most of it)
 	add = covert_op_priority_detect_penalty
@@ -1256,20 +1333,20 @@ covert_ops_funding_ic_display = {
 	round = yes
 }
 
-# Cost display: shows the GDP-scaled expense amount (multiplier for country_expenses_add = 1)
+# Cost display: the bureaucracy charged (multiplier for country_bureaucracy_cost_add = 1)
 covert_operation_cost_display = {
 	value = 0
 	owner = { add = covert_operation_cost_mult }
 }
 
-# What one more operation at priority 1 adds to the weekly covert budget, for
+# What one more operation at priority 1 adds to the agency's bureaucracy, for
 # the launch summary (COV-2, covert_op_launch_summary): one more unit in
 # covert_operation_cost_mult, at the funding level charged now (the funding
 # hold, covert_funding_charged_level).
 # Scope: country
 covert_launch_added_upkeep = {
 	value = covert_funding_charged_level
-	multiply = covert_operations_cost_scale
+	multiply = covert_bur_operation
 	if = {
 		limit = {
 			has_variable = ch_act_cover_target
@@ -1331,10 +1408,8 @@ covert_funding_charged_at_next_down = {
 covert_operation_cost_at_next_up = {
 	value = 0
 	owner = {
-		add = covert_priority_cost_units
-		add = 1
+		add = covert_bur_per_level
 		multiply = covert_funding_charged_at_next_up
-		multiply = covert_operations_cost_scale
 	}
 	min = 0
 }
@@ -1344,10 +1419,8 @@ covert_operation_cost_at_next_up = {
 covert_operation_cost_at_next_down = {
 	value = 0
 	owner = {
-		add = covert_priority_cost_units
-		add = 1
+		add = covert_bur_per_level
 		multiply = covert_funding_charged_at_next_down
-		multiply = covert_operations_cost_scale
 	}
 	min = 0
 }

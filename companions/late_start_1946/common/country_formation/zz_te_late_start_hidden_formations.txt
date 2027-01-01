@@ -1,0 +1,346 @@
+﻿# Nations nobody in 1946 would found, taken out of the Nation Formation tab (Jake, January 1, 2027). The tab shows a formation to
+# every country with one of its cultures and a true `potential`. Three kinds go:
+#   - the nation a country already is: China, India and Indonesia open as CHI, HND and IDN, and the main mod's ZHO, BHA and NUS
+#     carry the same names. Forming one would change the tag that our events look for
+#   - a nation that exists, or another people's, offered to a neighbor or colony: Canada to Newfoundland, China to Mongolia
+#   - a state of the past that nobody meant to restore: the Confederation of the Rhine, Byzantium, the Roman Empire
+# What had supporters in those years stays: Arabia, the Balkan Federation, Gran Colombia, Turkestan, the regional unions.
+# INJECT only adds a `potential` where the entry has none. test_late_start_formations.py fails when one gains it, or when a copied
+# entry changes. Germany, Italy and the base game's India have theirs in zz_te_late_start_formations.txt.
+
+# ---- The nation a country already is: the main mod's entries with the lines marked "Added" ----
+
+REPLACE:BHA = {
+	states = {
+		STATE_ASSAM
+		STATE_AWADH
+		STATE_BIHAR
+		STATE_BOMBAY
+		STATE_MALWA
+		STATE_CIRCARS
+		STATE_DELHI
+		STATE_GUJARAT
+		STATE_HYDERABAD
+		STATE_MADRAS
+		STATE_MYSORE
+		STATE_CENTRAL_PROVINCES
+		STATE_WEST_BENGAL
+		STATE_ORISSA
+		STATE_RAJPUTANA
+		STATE_TRAVANCORE
+		STATE_KURNOOL
+		STATE_BUNDELKHAND
+		STATE_AGRA
+	}
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_india
+	leadership_play = dp_leadership_bharat
+
+	required_states_fraction = 0.65
+
+	ai_will_do = {
+		te_ai_may_found_unions = yes
+		has_technology_researched = decolonization
+	}
+
+	# Added: already this nation, or no part of it
+	potential = { NOR = { c:HND ?= this c:MLY ?= this } }
+
+	possible = {
+		has_technology_researched = decolonization
+	}
+
+	max_num_formation_candidates = 3
+	# Bind candidacy to an India-capital power. Engine candidacy is culture-only,
+	# and baluchi/bengali/panjabi/sindi are shared with DAR, so an out-of-region
+	# power (e.g. Persia) could otherwise leak in. A Pakistan-capital state stays
+	# a valid candidate — its capital is inside geographic_region_india.
+	can_be_formation_candidate = {
+		# Added: already this nation
+		NOT = { c:HND ?= this }
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
+		country_rank >= rank_value:major_power
+		capital = { is_in_geographic_region = geographic_region_india }
+	}
+
+	# Emergent partition: a Muslim-ruled state inside the core (e.g. Hyderabad
+	# under the Nizam — culture deccani, state religion sunni) cannot be swept up
+	# by Indian unification, mirroring how a dual-monarchy Austria is exempted
+	# from German unification. It survives as an independent holdout that a
+	# formed India can later absorb via the Operation Polo event chain. A Hindu
+	# owner of the same state is absorbed normally — ownership decides the fate.
+	can_be_unification_target = {
+		NOT = {
+			OR = {
+				country_has_state_religion = rel:sunni
+				country_has_state_religion = rel:shiite
+				country_has_state_religion = rel:ibadi
+			}
+		}
+	}
+}
+
+REPLACE:NUS = {
+	states = {
+		STATE_ACEH
+		STATE_CENTRAL_JAVA
+		STATE_EAST_BORNEO
+		STATE_EAST_JAVA
+		STATE_MOLUCCAS
+		STATE_CELEBES
+		STATE_NORTH_SUMATRA
+		STATE_SOUTH_SUMATRA
+		STATE_SUNDA_ISLANDS
+		STATE_WEST_BORNEO
+		STATE_WESTERN_NEW_GUINEA
+		STATE_WEST_JAVA
+	}
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_indonesia
+	leadership_play = dp_leadership_indonesia
+
+	required_states_fraction = 0.65
+
+	ai_will_do = {
+		te_ai_may_found_unions = yes
+		has_technology_researched = decolonization
+	}
+
+	# Added: already this nation, or no part of it
+	potential = { NOR = { c:IDN ?= this c:MLY ?= this } }
+
+	possible = {
+		has_technology_researched = decolonization
+	}
+
+	max_num_formation_candidates = 3
+	# Bind candidacy to an Indonesia-capital power (malay is shared with DAR).
+	can_be_formation_candidate = {
+		# Added: already this nation
+		NOT = { c:IDN ?= this }
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
+		country_rank >= rank_value:major_power
+		capital = { is_in_geographic_region = geographic_region_indonesia }
+	}
+}
+
+# The Communists may form China until they have won it, and the Nationalists once they have lost it (te_ls_is_china)
+REPLACE:ZHO = {
+	use_culture_states = yes
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_china
+	leadership_play = dp_leadership_china
+
+	required_states_fraction = 0.65
+
+	ai_will_do = {
+		te_ai_may_found_unions = yes
+		has_technology_researched = decolonization
+	}
+
+	# Added: already this nation, or no part of it
+	potential = {
+		NOT = { te_ls_is_china = yes }
+		NOR = { c:TIB ?= this c:MGL ?= this c:XIN ?= this c:BHU ?= this c:MLY ?= this }
+	}
+
+	possible = {
+		has_technology_researched = decolonization
+	}
+
+	max_num_formation_candidates = 3
+	# Bind candidacy to a China-capital power (mongol/tibetan/uighur are shared
+	# with neighbours; deliberately excludes Manchuria per geographic_region_china).
+	can_be_formation_candidate = {
+		# Added: already this nation
+		NOT = { te_ls_is_china = yes }
+		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
+		OR = {
+			is_ai = no
+			te_ai_may_found_unions = yes
+		}
+		country_rank >= rank_value:major_power
+		capital = { is_in_geographic_region = geographic_region_china }
+	}
+}
+
+# Vanilla's entry (game 1.15.3)
+REPLACE:IDN = {
+	states = {
+		STATE_ACEH
+		STATE_CENTRAL_JAVA
+		STATE_EAST_BORNEO
+		STATE_EAST_JAVA
+		STATE_MALAYA
+		STATE_MOLUCCAS
+		STATE_CELEBES
+		STATE_NORTH_BORNEO
+		STATE_NORTH_SUMATRA
+		STATE_SOUTH_SUMATRA
+		STATE_SUNDA_ISLANDS
+		STATE_WEST_BORNEO
+		STATE_WESTERN_NEW_GUINEA
+		STATE_WEST_JAVA
+	}
+
+	required_states_fraction = 0.65
+
+	ai_will_do = { always = yes }
+
+	possible = {
+		has_technology_researched = pan-nationalism
+
+	}
+
+	# From the main mod, but for Malaya
+	potential = {
+		NOT = { has_technology_researched = decolonization }
+		NOT = { c:MLY ?= this }
+	}
+}
+
+# ---- A nation that exists, or another people's ----
+
+# South Africa and Southern Rhodesia
+INJECT:GBR = {
+	potential = { NOR = { c:SAF ?= this c:RHS ?= this } }
+}
+
+# The same two
+INJECT:ENG = {
+	potential = { NOR = { c:SAF ?= this c:RHS ?= this } }
+}
+
+# Newfoundland joins by an event
+INJECT:CAN = {
+	potential = { NOT = { c:NEW ?= this } }
+}
+
+# New Zealand
+INJECT:AST = {
+	potential = { NOT = { c:NZL ?= this } }
+}
+
+# Ecuador. Gran Colombia stays
+INJECT:CLM = {
+	potential = { NOT = { c:ECU ?= this } }
+}
+
+# Finland. Scandinavia stays
+INJECT:SWE = {
+	potential = { NOT = { c:FIN ?= this } }
+}
+
+# The Dutch East Indies. Benelux may
+INJECT:UNL = {
+	potential = { NOT = { c:DEI ?= this } }
+}
+
+# Afghanistan
+INJECT:PAK = {
+	potential = { NOT = { c:AFG ?= this } }
+}
+
+# Afghanistan. East Turkestan may
+INJECT:TRH = {
+	potential = { NOT = { c:AFG ?= this } }
+}
+
+# Malaya, for its Tamils
+INJECT:DRA = {
+	potential = { NOT = { c:MLY ?= this } }
+}
+
+# Tangier, one city under nine powers' rule
+INJECT:ALD = {
+	potential = { NOT = { c:TAN ?= this } }
+}
+
+# Tangier. Morocco and Tunisia may
+INJECT:MGB = {
+	potential = { NOT = { c:TAN ?= this } }
+}
+
+# The German zones and Luxembourg. Hungary, Czechoslovakia and Romania may
+INJECT:KUK = {
+	potential = { NOR = { c:GUS ?= this c:GUK ?= this c:GFR ?= this c:GSV ?= this c:LUX ?= this } }
+}
+
+# Colonies and dominions overseas
+INJECT:EUN = {
+	potential = { NOR = { c:DEI ?= this c:RHS ?= this c:SAF ?= this } }
+}
+
+# The same
+INJECT:ATU = {
+	potential = { NOR = { c:DEI ?= this c:RHS ?= this c:SAF ?= this } }
+}
+
+# Saudi Arabia
+INJECT:AFU = {
+	potential = { NOT = { c:ARA ?= this } }
+}
+
+# ---- States of the past ----
+
+# Central Europe, the Holy Roman Empire of other starts
+INJECT:HRE = {
+	potential = { always = no }
+}
+
+# Confederation of the Rhine (1806)
+INJECT:RHN = {
+	potential = { always = no }
+}
+
+# North German Federation (1867). Only Luxembourg could see it
+INJECT:NGF = {
+	potential = { always = no }
+}
+
+# South German Federation
+INJECT:SGF = {
+	potential = { always = no }
+}
+
+# Byzantium
+INJECT:BYZ = {
+	potential = { always = no }
+}
+
+# The main mod's three have a `potential` already, so the whole entry goes. Nothing reads the rest of it while they are hidden
+
+# Roman Empire
+REPLACE:RME = {
+	geographic_region = geographic_region_roman_empire
+	required_states_fraction = 0.8
+	potential = { always = no }
+}
+
+# Frankish Empire
+REPLACE:FRK = {
+	geographic_region = geographic_region_frankish_empire
+	required_states_fraction = 0.8
+	potential = { always = no }
+}
+
+# Celtic Union
+REPLACE:CLT = {
+	geographic_region = geographic_region_celtic_union
+	required_states_fraction = 1
+	potential = { always = no }
+}

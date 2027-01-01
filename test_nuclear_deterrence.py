@@ -327,22 +327,18 @@ class TestWarLawGate(unittest.TestCase):
                       option_body(text, "nuclear_incident.50.c"))
 
     def test_monopoly_window_ai_first_use_is_judged_like_the_others(self):
-        body = " ".join(option_body(strip_comments(read(INCIDENT_EVENTS)), "nuclear_incident.50.c").split())
-        self.assertIn("trigger = { NOT = { nd_ai_nuclear_use_justified = { ENEMY = scope:nd_mw_enemy } } } factor = 0",
-                      body)
-        crisis = " ".join(option_body(strip_comments(read(CRISIS_EVENTS)), "nuclear_crisis.4.g").split())
-        rung = r"modifier = \{ trigger = \{ (?:nd_taboo_price_value [<>]=? \d+ ?)+\} factor = [\d.]+ \}"
-        self.assertEqual(re.findall(rung, body), re.findall(rung, crisis))
-        self.assertEqual(len(re.findall(rung, body)), 5)
+        def chance(text, option, enemy):
+            return " ".join(block(option_body(strip_comments(read(text)), option), "ai_chance").split()).replace(enemy, "X")
+        self.assertEqual(chance(INCIDENT_EVENTS, "nuclear_incident.50.c", "scope:nd_mw_enemy"),
+                         chance(CRISIS_EVENTS, "nuclear_crisis.4.g", "scope:nd_target"))
 
     def test_the_government_launch_order_passes_every_deliberate_gate(self):
         """nuclear_incident.1.c is the government's own order (owner ruling
         2026-09-26): the same gates as nuke_diplo_action, shown greyed, except
-        that a launch under attack passes the doctrine in a war or an Acute
-        crisis with the suspect unless it is No First Use (owner, 2026-10-28)."""
+        that a launch under attack passes the doctrine unless it is No First
+        Use (owner, 2026-10-28; at peace too since 2027-01-01)."""
         body = option_body(strip_comments(read(INCIDENT_EVENTS)), "nuclear_incident.1.c")
-        for gate in ("nd_launch_under_attack_context = { SUSPECT = scope:nd_warning_suspect }",
-                     "nd_launch_under_attack_doctrine = { SUSPECT = scope:nd_warning_suspect }",
+        for gate in ("nd_launch_under_attack_doctrine = { SUSPECT = scope:nd_warning_suspect }",
                      "nd_pledge_permits_strike = { ENEMY = scope:nd_warning_suspect }",
                      "nd_war_law_permits_strategic_strike = yes",
                      "nd_forces_assembled = yes",
@@ -695,7 +691,7 @@ class TestReviewFixesPhase1(unittest.TestCase):
         # temporary nd_sv_enemy (2026-10-31: blocked twice a frame).
         self.assertIn("save_scope_as = nd_sv_enemy", store)
         self.assertGreater(store.index("clear_saved_scope = nd_sv_enemy"), store.index("nd_survivors_vs_saved"))
-        warning = block(self.effects, "nd_start_unconfirmed_warning")
+        warning = block(self.effects, "nd_answer_warning")
         self.assertIn("name = nd_survivors_vs_suspect value = nd_survivors_vs_saved", warning)
         self.assertLess(warning.index("nd_survivors_vs_suspect"), warning.index("id = nuclear_incident.1 "))
         body = block(self.iev, "nuclear_incident.1")
@@ -717,7 +713,7 @@ class TestReviewFixesPhase1(unittest.TestCase):
     def test_the_governments_order_is_narrated_as_deliberate(self):
         body = block(self.iev, "nuclear_incident.1")
         order = body[body.index("name = nuclear_incident.1.c"):]
-        self.assertLess(order.index("save_scope_as = nd_deliberate_response"), order.index("nd_launch_or_intercept"))
+        self.assertLess(order.index("save_scope_as = nd_deliberate_response"), order.index("nd_launch_on_warning"))
 
     def test_high_alert_only_over_an_armed_crisis_opponent(self):
         review = block(self.effects, "nd_ai_review_posture")
@@ -2869,9 +2865,12 @@ class TestManagedFamilies(unittest.TestCase):
     def test_upkeep_is_declared_from_the_cache(self):
         value = scaling_declarations(strip_comments(read(JE)))["nd_upkeep_cost"]
         self.assertEqual(len(value), 1)
-        for needle in ("value = 0", "nd_posture_in_force = yes", "has_variable = nd_upkeep_weekly_cached",
-                       "add = var:nd_upkeep_weekly_cached"):
+        for needle in ("value = 0", "nd_posture_in_force = yes", "add = nd_upkeep_charged_weekly"):
             self.assertIn(needle, value[0])
+        # What the Seat of Government buys comes off it, so nothing is paid twice.
+        charged = " ".join(block(strip_comments(read(VALUES)), "nd_upkeep_charged_weekly").split())
+        self.assertIn("add = var:nd_upkeep_weekly_cached subtract = { value = te_seat_nuclear_sets_bought "
+                      "multiply = nd_upkeep_goods_price } } min = 0", charged)
         # The cache is the panel's figure too, so it stays, rewritten in both
         # branches; nothing removes it.
         apply = block(strip_comments(read(EFFECTS)), "nd_apply_posture_modifiers")
@@ -3027,6 +3026,107 @@ class TestRecessed(unittest.TestCase):
 DISPLAY_TYPES = ROOT / "common/modifier_type_definitions/nuclear_deterrence_display_types.txt"
 
 
+def price_upkeep(model, gdp, people, goods=1000):
+    """Give a RiskModel the economy the upkeep reads: GDP a year, people, and
+    what a goods set costs at the market (1,000 at base price)."""
+    model.values.update(gdp=str(gdp), total_population=str(people), nd_upkeep_goods_price=str(goods))
+
+
+class TestUpkeepPrices(unittest.TestCase):
+    """The upkeep is priced by the weapons, their staff and their goods, never
+    as a share of GDP (owner 2026-12-31)."""
+
+    # Tag: warheads in the 2026 start, submarines, hardening, readiness, GDP in
+    # millions (the first four read from a 2026 test game's July saves, the rest
+    # the offline estimate), people (millions), and what the
+    # country really spent in 2025 in percent of GDP (ICAN; IMF, October 2026).
+    POWERS = {
+        "USA": (123, True, 3, 1, 4336, 351.8, 0.22), "RUS": (147, True, 3, 1, 1070, 149.1, 0.37),
+        "CHI": (21, True, 2, 1, 5605, 1422.6, 0.07), "GBR": (8, True, 2, 1, 653, 70.3, 0.31),
+        "FRA": (10, True, 2, 1, 955, 69.6, 0.23), "BHT": (6, True, 1, 0, 3121, 1470, 0.07),
+        "PAK": (6, False, 1, 0, 298, 257, 0.37), "ISR": (3, False, 1, 0, 97, 9.58, 0.19),
+    }
+
+    def setUp(self):
+        from scripts.analysis.nuclear_incident_rates import Posture, RiskModel
+        self.Posture, self.model = Posture, RiskModel()
+
+    def share(self, gdp, people, name="nd_upkeep_weekly", goods=1000, **posture):
+        price_upkeep(self.model, gdp * 1e6, people * 1e6, goods)
+        return self.model.number(name, self.Posture(**posture)) * 5200 / (gdp * 1e6)
+
+    def test_no_upkeep_value_takes_a_share_of_gdp(self):
+        values = strip_comments(read(VALUES))
+        readers = {name for name in re.findall(r"(?m)^(nd_\w+) = \{", values)
+                   if re.search(r"\bgdp\b", block(values, name))}
+        self.assertEqual(readers, {"nd_upkeep_staff_price", "nd_upkeep_gdp_pct", "nd_ai_submarines_gdp_pct", "nd_ai_hardening_level_gdp_pct"})
+        fields = strip_comments(read(ROOT / "common/script_values/nuclear_missile_field_values.txt"))
+        self.assertNotIn("gdp", fields)
+
+    def test_the_real_powers_pay_about_what_they_do(self):
+        for tag, (warheads, subs, hardening, readiness, gdp, people, real) in self.POWERS.items():
+            pct = self.share(gdp, people, stockpile=warheads, missile_submarines=subs, hardening=hardening,
+                             readiness=readiness, safeguards=1, authority=1)
+            self.assertTrue(0.15 < pct / real < 2, f"{tag}: {pct:.3f}% against {real}%")
+            self.assertLess(pct, 0.8, tag)
+
+    def test_every_warhead_costs(self):
+        p = dict(readiness=1, safeguards=0, hardening=0, authority=1, missile_submarines=False)
+        self.assertAlmostEqual(self.share(1000, 100, stockpile=500, **p), 10 * self.share(1000, 100, stockpile=50, **p))
+
+    def test_goods_prices_move_the_goods_part_alone(self):
+        p = dict(stockpile=50, readiness=1, safeguards=1, hardening=2, authority=1)
+        staff = self.share(1000, 100, "nd_display_upkeep_staff_weekly", **p)
+        goods = self.share(1000, 100, "nd_display_upkeep_goods_weekly", **p)
+        self.assertAlmostEqual(staff + goods, self.share(1000, 100, **p))
+        self.assertAlmostEqual(self.share(1000, 100, goods=1500, **p), staff + 1.5 * goods)
+
+    def test_the_goods_sets_are_the_bill_without_the_staff(self):
+        """The Seat of Government buys exactly the goods the bill counts."""
+        for readiness in range(4):
+            for subs in (False, True):
+                p = self.Posture(stockpile=7, readiness=readiness, safeguards=2, hardening=3, authority=4,
+                                 missile_submarines=subs)
+                price_upkeep(self.model, 1e9, 1e8, 1300)
+                self.assertAlmostEqual(self.model.number("nd_upkeep_goods_sets", p) * 1300,
+                                       self.model.number("nd_display_upkeep_goods_weekly", p), places=4,
+                                       msg=(readiness, subs))
+
+    def test_the_goods_set_is_a_thousand_at_base_prices(self):
+        import json
+        costs = {k: float(v[1]["cost"][1]) for k, v in
+                 json.loads(read(ROOT / "vanilla_parsed/common/goods.json")).items() if isinstance(v[1], dict)}
+        modded = strip_comments(read(ROOT / "common/goods/timeline_extended_extra_goods.txt"))
+        for good in ("steel", "oil", "explosives"):
+            self.assertNotRegex(modded, rf"(?m)^(REPLACE:|INJECT:)?{good} = ", good)
+        costs["electronic_components"] = float(re.search(r"cost = (\d+)", block(modded, "electronic_components")).group(1))
+        worth = {"steel": 4, "oil": 5, "explosives": 4, "electronic_components": 5}
+        self.assertEqual({g: n * costs[g] for g, n in worth.items()},
+                         {"steel": 200, "oil": 200, "explosives": 200, "electronic_components": 400})
+        # The Seat of Government's method buys that same set.
+        method = strip_comments(read(ROOT / "common/production_methods/te_seat_of_government_pms.txt"))
+        self.assertEqual({g: int(n) for g, n in re.findall(r"goods_input_(\w+)_add = (\d+)", method)},
+                         {**worth, "fine_art": 1, "engines": 5, "tools": 5, "electricity": 10,
+                                  "sulfur": 8, "aeroplanes": 1, "launch_capacity": 1, "glass": 5, "services": 10})
+        price = " ".join(block(strip_comments(read(VALUES)), "nd_upkeep_goods_price").split())
+        self.assertEqual(price.count("add = nd_upkeep_electronics_up"), 2)
+        self.assertTrue(price.endswith("multiply = 200 add = 1000 min = 0"), price)
+
+    def test_the_ai_weighs_what_a_small_economy_can_carry(self):
+        def answer(gdp, people):
+            price_upkeep(self.model, gdp * 1e6, people * 1e6)
+            p = self.Posture(stockpile=3)
+            return (self.model.condition(self.model.triggers["nd_ai_can_afford_submarines"], p),
+                    self.model.number("nd_ai_hardening_level_gdp_pct", p)
+                    <= self.model.number("nd_ai_hardening_level_max_gdp_pct", p))
+        self.assertEqual(answer(20, 10), (False, False))
+        self.assertEqual(answer(118, 51), (True, True))
+        effects = strip_comments(read(ROOT / "common/scripted_effects/nuclear_deterrence_effects.txt"))
+        focus = " ".join(block(effects, "nd_ai_choose_focus").split())
+        self.assertEqual(focus.count("nd_proj_subs_available = yes nd_ai_can_afford_submarines = yes"), 2)
+        self.assertEqual(focus.count("nd_proj_subs_available = yes"), 2)
+
+
 class TestPostureTerms(unittest.TestCase):
     """NUC-6 (2026-10-27): what readiness and launch authority do through script
     prints as modifier lines, from display-only modifiers nothing adds, whose
@@ -3074,8 +3174,9 @@ class TestPostureTerms(unittest.TestCase):
             self.assertAlmostEqual(rate, rates[r] - 1, msg=mod)
             self.assertEqual(self.field(mod, "country_nd_crew_strain_monthly_add"), steps[r], mod)
             self.assertEqual(self.field(mod, "country_nd_crisis_danger_add") or 0.0, (r - 1) * 8.0, mod)
-        self.assertIn("multiply = 0.5", block(self.values, "nd_upkeep_units_custody_recessed"))
-        self.assertEqual(self.field("nd_readiness_terms_0", "country_nd_custody_cost_mult"), -0.5)
+        for r, name in ((0, "recessed"), (2, "heightened"), (3, "high_alert")):
+            factor = float(re.search(rf"(?m)^nd_upkeep_factor_{name} = ([\d.]+)$", self.values).group(1))
+            self.assertAlmostEqual(self.field(f"nd_readiness_terms_{r}", "country_nd_custody_cost_mult"), factor - 1)
         self.assertEqual(self.field("nd_readiness_terms_0", "country_nd_launch_blocked_bool"), "yes")
         self.assertIn("add = -10", block(self.values, "nd_yp_recessed_value"))
         self.assertIn("add = 10", block(self.values, "nd_yp_alert_value"))
@@ -3236,12 +3337,12 @@ class TestPostureFigures(unittest.TestCase):
         effect = effect[effect.index("effect = {"):]
         tail = effect[effect.index("scope:op = 79"):]
         squashed = " ".join(tail.split())
-        self.assertIn("if = { limit = { exists = scope:op scope:op >= 11 scope:op <= 64 } hidden_effect = { "
+        self.assertIn("if = { limit = { exists = scope:op scope:op >= 11 scope:op <= 66 } hidden_effect = { "
                       "set_variable = nd_posture_click if = { limit = { has_variable = nd_posture_click } "
                       "remove_variable = nd_posture_click nd_refresh_main_rival = yes } } }", squashed)
         posture_ops = [op for op in gui_ops(read(GUI), "nd_posture_sgui") if op < 70]
         self.assertTrue(posture_ops)
-        self.assertTrue(all(11 <= op <= 64 for op in posture_ops), posture_ops)
+        self.assertTrue(all(11 <= op <= 66 for op in posture_ops), posture_ops)
 
     # ---- D12: hardening ----------------------------------------------------------
 
@@ -3318,7 +3419,7 @@ class TestPostureFigures(unittest.TestCase):
         model = RiskModel()
         model.values.update({k: v for k, _, v in parse_script(TABOO_VALUES)})
         model.values["nd_taboo_value"] = "70"     # a global variable the model can't read
-        model.values["gdp"] = "2000000"
+        price_upkeep(model, gdp=118_000_000, people=51_000_000)
         for stockpile in (1, 7, 30, 50, 80):
             for readiness in range(4):
                 for direction in ("lowered", "raised"):
@@ -3344,6 +3445,27 @@ class TestPostureFigures(unittest.TestCase):
             for name in (f"nd_disp_taboo_burden_pct_at_ceiling_{direction}", "nd_disp_taboo_burden_pct",
                          f"nd_upkeep_weekly_at_ceiling_{direction}", "nd_display_upkeep_weekly"):
                 self.assertIn(f"ScriptValue('{name}')", text, (key, name))
+
+    def test_the_ceiling_steps(self):
+        """A click moves the ceiling one warhead; a shift-click 10%, at least
+        five, and never below one (owner, 2026-12-31)."""
+        from scripts.analysis.nuclear_incident_rates import RiskModel, parse_script
+        model = RiskModel()
+        model.values.update({k: v for k, _, v in parse_script(TABOO_VALUES)})
+        p = self.Posture()
+        for now, down, up, far_down, far_up in ((1, 1, 2, 1, 6), (4, 3, 5, 1, 9), (30, 29, 31, 25, 35),
+                                                (100, 99, 101, 90, 110), (300, 299, 301, 270, 330)):
+            model.values["nd_taboo_ceiling_now_value"] = str(now)
+            got = tuple(model.number(f"nd_taboo_ceiling_{name}_value", p)
+                        for name in ("lowered", "raised", "shift_lowered", "shift_raised"))
+            self.assertEqual(got, (down, up, far_down, far_up), now)
+        gui = read(GUI)
+        for op, shift in ((60, 65), (61, 66)):
+            call = "= \"[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', " \
+                   "MakeScopeValue( '(CFixedPoint)%d' ) ).End )]\""
+            self.assertIn(f"click_modifiers = {{ ondefault {call % op} onshift {call % shift} }}", squash(gui))
+        for direction, key in (("lowered", "nd_taboo_tt_ceiling_lower"), ("raised", "nd_taboo_tt_ceiling_raise")):
+            self.assertIn(f"ScriptValue('nd_taboo_ceiling_shift_{direction}_value')", loc_value(key))
 
     # ---- in figures, not words ----------------------------------------------------
 
@@ -3497,7 +3619,7 @@ class TestAutomaticRetaliation(unittest.TestCase):
         self.assertIn("nd_strike_from_incident_of = { KIND = system }", block(self.t, "nd_strike_from_incident"))
 
     def test_warnings_route_to_the_government(self):
-        warn = block(strip_comments(read(EFFECTS)), "nd_start_unconfirmed_warning")
+        warn = block(strip_comments(read(EFFECTS)), "nd_answer_warning")
         self.assertIn("nd_authority_launch_on_warning = yes", warn)
         self.assertNotIn("nd_authority_automatic", warn)
 
@@ -4772,9 +4894,9 @@ class TestDecisionHovers(unittest.TestCase):
                       "if = { limit = { nd_doctrine_nfu = yes } custom_tooltip = nd_tt_incident_false_pledge } }", effects)
         self.assertIn("limit = { nd_was_struck_by = { ENEMY = scope:target_country } }",
                       squash(block(strip_comments(read(EXTRA_EFFECTS)), "nuclear_first_strike")))
-        self.assertLess(effects.index("nd_tt_incident_false_price"), effects.index("nd_launch_or_intercept"))
+        self.assertLess(effects.index("nd_tt_incident_false_price"), effects.index("nd_launch_on_warning"))
         wait = loc_value("nd_tt_incident_wait_survivors")
-        self.assertIn("ROOT.GetCountry.MakeScope.Var('nd_survivors_vs_suspect').GetValue", wait)
+        self.assertIn("ROOT.GetCountry.MakeScope.Var('nd_warning_at_risk').GetValue", wait)
         price = loc_value("nd_tt_incident_false_price")
         for value in ("nd_taboo_infamy_strategic", "nd_taboo_world_relations_strategic"):
             self.assertIn(f"ScriptValue('{value}')", price, value)

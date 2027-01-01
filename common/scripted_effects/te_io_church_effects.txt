@@ -55,9 +55,12 @@ te_io_ch_make = {
 			set_variable = { name = te_io_u_12 value = 1 }
 			set_variable = { name = te_io_u_13 value = 1 }
 			set_variable = { name = te_io_u_14 value = 1 }
+			set_variable = { name = te_io_u_15 value = 1 }
+			set_variable = { name = te_io_u_16 value = 1 }
 			set_global_variable = { name = te_io_church value = scope:te_io_o }
 			te_io_ch_census = yes
 			te_io_ch_sync = yes
+			te_io_po_start = yes
 			global_var:te_io_store = {
 				add_to_variable_list = { name = te_io_all target = scope:te_io_o }
 			}
@@ -146,6 +149,8 @@ te_io_ch_sync = {
 
 # In place of te_io_org_month. Scope: the Church, saved as te_io_o.
 te_io_ch_month = {
+	te_io_po_month = yes
+	te_io_qu_month = yes
 	if = {
 		limit = { var:te_io_am > 0 }
 		change_variable = { name = te_io_am add = -1 }
@@ -171,6 +176,7 @@ te_io_ch_month = {
 		limit = {
 			has_variable_list = te_io_m
 			var:te_io_am <= 0
+			te_io_po_vacant = no
 		}
 		te_io_ch_ai_move = yes
 	}
@@ -309,7 +315,7 @@ te_io_ch_refresh = {
 	set_variable = { name = te_io_v_gift value = 0 }
 	if = {
 		limit = { has_variable = te_io_ch_co }
-		set_variable = { name = te_io_v_pact value = 1 }
+		set_variable = { name = te_io_v_pact value = te_io_ch_pact_share }
 	}
 	if = {
 		limit = { has_variable = te_io_ch_gf }
@@ -319,6 +325,21 @@ te_io_ch_refresh = {
 	te_io_apply = { N = gall }
 	te_io_apply = { N = pact }
 	te_io_apply = { N = gift }
+	te_io_ch_temper = { N = mystic T = 8 }
+	te_io_ch_temper = { N = poor T = 10 }
+	te_io_qu_feel = yes
+}
+# What a pope of that temper does in every Catholic country, besides its Standing. ROOT = this country.
+te_io_ch_temper = {
+	set_variable = { name = te_io_v_$N$ value = 0 }
+	if = {
+		limit = {
+			te_io_ch_faithful = yes
+			te_io_po_is_a = { T = $T$ }
+		}
+		set_variable = { name = te_io_v_$N$ value = 1 }
+	}
+	te_io_apply = { N = $N$ }
 }
 # No Standing any more: nothing of it is left. Scope: country.
 te_io_ch_forget = {
@@ -326,6 +347,9 @@ te_io_ch_forget = {
 	te_io_ch_drop = { N = gall }
 	te_io_ch_drop = { N = pact }
 	te_io_ch_drop = { N = gift }
+	te_io_ch_drop = { N = mystic }
+	te_io_ch_drop = { N = poor }
+	te_io_qu_feel = yes
 	te_io_var_forget = { N = te_io_ch_st }
 	te_io_var_forget = { N = te_io_ch_sn }
 	te_io_var_forget = { N = te_io_ch_co }
@@ -344,6 +368,14 @@ te_io_ch_drop = {
 }
 
 # ---- the concordat and the missions ----------------------------------------------
+# A council has said that a state can be separate from the Church (te_io_qu_close), as the one at the Vatican did in the
+# 1960s: a concordat stands under any law but State Atheism (te_io_ch_keeps), and costs and earns less
+# (te_io_ch_pact_cost), until a council says otherwise. A later start calls it too, in its set-up, before it signs any
+# concordat; the Church need not exist. Any scope.
+te_io_ch_hold_council = {
+	set_global_variable = { name = te_io_ch_council value = 1 }
+	set_global_variable = { name = te_io_qu_a_2 value = 1 }
+}
 te_io_ch_sign = {
 	set_variable = { name = te_io_ch_co value = year }
 	debug_log = "TE_ORGANIZATIONS concordat country=[THIS.GetCountry.GetNameNoFormatting] standing=[THIS.Var('te_io_ch_st').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"

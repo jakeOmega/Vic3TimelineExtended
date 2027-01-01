@@ -3000,8 +3000,8 @@
   "es": "Hay fuerzas militares estacionadas en los territorios coloniales para mantener el orden, lo que reduce nuestra proyección militar disponible."
  },
  "colonial_overreach_tt": {
-  "en": "Imperial overreach (colonies vs. metropole size)",
-  "es": "Sobreextensión imperial (colonias frente al tamaño de la metrópoli)"
+  "en": "Imperial overreach (people in colonies vs. people at home)",
+  "es": "Sobreextensión imperial (habitantes de las colonias frente a los de la metrópoli)"
  },
  "colonial_pressure_movement_radicalism_desc": {
   "en": "Colonial [concept_ch_instability] is radicalizing civil rights advocates, who see the empire's weakness as an opportunity for change.",
@@ -3548,8 +3548,8 @@
   "es": "Sobreextensión imperial"
  },
  "concept_colonial_overreach_desc": {
-  "en": "The strain of holding more overseas colonies than the metropole can support. Once our colonial states outnumber our other states by too wide a margin, the excess drains [concept_colonial_stability] every month. A larger metropole can hold a larger empire.",
-  "es": "La tensión de mantener más colonias de ultramar de las que puede sostener la metrópoli. Cuando nuestros estados coloniales superan a los demás estados por un margen demasiado amplio, el exceso drena la [concept_colonial_stability|l] cada mes. Una metrópoli mayor puede mantener un imperio mayor."
+  "en": "The strain of holding larger colonies than the metropole can support. Once more people live in our colonies than in the rest of our country, it drains [concept_colonial_stability] every month. At twice as many it takes half of #v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!, and it never takes more than the full amount. The number and size of states do not matter.\\n\\nColonial [Concept('concept_subject','subjects')] add to the strain. We count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! of the people in a colony, or in a puppet or vassal overseas whose people are unlike ours. In a chartered company, or a protectorate of that kind, we count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!. Dominions add nothing.",
+  "es": "La tensión de mantener colonias mayores de las que puede sostener la metrópoli. Cuando en nuestras colonias vive más gente que en el resto del país, esto drena la [concept_colonial_stability|l] cada mes. Con el doble quita la mitad de #v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!, y nunca quita más que el valor completo. El número y el tamaño de los estados no importan.\\n\\nLos [Concept('concept_subject','súbditos')] coloniales aumentan la tensión. Contamos el #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! de los habitantes de una colonia, o de un títere o vasallo de ultramar cuya población no se parece a la nuestra. En una compañía privilegiada, o en un protectorado de ese tipo, contamos el #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!. Los dominios no añaden nada."
  },
  "concept_colonial_stability": {
   "en": "Colonial Stability",
@@ -14478,6 +14478,170 @@
  "tactical_nuke_aftermath_desc": {
   "en": "The aftermath of a tactical [concept_nuclear_strike].",
   "es": "Las secuelas de un [concept_nuclear_strike|l] táctico."
+ },
+ "te_annals_advisers": {
+  "en": "Foreign Advisers",
+  "es": "Asesores extranjeros"
+ },
+ "te_annals_advisers_desc": {
+  "en": "Foreign advisers sit in our ministries and read the files.",
+  "es": "En nuestros ministerios hay asesores extranjeros que leen los expedientes."
+ },
+ "te_annals_asked_and_no_desc": {
+  "en": "The voters were asked, and they will go on driving on the left.",
+  "es": "Se preguntó a los electores, y seguirán circulando por la izquierda."
+ },
+ "te_annals_booklet": {
+  "en": "Spirits by Booklet",
+  "es": "Licores con cartilla"
+ },
+ "te_annals_booklet_desc": {
+  "en": "Every bottle of spirits is stamped into its buyer's booklet, and a clerk adds it up.",
+  "es": "Cada botella de licor se sella en la cartilla de quien la compra, y un empleado lleva la suma."
+ },
+ "te_annals_child_grants_desc": {
+  "en": "The state pays families a little for each child.",
+  "es": "El Estado paga un poco a las familias por cada hijo."
+ },
+ "te_annals_childless_tax_desc": {
+  "en": "People who have no children pay part of their wages for it.",
+  "es": "Quienes no tienen hijos pagan por ello parte de su salario."
+ },
+ "te_annals_cleared_land_desc": {
+  "en": "Local farmers have taken over the land cleared for peanuts.",
+  "es": "Los agricultores locales se han hecho cargo de la tierra desbrozada para el cacahuete."
+ },
+ "te_annals_clearing": {
+  "en": "Bush Being Cleared",
+  "es": "Desbroce del monte"
+ },
+ "te_annals_clearing_desc": {
+  "en": "Tractors are clearing land here for peanuts, and the hands come from the farms nearby.",
+  "es": "Los tractores desbrozan aquí tierra para el cacahuete, y los peones vienen de las granjas cercanas."
+ },
+ "te_annals_dry": {
+  "en": "A Dry Country",
+  "es": "Un país seco"
+ },
+ "te_annals_dry_desc": {
+  "en": "Spirits are banned. They are still to be had, at the back door and at a price.",
+  "es": "El licor está prohibido. Aún se consigue, por la puerta de atrás y a un precio."
+ },
+ "te_annals_guano_bought_desc": {
+  "en": "Ships bring home fertilizer from an island that we pay to dig on.",
+  "es": "Los barcos traen fertilizante de una isla en la que pagamos por excavar."
+ },
+ "te_annals_guano_claimed_desc": {
+  "en": "Ships bring home fertilizer from an island of birds that we took.",
+  "es": "Los barcos traen fertilizante de una isla de pájaros que nos quedamos."
+ },
+ "te_annals_hardship_fund_desc": {
+  "en": "A small fund helps the families whom the war left with least.",
+  "es": "Un pequeño fondo ayuda a las familias que la guerra dejó con menos."
+ },
+ "te_annals_licensed": {
+  "en": "Number Plates and Licenses",
+  "es": "Matrículas y permisos"
+ },
+ "te_annals_licensed_desc": {
+  "en": "Every car has a number, and every driver has a paper to show.",
+  "es": "Todo automóvil tiene un número, y todo conductor, un papel que enseñar."
+ },
+ "te_annals_local_farmers_desc": {
+  "en": "The farmers here have been lent money for seed, tools and wells.",
+  "es": "A los agricultores de aquí se les ha prestado dinero para semillas, herramientas y pozos."
+ },
+ "te_annals_matches_banned_desc": {
+  "en": "Matches cost a little more, and the people who make them keep their jaws.",
+  "es": "Las cerillas cuestan un poco más, y quienes las fabrican conservan la mandíbula."
+ },
+ "te_annals_matches_inspected_desc": {
+  "en": "The match factories have washrooms, a dentist and an inspector who sends word before he comes.",
+  "es": "Las fábricas de cerillas tienen lavabos, un dentista y un inspector que avisa antes de ir."
+ },
+ "te_annals_matches_left_desc": {
+  "en": "White phosphorus is still used in the match factories.",
+  "es": "El fósforo blanco se sigue usando en las fábricas de cerillas."
+ },
+ "te_annals_means_test_desc": {
+  "en": "Patients are asked what they earn before anyone asks what hurts.",
+  "es": "A los enfermos se les pregunta cuánto ganan antes de preguntarles qué les duele."
+ },
+ "te_annals_moresnet_divided_desc": {
+  "en": "The line runs through the village, and half of the mine is ours.",
+  "es": "La línea atraviesa el pueblo, y la mitad de la mina es nuestra."
+ },
+ "te_annals_moresnet_taken_desc": {
+  "en": "The zinc mine that nobody owned has an owner now.",
+  "es": "La mina de zinc que no era de nadie ya tiene dueño."
+ },
+ "te_annals_no_sunday_desc": {
+  "en": "The factories never stop, and families have no day of rest together.",
+  "es": "Las fábricas no paran nunca, y las familias no tienen un día de descanso juntas."
+ },
+ "te_annals_officials_gone_desc": {
+  "en": "The officials whom the commission named have been dismissed.",
+  "es": "Los funcionarios que nombró la comisión han sido destituidos."
+ },
+ "te_annals_oilseed_estates_desc": {
+  "en": "Companies bought the cleared land and run it as estates.",
+  "es": "Unas compañías compraron la tierra desbrozada y la explotan como grandes fincas."
+ },
+ "te_annals_oilseed_farms_desc": {
+  "en": "The state grows peanuts here on a great scale.",
+  "es": "El Estado cultiva aquí cacahuetes a gran escala."
+ },
+ "te_annals_one_register_desc": {
+  "en": "Every family has a surname now, chosen from the state's own list.",
+  "es": "Toda familia tiene ya un apellido, elegido de la lista del propio Estado."
+ },
+ "te_annals_open_road_desc": {
+  "en": "Cars may go as fast as they can, and some of them do.",
+  "es": "Los automóviles pueden ir tan deprisa como den de sí, y algunos lo hacen."
+ },
+ "te_annals_own_losses_desc": {
+  "en": "Those who lost their homes in the war were told to manage by themselves.",
+  "es": "A quienes perdieron su casa en la guerra se les dijo que se las arreglaran solos."
+ },
+ "te_annals_own_names_desc": {
+  "en": "Every family has a surname now, in whatever language it speaks.",
+  "es": "Toda familia tiene ya un apellido, en la lengua que hable."
+ },
+ "te_annals_red_flag_desc": {
+  "en": "Cars follow a man on foot, and the trains are faster.",
+  "es": "Los automóviles van detrás de un hombre a pie, y los trenes son más rápidos."
+ },
+ "te_annals_scheme_agreed_desc": {
+  "en": "The clergy have stopped opposing the health bill.",
+  "es": "El clero ha dejado de oponerse al proyecto de ley de sanidad."
+ },
+ "te_annals_scheme_unchanged_desc": {
+  "en": "The government stands by its health bill against the clergy.",
+  "es": "El gobierno mantiene su proyecto de ley de sanidad frente al clero."
+ },
+ "te_annals_shared_burden_desc": {
+  "en": "Those who kept their property through the war pay half its value to those who lost theirs.",
+  "es": "Quienes conservaron sus bienes durante la guerra pagan la mitad de su valor a quienes perdieron los suyos."
+ },
+ "te_annals_sixth_day_desc": {
+  "en": "Everybody rests on the same day, once in six.",
+  "es": "Todos descansan el mismo día, uno de cada seis."
+ },
+ "te_annals_stood_alone_desc": {
+  "en": "The government threw out the commission's report, and it is being read abroad.",
+  "es": "El gobierno rechazó el informe de la comisión, y en el extranjero se está leyendo."
+ },
+ "te_annals_to_the_right_desc": {
+  "en": "Cars and trucks cross the border without changing sides.",
+  "es": "Los automóviles y camiones cruzan la frontera sin cambiar de lado."
+ },
+ "te_annals_trial_plot_desc": {
+  "en": "Our agricultural officers are finding out what grows here.",
+  "es": "Nuestros peritos agrícolas están averiguando qué crece aquí."
+ },
+ "te_annals_written_off_desc": {
+  "en": "The government spent a fortune on peanuts and has none to show.",
+  "es": "El gobierno se gastó una fortuna en cacahuetes y no tiene ninguno que enseñar."
  },
  "te_antarctic_station_heroic_desc": {
   "en": "Our station on the Antarctic ice carries on the work of the first winterers, whose names the world still knows.",

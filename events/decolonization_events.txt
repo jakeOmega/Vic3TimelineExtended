@@ -5783,8 +5783,8 @@ decolonization_events.406 = {
 # ============================================================================
 # WARS OF INDEPENDENCE (70-80)
 # A colony declares independence (.70): concede, negotiate or fight. Fight
-# forms the rebels, who open their play against us the next day (.71) and
-# are at war with us some three weeks later. It ends in Order Restored
+# forms the rebels, who raise an army and are at war with us the next day
+# (.71). It ends in Order Restored
 # (.72), The Flag Comes Down (.73) or, after talks (.80 opens them from the
 # panel), the Accords (.76). The great powers take sides (.74 anti-colonial,
 # .79 pro-colonial), a long war can break the home front (.75), and the
@@ -5925,8 +5925,7 @@ decolonization_events.70 = {
 		decol_iw_choice_negotiate = yes
 	}
 
-	# Fight: the rebels form, and their play against us becomes a war in some
-	# three weeks. No gate
+	# Fight: the rebels form, and are at war with us the next day. No gate
 	# but a free record (three wars at once), in a collapse too, from its first
 	# territory (owner, 2026-12-28).
 	option = {
@@ -6055,7 +6054,9 @@ decolonization_events.70 = {
 	}
 }
 
-# Event 71: the war begins, the day after Fight (hidden).
+# Event 71: the war begins, the day after Fight (hidden). It looks again every
+# three days until the war is seen or the record's 60 days are up: has_war_with
+# may not read true on the day, and no play opens while we are in another.
 decolonization_events.71 = {
 	type = country_event
 	hidden = yes
@@ -6065,6 +6066,16 @@ decolonization_events.71 = {
 		decol_iw_open_war = { N = 1 }
 		decol_iw_open_war = { N = 2 }
 		decol_iw_open_war = { N = 3 }
+		if = {
+			limit = {
+				OR = {
+					decol_iw_slot_war_due = { N = 1 }
+					decol_iw_slot_war_due = { N = 2 }
+					decol_iw_slot_war_due = { N = 3 }
+				}
+			}
+			trigger_event = { id = decolonization_events.71 days = 3 }
+		}
 	}
 }
 
@@ -6362,6 +6373,13 @@ decolonization_events.74 = {
 					in_default = yes
 				}
 				factor = 0
+			}
+			# No pact binds us to rebels, and the metropole has the bomb (the AI's fear of nuclear war, nuclear.md).
+			modifier = {
+				trigger = {
+					scope:decol_iw_gp_metropole = { nd_believed_armed = yes }
+				}
+				factor = 0.05
 			}
 		}
 		scope:decol_iw_gp_rebels = {

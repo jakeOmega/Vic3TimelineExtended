@@ -246,6 +246,11 @@ class RewardTests(unittest.TestCase):
 
     def test_milestone_reward_is_modifier_only(self):
         body = _block(EFFECTS, "sr_apply_milestone_reward_base")
+        # A space agency's part goes through an event whose body adds only what is missing (te_io_sa_rewards), so again is harmless.
+        shared = re.search(r"limit = \{ has_variable = te_io_saq_\$MILESTONE\$ \}\s+custom_tooltip = te_io_sa_part_tt\s+"
+                           r"trigger_event = \{ id = te_io_events\.14 \}", body)
+        self.assertIsNotNone(shared)
+        body = body.replace(shared.group(0), "").replace("else_if", "if")
         effects = set(re.findall(r"\b(\w+)\s*=", body)) - {"if", "else", "limit", "has_variable", "name"}
         self.assertEqual(effects, {"add_modifier"})
 

@@ -45,11 +45,17 @@ BY_HAND = (
     "localization/english/te_late_start_china_l_english.yml",
     "localization/english/te_ecw_l_english.yml",
     "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml", "localization/english/te_ls_notes_l_english.yml",
-    "localization/english/te_ls_told_l_english.yml",
+    "localization/english/te_late_start_titles_l_english.yml", "localization/english/te_ls_told_l_english.yml", "localization/english/te_ls_canada_l_english.yml",
+    "localization/english/te_ls_terms_l_english.yml", "localization/english/te_ls_india_l_english.yml",
+    "localization/english/te_ls_comecon_l_english.yml", "localization/english/te_ls_orgs_l_english.yml",
     "localization/english/te_ecw_quarrels_l_english.yml",
     "localization/english/te_ecw_fifties_l_english.yml",
     "common/character_templates/te_meaf46_characters.txt",
     "common/country_definitions/zz_te_meaf46_countries.txt",
+    "common/country_definitions/zz_te_annals46_countries.txt",
+    "localization/english/te_annals46_l_english.yml",
+    "common/character_templates/zz_te_crown46_people.txt",
+    "localization/english/te_crown46_l_english.yml",
     "localization/english/te_meaf46_l_english.yml",
     "common/character_templates/te_asia46_characters.txt",
     "common/country_definitions/te_asia46_countries.txt",
@@ -150,6 +156,22 @@ class AmericanZoneTest(unittest.TestCase):
         joins = self.read("common/scripted_effects/te_late_start_settlements.txt").split("te_late_start_join_western_zones = {")[1].split("\n}")[0]
         self.assertLess(joins.index("annex = c:GUK"), joins.index("te_ls_leave_treaties = { WITH = c:GBR ARTICLE = transit_rights }"))
         self.assertLess(joins.index("ARTICLE = transit_rights"), joins.index("TAG = GFR"))
+
+    def test_the_ways_to_the_sea_outlast_the_century(self):
+        """An AI may leave a treaty once its binding years are over, and a landlocked country then can't trade."""
+        text = self.read("common/history/treaties/te_late_start_treaties.txt")
+        ends = {}
+        for treaty in text.split("create_treaty = {")[1:]:
+            if "article = transit_rights" in treaty or "te_late_start_treaty_swiss_fleet" in treaty:
+                since, years = (re.search(rf"{key} = (?:\{{ years = )?(\d+)", treaty)[1] for key in ("entered_into_force_on", "binding_period"))
+                ends[re.search(r"name = te_late_start_treaty_(\w+)", treaty)[1]] = int(since) + int(years)
+        self.assertEqual(11, len(ends))
+        self.assertEqual({}, {name: end for name, end in ends.items() if end <= 2000})
+        # tools/build_ties.py counts the same eleven for the yearly log line
+        counted = self.read("common/scripted_effects/te_late_start_ties.txt").split("te_late_start_count_ways_out = {")[1]
+        self.assertEqual(len(ends), counted.count("te_late_start_count_tie = {"))
+        # The American zone's treaty ends when it takes in Britain's zone, and with it Hamburg
+        self.assertRegex(counted, r"limit = \{ exists = c:GUK \}\s+te_late_start_count_tie = \{ FIRST = GBR SECOND = GUS ")
 
     def test_only_the_overlords_reason_to_take_a_market_back_differs_from_vanilla(self):
         """After a vanilla patch (python3 vanilla_parsed.py build) this fails if Grant Own Market changed: copy it again."""
@@ -1264,7 +1286,10 @@ class FormationsTest(unittest.TestCase):
                 else:
                     self.assertEqual(["=", {"is_ai": ["=", "no"], "te_ai_may_found_unions": ["=", "yes"]}], candidate.pop("OR"))
                 if tag == "GER":
+                    self.assertEqual(["=", {"NOT": ["=", {"c:LUX": ["?=", "this"]}]}], mine.pop("potential"))
                     self.assertEqual(["=", {"has_modifier": ["=", "te_ls_occupation_statute"]}], candidate.pop("NOT"))
+                if tag == "ITA":
+                    self.assertEqual(["?=", "this"], mine["potential"][1]["NOR"][1].pop("c:TRE"))
                 self.assertEqual(theirs, mine)
 
 
@@ -1395,6 +1420,31 @@ class SystemsTest(unittest.TestCase):
         self.assertGreater(after["RUS"], 1.05 * after["GBR"])
         self.assertLess(after["ITA"], 0.9 * 576)  # a major power needs 2.5 times the average, and keeps its rank at 0.9 of that
 
+    def test_a_lost_colony_and_suez_cost_prestige(self):
+        """Ten colonies, each Britain's or a subject's on the first day in a part of half a million people or more, and each once.
+        Suez costs more than any of them (docs/systems_method.md, "Standing")."""
+        effects = (MOD / "common/scripted_effects/te_ls_standing.txt").read_text(encoding="utf-8-sig")
+        watched = re.findall(r"te_ls_watch_colony = \{ LAND = STATE_(\w+) COLONY = (\w+) POINTS = (\d+) FRIENDLY = (\d+) \}", effects)
+        self.assertEqual((10, 10), (len({land for land, *_ in watched}), len({name for _, name, *_ in watched})))
+        states = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/states").glob("*.txt"))
+        british = {"GBR", "HND", "BUR", "CEY", "SUD"}
+        for land, name, points, friendly in watched:
+            owners = re.findall(r"country = c:(\w+)", re.search(rf"\ts:STATE_{land} = \{{.*?\n\t\}}", states, re.S)[0])
+            self.assertTrue(british & set(owners), name)
+            self.assertLess(int(friendly), int(points), name)
+        suez = (MOD / "events/te_meaf46_suez_events.txt").read_text(encoding="utf-8-sig")
+        self.assertGreater(max(int(n) for n in re.findall(r"te_ls_pay_for_suez = \{ POINTS = (\d+) \}", suez)), max(int(p) for _, _, p, _ in watched))
+        modifiers = (MOD / "common/static_modifiers/te_late_start_modifiers.txt").read_text(encoding="utf-8-sig")
+        for name in ("te_late_start_empire_lost", "te_late_start_after_suez"):
+            self.assertRegex(modifiers, rf"(?m)^{name} = \{{\n\ticon = \S+\n\tcountry_prestige_mult = -0\.01\n\}}")
+
+    def test_the_soviet_bonus_fades_before_it_would_end(self):
+        """Given for 120 months on January 1, 1946, it must still be there on the pulse that puts the fading one in its place."""
+        effects = (MOD / "common/scripted_effects/te_ls_standing.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("game_date >= 1955.12.1\n", effects)
+        self.assertLess(effects.index("remove_modifier = te_late_start_took_berlin"),
+                        effects.index("add_modifier = { name = te_late_start_took_berlin months = 120 is_decaying = yes }"))
+
     def test_rebellions_under_way_have_their_movement_and_land(self):
         """Each rebel movement is made on day one and seated in February, on land the country holds."""
         begun = re.findall(r"te_late_start_rebellion_of = \{ TAG = (\w+) CULTURE = (\w+) STATE = STATE_(\w+)", self.effects)
@@ -1499,6 +1549,20 @@ class SystemsTest(unittest.TestCase):
         shaken = set(re.findall(r"te_late_start_shake_empire = { TAG = (\w+)", self.pulse))
         self.assertEqual({"GBR", "FRA", "NET"}, shaken)
         self.assertEqual(shaken | {"USA"}, {tag for tag, known in self.known.items() if "decolonization" in known})
+
+    def test_the_peoples_of_frances_colonies_open_lower(self):
+        """Not those of the four old colonies, citizens since 1848; docs/systems_method.md, "The peoples of France's colonies"."""
+        start = re.search(r"te_late_start_colonial_peoples_start = (-?\d+)",
+                          (MOD / "common/script_values/te_late_start_values.txt").read_text(encoding="utf-8-sig"))
+        self.assertEqual("-15", start[1])
+        body = re.search(r"^te_late_start_colonial_peoples = \{(.*?)^\}", self.effects, re.M | re.S)[1]
+        self.assertEqual({"WEST_INDIES", "GUAYANA", "INDIAN_OCEAN_TERRITORY"}, set(re.findall(r"state_region = s:STATE_(\w+)", body)))
+        opening = self.pulse[self.pulse.index("te_late_start_selfcheck_start = {"):self.pulse.index("te_late_start_selfcheck_month = {")]
+        self.assertIn("te_late_start_colonial_peoples = yes", opening)
+        self.assertIn("te_late_start_check_colonial_peoples = yes", self.pulse)
+        # It takes back what separation of church and state gives, so France has that law and the other empires don't
+        separated = {tag for tag in ("FRA", "GBR", "NET", "BEL") if "law_total_separation" in self.laws[tag].values()}
+        self.assertEqual({"FRA"}, separated)
 
     def test_every_service_with_a_network_has_its_law(self):
         services = set(re.findall(r"te_late_start_(?:plant_network|train_spies) = { TAG = (\w+)", self.effects))
@@ -1694,7 +1758,10 @@ class PartyRuleTest(unittest.TestCase):
     COOPERATIVES = "law_cooperative_ownership"
     VETOED = {COOPERATIVES: "te_late_start_keeps_the_plan", "law_protected_speech": "te_late_start_party_is_firm",
               **dict.fromkeys(("law_right_of_assembly", "law_labour_suffrage", "law_universal_suffrage", "law_census_voting",
-                               "law_wealth_voting", "law_landed_voting"), "te_late_start_party_is_firm")}
+                               "law_wealth_voting", "law_landed_voting"), "te_late_start_party_is_firm"),
+              **dict.fromkeys(("law_state_eugenics_program", "law_feudal_contracts"), "te_ecw_is_communist"),
+              "law_communal_child_rearing": "te_late_start_stalin_rules",
+              **dict.fromkeys(("law_interventionism", "law_laissez_faire"), "te_ecw_zone_keeps_its_plan")}
 
     @staticmethod
     def leaders() -> list[dict[str, str]]:
@@ -1727,8 +1794,10 @@ class PartyRuleTest(unittest.TestCase):
         for law, trigger in self.VETOED.items():
             with self.subTest(law):
                 self.assertIn(f"INJECT:{law} = {{\n\tai_will_do = {{\n\t\tNOT = {{ {trigger} = yes }}\n", ours)
-                self.assertNotIn("ai_will_do", laws[law][1])
+                self.assertNotIn("ai_will_do", laws[law][1] if law in laws else [])
+                self.assertTrue(law in laws or any(re.search(rf"^{law} = \{{", text, re.M) for text in texts.values()))
                 for name, text in texts.items():
+                    self.assertNotIn(f"\nREPLACE:{law} = {{", text, name)      # a REPLACE anywhere would drop the INJECT
                     for held in re.findall(rf"^(?:\w+:)?{law} = \{{.*?^\}}", text, re.S | re.M):
                         self.assertNotIn("ai_will_do", held, name)
 

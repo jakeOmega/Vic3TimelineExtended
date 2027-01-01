@@ -27,6 +27,11 @@ What is in it:
   `tools/build_parties.py` ([docs/parties_method.md](docs/parties_method.md)).
 - **How the American states lean:** `data/us_leanings.csv`, from the vote of 2024, written by `tools/build_leanings.py`
   ([docs/leanings_method.md](docs/leanings_method.md)).
+- **Whose towns keep their clergy:** `data/religious_practice.csv`, from how many people worship every week, written by
+  `tools/build_town_faith.py` ([docs/town_faith_method.md](docs/town_faith_method.md)).
+- Who gets the first jobs as the game starts, and why some minorities open without work: [docs/first_jobs.md](docs/first_jobs.md).
+- **What the American states' people have learned:** `data/graduates.csv`, from how many have a degree, written by `tools/build_graduates.py`
+  ([docs/graduates_method.md](docs/graduates_method.md)).
 - **Flags:** `data/flags/`, 135 flags that vanilla lacks or has in an older version, drawn by `tools/build_flags.py`.
 - **People:** `data/people/`, by province from censuses and Eurostat, held to the UN's totals for January 1, 2026, with their
   cultures and faiths ([docs/population_method.md](docs/population_method.md)) and the UN's ages and sexes for the main mod's
@@ -51,10 +56,11 @@ What is in it:
 - **Rebellions:** nine that were being fought that day, among them Myanmar's, al-Shabaab's and JNIM's. Needs the main mod's
   Rebellions on ([docs/rebellions_method.md](docs/rebellions_method.md)).
 - **Nuclear weapons:** the nine arsenals as SIPRI counts them, one warhead for about 30 real ones, with missile fields and submarines
-  (`common/scripted_effects/te_modern_start_forces.txt`). The AI keeps them, adds at most half and never strikes first before 2036, and no other AI
+  (`common/scripted_effects/te_modern_start_forces.txt`). The AI keeps them, adds at most half and seldom strikes first, by the main mod's rule, and no other AI
   country builds a bomb before then (`common/script_values/zz_te_modern_start_forces_values.txt`).
-- **EU and NATO:** a trade league of 27 led by Germany, held together for 20 years by leverage and the European Treaties modifier,
-  whose euro members adopt the shared currency in February, and a
+- **EU and NATO:** a union by treaty of 27 (the main mod's Diplomatic Framework) led by Germany, with a shared market and no new members before 2028.
+  Leverage and the European Treaties modifier still hold it for 20 years, until a test game shows it can do without,
+  whose euro members adopt the shared currency on the first day, and a
   defense treaty between the United States and each NATO ally, Japan, South Korea, Australia and the Philippines.
 - **Wars:** Russia and Ukraine, and Sudan's two governments, are at war as the campaign opens.
 - **UN, climate, space and expectations:** the UN with its members, permanent five and conventions, 1.4 °C of warming, who did what
@@ -70,7 +76,7 @@ What is in it:
 - **Country selection screen:** a paragraph about each of the 202 countries as it stood that day. A country new to the map needs one
   ([docs/country_intros_method.md](docs/country_intros_method.md)).
 - **Relations and embargoes:** who was on good or bad terms, and who kept sanctions on whom ([docs/ties_method.md](docs/ties_method.md)).
-- **AI limits:** the AI founds no unions such as Bharat or a Balkan Federation before 2046, and no regional ones such as the Atlantic
+- **AI limits:** the AI founds no unions such as a Balkan Federation before 2046, and no regional ones such as the Atlantic
   Union before 2036 (`te_start_date_triggers.txt`). `common/country_formation/` does the same for Scandinavia, Yugoslavia and
   Turkestan. The AI founds no power blocs before 2036 either, and `common/defines/` keeps members from leaving one over trifles.
   Players may found a bloc or a unified market at any time.
@@ -79,6 +85,7 @@ What is in it:
   Regional unions then ask for the main mod's ten years of partnership as well; the EU's years since 1993 count
   (`common/scripted_triggers/00_a_te_modern_start_union_triggers.txt`). India, Indonesia, China, the Balkans, Scandinavia and
   Yugoslavia wait for the year alone, and only for supporters: whoever holds enough of the land may form the country at once.
+  India, Indonesia and China themselves never see the main mod's formation of the same name: it would only swap the tag (BHT, IDN, CHI).
   The year is a choice, the one of the AI's other limits.
 - **Country selection screen:** `gui/multiplayer_lobby_types.gui` is vanilla's file without the Unique Journal Entries it lists under
   a country's description, which are the 1800s' (Russia's Emperor and Autocrat, for one). After a game patch, copy vanilla's
@@ -88,14 +95,14 @@ What is in it:
   ([docs/old_events_method.md](docs/old_events_method.md)).
 
 `common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (nine
-as the campaign opens, two in February, three in April 2026) and a census of every country each month of the first year
+as the campaign opens, five in February, three in April 2026) and a census of every country each month of the first year
 (`TE_MODERN_START census`). The forces' own file and event add one line as the campaign opens (the arsenals), one on January 6
-(the armies at the front) and four in April (arsenals kept, no nuclear use, no new nuclear countries, missile fields). The supply ships add one in February and in
+(the armies at the front) and four in April (arsenals kept, no nuclear use, no new nuclear countries, missile fields). The supply ships add one in April and in
 September, and the air forces and the rebellions one each in February, when the main mod has those systems on.
 
 The files under `common/history` are written by `tools/`, from the tables in `data/`. Run them in this order:
 `build_map.py`, `build_nations.py`, `build_people.py`, `build_population.py`, `build_ages.py`, `build_money.py`, `build_budgets.py`,
-`build_economy.py` (about four minutes, on eight processes), `build_supply_ships.py`. `build_systems.py`, `build_flags.py`, `build_luminaries.py`, `build_air_forces.py`, `build_aid.py`, `build_research.py`, `build_parties.py` and `build_leanings.py` can run at any time; the last two need no game files.
+`build_economy.py` (about four minutes, on eight processes), `build_supply_ships.py`. `build_systems.py`, `build_flags.py`, `build_luminaries.py`, `build_air_forces.py`, `build_aid.py`, `build_research.py`, `build_parties.py`, `build_leanings.py`, `build_town_faith.py` and `build_graduates.py` can run at any time; the last four need no game files.
 `VIC3_BASE_GAME` names the game's folder. The tool for war damage is still a copy of the 1946 start's and has no table here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.
 
 ## Working on it side by side

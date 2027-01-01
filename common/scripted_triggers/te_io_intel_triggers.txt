@@ -1,0 +1,100 @@
+﻿# ============================================================================
+# SHARED INTELLIGENCE: triggers
+# (docs/systems/mod_systems/shared_intelligence.md)
+# ============================================================================
+
+# The organization's members pool what their agencies know (purpose 9). Scope: organization.
+te_io_is_intel = { te_io_does = { K = 9 } }
+# The country has the ministry a seat asks for. Scope: country.
+te_io_si_service = { has_law_or_variant = law_type:law_ministry_of_intelligence_and_security }
+
+# ---- membership ----------------------------------------------------------------
+# Asked by the covert operations of every country, so it reads the country's own list of seats (te_io_in, te_io_refresh).
+# Scope: country.
+te_io_si_member = {
+	te_io_on = yes
+	has_variable_list = te_io_in
+	any_in_list = {
+		variable = te_io_in
+		te_io_is_intel = yes
+	}
+}
+# It shares a pool with $C$. Scope: country.
+te_io_si_fellow = {
+	te_io_on = yes
+	has_variable_list = te_io_in
+	any_in_list = {
+		variable = te_io_in
+		te_io_is_intel = yes
+		is_target_in_variable_list = { name = te_io_m target = $C$ }
+	}
+}
+# $T$'s fellow members watch for the country: it was caught in one of them (te_io_si_al), or they act against it (motion 5).
+# Scope: country, the operator.
+te_io_si_watched = {
+	save_temporary_scope_as = te_io_si_w
+	$T$ = {
+		te_io_si_member = yes
+		any_in_list = {
+			variable = te_io_in
+			te_io_is_intel = yes
+			save_temporary_scope_as = te_io_si_p
+			OR = {
+				scope:te_io_si_w = { var:te_io_si_al ?= scope:te_io_si_p }
+				var:te_io_ad ?= scope:te_io_si_w
+			}
+		}
+	}
+}
+# An AI country leaves $C$ alone: they share a pool, and a catch costs the seat. A rival is another matter. Scope: country.
+te_io_si_spares = {
+	te_io_si_fellow = { C = $C$ }
+	NOT = { has_diplomatic_pact = { who = $C$ type = rivalry } }
+}
+# It shares everything, and not half (te_io_si_sgui). Scope: country.
+te_io_si_open = { NOT = { has_variable = te_io_si_guard } }
+
+# ---- the page and founding -------------------------------------------------------
+te_io_btn_intel = {
+	trigger_if = {
+		limit = { scope:te_io_o = { te_io_is_intel = yes } }
+		custom_tooltip = {
+			text = te_io_need_covert
+			te_covert_warfare_on = yes
+		}
+		custom_tooltip = {
+			text = te_io_need_service
+			te_io_si_service = yes
+		}
+	}
+}
+# The country has a seat in the organization on its page. Scope: country.
+te_io_si_seated = {
+	has_variable = te_io_vo
+	save_temporary_scope_as = te_io_si_w
+	var:te_io_vo = {
+		has_variable_list = te_io_m
+		is_target_in_variable_list = { name = te_io_m target = scope:te_io_si_w }
+	}
+}
+# While both rules are on, agencies share through an organization and no new pact is signed
+# (intelligence_sharing_pact, extra_treaty_articles.txt). One in force runs on until its treaty ends. Scope: country.
+te_io_si_no_pact = {
+	custom_tooltip = {
+		text = te_io_si_pact_closed
+		NAND = {
+			te_io_on = yes
+			te_covert_warfare_on = yes
+		}
+	}
+}
+
+# ---- the AI ----------------------------------------------------------------------
+# An AI country with an agency worth sharing may found one.
+te_io_si_ai_would = {
+	te_covert_warfare_on = yes
+	te_io_si_service = yes
+	te_io_tech_for = { K = 9 }
+	te_io_free_for = { K = 9 }
+	te_ta_intelligence_share >= te_io_si_ai_share
+}

@@ -1,0 +1,16 @@
+debug_log = "QA ran: leave"
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			te_io_is_agency = yes
+			var:te_io_f ?= c:GBR
+		}
+		save_scope_as = te_io_o
+		if = {
+			limit = { has_variable = te_io_sah }
+			var:te_io_sah = { save_scope_as = te_io_c }
+			te_io_leave = yes
+		}
+	}
+}

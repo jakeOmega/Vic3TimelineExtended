@@ -54,16 +54,27 @@ class ModernStartForcesTest(unittest.TestCase):
     def test_replaced_script_values_exist_in_the_main_mod_and_sort_after_it(self):
         main = {path.name: read(path) for path in (REPO / "common" / "script_values").glob("*.txt")}
         replaced = [name for name in re.findall(r"^(\w+) = \{", self.values, flags=re.M) if not name.startswith("te_modern_start_")]
-        self.assertEqual(5, len(replaced))
+        self.assertEqual(6, len(replaced))
         for name in replaced:
             files = [file for file, text in main.items() if re.search(rf"^{name} = ", text, flags=re.M)]
             self.assertEqual(1, len(files), name)
             self.assertLess(files[0], "zz_te_modern_start_forces_values.txt")
 
-    def test_ai_adds_at_most_half_to_a_start_arsenal_before_2036(self):
+    def test_ai_adds_a_twentieth_a_year_and_at_most_half_before_2036(self):
         cap = re.search(r"^nuclear_ai_stockpile_cap = \{\n(.*?)^\}", self.values, flags=re.M | re.S)[1]
         self.assertRegex(cap, r"\thas_variable = te_modern_start_arsenal\s+game_date < 2036\.1\.1\s+\}\s+max = \{\s+"
-                              r"value = var:te_modern_start_arsenal\s+multiply = 1\.5\s+floor = yes\s+\}")
+                              r"value = year\s+subtract = 2026\s+multiply = 0\.05\s+add = 1\s+max = 1\.5\s+"
+                              r"multiply = var:te_modern_start_arsenal\s+floor = yes\s+\}")
+        # The review never trims below what the cap lets it build.
+        line = re.search(r"^nd_taboo_ai_reduce_line_value = \{\n(.*?)^\}", self.values, flags=re.M | re.S)[1]
+        self.assertIn("min = nuclear_ai_stockpile_cap", line)
+
+    def test_nobody_opens_with_a_warhead_s_plutonium(self):
+        hydrogen = set(re.findall(r"c:(\w+) \?= \{ set_variable = \{ name = nd_hydrogen_fielded", self.script))
+        stores = re.findall(r"te_modern_start_plutonium = \{ TAG = (\w+) .* STORE = ([\d.]+) \}", self.script)
+        self.assertEqual(set(WARHEADS), {tag for tag, _ in stores})
+        for tag, store in stores:
+            self.assertLess(float(store), 0.4 if tag in hydrogen else 1, tag)
 
     def test_replaced_script_values_keep_the_main_mods_numbers(self):
         taboo = read(REPO / "common" / "script_values" / "nuclear_taboo_values.txt")
@@ -71,17 +82,27 @@ class ModernStartForcesTest(unittest.TestCase):
             number = re.search(rf"^{name} = ([\d.]+)", taboo, flags=re.M)[1]
             self.assertRegex(self.values, rf"{name} = \{{\n\tvalue = {re.escape(number)}\n")
 
-    def test_ai_does_not_strike_first(self):
-        """The hold rests on the main mod's countdowns: their names, and where the AI's judgment and the event read them."""
-        opening = self.script.split("te_modern_start_forces_opening = {")[1].split("\n}")[0]
-        effects = read(REPO / "common" / "scripted_effects" / "nuclear_deterrence_effects.txt")
+    def test_first_strikes_are_left_to_the_main_mods_rare_decision(self):
+        """No hold of ours is left, and the Monopoly Window can neither strike nor threaten past the main mod's rule and our hold on threats."""
+        for path in (MOD / "common").rglob("*forces*.txt"):
+            for name in ("nd_monopoly_window_months", "nd_first_use_cooldown", "te_modern_start_no_first_use_months"):
+                self.assertNotIn(name, read(path), path.name)
+        window = read(REPO / "events" / "nuclear_incident_events.txt").split("\nnuclear_incident.50 = {")[1].split("\n}\n")[0]
+        ultimatum, strike = window.split("name = nuclear_incident.50.b")[1].split("name = nuclear_incident.50.c")
+        self.assertRegex(ultimatum, r"NOT = \{ nd_ai_would_issue_ultimatum = \{ TARGET = scope:nd_mw_enemy \} \}\s*\}\s*factor = 0")
+        self.assertRegex(strike, r"base = 0\s*modifier = \{\s*trigger = \{ nd_ai_nuclear_use_justified")
         triggers = read(REPO / "common" / "scripted_triggers" / "nuclear_deterrence_triggers.txt")
-        for name, reader in (("nd_monopoly_window_months", "nd_monopoly_window_eligible"),
-                             ("nd_first_use_cooldown", "nd_ai_nuclear_use_justified")):
-            self.assertIn(f"set_variable = {{ name = {name} value = te_modern_start_no_first_use_months }}", opening)
-            self.assertIn(f"nd_tick_countdown = {{ VAR = {name} }}", effects)
-            body = re.search(rf"^{reader} = \{{\n(.*?)^\}}", triggers, flags=re.M | re.S)[1]
-            self.assertRegex(body, rf"NOT = \{{\s*has_variable = {name}\s*\}}")
+        self.assertRegex(triggers, r"\nnd_ai_would_issue_ultimatum = \{\n\tnd_ai_would_warn = ")
+        justified = re.search(r"^nd_ai_nuclear_use_justified = \{\n(.*?)^\}", triggers, flags=re.M | re.S)[1]
+        self.assertIn("has_variable = nd_ai_first_use_on", justified)
+
+    def test_the_odds_are_logged_with_the_country_as_root(self):
+        """is_losing_war_against reads root, so the log has to run from an event."""
+        pulse = read(MOD / "common/on_actions/zz_te_modern_start_forces_on_actions.txt")
+        self.assertIn("trigger_event = { id = te_modern_start_forces.3 }", pulse)
+        self.assertNotIn("te_modern_start_nuclear_odds", pulse)
+        self.assertIn("te_modern_start_nuclear_odds = yes", read(MOD / "events/te_modern_start_forces_events.txt"))
+        self.assertRegex(read(REPO / "common/script_values/nuclear_first_use_values.txt"), r"(?m)^nd_ai_fu_month = ")
 
     def test_ai_threat_trigger_is_the_main_mods_with_the_hold_added(self):
         """The copy has to follow the main mod's trigger, and be read before it: the first definition of a trigger wins."""
@@ -96,7 +117,7 @@ class ModernStartForcesTest(unittest.TestCase):
         self.assertEqual(main.count("nd_dispute_war_with"), 2, "a third branch over a war needs the hold too")
 
     def test_armies_at_war_draft_on_their_own_scale(self):
-        held = re.findall(r"c:(\w+) \?= \{ add_modifier = \{ name = te_modern_start_men_already_called", self.script)
+        held = re.findall(r"c:(\w+) \?= \{\s+add_modifier = \{ name = te_modern_start_men_already_called", self.script)
         self.assertEqual(AT_WAR, set(held))
 
     def test_draft_is_cut_below_what_technologies_add(self):
@@ -125,14 +146,6 @@ class ModernStartForcesTest(unittest.TestCase):
         added = re.compile(r"\t# Added: .*\n\tOR = \{\n\t\tis_ai = no\n\t\tte_ai_may_found_unions = yes\n\t\}\n")
         self.assertEqual(1, len(added.findall(copy)))
         self.assertEqual(main, added.sub("", copy))
-
-    def test_the_hold_on_first_use_is_kept_up(self):
-        keep = self.script.split("te_modern_start_keep_nuclear_hold = {")[1].split("\n}")[0]
-        self.assertIn("is_ai = yes", keep)
-        for name in ("nd_monopoly_window_months", "nd_first_use_cooldown"):
-            self.assertIn(f"set_variable = {{ name = {name} value = 12 }}", keep)
-        pulse = "".join(read(p) for p in (MOD / "common/on_actions").glob("zz_te_modern_start_forces*.txt"))
-        self.assertLess(pulse.index("te_modern_start_forces_check = yes"), pulse.index("te_modern_start_keep_nuclear_hold = yes"))
 
     def test_armies_at_war_start_at_the_front(self):
         self.assertEqual(AT_WAR, {row["tag"] for row in self.rows if row["front"]})

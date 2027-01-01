@@ -700,8 +700,11 @@ class CapitalMarketTest(unittest.TestCase):
         unit = float(dict((k, v) for k, _, v in definitions(MODIFIERS)["te_mon_union_credit"])
                      ["state_capitalists_investment_pool_contribution_add"])
         key = "state_capitalists_investment_pool_contribution_add"
+        per_point = float(dict((k, v) for k, _, v in definitions(MODIFIERS)["financial_cycle_econ_contribution"])[key])
+        figures = Path("common/script_values/te_banking_phase_values.txt").read_text(encoding="utf-8-sig")
+        figures = figures[figures.index("banking_phase_contribution_pct = {"):]
         for phase in ("downturn", "panic"):
-            cut = float(dict((k, v) for k, _, v in definitions(MODIFIERS)[f"financial_cycle_phase_{phase}"])[key])
+            cut = per_point * float(re.search(rf"banking_phase_weight_{phase} multiply = (-?[\d.]+)", figures).group(1))
             self.assertLess(cut, 0)
             for tier in (2, 3, 4, 5):
                 leader = union(tier)
@@ -1205,6 +1208,7 @@ class RegulatorTest(unittest.TestCase):
         s = ScoreScript()
         s.stub_values["te_mon_credibility_c_own"] = 0.5
         s.stub_triggers["te_mon_union_leader_is_pressing"] = lambda scope: False
+        s.stub_values["te_mon_union_support"] = s.stub_values["te_mon_union_ai_adopt_at"] = 50
 
         def score(tier, law):
             holdout = union(tier).bloc.members[-1]

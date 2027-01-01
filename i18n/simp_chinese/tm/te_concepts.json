@@ -2996,8 +2996,8 @@
   "zh": "军队驻扎在殖民领地维持秩序，削弱了我们可用的军事投送能力。"
  },
  "colonial_overreach_tt": {
-  "en": "Imperial overreach (colonies vs. metropole size)",
-  "zh": "帝国过度扩张（殖民地与母国规模之比）"
+  "en": "Imperial overreach (people in colonies vs. people at home)",
+  "zh": "帝国过度扩张（殖民地人口与国内人口之比）"
  },
  "colonial_pressure_movement_radicalism_desc": {
   "en": "Colonial [concept_ch_instability] is radicalizing civil rights advocates, who see the empire's weakness as an opportunity for change.",
@@ -3544,8 +3544,8 @@
   "zh": "帝国过度扩张"
  },
  "concept_colonial_overreach_desc": {
-  "en": "The strain of holding more overseas colonies than the metropole can support. Once our colonial states outnumber our other states by too wide a margin, the excess drains [concept_colonial_stability] every month. A larger metropole can hold a larger empire.",
-  "zh": "持有的海外殖民地超出宗主本土所能支撑的程度所带来的压力。一旦我们的殖民地区数量超出其他地区过多，超出的部分每月都会消耗[concept_colonial_stability]。本土越大，能够维持的帝国就越大。"
+  "en": "The strain of holding larger colonies than the metropole can support. Once more people live in our colonies than in the rest of our country, it drains [concept_colonial_stability] every month. At twice as many it takes half of #v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!, and it never takes more than the full amount. The number and size of states do not matter.\\n\\nColonial [Concept('concept_subject','subjects')] add to the strain. We count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! of the people in a colony, or in a puppet or vassal overseas whose people are unlike ours. In a chartered company, or a protectorate of that kind, we count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!. Dominions add nothing.",
+  "zh": "持有的殖民地超出宗主本土所能支撑的程度所带来的压力。一旦住在我国殖民地的人口多于国内其他地区的人口，每月就会消耗[concept_colonial_stability]。达到两倍时扣除#v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!的一半，最多扣除这一全额，不会更多。地区的数量和大小无关紧要。\\n\\n殖民地[Concept('concept_subject','附属国')]会加重这一压力。殖民地，以及人民与我们不同的海外傀儡国或附庸国，其人口按#v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#!计入。特许公司，或同类的保护国，按#v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!计入。自治领不计。"
  },
  "concept_colonial_stability": {
   "en": "Colonial Stability",
@@ -14474,6 +14474,170 @@
  "tactical_nuke_aftermath_desc": {
   "en": "The aftermath of a tactical [concept_nuclear_strike].",
   "zh": "一次战术[concept_nuclear_strike]的后果。"
+ },
+ "te_annals_advisers": {
+  "en": "Foreign Advisers",
+  "zh": "外国顾问"
+ },
+ "te_annals_advisers_desc": {
+  "en": "Foreign advisers sit in our ministries and read the files.",
+  "zh": "外国顾问坐在我们的各部里查阅档案。"
+ },
+ "te_annals_asked_and_no_desc": {
+  "en": "The voters were asked, and they will go on driving on the left.",
+  "zh": "已经问过选民了，他们要继续靠左行驶。"
+ },
+ "te_annals_booklet": {
+  "en": "Spirits by Booklet",
+  "zh": "凭本购酒"
+ },
+ "te_annals_booklet_desc": {
+  "en": "Every bottle of spirits is stamped into its buyer's booklet, and a clerk adds it up.",
+  "zh": "每一瓶烈酒都要在买主的购酒本上盖章，再由一名办事员累计。"
+ },
+ "te_annals_child_grants_desc": {
+  "en": "The state pays families a little for each child.",
+  "zh": "国家按子女人数向家庭发一小笔钱。"
+ },
+ "te_annals_childless_tax_desc": {
+  "en": "People who have no children pay part of their wages for it.",
+  "zh": "没有子女的人要为此缴出一部分工资。"
+ },
+ "te_annals_cleared_land_desc": {
+  "en": "Local farmers have taken over the land cleared for peanuts.",
+  "zh": "当地农民接手了为种花生而开垦的土地。"
+ },
+ "te_annals_clearing": {
+  "en": "Bush Being Cleared",
+  "zh": "开垦灌木地"
+ },
+ "te_annals_clearing_desc": {
+  "en": "Tractors are clearing land here for peanuts, and the hands come from the farms nearby.",
+  "zh": "拖拉机正在这里为种花生清地，人手来自附近的农家。"
+ },
+ "te_annals_dry": {
+  "en": "A Dry Country",
+  "zh": "禁酒之国"
+ },
+ "te_annals_dry_desc": {
+  "en": "Spirits are banned. They are still to be had, at the back door and at a price.",
+  "zh": "烈酒遭到禁止。后门照样买得到，只是要出价钱。"
+ },
+ "te_annals_guano_bought_desc": {
+  "en": "Ships bring home fertilizer from an island that we pay to dig on.",
+  "zh": "船只从一座我们付钱开采的岛上运回肥料。"
+ },
+ "te_annals_guano_claimed_desc": {
+  "en": "Ships bring home fertilizer from an island of birds that we took.",
+  "zh": "船只从一座被我们占下的鸟岛运回肥料。"
+ },
+ "te_annals_hardship_fund_desc": {
+  "en": "A small fund helps the families whom the war left with least.",
+  "zh": "一笔小基金帮助战争中损失得最惨的家庭。"
+ },
+ "te_annals_licensed": {
+  "en": "Number Plates and Licenses",
+  "zh": "车牌与驾照"
+ },
+ "te_annals_licensed_desc": {
+  "en": "Every car has a number, and every driver has a paper to show.",
+  "zh": "每辆车都有号码，每个驾车人都有证件可出示。"
+ },
+ "te_annals_local_farmers_desc": {
+  "en": "The farmers here have been lent money for seed, tools and wells.",
+  "zh": "这里的农民得到了购置种子、农具和打井的贷款。"
+ },
+ "te_annals_matches_banned_desc": {
+  "en": "Matches cost a little more, and the people who make them keep their jaws.",
+  "zh": "火柴贵了一点，做火柴的人保住了下巴。"
+ },
+ "te_annals_matches_inspected_desc": {
+  "en": "The match factories have washrooms, a dentist and an inspector who sends word before he comes.",
+  "zh": "火柴厂有了盥洗室、一名牙医，还有一位来之前会先打招呼的检查员。"
+ },
+ "te_annals_matches_left_desc": {
+  "en": "White phosphorus is still used in the match factories.",
+  "zh": "火柴厂仍在使用白磷。"
+ },
+ "te_annals_means_test_desc": {
+  "en": "Patients are asked what they earn before anyone asks what hurts.",
+  "zh": "病人先被问挣多少钱，然后才有人问哪里疼。"
+ },
+ "te_annals_moresnet_divided_desc": {
+  "en": "The line runs through the village, and half of the mine is ours.",
+  "zh": "界线从村子中间穿过，矿的一半归了我们。"
+ },
+ "te_annals_moresnet_taken_desc": {
+  "en": "The zinc mine that nobody owned has an owner now.",
+  "zh": "那座无主的锌矿如今有了主人。"
+ },
+ "te_annals_no_sunday_desc": {
+  "en": "The factories never stop, and families have no day of rest together.",
+  "zh": "工厂永不停工，一家人没有共同的休息日。"
+ },
+ "te_annals_officials_gone_desc": {
+  "en": "The officials whom the commission named have been dismissed.",
+  "zh": "委员会点了名的官员已被撤职。"
+ },
+ "te_annals_oilseed_estates_desc": {
+  "en": "Companies bought the cleared land and run it as estates.",
+  "zh": "一些公司买下开垦出的土地，按大农场经营。"
+ },
+ "te_annals_oilseed_farms_desc": {
+  "en": "The state grows peanuts here on a great scale.",
+  "zh": "国家在这里大规模种植花生。"
+ },
+ "te_annals_one_register_desc": {
+  "en": "Every family has a surname now, chosen from the state's own list.",
+  "zh": "如今每个家庭都有姓了，是从国家拟定的名单里挑的。"
+ },
+ "te_annals_open_road_desc": {
+  "en": "Cars may go as fast as they can, and some of them do.",
+  "zh": "汽车能开多快就开多快，有些还真这么开。"
+ },
+ "te_annals_own_losses_desc": {
+  "en": "Those who lost their homes in the war were told to manage by themselves.",
+  "zh": "在战争中失去家园的人被告知自谋生路。"
+ },
+ "te_annals_own_names_desc": {
+  "en": "Every family has a surname now, in whatever language it speaks.",
+  "zh": "如今每个家庭都有姓了，讲什么语言就用什么语言起。"
+ },
+ "te_annals_red_flag_desc": {
+  "en": "Cars follow a man on foot, and the trains are faster.",
+  "zh": "汽车跟在步行者后面走，火车可就快多了。"
+ },
+ "te_annals_scheme_agreed_desc": {
+  "en": "The clergy have stopped opposing the health bill.",
+  "zh": "神职人员不再反对医疗议案。"
+ },
+ "te_annals_scheme_unchanged_desc": {
+  "en": "The government stands by its health bill against the clergy.",
+  "zh": "政府顶着神职人员的反对，坚持其医疗议案。"
+ },
+ "te_annals_shared_burden_desc": {
+  "en": "Those who kept their property through the war pay half its value to those who lost theirs.",
+  "zh": "财产熬过战争的人，把其价值的一半付给失去财产的人。"
+ },
+ "te_annals_sixth_day_desc": {
+  "en": "Everybody rests on the same day, once in six.",
+  "zh": "人人在同一天休息，每六天一次。"
+ },
+ "te_annals_stood_alone_desc": {
+  "en": "The government threw out the commission's report, and it is being read abroad.",
+  "zh": "政府把委员会的报告扔了出去，国外正在传阅。"
+ },
+ "te_annals_to_the_right_desc": {
+  "en": "Cars and trucks cross the border without changing sides.",
+  "zh": "汽车和卡车过境时不用换边行驶。"
+ },
+ "te_annals_trial_plot_desc": {
+  "en": "Our agricultural officers are finding out what grows here.",
+  "zh": "我们的农业官员正在摸索这里能长什么。"
+ },
+ "te_annals_written_off_desc": {
+  "en": "The government spent a fortune on peanuts and has none to show.",
+  "zh": "政府在花生上花了一大笔钱，什么也拿不出来。"
  },
  "te_antarctic_station_heroic_desc": {
   "en": "Our station on the Antarctic ice carries on the work of the first winterers, whose names the world still knows.",

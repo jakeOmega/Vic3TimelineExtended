@@ -491,6 +491,90 @@ class TestDeployment(unittest.TestCase):
                       " set_variable = { name = nd_crisis_dispute value = 2 } } }", body)
 
 
+class TestAICoercionIsRare(unittest.TestCase):
+    """Owner, 2026-12-31: the AI makes a threat that isn't in defence extremely rarely, and only when everything
+    about the situation favours it. The player's own action asks none of it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.triggers = strip_comments(read(TRIGGERS))
+        cls.favored = squash(block(cls.triggers, "nd_ai_coercion_favored"))
+
+    def test_every_threat_passes_one_of_the_two_gates(self):
+        self.assertIn("OR = { nd_ai_threat_is_defensive = { TARGET = $TARGET$ } nd_ai_coercion_favored = { TARGET = $TARGET$ } }",
+                      squash(block(self.triggers, "nd_ai_would_warn")))
+
+    def test_a_nearly_built_bomb_draws_no_threat_the_rule_forbids(self):
+        # A weight of 0 didn't hold: with no answer above 0 the Soviet AI still opened a crisis over Britain's bomb.
+        from test_nuclear_deterrence import option_body
+        events = strip_comments(read(ROOT / "events/nuclear_weapon_events.txt"))
+        for option, test in (("opt_a", "nd_ai_would_issue_ultimatum = { TARGET = scope:proliferating_country }"),
+                             ("opt_a_sabre", "nd_ai_upholds_nonproliferation = yes")):
+            body = option_body(events, "nuclear_weapon_events.18." + option)
+            self.assertIn("OR = { is_ai = no " + test + " }", squash(block(body, "trigger")), option)
+
+    def test_a_nearly_built_bomb_leaves_the_ai_an_answer(self):
+        # The answer open to everyone never weighs less than 1, so no option at 0 is ever picked.
+        from test_nuclear_deterrence import option_body
+        events = strip_comments(read(ROOT / "events/nuclear_weapon_events.txt"))
+        lobby = option_body(events, "nuclear_weapon_events.18.opt_d")
+        self.assertNotRegex(lobby, r"(?m)^\t\ttrigger = \{")
+        chance = squash(block(lobby, "ai_chance"))
+        self.assertNotIn("factor", chance)
+        base = int(re.search(r"base = (\d+)", chance)[1])
+        cuts = [int(n) for n in re.findall(r"add = (-\d+)", chance)]
+        self.assertGreaterEqual(base + sum(cuts), 1)
+
+    def test_only_defence_is_exempt(self):
+        body = squash(block(self.triggers, "nd_ai_threat_is_defensive"))
+        self.assertEqual(re.findall(r"(nd_\w+) = \{ (?:TARGET|ENEMY)", body),
+                         ["nd_dispute_guarantee_against", "nd_dispute_peacetime_strike_by", "nd_enemy_threatens_existence",
+                          "nd_enemy_threatens_existence_in_play", "nd_core_threatened_by"])
+
+    def test_what_must_favour_it(self):
+        for line in ("has_variable = nd_ai_coercion_window", "infamy < infamy_threshold:infamous", "nd_regime_is_restraint = no",
+                     "country_rank >= $TARGET$.country_rank", "nd_believed_armed = no",
+                     "NOT = { nd_has_armed_friend_against = { AGAINST = scope:nd_issuer } }",
+                     "nd_threat_backed = { TARGET = $TARGET$ }", "nd_yield_pressure_value >= nd_ai_coercion_pressure_line"):
+            self.assertIn(line, self.favored)
+
+    def test_a_program_needs_a_high_taboo_and_the_rest_a_low_one(self):
+        self.assertIn("OR = { AND = { nd_ai_threat_is_over_program = { TARGET = $TARGET$ } nd_ai_upholds_nonproliferation = yes }"
+                      " AND = { NOT = { nd_ai_threat_is_over_program = { TARGET = $TARGET$ } }"
+                      " nd_taboo_price_value < nd_taboo_ai_loosen_line } }", self.favored)
+        self.assertEqual("nd_taboo_value >= nd_taboo_ai_nonproliferation_line",
+                         squash(block(self.triggers, "nd_ai_upholds_nonproliferation")).strip("{} "))
+        self.assertIn("AND = { nd_ai_upholds_nonproliferation = yes nd_dispute_proliferation_by = { TARGET = $TARGET$ }",
+                      squash(block(self.triggers, "nd_ai_would_warn")))
+
+    def test_a_threat_over_a_program_is_about_nothing_weightier(self):
+        body = squash(block(self.triggers, "nd_ai_threat_is_over_program"))
+        weightier = set(re.findall(r"nd_dispute_\w+", block(self.triggers, "nd_dispute_weightier_than_7")))
+        self.assertEqual(weightier - {"nd_dispute_proliferation_by"}, set(re.findall(r"NOT = \{ (nd_dispute_\w+)", body)))
+        self.assertTrue(re.search(r"^\W*nd_dispute_proliferation_by = ", body), body)
+
+    def test_demands_to_end_a_program_need_the_same_taboo(self):
+        values = strip_comments(read(ROOT / "common/script_values/extra_script_values.txt"))
+        for name in ("nuclear_program_pause_ai_demand_weight", "nuclear_disarmament_ai_demand_weight"):
+            body = squash(block(values, name))
+            held = body.index("limit = { nd_ai_upholds_nonproliferation = no } value = 0 }")
+            self.assertLess(held, body.index("nuclear_program_has_programme"), name)
+
+    def test_armed_friends(self):
+        body = squash(block(self.triggers, "nd_has_armed_friend_against"))
+        for line in ("nd_has_armed_guarantor_against = { AGAINST = $AGAINST$ }", "has_treaty_alliance_with",
+                     "has_treaty_defensive_pact_with", "is_in_same_power_bloc", "relations_threshold:friendly"):
+            self.assertIn(line, body)
+
+    def test_the_window_is_rolled_with_the_half_yearly_review(self):
+        body = squash(block(strip_comments(read(DETERRENCE_EFFECTS)), "nd_monthly_update"))
+        self.assertIn("nd_ai_review_posture = yes random = { chance = nd_ai_coercion_window_percent"
+                      " set_variable = { name = nd_ai_coercion_window value = 1 days = 180 } }", body)
+
+    def test_the_player_is_not_held_back(self):
+        self.assertNotIn("nd_ai_", block(self.triggers, "nd_can_open_crisis_against"))
+
+
 class TestAILicences(unittest.TestCase):
     """The AI's warnings over codes 7–10 (rulings R8, revised in the final
     review): licensed by the code the crisis would classify as, not the

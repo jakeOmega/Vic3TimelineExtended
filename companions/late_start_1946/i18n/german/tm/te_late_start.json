@@ -687,6 +687,14 @@
   "en": "The Last Flag in the Indies",
   "de": "Die letzte Flagge in Ostindien"
  },
+ "te_late_start_after_suez": {
+  "en": "After Suez",
+  "de": "Nach Suez"
+ },
+ "te_late_start_after_suez_desc": {
+  "en": "Egypt took the Suez Canal and kept it. A point comes back each year.",
+  "de": "Ägypten hat den Suezkanal genommen und behalten. Jedes Jahr kommt ein Punkt zurück."
+ },
  "te_late_start_american_reach": {
   "en": "American Commitments",
   "de": "Amerikanische Verpflichtungen"
@@ -911,6 +919,14 @@
  "te_late_start_east_turkestan_adj": {
   "en": "East Turkestani",
   "de": "Ostturkestanisch"
+ },
+ "te_late_start_empire_lost": {
+  "en": "The End of Empire",
+  "de": "Das Ende des Empire"
+ },
+ "te_late_start_empire_lost_desc": {
+  "en": "London has lost large colonies. In each year in which it loses no other, half a point comes back.",
+  "de": "London hat große Kolonien verloren. In jedem Jahr, in dem es keine weitere verliert, kommt ein halber Punkt zurück."
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",
@@ -1356,6 +1372,10 @@
   "en": "An Understanding with Washington",
   "de": "Eine Verständigung mit Washington"
  },
+ "te_late_start_treaty_american_zone_transit": {
+  "en": "The Bremen Enclave Agreement",
+  "de": "Abkommen über die Enklave Bremen"
+ },
  "te_late_start_treaty_anglo_egyptian": {
   "en": "The Anglo-Egyptian Treaty",
   "de": "Anglo-Ägyptischer Vertrag"
@@ -1379,10 +1399,6 @@
  "te_late_start_treaty_austrian_control": {
   "en": "The Control Agreement for Austria",
   "de": "Kontrollabkommen für Österreich"
- },
- "te_late_start_treaty_american_zone_transit": {
-  "en": "The Bremen Enclave Agreement",
-  "de": "Abkommen über die Enklave Bremen"
  },
  "te_late_start_treaty_austrian_transit": {
   "en": "The Trieste Transit Agreement",

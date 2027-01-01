@@ -106,7 +106,10 @@ te_io_lg_wealth_all = {
 te_io_lg_tide = {
 	value = 0
 	if = {
-		limit = { has_variable = te_io_lg_w }
+		limit = {
+			has_variable = te_io_lg_w
+			te_io_is_peace = no
+		}
 		value = var:te_io_lg_w
 		divide = 5
 		floor = yes
@@ -164,7 +167,7 @@ te_io_show_push_25 = {
 	}
 }
 # What a campaign takes from the country a week: a thousandth of its economy over a year. Scope: country.
-te_io_lg_cost = { value = te_io_ch_gift_cost }
+te_io_lg_cost = { value = te_io_ch_gift_full }
 
 # The founding page. Scope: country.
 te_io_pk_6_now = {
@@ -213,6 +216,10 @@ te_io_lg_view = {
 	if = {
 		limit = { te_io_lg_disliked = yes }
 		add = -30
+	}
+	if = {
+		limit = { scope:te_io_o = { te_io_is_peace = yes } }
+		add = te_io_pm_view
 	}
 }
 # What Rome thinks of its government, for a league of Catholic states: a tenth of its Standing over or under 50, doubled.

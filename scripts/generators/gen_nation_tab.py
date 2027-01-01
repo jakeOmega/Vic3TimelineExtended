@@ -1,4 +1,4 @@
-"""Generate the Nation tab's name filters and counts.
+﻿"""Generate the Nation tab's name filters and counts.
 
 Spec: docs/superpowers/archive/specs/2026-10-17-national-modifiers-tab-design.md § 4.
 
@@ -109,6 +109,8 @@ SECTIONS = {
         # The Legislature: the division on the bill under debate and the whip's price while it runs
         # (te_legislature_effects.txt)
         "te_leg_division", "te_leg_whip_cost",
+        # War in the News: the order for the cameras while a war lasts (te_tv_apply, te_war_news_effects.txt)
+        "te_tv_reporters_modifier", "te_tv_away_modifier",
     ),
     "society": (
         # Inheritance: a dynasty's continuity (event outcome)
@@ -169,8 +171,12 @@ SECTIONS = {
         "sr_first_*", "sr_suborbital", "sr_orbital", "sr_moon_landing", "sr_moon_base",
         "sr_mars_landing", "sr_interstellar_probe", "sr_probe", "sr_probe_*_data", "sr_probe_*_data_shared",
         "sr_commercial_space_dividend",
+        # The research speed of a shared space agency's milestones (te_io_sa_research)
+        "te_io_mod_sr_*",
         # Orbital debris and its clearance
         "te_orbital_debris", "te_debris_*",
+        # The Satellite Network
+        "te_sat_network",
         # The Antarctic research station and the Antarctic regime
         "te_antarctic_station_modifier", "te_antarctic_station_heroic", "te_antarctic_station_whalers",
         "un_antarctic_policy_modifier",
@@ -192,10 +198,18 @@ SECTIONS = {
         # A country's seats in international organizations (te_io_apply)
         "te_io_mod_def", "te_io_mod_trd", "te_io_mod_con", "te_io_mod_inf", "te_io_mod_charter", "te_io_mod_xdef",
         "te_io_mod_xtrd", "te_io_mod_xcon", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace", "te_io_mod_std",
-        "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact", "te_io_mod_xfth",
+        "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact", "te_io_mod_mystic", "te_io_mod_poor", "te_io_mod_xfth",
+        "te_io_mod_qu_*",
         *(f"te_io_mod_{part}{cause}" for cause in range(1, 5) for part in ("lg", "xlg", "t")),
+        "te_io_mod_lg5", "te_io_mod_xlg5", "te_io_mod_pmb", "te_io_mod_pmh",
         "te_io_mod_rcw", "te_io_mod_rcp", "te_io_mod_rch", "te_io_mod_rcg", "te_io_mod_rcs", "te_io_mod_rct",
         "te_io_mod_rce1", "te_io_mod_rce2", "te_io_mod_rce3",
+        *(f"te_io_mod_jp{work}" for work in range(1, 7)),
+        "te_io_mod_int",
+        "te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap",
+        "te_io_mod_sagx", "te_io_mod_sapx",
+        # Sanctions with a cause (te_sx_target_month, te_sx_refund)
+        "te_sx_bite", "te_sx_upkeep",
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
         # regime, membership's benefits, mandates, development grants and observers are declared on the
         # UN's entry since #1404, and the UN's absence and NPT disarmament are added to it:
@@ -354,8 +368,7 @@ KEEP_IN_LIST = {
     "te_pa_osa_em_legit": "Private Actors' organizations: Emergency Measures' legitimacy under the freer speech laws "
                           "while in force; an organization's page shows them in force, and All Modifiers the modifier",
     "sr_orbital_superiority": "a wartime edge from holding Earth orbit, refreshed monthly with the fleets there: it "
-                              "belongs beside the anti-satellite strike's timed te_orbital_network_disrupted in "
-                              "All Modifiers",
+                              "belongs in All Modifiers",
 }
 
 # Where the rest land. Listing them would cost a section's filter a comparison each and
@@ -372,6 +385,7 @@ NOT_ON_COUNTRY = {
     "colonial_pressure_movement_radicalism": "political movements",
     "gm_*": "je_grand_monuments, a monument's state or building",
     "nd_posture_*": "interest groups",
+    "te_party_led_unions_shift": "the Trade Unions, an interest group",
     # Previewed by an option (sr_site_choose_*); the entry declares them (#1404).
     "sr_colony_*": "je_space_race_solar_colonization", "sr_discovery_*": "je_space_race_solar_colonization",
     # A milestone's choice (the Moon's landing site, the probe's target, the orbital and Mars programs):
@@ -496,6 +510,18 @@ NOT_ON_COUNTRY = {
     "resettlement_*_destination": "states", "resettlement_arrivals": "the destination's buildings",
     "resettlement_transit_deaths": "the destination's buildings", "resettlement_recruits": "states",
     "st_res_*_flow": "the reserve hub's building",
+    "te_seat_art_purchase": "the Seat of Government's building",
+    "te_seat_nuclear_purchase": "the Seat of Government's building",
+    "te_seat_program_purchase": "the Seat of Government's building",
+    "te_seat_program_steel_purchase": "the Seat of Government's building",
+    "te_seat_launch_purchase": "the Seat of Government's building",
+    "te_seat_haze_purchase": "the Seat of Government's building",
+    "te_seat_haze_fuel_purchase": "the Seat of Government's building",
+    "te_seat_event_purchase": "the Seat of Government's building",
+    "te_seat_event_art_purchase": "the Seat of Government's building",
+    "te_seat_station_purchase": "the Seat of Government's building",
+    "te_seat_shelter_purchase": "the Seat of Government's building",
+    "te_plutonium_works_idle": "the Plutonium Works' building",
     "modifier_grid_station_*": "the grid transfer station's building",
     "te_demog_um_nexus_*": "the Mind Upload Nexus's building",
     "te_construction_market_capacity_modifier": "construction sites",
@@ -529,7 +555,8 @@ SOURCE_GROUPS = {
     # Barracks doctrine, heir education, Liquid Democracy, the Legislature
     "governance": ("te_officer_academies_standing", "te_political_commissars_indoctrination",
                    "te_regimental_chaplains_ministry", "heir_ed_*",
-                   "te_continuous_vote", "te_leg_division", "te_leg_whip_cost"),
+                   "te_continuous_vote", "te_leg_division", "te_leg_whip_cost",
+                   "te_tv_reporters_modifier", "te_tv_away_modifier"),
     # Private Actors: the firms' patronage of the interest groups
     "private_actors": ("te_pa_patronage_*",),
     # A public broadly skilled in each of the census's six skills
@@ -547,9 +574,14 @@ SOURCE_GROUPS = {
     "organizations": ("te_io_mod_def", "te_io_mod_trd", "te_io_mod_con", "te_io_mod_std", "te_io_mod_inf",
                       "te_io_mod_charter", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace", "te_io_mod_xdef", "te_io_mod_xtrd",
                       "te_io_mod_xcon", "te_io_mod_xfth",
-                      "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact"),
-    "leagues": ("te_io_mod_lg*", "te_io_mod_xlg*", "te_io_mod_t1", "te_io_mod_t2", "te_io_mod_t3", "te_io_mod_t4"),
+                      "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact", "te_io_mod_mystic", "te_io_mod_poor", "te_io_mod_qu_*"),
+    "leagues": ("te_io_mod_lg*", "te_io_mod_xlg*", "te_io_mod_t1", "te_io_mod_t2", "te_io_mod_t3", "te_io_mod_t4", "te_io_mod_pm*"),
     "red_cross": ("te_io_mod_rc*",),
+    "joint_projects": ("te_io_mod_jp*",),
+    "shared_intelligence": ("te_io_mod_int",),
+    "space_agency": ("te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap", "te_io_mod_sagx", "te_io_mod_sapx",
+                     "te_io_mod_sr_*"),
+    "caused_sanctions": ("te_sx_*",),
     # A dynasty's continuity
     "inheritance": ("inh_*",),
     # A founded religion's founder and settlement
@@ -573,7 +605,7 @@ SOURCE_GROUPS = {
     "colonial": ("colonial_empire_solidified_modifier", "*_path_modifier", "imperial_federation_modifier",
                  "mandate_system_modifier"),
     # Space race milestones, the probe's data, the dividend, Extraplanetary Base room, orbital debris
-    "space": ("sr_*", "te_orbital_debris", "te_debris_*"),
+    "space": ("sr_*", "te_orbital_debris", "te_debris_*", "te_sat_network"),
     # The Antarctic station and regime, seabed policy
     "commons": ("te_antarctic_*", "un_antarctic_policy_modifier", "te_seabed_*"),
     # Intelligence sharing, the overlord's Cultural Institute
@@ -607,6 +639,8 @@ TYPE_ROWS = {
             "country_authority_add", "country_authority_mult", "country_authority_cost_add",
             "country_bureaucracy_mult", "country_institution_cost_institution_health_system_mult",
             "country_institution_cost_institution_schools_mult", "country_institution_cost_institution_police_mult",
+            # the order for the cameras at the front
+            "country_te_war_reporting_mult",
         ),
         "legitimacy": (
             "country_legitimacy_base_add", "country_legitimacy_ideological_incoherence_mult",
@@ -619,7 +653,7 @@ TYPE_ROWS = {
             # standing from training)
             "interest_group_ig_*_approval_add",
             "interest_group_ig_*_pol_str_mult", "interest_group_ig_armed_forces_pop_attraction_mult",
-            "interest_group_ig_devout_pop_attraction_mult",
+            "interest_group_ig_devout_pop_attraction_mult", "interest_group_ig_trade_unions_pop_attraction_mult",
             "interest_group_in_government_attraction_mult",
         ),
     },
@@ -672,10 +706,13 @@ TYPE_ROWS = {
             "country_weekly_innovation_mult",
         ),
         "space_and_seabed": (
-            "country_space_race_progress_mult", "country_space_race_risk_mult", "building_space_mine_throughput_add",
+            "country_space_race_progress_mult", "country_space_race_progress_add", "country_space_race_risk_mult",
+            "building_space_mine_throughput_add",
             "building_space_resort_throughput_add",
             "building_solar_receiver_throughput_add", "building_space_elevator_throughput_add",
             "building_orbital_battlestation_throughput_add",
+            # the Satellite Network
+            "unit_army_offense_mult", "unit_army_defense_mult", "building_electrics_industry_throughput_add",
         ),
     },
     "international": {
@@ -727,6 +764,7 @@ NOT_A_ROW = {
     "state_infection_treatment_add": "the Demographics tab (Healthcare Aid received)",
     "state_demog_absorbed_mortality_mult": "Healthcare Aid's mortality line, read only outside the Demographics rule's "
                                            "Full setting, where state mortality shows it",
+    "state_demog_absorbed_birth_rate_mult": "the Church's answer on families; the Demographics tab shows births",
     "country_colonial_*_effectiveness_add": "the Colonial Empire tab's Colonial Programs rows, each program's term "
                                             "(the Anti-Colonial Policy's hypocrite tax on them)",
     # The treaty articles that scale with the partners (owner, 2026-12-22)
@@ -743,6 +781,7 @@ NOT_A_ROW = {
     "unit_experience_gain_mult": "Common Defense's own line, and the Organizations window",
     "unit_recovery_rate_add": "the Red Cross's Conventions Kept's own line, and the Organizations window",
     "country_diplomatic_play_maneuvers_add": "Common Defense's own line, and the Organizations window",
+    "country_loan_interest_rate_mult": "Sanctioned's own line",
     "state_trade_advantage_mult": "Common Trade's own line, and the Organizations window",
     "state_trade_capacity_mult": "Common Trade's and Common Standards' own lines, and the Organizations window",
     "state_infrastructure_mult": "Common Standards' own line, and the Organizations window",
@@ -750,6 +789,8 @@ NOT_A_ROW = {
     "state_tariff_export_add": "Tariffs Forgone on Exports' own line, and the Organizations window",
     "country_infamy_generation_mult": "Pledged to Peace's own line, and the Organizations window",
     "country_improve_relations_speed_mult": "Standing Consultation's own line, and the Organizations window",
+    "country_war_support_casualties_mult": "the League for Peace's own lines, and the Organizations window",
+    "country_te_renounced_plays_bool": "Promise to Open No War's own line: a bool has no figure",
     "country_war_support_battles_decrease_mult": "Condemned by the Church's own line, and the Organizations window",
     # A league for a cause: its members, its campaigns and the tide (te_io_mod_lg*, xlg*, t*)
     "country_enactment_success_chance_law_*_add": "the leagues' own lines, and the law panel's enactment",

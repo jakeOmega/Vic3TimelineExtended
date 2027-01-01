@@ -1,0 +1,213 @@
+﻿# Sanctions with a cause (docs/systems/mod_systems/sanctions.md). The variables are listed at the top of
+# common/scripted_effects/te_sanctions_effects.txt.
+
+# Country scope: some cause for sanctions on it stands.
+te_sx_any_cause = {
+	OR = {
+		has_variable = te_sx_c1
+		has_variable = te_sx_c2
+		has_variable = te_sx_c3
+		has_variable = te_sx_c4
+		has_variable = te_sx_c5
+	}
+}
+# Country scope: the one cause that stands is a war it opened for land it claims.
+te_sx_only_claim_war = {
+	has_variable = te_sx_c5
+	has_variable = te_sx_ac
+	NOR = {
+		has_variable = te_sx_c1
+		has_variable = te_sx_c2
+		has_variable = te_sx_c3
+		has_variable = te_sx_c4
+	}
+}
+# Country scope: a cause stands that S may sanction it for. Seized property is its claimant's alone. S = a country.
+te_sx_cause_for = {
+	OR = {
+		has_variable = te_sx_c1
+		has_variable = te_sx_c2
+		has_variable = te_sx_c4
+		has_variable = te_sx_c5
+		AND = {
+			has_variable = te_sx_c3
+			var:te_nz_claimant ?= $S$
+		}
+	}
+}
+# Scope: a play, with scope:initiator and scope:target. The war it opens is one of aggression: against a recognized country,
+# and neither a civil war, a subject's fight with its overlord, nor for one of the ends below.
+te_sx_play_aggression = {
+	scope:target = { is_country_type = recognized }
+	NOR = {
+		scope:initiator = { is_revolutionary = yes }
+		scope:initiator = { is_secessionist = yes }
+		scope:initiator = { is_subject_of = scope:target }
+		scope:target = { is_revolutionary = yes }
+		scope:target = { is_secessionist = yes }
+		# Who is attacked is fighting a war of aggression itself.
+		scope:target = { has_variable = te_sx_aw }
+		te_io_play_no_attack = yes
+		is_diplomatic_play_type = dp_liberate_subject
+		is_diplomatic_play_type = dp_liberate_country
+		is_diplomatic_play_type = dp_independence
+		is_diplomatic_play_type = dp_te_independence_war
+		is_diplomatic_play_type = dp_te_colonial_uprising
+		is_diplomatic_play_type = dp_increase_autonomy
+		is_diplomatic_play_type = dp_leave_power_bloc
+		is_diplomatic_play_type = dp_contain_threat
+		# Its land back, from who took it by war. A claim alone is no excuse.
+		AND = {
+			un_force_play_opens_with_return_state = yes
+			scope:target = {
+				has_variable_list = te_sx_from
+				is_target_in_variable_list = { name = te_sx_from target = scope:initiator }
+			}
+		}
+	}
+}
+# Country scope: its embargo on ON is on record as sanctions.
+te_sx_sanctions = {
+	has_variable_list = te_sx_on
+	is_target_in_variable_list = { name = te_sx_on target = $ON$ }
+}
+# A treaty being signed: neither of the two countries sanctions the other. Asked by the articles that rule an embargo out.
+te_sx_may_deal = {
+	scope:source_country = { NOT = { te_sx_sanctions = { ON = scope:target_country } } }
+	scope:target_country = { NOT = { te_sx_sanctions = { ON = scope:source_country } } }
+}
+# Country scope: it holds a bomb in breach of the Non-Proliferation Treaty: built outside it while it stood, and still outside,
+# or built as a party to it. One that was armed before the treaty holds its bomb lawfully.
+te_sx_bomb_breach = {
+	un_propose_npt_in_force = yes
+	has_modifier = nuclear_power
+	OR = {
+		has_variable = te_sx_npt_broken
+		AND = {
+			has_variable = un_npt_built_outside
+			NOT = { has_variable = un_nonproliferation_modifier_on }
+		}
+	}
+}
+# Country scope: a nuclear power that is party to the Non-Proliferation Treaty and broke nothing. What its program does is no
+# cause for sanctions, as the treaty's own nuclear-weapon states may keep and build theirs. The program's own trigger
+# (nuclear_program_is_proliferating) still says yes of it, for covert operations and crises.
+te_sx_bomb_lawful = {
+	un_propose_npt_in_force = yes
+	has_modifier = nuclear_power
+	has_variable = un_nonproliferation_modifier_on
+	te_sx_bomb_breach = no
+}
+# The embargo needs neither relevance nor bad relations, and the AI doesn't end it. ROOT = who lays it, scope:target_country.
+te_sx_stands = {
+	OR = {
+		te_sx_sanctions = { ON = scope:target_country }
+		scope:target_country = { te_sx_cause_for = { S = root } }
+	}
+}
+# Country scope: its trade law carries the Sanctions Act.
+te_sx_has_act = {
+	active_law:lawgroup_trade_policy ?= {
+		has_amendment = amendment_type:amendment_sanctions_act
+	}
+}
+# Country scope: the Act keeps its sanctions on ON in force, whatever the government or an organization would like.
+te_sx_act_holds = {
+	te_sx_sanctions = { ON = $ON$ }
+	te_sx_has_act = yes
+}
+# Country scope, scope:te_sx_t its target: it keeps this embargo for an organization (te_io_joint_start).
+te_sx_in_joint = {
+	save_temporary_scope_as = te_sx_tj
+	global_var:te_io_store ?= {
+		has_variable_list = te_io_all
+		any_in_list = {
+			variable = te_io_all
+			var:te_io_jt ?= scope:te_sx_t
+			has_variable_list = te_io_je
+			is_target_in_variable_list = { name = te_io_je target = scope:te_sx_tj }
+		}
+	}
+}
+# Country scope, scope:te_sx_t its target: the Assembly imposed this embargo (un_teeth_sanctions_embargo).
+te_sx_for_un = {
+	save_temporary_scope_as = te_sx_tj
+	scope:te_sx_t = {
+		has_variable_list = un_embargo_by
+		is_target_in_variable_list = { name = un_embargo_by target = scope:te_sx_tj }
+	}
+}
+
+# ---- the AI ------------------------------------------------------------------
+# Country scope: a friend of scope:te_sx_s, or scope:te_sx_s itself.
+te_sx_friend = {
+	OR = {
+		this = scope:te_sx_s
+		"relations(scope:te_sx_s)" >= relations_threshold:amicable
+		has_treaty_alliance_with = { TARGET = scope:te_sx_s }
+		has_treaty_defensive_pact_with = { TARGET = scope:te_sx_s }
+		is_in_same_power_bloc = scope:te_sx_s
+	}
+}
+# Country scope, saved as scope:te_sx_s: the cause for sanctions on scope:te_sx_t is one it cares about, and it is no friend
+# of that country itself. It acts less readily on what it cares about but not fully (te_sx_ai_claim_share).
+te_sx_ai_cares = {
+	NOT = { this = scope:te_sx_t }
+	scope:te_sx_t = {
+		te_sx_cause_for = { S = scope:te_sx_s }
+		te_sx_friend = no
+	}
+	OR = {
+		te_sx_ai_cares_fully = yes
+		te_sx_ai_cares_for_attacked = yes
+	}
+}
+# Same scopes: it, an ally or a friend was attacked.
+te_sx_ai_cares_for_attacked = {
+	scope:te_sx_t = {
+		has_variable = te_sx_c5
+		var:te_sx_av ?= {
+			is_country_alive = yes
+			te_sx_friend = yes
+		}
+	}
+}
+# Same scopes: some reason of its own other than a war its friend's attacker opened for land it claims.
+te_sx_ai_cares_fully = {
+	OR = {
+		scope:te_sx_t = {
+			has_variable_list = te_sx_from
+			any_in_list = {
+				variable = te_sx_from
+				is_country_alive = yes
+				te_sx_friend = yes
+			}
+		}
+		AND = {
+			scope:te_sx_t = { has_variable = te_sx_c2 }
+			nuclear_program_opposes = { PROLIFERATOR = scope:te_sx_t }
+		}
+		scope:te_sx_t = {
+			has_variable = te_sx_c3
+			var:te_nz_claimant ?= scope:te_sx_s
+		}
+		AND = {
+			scope:te_sx_t = { has_variable = te_sx_c4 }
+			"relations(scope:te_sx_t)" <= relations_threshold:poor
+		}
+		AND = {
+			te_sx_ai_cares_for_attacked = yes
+			OR = {
+				scope:te_sx_t = { NOT = { has_variable = te_sx_ac } }
+				scope:te_sx_t = { var:te_sx_av ?= scope:te_sx_s }
+			}
+		}
+	}
+}
+# The same country can lay them and pay for them.
+te_sx_ai_can = {
+	influence >= te_io_joint_cover
+	NOT = { has_war_with = scope:te_sx_t }
+	NOT = { has_diplomatic_pact = { who = scope:te_sx_t type = embargo is_initiator = yes } }
+	can_create_diplomatic_pact = { target = scope:te_sx_t type = embargo }
+}

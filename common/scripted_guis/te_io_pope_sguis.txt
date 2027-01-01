@@ -1,0 +1,70 @@
+﻿# ============================================================================
+# THE POPE, HIS CARDINALS AND THE CONCLAVE: buttons
+# (docs/systems/mod_systems/catholic_church.md)
+# ============================================================================
+
+# te_io_poo: 1 to 3 back that candidate, 4 court the other countries' cardinals. scope = the player's country.
+te_io_po_sgui = {
+	scope = country
+	saved_scopes = { te_io_poo }
+
+	is_shown = {
+		exists = scope:te_io_poo
+		global_var:te_io_church ?= {
+			te_io_po_vacant = yes
+			trigger_if = {
+				limit = { scope:te_io_poo = 1 }
+				te_io_po_in = { N = 1 }
+			}
+			trigger_else_if = {
+				limit = { scope:te_io_poo = 2 }
+				te_io_po_in = { N = 2 }
+			}
+			trigger_else_if = {
+				limit = { scope:te_io_poo = 3 }
+				te_io_po_in = { N = 3 }
+			}
+			trigger_else = { has_variable = te_io_po_x1 }
+		}
+		trigger_if = {
+			limit = { scope:te_io_poo = 4 }
+			te_cultural_hegemony_on = yes
+			has_variable = te_io_ca_n
+		}
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_poo
+		trigger_if = {
+			limit = { scope:te_io_poo = 1 }
+			te_io_po_can_back = { N = 1 }
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_poo = 2 }
+			te_io_po_can_back = { N = 2 }
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_poo = 3 }
+			te_io_po_can_back = { N = 3 }
+		}
+		trigger_else = { te_io_po_can_court = yes }
+	}
+
+	effect = {
+		if = {
+			limit = { scope:te_io_poo ?= 1 }
+			te_io_po_back = { N = 1 }
+		}
+		else_if = {
+			limit = { scope:te_io_poo ?= 2 }
+			te_io_po_back = { N = 2 }
+		}
+		else_if = {
+			limit = { scope:te_io_poo ?= 3 }
+			te_io_po_back = { N = 3 }
+		}
+		else = { te_io_po_court = yes }
+	}
+}

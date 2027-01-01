@@ -1,10 +1,9 @@
 """The nuclear programme's runaway guards and the arsenal watch (2026-11-07).
 
-France built some 1,200 warheads in an observer game, and nothing in the log said how. The weekly step finishes a
-warhead for every goal its progress holds, in a `while` the engine stops only at 1,000 passes, and the AI's funding
-buttons let a war and a rival believed bigger outweigh the decrease at any arsenal size. Each test pins one guard:
-the loop's weekly cap, the AI's arsenal cap in the step and in the increase button, and the TE_NUCLEAR lines that
-say what drove an arsenal (docs/systems/mod_systems/nuclear.md, "Runaway guards and the arsenal watch").
+France built some 1,200 warheads in an observer game, and nothing in the log said how. The weekly step finished a
+warhead for every goal its progress held. Since 2026-12-31 a warhead comes from plutonium, one a week at most, so
+progress can no longer pile up into an arsenal. Each test pins one guard: the week's one warhead, the store's limit,
+the AI's arsenal cap, its funding buttons, and the TE_NUCLEAR lines that say what drove an arsenal (docs/systems/mod_systems/nuclear.md, "Runaway guards and the arsenal watch").
 
 Run: python3 test_nuclear_runaway_guard.py
 """
@@ -21,6 +20,8 @@ EXTRA_VALUES = ROOT / "common/script_values/extra_script_values.txt"
 LOG_VALUES = ROOT / "common/script_values/nuclear_exchange_values.txt"
 TRIGGERS = ROOT / "common/scripted_triggers/nuke_triggers.txt"
 BUTTONS = ROOT / "common/scripted_buttons/nuclear_program_buttons.txt"
+PLUTONIUM_EFFECTS = ROOT / "common/scripted_effects/nuclear_plutonium_effects.txt"
+PLUTONIUM_TRIGGERS = ROOT / "common/scripted_triggers/nuclear_plutonium_triggers.txt"
 CUSTODY = ROOT / "common/scripted_effects/nuclear_custody_effects.txt"
 JE = ROOT / "common/journal_entries/je_nuclear_program.txt"
 
@@ -29,42 +30,36 @@ class TestWeeklyStep(unittest.TestCase):
     def setUp(self):
         self.step = block(strip_comments(read(WEAPON_EFFECTS)), "nuclear_program_weekly_progress")
 
-    def test_the_loop_is_capped_each_week(self):
-        loop = block(self.step, "while")
-        limit = block(loop, "limit")
-        self.assertIn("var:nuclear_weapon_program_progress >= nuclear_weapon_program_goal_value", limit)
-        self.assertIn("local_var:nd_built_this_week < nuclear_weapon_program_max_per_week", limit)
-        self.assertIn("NOT = { nuclear_program_ai_at_stockpile_cap = yes }", limit)
-        self.assertIn("change_local_variable = { name = nd_built_this_week add = 1 }", loop)
-        self.assertLess(self.step.index("set_local_variable = { name = nd_built_this_week value = 0 }"),
-                        self.step.index("while = {"))
+    def test_the_programme_makes_no_warheads_in_a_loop(self):
+        self.assertNotIn("while = {", self.step)
+        self.assertEqual(" ".join(self.step.split()).count("name = nuclear_weapon_stockpile add = 1"), 1)
 
-    def test_the_weekly_cap_is_a_small_literal(self):
-        values = strip_comments(read(EXTRA_VALUES))
-        cap = re.search(r"^nuclear_weapon_program_max_per_week = (\d+)$", values, re.M)
-        self.assertIsNotNone(cap)
-        self.assertTrue(1 <= int(cap.group(1)) <= 5)
+    def test_progress_never_passes_the_goal(self):
+        flat = " ".join(self.step.split())
+        self.assertIn("limit = { var:nuclear_weapon_program_progress > nuclear_weapon_program_goal_value } "
+                      "set_variable = { name = nuclear_weapon_program_progress value = nuclear_weapon_program_goal_value }", flat)
 
-    def test_leftover_progress_is_cut_to_one_warhead(self):
-        after = self.step[self.step.index("while = {"):]
-        self.assertIn("limit = { var:nuclear_weapon_program_progress > nuclear_weapon_program_goal_value }", after)
-        self.assertIn("value = nuclear_weapon_program_goal_value", after)
-        self.assertIn("type=build_cap", after)
-        self.assertIn("type=build_burst", after)
+    def test_one_warhead_a_week_from_the_store(self):
+        weekly = block(strip_comments(read(PLUTONIUM_EFFECTS)), "nd_pu_weekly")
+        self.assertNotIn("while = {", weekly)
+        self.assertEqual(weekly.count("change_variable = { name = nuclear_weapon_stockpile add = 1 }"), 1)
+        # The limit on the store comes first, so what is left over can't become a burst.
+        self.assertLess(weekly.index("set_variable = { name = nd_plutonium value = nd_pu_store_cap }"),
+                        weekly.index("change_variable = { name = nuclear_weapon_stockpile add = 1 }"))
 
-    def test_a_held_ai_is_unfunded_before_the_loop(self):
-        held = self.step[:self.step.index("while = {")]
-        self.assertIn("limit = { nuclear_program_ai_at_stockpile_cap = yes }", held)
-        self.assertIn("name = nuclear_weapons_program_funding", held)
-        self.assertIn("type=ai_stockpile_cap", held)
-        self.assertIn("remove_variable = nd_ai_cap_held", held)
+    def test_a_held_ai_is_logged_and_builds_nothing(self):
+        self.assertIn("limit = { nuclear_program_ai_at_stockpile_cap = yes }", self.step)
+        self.assertIn("type=ai_stockpile_cap", self.step)
+        self.assertIn("remove_variable = nd_ai_cap_held", self.step)
+        self.assertIn("nuclear_program_ai_at_stockpile_cap = no",
+                      block(strip_comments(read(PLUTONIUM_TRIGGERS)), "nd_pu_builds_warheads"))
 
 
 class TestAiCap(unittest.TestCase):
-    def test_cap_is_twice_the_wish(self):
+    def test_cap_is_the_wish(self):
         body = block(strip_comments(read(EXTRA_VALUES)), "nuclear_ai_stockpile_cap")
-        self.assertIn("value = nuclear_ai_desired_stockpile", body)
-        self.assertIn("multiply = 2", body)
+        # Above the wish it would build what the arsenal review then takes apart.
+        self.assertEqual(body.split(), ["value", "=", "nuclear_ai_desired_stockpile"])
 
     def test_the_trigger_holds_only_an_ai(self):
         body = block(strip_comments(read(TRIGGERS)), "nuclear_program_ai_at_stockpile_cap")
@@ -72,13 +67,29 @@ class TestAiCap(unittest.TestCase):
         self.assertIn("has_variable = nuclear_weapon_stockpile", body)
         self.assertIn("var:nuclear_weapon_stockpile >= nuclear_ai_stockpile_cap", body)
 
-    def test_increase_button_is_worth_nothing_at_the_cap_last(self):
-        chance = block(block(strip_comments(read(BUTTONS)), "increase_funding_nuclear_program"), "ai_chance")
-        at = chance.index("limit = { nuclear_program_ai_at_stockpile_cap = yes }")
-        self.assertIn("multiply = 0", chance[at:])
-        # After every add and the taboo's multiply, so nothing lifts it again.
-        self.assertGreater(at, chance.rindex("add ="))
-        self.assertGreater(at, chance.index("multiply = nd_taboo_ai_programme_restraint_factor"))
+
+class TestFirstBombUrgency(unittest.TestCase):
+    """Until its first bomb an AI funds what the threat calls for (owner 2026-12-31)."""
+
+    def test_the_buttons_hold_the_funding_at_the_urgency(self):
+        text = strip_comments(read(BUTTONS))
+        up = block(block(text, "increase_funding_nuclear_program"), "ai_chance")
+        at = up.index("limit = { nuclear_program_ai_funded = yes }")
+        self.assertIn("multiply = 0", up[at:])
+        self.assertGreater(at, up.rindex("add ="))
+        down = block(block(text, "decrease_funding_nuclear_program"), "ai_chance")
+        at = down.index("limit = { nuclear_program_ai_overfunded = yes }")
+        self.assertIn("value = 100", down[at:])
+        self.assertGreater(at, down.rindex("add ="))
+
+    def test_a_friend_with_the_bomb_means_one_step(self):
+        value = " ".join(block(strip_comments(read(ROOT / "common/script_values/extra_script_values.txt")),
+                               "nuclear_ai_first_bomb_funding").split())
+        order = [value.index(part) for part in (
+            "value = 1000", "nuclear_program_another_has_bomb = yes } value = 1 ",
+            "nuclear_program_friend_has_bomb = no nd_has_plausible_attacker = yes } value = 2",
+            "nuclear_program_faces_armed_enemy = yes } value = 3")]
+        self.assertEqual(order, sorted(order))
 
 
 class TestArsenalWatch(unittest.TestCase):

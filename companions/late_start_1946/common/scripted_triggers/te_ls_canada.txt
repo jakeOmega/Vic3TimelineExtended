@@ -1,0 +1,13 @@
+﻿# Canada's independence, December 1949 (events/te_ls_canada_events.txt, docs/independence_method.md).
+
+# Any scope: Canada is still Britain's dominion and nobody has answered for good
+te_ls_canada_open = {
+	game_date < 1955.1.1
+	NOT = { has_global_variable = te_ls_canada_settled }
+	exists = c:GBR
+	c:CAN ?= {
+		is_direct_subject_of = c:GBR
+		is_subject_of_and_not_being_freed = c:GBR
+		NOT = { has_war_with = c:GBR }
+	}
+}

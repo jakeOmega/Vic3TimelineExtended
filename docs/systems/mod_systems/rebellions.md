@@ -34,6 +34,8 @@ activism × 20 + fighters + ground + from abroad + arms from an earlier war − 
 - **Ground** is 15, 10, 5 or 0, from `te_reb_ground_generated.txt`. A state cannot iterate its provinces, so `scripts/generators/gen_rebellion_ground.py` works it out from the terrain file.
 - **From abroad** is what other systems send: 5 for a country that runs Support Separatism on this people, 5 more if one borders us, and 5 for a covert operation that funds the organization. The panel says when a source is unknown. Countries that arm it openly add up to 20 ([Proxy Warfare](proxy_war.md), Arm the Rebels).
 
+From 40 it may also cut a state's lines to its power grid ([`power_grids.md`](power_grids.md) § What brings the lines down).
+
 At 40 it has a 10% chance a month to reach a neighboring state where its people live, at most four states. Under 25 it falls back to its seat. Its states carry `te_reb_rising_modifier` × 1 to 4, with no tax penalty: obstinance and the organizations' own verbs are that.
 
 ## The Answers
@@ -67,7 +69,7 @@ Under each answer the panel says where it leaves things two years on: Goes on, C
 
 ## At Home
 
-Columns and Guarded Villages add to Political Violence's Resentment (`te_reb_resent`) and put a **Long Campaign** on the country: 3 points and 2 more for each year, at most 12, half again when a seat we fight over is overseas. Each point is 1 legitimacy and 4% more attraction to the peace movement. It fades by 0.6 a month, and the entry stays until it is gone.
+Columns and Guarded Villages add to Political Violence's Resentment (`te_reb_resent`) and put a **Long Campaign** on the country: 3 points and 2 more for each year, at most 12, half again when a seat we fight over is overseas. Each point is 1 legitimacy and 4% more attraction to the peace movement, times what people see of the fighting (`te_tv_campaign_felt`, x0.5 to x1.5, [war_news.md](war_news.md)). It fades by 0.6 a month, and the entry stays until it is gone.
 
 ## Hooks in Other Systems
 

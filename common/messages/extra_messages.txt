@@ -100,6 +100,22 @@ nd_authority_bound_by_delivery = {
 	color = neutral
 }
 
+# The plutonium ran short and an old warhead went out of service (nd_pu_weekly).
+nd_pu_warhead_lost_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/technology.dds"
+	notification_type = feed
+	color = bad
+}
+
+# An old save's arsenal was given the Works to keep it (nd_pu_migrate).
+nd_pu_works_given_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/technology.dds"
+	notification_type = feed
+	color = neutral
+}
+
 # A refused nuclear stand-down asked for a war that had not begun 14 days
 # later; the exchange closed without it (nd_exchange_weekly_update).
 nd_exchange_war_failed = {
@@ -502,6 +518,20 @@ te_px_rebels_kept_notice = {
 
 # Cease-fire lines (te_cease_fire_effects.txt, events te_cfl)
 te_cfl_faded_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_cfl_war_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_cfl_no_line_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
 	notification_type = feed
@@ -1731,6 +1761,15 @@ headlines_tech_nuclear_weapons = {
 # phase 2 plan D12): posted by nd_leg_notices_icbms / _subs
 # (nuclear_weapon_effects.txt), once each, to every human.
 headlines_nd_icbms_fielded = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/technology.dds"
+	group = "headlines_tech_group"
+	notification_type = feed
+	days = 28
+	color = neutral
+}
+
+headlines_nd_hydrogen_fielded = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/technology.dds"
 	group = "headlines_tech_group"
@@ -3193,5 +3232,102 @@ te_reb_spread_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/military.dds"
 	notification_type = feed
+	color = bad
+}
+te_aw_reactors_reached_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = feed
+	color = bad
+}
+te_aw_reactor_opened_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+te_grid_cut_rebels_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+te_grid_cut_sabotage_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = feed
+	color = bad
+}
+te_grid_cut_weather_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/harvest_conditions.dds"
+	notification_type = feed
+	color = bad
+}
+
+# A split group's members campaign for another party (docs/systems/mod_systems/party_views.md).
+te_party_split_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# War Aid (te_wa_effects.txt)
+te_wa_stopping_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_wa_over_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_wa_enemy_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_wa_thanks_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_wa_owed_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_wa_debt_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# Grand Monuments: Build Missing Levels queued more on the opportunity's site, and the
+# same site stopped short with nothing queued (gm_com_monthly; scope:gm_com_auto_site).
+gm_com_topped_up_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = toast
+	color = neutral
+}
+
+gm_com_short_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = toast
 	color = bad
 }

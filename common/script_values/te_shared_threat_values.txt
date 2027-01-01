@@ -1,0 +1,70 @@
+﻿# ============================================================================
+# THE SHARED THREAT: figures and reads
+# docs/systems/mod_systems/power_blocs.md § "The shared threat". The measure is
+# te_shared_threat_measure (te_shared_threat_effects.txt), for any group of countries.
+# ============================================================================
+
+# An outsider weaker than this share of the group's armies and navies together frightens nobody.
+te_thr_floor_share = 0.15
+# At this share it counts in full.
+te_thr_full_share = 0.5
+# How much of the danger is felt where a neighbor is fought over, and where there is only enmity.
+te_thr_fear_war = 1
+te_thr_fear_enmity = 0.5
+# The measure is full once this share of the group, by prestige, fears the outsider with all its might.
+te_thr_full_fear = 0.5
+
+# SCOPE: country. What it could bring to bear.
+te_thr_own_power = {
+	value = army_power_projection
+	add = naval_power_projection
+}
+
+# SCOPE: country, a member. One line, because a bare read inside a bloc's loop gives nothing.
+te_thr_own_prestige = {
+	value = prestige
+}
+
+# SCOPE: country, a member; scope:te_thr_o, the outsider. 0 to 1.
+te_thr_fear = {
+	value = 0
+	if = {
+		limit = { te_thr_war_reaches_us = yes }
+		value = te_thr_fear_war
+	}
+	else_if = {
+		limit = { te_thr_is_our_enemy = yes }
+		value = te_thr_fear_enmity
+	}
+}
+te_thr_fear_weighted = {
+	value = te_thr_fear
+	multiply = te_thr_own_prestige
+}
+
+# Inside te_shared_threat_measure: the weakest outsider worth looking at.
+te_thr_floor_power = {
+	value = local_var:te_thr_power
+	multiply = te_thr_floor_share
+	min = 1
+}
+# The outsider under the loop, 0 to 100: its strength against ours, times how widely it is feared.
+te_thr_score = {
+	value = te_thr_own_power
+	divide = {
+		value = local_var:te_thr_power
+		multiply = te_thr_full_share
+		min = 1
+	}
+	max = 1
+	multiply = {
+		value = local_var:te_thr_sum
+		divide = {
+			value = local_var:te_thr_weight
+			multiply = te_thr_full_fear
+			min = 1
+		}
+		max = 1
+	}
+	multiply = 100
+}

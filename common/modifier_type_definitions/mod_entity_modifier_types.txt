@@ -367,6 +367,16 @@ goods_output_telephones_mult = {
 	}
 }
 
+goods_input_fine_art_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = 250
+	}
+}
+
 goods_input_grain_mult = {
 	decimals = 0
 	color = bad
@@ -4615,8 +4625,21 @@ building_synthetics_plant_coal_throughput_add = {
 	decimals = 0
 }
 
+# What the technologies let a Satellite Network grow to (te_satellite_values.txt).
+country_te_satellite_ceiling_add = {
+	color = good
+	decimals = 0
+	script_only = yes
+}
+
 # === Strategic air war (pm_air_base; te_aw_supplied; te_aw_effectiveness) ===
 state_te_aw_base_add = {
+	color = good
+	percent = no
+	decimals = 1
+	script_only = yes
+}
+state_te_aw_ground_add = {
 	color = good
 	percent = no
 	decimals = 1
@@ -4635,5 +4658,125 @@ country_te_aw_effectiveness_mult = {
 	color = good
 	percent = yes
 	decimals = 0
+	script_only = yes
+}
+
+# War in the News (te_war_news_values.txt): what the technologies add, and what laws and orders make of it.
+country_te_war_reporting_add = {
+	color = neutral
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+country_te_war_reporting_mult = {
+	color = neutral
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+
+# The Seat of Government's nuclear goods (te_seat_nuclear_purchase, 2026-12-31)
+goods_input_steel_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# The Seat of Government's nuclear goods (te_seat_nuclear_purchase, 2026-12-31)
+goods_input_explosives_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# A nuclear program's goods at the Seat of Government (te_seat_program_purchase, 2026-12-31)
+goods_input_engines_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# A nuclear program's goods at the Seat of Government (te_seat_program_purchase, 2026-12-31)
+goods_input_tools_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# The Plutonium Works' goods when it runs below full output (te_plutonium_works_idle, 2026-12-31)
+goods_input_lead_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# The Plutonium Works' goods when it runs below full output (te_plutonium_works_idle, 2026-12-31),
+# and Aerosol Injection's sulfur at the Seat of Government (te_seat_haze_purchase)
+goods_input_sulfur_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# A world event's glass at the Seat of Government (te_seat_event_purchase, 2026-12-31)
+goods_input_glass_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# A world event's services at the Seat of Government (te_seat_event_purchase, 2026-12-31)
+goods_input_services_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# The electricity a state's Renewable Energy Plants make in a week, mirrored from
+# their methods' output lines (gw_renewable_power_sales_now counts the subsidy on it)
+state_te_renewable_power_add = {
+	color = good
+	percent = no
+	decimals = 0
+	script_only = yes
+}
+
+# The plutonium a Plutonium Works makes in a year, in first-generation warheads (nd_pu_capacity)
+state_te_plutonium_add = {
+	color = good
+	percent = no
+	decimals = 1
 	script_only = yes
 }

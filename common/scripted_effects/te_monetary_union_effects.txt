@@ -41,6 +41,14 @@ te_monetary_init_union_variables = {
 		set_variable = { name = te_mon_union_ask_cooldown value = 0 }
 	}
 	if = {
+		limit = { NOT = { has_variable = te_mon_union_lean } }
+		set_variable = { name = te_mon_union_lean value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_mon_union_opt_cooldown } }
+		set_variable = { name = te_mon_union_opt_cooldown value = 0 }
+	}
+	if = {
 		limit = { NOT = { has_variable = te_mon_union_q_state } }
 		set_variable = { name = te_mon_union_q_state value = 0 }
 	}
@@ -178,6 +186,10 @@ te_monetary_discover_union = {
 					te_mon_bs_list_capital = { LIST = te_mon_bs_union_dormant }
 				}
 				else_if = {
+					limit = { te_mon_union_has_opt_out = yes }
+					te_mon_bs_list_capital = { LIST = te_mon_bs_union_optout }
+				}
+				else_if = {
 					limit = {
 						te_mon_union_is_holdout = yes
 						te_mon_union_adopt_score <= 0
@@ -240,6 +252,57 @@ te_monetary_update_union = {
 	if = {
 		limit = { var:te_mon_union_ask_cooldown > 0 }
 		change_variable = { name = te_mon_union_ask_cooldown subtract = 1 }
+	}
+
+	if = {
+		limit = { var:te_mon_union_opt_cooldown > 0 }
+		change_variable = { name = te_mon_union_opt_cooldown subtract = 1 }
+	}
+	# What the people hold for or against the common currency fades.
+	if = {
+		limit = { var:te_mon_union_lean > te_mon_union_lean_fade }
+		change_variable = { name = te_mon_union_lean subtract = te_mon_union_lean_fade }
+	}
+	else_if = {
+		limit = { var:te_mon_union_lean < te_mon_union_lean_fade_neg }
+		change_variable = { name = te_mon_union_lean add = te_mon_union_lean_fade }
+	}
+	else_if = {
+		limit = { NOT = { var:te_mon_union_lean = 0 } }
+		set_variable = { name = te_mon_union_lean value = 0 }
+	}
+
+	# --- the opt-out: the law's amendment follows the promise ---------------
+	te_mon_union_sync_opt_out = yes
+	# An AI gives its opt-out up once its people have come round, and asks for
+	# one when they are far from it: at once if it is being pressed, now and
+	# then if it is not. The leader answers (te_union.3).
+	if = {
+		limit = {
+			is_player = no
+			te_mon_union_has_opt_out = yes
+			te_mon_union_support >= te_mon_union_ai_opt_in_at
+		}
+		te_mon_effect_union_drop_opt_out = yes
+	}
+	else_if = {
+		limit = {
+			is_player = no
+			te_mon_union_is_holdout = yes
+			var:te_mon_union_opt_cooldown = 0
+			te_mon_union_support < te_mon_union_ai_opt_out_below
+			te_mon_union_adopt_score <= 0
+		}
+		if = {
+			limit = { te_mon_union_is_pressed = yes }
+			te_mon_effect_union_ask_opt_out = yes
+		}
+		else = {
+			random = {
+				chance = 2
+				te_mon_effect_union_ask_opt_out = yes
+			}
+		}
 	}
 
 	# --- an AI LEADER presses only from strength (§15A.3) -------------------
@@ -333,6 +396,7 @@ te_monetary_update_union = {
 		}
 		else_if = {
 			limit = { te_mon_union_adopt_score > 0 }
+			te_mon_effect_union_adopt_radicals = yes
 			te_mon_effect_union_adopt = yes
 		}
 		else = {
@@ -346,6 +410,7 @@ te_monetary_update_union = {
 			te_mon_union_can_adopt = yes
 			te_mon_union_adopt_score > 0
 		}
+		te_mon_effect_union_adopt_radicals = yes
 		te_mon_effect_union_adopt = yes
 	}
 	set_variable = { name = te_mon_union_q_state value = var:te_mon_work }
@@ -565,9 +630,154 @@ te_mon_selfcheck_union_issuer = {
 # caller. ROOT must be this country (the discovery's contract) — true from the
 # monthly update, the dashboard sgui and te_union.1.
 te_mon_effect_union_adopt = {
+	# A country can't both use the currency and be exempt from it, at 5% of its
+	# influence. te_mon_union_sync_opt_out mends one that already does.
+	te_mon_effect_union_drop_opt_out = yes
 	set_variable = { name = te_mon_union_member value = 1 }
 	set_variable = { name = te_mon_arr_scan value = 1 }
 	te_monetary_discover_arrangements = yes
+}
+
+# The people a government overrules when it adopts with less than half of them
+# behind it. Run by whoever chooses to adopt, BEFORE te_mon_effect_union_adopt,
+# and not by it: a start that hands a country the currency overrules nobody.
+# It prints its own line, so the button and the event show it.
+te_mon_effect_union_adopt_radicals = {
+	if = {
+		limit = { te_mon_union_is_unpopular = yes }
+		add_radicals = { value = te_mon_union_adopt_radicals }
+	}
+}
+
+# Move the people's lean. $BY$ a named value or a number.
+te_mon_union_move_lean = {
+	if = {
+		limit = { NOT = { has_variable = te_mon_union_lean } }
+		set_variable = { name = te_mon_union_lean value = 0 }
+	}
+	change_variable = { name = te_mon_union_lean add = $BY$ }
+	clamp_variable = { name = te_mon_union_lean min = -60 max = 60 }
+}
+
+# FOR A START. Sets the lean so that support reads $TO$ percent today, as a
+# survey found it; from there it fades. Call it on a member once the monetary
+# variables exist (its first monthly pulse has run) and the bloc's adopters are
+# in. docs/systems/mod_systems/monetary_policy.md, "What a start sets".
+#
+# The leader's count of adopters is brought up to date first: it is its own
+# monthly pulse's, and at a start it still reads 0, which made the peers' term 0
+# here and up to 15 a month later.
+te_mon_union_set_support = {
+	if = {
+		limit = { is_in_power_bloc = yes }
+		power_bloc = {
+			power_bloc_leader = {
+				save_scope_as = te_mon_survey_leader
+				set_variable = { name = te_mon_union_adopters value = 0 }
+			}
+			every_power_bloc_member = {
+				limit = { te_mon_is_union_adopter = yes }
+				scope:te_mon_survey_leader = { change_variable = { name = te_mon_union_adopters add = 1 } }
+			}
+		}
+	}
+	set_variable = {
+		name = te_mon_union_lean
+		value = {
+			value = $TO$
+			subtract = te_mon_union_support_base
+			min = -60
+			max = 60
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# The opt-out (2026-12-31)
+# ----------------------------------------------------------------------------
+# ASK: a holdout puts it to the leader, who answers te_union.3, player or AI.
+# The cooldown runs from the asking, so one request is open at a time.
+te_mon_effect_union_ask_opt_out = {
+	set_variable = { name = te_mon_union_opt_cooldown value = te_mon_union_opt_cooldown_duration }
+	save_scope_as = te_union_asker
+	power_bloc ?= {
+		power_bloc_leader = { trigger_event = { id = te_union.3 popup = yes } }
+	}
+}
+
+# GRANT it. The promise only: ROOT is the leader when te_union.3 grants one, so
+# the amendment waits for te_union.4 (ROOT the asker) or the next pulse. A start
+# calls this on a member of a bloc at tier II or above.
+te_mon_union_give_opt_out = {
+	set_variable = { name = te_mon_union_opt_out value = 1 }
+}
+
+# GIVE IT UP, by choice. Getting it back means asking the leader again.
+te_mon_effect_union_drop_opt_out = {
+	remove_variable = te_mon_union_opt_out
+	te_mon_union_remove_opt_out_amendment = yes
+}
+
+# Keep the amendment and the promise in step. A country out of the bloc, one
+# that leads it, one that has adopted the currency, or one in a bloc without a common currency has nothing to be
+# exempt from, so the promise lapses. A leader that has lost its dial for a
+# while does not end it. A new monetary law comes without the old one's
+# amendments, so the amendment is put back on Fiat Money or Digital Currency.
+# ROOT = this.
+te_mon_union_sync_opt_out = {
+	if = {
+		limit = {
+			te_mon_union_has_opt_out = yes
+			te_mon_union_opt_out_stands = no
+		}
+		remove_variable = te_mon_union_opt_out
+	}
+	if = {
+		limit = { te_mon_union_has_opt_out = no }
+		te_mon_union_remove_opt_out_amendment = yes
+	}
+	else_if = {
+		limit = {
+			active_law:lawgroup_monetary_policy ?= {
+				NOT = { has_amendment = amendment_type:amendment_common_currency_opt_out }
+			}
+			OR = {
+				has_law_or_variant = law_type:law_fiat_currency
+				has_law_or_variant = law_type:law_digital_currency
+			}
+			any_interest_group = { is_in_government = yes }
+		}
+		ordered_interest_group = {
+			limit = { is_in_government = yes }
+			order_by = ig_clout
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_union_opt_sponsor
+		}
+		active_law:lawgroup_monetary_policy ?= {
+			add_amendment = {
+				type = amendment_common_currency_opt_out
+				sponsor = scope:te_union_opt_sponsor
+				cooldown = 0
+			}
+		}
+	}
+}
+
+te_mon_union_remove_opt_out_amendment = {
+	if = {
+		limit = {
+			active_law:lawgroup_monetary_policy ?= {
+				has_amendment = amendment_type:amendment_common_currency_opt_out
+			}
+		}
+		active_law:lawgroup_monetary_policy ?= {
+			random_scope_amendment = {
+				limit = { amendment_type:amendment_common_currency_opt_out ?= this.type }
+				remove_amendment = yes
+			}
+		}
+	}
 }
 
 # Leave it — by choice, or because the ground went (the discovery calls this
@@ -588,6 +798,7 @@ te_mon_effect_union_adopt = {
 # of the discovery. The discovery must never call _exit.
 te_mon_effect_union_exit = {
 	te_mon_effect_union_exit_costs = yes
+	te_mon_union_move_lean = { BY = te_mon_union_lean_exit }
 	te_monetary_discover_arrangements = yes
 }
 
@@ -643,6 +854,7 @@ te_mon_effect_union_refuse = {
 	}
 	# Its months left, for a revolution's winner (#470).
 	set_variable = { name = te_mon_union_independence_months value = 120 }
+	te_mon_union_move_lean = { BY = te_mon_union_lean_refused }
 	if = {
 		limit = { exists = power_bloc }
 		power_bloc = {

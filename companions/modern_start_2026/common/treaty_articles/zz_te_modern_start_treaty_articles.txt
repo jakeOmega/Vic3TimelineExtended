@@ -1,6 +1,6 @@
-﻿# While the sanctions the world began with last, neither side of an embargo may sign what ends one. The game ends an embargo when its
-# maker gets investment rights from the target, and in the twenty-third test game Germany and Russia signed a treaty with those
-# and a trade privilege on April 7, 2026: Germany's embargo ended, and te_modern_start_embargo_keep respects such a treaty.
+﻿# While sanctions last, neither side of them may sign what ends an embargo. The game ends an embargo when its maker
+# gets investment rights from the target, and in the twenty-third test game Germany and Russia signed a treaty with those
+# and a trade privilege on April 7, 2026: Germany's embargo ended, and the main mod ends sanctions for such a treaty too.
 # A player who wants the treaty ends the embargo first. The game asks for every requirement_to_maintain block of an article,
 # and the main mod adds its own the same way (132_vanilla_requirements.txt)
 INJECT:trade_privilege = {

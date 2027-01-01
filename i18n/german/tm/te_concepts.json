@@ -3000,8 +3000,8 @@
   "de": "Militärkräfte sind in den Kolonialgebieten stationiert, um die Ordnung aufrechtzuerhalten, was unsere verfügbare militärische Projektionskraft verringert."
  },
  "colonial_overreach_tt": {
-  "en": "Imperial overreach (colonies vs. metropole size)",
-  "de": "Imperiale Überdehnung (Kolonien im Verhältnis zur Größe des Mutterlands)"
+  "en": "Imperial overreach (people in colonies vs. people at home)",
+  "de": "Imperiale Überdehnung (Menschen in den Kolonien im Verhältnis zu den Menschen im Mutterland)"
  },
  "colonial_pressure_movement_radicalism_desc": {
   "en": "Colonial [concept_ch_instability] is radicalizing civil rights advocates, who see the empire's weakness as an opportunity for change.",
@@ -3548,8 +3548,8 @@
   "de": "Imperiale Überdehnung"
  },
  "concept_colonial_overreach_desc": {
-  "en": "The strain of holding more overseas colonies than the metropole can support. Once our colonial states outnumber our other states by too wide a margin, the excess drains [concept_colonial_stability] every month. A larger metropole can hold a larger empire.",
-  "de": "Die Belastung dadurch, mehr Überseekolonien zu halten, als das Mutterland tragen kann. Sobald unsere Kolonialstaaten unsere übrigen Staaten um einen zu großen Abstand übertreffen, zehrt der Überschuss jeden Monat an der [Concept('concept_colonial_stability', 'Kolonialen Stabilität')]. Ein größeres Mutterland kann ein größeres Reich halten."
+  "en": "The strain of holding larger colonies than the metropole can support. Once more people live in our colonies than in the rest of our country, it drains [concept_colonial_stability] every month. At twice as many it takes half of #v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!, and it never takes more than the full amount. The number and size of states do not matter.\\n\\nColonial [Concept('concept_subject','subjects')] add to the strain. We count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! of the people in a colony, or in a puppet or vassal overseas whose people are unlike ours. In a chartered company, or a protectorate of that kind, we count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!. Dominions add nothing.",
+  "de": "Die Belastung dadurch, größere Kolonien zu halten, als das Mutterland tragen kann. Sobald in unseren Kolonien mehr Menschen leben als im übrigen Land, zehrt sie jeden Monat an der [Concept('concept_colonial_stability', 'Kolonialen Stabilität')]. Bei doppelt so vielen entzieht sie die Hälfte von #v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!, und nie mehr als den vollen Wert. Anzahl und Größe der Staaten spielen keine Rolle.\\n\\nKoloniale [Concept('concept_subject','Klientelländer')] erhöhen die Belastung. Wir zählen #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! der Menschen in einer Kolonie oder in einem Marionettenstaat oder Vasallen in Übersee, dessen Bevölkerung unserer unähnlich ist. In einer Handelsgesellschaft oder einem Protektorat dieser Art zählen wir #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!. Dominions fügen nichts hinzu."
  },
  "concept_colonial_stability": {
   "en": "Colonial Stability",
@@ -14478,6 +14478,170 @@
  "tactical_nuke_aftermath_desc": {
   "en": "The aftermath of a tactical [concept_nuclear_strike].",
   "de": "Die Nachwirkungen eines taktischen [concept_nuclear_strike]."
+ },
+ "te_annals_advisers": {
+  "en": "Foreign Advisers",
+  "de": "Ausländische Berater"
+ },
+ "te_annals_advisers_desc": {
+  "en": "Foreign advisers sit in our ministries and read the files.",
+  "de": "Ausländische Berater sitzen in unseren Ministerien und lesen die Akten."
+ },
+ "te_annals_asked_and_no_desc": {
+  "en": "The voters were asked, and they will go on driving on the left.",
+  "de": "Die Wähler wurden gefragt, und sie werden weiter links fahren."
+ },
+ "te_annals_booklet": {
+  "en": "Spirits by Booklet",
+  "de": "Branntwein nach Büchlein"
+ },
+ "te_annals_booklet_desc": {
+  "en": "Every bottle of spirits is stamped into its buyer's booklet, and a clerk adds it up.",
+  "de": "Jede Flasche Branntwein wird in das Büchlein des Käufers gestempelt, und ein Schreiber zählt zusammen."
+ },
+ "te_annals_child_grants_desc": {
+  "en": "The state pays families a little for each child.",
+  "de": "Der Staat zahlt den Familien ein wenig für jedes Kind."
+ },
+ "te_annals_childless_tax_desc": {
+  "en": "People who have no children pay part of their wages for it.",
+  "de": "Wer keine Kinder hat, zahlt dafür einen Teil seines Lohns."
+ },
+ "te_annals_cleared_land_desc": {
+  "en": "Local farmers have taken over the land cleared for peanuts.",
+  "de": "Hiesige Bauern haben das für Erdnüsse gerodete Land übernommen."
+ },
+ "te_annals_clearing": {
+  "en": "Bush Being Cleared",
+  "de": "Der Busch wird gerodet"
+ },
+ "te_annals_clearing_desc": {
+  "en": "Tractors are clearing land here for peanuts, and the hands come from the farms nearby.",
+  "de": "Traktoren roden hier Land für Erdnüsse, und die Arbeiter kommen von den Höfen der Umgebung."
+ },
+ "te_annals_dry": {
+  "en": "A Dry Country",
+  "de": "Ein trockenes Land"
+ },
+ "te_annals_dry_desc": {
+  "en": "Spirits are banned. They are still to be had, at the back door and at a price.",
+  "de": "Branntwein ist verboten. Zu haben ist er noch immer, an der Hintertür und für einen Preis."
+ },
+ "te_annals_guano_bought_desc": {
+  "en": "Ships bring home fertilizer from an island that we pay to dig on.",
+  "de": "Schiffe bringen Dünger von einer Insel heim, auf der wir gegen Bezahlung graben."
+ },
+ "te_annals_guano_claimed_desc": {
+  "en": "Ships bring home fertilizer from an island of birds that we took.",
+  "de": "Schiffe bringen Dünger von einer Vogelinsel heim, die wir uns genommen haben."
+ },
+ "te_annals_hardship_fund_desc": {
+  "en": "A small fund helps the families whom the war left with least.",
+  "de": "Ein kleiner Fonds hilft den Familien, denen der Krieg am wenigsten gelassen hat."
+ },
+ "te_annals_licensed": {
+  "en": "Number Plates and Licenses",
+  "de": "Nummernschilder und Führerscheine"
+ },
+ "te_annals_licensed_desc": {
+  "en": "Every car has a number, and every driver has a paper to show.",
+  "de": "Jedes Automobil hat eine Nummer, und jeder Fahrer ein Papier zum Vorzeigen."
+ },
+ "te_annals_local_farmers_desc": {
+  "en": "The farmers here have been lent money for seed, tools and wells.",
+  "de": "Den Bauern hier wurde Geld für Saatgut, Werkzeug und Brunnen geliehen."
+ },
+ "te_annals_matches_banned_desc": {
+  "en": "Matches cost a little more, and the people who make them keep their jaws.",
+  "de": "Streichhölzer kosten ein wenig mehr, und wer sie herstellt, behält seinen Kiefer."
+ },
+ "te_annals_matches_inspected_desc": {
+  "en": "The match factories have washrooms, a dentist and an inspector who sends word before he comes.",
+  "de": "Die Zündholzfabriken haben Waschräume, einen Zahnarzt und einen Inspektor, der sich vorher anmeldet."
+ },
+ "te_annals_matches_left_desc": {
+  "en": "White phosphorus is still used in the match factories.",
+  "de": "In den Zündholzfabriken wird noch immer weißer Phosphor verwendet."
+ },
+ "te_annals_means_test_desc": {
+  "en": "Patients are asked what they earn before anyone asks what hurts.",
+  "de": "Die Kranken werden gefragt, was sie verdienen, bevor jemand fragt, was ihnen wehtut."
+ },
+ "te_annals_moresnet_divided_desc": {
+  "en": "The line runs through the village, and half of the mine is ours.",
+  "de": "Die Grenze läuft durch das Dorf, und das halbe Bergwerk gehört uns."
+ },
+ "te_annals_moresnet_taken_desc": {
+  "en": "The zinc mine that nobody owned has an owner now.",
+  "de": "Das Zinkbergwerk, das niemandem gehörte, hat nun einen Besitzer."
+ },
+ "te_annals_no_sunday_desc": {
+  "en": "The factories never stop, and families have no day of rest together.",
+  "de": "Die Fabriken stehen nie still, und die Familien haben keinen gemeinsamen Ruhetag."
+ },
+ "te_annals_officials_gone_desc": {
+  "en": "The officials whom the commission named have been dismissed.",
+  "de": "Die Beamten, die die Kommission genannt hat, sind entlassen worden."
+ },
+ "te_annals_oilseed_estates_desc": {
+  "en": "Companies bought the cleared land and run it as estates.",
+  "de": "Gesellschaften haben das gerodete Land gekauft und führen es als Plantagen."
+ },
+ "te_annals_oilseed_farms_desc": {
+  "en": "The state grows peanuts here on a great scale.",
+  "de": "Der Staat baut hier in großem Maßstab Erdnüsse an."
+ },
+ "te_annals_one_register_desc": {
+  "en": "Every family has a surname now, chosen from the state's own list.",
+  "de": "Jede Familie hat nun einen Nachnamen, ausgewählt aus der Liste des Staates."
+ },
+ "te_annals_open_road_desc": {
+  "en": "Cars may go as fast as they can, and some of them do.",
+  "de": "Automobile dürfen so schnell fahren, wie sie können, und manche tun es."
+ },
+ "te_annals_own_losses_desc": {
+  "en": "Those who lost their homes in the war were told to manage by themselves.",
+  "de": "Wer im Krieg sein Heim verlor, dem wurde gesagt, er solle selbst zurechtkommen."
+ },
+ "te_annals_own_names_desc": {
+  "en": "Every family has a surname now, in whatever language it speaks.",
+  "de": "Jede Familie hat nun einen Nachnamen, in welcher Sprache sie auch spricht."
+ },
+ "te_annals_red_flag_desc": {
+  "en": "Cars follow a man on foot, and the trains are faster.",
+  "de": "Automobile folgen einem Mann zu Fuß, und die Züge sind schneller."
+ },
+ "te_annals_scheme_agreed_desc": {
+  "en": "The clergy have stopped opposing the health bill.",
+  "de": "Die Geistlichkeit hat ihren Widerstand gegen das Gesundheitsgesetz aufgegeben."
+ },
+ "te_annals_scheme_unchanged_desc": {
+  "en": "The government stands by its health bill against the clergy.",
+  "de": "Die Regierung hält gegen die Geistlichkeit an ihrem Gesundheitsgesetz fest."
+ },
+ "te_annals_shared_burden_desc": {
+  "en": "Those who kept their property through the war pay half its value to those who lost theirs.",
+  "de": "Wer sein Eigentum durch den Krieg gebracht hat, zahlt die Hälfte seines Werts an jene, die ihres verloren haben."
+ },
+ "te_annals_sixth_day_desc": {
+  "en": "Everybody rests on the same day, once in six.",
+  "de": "Alle ruhen am selben Tag, einmal in sechs Tagen."
+ },
+ "te_annals_stood_alone_desc": {
+  "en": "The government threw out the commission's report, and it is being read abroad.",
+  "de": "Die Regierung hat den Bericht der Kommission verworfen, und im Ausland wird er gelesen."
+ },
+ "te_annals_to_the_right_desc": {
+  "en": "Cars and trucks cross the border without changing sides.",
+  "de": "Automobile und Lastwagen überqueren die Grenze, ohne die Seite zu wechseln."
+ },
+ "te_annals_trial_plot_desc": {
+  "en": "Our agricultural officers are finding out what grows here.",
+  "de": "Unsere Landwirtschaftsbeamten finden heraus, was hier wächst."
+ },
+ "te_annals_written_off_desc": {
+  "en": "The government spent a fortune on peanuts and has none to show.",
+  "de": "Die Regierung hat ein Vermögen für Erdnüsse ausgegeben und hat keine vorzuweisen."
  },
  "te_antarctic_station_heroic_desc": {
   "en": "Our station on the Antarctic ice carries on the work of the first winterers, whose names the world still knows.",

@@ -706,7 +706,10 @@ te_pa_org_buy = {
 # is not one, te_pa_org_in_uprising), then each organization's month.
 te_pa_org_monthly = {
 	if = {
-		limit = { any_civil_war = { civil_war_progress >= 1 } }
+		limit = {
+			any_civil_war = { civil_war_progress >= 1 }
+			nd_in_civil_war = yes
+		}
 		if = {
 			limit = { NOT = { has_variable = te_pa_sc_org_cw_month } }
 			set_variable = { name = te_pa_sc_org_cw_month value = te_history_month_index }

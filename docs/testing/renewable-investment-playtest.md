@@ -15,10 +15,20 @@ section, newest last, and a fixed item is struck through with the commit that fi
 
 ## A fixed running cost and a Clean Power child group (2026-10-20, owner)
 
-Renewable Investment no longer forces subsidies on Renewable Energy Plants. It costs 0.5% of GDP a year
+Renewable Investment no longer forces subsidies on Renewable Energy Plants. It cost 0.5% of GDP a year until the section below
 (`renewable_investment_cost_modifier`), gives Renewable Energy Plants +20% throughput and the four clean generators
 +25% construction efficiency through their own group `bg_clean_power`, a child of `bg_power`.
 
 | Check | Expect | If it fails |
 |---|---|---|
 | **Treaty 109.** Sign Emissions Reduction as the source. | The row appears within a few days. | A policy with no cost: the declaration's gate does not see the policy modifier the treaty's `on_entry_into_force` adds. |
+
+## A subsidy on what the plants sell (2026-12-31, owner)
+
+The bill is a tenth of the value of the plants' electricity and £50 a week for each million people, in place of 0.5% of
+GDP; the policy no longer cuts industrial emissions by itself. In a 2026 start, with the policy in force for two months:
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The bill follows the plants.** America's Climate Policy row in the Budget Breakdown, against its Renewable Energy Plants' electricity in the building panels. | About a tenth of their sales, plus £17,000 a week of grants: about £500,000 a week in all at the base price, less where electricity is cheap or plants are short of staff or goods. | Only the £17,000: the state modifier `state_te_renewable_power_add` isn't read. A sixth less than a tenth of the sales: it doesn't follow throughput, so multiply by the plant's. |
+| **The AI keeps it.** The countries that open with the policy, after two years. | Few drop it, and none for debt that the subsidy alone caused: Britain, Germany and Denmark pay more than before. | Raise the debt lines, or cut the share of sales. |

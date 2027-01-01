@@ -1,0 +1,79 @@
+﻿# Modern wars (docs/systems/mod_systems/war.md, "Modern Wars"). War support points a week, read by war_support_from_journal_entries
+# (zz_te_war_support_injections.txt). test_modern_wars.py runs an even and a lopsided war with these numbers.
+te_mw_home_full = 1.5
+# Where the pull of home is spent, and the slide to the end begins: this part of the country in enemy hands.
+te_mw_home_fade = 0.5
+te_mw_collapse_full = -4
+# Overwhelming odds: from five times the other side's army strength they begin to tell, at ten times nothing holds.
+te_mw_odds_from = 5
+te_mw_odds_full = 10
+# Extra ground a won battle takes at full odds, times te_mw_breakthrough_modifier's +100%.
+# A state falls whole at 400 points; a win brings about 100, times 1 plus unit_occupation_mult. With guided weapons' 0.5 that is
+# 450 a win: one battle, one state (measured in the second test game, where 2 gave 350 and each state took two).
+te_mw_breakthrough_full = 3
+# SCOPE: country, both. te_mw_odds_against and te_mw_odds_for are this month's strengths compared (te_mw_weigh_sides), 0 to 1 here.
+te_mw_overwhelmed = {
+	value = 0
+	if = {
+		limit = { has_variable = te_mw_odds_against }
+		add = var:te_mw_odds_against
+		subtract = te_mw_odds_from
+		divide = {
+			value = te_mw_odds_full
+			subtract = te_mw_odds_from
+		}
+	}
+	min = 0
+	max = 1
+}
+te_mw_overwhelming = {
+	value = 0
+	if = {
+		limit = { has_variable = te_mw_odds_for }
+		add = var:te_mw_odds_for
+		subtract = te_mw_odds_from
+		divide = {
+			value = te_mw_odds_full
+			subtract = te_mw_odds_from
+		}
+	}
+	min = 0
+	max = 1
+}
+te_mw_breakthrough_now = {
+	value = te_mw_overwhelming
+	multiply = te_mw_breakthrough_full
+}
+# SCOPE: country. Full while the country is whole, none once half of it is occupied, and none against overwhelming odds.
+te_mw_home_support = {
+	value = 1
+	subtract = {
+		value = enemy_occupation
+		divide = te_mw_home_fade
+	}
+	min = 0
+	multiply = {
+		value = 1
+		subtract = te_mw_overwhelmed
+	}
+	multiply = te_mw_home_full
+}
+# Past half, down to the full 4 a week where all of it is occupied, on top of the base game's own loss for occupation.
+te_mw_collapse_support = {
+	value = enemy_occupation
+	subtract = te_mw_home_fade
+	min = 0
+	divide = {
+		value = 1
+		subtract = te_mw_home_fade
+	}
+	multiply = te_mw_collapse_full
+}
+# A rout: overwhelming odds, and the enemy already on its land.
+te_mw_rout_full = -10
+te_mw_rout_support = {
+	value = te_mw_overwhelmed
+	multiply = te_mw_rout_full
+}
+te_mob_support_abroad = -0.75
+te_mob_support_home = -0.25

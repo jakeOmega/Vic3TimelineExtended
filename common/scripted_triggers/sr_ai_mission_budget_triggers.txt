@@ -23,6 +23,18 @@ sr_ai_space_budget_in_trouble = {
 	}
 }
 
+# In deficit before construction, and either owing sr_ai_space_debt_line of the
+# credit limit or more, or short by sr_ai_space_deficit_limit of its fixed
+# income or more: nothing new is taken on (sr_ai_mission_budget_up is 0), and
+# what runs is held. A country in surplus is paying its debt down.
+sr_ai_space_overstretched = {
+	net_fixed_income < 0
+	OR = {
+		scaled_debt >= sr_ai_space_debt_line
+		sr_ai_space_deficit_slack <= 0
+	}
+}
+
 # An AI's increase-funding buttons weigh 0: one more level would take the
 # program's bill past the climbing share, or the country is in trouble.
 sr_ai_space_fund_up_blocked = {
@@ -133,8 +145,9 @@ sr_ai_mission_guard_in_time = {
 
 # An AI country may found a Space Program, by the decision or by construction
 # (the building's can_build_government): the demolition's test in reverse, a
-# means test and no rank. Earth Orbit's bill within the climbing share, out of
-# default and the bankruptcy modifier, and not within five years of pulling one
+# means test and no rank. Earth Orbit's bill within the climbing share (nothing
+# while overstretched, sr_ai_space_overstretched), out of default and
+# the bankruptcy modifier, and not within five years of pulling one
 # down (sr_ai_program_demolish), so no program is founded that the next year
 # would demolish. Country scope.
 sr_ai_may_found_space_program = {
@@ -155,5 +168,10 @@ sr_ai_may_build_space_program = {
 			text = sr_ai_program_means_tt
 			sr_ai_may_found_space_program = yes
 		}
+	}
+	# A member of a shared space agency has none of its own (space_agency.md).
+	trigger_if = {
+		limit = { te_io_sa_may_run = no }
+		te_io_sa_may_run = yes
 	}
 }

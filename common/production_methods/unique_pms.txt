@@ -10627,8 +10627,14 @@ pm_modern_company_shipbuilding = {
 			# Profit: 750.0
 			# Profit margin: 45.45%
 			# Zero profit price multiplier: 0.69
-			# Employment: 0
-			# Wage breakeven: 0.00
+			# Employment: 1750
+			# Wage breakeven: 0.43
+		}
+		level_scaled = {
+			building_employment_machinists_add = 800
+			building_employment_engineers_add = 600
+			building_employment_laborers_add = 200
+			building_employment_clerks_add = 150
 		}
 	}
 }
@@ -10661,8 +10667,13 @@ pm_advanced_company_shipbuilding = {
 			# Profit: 600.0
 			# Profit margin: 23.08%
 			# Zero profit price multiplier: 0.81
-			# Employment: 0
-			# Wage breakeven: 0.00
+			# Employment: 1000
+			# Wage breakeven: 0.60
+		}
+		level_scaled = {
+			building_employment_engineers_add = 600
+			building_employment_machinists_add = 250
+			building_employment_clerks_add = 150
 		}
 	}
 }

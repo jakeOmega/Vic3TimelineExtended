@@ -115,12 +115,16 @@ te_io_rc_hurt = {
 		add = state_population
 	}
 }
-# What it gives to appeals: 0 nothing, 1 its share, 2 double. Scope: country.
+# What it gives to appeals: 0 nothing, 1 its share, 2 double, and of an AI's what its debt leaves (te_io_sa_means). Scope: country.
 te_io_rc_giving = {
 	value = 1
 	if = {
 		limit = { has_variable = te_io_rcl }
 		value = var:te_io_rcl
+	}
+	if = {
+		limit = { is_player = no }
+		multiply = te_io_sa_means
 	}
 }
 # A share, in thousandths of a member's economy a year: as asked, and as limited. Scope: organization with an appeal.
@@ -278,6 +282,7 @@ te_io_pk_7_now = {
 te_io_pk_alone = {
 	value = te_io_pk_6_now
 	add = te_io_pk_7_now
+	add = te_io_pk_8_now
 }
 
 # ---- multipliers ------------------------------------------------------------------------

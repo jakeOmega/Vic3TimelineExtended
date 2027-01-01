@@ -5,15 +5,12 @@ NGame = {
 }
 
 # In a block of their own: the game refuses a value outside its range as it loads, and whether it still reads what follows in
-# the same block is unknown. Both are the 1946 start's, whose test games showed the need.
+# the same block is unknown. This is the 1946 start's, whose test games showed the need.
 NAI = {
 	# An AI member leaves once its view of the bloc falls below this, and that view starts at -100, so in vanilla any reason
 	# to leave at all is enough. The EU dates from 1993, so no member is held by a first few months. Hostility alone costs
 	# 1000, so an enemy still goes
 	LEAVE_POWER_BLOC_SCORE_THRESHOLD = -600		# vanilla -100
-
-	# A leader still throws out a hostile member of a bloc that is falling apart
-	POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD = 250	# vanilla 100
 }
 
 # By the main mod's technologies much of a navy of 2026 is obsolete: supercarriers once a country has hypersonic weapons, nuclear
@@ -75,4 +72,13 @@ NAI = {
 # their work on February 1
 NAI = {
 	BUILDING_PRIVATIZATION_CHANCE = 1.0		# vanilla 50
+}
+
+# When the AI cuts what the state pays its own workers. In seven test games nearly every country short of a 5% surplus paid "very low",
+# some 60% of what firms in the same rich countries paid, and universities there stood partly empty: 78% staffed in America by September
+# 2026 in the thirtieth. At normal pay they were 99.6% staffed. The three settings go together: docs/economy_method.md, "Government pay"
+NAI = {
+	WAGE_CUT_INCOME_RATIO_THRESHOLD = 0.85		# vanilla 1.05: cuts pay a level when income is under this part of spending
+	WAGE_RESTORE_INCOME_RATIO_THRESHOLD = 1.0	# vanilla 1.25: restores a level from here up
+	WAGE_CUT_SIGNIFICANT_DEBT_RATIO = 0.5		# vanilla 0.25 of the debt limit, which is where America opens
 }

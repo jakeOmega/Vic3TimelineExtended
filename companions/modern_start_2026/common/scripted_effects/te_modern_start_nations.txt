@@ -17,9 +17,12 @@ te_modern_start_nations_opening = {
 	# The AI has none of them abdicate (common/character_interactions)
 	every_country = { ruler ?= { set_variable = te_modern_start_ruler } }
 	te_modern_start_long_lives = yes
+	te_modern_start_governors_general = yes
 	set_global_variable = te_modern_start_nations_opened
+	te_modern_start_town_faith = yes
 	te_modern_start_power_on = yes
 	c:USA ?= {
+		trigger_event = { id = te_modern_start_nations.16 days = 1 }
 		trigger_event = { id = te_modern_start_nations.3 days = 1 }
 		trigger_event = { id = te_modern_start_nations.4 days = 3 }
 		# The methods that need electricity. The game takes them out of use where a state has none, so they are tried as the game opens and again. Until they ran, the mines and
@@ -267,10 +270,59 @@ te_modern_start_check_elders = {
 	}
 }
 
+# No scope, as the campaign opens and each month. A governor-general is appointed, but the game gives every monarchy's ruler a child to
+# follow them: by the end of test game 35 Canada's next was a David Simon, born in 2025. So someone grown waits for the post, and a
+# child who is there already gives it up first, which leaves the place empty for next month at the latest
+te_modern_start_governors_general = {
+	every_country = {
+		limit = {
+			te_modern_start_british_realm = yes
+			has_government_type = gov_te_modern_start_realm
+		}
+		if = {
+			limit = { heir ?= { is_adult = no } }
+			heir = { disinherit_character = yes }
+		}
+		else_if = {
+			limit = { NOT = { exists = heir } }
+			create_character = {
+				heir = yes
+				noble = yes
+				age = 58
+				interest_group = ig_landowners
+				ideology = ideology_moderate
+			}
+		}
+	}
+}
+
+# No scope, a month in. One country for each way a title is given (common/government_types)
+te_modern_start_check_titles = {
+	if = {
+		limit = {
+			c:CAN ?= { has_government_type = gov_te_modern_start_realm }
+			c:ATG ?= { has_government_type = gov_te_modern_start_realm }
+			c:ARA ?= { has_government_type = gov_te_modern_start_kingdom_absolute }
+			c:KUW ?= { has_government_type = gov_te_modern_start_emirate }
+			c:AFG ?= { has_government_type = gov_te_modern_start_islamic_emirate }
+			c:CHI ?= { has_government_type = gov_te_modern_start_party_state }
+			c:SAF ?= { has_government_type = gov_te_modern_start_parliamentary_presidency_south_africa }
+			c:GER ?= { has_government_type = gov_te_modern_start_chancellor }
+			c:BHT ?= { has_government_type = gov_parliamentary_democracy }
+			c:CAN ?= { heir ?= { is_adult = yes } }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_titles date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_titles (Canada, Antigua, Saudi Arabia, Kuwait, Afghanistan, China, South Africa, Germany or India has another government type than its ruler's title needs, or Canada's next governor-general is a child)"
+	}
+}
+
 # No scope. Every month: a player who takes over a country may change its government, and a prime minister whose government is settled stays:
 # when another group joined Israel's ruling party in the fifth test game, the post went to the leader of its strongest group.
 # Once a game, a month in: prints the rulers and the laws that the game did not keep
 te_modern_start_nations_month = {
+	te_modern_start_governors_general = yes
 	every_country = {
 		limit = {
 			is_player = yes
@@ -295,6 +347,7 @@ te_modern_start_nations_month = {
 			debug_log = "TE_SELF_CHECK BROKEN modern_start_rulers_kept lost=[GetGlobalVariable('te_modern_start_rulers_lost').GetValue|0] (more rulers of January 1 are gone than deaths explain: the TE_LATE_START ruler lines name them)"
 		}
 		te_modern_start_log_laws = yes
+		te_modern_start_check_titles = yes
 		te_modern_start_check_parties = yes
 	}
 	# After the check, which would otherwise count nobody who has just been put back

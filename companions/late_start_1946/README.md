@@ -49,6 +49,13 @@ year: that screen names countries before ranks are worked out, so a name that wa
 `gui/00_te_late_start_selection_screen.gui` takes the "Unique Journal Entries" list off that screen: vanilla fills it by country tag,
 whatever the year, and offered the Soviet Union the Russian Revolution. It is a copy of vanilla's template without the list.
 
+## Nations to form
+
+`common/country_formation/` decides what the Nation Formation tab offers. `zz_te_late_start_formations.txt` holds the AI back from unions
+until 1966. `zz_te_late_start_hidden_formations.txt` takes out what made no sense in 1946: a country's own name under another tag, a
+neighbor's nation, states of the distant past. A country new to the map may share a culture with a nation it has no claim to, as
+Malaya does with India by its Tamils, and then needs a line there. `test_late_start_formations.py` checks it.
+
 ## People and buildings
 
 `tools/build_economy.py` turns `data/economy/` into populations and buildings.
@@ -170,7 +177,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   it keeps the AI from uniting India, Indonesia, China or Germany and from taking in a country of its own nation (Austria,
   say) before 1966 (`te_ai_may_found_unions`), and from freeing all its colonies at once before 1956 (`te_ai_may_free_whole_empire`). The main mod's AI founds a regional union, such as the
   Atlantic, only with partners of ten years in its bloc. Those years count from 1956 (`te_ai_may_count_bloc_years`), since
-  the blocs of the first day carry the years of their real founding.
+  the blocs of the first day carry the years of their real founding. And it keeps the main mod\'s real companies for their
+  home countries until 1966, or until the year each was founded if that is later (`te_start_keeps_companies_home`).
 - `common/scripted_effects/te_late_start_conquest.txt`: until 1956 the AI drops its plans to conquer a neighbor once a month,
   except where a war was on its way in fact (`te_late_start_may_fight`). In the eighteenth test game the Soviet Union had
   annexed Persia and Brazil Uruguay by 1948.
@@ -185,12 +193,19 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 - `events/te_ls_indep_events.txt` and the other `te_ls_indep` files ask Britain and the United States about Transjordan, the
   Philippines, Burma and Ceylon on their real dates, with other answers than history's.
   [docs/independence_method.md](docs/independence_method.md) has the dates, the answers and what follows.
+  The `te_ls_canada` files do the same for Canada in December 1949, and sell what it can't use to the United States.
+- The `te_ls_terms` and `te_ls_india` files ask those others decided about before the decision: France and Britain about their zones in
+  1949, West Germany about its industry, and British India about partition. [docs/cold_war_method.md](docs/cold_war_method.md) and
+  [docs/asia_method.md](docs/asia_method.md) have the answers and the AI's weights.
 - The `te_meaf46` files: the Middle East and Africa to 1962, with the war of 1948, Egypt's officers and the canal base,
   Libya, apartheid, the Gold Coast, Kenya, Tunisia, Morocco and the war in Algeria.
   [docs/middle_east_africa_method.md](docs/middle_east_africa_method.md) has the events, the AI's weights and the sources.
 - The `te_asia46` files (`events/te_asia46_*_events.txt` and beside them): the occupation of Japan and its peace, Kashmir and
   Hyderabad, and the Malayan Emergency. `MLY`, the free Malaya, is a country of its own there.
   [docs/asia_method.md](docs/asia_method.md) has the dates, the AI's weights, the sources and what is a guess.
+- The `te_annals46` files: one-off events from little-known laws and acts, 1946 to 1959, for players alone. They share the main
+  mod's limit of two a campaign (`docs/systems/mod_systems/annals.md`). `FAR`, the Faroe Islands, is a country of its own there.
+  [docs/annals_method.md](docs/annals_method.md) has the dates, the AI's weights and the sources.
 - `events/00_te_late_start_retired_events.txt`, the closed pools at the end of the on_actions file and more flags do
   the same for 116 of vanilla's 2,407 events, from [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).
 

@@ -19,6 +19,77 @@ te_late_start_shake_empire = {
 	}
 }
 
+# No scope. As the campaign opens, and again in the first month if it didn't take: the peoples of France's colonies stand
+# te_late_start_colonial_peoples_start below what the laws give them. Separation of church and state gives every faith as much as
+# the French, which France's law never did for its colonial subjects. The penalty is the game's own for a people new to a state: it
+# fades by a point a year. Left out are the old colonies, citizens since 1848 and departments from March 1946: the West Indies,
+# Guiana and Reunion. Every non-European people of a state gets it, the Algerian Jews too, because people assimilate into the most accepted
+# people of their heritage there. A community already lower stays where it is. docs/systems_method.md, "The peoples of France's colonies"
+te_late_start_colonial_peoples = {
+	c:FRA ?= {
+		every_scope_state = {
+			limit = {
+				NOT = { is_homeland_of_country_cultures = c:FRA }
+				NOT = { state_region = s:STATE_WEST_INDIES }
+				NOT = { state_region = s:STATE_GUAYANA }
+				NOT = { state_region = s:STATE_INDIAN_OCEAN_TERRITORY }
+			}
+			save_scope_as = te_late_start_community_state
+			every_scope_culture = {
+				limit = {
+					NOT = { shares_heritage_trait_group_with_any_primary_culture = c:FRA }
+					culture_has_community_in_state = scope:te_late_start_community_state
+				}
+				save_scope_as = te_late_start_community
+				scope:te_late_start_community_state = {
+					if = {
+						limit = { te_late_start_community_delta > te_late_start_colonial_peoples_start }
+						add_acceptance = {
+							target = scope:te_late_start_community
+							value = {
+								value = te_late_start_colonial_peoples_start
+								subtract = te_late_start_community_delta
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	clear_saved_scope = te_late_start_community
+	clear_saved_scope = te_late_start_community_state
+}
+
+# No scope. Once, in the first month: do the Mossi of Upper Volta stand about 15 below what the laws give them?
+te_late_start_check_colonial_peoples = {
+	set_global_variable = { name = te_late_start_community_seen value = 0 }
+	set_global_variable = { name = te_late_start_community_level value = 0 }
+	cu:mossi = { save_scope_as = te_late_start_community }
+	s:STATE_VOLTA = {
+		region_state:FRA ?= {
+			set_global_variable = { name = te_late_start_community_seen value = te_late_start_community_delta }
+			random_scope_pop = {
+				limit = { culture = cu:mossi }
+				set_global_variable = { name = te_late_start_community_level value = pop_acceptance }
+			}
+		}
+	}
+	clear_saved_scope = te_late_start_community
+	if = {
+		limit = {
+			global_var:te_late_start_community_seen <= -13
+			global_var:te_late_start_community_seen >= -17
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_colonial_peoples volta=[GetGlobalVariable('te_late_start_community_seen').GetValue|2] acceptance=[GetGlobalVariable('te_late_start_community_level').GetValue|1]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_colonial_peoples (the Mossi of Upper Volta should stand about 15 points below what the laws give them: the penalty is added again now, so read a save of March) volta=[GetGlobalVariable('te_late_start_community_seen').GetValue|2] acceptance=[GetGlobalVariable('te_late_start_community_level').GetValue|1]"
+		te_late_start_colonial_peoples = yes
+	}
+	remove_global_variable = te_late_start_community_seen
+	remove_global_variable = te_late_start_community_level
+}
+
 # Any scope: Hawaii and Puerto Rico weren't looking for a way out, once, as soon as the United States has the entry. Until
 # Hawaii became a state in August 1959
 te_late_start_settle_american_territories = {
@@ -422,6 +493,24 @@ te_late_start_social_revolution = {
 			}
 		}
 		c:$TAG$ = { add_journal_entry = { type = je_social_revolution } }
+	}
+}
+
+# ---- Plutonium ----
+
+# Any scope, as the campaign opens: the Hanford works in Washington State. Three levels make the plutonium of
+# 2.1 warheads a year
+te_late_start_plutonium_works = {
+	s:STATE_WASHINGTON.region_state:USA ?= {
+		if = {
+			limit = { NOT = { has_building = building_te_plutonium_works } }
+			create_building = {
+				building = building_te_plutonium_works
+				add_ownership = { country = { country = c:USA levels = 3 } }
+				reserves = 1
+				activate_production_methods = { pm_te_production_piles } # REVIEWED 2026-12-31: a create_building parameter, as te_late_start_air_base uses it
+			}
+		}
 	}
 }
 

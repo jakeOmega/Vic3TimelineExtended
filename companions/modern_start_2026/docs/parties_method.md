@@ -33,7 +33,7 @@ keep the main mod's names.
 ## What it does in the game
 
 - `common/parties/zz_te_party_join_weights.txt` replaces the main mod's file of that name. It holds the eleven vanilla parties whole, and
-  the main mod's three, with our names first and a weight of 60 for a group that belongs. Run the tool again after a vanilla patch or
+  the main mod's three, with our names first and a weight of 80 for a group that belongs. Run the tool again after a vanilla patch or
   a change to the main mod's party files; the test says when.
 - As the campaign opens and again ten days in, `te_modern_start_join_parties` moves any group that is in the wrong party, before
   one-party states name their party and the governments are put back.
@@ -42,6 +42,9 @@ keep the main mod's names.
   Cambodia, Chad, DR Congo, Egypt, Ethiopia, Uzbekistan and Western Sahara. `TE_SELF_CHECK OK|BROKEN modern_start_one_party`.
 - While the game loads, vanilla's one-party law logs `set_only_legal_party_from_ig effect [ Invalid target interestgroup ]` once for
   each one-party state, because history sets laws before there are rulers. It does no harm: the lines above name the party.
+- The Elections map shows the US's Republicans red and its Democrats blue (`te_el_red_blue`, set in `extra_history.txt`), and
+  Britain's Conservatives blue, Liberal Democrats amber, Scottish National Party yellow and Reform UK turquoise
+  (`te_el_british_colors`); Labour and the Greens already had their own. The politics panel can't: a party type has one color, the same in every country.
 - **All this ends on January 1, 2036.** The names stay, and the groups choose for themselves.
 - With the check on the rulers, `TE_SELF_CHECK OK|BROKEN modern_start_parties`, and a `TE_MODERN_START stray` line for each group that
   is still elsewhere.
@@ -53,8 +56,7 @@ keep the main mod's names.
 - **Groups with a leader:** `data/leaders/`.
 - **Groups without one:** where a source settled it, it is in the row. The rest, mostly farmers, landowners, business and the devout,
   are placed by judgment from the parties' own positions. They hold little clout in most of these countries.
-- **Least certain:** the unions of Taiwan (no source found, placed by seats), Ireland and Ukraine; Ireland's middle classes, whose
-  leader is an independent; Nigeria's groups other than the unions.
+- **Least certain:** the unions of Taiwan (no source found, placed by seats), Ireland and Ukraine; Ireland's middle classes; Nigeria's groups other than the unions.
 - **Against the vote, on purpose:** France's unions are with the Socialists, though most manual workers voted for the National Rally;
   Poland's farmers are with the party that is theirs by name.
 - **Left out for want of a type:** Japan's Democratic Party for the People (27 seats), Brazil's PSD and União, Indonesia's NasDem and PAN,

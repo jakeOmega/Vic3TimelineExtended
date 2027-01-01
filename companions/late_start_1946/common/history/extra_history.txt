@@ -64,7 +64,7 @@ GLOBAL = {
 			name = nuclear_weapon_stockpile
 			value = 2
 		}
-		# Its first bomb was in 1945, so the next ones come at the faster rate, and no other country counts as first
+		# Its first bomb was in 1945, so its plutonium goes straight into warheads, and no other country counts as first
 		set_variable = {
 			name = nuclear_weapons_program_first_nuke_done
 			value = 1
@@ -74,7 +74,11 @@ GLOBAL = {
 			value = 1945
 		}
 		set_variable = { name = is_world_first_nuclear_power value = yes }
+		# Its program's one project from the first week: the hydrogen bomb (Jake, December 31, 2026)
+		set_variable = { name = nd_prog_focus value = 4 }
 	}
+	# The Hanford works open with the campaign (te_late_start_plutonium_works), so the main mod gives nobody any
+	set_global_variable = nd_pu_migrated
 	set_global_variable = { name = world_first_nuclear_weapon value = yes }
 	# Hiroshima and Nagasaki. Without these the next strike is told as the first in history (nuclear_weapon_events.17), and
 	# the nuclear entry says that none was ever used in war. The years of restraint then count from 0 here
@@ -245,6 +249,8 @@ GLOBAL = {
 		te_cmg_monthly_country = yes
 		te_cmg_strip_untouched_results = yes
 	}
+	# Whoever the landmarks and trophies of te_late_start_culture will belong to: Grand Monuments opens on the first day
+	te_late_start_mark_monument_owners = yes
 	# What each language reform was about, or the yearly events would ask it as a new question (extra_law_events.25). Turkey's
 	# and the Soviet Union's were settled, academy and minorities included; the other four were under way, so their
 	# academies and minorities are still to be decided (extra_law_events.26 and .27).

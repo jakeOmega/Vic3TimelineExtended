@@ -47,6 +47,7 @@ nd_taboo_snapshot = {
 	set_global_variable = { name = nd_tb_restraint value = nd_taboo_part_restraint_value }
 	set_global_variable = { name = nd_tb_un value = nd_taboo_part_un_value }
 	set_global_variable = { name = nd_tb_campaigns value = nd_taboo_part_campaigns_value }
+	set_global_variable = { name = nd_tb_church value = nd_taboo_part_church_value }
 	set_global_variable = { name = nd_tb_ledger value = global_var:nd_taboo_ledger }
 	set_global_variable = { name = nd_taboo_target value = nd_taboo_target_sum }
 }
@@ -117,7 +118,7 @@ nd_taboo_monthly_update = {
 			}
 		}
 		nd_taboo_band_check = yes
-		debug_log = "TE_TABOO: score [SCOPE.ScriptValue('nd_disp_taboo')|1] target [SCOPE.ScriptValue('nd_disp_taboo_target')|1] base [SCOPE.ScriptValue('nd_disp_tb_base')|1] tradition [SCOPE.ScriptValue('nd_disp_tb_tradition')|1] postures [SCOPE.ScriptValue('nd_disp_tb_postures')|1] restraint [SCOPE.ScriptValue('nd_disp_tb_restraint')|1] un [SCOPE.ScriptValue('nd_disp_tb_un')|1] campaigns [SCOPE.ScriptValue('nd_disp_tb_campaigns')|1] ledger [SCOPE.ScriptValue('nd_disp_tb_ledger')|1] quiet years [SCOPE.ScriptValue('nd_disp_taboo_quiet_years')|1]"
+		debug_log = "TE_TABOO: score [SCOPE.ScriptValue('nd_disp_taboo')|1] target [SCOPE.ScriptValue('nd_disp_taboo_target')|1] base [SCOPE.ScriptValue('nd_disp_tb_base')|1] tradition [SCOPE.ScriptValue('nd_disp_tb_tradition')|1] postures [SCOPE.ScriptValue('nd_disp_tb_postures')|1] restraint [SCOPE.ScriptValue('nd_disp_tb_restraint')|1] un [SCOPE.ScriptValue('nd_disp_tb_un')|1] campaigns [SCOPE.ScriptValue('nd_disp_tb_campaigns')|1] church [SCOPE.ScriptValue('nd_disp_tb_church')|1] ledger [SCOPE.ScriptValue('nd_disp_tb_ledger')|1] quiet years [SCOPE.ScriptValue('nd_disp_taboo_quiet_years')|1]"
 	}
 }
 
@@ -541,7 +542,7 @@ nd_taboo_country_monthly = {
 						nd_taboo_burden_value > 0
 						nd_stockpile > nd_taboo_ai_reduce_line_value
 					}
-					set_variable = { name = nd_warhead_ceiling value = nuclear_ai_desired_stockpile }
+					set_variable = { name = nd_warhead_ceiling value = nd_taboo_ai_reduce_target_value }
 					# Marks this ceiling as the review's own (M2, final-review.md), so the
 					# Lift branch below undoes only what the review itself set, not a
 					# player's own cut through a band event.
@@ -945,5 +946,6 @@ nd_taboo_opt_shelters = {
 		years = 10
 		multiplier = root.var:nd_taboo_civil_defence_cost_cached
 	}
+	custom_tooltip = nd_taboo_tt_shelters_goods
 	custom_tooltip = nd_taboo_tt_shelters_war_support
 }

@@ -37,11 +37,53 @@ te_covert_agency_name = {
 		}
 		localization_key = te_covert_agency_name_faith
 	}
+	# A country's own agency: the same tests as the institution's name (extra_institutions.txt), so the two agree.
+	# France has the Deuxieme Bureau until it has the institution.
+	text = {
+		trigger = { c:RUS ?= THIS has_law = law_type:law_council_republic }
+		localization_key = te_covert_agency_name_kgb
+	}
+	text = {
+		trigger = { OR = { c:CHI ?= THIS c:ZHO ?= THIS } has_law = law_type:law_council_republic }
+		localization_key = te_covert_agency_name_mss
+	}
 	text = {
 		trigger = {
 			has_law = law_type:law_council_republic
 		}
 		localization_key = te_covert_agency_name_council
+	}
+	text = {
+		trigger = { c:USA ?= THIS OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } }
+		localization_key = te_covert_agency_name_american
+	}
+	text = {
+		trigger = { c:GBR ?= THIS NOR = { has_law = law_type:law_council_republic has_law = law_type:law_corporate_state has_law_or_variant = law_type:law_theocracy } }
+		localization_key = te_covert_agency_name_english
+	}
+	text = {
+		trigger = { c:RUS ?= THIS OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } }
+		localization_key = te_covert_agency_name_fsb
+	}
+	text = {
+		trigger = { c:FRA ?= THIS OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } has_institution = institution_ministry_of_intelligence_and_security }
+		localization_key = te_covert_agency_name_dgse
+	}
+	text = {
+		trigger = { c:GER ?= THIS OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } NOT = { has_law = law_type:law_single_party_state } }
+		localization_key = te_covert_agency_name_bnd
+	}
+	text = {
+		trigger = { c:ISR ?= THIS NOR = { has_law = law_type:law_council_republic has_law = law_type:law_corporate_state has_law_or_variant = law_type:law_theocracy } }
+		localization_key = te_covert_agency_name_mossad
+	}
+	text = {
+		trigger = { OR = { c:HND ?= THIS c:BHT ?= THIS c:BHA ?= THIS } OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } }
+		localization_key = te_covert_agency_name_raw
+	}
+	text = {
+		trigger = { c:PAK ?= THIS NOR = { has_law = law_type:law_council_republic has_law = law_type:law_corporate_state has_law_or_variant = law_type:law_theocracy } }
+		localization_key = te_covert_agency_name_isi
 	}
 	text = {
 		trigger = {

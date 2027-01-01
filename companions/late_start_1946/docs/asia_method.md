@@ -40,6 +40,28 @@ Everything here needs Japan to be America's subject still.
 - `te_awaits_scripted_settlement` needs no line for Japan, because the AI's colonial review doesn't look at a puppet. Japan can still
   fight for its independence, and the entry then ends without a treaty.
 
+## India's answer
+
+British India is a country that can be played, as Britain's colony. Nehru, Patel, Gandhi and Jinnah each lead one of its interest groups, so it is
+the one that answers, for the Congress and the League together. Pakistan doesn't exist before the partition and can't be asked.
+
+- **May 1947 (`te_ls_india.1`)**: what its leaders would sign. Two countries (AI weight 40), the Cabinet Mission's plan of May 16, 1946 (2), or one
+  India with a strong center (2). In fact both parties had accepted that plan in 1946 and taken it back in July. They accepted two countries on June 3, 1947.
+- **June 1947 (`te_late_start.4`)**: London decides, and waits for the answer up to 100 days. Its AI weighs partition 40, a dominion 2 and another year 1. If India
+  would work the plan, a fourth answer opens at 30 and partition falls to 10. If India wants a strong center, they are 25, 15 and 5.
+- **The plan**: India is free and whole. The center had foreign affairs, defense and communications, and a province could ask to change that after
+  ten years, so `te_ls_provinces_first` lasts ten. British battalions stay for 18 months.
+- **Another year (`te_ls_india.2`)**: India's leaders stay in the viceroy's government (6), or walk out as in 1942 (4), which brings the question back in four months
+  at the price of 20% less in taxes for half a year, radicals and worse relations. India is asked again before London is.
+- With the AI on both sides India is divided at the first asking in 88 games of 100.
+
+Without a partition there is no Kashmir quarrel, and nobody shoots at Gandhi. Hyderabad still asks for its year.
+
+Sources, read on January 1, 2027: the [statement of May 16, 1946](https://sourcebooks.web.fordham.edu/mod/1946-india-ukpolicy.asp);
+Wikipedia on the [Cabinet Mission](https://en.wikipedia.org/wiki/1946_Cabinet_Mission_to_India) and the
+[Indian Independence Act](https://en.wikipedia.org/wiki/Indian_Independence_Act_1947). From memory: the meeting at Simla in May 1947. The weights and the
+size of every modifier are guesses.
+
 ## Kashmir and Hyderabad
 
 India and Pakistan must both exist, govern themselves and be at peace. The first event waits 80 days after the partition.
@@ -116,7 +138,9 @@ the Malayan election of 1955, Baling and most of the small details in the flavor
 
 Estimates, not sources: the money each contest costs, every chance named above, the size of the modifiers, the two
 battalions Malaya starts with, and Japan's 15 trade centers. Hyderabad's four stand for some 22,000 state troops. `tools/estimate_economy.py` with Japan in a market of its own puts its output a little above that inside
-the American market, with few trade centers or many, so the number matters little there.
+the American market, with few trade centers or many, so the number matters little there. The main mod's rule for new countries
+would add to the 15 (its own figure for Japan is about 47, by estimate), so `te_asia46_free_japan` keeps Japan out of it
+(`te_nct_skip`, 60 days) until a test game compares the two.
 
 ## Not tried in the game
 

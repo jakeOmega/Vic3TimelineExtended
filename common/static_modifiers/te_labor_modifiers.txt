@@ -22,3 +22,10 @@ te_wage_pact_resented = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	interest_group_approval_add = -2
 }
+
+# The Trade Unions, while Party-Led Unions holds: times var:te_plu_shift, from
+# -10 to 10 (te_party_led_unions_monthly).
+te_party_led_unions_shift = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_approval_add = 1
+}

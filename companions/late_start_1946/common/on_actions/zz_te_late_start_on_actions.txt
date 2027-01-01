@@ -25,7 +25,27 @@ on_monthly_pulse = {
 		te_late_start_soviet_war_law
 		te_late_start_party_rule_ends
 		te_ls_germany_monthly
+		te_ls_standing_monthly
+		te_late_start_appointments
 	}
+}
+
+te_late_start_appointments = {
+	effect = {
+		te_late_start_stand_ins_leave = yes
+		te_late_start_governors_general = yes
+	}
+}
+
+on_yearly_pulse = {
+	on_actions = {
+		te_late_start_ways_to_the_sea
+	}
+}
+
+te_late_start_ways_to_the_sea = {
+	trigger = { game_date < 2000.1.1 }
+	effect = { te_late_start_log_ways_out = yes }
 }
 
 on_civil_war_won = {
@@ -71,9 +91,30 @@ te_late_start_war_memories_won = {
 	}
 }
 
+# What Britain's lost colonies and Suez cost, and the end of the Soviet bonus (docs/systems_method.md, "Standing")
+te_ls_standing_monthly = {
+	effect = {
+		te_ls_standing_month = yes
+	}
+}
+
+# ROOT = Britain or France, or whoever a revolution there has made them
+te_ls_standing_country = {
+	trigger = {
+		OR = {
+			c:GBR ?= this
+			c:FRA ?= this
+		}
+	}
+	effect = {
+		te_ls_standing_month_here = yes
+	}
+}
+
 te_ls_germany_monthly = {
 	effect = {
 		te_ls_germany_month = yes
+		te_ls_terms_month = yes
 	}
 }
 
@@ -176,6 +217,35 @@ te_late_start_party_rule_ends = {
 				debug_log = "TE_LATE_START free speech in [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
+		# Did starting with the Ministry of Urban Planning keep the Soviet farmers content? Their farm bonus comes on at an
+		# approval of 5 and seems to go off below 3. `enacting` is the number te_aip_law_enacting gives a law, 0 for none
+		c:RUS ?= {
+			if = {
+				limit = { game_date < 1956.1.1 }
+				debug_log = "TE_LATE_START Soviet farmers [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] approval=[THIS.ScriptValue('te_late_start_farmers_approval')|0] clout=[THIS.ScriptValue('te_late_start_farmers_clout')|2] planning=[THIS.ScriptValue('te_late_start_has_city_planning')|0] enacting=[THIS.ScriptValue('te_aip_law_enacting')|0] gdp=[THIS.ScriptValue('te_late_start_census_gdp')|0] made=[THIS.ScriptValue('te_late_start_budget_made')|0] used=[THIS.ScriptValue('te_late_start_budget_used')|0]"
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = te_late_start_raised_together }
+					has_law_or_variant = law_type:law_communal_child_rearing
+				}
+				set_variable = te_late_start_raised_together
+				debug_log = "TE_LATE_START Communal Child-Rearing in [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		# The two laws that the AI of a Communist country doesn't take
+		every_country = {
+			limit = {
+				te_ecw_is_communist = yes
+				NOT = { has_variable = te_late_start_odd_law }
+				OR = {
+					has_law_or_variant = law_type:law_state_eugenics_program
+					has_law_or_variant = law_type:law_feudal_contracts
+				}
+			}
+			set_variable = te_late_start_odd_law
+			debug_log = "TE_LATE_START State Eugenics or Traditional Vassalage in Communist [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
 	}
 }
 
@@ -199,6 +269,7 @@ on_monthly_pulse_country = {
 		te_late_start_expectations
 		te_late_start_new_country
 		te_late_start_caudillos_again
+		te_ls_standing_country
 	}
 }
 
@@ -230,6 +301,7 @@ te_late_start_selfcheck_start = {
 	effect = {
 		te_late_start_hold_un_founding = yes
 		te_late_start_restore_rulers = yes
+		te_late_start_governors_general = yes
 		te_late_start_drop_conquests = yes
 		te_late_start_add_farmland = yes
 		te_late_start_train_armies = yes
@@ -241,12 +313,14 @@ te_late_start_selfcheck_start = {
 		te_late_start_log_builders = yes
 		te_late_start_log_idle = yes
 		te_late_start_people_again = yes
+		te_late_start_colonial_peoples = yes
 		te_late_start_skills_again = yes
 		te_late_start_treasuries = yes
 		te_late_start_all_controls = yes
 		te_late_start_check_war_damage = yes
 		te_late_start_study_rockets = yes
 		te_late_start_air_wings = yes
+		te_late_start_plutonium_works = yes
 		te_late_start_rebel_movements = yes
 		te_late_start_settled_revolutions = yes
 		te_late_start_no_old_kings = yes
@@ -383,6 +457,8 @@ te_late_start_selfcheck_month = {
 			te_late_start_log_laws = yes
 			te_late_start_log_barracks = { WHEN = month }
 			te_late_start_check_ties = yes
+			te_late_start_check_titles = yes
+			te_late_start_check_colonial_peoples = yes
 			te_ls_check_zone_market = { WHEN = first_month }
 			te_late_start_check_war_damage_fades = yes
 			if = {
@@ -734,14 +810,15 @@ te_late_start_united_nations = {
 }
 
 # The nuclear programs under way in 1946. The main mod's entry opens unfunded, so each gets its steps once the entry is
-# there. A step is a point a month toward the 100 of a first bomb: at 2 the Soviet Union would have its bomb late in
-# 1949, and at 1 Britain in 1953 (it was August 1949 and October 1952). After the first, a step is worth ten times as
-# much. The AI changes the funding as it likes from then on.
+# there. A step is a point a month toward the 85 of a first bomb's design, and the bomb also needs a Plutonium Works, which
+# the AI orders at a third of the design. At 2 the Soviet Union would have its bomb in the summer of 1949, and at 1 Britain
+# in 1952 or 1953 (it was August 1949 and October 1952). America's step goes into the hydrogen bomb, 200 points, due in 1953
+# at the three steps the AI pays once the Soviets are armed (it was November 1952). The AI changes the funding as it likes.
 te_late_start_nuclear_programs = {
 	effect = {
 		if = {
 			limit = { game_date < 1947.1.1 }
-			te_late_start_fund_nuclear_program = { TAG = USA STEPS = 5 }
+			te_late_start_fund_nuclear_program = { TAG = USA STEPS = 1 }
 			te_late_start_fund_nuclear_program = { TAG = RUS STEPS = 2 }
 			te_late_start_fund_nuclear_program = { TAG = GBR STEPS = 1 }
 		}
@@ -901,11 +978,20 @@ te_late_start_settlements = {
 			set_global_variable = te_late_start_sent_3
 			c:GBR = { trigger_event = { id = te_late_start.3 popup = yes } }
 		}
+		# India's leaders met the viceroy at Simla in the second week of May 1947
+		if = {
+			limit = {
+				game_date >= 1947.4.20
+				te_ls_india_to_be_asked = yes
+			}
+			te_ls_ask_india = yes
+		}
 		if = {
 			limit = {
 				game_date >= 1947.5.20
 				NOT = { has_global_variable = te_late_start_sent_4 }
 				NOT = { has_global_variable = te_late_start_india_put_off }
+				NOT = { has_global_variable = te_ls_india_answering }
 				exists = c:GBR
 				NOT = { c:HND ?= { has_war_with = c:GBR } }
 			}
@@ -936,6 +1022,7 @@ te_late_start_settlements = {
 				NOT = { has_global_variable = te_late_start_sent_6 }
 				NOT = { has_global_variable = te_late_start_later_zones }
 				NOT = { c:RUS ?= { has_war_with = c:USA } }
+				te_ls_allies_have_answered = yes
 				te_late_start_zones_can_join = yes
 			}
 			set_global_variable = te_late_start_sent_6

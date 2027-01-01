@@ -25,6 +25,9 @@ te_io_worst_most = -80
 # Relations a consultation's members grow toward.
 te_io_calm_to = 50
 
+# Years after its members refuse a rule that asks more of them before the AI proposes one again.
+te_io_ask_years = 5
+
 # ---- the organization -------------------------------------------------------
 # What its rules make it, 1 with the usual ones: each that binds the members tighter adds, each
 # that lets them go takes off. The option hovers give the same figures (test_te_organizations.py).
@@ -130,6 +133,18 @@ te_io_strength_raw = {
 			add = 0.5
 		}
 	}
+	# Dues that pay for it (rule 16).
+	if = {
+		limit = { var:te_io_u_16 ?= 3 }
+		if = {
+			limit = { var:te_io_u_15 ?= 2 }
+			add = 0.25
+		}
+		else_if = {
+			limit = { var:te_io_u_15 ?= 3 }
+			add = 0.5
+		}
+	}
 }
 te_io_strength = {
 	value = te_io_strength_raw
@@ -212,6 +227,21 @@ te_io_power_4 = {
 }
 # The Church condemns at one strength.
 te_io_power_5 = { value = 1 }
+# What a name's code starts from: 100 for each purpose, and 1100 for shared intelligence and 1200 for a space agency, since the nine hundreds are a companion
+# mod's (te_io_name). Scope: organization.
+te_io_name_base = {
+	value = var:te_io_k
+	multiply = 100
+	if = {
+		limit = {
+			OR = {
+				te_io_is_intel = yes
+				te_io_is_agency = yes
+			}
+		}
+		add = 200
+	}
+}
 te_io_standards = {
 	value = 0
 	if = { limit = { has_variable = te_io_sd_1 } add = 1 }
@@ -275,6 +305,16 @@ te_io_past_age = {
 	multiply = -1
 }
 
+# Years since its members refused a rule that asks more of them (te_io_rz).
+te_io_refused_for = {
+	value = year
+	subtract = var:te_io_rz
+}
+# Years since its members last refused to expel one of them (te_io_ez).
+te_io_spared_for = {
+	value = year
+	subtract = var:te_io_ez
+}
 # Years since it was founded.
 te_io_age = {
 	value = year
@@ -472,6 +512,10 @@ te_io_price = {
 			add = 50
 		}
 	}
+	if = {
+		limit = { scope:te_io_o = { te_io_is_intel = yes } }
+		add = 60
+	}
 	# Its subjects come in with it, and it pays for them (rule 9).
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_9 = 4 }
@@ -530,6 +574,10 @@ te_io_joint_cover = {
 # What a member's relations with the target fall by as it lays the embargo, which stands only
 # while they are Poor or worse: the UN's sanctions do the same (un_embargo_relations_drop).
 te_io_joint_relations = -30
+# What moving to expel a member does to relations with it, at once, and what a vote for it does when
+# the motion is settled.
+te_io_expel_move_relations = -25
+te_io_expel_vote_relations = -10
 
 # What a country thinks of a seat, by its parts. Scope: country, with
 # scope:te_io_c the same country and scope:te_io_o the organization.
@@ -602,7 +650,14 @@ te_io_st_fit = {
 te_io_why_shared = {
 	value = 0
 	if = {
-		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
+		limit = {
+			scope:te_io_o = {
+				OR = {
+					te_io_does = { K = 1 }
+					te_io_does = { K = 9 }
+				}
+			}
+		}
 		every_rival_country = {
 			limit = {
 				te_io_outsider = yes
@@ -613,12 +668,20 @@ te_io_why_shared = {
 		max = 40
 	}
 }
-# A rival among the members keeps it out of a common defense, whichever of the two
+# A rival among the members keeps it out of a common defense, shared intelligence or a space agency, whichever of the two
 # declared it.
 te_io_why_rival = {
 	value = 0
 	if = {
-		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
+		limit = {
+			scope:te_io_o = {
+				OR = {
+					te_io_does = { K = 1 }
+					te_io_does = { K = 9 }
+					te_io_does = { K = 10 }
+				}
+			}
+		}
 		every_rival_country = {
 			limit = { te_io_outsider = no }
 			add = -60
@@ -700,8 +763,146 @@ te_io_why_relief = {
 		}
 	}
 }
+# What it gains by a joint project: the work in its own land above all, and nothing once it is finished, as only those who paid share
+# in it. Scope: country, with scope:te_io_o.
+te_io_why_joint = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_is_joint = yes } }
+		add = 25
+		if = {
+			limit = { te_io_jp_holds = yes }
+			add = 40
+		}
+		else_if = {
+			limit = {
+				te_io_outsider = yes
+				scope:te_io_o = {
+					OR = {
+						te_io_jp_done = yes
+						te_io_jp_full = yes
+					}
+				}
+			}
+			add = -85
+		}
+		# The research on the way.
+		if = {
+			limit = {
+				te_io_jp_learns = yes
+				scope:te_io_o = { te_io_jp_full = no }
+			}
+			add = 15
+		}
+		if = {
+			limit = {
+				scope:te_io_o = { te_io_jp_done = no }
+			}
+			# By degree as its debt grows, as for a space agency.
+			add = {
+				value = te_io_sa_means
+				subtract = 1
+				multiply = 40
+			}
+		}
+		# A canal is for those with ships to send through it.
+		if = {
+			limit = {
+				scope:te_io_o = { te_io_jp_canal = yes }
+				NOT = {
+					any_scope_state = { is_coastal = yes }
+				}
+			}
+			add = -25
+		}
+	}
+}
+# What it gains by shared intelligence: what the others know. Scope: country, saved as te_io_c, with scope:te_io_o.
+te_io_why_intel = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_is_intel = yes } }
+		add = {
+			value = te_io_si_gain
+			multiply = 30
+			max = 30
+			add = 10
+			round = yes
+		}
+	}
+}
+# What it gains by a shared agency: a program it couldn't pay for alone, against its share of the bill. One that has been to Mars, or a great power
+# that pays for its own, has little use for it. Scope: country, with scope:te_io_o.
+te_io_why_agency = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_is_agency = yes } }
+		add = 15
+		if = {
+			limit = { sr_may_race = no }
+			add = -100
+		}
+		# By degree as its debt grows (te_io_sa_means).
+		add = {
+			value = te_io_sa_means
+			subtract = 1
+			multiply = 40
+		}
+		if = {
+			limit = { has_variable = sr_completed_mars_landing }
+			# A member goes its own way once it can pay for colonies.
+			if = {
+				limit = {
+					OR = {
+						te_io_outsider = yes
+						sr_ai_mission_room_solar >= 0
+					}
+				}
+				add = -100
+			}
+		}
+		else_if = {
+			limit = { te_io_sa_next_room < 0 }
+			add = 20
+		}
+		else_if = {
+			limit = { country_rank >= rank_value:great_power }
+			add = -50
+		}
+		if = {
+			limit = {
+				te_io_sa_expected_share > te_io_sa_purse_twice
+			}
+			add = -100
+		}
+		else_if = {
+			limit = { te_io_sa_expected_share > te_io_sa_purse }
+			add = -40
+		}
+	}
+}
+# The years it has sat there, and the outsider that the members of a common defense fear together (te_io_loyalty_values.txt).
+te_io_why_years = {
+	value = 0
+	if = {
+		limit = { te_io_is_member = yes }
+		add = te_io_sat
+	}
+}
+te_io_why_danger = {
+	value = 0
+	if = {
+		limit = {
+			te_io_is_member = yes
+			te_io_shares_danger = yes
+		}
+		add = scope:te_io_o.te_io_danger_points
+	}
+}
 te_io_st_need = {
 	value = te_io_why_shared
+	add = te_io_why_years
+	add = te_io_why_danger
 	add = te_io_why_rival
 	add = te_io_why_market
 	add = te_io_why_council
@@ -709,6 +910,9 @@ te_io_st_need = {
 	add = te_io_why_cause
 	add = te_io_why_rome
 	add = te_io_why_relief
+	add = te_io_why_joint
+	add = te_io_why_intel
+	add = te_io_why_agency
 }
 
 # What speaks against it. Another of the same purpose, unless this one has the better bonus or
@@ -732,6 +936,12 @@ te_io_why_other = {
 				}
 				add = -40
 			}
+		}
+		# The longer it has sat here, the less another seat draws it away.
+		if = {
+			limit = { te_io_is_member = yes }
+			multiply = te_io_unsettled
+			round = yes
 		}
 	}
 }
@@ -1169,8 +1379,19 @@ te_io_why_veto = {
 		limit = { scope:te_io_o.var:te_io_u_2 = 3 }
 		add = 5
 	}
+	# Or a great power can stop it: good for them, less so for the rest.
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_2 = 4 }
+		if = {
+			limit = { country_rank >= rank_value:great_power }
+			add = 10
+		}
+		else = {
+			add = -5
+		}
+	}
 }
-# Only one may propose, and it isn't this one.
+# Only one may propose, and it isn't this one; or each has its turn, the small ones too.
 te_io_why_leader = {
 	value = 0
 	if = {
@@ -1179,6 +1400,17 @@ te_io_why_leader = {
 			NOT = { scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_c } }
 		}
 		add = -5
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_u_8 = 3 }
+		if = {
+			limit = { scope:te_io_o.var:te_io_ld ?= { this = scope:te_io_c } }
+			add = -5
+		}
+		else_if = {
+			limit = { country_rank < rank_value:major_power }
+			add = 5
+		}
 	}
 }
 # Called less often.
@@ -1270,6 +1502,8 @@ te_io_why_asks = {
 		}
 	}
 }
+# What its dues cost it and what they do for it (te_io_rules_values.txt).
+te_io_why_dues = { value = te_io_dues_view }
 te_io_st_terms = {
 	value = te_io_why_say
 	add = te_io_why_door
@@ -1281,6 +1515,7 @@ te_io_st_terms = {
 	add = te_io_why_subjects
 	add = te_io_why_strength
 	add = te_io_why_asks
+	add = te_io_why_dues
 }
 # What a new rule on subjects would do to it. Under "none" a subject loses its seat and an
 # overlord a friend's; under "with their overlord" a subject loses its vote.
@@ -1379,7 +1614,10 @@ te_io_mul_for = {
 	else_if = {
 		limit = {
 			te_io_undoes = no
-			var:te_io_u_2 = 2
+			OR = {
+				var:te_io_u_2 = 2
+				var:te_io_u_2 = 4
+			}
 		}
 		value = 2
 	}
@@ -1440,6 +1678,14 @@ te_io_op_rel = {
 	# A convention is judged by what it says, and little by whose idea it is.
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 10 }
+		add = {
+			value = "relations(scope:te_io_subj)"
+			multiply = 0.2
+		}
+	}
+	# So is a mission or a missions rule; a host is judged by who it is.
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 11 }
 		add = {
 			value = "relations(scope:te_io_subj)"
 			multiply = 0.2
@@ -1514,6 +1760,27 @@ te_io_op_need = {
 		}
 		add = te_io_subjects_new
 	}
+	# Who proposes, who may veto, and the dues.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 6
+			OR = {
+				scope:te_io_o.var:te_io_mr = 2
+				scope:te_io_o.var:te_io_mr = 8
+				scope:te_io_o.var:te_io_mr >= 15
+			}
+		}
+		add = te_io_order_need
+	}
+	# A member of many years is not put out lightly.
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 4 }
+		add = {
+			value = te_io_sat_subj
+			multiply = te_io_years_expel
+			round = yes
+		}
+	}
 	# It has an embargo of its own on a member.
 	else_if = {
 		limit = {
@@ -1566,10 +1833,33 @@ te_io_op_need = {
 			}
 			add = 15
 		}
+		# The league for peace campaigns only in a country at war by its own doing.
+		else_if = {
+			limit = { scope:te_io_o = { te_io_is_peace = yes } }
+			add = 15
+		}
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 10 }
 		add = te_io_rc_view
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mt = 11 }
+		add = te_io_sa_view
+		add = te_io_jp_view
+	}
+	# An applicant to shared intelligence is worth what its agency knows.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 1
+			scope:te_io_o = { te_io_is_intel = yes }
+		}
+		add = {
+			value = scope:te_io_subj.te_ta_intelligence_share
+			multiply = 30
+			subtract = 10
+			round = yes
+		}
 	}
 	# A standard is worth keeping for the trade it opens: that of the largest economy among them the most.
 	else_if = {
@@ -1639,6 +1929,15 @@ te_io_op_ties = {
 			}
 		}
 		add = 80
+	}
+	# Others read what they share through it.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 4
+			scope:te_io_o = { has_variable = te_io_si_lk }
+			scope:te_io_o.var:te_io_si_lk ?= scope:te_io_subj
+		}
+		add = 40
 	}
 	# It left a member to its enemies.
 	else_if = {
@@ -1755,9 +2054,13 @@ te_io_op_cost = {
 		limit = {
 			scope:te_io_o.var:te_io_mt = 5
 			scope:te_io_o = { te_io_is_league = yes }
-			gold_reserves <= 0
 		}
-		add = -60
+		# By degree as its debt grows, as for a space agency.
+		add = {
+			value = te_io_sa_means
+			subtract = 1
+			multiply = 60
+		}
 	}
 	# Two years of changing over to it.
 	else_if = {
@@ -1789,6 +2092,28 @@ te_io_op_base = {
 			multiply = 0.5
 			subtract = 10
 			max = 60
+		}
+		# Not while what it was laid for goes on.
+		if = {
+			limit = {
+				scope:te_io_o.var:te_io_jt ?= { te_sx_any_cause = yes }
+			}
+			value = -40
+		}
+	}
+	# A stated cause outweighs the wariness.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 7
+			scope:te_io_subj = { te_sx_any_cause = yes }
+		}
+		add = 10
+		# Less so where it is a war for land it claims.
+		if = {
+			limit = {
+				scope:te_io_subj = { te_sx_only_claim_war = yes }
+			}
+			add = -15
 		}
 	}
 	# It would rather see its own adopted.
@@ -2050,6 +2375,12 @@ te_io_call_chance = {
 		limit = { scope:te_io_o.var:te_io_ad ?= scope:te_io_att }
 		add = 30
 	}
+	# The years the two have sat together, and the danger the members had seen coming.
+	add = te_io_sat_together
+	if = {
+		limit = { scope:te_io_o.var:te_io_tn ?= scope:te_io_att }
+		add = scope:te_io_o.te_io_danger_points
+	}
 	# A small country far away has little to send.
 	if = {
 		limit = {
@@ -2168,6 +2499,9 @@ te_io_pk_count = {
 	add = te_io_pk_4_now
 	add = te_io_pk_6_now
 	add = te_io_pk_7_now
+	add = te_io_pk_8_now
+	add = te_io_pk_9_now
+	add = te_io_pk_10_now
 }
 # The parts of the world chosen: the founder's own continent whole, or, narrowed (te_io_pf), its own
 # part of it; and any others.

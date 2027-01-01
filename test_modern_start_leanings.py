@@ -37,6 +37,14 @@ class ModernStartLeanings(unittest.TestCase):
         self.assertGreater(self.tool.democratic(pops, 2), 0.6)
         self.assertLess(self.tool.democratic(pops, 0.5), 0.25)
 
+    def test_a_fit_finds_the_leaning_and_a_save_with_it_gives_the_same(self):
+        row = {"state": "UTAH", "democratic": "60", "republican": "40", "leaning": "2.00"}
+        pops = [(500, 500, 1000, 1000, 0, 3000, 1000, 3000)]
+        left = self.tool.fitted(row, [{"UTAH": pops}])
+        self.assertAlmostEqual(0.6, self.tool.democratic(pops, left), places=3)
+        led = [(500, 500, 1000, 1000, 0, 1500, 1000, 6000)]     # the same people, had the table's leaning of 2 pulled them
+        self.assertAlmostEqual(left, self.tool.fitted(row, [{"UTAH": led}], leanings=True), places=2)
+
     def test_history_sets_the_leanings(self):
         self.assertIn("te_modern_start_us_leanings = yes", read("common/history/extra_history.txt"))
         self.assertEqual(51, (MOD / self.tool.EFFECTS).read_text(encoding="utf-8-sig").count("region_state:USA ?="))

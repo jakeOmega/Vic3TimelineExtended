@@ -1,0 +1,70 @@
+﻿# ============================================================================
+# THE CHURCH'S QUESTIONS OF THE AGE: buttons
+# (docs/systems/mod_systems/catholic_church.md, "Questions of the age": also how to add one)
+# ============================================================================
+
+# On a question's line, scope:te_io_qr. te_io_quo: 1 call a council, 2 our cardinals say yes, 3 no, 4 court the others.
+# scope = the player's country.
+te_io_qu_sgui = {
+	scope = country
+	saved_scopes = { te_io_quo te_io_qr }
+
+	is_shown = {
+		exists = scope:te_io_quo
+		exists = scope:te_io_qr
+		trigger_if = {
+			limit = { scope:te_io_quo = 1 }
+			te_io_ch_leads = yes
+			te_io_qu_sits = no
+		}
+		trigger_else = {
+			te_io_ch_faithful = yes
+			scope:te_io_qr = { has_variable = te_io_qu_rs }
+		}
+		trigger_if = {
+			limit = { scope:te_io_quo = 4 }
+			te_cultural_hegemony_on = yes
+			has_variable = te_io_ca_n
+		}
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_quo
+		exists = scope:te_io_qr
+		trigger_if = {
+			limit = { scope:te_io_quo = 1 }
+			te_io_qu_can_call = yes
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_quo = 2 }
+			te_io_qu_can_back = { V = 1 }
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_quo = 3 }
+			te_io_qu_can_back = { V = 2 }
+		}
+		trigger_else = { te_io_qu_can_court = yes }
+	}
+
+	effect = {
+		if = {
+			limit = { scope:te_io_quo ?= 1 }
+			global_var:te_io_church ?= {
+				save_scope_as = te_io_o
+				te_io_qu_mind = yes
+				te_io_qu_open = yes
+			}
+		}
+		else_if = {
+			limit = { scope:te_io_quo ?= 2 }
+			te_io_qu_back = { V = 1 }
+		}
+		else_if = {
+			limit = { scope:te_io_quo ?= 3 }
+			te_io_qu_back = { V = 2 }
+		}
+		else = { te_io_qu_court = yes }
+	}
+}

@@ -239,6 +239,38 @@
   "en": "#header $notification_te_ls_note_brigade_name$#!\\n$notification_te_ls_note_brigade_desc$",
   "ko": "#header $notification_te_ls_note_brigade_name$#!\\n$notification_te_ls_note_brigade_desc$"
  },
+ "notification_te_ls_note_canadian_oil_desc": {
+  "en": "Canada is becoming independent and leaves Britain's market. It will sell us the oil, grain and metals that it can't use itself.",
+  "ko": "캐나다가 독립하며 영국 시장을 떠납니다. 스스로 다 쓰지 못하는 석유, 곡물, 금속을 우리에게 팔 것입니다."
+ },
+ "notification_te_ls_note_canadian_oil_name": {
+  "en": "Oil from Over the Border",
+  "ko": "국경 너머에서 온 석유"
+ },
+ "notification_te_ls_note_canal_board_desc": {
+  "en": "An international board runs the Suez Canal now. We have a seat on it.",
+  "ko": "이제 국제 이사회가 수에즈 운하를 운영합니다. 우리도 한 자리를 가집니다."
+ },
+ "notification_te_ls_note_canal_board_name": {
+  "en": "A Board for the Canal",
+  "ko": "운하 관리 이사회"
+ },
+ "notification_te_ls_note_canal_taken_desc": {
+  "en": "Egypt has taken over the Suez Canal Company and says that it will pay the shareholders. We decide later this year what to do about it.",
+  "ko": "이집트가 수에즈 운하 회사를 접수하고 주주에게 보상하겠다고 합니다. 우리는 올해 안에 어찌할지 결정합니다."
+ },
+ "notification_te_ls_note_canal_taken_name": {
+  "en": "Egypt Takes the Canal",
+  "ko": "운하를 차지한 이집트"
+ },
+ "notification_te_ls_note_canal_tolls_desc": {
+  "en": "Egypt now gets half of the Suez Canal's tolls. The company keeps the canal until 1968.",
+  "ko": "이제 이집트가 수에즈 운하 통행료의 절반을 받습니다. 회사는 1968년까지 운하를 보유합니다."
+ },
+ "notification_te_ls_note_canal_tolls_name": {
+  "en": "Half the Tolls for Egypt",
+  "ko": "통행료의 절반은 이집트에"
+ },
  "notification_te_ls_note_china_guns_desc": {
   "en": "China is sending us guns for two years. It isn't sending any soldiers.",
   "ko": "중국이 2년 동안 우리에게 무기를 보냅니다. 병사는 보내지 않습니다."
@@ -250,6 +282,14 @@
  "notification_te_ls_note_china_guns_tooltip": {
   "en": "#header $notification_te_ls_note_china_guns_name$#!\\n$notification_te_ls_note_china_guns_desc$",
   "ko": "#header $notification_te_ls_note_china_guns_name$#!\\n$notification_te_ls_note_china_guns_desc$"
+ },
+ "notification_te_ls_note_colony_lost_desc": {
+  "en": "London no longer rules [SCOPE.sStateRegion('te_ls_lost_land').GetName] or the country around it. Our prestige falls, and a little of it comes back in each year in which we lose no other large colony.",
+  "ko": "런던은 더는 [SCOPE.sStateRegion('te_ls_lost_land').GetName](과)와 그 주변 지역을 다스리지 않습니다. 우리의 위신이 떨어지며, 다른 큰 식민지를 잃지 않는 해마다 조금씩 회복됩니다."
+ },
+ "notification_te_ls_note_colony_lost_name": {
+  "en": "A Colony Lost",
+  "ko": "식민지 상실"
  },
  "notification_te_ls_note_council_desc": {
   "en": "France brings back neither of the two sultans. A council is to sit in the palace, and people here are angry about it.",
@@ -322,6 +362,14 @@
  "notification_te_ls_note_depots_tooltip": {
   "en": "#header $notification_te_ls_note_depots_name$#!\\n$notification_te_ls_note_depots_desc$",
   "ko": "#header $notification_te_ls_note_depots_name$#!\\n$notification_te_ls_note_depots_desc$"
+ },
+ "notification_te_ls_note_dollars_stop_desc": {
+  "en": "The United States will block every loan to Britain until it ceases fire in Egypt.",
+  "ko": "영국이 이집트에서 사격을 멈출 때까지 미국이 영국에 대한 모든 대출을 막습니다."
+ },
+ "notification_te_ls_note_dollars_stop_name": {
+  "en": "No Dollars for Britain",
+  "ko": "영국에 줄 달러는 없다"
  },
  "notification_te_ls_note_dunkirk_desc": {
   "en": "France has signed the treaty of fifty years. If Germany attacks one of us again, the other comes to its aid.",
@@ -430,6 +478,14 @@
  "notification_te_ls_note_guns_only_tooltip": {
   "en": "#header $notification_te_ls_note_guns_only_name$#!\\n$notification_te_ls_note_guns_only_desc$",
   "ko": "#header $notification_te_ls_note_guns_only_name$#!\\n$notification_te_ls_note_guns_only_desc$"
+ },
+ "notification_te_ls_note_habsburg_desc": {
+  "en": "Hungary has asked Otto von Habsburg to be its king. His family ruled part of our country until 1918.",
+  "ko": "헝가리가 오토 폰 합스부르크에게 국왕이 되어 달라고 요청했습니다. 그의 가문은 1918년까지 우리 나라의 일부를 다스렸습니다."
+ },
+ "notification_te_ls_note_habsburg_name": {
+  "en": "Hungary Sends for a Habsburg",
+  "ko": "합스부르크를 부르는 헝가리"
  },
  "notification_te_ls_note_heavy_guns_desc": {
   "en": "The American troops are leaving our country. They are leaving us weapons that work.",
@@ -598,6 +654,14 @@
  "notification_te_ls_note_no_state_tooltip": {
   "en": "#header $notification_te_ls_note_no_state_name$#!\\n$notification_te_ls_note_no_state_desc$",
   "ko": "#header $notification_te_ls_note_no_state_name$#!\\n$notification_te_ls_note_no_state_desc$"
+ },
+ "notification_te_ls_note_north_plan_desc": {
+  "en": "The mines, mills, railroads and banks of North Korea belong to the state now, and a plan will set what they make.",
+  "ko": "북한의 광산, 제련소, 철도, 은행은 이제 국가 소유이며, 계획이 그 생산량을 정합니다."
+ },
+ "notification_te_ls_note_north_plan_name": {
+  "en": "The Works of North Korea",
+  "ko": "북한의 공장들"
  },
  "notification_te_ls_note_old_mark_desc": {
   "en": "The Americans have put off the new mark. Our zone has to go on with money that nobody wants.",
@@ -779,6 +843,14 @@
   "en": "#header $notification_te_ls_note_rhine_name$#!\\n$notification_te_ls_note_rhine_desc$",
   "ko": "#header $notification_te_ls_note_rhine_name$#!\\n$notification_te_ls_note_rhine_desc$"
  },
+ "notification_te_ls_note_rocket_letter_desc": {
+  "en": "The Soviet Union has asked in a letter what we would do if rockets fell on us. It wants the landing in Egypt stopped.",
+  "ko": "소련이 편지에서, 우리에게 로켓이 떨어지면 어찌하겠느냐고 물었습니다. 이집트 상륙을 중단하라는 것입니다."
+ },
+ "notification_te_ls_note_rocket_letter_name": {
+  "en": "Moscow Writes About Rockets",
+  "ko": "로켓을 거론한 모스크바의 편지"
+ },
  "notification_te_ls_note_stockholders_desc": {
   "en": "The United States wouldn't send a sack of wheat before the owners of the mines were paid. We have paid them from the treasury.",
   "ko": "미국은 광산 주인들이 돈을 받기 전에는 밀을 한 자루도 보내려 하지 않았습니다. 우리는 국고에서 그들에게 지급했습니다."
@@ -886,6 +958,46 @@
  "notification_te_ls_note_sudan_waits_tooltip": {
   "en": "#header $notification_te_ls_note_sudan_waits_name$#!\\n$notification_te_ls_note_sudan_waits_desc$",
   "ko": "#header $notification_te_ls_note_sudan_waits_name$#!\\n$notification_te_ls_note_sudan_waits_desc$"
+ },
+ "notification_te_ls_note_suez_held_desc": {
+  "en": "Britain didn't stop at Port Said. It holds the whole Suez Canal and takes the tolls.",
+  "ko": "영국은 포트사이드에서 멈추지 않았습니다. 수에즈 운하 전체를 장악하고 통행료를 거둡니다."
+ },
+ "notification_te_ls_note_suez_held_name": {
+  "en": "The Canal Changes Hands",
+  "ko": "주인이 바뀐 운하"
+ },
+ "notification_te_ls_note_suez_landing_desc": {
+  "en": "Britain is sending an army to Port Said to take the Suez Canal back.",
+  "ko": "영국이 수에즈 운하를 되찾기 위해 포트사이드로 군대를 보내고 있습니다."
+ },
+ "notification_te_ls_note_suez_landing_name": {
+  "en": "The Fleet Sails for Port Said",
+  "ko": "포트사이드로 향하는 함대"
+ },
+ "notification_te_ls_note_suez_left_alone_desc": {
+  "en": "Britain has ceased fire at Suez and told us afterward. We can't go on alone, and our troops are leaving Egypt too.",
+  "ko": "영국이 수에즈에서 사격을 멈추고 나서야 우리에게 알렸습니다. 우리만으로는 계속할 수 없어, 우리 군대도 이집트를 떠납니다."
+ },
+ "notification_te_ls_note_suez_left_alone_name": {
+  "en": "A Cease-Fire Without Us",
+  "ko": "우리를 뺀 정전"
+ },
+ "notification_te_ls_note_suez_no_landing_desc": {
+  "en": "Britain won't use force over the Suez Canal. Egypt keeps it.",
+  "ko": "영국은 수에즈 운하를 두고 무력을 쓰지 않습니다. 이집트가 운하를 지킵니다."
+ },
+ "notification_te_ls_note_suez_no_landing_name": {
+  "en": "No Landing at Suez",
+  "ko": "수에즈 상륙 없음"
+ },
+ "notification_te_ls_note_suez_straits_desc": {
+  "en": "The British are leaving Egypt, and we are giving Sinai back. United Nations soldiers will keep the Gulf of Aqaba open to our ships.",
+  "ko": "영국군이 이집트를 떠나고, 우리는 시나이를 돌려줍니다. 국제 연합 병사들이 우리 배를 위해 아카바만을 열어 둡니다."
+ },
+ "notification_te_ls_note_suez_straits_name": {
+  "en": "Ships for Eilat",
+  "ko": "에일라트로 가는 배"
  },
  "notification_te_ls_note_tin_desc": {
   "en": "The United States is going to buy its tin from Malaya and not from us. It was our best customer.",

@@ -67,6 +67,15 @@ GENERATED_RESTATEMENTS = {
         "Carlist and Miguelist country_trigger blocks that test Spanish, Catalan and Portuguese are "
         "vanilla's"
     ),
+    "common/interest_groups/zz_te_ig_attraction.txt": (
+        "gen_ig_attraction restates every vanilla interest group's pop_weight line for line (an injected pop_weight "
+        "replaces vanilla's whole field), and test_ig_attraction holds the copy to vanilla's; the mod's own terms name "
+        "no culture"
+    ),
+    "common/interest_groups/00_devout.txt": (
+        "gen_ig_attraction copies vanilla's Devout whole to add one branch, which names no culture, to its "
+        "pop_potential; test_ig_attraction holds the rest of the copy to vanilla's"
+    ),
     "common/parties/zz_te_party_join_weights.txt": (
         "gen_party_join_weights restates every vanilla party's join_weight line for line (an injected "
         "join_weight replaces vanilla's whole field), and test_first_past_the_post holds the copy to "

@@ -29,7 +29,7 @@ JAP,radical,Reiwa Shinsengumi,,wp_japan_diet,
 JAP,technocratic,Team Mirai,,wp_japan_diet,Founded in 2025
 JAP,communist,Japanese Communist Party,,wp_japan_diet,
 JAP,socialist,Social Democratic Party,,wp_japan_diet,
-GER,conservative,Christian Democratic Union,intelligentsia;industrialists;landowners;devout;rural_folk,wp_bundestag,With the CSU of Bavaria. Merz leads the intelligentsia
+GER,conservative,Christian Democratic Union,intelligentsia;industrialists;landowners;devout;rural_folk,wp_bundestag;kas_2025,With the CSU of Bavaria. Merz leads the industrialists. Intelligentsia: first among voters with a degree (28.3% in 2025)
 GER,socialist,Social Democratic Party,trade_unions,wp_bundestag,Governs with the CDU
 GER,populist,Alternative for Germany,petty_bourgeoisie,wp_bundestag,The largest opposition party
 GER,green,Alliance 90/The Greens,,wp_bundestag,
@@ -85,8 +85,8 @@ AST,agrarian,National Party,rural_folk;landowners,wp_australia_house,
 AST,green,Greens,,wp_australia_house,
 AST,populist,One Nation,,wp_australia_house,
 IRE,conservative,Fianna Fáil,intelligentsia;rural_folk;devout,wp_ireland_dail,
-IRE,liberal,Fine Gael,industrialists;landowners;petty_bourgeoisie,wp_ireland_dail,"Governs with Fianna Fáil. President Connolly, an independent, leads the middle classes, who did not all vote for the left"
-IRE,radical,Sinn Féin,trade_unions,wp_ireland_dail,The largest opposition party. Labour has too few seats for the whole group
+IRE,liberal,Fine Gael,industrialists;landowners;petty_bourgeoisie,wp_ireland_dail,Governs with Fianna Fáil. The middle classes are placed by judgment
+IRE,radical,Sinn Féin,trade_unions,wp_ireland_dail,"The largest opposition party. Labour has too few seats for the whole group. President Connolly, an independent, leads the unions; it backed her"
 IRE,socialist,Labour Party,,wp_ireland_dail,
 IRE,green,Green Party,,wp_ireland_dail,
 IRE,religious,Aontú,,wp_ireland_dail,

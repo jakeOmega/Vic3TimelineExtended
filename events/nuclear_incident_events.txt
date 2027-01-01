@@ -76,6 +76,7 @@ nuclear_incident.1 = {
 		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_incident.1.a; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
 		default_option = yes
 		custom_tooltip = nuclear_incident.1.a.tt
+		custom_tooltip = nd_tt_incident_at_risk
 		trigger_event = { id = nuclear_incident.3 days = 3 }
 		ai_chance = {
 			base = 50
@@ -100,6 +101,10 @@ nuclear_incident.1 = {
 			text = nd_tt_strain_up_10
 			change_variable = { name = nd_strain add = 10 }
 			clamp_variable = { name = nd_strain min = 0 max = 100 }
+		}
+		custom_tooltip = {
+			text = nd_tt_incident_at_risk_alerted
+			set_variable = { name = nd_warning_alerted value = 1 days = 30 }
 		}
 		scope:nd_warning_suspect = {
 			change_relations = { country = ROOT value = -10 }
@@ -138,11 +143,11 @@ nuclear_incident.1 = {
 	# but one: a warning that reads as an incoming attack is the case every
 	# doctrine but No First Use was written for, so in a war with the suspect
 	# or an Acute crisis against it the doctrine lets it through (owner,
-	# 2026-10-28, rework spec §5.3). Outside both it cannot be given. The
-	# pledge, the Rules of War and assembled forces still apply, with the
-	# shared triggers and failure lines nuke_diplo_action uses; forbidden, it
-	# shows greyed with the reason, the missing context first. If the warning
-	# was false the launch is a first use, priced as one (nd_record_nuclear_use
+	# 2026-10-28, rework spec §5.3), and since 2027-01-01 at peace too, where
+	# only a believable warning gets this far. The pledge, the Rules of War and
+	# assembled forces still apply, with the shared triggers and failure lines
+	# nuke_diplo_action uses; forbidden, it shows greyed with the reason. If the
+	# warning was false the launch is a first use, priced as one (nd_record_nuclear_use
 	# prices every use alike). The unauthorised paths (launch on warning,
 	# delegation, the cut-off commander) still skip these gates. Not
 	# highlighted: it is often greyed.
@@ -152,10 +157,6 @@ nuclear_incident.1 = {
 		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_incident.1.c; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
 		trigger = {
 			nd_is_armed = yes
-			custom_tooltip = {
-				text = nd_tt_launch_under_attack_context
-				nd_launch_under_attack_context = { SUSPECT = scope:nd_warning_suspect }
-			}
 			custom_tooltip = {
 				text = nd_tt_launch_under_attack_doctrine
 				custom_tooltip = { text = nd_tt_launch_under_attack_doctrine nd_launch_under_attack_doctrine = { SUSPECT = scope:nd_warning_suspect } }
@@ -206,43 +207,59 @@ nuclear_incident.1 = {
 		# (nd_strike_from_incident_of). The warning-launch scope stays, for
 		# the peacetime exchange's dispatch.
 		save_scope_as = nd_deliberate_response
-		nd_launch_or_intercept = { VICTIM = scope:nd_warning_suspect NARRATE = yes KIND = warning }
+		nd_launch_on_warning = yes
 		trigger_event = { id = nuclear_incident.3 days = 10 }
 		# A government that believes it could lose its force, a hawk, a strained
 		# command and an Acute crisis press for the order; caution, a second
 		# source of warning and open talks hold it back (rework spec §5.3).
 		ai_chance = {
-			base = 5
+			base = 55
 			modifier = {
 				trigger = {
 					has_variable = nd_survivors_vs_suspect
 					var:nd_survivors_vs_suspect < 3
 				}
-				add = 3
+				add = 20
 			}
 			modifier = {
 				trigger = { ruler_is_aggressive = yes }
-				add = 2
+				add = 15
 			}
 			modifier = {
 				trigger = { var:nd_strain >= 50 }
-				add = 2
+				add = 5
 			}
 			modifier = {
 				trigger = { nd_crisis_stage_at_least = { STAGE = 3 } }
-				add = 5
+				add = 30
 			}
-			# A war outside a crisis, where these warnings come ten weeks
-			# apart at least (nd_warning_quiet): each one weighs more.
+			# Any crisis: the alert above weighs 20 more in one, and this keeps pace.
+			modifier = {
+				trigger = { nd_in_crisis = yes }
+				add = 15
+			}
+			# A war outside a crisis.
 			modifier = {
 				trigger = {
 					has_war_with = scope:nd_warning_suspect
 					nd_in_crisis = no
 				}
-				add = 3
+				add = 5
 			}
 			modifier = {
 				trigger = { ruler_is_cautious = yes }
+				factor = 0.5
+			}
+			# Half with every satellite up, less of it as they are lost. A factor here
+			# takes only a plain number, so it goes by steps of the share still up.
+			modifier = {
+				trigger = {
+					OR = {
+						has_technology_researched = recon_satellites
+						has_technology_researched = satellite_communications
+					}
+					te_sat_share_up >= 0.9
+				}
 				factor = 0.5
 			}
 			modifier = {
@@ -251,8 +268,32 @@ nuclear_incident.1 = {
 						has_technology_researched = recon_satellites
 						has_technology_researched = satellite_communications
 					}
+					te_sat_share_up >= 0.6
+					te_sat_share_up < 0.9
 				}
-				factor = 0.5
+				factor = 0.65
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						has_technology_researched = recon_satellites
+						has_technology_researched = satellite_communications
+					}
+					te_sat_share_up >= 0.3
+					te_sat_share_up < 0.6
+				}
+				factor = 0.8
+			}
+			modifier = {
+				trigger = {
+					OR = {
+						has_technology_researched = recon_satellites
+						has_technology_researched = satellite_communications
+					}
+					te_sat_share_up >= 0.1
+					te_sat_share_up < 0.3
+				}
+				factor = 0.9
 			}
 			modifier = {
 				trigger = { nd_crisis_talks_open_either = yes }
@@ -409,6 +450,8 @@ nuclear_incident.3 = {
 
 	trigger = { # REVIEWED 2026-11-13 (delayed_trigger): nd_warning_cause is set when the warning starts, before .1, .2 and nd_start_unconfirmed_warning queue this; a filter [6 calls]
 		has_variable = nd_warning_cause
+		# A true warning needs no inquiry: the strike lands first.
+		NOT = { nd_warning_cause_is = { C = 9 } }
 	}
 
 	# Honour the scepticism.
@@ -743,6 +786,53 @@ nuclear_incident.6 = {
 		custom_tooltip = nuclear_incident.6.c.tt
 		ai_chance = {
 			base = 3
+		}
+	}
+}
+
+# ---- .7 and .8 A true warning (hidden) ------------------------------------------
+# nd_launch_on_warning: .7 warns the country the launch is aimed at, through the
+# same event or standing orders as a false warning; .8 lands the strike four days
+# later, when it has answered (.1 and .2 last three). The cause clears itself: .3,
+# which clears a false one's, doesn't run.
+nuclear_incident.7 = {
+	type = country_event
+	hidden = yes
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): cancels: nd_launch_on_warning saves the scope and tests nd_sees_incoming (no cause set) just before; cancels if a false warning reached us in the day between
+		exists = scope:nd_incoming_launcher
+		NOT = { has_variable = nd_warning_cause }
+	}
+
+	immediate = {
+		save_scope_as = nd_warning_country
+		scope:nd_incoming_launcher = { save_scope_as = nd_warning_suspect }
+		set_variable = { name = nd_warning_cause value = 9 days = 30 }
+		nd_log_context = yes
+		debug_log = "TE_NUCLEAR: type=action; action=true_warning; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+		nd_answer_warning = yes
+	}
+}
+
+nuclear_incident.8 = {
+	type = country_event
+	hidden = yes
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): nd_launch_on_warning saves the scope just before; a filter [2 calls]
+		exists = scope:nd_incoming_victim
+	}
+
+	immediate = {
+		if = {
+			limit = { nd_warning_cause_is = { C = 9 } }
+			# Our answer to a true warning. Theirs was launched first even if it
+			# missed.
+			set_variable = { name = nuked_by_country value = scope:nd_incoming_victim }
+			nd_launch_or_intercept = { VICTIM = scope:nd_incoming_victim NARRATE = no KIND = warning }
+		}
+		else = {
+			nd_launch_or_intercept = { VICTIM = scope:nd_incoming_victim NARRATE = yes KIND = warning }
+			nd_true_warning_losses = yes
 		}
 	}
 }
@@ -2117,81 +2207,24 @@ nuclear_incident.50 = {
 			scope:nd_mw_enemy = { save_scope_as = nd_strike_victim }
 			nd_dispatch_strategic_strike = yes
 		}
+		# Whether the AI strikes first was decided before this
+		# (nd_ai_first_use_monthly, nuclear_first_use_values.txt); once
+		# decided, or in answer to a strike, it does.
 		ai_chance = {
 			base = 0
 			modifier = {
-				trigger = { nd_doctrine_warfighting = yes }
-				add = 3
+				trigger = { nd_ai_nuclear_use_justified = { ENEMY = scope:nd_mw_enemy } }
+				add = 1000
 			}
-			modifier = {
-				trigger = { nd_regime_is_militarist = yes }
-				add = 3
-			}
-			modifier = {
-				trigger = { country_is_fascist = yes }
-				add = 2
-			}
-			modifier = {
-				trigger = { is_losing_war_against = { ENEMY = scope:nd_mw_enemy } }
-				add = 3
-			}
+			# From a taboo of 30, an enemy able to answer (owner, 2026-12-02):
+			# one warhead on a city disarms nobody, so only a war for our
+			# survival we are losing.
 			modifier = {
 				trigger = {
-					OR = {
-						ruler_is_cautious = yes
-						var:nuclear_weapon_stockpile < 2
-					}
+					nd_ai_answer_restrains = { ENEMY = scope:nd_mw_enemy }
+					NOT = { nd_ai_last_resort_against = { ENEMY = scope:nd_mw_enemy } }
 				}
 				factor = 0
-			}
-			# The judgement every other AI strike passes: the taboo (only for
-			# survival from 70), the pause between first uses, our own civil
-			# war. Left out until 2026-12-25, when Russia struck Ukraine a
-			# month into a 2026 start. Then the taboo's rungs and an
-			# insurgency's fifth, as in nuclear_crisis.4.g.
-			modifier = {
-				trigger = { NOT = { nd_ai_nuclear_use_justified = { ENEMY = scope:nd_mw_enemy } } }
-				factor = 0
-			}
-			modifier = {
-				trigger = { nd_taboo_price_value < 10 }
-				factor = 1.8
-			}
-			modifier = {
-				trigger = {
-					nd_taboo_price_value >= 10
-					nd_taboo_price_value < 20
-				}
-				factor = 1.6
-			}
-			modifier = {
-				trigger = {
-					nd_taboo_price_value >= 20
-					nd_taboo_price_value < 35
-				}
-				factor = 1.25
-			}
-			modifier = {
-				trigger = {
-					nd_taboo_price_value >= 35
-					nd_taboo_price_value < 50
-				}
-				factor = 0.92
-			}
-			modifier = {
-				trigger = { nd_taboo_price_value >= 50 }
-				factor = 0.75
-			}
-			modifier = {
-				trigger = {
-					scope:nd_mw_enemy = {
-						OR = {
-							is_revolutionary = yes
-							is_secessionist = yes
-						}
-					}
-				}
-				factor = 0.2
 			}
 		}
 	}

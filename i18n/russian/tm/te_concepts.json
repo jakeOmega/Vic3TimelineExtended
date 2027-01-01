@@ -2996,8 +2996,8 @@
   "ru": "Войска расквартированы в колониальных территориях для поддержания порядка, что сокращает нашу доступную проекцию военной силы."
  },
  "colonial_overreach_tt": {
-  "en": "Imperial overreach (colonies vs. metropole size)",
-  "ru": "Имперское перенапряжение (колонии и размер метрополии)"
+  "en": "Imperial overreach (people in colonies vs. people at home)",
+  "ru": "Имперское перенапряжение (жители колоний и жители внутри страны)"
  },
  "colonial_pressure_movement_radicalism_desc": {
   "en": "Colonial [concept_ch_instability] is radicalizing civil rights advocates, who see the empire's weakness as an opportunity for change.",
@@ -3544,8 +3544,8 @@
   "ru": "Имперское перенапряжение"
  },
  "concept_colonial_overreach_desc": {
-  "en": "The strain of holding more overseas colonies than the metropole can support. Once our colonial states outnumber our other states by too wide a margin, the excess drains [concept_colonial_stability] every month. A larger metropole can hold a larger empire.",
-  "ru": "Напряжение от удержания большего числа заморских колоний, чем способна поддержать метрополия. Как только наши колониальные области слишком намного превосходят числом остальные, избыток каждый месяц истощает [Concept('concept_colonial_stability', 'колониальную стабильность')]. Более крупная метрополия может удерживать более крупную империю."
+  "en": "The strain of holding larger colonies than the metropole can support. Once more people live in our colonies than in the rest of our country, it drains [concept_colonial_stability] every month. At twice as many it takes half of #v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!, and it never takes more than the full amount. The number and size of states do not matter.\\n\\nColonial [Concept('concept_subject','subjects')] add to the strain. We count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! of the people in a colony, or in a puppet or vassal overseas whose people are unlike ours. In a chartered company, or a protectorate of that kind, we count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!. Dominions add nothing.",
+  "ru": "Напряжение от удержания колоний, население которых больше, чем способна поддержать метрополия. Как только в наших колониях живёт больше людей, чем в остальной нашей стране, это каждый месяц истощает [Concept('concept_colonial_stability', 'колониальную стабильность')]. При двукратном перевесе отнимается половина от #v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!, и больше полной величины не отнимается никогда. Число и размер областей роли не играют.\\n\\nКолониальные [Concept('concept_subject','зависимые государства')] усиливают напряжение. В колонии, а также в заморской марионетке или вассале, чьё население не похоже на наше, мы учитываем #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! жителей. В привилегированной компании или протекторате такого рода мы учитываем #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!. Доминионы не добавляют ничего."
  },
  "concept_colonial_stability": {
   "en": "Colonial Stability",
@@ -14474,6 +14474,170 @@
  "tactical_nuke_aftermath_desc": {
   "en": "The aftermath of a tactical [concept_nuclear_strike].",
   "ru": "Последствия тактического [concept_nuclear_strike|l]."
+ },
+ "te_annals_advisers": {
+  "en": "Foreign Advisers",
+  "ru": "Иностранные советники"
+ },
+ "te_annals_advisers_desc": {
+  "en": "Foreign advisers sit in our ministries and read the files.",
+  "ru": "Иностранные советники сидят в наших министерствах и читают дела."
+ },
+ "te_annals_asked_and_no_desc": {
+  "en": "The voters were asked, and they will go on driving on the left.",
+  "ru": "Избирателей спросили, и они будут и дальше ездить по левой стороне."
+ },
+ "te_annals_booklet": {
+  "en": "Spirits by Booklet",
+  "ru": "Спиртное по книжкам"
+ },
+ "te_annals_booklet_desc": {
+  "en": "Every bottle of spirits is stamped into its buyer's booklet, and a clerk adds it up.",
+  "ru": "Каждую бутылку крепкого отмечают штампом в книжке покупателя, а писарь подсчитывает итог."
+ },
+ "te_annals_child_grants_desc": {
+  "en": "The state pays families a little for each child.",
+  "ru": "Государство понемногу платит семьям за каждого ребёнка."
+ },
+ "te_annals_childless_tax_desc": {
+  "en": "People who have no children pay part of their wages for it.",
+  "ru": "Люди, не имеющие детей, отдают на это часть заработка."
+ },
+ "te_annals_cleared_land_desc": {
+  "en": "Local farmers have taken over the land cleared for peanuts.",
+  "ru": "Местные фермеры получили землю, расчищенную под арахис."
+ },
+ "te_annals_clearing": {
+  "en": "Bush Being Cleared",
+  "ru": "Расчистка буша"
+ },
+ "te_annals_clearing_desc": {
+  "en": "Tractors are clearing land here for peanuts, and the hands come from the farms nearby.",
+  "ru": "Тракторы расчищают здесь землю под арахис, а рабочие руки приходят с окрестных ферм."
+ },
+ "te_annals_dry": {
+  "en": "A Dry Country",
+  "ru": "Сухая страна"
+ },
+ "te_annals_dry_desc": {
+  "en": "Spirits are banned. They are still to be had, at the back door and at a price.",
+  "ru": "Крепкие напитки запрещены. Их всё равно можно достать — с чёрного хода и за свою цену."
+ },
+ "te_annals_guano_bought_desc": {
+  "en": "Ships bring home fertilizer from an island that we pay to dig on.",
+  "ru": "Суда везут домой удобрение с острова, где мы платим за право копать."
+ },
+ "te_annals_guano_claimed_desc": {
+  "en": "Ships bring home fertilizer from an island of birds that we took.",
+  "ru": "Суда везут домой удобрение с птичьего острова, который мы заняли."
+ },
+ "te_annals_hardship_fund_desc": {
+  "en": "A small fund helps the families whom the war left with least.",
+  "ru": "Небольшой фонд помогает семьям, которым война оставила меньше всего."
+ },
+ "te_annals_licensed": {
+  "en": "Number Plates and Licenses",
+  "ru": "Номерные знаки и права"
+ },
+ "te_annals_licensed_desc": {
+  "en": "Every car has a number, and every driver has a paper to show.",
+  "ru": "У каждого автомобиля есть номер, а у каждого водителя — бумага, которую можно предъявить."
+ },
+ "te_annals_local_farmers_desc": {
+  "en": "The farmers here have been lent money for seed, tools and wells.",
+  "ru": "Здешним фермерам дали денег в долг на семена, инструменты и колодцы."
+ },
+ "te_annals_matches_banned_desc": {
+  "en": "Matches cost a little more, and the people who make them keep their jaws.",
+  "ru": "Спички стоят чуть дороже, а у тех, кто их делает, челюсти остаются целы."
+ },
+ "te_annals_matches_inspected_desc": {
+  "en": "The match factories have washrooms, a dentist and an inspector who sends word before he comes.",
+  "ru": "На спичечных фабриках есть умывальные, зубной врач и инспектор, который предупреждает о приходе заранее."
+ },
+ "te_annals_matches_left_desc": {
+  "en": "White phosphorus is still used in the match factories.",
+  "ru": "На спичечных фабриках по-прежнему используют белый фосфор."
+ },
+ "te_annals_means_test_desc": {
+  "en": "Patients are asked what they earn before anyone asks what hurts.",
+  "ru": "Больных спрашивают о заработке прежде, чем кто-нибудь спросит, что болит."
+ },
+ "te_annals_moresnet_divided_desc": {
+  "en": "The line runs through the village, and half of the mine is ours.",
+  "ru": "Граница проходит через деревню, и половина рудника наша."
+ },
+ "te_annals_moresnet_taken_desc": {
+  "en": "The zinc mine that nobody owned has an owner now.",
+  "ru": "У ничейного цинкового рудника теперь есть хозяин."
+ },
+ "te_annals_no_sunday_desc": {
+  "en": "The factories never stop, and families have no day of rest together.",
+  "ru": "Фабрики никогда не останавливаются, и у семей нет общего выходного."
+ },
+ "te_annals_officials_gone_desc": {
+  "en": "The officials whom the commission named have been dismissed.",
+  "ru": "Чиновники, названные комиссией, уволены."
+ },
+ "te_annals_oilseed_estates_desc": {
+  "en": "Companies bought the cleared land and run it as estates.",
+  "ru": "Компании купили расчищенную землю и ведут на ней крупные хозяйства."
+ },
+ "te_annals_oilseed_farms_desc": {
+  "en": "The state grows peanuts here on a great scale.",
+  "ru": "Государство выращивает здесь арахис с большим размахом."
+ },
+ "te_annals_one_register_desc": {
+  "en": "Every family has a surname now, chosen from the state's own list.",
+  "ru": "Теперь у каждой семьи есть фамилия, выбранная из государственного списка."
+ },
+ "te_annals_open_road_desc": {
+  "en": "Cars may go as fast as they can, and some of them do.",
+  "ru": "Автомобили могут ехать так быстро, как только могут, и некоторые так и делают."
+ },
+ "te_annals_own_losses_desc": {
+  "en": "Those who lost their homes in the war were told to manage by themselves.",
+  "ru": "Тем, кто лишился дома в войну, велено справляться самим."
+ },
+ "te_annals_own_names_desc": {
+  "en": "Every family has a surname now, in whatever language it speaks.",
+  "ru": "Теперь у каждой семьи есть фамилия — на том языке, на котором она говорит."
+ },
+ "te_annals_red_flag_desc": {
+  "en": "Cars follow a man on foot, and the trains are faster.",
+  "ru": "Автомобили тащатся за пешим человеком, а поезда быстрее."
+ },
+ "te_annals_scheme_agreed_desc": {
+  "en": "The clergy have stopped opposing the health bill.",
+  "ru": "Духовенство перестало противиться законопроекту о здравоохранении."
+ },
+ "te_annals_scheme_unchanged_desc": {
+  "en": "The government stands by its health bill against the clergy.",
+  "ru": "Правительство отстаивает свой законопроект о здравоохранении вопреки духовенству."
+ },
+ "te_annals_shared_burden_desc": {
+  "en": "Those who kept their property through the war pay half its value to those who lost theirs.",
+  "ru": "Те, чьё имущество пережило войну, платят половину его стоимости тем, кто своё потерял."
+ },
+ "te_annals_sixth_day_desc": {
+  "en": "Everybody rests on the same day, once in six.",
+  "ru": "Все отдыхают в один и тот же день, раз в шесть дней."
+ },
+ "te_annals_stood_alone_desc": {
+  "en": "The government threw out the commission's report, and it is being read abroad.",
+  "ru": "Правительство отвергло доклад комиссии, и его читают за границей."
+ },
+ "te_annals_to_the_right_desc": {
+  "en": "Cars and trucks cross the border without changing sides.",
+  "ru": "Легковые и грузовые машины пересекают границу, не меняя стороны."
+ },
+ "te_annals_trial_plot_desc": {
+  "en": "Our agricultural officers are finding out what grows here.",
+  "ru": "Наши агрономы выясняют, что здесь растёт."
+ },
+ "te_annals_written_off_desc": {
+  "en": "The government spent a fortune on peanuts and has none to show.",
+  "ru": "Правительство потратило на арахис целое состояние, а показать нечего."
  },
  "te_antarctic_station_heroic_desc": {
   "en": "Our station on the Antarctic ice carries on the work of the first winterers, whose names the world still knows.",

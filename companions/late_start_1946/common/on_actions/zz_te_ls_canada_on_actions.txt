@@ -1,0 +1,16 @@
+﻿# Canada's independence, December 1949 (common/scripted_effects/te_ls_canada.txt)
+on_monthly_pulse = {
+	on_actions = {
+		te_ls_canada_monthly
+	}
+}
+
+te_ls_canada_monthly = {
+	trigger = {
+		game_date >= 1949.11.20
+		game_date < 1955.1.1
+	}
+	effect = {
+		te_ls_canada_month = yes
+	}
+}

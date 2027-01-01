@@ -29,7 +29,7 @@ theirs when a caller forwards `X = $Y$` from its own parameters; each call's
 literal argument is held to the same rule.
 
 A computed duration has no fix in place: branch over a ladder of literals
-(`un_propose_add_sponsor_mark`, `te_asat_rebuild_disruption`).
+(`un_propose_add_sponsor_mark`).
 
 Suppress a deliberate case with a trailing `# REVIEWED YYYY-MM-DD: rationale`
 comment on the duration's line or the `add_modifier = {` line, or, for a value

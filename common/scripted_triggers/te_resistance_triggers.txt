@@ -40,6 +40,16 @@ te_ins_occupied_by = {
 	is_target_in_variable_list = { name = te_ins_occupiers target = $WHO$ }
 }
 
+# Scope: state of an occupied country; scope:te_ins_e. The occupier had a Cultural Institute in the
+# country when the war began.
+te_ins_had_institute = {
+	owner = { save_temporary_scope_as = te_ins_host }
+	scope:te_ins_e = {
+		has_variable_list = ch_institute_war_hosts
+		is_target_in_variable_list = { name = ch_institute_war_hosts target = scope:te_ins_host }
+	}
+}
+
 # Scope: country. A war between nations: a civil war's winner takes back its own
 # country, so nothing there is marked for Bitter Peace.
 te_ins_foreign_war = {
@@ -136,6 +146,8 @@ te_ins_bound_by_law = {
 # Scope: an AI occupier. It answers with reprisals: Total War, or an
 # authoritarian government that is losing.
 te_ins_ai_cruel = {
+	# Its people have seen enough of it (te_tv_weigh_wars).
+	NOT = { has_variable = te_tv_ai_minded }
 	OR = {
 		has_law = law_type:law_total_war
 		AND = {

@@ -1,0 +1,45 @@
+﻿# Parties and their positions (te_party_views_effects.txt). Design: docs/systems/mod_systems/party_views.md.
+
+on_game_started_after_lobby = {
+	on_actions = {
+		te_party_views_on_game_started_after_lobby
+	}
+}
+
+# Root = Country.
+on_monthly_pulse_country = {
+	on_actions = {
+		te_party_views_country_pulse
+	}
+}
+
+te_party_views_on_game_started_after_lobby = {
+	effect = {
+		every_country = {
+			te_party_views_refresh = yes
+		}
+	}
+}
+
+# The split vote is counted once a campaign, at its first pulse: by then every group has picked its party.
+te_party_views_country_pulse = {
+	effect = {
+		if = {
+			limit = { in_election_campaign = yes }
+			if = {
+				limit = { NOT = { has_variable = te_party_split_done } }
+				set_variable = te_party_split_done
+				set_variable = te_party_split_open
+			}
+		}
+		else_if = {
+			limit = { has_variable = te_party_split_done }
+			remove_variable = te_party_split_done
+		}
+		te_party_views_refresh = yes
+		if = {
+			limit = { has_variable = te_party_split_open }
+			remove_variable = te_party_split_open
+		}
+	}
+}

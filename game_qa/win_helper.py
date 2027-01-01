@@ -151,6 +151,12 @@ class FILETIME(ctypes.Structure):
     _fields_ = [("dwLowDateTime", ctypes.c_uint32), ("dwHighDateTime", ctypes.c_uint32)]
 
 
+class THREADENTRY32(ctypes.Structure):
+    _fields_ = [("dwSize", ctypes.c_uint32), ("cntUsage", ctypes.c_uint32), ("th32ThreadID", ctypes.c_uint32),
+                ("th32OwnerProcessID", ctypes.c_uint32), ("tpBasePri", ctypes.c_int32),
+                ("tpDeltaPri", ctypes.c_int32), ("dwFlags", ctypes.c_uint32)]
+
+
 class BITMAPINFOHEADER(ctypes.Structure):
     _fields_ = [("biSize", ctypes.c_uint32), ("biWidth", ctypes.c_int32), ("biHeight", ctypes.c_int32),
                 ("biPlanes", ctypes.c_uint16), ("biBitCount", ctypes.c_uint16),
@@ -656,7 +662,14 @@ def _op_cpu(req, backend, state):
     seconds = backend.cpu_seconds(pid, recorded)
     if seconds is None:
         raise _Refusal("not_ours", "no live process %d was created at %s" % (pid, recorded))
-    return {"cpu_s": seconds, "at_ms": backend.tick()}
+    reply = {"cpu_s": seconds, "at_ms": backend.tick()}
+    try:
+        threads = backend.thread_seconds(pid)
+    except OSError:
+        threads = None
+    if threads:         # left out when they cannot be read: the total alone is still an answer
+        reply["threads"] = {str(tid): round(s, 4) for tid, s in threads.items()}
+    return reply
 
 
 def _op_screenshot(req, backend, state):
@@ -832,6 +845,9 @@ class WindowsBackend:
 
     PROCESS_TERMINATE = 0x0001
     PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+    THREAD_QUERY_LIMITED_INFORMATION = 0x0800
+    TH32CS_SNAPTHREAD = 0x00000004
+    INVALID_HANDLE_VALUE = ctypes.c_void_p(-1).value
     STILL_ACTIVE = 259
     GW_OWNER = 4
     GA_ROOT = 2
@@ -894,6 +910,11 @@ class WindowsBackend:
         sig(k.QueryFullProcessImageNameW, i32, ptr, u32, c.c_wchar_p, c.POINTER(u32))
         sig(k.SetThreadExecutionState, u32, u32)
         sig(k.GetProcessTimes, i32, ptr, *([c.POINTER(FILETIME)] * 4))
+        sig(k.CreateToolhelp32Snapshot, ptr, u32, u32)
+        sig(k.Thread32First, i32, ptr, c.POINTER(THREADENTRY32))
+        sig(k.Thread32Next, i32, ptr, c.POINTER(THREADENTRY32))
+        sig(k.OpenThread, ptr, u32, i32, u32)
+        sig(k.GetThreadTimes, i32, ptr, *([c.POINTER(FILETIME)] * 4))
         sig(k.GetExitCodeProcess, i32, ptr, c.POINTER(u32))
         sig(k.TerminateProcess, i32, ptr, uint)
         sig(k.GetTickCount64, c.c_uint64)
@@ -952,6 +973,38 @@ class WindowsBackend:
             return (kernel + user) / 10_000_000
         finally:
             self._kernel32.CloseHandle(handle)
+
+    def thread_seconds(self, pid: int) -> dict[int, float]:
+        """The kernel and user time each thread of `pid` has used, in seconds, by thread id; a thread that ended
+        meanwhile is left out. Read only: the threads are opened for their times alone."""
+        k = self._kernel32
+        snap = k.CreateToolhelp32Snapshot(self.TH32CS_SNAPTHREAD, 0)
+        if not snap or snap == self.INVALID_HANDLE_VALUE:
+            raise OSError("CreateToolhelp32Snapshot failed (error %d)" % ctypes.get_last_error())
+        ids = []
+        try:
+            entry = THREADENTRY32()
+            entry.dwSize = ctypes.sizeof(entry)
+            more = k.Thread32First(snap, ctypes.byref(entry))
+            while more:
+                if entry.th32OwnerProcessID == pid:
+                    ids.append(entry.th32ThreadID)
+                more = k.Thread32Next(snap, ctypes.byref(entry))
+        finally:
+            k.CloseHandle(snap)
+        out = {}
+        for tid in ids:
+            handle = k.OpenThread(self.THREAD_QUERY_LIMITED_INFORMATION, 0, tid)
+            if not handle:
+                continue
+            try:
+                times = [FILETIME() for _ in range(4)]
+                if k.GetThreadTimes(handle, *[ctypes.byref(t) for t in times]):
+                    kernel, user = ((t.dwHighDateTime << 32) | t.dwLowDateTime for t in times[2:])
+                    out[tid] = (kernel + user) / 10_000_000
+            finally:
+                k.CloseHandle(handle)
+        return out
 
     def forget_child(self, pid: int) -> None:
         """Let go of the Popen (and its handle) kept for a child that has exited."""

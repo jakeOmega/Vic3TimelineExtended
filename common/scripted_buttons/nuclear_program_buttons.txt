@@ -37,7 +37,7 @@ increase_funding_nuclear_program = {
 		value = 0
 		if = {
 			limit = { country_innovation > nuclear_weapon_program_funding_step }
-			add = 15
+			add = 50
 		}
 		if = {
 			limit = { country_innovation >= 200 }
@@ -48,37 +48,9 @@ increase_funding_nuclear_program = {
 			add = 10
 		}
 		if = {
-			limit = { var:nuclear_weapons_program_first_nuke_done = 0 }
-			add = 30
-		}
-		if = {
-			limit = { var:nuclear_weapon_stockpile < nuclear_ai_desired_stockpile }
-			add = 35
-		}
-		# A delivery project in focus is worth funding as a shortfall is
-		# (2026-11-20 delivery spec §4.5): without it an AI at its desired
-		# stockpile defunds the programme and never fields anything.
-		if = {
-			limit = { nd_focus_is_project = yes }
-			add = 35
-		}
-		if = {
 			limit = {
 				var:nuclear_weapons_program_first_nuke_done = 0
 				var:nuclear_weapon_program_progress >= 75
-			}
-			add = 20
-		}
-		if = {
-			limit = {
-				has_variable = nuclear_weapon_stockpile
-				any_rival_country = {
-					has_modifier = nuclear_power
-					# The rival's arsenal as the world estimates it, not its secret
-					# (docs/systems/nuclear_crisis_design.md §0.6).
-					has_variable = nd_public_estimate
-					var:nd_public_estimate > ROOT.var:nuclear_weapon_stockpile
-				}
 			}
 			add = 20
 		}
@@ -94,27 +66,16 @@ increase_funding_nuclear_program = {
 			limit = { country_innovation < nuclear_weapons_program_current_cost }
 			add = -20
 		}
-		# Enough warheads is no reason to stop a project (phase 2 plan D15).
-		if = {
-			limit = {
-				var:nuclear_weapon_stockpile >= nuclear_ai_desired_stockpile
-				nd_focus_is_warheads = yes
-			}
-			add = -45
-		}
 		# The nuclear taboo: a norm-bound world does not start or grow a
 		# programme lightly (nuclear_taboo_triggers.txt).
 		if = {
 			limit = { nd_taboo_ai_restrains_programme = yes }
 			multiply = nd_taboo_ai_programme_restraint_factor
 		}
-		# The AI's arsenal cap (nuclear_ai_stockpile_cap, twice what it wants):
-		# the race terms above carry it past its wish, never past this
-		# (2026-11-07). nuclear_program_weekly_progress unfunds it there too.
-		# A cap holds warheads only, so not while a project is in focus
-		# (nuclear_program_ai_at_stockpile_cap).
+		# No more than it wants now: the first bomb's urgency, then a project's
+		# (nuclear_ai_funding_wanted).
 		if = {
-			limit = { nuclear_program_ai_at_stockpile_cap = yes }
+			limit = { nuclear_program_ai_funded = yes }
 			multiply = 0
 		}
 	}
@@ -148,53 +109,19 @@ decrease_funding_nuclear_program = {
 			limit = { country_innovation < nuclear_weapons_program_current_cost }
 			add = 25
 		}
-		# Not while a delivery project is in focus (phase 2 plan D15): the
-		# funding builds the project, not warheads.
-		if = {
-			limit = {
-				var:nuclear_weapon_stockpile >= nuclear_ai_desired_stockpile
-				nd_focus_is_warheads = yes
-			}
-			add = 35
-		}
-		if = {
-			limit = {
-				var:nuclear_weapon_stockpile > nuclear_ai_desired_stockpile
-				nd_focus_is_warheads = yes
-			}
-			add = 15
-		}
-		if = {
-			limit = {
-				var:nuclear_weapons_program_first_nuke_done > 0
-				country_innovation < 250
-			}
-			add = 10
-		}
 		if = {
 			limit = { var:nuclear_weapons_program_first_nuke_done = 0 }
 			add = -40
 		}
 		if = {
-			limit = { var:nuclear_weapon_stockpile < nuclear_ai_desired_stockpile }
-			add = -35
-		}
-		if = {
-			limit = {
-				has_variable = nuclear_weapon_stockpile
-				any_rival_country = {
-					has_modifier = nuclear_power
-					# The rival's arsenal as the world estimates it, not its secret
-					# (docs/systems/nuclear_crisis_design.md §0.6).
-					has_variable = nd_public_estimate
-					var:nd_public_estimate > ROOT.var:nuclear_weapon_stockpile
-				}
-			}
-			add = -20
-		}
-		if = {
 			limit = { is_at_war = yes }
 			add = -15
+		}
+		# Past what it wants now: the threat has gone, a friend has the bomb, or
+		# no project is chosen. Over every add above.
+		if = {
+			limit = { nuclear_program_ai_overfunded = yes }
+			value = 100
 		}
 	}
 

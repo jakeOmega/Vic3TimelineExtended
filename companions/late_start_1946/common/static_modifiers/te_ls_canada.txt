@@ -1,0 +1,6 @@
+﻿# On Canada, once for each good it sells to the United States by treaty (te_ls_canada_sell_south). goods_transfer costs 10 influence, more
+# with a great power: Britain paid 15 in the test of December 30, 2026
+te_ls_canada_sells_south = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_add = 15
+}

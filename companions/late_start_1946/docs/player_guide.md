@@ -71,7 +71,7 @@ The map shows who controlled the land, not who claimed it.
 
 Britain's empire is the largest. Canada, Australia, New Zealand and South Africa
 are dominions, and for twenty years the Statute of Westminster keeps anyone from
-lowering their autonomy. British India, Burma, Ceylon, Newfoundland and Transjordan are
+lowering their autonomy. Canada can ask for full independence in December 1949. British India, Burma, Ceylon, Newfoundland and Transjordan are
 subjects, and Britain owns most of its African colonies outright. The princely
 states are part of British India.
 
@@ -144,13 +144,36 @@ never for a revolt or where a pact, a guarantee or NATO already calls the partne
 From December 1950 NATO takes over the guarantees of Brussels for its members. Britain
 can also offer France an alliance against anyone, which is an ordinary defensive pact.
 
+#### Organizations of the time
+
+With the International Organizations rule on, five real ones appear in that window.
+
+| Organization | From | Members | What it is for |
+|---|---|---|---|
+| Arab League | The first day | Egypt, Syria, Transjordan, Iraq, Saudi Arabia, Lebanon and Yemen. Other Arab states may ask later | Consultation |
+| International Red Cross | The first day | 56 countries, with Switzerland as the host. The conventions on the wounded and on prisoners are in force, the one on civilians isn't. The Soviet Union is outside | Relief and limits to war |
+| UKUSA Agreement | March 1946 | The United States and Britain. Canada is asked in 1949, Australia and New Zealand in 1956 | Shared intelligence, with the Covert Warfare rule on |
+| GATT | January 1948 | The United States and those of 22 other countries that can pay for a seat. More may ask from 1950, 1951, 1953 and 1955 | Trade: about 7% more trade advantage and trade capacity |
+| Comecon | January 1949 | Moscow and its Communist friends | Trade |
+
+A seat costs 25 influence, except in the Red Cross, where it is free. If you play a member of
+the Arab League or the Red Cross you hold its seat from the first day, and may leave it. The
+other three ask you first.
+
 ### Standing in the world
 
 Three countries' prestige is adjusted for what economies, armies and fleets don't show.
-The Soviet Union has 25% more until January 1956, for the army that took Berlin. Britain
+The Soviet Union has 25% more, for the army that took Berlin. That fades from December
+1955 and is gone ten years later. Britain
 has 10% less, which fades by January 1951, because it can't pay for its empire. Italy
 has 30% less, which fades by January 1956, because it lost the war. The United States
 opens far ahead of everyone, and the Soviet Union opens second and Britain third.
+
+Britain pays in prestige for each large colony it loses: 15% for India, and 5% each for
+Burma, Ceylon, the Sudan, Malaya, the Gold Coast, Nigeria, Tanganyika, Uganda and Kenya. If
+the new country is on good terms with Britain or in its bloc, that is 12% and 4%. A colony
+counts as lost once it is no longer Britain's or a subject's. In each year without a loss
+half a point comes back. [Suez](#suez) can cost Britain and France more.
 
 ### War damage
 
@@ -231,15 +254,15 @@ Several of the main mod's systems open with a history behind them.
 | System | At the start |
 |---|---|
 | United Nations | Founded in the first months, with its real founding members, five permanent seats and the International Court of Justice |
-| Nuclear Weapons | The United States has two warheads, and nuclear weapons were last used in war in 1945. The Soviet Union funds its program at a pace that brings a bomb about the end of 1949, and Britain about 1953 |
-| Colonial Empire | Colonial Stability is 50 for the United States, 45 for Britain, 40 for France and 30 for the Netherlands |
+| Nuclear Weapons | The United States has two warheads and three levels of Plutonium Works, works on the hydrogen bomb, and nuclear weapons were last used in war in 1945. The Soviet Union and Britain have none: at the pace the AI keeps, their first bombs come about 1949 and 1952 |
+| Colonial Empire | Colonial Stability is 50 for the United States, 45 for Britain, 40 for France and 30 for the Netherlands. The peoples of France's colonies start with 15 less acceptance than its laws give them, which fades by 1 a year: French law treated them as citizens, but French rule didn't. The West Indies, Guiana and Réunion are spared |
 | Covert warfare | Agent networks are in place. The strongest are Soviet ones in Britain and Chinese Communist ones in China |
 | Space race | The United States, the Soviet Union and Britain have a head start on guided rockets |
 | State and Revolution | The Soviet Union, Mongolia, Yugoslavia, Albania and Communist China have the entry from the first day; the last three have Social Revolution too |
 | Culture merges | The American, German, Italian and French merges are complete. Yugoslavia's takes about 40 years under its starting laws: Memories of the War slow it by 60%, fading until 1976, and Federal System and Multilingual Federalism by 55% |
 | Air War | Thirteen countries have Air Bases with their wings already formed: 40 wings in the Soviet Union, 30 in the United States, 18 in Britain and six or fewer elsewhere. American and British wings take two years to change over to jets |
 | Rebellions | From February 1946 the Soviet Union faces one in Eastern Galicia and one in Lithuania, and Poland one in Lesser Poland. Until the wars that this start's own events tell are over, no others begin in Greece, Palestine, Luzon, Hyderabad, Tenasserim, Malaya, Kenya and Algeria |
-| Companies | More than eighty companies stand in about 40 countries, and each of those countries has a slot free |
+| Companies | About ninety companies stand in some 40 countries. The United States, Britain, France and Japan use every slot they have. Until 1966 a real company can only be founded at home, which takes incorporated land in the region of its headquarters, and one founded later than 1966 waits for its real year. Samsung, for example, is for the Koreas alone until 1966, and Intel for the United States until 1968. Afterwards anyone may found it |
 
 The base game's journal entries and events about the nineteenth century are
 closed. Its flu pandemic can't break out before 1957.
@@ -262,9 +285,16 @@ the question yourself.
 
 When another country's answer changes yours a great deal, an event tells you the next
 day: India hears what London decided about partition, and Japan what Washington did
-with its constitution. These events ask nothing. If an answer joins your country to
+with its constitution. These events ask nothing. On the two largest, partition and the
+founding of West Germany, India, Britain and France are asked what they want before the
+decision is made. If an answer joins your country to
 another one, as with Newfoundland and Canada, you go on as the country it joined.
 Smaller changes, such as American arms or a new mark, come as a notice in the feed.
+
+A few events are about laws and plans that most people have forgotten, such as Britain's
+peanut farms in Tanganyika or the American offer for Greenland. They are marked with a star
+in the tables below. They come up only for a player, each once, and no more than two in a
+campaign. A second part that follows from your first answer doesn't count.
 
 ## Journal entries
 
@@ -614,6 +644,25 @@ A British army in Egypt is one of five grievances that bring out the Free Office
 July 1952. The others are a lost war, the fight at Ismailia, estates worked by tenants and a
 garrison kept in Cairo. Any two are enough.
 
+### Suez
+
+From July 1956 Egypt decides whether to take over the Suez Canal, or a year later if the
+British never agreed to leave. If it does, France may draw up a plan with Israel in
+October, and Britain decides whether to land at Port Said. No war appears on the map. The United
+States and the Soviet Union answer within two weeks, and then Britain stops or goes on.
+
+| How it ends | What it costs |
+|---|---|
+| Britain lands and withdraws | Britain 20% of its prestige, and France 10% if it took part |
+| Britain goes on although the United States has cut off its loans | 10% of its prestige, 3% of its GDP, 15 infamy and a costly garrison for five years |
+| Britain goes on and the United States doesn't object | 15 infamy and the garrison |
+| Britain lets Egypt keep the canal | 8% of its prestige, but better relations with Egypt |
+| Britain founds an association of users | 5% of its prestige, and 10% less influence for two years |
+
+One percentage point of prestige comes back each year. Egypt gains prestige for ten years by
+keeping the canal, and more if the British withdraw. If you play Britain, look at what the
+Americans have done before you decide to go on.
+
 ### The Two Protectorates
 
 Morocco and Tunisia ask France for independence. France decides about both in March
@@ -671,15 +720,18 @@ a recovery program, an airlift, a NATO and a West Germany.
 |---|---|---|
 | February 1946 | A Constitution for Japan | Your draft, Japan's own, or an end to the throne |
 | March 1946 | A Long Telegram | How firmly to meet Moscow |
+| March 1946 | What the Wartime Desks Do Now | Whether to go on sharing intelligence with Britain |
 | June 1946 | A Letter from China | Arms, truce teams, or bringing the envoy home |
 | July 1946 | The Fourth of July | Independence for the Philippines, and on what terms |
 | July 1946 | A Loan to Britain | Whether to lend 9% of Britain's GDP |
 | August 1946 | A Battleship to Istanbul | How far to back Turkey, if Moscow asks for bases and Turkey refuses |
 | December 1946 | The Trains in Winter | Whether your zone takes more expelled Germans |
+| December 1946 | A Price for Greenland * | Offer Denmark gold for the island, ask for a lease on the bases, or ask for nothing. Denmark usually refuses |
 | April 1947 | Two Countries on a Map | Help for Greece and Turkey, only if Britain has stopped paying |
 | June 1947 | Commencement Day | A recovery program for all of Europe, for the west, at half price, or none |
 | August 1947 | A Treaty at Petrópolis | A treaty of defense for the Americas, the same with your weapons, or another delay |
 | September 1947 | Copper, Tin and Rubber | A fund for Latin America, private companies, or talks next year, if the treaty is signed |
+| January 1948 | Forty-Five Thousand Tariffs | Whether to found GATT, or protect your wool growers |
 | February 1948 | The News from Prague | How to answer a Communist takeover in Czechoslovakia |
 | March 1948 | Letters to Calabria | Whether to meddle in the Italian vote |
 | March 1948 | What the Occupation Is For | Rebuild Japan, finish the reforms, or make peace soon |
@@ -688,7 +740,7 @@ a recovery program, an airlift, a NATO and a West Germany.
 | July 1948 | The New Mark, then Two Million People | A new currency for western Germany, and an airlift if Berlin is cut off |
 | Late summer 1948 | A Communist We Can Use | Money for Tito, if he has broken with Moscow |
 | April 1949 | An Attack on One | NATO, pacts with Britain and France, or neither |
-| May 1949 | West Germany or One Germany | West Germany, or an offer of one neutral Germany |
+| May 1949 | West Germany or One Germany | West Germany, on your allies' terms if they set any or on none, or an offer of one neutral Germany |
 | When a member turns Communist | Milk for the Comrades | Whether the recovery program still pays it. Asked once |
 | Spring 1949 | The Last Regiment | Leaving South Korea, with or without a pact |
 | After the Soviet bomb | Dust over the Pacific | A bigger bomb, a bigger army, or inspections |
@@ -701,8 +753,10 @@ a recovery program, an airlift, a NATO and a West Germany.
 | Summer 1952, May 1954 | Three Dollars an Acre, then A Cargo of Czech Rifles | How far to go against Guatemala, if it has taken an American company's land |
 | 1953 | A Plan for Tehran | A coup in Iran, if the boycott still runs |
 | After Stalin's death | The Morning Bulletin from Moscow | How to treat his successors |
+| August 1953 | The End of the Tribes * | Carry out Congress's resolution, keep the treaties, or ask each tribe |
 | Summer 1953 | Tanks in the Leipziger Strasse | How to answer the rising in East Germany |
 | October 1954 | Twelve Divisions | A sovereign West Germany, in NATO or outside it |
+| November 1956 | The Pound on Monday | Whether to stop a British landing in Egypt |
 
 Questions at home come up beside these. These are the ones with the longest reach.
 
@@ -739,6 +793,7 @@ are few and your towns still damaged.
 | March 1946 | A Speech in Missouri | How to answer Churchill |
 | April 1946 | The Red Army Goes Home | Who gets Manchuria's cities, villages and arms depots |
 | August 1946 | Bases on the Bosporus | Whether to press Turkey over the Straits |
+| September 1946 | The Childless Pay Six Percent * | Keep the wartime tax on people without children, strike it out, or pay mothers instead |
 | June 1947 | Invited to Paris | Whether you and your allies may take American money |
 | November 1947 | Null and Void, or Engineers for the Caspian | How to take a broken promise of oil, or whom to send if Iran keeps it |
 | Three months into China's war | What the Comrades Ask For | Arms for the Chinese Communists |
@@ -747,6 +802,7 @@ are few and your towns still damaged.
 | March 1948 | The Marshal in Belgrade | Whether to discipline Tito |
 | July 1948 | The Road to Berlin | Whether to close the roads |
 | Summer 1948 | One Korea, or The Other Half | One neutral Korea if the Americans offer it, or a state in the north |
+| January 1949 | One Vote for Each | Whether to found Comecon with your Communist friends |
 | May 1949 | An Offer About Germany | One neutral Germany, if the Americans offer it |
 | Month after your first device | First Lightning | Hide the bomb, announce it, or offer controls |
 | Springs of 1950 to 1953 | Leave to Attack | Whether North Korea may attack |
@@ -757,8 +813,10 @@ are few and your towns still damaged.
 | A hundred days later | The Stalinallee Walks Out | How to meet the rising in East Germany |
 | April 1955, and every two years while you stay | A Chancellor in Moscow | Whether to leave Austria, and at what price |
 | May 1955 | The Treaty in Warsaw | How to answer West Germany's sovereignty |
+| November 1956 | A Letter to London | Whether to threaten Britain with rockets over Egypt |
 
-First Lightning follows your nuclear program, not the calendar, so more funding brings it sooner.
+First Lightning follows your nuclear program, not the calendar. Fund the design, and order a Plutonium Works as soon as
+you can: the bomb needs both. With the funding you start with and an early Works it comes about the middle of 1949.
 
 The party picks who leads your interest groups until 1966, except the Devout and the Landowners:
 most are Vanguardists, who want single-party rule, and about one in seven is a Communist, who would
@@ -773,6 +831,16 @@ The quarrel with Tito needs both men in power and Yugoslavia in your bloc. If he
 cut off his trade, you also renounce your pact with Yugoslavia, and the two of you have a truce of
 six years. If you spare him instead, your bloc loses 15 cohesion. Giving way to the strikers in
 East Germany costs it 10.
+
+Comecon is an international organization for trade, and its members trade better with every country. The
+bonus follows the members' share of the world's economy, about 9% more trade advantage and trade capacity
+at first. A seat costs 25 influence. You and each independent member also
+grant each other Trade Privileges for ten years, at no cost in influence. Albania may join from
+February 1949 and East Germany from September 1950. Without it you name your own prices: 5%
+more trade advantage for three years, and 10 relations lost with each friend.
+
+A North Korea that you make independent leaves your market. It then sells you its spare ore, coal,
+timber, fish and other raw goods by treaty, for ten years.
 
 Your zone in Austria is worth keeping for a while. As long as your troops are there you have
 3% more output from your oil wells, 5 points of cohesion in your bloc and 0.1% of Austria's yearly GDP each month, and
@@ -798,15 +866,17 @@ Meanwhile the empire asks its questions one after another.
 | When | Event | What you decide |
 |---|---|---|
 | March 1946 | The Emir Asks Again | Independence for Transjordan |
+| March 1946 | One Signature for London | Whether to share intelligence with the United States, if it wants to |
 | May 1946 | White Armbands | A union or a federation in Malaya |
 | July 1946 | The American Loan | Borrow 9% of your GDP and repay 3.7% of it a year for 50 years from December 1951 |
 | October 1946 | The Citadel Above Cairo | Pull back to the canal, leave Egypt, or stay in Cairo |
 | December 1946 | The Trains in Winter | Whether your zone takes more expelled Germans |
 | January 1947 | A Visitor from Rangoon | Independence for Burma |
+| January 1947 | Three Million Acres of Peanuts * | Clear all of it, start with one farm, or lend the money to Tanganyika's own farmers |
 | February 1947 | Whose City Is Trieste? | A free territory under your troops, Italy or Yugoslavia |
 | February 1947 | Fifty Years with France | An alliance against Germany, one against anyone, or neither |
 | March 1947 | A Note for Washington | Whether to go on paying for Greece's war |
-| June 1947 | A Date for India | Two countries, one dominion, or not yet |
+| June 1947 | A Date for India | Two countries, one dominion, or not yet; one free India in three groups of provinces, if India's leaders agreed to it |
 | August 1947 | The Dollars Run Out | Suspend, keep paying, or devalue, only if you took the loan |
 | November 1947 | The Mandate Comes Up for a Vote | Partition of Palestine, one state, or staying |
 | Early 1948 | What Burma Owes | Burma's debts, if it is a republic |
@@ -814,11 +884,15 @@ Meanwhile the empire asks its questions one after another.
 | February 1948 | Western Union | One treaty with France and the Low Countries, a promise of your own to the three, or neither |
 | March 1948 | The Crossroads at Christiansborg | Arrests, reforms or troops after riots in the Gold Coast |
 | July 1948 | Dakotas to Gatow | Whether the RAF joins the airlift |
+| April 1949 | Hamburg, Hanover and the Ruhr | What you want for your zone: nothing, its plants, or to keep it |
 | April 1949 | Our Own Bloc or Theirs | Join NATO and wind up your bloc, take a pact, or decline |
 | November 1949 | Half a Vote from Haiti | One free Libya, a divided one, or none |
+| December 1949 | A Letter from Ottawa | Independence for Canada, if it asks: now, in two years, or never |
 | April 1950 | General Briggs's Plan | Guarded villages or more patrols in Malaya |
 | May 1950 | The French Plan | Whether to join the coal and steel pool |
 | If the Americans fight in Korea | A Brigade for Korea | Soldiers, a hospital, or nothing |
+| December 1950 | The Stolen Stone * | Whether to prosecute whoever took the Stone of Scone |
+| January 1951 | Thirty-Six Million Pounds | What to do about the peanuts, if you cleared all of it |
 | February 1951 | The Member for Accra Central | Who governs the Gold Coast, if you called an election there |
 | Spring 1951 | The Flag over Abadan | A boycott, a payment, or half the profits, if Iran takes the oil |
 | Late 1951 | Not Invited | How to take Australia's treaty with the United States |
@@ -830,6 +904,8 @@ Meanwhile the empire asks its questions one after another.
 | October 1954 | The Memorandum of London | Italy, independence or your troops for Trieste, if it is still yours |
 | Late 1954 | Four Divisions on the Rhine | Whether your army stays in Germany, if France asks for it |
 | July 1955 | Fifty-One Seats of Fifty-Two | When Malaya goes free |
+| October 1956 | Before the Winter Storms | Whether to land at Port Said, if Egypt has taken the canal |
+| November 1956 | Midnight, London Time | Whether to stop there |
 | March 1957 | A Name from an Older Empire | Whether the Gold Coast becomes Ghana |
 
 Partition gives Pakistan Sindh, the northwest frontier, Baluchistan, the western
@@ -849,6 +925,7 @@ government.
 | January 1946 | The Armor Room | Let de Gaulle go, call him back, or let him write the constitution |
 | March 1946 | The Fleet Off Haiphong | A free state in the French Union, recognition, or neither |
 | May 1946 | One Chamber or Two | What constitution to ask the country for |
+| May 1946 | One Roll or Two * | Whether settlers and Africans vote for the same deputies |
 | June 1946 | A Republic in Saigon | Whether the south becomes a republic of its own |
 | September 1946 | The Conference at Fontainebleau | What to sign with Hanoi |
 | Winter 1946 | The Customs Boat, or The Treaty Is Ready | A war or a treaty, by how the talks stand |
@@ -860,15 +937,18 @@ government.
 | March 1948 | The Table at Brussels | Sign with Britain and the Low Countries, ask for American divisions as well, or refuse |
 | April 1948 | An Algerian Election | Whether to rig it |
 | April 1949 | An Invitation to Washington | Whether to join NATO |
+| April 1949 | What Paris Wants for Its Zone | Your zone for a say over the Ruhr, for nothing, or not at all |
 | May 1950 | An Authority for Coal and Steel | Whether to pool coal and steel with Germany |
 | Spring 1951 | A Treaty Without a Text | What kind of pool to sign |
 | December 1951 | A Note for the Bey | Home rule for Tunisia, or a refusal |
+| November 1952 | The Forty-Hour Week | A labor code for Africa, one with higher wages, or a strike, if you were asked about the rolls |
 | August 1953 | The Pasha's Petition | Whether to exile the Sultan of Morocco |
 | July 1954 | A Flight to Carthage | Home rule, troops or freedom for Tunisia, if you refused before |
 | November 1954 | All Saints' Day, or The Deputies from Algiers | A war in Algeria, or an offer of home rule |
 | Late 1954 | Germans in Uniform | Whether West Germany may join NATO |
 | February 1956 | Tomatoes in Algiers | Whether to send conscripts to Algeria |
 | March 1956 | Two Protectorates | Freedom for Morocco and Tunisia, a delay, or neither |
+| October 1956 | The General's Plan | Whether to go to war for the Suez Canal with Israel and Britain |
 | January 1957 | The Casbah | Paratroops, police or a truce in Algiers |
 | May 1958 | The Balcony in Algiers | De Gaulle, the parliament, the generals, or leave Algeria |
 | September 1959 | Three Choices | Whether the Algerians may choose |
@@ -885,11 +965,31 @@ These countries mostly answer for themselves in stories that others begin.
 | Netherlands | November 1946 | Talks With the Republic | A truce with Indonesia, or preparing for war |
 | Netherlands | November 1949 | The Last Flag in the Indies | Hand over the islands, with or without New Guinea, or stay |
 | Belgium | February 1948 | Not Another Dunkirk | Sign a treaty of five for the Low Countries, take Britain's promise alone, or stay neutral |
+| Belgium | May 1952 | The Silverware Inspection * | How a Congolese may become a Belgian's equal before the law |
+| Netherlands | March 1951 | The Soldiers From Ambon * | Camps, houses or a quarrel with Indonesia, for the Moluccan soldiers who fought for you |
+| Portugal | June 1951 | No More Colonies * | Rename the colonies, make everyone in them a citizen, or neither |
+| Spain | June 1947 | A Kingdom Without a King * | A kingdom with no king yet, talks with the heir, or no king at all |
+| Switzerland | January 1959 | The Men Vote * | How to put votes for women to the men. A campaign wins three times in ten |
+| Finland | May 1946 | Land for the Karelians * | How to find farms for 400,000 refugees |
+| Canada | June 1953 | Families Moved North * | Whether to move Inuit families to the High Arctic to hold it |
+| Denmark | September 1946 | By 161 Votes * | Dissolve the islands' parliament, let the Faroe Islands go, or offer home rule |
+| Denmark | December 1946 | The Memorandum From Washington * | Refuse the Americans Greenland, lease them the bases, or sell |
+| Ireland | April 1951 | The Bishops and the Doctor * | Drop free care for mothers, pass it, or add a test of means |
+| Italy | May 1946 | The May King | Keep the government out of the vote on the king, or speak for one side |
+| Italy | June 1946 | The Hall of the Wolf, or The House of Savoy Stays | Let the vote stand, and how fast. The republic wins seven times in ten if you kept out of it |
 | Italy | March 1948 | The Eighteenth of April | How to fight the election |
 | Italy | April 1948 | The Center Holds, or Garibaldi's List | What to do with the result |
 | Austria | 1955, or whenever Moscow leaves | Austria Is Free | Neutrality, NATO, or no promise |
 | Newfoundland | July 1948 | The Second Ballot | Join Canada, govern yourselves, or stay a colony |
+| Canada | January 1949 | A Place in the Exchange | Whether to join the agreement on intelligence. Taking the seat sets up the ministry it needs |
 | Canada | Spring 1949 | A Tenth Province | Whether to take Newfoundland |
+| Canada | December 1949 | The Judges in London | Ask for full independence with an alliance, ask for it without one, or stay a dominion |
+
+A Canada that Britain sets free leaves Britain's market. Its oil, grain and metals lose their
+British buyers, and Britain has to find them elsewhere. For ten years Canada sells the United
+States by treaty most of the oil, grain and metals it can't use. Its government also opens 24
+levels of Trade Centers, mainly to find new buyers for its cars. With an alliance, Canada and
+Britain sign a defensive pact for 20 years. If Britain is in NATO, Canada takes a seat of its own there.
 
 The Popular Front in Italy wins about once in fifteen campaigns if everyone does
 what they did, and three times in five if nobody interferes. If it governs, Italy
@@ -913,7 +1013,13 @@ from the east.
 |---|---|---|---|
 | American and British Zones | June 1946 | A Room in Every House | Where to put the people arriving |
 | Soviet Zone | October 1946 | A Room in Every House | The same |
+| West Germany | November 1949 | On the Petersberg | Accept foreign controls over the Ruhr for a vote in them and an end to dismantling, or refuse, if your industry is under either |
 | West Germany | Late May 1950 | A Letter from Paris | Whether to pool coal and steel with France |
+| West Germany | June 1952 | The Equalization of Burdens * | Take half of what owners kept, over thirty years, for those who lost everything, set up a small fund, or do nothing |
+
+In April 1949 Britain and France say what they want for their zones. If one keeps its zone,
+West Germany is founded without it, nobody can agree on one neutral Germany, and the
+question comes back once, after two years.
 
 In May 1949 the United States usually joins the three western zones into West
 Germany, which grows out of the American Zone, and the Soviet Zone becomes East
@@ -934,13 +1040,23 @@ Czechoslovakia and Hungary also decide the fate of the Germans who still live th
 | Country | When | Event | What you decide |
 |---|---|---|---|
 | Czechoslovakia | February 1946 | Trains to Bavaria | How many of about two million Germans to expel |
+| Hungary | February 1946 | The Empty Throne | Become a republic under Tildy, ask the voters in June, or stay a kingdom without a king |
+| Hungary | June 1946 | The Republic Has It, or The Crown Has It | What to do with the answer, if you asked |
+| Hungary | July 1946 or later, while it is a kingdom at peace and outside the Eastern Bloc | The Last King's Son | Leave the throne empty, invite Otto von Habsburg, or look for a prince in the north. Otto angers Moscow, Czechoslovakia, Yugoslavia and Romania |
+| Hungary | Two months after that | A King Without a Crown | Wait for the crown from the Americans, or let Otto swear an oath without it |
+| Hungary | Four months after that | A Prince From the North | Crown the prince, whom the Church dislikes, or write to Otto after all |
 | Hungary | February 1946 | Who Counts as German? | The same, for a smaller number |
 | Poland | March 1946 | The Germans East of the Oder | The same, for about two million |
+| Poland | September 1946 | The Childless Pay Six Percent * | Keep the new tax on people without children, strike it out, or pay mothers instead |
+| Greece | August 1946 | The King in London | Vote on the king now, vote without the royalist bands, or wait for March 1948. A fair vote helps in the war that follows, and the king may lose it |
+| Greece | September 1946 | The King Comes Home, or No King for Athens | Bring him back, with or without an amnesty, or become a republic |
+| Greece | April 1947 | The King's Study | George II dies, if he reigns, and his brother Paul follows. A state funeral or a small one |
 | Greece | November 1946 | The Mountains Again | Who pays for the war against the partisans |
 | Yugoslavia, Albania, Bulgaria | December 1946 | Mules at the Border | Whether to arm the Greek partisans |
 | Czechoslovakia | February 1948 | Twelve Resignations | Let the Communists take over, turn them out, or bargain |
 | Yugoslavia | Spring 1948 | The First Letter | Defy Stalin, submit, or play for time |
 | Yugoslavia | Autumn 1948 | An Offer Without Conditions | Whether to take American wheat |
+| Bulgaria, Czechoslovakia, Hungary, Poland, Romania; later Albania and East Germany | January 1949 or later | An Invitation to Join | Whether to take a seat in Comecon, if Moscow founds it |
 | Yugoslavia | January 1953 | The Roads to Athens and Ankara | A treaty of friendship with Greece and Turkey, weapons without one, or neither |
 | Turkey, Greece | February 1953 | A Communist at the Table, Old Neighbors | Whether to sign it |
 | Yugoslavia, then Greece and Turkey | Summer 1954 | From Friends to Allies, The Treaty of Bled | Whether to turn it into a defensive pact |
@@ -962,6 +1078,7 @@ Egypt. The war of 1948 and the canal have [journal entries](#the-war-for-palesti
 | Iran | December 1946 | The Road to Tabriz | Retake the northwest, or let it govern itself |
 | Iran | October 1947 | Fifty-One Shares in a Hundred | Whether the Soviet Union gets the northern oil it was promised for leaving |
 | Turkey | Spring 1947 | Money for the Straits | Whether to take an American grant |
+| Turkey | June 1950 | The Call to Prayer * | Allow it in Arabic, keep it in Turkish, or stop enforcing the law |
 | Egypt | May 1948 | The Mandate Ends | Invade Israel, send volunteers, or stay out |
 | Syria, Lebanon, Iraq, Saudi Arabia | May 1948 | The Border Tonight | Whether to join Egypt's war |
 | Transjordan | May 1948 | The King and the Legion | Hold the hills, go to the sea, or stay out |
@@ -976,6 +1093,9 @@ Egypt. The war of 1948 and the canal have [journal entries](#the-war-for-palesti
 | Iran | 1953 | The Second Attempt, or A Colonel at Midnight | What follows a coup that worked, or one that failed |
 | Egypt | June 1953 | The Child King | A republic, or the officers back in barracks |
 | Egypt | March 1954 | A General with a Pipe | Nasser, Naguib and parliament, or both |
+| Egypt | July 1956 | The Frenchman's Canal | Take the Suez Canal, ask for half of its tolls, or give it to a board |
+| Israel | October 1956 | Across the Sinai Desert | Whether to attack Egypt with France and Britain |
+| Egypt | November 1956 | Parachutes over Port Said | Arm the town and block the canal, or save the army |
 
 If Britain accepts the partition of Palestine, Israel becomes independent in most of
 it. Transjordan takes the hill country west of the Jordan, and the Arab states turn
@@ -1002,10 +1122,19 @@ Pakistan have to live with theirs. The last two have [Kashmir](#kashmir) between
 | Burma | January 1949 | The Karen Want a State | Fight, share power, or let them go |
 | Ceylon | August 1948 | Who Is a Citizen | The status of the Tamils who work the estates |
 | Pakistan | September 1947 | Trucks on the Abbottabad Road | Let the tribesmen into Kashmir, ask for a vote, or send the army |
+| British India | May 1947 | What Will India Accept? | Tell London: two countries, one India in three groups of provinces, or one India with a strong center |
+| British India | If London puts it off | London Names No Date | Wait a year, or strike and be asked again in four months |
 | India | September 1947 | The Maharaja's Letter | Fly in troops, ask the people first, or attack Pakistan |
 | India | October 1947 | His Exalted Highness | A year for Hyderabad, accession now, or its own country |
 | India | January 1948 | A Bomb in the Garden | How to guard Gandhi |
 | India | September 1948 | The Year Runs Out | Take Hyderabad, close its roads, or let it vote |
+| India | August 1949 | Born Criminals * | What follows the law that made 13 million people criminals by birth |
+| Nepal | November 1950 | The King's Hunting Trip * | Crown a child, share the government, or send envoys |
+
+British India can be played, as Britain's colony. What you tell London in May 1947 isn't
+binding, but the AI weighs it: three groups of provinces usually get you one free India,
+with less authority and 10% less in taxes for ten years. A strong center gets you one India
+about one time in three, as a dominion, and radicals at once.
 
 If you do nothing about the stolen guns in Burma, nothing stops the men who come for
 the council. A guard stops them half the time, and arresting U Saw settles it.
@@ -1024,6 +1153,7 @@ China's story is in [its own section](#china-the-truce-and-the-war), and Korea's
 | Communist China | May 1946 | Settling Accounts | Whether to divide the land now |
 | China | June 1946 | The Term Runs Out | War, another year, a line, or one government |
 | China and Communist China | During their war | What Can Still Be Held, or At the River | Whether to offer or accept a line |
+| North Korea | August 1946 | What the Japanese Left | Nothing: Moscow gives you Command Economy, unless you have left it |
 | South Korea | February 1949 | Whose Rice Fields | Land reform |
 | North Korea | April, 1950 to 1953 | South of the Parallel, then Four in the Morning | Whether to attack |
 | Japan | February 1946 | The Garden of the Foreign Minister | Take the American constitution, bargain, or refuse |
@@ -1070,13 +1200,16 @@ wins.
 | Bolivia | May 1951 | Elected from Buenos Aires | Honor the vote, or a junta |
 | Bolivia | April 1952 | Three Days in April | Give way to the revolution, fight it, or share power |
 | Bolivia | October 1952 | Patiño, Hochschild and Aramayo | Whether to take the tin mines |
+| Brazil | April 1946 | The Last Night of the Casinos * | Close them all, none, or all but a few |
 | Brazil | August 1954 | Tonelero Street | How Vargas leaves, or whether he stays |
+| Chile, Peru | June 1947 | Two Hundred Miles * | How much of the sea to claim |
 | Colombia | February 1948 | The March of Silence | Whether to protect Gaitán |
 | Colombia | June 1953 | The General Is Sent For | A general, another officer, or both parties |
 | Costa Rica | March 1948 | A Fire in the Ballot Room | Honor the vote, repeat it, or annul it and face a war |
 | Cuba | March 1952 | Camp Columbia, 2:43 a.m. | Give way to Batista, arm the students, or bargain |
 | Guatemala | June 1952 | Decree 900 | A land reform, with or without a fair price for the company |
 | Guatemala | June 1954 | The Voice of Liberation | Resign, arm the unions, or give the land back |
+| Uruguay | December 1951 | A Country Without a President * | A council of nine, one president, or a council of the winners |
 | Venezuela | November 1948 | The Officers' List | Refuse the officers, call a strike, or share power |
 
 Perón falls in 1955 only if he has quarreled with the Church. Gaitán is shot 70 times
@@ -1088,7 +1221,8 @@ the Americans from backing an invasion.
 You can play them, though Britain is above them. In February 1951 Australia is asked, in The
 Price of a Soft Peace, whether it wants a treaty with the United States, the president's
 word, or the Royal Navy as before. If it wants the treaty, New Zealand answers next, in
-Across the Tasman.
+Across the Tasman. In January 1956 A Place in the Exchange offers both a seat in the UKUSA
+Agreement, and taking it sets up the intelligence ministry it needs.
 
 ### Events many countries share
 
@@ -1132,18 +1266,28 @@ its bloc in Europe, counted from the day it joined, wherever the AI plays both s
 neither camp opens a war in Europe against the other before about 1955. A player on
 either side has no such truce.
 
+### Until the nuclear taboo is established
+
+The AI doesn't threaten a country over its nuclear program, or demand by treaty or in a war
+that it stop, while the nuclear taboo is below 50. It starts near 20 and is unlikely to get
+there before the 1970s, so no AI stops the Soviet or the British bomb that way. You can.
+
 ### Until 1966
 
 Until January 1, 1966, the AI may not form these countries, although some
 already have the technology for them:
 
-- India, Indonesia and China, as unions of their regions
+- China, for the side of the civil war that isn't China already
 - the Balkan Federation
 - Germany, Italy and Yugoslavia
 
 Nor does it take Cooperative Ownership in a Communist one-party state while a Vanguardist rules
 it. Yugoslavia may from June 1950, if it has left the Soviet bloc. Under such a ruler the AI doesn't
-take Protected Speech, Right of Assembly or a voting law such as Labour Suffrage either.
+take Protected Speech, Right of Assembly or a voting law such as Labour Suffrage either. While
+Stalin rules, the Soviet AI doesn't take Communal Child-Rearing.
+
+The AI of a Communist country never takes State Eugenics Program or Traditional Vassalage, before
+1966 or after.
 
 It may not give its power bloc Market Unification either, which would put all of NATO in one
 market.
@@ -1158,7 +1302,8 @@ whether to demand it back. Germany can free Austria, keep it as a protectorate f
 infamy, or refuse for 30.
 
 West Germany and East Germany still appear in 1949, because an event makes them. One
-neutral Germany can still come from an event too.
+neutral Germany can still come from an event too. East Germany gets Command Economy as it
+appears, if it still belongs to a Soviet Union with a planned economy.
 
 ### Until the question is asked
 
@@ -1181,8 +1326,21 @@ mod's rules while their own events are still to come.
 
 ### Never
 
-The AI never forms Scandinavia, or the India that the base game lets a country form
-before Decolonization is researched. You still can.
+The AI never forms Scandinavia. You still can.
+
+### Nations nobody can form
+
+These limits apply to you too. The Nation Formation tab leaves out what made no sense in
+1946:
+
+- **The nation you already are.** India, Indonesia and China have no nation of their own
+  name to form. The Communists can form China until they win the civil war, and the
+  Nationalists once only Formosa is left to them.
+- **Somebody else's nation.** New Zealand can't form Australia, for example, or
+  Afghanistan Pakistan.
+- **States of the distant past.** The Roman and Frankish empires, Byzantium, the
+  Confederation of the Rhine, the North and South German Federations, Central Europe
+  and the Celtic Union are gone.
 
 ### What this means for your plans
 

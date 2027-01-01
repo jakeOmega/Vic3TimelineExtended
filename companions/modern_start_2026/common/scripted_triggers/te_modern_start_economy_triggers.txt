@@ -4,3 +4,24 @@ te_modern_start_tied_to = {
 	exists = c:$TAG$
 	var:te_mon_anchor = c:$TAG$
 }
+
+# Country: its schools offer more than the law, by the main mod's amendment
+te_modern_start_has_schooling = {
+	active_law:lawgroup_education_system ?= {
+		has_amendment = amendment_type:amendment_$ACT$
+	}
+}
+
+# No scope: $TAG$'s support for the euro is within 3 points of its survey, $SHARE$ percent (te_modern_start_euro_support_check)
+te_modern_start_supports_euro = {
+	c:$TAG$ ?= {
+		te_mon_union_support >= {
+			value = $SHARE$
+			subtract = 3
+		}
+		te_mon_union_support <= {
+			value = $SHARE$
+			add = 3
+		}
+	}
+}

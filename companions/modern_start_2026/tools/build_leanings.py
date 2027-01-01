@@ -4,6 +4,11 @@
     build_leanings.py --check         list what is wrong in the table, and any game file that is out of date
     build_leanings.py fit SAVE...     work the leanings out again from test games' saves (plain text), and write the table
     build_leanings.py show SAVE...    how each state would vote with the table's leanings, in saves of a game without them
+    build_leanings.py review SAVE...  how far the game alone is from 2024 in each state, and what leaning would be left to fit.
+                                      Changes nothing
+
+All three want saves of a game without leanings. "review --leanings SAVE..." takes ones from the first year of a game that had the
+table's, and takes those out first: good for a rough look only (docs/leanings_method.md).
 """
 from __future__ import annotations
 
@@ -131,17 +136,34 @@ def democratic(pops: list[tuple[int, ...]], leaning: float) -> float:
     return behind / everybody if everybody else 0.0
 
 
+Game = dict[str, list[tuple[int, ...]]]
+
+
+def taken_out(row: dict[str, str], leanings: bool) -> float:
+    """What undoes the leaning a save was played with: a leaning multiplies a pull, so its inverse gives the pull without it."""
+    return 1 / float(row["leaning"]) if leanings else 1.0
+
+
+def average(games: list[Game], state: str, leaning: float) -> float:
+    return sum(democratic(game[state], leaning) for game in games) / len(games)
+
+
+def fitted(row: dict[str, str], games: list[Game], leanings: bool = False) -> float:
+    """The leaning with which the state votes as in 2024, on average over the saves."""
+    low, high, base = 1 / LIMIT, float(LIMIT), taken_out(row, leanings)
+    for _ in range(16):
+        middle = (low * high) ** 0.5
+        if average(games, row["state"], middle * base) < aim(row):
+            low = middle
+        else:
+            high = middle
+    return middle
+
+
 def fit(saves: list[str]) -> None:
     games, rows = [support(save) for save in saves], table()
     for row in rows:
-        low, high = 1 / LIMIT, float(LIMIT)
-        for _ in range(16):
-            middle = (low * high) ** 0.5
-            if sum(democratic(game[row["state"]], middle) for game in games) / len(games) < aim(row):
-                low = middle
-            else:
-                high = middle
-        row["leaning"] = f"{middle:.2f}"
+        row["leaning"] = f"{fitted(row, games):.2f}"
     with TABLE.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, rows[0].keys(), lineterminator="\n")
         writer.writeheader()
@@ -156,9 +178,38 @@ def show(saves: list[str]) -> None:
             f"{100 * democratic(game[row['state']], 1):3.0f}>{100 * democratic(game[row['state']], float(row['leaning'])):3.0f}" for game in games))
 
 
+def review(saves: list[str], leanings: bool = False) -> None:
+    games, rows = [support(save) for save in saves], table()
+    votes = {row["state"]: int(row["democratic"]) + int(row["republican"]) for row in rows}
+    everybody = sum(votes.values())
+    alone, left, after = {}, {}, {}
+    for row in rows:
+        state, base = row["state"], taken_out(row, leanings)
+        left[state] = fitted(row, games, leanings)
+        alone[state], after[state] = (average(games, state, base * n) for n in (1, left[state]))
+    print("Democrats' share of the two parties: 2024, the game alone, how far off; the leaning in the table, the one left to fit")
+    for row in sorted(rows, key=lambda row: alone[row["state"]] - aim(row)):
+        state = row["state"]
+        print(f"{state:22}{100 * aim(row):4.0f}{100 * alone[state]:5.0f}{100 * (alone[state] - aim(row)):+6.1f}   "
+              f"{float(row['leaning']):5.2f}{left[state]:6.2f}")
+    print("\nStates weighted by their votes in 2024")
+    for label, shares in (("2024", {row["state"]: aim(row) for row in rows}), ("the game alone", alone), ("with a new fit", after)):
+        nation = sum(votes[s] * shares[s] for s in votes) / everybody
+        miss = sum(votes[row["state"]] * abs(shares[row["state"]] - aim(row)) for row in rows) / everybody
+        # What stays once the whole country is moved to its result: the map, apart from the nation
+        shift = nation - sum(votes[row["state"]] * aim(row) for row in rows) / everybody
+        pattern = sum(votes[row["state"]] * abs(shares[row["state"]] - shift - aim(row)) for row in rows) / everybody
+        right = sum((shares[row["state"]] > 0.5) == (aim(row) > 0.5) for row in rows)
+        print(f"  {label:16} country {100 * nation:4.1f}%   average miss {100 * miss:4.1f} points, {100 * pattern:4.1f} apart from the "
+              f"country's own   winner right in {right} of {len(rows)}")
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) > 1 and argv[0] in ("fit", "show"):
-        {"fit": fit, "show": show}[argv[0]](argv[1:])
+    if len(argv) > 2 and argv[:2] == ["review", "--leanings"]:
+        review(argv[2:], leanings=True)
+        return 0
+    if len(argv) > 1 and argv[0] in ("fit", "show", "review") and not argv[1].startswith("--"):
+        {"fit": fit, "show": show, "review": review}[argv[0]](argv[1:])
         return 0
     if argv not in ([], ["--check"]):
         print(__doc__)

@@ -30,7 +30,8 @@ gw_effect_remove_carbon_tax = {
 	}
 }
 
-# The running cost (renewable_investment_cost_modifier, 0.5% of GDP a year) is
+# The running cost (renewable_investment_cost_modifier: the plants' subsidy
+# and the heating grants, global_warming_cost_values.txt) is
 # a scaling modifier je_global_warming declares while the policy is in force,
 # so adopting and repealing the policy moves it, a few days later.
 # The adopt tooltip previews it outside the custom_tooltip, so its scaled
@@ -215,8 +216,8 @@ gw_accumulate_country_emissions_effect = {
 # The same sweep stores the mean standard of living over these countries
 # (gw_g_mean_sol), which the AI's climate wills measure wealth against
 # (gw_ai_sig_wealth in global_warming_ai_values.txt). It is the only world
-# figure those scores need, so it rides this pass instead of adding one. World
-# GDP and the aerosol deployers' GDP ride it too, for the aerosol mask's
+# figure those scores need, so it rides this pass instead of adding one. What
+# the aerosol deployers' fleets can hide rides it too, for the aerosol mask's
 # target (gw_aerosol_update_mask_effect, which runs after this).
 # Scope: any (called from the global monthly pulse)
 gw_refresh_global_counts_effect = {
@@ -233,9 +234,8 @@ gw_refresh_global_counts_effect = {
 		set_global_variable = { name = gw_g_n_fossil_fuel_divestment value = 0 }
 		set_global_variable = { name = gw_g_n_green_building_codes value = 0 }
 		set_global_variable = { name = gw_g_n_aerosol_injection value = 0 }
-		set_global_variable = { name = gw_g_aerosol_gdp value = 0 }
+		set_global_variable = { name = gw_g_aerosol_capacity value = 0 }
 		gw_aerosol_reset_goal_counts_effect = yes
-		set_global_variable = { name = gw_g_gdp_sum value = 0 }
 		set_global_variable = { name = gw_g_sol_sum value = 0 }
 		set_global_variable = { name = gw_g_sol_n value = 0 }
 		every_country = {
@@ -246,9 +246,6 @@ gw_refresh_global_counts_effect = {
 			}
 			change_global_variable = { name = gw_g_sol_sum add = average_sol }
 			change_global_variable = { name = gw_g_sol_n add = 1 }
-			# World GDP over the same countries: the aerosol mask is the
-			# deployers' share of it (global_warming_aerosol_values.txt).
-			change_global_variable = { name = gw_g_gdp_sum add = gdp }
 			if = {
 				limit = { gw_policy_carbon_tax_active = yes }
 				change_global_variable = { name = gw_g_n_carbon_tax add = 1 }
@@ -292,7 +289,7 @@ gw_refresh_global_counts_effect = {
 			if = {
 				limit = { gw_policy_aerosol_injection_active = yes }
 				change_global_variable = { name = gw_g_n_aerosol_injection add = 1 }
-				change_global_variable = { name = gw_g_aerosol_gdp add = gdp }
+				change_global_variable = { name = gw_g_aerosol_capacity add = gw_aerosol_own_capacity }
 				gw_aerosol_count_goal_effect = yes
 			}
 			gw_aerosol_refresh_pref_effect = yes
@@ -564,24 +561,17 @@ gw_refresh_tariff_policies_effect = {
 # ============================================================================
 # A national policy, the country variable gw_aerosol_injection_policy, so a
 # civil war's winner keeps it (as Carbon Removal Support does): je_global_warming
-# declares the policy modifier and its running cost (aerosol_injection_cost_modifier,
-# 1% of GDP a year) while it is set. What it buys is the world's aerosol mask
+# declares the policy modifier while it is set, and the Seat of Government buys its
+# goods (gw_aerosol_sets_wanted). What it buys is the world's aerosol mask
 # (global_warming_aerosol_values.txt), moved monthly by
 # gw_aerosol_update_mask_effect below.
 
-# The cost's preview and the objectors' relations sit outside the first
-# custom_tooltip: the cost prints its scaled Expenses line, and the relations
-# line says once what the hidden loop does.
+# The objectors' relations sit outside the first custom_tooltip: their line says
+# once what the hidden loop does.
 gw_effect_aerosol_injection = {
 	custom_tooltip = {
 		text = "GW_AEROSOL_INJECTION_DESC"
 		hidden_effect = { set_variable = { name = gw_aerosol_injection_policy value = yes } }
-	}
-	show_as_tooltip = {
-		add_modifier = {
-			name = aerosol_injection_cost_modifier
-			multiplier = gw_aerosol_injection_cost_value
-		}
 	}
 	if = {
 		limit = { te_geoengineering_politics_on = yes }
@@ -633,8 +623,8 @@ gw_aerosol_update_mask_effect = {
 		set_global_variable = { name = gw_g_aerosol_target value = gw_aerosol_target_value }
 		set_global_variable = { name = gw_g_aerosol_mask value = gw_aerosol_mask_next }
 		gw_aerosol_goal_step_effect = yes
-		# The dust's part: last month's, less its decay, plus the inflow, held
-		# under the mask just written. The inflow is emptied only after.
+		# The dust's part: last month's, less its decay, plus the inflow, as the
+		# mask just written counted it. The inflow is emptied only after.
 		if = {
 			limit = {
 				OR = {
@@ -697,19 +687,19 @@ gw_aerosol_update_mask_effect = {
 #            gw_aerosol_wind_bound    the wind-down is a treaty's, at the treaty's pace
 #            gw_aerosol_standing_by   it flew nothing at the last step
 #            gw_aerosol_pref          the warming its climate suits (every country)
-#   global   gw_g_aerosol_gdp_<n>     the GDP behind each goal, wind-downs scaled
+#   global   gw_g_aerosol_capacity_<n>     the degrees each goal's fleets can hide, wind-downs scaled
 #            gw_g_aerosol_settled, gw_g_aerosol_effort_<n>   the last step's result
 
 # Scope: any (gw_refresh_global_counts_effect, before the sweep)
 gw_aerosol_reset_goal_counts_effect = {
 	if = {
 		limit = { te_geoengineering_politics_on = yes }
-		set_global_variable = { name = gw_g_aerosol_gdp_1 value = 0 }
-		set_global_variable = { name = gw_g_aerosol_gdp_2 value = 0 }
-		set_global_variable = { name = gw_g_aerosol_gdp_3 value = 0 }
-		set_global_variable = { name = gw_g_aerosol_gdp_4 value = 0 }
-		set_global_variable = { name = gw_g_aerosol_gdp_5 value = 0 }
-		set_global_variable = { name = gw_g_aerosol_gdp_6 value = 0 }
+		set_global_variable = { name = gw_g_aerosol_capacity_1 value = 0 }
+		set_global_variable = { name = gw_g_aerosol_capacity_2 value = 0 }
+		set_global_variable = { name = gw_g_aerosol_capacity_3 value = 0 }
+		set_global_variable = { name = gw_g_aerosol_capacity_4 value = 0 }
+		set_global_variable = { name = gw_g_aerosol_capacity_5 value = 0 }
+		set_global_variable = { name = gw_g_aerosol_capacity_6 value = 0 }
 	}
 }
 
@@ -727,9 +717,9 @@ gw_aerosol_count_goal_effect = {
 			set_variable = { name = gw_aerosol_counted_class value = var:gw_aerosol_goal }
 		}
 		set_variable = {
-			name = gw_aerosol_counted_gdp
+			name = gw_aerosol_counted
 			value = {
-				value = gdp
+				value = gw_aerosol_own_capacity
 				multiply = gw_aerosol_weight
 			}
 		}
@@ -751,10 +741,10 @@ gw_aerosol_count_goal_effect = {
 gw_aerosol_add_to_goal_effect = {
 	if = {
 		limit = {
-			has_variable = gw_aerosol_counted_gdp
+			has_variable = gw_aerosol_counted
 			var:gw_aerosol_goal ?= $N$
 		}
-		change_global_variable = { name = gw_g_aerosol_gdp_$N$ add = var:gw_aerosol_counted_gdp }
+		change_global_variable = { name = gw_g_aerosol_capacity_$N$ add = var:gw_aerosol_counted }
 	}
 }
 
@@ -947,7 +937,7 @@ gw_aerosol_events_year_effect = {
 			}
 		}
 		if = {
-			limit = { gw_aerosol_mask >= 0.5 }
+			limit = { gw_aerosol_haze >= 0.5 }
 			every_country = {
 				limit = {
 					NOT = { has_variable = gw_haze_rains_cd }
@@ -1052,8 +1042,8 @@ gw_aerosol_clear_goal_effect = {
 		remove_variable = gw_aerosol_counted_class
 	}
 	if = {
-		limit = { has_variable = gw_aerosol_counted_gdp }
-		remove_variable = gw_aerosol_counted_gdp
+		limit = { has_variable = gw_aerosol_counted }
+		remove_variable = gw_aerosol_counted
 	}
 	if = {
 		limit = { has_variable = gw_aerosol_standing_by }

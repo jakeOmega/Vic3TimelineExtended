@@ -16,6 +16,7 @@
 #   restraint    0 .. +15    non-use pledges, arms-control treaties, former
 #                            nuclear states
 #   un           0 .. +18    the NPT (8), CPPNM (4) and the nuclear ban (6) in force, x UN authority / 100 (cap 20)
+#   church       -2.5 .. +5  the Catholic Church's answer on whether a nuclear war can be just
 #   ledger       -30 .. +10  the decaying record of acts (global_var:nd_taboo_ledger)
 #
 # Drift alone tops out at 55 (base + full tradition); the rest needs
@@ -47,6 +48,7 @@ nd_taboo_pledge_point = 1
 nd_taboo_pledge_cap = 5
 nd_taboo_renounced_point = 3
 nd_taboo_renounced_cap = 10
+nd_taboo_church_cap = 5	# the Catholic Church's word on nuclear war, by the weight of the Catholic powers
 nd_taboo_weight_great = 1
 nd_taboo_weight_major = 0.5
 nd_taboo_weight_minor = 0.25
@@ -100,11 +102,9 @@ nd_taboo_dismantle_free_warheads = 20
 nd_taboo_dismantle_warheads_per_month = 10
 nd_taboo_dismantle_max_months = 36
 nd_taboo_retire_share = 0.1
-nd_taboo_ceiling_step_small = 1
-nd_taboo_ceiling_step_medium = 5
-nd_taboo_ceiling_step_large = 25
-nd_taboo_ceiling_medium_from = 10
-nd_taboo_ceiling_large_from = 50
+nd_taboo_ceiling_step = 1	# a click on the ceiling stepper
+nd_taboo_ceiling_shift_share = 0.1	# a shift-click: this share of the ceiling ...
+nd_taboo_ceiling_shift_least = 5	# ... and at least this many
 nd_taboo_halt_credibility = 10
 nd_taboo_renounce_relations_per_point = 0.2
 nd_taboo_resume_relations_per_point = -0.2
@@ -117,6 +117,7 @@ nd_taboo_ai_use_boost = 1
 nd_taboo_ai_use_span_high = 65
 nd_taboo_ai_use_cut = 0.7
 nd_taboo_ai_coercion_line = 70
+nd_taboo_ai_nonproliferation_line = 50	# from here, the AI threatens a rival's program or demands its end (nd_ai_upholds_nonproliferation)
 nd_taboo_ai_nfu_weight_per_point = 0.3
 nd_taboo_ai_flexible_penalty = -5
 nd_taboo_ai_offensive_bonus = 10
@@ -127,12 +128,15 @@ nd_taboo_ai_arsenal_span_high = 60
 nd_taboo_ai_arsenal_cut = 0.5
 nd_taboo_ai_programme_restraint_line = 70
 nd_taboo_ai_programme_restraint_factor = 0.25
-nd_taboo_ai_reduce_margin = 1.5
+nd_taboo_ai_reduce_margin_calm = 1.5
+nd_taboo_ai_reduce_margin_race = 2
+nd_taboo_ai_reduce_keep = 0.8
 nd_taboo_ai_dismantle_burden = 0.3
 nd_taboo_ai_dismantle_line = 70
 nd_taboo_ai_accept_burden_weight = 60
 nd_taboo_ai_accept_taboo_weight = 0.6
-nd_taboo_civil_defence_units = 5
+nd_taboo_civil_defence_staff = 0.5	# wardens for every thousand people
+nd_taboo_civil_defence_goods = 0.2	# shelter goods sets a week for every million people
 nd_taboo_protector_relations = 15
 nd_taboo_champion_relations = -5
 nd_taboo_quiet_relations = 5
@@ -512,6 +516,11 @@ nd_taboo_part_campaigns_value = {
 	value = ch_campaign_nuclear_effect
 }
 
+# A council of the Catholic Church has answered whether a nuclear war can be just (te_io_question_values.txt).
+nd_taboo_part_church_value = {
+	value = te_io_qu_taboo
+}
+
 # ---- THE TARGET AND THE STEP ---------------------------------------------------
 
 # The equilibrium, from the snapshots the monthly update has just written.
@@ -525,6 +534,10 @@ nd_taboo_target_sum = {
 	if = {
 		limit = { has_global_variable = nd_tb_campaigns }
 		add = global_var:nd_tb_campaigns
+	}
+	if = {
+		limit = { has_global_variable = nd_tb_church }
+		add = global_var:nd_tb_church
 	}
 	add = global_var:nd_tb_ledger
 	min = 0
@@ -612,6 +625,14 @@ nd_disp_tb_campaigns = {
 	if = {
 		limit = { has_global_variable = nd_tb_campaigns }
 		value = global_var:nd_tb_campaigns
+	}
+}
+
+nd_disp_tb_church = {
+	value = 0
+	if = {
+		limit = { has_global_variable = nd_tb_church }
+		value = global_var:nd_tb_church
 	}
 }
 
@@ -772,28 +793,35 @@ nd_taboo_ceiling_now_value = {
 	}
 }
 
-# 1 warhead at a time up to 10, 5 up to 50, then 25.
-nd_taboo_ceiling_step_value = {
-	value = nd_taboo_ceiling_step_small
-	if = {
-		limit = { nd_taboo_ceiling_now_value > nd_taboo_ceiling_medium_from }
-		value = nd_taboo_ceiling_step_medium
-	}
-	if = {
-		limit = { nd_taboo_ceiling_now_value > nd_taboo_ceiling_large_from }
-		value = nd_taboo_ceiling_step_large
-	}
+# A click moves the ceiling 1 warhead; a shift-click moves it 10%, and at least
+# 5, so that it is always the longer step (owner, 2026-12-31).
+nd_taboo_ceiling_shift_step_value = {
+	value = nd_taboo_ceiling_now_value
+	multiply = nd_taboo_ceiling_shift_share
+	round = yes
+	min = nd_taboo_ceiling_shift_least
 }
 
 nd_taboo_ceiling_lowered_value = {
 	value = nd_taboo_ceiling_now_value
-	subtract = nd_taboo_ceiling_step_value
+	subtract = nd_taboo_ceiling_step
+	min = 1
+}
+
+nd_taboo_ceiling_shift_lowered_value = {
+	value = nd_taboo_ceiling_now_value
+	subtract = nd_taboo_ceiling_shift_step_value
 	min = 1
 }
 
 nd_taboo_ceiling_raised_value = {
 	value = nd_taboo_ceiling_now_value
-	add = nd_taboo_ceiling_step_value
+	add = nd_taboo_ceiling_step
+}
+
+nd_taboo_ceiling_shift_raised_value = {
+	value = nd_taboo_ceiling_now_value
+	add = nd_taboo_ceiling_shift_step_value
 }
 
 # The arsenal a step down leaves: the lowered ceiling, or the stockpile when
@@ -1126,10 +1154,31 @@ nd_taboo_ai_nfu_weight = {
 	min = 0
 }
 
+# How far above its wish an AI's arsenal may stand before it trims. Further in an
+# arms race: the wish follows a yearly estimate of the rival that can be 40% low,
+# and one low reading shouldn't scrap warheads the next one asks back.
+nd_taboo_ai_reduce_margin = {
+	value = nd_taboo_ai_reduce_margin_calm
+	if = {
+		limit = { nd_in_arms_race = yes }
+		value = nd_taboo_ai_reduce_margin_race
+	}
+}
+
 # Above this the AI trims its arsenal back to what it wants. Scope: country
 nd_taboo_ai_reduce_line_value = {
 	value = nuclear_ai_desired_stockpile
 	multiply = nd_taboo_ai_reduce_margin
+}
+
+# What one review trims it to: what it wants, but at least four fifths of what it
+# holds. An arms race that ends, or a rival that changes, moves the wish from
+# hundreds to a few dozen at once, and the arsenal follows over years.
+nd_taboo_ai_reduce_target_value = {
+	value = nd_stockpile
+	multiply = nd_taboo_ai_reduce_keep
+	floor = yes
+	min = nuclear_ai_desired_stockpile
 }
 
 # The disarmament article's acceptance terms for the country asked to give
@@ -1315,10 +1364,23 @@ nd_taboo_cooldown_cutoff_year = {
 	subtract = nd_taboo_event_cooldown_years
 }
 
-# Shelters and civil defence: 5 of the posture upkeep's units (1/100,000 of
-# GDP a week). Scope: country
+# Shelters and civil defense, by the people they cover: the wardens' pay
+# (nuclear_deterrence_values.txt, UPKEEP), in money, and goods, which the Seat of
+# Government buys while the modifier lasts (te_seat_shelter_purchase). A set is 12
+# steel and 10 tools, 1,000 at base price. The pay follows our wages, so the
+# option never comes free to a rich country.
+# Scope: country
 nd_taboo_civil_defence_weekly_value = {
-	value = gdp
-	divide = 100000
-	multiply = nd_taboo_civil_defence_units
+	value = nd_upkeep_staff_price
+	multiply = nd_taboo_civil_defence_staff
+	multiply = total_population
+	divide = 1000000
 }
+
+nd_taboo_shelter_sets = {
+	value = total_population
+	divide = 1000000
+	multiply = nd_taboo_civil_defence_goods
+}
+nd_taboo_shelter_steel = { value = nd_taboo_shelter_sets multiply = 12 }
+nd_taboo_shelter_tools = { value = nd_taboo_shelter_sets multiply = 10 }

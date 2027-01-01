@@ -84,15 +84,18 @@ parts, and hover a figure in it for the modifiers behind it.
 
 ### The seven banking cycle phases
 
-Each phase applies a modifier every month. The low phases hurt output and drain
-bubble pressure; the high phases raise output and build it.
+The low phases hurt output and drain bubble pressure; the high phases raise
+output and build it. Bubble pressure changes at the phase's edge. Everything
+else slides with the cycle value: the figures below are for the middle of each
+phase, and between two middles they move in a straight line. At 60, where an
+Expansion begins, services output is at +14%, and it reaches +25% at 67.5.
 
 | Phase | Cycle value | Effects in a market economy |
 |---|---|---|
 | Panic | under 10 | Services output −50%, manufacturing throughput −20%, capitalists' investment-pool contribution −25%, +2 points of risk premium, bubble −7 a month |
 | Downturn | 10–24 | Services −25%, manufacturing −10%, capitalists' contribution −10%, +1 point of risk premium, bubble −3 a month |
 | Stagnation | 25–39 | Services −10%, manufacturing −5%, +0.4 points of risk premium, bubble −1 a month |
-| Stable | 40–59 | None |
+| Stable | 40–59 | None at 50 |
 | Expansion | 60–74 | Services +25%, manufacturing +5%, capitalists' contribution +5%, bubble +3 a month |
 | Boom | 75–87 | Services +35%, manufacturing +10%, capitalists' contribution +10%, bubble +4 a month |
 | Frenzy | 88 and up | Services +50%, manufacturing +15%, capitalists' contribution +15%, bubble +8 a month |
@@ -835,6 +838,10 @@ bubble pressure every month, and the tight bands drain them. What the economy
 can bear is hidden even from your bank, and the band is the bank's estimate, so
 stepping the dial will not find the exact turning point.
 
+An old population lowers the rate your economy can bear, so the same rate is
+tighter in an old country than in a young one. The effect starts once a tenth of
+your people are 65 or over and reaches its full 2 points at about 27%.
+
 The push is capped unevenly. On the loose side it tops out at about +0.25
 momentum and +1.5 bubble pressure a month, so loosening much further adds
 nothing to the cycle. On the tight side it goes to about −0.5 momentum and −3
@@ -1146,17 +1153,31 @@ loses the tier or you stop leading, the tools your budget no longer covers are
 lifted one a month. A country under Excess Private Construction gets none of the
 extra pool contribution.
 
-Adopting needs Fiat Money or Digital Currency with a national bank, inflation
-within 3 points of the leader's and debt under half your credit limit. An
-adopter keeps its own banking cycle and inflation, but goods traded in one money
+Adopting needs Fiat Money or Digital Currency with a national bank, two years in
+the bloc, inflation within 3 points of the leader's and debt under half your
+credit limit. An adopter keeps its own banking cycle and inflation, but goods traded in one money
 sell at one price, so its inflation is pulled toward the leader's, harder the
 further apart they are. Leaving worsens your credit standing for ten years,
 costs investment pool, relations and bloc cohesion, and bars you for ten years.
 
 A leader can Press for Convergence at 50 influence per holdout, which waives the
 debt condition and puts The Question of the Common Currency to each holdout; one
-that refuses costs the bloc cohesion and gains Monetary Independence. Under the
-Monetary Union row a leader sees each member: adopted, holding out, or holding
+that refuses costs the bloc cohesion and gains Monetary Independence.
+
+Each member's people have a view of the common currency, from 0 to 100% support;
+the Monetary Union row's tooltip lists what moves it. Interest groups that like
+Free Trade and Multiculturalism, high inflation at home, years in the bloc and
+members already in raise it. A trusted central bank and high inflation in the
+leader's country lower it. You may adopt against your people, but below 50% it
+turns 2% of them radical for every 10 points missing. AI members weigh it too.
+
+Below 50% you can instead Seek an Opt-Out. If the leader agrees, your monetary
+law gains the Common Currency Opt-Out amendment: you can't be pressed to adopt,
+and you have 5% less influence. A refusal costs relations and support, and you
+can't ask again for five years. You can give the opt-out up at any time, and it
+ends if you leave the bloc.
+
+Under the Monetary Union row a leader sees each member: adopted, holding out, or holding
 out and set to refuse, with what backing it costs. The Backstops row lists each
 treaty partner the same way, received and extended, and a Creditors'
 Consortium's standing guarantee on a line of its own. Power blocs in general are

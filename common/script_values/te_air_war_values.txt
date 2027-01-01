@@ -116,6 +116,8 @@ te_aw_tech_now = {
 te_aw_effectiveness = {
 	value = 1
 	add = modifier:country_te_aw_effectiveness_mult
+	# Satellites guide them (te_satellite_values.txt).
+	multiply = te_sat_air_factor
 	min = 0.1
 }
 
@@ -231,12 +233,23 @@ te_aw_role_step = {
 te_aw_wing_defense = 0.8
 te_aw_base_weight = 0.4
 te_aw_base_cap = 12
+# The batteries' points, state_te_aw_ground_add: 0.4 a level (pm_missile_defense_battery), or 0.8 with directed energy, so 60 or 30
+# levels in the whole country.
+te_aw_battery_cap = 24
 te_aw_ally_share = 0.5
 te_aw_radar_mult = 1.25
 te_aw_home_points = {
 	value = te_aw_interceptor_wings
 	multiply = te_aw_effectiveness
 	multiply = te_aw_wing_defense
+}
+te_aw_battery_points = {
+	value = 0
+	every_scope_state = {
+		limit = { exists = b:building_military_base }
+		add = modifier:state_te_aw_ground_add
+	}
+	max = te_aw_battery_cap
 }
 # Guns and radar keep up with the bombers of their own country's day.
 te_aw_ground_now = {
@@ -247,6 +260,7 @@ te_aw_ground_now = {
 	}
 	multiply = te_aw_base_weight
 	max = te_aw_base_cap
+	add = te_aw_battery_points
 	multiply = {
 		value = 1
 		add = te_aw_tech_now
@@ -473,6 +487,8 @@ te_aw_stray = {
 		limit = { has_technology_researched = advanced_military_aircraft }
 		value = 0.25
 	}
+	# Satellites find the target.
+	multiply = te_sat_city_factor
 }
 # How well a state counts that is far from every base of ours: nothing before
 # jets, and more with the late fuels (te_aw_far_fuel, over all its bases).
@@ -543,7 +559,7 @@ te_aw_rank_1 = {
 te_aw_rank_2 = {
 	value = 1
 	subtract = te_aw_rail_now
-	multiply = infrastructure
+	multiply = te_aw_worth_2
 	multiply = te_aw_reach_here
 }
 te_aw_rank_3 = {
@@ -554,7 +570,14 @@ te_aw_rank_3 = {
 }
 # What a state is worth, for the choice of enemy (te_aw_pick_best).
 te_aw_worth_1 = { value = gdp }
-te_aw_worth_2 = { value = infrastructure }
+# Its infrastructure and its electricity: a point for each 10 made a week, so 1,000 count as
+# 100 more infrastructure.
+te_aw_power_per_point = 10
+te_aw_worth_2 = {
+	value = te_grid_electricity_production
+	divide = te_aw_power_per_point
+	add = infrastructure
+}
 te_aw_worth_3 = { value = state_population }
 # What all the enemies in reach have of each, over 10,000 to keep the parts of small states.
 # SCOPE: the attacker.
@@ -1364,9 +1387,9 @@ te_aw_p_tech_target = {
 	multiply = 100
 }
 te_aw_p_other = {
-	value = te_aw_effectiveness_shown
+	value = modifier:country_te_aw_effectiveness_mult
+	multiply = 100
 	subtract = te_aw_p_tech_shown
-	subtract = 100
 }
 # Our wings as three layers of one bar, in percent of the levels.
 te_aw_p_bar_1 = {
@@ -1654,6 +1677,14 @@ te_aw_row_railway = {
 	value = te_aw_rail_now
 	multiply = 50
 }
+te_aw_row_power = {
+	value = te_aw_rail_now
+	multiply = 50
+}
+te_aw_row_lines = {
+	value = te_aw_rail_now
+	multiply = 80
+}
 te_aw_row_taxes = {
 	value = te_aw_city_now
 	multiply = 25
@@ -1730,6 +1761,12 @@ te_aw_ai_bases_wanted = {
 	}
 	subtract = te_aw_levels_queued
 }
+# The same against the levels that stand: one left in the government's queue may never come
+# (te_aw_ai_order_base).
+te_aw_ai_bases_short = {
+	value = te_aw_ai_bases_wanted
+	add = te_aw_ai_waiting
+}
 # What its bases and wings would cost a week with one level more, built, waiting and
 # staffed, against a quarter of what it spends on its forces, or a third at war with an enemy in reach.
 te_aw_ai_cost_next = {
@@ -1748,15 +1785,20 @@ te_aw_ai_cost_new = {
 	add = 1
 	multiply = te_aw_ai_level_price
 }
-# What those cost to build (400 points a level, at the construction market's price, or 100
-# a point without one) and to give their first wings (12 weeks of te_aw_cost_week's forming).
-te_aw_ai_build_price = {
+# What a level costs to build: 400 points, at the construction market's price, or 100 a
+# point without one. The AI pays it for each (te_aw_ai_order_base).
+te_aw_ai_level_build = {
 	value = 100
 	if = {
 		limit = { has_variable = te_construction_market_price_stabilizer }
 		value = var:te_construction_market_price_stabilizer
 	}
 	multiply = construction_cost_medium
+}
+# What those cost to build and to give their first wings (12 weeks of te_aw_cost_week's
+# forming).
+te_aw_ai_build_price = {
+	value = te_aw_ai_level_build
 	add = {
 		value = 640
 		multiply = te_aw_kit
@@ -1817,14 +1859,51 @@ te_aw_ai_budget = {
 		divide = 4
 	}
 }
-# The levels it may have waiting to be built: two, or four at war with an enemy in reach.
-te_aw_ai_waiting_max = {
-	value = 2
-	if = {
-		limit = { te_aw_ai_needs_wings = yes }
-		value = 4
+# Missile batteries, built with their Military Base (te_aw_ai_order_batteries): a level for every eight battalions, 60 at most.
+te_aw_ai_batteries_wanted = {
+	value = army_size
+	divide = 8
+	max = 60
+	every_scope_state = {
+		limit = { exists = b:building_military_base }
+		subtract = b:building_military_base.level
 	}
 }
+# A level's guns, missiles and wages a week, for a surplus; and its building and a year of that, for a country drawing on
+# its reserves.
+te_aw_ai_battery_week = 1800
+te_aw_ai_battery_build = {
+	value = 100
+	if = {
+		limit = { has_variable = te_construction_market_price_stabilizer }
+		value = var:te_construction_market_price_stabilizer
+	}
+	multiply = construction_cost_very_high
+}
+te_aw_ai_battery_reserve = {
+	value = te_aw_ai_battery_week
+	multiply = 52
+	add = te_aw_ai_battery_build
+}
+# SCOPE: state. Where the next one goes: where the people are, spread out, and first where the enemy has struck.
+te_aw_battery_site_rank = {
+	value = state_population
+	divide = 50000
+	max = 300
+	if = {
+		limit = { te_aw_state_damaged = yes }
+		add = 200
+	}
+	if = {
+		limit = { exists = b:building_military_base }
+		subtract = {
+			value = b:building_military_base.level
+			multiply = 100
+		}
+	}
+}
+# Levels in the government's queue, from a save older than te_aw_ai_order_base's own building
+# or from the engine's builder.
 te_aw_ai_waiting = {
 	value = te_aw_levels_queued
 	subtract = te_aw_levels
@@ -2123,4 +2202,78 @@ te_aw_war_counts = {
 	add = te_aw_k_dead_shown
 	add = te_aw_w_k_n_shown
 	add = te_aw_p_hurt_count
+}
+
+# ---- Reactors ----
+
+# How well bombers must reach a state for its reactors to count as in reach.
+te_aw_rx_reach = 0.5
+# The percent chance that a raid breaks a reactor open, for a whole state's damage in one raid.
+# A full raid does 15% to 24%, so 3% to 5% a month.
+te_aw_rx_melt = 20
+te_aw_rx_infamy = 5
+# The chance of a raid that did local_var:te_aw_rx_hit, in tenths of a percent, behind a roll
+# of 1 in 10. Raids on industry and cities do half as much to a power plant. Scope: state.
+te_aw_rx_tenths = {
+	value = local_var:te_aw_rx_hit
+	multiply = te_aw_rx_melt
+	multiply = 10
+	if = {
+		limit = { NOT = { local_var:te_aw_kind = 2 } }
+		multiply = 0.5
+	}
+	if = {
+		limit = { owner = { has_consumer_protection_ministry_5 = yes } }
+		multiply = 0.25
+	}
+	else_if = {
+		limit = { owner = { has_consumer_protection_ministry_3 = yes } }
+		multiply = 0.5
+	}
+	round = yes
+	max = 100
+}
+# Its states with a reactor in reach. Walks states: te_aw_rx_count stores it. Scope: country.
+te_aw_rx_states = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			has_variable = te_aw_rx
+			te_aw_has_reactor = yes
+		}
+		add = 1
+	}
+}
+te_aw_rx_ours_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_rx_ours }
+		value = var:te_aw_rx_ours
+	}
+}
+te_aw_rx_foe_shown = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_rx_foe }
+		value = var:te_aw_rx_foe
+	}
+}
+te_aw_rx_ordered = {
+	value = 0
+	if = {
+		limit = { has_variable = te_aw_rx_shut }
+		value = 1
+	}
+}
+# The order's checkbox: while a reactor is in reach, and while the order stands.
+te_aw_rx_box = {
+	value = te_aw_rx_ours_shown
+	add = te_aw_rx_ordered
+}
+# The share of its manufacturing lost to raids, 0 to 1. Scope: country.
+te_aw_program_loss = {
+	value = te_aw_w_ind_measure
+	divide = 100
+	min = 0
+	max = 1
 }

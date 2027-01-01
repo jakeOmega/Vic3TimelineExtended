@@ -47,6 +47,32 @@ Decolonization needs Intergovernmental Organizations, so France and the Netherla
 open National Labs, some laws and the main mod's decolonization events, and let subjects want freedom a little more. No
 building starts differently.
 
+### The peoples of France's colonies
+
+Every non-European people of a French colony opens 15 points of acceptance below what the laws give it
+(`te_late_start_colonial_peoples`, January 1, 2027). The penalty is the game's own for a people new to a state and fades by a point a year.
+
+By the laws alone they stand at 37 to 40 in January 1946, and the peoples of the British, Belgian and Dutch colonies at 22 to 28.
+The whole difference is separation of church and state, which gives every faith as much as the French. In the colonies France
+went on paying for and overseeing Islam [20], and its subjects were treated much as Britain's were:
+
+- All became citizens on June 1, 1946 [21], but kept a civil status of their own, and only listed groups could vote. Most territories' own
+  assemblies had two electoral colleges. The vote for everybody and one college came with the framework law of June 1956 [22].
+- Algeria's assembly of 1947 had 60 seats for the one and a half million of the first college and 60 for the other eight million, and its
+  first election was rigged [23].
+
+With the penalty they open at 22 to 25, next to Britain's. In test game T France passed 60 in almost every colony at the end of 1950:
+37, +10 from a new language law (March 1947), +10 from its minority protection amendment, +10 from the Universal Declaration,
+less what was still being phased in. The same laws now give about 47 in 1951, 52 in 1956 and 60 about 1964. That assumes a law's phase-in adds
+to the penalty, which no game has shown.
+
+- **Left out:** the West Indies, Guiana and Reunion. Their people had been citizens since 1848, and a law of March 19, 1946 made them
+  departments [24].
+- **Algeria's Jews are in it,** though they had been citizens since 1870. People assimilate into the most accepted people of their heritage in
+  the state, so Algeria's Muslims would otherwise turn into them.
+- Morocco, Tunisia and Indochina are countries of their own here, with their own laws, so nothing changes there.
+- The start's stability term for France goes from about -0.1 to -0.9 a month; Britain's is about -0.8.
+
 ## Spies
 
 Networks and experience only. No operation runs, because each costs influence and money, and whom to
@@ -110,7 +136,7 @@ empire, and that Italy had lost. So each of the three gets a percentage of its p
 
 | Country | Modifier | Prestige | Until |
 |---|---|---|---|
-| Soviet Union | `te_late_start_took_berlin` | +25% | January 1956 |
+| Soviet Union | `te_late_start_took_berlin` | +25%, fading from December 1955 | December 1965 |
 | Britain | `te_late_start_victorious_and_broke` | -10%, fading | January 1951 |
 | Italy | `te_late_start_defeated_country` | -30%, fading | January 1956 |
 
@@ -126,6 +152,30 @@ so they move the total by less. Worked out from the saves of games G to L, not p
 A major power needs 2.5 times the average prestige, about 580 on the first day and 1,090 in April. Italy was barely above that,
 with a fleet that counts for more than France's and more monuments than any country but Egypt. It should pass the line again in the 1950s.
 Everybody's prestige rises in the first weeks, once monuments count and the first goods are made.
+
+**What came later.** In game Q (December 31, 2026, to January 1966) Britain was ahead of the Soviet Union from 1950 to 1956, and in game M
+the two were about level. In game Q the Soviet bonus ended at once in January 1956, no Suez came, India's loss cost Britain only India's own
+economy, and an American ultimatum had stopped the Soviet bomb for ten years. So (`common/scripted_effects/te_ls_standing.txt`):
+
+- **The Soviet bonus fades** over ten years from December 1955 instead of ending in a day.
+- **Each large colony that Britain loses costs prestige, once:** 15% for India, and 5% each for Burma, Ceylon, the Sudan, Malaya, the
+  Gold Coast, Nigeria, Tanganyika, Uganda and Kenya, all with 4 million people or more in 1946. It is a fifth less (12% and 4%) if
+  whoever rules the land in that month is in Britain's bloc or on good terms with it. A colony is lost when neither Britain nor a
+  subject of it holds its main state, so a colony with a government of its own isn't, and neither is a dominion that stays a subject.
+  Canada, Australia, New Zealand and South Africa cost nothing here. Half a point comes back in each year without a loss.
+- **Suez** ([middle_east_africa_method.md](middle_east_africa_method.md#suez)) costs Britain up to 20% and France 10%, one point less each year.
+- **The Soviet bomb** can't be stopped by a threat from the AI: the main mod
+  allows one over a program only at a nuclear taboo of 50 (`nd_ai_upholds_nonproliferation`). It starts near 20 here and by a sum of its
+  drift reaches 50 between 1971 and 1981 with nobody using the bomb, 1962 at the earliest if everybody signs and restrains at once.
+
+The points are variables on the country and the modifier is put back from them each month, so that a revolution's winner has them too.
+One percent is about 50 to 55 prestige for Britain in the 1950s, because technology's percentages add to these. Estimates for game Q
+with these changes, **not played**: they take the figures of the game and change nothing else.
+
+| | 1950, in the game | With the changes | 1956 | With the changes | 1961 | With the changes |
+|---|---|---|---|---|---|---|
+| Soviet Union | 8,196 | about 9,600 | 10,362 | about 12,000 | 15,031 | about 15,700 |
+| Britain | 9,181 | about 8,000 | 12,378 | about 11,000 | 13,564 | about 11,500 |
 
 **The list on the first day is out of order.** China stands sixth with a great power's medal. The likely cause is that the
 game ranks everyone before the start's history makes China a recognized country, which it isn't in 1836. By April 1 it was
@@ -219,3 +269,8 @@ Algeria to 1963. Kashmir is fought between two countries, which Rebellions doesn
 17. Wikipedia, Ukrainian Insurgent Army: https://en.wikipedia.org/wiki/Ukrainian_Insurgent_Army
 18. Wikipedia, Lithuanian partisans: https://en.wikipedia.org/wiki/Lithuanian_partisans
 19. Wikipedia, Anti-communist resistance in Poland: https://en.wikipedia.org/wiki/Anti-communist_resistance_in_Poland_(1944%E2%80%931953)
+20. BnF, L'Algérie et Madagascar, on the law of 1905 in the colonies: https://classes.bnf.fr/pdf/Laic7_Algerie_Madagascar.pdf
+21. Law 46-940 of May 7, 1946: https://mjp.univ-perp.fr/france/loi1946-940.htm
+22. Law 56-619 of June 23, 1956: https://mjp.univ-perp.fr/france/loi1956-619.htm
+23. Wikipedia, Algerian Assembly: https://en.wikipedia.org/wiki/Algerian_Assembly, and its election of 1948: https://en.wikipedia.org/wiki/1948_Algerian_Assembly_election
+24. Law 46-451 of March 19, 1946: https://mjp.univ-perp.fr/france/loi1946-451.htm

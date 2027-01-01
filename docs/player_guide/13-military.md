@@ -66,6 +66,43 @@ offense, defense and recovery. The penalty grows with the shortfall, up to −37
 offense and defense with no infantry at all, and is updated every month. The army
 panel shows both shares above the list of battalions, in red when one is too low.
 
+## Modern wars
+
+Five base-game technologies double the draft by War Propaganda. Modern weapons take most of that away, because they need
+fewer, longer trained soldiers, and they change how a front moves.
+
+| Technology (era) | Conscription rate | Other effects |
+|---|---|---|
+| Precision Guided Munitions (8) | −40% | Won battles take 25% more ground |
+| Network Centric Warfare (9) | −50% | Won battles take 25% more ground |
+| Unmanned Aerial Vehicles (9) | −50% | +50% army defense |
+| Autonomous Weapons (11) | −20% | +20% army offense |
+| Swarm Technology (11) | none | +20% army offense |
+
+The percentages add up with the base game's, so with the first three you draft
+about 30% of what you could before them.
+
+Drones favor whoever holds the ground, but only a country that has them. An
+attacker with the same technology needs about a fifth more soldiers to win.
+
+**Overwhelming force.** When your side's armies are more than five times as
+strong as all your enemies' together and you have Precision Guided Munitions,
+won battles take more ground, up to +300% at ten times their strength: enough
+to win a whole state in one battle. The same
+odds wear away what defending their own soil gives the other side.
+
+**General Mobilization** calls up the rest. It is a decision while you are at
+war, from Network Centric Warfare or Unmanned Aerial Vehicles, under
+Professional Army, National Militia, Mass Conscription or Revolutionary Guard.
+It adds an amendment to that law: +100% conscription rate, −10 legitimacy, −25%
+migration attraction, and a weekly loss of war support. More conscripts also
+means fewer workers. It ends with the war. You can end it sooner, but then you
+can't call another for a year.
+
+**AI defenders keep their armies.** An AI country fighting on its own soil
+doesn't close barracks to save money, as it does in other wars, until peace or
+until it goes bankrupt. Running it out of money is one way to shrink its army.
+
 ## New combat units
 
 Every unit line runs past the base game's last tier, and the new units appear
@@ -264,7 +301,8 @@ level of the base. The purpose can instead calm turmoil and add war support
 the state's chance of stopping a nuclear strike. [Military base production
 method
 list](20-appendix-reference-lists.md#military-base-production-method-list)
-gives each method's unlock and its effect per fully staffed level. The AI
+gives each method's unlock and its effect per fully staffed level. It also
+strengthens your defense against [bombers](#strategic-air-war). The AI
 values bases far more at war or when committed to a diplomatic play.
 
 <!-- screenshot: a Military Base building panel at level 5 with Hardened Positions, Territorial Defense and Missile Defense Battery selected -->
@@ -318,7 +356,12 @@ The mod adds weekly lines to the war support breakdown.
 | Enemy communications disruption | An enemy in this war runs a communications-disruption operation against you | −0.25 |
 | Enemy nuclear arsenal | An enemy has nuclear weapons, you don't, and neither a nuclear-armed guarantor nor your overlord's nuclear umbrella covers you | −0.25 |
 | Shelters and civil defense | Enemy nuclear arsenal applies and you have Civil Defense, from a [nuclear taboo event](14-nuclear.md#nuclear-taboo-events) | +0.125 |
+| Defending our own soil | You know War Propaganda, an enemy who attacked you wants your incorporated land or your country, and less than half of it is occupied | +1.5, falling to 0 as half the country is lost, or as the enemies' armies grow from five to ten times as strong as your side's |
+| Most of the country is lost | You know War Propaganda and more than half your country is occupied | Up to −4 |
+| Invaded against overwhelming odds | You know War Propaganda, enemies hold some of your land, and their armies are more than five times as strong as your side's | Up to −10, at ten times as strong |
+| General Mobilization | You called one ([Modern wars](#modern-wars)) | −0.75, or −0.25 while you defend your own soil |
 | Our cities are bombed | An enemy's bombers damage your [cities](#strategic-air-war) | Up to −3 at first, easing to −1 over a year |
+| War in the News | Your people see you behave [worse than the enemy](#war-in-the-news) | Up to −0.5 |
 | Resistance in the land we occupy | You occupy an enemy's land and its people [resist](#resistance-in-occupied-land) | Up to −0.5 |
 | Fighting on under occupation | An enemy occupies your land and your people resist | Up to +1 |
 | Foreign interference | A country arming your enemy refused your demand to stop, in the last six months | +0.25 |
@@ -375,7 +418,7 @@ steps of 5%.
 |---|---|
 | Home Defense | None. Every wing without another mission stays home and intercepts bombers. |
 | Industry | A state's manufacturing loses 100% throughput. |
-| Railways | A state loses 80% of its infrastructure, and its railways 50% throughput. |
+| Infrastructure | A state loses 80% of its infrastructure, and its railways and power plants 50% throughput. Its lines carry 80% less power to and from its [grid](03-economy.md#power-grids). States that make much Electricity are hit first. |
 | Cities | A state loses 4 standard of living and 25% of its taxes. Raids kill civilians, leave devastation, lower the enemy's war support and cost infamy. |
 
 The split stays in peace, so your raids start with the first month of a war.
@@ -390,13 +433,60 @@ Before jets your bombers reach only the regions around your side's Air Bases.
 The larger your force beside the enemy's air defense, the more bombers get
 through, and the damage to a state can't pass that share.
 
-Interceptors, Military Bases and Radar stop bombers, and a Missile Defense
-System halves the damage in its state. Damage takes about eight months of full
+Interceptors, Military Bases and Radar stop bombers. A Missile Defense Battery
+doubles what its base adds, Directed Energy Point Defense triples it, and either
+halves the damage in its state. Damage takes about eight months of full
 raids to build up, and a state at war repairs 4% of it a month.
+
+A raid on a state with a Nuclear Plant or Plutonium Works may break a reactor
+open, which poisons the state for years and costs the attacker 5 infamy. A full month of raids on
+infrastructure does so in 3% to 5% of cases, other missions half as often. The
+Air War tab can shut down every reactor within the enemy's reach: they make no
+power or plutonium, and can't melt down. Lost factories also slow a nuclear program, by up to
+half.
 
 Under the Specialized doctrine, wings take a year to change between bombing and
 defending. Multirole wings change in a month but buy more goods. Changing
-doctrine lowers your wings' effectiveness for a year.
+doctrine lowers your wings' effectiveness for a year. A [Satellite
+Network](16-space.md#the-satellite-network) multiplies it, by up to 1.5, and
+spares the cities around your targets.
+
+## War in the News
+
+From Mass Media on, your people see how you fight. When you behave worse than
+the enemy, you lose war support, up to 0.5 a week, and the peace movement gains
+up to 40% attraction.
+
+Your **Conduct**, from 0 to 100, rises with the civilians your raids kill, the
+people you hold under Reprisals and a reactor broken open. Two thirds of the
+worst enemy's score is taken off it. An enemy's score also counts nuclear
+strikes, infamy, a UN condemnation, the share of your country it occupies, and
+having started the war. If both sides do the same, a third of the objection is
+left. Against a clearly worse enemy there is none.
+
+**War Reporting** is how much of it people see.
+
+| Source | War Reporting |
+|---|---|
+| Mass Media / Television Broadcasting technologies | +20% / +40% |
+| Satellite Communications / Social Media technologies | +10% / +30% |
+| Outlawed Dissent / Censorship / Protected Speech laws | 80% less / 50% less / 25% more |
+| Ministry of Propaganda / State-Controlled Internet / State Secrets laws | 25% / 20% / 15% less |
+| Freedom of Information / Open Government laws | 10% more |
+
+The laws change what the technologies give, and always leave at least a tenth of
+it. In the Nation tab, under Governance, you give the order for the cameras at
+the front. It costs something only while you are at war.
+
+| Order | War Reporting | Cost |
+|---|---|---|
+| Ask in Each War | | You are asked once a war, when people begin to object |
+| Let Them Film | | |
+| Send Reporters with the Troops | 25% less | 50 authority |
+| Keep the Cameras Away | 50% less | 100 authority, 5 legitimacy |
+
+The Air War tab and the occupation entry show what it costs you now. The hover
+on Cities and on Reprisals shows what they would cost.
 
 ## Arming other countries' wars
 
@@ -433,6 +523,33 @@ friend, or that armed the rebels before, are asked whom to arm. The AI arms the
 enemies of countries it is hostile to when it is at peace and can afford a year of
 payments.
 
+### War Aid
+
+A country attacked for its own land doesn't have to pay for the war alone. Once it
+has less than two years of credit left, its friends send it money each week, more as
+the credit runs down. AI countries do this by themselves.
+
+- At half a year of credit, the aid covers everything the country would borrow.
+  All foreign money together pays at most two thirds of its military spending.
+- A friend gives up to 4% of its income. How much depends on its relations with the
+  defender, on an alliance, a shared power bloc or a border with a hostile attacker, and on
+  how it gets on with the attacker. Countries with weak ties to it give nothing. Money it already sends counts toward the limit,
+  and a country short of credit itself gives less or nothing.
+- The money fades when the war looks lost: against five to ten times the army
+  strength, or with 25% to 50% of the country occupied. Friends also tire, by 10% a
+  year, down to half.
+- Civil wars and wars of independence get none. Neither does whoever started the
+  war, nor a country that claims its enemy's capital.
+
+If you are attacked, your friends ask once whether you want it. Saying yes gives
+them leverage over you, and after the war you owe an obligation to any that paid a
+tenth of the aid for six months or more. If you are the friend, you are asked when
+the defender has under a year of credit left and your money would make a
+difference. Your answer is a **War Aid** treaty holding the most you will pay a
+week, which you can also sign, change or end yourself. Paying costs you relations
+with the attacker, a little each month. If you are the attacker, you get a message
+when the money starts and when it has grown by half.
+
 ## Resistance in occupied land
 
 A state is occupied once enemies hold half of it, and its people then resist,
@@ -442,6 +559,11 @@ along with Send Arms.
 The occupied nation's own people, mountains and forests, a stronger occupier, a
 legitimate government, National Militia and foreign arms raise it. The
 occupier's own people living there lower it.
+
+The occupier's culture lowers it too, by up to 15: its cultural share times its
+[Reach](11-influence.md#legitimacy-pressure-on-trailing-countries) into the
+country, and 5 more for a Cultural Institute it kept there until the war. Bombing
+its cities and reprisals use that goodwill up.
 
 The occupied country sees it in The Resistance journal entry. It loses fewer
 provinces, defends its own land better and keeps up its war support by itself,

@@ -1,0 +1,118 @@
+﻿# Modern wars: home soil, collapse and General Mobilization (docs/systems/mod_systems/war.md, "Modern Wars").
+
+# SCOPE: war; scope:te_mw_self the country. It fights on its own ground there: an enemy's goal is one of its incorporated states
+# (or the country itself, which the engine marks on its capital), and it didn't start the war, nor join whoever did. Whoever
+# joined a defender without being a target fights abroad. Rebellions, secessions and wars of independence have lines of their own.
+te_mw_defends_home = {
+	is_target_of_wargoal_in_war = scope:te_mw_self
+	diplomatic_play ?= {
+		NOR = {
+			is_diplomatic_play_type = dp_revolution
+			is_diplomatic_play_type = dp_secession
+			is_diplomatic_play_type = dp_independence
+			is_diplomatic_play_type = dp_native_uprising
+			is_diplomatic_play_type = dp_te_independence_war
+			is_diplomatic_play_type = dp_te_colonial_war
+			is_diplomatic_play_type = dp_te_colonial_uprising
+		}
+	}
+	te_mw_did_not_start = yes
+	any_war_participant = {
+		has_war_with = scope:te_mw_self
+		save_temporary_scope_as = te_mw_foe
+		scope:te_mw_self = {
+			any_scope_state = {
+				is_incorporated = yes
+				is_target_of_wargoal = scope:te_mw_foe
+			}
+		}
+	}
+}
+
+# SCOPE: war; scope:te_mw_self the country. It didn't start the war, nor join whoever did. Once whoever started it is out, every
+# country still in the war passes.
+te_mw_did_not_start = {
+	save_temporary_scope_as = te_mw_war
+	diplomatic_play ?= {
+		trigger_if = {
+			limit = {
+				initiator ?= { save_temporary_scope_as = te_mw_initiator }
+				scope:te_mw_war = { is_war_participant = scope:te_mw_initiator }
+			}
+			initiator = { has_war_with = scope:te_mw_self }
+		}
+	}
+}
+
+# SCOPE: country. The war is on its own soil (ai.md, "An Invaded AI's Army"): an enemy wants one of its incorporated states, or
+# holds 2% of its land, in a war it didn't start. Civil wars count once land is lost.
+te_ai_army_on_soil = {
+	is_at_war = yes
+	save_temporary_scope_as = te_mw_self
+	any_scope_war = {
+		te_mw_did_not_start = yes
+		OR = {
+			te_mw_defends_home = yes
+			scope:te_mw_self = { enemy_occupation >= 0.02 }
+		}
+	}
+}
+
+# ---- General Mobilization. SCOPE: country ----
+# Before these every draft is a mass draft.
+te_mob_knows = {
+	OR = {
+		has_technology_researched = network_centric_warfare
+		has_technology_researched = unmanned_aerial_vehicles
+	}
+}
+te_mob_army_law = {
+	OR = {
+		has_law = law_type:law_professional_army
+		has_law = law_type:law_national_militia
+		has_law = law_type:law_mass_conscription
+		has_law = law_type:law_revolutionary_guard
+	}
+}
+te_mob_called = {
+	active_law:lawgroup_army_model ?= {
+		has_amendment = amendment_type:amendment_general_mobilization
+	}
+}
+# te_mob_spent: ended one within the year, or a start date's armies hold the called up already.
+te_mob_may_call = {
+	is_at_war = yes
+	te_mob_knows = yes
+	te_mob_army_law = yes
+	NOT = { has_variable = te_mob_spent }
+	NOT = { is_country_type = decentralized }
+}
+# An AI country calls it while its people still back the war (30, or 50 abroad) and it needs the men: an enemy has the larger
+# army, conscripts counted, or stands on its land.
+te_mob_ai_wants = {
+	te_mob_may_call = yes
+	te_mob_called = no
+	in_default = no
+	save_temporary_scope_as = te_mw_self
+	OR = {
+		enemy_occupation >= 0.02
+		any_enemy_in_war = { army_size_including_conscripts > scope:te_mw_self.army_size_including_conscripts }
+	}
+	any_scope_war = {
+		OR = {
+			AND = {
+				has_war_support = { target = scope:te_mw_self value >= 30 }
+				te_mw_defends_home = yes
+			}
+			has_war_support = { target = scope:te_mw_self value >= 50 }
+		}
+	}
+}
+# It ends it where a war abroad has lost its people: the lines it adds would only hurry the end.
+te_mob_ai_done = {
+	save_temporary_scope_as = te_mw_self
+	any_scope_war = {
+		has_war_support = { target = scope:te_mw_self value < 20 }
+	}
+	NOT = { any_scope_war = { te_mw_defends_home = yes } }
+}

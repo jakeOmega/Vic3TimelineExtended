@@ -108,8 +108,29 @@ te_io_why_chpact = {
 	value = 0
 	if = {
 		limit = { has_variable = te_io_ch_co }
+		value = te_io_ch_pact_gain
+	}
+}
+# What a concordat takes in authority and gives in Standing. Once a council has met (te_io_ch_hold_council) the state
+# no longer promises Rome a place in its laws or schools: it costs a fifth and earns half.
+te_io_ch_pact_cost = {
+	value = 50
+	if = {
+		limit = { has_global_variable = te_io_ch_council }
 		value = 10
 	}
+}
+te_io_ch_pact_gain = {
+	value = 10
+	if = {
+		limit = { has_global_variable = te_io_ch_council }
+		value = 5
+	}
+}
+# In te_io_mod_pact's fifties.
+te_io_ch_pact_share = {
+	value = te_io_ch_pact_cost
+	divide = 50
 }
 te_io_ch_target = {
 	value = te_io_why_chbase
@@ -121,6 +142,8 @@ te_io_ch_target = {
 	add = te_io_why_chad
 	add = te_io_why_chgift
 	add = te_io_why_chpact
+	add = te_io_why_chtemper
+	add = te_io_why_chcouncil
 	min = te_io_ch_floor
 	max = 100
 }
@@ -188,7 +211,7 @@ te_io_ch_show_calm = {
 	multiply = -1
 }
 # Supporting the missions: a thousandth of GDP a year, by the week, in two figures so that it isn't set again each month.
-te_io_ch_gift_cost = {
+te_io_ch_gift_full = {
 	value = gdp
 	divide = 52000
 	min = 10
@@ -204,6 +227,14 @@ te_io_ch_gift_cost = {
 		multiply = 10
 	}
 }
+# A pope who was a missionary asks half.
+te_io_ch_gift_cost = {
+	value = te_io_ch_gift_full
+	if = {
+		limit = { te_io_po_is_a = { T = 7 } }
+		divide = 2
+	}
+}
 te_io_ch_ai_reserve = {
 	value = te_io_ch_gift_cost
 	multiply = 104
@@ -212,6 +243,8 @@ te_io_mult_grace = { value = var:te_io_v_grace }
 te_io_mult_gall = { value = var:te_io_v_gall }
 te_io_mult_pact = { value = var:te_io_v_pact }
 te_io_mult_gift = { value = var:te_io_v_gift }
+te_io_mult_mystic = { value = var:te_io_v_mystic }
+te_io_mult_poor = { value = var:te_io_v_poor }
 
 # Years a concordat still binds.
 te_io_ch_co_left = {

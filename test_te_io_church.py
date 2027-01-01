@@ -11,8 +11,10 @@ CH_TRIGGERS = code("common/scripted_triggers/te_io_church_triggers.txt")
 CH_SGUIS = code("common/scripted_guis/te_io_church_sguis.txt")
 MOVEMENTS = code("common/script_values/zz_te_io_church_movements.txt")
 EVENTS = code("events/te_io_events.txt")
+PO_VALUES = code("common/script_values/te_io_pope_values.txt")
+QU_VALUES = code("common/script_values/te_io_question_values.txt")
 PARTS = ("grace", "gall", "pact", "gift")
-RULES = {1: 6, 2: 3, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 2, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3}
+RULES = {1: 6, 2: 4, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 4, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 3}
 
 
 def flat(text):
@@ -73,7 +75,7 @@ class StandingTest(unittest.TestCase):
 
     def test_every_reason_is_in_the_sum_the_row_and_both_hovers(self):
         parts = self.whys(CH_VALUES, "te_io_ch_target")
-        self.assertEqual(sorted(parts), sorted(re.findall(r"^(te_io_why_ch\w+) = \{", CH_VALUES, re.M)))
+        self.assertEqual(sorted(parts), sorted(re.findall(r"^(te_io_why_ch\w+) = \{", CH_VALUES + PO_VALUES + QU_VALUES, re.M)))
         self.assertEqual(parts, re.findall(r"te_io_why = \{ N = ch\w+ V = (te_io_why_ch\w+) \}", block(EFFECTS, "te_io_row")))
         for part in parts:
             name = part.removeprefix("te_io_why_")
@@ -139,7 +141,10 @@ class FiguresTest(unittest.TestCase):
         self.assertIn("multiply = 5", block(CH_VALUES, "te_io_ch_show_legit"))
         self.assertIn("multiply = 3", block(CH_VALUES, "te_io_ch_show_devout"))
         self.assertEqual(self.figure("pact", "country_authority_cost_add"), 50)
-        self.assertIn("#negative_value 50#! [concept_authority]", LOC["te_io_ch_btn_sign_tt"])
+        for name, first, council in (("cost", 50, 10), ("gain", 10, 5)):
+            self.assertEqual(re.findall(r"value = (\d+)", block(CH_VALUES, f"te_io_ch_pact_{name}")), [str(first), str(council)])
+            self.assertIn(f"ScriptValue('te_io_ch_pact_{name}')", LOC["te_io_ch_btn_sign_tt"])
+        self.assertIn("divide = 50", block(CH_VALUES, "te_io_ch_pact_share"))
         self.assertEqual(self.figure("gift", "country_expenses_add"), 1)
         self.assertEqual(self.figure("xfth", "country_prestige_mult"), -0.05)
         self.assertEqual(self.figure("xfth", "country_war_support_battles_decrease_mult"), 0.2)
@@ -156,6 +161,22 @@ class FiguresTest(unittest.TestCase):
         self.assertIn("add = 10", block(CH_VALUES, "te_io_ch_co_left"))
         self.assertIn("add = -0.25", block(CH_EFFECTS, "te_io_ch_country_month"))
         self.assertIn("fading by 3 a year", LOC["te_io_our_chblame"])
+
+    def test_a_council_frees_the_concordat_from_the_two_laws(self):
+        """Nothing in ordinary play holds one yet: a later start calls the effect."""
+        keeps = flat(block(CH_TRIGGERS, "te_io_ch_keeps"))
+        before, after = keeps.split("AND = {")[1:]
+        self.assertIn("NOT = { has_global_variable = te_io_ch_council }", before)
+        for law in ("law_state_religion", "law_religious_schools"):
+            self.assertIn(law, before)
+            self.assertNotIn(law, after)
+        self.assertIn("NOT = { has_law_or_variant = law_type:law_state_atheism }", after)
+        self.assertIn("name = te_io_ch_council", block(CH_EFFECTS, "te_io_ch_hold_council"))
+        for name, law, free in (("vow", "vow_law", "vow_free"), ("breach", "breach_law", "breach_free"),
+                                ("broke", "broke_law", "broke_free"), ("need_law", "need_law_two", "need_law_free")):
+            body = flat(block(CUSTOM, f"te_io_ch_{name}_t"))
+            self.assertRegex(body, rf"has_global_variable = te_io_ch_council \}} localization_key = te_io_ch_{free} .*te_io_ch_{law}")
+            self.assertTrue(LOC[f"te_io_ch_{law}"] and LOC[f"te_io_ch_{free}"])
 
     def test_grace_and_gall_are_1_at_the_ends_and_never_both(self):
         def tenths(st):
@@ -183,7 +204,7 @@ class ButtonsTest(unittest.TestCase):
     def test_the_rules_are_hidden_on_its_page(self):
         page = GUI[GUI.index("type te_io_org_page ="):GUI.index("type te_io_found_page =")]
         self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)0'"), 3)
-        self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)1'"), 3)
+        self.assertEqual(page.count("ScriptValue('te_io_is_faith'), '(CFixedPoint)1'"), 11)  # three here, five of test_te_io_pope.py, three of test_te_io_questions.py
 
 
 class MovementsTest(unittest.TestCase):

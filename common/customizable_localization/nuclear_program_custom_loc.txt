@@ -35,10 +35,11 @@
 # nuclear_program_last_status is written in exactly one place,
 # nuclear_program_refresh_state_effect. Nothing here re-derives it.
 #   0 authorised but unfunded   1 first device under development
-#   2 in series production      3 frozen by a pause treaty
+#   2 first device built, no project chosen   3 frozen by a pause treaty
 #   4 held at our arsenal ceiling 5 being dismantled
 #   9 building the ICBM force    10 building missile submarines (a delivery
 #                                project in focus; 2026-11-20 delivery spec §4.1)
+#   11 building the hydrogen bomb
 # ============================================================================
 
 # The journal entry's whole status line. Called from
@@ -140,6 +141,13 @@ nuclear_program_status_line = {
 		}
 		localization_key = nuclear_program_status_project_subs
 	}
+	text = {
+		trigger = {
+			has_variable = nuclear_program_last_status
+			var:nuclear_program_last_status = 11
+		}
+		localization_key = nuclear_program_status_project_hydrogen
+	}
 	# A save from before the status code existed, or the week between activation
 	# and the first refresh.
 	text = {
@@ -216,7 +224,7 @@ nd_taboo_band_name = {
 # them may ever be called from a status_desc, desc or scripted-button desc.
 # ---------------------------------------------------------------------------
 
-# What is setting the warhead production rate. Shown under the rate row.
+# What is setting the rate of progress. Shown under the rate row.
 nuclear_program_rate_note = {
 	type = country
 	random_valid = no
@@ -239,25 +247,43 @@ nuclear_program_rate_note = {
 		trigger = {
 			has_variable = nuclear_weapons_program_funding
 			var:nuclear_weapons_program_funding = 0
+			nuclear_program_funding_idle = no
 		}
 		localization_key = nuclear_program_rate_note_unfunded
 	}
-	# A delivery project in focus runs at the first device's rate
-	# (nuclear_weapon_program_monthly_progress; 2026-11-20 delivery spec §4.1).
 	text = {
-		trigger = { nd_focus_is_warheads = no }
+		trigger = { nd_focus_is_project = yes }
 		localization_key = nuclear_program_rate_note_project
 	}
 	text = {
-		trigger = {
-			has_variable = nuclear_weapons_program_first_nuke_done
-			var:nuclear_weapons_program_first_nuke_done > 0
-		}
-		localization_key = nuclear_program_rate_note_series
+		trigger = { var:nuclear_weapons_program_first_nuke_done ?= 1 }
+		localization_key = nuclear_program_rate_note_no_project
+	}
+	text = {
+		trigger = { nuclear_program_funding_idle = yes }
+		localization_key = nuclear_program_rate_note_design_done
 	}
 	text = {
 		trigger = { always = yes }
 		localization_key = nuclear_program_rate_note_prototype
+	}
+}
+
+# The shortage line: the goods a program buys are scarce in our market.
+nuclear_program_shortage_note = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			nuclear_program_goods_factor < 1
+			nuclear_program_display_funding > 0
+		}
+		localization_key = nuclear_program_shortage_note_active
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nuke_line_empty
 	}
 }
 
@@ -294,19 +320,14 @@ nuclear_program_aid_note = {
 	}
 }
 
-# "Next warhead in" — the estimate, or a dash when nothing is accruing.
+# The time row's figure — the estimate, or that nothing is accruing.
 # nuclear_program_display_months_to_next is 0 in exactly that case.
 nuclear_program_next_warhead = {
 	type = country
 	random_valid = no
 
 	text = {
-		trigger = {
-			has_variable = nuclear_weapons_program_funding
-			var:nuclear_weapons_program_funding >= 1
-			NOT = { modifier:country_nuclear_program_pause_bool = yes }
-			NOT = { modifier:country_nuclear_disarmament_bool = yes }
-		}
+		trigger = { nuclear_program_display_months_to_next > 0 }
 		localization_key = nuclear_program_next_warhead_estimate
 	}
 	text = {
@@ -315,22 +336,80 @@ nuclear_program_next_warhead = {
 	}
 }
 
+# The rate row's figure: a month's progress, or that no project is chosen.
+nd_prog_rate_value = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			nd_focus_is_warheads = yes
+			var:nuclear_weapons_program_first_nuke_done ?= 1
+		}
+		localization_key = nd_prog_rate_value_none
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nd_prog_rate_value_month
+	}
+}
+
+# The Plutonium Works row: what they make, or why they don't.
+nd_pu_works_line = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { nd_pu_levels < 1 }
+		localization_key = nd_pu_works_line_none
+	}
+	text = {
+		trigger = { nd_pu_stopped = yes }
+		localization_key = nd_pu_works_line_stopped
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nd_pu_works_line_output
+	}
+}
+
+# The plutonium row's end: the next warhead, or what holds it.
+nd_pu_store_note = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { NOT = { var:nuclear_weapons_program_first_nuke_done ?= 1 } }
+		localization_key = nd_pu_store_note_first
+	}
+	text = {
+		trigger = { nd_at_arsenal_ceiling = yes }
+		localization_key = nd_pu_store_note_held
+	}
+	text = {
+		trigger = { nd_pu_net < 0 }
+		localization_key = nd_pu_store_note_short
+	}
+	text = {
+		trigger = { nd_pu_months_to_next > 0 }
+		localization_key = nd_pu_store_note_next
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = nuke_line_empty
+	}
+}
+
 # The overview's Program cell (NUC-21): when the next warhead comes, or the
-# project in focus is done, short enough for its 154 column. Only a developing
-# or producing program, or one building a delivery project (9, 10), that is
-# funded and free of a pause or a disarmament progresses (the ceiling stops
-# production, and its state is At Ceiling); a country with no program, or one
-# that renounced or was disarmed, gets no line.
+# project in focus is done, short enough for its 154 column. A country with no
+# program, or one that renounced or was disarmed, gets no line.
 nuclear_program_next_short = {
 	type = country
 	random_valid = no
 
 	text = {
 		trigger = {
-			has_variable = nuclear_weapons_program_funding
-			var:nuclear_weapons_program_funding >= 1
-			NOT = { modifier:country_nuclear_program_pause_bool = yes }
-			NOT = { modifier:country_nuclear_disarmament_bool = yes }
+			nuclear_program_display_months_to_next > 0
 			nuclear_program_display_state >= 1
 			nuclear_program_display_state <= 2
 		}
@@ -338,10 +417,7 @@ nuclear_program_next_short = {
 	}
 	text = {
 		trigger = {
-			has_variable = nuclear_weapons_program_funding
-			var:nuclear_weapons_program_funding >= 1
-			NOT = { modifier:country_nuclear_program_pause_bool = yes }
-			NOT = { modifier:country_nuclear_disarmament_bool = yes }
+			nuclear_program_display_months_to_next > 0
 			nuclear_program_display_state >= 9
 		}
 		localization_key = nuclear_program_next_short_project
@@ -629,8 +705,8 @@ nd_raze_salvo_line_attacker = {
 
 # ---------------------------------------------------------------------------
 # THE FOCUS (2026-11-20 delivery spec §4.1, §5.4; phase 2 plan D11). What the
-# programme's funding builds: Warheads (nd_prog_focus unset), the ICBM project
-# or the missile submarine project.
+# programme's funding builds: the first bomb, then no project (nd_prog_focus
+# unset), the ICBM project, the missile submarine project or the hydrogen bomb.
 # ---------------------------------------------------------------------------
 
 # What the bar and the rate and time rows are progress toward. Accessor-free,
@@ -647,6 +723,14 @@ nd_prog_focus_object = {
 	text = {
 		trigger = { nd_focus_is_submarines = yes }
 		localization_key = nd_prog_focus_object_subs
+	}
+	text = {
+		trigger = { nd_focus_is_hydrogen = yes }
+		localization_key = nd_prog_focus_object_hydrogen
+	}
+	text = {
+		trigger = { NOT = { var:nuclear_weapons_program_first_nuke_done ?= 1 } }
+		localization_key = nd_prog_focus_object_first
 	}
 	text = {
 		trigger = { always = yes }
@@ -668,6 +752,14 @@ nd_prog_rate_label = {
 		localization_key = nd_prog_rate_label_subs
 	}
 	text = {
+		trigger = { nd_focus_is_hydrogen = yes }
+		localization_key = nd_prog_rate_label_hydrogen
+	}
+	text = {
+		trigger = { NOT = { var:nuclear_weapons_program_first_nuke_done ?= 1 } }
+		localization_key = nd_prog_rate_label_first
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = nd_prog_rate_label_warheads
 	}
@@ -686,6 +778,14 @@ nd_prog_next_label = {
 		localization_key = nd_prog_next_label_subs
 	}
 	text = {
+		trigger = { nd_focus_is_hydrogen = yes }
+		localization_key = nd_prog_next_label_hydrogen
+	}
+	text = {
+		trigger = { NOT = { var:nuclear_weapons_program_first_nuke_done ?= 1 } }
+		localization_key = nd_prog_next_label_first
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = nd_prog_next_label_warheads
 	}
@@ -693,29 +793,29 @@ nd_prog_next_label = {
 
 # The Focus rows' names: each focus's progress and its months to finish at
 # current funding (nd_display_proj_*, extra_script_values.txt), or what keeps
-# it from moving. Widget only. Warheads say so whenever an arsenal ceiling
-# holds them or would (nd_taboo_programme_should_be_held's ceiling half), in
-# focus or not: at the ceiling it is the reason all three rows stand still.
+# it from moving. Widget only.
 # A migrated leg holds 0 (nd_delivery_migrate) and prints no year; a fielded
-# submarine leg with no coast left has lapsed (spec §4.3) and says so.
-nd_focus_row_1 = {
+# submarine leg with no coast left has lapsed (spec §4.3) and says so. The first
+# row, no project, is a plain key.
+nd_focus_row_4 = {
 	type = country
 	random_valid = no
 
 	text = {
-		trigger = {
-			nd_taboo_has_ceiling = yes
-			nd_stockpile >= nd_taboo_effective_ceiling_value
-		}
-		localization_key = nd_focus_row_1_held
+		trigger = { var:nd_hydrogen_fielded ?= 0 }
+		localization_key = nd_focus_row_4_fielded_before
 	}
 	text = {
-		trigger = { nd_display_proj_months_1 > 0 }
-		localization_key = nd_focus_row_1_months
+		trigger = { nd_has_hydrogen_bomb = yes }
+		localization_key = nd_focus_row_4_fielded
+	}
+	text = {
+		trigger = { nd_display_proj_months_4 > 0 }
+		localization_key = nd_focus_row_4_months
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = nd_focus_row_1_stalled
+		localization_key = nd_focus_row_4_stalled
 	}
 }
 
@@ -780,7 +880,7 @@ nd_focus_row_3 = {
 
 # A project row's hover, after its terms: what fielding the leg would change,
 # in figures (phase 2 plan D16), the survivability target and the countries in
-# reach now and with the leg, the warheads its months won't build, and for
+# reach now and with the leg, and for
 # submarines their upkeep. Once in service, only that the terms are in force.
 # The reach counts are written weekly for a human's country only
 # (nd_reach_refresh), so a country a player has just taken, or a save from

@@ -138,7 +138,11 @@ GLOBAL = {
 		set_variable = japan_restoration_complete
 		set_variable = elevate_buddhism_decision_taken
 	}
-	c:USA ?= { set_variable = manifested_destiny }
+	c:USA ?= {
+		set_variable = manifested_destiny
+		# The main mod's Elections map: Republicans red, Democrats blue
+		set_variable = te_el_red_blue
+	}
 	c:SPA ?= { set_variable = sagrada_familia_stage_complete_1_var }
 	c:NET ?= { set_variable = treaty_of_london_initiation_var }
 	c:DEN ?= { set_variable = national_romanticism }
@@ -158,7 +162,11 @@ GLOBAL = {
 	# Vanilla has the earthquake of 1863 in the first year of any campaign
 	c:PHI ?= { set_variable = manila_cathedral_earthquake }
 	# Lets India ask for the Koh-i-Noor back
-	c:GBR ?= { set_variable = koh_i_noor }
+	c:GBR ?= {
+		set_variable = koh_i_noor
+		# The main mod's Elections map: Britain's parties in their own colors
+		set_variable = te_el_british_colors
+	}
 	# The palace at Cetinje, built in 1838
 	c:MON ?= { set_variable = biljarda_built }
 	c:GRE ?= {
@@ -173,28 +181,39 @@ GLOBAL = {
 	s:STATE_WEST_VIRGINIA = {
 		set_variable = { name = usa_state_flag_block value = yes }
 	}
-	# What each State-Led Language Reform was. Without it the yearly pool asks, as if the reform began now (extra_law_events.25). Whether
-	# academies and minorities come into it is still to be decided (extra_law_events.26 and .27).
-	# Simplified characters, from 1956
+	# What each State-Led Language Reform was, who keeps its standard and how it treats minority languages. Without them the yearly
+	# pool asks, as if the reform began now (extra_law_events.25 to .27). docs/services_method.md
+	# Simplified characters, from 1956. A law on the standard language, enforced by the state, and since January 1, 2026 no right to
+	# schooling in a minority language
 	c:CHI ?= {
 		active_law:lawgroup_language_policy ?= {
 			add_amendment = { type = amendment_langreform_simplification sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+			add_amendment = { type = amendment_langreform_powerful_academy sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+			add_amendment = { type = amendment_langreform_national_focus sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
 		}
 	}
-	# Everybody taught the Latin script from 1945
+	# Everybody taught the Latin script from 1945. Schools teach in Vietnamese, outside small pilots
 	c:VNM ?= {
 		active_law:lawgroup_language_policy ?= {
 			add_amendment = { type = amendment_langreform_national_script sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+			add_amendment = { type = amendment_langreform_advisory_panel sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+			add_amendment = { type = amendment_langreform_national_focus sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
 		}
 	}
-	# The spelling by sound of 1975
+	# The spelling by sound of 1975. Schools teach in Lao from the first year
 	c:LAO ?= {
 		active_law:lawgroup_language_policy ?= {
 			add_amendment = { type = amendment_langreform_simplification sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+			add_amendment = { type = amendment_langreform_advisory_panel sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
+			add_amendment = { type = amendment_langreform_national_focus sponsor = PREV.ig:ig_intelligentsia cooldown = 60 }
 		}
 	}
 	# What each independent central bank answers for
 	te_modern_start_central_bank_acts = yes
+	# Free universities, guaranteed places and adult education
+	te_modern_start_schooling = yes
+	# Whose unions the ruling party leads
+	te_modern_start_party_led_unions = yes
 	# Culture merges complete before the start: data/merged_cultures.csv, which the tools give the people, leaders and
 	# homelands by. Then the main mod's monthly upkeep, so that no country opens with a primary culture nobody has: the
 	# old parts of these nine, and the merged cultures the main mod adds to definitions such as Canada's.
@@ -239,6 +258,7 @@ GLOBAL = {
 	te_modern_start_nations_setup = yes
 	te_modern_start_people_setup = yes
 	te_modern_start_forces_setup = yes
+	te_modern_start_sanctions_causes = yes
 	te_modern_start_economy_setup = yes
 	te_modern_start_systems_setup = yes
 	# Before anybody votes: the game counts a first vote as it starts

@@ -32,12 +32,29 @@ WEIGHED = {
     "te_ecw.70": {"b": ["ig_trade_unions", "add_cohesion_number = -5"]},
     "te_ecw.81": {"a": ["add_cohesion_number = 3"], "b": ["add_cohesion_number = -10", "te_ecw_strikes_pay = yes"]},
     "te_ecw.85": {"a": ["ig_trade_unions", "ig_armed_forces", "add_radicals"], "b": ["ig_trade_unions"]},
-    "te_late_start.4": {"b": ["te_late_start_order_in_india"]},
+    "te_late_start.4": {"b": ["te_late_start_order_in_india"], "e": ["te_late_start_order_in_india"]},
+    "te_late_start.6": {"e": ["change_relations = { country = c:FRA value = -25 }", "change_relations = { country = c:GBR value = -25 }"]},
     "te_late_start.19": {"a": ["add_treasury"]},
+    "te_ls_canada.1": {"a": ["te_ls_canada_quebec_doubts"], "b": ["ig_armed_forces", "change_relations"], "c": ["ig_intelligentsia"]},
+    "te_ls_canada.3": {"b": ["ig_petty_bourgeoisie"]},
+    "te_ls_comecon.1": {"b": ["change_relations"]},
+    "te_ls_orgs.1": {"b": ["change_relations"]},
+    "te_ls_orgs.2": {"b": ["change_relations"]},
+    "te_ls_orgs.5": {"b": ["change_relations"]},
+    "te_ls_orgs.7": {"b": ["ig_industrialists", "change_relations"]},
+    "te_ls_india.1": {"a": ["ig_petty_bourgeoisie", "ig_rural_folk"], "b": ["ig_intelligentsia", "ig_petty_bourgeoisie"], "c": ["ig_devout", "te_ls_india_league_marches"]},
+    "te_ls_india.2": {"a": ["ig_intelligentsia"], "b": ["te_ls_india_refuses", "add_radicals"]},
+    "te_ls_terms.1": {"b": ["ig_armed_forces", "ig_petty_bourgeoisie"], "c": ["te_ls_zone_to_govern", "change_relations"]},
+    "te_ls_terms.2": {"a": ["ig_industrialists"], "c": ["te_ls_zone_to_govern", "change_relations"]},
+    "te_ls_terms.3": {"a": ["ig_armed_forces"], "b": ["te_ls_zone_to_govern", "add_radicals"]},
+    "te_ls_terms.5": {"a": ["te_ls_allies_chancellor", "ig_trade_unions"], "b": ["change_relations"]},
     "te_china_1946.12": {"a": ["ig_armed_forces"]},
     "te_meaf46.13": {"a": ["ig_armed_forces"]},
     "te_meaf46.30": {"c": ["te_meaf46_hand_on_cairo"]},
     "te_meaf46.32": {"a": ["te_meaf46_order_on_the_canal", "ig_armed_forces"]},
+    "te_meaf46.46": {"b": ["te_ls_pay_for_suez"], "c": ["te_ls_pay_for_suez"]},
+    "te_meaf46.47": {"a": ["add_cohesion_number = -5"], "b": ["te_meaf46_looked_away"], "c": ["te_meaf46_looked_away"]},
+    "te_meaf46.49": {"a": ["te_ls_pay_for_suez"], "b": ["te_ls_pay_for_suez", "te_meaf46_holds_the_canal", "change_infamy"]},
     "te_meaf46.38": {"b": ["te_meaf46_brotherhood_spared"]},
     "te_meaf46.64": {"a": ["ig_petty_bourgeoisie", "ig_rural_folk"], "b": ["ig_petty_bourgeoisie"]},
     "te_meaf46.66": {"a": ["ig_petty_bourgeoisie", "ig_rural_folk"]},
@@ -48,6 +65,14 @@ WEIGHED = {
     "te_meaf46.94": {"a": ["ig_landowners", "ig_armed_forces"], "b": ["ig_landowners", "ig_armed_forces"]},
     "te_meaf46.95": {"a": ["ig_armed_forces"], "b": ["ig_landowners", "ig_armed_forces"]},
     "te_meaf46.97": {"a": ["ig_landowners", "ig_armed_forces", "te_amer46_majority_falls"], "c": ["ig_armed_forces"]},
+    "te_crown46.1": {"a": ["ig_devout", "ig_landowners"], "b": ["ig_trade_unions", "change_relations"]},
+    "te_crown46.11": {"a": ["ig_landowners", "te_crown46_in_the_south"], "b": ["ig_trade_unions", "te_crown46_in_the_north"], "c": ["te_crown46_against_the_vote", "add_radicals"]},
+    "te_crown46.20": {"a": ["ig_trade_unions", "te_crown46_bands_at_the_polls"], "b": ["ig_landowners", "ig_armed_forces"]},
+    "te_crown46.21": {"a": ["ig_trade_unions"], "b": ["ig_landowners", "ig_armed_forces"]},
+    "te_crown46.23": {"a": ["add_treasury"], "b": ["ig_landowners"]},
+    "te_crown46.40": {"a": ["ig_landowners"], "b": ["te_crown46_write_to_otto"], "c": ["ig_devout"]},
+    "te_crown46.41": {"a": ["ig_devout", "te_crown46_objects"], "b": ["ig_devout", "te_crown46_oath_of_office"]},
+    "te_crown46.42": {"a": ["ig_devout", "te_crown46_stranger_king"]},
     "te_amer46.6": {"a": ["ig_trade_unions"]},
     "te_amer46.16": {"a": ["ig_trade_unions"], "b": ["ig_trade_unions"]},
 }
@@ -203,11 +228,58 @@ class EventSetsTest(unittest.TestCase):
             self.assertEqual(1, self.events[event].count("default_option = yes"), event)
             self.assertNotRegex(self.events[event], r"\n\t\t(?:change_|add_|set_|remove_)", f"{event} only tells")
 
+    def test_the_allies_answer_before_america_is_asked(self):
+        """Britain and France say what they want for their zones, and every answer clears the wait that holds America's question back."""
+        triggers = read(MOD / "common/scripted_triggers/te_late_start_triggers.txt")
+        for name in ("te_late_start_zones_can_join", "te_late_start_zones_are_whole"):
+            body = re.search(rf"^{name} = \{{.*?^\}}", triggers, re.M | re.S)[0]
+            self.assertEqual(2, body.count("te_ls_zone_will_join = "), name)
+        pulse = read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt")
+        block = pulse[pulse.index("has_global_variable = te_late_start_sent_6"):pulse.index("id = te_late_start.6 ")]
+        self.assertIn("te_ls_allies_have_answered = yes", block)
+        for event in ("te_ls_terms.1", "te_ls_terms.2"):
+            for option in options(self.events[event]):
+                self.assertIn("te_ls_has_answered = ", option, event)
+        settlements = read(MOD / "common/scripted_effects/te_late_start_settlements.txt")
+        two = re.search(r"^te_late_start_two_germanies = \{.*?^\}", settlements, re.M | re.S)[0]
+        self.assertLess(two.index("te_late_start_join_western_zones = yes"), two.index("te_ls_carry_out_terms = yes"))
+        self.assertLess(two.index("te_ls_carry_out_terms = yes"), two.index("te_ls_told_two_germanies = yes"))
+
+    def test_one_germany_needs_every_zone(self):
+        """Neither Washington's offer nor Moscow's comes while Britain or France keeps a zone out."""
+        [offer] = [o for o in options(self.events["te_late_start.6"]) if "name = te_late_start.6.b\n" in o]
+        self.assertIn("te_ls_nobody_keeps_a_zone = yes", offer)
+        fifties = read(MOD / "common/scripted_triggers/te_ecw_fifties_triggers.txt")
+        one = re.search(r"^te_ecw_germany_can_be_one = \{.*?^\}", fifties, re.M | re.S)[0]
+        self.assertIn("te_ls_nobody_keeps_a_zone = yes", one)
+
+    def test_the_ruhr_has_one_master_at_a_time(self):
+        """France's firmer hold of 1950 takes the place of the authority of 1949, and the pool takes over from it."""
+        effects = read(MOD / "common/scripted_effects/te_ecw_fifties_effects.txt")
+        for name in ("te_ecw_hold_the_ruhr", "te_ecw_open_pool"):
+            body = re.search(rf"^{name} = \{{.*?^\}}", effects, re.M | re.S)[0]
+            self.assertIn("te_ls_end_ruhr_authority = yes", body, name)
+
+    def test_india_answers_before_london_is_asked(self):
+        """India's answer comes first, weighs on London's, and is asked for again when London puts the question off."""
+        pulse = read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt")
+        self.assertLess(pulse.index("te_ls_ask_india = yes"), pulse.index("id = te_late_start.4 "))
+        self.assertIn("NOT = { has_global_variable = te_ls_india_answering }", pulse)
+        answers = set()
+        for option in options(self.events["te_ls_india.1"]):
+            answers.add(re.search(r"te_ls_india_answers = \{ ANSWER = (\d) \}", option)[1])
+        self.assertEqual({"1", "2", "3"}, answers)
+        london = {re.search(r"name = te_late_start\.4\.(\w)", o)[1]: o for o in options(self.events["te_late_start.4"])}
+        self.assertRegex(london["e"], r"trigger = \{ global_var:te_ls_india_answer \?= 2 \}")
+        self.assertIn("remove_global_variable = te_ls_india_asked", london["c"])
+        self.assertIn("id = te_ls_india.2 ", london["c"])
+        self.assertNotIn("WHAT = wait", london["c"])
+
     def test_a_country_changed_by_another_ones_choice_is_told(self):
-        """te_ls_told.1 to .28: each is sent, each text can be reached, and none of them does anything or can be dropped."""
+        """te_ls_told.1 to .29: each is sent, each text can be reached, and none of them does anything or can be dropped."""
         script = "\n".join(read(p) for folder in ("events", "common/scripted_effects") for p in sorted((MOD / folder).glob("*.txt")))
         told = {name: body for name, body in self.events.items() if name.startswith("te_ls_told.")}
-        self.assertEqual({f"te_ls_told.{n}" for n in range(1, 29)}, set(told))
+        self.assertEqual({f"te_ls_told.{n}" for n in range(1, 30)}, set(told))
         sent = {}
         for event, what in re.findall(r"te_ls_(?:tell|hear|tell_the_protected) = \{(?: TAG = \w+)? EVENT = (te_ls_told\.\d+) WHAT = (\w+) \}", script):
             sent.setdefault(event, set()).add(what)
@@ -238,6 +310,7 @@ class EventSetsTest(unittest.TestCase):
                 sent |= {note for _, note in noticed} | set(re.findall(r"te_ls_notice_\w+ = \{(?: WHO = [\w:]+)? NOTE = (\w+) \}", option))
                 told = set(re.findall(r"te_ls_tell\w* = \{ TAG = (\w+)", option))
                 self.assertFalse(told & {tag for tag, _ in noticed}, option[:80])
+        sent |= set(re.findall(r"post_notification = te_ls_note_(\w+)", read(MOD / "common/scripted_effects/te_ls_standing.txt")))
         self.assertEqual(notes, sent)
 
     def test_whoever_plays_a_country_that_is_annexed_plays_on(self):

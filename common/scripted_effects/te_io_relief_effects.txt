@@ -34,6 +34,9 @@ te_io_rc_pick = {
 	te_io_var_forget = { N = te_io_pk_2 }
 	te_io_var_forget = { N = te_io_pk_3 }
 	te_io_var_forget = { N = te_io_pk_4 }
+	te_io_var_forget = { N = te_io_pk_9 }
+	te_io_var_forget = { N = te_io_pk_10 }
+	te_io_var_forget = { N = te_io_pk_8 }
 	te_io_var_forget = { N = te_io_pk_6 }
 	set_variable = { name = te_io_pk_7 value = 1 }
 	set_variable = { name = te_io_pk value = 7 }
@@ -295,14 +298,13 @@ te_io_rc_unfeel = {
 	}
 	te_io_var_forget = { N = te_io_v_rcm }
 }
-# What an AI member gives: nothing with an empty treasury or to an enemy or rival, double to a friend.
+# What an AI member gives: nothing to an enemy or rival, double to a friend. Its debt cuts it month by month (te_io_rc_giving).
 # Scope: member, with scope:te_io_rc_to.
 te_io_rc_ai_gives = {
 	set_variable = { name = te_io_rcl value = 1 }
 	if = {
 		limit = {
 			OR = {
-				gold_reserves <= 0
 				has_war_with = scope:te_io_rc_to
 				has_diplomatic_pact = { who = scope:te_io_rc_to type = rivalry }
 				"relations(scope:te_io_rc_to)" <= -50

@@ -30,10 +30,20 @@ The third, with relations counted:
   `TE_ORGANIZATIONS joined country= date=`; a founding that comes to nothing writes `TE_ORGANIZATIONS not_founded country=
   purpose= basis= willing= influence= price=`, now only for want of two willing countries or of influence.
 
+Popes and conclaves, the Papal States from February 1836 to January 1837 (2026-12-31, the desktop): the page, four conclaves,
+the pope as ruler (`te_io_pope_rules` OK), a locked conclave and its compromise, a pope killed otherwise, a new cardinal and
+the loss of Rome all worked, with no script or page errors. Fixed since: an answer given after the election counted in the next
+conclave, "Take the roof off?" could come with the election, the page's age was the birth year's, a new cardinal wasn't counted
+until the next month, and three of four conclaves ended on the first ballot. Not tried: the doors, the roof, the message.
+
 ## Self-checks
 
 | Name | What it checks | If BROKEN |
 |---|---|---|
+| `te_io_pope_rules` | A week after a conclave the pope's country is ruled by him, a character script made (`te_io_po_make`). `create_character` might refuse `age`, or the seat go to another | In `te_io_po_born`, leave out `age`; if the seat is lost, create him with `ruler = yes` |
+| `te_io_joint_built` | Two days after a joint project is finished, the building stands in the host's land. `create_building` might honor a building's `possible`, which the organizations rule closes | In `te_io_jp_alone`, let a host with `te_io_jpc` through and set that before `te_io_jp_raise` |
+| `te_io_agency_repaid` | A month after members first pay a space agency, its host's repayments are what they were billed, within 5% | `te_io_apply` rounds or drops the sum: read `ratio`, and set the modifier from `te_io_sa_split` instead |
+| `te_io_congress` | Two days after both sides came to a peace congress, the play is gone and the two are not at war. OK in game 2027-01-01 (France and Denmark, 1836) | In `te_io_pm_come`, end it with `resolve_play_for` for the side attacked, after taking its demands away |
 | `te_io_backers` | A day after a member answered a call, it stands on the target's side of the play. Once a game for one with no part in the play (`undecided=0`), once for a neighbor that was still undecided in it (`undecided=1`) | `add_target_backers` refuses it: have `te_io_answer` wait and use `join_war` when the war starts |
 
 **Passed, twice in each of three games** (read from the full logs on 2026-12-28; staged attack on Paraguay, March 1947): a day
@@ -124,3 +134,53 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     On 2026-12-31 its size read as none; mended since, not seen: `error.log` has no `te_io_relief_effects.txt` line after an appeal's first month.
 42. The host goes to war: next month another member has the 15 prestige and the old host doesn't. A member that turns to Total War in a war is voted on once a year.
 43. The page with 60 or more members: it opens and scrolls without a stutter (every outsider is a possible member, more than any organization before it).
+44. Dues for poorer members (2026-12-30): what the page says you pay a year matches twelve months of the treasury, and the sums of all members'
+    payments and receipts come out even (console: read `te_io_dp` and `te_io_dq`, and one poor member's treasury across a month's pulse).
+45. The fund for members under attack: `te_io_fu` falls by what an attacked member gets, stops rising at five years of dues, and comes back to the members when
+    the dues are voted down and when the organization ends.
+46. The chair: a year apart, `debug.log` shows `TE_ORGANIZATIONS chair` with another country each time and none twice before all have had a turn. When the country in the chair is
+    annexed or has a revolution, somebody holds it within a month.
+47. Vetoes in an observer game: `TE_ORGANIZATIONS veto` appears now and then. If most big decisions die of one, lower the 1.5 in `te_io_veto_chance`.
+48. AI founders' sets: over an observer game not all new organizations have the same rules, and some with dues still find members. If those with dues empty out,
+    lower the 12 in `te_io_dues_view` and its copy.
+49. Joint projects (2026-12-31), AI game to about 1900: `debug.log` has `project_begun`, and some years later `project_done`. (The self-check
+    `te_io_joint_built` was OK for the tunnel and the station on 2026-12-31; a canal hasn't been seen.) If nothing begins, the holder of Sinai or Panama never sits down: raise its +40 in `te_io_why_joint`.
+50. A project in progress: the members' weekly payments (budget, Cultural Hegemony) add up to what the page's paid sum grows by, and they stop the month it is finished.
+    With its page open, `error.log` stays quiet: the page wrote 12,000 lines a second on 2026-12-31, mended since, not seen.
+51. The host leaves after the work is finished: the rewards are gone within a month, it has the 10 infamy once and not each month, and both sides of it are back if it rejoins.
+54. Shared intelligence (2026-12-31), AI game past Intergovernmental Organizations: some are founded, `network_found` lines come, and `spy_expelled` is rare. A pool that founds and
+    closes over and over means the stance swings with the bonus.
+55. Popes (2026-12-31), a new 1836 game run by the AI for 40 years: `debug.log` has a `pope_dead`, `conclave_open` and `pope_elected` every 5 to 20 years. `conclave_locked` in more
+    than about one in eight means the 15 of `te_io_po_pull` is too low; `ballots=1` in more than about one in four, that a cardinal's temper (`te_io_ca_liking`) weighs too much.
+56. The pope's age on the Church's page is his age as a ruler, also after an election, and `error.log` stays the same size with the page open (`var:te_io_po_ch.age`, new since the game below).
+58. A Papal States that gives up Theocracy, or has a revolution won against it: its ruler isn't replaced by the pope again, and the old pope isn't left immortal once he has died on the page.
+59. The organizations rule switched off mid-conclave: no `te_io_cardinal` container and no `te_io_pe_*` variable is left within a month.
+60. Sanctions with a cause (2026-12-31), an AI game past International Trade: `debug.log` has `TE_SANCTIONS land_taken` with `cause=1` after a conquest from a recognized country
+    (never 1: the play can't be read as the goal is enforced; fall back to `on_diplo_play_war_start`), and later some `laid`. Few `lost` lines.
+61. The influence: a country with sanctions shows an embargo at 100 or more and Sanctions with a Cause giving back three quarters of it, no more, also after its rank changed.
+62. A cause that ends (peace gives the land back, a program frozen): within two months the AI's embargoes on it are gone (`cause_gone`), an organization's too, and so is Sanctioned.
+63. With the Sanctions Act on a player's trade law, the embargo's break button is shut with the reason, and an organization's lifting vote leaves ours standing.
+64. Loyalty (2026-12-31), an AI game of 30 years or more: the January `census` lines have `years` rising by about one a year in an organization whose members stay, and `danger` above 0 for some defense
+    when a strong neighbor is at war near it, falling to 0 within five years of peace. `danger` always 0: `te_io_events.13` doesn't get the organization's scope.
+65. The same game against the earlier ones: organizations for defense still lose members now and then, and don't all grow past 30 members. If nobody ever leaves, lower `te_io_years_full`.
+66. A war of aggression (2026-12-31), an AI game: `debug.log` has `TE_SANCTIONS attacked` a day after a war on a recognized country opens, naming who opened the play, and none for a unification,
+    an independence war or a country that only joined. Two years after such a war `cause_gone` follows. If great powers live under sanctions most of the time, shorten `te_sx_war_days`.
+67. Sanctions beside a treaty (2026-12-31): a start whose country holds investment rights or a trade privilege and is under `te_sx_lay` from the same partner still has the embargo two months on
+    (no `lost` line). If it is gone, the engine ends embargoes by a rule script can't waive: end the treaty in the start instead.
+68. Motions to expel (2027-01-01), an AI game of 20 years or more: `debug.log` has some `TE_ORGANIZATIONS expel_moved`, never the same member of the same organization twice within five years of a refusal.
+    None at all means the AI weighs the cost too heavily: raise the 0 in `te_io_ai_move`'s `te_io_ai_expel`.
+69. Shared space agencies (2027-01-01), an AI game past Guided Missiles: `debug.log` has some `founded` of purpose 10 and, years later, `agency_milestone`. None founded: raise the 40 in `te_io_ai_found`.
+    Nobody but great powers alone in the race: lower the 15 in `te_io_why_agency`.
+70. The host is annexed (leaving was seen 2027-01-01) with a milestone half done: `agency_host` names another member, which has a Space Program the same month and the same progress within two (`sr_progress_<m>` against
+    `te_io_sap_<m>`). Progress back at 0: its entry opened after the copy was given, so give it again in `te_io_sa_count`.
+71. A revolution in a member that has part of a milestone's reward (`te_io_saq_<m>`): the winner has its modifier once, with the same part.
+72. A joint project begun early (2027-01-01), an AI game past Directed Energy Defenses, or the 2026 start once it has ITER: `debug.log` has `project_research` with quarters 1 to 4, and the members'
+    Fusion Power research jumps by about 2.5% each time. `project_done` comes only after the host has the technology, and a fully paid project is not given up after ten years.
+73. Questions of the age (2027-01-01), a new 1836 game run by the AI for 40 years: `debug.log` has a `council_open` and, twelve months later, a `council_closed` every ten to fifteen years, with both
+    answers among them. After one, a Catholic country's Devout show the answer among their ideologies once, and its modifier is in the list once.
+74. The organizations rule switched off after an answer: within a month no `te_io_mod_qu_*` modifier, no `ideology_te_qu_*` on a Devout and no `te_io_qu_*` global is left.
+75. The league for peace (2027-01-01), a new 1836 game run by the AI for 40 years: some AI countries found one, mostly lesser powers (`census` lines with cause 5), no member opens a play, and
+    it has a few dozen members at most. None in 40 years: raise the 0 in `te_io_pm_view` to 5 (at 10, 102 joined in three months).
+    `debug.log` has a few `congress_called` with both `congress_kept` and `congress_refused` after them. More than half kept means the AI comes too readily: lower the 50 in `te_io_pm_yes`.
+76. A campaign of the league for peace in an attacker: its war support breakdown has a line The League for Peace in the war it opened and not in others, and both are gone the month after the war. Not seen on 2027-01-01: the members voted the
+    campaign down, most for want of gold in reserve (#3489 has them go by debt), and now lean 15 more toward one.

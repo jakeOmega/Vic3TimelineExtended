@@ -513,6 +513,12 @@ which needs no Merchant Marine but trades a quarter as much as Regular Trading
 with the same staff. Change it once wages rise, trade grows or a better trade
 method is researched.
 
+A newly independent country with a market of its own is given Trade Centers,
+sized by how far its supply and demand differ. Half open within days. The rest
+follow a year later if the first have staff, profit and cash, and given levels
+that stay empty close over the next five years. A country that leaves a power
+bloc's market is offered the same centers at the price of building them.
+
 Railways and ports add infrastructure for every level, whether or not the
 level is staffed. The AI doesn't subsidize either: a state that needs more of
 them has expensive Transportation, and they pay their way there.
@@ -626,6 +632,17 @@ pay for all they buy. One station in the
 receiving market, at the border, takes the import in: it buys the import and
 sells it into its market at the same price, which costs it nothing and keeps
 the market from running short of Grid Power.
+
+A state's lines can fail. Bombing [infrastructure](13-military.md#strategic-air-war)
+cuts what they carry by up to 80%, sent or received, and what its power plants
+make by up to half. Three things take a state off its grid altogether, its
+undersea cable included:
+
+| Cause | Chance a month | Lasts |
+|---|---|---|
+| A rebellion with more than 40 Ground Held | Up to 20% at 100, for one of its states; strong garrisons lower it to a quarter | Three months |
+| Infrastructure Sabotage | 10% to 40%, by the operation's strength, for the state it strikes | Three months |
+| A heatwave or extreme winds, on a grid short of power | Half the share of demand the grid can't meet, at most 25% | One month |
 
 The state panel shows a Power Grid tile on a state with a station: whether its
 station is sending or receiving, the grid's hub (its largest producer, which

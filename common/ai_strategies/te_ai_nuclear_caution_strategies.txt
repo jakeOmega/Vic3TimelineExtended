@@ -1,0 +1,189 @@
+﻿# THE AI'S FEAR OF NUCLEAR WAR (Jake, 2027-01-01)
+#
+# Vanilla's AI starts, joins and leaves plays on relations, pacts and ambitions, and
+# knows nothing of the bomb: friendly relations alone took the United States
+# into a war with the Soviet Union in a 1946 test game. These four terms weigh it.
+# Vanilla says each "in other strategies will function additively"
+# (00_default_strategy.txt), and no vanilla political agenda sets any of them, so an
+# INJECT adds the field whole and restates nothing. Into the default strategy it
+# would replace vanilla's field (scripting_best_practices.md, INJECT into a script-value
+# field). Every country holds one political agenda; the administrative
+# strategies would do as well, but Kuromi's AI replaces six of those.
+# Sizes: common/script_values/nuclear_caution_values.txt.
+# test_nuclear_caution.py holds the eleven blocks alike.
+
+INJECT:ai_strategy_conservative_agenda = {
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = { nd_wf_support < 0 }
+			add = {
+				value = nd_wf_support
+				desc = "nd_wf_support_desc"
+			}
+		}
+	}
+	diplomatic_play_boldness = { value = nd_wf_boldness }
+	recklessness = { value = nd_wf_recklessness }
+	aggression = { value = nd_wf_aggression }
+}
+
+INJECT:ai_strategy_reactionary_agenda = {
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = { nd_wf_support < 0 }
+			add = {
+				value = nd_wf_support
+				desc = "nd_wf_support_desc"
+			}
+		}
+	}
+	diplomatic_play_boldness = { value = nd_wf_boldness }
+	recklessness = { value = nd_wf_recklessness }
+	aggression = { value = nd_wf_aggression }
+}
+
+INJECT:ai_strategy_progressive_agenda = {
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = { nd_wf_support < 0 }
+			add = {
+				value = nd_wf_support
+				desc = "nd_wf_support_desc"
+			}
+		}
+	}
+	diplomatic_play_boldness = { value = nd_wf_boldness }
+	recklessness = { value = nd_wf_recklessness }
+	aggression = { value = nd_wf_aggression }
+}
+
+INJECT:ai_strategy_egalitarian_agenda = {
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = { nd_wf_support < 0 }
+			add = {
+				value = nd_wf_support
+				desc = "nd_wf_support_desc"
+			}
+		}
+	}
+	diplomatic_play_boldness = { value = nd_wf_boldness }
+	recklessness = { value = nd_wf_recklessness }
+	aggression = { value = nd_wf_aggression }
+}
+
+INJECT:ai_strategy_nationalist_agenda = {
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = { nd_wf_support < 0 }
+			add = {
+				value = nd_wf_support
+				desc = "nd_wf_support_desc"
+			}
+		}
+	}
+	diplomatic_play_boldness = { value = nd_wf_boldness }
+	recklessness = { value = nd_wf_recklessness }
+	aggression = { value = nd_wf_aggression }
+}
+
+INJECT:ai_strategy_maintain_mandate_of_heaven = {
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = { nd_wf_support < 0 }
+			add = {
+				value = nd_wf_support
+				desc = "nd_wf_support_desc"
+			}
+		}
+	}
+	diplomatic_play_boldness = { value = nd_wf_boldness }
+	recklessness = { value = nd_wf_recklessness }
+	aggression = { value = nd_wf_aggression }
+}
+
+INJECT:ai_strategy_tanzimat_reforms = {
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = { nd_wf_support < 0 }
+			add = {
+				value = nd_wf_support
+				desc = "nd_wf_support_desc"
+			}
+		}
+	}
+	diplomatic_play_boldness = { value = nd_wf_boldness }
+	recklessness = { value = nd_wf_recklessness }
+	aggression = { value = nd_wf_aggression }
+}
+
+INJECT:ai_strategy_meiji_restoration = {
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = { nd_wf_support < 0 }
+			add = {
+				value = nd_wf_support
+				desc = "nd_wf_support_desc"
+			}
+		}
+	}
+	diplomatic_play_boldness = { value = nd_wf_boldness }
+	recklessness = { value = nd_wf_recklessness }
+	aggression = { value = nd_wf_aggression }
+}
+
+INJECT:ai_strategy_great_reforms = {
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = { nd_wf_support < 0 }
+			add = {
+				value = nd_wf_support
+				desc = "nd_wf_support_desc"
+			}
+		}
+	}
+	diplomatic_play_boldness = { value = nd_wf_boldness }
+	recklessness = { value = nd_wf_recklessness }
+	aggression = { value = nd_wf_aggression }
+}
+
+INJECT:ai_strategy_consolidation_agenda = {
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = { nd_wf_support < 0 }
+			add = {
+				value = nd_wf_support
+				desc = "nd_wf_support_desc"
+			}
+		}
+	}
+	diplomatic_play_boldness = { value = nd_wf_boldness }
+	recklessness = { value = nd_wf_recklessness }
+	aggression = { value = nd_wf_aggression }
+}
+
+INJECT:ai_strategy_confrontation_agenda = {
+	diplomatic_play_support = {
+		value = 0
+		if = {
+			limit = { nd_wf_support < 0 }
+			add = {
+				value = nd_wf_support
+				desc = "nd_wf_support_desc"
+			}
+		}
+	}
+	diplomatic_play_boldness = { value = nd_wf_boldness }
+	recklessness = { value = nd_wf_recklessness }
+	aggression = { value = nd_wf_aggression }
+}

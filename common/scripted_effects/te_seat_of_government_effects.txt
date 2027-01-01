@@ -1,0 +1,354 @@
+﻿# The Seat of Government (docs/systems/mod_systems/seat_of_government.md): one
+# small building in every country's capital that buys goods for the state, so a
+# system's cost can be goods from the market instead of a share of GDP (owner,
+# 2026-12-31). It can't be built, expanded or demolished: script alone places it.
+#
+# What it buys is public: anyone who opens the building can probably read it. The
+# nuclear deterrent's goods are here all the same, in exact amounts (owner,
+# 2026-12-31: only a human doing sums could count our warheads by them).
+
+# Scope: country, monthly (te_seat_on_actions.txt). Places the building where the
+# capital has none: a new country, or a capital that moved. Any other the country
+# holds goes first. The purchase of a new building is set by the next pulse, not
+# this one: the hook on its completion has just put its purchases on it,
+# which this block couldn't see.
+te_seat_monthly = {
+	if = {
+		limit = {
+			capital = { NOT = { has_building = building_te_seat_of_government } }
+		}
+		every_scope_state = {
+			limit = { has_building = building_te_seat_of_government }
+			remove_building = building_te_seat_of_government
+		}
+		capital = {
+			create_building = {
+				building = building_te_seat_of_government
+				level = 1
+			}
+		}
+		# The new building buys nothing yet, so nothing comes off the deterrent's
+		# bill (te_seat_nuclear_sets_bought).
+		if = {
+			limit = { has_variable = te_seat_nuclear_sets }
+			remove_variable = te_seat_nuclear_sets
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_seat_buys_art
+					te_seat_art_units > 0
+					capital = {
+						b:building_te_seat_of_government ?= {
+							NOT = { has_modifier = te_seat_art_purchase }
+						}
+					}
+				}
+			}
+			te_seat_refresh = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_seat_nuclear_sets
+					te_seat_nuclear_sets_wanted > 0
+					capital = {
+						b:building_te_seat_of_government ?= {
+							NOT = { has_modifier = te_seat_nuclear_purchase }
+						}
+					}
+				}
+			}
+			te_seat_nuclear_refresh = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_seat_buys_program_goods
+					nuclear_program_goods_sets > 0
+					capital = {
+						b:building_te_seat_of_government ?= {
+							NOT = { has_modifier = te_seat_program_purchase }
+						}
+					}
+				}
+			}
+			te_seat_program_refresh = yes
+		}
+		# Launch Capacity for the Satellite Network (te_sat_monthly has just ordered it).
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_seat_buys_launches
+					te_seat_launch_units > 0
+					capital = {
+						b:building_te_seat_of_government ?= {
+							NOT = { has_modifier = te_seat_launch_purchase }
+						}
+					}
+				}
+			}
+			set_local_variable = { name = te_seat_launch_now value = te_seat_launch_mult }
+			capital = {
+				b:building_te_seat_of_government ?= {
+					if = {
+						limit = { has_modifier = te_seat_launch_purchase }
+						remove_modifier = te_seat_launch_purchase
+					}
+					add_modifier = { name = te_seat_launch_purchase multiplier = local_var:te_seat_launch_now }
+				}
+			}
+			if = {
+				limit = { te_seat_launch_units > 0 }
+				set_variable = { name = te_seat_buys_launches value = te_seat_launch_units }
+			}
+			else_if = {
+				limit = { has_variable = te_seat_buys_launches }
+				remove_variable = te_seat_buys_launches
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_seat_buys_haze
+					gw_aerosol_sets_wanted > 0
+					capital = {
+						b:building_te_seat_of_government ?= {
+							NOT = { has_modifier = te_seat_haze_purchase }
+						}
+					}
+				}
+			}
+			te_seat_haze_refresh = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_seat_buys_event
+					ch_we_sets_now > 0
+					capital = {
+						b:building_te_seat_of_government ?= {
+							NOT = { has_modifier = te_seat_event_purchase }
+						}
+					}
+				}
+			}
+			te_seat_event_refresh = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_seat_buys_civil
+					te_seat_civil_sets_wanted > 0
+				}
+			}
+			te_seat_civil_refresh = yes
+		}
+	}
+}
+
+# Scope: country. Sets the art purchase to what the running programs need. Once
+# in an effect at most: a second call in the same block can't see the first
+# one's modifier and would stack another.
+te_seat_refresh = {
+	set_local_variable = { name = te_seat_mult value = te_seat_art_mult }
+	capital ?= {
+		b:building_te_seat_of_government ?= {
+			if = {
+				limit = { has_modifier = te_seat_art_purchase }
+				remove_modifier = te_seat_art_purchase
+			}
+			add_modifier = { name = te_seat_art_purchase multiplier = local_var:te_seat_mult }
+		}
+	}
+	# The order, which the Budget Breakdown prices (SEAT_PURCHASES,
+	# gen_budget_breakdown.py). Kept so that the pulse after the last program ends
+	# turns it off; the other te_seat_buys_* are the same.
+	if = {
+		limit = { te_seat_art_units > 0 }
+		set_variable = { name = te_seat_buys_art value = te_seat_art_units }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_buys_art }
+		remove_variable = te_seat_buys_art
+	}
+}
+
+# Scope: country. Sets the deterrent's purchase to its goods sets, and keeps the
+# order in te_seat_nuclear_sets, which nd_upkeep_charged_weekly takes off the
+# bill. From the monthly pulse alone: the posture effects can run more than once
+# in a block, and the bill covers a change until the next pulse.
+te_seat_nuclear_refresh = {
+	set_local_variable = { name = te_seat_nuclear_mult_now value = te_seat_nuclear_mult }
+	capital ?= {
+		b:building_te_seat_of_government ?= {
+			if = {
+				limit = { has_modifier = te_seat_nuclear_purchase }
+				remove_modifier = te_seat_nuclear_purchase
+			}
+			add_modifier = { name = te_seat_nuclear_purchase multiplier = local_var:te_seat_nuclear_mult_now }
+		}
+	}
+	if = {
+		limit = { te_seat_nuclear_sets_wanted > 0 }
+		set_variable = { name = te_seat_nuclear_sets value = te_seat_nuclear_sets_wanted }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_nuclear_sets }
+		remove_variable = te_seat_nuclear_sets
+	}
+}
+
+# Scope: country. Sets a nuclear program's purchase to its funding steps. From
+# the monthly pulse alone, as above.
+te_seat_program_refresh = {
+	set_local_variable = { name = te_seat_program_mult_now value = te_seat_program_mult }
+	set_local_variable = { name = te_seat_program_steel_now value = te_seat_program_steel_mult }
+	capital ?= {
+		b:building_te_seat_of_government ?= {
+			if = {
+				limit = { has_modifier = te_seat_program_purchase }
+				remove_modifier = te_seat_program_purchase
+			}
+			if = {
+				limit = { has_modifier = te_seat_program_steel_purchase }
+				remove_modifier = te_seat_program_steel_purchase
+			}
+			add_modifier = { name = te_seat_program_purchase multiplier = local_var:te_seat_program_mult_now }
+			if = {
+				limit = { local_var:te_seat_program_steel_now > 0 }
+				add_modifier = { name = te_seat_program_steel_purchase multiplier = local_var:te_seat_program_steel_now }
+			}
+		}
+	}
+	# Remembered so that the pulse after the program stops turns it off.
+	if = {
+		limit = { nuclear_program_goods_sets > 0 }
+		set_variable = { name = te_seat_buys_program_goods value = nuclear_program_goods_sets }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_buys_program_goods }
+		remove_variable = te_seat_buys_program_goods
+	}
+}
+
+# Scope: country. Sets Aerosol Injection's purchase to the fleet that flies. From
+# the monthly pulse alone, as above.
+te_seat_haze_refresh = {
+	set_local_variable = { name = te_seat_haze_mult_now value = te_seat_haze_mult }
+	set_local_variable = { name = te_seat_haze_fuel_now value = te_seat_haze_fuel_mult }
+	capital ?= {
+		b:building_te_seat_of_government ?= {
+			if = {
+				limit = { has_modifier = te_seat_haze_purchase }
+				remove_modifier = te_seat_haze_purchase
+			}
+			if = {
+				limit = { has_modifier = te_seat_haze_fuel_purchase }
+				remove_modifier = te_seat_haze_fuel_purchase
+			}
+			add_modifier = { name = te_seat_haze_purchase multiplier = local_var:te_seat_haze_mult_now }
+			if = {
+				limit = { local_var:te_seat_haze_fuel_now > 0 }
+				add_modifier = { name = te_seat_haze_fuel_purchase multiplier = local_var:te_seat_haze_fuel_now }
+			}
+		}
+	}
+	# Remembered so that the pulse after the haze ends turns it off.
+	if = {
+		limit = { gw_aerosol_sets_wanted > 0 }
+		set_variable = { name = te_seat_buys_haze value = gw_aerosol_sets_wanted }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_buys_haze }
+		remove_variable = te_seat_buys_haze
+	}
+}
+
+# Scope: country. Sets the purchase for the world events we host. From
+# the monthly pulse alone, as above.
+te_seat_event_refresh = {
+	set_local_variable = { name = te_seat_event_mult_now value = te_seat_event_mult }
+	set_local_variable = { name = te_seat_event_art_now value = te_seat_event_art_mult }
+	capital ?= {
+		b:building_te_seat_of_government ?= {
+			if = {
+				limit = { has_modifier = te_seat_event_purchase }
+				remove_modifier = te_seat_event_purchase
+			}
+			if = {
+				limit = { has_modifier = te_seat_event_art_purchase }
+				remove_modifier = te_seat_event_art_purchase
+			}
+			add_modifier = { name = te_seat_event_purchase multiplier = local_var:te_seat_event_mult_now }
+			if = {
+				limit = { local_var:te_seat_event_art_now > 0 }
+				add_modifier = { name = te_seat_event_art_purchase multiplier = local_var:te_seat_event_art_now }
+			}
+		}
+	}
+	# Remembered so that the pulse after the event is held turns it off.
+	if = {
+		limit = { ch_we_sets_now > 0 }
+		set_variable = { name = te_seat_buys_event value = ch_we_sets_now }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_buys_event }
+		remove_variable = te_seat_buys_event
+	}
+}
+
+# Scope: country. Sets the purchases for an Antarctic station and for bomb
+# shelters. From the monthly pulse alone, as above.
+te_seat_civil_refresh = {
+	set_local_variable = { name = te_seat_station_now value = te_seat_station_mult }
+	set_local_variable = { name = te_seat_shelter_now value = te_seat_shelter_mult }
+	capital ?= {
+		b:building_te_seat_of_government ?= {
+			if = {
+				limit = { has_modifier = te_seat_station_purchase }
+				remove_modifier = te_seat_station_purchase
+			}
+			if = {
+				limit = { has_modifier = te_seat_shelter_purchase }
+				remove_modifier = te_seat_shelter_purchase
+			}
+			if = {
+				limit = { local_var:te_seat_station_now > 0 }
+				add_modifier = { name = te_seat_station_purchase multiplier = local_var:te_seat_station_now }
+			}
+			if = {
+				limit = { local_var:te_seat_shelter_now > 0 }
+				add_modifier = { name = te_seat_shelter_purchase multiplier = local_var:te_seat_shelter_now }
+			}
+		}
+	}
+	# The orders, for the Budget Breakdown.
+	if = {
+		limit = { te_seat_station_sets > 0 }
+		set_variable = { name = te_seat_buys_station value = te_seat_station_sets }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_buys_station }
+		remove_variable = te_seat_buys_station
+	}
+	if = {
+		limit = { te_seat_shelter_sets > 0 }
+		set_variable = { name = te_seat_buys_shelters value = te_seat_shelter_sets }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_buys_shelters }
+		remove_variable = te_seat_buys_shelters
+	}
+	# Remembered so that the pulse after both end turns them off.
+	if = {
+		limit = { te_seat_civil_sets_wanted > 0 }
+		set_variable = { name = te_seat_buys_civil value = yes }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_buys_civil }
+		remove_variable = te_seat_buys_civil
+	}
+}

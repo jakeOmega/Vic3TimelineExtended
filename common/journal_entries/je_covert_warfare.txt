@@ -89,7 +89,7 @@ je_covert_warfare = {
 		modifier = iw_funding_defense
 		value = { value = covert_ops_funding_ci_mult }
 	}
-	# The weekly expense, GDP-scaled; 0 at funding 0.
+	# The agency's bureaucracy; 0 at funding 0.
 	scaling_modifiers_while_active = {
 		modifier = covert_operation_funding_cost
 		value = { value = covert_operation_cost_mult }
@@ -106,6 +106,7 @@ je_covert_warfare = {
 			limit = { NOT = { has_variable = iw_funding_level } }
 			set_variable = { name = iw_funding_level value = 0 }
 		}
+		set_variable = { name = te_institution_level_bur value = te_pa_pv_bur_unit_now } # REVIEWED 2026-12-31: counted from the states each time, so a re-run writes today's figure
 		# Agency experience starts at 0 (slice 5). Also seeded by the monthly
 		# pass, for saves whose entry was already active.
 		covert_tradecraft_init = yes
@@ -131,6 +132,8 @@ je_covert_warfare = {
 				}
 				set_variable = te_sc_cw_rebel_entry
 			}		# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
+			# An institution level's bureaucracy, which the agency's is counted in (covert_bur_home).
+			set_variable = { name = te_institution_level_bur value = te_pa_pv_bur_unit_now }
 			# ---- AI Funding Management ----
 			# AI automatically manages funding level based on financial health,
 			# strategic need, active operations, and cost awareness.
@@ -138,9 +141,9 @@ je_covert_warfare = {
 			# keeps a solvent service funded for counterintelligence.
 			# Player uses scripted buttons instead.
 			#
-			# Cost formula: (priority-weighted ops + 1) × funding_level × covert_operations_cost_scale
-			# So more ops = higher cost per funding level. AI should scale funding
-			# to match its ambitions and avoid overpaying when it has many ops.
+			# Cost: covert_bur_per_level × the funding level, in bureaucracy, so more
+			# ops = higher cost per funding level. The branches and the floor say what
+			# the AI wants; what it can staff (covert_ai_funding_staffed) caps it.
 			if = {
 				limit = {
 					is_player = no
@@ -260,6 +263,25 @@ je_covert_warfare = {
 						var:iw_funding_level < covert_ai_funding_floor
 					}
 					set_variable = { name = iw_funding_level value = covert_ai_funding_floor }
+				}
+				# No more than its officials can carry: a country short of
+				# bureaucracy loses tax revenue. A shortage steps the level down
+				# at once by as much as it takes; a raise needs the bureaucracy
+				# for it to be spare already, so the two can't alternate.
+				if = {
+					limit = { var:iw_funding_level > covert_ai_funding_staffed }
+					# For a major power or above, or a level that falls: one line a
+					# month (docs/testing/covert-counterintel-playtest.md).
+					if = {
+						limit = {
+							OR = {
+								country_rank >= rank_value:major_power
+								covert_ai_funding_staffed < var:iw_funding_level_before
+							}
+						}
+						debug_log = "TE_COVERT_FUNDING short_of_bureaucracy country=[THIS.GetCountry.GetTagName] name=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString] before=[THIS.Var('iw_funding_level_before').GetValue|0] wanted=[THIS.Var('iw_funding_level').GetValue|0] staffed=[THIS.ScriptValue('covert_ai_funding_staffed')|0] spare_bureaucracy=[THIS.ScriptValue('covert_log_spare_bureaucracy')|0] per_level=[THIS.ScriptValue('covert_bur_per_level')|0] operations=[THIS.ScriptValue('covert_operations_active')|0]"
+					}
+					set_variable = { name = iw_funding_level value = covert_ai_funding_staffed }
 				}
 			}
 

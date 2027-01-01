@@ -28,7 +28,8 @@ GUI = ROOT / "gui/journal_entry_widgets/nuclear_program_widget.gui"
 SYSTEMS_DOC = ROOT / "docs/systems/journal_entry_systems.md"
 LOC = ROOT / "localization/english"
 
-SLOTS = {1: "nd_proj_warhead_progress", 2: "nd_proj_icbm_progress", 3: "nd_proj_sub_progress"}
+SLOTS = {1: "nd_proj_warhead_progress", 2: "nd_proj_icbm_progress", 3: "nd_proj_sub_progress",
+         4: "nd_proj_hydrogen_progress"}
 LIVE = "nuclear_weapon_program_progress"
 
 
@@ -132,6 +133,7 @@ class TestParking(unittest.TestCase):
         self.assertLess(pulse.index("nd_focus_restore_slot = {"), pulse.index("nuclear_program_weekly_progress = yes"))
         body = squash(pulse)
         for trigger, slot in (("nd_focus_is_icbms", SLOTS[2]), ("nd_focus_is_submarines", SLOTS[3]),
+                              ("nd_focus_is_hydrogen", SLOTS[4]),
                               ("nd_focus_is_warheads", SLOTS[1])):
             self.assertIn(f"{trigger} = yes has_variable = {slot} }} nd_focus_restore_slot = {{ SLOT = {slot} }}", body)
         slot = squash(block(self.effects, "nd_focus_restore_slot"))
@@ -142,21 +144,26 @@ class TestParking(unittest.TestCase):
 
 class TestProjectRate(unittest.TestCase):
 
-    def test_ten_times_only_on_warheads(self):
-        body = squash(block(strip_comments(read(EXTRA_VALUES)), "nuclear_weapon_program_monthly_progress"))
-        self.assertIn("value = var:nuclear_weapons_program_funding", body)
-        self.assertRegex(body, r"limit = \{ (nd_focus_is_warheads = yes var:nuclear_weapons_program_first_nuke_done > 0"
-                               r"|var:nuclear_weapons_program_first_nuke_done > 0 nd_focus_is_warheads = yes) \}"
-                               r" multiply = nuclear_weapon_program_additional_nuke_progress_multiplier")
+    def test_each_focus_at_its_own_rate(self):
+        """100 points on the bar, whatever is in focus: the rate is what a step
+        is worth (owner, 2026-12-31). The first bomb's design is 85 of the old
+        points, the hydrogen bomb 200, and ICBMs take twice as long without it."""
+        values = strip_comments(read(EXTRA_VALUES))
+        self.assertEqual(squash(block(values, "nuclear_weapon_program_monthly_progress")),
+                         "value = var:nuclear_weapons_program_funding multiply = nd_proj_rate_in_focus")
+        self.assertEqual(squash(block(values, "nd_proj_rate_1")),
+                         "value = 1 divide = 0.85 if = { limit = { var:nuclear_weapons_program_first_nuke_done ?= 1 } value = 0 }")
+        self.assertEqual(squash(block(values, "nd_proj_rate_2")),
+                         "value = 1 if = { limit = { nd_has_hydrogen_bomb = no } value = 0.5 }")
+        self.assertEqual(constant(values, "nd_proj_rate_3"), 1)
+        self.assertEqual(constant(values, "nd_proj_rate_4"), 0.5)
+        in_focus = squash(block(values, "nd_proj_rate_in_focus"))
+        for f in (2, 3, 4):
+            self.assertIn(f"nd_focus_is_{FOCUS_NAMES[f]} = yes }} value = nd_proj_rate_{f}", in_focus)
 
     def test_twenty_months_at_five_steps(self):
-        values = read(EXTRA_VALUES)
-        goal = constant(values, "nuclear_weapon_program_goal_value")
+        goal = constant(read(EXTRA_VALUES), "nuclear_weapon_program_goal_value")
         self.assertEqual(goal / 5, 20)
-        mult = constant(read(ROOT / "common/script_values/extra_script_values.txt"),
-                        "nuclear_weapon_program_additional_nuke_progress_multiplier")
-        # Ten warheads' worth of effort: a warhead every two months at the same funding.
-        self.assertEqual(goal / (5 * mult), 2)
 
 
 class TestCompletion(unittest.TestCase):
@@ -165,13 +172,18 @@ class TestCompletion(unittest.TestCase):
         self.effects = strip_comments(read(WEAPON_EFFECTS))
         self.weekly = block(self.effects, "nuclear_program_weekly_progress")
 
-    def test_warheads_are_built_only_on_a_warheads_focus(self):
-        loop = block(self.weekly, "while")
-        self.assertIn("nd_focus_is_warheads = yes", block(loop, "limit"))
+    def test_the_programme_builds_only_the_first_bomb(self):
+        # Every later warhead comes from plutonium (test_plutonium_works.py).
+        self.assertEqual(squash(self.weekly).count("name = nuclear_weapon_stockpile add = 1"), 1)
+        self.assertNotIn("while = {", self.weekly)
+        self.assertIn("limit = { nd_focus_is_warheads = yes var:nuclear_weapons_program_first_nuke_done = 0 "
+                      "var:nuclear_weapon_program_progress >= nuclear_weapon_program_goal_value "
+                      "nd_pu_store >= nd_pu_store_first", squash(self.weekly))
 
     def test_a_project_at_its_goal_fields_its_leg(self):
         body = squash(self.weekly)
-        for trigger, leg in (("nd_focus_is_icbms", "icbms"), ("nd_focus_is_submarines", "subs")):
+        for trigger, leg in (("nd_focus_is_icbms", "icbms"), ("nd_focus_is_submarines", "subs"),
+                             ("nd_focus_is_hydrogen", "hydrogen")):
             self.assertIn(f"{trigger} = yes var:{LIVE} >= nuclear_weapon_program_goal_value }} "
                           f"nd_field_leg = {{ LEG = {leg} }}", body)
 
@@ -196,8 +208,9 @@ class TestHolds(unittest.TestCase):
         held = squash(block(strip_comments(read(TABOO_TRIGGERS)), "nd_taboo_programme_should_be_held"))
         self.assertIn("OR = { nd_taboo_is_dismantling = yes AND = { nd_focus_is_warheads = yes", held)
         self.assertEqual(held.count("nd_focus_is_warheads"), 1)
+        # Works build warheads beside any project, so the AI's cap doesn't ask the focus.
         cap = squash(block(strip_comments(read(NUKE_TRIGGERS)), "nuclear_program_ai_at_stockpile_cap"))
-        self.assertIn("nd_focus_is_warheads = yes", cap)
+        self.assertNotIn("nd_focus", cap)
 
     def test_freezes_disarmament_and_standing_still_hold_a_project(self):
         weekly = block(strip_comments(read(WEAPON_EFFECTS)), "nuclear_program_weekly_progress")
@@ -283,7 +296,7 @@ class TestFocusHandler(unittest.TestCase):
             branch = valid[valid.index(f"scope:op = {op} }}"):]
             self.assertIn(f"{trigger} = yes", branch[:branch.index("trigger_else")])
         effect = squash(block(self.handler, "effect"))
-        for op in (1, 2, 3):
+        for op in (1, 2, 3, 4):
             self.assertIn(f"scope:op = {op} }} nd_focus_choose = {{ F = {op} }}", effect)
 
     def test_the_click_runs_behind_a_marker(self):
@@ -291,18 +304,19 @@ class TestFocusHandler(unittest.TestCase):
         self.assertTrue(body.startswith("custom_tooltip = nd_tt_focus_set_$F$ set_variable = nd_focus_click"))
         self.assertIn("if = { limit = { has_variable = nd_focus_click } remove_variable = nd_focus_click "
                       "nd_focus_set = { F = $F$ }", body)
-        for f in (1, 2, 3):
+        for f in (1, 2, 3, 4):
             self.assertIn(f"nd_tt_focus_set_{f}", loc_keys())
 
     def test_op_table_in_three_places(self):
         sgui_header = read(SGUIS)
         gui_header = read(GUI)
         doc = SYSTEMS_DOC.read_text(encoding="utf-8")
-        for op, meaning in ((1, "Warheads"), (2, "ICBMs"), (3, "Missile Submarines")):
+        for op, meaning in ((1, "no project"), (2, "focus ICBMs"), (3, "focus Missile Submarines"),
+                            (4, "focus the hydrogen bomb")):
             with self.subTest(op=op):
-                self.assertRegex(sgui_header, rf"#\s+{op}\s+focus {meaning}\b")
-                self.assertRegex(gui_header, rf"###.*op {op}\s+focus {meaning}\b")
-                self.assertRegex(doc, rf"\|\s*(`nuclear_program_focus_sgui`)?\s*\|\s*{op}\s*\|\s*focus {meaning}\s*\|")
+                self.assertRegex(sgui_header, rf"#\s+{op}\s+{meaning}\b")
+                self.assertRegex(gui_header, rf"###.*op {op}\s+{meaning}\b")
+                self.assertRegex(doc, rf"\|\s*(`nuclear_program_focus_sgui`)?\s*\|\s*{op}\s*\|\s*{meaning}\s*\|")
 
 
 # ---------------------------------------------------------------------------
@@ -476,43 +490,30 @@ class TestCustodyAndRevolutions(unittest.TestCase):
 
 
 class TestSubmarineUpkeep(unittest.TestCase):
-    """The submarine leg is the dearest to keep: 6 × the size factor a week
-    (spec §4.3, owner call 11; plan D9)."""
+    """The submarine leg is the dearest to keep: its crews and boats, and a part
+    for each warhead (spec §4.3, owner call 11; plan D9)."""
 
     def setUp(self):
         self.values = strip_comments(read(DETERRENCE_VALUES))
 
     def test_the_part(self):
-        body = squash(block(self.values, "nd_upkeep_units_submarines"))
         self.assertEqual("value = 0 if = { limit = { nd_fields_missile_submarines = yes } "
-                         "add = nd_upkeep_units_submarines_fielded }", body)
-        self.assertEqual(squash(block(self.values, "nd_upkeep_units_submarines_fielded")),
-                         "value = nd_upkeep_size_factor multiply = 6")
-        self.assertIn("add = nd_upkeep_units_submarines", squash(block(self.values, "nd_upkeep_units_fixed")))
-
-    def test_the_cap(self):
-        self.assertEqual(constant(self.values, "nd_upkeep_units_cap"), 66)
-        names = ["nd_upkeep_units", "nd_upkeep_weekly_at_ceiling_lowered", "nd_upkeep_weekly_at_ceiling_raised"]
-        names += [f"nd_upkeep_weekly_at_readiness_{r}" for r in range(4)]
-        for name in names:
-            body = squash(block(self.values, name))
-            self.assertIn("max = nd_upkeep_units_cap", body, name)
-            self.assertNotIn("max = 40", body, name)
-
-    def test_the_unit_table(self):
-        header = read(DETERRENCE_VALUES)
-        self.assertRegex(header, r"#\s+missile submarines\s+6 × size factor")
-        self.assertRegex(header, r"#\s+cap\s+66 units")
+                         "add = nd_display_upkeep_submarines_with_weekly }",
+                         squash(block(self.values, "nd_display_upkeep_submarines_weekly")))
+        self.assertEqual(squash(block(self.values, "nd_display_upkeep_submarines_with_weekly")),
+                         "value = nd_stockpile multiply = nd_upkeep_weekly_warhead_at_sea "
+                         "add = nd_upkeep_weekly_submarines_base")
+        for name in ["nd_upkeep_weekly"] + [f"nd_upkeep_weekly_at_readiness_{r}" for r in range(4)]:
+            self.assertIn("add = nd_display_upkeep_submarines_weekly", squash(block(self.values, name)), name)
 
     def test_a_ceiling_counts_its_own_size(self):
         # The submarines' part scales with the arsenal, so a ceiling's preview
         # takes the part at its own size, not the stockpile's.
-        for name, size in (("nd_upkeep_weekly_at_ceiling_lowered", "nd_ceiling_lowered_capped"),
-                           ("nd_upkeep_weekly_at_ceiling_raised", "nd_ceiling_raised_capped")):
+        for name, size in (("nd_upkeep_weekly_at_ceiling_lowered", "nd_taboo_arsenal_at_ceiling_lowered"),
+                           ("nd_upkeep_weekly_at_ceiling_raised", "nd_taboo_ceiling_raised_value")):
             body = squash(block(self.values, name))
-            self.assertIn("subtract = nd_upkeep_units_submarines", body, name)
-            self.assertIn(f"limit = {{ nd_fields_missile_submarines = yes }} add = {{ value = {size} "
-                          "divide = 50 multiply = 0.6 add = 0.4 multiply = 6 }", body, name)
+            self.assertIn("limit = { nd_fields_missile_submarines = yes } add = nd_upkeep_weekly_submarines_base "
+                          f"add = {{ value = {size} multiply = nd_upkeep_weekly_warhead_at_sea }}", body, name)
 
     def test_the_upkeep_hover_names_it(self):
         loc = "\n".join(read(p) for p in LOC.glob("*.yml"))
@@ -529,8 +530,8 @@ PROGRAM_CUSTOM_LOC = ROOT / "common/customizable_localization/nuclear_program_cu
 OVERVIEW_GUI = ROOT / "gui/journal_entry_widgets/nuclear_overview_widget.gui"
 LAYOUT_GUI = ROOT / "gui/journal_entry_widgets/nuclear_layout_widget.gui"
 WEAPON_EVENTS = ROOT / "events/nuclear_weapon_events.txt"
-FOCUS_NAMES = {1: "warheads", 2: "icbms", 3: "submarines"}
-LEGS = {"icbms": 35, "subs": 36}
+FOCUS_NAMES = {1: "warheads", 2: "icbms", 3: "submarines", 4: "hydrogen"}
+LEGS = {"icbms": 35, "subs": 36, "hydrogen": 37}
 
 
 def loc_values():
@@ -550,7 +551,7 @@ def custom_targets(name):
 
 
 class TestFocusRows(unittest.TestCase):
-    """Three choice rows in The Programme, from the first device on, the focus
+    """Four choice rows in The Programme, from the first device on, the focus
     in force tinted, each printing its progress and its months to finish at
     current funding (plan D11)."""
 
@@ -560,18 +561,18 @@ class TestFocusRows(unittest.TestCase):
         self.values = strip_comments(read(EXTRA_VALUES))
         self.loc = loc_values()
 
-    def test_three_rows_behind_the_first_device(self):
+    def test_four_rows_behind_the_first_device(self):
         gate = "GetScriptedGui('nuclear_program_first_device_sgui').IsShown"
         self.assertIn(gate, self.section)
         rows = self.section[self.section.index(gate):]
-        self.assertEqual(rows.count("nd_choice_row = {"), 3)
-        for op in (1, 2, 3):
+        self.assertEqual(rows.count("nd_choice_row = {"), 4)
+        for op in (1, 2, 3, 4):
             with self.subTest(op=op):
                 self.assertIn(f"ScriptValue('nd_display_prog_focus'), '(CFixedPoint){op}'", rows)
                 self.assertIn(f"MakeScopeValue( '(CFixedPoint){op}' )", rows)
                 self.assertIn(f'text = "nd_w_focus_row_{op}"', rows)
                 self.assertIn(f'tooltip = "nd_w_focus_{op}_tt"', rows)
-        self.assertEqual(rows.count("GetScriptedGui('nuclear_program_focus_sgui')"), 3)
+        self.assertEqual(rows.count("GetScriptedGui('nuclear_program_focus_sgui')"), 4)
         sgui = squash(block(strip_comments(read(SGUIS)), "nuclear_program_first_device_sgui"))
         self.assertIn("is_shown = { var:nuclear_weapons_program_first_nuke_done ?= 1 }", sgui)
         self.assertIn("ai_is_valid = { always = no }", sgui)
@@ -587,23 +588,22 @@ class TestFocusRows(unittest.TestCase):
                 self.assertIn(f"limit = {{ nd_focus_is_{FOCUS_NAMES[f]} = yes has_variable = {LIVE} }} add = var:{LIVE}", body)
                 self.assertIn(f"limit = {{ has_variable = {slot} }} add = var:{slot}", body)
                 self.assertIn("max = nuclear_weapon_program_goal_value", body)
+                if f == 1:
+                    continue  # the first bomb has the bar, not a row
                 share = squash(block(self.values, f"nd_display_proj_share_{f}"))
                 self.assertEqual(share, f"value = nd_display_proj_progress_{f} divide = nuclear_weapon_program_goal_value")
 
     def test_months_at_each_focus_rate(self):
-        warheads = squash(block(self.values, "nd_display_proj_monthly_1"))
-        self.assertIn("multiply = nuclear_weapon_program_additional_nuke_progress_multiplier", warheads)
-        self.assertIn("add = modifier:country_nuclear_program_progress_mult", warheads)
-        project = squash(block(self.values, "nd_display_proj_monthly_project"))
-        self.assertNotIn("additional_nuke_progress_multiplier", project)
-        self.assertIn("add = modifier:country_nuclear_program_progress_mult", project)
-        for f, rate in ((1, "nd_display_proj_monthly_1"), (2, "nd_display_proj_monthly_project"),
-                        (3, "nd_display_proj_monthly_project")):
+        monthly = squash(block(self.values, "nd_display_proj_monthly"))
+        self.assertIn("add = modifier:country_nuclear_program_progress_mult", monthly)
+        self.assertNotIn("nd_proj_rate", monthly)
+        for f in (1, 2, 3, 4):
             with self.subTest(focus=f):
                 body = squash(block(self.values, f"nd_display_proj_months_{f}"))
                 self.assertIn("nuclear_program_display_progressing = yes", body)
-                self.assertIn(f"{rate} > 0", body)
-                self.assertIn(f"subtract = nd_display_proj_progress_{f} divide = {rate}", body)
+                self.assertIn(f"nd_display_proj_monthly > 0 nd_proj_rate_{f} > 0", body)
+                self.assertIn(f"subtract = nd_display_proj_progress_{f} divide = nd_display_proj_monthly "
+                              f"divide = nd_proj_rate_{f}", body)
         progressing = squash(block(strip_comments(read(NUKE_TRIGGERS)), "nuclear_program_display_progressing"))
         for clause in ("var:nuclear_weapons_program_funding >= 1",
                        "NOT = { modifier:country_nuclear_program_pause_bool = yes }",
@@ -611,11 +611,11 @@ class TestFocusRows(unittest.TestCase):
             self.assertIn(clause, progressing)
 
     def test_each_row_says_what_holds_it(self):
-        warheads = custom_targets("nd_focus_row_1")
-        # Held whatever the focus: at the ceiling it is why every row stands
-        # still (the 2a review).
-        self.assertEqual(warheads[0][0], "nd_taboo_has_ceiling = yes nd_stockpile >= nd_taboo_effective_ceiling_value")
-        self.assertEqual([k for _, k in warheads], ["nd_focus_row_1_held", "nd_focus_row_1_months", "nd_focus_row_1_stalled"])
+        # The first row is no project at all, so it has no months to print.
+        self.assertIn("nd_w_focus_row_1", self.loc)
+        hydrogen = custom_targets("nd_focus_row_4")
+        self.assertEqual([k for _, k in hydrogen], ["nd_focus_row_4_fielded_before", "nd_focus_row_4_fielded",
+                                                     "nd_focus_row_4_months", "nd_focus_row_4_stalled"])
         icbms = custom_targets("nd_focus_row_2")
         self.assertEqual([k for _, k in icbms], ["nd_focus_row_2_fielded_before", "nd_focus_row_2_fielded",
                                                   "nd_focus_row_2_unavailable", "nd_focus_row_2_months",
@@ -632,9 +632,9 @@ class TestFocusRows(unittest.TestCase):
         self.assertEqual(subs[1][0], "var:nd_subs_fielded ?= 0")
         self.assertEqual(subs[2][0], "has_variable = nd_subs_fielded")
         self.assertEqual(subs[3][0], "nd_proj_subs_available = no")
-        for key in ("nd_focus_row_2_fielded_before", "nd_focus_row_3_fielded_before"):
+        for key in ("nd_focus_row_2_fielded_before", "nd_focus_row_3_fielded_before", "nd_focus_row_4_fielded_before"):
             self.assertNotIn("GetValue", self.loc[key], "a migrated leg holds 0, not a year")
-        for f in (1, 2, 3):
+        for f in (2, 3, 4):
             self.assertEqual(self.loc[f"nd_w_focus_row_{f}"], f"[Country.GetCustom('nd_focus_row_{f}')]")
             self.assertIn(f"ScriptValue('nd_display_proj_share_{f}')|%0", self.loc[f"nd_focus_row_{f}_months"])
             # Tenths, as the time row: under a month never reads 0 (the 2a review).
@@ -642,7 +642,7 @@ class TestFocusRows(unittest.TestCase):
 
     def test_the_rows_fit(self):
         from test_nuclear_layout import MARGIN, ROW, _renderings
-        for f in (1, 2, 3):
+        for f in (1, 2, 3, 4):
             for text in _renderings(f"nd_w_focus_row_{f}"):
                 self.assertLessEqual(len(text) * ROW * MARGIN, 358, text)
 
@@ -664,7 +664,9 @@ class TestProgrammeFollowsFocus(unittest.TestCase):
                             ("je_nuclear_program_widget_next_label", "nd_prog_next_label")):
             self.assertEqual(self.loc[key], f"[Country.GetCustom('{custom}')]")
             triggers = [t for t, _ in custom_targets(custom)]
-            self.assertEqual(triggers, ["nd_focus_is_icbms = yes", "nd_focus_is_submarines = yes", "always = yes"])
+            self.assertEqual(triggers, ["nd_focus_is_icbms = yes", "nd_focus_is_submarines = yes",
+                                        "nd_focus_is_hydrogen = yes",
+                                        "NOT = { var:nuclear_weapons_program_first_nuke_done ?= 1 }", "always = yes"])
         for key in ("je_nuclear_program_widget_rate_tt", "je_nuclear_program_widget_next_tt"):
             self.assertIn("GetCustom('nd_prog_focus_object')", self.loc[key])
         self.assertNotIn("a warhead takes", self.loc["je_nuclear_program_widget_next_tt"])
@@ -679,8 +681,7 @@ class TestProgrammeFollowsFocus(unittest.TestCase):
 
     def test_the_rate_note_names_the_projects_rate(self):
         keys = [k for _, k in custom_targets("nuclear_program_rate_note")]
-        self.assertLess(keys.index("nuclear_program_rate_note_project"), keys.index("nuclear_program_rate_note_series"))
-        self.assertIn("additional_nuke_progress_multiplier", self.loc["nuclear_program_rate_note_project"])
+        self.assertLess(keys.index("nuclear_program_rate_note_project"), keys.index("nuclear_program_rate_note_no_project"))
 
     def test_status_codes(self):
         body = squash(block(self.effects, "nuclear_program_refresh_state_effect"))
@@ -702,7 +703,7 @@ class TestProgrammeFollowsFocus(unittest.TestCase):
 
     def test_the_overview_and_the_status_line_know_the_projects(self):
         overview = read(OVERVIEW_GUI)
-        for code in (9, 10):
+        for code in (9, 10, 11):
             with self.subTest(code=code):
                 self.assertIn(f"ScriptValue('nuclear_program_display_state'), '(CFixedPoint){code}' )]\"\n"
                               "\t\t\t\t\t\t\t\t\ttexture = \"gfx/interface/icons/nuclear_icons/programme_developing.dds\"",
@@ -710,7 +711,8 @@ class TestProgrammeFollowsFocus(unittest.TestCase):
                 self.assertIn(f"text = \"je_nuclear_ov_prog_{code}\"", overview)
                 self.assertTrue(self.loc[f"je_nuclear_ov_prog_{code}"])
         status = custom_targets("nuclear_program_status_line")
-        for code, key in ((9, "nuclear_program_status_project_icbms"), (10, "nuclear_program_status_project_subs")):
+        for code, key in ((9, "nuclear_program_status_project_icbms"), (10, "nuclear_program_status_project_subs"),
+                          (11, "nuclear_program_status_project_hydrogen")):
             self.assertIn((f"has_variable = nuclear_program_last_status var:nuclear_program_last_status = {code}", key), status)
         short = custom_targets("nuclear_program_next_short")
         self.assertEqual([k for _, k in short], ["nuclear_program_next_short_estimate", "nuclear_program_next_short_project",
@@ -752,7 +754,8 @@ class TestNotices(unittest.TestCase):
 
     def test_the_headline_once_per_leg(self):
         messages = strip_comments(read(MESSAGES))
-        migration = strip_comments(read(DETERRENCE_EFFECTS))
+        migration = (strip_comments(read(DETERRENCE_EFFECTS))
+                     + strip_comments(read(ROOT / "common/scripted_effects/nuclear_plutonium_effects.txt")))
         for leg in LEGS:
             with self.subTest(leg=leg):
                 flat = squash(block(self.effects, f"nd_leg_notices_{leg}"))
@@ -774,8 +777,8 @@ class TestNotices(unittest.TestCase):
                 self.assertRegex(flat, r'event_image = \{ texture = "gfx/event_pictures/\w+\.dds" \}')
                 self.assertIn("trigger = { THIS = scope:nd_leg_fielder }", flat)
                 # .35's flavor splits as its text does (the 2a review).
-                flavors = ("f_own", "f_world") if event == 35 else ("f",)
-                for part in ("t", "d_own", "d_own_held", "d_world", "a", "b") + flavors:
+                flavors = ("f",) if event == 36 else ("f_own", "f_world")
+                for part in ("t", "d_own", "d_world", "a", "b") + flavors:
                     self.assertIn(f"nuclear_weapon_events.{event}.{part}", self.loc)
                 self.assertEqual(flat.count("option = {"), 2)
                 self.assertEqual(flat.count("default_option = yes"), 2)
@@ -793,11 +796,10 @@ class TestCeilingSaysWarheadsOnly(unittest.TestCase):
         loc = loc_values()
         hover = loc["nd_taboo_w_ceiling_tt"]
         self.assertNotIn("the program builds nothing", hover)
-        self.assertIn("no warheads", hover)
-        self.assertIn("delivery project", hover)
+        self.assertIn("No warheads are built", hover)
+        self.assertIn("a project goes on", hover)
         self.assertIn("Warhead production is held", loc["nuclear_program_status_held"])
-        self.assertIn("delivery project", loc["je_nuclear_how_programme"])
-        self.assertIn("focus", loc["je_nuclear_how_programme"])
+        self.assertIn("An arsenal ceiling stops only new warheads", loc["je_nuclear_how_programme"])
 
 
 # ---------------------------------------------------------------------------
@@ -806,8 +808,8 @@ class TestCeilingSaysWarheadsOnly(unittest.TestCase):
 BUTTONS = ROOT / "common/scripted_buttons/nuclear_program_buttons.txt"
 # The log's reason words, in the order §4.5 tries them (the tie rule's two
 # outcomes sit where steps 3 and 4 meet).
-AI_FOCUS_REASONS = ("range_first", "range_urgent", "warheads_short", "tie_range",
-                    "tie_submarines", "range_half", "submarines_survival", "range_some", "warheads")
+AI_FOCUS_REASONS = ("hydrogen_first", "range_first", "tie_range",
+                    "tie_submarines", "range_half", "submarines_survival", "range_some", "no_project")
 
 
 class TestRangeScore(unittest.TestCase):
@@ -899,19 +901,11 @@ class TestFocusOrder(unittest.TestCase):
         o = self.order
         has_range = "local_var:nd_rf_range > 0"
         # 1. Range first when the bombers reach nobody who matters.
-        self.assertIn(f"if = {{ limit = {{ {has_range} var:nd_ai_range_score >= 1 }} "
+        # 0. The hydrogen bomb (2026-12-31): it halves the ICBMs' time and cuts every warhead's plutonium.
+        self.assertIn("if = { limit = { nd_proj_hydrogen_available = yes } "
+                      "nd_ai_focus_pick = { F = 4 REASON = hydrogen_first } }", o)
+        self.assertIn(f"else_if = {{ limit = {{ {has_range} var:nd_ai_range_score >= 1 }} "
                       "nd_ai_focus_pick_range = { REASON = range_first } }", o)
-        # 2. Warheads below half the desired stockpile, unless at war or in a
-        # crisis with a country out of reach, and never while a ceiling would
-        # hold them: arms control binds warheads only, so the walk goes on to
-        # delivery (the 2a review; spec §2).
-        self.assertIn("else_if = { limit = { has_variable = nuclear_weapon_stockpile "
-                      "var:nuclear_weapon_stockpile < nd_ai_focus_warheads_first "
-                      "NOT = { AND = { nd_taboo_has_ceiling = yes "
-                      "nd_stockpile >= nd_taboo_effective_ceiling_value } } } "
-                      f"if = {{ limit = {{ {has_range} local_var:nd_rf_urgent > 0 }} "
-                      "nd_ai_focus_pick_range = { REASON = range_urgent } } "
-                      "else = { nd_ai_focus_pick = { F = 1 REASON = warheads_short } } }", o)
         # 3 and 4 together: the tie rule.
         self.assertIn(f"else_if = {{ limit = {{ {has_range} var:nd_ai_range_score >= nd_ai_range_score_for_range "
                       "local_var:nd_rf_want_subs = 1 } "
@@ -926,21 +920,18 @@ class TestFocusOrder(unittest.TestCase):
         # 5. Range when the score is above 0.
         self.assertIn(f"else_if = {{ limit = {{ {has_range} var:nd_ai_range_score > 0 }} "
                       "nd_ai_focus_pick_range = { REASON = range_some } }", o)
-        # 6. Otherwise warheads.
-        self.assertIn("else = { nd_ai_focus_pick = { F = 1 REASON = warheads } }", o)
+        # 6. Otherwise nothing: its Works build the warheads.
+        self.assertIn("else = { nd_ai_focus_pick = { F = 1 REASON = no_project } }", o)
 
     def test_the_constants(self):
         values = strip_comments(read(DETERRENCE_VALUES))
         self.assertEqual(constant(values, "nd_ai_range_score_for_range"), 0.5)
-        self.assertEqual(constant(values, "nd_ai_focus_warheads_share"), 0.5)
-        first = squash(block(values, "nd_ai_focus_warheads_first"))
-        self.assertEqual(first, "value = nuclear_ai_desired_stockpile multiply = nd_ai_focus_warheads_share")
 
     def test_never_range_at_zero(self):
         # Every range pick but the urgent one tests the score above 0 (1, 0.5
         # or > 0); an urgent country is out of reach, so its score is above 0.
         picks = re.findall(r"nd_ai_focus_pick_range = \{", self.order)
-        self.assertEqual(len(picks), 5)
+        self.assertEqual(len(picks), 4)
         walk = squash(every_country_blocks(self.effect)[0])
         missed = walk[walk.index("limit = { nd_ai_range_out_of_reach"):]
         self.assertIn("if = { limit = { nd_ai_range_urgent = { AI = scope:nd_rf_self } } "
@@ -949,7 +940,7 @@ class TestFocusOrder(unittest.TestCase):
     def test_submarines_as_range_only_with_every_coast(self):
         body = self.body
         self.assertIn("set_local_variable = { name = nd_rf_range value = 0 } "
-                      "if = { limit = { nd_proj_subs_available = yes local_var:nd_rf_coastal > 0 "
+                      "if = { limit = { nd_proj_subs_available = yes nd_ai_can_afford_submarines = yes local_var:nd_rf_coastal > 0 "
                       "OR = { local_var:nd_rf_inland = 0 NOT = { nd_proj_icbms_available = yes } } } "
                       "set_local_variable = { name = nd_rf_range value = 3 } } "
                       "else_if = { limit = { nd_proj_icbms_available = yes } "
@@ -960,7 +951,7 @@ class TestFocusOrder(unittest.TestCase):
                       "else = { change_local_variable = { name = nd_rf_inland add = 1 } }", walk)
 
     def test_submarines_for_survival(self):
-        self.assertIn("if = { limit = { nd_proj_subs_available = yes OR = { "
+        self.assertIn("if = { limit = { nd_proj_subs_available = yes nd_ai_can_afford_submarines = yes OR = { "
                       "nd_ai_vulnerable_to_main_rival = yes "
                       "AND = { has_variable = nd_main_rival_accuracy_mult var:nd_main_rival_accuracy_mult > 1 } } } "
                       "set_local_variable = { name = nd_rf_want_subs value = 1 } }", self.body)
@@ -984,7 +975,8 @@ class TestFocusOrder(unittest.TestCase):
         # Only a change: an unchanged focus parks and reloads nothing.
         self.assertIn("AND = { local_var:nd_rf_pick = 1 NOT = { nd_focus_is_warheads = yes } } "
                       "AND = { local_var:nd_rf_pick = 2 NOT = { nd_focus_is_icbms = yes } } "
-                      "AND = { local_var:nd_rf_pick = 3 NOT = { nd_focus_is_submarines = yes } }", pick)
+                      "AND = { local_var:nd_rf_pick = 3 NOT = { nd_focus_is_submarines = yes } } "
+                      "AND = { local_var:nd_rf_pick = 4 NOT = { nd_focus_is_hydrogen = yes } }", pick)
         pick_range = squash(block(self.effects, "nd_ai_focus_pick_range"))
         self.assertIn("if = { limit = { local_var:nd_rf_range = 3 } nd_ai_focus_pick = { F = 3 REASON = $REASON$ } } "
                       "else = { nd_ai_focus_pick = { F = 2 REASON = $REASON$ } }", pick_range)
@@ -999,23 +991,21 @@ class TestFundingAiChance(unittest.TestCase):
         self.up = squash(block(block(buttons, "increase_funding_nuclear_program"), "ai_chance"))
         self.down = squash(block(block(buttons, "decrease_funding_nuclear_program"), "ai_chance"))
 
-    def test_plus_35_with_a_project(self):
-        self.assertIn("if = { limit = { nd_focus_is_project = yes } add = 35 }", self.up)
+    def test_both_buttons_follow_the_funding_wanted(self):
+        # Last in each block, so no other term lifts it again.
+        self.assertTrue(self.up.endswith("if = { limit = { nuclear_program_ai_funded = yes } multiply = 0 }"), self.up)
+        self.assertTrue(self.down.endswith("if = { limit = { nuclear_program_ai_overfunded = yes } value = 100 }"), self.down)
+        for body in (self.up, self.down):
+            self.assertNotIn("nuclear_ai_desired_stockpile", body)
+
+    def test_the_funding_wanted(self):
+        wanted = squash(block(strip_comments(read(EXTRA_VALUES)), "nuclear_ai_funding_wanted"))
+        self.assertEqual(wanted, "value = 0 if = { limit = { var:nuclear_weapons_program_first_nuke_done = 0 } "
+                                 "if = { limit = { nuclear_ai_stockpile_cap >= 1 } value = nuclear_ai_first_bomb_funding } } "
+                                 "else_if = { limit = { nd_focus_is_project = yes } "
+                                 "value = 1 if = { limit = { nd_has_plausible_attacker = yes } value = 3 } }")
         trigger = squash(block(strip_comments(read(NUKE_TRIGGERS)), "nd_focus_is_project"))
         self.assertEqual(trigger, "has_variable = nd_prog_focus")
-
-    def test_the_stockpile_terms_skipped_then(self):
-        self.assertIn("limit = { var:nuclear_weapon_stockpile >= nuclear_ai_desired_stockpile "
-                      "nd_focus_is_warheads = yes } add = -45", self.up)
-        self.assertIn("limit = { var:nuclear_weapon_stockpile >= nuclear_ai_desired_stockpile "
-                      "nd_focus_is_warheads = yes } add = 35", self.down)
-        self.assertIn("limit = { var:nuclear_weapon_stockpile > nuclear_ai_desired_stockpile "
-                      "nd_focus_is_warheads = yes } add = 15", self.down)
-
-    def test_the_cap_is_focus_aware(self):
-        self.assertIn("limit = { nuclear_program_ai_at_stockpile_cap = yes } multiply = 0", self.up)
-        cap = squash(block(strip_comments(read(NUKE_TRIGGERS)), "nuclear_program_ai_at_stockpile_cap"))
-        self.assertIn("nd_focus_is_warheads = yes", cap)
 
 
 class TestAiFocusLog(unittest.TestCase):
@@ -1078,8 +1068,7 @@ class TestReviewFixes2a(unittest.TestCase):
         self.assertEqual(int(m.group(1)), int(weekly.group(1)) * 12)
 
     def test_every_month_the_panel_prints_is_a_calendar_month(self):
-        for name in ("nuclear_program_display_monthly_progress", "nd_display_proj_monthly_1",
-                     "nd_display_proj_monthly_project"):
+        for name in ("nuclear_program_display_monthly_progress", "nd_display_proj_monthly"):
             with self.subTest(value=name):
                 self.assertIn("multiply = nuclear_program_pulse_month_factor", squash(block(self.values, name)))
         floor = squash(block(self.values, "nuclear_program_display_weekly_progress_floor"))
@@ -1088,15 +1077,11 @@ class TestReviewFixes2a(unittest.TestCase):
         self.assertIn("divide = nuclear_program_display_weekly_progress_floor divide = 4 "
                       "divide = nuclear_program_pulse_month_factor", months)
 
-    def test_the_upkeep_cap_from_its_script_value(self):
-        values = strip_comments(read(DETERRENCE_VALUES))
-        weekly = squash(block(values, "nd_upkeep_weekly"))
-        divisor = re.search(r"value = gdp divide = (\d+) multiply = nd_upkeep_units", weekly).group(1)
-        cap = squash(block(values, "nd_display_upkeep_cap_gdp_pct"))
-        self.assertEqual(cap, f"value = nd_upkeep_units_cap multiply = 52 multiply = 100 divide = {divisor}")
+    def test_the_upkeep_hover_splits_staff_and_goods(self):
         tt = self.loc["nd_w_upkeep_tt"]
-        self.assertIn("ScriptValue('nd_display_upkeep_cap_gdp_pct')|1]%", tt)
-        self.assertNotIn("two and a half", tt)
+        for name in ("nd_display_upkeep_staff", "nd_display_upkeep_staff_weekly", "nd_display_upkeep_goods_weekly"):
+            self.assertIn(f"ScriptValue('{name}')|D]", tt)
+        self.assertNotIn("GDP", tt)
 
     def test_status_4_follows_the_hold_in_force(self):
         """The hold in force (the modifier, on a Warheads focus), except in a
@@ -1127,11 +1112,8 @@ class TestReviewFixes2a(unittest.TestCase):
         for n in ("35", "36"):
             with self.subTest(event=n):
                 desc = squash(block(block(events, f"nuclear_weapon_events.{n}"), "desc"))
-                self.assertLess(desc.index(f"nuclear_weapon_events.{n}.d_own_held"),
-                                desc.index(f"nuclear_weapon_events.{n}.d_own "))
-                self.assertIn("THIS = scope:nd_leg_fielder nd_taboo_has_ceiling = yes "
-                              "nd_stockpile >= nd_taboo_effective_ceiling_value", desc)
-                self.assertIn("at its ceiling", self.loc[f"nuclear_weapon_events.{n}.d_own_held"])
+                self.assertIn(f"nuclear_weapon_events.{n}.d_own ", desc)
+                self.assertNotIn("nd_taboo_has_ceiling", desc)
         flavor = squash(block(block(events, "nuclear_weapon_events.35"), "flavor"))
         self.assertIn("trigger = { THIS = scope:nd_leg_fielder } desc = nuclear_weapon_events.35.f_own", flavor)
         self.assertIn("desc = nuclear_weapon_events.35.f_world", flavor)
@@ -1140,17 +1122,16 @@ class TestReviewFixes2a(unittest.TestCase):
         how = self.loc["je_nuclear_how_programme"]
         self.assertNotIn("for good", how)
         self.assertNotIn("ten times", how)
-        self.assertIn("ScriptValue('nuclear_weapon_program_additional_nuke_progress_multiplier')", how)
         self.assertIn("Nuclear Disarmament", how)
         funding = self.loc["je_nuclear_program_widget_funding_tt"]
         self.assertNotIn("warhead progress a month", funding)
         self.assertIn("GetCustom('nd_prog_focus_object')", funding)
-        self.assertIn("ScriptValue('nuclear_weapon_program_additional_nuke_progress_multiplier')", funding)
+        self.assertIn("It never builds warheads after the first", funding)
 
     def test_the_project_buttons_say_one_thing(self):
         """Op 3's hover lists eight requirement lines; the rows' own hovers say
         a project's progress is kept and no ceiling holds it."""
-        for op in (2, 3):
+        for op in (2, 3, 4):
             with self.subTest(op=op):
                 self.assertEqual(self.loc[f"nd_tt_focus_set_{op}"].count(". "), 0)
 
@@ -1275,30 +1256,6 @@ class TestFocusTermsMatchScript(unittest.TestCase):
                             + " multiply = -1 add = 1 multiply = 100")
                 self.assertEqual(squash(block(self.values, f"nd_survivability_target_with_{leg}")), expected)
 
-    def test_the_forgone_warheads(self):
-        rate = squash(block(self.extra, "nd_display_warheads_monthly"))
-        self.assertEqual(rate, "value = nd_display_proj_monthly_1 divide = nuclear_weapon_program_goal_value "
-                               "max = nd_display_warheads_monthly_cap")
-        cap = squash(block(self.extra, "nd_display_warheads_monthly_cap"))
-        self.assertEqual(cap, "value = nuclear_weapon_program_max_per_week multiply = 52 divide = 12")
-        for n in (2, 3):
-            with self.subTest(n=n):
-                body = squash(block(self.extra, f"nd_proj_forgone_warheads_{n}"))
-                self.assertTrue(body.startswith(f"value = nd_display_proj_months_{n} "
-                                                "multiply = nd_display_warheads_monthly"), body)
-                self.assertIn("max = nd_display_ceiling_room", body)
-        room = squash(block(self.extra, "nd_display_ceiling_room"))
-        self.assertIn("limit = { nd_taboo_has_ceiling = yes } value = nd_taboo_effective_ceiling_value "
-                      "subtract = nd_stockpile", room)
-
-    def test_the_submarine_upkeep_at_fielding(self):
-        self.assertIn("add = nd_upkeep_units_submarines_fielded",
-                      squash(block(self.values, "nd_upkeep_units_submarines")))
-        self.assertEqual(squash(block(self.values, "nd_upkeep_units_submarines_fielded")),
-                         "value = nd_upkeep_size_factor multiply = 6")
-        self.assertEqual(squash(block(self.values, "nd_display_upkeep_submarines_with_weekly")),
-                         "value = gdp divide = 100000 multiply = nd_upkeep_units_submarines_fielded min = 0")
-
     def test_the_reach_counts_are_stored_weekly_and_at_fielding(self):
         effects = strip_comments(read(DETERRENCE_EFFECTS))
         refresh = squash(block(effects, "nd_reach_refresh"))
@@ -1336,13 +1293,13 @@ class TestFocusHovers(unittest.TestCase):
         self.assertEqual(grants["nd_w_focus_grants_fielded"], "nd_has_icbm_leg = yes")
         text = self.loc["nd_w_focus_grants_2"]
         for value in ("nd_display_survivability_target", "nd_survivability_target_with_icbms",
-                      "nd_display_reach_count_now", "nd_display_reach_count_every", "nd_proj_forgone_warheads_2"):
+                      "nd_display_reach_count_now", "nd_display_reach_count_every"):
             self.assertIn(f"ScriptValue('{value}')", text)
         subs = [key for _, key in custom_targets("nd_focus_grants_3")]
         self.assertEqual(subs[-1], "nd_w_focus_grants_3")
         text = self.loc["nd_w_focus_grants_3"]
         for value in ("nd_display_survivability_target", "nd_survivability_target_with_submarines",
-                      "nd_display_reach_count_now", "nd_display_reach_count_with_subs", "nd_proj_forgone_warheads_3"):
+                      "nd_display_reach_count_now", "nd_display_reach_count_with_subs"):
             self.assertIn(f"ScriptValue('{value}')", text)
         # The submarines' upkeep in money, as the Upkeep row's hover gives it (D16).
         self.assertIn("ScriptValue('nd_display_upkeep_submarines_with_weekly')|D]", text)
@@ -1356,7 +1313,7 @@ class TestFocusHovers(unittest.TestCase):
             self.assertIn(key, self.loc)
 
     def test_each_hover_fits(self):
-        for key in ("nd_w_focus_1_tt", "nd_w_focus_2_tt", "nd_w_focus_3_tt"):
+        for key in ("nd_w_focus_1_tt", "nd_w_focus_2_tt", "nd_w_focus_3_tt", "nd_w_focus_4_tt"):
             with self.subTest(key=key):
                 self.assertLess(len(composed(key, self.loc)), 500, composed(key, self.loc))
 
@@ -1382,7 +1339,6 @@ class TestReviewFixes2b(unittest.TestCase):
                 text = self.loc[f"nd_w_focus_grants_{n}_uncounted"]
                 self.assertNotIn("reach_count", text)
                 self.assertIn(f"ScriptValue('{after}')", text)
-                self.assertIn(f"ScriptValue('nd_proj_forgone_warheads_{n}')", text)
                 self.assertIn("next weekly update", text)
 
     def test_no_coast_prints_no_figures(self):

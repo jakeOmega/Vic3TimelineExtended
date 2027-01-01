@@ -31,11 +31,10 @@
  te_ls_told.7.t:0 "London's Answer to India"
  te_ls_told.7.d_partition:0 "We are independent, and we are not whole. Sindh, the northwest frontier, Baluchistan, the western Punjab and eastern Bengal are Pakistan now. Lahore is theirs and Amritsar is ours. Pakistan claims Kashmir as well. The army is being divided regiment by regiment, and the roads of the Punjab are full of people walking in both directions."
  te_ls_told.7.d_dominion:0 "London has made India a dominion, in one piece. We govern ourselves at home under the king, and the viceroy stays on as governor-general. The Muslim League had asked for a country of its own and has been told no. In the Punjab and in Bengal its people are in the streets." # REVIEWED 2026-12-30 (faith_scene): names the party and the people the event is about, not the reader's faith
- te_ls_told.7.d_wait:0 "London has put off our independence. The viceroy read the statement on the radio, and it gave no date. The Congress and the Muslim League agree on very little, and both call it a broken promise. London says that it will look at the question again in a year." # REVIEWED 2026-12-30 (faith_scene): names the party and the people the event is about, not the reader's faith
+ te_ls_told.7.d_groups:0 "We are independent, and we are whole. London has taken the plan that our leaders agreed to. Three groups of provinces will govern themselves, one of them in the northwest and one in the east, and Delhi keeps defense, foreign affairs and the railways. The Muslim League has given up Pakistan for it, and the Congress has given up a strong government. British battalions stay in the cities while the constitution is written." # REVIEWED 2027-01-01 (faith_scene): names the party and the people the event is about, not the reader's faith
  te_ls_told.7.f_partition:0 "Division of movable property, office of the deputy commissioner.\nTypewriters, nine: five and four.\nHat pegs, twelve: eight and four.\nEncyclopedia: volumes A to K to them, the rest to us.\nCeiling fans: stay where they are.\nThe large table can't be divided. A carpenter has been asked for his opinion.\nThe clerk, Mr. Sen, comes from the other side and wishes to stay. He isn't on either list. He has typed both of them."
  te_ls_told.7.f:0 "\"Did you hear it?\"\n\"The radio was on. The dog barked through the middle.\"\n\"Was there a date?\"\n\"That was where the dog barked.\"\nThey asked the man at the tea stall, who had heard all of it. He wiped two glasses and thought about it. There had been a great deal about responsibility, he said, and something about the king. He hadn't heard a date either, and he had been listening for one."
  te_ls_told.7.a:0 "We'll count what we have and start to govern it."
- te_ls_told.7.b:0 "A year, then. We'll hold them to it."
  te_ls_told.8.t:0 "The Dutch Reply"
  te_ls_told.8.d_signed:0 "The Dutch have signed. They recognize our republic on Java and Sumatra, and there will be no fighting for two years. The ports that the British held go back to them. We are to join a union under their crown, and no two of our ministers agree about what that means."
  te_ls_told.8.d_refused:0 "The Dutch have refused to sign. They have taken over the ports from the British, and they claim Java and Sumatra for themselves. Their generals talk about the plantations as though they had already counted the sacks. There is no truce."
@@ -154,6 +153,12 @@
  te_ls_told.28.f:0 "In Saigon the street signs came down on a Monday. The workmen had the new plates in a handcart. A lady in slippers came out to the pavement and asked them where she lived now. They looked through the whole cart and couldn't find her street. For the moment she was to go on living there, the foreman said, and they would bring the name on Wednesday. She asked what she should tell the milkman. He said to tell him Wednesday, too."
  te_ls_told.28.a:0 "One country, from the Chinese border to the Mekong."
  te_ls_told.28.b:0 "Phnom Penh, then. Pack the files."
+ te_ls_told.29.t:0 "The Landing Is Over"
+ te_ls_told.29.d_won:0 "The British have stopped firing and are going home. United Nations soldiers in blue helmets will stand between us until the last of them has sailed. A good part of Port Said's harbor quarter has burned down. The canal is still ours."
+ te_ls_told.29.d_lost:0 "The British didn't stop at Port Said. They hold both banks of the canal down to Suez, and an office of theirs collects the tolls. Our army is on the road to Cairo and hasn't been attacked there. London says that it will talk to a government that it can trust, and it hasn't said who should be in it."
+ te_ls_told.29.f:0 "The diver from the salvage company had a list of wrecks and a school map to mark them on. The harbor master's clerk went through it with him. This one was a dredger. That one was a ferry, and her captain would like to have the bell. The third was no wreck at all, only a crane that had been in the water since before the war. \"Shall we leave that?\" asked the diver. The clerk said that if they were lifting things anyway, he had been writing to people about that crane for eleven years."
+ te_ls_told.29.a:0 "Clear the wrecks and open it to everyone."
+ te_ls_told.29.b:0 "They've taken it once. They can lose it again."
  te_ls_told_tt_play_iran:0 "Tabriz and Mahabad are part of Iran again, and Iran is the country we govern now."
  te_ls_told_tt_under_iran:0 "We are a protectorate of Iran."
  te_ls_told_tt_under_moscow:0 "We are a protectorate of the Soviet Union."
@@ -189,3 +194,5 @@
  te_ls_told_tt_us_nothing:0 "The United States sends nothing. If nobody else helps us, our government loses ground each month."
  te_ls_told_tt_south_joined:0 "Vietnam holds everything that the government in the south held."
  te_ls_told_tt_only_cambodia:0 "We keep Cambodia. Everything that we held in the Mekong belongs to Vietnam."
+ te_ls_told_tt_suez_won:0 "The British leave Egypt. The Suez Canal and its tolls stay ours."
+ te_ls_told_tt_suez_lost:0 "Britain holds the Suez Canal and takes its tolls."

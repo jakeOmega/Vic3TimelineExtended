@@ -10,7 +10,8 @@ Logged once a game to `debug.log`.
 | Self-check | When it logs | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
 | `aw_base_goods` | a month after a country with new bases was told what they buy | an Air Base carries the extra aeroplanes of forming wings | the building doesn't read a script-added `goods_input_aeroplanes_mult` | bill wings by `add_treasury` from `te_aw_cost_week`, and drop the `te_aw_buys_*` modifiers |
-| `aw_ai_bases` | three years after an AI country first ordered an Air Base | half the AI countries that ordered one have one | the engine drops or never builds what script orders | give the levels with `create_building` and charge the treasury |
+| `aw_ai_bases` | three years after an AI country first ordered an Air Base | half the AI countries that ordered one have one | the level script builds and pays for doesn't stay, or a save from before 2026-12-31 still counts orders its queue dropped (12 of 26 then) | read in a save whether the level was made or taken down again |
+| `shortage_readable` | up to three times a game, when an Air Base at least half staffed is short of a good | script can read how far a shortage cuts a building's output, through `state_te_aw_base_add`, so the Strategic Reserve could correct a withdrawal for it | a `TE_AW_SHORTAGE no cut read` line whose `panel penalty`, just before it, is above 0.05: script can't see the cut. At or near 0 the shortage was too mild to cut anything, which is no fault. (Five OK in two 1946 games on 2026-12-31, at penalties of 0.247 to 0.472, and one at 0.000 that read 3% over: the method works) | item 2 below: count a base's shortage from `market_goods_shortage_ratio` instead |
 | `aw_devastation` | a week after the first raid that should leave 2 points or more | the state is at least a point more devastated | `add_devastation` ignores a computed value | five literal steps, as `te_aw_kill_people` has |
 
 ## To look at
@@ -41,3 +42,5 @@ Logged once a game to `debug.log`.
 11. **An older save.** One saved mid-raid keeps its order: the whole old share on that mission, the others at 0%.
 12. **The bases keep their staff** (2026-12-31). In an AI game of the 2026 start, `te_aw_supply_share` for China and France passes 0.9
    after three months and stays there; it fell back to 0.26 and 0.20 before the jobs were made attractive.
+13. **A shut reactor.** With the order on and a plant in reach, the plant makes no electricity (its throughput reads 0 or less, bonuses
+    aside), and it starts again within two months of the order's end.

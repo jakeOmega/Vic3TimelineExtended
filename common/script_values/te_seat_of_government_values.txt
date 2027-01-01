@@ -1,0 +1,131 @@
+﻿# The Seat of Government (te_seat_of_government_effects.txt): what it buys.
+# Scope: country.
+
+# Fine art, in units a week. A system that wants its cost paid in art adds its
+# own line here.
+te_seat_art_units = {
+	value = ch_programs_art_units
+	min = 0
+}
+
+# A throughput bonus scales a building's purchases too (Great Britain bought
+# 1.01 times its order in the 1946 test game of 2026-12-31), so each order is
+# divided by it.
+te_seat_throughput_factor = {
+	value = 1
+	capital ?= {
+		b:building_te_seat_of_government ?= { add = modifier:building_throughput_add }
+	}
+	min = 0.1
+}
+
+# The multiplier on te_seat_art_purchase. The method's own line is 1 unit, so -1
+# is no purchase at all.
+te_seat_art_mult = {
+	value = te_seat_art_units
+	divide = te_seat_throughput_factor
+	subtract = 1
+}
+
+# The nuclear deterrent's goods, in sets a week (nuclear_deterrence_values.txt,
+# UPKEEP). The method's four lines are one set.
+te_seat_nuclear_sets_wanted = {
+	value = 0
+	if = {
+		limit = { nd_posture_in_force = yes }
+		add = nd_upkeep_goods_sets
+	}
+	min = 0
+}
+
+te_seat_nuclear_mult = {
+	value = te_seat_nuclear_sets_wanted
+	divide = te_seat_throughput_factor
+	subtract = 1
+}
+
+# A nuclear program's goods, in sets a week (nuclear_program_goods_sets). The
+# method's engines, tools and electricity are one set; its steel is one of the
+# deterrent's sets, which holds as much, so steel has a modifier of its own with
+# no 1 to take off (te_seat_nuclear_purchase carries it).
+te_seat_program_steel_mult = {
+	value = nuclear_program_goods_sets
+	divide = te_seat_throughput_factor
+}
+
+te_seat_program_mult = {
+	value = te_seat_program_steel_mult
+	subtract = 1
+}
+
+# The deterrent's sets it really buys: the last order, at the building's staffing. None
+# without the building, or once the variable is gone.
+te_seat_nuclear_sets_bought = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seat_nuclear_sets }
+		capital ?= {
+			b:building_te_seat_of_government ?= { add = occupancy }
+		}
+		multiply = var:te_seat_nuclear_sets
+	}
+	min = 0
+}
+
+# Aerosol Injection's goods, in sets a week (gw_aerosol_sets_wanted). The method's
+# sulfur and aeroplanes are one set; the oil and engines have a modifier of their
+# own with no 1 to take off, as a program's steel does.
+te_seat_haze_fuel_mult = {
+	value = gw_aerosol_sets_wanted
+	divide = te_seat_throughput_factor
+}
+
+te_seat_haze_mult = {
+	value = te_seat_haze_fuel_mult
+	subtract = 1
+}
+
+# A world event's goods while we host one, in sets a week (ch_we_sets_now), split
+# the same way: the glass and services are one set, the steel and art add on.
+te_seat_event_art_mult = {
+	value = ch_we_sets_now
+	divide = te_seat_throughput_factor
+}
+
+te_seat_event_mult = {
+	value = te_seat_event_art_mult
+	subtract = 1
+}
+
+# An Antarctic station's goods and the bomb shelters', each at its own sets a week.
+# They have no line of their own, so nothing to take off.
+te_seat_station_sets = {
+	value = 0
+	if = {
+		limit = { te_antarctic_has_station = yes }
+		add = te_antarctic_station_sets
+	}
+}
+
+te_seat_station_mult = {
+	value = te_seat_station_sets
+	divide = te_seat_throughput_factor
+}
+
+te_seat_shelter_sets = {
+	value = 0
+	if = {
+		limit = { has_modifier = nd_taboo_civil_defence }
+		add = nd_taboo_shelter_sets
+	}
+}
+
+te_seat_shelter_mult = {
+	value = te_seat_shelter_sets
+	divide = te_seat_throughput_factor
+}
+
+te_seat_civil_sets_wanted = {
+	value = te_seat_station_mult
+	add = te_seat_shelter_mult
+}

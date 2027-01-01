@@ -260,6 +260,25 @@ class ModernStartNations(unittest.TestCase):
                                                    f"\t\tNAND = {{\n{asked}\t\t}}")
             self.assertEqual(spelled, block(copy, trigger))
 
+    # The main mod's tag for a nation that opens on the map under vanilla's
+    SAME_NATION = {"BHA": "BHT", "NUS": "IDN", "ZHO": "CHI"}
+
+    def test_no_country_can_form_the_nation_it_is(self):
+        """The owner's China could form "China" in January 2026 (2026-12-31). The game hides only a country's own tag."""
+        names = {}
+        vanilla = json.loads((REPO / "vanilla_parsed/localization_english.json").read_text(encoding="utf-8"))
+        names.update({key: text for key, text in vanilla.items() if re.fullmatch("[A-Z]{3}", key)})
+        for root in (REPO, MOD):
+            for path in (root / "localization/english").rglob("*.yml"):
+                names.update(re.findall(r'^ ([A-Z]{3}):\d* "(.*?)"', path.read_text(encoding="utf-8-sig"), re.M))
+        states = "".join(path.read_text(encoding="utf-8-sig") for path in (MOD / "common/history/states").glob("*.txt"))
+        on_map = {names[tag]: tag for tag in set(re.findall(r"country = c:(\w+)", states))}
+        formable = set(json.loads((REPO / "vanilla_parsed/common/country_formation.json").read_text(encoding="utf-8")))
+        main = (REPO / "common/country_formation/te_formable_countries.txt").read_text(encoding="utf-8-sig")
+        formable.update(re.findall(r"^([A-Z]{3}) = \{", main, re.M))
+        same = {tag: on_map[names[tag]] for tag in formable if on_map.get(names[tag], tag) != tag}
+        self.assertEqual(self.SAME_NATION, same)
+
     def test_no_union_takes_in_its_neighbors_at_once(self):
         """The owner's United States could found the Atlantic Union in January 2026 and annex eight allies (2026-12-31)."""
         main = (REPO / "common/country_formation/te_formable_countries.txt").read_text(encoding="utf-8-sig")
@@ -275,13 +294,28 @@ class ModernStartNations(unittest.TestCase):
                     self.assertIsNone(copy)
                 else:
                     self.assertIn(added, copy[1])
-                    self.assertEqual(body, copy[1].replace(added, ""))
+                    entry = copy[1].replace(added, "")
+                    if tag in self.SAME_NATION:
+                        rule = f"NOT = {{ c:{self.SAME_NATION[tag]} ?= this }}"
+                        for line in (f"\t# Added: already this nation\n\tpotential = {{ {rule} }}\n\n",
+                                     f"\t\t# Added: already this nation\n\t\t{rule}\n"):
+                            self.assertEqual(1, entry.count(line))
+                            entry = entry.replace(line, "")
+                    self.assertEqual(body, entry)
         for tag in ("SCA", "YUG"):
             vanilla, copy = self.vanilla_copy("country_formation", tag, "common/country_formation/zz_te_modern_start_formations.txt")
             self.assertEqual(["=", "yes"], copy[1]["can_be_formation_candidate"][1].pop("te_modern_start_neighbors_may_unite"))
             for entry in (vanilla, copy):
                 entry[1].pop("ai_will_do")
             self.assertEqual(vanilla, copy)
+
+    def test_the_eus_leader_opens_on_fair_terms_with_austria(self):
+        """The main mod ends a member's plan to conquer a fellow member only on fair terms. Austria left the EU in January over its plan for Germany."""
+        text = (MOD / "common/history/diplomacy/te_modern_start_relations.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(text, r"set_relations = \{ country = c:AUS value = [2-9]\d \}")
+        rule = (REPO / "common/scripted_effects/te_diplomatic_framework_effects.txt").read_text(encoding="utf-8-sig")
+        pulse = rule.split("te_df_leader_pulse = {")[1].split("\n}")[0]
+        self.assertIn("te_df_drop_schemes = yes", pulse)
 
     def test_only_the_ai_line_differs_from_vanillas_aotearoa(self):
         vanilla, ours = self.vanilla_copy("country_formation", "AOT", "common/country_formation/zz_te_modern_start_aotearoa.txt")

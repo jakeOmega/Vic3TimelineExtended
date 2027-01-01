@@ -1,0 +1,74 @@
+﻿# ============================================================================
+# JOINT PROJECTS: buttons
+# (docs/systems/mod_systems/joint_projects.md)
+# ============================================================================
+# te_io_jpo: 1 pay nothing, 2 our share, 3 double, 4 ask to host it. scope = the player's country, scope:te_io_o the project, scope:te_io_c the player.
+te_io_jp_sgui = {
+	scope = country
+	saved_scopes = { te_io_jpo te_io_o te_io_c }
+
+	is_shown = {
+		exists = scope:te_io_jpo
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		scope:te_io_o = {
+			te_io_is_joint = yes
+			te_io_jp_done = no
+		}
+		te_io_is_member = yes
+		trigger_if = {
+			limit = { scope:te_io_jpo = 4 }
+			te_io_jp_may_stand = yes
+		}
+		# The host pays double, and nobody pays for a work that only waits for its host.
+		trigger_else = {
+			te_io_jp_hosts = no
+			scope:te_io_o = { te_io_jp_full = no }
+		}
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_jpo
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		te_io_btn_own_seat = yes
+		trigger_if = {
+			limit = { scope:te_io_jpo = 4 }
+			te_io_btn_may_move = yes
+			te_io_btn_idle = yes
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:te_io_jpo
+				exists = scope:te_io_o
+				exists = scope:te_io_c
+			}
+			if = {
+				limit = { scope:te_io_jpo <= 3 }
+				te_io_jp_choose = { P = 1 }
+				te_io_jp_choose = { P = 2 }
+				te_io_jp_choose = { P = 3 }
+				te_io_jp_choose = { P = 4 }
+				te_io_jp_choose = { P = 5 }
+				te_io_jp_choose = { P = 6 }
+				scope:te_io_o = { te_io_jp_time = yes }
+			}
+			else_if = {
+				limit = {
+					te_io_jp_may_stand = yes
+					scope:te_io_o = { te_io_idle = yes }
+				}
+				save_scope_as = te_io_mover
+				save_scope_as = te_io_subj
+				te_io_jp_move_host = yes
+			}
+			trigger_event = { id = te_io_events.4 }
+			root = { te_io_window = yes }
+		}
+	}
+}

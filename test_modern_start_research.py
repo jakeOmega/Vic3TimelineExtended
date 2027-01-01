@@ -1,4 +1,5 @@
 """companions/modern_start_2026: the research countries have begun is sound and its game file is up to date."""
+import json
 import unittest
 from unittest import mock
 
@@ -32,6 +33,16 @@ class ModernStartResearchTest(unittest.TestCase):
         points = {(tag, tech): n for tag, tech, _, n in self.tool.grants()}
         self.assertEqual(320_000, points["USA", "ai_agents"])
         self.assertEqual(135_000, points["SKO", "generative_ai"])
+
+    def test_the_check_allows_for_the_penalty_on_a_technology_ahead_of_its_time(self):
+        """In the thirtieth test game it called twelve rows missing that were there: the trigger's share counts the penalty."""
+        defines = json.loads((self.tool.REPO / "vanilla_parsed/defines.json").read_text(encoding="utf-8"))
+        self.assertIn(f"'TECH_AHEAD_OF_TIME_PENALTY_FACTOR': '{self.tool.PENALTY}'", str(defines))
+        self.assertAlmostEqual(0.4, self.tool.share_shown("USA", "ai_agents", 40))                  # lacks nothing of era 10
+        self.assertAlmostEqual(0.4 / 1.5, self.tool.share_shown("CHI", "advanced_fission", 40))     # lacks two military ones
+        text = self.tool.outputs()[self.tool.EFFECTS]
+        self.assertIn("technology = ai_agents progress >= 0.390 ", text)
+        self.assertEqual(2, text.count("technology = advanced_fission progress >= 0.257 "))         # China and Russia
 
     def test_a_row_the_game_would_ignore_is_refused(self):
         self.assertIn("needs generative_ai first", self.problems_with(tag="FRA", technology="ai_agents"))

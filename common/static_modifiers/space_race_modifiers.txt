@@ -484,7 +484,7 @@ sr_space_command_paused = {
 # some), on the country at multiplier = the margin, min(1, (ours - theirs) /
 # max(theirs, 10)); its one refresh site sr_orbital_superiority_refresh
 # (sr_earth_orbit_effects.txt), from the fleets' monthly step. It stands beside
-# the anti-satellite strike's te_orbital_network_disrupted (-10%).
+# the Satellite Network's te_sat_network (up to +20% for armies).
 sr_orbital_superiority = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	unit_offense_mult = 0.1

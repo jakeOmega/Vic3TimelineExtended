@@ -57,6 +57,14 @@ te_io_msg_expelled = {
 	color = bad
 }
 
+# A fellow member has moved to expel us.
+te_io_msg_expel_moved = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
 # We laid an embargo on a fellow member, whose organization expels for it.
 te_io_msg_turned = {
 	type = country
@@ -81,12 +89,41 @@ te_io_msg_embargo = {
 	color = bad
 }
 
+# The cause of our members' embargo is gone, and the embargo with it.
+te_io_msg_cause_gone = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# One of ours has a new chair.
+te_io_msg_chair = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
 # Our concordat with Rome ended with the law it promised.
 te_io_msg_concordat = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
 	notification_type = feed
 	color = bad
+}
+
+# A question has come up that the Church's councils may settle, and a council has settled one that touches the world.
+te_io_msg_question = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+te_io_msg_council = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
 }
 
 # We gave up the law our seat in a league rested on.
@@ -127,4 +164,116 @@ te_io_msg_host = {
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
 	notification_type = feed
 	color = neutral
+}
+
+# A joint project is finished: for its members.
+te_io_msg_work_done = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# The host of a finished project has left its members, or lost the land.
+te_io_msg_work_lost = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = bad
+}
+
+# The members have given up a project.
+te_io_msg_work_over = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# The finished work was destroyed, and its organization ends with it.
+te_io_msg_work_gone = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# A fellow member was caught spying on another, and is out.
+te_io_msg_spy = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+# A member caught an outsider's operation, and the others watch for it.
+te_io_msg_alarm = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# A hostile network was found in one of the members.
+te_io_msg_leak = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+# The members of a shared intelligence found our network in one of them.
+te_io_msg_leak_ours = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+# The war that a league for peace campaigned against is over.
+te_io_msg_war_over = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# Two great powers are at war: a league for peace counts its years again.
+te_io_msg_great_war = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+# Ten years without a war between great powers.
+te_io_msg_long_peace = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# A fellow member has called a peace congress.
+te_io_msg_congress = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# Both sides came, and the crisis is over.
+te_io_msg_congress_kept = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# One side stayed away.
+te_io_msg_congress_failed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
 }

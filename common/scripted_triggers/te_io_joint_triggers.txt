@@ -1,0 +1,344 @@
+﻿# ============================================================================
+# JOINT PROJECTS: triggers
+# (docs/systems/mod_systems/joint_projects.md)
+# ============================================================================
+
+# The organization builds one great work together (purpose 8). te_io_jp says which: 1 the Suez Canal, 2 the Panama Canal, 3 the
+# Channel Tunnel, 4 the space station, 5 the particle collider, 6 the fusion reactor. Scope: organization.
+te_io_is_joint = { te_io_does = { K = 8 } }
+
+# The four wonders are built this way alone, while the organizations rule is on (08_zz_te_wonders.txt). Scope: country.
+te_io_jp_alone = {
+	custom_tooltip = {
+		text = te_io_jp_lock
+		NOT = { te_io_on = yes }
+	}
+}
+
+# ---- research ----------------------------------------------------------------
+# The collider and the reactor are research: they may be begun by whoever has every technology that leads to their own, and open once
+# the host has that too. Each pair of lines below is the unlocking_technologies of the work's technology (test_te_io_joint.py).
+# Scope: country.
+te_io_jp_leads_5 = {
+	has_technology_researched = fiber_optics
+	has_technology_researched = computer_networks
+}
+te_io_jp_leads_6 = { has_technology_researched = directed_energy_defenses }
+te_io_jp_begins_5 = {
+	OR = {
+		has_technology_researched = world_wide_web
+		te_io_jp_leads_5 = yes
+	}
+}
+te_io_jp_begins_6 = {
+	OR = {
+		has_technology_researched = fusion_power
+		te_io_jp_leads_6 = yes
+	}
+}
+# One of those two. Scope: organization.
+te_io_jp_research = {
+	te_io_is_joint = yes
+	var:te_io_jp ?= { this >= 5 }
+}
+# It is paid for, and its host doesn't know how to run it yet. Scope: organization.
+te_io_jp_waits = {
+	te_io_jp_research = yes
+	te_io_jp_done = no
+	has_variable = te_io_jpb
+	var:te_io_jpd >= var:te_io_jpb  # REVIEWED 2027-01-01 (tooltip_walk_new): the line above tests it
+	te_io_jp_hosted = yes
+	trigger_if = {
+		limit = { var:te_io_jp = 5 }
+		var:te_io_jps.owner = { NOT = { has_technology_researched = world_wide_web } }  # REVIEWED 2027-01-01 (tooltip_walk_new): te_io_jp_hosted holds
+	}
+	trigger_else = {
+		var:te_io_jps.owner = { NOT = { has_technology_researched = fusion_power } }  # REVIEWED 2027-01-01 (tooltip_walk_new): te_io_jp_hosted holds
+	}
+}
+# It is paid for in full. Scope: organization.
+te_io_jp_full = {
+	has_variable = te_io_jpb
+	var:te_io_jpd >= var:te_io_jpb  # REVIEWED 2027-01-01 (tooltip_walk_new): the line above tests it
+}
+# The country would have research from the work: it has all that leads to its technology, and not that. Scope: country, with
+# scope:te_io_o.
+te_io_jp_learns = {
+	OR = {
+		AND = {
+			scope:te_io_o.var:te_io_jp = 5
+			te_io_jp_leads_5 = yes
+			NOT = { has_technology_researched = world_wide_web }
+		}
+		AND = {
+			scope:te_io_o.var:te_io_jp = 6
+			te_io_jp_leads_6 = yes
+			NOT = { has_technology_researched = fusion_power }
+		}
+	}
+}
+
+# ---- choosing the host -------------------------------------------------------
+# Members may still vote on who hosts it: a quarter of the bill isn't paid yet. Scope: organization.
+te_io_jp_site_open = {
+	te_io_jp_research = yes
+	te_io_jp_done = no
+	has_variable = te_io_jps
+	trigger_if = {
+		limit = { has_variable = te_io_jpb }
+		var:te_io_jpd < te_io_jp_quarter
+	}
+}
+# It hosts one of the two, and pays double. Scope: country, with scope:te_io_o.
+te_io_jp_hosts = {
+	scope:te_io_o = { te_io_jp_research = yes }
+	te_io_jp_holds = yes
+}
+# The same of the organization on its page, which has no scope:te_io_o. Scope: country.
+te_io_jp_hosts_now = {
+	has_variable = te_io_vo
+	save_temporary_scope_as = te_io_jpt
+	var:te_io_vo = {
+		te_io_jp_research = yes
+		var:te_io_jps ?= { owner ?= { this = scope:te_io_jpt } }
+	}
+}
+# The member could put itself forward: it can host, doesn't, and hasn't asked before. Scope: country, with scope:te_io_o.
+te_io_jp_may_stand = {
+	scope:te_io_o = { te_io_jp_site_open = yes }
+	te_io_outsider = no
+	te_io_brought = no
+	te_io_jp_can_host = yes
+	te_io_jp_holds = no
+	exists = capital
+	save_temporary_scope_as = te_io_jpt
+	scope:te_io_o = {
+		trigger_if = {
+			limit = { has_variable_list = te_io_jpv }
+			NOT = {
+				is_target_in_variable_list = { name = te_io_jpv target = scope:te_io_jpt }
+			}
+		}
+	}
+}
+# An AI member does: at peace, able to pay in full, and with half the economy of the host or more. Scope: country, with scope:te_io_o.
+te_io_jp_ai_stands = {
+	is_at_war = no
+	te_io_sa_means >= 1
+	te_io_jp_may_stand = yes
+	save_temporary_scope_as = te_io_jpt
+	scope:te_io_o = {
+		var:te_io_jps ?= {
+			owner ?= { te_io_jp_gdp_half <= scope:te_io_jpt.gdp }
+		}
+	}
+}
+
+# ---- founding ----------------------------------------------------------------
+# The country knows how, for the project picked (te_io_jp_k). Scope: country.
+te_io_jp_tech = {
+	has_variable = te_io_jp_k
+	OR = {
+		AND = {
+			var:te_io_jp_k = 1
+			has_technology_researched = colonization
+		}
+		AND = {
+			var:te_io_jp_k = 2
+			has_technology_researched = civilizing_mission
+		}
+		AND = {
+			var:te_io_jp_k = 3
+			has_technology_researched = globalization
+		}
+		AND = {
+			var:te_io_jp_k = 4
+			has_technology_researched = satellite_communications
+		}
+		AND = {
+			var:te_io_jp_k = 5
+			te_io_jp_begins_5 = yes
+		}
+		AND = {
+			var:te_io_jp_k = 6
+			te_io_jp_begins_6 = yes
+		}
+	}
+}
+# Project $P$ isn't built, and nobody is at it. Scope: any.
+te_io_jp_open = {
+	NOT = { has_global_variable = te_io_jpw_$P$ }
+	NOT = {
+		global_var:te_io_store ?= {
+			has_variable_list = te_io_all
+			any_in_list = {
+				variable = te_io_all
+				te_io_is_joint = yes
+				var:te_io_jp ?= $P$
+			}
+		}
+	}
+}
+# The one picked is. Scope: country.
+te_io_jp_free = {
+	has_variable = te_io_jp_k
+	OR = {
+		AND = {
+			var:te_io_jp_k = 1
+			te_io_jp_open = { P = 1 }
+		}
+		AND = {
+			var:te_io_jp_k = 2
+			te_io_jp_open = { P = 2 }
+		}
+		AND = {
+			var:te_io_jp_k = 3
+			te_io_jp_open = { P = 3 }
+		}
+		AND = {
+			var:te_io_jp_k = 4
+			te_io_jp_open = { P = 4 }
+		}
+		AND = {
+			var:te_io_jp_k = 5
+			te_io_jp_open = { P = 5 }
+		}
+		AND = {
+			var:te_io_jp_k = 6
+			te_io_jp_open = { P = 6 }
+		}
+	}
+}
+# For the founding page's button. Scope: country, with scope:te_io_o.
+te_io_btn_joint = {
+	trigger_if = {
+		limit = { scope:te_io_o = { te_io_is_joint = yes } }
+		custom_tooltip = {
+			text = te_io_need_project
+			te_io_jp_free = yes
+		}
+	}
+}
+# Enough countries would join: two, or none at all for a project, which its founder may build alone. Scope: country.
+te_io_found_enough = {
+	OR = {
+		scope:te_io_o.var:te_io_wn >= te_io_found_min
+		scope:te_io_o = { te_io_is_joint = yes }
+	}
+}
+# An AI country would start project $P$: it knows how, can pay in full, and is a major power or holds the site. Scope: country.
+te_io_jp_ai_open = {
+	has_technology_researched = $T$
+	te_io_jp_open = { P = $P$ }
+}
+te_io_jp_ai_any = {
+	is_at_war = no
+	te_io_sa_means >= 1
+	OR = {
+		country_rank >= rank_value:major_power
+		owns_entire_state_region = STATE_SINAI
+		owns_entire_state_region = STATE_PANAMA
+	}
+	OR = {
+		te_io_jp_ai_open = { P = 1 T = colonization }
+		te_io_jp_ai_open = { P = 2 T = civilizing_mission }
+		te_io_jp_ai_open = { P = 3 T = globalization }
+		te_io_jp_ai_open = { P = 4 T = satellite_communications }
+		te_io_jp_ai_open = { P = 5 T = world_wide_web }
+		te_io_jp_ai_open = { P = 6 T = fusion_power }
+	}
+}
+# The same for one it would begin early, which only a major power does. Scope: country.
+te_io_jp_ai_early_open = {
+	te_io_jp_leads_$P$ = yes
+	NOT = { has_technology_researched = $T$ }
+	te_io_jp_open = { P = $P$ }
+}
+te_io_jp_ai_early = {
+	is_at_war = no
+	te_io_sa_means >= 1
+	country_rank >= rank_value:major_power
+	OR = {
+		te_io_jp_ai_early_open = { P = 5 T = world_wide_web }
+		te_io_jp_ai_early_open = { P = 6 T = fusion_power }
+	}
+}
+
+# ---- the work ----------------------------------------------------------------
+# The country could host at the site in scope: it holds all of $R$, or a treaty port there, as the canals ask. Scope: state.
+te_io_jp_site_ok = {
+	owner = {
+		NOT = { is_country_type = decentralized }
+		OR = {
+			owns_entire_state_region = $R$
+			owns_treaty_port_in = $R$
+		}
+	}
+}
+# The country could host a work that needs no land of its own: it could begin it. Scope: country, with scope:te_io_o.
+te_io_jp_can_host = {
+	OR = {
+		AND = {
+			scope:te_io_o.var:te_io_jp = 4
+			has_technology_researched = satellite_communications
+		}
+		AND = {
+			scope:te_io_o.var:te_io_jp = 5
+			te_io_jp_begins_5 = yes
+		}
+		AND = {
+			scope:te_io_o.var:te_io_jp = 6
+			te_io_jp_begins_6 = yes
+		}
+	}
+}
+# The host, who holds the site, is a member with a vote. Scope: organization.
+te_io_jp_hosted = {
+	save_temporary_scope_as = te_io_jpt
+	var:te_io_jps ?= {
+		owner ?= {
+			save_temporary_scope_as = te_io_jpu
+			scope:te_io_jpt = {
+				has_variable_list = te_io_m
+				is_target_in_variable_list = { name = te_io_m target = scope:te_io_jpu }
+			}
+		}
+	}
+}
+# It is built. Scope: organization.
+te_io_jp_done = { has_variable = te_io_jpf }
+# It is built and serves its members. Scope: organization.
+te_io_jp_runs = {
+	te_io_jp_done = yes
+	te_io_jp_hosted = yes
+}
+# The country pays for the work this month. Scope: country, with scope:te_io_o.
+te_io_jp_pays = {
+	te_io_brought = no
+	te_io_jp_level > 0
+	scope:te_io_o = {
+		te_io_jp_done = no
+		has_variable = te_io_jpr
+		var:te_io_jpr > 0
+	}
+}
+# The country holds the site. Scope: country, with scope:te_io_o.
+te_io_jp_holds = {
+	save_temporary_scope_as = te_io_jpt
+	scope:te_io_o = {
+		var:te_io_jps ?= { owner ?= { this = scope:te_io_jpt } }
+	}
+}
+# A canal. Scope: organization.
+te_io_jp_canal = {
+	var:te_io_jp ?= { this <= 2 }
+}
+# The country has a seat with a vote in the project on its page. Scope: country.
+te_io_jp_seated = {
+	has_variable = te_io_vo
+	save_temporary_scope_as = te_io_jpt
+	var:te_io_vo = {
+		has_variable_list = te_io_m
+		is_target_in_variable_list = { name = te_io_m target = scope:te_io_jpt }
+	}
+}
