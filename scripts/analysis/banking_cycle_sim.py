@@ -870,6 +870,12 @@ class Config:
     gdp0: float = 1.0e7
     growth_mean: float = 2.0
     growth_sd: float = 1.2
+    # Share of the people aged 65 and over, held for the run (te_mon_ageing_term,
+    # §33). 0 by default, which leaves every run bit-identical.
+    old_share: float = 0.0
+    # Years already on the technology clock at the start: 80 puts the whole run
+    # in the last era base (2.0).
+    era_offset: int = 0
     deficit_mean: float = 1.5
     deficit_sd: float = 1.0
     war_start_p: float = 0.0035
@@ -1130,6 +1136,12 @@ def era_base(year_index: int) -> float:
     return v
 
 
+def ageing_term(old_share: float) -> float:
+    """te_mon_ageing_term: what an old population takes off the neutral rate, in pp."""
+    term = (old_share - K.sv("te_mon_ageing_from")) * K.sv("te_mon_ageing_per_share")
+    return max(0.0, min(K.sv("te_mon_ageing_max"), term))
+
+
 def bubble_inertia_multiplier(bubble: float) -> float:
     """bubble_inertia_curve (extra_script_values.txt).
 
@@ -1344,7 +1356,7 @@ def target_bounds(cfg: Config, state: State, world_rate: float) -> tuple[float, 
 
 
 def monetary_update(cfg: Config, state: State, rng: random.Random, year_index: int) -> None:
-    world_rate = era_base(year_index)
+    world_rate = era_base(year_index + cfg.era_offset)
     state.world_rate = world_rate
     if cfg.economy == "command":
         # te_monetary_set_derived_rate / update_inflation: administered prices,
@@ -1930,6 +1942,7 @@ def monetary_update_stance(
     if cfg.economy == "coop":
         state.neutral_rate -= 0.5  # te_monetary_update_stance, cooperative credit
     state.neutral_rate = max(1.0, min(6.0, state.neutral_rate))
+    state.neutral_rate -= ageing_term(cfg.old_share)
 
     bound = max(0.1, 1.5 + law_grant(cfg, "country_bank_forecast_error_add") * 100)
     state.neutral_error = max(-bound, min(bound, state.neutral_error))
