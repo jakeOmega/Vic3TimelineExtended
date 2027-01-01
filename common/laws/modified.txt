@@ -267,6 +267,9 @@ REPLACE:law_official_nationality = { # For Russia
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_union_bonus_law_weight
 	}
 }
 
@@ -370,6 +373,9 @@ REPLACE:law_ethnostate = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_union_bonus_law_weight
 	}
 }
 
@@ -459,6 +465,9 @@ REPLACE:law_national_supremacy = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750
 		}
+
+		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_union_bonus_law_weight
 	}
 }
 
@@ -566,6 +575,9 @@ REPLACE:law_racial_segregation = {
 			}
 			add = -750
 		}
+
+		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_union_bonus_law_weight
 	}
 }
 
@@ -672,6 +684,9 @@ REPLACE:law_cultural_exclusion = {
 			}
 			add = -750
 		}
+
+		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_union_bonus_law_weight
 	}
 }
 
@@ -806,6 +821,9 @@ REPLACE:law_multicultural = {
 			}
 			add = -750
 		}
+
+		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_union_bonus_law_weight
 	}
 }
 

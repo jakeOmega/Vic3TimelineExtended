@@ -73,5 +73,8 @@ law_compulsory_secondary_education = {
 			limit = { te_ai_law_brings_unstaffed_institution = { INSTITUTION = institution_schools } }
 			add = te_ai_unstaffed_institution_law_weight
 		}
+
+		# The Trade Unions' bonus the law would cost (te_ai_law_weight_values.txt).
+		add = te_ai_union_bonus_law_weight
 	}
 }

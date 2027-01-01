@@ -21,3 +21,29 @@ te_ai_social_laws_unreformed = {
 		has_law_or_variant = law_type:law_no_health_system
 	}
 }
+
+# Country scope, scope:law the law the AI is weighing (any law's ai_enact_weight_modifier). The Trade Unions are happy,
+# so the country holds their throughput bonus, and starting this law in place of the one in force would end in losing
+# it. The stance is the one vanilla's own forecast reads (law_enactment_stance, against the law in force): a law they
+# dislike less than today's is no loss. Used by te_ai_union_bonus_law_weight, which has the two approvals' reasons.
+te_ai_law_costs_union_bonus = {
+	ig:ig_trade_unions ?= {
+		ig_approval >= define:NPolitics|APPROVAL_THRESHOLD_HAPPY
+		OR = {
+			AND = {
+				ig_approval < TE_AI_UNION_BONUS_SAFE_APPROVAL
+				law_enactment_stance = {
+					law = scope:law.type
+					value < neutral
+				}
+			}
+			AND = {
+				ig_approval < TE_AI_UNION_BONUS_SAFE_APPROVAL_STRONG
+				law_enactment_stance = {
+					law = scope:law.type
+					value < disapprove
+				}
+			}
+		}
+	}
+}

@@ -93,19 +93,24 @@ class ModernStartOldEvents(unittest.TestCase):
                               "je_la_plata", "je_south_america_migration", "je_central_america_migration", "je_sagrada_familia"}, set(bodies))
 
     def test_the_law_of_monarchy_waits_for_the_first_day_to_end(self):
-        """Every country holds it for a moment as the game loads. Otherwise it is vanilla's, with the main mod's line."""
+        """Every country holds it for a moment as the game loads. Otherwise it is vanilla's, with the main mod's two lines."""
         ours = read("common/laws/te_modern_start_monarchy.txt")
         self.assertEqual(ours.count("te_past_start_date = yes"), 3)
         injected = [m for path in sorted((REPO / "common/laws").glob("*.txt")) for m in re.findall(
             r"^\w+:law_monarchy = \{\n(.*?)^\}", path.read_text(encoding="utf-8-sig"), re.M | re.S)]
-        self.assertEqual([re.sub(r"\s+", " ", i).strip() for i in injected],
+        injected = [re.sub(r"\s+", " ", i).strip() for i in injected]
+        weight = [i for i in injected if i.startswith("ai_enact_weight_modifier = { value = 0 ")]
+        self.assertEqual([i for i in injected if i not in weight],
                          ["modifier = { country_legislative_override_capacity_add = 1 }"], "copy the main mod's change into our law")
+        self.assertEqual(len(weight), 1)
+        self.assertIn(weight[0], re.sub(r"\s+", " ", ours), "copy the main mod's AI weight into our law")
         line = "\t\tcountry_legislative_override_capacity_add = 1\n"
-        self.assertEqual(ours.count(line), 1)
+        union = "\t\tadd = te_ai_union_bonus_law_weight\n"
+        self.assertEqual((ours.count(line), ours.count(union)), (1, 1))
         parser = ParadoxFileParser()
         with tempfile.TemporaryDirectory() as folder:
             law = Path(folder) / "law.txt"
-            law.write_text(ours.replace(line, "").replace("te_past_start_date = yes", "game_date > 1836.1.1").replace("REPLACE:", ""),
+            law.write_text(ours.replace(line, "").replace(union, "").replace("te_past_start_date = yes", "game_date > 1836.1.1").replace("REPLACE:", ""),
                            encoding="utf-8")
             parser.parse_file(str(law))
         vanilla = json.loads((REPO / "vanilla_parsed/common/laws.json").read_text(encoding="utf-8"))["law_monarchy"]
