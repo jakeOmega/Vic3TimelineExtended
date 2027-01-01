@@ -7723,6 +7723,19 @@
  te_nationalization.3.t:0 "The Price of It"
 
 #
+# TE_NEW_TRADE
+#
+ te_new_trade.6.a:0 "Open every center the merchants ask for."
+ te_new_trade.6.a_tt:0 "We pay @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_all')|K]#! from the treasury. We gain #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! government-owned levels of [GetBuildingType('building_trade_center').GetName]. Levels that find no trade still cost upkeep."
+ te_new_trade.6.b:0 "Open some of them, and see how they fill."
+ te_new_trade.6.b_tt:0 "We pay @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_part')|K]#! from the treasury. We gain #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_need_part')|0]#! government-owned levels of [GetBuildingType('building_trade_center').GetName]."
+ te_new_trade.6.c:0 "The merchants can build their own."
+ te_new_trade.6.c_tt:0 "We pay nothing. New Trade Centers have to be constructed."
+ te_new_trade.6.d:0 "Our country has a market of its own. What we sold inside the old shared market, and what we bought there, now has to be traded across a border, and we have too few Trade Centers for it. By the ministry's count we lack #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! levels. Building them in the usual way would leave merchants idle for months. The treasury can pay now to have them opened at once, for the price of building them."
+ te_new_trade.6.f:0 "From a wholesaler's letter to a customer:\n\nYour order is packed and has been standing in our yard since the rules changed. The carrier wants a stamp that he says you must obtain, and your clerk says that we must. I have sent a boy to ask at the new office. There are forty people ahead of him and one desk. Please do not cancel. If you can send somebody to your side of the border with the papers, I will have the crates there the same day."
+ te_new_trade.6.t:0 "Goods at the Border"
+
+#
 # TE_OCC
 #
  te_occ.1.a:0 "The army stays until the work is done."
