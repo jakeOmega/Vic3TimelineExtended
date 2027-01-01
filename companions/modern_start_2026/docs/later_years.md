@@ -25,7 +25,7 @@ What this start holds in place for a time, and when each hold ends. Worked out o
 | its cause | 23 currencies tied to the euro | `te_modern_start_euro_ties` | each by itself: a currency crisis or a war (the main mod), a quarrel with Germany or a euro far too dear (the game's AI, below -50), or a new government that wants its own money for a year |
 | 2031 | the other currencies tied to another | `te_modern_start_money_treaties.txt` | four in February, the dollar's twenty on June 1 stop binding. The AI then leaves only for the same reasons |
 | January 1, 2031 | the AI leaves federal and unitary laws alone | `zz_te_modern_start_law_weights.txt` | at once |
-| January 2031 | amendments of the start can't be repealed | `cooldown = 60` | each by vote |
+| January 2031 | the start's amendments on language and party-led unions can't be repealed | `cooldown = 60` | each by vote. Those on central banks and schools have no date: see "Acts on banks and schools" |
 | January 1, 2036 | parties' groups, regional unions, new blocs, arsenals, threats over a war | `te_start_date_triggers.txt`, `te_modern_start_parties.txt`, forces values | see their own documents |
 | 2046 | national unions, irredentism, freeing empires, disarming | the same | |
 
@@ -56,3 +56,21 @@ By the script, yes. An AI leaves an unbound treaty at an acceptance below -50. A
 On December 1, 2026 of test game 37 that was 9.9 points for São Tomé, under 1 for three others and nothing for the other nineteen, and confidence
 in all 23 ties was between 95 and 100. So the date in 2031 would hardly have untied many, only those with a reason by then, all at once. Look for
 `TE_MODERN_START euro tie` and, in the money lines, `tied=0`.
+
+## Acts on banks and schools
+
+In the long test game 60 acts on central banks and schools went in January 2031, the month their five years of protection ended: 30 of 100
+on banks, and 30 of 103 on schools. The date only bunched them. The fault was the reason the AI needs:
+
+- **Banks.** The main mod lets the AI drop an inflation target when a powerful group in government dislikes the gold standard, the
+  law the act stands for. Trade unions do, and 21 of the 28 countries that dropped one had them in government.
+- **Schools.** Any group in government that dislikes public schools is enough, however small. All 29 acts on free tuition and adult education
+  went where the Devout were in government.
+
+Real governments of both kinds keep these acts. So `common/amendments/zz_te_modern_start_acts.txt` changes the reason, for the 2026 start only:
+a bank's task goes when a powerful group in government is against the bank's independence, and a school act when a powerful group against
+public schools has come to power since the campaign opened. The groups that governed on the first day had lived with the act
+(`te_modern_start_lived_with_acts`). The date is gone: a player, too, can repeal one from the first day, by the usual rules.
+
+By the saves of January 2031, 11 of the acts on free tuition and adult education would have had such a reason in four years, about three a year, and hardly any bank's
+task. Not yet played. Look for the number of these acts in a save of 2028: most should still stand.

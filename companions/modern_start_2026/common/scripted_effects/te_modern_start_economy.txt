@@ -115,11 +115,12 @@ te_modern_start_party_unions_check = {
 
 # No scope, while history loads. The act a central bank already answers to (data/mandates.csv). The bank runs it from the first
 # day, without the main mod's year of waiting, and lenders have long believed an inflation target. Without an act, the main mod
-# asks what the bank is for as the campaign opens (te_mandate.1)
+# asks what the bank is for as the campaign opens (te_mandate.1). No cooldown: what ends an act is a reason
+# (common/amendments/zz_te_modern_start_acts.txt), not a date
 te_modern_start_inflation_targeting = {
 	c:$TAG$ ?= {
 		active_law:lawgroup_financial_regulation ?= {
-			add_amendment = { type = amendment_cb_inflation_targeting sponsor = PREV.ig:ig_industrialists cooldown = 60 }
+			add_amendment = { type = amendment_cb_inflation_targeting sponsor = PREV.ig:ig_industrialists cooldown = 0 }
 		}
 		set_variable = { name = te_mon_mandate value = 4 }
 		set_variable = { name = te_mon_mandate_cred value = te_mon_mandate_cred_inflation }
@@ -129,7 +130,7 @@ te_modern_start_inflation_targeting = {
 te_modern_start_dual_mandate = {
 	c:$TAG$ ?= {
 		active_law:lawgroup_financial_regulation ?= {
-			add_amendment = { type = amendment_cb_dual_mandate sponsor = PREV.ig:ig_trade_unions cooldown = 60 }
+			add_amendment = { type = amendment_cb_dual_mandate sponsor = PREV.ig:ig_trade_unions cooldown = 0 }
 		}
 		set_variable = { name = te_mon_mandate value = 1 }
 	}

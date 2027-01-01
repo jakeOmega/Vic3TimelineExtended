@@ -1,0 +1,12 @@
+﻿# No scope. A council republic that opens without the entries of a new revolution, and without the mark history sets around its law
+# (te_modern_start_settled_revolutions checks it as the campaign opens)
+te_modern_start_revolution_over = {
+	c:$TAG$ ?= {
+		has_law_or_variant = law_type:law_council_republic
+		NOR = {
+			has_journal_entry = je_state_and_revolution
+			has_journal_entry = je_social_revolution
+			has_variable = rcw_russian_faction
+		}
+	}
+}
