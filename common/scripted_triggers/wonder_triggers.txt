@@ -94,11 +94,8 @@ continent_has_no_building_of_type = {
 
 # State scope: standard "unique per owner" potential guard.
 # True if this state already has the building OR the owner doesn't have one anywhere.
-# Two kinds of caller: the UN and power-bloc HQs (unique = no), where this
-# guard is what limits the owner to one; and the build-anywhere wonders (LHC,
-# ISS, ITER, Svalbard, LIGO, Peace Palace, Palais des Nations), which also set
-# unique = yes, so the engine already allows only one in the WORLD and this
-# guard adds nothing beyond it.
+# For the UN and power-bloc HQs (unique = no), where this guard is what limits
+# the owner to one. A build-anywhere wonder takes te_wonder_not_elsewhere.
 building_unique_per_owner_potential = {
 	OR = {
 		exists = b:$BUILDING_TYPE$
@@ -109,5 +106,18 @@ building_unique_per_owner_potential = {
 				}
 			}
 		}
+	}
+}
+
+# State scope: the potential guard of the seven build-anywhere wonders (LHC,
+# ISS, ITER, Svalbard, LIGO, Peace Palace, Palais des Nations). True if the
+# wonder stands here or nowhere. The engine's unique = yes already refuses a
+# second one, but a country without it would still be offered it, as if it had
+# not been built. The mark is te_wonders_mark_standing's
+# (common/scripted_effects/te_wonder_standing_effects.txt).
+te_wonder_not_elsewhere = {
+	OR = {
+		exists = b:$BUILDING_TYPE$
+		NOT = { has_global_variable = te_stands_$BUILDING_TYPE$ }
 	}
 }
