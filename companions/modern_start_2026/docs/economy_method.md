@@ -119,8 +119,9 @@ countries, since the Congo is too poor in the plan to run more mines.
   America and Germany had 12%. Their buildings earn much for each worker, and the plan stops at a country's income, not at its workers. Three causes are gone:
   Canada had three tenths of the world's nickel mines, with a fortieth of its real output (a mine of tech metals now has the limit of other mines, `AT_MOST`); fifteen
   plans went without nearly all their electricity, which the files then added on top, so the games found those countries too rich and `measured` cut the rest (`DARK`); and
-  `measured` no longer takes more than 15% from a rich country (`LEAST_RICH`), at the price of some output above its share. The plan gives work to 68% in Canada (57% before)
-  and 59% in Japan (53%). South Korea stays at 60%: chips and the industries around them are its income.
+  `measured` no longer takes more than 15% from a rich country (`LEAST_RICH`), at the price of some output above its share. Canada's row was set anew by the estimate, since
+  the old one was measured on plans without its electricity. By `estimate_economy.py` 72% of Canada's workers have a job (66% before) and 60% of Japan's (55%), and Canada makes
+  a tenth more. South Korea has 61% (64% before): chips and the industries around them are its income, and nothing here changes that. Not seen in a game yet.
 - **Metals for chips.** That game opened with 2% less tech metals made than used. By September the AI had opened 76 rare earth mines in California beside
   the 22 there, and those were nearly half of what America's industry had gained since February. The plan counted mines for what the world used in its first pass, before trade,
   and the finished plan used more. It now counts mines a second time for what the finished plan uses, and asks for more of these metals (`SCARCE`), so that
