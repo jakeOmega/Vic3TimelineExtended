@@ -149,8 +149,12 @@ class ModernStartForcesTest(unittest.TestCase):
 
     def test_armies_at_war_start_at_the_front(self):
         self.assertEqual(AT_WAR, {row["tag"] for row in self.rows if row["front"]})
-        for path in ("common/history/military_deployments/te_modern_start_forces.txt", "events/te_modern_start_forces_events.txt"):
-            self.assertEqual(AT_WAR, set(re.findall(r"te_modern_start_to_front = \{ TAG = (\w+) \}", read(MOD / path))), path)
+        sent = {
+            path: set(re.findall(r"te_modern_start_to_front = \{ TAG = (\w+) HOW = (?:teleport|deploy)_to_front \}", read(MOD / path)))
+            for path in ("common/history/military_deployments/te_modern_start_forces.txt", "events/te_modern_start_forces_events.txt")
+        }
+        # Sudan's war has two fronts, and no front has a length while the history files run
+        self.assertEqual([{"RUS", "UKR"}, AT_WAR], list(sent.values()))
 
     def test_every_navy_opens_with_supply_ships_and_a_shipyard(self):
         tool = self.tools["build_supply_ships"]

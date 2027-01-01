@@ -179,8 +179,7 @@ te_modern_start_strength_rsf = {
 	}
 }
 
-# Front scope: how many states it touches, so that te_modern_start_to_front finds a war's main front
-te_modern_start_front_states = {
-	value = 0
-	every_scope_state = { add = 1 }
+# Front scope: how many provinces it runs through, 0 until the game has started
+te_modern_start_front_length = {
+	value = front_length
 }
