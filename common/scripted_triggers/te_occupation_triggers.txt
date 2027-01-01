@@ -76,6 +76,19 @@ te_occ_is_paid = {
 	var:te_occ_power ?= { in_default = no }
 }
 
+# It is punished, and has something to take: a country in default pays no levy.
+te_occ_is_levied = {
+	te_occ_punished = yes
+	in_default = no
+}
+
+# Gone within half a year, there was hardly an occupation to judge, unless it took its share
+# of the country first.
+te_occ_too_short_to_judge = {
+	te_occ_months_now < te_occ_too_short
+	NOT = { has_variable = te_occ_was_punished }
+}
+
 # Its own answer: 0 or none Wait, 1 Cooperate, 2 Obstruct.
 te_occ_cooperates = { var:te_occ_stance ?= 1 }
 te_occ_obstructs = { var:te_occ_stance ?= 2 }
@@ -88,7 +101,7 @@ te_occ_fc_stands = {
 te_occ_fc_open = {
 	OR = {
 		te_occ_rooted_now >= te_occ_rooted_fair
-		te_occ_months_now < te_occ_too_short
+		te_occ_too_short_to_judge = yes
 	}
 }
 

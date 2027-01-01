@@ -9,6 +9,7 @@
 #   te_occ_bitter    Resistance as the war ended
 #   te_occ_course    0 or none Hold, 1 Punish, 2 Rebuild
 #   te_occ_course_lock, te_occ_asked       timed
+#   te_occ_was_punished                    it was punished at some time
 #   te_occ_law_rule, te_occ_law_vote       law types: the settlement
 #   te_occ_old_rule, te_occ_old_vote       law types: what the Regime Change replaced,
 #                    where we know them (a script that opens one says nothing of them)
@@ -182,6 +183,7 @@ te_occ_open = {
 			te_occ_note_laws = yes
 			set_variable = { name = te_occ_unseen value = 0 }
 			remove_variable = te_occ_course
+			remove_variable = te_occ_was_punished
 			remove_variable = te_occ_stance
 			remove_variable = te_occ_worn
 			remove_variable = te_occ_left
@@ -282,10 +284,10 @@ te_occ_month = {
 }
 
 # Scope: the occupied country, once a month; scope:te_occ_p, the occupier. An occupier
-# in default gives nothing.
+# in default gives nothing, and nothing is taken from a country in default.
 te_occ_money = {
 	if = {
-		limit = { te_occ_punished = yes }
+		limit = { te_occ_is_levied = yes }
 		add_treasury = {
 			value = te_occ_punish_pay
 			multiply = -1
@@ -491,11 +493,10 @@ te_occ_finish = {
 		set_variable = { name = te_occ_result value = 3 days = te_occ_result_days }
 	}
 	else_if = {
-		# Gone within half a year: there was hardly an occupation to judge.
 		limit = {
 			OR = {
 				var:te_occ_rooted >= te_occ_rooted_fair
-				var:te_occ_months < te_occ_too_short
+				te_occ_too_short_to_judge = yes
 			}
 		}
 		set_variable = { name = te_occ_result value = 2 days = te_occ_result_days }
@@ -608,6 +609,7 @@ te_occ_clear = {
 	remove_variable = te_occ_left
 	remove_variable = te_occ_bitter
 	remove_variable = te_occ_course
+	remove_variable = te_occ_was_punished
 	remove_variable = te_occ_course_lock
 	remove_variable = te_occ_asked
 	remove_variable = te_occ_law_rule
@@ -626,8 +628,8 @@ te_occ_clear_power = {
 }
 
 # ROOT = the winner of a civil war (te_civil_war_on_won). A revolution in an occupied
-# country has thrown the new order over, so the occupation is over and the winner
-# inherits no record of it. One in the occupier's country continues the nation: the
+# country has thrown the new order over, so the occupation is over, its occupier has failed as
+# if it had left a government nobody defends, and the winner inherits no record of it. One in the occupier's country continues the nation: the
 # occupied countries name the new government.
 te_occ_repair_after_civil_war = {
 	if = {
@@ -638,10 +640,18 @@ te_occ_repair_after_civil_war = {
 		save_scope_as = te_occ_x
 		if = {
 			limit = { has_variable = te_occ_power }
+			save_scope_as = te_occ_l
 			var:te_occ_power ?= {
 				change_relations = { country = scope:te_occ_x value = -30 }
+				remove_modifier_if_exists_effect = { MODIFIER = te_occ_wasted_modifier }
+				add_modifier = {
+					name = te_occ_wasted_modifier
+					days = normal_modifier_time
+				}
+				post_notification = te_occ_overthrown_notice
 			}
-			te_occ_break = yes
+			post_notification = te_occ_broken_notice
+			te_occ_clear = yes
 		}
 		te_occ_drop_due = yes
 		every_country = {

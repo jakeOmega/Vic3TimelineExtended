@@ -184,7 +184,25 @@ class FailureTests(unittest.TestCase):
         for name in ("te_occ_rooted_good", "te_occ_settlement_holds"):
             self.assertIn(name, _block(TRIGGERS, "te_occ_fc_stands"))
         for name in ("te_occ_rooted_fair", "te_occ_too_short"):
-            self.assertIn(name, _block(TRIGGERS, "te_occ_fc_open"))
+            self.assertIn(name, _block(TRIGGERS, "te_occ_fc_open") + _block(TRIGGERS, "te_occ_too_short_to_judge"))
+        for block in (_block(TRIGGERS, "te_occ_fc_open"), _block(EFFECTS, "te_occ_finish")):
+            self.assertIn("te_occ_too_short_to_judge = yes", block)
+
+    def test_an_occupier_that_punished_is_judged_however_soon_it_leaves(self):
+        """Stay, punish and leave in month five beat going home (2027-01-01)."""
+        self.assertIn("NOT = { has_variable = te_occ_was_punished }", _block(TRIGGERS, "te_occ_too_short_to_judge"))
+        self.assertIn("set_variable = te_occ_was_punished", _block(BUTTONS, "te_occ_punish_button"))
+        for name in ("te_occ_open", "te_occ_clear"):
+            self.assertIn("remove_variable = te_occ_was_punished", _block(EFFECTS, name))
+
+    def test_a_revolution_against_the_occupier_s_government_is_its_failure(self):
+        repair = _block(EFFECTS, "te_occ_repair_after_civil_war")
+        self.assertIn("name = te_occ_wasted_modifier", repair)
+        self.assertLess(repair.index("te_occ_wasted_modifier"), repair.index("te_occ_clear = yes"))
+
+    def test_no_levy_from_a_country_in_default(self):
+        self.assertIn("in_default = no", _block(TRIGGERS, "te_occ_is_levied"))
+        self.assertRegex(_block(EFFECTS, "te_occ_money"), r"te_occ_is_levied = yes \}\s*add_treasury")
 
 
 class ModifierTests(unittest.TestCase):
@@ -254,6 +272,13 @@ class PaceTests(unittest.TestCase):
         self.assertIn("divide = 30", _block(VALUES, "te_occ_rooted_step"))
         self.assertIn("multiply = 0.4", _block(VALUES, "te_occ_t_standing"))
         self.assertIn("multiply = -0.3", _block(VALUES, "te_occ_t_war"))
+
+    def test_punishing_uproots(self):
+        """Rebuilt to 75 and then taxed for five years, it still gave the reward (2027-01-01)."""
+        step = _block(VALUES, "te_occ_rooted_step")
+        self.assertRegex(step, r"te_occ_punished = yes \}\s*value = te_occ_punish_rooted")
+        self.assertLess(step.index("te_occ_punish_rooted"), step.index("te_occ_rebels_take"))
+        self.assertLess(100 + 60 * _value("te_occ_punish_rooted"), _value("te_occ_rooted_good"))
 
     def test_rebuilding_pays_and_punishing_never_does(self):
         good, rebuild = _value("te_occ_rooted_good"), _value("te_occ_rebuild_points")

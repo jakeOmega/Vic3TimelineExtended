@@ -51,7 +51,8 @@ down a month toward the sum of these:
 | Years | -3 for each after the fifth, to -15 |
 
 **Rooted** (0 to 100) is how far the government stands on its own. It gains Consent / 30 a month while the settlement holds, a quarter more under Cooperate, and
-less by 1 for every 25 of ground its strongest rebellion holds. The settlement holds while the laws on
+less by 1 for every 25 of ground its strongest rebellion holds. Under Punish it gains nothing and loses 1 a month instead
+(2027-01-01: a country rebuilt to 75 and then taxed for five years still gave the reward). The settlement holds while the laws on
 who governs and who votes are those of the first day, or the occupier's own. A law the country took from its occupier
 stays part of the settlement when the occupier later changes its own. It loses 4 a month when they don't. So a
 beaten country that votes its old constitution back gets the bad ending, unless its occupier takes the new laws as the
@@ -70,7 +71,7 @@ turns to the next.
 | Course | There | Money, a year |
 |---|---|---|
 | Hold | nothing | only the garrison |
-| Punish | factory throughput -5% | the occupier takes 3% of the country's GDP |
+| Punish | factory throughput -5%, Rooted -1 a month | the occupier takes 3% of the country's GDP, nothing while it is in default |
 | Rebuild | construction +10%, devastation heals 50% faster | the occupier gives 2% of the country's GDP, at most 1% of its own |
 
 The garrison costs 1.5% of the country's GDP at no Consent and 0.5% at 100, at most 1% of the occupier's own, and 100 authority x the
@@ -110,7 +111,7 @@ longer than ten years.
 | Rooted at the end | For the country | For the occupier |
 |---|---|---|
 | 75 or more, and the settlement holds | relations +50, it owes an obligation, legitimacy +10 for ten years | prestige +5% for ten years |
-| 40 or more, or over within six months | relations +10 | nothing |
+| 40 or more, or over within six months without ever having punished | relations +10 | nothing |
 | less | it failed: see below | prestige -5% for five years |
 
 **A failed one** asks the country (`te_occ.4`, 2026-12-28). Bring back the old constitution: the two laws from before the war return and
@@ -125,7 +126,7 @@ An occupier that is also the overlord is asked whether to free the country (rela
 
 It breaks off with nothing settled, and a notice to both, when the two go to war, another country becomes the overlord, another winner
 changes the government, a revolution wins in the occupied country (`te_occ_repair_after_civil_war`), or the switch goes
-off. A revolution in the occupier's country passes the occupation on.
+off. That revolution costs the occupier what a failed occupation does, prestige -5% for five years. A revolution in the occupier's country passes the occupation on.
 
 ## The AI
 
