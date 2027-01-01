@@ -3,7 +3,7 @@
 #
 # On a debtor:  te_ln_lender (the country), te_ln_left (principal still owed), te_ln_rate (percent a year), te_ln_part
 #               (principal a month), te_ln_wait (months before the first payment, only from script), te_ln_extended (better
-#               terms were asked for)
+#               terms were asked for), te_ln_sum (what was lent), te_ln_age (months since)
 # On a lender:  te_ln_lent (all it is owed, counted again from the debtors each month, so a debtor that is gone leaves nothing)
 # Elsewhere:    te_ln_broke_word (it repudiated a loan, ten years), te_ln_aided (it may have an aid treaty), te_ln_program
 #               (it announced an aid program, ten years), te_ln_pledged (scratch), te_ln_offer_bp (an offer waits)
@@ -36,6 +36,8 @@ te_ln_record = {
 	}
 	set_variable = { name = te_ln_lender value = scope:te_ln_creditor }
 	set_variable = { name = te_ln_left value = var:te_ln_new_sum }
+	set_variable = { name = te_ln_sum value = var:te_ln_new_sum }
+	set_variable = { name = te_ln_age value = 0 }
 	set_variable = { name = te_ln_rate value = var:te_ln_new_rate }
 	set_variable = { name = te_ln_part value = var:te_ln_new_sum }
 	change_variable = { name = te_ln_part divide = var:te_ln_new_months }
@@ -81,6 +83,8 @@ te_ln_close = {
 	remove_variable = te_ln_left
 	remove_variable = te_ln_rate
 	remove_variable = te_ln_part
+	te_pa_drop = { VAR = te_ln_sum }
+	te_pa_drop = { VAR = te_ln_age }
 	te_pa_drop = { VAR = te_ln_wait }
 	te_pa_drop = { VAR = te_ln_extended }
 	scope:te_ln_old_lender ?= { te_ln_count_lent = yes }
@@ -125,6 +129,10 @@ te_ln_month = {
 te_ln_debt_month = {
 	save_scope_as = te_ln_debtor
 	if = {
+		limit = { has_variable = te_ln_age }
+		change_variable = { name = te_ln_age add = 1 }
+	}
+	if = {
 		limit = { te_ln_lender_lives = no }
 		te_ln_close = yes
 		post_notification = te_ln_lapsed
@@ -140,10 +148,10 @@ te_ln_debt_month = {
 			remove_variable = te_ln_wait
 		}
 	}
-	# Nobody is paid by a government in default: the interest joins the balance.
+	# Nobody is paid by a government in default: the interest joins the balance, up to a limit.
 	else_if = {
 		limit = { in_default = yes }
-		change_variable = { name = te_ln_left add = te_ln_interest_now }
+		change_variable = { name = te_ln_left add = te_ln_interest_kept }
 	}
 	else = {
 		add_treasury = {
@@ -171,6 +179,15 @@ te_ln_write_off = {
 	change_variable = { name = te_ln_left subtract = te_ln_quarter }
 	var:te_ln_lender ?= { te_ln_count_lent = yes }
 	post_notification = te_ln_terms_less
+}
+
+# Country scope, a debtor in default; root the lender (te_ln.2): the whole debt is forgiven.
+te_ln_forgive = {
+	if = {
+		limit = { te_ln_owes_root = yes }
+		te_ln_close = yes
+		post_notification = te_ln_forgiven
+	}
 }
 
 # Country scope, a debtor: it will not pay. The markets' answer is a debt restructuring's (banking_debt_effects.txt), by the
@@ -213,6 +230,8 @@ te_ln_clear = {
 	te_pa_drop = { VAR = te_ln_left }
 	te_pa_drop = { VAR = te_ln_rate }
 	te_pa_drop = { VAR = te_ln_part }
+	te_pa_drop = { VAR = te_ln_sum }
+	te_pa_drop = { VAR = te_ln_age }
 	te_pa_drop = { VAR = te_ln_wait }
 	te_pa_drop = { VAR = te_ln_extended }
 	te_pa_drop = { VAR = te_ln_lent }

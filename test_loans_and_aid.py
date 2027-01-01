@@ -144,7 +144,7 @@ class LoanTests(unittest.TestCase):
 
     def test_closing_drops_all_a_record_sets(self):
         close = _block(EFFECTS, "te_ln_close")
-        for var in ("lender", "left", "rate", "part", "wait", "extended"):
+        for var in ("lender", "left", "sum", "age", "rate", "part", "wait", "extended"):
             self.assertRegex(close, rf"(remove_variable = |VAR = )te_ln_{var}\b")
 
     def test_a_lender_that_is_gone_is_never_paid(self):
@@ -152,6 +152,22 @@ class LoanTests(unittest.TestCase):
         self.assertLess(month.index("te_ln_lender_lives = no"), month.index("add_treasury"))
         for button in ("te_ln_pay_off_button", "te_ln_terms_button", "te_ln_repudiate_button"):
             self.assertIn("te_ln_lender_lives = yes", _block(BUTTONS, button))
+
+    def test_no_loan_is_repudiated_while_it_is_young(self):
+        """Borrow a tenth of GDP and refuse to repay it the same day (2027-01-01)."""
+        self.assertEqual(_value("te_ln_young_months"), 24)  # "at least two years ago"
+        self.assertIn("var:te_ln_age >= te_ln_young_months", _block(TRIGGERS, "te_ln_may_repudiate"))
+        self.assertIn("te_ln_may_repudiate = yes", _block(BUTTONS, "te_ln_repudiate_button").split("possible = {")[1])
+        self.assertIn("name = te_ln_age value = 0", _block(EFFECTS, "te_ln_record"))
+        month = _block(EFFECTS, "te_ln_debt_month")
+        self.assertLess(month.index("name = te_ln_age add = 1"), month.index("te_ln_lender_lives = no"))
+
+    def test_a_debt_in_default_stops_growing(self):
+        most = _value("te_ln_most_owed")
+        self.assertIn(f"#v {most * 100:.0f}%#!", LOC["te_government_loan_effects_desc"])
+        self.assertIn(f"#v {most * 100:.0f}%#!", LOC["te_ln.2.d"])
+        self.assertRegex(_block(EFFECTS, "te_ln_debt_month"), r"in_default = yes \}\s*change_variable = \{ name = te_ln_left add = te_ln_interest_kept \}")
+        self.assertIn("multiply = te_ln_most_owed", _block(VALUES, "te_ln_interest_kept"))
 
     def test_a_revolution_carries_the_debts(self):
         self.assertIn("te_ln_repair_after_civil_war = yes", _read("common/on_actions/te_civil_war_on_actions.txt"))

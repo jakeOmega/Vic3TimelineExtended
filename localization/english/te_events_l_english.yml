@@ -7690,6 +7690,17 @@
  te_ln.11.d:0 "[SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] offers to pay for new industry in our country. The money would arrive every month for four years, and we would not have to repay it. While the treaty lasts, [SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] gains influence over us."
  te_ln.11.f:0 "The letter was a page long, and most of the page was a table. A deputy read the figures aloud while another wrote them on the board.\n\n\"Is there a second page?\"\n\n\"No. I looked in the envelope.\"\n\n\"Then read me the last paragraph again.\"\n\n\"They ask for a reply. They say the first payment follows the signature.\""
  te_ln.11.t:0 "An Offer of Aid"
+ te_ln.2.a:0 "Forgive [SCOPE.sCountry('te_ln_d1').GetNameNoFormatting]."
+ te_ln.2.a_tt:0 "[SCOPE.sCountry('te_ln_d1').GetNameNoFormatting] no longer owes us #R @money![SCOPE.sCountry('te_ln_d1').MakeScope.Var('te_ln_left').GetValue|K]#!."
+ te_ln.2.b:0 "Forgive [SCOPE.sCountry('te_ln_d2').GetNameNoFormatting]."
+ te_ln.2.b_tt:0 "[SCOPE.sCountry('te_ln_d2').GetNameNoFormatting] no longer owes us #R @money![SCOPE.sCountry('te_ln_d2').MakeScope.Var('te_ln_left').GetValue|K]#!."
+ te_ln.2.c:0 "Forgive [SCOPE.sCountry('te_ln_d3').GetNameNoFormatting]."
+ te_ln.2.c_tt:0 "[SCOPE.sCountry('te_ln_d3').GetNameNoFormatting] no longer owes us #R @money![SCOPE.sCountry('te_ln_d3').MakeScope.Var('te_ln_left').GetValue|K]#!."
+ te_ln.2.d:0 "Governments that borrowed from us have stopped paying, because they are in [concept_default]. The interest joins what they owe until the debt reaches #v 150%#! of the sum we lent. We can forgive one of these debts, and lose the money."
+ te_ln.2.e:0 "Leave the debts on the books."
+ te_ln.2.e_tt:0 "The debts stand. The payments start again once the debtor is out of [concept_default]."
+ te_ln.2.f:0 "The treasury's clerk had brought the whole file. The first folder held the schedule of payments, and the entries in it stopped halfway down a page. The other folders held letters asking for the next one.\n\n\"Do we have a reply to any of these?\"\n\n\"To the first. They said they would write again soon.\""
+ te_ln.2.t:0 "Money We May Never See"
 
 #
 # TE_LOLR
