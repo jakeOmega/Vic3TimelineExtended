@@ -1466,3 +1466,29 @@ wonder_events.35 = {
 		add_loyalists = { value = small_radicals pop_type = engineers }
 	}
 }
+
+# ============================================================================
+# CONSTRUCTION SPEED SAMPLE (Event 40, hidden)
+# ============================================================================
+# Queued by generic_wonder_construction_base on a random day of the month for
+# the state of each megaproject site: notes the speed the site runs at that day,
+# which the next pulse compares with the speed it finds (extra_effects.txt).
+wonder_events.40 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { exists = scope:wonder_site_state }
+			scope:wonder_site_state = {
+				generic_wonder_sample_speed = { WONDER = space_elevator }
+				generic_wonder_sample_speed = { WONDER = solar_collector }
+				generic_wonder_sample_speed = { WONDER = orbital_battlestation }
+				generic_wonder_sample_speed = { WONDER = mind_upload_nexus }
+				generic_wonder_sample_speed = { WONDER = antimatter_facility }
+				generic_wonder_sample_speed = { WONDER = nanofabrication_center }
+				generic_wonder_sample_speed = { WONDER = consciousness_network }
+			}
+		}
+	}
+}

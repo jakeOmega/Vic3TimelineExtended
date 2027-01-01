@@ -2542,6 +2542,49 @@ decol_renew_peaceful_modifier = {
 	}
 }
 
+# Neocolonial Economic Concessions: one at a time for a player and the AI alike,
+# each release on our terms restoring it to full strength and length, as
+# decol_renew_peaceful_modifier does for its bonus (2027-01-01: ten subjects
+# freed on terms held ten copies, +400 influence). The only place that adds it.
+# A renewal never shortens it: for the first five years after a ten-year grant
+# (decol_neocolonial_long) one worth five renews the ten, while the grant is
+# still held (a revolution's winner inherits the variable and not the modifier).
+# Scope: country (the empire). $DAYS$: normal_modifier_time or
+# long_modifier_time.
+decol_renew_neocolonial_modifier = {
+	if = {
+		limit = {
+			has_modifier = neocolonial_economic_extraction_modifier
+			has_variable = decol_neocolonial_long
+		}
+		hidden_effect = { remove_modifier = neocolonial_economic_extraction_modifier }
+		add_modifier = {
+			name = neocolonial_economic_extraction_modifier
+			days = long_modifier_time
+			is_decaying = yes
+		}
+	}
+	else = {
+		hidden_effect = {
+			if = {
+				limit = { has_modifier = neocolonial_economic_extraction_modifier }
+				remove_modifier = neocolonial_economic_extraction_modifier
+			}
+		}
+		add_modifier = {
+			name = neocolonial_economic_extraction_modifier
+			days = $DAYS$
+			is_decaying = yes
+		}
+	}
+	hidden_effect = {
+		if = {
+			limit = { $DAYS$ >= long_modifier_time }
+			set_variable = { name = decol_neocolonial_long value = yes days = normal_modifier_time }
+		}
+	}
+}
+
 # Independence for the colonial subject saved as scope:decol_offer_subject:
 # .403's grant and the AI's review (decol_ai_review_subjects). Needs
 # scope:decol_colonial_power, us, for the subject's notice. Scope: country (the

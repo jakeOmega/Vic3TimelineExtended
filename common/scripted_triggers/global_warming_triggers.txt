@@ -96,9 +96,19 @@ gw_is_market_leader = {
 }
 
 # Treaty obligations belong to the source country and prevent its national
-# mitigation repeals. Adaptation and tariffs remain voluntary.
+# mitigation repeals. Adaptation and tariffs remain voluntary. Scope: country.
+# Read live, so the lock holds while any such treaty stands and lifts with the
+# last, however it ended (the partner annexed, say, which runs no hook). Until
+# 2027-01-01 a variable the treaty set and cleared, has_emissions_reduction_treaty:
+# older saves may still hold it, and nothing reads it.
 gw_bound_by_emissions_treaty = {
-	has_variable = has_emissions_reduction_treaty
+	save_temporary_scope_as = gw_treaty_bound
+	any_scope_treaty = {
+		any_scope_article = {
+			has_type = enforce_emissions_reduction
+			source_country = scope:gw_treaty_bound
+		}
+	}
 }
 
 # Can this country carry out every policy treaty 109 would force on it? The
