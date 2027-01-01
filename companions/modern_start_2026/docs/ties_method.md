@@ -27,6 +27,27 @@ months of war, and Israel and the Palestinians at +23.
 - **To watch:** bad relations may make an AI with a claim likelier to go to war. No new war began in the fifth game, without them.
 - **Morocco and Western Sahara** have a truce for ten years: [forces_method.md](forces_method.md).
 
+## No plans without a quarrel
+
+The saves of test games 30 to 37 keep each AI country's plan for every other, with its reasons. The AI wants the land where its own
+culture lives, and opposes its strongest neighbor, and neither looks at relations. Some 65 to 75 plans to conquer or dominate stood in every game,
+about 57 of them without a quarrel: Burkina Faso against Niger, its ally at 80; Russia against Belarus, also at 80; Turkey against Syria at 60;
+Eswatini and Lesotho against South Africa, Kenya against Ethiopia, Mauritius and Brazil against France. Each made its country hostile and had it
+damage relations all year. The plans to oppose made rivals of Myanmar and Malaysia and of Pakistan and Iran in eight games of eight, and of
+Chile and Argentina, the Emirates and Iraq, and Jordan and Syria in seven. None had led to a war by January 2027.
+
+So until 2036 an AI country's plan to conquer, dominate or antagonize another needs a quarrel: relations of -20 or worse, a war or a
+diplomatic play between them, a claim on the other's land, or a rivalry with a player. `te_modern_start_drop_unfounded_plans` drops the others on
+January 2 and 11 and each month, to friendship where relations are cordial, else to none. The rule names no country. By the save of December 1,
+2026 of the thirty-seventh game these would stay, among others: India and Pakistan both ways, Israel and the Palestinians both ways,
+Kosovo on Serbia, South Korea on North Korea, Japan on Russia, Morocco on Algeria, Ethiopia on Eritrea, Rwanda on Burundi, Yemen on
+the Houthis, Venezuela on Guyana, Syria on the northeast and China on the Philippines.
+
+- **Where it comes from:** the 1946 start drops such plans each month too, but by a list of countries that may fight. The main mod does it
+  between members of a bloc (#3413), and Austria's plan for Germany, dropped once on January 11, didn't return all year in games 34 to 37.
+- **Not played yet.** `TE_MODERN_START plans dropped` gives the two counts each month, and `plan dropped against` and `by` name the plans of conquest.
+  The self-check `modern_start_plans` in April is BROKEN when more than 15 plans of conquest came back within a month.
+
 ## Embargoes
 
 ### Why each one stands
