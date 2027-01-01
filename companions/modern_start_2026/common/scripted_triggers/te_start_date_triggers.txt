@@ -65,3 +65,8 @@ te_may_be_given_leadership = {
 te_start_runs_organizations = {
 	always = yes
 }
+
+# Any scope. Does a company wait for its home country until its real founding? By 2026 every real one exists.
+te_start_keeps_companies_home = {
+	always = no
+}
