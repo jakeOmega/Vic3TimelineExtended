@@ -1,6 +1,6 @@
 # Research under way
 
-Eleven countries open the campaign with part of the research done on technologies they lead in. `data/research.csv` has the rows and
+Twelve countries open the campaign with part of the research done on a technology, most of them on ones they lead in. `data/research.csv` has the rows and
 `tools/build_research.py` turns them into points; `build_research.py report` prints both. Not yet seen in a game.
 
 - **How:** `add_technology_progress` as the campaign opens. It takes points, written out, so the tool works them from the era's cost
@@ -13,6 +13,10 @@ Eleven countries open the campaign with part of the research done on technologie
 - **Which countries:** the leaders, by a published count or a plain first (on sale, on the grid, approved).
 - **The percentages are judgments**, not measurements: 35 to 40 where it is in daily use or running at full scale, 20 to 30 where there are products,
   a clear lead or notable models, 10 to 15 where there are prototypes, patents, money or a permit to sell. None is over 40, and the tool allows no more than 50.
+- **ITER's members have what it has taught them.** Three fifths of it are paid, so two of the main mod's four steps of research on Fusion Power are behind them, by how much of
+  its part each has paid for the size of its economy ([organizations_method.md](organizations_method.md)). That is 7.5% for France, Germany, Japan, South Korea and Russia, 2% for the United States
+  and 1.5% for China, on top of their 10% for private money. India, Italy and the other members lack Directed Energy Defenses and have nothing from it yet.
+  `tools/build_systems.py` works the steps out, and a test holds these rows to them.
 - **China gets no head start on AI Agents**, though it could: the United States has led there (Jake, 2026-12-31).
 - **Left out because a country lacks an earlier technology in this start:** Universal Digital
   Identity for India (no Cybersecurity), Humanoid Robotics for China and the United States (no AI Agents), and Autonomous Weapons for Ukraine (no JADC2).

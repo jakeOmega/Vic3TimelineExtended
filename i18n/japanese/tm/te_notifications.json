@@ -1031,6 +1031,22 @@
   "en": "A Year Left on the Opportunity",
   "ja": "機会の期限まであと1年"
  },
+ "notification_gm_com_short_notice_desc": {
+  "en": "Building has stopped on the monument in [SCOPE.sState('gm_com_auto_site').GetName] before it has the [concept_grandeur] the opportunity asks for. Levels still needed at today's rate: #v [SCOPE.sState('gm_com_auto_site').MakeScope.ScriptValue('gm_state_com_site_levels_short')|0]#!. Raise It on the Grand Monuments tab queues them.",
+  "ja": "[SCOPE.sState('gm_com_auto_site').GetName]の記念碑は、機会が求める[concept_grandeur]に達する前に建設が止まりました。現在の割合でまだ必要なレベル数：#v [SCOPE.sState('gm_com_auto_site').MakeScope.ScriptValue('gm_state_com_site_levels_short')|0]#!。大記念碑タブの「建て増す」で予約できます。"
+ },
+ "notification_gm_com_short_notice_name": {
+  "en": "The Monument Falls Short",
+  "ja": "記念碑が水準に届かず"
+ },
+ "notification_gm_com_topped_up_notice_desc": {
+  "en": "The monument in [SCOPE.sState('gm_com_auto_site').GetName] stopped short of the [concept_grandeur] the opportunity asks for. The missing levels have been queued as government construction.",
+  "ja": "[SCOPE.sState('gm_com_auto_site').GetName]の記念碑は、機会が求める[concept_grandeur]に届かず止まりました。不足するレベルは政府の建設として予約されました。"
+ },
+ "notification_gm_com_topped_up_notice_name": {
+  "en": "More Levels for the Opportunity",
+  "ja": "機会に向けた追加レベル"
+ },
  "notification_gm_tr_home_reach_notice_desc": {
   "en": "We hold a trophy taken from [SCOPE.sState('gm_tr_notice_state').GetName], one of our own states. Bring It Home, on its row under Trophies, rebuilds it where it stood.",
   "ja": "我々は、自国の州である[SCOPE.sState('gm_tr_notice_state').GetName]から持ち出された戦利品を保有しています。戦利品の欄にあるその行の「本国へ連れ帰る」で、元あった場所に再建できます。"
@@ -1150,6 +1166,14 @@
  "notification_gw_haze_bill_refused_notice_name": {
   "en": "Our Claim Over the Haze Is Refused",
   "ja": "煙霧への請求が拒否された"
+ },
+ "notification_headlines_nd_hydrogen_fielded_desc": {
+  "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has set off the world's first hydrogen bomb. A warhead of this kind takes less than half the plutonium of the older design.",
+  "ja": "[SCOPE.sCountry('nd_leg_fielder').GetName]が世界初の水素爆弾の実験を行いました。この種の弾頭は、旧来の設計の半分未満のプルトニウムで済みます。"
+ },
+ "notification_headlines_nd_hydrogen_fielded_name": {
+  "en": "#b THE FIRST HYDROGEN BOMB IS TESTED #!",
+  "ja": "#b 初の水素爆弾実験 #!"
  },
  "notification_headlines_nd_icbms_fielded_desc": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put the world's first intercontinental missiles in silos. A nuclear warhead launched from one can reach any country in the world.",
@@ -2751,6 +2775,22 @@
   "en": "Forces Still on High Alert",
   "ja": "依然として厳戒態勢の部隊"
  },
+ "notification_nd_pu_warhead_lost_notice_desc": {
+  "en": "We do not have the plutonium to keep all of our warheads, and the oldest has been taken out of service. More $building_te_plutonium_works$ would stop this, and so would a smaller arsenal.",
+  "ja": "すべての弾頭を維持するだけのプルトニウムがなく、最も古いものが退役しました。$building_te_plutonium_works$を増やすか、兵器庫を小さくすれば、これは止まります。"
+ },
+ "notification_nd_pu_warhead_lost_notice_name": {
+  "en": "A Warhead Goes Out of Service",
+  "ja": "弾頭の退役"
+ },
+ "notification_nd_pu_works_given_notice_desc": {
+  "en": "Warheads are now made from plutonium, and each uses up a little every year. We have been given $building_te_plutonium_works$ large enough to keep the arsenal we hold. Further warheads need more plutonium, and the program's funding now goes to projects only.",
+  "ja": "弾頭はプルトニウムから作られるようになり、それぞれ毎年少しずつ消費します。保有する兵器庫を維持できる規模の$building_te_plutonium_works$が与えられました。さらに弾頭を増やすにはより多くのプルトニウムが必要で、計画の資金は今後は事業だけに向かいます。"
+ },
+ "notification_nd_pu_works_given_notice_name": {
+  "en": "Plutonium Works for Our Arsenal",
+  "ja": "兵器庫のためのプルトニウム工場"
+ },
  "notification_nd_raze_foreign_assets_lost_desc": {
   "en": "A nuclear weapon has destroyed buildings in [SCOPE.sCountry('nd_raze_owner').GetName] in which our investors held shares, and its government has taken every level still standing into state ownership. Our investors' shares in those buildings are gone.",
   "ja": "核兵器が[SCOPE.sCountry('nd_raze_owner').GetName]にある、我が国の投資家が株式を保有していた施設を破壊し、同国政府は残っていたすべてのレベルを国有化しました。それらの施設に対する我が国の投資家の持ち分は失われました。"
@@ -3019,6 +3059,22 @@
   "en": "The Antarctic Treaty Lapses",
   "ja": "南極条約の失効"
  },
+ "notification_te_aw_reactor_opened_notice_desc": {
+  "en": "Our raid on [SCOPE.sState('te_aw_rx_state').GetName] broke a nuclear reactor open. The world blames us: we gain #N 5#! [concept_infamy].",
+  "ja": "[SCOPE.sState('te_aw_rx_state').GetName]への我が国の空襲で、原子炉が破壊されました。世界は我々を非難し、#N 5#!の[concept_infamy]を得ます。"
+ },
+ "notification_te_aw_reactor_opened_notice_name": {
+  "en": "Our Bombs Hit a Reactor",
+  "ja": "我が国の爆弾が原子炉に命中"
+ },
+ "notification_te_aw_reactors_reached_notice_desc": {
+  "en": "Enemy bombers can reach our reactor in [SCOPE.sState('te_aw_rx_state').GetName]. A raid could break it open. The Air War tab of the Military panel can shut down every reactor in reach.",
+  "ja": "敵の爆撃機が[SCOPE.sState('te_aw_rx_state').GetName]の原子炉に到達できます。空襲で破壊されるおそれがあります。軍事パネルの「航空戦」タブで、攻撃圏内のすべての原子炉を停止できます。"
+ },
+ "notification_te_aw_reactors_reached_notice_name": {
+  "en": "Reactors in Bombing Range",
+  "ja": "爆撃圏内の原子炉"
+ },
  "notification_te_cfl_ally_refused_notice_desc": {
   "en": "[SCOPE.sCountry('te_cfl_ally').GetName] has refused to agree to the armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName]. The war goes on, and neither of the two can offer the other an armistice for six months.",
   "ja": "[SCOPE.sCountry('te_cfl_ally').GetName]は[SCOPE.sCountry('te_cfl_a').GetName]と[SCOPE.sCountry('te_cfl_b').GetName]の休戦への同意を拒みました。戦争は続き、両国は6か月間、互いに休戦を申し入れられません。"
@@ -3051,6 +3107,14 @@
   "en": "A Rival Government",
   "ja": "対立政府"
  },
+ "notification_te_cfl_no_line_notice_desc": {
+  "en": "The armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName] is in force, and the land has changed hands. No cease-fire line was drawn, because one of the two already stands at a line that divides its own people.",
+  "ja": "[SCOPE.sCountry('te_cfl_a').GetName]と[SCOPE.sCountry('te_cfl_b').GetName]の休戦が発効し、土地の持ち主が変わりました。両国の一方がすでに国民を分断するラインに立っているため、停戦ラインは引かれませんでした。"
+ },
+ "notification_te_cfl_no_line_notice_name": {
+  "en": "An Armistice Without a Line",
+  "ja": "ラインのない休戦"
+ },
  "notification_te_cfl_offer_lapsed_notice_desc": {
   "en": "The armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName] was not signed. Either their war is no longer one that an armistice can end, or an ally that must agree was never reached. The war goes on.",
   "ja": "[SCOPE.sCountry('te_cfl_a').GetName]と[SCOPE.sCountry('te_cfl_b').GetName]の休戦は調印されませんでした。両国の戦争がもはや休戦で終えられるものではないか、同意が必要な同盟国に連絡がつかなかったためです。戦争は続きます。"
@@ -3082,6 +3146,14 @@
  "notification_te_cfl_reunited_notice_name": {
   "en": "One Country Again",
   "ja": "再び一つの国へ"
+ },
+ "notification_te_cfl_war_notice_desc": {
+  "en": "We are at war with [SCOPE.sCountry('te_cfl_them').GetName] again. The cease-fire line between us is gone.",
+  "ja": "我々は[SCOPE.sCountry('te_cfl_them').GetName]と再び交戦状態に入りました。両国間の停戦ラインは消滅しました。"
+ },
+ "notification_te_cfl_war_notice_name": {
+  "en": "War Across the Line",
+  "ja": "ラインを越える戦争"
  },
  "notification_te_cfl_ward_notice_desc": {
   "en": "[SCOPE.sCountry('te_cfl_x').GetName] has ended its truce with [SCOPE.sCountry('te_cfl_y').GetName], which is under our protection, and demands land from it.",
@@ -3154,6 +3226,14 @@
  "notification_te_ct_strike_serious_name": {
   "en": "Serious Attack in [SCOPE.sState('te_ct_state').GetName]",
   "ja": "[SCOPE.sState('te_ct_state').GetName]で深刻な襲撃"
+ },
+ "notification_te_debris_climb_notice_desc": {
+  "en": "[concept_orbital_debris] has climbed to #v [GetPlayer.MakeScope.ScriptValue('te_debris_index')|0]#!. It costs every country in orbit #v [GetPlayer.MakeScope.ScriptValue('te_debris_disp_pace_pct')|0]%#! of its space race pace, and as much as #v [GetPlayer.MakeScope.ScriptValue('te_sat_debris_takes')|0]#! points of our network.",
+  "ja": "[concept_orbital_debris]が#v [GetPlayer.MakeScope.ScriptValue('te_debris_index')|0]#!に上昇しました。軌道を利用するすべての国は宇宙開発競争のペースの#v [GetPlayer.MakeScope.ScriptValue('te_debris_disp_pace_pct')|0]%#!を失い、我が国の衛星網は最大#v [GetPlayer.MakeScope.ScriptValue('te_sat_debris_takes')|0]#!ポイントを失います。"
+ },
+ "notification_te_debris_climb_notice_name": {
+  "en": "Orbital Debris Climbs",
+  "ja": "軌道上のデブリの増加"
  },
  "notification_te_demog_ms_crash_campaign_over_desc": {
   "en": "The Crash Campaign has run its five years and ended. It can't return for ten years.",
@@ -3251,6 +3331,46 @@
   "en": "Sex Education Ended",
   "ja": "性教育の終了"
  },
+ "notification_te_df_msg_admitted_desc": {
+  "en": "The members of the union led by [SCOPE.sCountry('te_df_host').GetName] have agreed to take us in.",
+  "ja": "[SCOPE.sCountry('te_df_host').GetName]が率いる連合の加盟国は、我々の受け入れに同意しました。"
+ },
+ "notification_te_df_msg_admitted_name": {
+  "en": "Admitted to the Union",
+  "ja": "連合への加盟承認"
+ },
+ "notification_te_df_msg_entry_desc": {
+  "en": "[SCOPE.sCountry('te_df_host').GetName] has brought [SCOPE.sCountry('te_df_cand').GetName] into our union, with #v [GetPlayer.MakeScope.Var('te_df_for').GetValue|0]#! of #v [GetPlayer.MakeScope.Var('te_df_of').GetValue|0]#! members in favor.",
+  "ja": "[SCOPE.sCountry('te_df_host').GetName]が[SCOPE.sCountry('te_df_cand').GetName]を我々の連合に迎え入れました。加盟国#v [GetPlayer.MakeScope.Var('te_df_of').GetValue|0]#!か国中#v [GetPlayer.MakeScope.Var('te_df_for').GetValue|0]#!か国が賛成しました。"
+ },
+ "notification_te_df_msg_entry_name": {
+  "en": "New Member of the Union",
+  "ja": "連合の新加盟国"
+ },
+ "notification_te_df_msg_feared_desc": {
+  "en": "The union led by [SCOPE.sCountry('te_df_host').GetName] has come to fear us. Its [concept_te_shared_threat] holds its members closer together while it lasts.",
+  "ja": "[SCOPE.sCountry('te_df_host').GetName]が率いる連合が、我々を恐れるようになりました。[concept_te_shared_threat]が続く間、加盟国の結束は強まります。"
+ },
+ "notification_te_df_msg_feared_name": {
+  "en": "A Union Against Us",
+  "ja": "我々に対抗する連合"
+ },
+ "notification_te_df_msg_low_leader_desc": {
+  "en": "[SCOPE.sCountry('te_df_host').GetName] is no longer a major power. Our union stands on the combined [concept_prestige] of its members, and stays together under the same [concept_power_bloc_leader] for as long as that is enough.",
+  "ja": "[SCOPE.sCountry('te_df_host').GetName]はもはや大国ではありません。我々の連合は加盟国の[concept_prestige]の合計に支えられており、それが十分である限り、同じ[concept_power_bloc_leader]の下で存続します。"
+ },
+ "notification_te_df_msg_low_leader_name": {
+  "en": "The Union Outlives Its Leader",
+  "ja": "指導国を超えて続く連合"
+ },
+ "notification_te_df_msg_threat_desc": {
+  "en": "The members of our union have come to fear [SCOPE.sCountry('te_df_foe').GetName]. The [concept_te_shared_threat] holds us closer together while it lasts.",
+  "ja": "我々の連合の加盟国は、[SCOPE.sCountry('te_df_foe').GetName]を恐れるようになりました。[concept_te_shared_threat]が続く間、我々の結束は強まります。"
+ },
+ "notification_te_df_msg_threat_name": {
+  "en": "A Danger We Share",
+  "ja": "共通の脅威"
+ },
  "notification_te_gar_taken_notice_desc": {
   "en": "People in [SCOPE.sState('te_gar_taken').GetName], which we took in the war, do not want us there. Without a [concept_te_reb_garrison], they may rebel.",
   "ja": "戦争で獲得した[SCOPE.sState('te_gar_taken').GetName]の住民は、我々を歓迎していません。[concept_te_reb_garrison]がなければ、反乱を起こすおそれがあります。"
@@ -3259,6 +3379,30 @@
   "en": "Conquered Land Needs a Garrison",
   "ja": "征服地に駐屯軍が必要"
  },
+ "notification_te_grid_cut_rebels_notice_desc": {
+  "en": "Rebels have blown up pylons in [SCOPE.sState('te_grid_cut_state').GetName]. From the next monthly balancing, it is off its [concept_power_grid] for three months.",
+  "ja": "反乱軍が[SCOPE.sState('te_grid_cut_state').GetName]の鉄塔を爆破しました。次の毎月の需給調整から3か月間、この州は[concept_power_grid]から切り離されます。"
+ },
+ "notification_te_grid_cut_rebels_notice_name": {
+  "en": "Rebels Cut the Lines",
+  "ja": "反乱軍が送電線を切断"
+ },
+ "notification_te_grid_cut_sabotage_notice_desc": {
+  "en": "Someone has brought down the power lines in [SCOPE.sState('te_grid_cut_state').GetName]. From the next monthly balancing, it is off its [concept_power_grid] for three months.",
+  "ja": "何者かが[SCOPE.sState('te_grid_cut_state').GetName]の送電線を倒しました。次の毎月の需給調整から3か月間、この州は[concept_power_grid]から切り離されます。"
+ },
+ "notification_te_grid_cut_sabotage_notice_name": {
+  "en": "Saboteurs Cut the Lines",
+  "ja": "破壊工作員が送電線を切断"
+ },
+ "notification_te_grid_cut_weather_notice_desc": {
+  "en": "The grid was already short of power when the weather brought down its lines in [SCOPE.sState('te_grid_cut_state').GetName]. It is off its [concept_power_grid] for a month.",
+  "ja": "送電網がすでに電力不足だったところへ、悪天候で[SCOPE.sState('te_grid_cut_state').GetName]の送電線が倒れました。この州は1か月間[concept_power_grid]から切り離されます。"
+ },
+ "notification_te_grid_cut_weather_notice_name": {
+  "en": "Weather Brings Down the Lines",
+  "ja": "悪天候で送電線が倒壊"
+ },
  "notification_te_io_msg_against_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to act against us for five years.",
   "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は、我が国に対して5年間の対抗措置をとることを決定しました。"
@@ -3266,6 +3410,22 @@
  "notification_te_io_msg_against_name": {
   "en": "Organization Against Us",
   "ja": "機構の対抗措置"
+ },
+ "notification_te_io_msg_alarm_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName] caught an operation by [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]. The members of the [GetPlayer.GetCustom('te_io_ev_name')] watch for its agents for two years.",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName]が[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]の作戦を摘発しました。[GetPlayer.GetCustom('te_io_ev_name')]の加盟国は2年間、同国の工作員を警戒します。"
+ },
+ "notification_te_io_msg_alarm_name": {
+  "en": "Members on Watch",
+  "ja": "加盟国が警戒中"
+ },
+ "notification_te_io_msg_appeal_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] appeals for [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName], struck by [GetPlayer.GetCustom('te_io_ev_rc_kind_t')]. Its members pay for relief there for a year.",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は、[GetPlayer.GetCustom('te_io_ev_rc_kind_t')]に見舞われた[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]のための募金を呼びかけています。加盟国は一年間、その地の救援費用を負担します。"
+ },
+ "notification_te_io_msg_appeal_name": {
+  "en": "Red Cross Appeal",
+  "ja": "赤十字の募金"
  },
  "notification_te_io_msg_called_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has asked its members to stand with us against [SCOPE.sCountry('te_io_att').GetName].",
@@ -3283,6 +3443,70 @@
   "en": "Motion Carried",
   "ja": "動議の可決"
  },
+ "notification_te_io_msg_cause_gone_desc": {
+  "en": "The cause of the embargo by the members of the [GetPlayer.GetCustom('te_io_ev_name')] is gone, so it has ended.",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]の加盟国による禁輸は、理由がなくなったため終了しました。"
+ },
+ "notification_te_io_msg_cause_gone_name": {
+  "en": "A Joint Embargo Ends",
+  "ja": "共同の禁輸が終了"
+ },
+ "notification_te_io_msg_cause_won_desc": {
+  "en": "The law that the [GetPlayer.GetCustom('te_io_ev_name')] stands for holds over 90% of the world. The league has closed, and its members are honored for ten years, the longest seated the most.",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]が掲げる法律が世界の90%以上に及びました。連盟は解散し、加盟国は10年間表彰され、加盟が長いほど手厚くなります。"
+ },
+ "notification_te_io_msg_cause_won_name": {
+  "en": "A Cause Won",
+  "ja": "大義の成就"
+ },
+ "notification_te_io_msg_chair_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_ch').GetCountry.GetName] has taken the chair of the [GetPlayer.GetCustom('te_io_ev_name')].",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_ch').GetCountry.GetName]が[GetPlayer.GetCustom('te_io_ev_name')]の議長に就任しました。"
+ },
+ "notification_te_io_msg_chair_name": {
+  "en": "A New Chair",
+  "ja": "新しい議長"
+ },
+ "notification_te_io_msg_concordat_desc": {
+  "en": "[GetPlayer.GetCustom('te_io_ch_broke_t')], so our concordat with Rome is over. Rome holds #negative_value 20#! Standing against us.",
+  "ja": "[GetPlayer.GetCustom('te_io_ch_broke_t')]ため、ローマとの政教条約は終了しました。ローマは我が国への評価を#negative_value 20#!下げます。"
+ },
+ "notification_te_io_msg_concordat_name": {
+  "en": "Concordat Broken",
+  "ja": "政教条約の破綻"
+ },
+ "notification_te_io_msg_congress_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has invited [GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] to a congress. Each answers in two weeks.",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]が[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName]と[GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName]を会議に招きました。各国は2週間で回答します。"
+ },
+ "notification_te_io_msg_congress_failed_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] did not both come to the congress of the [GetPlayer.GetCustom('te_io_ev_name')]. Their crisis goes on.",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName]と[GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName]の双方は[GetPlayer.GetCustom('te_io_ev_name')]の会議に揃いませんでした。危機は続きます。"
+ },
+ "notification_te_io_msg_congress_failed_name": {
+  "en": "A Congress Fails",
+  "ja": "会議の失敗"
+ },
+ "notification_te_io_msg_congress_kept_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] both came to the congress of the [GetPlayer.GetCustom('te_io_ev_name')]. Their crisis is over without a war.",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName]と[GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName]の双方が[GetPlayer.GetCustom('te_io_ev_name')]の会議に出席しました。危機は戦争なしで終わりました。"
+ },
+ "notification_te_io_msg_congress_kept_name": {
+  "en": "A Congress Keeps the Peace",
+  "ja": "会議が平和を守った"
+ },
+ "notification_te_io_msg_congress_name": {
+  "en": "A Peace Congress Is Called",
+  "ja": "平和会議の招集"
+ },
+ "notification_te_io_msg_council_desc": {
+  "en": "The Catholic Church's council has said whether a nuclear war can be just. Its answer is #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!, and the [concept_nuclear_taboo] moves with it.",
+  "ja": "カトリック教会の公会議が、核戦争は正しくあり得るかについて述べました。答えは#v [GetPlayer.GetCustom('te_io_qe_word_t')]#!で、[concept_nuclear_taboo]もそれに伴って変化します。"
+ },
+ "notification_te_io_msg_council_name": {
+  "en": "The Church on Nuclear War",
+  "ja": "核戦争をめぐる教会の見解"
+ },
  "notification_te_io_msg_embargo_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to embargo us. Every member that voted for it takes part.",
   "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は我が国への禁輸を可決しました。賛成した全加盟国が参加します。"
@@ -3299,6 +3523,14 @@
   "en": "Organization Dissolved",
   "ja": "機構の解散"
  },
+ "notification_te_io_msg_expel_moved_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_mb').GetCountry.GetName] has moved to expel us from the [GetPlayer.GetCustom('te_io_ev_name')]. Our relations with it fall by #negative_value 25#!.",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_mb').GetCountry.GetName]が、我が国を[GetPlayer.GetCustom('te_io_ev_name')]から除名する動議を出しました。同国との関係が#negative_value 25#!悪化します。"
+ },
+ "notification_te_io_msg_expel_moved_name": {
+  "en": "A Motion to Expel Us",
+  "ja": "我が国の除名動議"
+ },
  "notification_te_io_msg_expelled_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has expelled us for moving against [SCOPE.sCountry('te_io_target').GetName], a fellow member.",
   "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は、加盟国の[SCOPE.sCountry('te_io_target').GetName]に対して行動したとして、我が国を除名しました。"
@@ -3308,8 +3540,8 @@
   "ja": "侵略行為による除名"
  },
  "notification_te_io_msg_failed_desc": {
-  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].",
-  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は[GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')]を否決しました。"
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].[GetPlayer.GetCustom('te_io_ev_vetoed_t')]",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は[GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')]を否決しました。[GetPlayer.GetCustom('te_io_ev_vetoed_t')]"
  },
  "notification_te_io_msg_failed_name": {
   "en": "Motion Defeated",
@@ -3323,6 +3555,22 @@
   "en": "Organization Founded",
   "ja": "機構の設立"
  },
+ "notification_te_io_msg_great_war_desc": {
+  "en": "Two great powers are at war. The [GetPlayer.GetCustom('te_io_ev_name')] counts its years of peace from the beginning again, and its members lose the [concept_prestige] the last ones earned.",
+  "ja": "列強二か国が戦争中です。[GetPlayer.GetCustom('te_io_ev_name')]は平和の年数を最初から数え直し、加盟国はこれまでの年数で得た[concept_prestige]を失います。"
+ },
+ "notification_te_io_msg_great_war_name": {
+  "en": "Great Powers at War",
+  "ja": "列強間の戦争"
+ },
+ "notification_te_io_msg_host_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] now hosts the [GetPlayer.GetCustom('te_io_ev_name')].",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]が[GetPlayer.GetCustom('te_io_ev_name')]の新たな受入国になりました。"
+ },
+ "notification_te_io_msg_host_name": {
+  "en": "A New Host",
+  "ja": "新たな受入国"
+ },
  "notification_te_io_msg_joined_desc": {
   "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] has taken a seat in the [GetPlayer.GetCustom('te_io_ev_name')].",
   "ja": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]が[GetPlayer.GetCustom('te_io_ev_name')]に議席を得ました。"
@@ -3331,6 +3579,54 @@
   "en": "New Member",
   "ja": "新規加盟国"
  },
+ "notification_te_io_msg_lapsed_desc": {
+  "en": "We no longer keep what our seat in the [GetPlayer.GetCustom('te_io_ev_name')] asks of us, so the seat is gone.",
+  "ja": "我が国は[GetPlayer.GetCustom('te_io_ev_name')]の議席が求める条件を満たさなくなったため、議席を失いました。"
+ },
+ "notification_te_io_msg_lapsed_name": {
+  "en": "Seat Lost with the Cause",
+  "ja": "大義とともに議席を喪失"
+ },
+ "notification_te_io_msg_leak_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has found a network of [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] inside [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName], which had been reading what the members share.",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は、[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName]内で[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]の情報網を発見しました。この情報網は加盟国が共有する内容を読み取っていました。"
+ },
+ "notification_te_io_msg_leak_name": {
+  "en": "Hostile Network Found",
+  "ja": "敵性情報網の発見"
+ },
+ "notification_te_io_msg_leak_ours_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has found our network in [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName] and arrested many of our agents. Its members watch for us for two years.",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は、[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName]内の我が国の情報網を発見し、多くの工作員を逮捕しました。加盟国は2年間、我が国を警戒します。"
+ },
+ "notification_te_io_msg_leak_ours_name": {
+  "en": "Our Network Was Found",
+  "ja": "我が国の情報網が発覚"
+ },
+ "notification_te_io_msg_long_peace_desc": {
+  "en": "No two great powers have been at war for ten years. Each member of the [GetPlayer.GetCustom('te_io_ev_name')] has #positive_value +1%#! [concept_prestige], and more for every further year.",
+  "ja": "列強同士の戦争が10年間ありません。[GetPlayer.GetCustom('te_io_ev_name')]の各加盟国は[concept_prestige]が#positive_value +1%#!となり、その後1年ごとにさらに増えます。"
+ },
+ "notification_te_io_msg_long_peace_name": {
+  "en": "Ten Years of Peace",
+  "ja": "平和の10年"
+ },
+ "notification_te_io_msg_question_desc": {
+  "en": "The Church has a question to answer: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! The pope may call a council to settle it. What each answer would do is on the Church's page.",
+  "ja": "教会に答えるべき問いがあります：#v [GetPlayer.GetCustom('te_io_qe_name_t')]#!教皇は決着のために公会議を召集できます。各回答の影響は教会のページに記されています。"
+ },
+ "notification_te_io_msg_question_name": {
+  "en": "A Question for the Church",
+  "ja": "教会への問い"
+ },
+ "notification_te_io_msg_spy_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] was caught spying on [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName], though both share intelligence in the [GetPlayer.GetCustom('te_io_ev_name')]. It has lost its seat.",
+  "ja": "両国は[GetPlayer.GetCustom('te_io_ev_name')]で情報を共有しているにもかかわらず、[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]は[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName]への諜報が発覚しました。同国は議席を失いました。"
+ },
+ "notification_te_io_msg_spy_name": {
+  "en": "Spy among the Members",
+  "ja": "加盟国内のスパイ"
+ },
  "notification_te_io_msg_turned_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has expelled us for our embargo on a fellow member.",
   "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は、加盟国への禁輸を理由に我が国を追放しました。"
@@ -3338,6 +3634,54 @@
  "notification_te_io_msg_turned_name": {
   "en": "Expelled for an Embargo",
   "ja": "禁輸による追放"
+ },
+ "notification_te_io_msg_war_over_desc": {
+  "en": "The war that [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] opened is over, and so is the campaign of the [GetPlayer.GetCustom('te_io_ev_name')] against it.",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]が始めた戦争は終わり、[GetPlayer.GetCustom('te_io_ev_name')]の同国に対する運動も終わりました。"
+ },
+ "notification_te_io_msg_war_over_name": {
+  "en": "The War Is Over",
+  "ja": "戦争の終結"
+ },
+ "notification_te_io_msg_won_over_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] has taken up the law that the [GetPlayer.GetCustom('te_io_ev_name')] stands for. The campaign there is over.",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]が[GetPlayer.GetCustom('te_io_ev_name')]の掲げる法律を採用しました。同国での運動は終わりました。"
+ },
+ "notification_te_io_msg_won_over_name": {
+  "en": "A Country Won Over",
+  "ja": "ある国の賛同を獲得"
+ },
+ "notification_te_io_msg_work_done_desc": {
+  "en": "The work of the [GetPlayer.GetCustom('te_io_ev_name')] is finished, in [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]. Its members share what it gives by how well each paid.",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]の事業が、[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]で完成しました。加盟国は支払いの度合いに応じて成果を分かち合います。"
+ },
+ "notification_te_io_msg_work_done_name": {
+  "en": "Joint Project Finished",
+  "ja": "共同事業の完成"
+ },
+ "notification_te_io_msg_work_gone_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] is no more: the work it built has been destroyed. Any organization may build it again.",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は消滅しました。建設した施設が破壊されたためです。どの機構でも再び建設できます。"
+ },
+ "notification_te_io_msg_work_gone_name": {
+  "en": "Joint Project Destroyed",
+  "ja": "共同事業の破壊"
+ },
+ "notification_te_io_msg_work_lost_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] holds the work of the [GetPlayer.GetCustom('te_io_ev_name')] and isn't a member. Those who paid for it have nothing from it until that changes.",
+  "ja": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]が[GetPlayer.GetCustom('te_io_ev_name')]の施設を保有していますが、加盟国ではありません。状況が変わるまで、支払った国は何も得られません。"
+ },
+ "notification_te_io_msg_work_lost_name": {
+  "en": "Joint Project Out of Reach",
+  "ja": "手の届かぬ共同事業"
+ },
+ "notification_te_io_msg_work_over_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] is no more: its work stands already, or no host was found for it in ten years.",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_name')]は消滅しました。その事業がすでに存在するか、10年間建設地の国が見つからなかったためです。"
+ },
+ "notification_te_io_msg_work_over_name": {
+  "en": "Joint Project Given Up",
+  "ja": "共同事業の断念"
  },
  "notification_te_law_replaced_notice_desc": {
   "en": "One of our laws could no longer stand with our other laws or with what we have researched. [SCOPE.sLaw('te_law_sweep_new_law').GetName] has taken its place.",
@@ -3459,6 +3803,22 @@
   "en": "An Athlete Retires",
   "ja": "アスリートの引退"
  },
+ "notification_te_mob_enemy_notice_desc": {
+  "en": "[SCOPE.sCountry('te_mob_who').GetName] has called a General Mobilization. It can draft many more soldiers until the war ends.",
+  "ja": "[SCOPE.sCountry('te_mob_who').GetName]が総動員を発令しました。戦争が終わるまで、同国ははるかに多くの兵士を徴兵できます。"
+ },
+ "notification_te_mob_enemy_notice_name": {
+  "en": "Enemy Mobilization",
+  "ja": "敵の総動員"
+ },
+ "notification_te_mob_over_notice_desc": {
+  "en": "The war is over, and those called up for it go home.",
+  "ja": "戦争が終わり、そのために召集された人々は帰郷します。"
+ },
+ "notification_te_mob_over_notice_name": {
+  "en": "General Mobilization Ends",
+  "ja": "総動員の終了"
+ },
  "notification_te_mon_swap_repaid_notice_desc": {
   "en": "Our $swap_line$ to [SCOPE.sCountry('te_mon_swap_settle_recipient').GetName] has ended, and it has repaid the whole balance it had drawn in one payment: @money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!.",
   "ja": "[SCOPE.sCountry('te_mon_swap_settle_recipient').GetName]との間の我が国の$swap_line$は終了し、相手国は引き出していた残高の全額を一括で返済しました：@money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!。"
@@ -3474,6 +3834,30 @@
  "notification_te_mon_swap_settled_notice_name": {
   "en": "Swap Line Called In",
   "ja": "スワップ枠の返還要求"
+ },
+ "notification_te_nct_closed_notice_desc": {
+  "en": "No merchants came to some of the Trade Centers opened after independence. The state has closed #v [GetPlayer.MakeScope.Var('te_nct_taken').GetValue|0]#! empty levels, so we no longer pay for their upkeep.",
+  "ja": "独立後に開設した取引所の一部には、商人が来ませんでした。国は空のレベル#v [GetPlayer.MakeScope.Var('te_nct_taken').GetValue|0]#!を閉鎖したため、その維持費はもうかかりません。"
+ },
+ "notification_te_nct_closed_notice_name": {
+  "en": "Empty Trade Centers Close",
+  "ja": "空の取引所が閉鎖"
+ },
+ "notification_te_nct_given_notice_desc": {
+  "en": "Our country is independent and has a market of its own. The state has opened #v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#! levels of Trade Centers, so that goods can cross the new border. In a year, more will open if these have staff, profit and cash. Given levels that stay empty will close in later years.",
+  "ja": "我が国は独立し、独自の市場を持つようになりました。国は、商品が新しい国境を越えられるように、取引所を#v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#!レベル開設しました。1年後、これらに人員と利益と資金があれば、さらに開設されます。与えられたレベルのうち空のままのものは、後年閉鎖されます。"
+ },
+ "notification_te_nct_given_notice_name": {
+  "en": "Trade Centers for a New Market",
+  "ja": "新たな市場のための取引所"
+ },
+ "notification_te_nct_more_notice_desc": {
+  "en": "Our first Trade Centers are staffed and profitable, and there is trade left for more. The state has opened #v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#! more levels.",
+  "ja": "最初の取引所は人員がそろって利益を上げており、まだ取引の余地があります。国はさらに#v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#!レベルを開設しました。"
+ },
+ "notification_te_nct_more_notice_name": {
+  "en": "More Trade Centers Open",
+  "ja": "取引所の追加開設"
  },
  "notification_te_nz_claim_dropped_desc": {
   "en": "Nobody claims anything from us any longer for the foreign property we nationalized.",
@@ -4055,6 +4439,14 @@
   "en": "Rights Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Fall Due",
   "ja": "[SCOPE.sCompany('te_pa_note_firm').GetName]に約束した権利の期限"
  },
+ "notification_te_party_split_notice_desc": {
+  "en": "Many members of the [SCOPE.gsInterestGroup('te_split_group').GetName] disagree with their leader, [SCOPE.sCharacter('te_split_leader').GetFullName]. They are campaigning for the [SCOPE.sParty('te_split_party').GetName], which gains [concept_momentum] in this election.",
+  "ja": "[SCOPE.gsInterestGroup('te_split_group').GetName]の多くの党員が、指導者の[SCOPE.sCharacter('te_split_leader').GetFullName]と意見を異にしています。彼らは[SCOPE.sParty('te_split_party').GetName]のために運動しており、この選挙で同党の[concept_momentum]が増します。"
+ },
+ "notification_te_party_split_notice_name": {
+  "en": "[SCOPE.gsInterestGroup('te_split_group').GetName] Split",
+  "ja": "[SCOPE.gsInterestGroup('te_split_group').GetName]の分裂"
+ },
  "notification_te_pb_regime_swapped_desc": {
   "en": "Our form of government has changed, and our [concept_power_bloc] has replaced its regime principle with the new government's own at the same tier.",
   "ja": "我々の政体が変わり、[concept_power_bloc]は体制原則を、新しい政府固有の同じ段階の原則に置き換えた。"
@@ -4183,6 +4575,22 @@
   "en": "A Rebellion Begins",
   "ja": "反乱の勃発"
  },
+ "notification_te_sat_answer_notice_desc": {
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName] has answered our strikes and begun to destroy our satellites.",
+  "ja": "[SCOPE.sCountry('te_asat_striker').GetName]が我々の攻撃に応じ、我が国の衛星の破壊を始めました。"
+ },
+ "notification_te_sat_answer_notice_name": {
+  "en": "They Strike Our Satellites Too",
+  "ja": "敵も我が国の衛星を攻撃"
+ },
+ "notification_te_sat_campaign_notice_desc": {
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName] has begun to destroy the satellites of [SCOPE.sCountry('te_asat_target').GetName]. Every point of their network leaves debris in the orbits we use. The index is now #v [SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('te_debris_index')|0]#!.",
+  "ja": "[SCOPE.sCountry('te_asat_striker').GetName]が[SCOPE.sCountry('te_asat_target').GetName]の衛星の破壊を始めました。相手の衛星網の1ポイントごとに、我々が使う軌道にデブリが残ります。現在の指数は#v [SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('te_debris_index')|0]#!です。"
+ },
+ "notification_te_sat_campaign_notice_name": {
+  "en": "Satellites Under Attack",
+  "ja": "攻撃される衛星"
+ },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
   "ja": "$te_seabed_basin_arctic$海のすべての[concept_seabed_licence]は、建設済みまたは建設待ちの$building_ocean_mine$のレベルに割り当てられています。レベルが縮小または破壊されるまで、同海に[concept_seabed_claim]を残す者はいません。この海の沿岸に我が国が新たに$building_ocean_mine$を建てる場合、我が国が領有権を持つ他の海域からライセンスを引き受け、生産量が低下します。$te_systems_window_title$ウィンドウの海底タブを参照してください。"
@@ -4302,6 +4710,14 @@
  "notification_te_spr_summit_notice_name": {
   "en": "The Summit Is Held",
   "ja": "首脳会談の開催"
+ },
+ "notification_te_sx_msg_lifted_desc": {
+  "en": "Nobody keeps [concept_te_sanctions] on us any longer.",
+  "ja": "もはや我が国に[concept_te_sanctions]を続けている国はありません。"
+ },
+ "notification_te_sx_msg_lifted_name": {
+  "en": "Sanctions Lifted",
+  "ja": "制裁の解除"
  },
  "notification_te_we_host_chosen_cup_desc": {
   "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_cup_name$. $ch_we_award_other_tt$",

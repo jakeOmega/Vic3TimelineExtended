@@ -621,7 +621,12 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_motor_industry PM = pm_electric_engines }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant PM = pm_continuous_processing }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on = { BUILDING = building_textile_mill PM = pm_electric_sewing_machines }
+	}
+	s:STATE_BUENOS_AIRES.region_state:ARG ?= {
+		te_late_start_run_on_here = { BUILDING = building_textile_mill PM = pm_electric_sewing_machines }
+	}
+	s:STATE_SANTA_FE.region_state:ARG ?= {
+		te_late_start_run_on_here = { BUILDING = building_textile_mill PM = pm_electric_sewing_machines }
 	}
 	c:AST ?= {
 		te_late_start_run_on = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
@@ -655,9 +660,13 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 		te_late_start_run_on = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
 		te_late_start_run_on = { BUILDING = building_motor_industry PM = pm_electric_engines }
-		te_late_start_run_on = { BUILDING = building_railway PM = pm_electric_trains }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
-		te_late_start_run_on = { BUILDING = building_textile_mill PM = pm_electric_sewing_machines }
+	}
+	s:STATE_BAS_CONGO.region_state:BEL ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_FLANDERS.region_state:BEL ?= {
+		te_late_start_run_on_here = { BUILDING = building_textile_mill PM = pm_electric_sewing_machines }
 	}
 	c:BOL ?= {
 		te_late_start_run_on = { BUILDING = building_urban_center PM = pm_arcades }
@@ -671,8 +680,25 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
-		te_late_start_run_on = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
-		te_late_start_run_on = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_PARANA.region_state:BRZ ?= {
+		te_late_start_run_on_here = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_RIO_DE_JANEIRO.region_state:BRZ ?= {
+		te_late_start_run_on_here = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_RIO_GRANDE_DO_SUL.region_state:BRZ ?= {
+		te_late_start_run_on_here = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_SANTA_CATARINA.region_state:BRZ ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_SAO_PAULO.region_state:BRZ ?= {
+		te_late_start_run_on_here = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
 	}
 	c:BUL ?= {
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_refrigerated_rail_cars_building_fishing_wharf }
@@ -691,9 +717,11 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 		te_late_start_run_on = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
-		te_late_start_run_on = { BUILDING = building_motor_industry PM = pm_electric_engines }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
 		te_late_start_run_on = { BUILDING = building_textile_mill PM = pm_electric_sewing_machines }
+	}
+	s:STATE_NEW_BRUNSWICK.region_state:CAN ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
 	}
 	c:CEY ?= {
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
@@ -743,9 +771,14 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
-		te_late_start_run_on = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
 		te_late_start_run_on = { BUILDING = building_motor_industry PM = pm_electric_engines }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
+	}
+	s:STATE_JUTLAND.region_state:DEN ?= {
+		te_late_start_run_on_here = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
+	}
+	s:STATE_SCHLESWIG_HOLSTEIN.region_state:DEN ?= {
+		te_late_start_run_on_here = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
 	}
 	c:DOM ?= {
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
@@ -774,21 +807,70 @@ te_late_start_power_on = {
 	}
 	c:FRA ?= {
 		te_late_start_run_on = { BUILDING = building_art_academy PM = pm_sound_film }
-		te_late_start_run_on = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_late_start_run_on = { BUILDING = building_furniture_manufactory PM = pm_tubular_steel_furniture }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 		te_late_start_run_on = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
-		te_late_start_run_on = { BUILDING = building_motor_industry PM = pm_electric_engines }
-		te_late_start_run_on = { BUILDING = building_railway PM = pm_electric_trains }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
-		te_late_start_run_on = { BUILDING = building_tobacco_plantation PM = electric_rollers }
+	}
+	s:STATE_ALGIERS.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_BRITTANY.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_CONGO.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_CONSTANTINE.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_DAHOMEY.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_FRENCH_LOW_COUNTRIES.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_ILE_DE_FRANCE.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_IVORY_COAST.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_NORMANDY.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_NORTH_MADAGASCAR.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_ORAN.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
+	}
+	s:STATE_ORLEANS.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_POITOU.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_SENEGAL.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_SOUTH_MADAGASCAR.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_VOLTA.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_WINDWARD_COAST.region_state:FRA ?= {
+		te_late_start_run_on_here = { BUILDING = building_tobacco_plantation PM = electric_rollers }
 	}
 	c:GBR ?= {
 		te_late_start_run_on = { BUILDING = building_arms_industry PM = pm_semiautomatic_rifles }
 		te_late_start_run_on = { BUILDING = building_art_academy PM = pm_sound_film }
-		te_late_start_run_on = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
 		te_late_start_run_on = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
 		te_late_start_run_on = { BUILDING = building_explosives_factory PM = pm_continuous_processing }
 		te_late_start_run_on = { BUILDING = building_explosives_factory PM = pm_brine_electrolysis }
@@ -797,25 +879,123 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 		te_late_start_run_on = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
-		te_late_start_run_on = { BUILDING = building_motor_industry PM = pm_electric_engines }
-		te_late_start_run_on = { BUILDING = building_railway PM = pm_electric_trains }
 		te_late_start_run_on = { BUILDING = building_shipyard PM = pm_arc_welding_shipbuilding }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant PM = pm_continuous_processing }
-		te_late_start_run_on = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant_rubber PM = pm_styrene_butadiene_rubber }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
 		te_late_start_run_on = { BUILDING = building_textile_mill PM = pm_electric_sewing_machines }
 		te_late_start_run_on = { BUILDING = building_tobacco_plantation PM = electric_rollers }
 	}
+	s:STATE_BENIN.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_BORNU.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_EAST_ANGLIA.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+	}
+	s:STATE_EAST_HAUSALAND.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_ERITREA.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
 	s:STATE_GOLD_COAST.region_state:GBR ?= {
 		te_late_start_run_on_here = { BUILDING = building_art_academy PM = pm_film_art }
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_HAUSALAND.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_HOME_COUNTIES.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
+	}
+	s:STATE_JAMAICA.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_KAZEMBE.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_KENYA.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_LANCASHIRE.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+	}
+	s:STATE_LINDI.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_LOWLANDS.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+	}
+	s:STATE_MALAYA.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_MIDLANDS.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
+	}
+	s:STATE_MOCAMBIQUE.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_NIGERIA.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_NIGER_DELTA.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_NORTH_BORNEO.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_PALESTINE.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_RIFT_VALLEY.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_SIERRA_LEONE.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_SOMALILAND.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_TANGANYIKA.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_TRIPOLI.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_UGANDA.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_ULSTER.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_WEST_INDIES.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_YORKSHIRE.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+	}
+	s:STATE_YORUBA_STATES.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_ZAMBIA.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_ZANZIBAR.region_state:GBR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
 	}
 	c:GFR ?= {
 		te_late_start_run_on = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
-		te_late_start_run_on = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
 		te_late_start_run_on = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_RHINELAND.region_state:GFR ?= {
+		te_late_start_run_on_here = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
 	}
 	c:GRE ?= {
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_refrigerated_rail_cars_building_fishing_wharf }
@@ -871,8 +1051,10 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
-		te_late_start_run_on = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
 		te_late_start_run_on = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_CENTRAL_HUNGARY.region_state:HUN ?= {
+		te_late_start_run_on_here = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
 	}
 	c:ICL ?= {
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
@@ -926,7 +1108,33 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
-		te_late_start_run_on = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_BAJA_CALIFORNIA.region_state:MEX ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_BAJIO.region_state:MEX ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_DURANGO.region_state:MEX ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_JALISCO.region_state:MEX ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_MEXICO.region_state:MEX ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_RIO_GRANDE.region_state:MEX ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_SINALOA.region_state:MEX ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_SONORA.region_state:MEX ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_VERACRUZ.region_state:MEX ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
 	}
 	c:MGL ?= {
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
@@ -941,7 +1149,6 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
 		te_late_start_run_on = { BUILDING = building_explosives_factory PM = pm_brine_electrolysis }
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
-		te_late_start_run_on = { BUILDING = building_furniture_manufactory PM = pm_tubular_steel_furniture }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 		te_late_start_run_on = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
@@ -949,6 +1156,9 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_shipyard PM = pm_arc_welding_shipbuilding }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
 		te_late_start_run_on = { BUILDING = building_textile_mill PM = pm_electric_sewing_machines }
+	}
+	s:STATE_HOLLAND.region_state:NET ?= {
+		te_late_start_run_on_here = { BUILDING = building_furniture_manufactory PM = pm_tubular_steel_furniture }
 	}
 	c:NEW ?= {
 		te_late_start_run_on = { BUILDING = building_urban_center PM = pm_arcades }
@@ -1015,7 +1225,18 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_refrigerated_rail_cars_building_fishing_wharf }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
-		te_late_start_run_on = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_ALENTEJO.region_state:POR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_BEIRA.region_state:POR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_ENTRE_DOURO_E_MINHO.region_state:POR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_ESTREMADURA.region_state:POR ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
 	}
 	c:PRG ?= {
 		te_late_start_run_on = { BUILDING = building_urban_center PM = pm_arcades }
@@ -1030,13 +1251,98 @@ te_late_start_power_on = {
 	}
 	c:RUS ?= {
 		te_late_start_run_on = { BUILDING = building_art_academy PM = pm_film_art }
-		te_late_start_run_on = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
-		te_late_start_run_on = { BUILDING = building_motor_industry PM = pm_electric_engines }
-		te_late_start_run_on = { BUILDING = building_railway PM = pm_electric_trains }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
+	}
+	s:STATE_ALTAI.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_BESSARABIA.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_BREST.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_CHELYABINSK.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_CHERSON.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_DAGESTAN.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_EAST_GALICIA.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_EAST_PRUSSIA.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_ELIZAVETPOL.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_FERGANA.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_INGRIA.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_KHARKOV.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_KIEV.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_KIRGHIZIA.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_MINSK.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_MOGILEV.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_MOSCOW.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_NIZHNY_NOVGOROD.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_OUTER_MANCHURIA.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_SAMARA.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_SARATOV.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_SHENGJING.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_TAJIKISTAN.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_TAURIDA.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_TOBOLSK.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_TOMSK.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_UZBEKIA.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_VITEBSK.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_VOLHYNIA.region_state:RUS ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
 	}
 	c:SAF ?= {
 		te_late_start_run_on = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
@@ -1058,7 +1364,51 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
-		te_late_start_run_on = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_ARAGON.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_ASTURIAS.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_BALEARIC_ISLANDS.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_BASQUE_COUNTRY.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_CANARY_ISLANDS.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_CATALONIA.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_EXTREMADURA.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_GALICIA.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_LEON.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_LOWER_ANDALUSIA.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_MURCIA.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_NEW_CASTILE.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_OLD_CASTILE.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_UPPER_ANDALUSIA.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_VALENCIA.region_state:SPA ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
 	}
 	c:SUD ?= {
 		te_late_start_run_on = { BUILDING = building_urban_center PM = pm_arcades }
@@ -1091,7 +1441,9 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_urban_center PM = pm_arcades }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
-		te_late_start_run_on = { BUILDING = building_tobacco_plantation PM = electric_rollers }
+	}
+	s:STATE_SYRIA.region_state:SYR ?= {
+		te_late_start_run_on_here = { BUILDING = building_tobacco_plantation PM = electric_rollers }
 	}
 	c:TRE ?= {
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
@@ -1138,30 +1490,193 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 		te_late_start_run_on = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
-		te_late_start_run_on = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on = { BUILDING = building_motor_industry PM = pm_electric_engines }
 		te_late_start_run_on = { BUILDING = building_munition_plant PM = pm_assembly_lines_building_munition_plant }
 		te_late_start_run_on = { BUILDING = building_shipyard PM = pm_arc_welding_shipbuilding }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant PM = pm_continuous_processing }
-		te_late_start_run_on = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant_rubber PM = pm_styrene_butadiene_rubber }
-		te_late_start_run_on = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
 		te_late_start_run_on = { BUILDING = building_textile_mill PM = pm_automatic_power_looms }
 		te_late_start_run_on = { BUILDING = building_textile_mill PM = pm_electric_sewing_machines }
 		te_late_start_run_on = { BUILDING = building_tobacco_plantation PM = electric_rollers }
-		te_late_start_run_on = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_ALABAMA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
 	}
 	s:STATE_ARKANSAS.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
+	}
+	s:STATE_CALIFORNIA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_COLORADO.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_CONNECTICUT.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_DELAWARE.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_FLORIDA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_GEORGIA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_ILLINOIS.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_INDIANA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_IOWA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_KANSAS.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_KENTUCKY.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_LOUISIANA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_MAINE.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_MARYLAND.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_MASSACHUSETTS.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_MICHIGAN.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_MINNESOTA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_MISSISSIPPI.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
+	}
+	s:STATE_MISSOURI.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_NEBRASKA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_NEW_HAMPSHIRE.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_NEW_JERSEY.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_NEW_MEXICO.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_NEW_YORK.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+	}
+	s:STATE_NORTH_CAROLINA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_OHIO.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_OKLAHOMA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_OREGON.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_PENNSYLVANIA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_PUERTO_RICO.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
 	}
+	s:STATE_RHODE_ISLAND.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
 	s:STATE_SOUTH_CAROLINA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
+	}
+	s:STATE_TENNESSEE.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_TEXAS.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_VIRGINIA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_WASHINGTON.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_WEST_VIRGINIA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
+	}
+	s:STATE_WISCONSIN.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	c:VNZ ?= {
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_refrigerated_rail_cars_building_fishing_wharf }
@@ -1175,6 +1690,17 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 		te_late_start_run_on = { BUILDING = building_motor_industry PM = pm_electric_engines }
-		te_late_start_run_on = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_CROATIA.region_state:YUG ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_DALMATIA.region_state:YUG ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_ISTRIA.region_state:YUG ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
+	}
+	s:STATE_SLOVENIA.region_state:YUG ?= {
+		te_late_start_run_on_here = { BUILDING = building_railway PM = pm_electric_trains }
 	}
 }

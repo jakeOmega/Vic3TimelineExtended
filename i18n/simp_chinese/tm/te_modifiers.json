@@ -351,6 +351,30 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "zh": "制定该特定法律的可能性固定增加若干百分点"
  },
+ "country_enactment_success_chance_law_freedom_of_conscience_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_freedom_of_conscience').GetName]",
+  "zh": "[GetLawType('law_freedom_of_conscience').GetName]的[concept_enactment_success]几率"
+ },
+ "country_enactment_success_chance_law_freedom_of_conscience_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "zh": "制定该特定法律的可能性固定增加若干百分点"
+ },
+ "country_enactment_success_chance_law_humanitarian_regulations_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_humanitarian_regulations').GetName]",
+  "zh": "[GetLawType('law_humanitarian_regulations').GetName]的[concept_enactment_success]几率"
+ },
+ "country_enactment_success_chance_law_humanitarian_regulations_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "zh": "制定该特定法律的可能性固定增加若干百分点"
+ },
+ "country_enactment_success_chance_law_limited_war_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_limited_war').GetName]",
+  "zh": "[GetLawType('law_limited_war').GetName]的[concept_enactment_success]几率"
+ },
+ "country_enactment_success_chance_law_limited_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "zh": "制定该特定法律的可能性固定增加若干百分点"
+ },
  "country_enactment_success_chance_law_ministry_of_commerce_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_ministry_of_commerce').GetName]",
   "zh": "[GetLawType('law_ministry_of_commerce').GetName]的[concept_enactment_success]几率"
@@ -423,6 +447,14 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "zh": "制定该特定法律的可能性固定增加若干百分点"
  },
+ "country_enactment_success_chance_law_monarchy_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_monarchy').GetName]",
+  "zh": "[GetLawType('law_monarchy').GetName]的[concept_enactment_success]几率"
+ },
+ "country_enactment_success_chance_law_monarchy_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "zh": "制定该特定法律的可能性固定增加若干百分点"
+ },
  "country_enactment_success_chance_law_national_bank_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_national_bank').GetName]",
   "zh": "[GetLawType('law_national_bank').GetName]的[concept_enactment_success]几率"
@@ -431,11 +463,75 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "zh": "制定该特定法律的可能性固定增加若干百分点"
  },
+ "country_enactment_success_chance_law_parliamentary_republic_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_parliamentary_republic').GetName]",
+  "zh": "[GetLawType('law_parliamentary_republic').GetName]的[concept_enactment_success]几率"
+ },
+ "country_enactment_success_chance_law_parliamentary_republic_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "zh": "制定该特定法律的可能性固定增加若干百分点"
+ },
+ "country_enactment_success_chance_law_presidential_republic_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_presidential_republic').GetName]",
+  "zh": "[GetLawType('law_presidential_republic').GetName]的[concept_enactment_success]几率"
+ },
+ "country_enactment_success_chance_law_presidential_republic_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "zh": "制定该特定法律的可能性固定增加若干百分点"
+ },
+ "country_enactment_success_chance_law_religious_schools_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_religious_schools').GetName]",
+  "zh": "[GetLawType('law_religious_schools').GetName]的[concept_enactment_success]几率"
+ },
+ "country_enactment_success_chance_law_religious_schools_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "zh": "制定该特定法律的可能性固定增加若干百分点"
+ },
  "country_enactment_success_chance_law_slavery_banned_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_slavery_banned').GetName]",
   "zh": "[GetLawType('law_slavery_banned').GetName]的[concept_enactment_success]几率"
  },
  "country_enactment_success_chance_law_slavery_banned_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "zh": "制定该特定法律的可能性固定增加若干百分点"
+ },
+ "country_enactment_success_chance_law_state_religion_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_state_religion').GetName]",
+  "zh": "[GetLawType('law_state_religion').GetName]的[concept_enactment_success]几率"
+ },
+ "country_enactment_success_chance_law_state_religion_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "zh": "制定该特定法律的可能性固定增加若干百分点"
+ },
+ "country_enactment_success_chance_law_theocracy_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_theocracy').GetName]",
+  "zh": "[GetLawType('law_theocracy').GetName]的[concept_enactment_success]几率"
+ },
+ "country_enactment_success_chance_law_theocracy_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "zh": "制定该特定法律的可能性固定增加若干百分点"
+ },
+ "country_enactment_success_chance_law_total_separation_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_total_separation').GetName]",
+  "zh": "[GetLawType('law_total_separation').GetName]的[concept_enactment_success]几率"
+ },
+ "country_enactment_success_chance_law_total_separation_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "zh": "制定该特定法律的可能性固定增加若干百分点"
+ },
+ "country_enactment_success_chance_law_traditional_rules_of_war_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_traditional_rules_of_war').GetName]",
+  "zh": "[GetLawType('law_traditional_rules_of_war').GetName]的[concept_enactment_success]几率"
+ },
+ "country_enactment_success_chance_law_traditional_rules_of_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "zh": "制定该特定法律的可能性固定增加若干百分点"
+ },
+ "country_enactment_success_chance_law_war_crimes_forbidden_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_war_crimes_forbidden').GetName]",
+  "zh": "[GetLawType('law_war_crimes_forbidden').GetName]的[concept_enactment_success]几率"
+ },
+ "country_enactment_success_chance_law_war_crimes_forbidden_add_desc": {
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "zh": "制定该特定法律的可能性固定增加若干百分点"
  },
@@ -2187,6 +2283,14 @@
   "en": "The share of what the members of this country's Research Commons send it that is added to its weekly [concept_innovation] cap, beside the tenth the Commons adds itself.",
   "zh": "该国研究公地的成员送来的成果中，加到其每周[concept_innovation]上限上的比例，另有研究公地自身增加的十分之一。"
  },
+ "country_te_satellite_ceiling_add": {
+  "en": "Satellite Network Ceiling",
+  "zh": "卫星网络上限"
+ },
+ "country_te_satellite_ceiling_add_desc": {
+  "en": "How strong a [concept_te_satellite_network] can grow",
+  "zh": "[concept_te_satellite_network]能够增长到的强度"
+ },
  "country_te_soldiers_caste_acceptance_max_add": {
   "en": "Maximum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
   "zh": "$te_soldiers_caste$[concept_social_class]的最高[concept_acceptance]"
@@ -2282,6 +2386,22 @@
  "country_te_spacers_class_caste_acceptance_min_add_desc": {
   "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class_caste$ [concept_social_class] won't be able to fall below",
   "zh": "一个阈值，表示$te_spacers_class_caste$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能低于的数值"
+ },
+ "country_te_war_reporting_add": {
+  "en": "War Reporting",
+  "zh": "战争报道"
+ },
+ "country_te_war_reporting_add_desc": {
+  "en": "How much of a war our people see at home. The more they see, the more [concept_war_support] our raids on cities and our reprisals cost us, unless the enemy behaves worse. See [concept_te_war_reporting].",
+  "zh": "我国人民在国内能看到多少战事。他们看到得越多，我们对城市的空袭和报复行动就让我们损失越多[concept_war_support]，除非敌方的行为更恶劣。参见[concept_te_war_reporting]。"
+ },
+ "country_te_war_reporting_mult": {
+  "en": "War Reporting",
+  "zh": "战争报道"
+ },
+ "country_te_war_reporting_mult_desc": {
+  "en": "How much of what the cameras show of a war reaches the people at home. See [concept_te_war_reporting].",
+  "zh": "摄像机拍下的战事有多少传到国内人民眼前。参见[concept_te_war_reporting]。"
  },
  "country_un_authority_target_add": {
   "en": "UN Authority Target",
@@ -2531,6 +2651,22 @@
   "en": "The amount of @electronic_components! $electronic_components$ consumed by buildings",
   "zh": "建筑所消耗的@electronic_components! $electronic_components$数量"
  },
+ "goods_input_engines_mult": {
+  "en": "@engines! $engines$ Input",
+  "zh": "@engines! $engines$投入"
+ },
+ "goods_input_engines_mult_desc": {
+  "en": "The amount of @engines! $engines$ consumed by buildings",
+  "zh": "建筑所消耗的@engines! $engines$数量"
+ },
+ "goods_input_explosives_mult": {
+  "en": "@explosives! $explosives$ Input",
+  "zh": "@explosives! $explosives$投入"
+ },
+ "goods_input_explosives_mult_desc": {
+  "en": "The amount of @explosives! $explosives$ consumed by buildings",
+  "zh": "建筑所消耗的@explosives! $explosives$数量"
+ },
  "goods_input_fertilizer_mult": {
   "en": "@fertilizer! $fertilizer$ Input",
   "zh": "@fertilizer! $fertilizer$投入"
@@ -2546,6 +2682,22 @@
  "goods_input_fine_art_add_desc": {
   "en": "The amount of @fine_art! $fine_art$ consumed by buildings",
   "zh": "建筑所消耗的@fine_art! $fine_art$数量"
+ },
+ "goods_input_fine_art_mult": {
+  "en": "@fine_art! $fine_art$ Input",
+  "zh": "@fine_art! $fine_art$投入"
+ },
+ "goods_input_fine_art_mult_desc": {
+  "en": "The amount of @fine_art! $fine_art$ consumed by buildings",
+  "zh": "建筑所消耗的@fine_art! $fine_art$数量"
+ },
+ "goods_input_glass_mult": {
+  "en": "@glass! $glass$ Input",
+  "zh": "@glass! $glass$投入"
+ },
+ "goods_input_glass_mult_desc": {
+  "en": "The amount of @glass! $glass$ consumed by buildings",
+  "zh": "建筑所消耗的@glass! $glass$数量"
  },
  "goods_input_gold_add": {
   "en": "@gold! $gold$ Input",
@@ -2594,6 +2746,14 @@
  "goods_input_launch_capacity_mult_desc": {
   "en": "The amount of @launch_capacity! $launch_capacity$ consumed by buildings",
   "zh": "建筑所消耗的@launch_capacity! $launch_capacity$数量"
+ },
+ "goods_input_lead_mult": {
+  "en": "@lead! $lead$ Input",
+  "zh": "@lead! $lead$投入"
+ },
+ "goods_input_lead_mult_desc": {
+  "en": "The amount of @lead! $lead$ consumed by buildings",
+  "zh": "建筑所消耗的@lead! $lead$数量"
  },
  "goods_input_luxury_clothes_add": {
   "en": "@luxury_clothes! $luxury_clothes$ Input",
@@ -2659,6 +2819,30 @@
   "en": "The amount of @services! $services$ consumed by buildings",
   "zh": "建筑所消耗的@services! $services$数量"
  },
+ "goods_input_services_mult": {
+  "en": "@services! $services$ Input",
+  "zh": "@services! $services$投入"
+ },
+ "goods_input_services_mult_desc": {
+  "en": "The amount of @services! $services$ consumed by buildings",
+  "zh": "建筑所消耗的@services! $services$数量"
+ },
+ "goods_input_steel_mult": {
+  "en": "@steel! $steel$ Input",
+  "zh": "@steel! $steel$投入"
+ },
+ "goods_input_steel_mult_desc": {
+  "en": "The amount of @steel! $steel$ consumed by buildings",
+  "zh": "建筑所消耗的@steel! $steel$数量"
+ },
+ "goods_input_sulfur_mult": {
+  "en": "@sulfur! $sulfur$ Input",
+  "zh": "@sulfur! $sulfur$投入"
+ },
+ "goods_input_sulfur_mult_desc": {
+  "en": "The amount of @sulfur! $sulfur$ consumed by buildings",
+  "zh": "建筑所消耗的@sulfur! $sulfur$数量"
+ },
  "goods_input_tea_add": {
   "en": "@tea! $tea$ Input",
   "zh": "@tea! $tea$投入"
@@ -2682,6 +2866,14 @@
  "goods_input_telephones_mult_desc": {
   "en": "The amount of @telephones! $telephones$ consumed by buildings",
   "zh": "建筑所消耗的@telephones! $telephones$数量"
+ },
+ "goods_input_tools_mult": {
+  "en": "@tools! $tools$ Input",
+  "zh": "@tools! $tools$投入"
+ },
+ "goods_input_tools_mult_desc": {
+  "en": "The amount of @tools! $tools$ consumed by buildings",
+  "zh": "建筑所消耗的@tools! $tools$数量"
  },
  "goods_input_wood_mult": {
   "en": "@wood! $wood$ Input",
@@ -6639,6 +6831,14 @@
   "en": "Low-orbit debris this state's ground lasers clear each month, while its owner controls the state and is at war with no one",
   "zh": "只要所有者控制该地区且不处于战争状态，该地区的地面激光每月清除的低轨道碎片"
  },
+ "state_people_taught_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]People Taught[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]受教育人数[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_people_taught_add_desc": {
+  "en": "How many people this teaches to twice their skill. The census counts them against everyone in the state, so a [GetBuildingType('building_university').GetName] does far more for a small state than for a crowded one. Each further level adds a little less. This takes the place of the same building's Qualifications bonus when the census works out Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "这能把多少人的技能提高到两倍。普查将他们与该地区的全体居民相比计算，因此一所[GetBuildingType('building_university').GetName]对小地区的作用远大于对人口稠密地区。之后每一级增加的效果略少一些。当普查在人口统计标签页中计算技能时，它取代同一建筑的资质加成。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "state_pollution_generation_mult": {
   "en": "Generated [concept_pollution_system]",
   "zh": "产生的[concept_pollution_system]"
@@ -7022,6 +7222,30 @@
  "state_te_aw_base_add_desc": {
   "en": "How many [concept_te_aw_wing] this state's $building_air_base$ can supply. The goods its methods list keep one wing standing by. Wings that form or raid buy more.",
   "zh": "该地区的$building_air_base$能为多少[concept_te_aw_wing]提供补给。其生产方式所列商品可维持一支联队待命。组建中或执行空袭的联队需购买更多。"
+ },
+ "state_te_aw_ground_add": {
+  "en": "Ground Air Defense",
+  "zh": "地面防空"
+ },
+ "state_te_aw_ground_add_desc": {
+  "en": "What this state's missile batteries add to the country's defense against [concept_te_aw_campaign], beside the 0.4 each level of a $building_military_base$ gives. A country's batteries count for at most 24.",
+  "zh": "该地区的导弹连为国家抵御[concept_te_aw_campaign]增加的防御，另有$building_military_base$每级提供的0.4。一国的导弹连最多计24。"
+ },
+ "state_te_plutonium_add": {
+  "en": "Plutonium Made a Year",
+  "zh": "年钚产量"
+ },
+ "state_te_plutonium_add_desc": {
+  "en": "How many first-generation warheads this state's $building_te_plutonium_works$ can make plutonium for in a year",
+  "zh": "该地区的$building_te_plutonium_works$一年能为多少枚第一代弹头生产钚"
+ },
+ "state_te_renewable_power_add": {
+  "en": "Renewable Electricity Made",
+  "zh": "可再生电力产量"
+ },
+ "state_te_renewable_power_add_desc": {
+  "en": "How much @electricity! $electricity$ this state's $building_renewable_energy_plant$s make each week. Renewable Investment pays them 10% of its value.",
+  "zh": "该地区的$building_renewable_energy_plant$每周生产多少@electricity! $electricity$。可再生能源投资向它们支付其价值的10%。"
  },
  "state_te_resistance_add": {
   "en": "[concept_te_resistance] under Occupation",

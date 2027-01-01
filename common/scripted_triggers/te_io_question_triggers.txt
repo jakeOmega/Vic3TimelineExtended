@@ -30,9 +30,14 @@ te_io_qu_old_yes = { var:te_io_qu_c ?= 5 }
 te_io_qu_sits = {
 	global_var:te_io_church ?= { has_variable = te_io_qu_c }
 }
-# No council ever answered it, or none under this pope. Scope: a question, in scope:te_io_o.
+# No council ever answered it, or none under this pope. An answer a start set, or an older save's, has only its year.
+# Scope: a question, in scope:te_io_o.
 te_io_qu_row_free = {
 	trigger_if = {
+		limit = { has_variable = te_io_qu_rp }
+		NOT = { var:te_io_qu_rp = scope:te_io_o.var:te_io_po_id }
+	}
+	trigger_else_if = {
 		limit = {
 			has_variable = te_io_qu_ra
 			has_variable = te_io_qu_ry

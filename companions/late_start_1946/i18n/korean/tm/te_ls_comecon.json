@@ -1,0 +1,70 @@
+{
+ "te_ls_comecon.1.a": {
+  "en": "Found the council. They get their one vote each.",
+  "ko": "회의체를 세운다. 각자 한 표씩 갖는다."
+ },
+ "te_ls_comecon.1.b": {
+  "en": "We will go on seeing them one at a time.",
+  "ko": "계속 한 나라씩 따로 만나겠다."
+ },
+ "te_ls_comecon.1.d": {
+  "en": "Our friends in Eastern Europe each trade with us by a treaty of their own, and very little with one another. Their delegates are in Moscow this week and ask for something more regular. We could found a council for mutual economic assistance with them. Each country would have one vote, and nothing would be decided without all of them. The other way is to go on as we have, and to name our price to each capital separately.",
+  "ko": "동유럽의 우방들은 저마다 따로 맺은 조약으로 우리와 거래하며, 저희끼리는 거의 거래하지 않는다. 그 대표들이 이번 주 모스크바에 와서 더 정례적인 것을 요청한다. 우리는 그들과 함께 상호 경제 원조를 위한 회의체를 세울 수 있다. 각국은 한 표를 가지며, 모두의 찬성 없이는 아무것도 결정되지 않는다. 다른 길은 지금처럼 계속하여, 각 수도에 따로 우리 값을 부르는 것이다."
+ },
+ "te_ls_comecon.1.f": {
+  "en": "To the housekeeper of the fourth floor.\\n\\nThe delegations keep their rooms until Saturday. The Bulgarian comrades have asked for a second lamp, because they are copying tables at night. The Hungarian adding machine is to be plugged in at the end of the corridor and nowhere else, since it put out the lights on Tuesday. Tea at eleven and at four, for thirty. There is a crate of Romanian apples in the linen room, a present. Please give them out evenly and write down who has had some.",
+  "ko": "4층 객실 담당자에게.\\n\\n대표단은 토요일까지 방을 씁니다. 불가리아 동지들이 밤에 표를 베끼고 있으니 등을 하나 더 달라고 했습니다. 헝가리의 계산기는 화요일에 전등을 꺼뜨렸으므로, 복도 끝에만 꽂고 다른 곳에는 꽂지 마십시오. 차는 11시와 4시, 30인분입니다. 리넨실에 루마니아 사과 한 상자가 있는데 선물입니다. 고루 나눠 주고, 누가 받아 갔는지 적어 두십시오."
+ },
+ "te_ls_comecon.1.t": {
+  "en": "One Vote for Each",
+  "ko": "한 나라에 한 표"
+ },
+ "te_ls_comecon_deals_tt": {
+  "en": "Within two months we exchange [Concept('concept_trade_privilege','$concept_trade_privileges$')] with each independent member for ten years. They cost neither side any influence.",
+  "ko": "2개월 안에 독립 회원국 각각과 10년간의 [Concept('concept_trade_privilege','$concept_trade_privileges|q$')]을 주고받습니다. 어느 쪽에도 영향력이 들지 않습니다."
+ },
+ "te_ls_comecon_founded_tt": {
+  "en": "We found Comecon, an international organization for trade, with our Communist friends among Bulgaria, Czechoslovakia, Hungary, Poland and Romania. A seat costs each member 25 [concept_influence] and raises its [concept_trade_advantage] and trade capacity with every country. Albania may join from February 1949 and East Germany from September 1950.",
+  "ko": "불가리아, 체코슬로바키아, 헝가리, 폴란드, 루마니아 가운데 우리의 공산주의 우방들과 함께 무역을 위한 국제 기구인 코메콘을 창설합니다. 의석 하나에 회원국마다 25의 [concept_influence]이 들며, 모든 국가에 대한 [concept_trade_advantage]와 무역 역량이 오릅니다. 알바니아는 1949년 2월부터, 동독은 1950년 9월부터 가입할 수 있습니다."
+ },
+ "te_ls_comecon_influence": {
+  "en": "Comecon Trade Agreements",
+  "ko": "코메콘 무역 협정"
+ },
+ "te_ls_comecon_influence_desc": {
+  "en": "The influence that our trade agreements inside Comecon take, returned to us.",
+  "ko": "코메콘 안의 무역 협정에 드는 영향력을 우리에게 돌려줍니다."
+ },
+ "te_ls_comecon_none_tt": {
+  "en": "We found no council. Bulgaria, Czechoslovakia, Hungary, Poland and Romania resent it, where they are our Communist friends.",
+  "ko": "회의체를 세우지 않습니다. 불가리아, 체코슬로바키아, 헝가리, 폴란드, 루마니아 가운데 우리의 공산주의 우방인 나라들이 이를 못마땅해합니다."
+ },
+ "te_ls_comecon_own_prices": {
+  "en": "Prices Set in Moscow",
+  "ko": "모스크바에서 정하는 가격"
+ },
+ "te_ls_comecon_own_prices_desc": {
+  "en": "We name the price of Polish coal and Romanian oil to each government alone, and no other government hears it from us.",
+  "ko": "폴란드 석탄과 루마니아 석유의 값은 각 정부에 따로 부르며, 다른 정부는 우리에게서 그 값을 듣지 못합니다."
+ },
+ "te_ls_comecon_treaty": {
+  "en": "Comecon Trade Agreement",
+  "ko": "코메콘 무역 협정"
+ },
+ "te_ls_north_contract": {
+  "en": "Soviet-Korean Supply Contract",
+  "ko": "소련-조선 공급 계약"
+ },
+ "te_ls_north_contracts": {
+  "en": "Contracts with the Soviet Union",
+  "ko": "소련과의 계약"
+ },
+ "te_ls_north_contracts_desc": {
+  "en": "We sell the Soviet Union what our mines, forests and farms make beyond our own needs. This is the influence that the contracts take, returned to us.",
+  "ko": "우리 광산과 숲과 농장에서 우리가 쓰고 남는 것을 소련에 판매합니다. 계약에 드는 영향력을 우리에게 돌려줍니다."
+ },
+ "te_ls_north_sells_tt": {
+  "en": "We have left the Soviet [concept_market]. From next week we sell the Soviet Union, by treaty and overland, the ore, coal, timber, fish and other raw goods that we can't use.",
+  "ko": "우리는 소련의 [concept_market]을 떠났습니다. 다음 주부터 우리가 다 쓰지 못하는 광석, 석탄, 목재, 어류와 그 밖의 원자재를 조약에 따라 육로로 소련에 판매합니다."
+ }
+}

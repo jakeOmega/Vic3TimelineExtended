@@ -110,6 +110,12 @@ class Wiring(unittest.TestCase):
         self.assertIn("add_to_variable_list = { name = te_sat_struck target = scope:te_asat_target }", strike)
         self.assertLess(strike.index("target = scope:te_asat_target } } }"), strike.index("te_sat_hit = yes"))
 
+    def test_the_debris_tally_rolls_by_the_year_and_not_by_a_month(self):
+        self.assertNotRegex(EFFECTS, r"\bmonth = ")
+        self.assertIn("year > var:te_sat_debris_of", block(EFFECTS, "te_sat_debris_roll"))
+        hit = block(EFFECTS, "te_sat_hit")
+        self.assertLess(hit.index("te_sat_debris_roll = yes"), hit.index("name = te_sat_debris_year add"))
+
     def test_notices_can_be_switched_off(self):
         for name in ("te_sat_campaign_notice", "te_debris_climb_notice"):
             before = EFFECTS[:EFFECTS.index(f"post_notification = {name}")]

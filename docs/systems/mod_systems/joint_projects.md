@@ -47,22 +47,26 @@ other four are construction and may not. `te_io_jp_research` asks for one of the
 - **Opening.** Paid in full, it waits for its host to have the technology (`te_io_jp_waits`): no bill, no reward and no end to the waiting.
 
 **The host is voted on** until a quarter of the bill is paid (`te_io_jp_site_open`): motion 11 with the code 17, about the member that asks, once for each
-(`te_io_jpv`). The founder hosts until then. The host pays double its share and can't choose otherwise, a player too. An AI asks if it is at
+(`te_io_jpv`). A vote begun in time counts, though the quarter is passed by its end. The founder hosts until then. The host pays double its share and can't choose otherwise, a player too. An AI asks if it is at
 peace, can pay its full share and has half the host's economy or more. It votes by half its relations with the one that asks, less 10 (`te_io_jp_view`).
 
 **What a start has to set** for one under way, after `te_io_draft` with `te_io_pk` = 8, `te_io_pb` = 5 and the founder's `te_io_jp_k`: `te_io_jps`, the state (its owner,
 a member, is the host; it stays as set while that one sits); `te_io_jpb` and `te_io_jpd`, the bill and what is paid of it, in pounds; `te_io_y0`; and on each
-member `te_io_jpy_<p>`, its payments, all adding up to `te_io_jpd`. The research of the quarters already paid counts as given. The building mustn't stand.
+member `te_io_jpy_<p>`, its payments, all adding up to `te_io_jpd`. The research of the quarters already paid counts as given (`te_io_jpe_<p>` on each member, its steps so far, keeps the 15% limit right). The building mustn't stand.
+The 2026 start's ITER is one.
+
+**Embargoes** between members of these two, or with one that applies, count for nothing (`te_io_heeds_embargoes`).
 
 ## The Bill
 
 - `te_io_jp_bill`: the points at the host's `te_construction_market_price`, fixed the month the first host sits down.
-- **A share** (`te_io_jp_rate`) is in thousandths of GDP a year: the bill over four years, divided among the payers' economies, at most 5.
+- **A share** (`te_io_jp_rate`) is in thousandths of GDP a year: the bill over four years (`te_io_jp_span`; a start may give a work under way more, `te_io_jpn`, as the 2026 start gives ITER 20), divided among the payers' economies, at most 5.
   So a few small members take longer, and when one stops the rest pay more, up to that cap.
 - **What a member pays** (`te_io_jpl_<p>`): nothing, its share, or double. An AI pays its share (a research host, double) while it is in
   surplus or owes less than half its credit limit, then less by degrees, and nothing at the limit or in default. The rule is the space
   agencies' (`te_io_sa_means`), and gold doesn't count: most members of a 2026 project have none. A subject its overlord brought pays nothing. The charge is `te_io_mod_jpd`, one for all its works, in the budget's Cultural Hegemony row.
-- The month's money is counted a month later at the rate that was asked (`te_io_jp_collect`), before the new rate is set.
+- What a member pays is fixed for the month (`te_io_jpk_<p>`, set by `te_io_jp_ask`): it is charged that, and credited with the same a month later (`te_io_jp_collect`).
+  A choice made on the way counts from the next month, or paying double for a day would count as a month of it.
 
 ## The Host
 
@@ -78,7 +82,7 @@ An AI country that holds the site asks for a seat by itself (`te_io_jp_welcome`)
   `te_io_joint_built` reads the result two days later.
 - The part is fixed then (`te_io_jpq_<p>`). A later member has none.
 - The rewards run while the host has a seat (`te_io_jp_runs`). A host that walks out has -50 relations with every member and +10
-  infamy; one that lost the land has neither (`te_io_jp_watch`). When the land's holder joins, the rewards are back.
+  infamy; one that lost the land, was expelled or lost its seat as a subject has neither (`te_io_jp_watch`; `te_io_leave` marks the first, `te_io_jpz`). When the land's holder joins, the rewards are back.
 
 ## The AI
 

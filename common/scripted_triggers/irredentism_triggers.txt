@@ -323,6 +323,16 @@ irredentist_bloc_check_peace = {
 				exists = var:irredentist_peace_approval
 				var:irredentist_peace_approval = scope:target_country
 			}
+			# Our leader blessed a war to bring this country in (irredentism.7,
+			# which the member asks for): that covers doing it peacefully.
+			# irredentism.8, the union's own request, goes to the target's
+			# leader, so a member whose kin is outside its bloc has no other
+			# way to its leader's answer.
+			AND = {
+				has_variable = irredentist_war_approval
+				exists = var:irredentist_war_approval
+				var:irredentist_war_approval = scope:target_country
+			}
 		}
 	}
 	# Target side

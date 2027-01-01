@@ -70,8 +70,8 @@ CHARACTERS = {
 	}
 	c:SGP ?= {
 		create_character = { template = te_modern_start_SGP_wong_lawrence }
-		create_character = { template = te_modern_start_SGP_tharman_shanmugaratnam }
-		create_character = { template = te_modern_start_SGP_aaron_beng }
+		create_character = { template = te_modern_start_SGP_shanmugaratnam_tharman }
+		create_character = { template = te_modern_start_SGP_beng_aaron }
 	}
 	c:SLB ?= {
 		create_character = { template = te_modern_start_SLB_sir_david_tiva_kapu }
@@ -96,7 +96,7 @@ CHARACTERS = {
 		create_character = { template = te_modern_start_TVL_feleti_teo }
 	}
 	c:UWS ?= {
-		create_character = { template = te_modern_start_UWS_youxiang_bao }
+		create_character = { template = te_modern_start_UWS_bao_youxiang }
 	}
 	c:VNT ?= {
 		create_character = { template = te_modern_start_VNT_jotham_napat }

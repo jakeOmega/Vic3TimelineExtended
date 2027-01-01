@@ -516,8 +516,8 @@
   "ja": "航空戦を有効化"
  },
  "setting_te_air_war_enabled_desc": {
-  "en": "Air Bases form air wings, which bomb an enemy's industry, railways or cities, or intercept its bombers. The raids damage states, kill people and change how long a country is willing to fight.",
-  "ja": "空軍基地は航空団を編成し、航空団は敵の工業、鉄道、都市を爆撃するか、敵の爆撃機を迎撃します。空襲は州に被害を与え、人々を殺し、国が戦いを続ける意志の長さを変えます。"
+  "en": "Air Bases form air wings, which bomb an enemy's industry, infrastructure or cities, or intercept its bombers. The raids damage states, kill people and change how long a country is willing to fight.",
+  "ja": "空軍基地は航空団を編成し、航空団は敵の工業、インフラ、都市を爆撃するか、敵の爆撃機を迎撃します。空襲は州に被害を与え、人々を殺し、国が戦いを続ける意志の長さを変えます。"
  },
  "setting_te_batch_investment_disabled": {
   "en": "Batched Investment Disabled",
