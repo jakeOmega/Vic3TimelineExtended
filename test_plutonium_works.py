@@ -3,6 +3,7 @@
 Run: python3 test_plutonium_works.py
 """
 
+import math
 import re
 import unittest
 from pathlib import Path
@@ -120,17 +121,50 @@ class TestAI(unittest.TestCase):
     def test_the_arms_race(self):
         values = figures(EXTRA_VALUES)
         self.assertEqual(constant(values, "nuclear_ai_race_lead"), 1.1)
-        self.assertEqual(constant(values, "nuclear_ai_race_max"), 300)
+        self.assertEqual(constant(values, "nuclear_ai_race_reluctance_from"), 250)
         self.assertEqual(constant(values, "nuclear_ai_race_gdp_share"), 0.01)
         wish = flat(EXTRA_VALUES, "nuclear_ai_arms_race_wish")
         # The world's estimate, never the rival's true count.
-        self.assertIn("var:nd_main_rival = { add = nd_shown_public_estimate }", wish)
+        self.assertEqual(flat(EXTRA_VALUES, "nuclear_ai_race_pressure"),
+                         "value = 0 if = { limit = { nd_in_arms_race = yes } "
+                         "var:nd_main_rival = { add = nd_shown_public_estimate } multiply = nuclear_ai_race_lead }")
         self.assertNotIn("nd_stockpile", wish.split("nuclear_ai_race_gdp_share")[0])
         self.assertIn("limit = { nd_pu_bill_share > nuclear_ai_race_gdp_share } max = nd_stockpile", wish)
         race = flat(TRIGGERS, "nd_in_arms_race")
         self.assertEqual(race.count("country_rank >= rank_value:great_power"), 2)
         self.assertIn("nd_believed_armed = yes", race)
         self.assertTrue(flat(EXTRA_VALUES, "nuclear_ai_desired_stockpile").endswith("min = nuclear_ai_arms_race_wish"))
+
+    def test_reluctance_grows_past_the_line_and_nothing_runs_away(self):
+        """The wish is line x (2 - line / pressure) past the line: continuous there,
+        under twice the line whatever the estimate, and a race of two settles."""
+        wish = flat(EXTRA_VALUES, "nuclear_ai_arms_race_wish")
+        self.assertTrue(wish.startswith(
+            "value = nuclear_ai_race_pressure if = { limit = { nuclear_ai_race_pressure > nuclear_ai_race_line } "
+            "value = nuclear_ai_race_line divide = nuclear_ai_race_pressure multiply = -1 add = 2 "
+            "multiply = nuclear_ai_race_line }"), wish)
+        self.assertEqual(flat(EXTRA_VALUES, "nuclear_ai_race_line"),
+                         "value = nuclear_ai_race_reluctance_from multiply = nd_taboo_ai_arsenal_factor")
+
+        def wanted(rival, line):
+            pressure = 1.1 * rival
+            return math.ceil(round(pressure if pressure <= line else line * (2 - line / pressure), 6))
+
+        for line, settled in ((325, 423), (250, 326), (125, 163)):
+            for error in (1, 1.5):
+                arsenal = 10
+                for _ in range(500):
+                    arsenal = max(arsenal, wanted(arsenal * error, line))
+                self.assertLessEqual(arsenal, 2 * line)
+                if error == 1:
+                    self.assertEqual(arsenal, settled)
+        self.assertEqual([wanted(rival, 250) for rival in (200, 300, 400, 600)], [220, 311, 358, 406])
+
+    def test_a_low_estimate_scraps_nothing_in_a_race(self):
+        values = ROOT / "common/script_values/nuclear_taboo_values.txt"
+        self.assertEqual(flat(values, "nd_taboo_ai_reduce_margin"),
+                         "value = nd_taboo_ai_reduce_margin_calm if = { limit = { nd_in_arms_race = yes } "
+                         "value = nd_taboo_ai_reduce_margin_race }")
 
     def test_an_ai_with_a_cap_of_0_runs_no_program(self):
         self.assertIn("var:nuclear_weapons_program_first_nuke_done = 0 } if = { limit = { nuclear_ai_stockpile_cap >= 1 } "
@@ -169,6 +203,42 @@ class TestOldSavesAndStarts(unittest.TestCase):
         for path in ("companions/late_start_1946/common/history/extra_history.txt",
                      "companions/modern_start_2026/common/scripted_effects/te_modern_start_forces.txt"):
             self.assertIn("set_global_variable = nd_pu_migrated", strip_comments(read(ROOT / path)), path)
+
+
+class TestProgramEvents(unittest.TestCase):
+    """An event before the first bomb moves its plutonium as well as its design."""
+
+    EFFECTS = ROOT / "common/scripted_effects/te_event_agency_d_effects.txt"
+
+    def test_a_setback_takes_the_same_share_of_both(self):
+        body = flat(self.EFFECTS, "nw_prolif_progress_setback")
+        self.assertIn("name = nuclear_weapon_program_progress subtract = $AMOUNT$", body)
+        self.assertIn("var:nuclear_weapons_program_first_nuke_done ?= 0 } change_variable = "
+                      "{ name = nd_plutonium subtract = { value = $AMOUNT$ divide = 100 } } "
+                      "if = { limit = { var:nd_plutonium < 0 } set_variable = { name = nd_plutonium value = 0 } }", body)
+
+    def test_a_gain_makes_plutonium_only_in_a_works(self):
+        body = flat(self.EFFECTS, "nw_program_progress_gain")
+        self.assertIn("name = nuclear_weapon_program_progress add = $AMOUNT$", body)
+        self.assertIn("nd_pu_levels >= 1 } change_variable = { name = nd_plutonium add =", body)
+
+    def test_events_change_progress_only_through_the_two_effects(self):
+        events = (ROOT / "events/nuclear_weapon_events.txt").read_text(encoding="utf-8-sig")
+        self.assertNotIn("name = nuclear_weapon_program_progress", events)
+
+    def test_a_frozen_program_is_offered_no_gain(self):
+        may = flat(ROOT / "common/scripted_triggers/nuke_triggers.txt", "nuclear_program_may_advance")
+        for name in ("country_nuclear_program_pause_bool", "country_nuclear_disarmament_bool"):
+            self.assertIn(f"NOT = {{ modifier:{name} = yes }}", may)
+        events = (ROOT / "events/nuclear_weapon_events.txt").read_text(encoding="utf-8-sig")
+        options = [part for part in events.split("\toption = {") if "nw_program_progress_gain" in part]
+        self.assertEqual(len(options), 2)
+        for option in options:
+            self.assertIn("nuclear_program_may_advance = yes", option)
+
+    def test_the_alert_waits_for_half_the_plutonium(self):
+        step = flat(ROOT / "common/scripted_effects/nuclear_weapon_effects.txt", "nuclear_program_weekly_progress")
+        self.assertIn("var:nuclear_weapon_program_progress >= 75 nd_pu_store >= 0.5", step)
 
 
 if __name__ == "__main__":

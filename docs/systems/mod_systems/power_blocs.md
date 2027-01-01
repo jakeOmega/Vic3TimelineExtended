@@ -109,8 +109,10 @@ and the newcomer are told of an entry.
 
 **The AI.** An AI member asks itself each time whether to stay by the *invitation's* score, and leaves below
 `LEAVE_POWER_BLOC_SCORE_THRESHOLD` (−100). For a union the score leaves out leverage, judges cohesion around 25 instead of 50, and adds
-relations with all the members, a neighbor among them, the shared threat, and for a sitting member 60 plus its years. Another
-bloc's invitation to a member loses 20 plus its years. An AI
+relations with all the members, a neighbor among them, the shared threat, and for a sitting member 60 plus its years. Relations
+with the leader count by half (`te_df_ai_relations_weight`) and on one line, since the attitude and the members' relations follow them;
+vanilla's own 15 or 30 for good relations is left out. What a member of another bloc would give up is § "Leaving One Bloc for
+Another". An AI
 leader expels by one threshold for every bloc, which low cohesion alone reached (5 a point under 40), so
 `POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD` is 250 in every game now, as both later starts already had it.
 
@@ -129,7 +131,8 @@ by at most a point a week. No migration is needed.
 - `power_bloc ?= { te_df_close_union = { UNTIL = 2028 } }` right after it: the union takes no members before that year.
 - `add_cohesion_number` for the opening cohesion, which otherwise drifts to its target from wherever the engine starts it.
 - The threat needs nothing: the first monthly pulse measures it, and it rises at once. Relations, rivalries and wars are what it reads.
-- `country_leverage_resistance_add` of 500 or more still keeps a country out of every bloc (`te_df_may_enter`).
+- A modifier with `country_cannot_join_power_bloc_bool = yes` keeps a country out of every union (`te_df_may_enter`), and a large
+  `country_leverage_resistance_add` beside it out of every other bloc. The resistance alone says nothing: rank gives 250 to 1,000.
 - The common currency counts through the monetary system (`te_mon_is_union_adopter`), so the start's own currency setup carries it.
 
 **What the engine doesn't allow** for one identity:
@@ -142,12 +145,37 @@ by at most a point a week. No migration is needed.
 - Nothing fires when a country joins or leaves, so the monthly pulse finds a former member by the variables it carries.
 - Other blocs may still draw a member away by leverage.
 
+### Leaving One Bloc for Another
+
+Vanilla weighs a country's present bloc by its cohesion alone, and in return the inviting bloc needs 200 Leverage Advantage, which is
+counted less the present leader's leverage. A Diplomatic Framework asks for no leverage, so in the 2026 start Estonia would leave the EU for the U.S.
+at once (owner, 2026-12-31). `te_tie_score` (`te_bloc_ties_values.txt`) goes into the invitation and the join article of
+**every** bloc in every start. An AI that asks to join goes by the invitation's score, so it is covered too.
+
+| What it would leave | Weight |
+|---|---|
+| The market it shares with the leader | −20 |
+| The bloc's common currency, if it uses it | −20 |
+| Its years there | −1 a year, to 30 |
+| Members on its border | −10 each, to 20 |
+| Relations with the members (half the average, half the leader's, then halved) | −40 to +60: a hostile bloc pushes it out |
+
+The first four are multiplied by `te_tie_hold`: the bloc's cohesion over 50 (25 for a union), at most 1. Vanilla's cohesion line
+stays beside them and turns into a bonus when cohesion is low, so a failing bloc still loses members. For a present bloc that is a
+union the line is judged around 25.
+
+**The bar.** A union can't take a member its present bloc would not let go: `te_tie_not_held` asks `can_leave_power_bloc`, which is the identity's own
+`can_leave` (owner, 2027-01-01). That is a Leverage Advantage of 30 or less in vanilla's six identities, 10 in a Research Commons, and
+the Consortium's own rule. It holds for the invitation, the request and the article. Members of a union are exempt, since a union holds
+nobody by leverage. Below the bar leverage has no line in the score, since it could be worth 15 at most. "We may leave whenever we
+like" is not counted for a member of another union, which has that already.
+
 ### The shared threat
 
 `te_shared_threat_measure` (`te_shared_threat_effects.txt`) works for **any group of countries**: fill the temporary list
 `te_threat_members`, call it from a country, and read `local_var:te_thr_best` (0 to 100) and `scope:te_threat_from`. It looks at each
 outsider with 15% of the group's army and navy power projection or more, and asks each member whether it is afraid: fully
-where the outsider fights it or a country on its border, by half for a rival, cold relations or an infamous neighbor. Friends (relations
+where the outsider fights it, or is on the attacking side of a war (the attacking warleader's, joiners included) with a country on its border, by half for a rival, cold relations or an infamous neighbor. A country that defends itself next door counts only for enmity (until 2026-12-31 it counted in full, and NATO feared Ukraine). Friends (relations
 cordial or better) and allies frighten nobody. The score is strength (full at 50% of the group's) times fear (full when
 members with half the group's prestige are fully afraid). It stores nothing: the Framework's pulse keeps the figure on every member and lets it
 fade by 1.67 a month. The Framework calls it, and each International Organization for defense ([`organizations.md`](organizations.md) § "Loyalty"). Call it once

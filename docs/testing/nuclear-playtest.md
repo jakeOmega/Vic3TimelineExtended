@@ -72,7 +72,6 @@ From a taboo of 30 the AI strikes an enemy able to answer first only to disarm i
 ## How often the AI strikes first (2026-12-31)
 
 145. **A decision is a strike.** Over a long observer run, each `action=first_use_decided` is followed within about two months by `action=first_use_ordered` or a strike by the same country, unless the war ended or its laws forbid it. Decisions should be a handful in a century; count them and the wars behind `action=strike_eligible`, which now marks a war in which the AI may consider a strike, to replace the guesses in `nuclear_first_use_odds.py`. Fails without a trace in play: too many or none.
-147. **A program's goods and what their scarcity costs.** In a save of a country without warheads and with funding steps, its Seat of Government buys 16 steel, 20 engines, 20 tools and 40 electricity a step, times its staffing. A country without a program buys none, and one that stops buys none a month later. With warheads too, the steel is both purchases together. Note how far the electricity price in a 1946 capital slows a program (the rate row's hover): 15% everywhere would mean the capital has no power market the script can read, or never enough power.
 
 ## Nuclear winter and hunger (2026-12-31)
 
@@ -89,8 +88,16 @@ From a taboo of 30 the AI strikes an enemy able to answer first only to disarm i
 ## Plutonium Works (2026-12-31)
 
 148. **What the AI's Works do.** Over an observer run from 1946: `type=works_ordered` lines for the Soviet Union and Britain within a year or two, their Works staffed and rarely short of goods, first bombs around 1949 and 1952, and no `type=warhead_decayed` for a country at peace. If Works stand empty or short, raise the staff's pull or the goods' supply before touching the plutonium figures.
-149. **An arms race stops.** In the same run, two hostile nuclear great powers build past 50 (`type=arsenal_milestone`) and then level off, at 300, at 1% of GDP or with the taboo, without debt.
+149. **An arms race stops.** In the same run, two hostile nuclear great powers build past 50 (`type=arsenal_milestone`) and then level off, somewhere around 325 to 400 (less under a strong taboo) or at 1% of GDP, without debt and without scrapping warheads every few years.
 150. **A full store buys less.** With the store at five, a Works' goods purchase falls toward what the arsenal uses up (`te_plutonium_works_idle` on the building), and rises again when a warhead is built.
+
+## True warnings (2027-01-01)
+
+151. **A true warning lands, and the answer after it.** Two countries with Radar at Heightened or higher, each armed and in reach. Fire a false warning on the first (`nd_debug_incident_odds`) and give the launch order. Within a day the log has `type=action; action=true_warning` for the second, which gets Conflicting Indications with no sign that it is real. Wait: on day 5 the strike lands, and its stockpile falls by the figure the option showed. Repeat with the launch order from the second: its strike lands on day 7, costs no infamy, and none of its warheads are lost on the ground. No What the Warning Was follows for the second country.
+
+## The AI's fear of nuclear war (2027-01-01)
+
+152. **Who still fights a nuclear power.** In a long observer run, each `TE_NUCLEAR: type=armed_war` line names a country believed armed entering a war with another on the far side. Most should be bound by a pact, a subject or their own land; a handful a century. Read also that nuclear powers still join for their allies, and that no play against one ends with both sides deserted. None of this shows in play: an AI that stays out leaves no trace.
 
 ## Self-checks
 

@@ -388,6 +388,68 @@ GLOBAL = {
 	# and every country of 1836 marked as standing at the start
 	# (gm_commission_effects.txt).
 	gm_com_seed = yes
+	# Everyone the landmarks and trophies of 1836 (gm_seed_landmarks, gm_seed_trophies) give something, so that Grand Monuments
+	# opens on the first day: je_grand_monuments.txt. test_first_days.py holds the list to the two tables
+	every_country = {
+		limit = {
+			OR = {
+				c:ASH ?= this
+				c:AUS ?= this
+				c:BAL ?= this
+				c:BCE ?= this
+				c:BEN ?= this
+				c:BGM ?= this
+				c:BIC ?= this
+				c:BRZ ?= this
+				c:BUK ?= this
+				c:CHI ?= this
+				c:DAH ?= this
+				c:DAI ?= this
+				c:DEI ?= this
+				c:DEN ?= this
+				c:EGY ?= this
+				c:FRA ?= this
+				c:GBR ?= this
+				c:GRE ?= this
+				c:GWA ?= this
+				c:HAI ?= this
+				c:HER ?= this
+				c:HYD ?= this
+				c:JAI ?= this
+				c:JAP ?= this
+				c:KAB ?= this
+				c:KAT ?= this
+				c:KHI ?= this
+				c:KOR ?= this
+				c:MAS ?= this
+				c:MSH ?= this
+				c:MUG ?= this
+				c:MYS ?= this
+				c:NEP ?= this
+				c:NET ?= this
+				c:PAN ?= this
+				c:PAP ?= this
+				c:PER ?= this
+				c:POR ?= this
+				c:PRU ?= this
+				c:RUS ?= this
+				c:SAR ?= this
+				c:SIA ?= this
+				c:SIC ?= this
+				c:SPA ?= this
+				c:SWI ?= this
+				c:TGR ?= this
+				c:TIB ?= this
+				c:TUN ?= this
+				c:TUR ?= this
+				c:TUS ?= this
+				c:UBD ?= this
+				c:USA ?= this
+				c:ZAI ?= this
+			}
+		}
+		set_variable = gm_opens_with_monuments
+	}
 	# Demographics §2.6: France's fertility transition began around 1800, before
 	# any modern method, so it starts with Family Limitation. Under the
 	# Demographics rule's Full setting this is only its start: a general practice

@@ -1,7 +1,10 @@
-﻿# The main mod's India, Indonesia, China and Balkan Federation, each as there with the one line marked "Added". Without it a
+﻿# The main mod's India, Indonesia, China and Balkan Federation, each as there with the lines marked "Added". Without the wait a
 # player's China could take in Taiwan, Mongolia, Bhutan and Singapore as supporters in January 2026, and a player's India, Fiji or Guyana, since
-# support asks only for a shared culture and good relations. A player may still rename the country at once if it holds the land
-# itself. test_modern_start_nations.py fails when the main mod's entries change.
+# support asks only for a shared culture and good relations.
+# India, Indonesia and China also lack their own formation, by the lines marked "Added: already": each opens as vanilla's tag of that
+# name (BHT, IDN, CHI), held enough land on day one, and would have become the main mod's tag of the same name and lost all that script
+# gives it by tag. Another country of the region, such as Taiwan, still sees the formation.
+# test_modern_start_nations.py fails when the main mod's entries change, or when another country could form its own name.
 
 REPLACE:BHA = {
 	states = {
@@ -38,6 +41,9 @@ REPLACE:BHA = {
 		has_technology_researched = decolonization
 	}
 
+	# Added: already this nation
+	potential = { NOT = { c:BHT ?= this } }
+
 	possible = {
 		has_technology_researched = decolonization
 	}
@@ -48,6 +54,8 @@ REPLACE:BHA = {
 	# power (e.g. Persia) could otherwise leak in. A Pakistan-capital state stays
 	# a valid candidate — its capital is inside geographic_region_india.
 	can_be_formation_candidate = {
+		# Added: already this nation
+		NOT = { c:BHT ?= this }
 		# Added: nobody joins in the first years
 		te_modern_start_neighbors_may_unite = yes
 		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
@@ -104,6 +112,9 @@ REPLACE:NUS = {
 		has_technology_researched = decolonization
 	}
 
+	# Added: already this nation
+	potential = { NOT = { c:IDN ?= this } }
+
 	possible = {
 		has_technology_researched = decolonization
 	}
@@ -111,6 +122,8 @@ REPLACE:NUS = {
 	max_num_formation_candidates = 3
 	# Bind candidacy to an Indonesia-capital power (malay is shared with DAR).
 	can_be_formation_candidate = {
+		# Added: already this nation
+		NOT = { c:IDN ?= this }
 		# Added: nobody joins in the first years
 		te_modern_start_neighbors_may_unite = yes
 		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says
@@ -138,6 +151,9 @@ REPLACE:ZHO = {
 		has_technology_researched = decolonization
 	}
 
+	# Added: already this nation
+	potential = { NOT = { c:CHI ?= this } }
+
 	possible = {
 		has_technology_researched = decolonization
 	}
@@ -146,6 +162,8 @@ REPLACE:ZHO = {
 	# Bind candidacy to a China-capital power (mongol/tibetan/uighur are shared
 	# with neighbours; deliberately excludes Manchuria per geographic_region_china).
 	can_be_formation_candidate = {
+		# Added: already this nation
+		NOT = { c:CHI ?= this }
 		# Added: nobody joins in the first years
 		te_modern_start_neighbors_may_unite = yes
 		# ai_will_do is only asked about forming the country. A candidate's AI opens the unification play whatever it says

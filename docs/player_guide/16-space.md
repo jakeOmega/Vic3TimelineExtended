@@ -41,7 +41,10 @@ stops being your capital, for example when you lose the state in a war or move
 your capital. The name of your space agency follows your laws, and the word for
 its crews (astronauts, cosmonauts, taikonauts) follows your primary cultures.
 
-The agency's weekly bill is what the program really costs; the Budget panel's
+If the bill is too much for you alone, share one program with other countries in a
+[space agency](09-diplomacy.md#space-agencies).
+
+The program's weekly bill is what it really costs; the Budget panel's
 Breakdown tab lists it under Program Costs, in the Space Race row. The building
 can't be demolished from its panel: to stop paying, take the decision Close the
 Space Program, which removes it and fails every running milestone.

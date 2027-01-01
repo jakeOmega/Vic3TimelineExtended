@@ -102,6 +102,14 @@ decol_iw_slot_at_war = {
 	}
 }
 
+# Record $N$ is a territory's rebels' (kind 1) whose war has not been seen yet
+# and may still start (.71). Scope: country (us).
+decol_iw_slot_war_due = {
+	has_variable = decol_iw_pending_$N$
+	var:decol_iw_kind_$N$ = 1
+	NOT = { has_variable = decol_iw_war_$N$ }
+}
+
 # The play of record $N$ is running, not yet a war: the rebels'
 # dp_te_independence_war, or a first-build dp_te_colonial_war against them
 # (common/diplomatic_plays/te_colonial_war_play.txt). Scope: country (us).

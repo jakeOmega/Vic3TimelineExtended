@@ -615,7 +615,7 @@ One world score, `global_var:nd_taboo` (0-100), for how unthinkable nuclear weap
 | `common/scripted_buttons/nuclear_program_buttons.txt` | proliferation restraint |
 | `common/decisions/extra_decisions.txt` | Resume the Nuclear Programme |
 | `common/script_values/zz_te_war_support_injections.txt` | civil defence halves the nuclear shadow |
-| `common/scripted_guis/nuclear_deterrence_sguis.txt`, `gui/journal_entry_widgets/nuclear_deterrence_widget.gui` | ops 60–64 and the Arsenal rows |
+| `common/scripted_guis/nuclear_deterrence_sguis.txt`, `gui/journal_entry_widgets/nuclear_deterrence_widget.gui` | ops 60–66 and the Arsenal rows |
 | `common/scripted_guis/nuclear_program_sguis.txt`, `gui/journal_entry_widgets/nuclear_program_widget.gui` | the taboo panel, breakdown (base/tradition/postures/restraint/UN/World Campaigns/ledger/target), chart |
 | `common/customizable_localization/nuclear_program_custom_loc.txt` | status line, band name, burden hint, rate note, the Warheads row's treaty branch (`nd_taboo_arsenal_treaty`) |
 | `events/te_debug_nuclear_events.txt` | `te_debug_nuclear.3` |
@@ -927,7 +927,54 @@ A player's choices are unchanged. Either side launching at a false alarm, both a
 
 A bomber age with a war between nuclear powers every 14 years and an Acute crisis every 10 (a guess for a 1946 start) then has about 0.8% a year of false-alarm launches, where it had about 4.5%.
 
-**Not decided:** delegation in the missile age. A year of war there carries 11 to 19% if neither side has delegated, 25 to 47% if one has and 36 to 66% if both have. It is as it was.
+**Since 2027-01-01** §0.25 replaces these rates, moves the fifth from the order's weight to the filter, and settles the missile age too.
+
+### 0.25 Warnings rare, dangerous and sometimes true (2027-01-01)
+
+Supersedes the rates of §0.12 and §0.24. The owner wanted far fewer false
+warnings, a quarter to a half of them ending in a launch, since only the most
+credible-looking alarm is worth an event; and about one warning in four to be
+true, so that waiting isn't always right.
+
+- **The filter.** The weekly roll and its weights are unchanged. A false warning
+  or an isolated commander drawn from it reaches anyone only
+  `nd_alarm_credible_percent` of the time: 12 in calm, 6 in a crisis, 2 in a war
+  outside one, times `nd_alarm_credible_bombers_percent` (20) when the suspect has
+  only bombers. That last replaces §0.24's fifth on the order's weight. An alarm
+  filtered out does nothing and logs nothing.
+- **The danger.** The order (`nuclear_incident.1.c`) weighs 55 and up against 80
+  for its rivals, may be given at peace, and a halt (`nd_hold_chance`) runs from
+  23 plus half the reliability to 75 at most.
+- **Calibration.** The 1946 game of 2026-12-31 drew 20 warnings in 73
+  country-months of a US-Soviet war, 3.3 a year for each side, where the model
+  gives 1.1 to 2.1 for a rested force under Existential Deterrence. Strain near 75
+  and Compellence or bolder bring it to what was seen (`RiskModel.as_played`), so
+  the filters are set for that. A calmer force runs at about half the risk.
+
+| Two AI powers, as played, central authority | Warnings | Launched on | Risk | Before |
+|---|---|---|---|---|
+| Calm year at Heightened | 0.016 | 26% | 0.4% | 0.13 warnings, 0% |
+| Acute crisis, eight weeks | 0.09 | 33% | 2.9% | 1.5 warnings, 7% |
+| War-year, neither side threatened | 0.14 | 29% | 4% | 4.2 warnings, 23% |
+| War-year, a side threatened | 0.34 | 29% | 10% | 6.4 warnings, 34% |
+| War-year, both delegated | 0.08 to 0.2 | 42% | 6 to 14% | 4 to 10 warnings, 66 to 93% |
+| War-year, bombers only | 0.03 to 0.07 | 52% | 1.5 to 3.5% | 4.3 to 6.7 warnings, 13 to 20% |
+
+World total, with `nuclear_first_use_odds.py`'s guesses at how many wars and
+crises there are: about 1.3% a year that anyone uses a weapon (0.3 to 4%).
+
+**True warnings.** `nd_launch_on_warning` replaces the immediate strike when the
+target would see it coming (`nd_sees_incoming`: armed, command intact, Radar,
+Heightened or higher, no warning already open). Hidden `nuclear_incident.7` warns
+the target a day later with `nd_warning_cause` 9, through the same
+`nd_answer_warning` as a false warning; `.8` lands the strike on day 5, after the
+target's three days to decide. The target's own launch lands on day 7, never
+before the strike, so it books as an answer. Waiting costs warheads
+(`nd_true_warning_losses`): half of what a full strike would destroy, a quarter
+after option b, none after a launch; the launcher spends half as many. The stake
+is shown for every warning, true or false. Nothing the player can read before the
+strike tells the two apart, and `test_nuclear_incident_risk.TestTrueWarnings`
+holds `.1`, `.2` and `nd_answer_warning` to that.
 
 ## 1. Intent and owner requirements
 

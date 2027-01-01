@@ -376,6 +376,389 @@ te_budget_allocated_institutions = {
 	add = te_budget_expense_institution_workplace_safety
 }
 
+te_budget_seat_price_aeroplanes = {
+	value = 1
+	add = { value = 0 sg:aeroplanes ?= { add = state_goods_pricier } min = 0 }
+	subtract = { value = 0 sg:aeroplanes ?= { add = state_goods_cheaper } min = 0 }
+	min = 0
+	multiply = 160
+}
+
+te_budget_seat_price_electricity = {
+	value = 1
+	add = { value = 0 sg:electricity ?= { add = state_goods_pricier } min = 0 }
+	subtract = { value = 0 sg:electricity ?= { add = state_goods_cheaper } min = 0 }
+	min = 0
+	multiply = 30
+}
+
+te_budget_seat_price_electronic_components = {
+	value = 1
+	add = { value = 0 sg:electronic_components ?= { add = state_goods_pricier } min = 0 }
+	subtract = { value = 0 sg:electronic_components ?= { add = state_goods_cheaper } min = 0 }
+	min = 0
+	multiply = 80
+}
+
+te_budget_seat_price_engines = {
+	value = 1
+	add = { value = 0 sg:engines ?= { add = state_goods_pricier } min = 0 }
+	subtract = { value = 0 sg:engines ?= { add = state_goods_cheaper } min = 0 }
+	min = 0
+	multiply = 60
+}
+
+te_budget_seat_price_explosives = {
+	value = 1
+	add = { value = 0 sg:explosives ?= { add = state_goods_pricier } min = 0 }
+	subtract = { value = 0 sg:explosives ?= { add = state_goods_cheaper } min = 0 }
+	min = 0
+	multiply = 50
+}
+
+te_budget_seat_price_fine_art = {
+	value = 1
+	add = { value = 0 sg:fine_art ?= { add = state_goods_pricier } min = 0 }
+	subtract = { value = 0 sg:fine_art ?= { add = state_goods_cheaper } min = 0 }
+	min = 0
+	multiply = 200
+}
+
+te_budget_seat_price_glass = {
+	value = 1
+	add = { value = 0 sg:glass ?= { add = state_goods_pricier } min = 0 }
+	subtract = { value = 0 sg:glass ?= { add = state_goods_cheaper } min = 0 }
+	min = 0
+	multiply = 40
+}
+
+te_budget_seat_price_launch_capacity = {
+	value = 1
+	add = { value = 0 sg:launch_capacity ?= { add = state_goods_pricier } min = 0 }
+	subtract = { value = 0 sg:launch_capacity ?= { add = state_goods_cheaper } min = 0 }
+	min = 0
+	multiply = 200
+}
+
+te_budget_seat_price_oil = {
+	value = 1
+	add = { value = 0 sg:oil ?= { add = state_goods_pricier } min = 0 }
+	subtract = { value = 0 sg:oil ?= { add = state_goods_cheaper } min = 0 }
+	min = 0
+	multiply = 40
+}
+
+te_budget_seat_price_services = {
+	value = 1
+	add = { value = 0 sg:services ?= { add = state_goods_pricier } min = 0 }
+	subtract = { value = 0 sg:services ?= { add = state_goods_cheaper } min = 0 }
+	min = 0
+	multiply = 30
+}
+
+te_budget_seat_price_steel = {
+	value = 1
+	add = { value = 0 sg:steel ?= { add = state_goods_pricier } min = 0 }
+	subtract = { value = 0 sg:steel ?= { add = state_goods_cheaper } min = 0 }
+	min = 0
+	multiply = 50
+}
+
+te_budget_seat_price_sulfur = {
+	value = 1
+	add = { value = 0 sg:sulfur ?= { add = state_goods_pricier } min = 0 }
+	subtract = { value = 0 sg:sulfur ?= { add = state_goods_cheaper } min = 0 }
+	min = 0
+	multiply = 50
+}
+
+te_budget_seat_price_tools = {
+	value = 1
+	add = { value = 0 sg:tools ?= { add = state_goods_pricier } min = 0 }
+	subtract = { value = 0 sg:tools ?= { add = state_goods_cheaper } min = 0 }
+	min = 0
+	multiply = 40
+}
+
+te_budget_seat_art_set_price = {
+	value = 0
+	add = { value = te_budget_seat_price_fine_art multiply = 1 }
+}
+
+te_budget_seat_art_actual = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seat_buys_art }
+		capital ?= {
+			b:building_te_seat_of_government ?= { add = occupancy }
+		}
+		multiply = { value = 0 capital ?= { add = te_budget_seat_art_set_price } }
+		multiply = var:te_seat_buys_art
+	}
+	min = 0
+}
+
+te_budget_seat_event_set_price = {
+	value = 0
+	add = { value = te_budget_seat_price_steel multiply = 6 }
+	add = { value = te_budget_seat_price_glass multiply = 5 }
+	add = { value = te_budget_seat_price_services multiply = 10 }
+	add = { value = te_budget_seat_price_fine_art multiply = 1 }
+}
+
+te_budget_seat_event_actual = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seat_buys_event }
+		capital ?= {
+			b:building_te_seat_of_government ?= { add = occupancy }
+		}
+		multiply = { value = 0 capital ?= { add = te_budget_seat_event_set_price } }
+		multiply = var:te_seat_buys_event
+	}
+	min = 0
+}
+
+te_budget_seat_deterrent_set_price = {
+	value = 0
+	add = { value = te_budget_seat_price_steel multiply = 4 }
+	add = { value = te_budget_seat_price_oil multiply = 5 }
+	add = { value = te_budget_seat_price_explosives multiply = 4 }
+	add = { value = te_budget_seat_price_electronic_components multiply = 5 }
+}
+
+te_budget_seat_deterrent_actual = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seat_nuclear_sets }
+		capital ?= {
+			b:building_te_seat_of_government ?= { add = occupancy }
+		}
+		multiply = { value = 0 capital ?= { add = te_budget_seat_deterrent_set_price } }
+		multiply = var:te_seat_nuclear_sets
+	}
+	min = 0
+}
+
+te_budget_seat_program_set_price = {
+	value = 0
+	add = { value = te_budget_seat_price_steel multiply = 4 }
+	add = { value = te_budget_seat_price_engines multiply = 5 }
+	add = { value = te_budget_seat_price_tools multiply = 5 }
+	add = { value = te_budget_seat_price_electricity multiply = 10 }
+}
+
+te_budget_seat_program_actual = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seat_buys_program_goods }
+		capital ?= {
+			b:building_te_seat_of_government ?= { add = occupancy }
+		}
+		multiply = { value = 0 capital ?= { add = te_budget_seat_program_set_price } }
+		multiply = var:te_seat_buys_program_goods
+	}
+	min = 0
+}
+
+te_budget_seat_shelters_set_price = {
+	value = 0
+	add = { value = te_budget_seat_price_steel multiply = 12 }
+	add = { value = te_budget_seat_price_tools multiply = 10 }
+}
+
+te_budget_seat_shelters_actual = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seat_buys_shelters }
+		capital ?= {
+			b:building_te_seat_of_government ?= { add = occupancy }
+		}
+		multiply = { value = 0 capital ?= { add = te_budget_seat_shelters_set_price } }
+		multiply = var:te_seat_buys_shelters
+	}
+	min = 0
+}
+
+te_budget_seat_station_set_price = {
+	value = 0
+	add = { value = te_budget_seat_price_oil multiply = 10 }
+	add = { value = te_budget_seat_price_engines multiply = 5 }
+	add = { value = te_budget_seat_price_tools multiply = 2.5 }
+	add = { value = te_budget_seat_price_electronic_components multiply = 2.5 }
+}
+
+te_budget_seat_station_actual = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seat_buys_station }
+		capital ?= {
+			b:building_te_seat_of_government ?= { add = occupancy }
+		}
+		multiply = { value = 0 capital ?= { add = te_budget_seat_station_set_price } }
+		multiply = var:te_seat_buys_station
+	}
+	min = 0
+}
+
+te_budget_seat_launches_set_price = {
+	value = 0
+	add = { value = te_budget_seat_price_launch_capacity multiply = 1 }
+}
+
+te_budget_seat_launches_actual = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seat_buys_launches }
+		capital ?= {
+			b:building_te_seat_of_government ?= { add = occupancy }
+		}
+		multiply = { value = 0 capital ?= { add = te_budget_seat_launches_set_price } }
+		multiply = var:te_seat_buys_launches
+	}
+	min = 0
+}
+
+te_budget_seat_haze_set_price = {
+	value = 0
+	add = { value = te_budget_seat_price_sulfur multiply = 8 }
+	add = { value = te_budget_seat_price_oil multiply = 8 }
+	add = { value = te_budget_seat_price_aeroplanes multiply = 1 }
+	add = { value = te_budget_seat_price_engines multiply = 2 }
+}
+
+te_budget_seat_haze_actual = {
+	value = 0
+	if = {
+		limit = { has_variable = te_seat_buys_haze }
+		capital ?= {
+			b:building_te_seat_of_government ?= { add = occupancy }
+		}
+		multiply = { value = 0 capital ?= { add = te_budget_seat_haze_set_price } }
+		multiply = var:te_seat_buys_haze
+	}
+	min = 0
+}
+
+te_budget_seat_goods = {
+	value = 0
+	add = scope:seat_art_actual
+	add = scope:seat_event_actual
+	add = scope:seat_deterrent_actual
+	add = scope:seat_program_actual
+	add = scope:seat_shelters_actual
+	add = scope:seat_station_actual
+	add = scope:seat_launches_actual
+	add = scope:seat_haze_actual
+}
+
+te_budget_seat_scale = {
+	value = 0
+	if = {
+		limit = {
+			exists = scope:seat_actual
+			exists = scope:civil_0
+			exists = scope:civil_1
+			exists = scope:civil_2
+			exists = scope:seat_art_actual
+			exists = scope:seat_event_actual
+			exists = scope:seat_deterrent_actual
+			exists = scope:seat_program_actual
+			exists = scope:seat_shelters_actual
+			exists = scope:seat_station_actual
+			exists = scope:seat_launches_actual
+			exists = scope:seat_haze_actual
+			te_budget_seat_goods > 0
+		}
+		value = te_budget_seat_goods
+		max = scope:seat_actual
+		max = {
+			value = scope:civil_0
+			add = scope:civil_1
+			add = scope:civil_2
+			subtract = te_budget_administration_cost
+			subtract = te_budget_space_program_cost
+			subtract = te_budget_air_base_cost
+			min = 0
+		}
+		divide = te_budget_seat_goods
+		min = 0
+		max = 1
+	}
+}
+
+te_budget_seat_art_cost = {
+	value = 0
+	if = {
+		limit = { exists = scope:seat_art_actual exists = scope:seat_scale }
+		value = scope:seat_art_actual
+		multiply = scope:seat_scale
+	}
+}
+
+te_budget_seat_event_cost = {
+	value = 0
+	if = {
+		limit = { exists = scope:seat_event_actual exists = scope:seat_scale }
+		value = scope:seat_event_actual
+		multiply = scope:seat_scale
+	}
+}
+
+te_budget_seat_deterrent_cost = {
+	value = 0
+	if = {
+		limit = { exists = scope:seat_deterrent_actual exists = scope:seat_scale }
+		value = scope:seat_deterrent_actual
+		multiply = scope:seat_scale
+	}
+}
+
+te_budget_seat_program_cost = {
+	value = 0
+	if = {
+		limit = { exists = scope:seat_program_actual exists = scope:seat_scale }
+		value = scope:seat_program_actual
+		multiply = scope:seat_scale
+	}
+}
+
+te_budget_seat_shelters_cost = {
+	value = 0
+	if = {
+		limit = { exists = scope:seat_shelters_actual exists = scope:seat_scale }
+		value = scope:seat_shelters_actual
+		multiply = scope:seat_scale
+	}
+}
+
+te_budget_seat_station_cost = {
+	value = 0
+	if = {
+		limit = { exists = scope:seat_station_actual exists = scope:seat_scale }
+		value = scope:seat_station_actual
+		multiply = scope:seat_scale
+	}
+}
+
+te_budget_seat_launches_cost = {
+	value = 0
+	if = {
+		limit = { exists = scope:seat_launches_actual exists = scope:seat_scale }
+		value = scope:seat_launches_actual
+		multiply = scope:seat_scale
+	}
+}
+
+te_budget_seat_haze_cost = {
+	value = 0
+	if = {
+		limit = { exists = scope:seat_haze_actual exists = scope:seat_scale }
+		value = scope:seat_haze_actual
+		multiply = scope:seat_scale
+	}
+}
+
 te_budget_income_income_tax = {
 	value = scope:income_tax
 }
@@ -428,6 +811,10 @@ te_budget_income_tax_code = {
 	value = scope:tax_code
 }
 
+te_budget_income_space_agency = {
+	value = scope:space_agency
+}
+
 te_budget_income_colony_exports = {
 	value = scope:colony_exports
 }
@@ -442,6 +829,7 @@ te_budget_income_additional = {
 	subtract = te_budget_income_reserve
 	subtract = te_budget_income_war_tax
 	subtract = te_budget_income_tax_code
+	subtract = te_budget_income_space_agency
 	subtract = te_budget_income_colony_exports
 	subtract = te_budget_income_pension_reform
 }
@@ -461,6 +849,7 @@ te_budget_income_other = {
 	subtract = te_budget_income_reserve
 	subtract = te_budget_income_war_tax
 	subtract = te_budget_income_tax_code
+	subtract = te_budget_income_space_agency
 	subtract = te_budget_income_colony_exports
 	subtract = te_budget_income_pension_reform
 	subtract = te_budget_income_additional
@@ -1171,6 +1560,47 @@ te_budget_income_tax_code_share = {
 	max = 1
 }
 
+te_budget_income_space_agency_positive = {
+	value = scope:row_space_agency
+	min = 0
+}
+
+te_budget_income_space_agency_active = {
+	value = 0
+	if = { limit = { NOT = { scope:row_space_agency = 0 } } value = 1 }
+}
+
+te_budget_income_space_agency_subtree_rows = {
+	value = te_budget_income_space_agency_active
+}
+
+te_budget_income_space_agency_visible = {
+	value = te_budget_income_space_agency_active
+}
+
+te_budget_income_space_agency_cached_amount = {
+	value = scope:row_space_agency
+}
+
+te_budget_income_space_agency_in_slot = {
+	value = 0
+	if = {
+		limit = { scope:active_space_agency > 0 scope:rank_space_agency >= scope:row_slot scope:row_slot >= scope:rank_space_agency }
+		value = 1
+	}
+}
+
+te_budget_income_space_agency_slice = {
+	value = scope:positive_income_space_agency
+}
+
+te_budget_income_space_agency_share = {
+	value = scope:positive_income_space_agency
+	divide = { value = scope:positive_total min = 0.001 }
+	min = 0
+	max = 1
+}
+
 te_budget_income_colony_exports_positive = {
 	value = scope:row_colony_exports
 	min = 0
@@ -1344,6 +1774,7 @@ te_budget_income_positive_total = {
 	add = te_budget_income_un_positive
 	add = te_budget_income_reserve_positive
 	add = te_budget_income_tax_code_positive
+	add = te_budget_income_space_agency_positive
 	add = te_budget_income_colony_exports_positive
 	add = te_budget_income_pension_reform_positive
 	add = te_budget_income_additional_positive
@@ -1362,6 +1793,7 @@ te_budget_income_taxes_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_taxes } add = scope:subtree_additional }
@@ -1379,6 +1811,7 @@ te_budget_income_income_tax_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_taxes } add = scope:subtree_additional }
@@ -1402,6 +1835,7 @@ te_budget_income_poll_tax_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_taxes } add = scope:subtree_additional }
@@ -1425,6 +1859,7 @@ te_budget_income_consumption_tax_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_taxes } add = scope:subtree_additional }
@@ -1448,6 +1883,7 @@ te_budget_income_dividends_tax_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_taxes } add = scope:subtree_additional }
@@ -1471,6 +1907,7 @@ te_budget_income_tariffs_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_taxes } add = scope:subtree_additional }
@@ -1494,6 +1931,7 @@ te_budget_income_war_tax_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_taxes } add = scope:subtree_additional }
@@ -1514,6 +1952,7 @@ te_budget_income_diplomacy_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_diplomacy } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_diplomacy } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_diplomacy } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_diplomacy } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_diplomacy } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_diplomacy } add = scope:subtree_pension_reform }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_diplomacy } add = scope:subtree_additional }
@@ -1531,6 +1970,7 @@ te_budget_income_pacts_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_diplomacy } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_diplomacy } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_diplomacy } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_diplomacy } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_diplomacy } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_diplomacy } add = scope:subtree_pension_reform }
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_diplomacy } add = scope:subtree_additional }
@@ -1550,6 +1990,7 @@ te_budget_income_treaties_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_diplomacy } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_diplomacy } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_diplomacy } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_diplomacy } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_diplomacy } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_diplomacy } add = scope:subtree_pension_reform }
 		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_diplomacy } add = scope:subtree_additional }
@@ -1566,6 +2007,7 @@ te_budget_income_minting_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_minting } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_minting } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_minting } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_minting } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_minting } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_minting } add = scope:subtree_pension_reform }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_minting } add = scope:subtree_additional }
@@ -1580,6 +2022,7 @@ te_budget_income_government_dividends_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_government_dividends } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_government_dividends } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_government_dividends } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_government_dividends } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_government_dividends } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_government_dividends } add = scope:subtree_pension_reform }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_government_dividends } add = scope:subtree_additional }
@@ -1594,6 +2037,7 @@ te_budget_income_un_display_rank = {
 	if = { limit = { scope:subtree_government_dividends > 0 scope:row_government_dividends >= scope:row_un } add = scope:subtree_government_dividends }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_un } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_un } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_un } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_un } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_un } add = scope:subtree_pension_reform }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_un } add = scope:subtree_additional }
@@ -1608,6 +2052,7 @@ te_budget_income_reserve_display_rank = {
 	if = { limit = { scope:subtree_government_dividends > 0 scope:row_government_dividends >= scope:row_reserve } add = scope:subtree_government_dividends }
 	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_reserve } add = scope:subtree_un }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_reserve } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_reserve } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_reserve } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_reserve } add = scope:subtree_pension_reform }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_reserve } add = scope:subtree_additional }
@@ -1622,10 +2067,26 @@ te_budget_income_tax_code_display_rank = {
 	if = { limit = { scope:subtree_government_dividends > 0 scope:row_government_dividends >= scope:row_tax_code } add = scope:subtree_government_dividends }
 	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_tax_code } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve >= scope:row_tax_code } add = scope:subtree_reserve }
+	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_tax_code } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_tax_code } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_tax_code } add = scope:subtree_pension_reform }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_tax_code } add = scope:subtree_additional }
 	if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_tax_code } add = scope:subtree_other }
+}
+
+te_budget_income_space_agency_display_rank = {
+	value = 0
+	if = { limit = { scope:subtree_taxes > 0 scope:row_taxes >= scope:row_space_agency } add = scope:subtree_taxes }
+	if = { limit = { scope:subtree_diplomacy > 0 scope:row_diplomacy >= scope:row_space_agency } add = scope:subtree_diplomacy }
+	if = { limit = { scope:subtree_minting > 0 scope:row_minting >= scope:row_space_agency } add = scope:subtree_minting }
+	if = { limit = { scope:subtree_government_dividends > 0 scope:row_government_dividends >= scope:row_space_agency } add = scope:subtree_government_dividends }
+	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_space_agency } add = scope:subtree_un }
+	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve >= scope:row_space_agency } add = scope:subtree_reserve }
+	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code >= scope:row_space_agency } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_space_agency } add = scope:subtree_colony_exports }
+	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_space_agency } add = scope:subtree_pension_reform }
+	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_space_agency } add = scope:subtree_additional }
+	if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_space_agency } add = scope:subtree_other }
 }
 
 te_budget_income_colony_exports_display_rank = {
@@ -1637,6 +2098,7 @@ te_budget_income_colony_exports_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_colony_exports } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve >= scope:row_colony_exports } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code >= scope:row_colony_exports } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency >= scope:row_colony_exports } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_colony_exports } add = scope:subtree_pension_reform }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_colony_exports } add = scope:subtree_additional }
 	if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_colony_exports } add = scope:subtree_other }
@@ -1651,6 +2113,7 @@ te_budget_income_pension_reform_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_pension_reform } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve >= scope:row_pension_reform } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code >= scope:row_pension_reform } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency >= scope:row_pension_reform } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports >= scope:row_pension_reform } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_pension_reform } add = scope:subtree_additional }
 	if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_pension_reform } add = scope:subtree_other }
@@ -1665,6 +2128,7 @@ te_budget_income_additional_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_additional } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve >= scope:row_additional } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code >= scope:row_additional } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency >= scope:row_additional } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports >= scope:row_additional } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform >= scope:row_additional } add = scope:subtree_pension_reform }
 	if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_additional } add = scope:subtree_other }
@@ -1679,6 +2143,7 @@ te_budget_income_other_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_other } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve >= scope:row_other } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code >= scope:row_other } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency >= scope:row_other } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports >= scope:row_other } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform >= scope:row_other } add = scope:subtree_pension_reform }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional >= scope:row_other } add = scope:subtree_additional }
@@ -1693,6 +2158,7 @@ te_budget_income_display_count = {
 	add = scope:subtree_un
 	add = scope:subtree_reserve
 	add = scope:subtree_tax_code
+	add = scope:subtree_space_agency
 	add = scope:subtree_colony_exports
 	add = scope:subtree_pension_reform
 	add = scope:subtree_additional
@@ -1867,7 +2333,7 @@ te_budget_income_cum_15 = {
 	add = scope:positive_income_un
 	add = scope:positive_income_reserve
 	add = scope:positive_income_tax_code
-	add = te_budget_income_colony_exports_slice
+	add = te_budget_income_space_agency_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -1882,8 +2348,8 @@ te_budget_income_cum_16 = {
 	add = scope:positive_income_un
 	add = scope:positive_income_reserve
 	add = scope:positive_income_tax_code
-	add = scope:positive_income_colony_exports
-	add = te_budget_income_pension_reform_slice
+	add = scope:positive_income_space_agency
+	add = te_budget_income_colony_exports_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -1898,9 +2364,9 @@ te_budget_income_cum_17 = {
 	add = scope:positive_income_un
 	add = scope:positive_income_reserve
 	add = scope:positive_income_tax_code
+	add = scope:positive_income_space_agency
 	add = scope:positive_income_colony_exports
-	add = scope:positive_income_pension_reform
-	add = te_budget_income_additional_slice
+	add = te_budget_income_pension_reform_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -1915,6 +2381,25 @@ te_budget_income_cum_18 = {
 	add = scope:positive_income_un
 	add = scope:positive_income_reserve
 	add = scope:positive_income_tax_code
+	add = scope:positive_income_space_agency
+	add = scope:positive_income_colony_exports
+	add = scope:positive_income_pension_reform
+	add = te_budget_income_additional_slice
+	divide = { value = scope:positive_total min = 0.001 }
+	min = 0
+	max = 1
+}
+
+te_budget_income_cum_19 = {
+	value = 0
+	add = scope:positive_income_taxes
+	add = scope:positive_income_diplomacy
+	add = scope:positive_income_minting
+	add = scope:positive_income_government_dividends
+	add = scope:positive_income_un
+	add = scope:positive_income_reserve
+	add = scope:positive_income_tax_code
+	add = scope:positive_income_space_agency
 	add = scope:positive_income_colony_exports
 	add = scope:positive_income_pension_reform
 	add = scope:positive_income_additional
@@ -1937,6 +2422,14 @@ te_budget_expense_civil = {
 	subtract = te_budget_administration_cost
 	subtract = te_budget_space_program_cost
 	subtract = te_budget_air_base_cost
+	subtract = te_budget_seat_art_cost
+	subtract = te_budget_seat_event_cost
+	subtract = te_budget_seat_deterrent_cost
+	subtract = te_budget_seat_program_cost
+	subtract = te_budget_seat_shelters_cost
+	subtract = te_budget_seat_station_cost
+	subtract = te_budget_seat_launches_cost
+	subtract = te_budget_seat_haze_cost
 }
 
 te_budget_expense_construction = {
@@ -2010,6 +2503,8 @@ te_budget_expense_covert = {
 te_budget_expense_culture = {
 	value = 0
 	add = scope:culture_0
+	add = te_budget_seat_art_cost
+	add = te_budget_seat_event_cost
 }
 
 te_budget_expense_colonial = {
@@ -2025,16 +2520,21 @@ te_budget_expense_un = {
 te_budget_expense_nuclear = {
 	value = 0
 	add = scope:nuclear_0
+	add = te_budget_seat_deterrent_cost
+	add = te_budget_seat_program_cost
 }
 
 te_budget_expense_nuclear_taboo = {
 	value = 0
 	add = scope:nuclear_taboo_0
+	add = te_budget_seat_shelters_cost
 }
 
 te_budget_expense_space = {
 	value = 0
 	add = scope:space_0
+	add = te_budget_seat_station_cost
+	add = te_budget_seat_launches_cost
 	add = te_budget_space_program_cost
 }
 
@@ -2056,6 +2556,7 @@ te_budget_expense_pensions = {
 te_budget_expense_climate = {
 	value = 0
 	add = scope:climate_0
+	add = te_budget_seat_haze_cost
 }
 
 te_budget_expense_energy_industry = {
@@ -2071,20 +2572,20 @@ te_budget_expense_privileges = {
 te_budget_expense_additional = {
 	value = 0
 	add = scope:additional_0
-	subtract = te_budget_expense_banking
-	subtract = te_budget_expense_covert
-	subtract = te_budget_expense_culture
-	subtract = te_budget_expense_colonial
-	subtract = te_budget_expense_un
-	subtract = te_budget_expense_nuclear
-	subtract = te_budget_expense_nuclear_taboo
+	subtract = scope:banking_0
+	subtract = scope:covert_0
+	subtract = scope:culture_0
+	subtract = scope:colonial_0
+	subtract = scope:un_0
+	subtract = scope:nuclear_0
+	subtract = scope:nuclear_taboo_0
 	subtract = scope:space_0
-	subtract = te_budget_expense_drugs
-	subtract = te_budget_expense_family
-	subtract = te_budget_expense_pensions
-	subtract = te_budget_expense_climate
-	subtract = te_budget_expense_energy_industry
-	subtract = te_budget_expense_privileges
+	subtract = scope:drugs_0
+	subtract = scope:family_0
+	subtract = scope:pensions_0
+	subtract = scope:climate_0
+	subtract = scope:energy_industry_0
+	subtract = scope:privileges_0
 }
 
 te_budget_expense_other = {

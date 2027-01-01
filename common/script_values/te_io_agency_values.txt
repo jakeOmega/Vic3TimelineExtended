@@ -1,0 +1,732 @@
+﻿# ============================================================================
+# SHARED SPACE AGENCIES: script values
+# (docs/systems/mod_systems/space_agency.md)
+# ============================================================================
+
+# ---- tuning ---------------------------------------------------------------------
+te_io_sa_patience = 120 # months without a host before it ends
+
+# ---- the program -------------------------------------------------------------------
+# The mission a founder flies already, 1 to 3. Scope: country.
+te_io_sa_flown = {
+	value = sr_ai_mission_tier_current
+	min = 1
+	max = 3
+}
+# The most advanced mission open to the country, Mars at most (the decisions that begin them, extra_decisions.txt). Scope: country.
+te_io_sa_open_to = {
+	value = 1
+	if = {
+		limit = {
+			has_technology_researched = space_exploration
+			has_variable = sr_completed_orbital
+		}
+		value = 2
+		if = {
+			limit = {
+				has_technology_researched = knowledge_economy
+				has_variable = sr_completed_moon_landing
+				has_variable = sr_completed_probe
+			}
+			value = 3
+		}
+	}
+}
+# The mission the host flies for the agency: what the members agreed to, as far as it can. Scope: the host, with scope:te_io_o.
+te_io_sa_due_mission = {
+	value = scope:te_io_o.var:te_io_sam
+	max = te_io_sa_open_to
+}
+# What a week of one unit of Launch Capacity costs it, at its market's price, its program's throughput and its staff on hand. Scope: country.
+te_io_sa_staffed = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_space_program }
+		add = occupancy
+	}
+	max = 1
+}
+te_io_sa_price = {
+	value = 0
+	market = {
+		mg:launch_capacity = { add = market_goods_pricier }
+	}
+	add = 1
+	g:launch_capacity = { multiply = base_price }
+	min = 1
+}
+# The bill's mission: as far as the members have agreed, and as far as Mars. Scope: the host, with scope:te_io_o.
+te_io_sa_tier_shared = {
+	value = sr_ai_mission_tier_current
+	max = scope:te_io_o.var:te_io_sam
+	max = 3
+}
+te_io_sa_tier_whole = {
+	value = sr_ai_mission_tier_current
+	max = 3
+}
+te_io_sa_bill = {
+	value = 0
+	if = {
+		limit = { te_io_sa_tier_shared = 1 }
+		value = sr_mission_units_earth_orbit
+	}
+	else_if = {
+		limit = { te_io_sa_tier_shared = 2 }
+		value = sr_mission_units_moon
+	}
+	else_if = {
+		limit = { te_io_sa_tier_shared >= 3 }
+		value = sr_mission_units_mars
+	}
+	multiply = te_io_sa_unit
+}
+te_io_sa_bill_whole = {
+	value = 0
+	if = {
+		limit = { te_io_sa_tier_whole = 1 }
+		value = sr_mission_units_earth_orbit
+	}
+	else_if = {
+		limit = { te_io_sa_tier_whole = 2 }
+		value = sr_mission_units_moon
+	}
+	else_if = {
+		limit = { te_io_sa_tier_whole >= 3 }
+		value = sr_mission_units_mars
+	}
+	multiply = te_io_sa_unit
+}
+te_io_sa_unit = {
+	value = te_io_sa_price
+	multiply = sr_program_throughput_factor
+	multiply = te_io_sa_staffed
+}
+# The innovation its funding and approaches take a week, of the milestones up to Mars. Scope: the host.
+te_io_sa_innovation = {
+	value = 0
+	if = {
+		limit = { sr_milestone_billed_suborbital = yes }
+		add = sr_suborbital_cost
+	}
+	if = {
+		limit = { sr_milestone_billed_orbital = yes }
+		add = sr_orbital_cost
+	}
+	if = {
+		limit = { sr_milestone_billed_moon_landing = yes }
+		add = sr_moon_landing_cost
+	}
+	if = {
+		limit = { sr_milestone_billed_probe = yes }
+		add = sr_probe_cost
+	}
+	if = {
+		limit = { sr_milestone_billed_mars_landing = yes }
+		add = sr_mars_landing_cost
+	}
+	multiply = sr_innovation_per_cost_level
+}
+# What its program gives while it runs, of the shared mission: the methods' own figures (extra_pms.txt), by its staff. Scope: the host, with
+# scope:te_io_o.
+te_io_sa_gives_innovation = {
+	value = 0
+	if = {
+		limit = { te_io_sa_tier_shared = 1 }
+		value = 50
+	}
+	else_if = {
+		limit = { te_io_sa_tier_shared = 2 }
+		value = 75
+	}
+	else_if = {
+		limit = { te_io_sa_tier_shared >= 3 }
+		value = 100
+	}
+	multiply = te_io_sa_staffed
+}
+te_io_sa_gives_prestige = {
+	value = 0
+	if = {
+		limit = { te_io_sa_tier_shared = 1 }
+		value = 250
+	}
+	else_if = {
+		limit = { te_io_sa_tier_shared = 2 }
+		value = 500
+	}
+	else_if = {
+		limit = { te_io_sa_tier_shared >= 3 }
+		value = 1000
+	}
+	multiply = te_io_sa_staffed
+}
+
+# What the host is repaid against what the others were billed: 1 (te_io_sa_check). Scope: organization, with scope:te_io_sac.
+te_io_sa_check_ratio = {
+	value = scope:te_io_sac.modifier:country_te_budget_income_space_agency_add
+	divide = var:te_io_sai
+}
+
+# ---- who pays what ------------------------------------------------------------------
+# How much of its share an AI's debt leaves it: all of it in surplus or owing under half its credit limit (sr_ai_space_debt_line), less in
+# proportion from there, and nothing at the limit or in default. Not by its gold: half the countries of 2026 have none and can pay.
+# Also for a joint project (te_io_jp_level), the Red Cross's appeals (te_io_rc_giving) and a league's campaigns (te_io_op_cost). Scope: country.
+te_io_sa_means = {
+	value = 0
+	if = {
+		limit = { sr_ai_space_budget_in_trouble = no }
+		value = 1
+		if = {
+			limit = { net_fixed_income < 0 }
+			subtract = scaled_debt
+			divide = {
+				value = 1
+				subtract = sr_ai_space_debt_line
+			}
+			min = 0
+			max = 1
+		}
+	}
+}
+# What a member chose: 0 nothing, 1 its share, 2 double. The host pays at least its share, and an AI what its debt leaves of its share.
+# Scope: country.
+te_io_sa_level = {
+	value = 1
+	if = {
+		limit = { te_io_sa_hosts = yes }
+		value = 1
+	}
+	else_if = {
+		limit = { is_player = no }
+		value = te_io_sa_means
+	}
+	else_if = {
+		limit = { has_variable = te_io_sal }
+		value = var:te_io_sal
+	}
+}
+# The payers' economies in thousands, each as often as it pays. Scope: organization, saved as te_io_o.
+te_io_sa_pledged = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		limit = { te_io_brought = no }
+		add = {
+			value = gdp
+			divide = 1000
+			multiply = te_io_sa_level
+		}
+	}
+	min = 1
+}
+# One share, in thousandths of an economy a year: the bill over what is pledged, but at most twice what it would be if everyone paid. The
+# host pays what that leaves. te_io_jp_wealth is all the members' economies. Scope: organization, saved as te_io_o.
+te_io_sa_rate = {
+	value = var:te_io_sab
+	multiply = 52
+	divide = te_io_sa_pledged
+	max = te_io_sa_rate_most
+}
+te_io_sa_rate_most = {
+	value = var:te_io_sab
+	multiply = 104
+	divide = te_io_jp_wealth
+}
+# In pounds a week. Scope: a member, with scope:te_io_o.
+te_io_sa_due = {
+	value = gdp
+	divide = 52000
+	multiply = scope:te_io_o.var:te_io_sar
+	multiply = te_io_sa_level
+}
+# Its part of the whole bill. Before there is one, while the program is being built, it goes by what each has pledged. Scope: a member, with
+# scope:te_io_o.
+te_io_sa_part_paid = {
+	value = gdp
+	divide = 1000
+	multiply = te_io_sa_level
+	divide = scope:te_io_o.te_io_sa_pledged
+	if = {
+		limit = { scope:te_io_o.var:te_io_sak >= 1 }
+		value = var:te_io_sau
+		divide = scope:te_io_o.var:te_io_sak
+	}
+}
+te_io_sa_part_host = {
+	value = 1
+	scope:te_io_o = {
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				te_io_brought = no
+				has_variable = te_io_sas
+				NOT = { this = scope:te_io_sac }
+			}
+			subtract = var:te_io_sas
+		}
+	}
+	min = 0
+}
+te_io_sa_repaid = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		limit = {
+			te_io_brought = no
+			has_variable = te_io_sau
+			NOT = { this = scope:te_io_sac }
+		}
+		add = var:te_io_sau
+	}
+}
+te_io_sa_counted = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		limit = { te_io_sa_counts = yes }
+		add = var:te_io_sas
+	}
+	min = 0.01
+}
+# How many times the country's own economy fits in all the members'. Scope: a member, with scope:te_io_o.
+te_io_sa_weight = {
+	value = scope:te_io_o.te_io_jp_wealth
+	divide = {
+		value = gdp
+		divide = 1000
+		min = 0.01
+	}
+	min = 1
+}
+# On a start's first day many countries' GDP still reads 0 (15 of 23 members on 2 January 2026). One's size is then its people at what a head
+# of the other members makes; with none to go by, its people alone. In thousands (te_io_sa_start_milestone).
+# Scope: organization, saved as te_io_o.
+te_io_sa_head = {
+	value = 1
+	if = {
+		limit = {
+			any_in_list = {
+				variable = te_io_m
+				te_io_brought = no
+				gdp > 0
+			}
+		}
+		value = 0
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				te_io_brought = no
+				gdp > 0
+			}
+			add = {
+				value = gdp
+				divide = 1000
+			}
+		}
+		divide = {
+			value = 0
+			every_in_list = {
+				variable = te_io_m
+				limit = {
+					te_io_brought = no
+					gdp > 0
+				}
+				add = {
+					value = total_population
+					divide = 1000
+				}
+			}
+			min = 1
+		}
+	}
+}
+# Scope: a member, with scope:te_io_o.
+te_io_sa_size = {
+	value = gdp
+	divide = 1000
+	if = {
+		limit = { gdp <= 0 }
+		value = total_population
+		divide = 1000
+		multiply = scope:te_io_o.te_io_sa_head
+	}
+}
+te_io_sa_start_part = {
+	value = te_io_sa_size
+	divide = {
+		value = 0
+		scope:te_io_o = {
+			every_in_list = {
+				variable = te_io_m
+				limit = { te_io_brought = no }
+				add = te_io_sa_size
+			}
+		}
+		min = 0.01
+	}
+}
+# The host's own part, for the AI's mission budget (sr_ai_mission_budget_values.txt): all of it without an agency. Scope: country.
+te_io_sa_own_part = {
+	value = 1
+	if = {
+		limit = {
+			has_variable = te_io_sa_h
+			has_variable = te_io_sas
+		}
+		value = var:te_io_sas
+	}
+}
+
+# ---- what a seat does ----------------------------------------------------------------
+# Of what the running program gives, the part that is the country's. Scope: country, with scope:te_io_o.
+te_io_sa_part_running = {
+	value = 0
+	if = {
+		limit = { te_io_sa_counts = yes }
+		value = var:te_io_sas
+		divide = scope:te_io_o.var:te_io_saz
+	}
+	max = 1
+}
+te_io_sa_innovation_got = {
+	value = te_io_sa_part_running
+	multiply = scope:te_io_o.var:te_io_sa_gi
+}
+te_io_sa_prestige_got = {
+	value = te_io_sa_part_running
+	multiply = scope:te_io_o.var:te_io_sa_gp
+}
+te_io_sa_innovation_lent = {
+	value = scope:te_io_o.var:te_io_sa_gi
+	subtract = te_io_sa_innovation_got
+	min = 0
+}
+te_io_sa_prestige_lent = {
+	value = scope:te_io_o.var:te_io_sa_gp
+	subtract = te_io_sa_prestige_got
+	min = 0
+}
+te_io_sa_innovation_paid = {
+	value = scope:te_io_o.var:te_io_sa_in
+	multiply = var:te_io_sas
+}
+te_io_sa_innovation_back = {
+	value = scope:te_io_o.var:te_io_sa_in
+	subtract = te_io_sa_innovation_paid
+	min = 0
+}
+# te_io_apply's multipliers, and those of the milestones' rewards: the part, and the research speed beside it in hundredths, by what the
+# reward has (space_race_modifiers.txt). Scope: country.
+te_io_mult_sam = { value = var:te_io_v_sam }
+te_io_mult_sah = { value = var:te_io_v_sah }
+te_io_mult_sai = { value = var:te_io_v_sai }
+te_io_mult_saj = { value = var:te_io_v_saj }
+te_io_mult_sag = { value = var:te_io_v_sag }
+te_io_mult_sap = { value = var:te_io_v_sap }
+te_io_mult_sagx = { value = var:te_io_v_sagx }
+te_io_mult_sapx = { value = var:te_io_v_sapx }
+te_io_sa_part_suborbital = { value = var:te_io_saq_suborbital }
+te_io_sa_part_orbital = { value = var:te_io_saq_orbital }
+te_io_sa_part_moon_landing = { value = var:te_io_saq_moon_landing }
+te_io_sa_part_probe = { value = var:te_io_saq_probe }
+te_io_sa_part_mars_landing = { value = var:te_io_saq_mars_landing }
+te_io_sa_research_moon_landing = {
+	value = var:te_io_sax_moon_landing
+	if = {
+		limit = { has_variable = te_io_saf_moon_landing }
+		multiply = 5
+	}
+	else = { multiply = 2 }
+}
+te_io_sa_research_probe = {
+	value = var:te_io_sax_probe
+	if = {
+		limit = { has_variable = te_io_saf_probe }
+		multiply = 3
+	}
+	else = { multiply = 1 }
+}
+te_io_sa_research_mars_landing = {
+	value = var:te_io_sax_mars_landing
+	if = {
+		limit = { has_variable = te_io_saf_mars_landing }
+		multiply = 5
+	}
+	else = { multiply = 2 }
+}
+# Kept for the pattern of the others: an agency has no strength of its own. Scope: organization.
+te_io_power_10 = { value = 1 }
+
+# ---- what a country thinks of it ---------------------------------------------------
+# What the next mission would leave of what it would spend alone: 0 or more, it needs nobody. Scope: country.
+te_io_sa_next_room = {
+	value = 0
+	if = {
+		limit = { sr_ai_mission_tier_current = 0 }
+		value = sr_ai_mission_room_earth_orbit
+	}
+	else_if = {
+		limit = { sr_ai_mission_tier_current = 1 }
+		value = sr_ai_mission_room_moon
+	}
+	else_if = {
+		limit = { sr_ai_mission_tier_current = 2 }
+		value = sr_ai_mission_room_mars
+	}
+}
+# A tenth of its government's own income, what the AI spends on a mission (sr_ai_mission_share_up).
+te_io_sa_purse = {
+	value = fixed_income
+	multiply = sr_ai_mission_share_up
+}
+te_io_sa_purse_twice = {
+	value = te_io_sa_purse
+	multiply = 2
+}
+# The members' economies in thousands, and those of whoever would join a draft. Scope: organization, saved as te_io_o.
+te_io_sa_circle = {
+	value = te_io_jp_wealth
+	if = {
+		limit = { has_variable_list = te_io_w }
+		every_in_list = {
+			variable = te_io_w
+			limit = { te_io_outsider = yes }
+			add = {
+				value = gdp
+				divide = 1000
+			}
+		}
+	}
+}
+# A mission's bill at full staff, at the host's prices: the dearest open where the rule is always the most advanced, otherwise the one agreed
+# to. Scope: the host, with scope:te_io_o.
+te_io_sa_bill_expected = {
+	value = sr_mission_units_earth_orbit
+	if = {
+		limit = {
+			OR = {
+				scope:te_io_o.var:te_io_sam >= 3
+				AND = {
+					scope:te_io_o = { has_variable = te_io_saa }
+					te_io_sa_open_to = 3
+				}
+			}
+		}
+		value = sr_mission_units_mars
+	}
+	else_if = {
+		limit = {
+			OR = {
+				scope:te_io_o.var:te_io_sam = 2
+				AND = {
+					scope:te_io_o = { has_variable = te_io_saa }
+					te_io_sa_open_to = 2
+				}
+			}
+		}
+		value = sr_mission_units_moon
+	}
+	multiply = te_io_sa_price
+	multiply = sr_program_throughput_factor
+}
+te_io_sa_bill_next = {
+	value = sr_mission_units_moon
+	if = {
+		limit = { scope:te_io_o.var:te_io_sam >= 2 }
+		value = sr_mission_units_mars
+	}
+	multiply = te_io_sa_price
+	multiply = sr_program_throughput_factor
+}
+# The country's share of each, by the size of its economy among the members'. Scope: country, with scope:te_io_o.
+te_io_sa_by_size = {
+	value = gdp
+	divide = 1000
+	divide = {
+		value = scope:te_io_o.te_io_sa_circle
+		if = {
+			limit = {
+				te_io_outsider = yes
+				te_io_sa_listed = no
+			}
+			add = {
+				value = gdp
+				divide = 1000
+			}
+		}
+	}
+}
+te_io_sa_expected_share = {
+	value = te_io_sa_by_size
+	multiply = {
+		value = 0
+		scope:te_io_o = {
+			if = {
+				limit = { has_variable = te_io_sah }
+				var:te_io_sah = { add = te_io_sa_bill_expected }
+			}
+		}
+	}
+}
+te_io_sa_next_share = {
+	value = te_io_sa_by_size
+	multiply = {
+		value = 0
+		scope:te_io_o = {
+			if = {
+				limit = { has_variable = te_io_sah }
+				var:te_io_sah = { add = te_io_sa_bill_next }
+			}
+		}
+	}
+}
+# What a member thinks of a motion of the agency's (motion 11, by its code). Scope: member, with scope:te_io_o and scope:te_io_subj.
+te_io_sa_view = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				scope:te_io_o.var:te_io_ms ?= 12
+				scope:te_io_o.var:te_io_ms ?= 13
+			}
+		}
+		value = 40
+		if = {
+			limit = { te_io_sa_next_share > te_io_sa_purse }
+			value = -60
+		}
+	}
+	# Its own hosting, or a host better able to.
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_ms ?= 14 }
+		if = {
+			limit = { this = scope:te_io_subj }
+			value = 40
+		}
+		else_if = {
+			limit = { te_io_sa_hosts = yes }
+			value = -40
+		}
+		else_if = {
+			limit = {
+				scope:te_io_o = { var:te_io_sah ?= { gdp < scope:te_io_subj.gdp } }
+			}
+			value = 20
+		}
+		else = { value = -10 }
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_ms ?= 15 }
+		value = 20
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_ms ?= 16 }
+		value = 15
+		if = {
+			limit = { te_io_sa_next_share > te_io_sa_purse }
+			value = -50
+		}
+	}
+}
+
+# ---- the page ------------------------------------------------------------------------
+# 1 for an agency. Scope: organization.
+te_io_is_program = {
+	value = 0
+	if = { limit = { te_io_is_agency = yes } value = 1 }
+}
+te_io_pk_10_now = {
+	value = 0
+	if = { limit = { has_variable = te_io_pk_10 } value = 1 }
+}
+# The missions rule picked: 1 a vote each time, 2 always the most advanced. Scope: country.
+te_io_sa_k_now = {
+	value = 1
+	if = {
+		limit = { has_variable = te_io_sa_k }
+		value = var:te_io_sa_k
+	}
+}
+te_io_sa_show_suborbital = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_sap_suborbital }
+		value = var:te_io_sap_suborbital
+		multiply = 100
+		divide = sr_suborbital_goal
+		max = 99
+		floor = yes
+	}
+}
+te_io_sa_show_orbital = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_sap_orbital }
+		value = var:te_io_sap_orbital
+		multiply = 100
+		divide = sr_orbital_goal
+		max = 99
+		floor = yes
+	}
+}
+te_io_sa_show_moon_landing = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_sap_moon_landing }
+		value = var:te_io_sap_moon_landing
+		multiply = 100
+		divide = sr_moon_landing_goal
+		max = 99
+		floor = yes
+	}
+}
+te_io_sa_show_probe = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_sap_probe }
+		value = var:te_io_sap_probe
+		multiply = 100
+		divide = sr_probe_goal
+		max = 99
+		floor = yes
+	}
+}
+te_io_sa_show_mars_landing = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_sap_mars_landing }
+		value = var:te_io_sap_mars_landing
+		multiply = 100
+		divide = sr_mars_landing_goal
+		max = 99
+		floor = yes
+	}
+}
+# Of our agency: what we pay a week, our part of the bill, and how we pay. Scope: country.
+te_io_sa_pay_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_sau }
+		value = var:te_io_sau
+	}
+}
+te_io_sa_back_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_v_sah }
+		value = var:te_io_v_sah
+	}
+}
+te_io_sa_part_now = {
+	value = te_io_sa_own_share
+	multiply = 100
+}
+te_io_sa_own_share = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_sas }
+		value = var:te_io_sas
+	}
+}
+te_io_sa_level_now = { value = te_io_sa_level }

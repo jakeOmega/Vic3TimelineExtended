@@ -179,6 +179,7 @@ sr_ai_program_throughput_funded = {
 sr_ai_mission_bill_earth_orbit = {
 	value = sr_mission_units_earth_orbit
 	multiply = sr_ai_program_throughput_unfunded
+	multiply = te_io_sa_own_part
 	add = sr_ccost_lc_now
 	multiply = sr_launch_capacity_unit_price
 }
@@ -383,6 +384,11 @@ sr_ai_mission_affordable_tier = {
 	if = {
 		limit = { sr_ai_mission_room_interstellar >= 0 }
 		value = 6
+	}
+	# The host of a shared space agency flies what its members have agreed to (te_io_sa_aim).
+	if = {
+		limit = { has_variable = te_io_sa_h }
+		value = var:te_io_sa_h
 	}
 }
 
@@ -594,6 +600,7 @@ sr_ai_mission_target_tier = {
 sr_ai_mission_bill_current = {
 	value = sr_ai_mission_units_current
 	multiply = sr_ai_program_throughput_unfunded
+	multiply = te_io_sa_own_part
 	add = sr_ccost_lc_now
 	multiply = sr_launch_capacity_unit_price
 }
@@ -601,6 +608,7 @@ sr_ai_mission_bill_current = {
 sr_ai_mission_bill_now = {
 	value = sr_ai_mission_units_current
 	multiply = sr_ai_program_throughput_funded
+	multiply = te_io_sa_own_part
 	add = sr_ccost_lc_now
 	multiply = sr_launch_capacity_unit_price
 }
@@ -635,6 +643,7 @@ sr_ai_mission_fund_up_room = {
 		value = sr_ai_mission_units_current
 		multiply = sr_ai_funding_throughput_per_level
 		multiply = sr_launch_capacity_unit_price
+		multiply = te_io_sa_own_part
 	}
 }
 

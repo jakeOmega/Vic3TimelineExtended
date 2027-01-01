@@ -365,7 +365,9 @@ class ScoreScriptTest(unittest.TestCase):
                 writers.add(os.path.relpath(path, REPO))
             callers += [os.path.relpath(path, REPO)] * len(re.findall(r"\bte_jud_refresh = yes", text))
         self.assertEqual(writers, {"common/scripted_effects/te_judiciary_effects.txt"})
-        self.assertEqual(callers, ["common/on_actions/te_judiciary_on_actions.txt"])
+        # The month, and a game's first days, once, for a country the month has not seeded yet.
+        self.assertEqual(sorted(callers), ["common/on_actions/te_judiciary_on_actions.txt",
+                                           "common/scripted_effects/te_first_days_effects.txt"])
         self.assertIn("te_jud_refresh = yes", _block(_read(ON_ACTIONS), "te_jud_monthly"))
 
     def test_multiplier_variables_are_never_removed(self):
@@ -422,19 +424,20 @@ class ScoreScriptTest(unittest.TestCase):
         self.assertNotIn("te_jud_seed_score", start)
         self.assertIn("set_global_variable = te_jud_world_seeded", start)
         monthly = _block(_read(ON_ACTIONS), "te_jud_monthly")
-        self.assertIn("has_global_variable = te_jud_world_seeded", monthly)
+        self.assertIn("te_jud_seed = yes", monthly)
+        self.assertIn("has_global_variable = te_jud_world_seeded", _block(_read(EFFECTS), "te_jud_seed"))
         self.assertNotIn("te_jud_assign_court_by_rule", monthly, "a new country keeps its law")
 
     def test_rebels_are_not_seeded(self):
         # A revolution's winner keeps its own variables where both sides hold
         # one, so rebels seeded during the war would replace the nation's score.
-        limit = _block(_read(ON_ACTIONS), "te_jud_monthly").split("name = te_judicial_independence")[0]
+        limit = _block(_read(EFFECTS), "te_jud_seed").split("name = te_judicial_independence")[0]
         self.assertIn("NOT = { is_revolutionary = yes }", limit)
 
     def test_seeding_waits_for_the_sums(self):
         # Every country holds a court law, so a ceiling of 0 means the laws'
         # modifier sums aren't in place yet (a first pulse on 1 January).
-        limit = _block(_read(ON_ACTIONS), "te_jud_monthly").split("name = te_judicial_independence")[0]
+        limit = _block(_read(EFFECTS), "te_jud_seed").split("name = te_judicial_independence")[0]
         self.assertIn("te_jud_ceiling > 0", limit)
 
     def test_history(self):

@@ -45,12 +45,16 @@ BY_HAND = (
     "localization/english/te_late_start_china_l_english.yml",
     "localization/english/te_ecw_l_english.yml",
     "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml", "localization/english/te_ls_notes_l_english.yml",
-    "localization/english/te_ls_told_l_english.yml", "localization/english/te_ls_canada_l_english.yml",
-    "localization/english/te_ls_comecon_l_english.yml",
+    "localization/english/te_late_start_titles_l_english.yml", "localization/english/te_ls_told_l_english.yml", "localization/english/te_ls_canada_l_english.yml",
+    "localization/english/te_ls_comecon_l_english.yml", "localization/english/te_ls_orgs_l_english.yml",
     "localization/english/te_ecw_quarrels_l_english.yml",
     "localization/english/te_ecw_fifties_l_english.yml",
     "common/character_templates/te_meaf46_characters.txt",
     "common/country_definitions/zz_te_meaf46_countries.txt",
+    "common/country_definitions/zz_te_annals46_countries.txt",
+    "localization/english/te_annals46_l_english.yml",
+    "common/character_templates/zz_te_crown46_people.txt",
+    "localization/english/te_crown46_l_english.yml",
     "localization/english/te_meaf46_l_english.yml",
     "common/character_templates/te_asia46_characters.txt",
     "common/country_definitions/te_asia46_countries.txt",
@@ -1281,7 +1285,10 @@ class FormationsTest(unittest.TestCase):
                 else:
                     self.assertEqual(["=", {"is_ai": ["=", "no"], "te_ai_may_found_unions": ["=", "yes"]}], candidate.pop("OR"))
                 if tag == "GER":
+                    self.assertEqual(["=", {"NOT": ["=", {"c:LUX": ["?=", "this"]}]}], mine.pop("potential"))
                     self.assertEqual(["=", {"has_modifier": ["=", "te_ls_occupation_statute"]}], candidate.pop("NOT"))
+                if tag == "ITA":
+                    self.assertEqual(["?=", "this"], mine["potential"][1]["NOR"][1].pop("c:TRE"))
                 self.assertEqual(theirs, mine)
 
 
@@ -1541,6 +1548,20 @@ class SystemsTest(unittest.TestCase):
         shaken = set(re.findall(r"te_late_start_shake_empire = { TAG = (\w+)", self.pulse))
         self.assertEqual({"GBR", "FRA", "NET"}, shaken)
         self.assertEqual(shaken | {"USA"}, {tag for tag, known in self.known.items() if "decolonization" in known})
+
+    def test_the_peoples_of_frances_colonies_open_lower(self):
+        """Not those of the four old colonies, citizens since 1848; docs/systems_method.md, "The peoples of France's colonies"."""
+        start = re.search(r"te_late_start_colonial_peoples_start = (-?\d+)",
+                          (MOD / "common/script_values/te_late_start_values.txt").read_text(encoding="utf-8-sig"))
+        self.assertEqual("-15", start[1])
+        body = re.search(r"^te_late_start_colonial_peoples = \{(.*?)^\}", self.effects, re.M | re.S)[1]
+        self.assertEqual({"WEST_INDIES", "GUAYANA", "INDIAN_OCEAN_TERRITORY"}, set(re.findall(r"state_region = s:STATE_(\w+)", body)))
+        opening = self.pulse[self.pulse.index("te_late_start_selfcheck_start = {"):self.pulse.index("te_late_start_selfcheck_month = {")]
+        self.assertIn("te_late_start_colonial_peoples = yes", opening)
+        self.assertIn("te_late_start_check_colonial_peoples = yes", self.pulse)
+        # It takes back what separation of church and state gives, so France has that law and the other empires don't
+        separated = {tag for tag in ("FRA", "GBR", "NET", "BEL") if "law_total_separation" in self.laws[tag].values()}
+        self.assertEqual({"FRA"}, separated)
 
     def test_every_service_with_a_network_has_its_law(self):
         services = set(re.findall(r"te_late_start_(?:plant_network|train_spies) = { TAG = (\w+)", self.effects))

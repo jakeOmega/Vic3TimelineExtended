@@ -287,6 +287,45 @@ pace says nothing about the mod. A test mod made the Soviet Union attack Turkey 
 - **Organizations:** one founded, by America with 20 Latin American countries in 1947. None called anybody into a war.
 - **Not reached:** NATO, 1948, and a bombing war between equals.
 
+**The long game T** (December 31, 2026, build 3b318796c, to February 15, 1966, 1 h 57 min on the desktop, no crash, memory 67.7 of 76.1 GB at the highest) is the first whose quarterly saves were
+read next to two earlier long games with other draws, Q (build 1172341c0) and S (build ef53944d with the branches of PRs 3377, 3381 and 3386), both to early 1966.
+
+- **Britain and the Soviet Union.** The Soviet Union had more prestige than Britain every January from 1946 to 1960, 2.2 times as much in 1958, as it should; in S it was ahead only until 1948 and in 1950. Prestige in January,
+  Q / S / T:
+
+  | | 1950 | 1955 | 1960 | 1966 |
+  |---|---|---|---|---|
+  | America | 32,235 / 32,510 / 30,462 | 43,009 / 35,387 / 46,246 | 46,878 / 42,578 / 54,258 | 51,362 / 57,219 / 43,758 |
+  | Soviet Union | 8,196 / 10,674 / 8,078 | 11,125 / 3,340 / 13,021 | 13,785 / 8,461 / 12,133 | 18,237 / 1,121 / 8,187 |
+  | Britain | 9,181 / 9,249 / 7,879 | 12,026 / 13,837 / 9,276 | 12,983 / 16,021 / 7,294 | 11,940 / 24,119 / 11,283 |
+  | France | 2,171 / 2,543 / 2,805 | 3,280 / 3,456 / 5,254 | 4,861 / 5,709 / 12,618 | 6,645 / 8,482 / 19,918 |
+
+  Luck had a part: Moscow threatened Britain over its bomb on August 1, 1950, Britain gave way, and its program stood still for ten years.
+- **Two bankruptcies.** Communist China went to war over Xinjiang on May 25, 1957, with the Soviet Union and East Germany, against Xinjiang and America. The war ran until the third quarter of 1961. The Soviet Union went bankrupt on
+  October 24, 1960 and America on July 29, 1961, and each lost about half its prestige within a quarter. Xinjiang ended independent. No save says why America joined; it stood at 88 with Xinjiang and -54 with China.
+- **The bomb:** the Soviet Union on June 1, 1950, France in March 1962, Britain in April 1963. Warheads in January 1966: America 36, the Soviet Union 35, Britain 11, France 3. One nuclear crisis (August 1950), no launch, and 22 false
+  warnings from November 1957 to May 1962, none of which led to a crisis: 20 while America and the Soviet Union were at war over Xinjiang (October 11, 1957 to late 1960), 10 to 18 weeks apart for each but for one gap, and 2 outside it, in 1962. Britain's stopped program still gained 12 points on January 22, 1959: "Crash development priority" in `nuclear_weapon_events.18` doesn't ask about the freeze.
+- **France kept its empire.** In January 1966 it held 91 million people, against 46 million in S, where its African colonies left from January 1962 on. Its acceptance term went from 0 to +13.5 between October 1950 and January 1951:
+  all 27 colonies counted as highly accepted (everybody at 60 or more), 0.5 each. Nothing in its laws changed in that quarter. The UN's Declaration of Human Rights did take effect, which raises the acceptance of peoples
+  sharing no language trait by 10 and of those in the same language group by 5, both times the UN's strength, and is the likely cause. It passed in neither Q nor S by 1957. The bar rose by its most, 1 a month, from 25 in January 1951 to 100
+  by December 1956, held for 60 months, and the entry ended on December 2, 1961 with "Quiet Assimilation" (`decolonization_events.205`), which makes every colony a homeland. So one vote decided it, all or nothing, as Britain's law did in M.
+- **France's GDP** went from 317 to 580 million between January 1957 and January 1961 (Q: 240 to 309, S: 278 to 353). Car plants grew from 63 to 202 levels and gave about a third of the gain; in S they went from 55 to 62. No new law, market
+  partner or land explains it. Two companies owned nearly all of them: Renault 33 levels in 1957 and 101 in 1961, Hyundai 30 and 93 (S: 34 and 41, 21 and 21). Both were prosperous by 1959, but in S by 1961 too, so why T built so
+  many more isn't known. Hyundai has been French since January 13, 1946 in both games: nothing keeps a Korean company in Korea. American spending wasn't checked.
+- **Soviet farmers** stayed content: the Rural Folk's approval was 3 or more in every line to December 1955 and 20 in January 1966 (S: 0), and the Soviet Union never took Communal Child-Rearing. Bureaucracy was short on November 1, 1955.
+- **Canada** had 8.9% of America's GDP in 1955, 9.0% in 1960 and 11.7% in 1965 (really 7.3, 7.8 and 8.1). Its trade centers were staffed at 14 of 30 levels in 1960 and 26 of 37 in 1966. `late_start_canada_trade_centers` BROKEN.
+- **Korea and Germany.** The planned economies of North Korea and East Germany were undone a day after they were given (`late_start_soviet_zone_*` BROKEN). Fixed the same day, unplayed. North Korea was free by October 1948, and its GDP fell from 8.3 to 4.0
+  million, mostly for want of Moscow's market. East Germany was still a puppet in January 1966, at a liberty desire of 100.
+- **Suez:** the British left Egypt on June 11, 1956, the canal was taken on July 26, and Britain landed on October 24 and held it.
+- **NATO** wasn't founded, as in S. America founded it in Q.
+- `late_start_iran_oil` read BROKEN wrongly. Iran's AI asked for half the profits on March 15, 1951 and never took the wells, which stayed with the British company. The check looked however the
+  quarrel began. Fixed the same day, unplayed: it looks only where Iran took the wells (`te_ecw_oil_taken`), so a game where Iran asks for half prints no line.
+- **Wars of independence:** two checks of the main mod were BROKEN. North Borneo was won back in September 1960, about two weeks after it rose, with no war seen (`decol_iw_war_started`). North Cameroon had no army two months into its war in 1962, nor a
+  Barracks in the save of July 1 (`decol_iw_rebels_armed`), and Britain won it back in September.
+- Also BROKEN: `late_start_air_wings`, `late_start_small_places_later`, `enact_law` (East Germany's Parliamentary Republic, May 1949) and `delayed_state_event` (expected). The first two were not looked into.
+
+For the next long game: whether the Soviet Union stays ahead of Britain without the threat of 1950, and whether the Declaration of Human Rights, when it passes, again carries a whole empire to the top of the bar.
+
 Still open after the twenty-fourth:
 
 - Small rich countries fall behind America: GDP a head against the real ratio went from 0.59 to 0.43 in Denmark and from 0.72
@@ -330,6 +369,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_people` | US and Indian population | `common/history/pops` |
 | `late_start_settled_revolutions` | As the campaign opens, the Soviet Union has State and Revolution without The Dictatorship of the Proletariat having come | `add_journal_entry` failed that early: call `te_late_start_settled_revolutions` from the first monthly pulse. If the event came after all, the variable around the law in `common/history/countries` didn't hold |
 | `late_start_no_old_kings` | As the campaign opens, no country has Stamp Out Monarchism (`je_abolish_monarchy`) | `activate_law` in history runs a law's `on_activate` later than the mark around it: give the entry a hidden outcome that ends it before 1946.1.2, as `je_spain_provisional_government` has |
+| `late_start_colonial_peoples` | In February 1946 the Mossi of Upper Volta stand about 15 points below what France's laws give them; the line prints that and their acceptance, about 22 | No community exists yet as the campaign opens: the check adds the penalty again, so read a save of March. In a save after a French law that raises acceptance, a delta near -25 says the law's phase-in adds to the penalty; one near -15 or -10 that it replaces it, and the peoples get near 60 sooner than `systems_method.md` says |
 | `late_start_no_caudillos` | Two weeks in or later, no country has vanilla's caudillos: the ideology, the bonus or The Age of Caudillos (`je_caudillo`) | Vanilla's armed forces group gives them after the campaign opens: leave it to `te_late_start_caudillos_again` on the monthly pulse, or empty `age_of_caudillos_modifier` with a `REPLACE` |
 | `late_start_married` | George VI and Olav carry `is_married`, so they can't have a royal wedding | `on_created` in `common/history/characters` doesn't keep the variable: set it as the campaign opens instead |
 | `late_start_free_elections` | Sweden and the United States hold the Tradition of Free Elections, so no government there is asked to rig a vote (The Right Result) | The amendment given in `extra_history.txt` doesn't stay on the voting law: give it as the campaign opens instead |
@@ -373,8 +413,13 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_ports` | In January 1948 at most three countries with a market of their own and three ports have less than a quarter of them staffed while ships cost a quarter over base. Idle ports with cheap ships are no fault: every coastal state gets one. BROKEN in the twenty-fifth game, before the price was asked. The `TE_LATE_START ports` lines beside each census give levels, staff, ports short of an input and the prices of steamers and merchant marine; `read_census.py` lists the idle ones | The shipyards stopped too (no steel or engines), or oil is what's missing. Then start ports there on a method that needs no steamers |
 | `late_start_builders` | In January 1950 at least two thirds of Nationalist China's construction sectors have staff. Silent if it has under 20 or a player | See the `TE_LATE_START builders` lines. Mostly on steel frames: the AI still doesn't go by profit, or the main mod's `13_construction.txt` won over the companion's. Then give the methods an `ai_value`, or keep steel frames from poor countries. On iron frames and empty: another cause |
 | `late_start_israel` | Two months after it is founded Israel still has nine of its twelve barracks; `army_size` on the line counts the battalions with men in them | The AI closed them: see whether `te_ai_army_floor` is set and read by the main mod's `wanted_army_size_script_value`. Twelve gone at once: `create_military_formation` in `te_late_start_partition_palestine` was refused |
+| `late_start_titles` | In the middle of January 1946, twelve countries have the government type their ruler's title comes from, and Canada's next governor general is grown up | One type's `possible` fails: compare the countries the line names with `common/government_types/00_te_late_start_government_types.txt`. If all do, the file loads after vanilla's |
+| `late_start_titles_later` | Two months after Israel is founded it is a parliamentary republic, Italy's Umberto is no longer Lieutenant, and an independent Transjordan has a king | Israel: `enact_law` was refused, so read `TE_SELF_CHECK` lines of `te_enact_law`. Italy or Transjordan: the game reads a government type again only after some changes, so re-enact the country's own governance law when the date or the independence comes |
+| `late_start_crowns` | A month after Hungary or Italy becomes a republic, or a king comes home to Greece: Tildy rules Hungary, Umberto has left Italy, in Greece George II rules with Paul as his heir, and a king of Hungary isn't titled Prime Minister and has Robert as heir if he is Otto. One line a country | The law: read the `TE_SELF_CHECK` lines of `te_enact_law`. The ruler: `te_crown46.30` ran before the game had picked its own, so send it later. Paul: `disinherit_character` left the place filled for more than a day. The title: the game rereads a government type only after some changes, so re-enact the monarchy |
+| `late_start_german_firms` | In January 1950 West Germany still has Volkswagen, Bayer and the steel trust, each if the British zone had it when it joined | No free company slot, or `add_company` right after `annex` does nothing. See "Volkswagen and Bayer in 1949" below |
 | `late_start_west_germany` | In January 1950 West Germany is its own country under the Occupation Statute, guaranteed by America, Britain and France | The three `West Germany guaranteed by` lines before it say whose treaty is missing. A guarantee ends if its giver ranks below West Germany, and may be refused where relations are poor |
 | `late_start_austria` | In January 1947 Austria is occupied, in no bloc or alliance, and paid the Soviet Union last month; `pays=` is the sum | An alliance: `country_disallow_aggressive_plays_bool` came too late to stop it. A bloc: 1,000 leverage resistance wasn't enough. Neither: `te_ecw_austria_month` |
+| `late_start_faroes` | Only after Denmark lets the Faroe Islands go (`event te_annals46.4` as Denmark, second option): the country FAR exists | `create_country` refused a part of a state: found it with `origin` left out, or keep the islands and only give the modifiers (`te_annals46_found_the_faroes`) |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
 | `late_start_china_connected` | In March 1946, with the truce holding, no Nationalist state is cut off from its market. The same three districts, handed over in a running game, connected Changchun, Harbin and Qiqihar (test of December 28); starting with them is new | A district went to the wrong side: compare the map with `docs/china_method.md`, "The railway to Harbin" |
 | `late_start_china_war` | The war broke out after an attack was ordered. Silent while the truce holds | `te_late_start.32` did not turn the play into a war (`set_war`, which vanilla never uses), and then the engine refused the play or a side gave way. The truce comes back for a year, so the game goes on. The same event opens Korea's war |
@@ -390,10 +435,14 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_north_sells` | Two months after North Korea is founded it has at least three contracts with the Soviet Union, and iron leaves by treaty; the line gives both | The `TE_LATE_START NKO sells RUS` lines give each order. None: `create_treaty` was refused, or the markets don't touch. Contracts but no iron: the treaty is over a market's cap and frozen, so lower the 0.9 in `te_ls_contract` (Canada uses it too) |
 | `late_start_north_output` | A year after independence North Korea's GDP is at least 0.8 of what it was under Moscow; the line gives both. It halved in games Q and T | With `late_start_north_sells` OK, see what else lost its buyers. Tools and steel that no longer come: a contract the other way |
 | `late_start_comecon` | In March or April 1949 Comecon has at least three members, one Trade Privileges deal stands, and the Soviet Union has the trade bonus (about 0.9); the line gives all three and the Soviet influence left | `members` low: see `te_ls_comecon_is_founder`. `deals=0`: `te_favored_nation` was refused; use the ordinary `trade_privilege` in `te_ls_comecon_sign`. `TE_LATE_START Comecon member short of influence` names a member to give a free seat (`te_io_sp`). BROKEN also if a player founder joined alone |
+| `late_start_arab_league` | In February 1946 the Arab League has at least six of its seven members and Egypt has the bonus (about 0.7) | `members` low: the `member` lines name who is there; see `te_ls_orgs_seat`. Gone: the first draft failed, so look for `Arab League opened` |
+| `late_start_red_cross` | In February 1946 the Red Cross has at least 45 members and Switzerland is its host | The same. Many members leaving in the first year: read their laws on war |
+| `late_start_ukusa` | In April or May 1946 both members sit in the UKUSA Agreement and the United States has the bonus; the line gives it. No line if either declined, or with Covert Warfare off | `bonus=0`: the agencies aren't measured yet (`te_ta_world_totals_refresh`). Gone: a member lost its ministry |
+| `late_start_gatt` | In February or March 1948 GATT has at least 15 members and the United States has the trade bonus (about 0.7) | `members` low: too few could pay 25 influence, so lower `te_io_sp`. `member short of influence` lines name who can't keep its seat |
 | `late_start_koreas` | In 1949 South Korea is nobody's subject | `te_ecw.47` didn't reach South Korea, or `make_independent` failed |
 | `late_start_korea_war` | The north's play became a war | BROKEN: the engine refused `dp_te_ecw_korean_war`. See `te_ecw_korea_open_play`, and China's `late_start_china_war`, which works the same way |
 | `late_start_korea_peace` | The day after an armistice or a victory the two are at peace | `end_play` didn't stop the war: use Vietnam's way, dropping both goals and the war support |
-| `late_start_iran_oil` | A month or two after Iran takes its oil, the wells of Khuzestan are the state's | `te_ecw_rebuild_rig`: the `country` block of `add_ownership`, or a field over 12 levels. The quarrel runs all the same |
+| `late_start_iran_oil` | A month or two after Iran takes its oil, the wells of Khuzestan are the state's. No line where Iran asks for half or leaves the concession alone | `te_ecw_rebuild_rig`: the `country` block of `add_ownership`, or a field over 12 levels. The quarrel runs all the same |
 | `late_start_stalins_heir` | A month after Stalin's death the man chosen in `te_ecw.79` rules | `te_ecw_seat_heir`: seat him a day after making him |
 | `late_start_japan_peace` | Prints OK with the terms when Japan's treaty takes effect. No BROKEN line: `Japan: the occupation is closed, result 4` means that something else freed it first | Find what freed Japan; look for a war or a revolt |
 | `late_start_kashmir_line` | After a line is drawn Pakistan holds a part of Kashmir | `set_owner_of_provinces` in `te_asia46_kashmir_draw_line` |
@@ -412,6 +461,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 
 ## Look for
 
+- **Volkswagen and Bayer in 1949** (from January 1, 2027, unplayed). The line `founded again in West Germany` should come for each, and
+  for the steel trust, as the zones join, and all three should still stand a year later with at least five levels. With neither that line nor the company, `add_company`
+  doesn't work in the same effect as `annex`: move `te_ls_british_zone_firms_after` to the next monthly pulse.
 - **Party rule in the Communist states** (from December 28, unplayed). `TE_LATE_START single-party rule ended in` and
   `Cooperative Ownership in` date the change in the Soviet Union, Yugoslavia, Communist China, Mongolia and Albania. In an AI game
   neither should come for the Soviet Union before 1956 in most games. `party appoints` lines name the new leaders: none at all by 1950
@@ -428,6 +480,14 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Ways to the sea** (from December 31, unplayed). Each January `TE_LATE_START ways to the sea` counts the ten transit treaties and
   Switzerland's ships, 11 in all, and 10 once the western zones are one country and the American one no longer needs Britain's ports, after a `tie gone` line for each that is missing. `FRA SWI` should stand past October 1959 and `ITA AUS` and
   `POL CZH` past December 1965, and Swiss GDP shouldn't drop. A war or a revolution may still end one: does the AI sign it again?
+- **Companies at home** (from January 1, 2027, unplayed). In a save from a long game,
+  `scripts/analysis/pa_save_scan.py SAVE --csv OUT` lists every company and its owner. Before 1967 only a Korea may have Hyundai, and
+  before 1982 only India JSW Steel: France had the first from January 1946 in two games, and the Soviet Union or America the second.
+  A stranger with either means that the test in `attainable` doesn't hold the AI back. The same goes for Samsung and Ferrari, which
+  Britain had in 1965, before 1966. What did France found in Hyundai's place?
+- **The seven more that start** (from January 1, 2027, unplayed): Toyota, Ajinomoto, Pfizer, Dassault, Jardine Matheson, IKEA and the
+  steel trust. Do they still stand in 1950? America and Japan are at a limit that counts their trust-busting law: does either repeal
+  it and then sit over the limit, where all its companies lose their bonuses?
 - **Yugoslavia's merge** (from December 28, unplayed). It is worked out at about 38 to 44 years, with "Memories of the War" on
   Yugoslavia from the start. After a Yugoslav civil war, does the winner still have the modifier, at about the strength the
   loser's had reached?
@@ -612,7 +672,8 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   land is left behind in the wrong zone. After `end=1` or `end=2`, Cambodia is still France's.
 - **Japan** (a game to June 1952). Is it independent between April and June 1952, with a pact with America and still trading?
   Watch its GDP over the year after it leaves the American market. If it falls by more than a tenth, raise the trade centers in
-  `te_asia46_free_japan`.
+  `te_asia46_free_japan`, or take out its `te_nct_skip` line and let the main mod's rule add to them. No `TE_NEW_TRADE:` line may name
+  Japan in 1952.
   If America's subject was called into the war in Korea, does peace with it in 1952 leave it out of that war or in it?
 - **Cabinets that events change.** An event moves one interest group (`te_amer46_joins`, `te_amer46_leaves`), but a party governs
   whole. After a French government falls (`TE_LATE_START France, a new government`), is the cabinet the one that the answer
@@ -632,3 +693,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   the points so far: India once, about June 1947, and none for a colony that is still Britain's or for one that Britain never held.
 - **Suez** (July 1956 to November 1956, `TE_LATE_START Suez:` lines). Do Egypt, France, Israel and Britain decide in that order, and do Britain and France
   carry `te_late_start_after_suez` a year later, at 19 and 9? As Britain, `event te_meaf46.46` needs `set_global_variable = { name = te_meaf46_suez value = 1 }` first.
+- **Little-known laws** (`TE_ANNALS` lines, a player's country only). As Denmark, `event te_annals46.6` needs `set_global_variable = { name = te_annals46_greenland value = 1 }` first. Lease: does
+  the treaty of 20 years stand, and is the Greenland money paid by both sides? Sell: does Greenland change hands with no war or claim left? If you let the Faroe Islands go, do they keep a market and food?
+- **Little-known laws, the cap and the long waits.** As Denmark from the start, no third one by 1956 (`te_annals_count` stays at 2). As Britain, clearing all of it in January 1947: does
+  Thirty-Six Million Pounds come about the end of 1950? In any other start, does the harvest (`te_annals.5` or `.6`) come two years after the full plan, and not at all if the colony was lost?
+- **Little-known laws, the second batch.** `event te_annals.11` in an 1836 game as Britain: does it name a small coastal country, and not an inland or a great one? As the United States,
+  `event te_annals46.19`: do only the Indian peoples gain radicals? As Switzerland, `event te_annals46.25`, second option, a few times: does a win make women's suffrage law?

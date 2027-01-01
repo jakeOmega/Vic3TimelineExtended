@@ -1,0 +1,117 @@
+﻿# Hungary's republic and the votes on the kings of Italy and Greece, each near its date (events/te_crown46_events.txt)
+
+on_monthly_pulse = {
+	on_actions = {
+		te_crown46_month
+		te_crown46_empty_throne_month
+	}
+}
+
+# A kingdom without a king, once the vote of June 1946 is over
+te_crown46_empty_throne_month = {
+	trigger = {
+		game_date >= 1946.7.1
+		game_date < 1966.1.1
+	}
+	effect = {
+		if = {
+			limit = {
+				c:HUN ?= {
+					te_crown46_hungary_may_crown = yes
+					NOT = { has_variable = te_crown46_king_waits }
+					NOT = { var:te_crown46_king_refused ?= 2 }
+				}
+			}
+			c:HUN = {
+				# A refusal sets five years. Otherwise a throne that is still empty is asked about again after one
+				set_variable = { name = te_crown46_king_waits value = yes days = 365 }
+				trigger_event = { id = te_crown46.40 days = 9 popup = yes }
+			}
+		}
+	}
+}
+
+te_crown46_month = {
+	trigger = {
+		game_date >= 1946.2.1
+		game_date < 1948.7.1
+	}
+	effect = {
+		# The Assembly passed the republic on February 1, 1946
+		if = {
+			limit = {
+				game_date < 1946.3.1
+				NOT = { has_global_variable = te_crown46_sent_1 }
+				c:HUN ?= { te_crown46_hungary_can_choose = yes }
+			}
+			set_global_variable = te_crown46_sent_1
+			c:HUN = { trigger_event = { id = te_crown46.1 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.6.1
+				has_global_variable = te_crown46_hungary_asks
+				NOT = { has_global_variable = te_crown46_sent_2 }
+				c:HUN ?= { te_crown46_hungary_can_choose = yes }
+			}
+			set_global_variable = te_crown46_sent_2
+			te_crown46_hungary_counts = yes
+		}
+
+		# Victor Emmanuel III abdicated on May 9, 1946
+		if = {
+			limit = {
+				game_date >= 1946.5.1
+				game_date < 1946.6.1
+				NOT = { has_global_variable = te_crown46_sent_10 }
+				c:ITA ?= { te_crown46_italy_can_choose = yes }
+			}
+			set_global_variable = te_crown46_sent_10
+			c:ITA = { trigger_event = { id = te_crown46.10 days = 9 popup = yes } }
+		}
+		# The vote was on June 2 and 3, and the count was read out on the 10th
+		if = {
+			limit = {
+				game_date >= 1946.6.1
+				has_global_variable = te_crown46_italy_vote
+				NOT = { has_global_variable = te_crown46_sent_11 }
+				c:ITA ?= { te_crown46_italy_can_choose = yes }
+			}
+			set_global_variable = te_crown46_sent_11
+			te_crown46_italy_counts = yes
+		}
+
+		# Greece voted on September 1, 1946
+		if = {
+			limit = {
+				game_date >= 1946.8.1
+				game_date < 1946.9.1
+				NOT = { has_global_variable = te_crown46_sent_20 }
+				c:GRE ?= { te_crown46_greece_can_choose = yes }
+			}
+			set_global_variable = te_crown46_sent_20
+			c:GRE = { trigger_event = { id = te_crown46.20 days = 9 popup = yes } }
+		}
+		# The date agreed with London in November 1945
+		if = {
+			limit = {
+				game_date >= 1948.3.1
+				has_global_variable = te_crown46_greece_waits
+				NOT = { has_global_variable = te_crown46_greek_vote }
+				NOT = { has_global_variable = te_crown46_sent_20_again }
+				c:GRE ?= { te_crown46_greece_can_choose = yes }
+			}
+			set_global_variable = te_crown46_sent_20_again
+			c:GRE = { trigger_event = { id = te_crown46.20 days = 9 popup = yes } }
+		}
+		if = {
+			limit = {
+				has_global_variable = te_crown46_greek_vote
+				NOT = { has_global_variable = te_crown46_sent_21 }
+				c:GRE ?= { te_crown46_greece_can_choose = yes }
+			}
+			set_global_variable = te_crown46_sent_21
+			te_crown46_greece_counts = yes
+		}
+	}
+}

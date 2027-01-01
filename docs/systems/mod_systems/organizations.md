@@ -40,6 +40,7 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 | Relief | Modern Nursing | none | +3% recovery for each convention kept ([red_cross.md](red_cross.md)) |
 | A joint project | the work's own | none, but a share of the bill | the work's reward, by the part paid ([joint_projects.md](joint_projects.md)) |
 | Shared intelligence | Intergovernmental Organizations | 60, and the ministry | up to +12 intelligence capacity, by what the others know ([shared_intelligence.md](shared_intelligence.md)) |
+| A space agency | Guided Missiles | none, but a share of the bill | a part of what one Space Program gives, by what each paid ([space_agency.md](space_agency.md)) |
 
 - **One purpose or several** (the owner, 2026-12-28). `te_io_k` is the first, which names it, and `te_io_k_1` to `te_io_k_4` mark
   the rest: ask `te_io_does = { K = n }`, never `te_io_k`. Each gives its own bonus at its own strength and adds its price; one
@@ -89,7 +90,10 @@ Names 801 to 806 and 810 and emblem 19 are its own.
 
 **Purpose 9 is shared intelligence** ([shared_intelligence.md](shared_intelligence.md)), for whoever has an intelligence ministry, with no other
 purpose beside it. Its names start at 1100 (`te_io_name_base`), since the nine hundreds are a companion mod's: 1101 to 1105, 1109 and 1110.
-Emblem 20 is its own. The next purpose is 10, and its names 1200; the next motion is 11.
+Emblem 20 is its own.
+
+**Purpose 10 is a space agency** ([space_agency.md](space_agency.md)), for any circle, one to a country, with no other purpose beside it. Names
+1201 to 1205, 1209 and 1210, emblem 21 and motion 11 are its own. The next purpose is 11, and its names 1300; the next motion is 12.
 
 ### Adding a purpose
 
@@ -306,7 +310,19 @@ For those it sets `te_io_mt` for a moment and puts it back to 0. Whether that wo
 
 **The record** (`te_io_record`): while a player is a member, the last five motions stay on the page with the votes and who was
 against. In every organization the country a motion was about gains 5 relations with each member that voted its way and
-loses 5 with the rest, whether or not it carried. The mover gains and loses nothing, so motions can't buy goodwill.
+loses 5 with the rest, whether or not it carried. A mover counts as one that voted for; one that asks for its own seat, or moves a rule,
+gains and loses nothing, so motions can't buy goodwill.
+
+**Moving to expel a member** (`te_io_expel_moved`; the owner, 2027-01-01: "If the United States proposed kicking Germany out of NATO
+... that would reduce relations between the two") costs the mover 25 relations with it at once (`te_io_expel_move_relations`), whether or
+not it carries, and a player's country is told who moved it. Each other member that votes for it loses 10 instead of 5
+(`te_io_expel_vote_relations`). The mover (`te_io_mb`) pays no more at the close.
+
+- **A vote the rules ask for** (rules 5 and 14, the Red Cross's) has no mover, so nobody pays the 25; its votes cost the same 10.
+- **The AI weighs it** (`te_io_ai_expel`). It moves only against a member it has relations below 0 with itself (below 50 for one that leaks shared
+  intelligence), and only where the members who lean neither way could still carry it.
+- **No snowball.** Worse relations make the next motion likelier, so after a refusal the AI doesn't move to expel the same member from that
+  organization for five years (`te_io_spared_lately`, `te_io_ask_years`). Only the last refusal is remembered.
 
 **Acting against a country** (`te_io_act_start`) is the motion that gives a group something to do. The target is an outsider
 that some member has as a rival or is at war with (`te_io_threat`). For five years a common defense's members answer
@@ -404,7 +420,7 @@ What holds an organization together and brings its members to each other's defen
   of the two declared it, so rivals form sides instead of one pact. As an organization is
   founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`), and so does one whose stance
   beside the others is below 0; for trade it is the members' share of world GDP, up to 25, for standards the same and 5, up to 20.
-  Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat (a player waits three days between seats, since the figure lags),
+  Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat (a player waits three days after a seat that takes influence, since the figure lags),
   60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member, 200 for an embargo.
 - **Whom it would have to defend** (`te_io_why_worst`, the owner, 2026-12-29: his game had two defense organizations of 55 and 53). Relations
   with the member it likes least, below 30 (`te_io_worst_at`), count against a common defense point for point, to 80: a stranger at 0 takes
@@ -458,7 +474,7 @@ game opened with four (2026-12-28).
 | `te_io_rd` | Adds this many points to the chance that an AI member answers a call, before the limits of 2 and 95 | Level 3 gives 70% to two countries at 0 with each other and with the attacker, and 45% to a small one far away |
 | `te_io_hy` | Until January 1 of this year its founding members, all who sit in it as it is activated, are held (`te_io_held`): the AI doesn't review them, doesn't move to expel them, and counts no other seat for the purpose against this one | A country in three councils always wants to leave one |
 | `te_io_b` = 6 and the list `te_io_l` | It is for the countries on the list. Others may still apply and are much less welcome | A European NATO holds America an outsider |
-| `te_io_nm` = 901 to 908 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States, Comecon. 306 is the Arab League. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`, or any part's `te_io_rg_<n>` (`te_io_rg` may be a part too). Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
+| `te_io_nm` = 901 to 908, 911, 912 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States, Comecon, UKUSA Agreement, GATT. 306 is the Arab League, 701 the International Red Cross. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`, or any part's `te_io_rg_<n>` (`te_io_rg` may be a part too). Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
 
 In the start's effect, with `te_start_runs_organizations` answered yes in its copy of `te_start_date_triggers.txt`:
 
@@ -499,7 +515,8 @@ te_io_seat_since = { WHO = c:GBR YEAR = 1973 }	# then the true year of whoever c
 - **The announcement** goes to players outside it, and not on the campaign's first day. A member is never asked to join.
 - **Regional unions:** `te_io_union_ripe` reads the founding year too, and says no while `te_ai_may_count_bloc_years` does.
 - The AI founds no more of a purpose once the world has four (`te_io_max`), those of the start among them.
-- The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this. Its Comecon does, in January 1949: a
+- The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this. Its Comecon does, in January 1949, and so
+  do its Arab League and Red Cross (day one), UKUSA Agreement (March 1946) and GATT (January 1948; `companions/late_start_1946/docs/organizations_method.md`). A
   draft made in play by an AI draws a ready-made set of rules, so the start sets every rule it cares about after the draft.
 
 ## The Window

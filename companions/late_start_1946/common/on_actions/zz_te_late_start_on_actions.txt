@@ -26,7 +26,12 @@ on_monthly_pulse = {
 		te_late_start_party_rule_ends
 		te_ls_germany_monthly
 		te_ls_standing_monthly
+		te_late_start_appointments
 	}
+}
+
+te_late_start_appointments = {
+	effect = { te_late_start_governors_general = yes }
 }
 
 on_yearly_pulse = {
@@ -292,6 +297,7 @@ te_late_start_selfcheck_start = {
 	effect = {
 		te_late_start_hold_un_founding = yes
 		te_late_start_restore_rulers = yes
+		te_late_start_governors_general = yes
 		te_late_start_drop_conquests = yes
 		te_late_start_add_farmland = yes
 		te_late_start_train_armies = yes
@@ -303,6 +309,7 @@ te_late_start_selfcheck_start = {
 		te_late_start_log_builders = yes
 		te_late_start_log_idle = yes
 		te_late_start_people_again = yes
+		te_late_start_colonial_peoples = yes
 		te_late_start_skills_again = yes
 		te_late_start_treasuries = yes
 		te_late_start_all_controls = yes
@@ -446,6 +453,8 @@ te_late_start_selfcheck_month = {
 			te_late_start_log_laws = yes
 			te_late_start_log_barracks = { WHEN = month }
 			te_late_start_check_ties = yes
+			te_late_start_check_titles = yes
+			te_late_start_check_colonial_peoples = yes
 			te_ls_check_zone_market = { WHEN = first_month }
 			te_late_start_check_war_damage_fades = yes
 			if = {

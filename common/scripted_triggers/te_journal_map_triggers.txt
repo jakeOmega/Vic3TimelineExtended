@@ -814,6 +814,16 @@ te_jmap_el_led_by = {
 	}
 	trigger_else = { var:te_el_f_code ?= $C$ }
 }
+# The country paints its Conservatives red and its Liberals blue, as the United States does its Republicans and Democrats.
+# Only a start sets te_el_red_blue (the 2026 one, for the US): a party type has one color, the same in every country.
+te_jmap_el_red_blue = {
+	owner ?= { has_variable = te_el_red_blue } # REVIEWED 2027-01-01: the 2026 start sets it (companions/modern_start_2026/common/history/extra_history.txt)
+}
+# The country paints its parties in Britain's colors: te_el_british_colors, which the 2026 start sets on it. Its socialists
+# (Labour), greens and communists keep their types' own.
+te_jmap_el_british = {
+	owner ?= { has_variable = te_el_british_colors } # REVIEWED 2027-01-01: the 2026 start sets it (companions/modern_start_2026/common/history/extra_history.txt)
+}
 
 # Leading Parties (121, 2026-12-29): the party type numbered C leads the state's country. State scope.
 te_jmap_elw_led_by = {

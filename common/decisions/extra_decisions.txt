@@ -522,6 +522,7 @@ te_decision_found_space_program = {
 
 	possible = {
 		has_technology_researched = guided_missiles
+		te_io_sa_may_run = yes
 	}
 
 	when_taken = {
@@ -583,6 +584,10 @@ te_decision_close_space_program = {
 
 	possible = {
 		sr_has_space_program = yes
+		custom_tooltip = {
+			text = te_io_sa_no_host_tt
+			te_io_sa_hosts = no
+		}
 	}
 
 	when_taken = {

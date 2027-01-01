@@ -32,9 +32,21 @@ Focus 4, no technology, twice a normal project's work. `nd_hydrogen_fielded` (th
 ## The AI
 
 - **Ordering** (`nd_pu_ai_monthly`): by script, not the queue, as its Air Bases are. A level takes 12 months, paid monthly from the treasury. One level for the first bomb, then enough to reach the wanted arsenal in five years, five at most, none past 1% of GDP a year after the first. It takes a better method only when the first makes less than it wants.
-- **The arsenal it wants** (`nuclear_ai_desired_stockpile`): `nuclear_ai_peacetime_stockpile` (rank, innovation, war, a rival that seems bigger, × the taboo's factor; 25 at most), or `nuclear_ai_arms_race_wish` where that is more. The race (`nd_in_arms_race`: both armed great powers, the other our main rival) asks for 10% more than the rival's public estimate, up to 300, or less under a strong taboo, and stops growing once `nd_pu_bill_share` passes 1% of GDP a year (owner, 2026-12-31).
-- **Stopping.** It builds to that and no further (`nuclear_ai_stockpile_cap`), because warheads come by themselves while there is plutonium and the arsenal review takes apart what is past 1.5 times the wish, to no less than four fifths of the arsenal a review (`nd_taboo_ai_reduce_target_value`). At its limit its Works keep one warhead's worth in store, not five (`nd_pu_store_wanted`). A cap of 0, as the 2026 start sets for countries without the bomb, means no program.
+- **The arsenal it wants** (`nuclear_ai_desired_stockpile`): `nuclear_ai_peacetime_stockpile` (rank, innovation, war, a rival that seems bigger, × the taboo's factor; 25 at most), or `nuclear_ai_arms_race_wish` where that is more. The race (`nd_in_arms_race`: both armed great powers, the other our main rival) asks for 10% more than the rival's public estimate (`nuclear_ai_race_pressure`, P) and stops growing once `nd_pu_bill_share` passes 1% of GDP a year (owner, 2026-12-31). Past a line K (`nuclear_ai_race_line`, 250 × the taboo's factor) reluctance sets in (owner, 2027-01-01, in place of a cap of 300): the wish is K × (2 − K ÷ P), which is P at the line and never reaches 2K.
+
+  | Taboo | Line | Two even rivals settle at | Rival 300 | Rival 400 | Rival 600 | Never above |
+  |---|---|---|---|---|---|---|
+  | 0 | 325 | 423 | 330 | 410 | 490 | 650 |
+  | 40 | 250 | 326 | 311 | 358 | 406 | 500 |
+  | 80 | 167 | 217 | 250 | 271 | 292 | 333 |
+
+  Estimates are drawn yearly, 40% low to 50% high. Arsenals ratchet up on the high ones, toward 407 at a taboo of 40 over many decades, and can't pass it. In a race an AI trims only above twice its wish (`nd_taboo_ai_reduce_margin`), since at 1.5 times a low reading had it scrapping warheads about nine times a century (simulated).
+- **Stopping.** It builds to that and no further (`nuclear_ai_stockpile_cap`), because warheads come by themselves while there is plutonium and the arsenal review takes apart what is past 1.5 times the wish (twice in a race), to no less than four fifths of the arsenal a review (`nd_taboo_ai_reduce_target_value`). At its limit its Works keep one warhead's worth in store, not five (`nd_pu_store_wanted`). A cap of 0, as the 2026 start sets for countries without the bomb, means no program.
 - **Funding** (`nuclear_ai_funding_wanted`): the first bomb's urgency, then 1 step for a project or 3 with a plausible attacker, 0 with none.
+
+## Events Before the First Bomb
+
+A setback (`nw_prolif_progress_setback`: a laboratory accident, civilian uses, other countries' sabotage and denunciations) takes its percent off the design and off one warhead's plutonium alike, and a gain (`nw_program_progress_gain`: the crash program) adds to both, plutonium only where a Works stands. A frozen or disarming program isn't offered the gains (`nuclear_program_may_advance`). Late in a program the plutonium is usually what is missing, so an event that moved only the design would change little. After the first bomb the store is left alone. The proliferation alert (`nuclear_weapon_events.18`) waits for 75% of the design and half the plutonium: at 75% of the design alone the bomb can be a year away.
 
 ## Saves and Starts
 

@@ -1,0 +1,10 @@
+﻿# common/scripted_effects/te_wonder_standing_effects.txt
+on_game_started_after_lobby = {
+	on_actions = { te_wonder_standing_on_action }
+}
+on_monthly_pulse = {
+	on_actions = { te_wonder_standing_on_action }
+}
+te_wonder_standing_on_action = {
+	effect = { te_wonders_mark_standing = yes }
+}

@@ -1,0 +1,81 @@
+﻿# Trade Centers for a new market (docs/systems/mod_systems/transport_goods.md, "Trade Centers for a new market").
+#   Independence, by any road, gives them: on_become_independent, a release, a won secession, a country the game makes in
+#   play (its market is new and te_nct_known isn't on it yet), and decolonization's own two (apply_decolonization_path,
+#   decol_iw_aftermath_bloody).
+#   A known country whose market is new has left somebody's: it is offered them at the price of building them.
+
+# Root = the newly independent country. May also fire on a transfer between overlords: te_new_trade.1 asks again.
+on_become_independent = {
+	on_actions = { te_nct_on_independence }
+}
+te_nct_on_independence = {
+	effect = { te_nct_begin = yes }
+}
+
+# Root = the releaser, scope:target = the released
+on_country_released_as_independent = {
+	on_actions = { te_nct_on_release }
+}
+te_nct_on_release = {
+	effect = {
+		scope:target ?= { te_nct_begin = yes }
+	}
+}
+
+# Root = the original country, scope:target = the secession, alive if it won
+on_secession_end = {
+	on_actions = { te_nct_on_secession_end }
+}
+te_nct_on_secession_end = {
+	effect = {
+		scope:target ?= {
+			if = {
+				limit = { is_country_alive = yes }
+				te_nct_begin = yes
+			}
+		}
+	}
+}
+
+# Root = the new market
+on_create_market = {
+	on_actions = { te_nct_on_new_market }
+}
+te_nct_on_new_market = {
+	trigger = {
+		te_past_start_date = yes
+		te_nct_on = yes
+	}
+	effect = {
+		owner ?= {
+			if = {
+				limit = { NOT = { has_variable = te_nct_known } }
+				te_nct_begin = yes
+			}
+			else_if = {
+				limit = {
+					NOT = { has_variable = te_nct_offered }
+					NOT = { has_variable = te_nct_started }
+				}
+				trigger_event = { id = te_new_trade.5 days = 8 }
+			}
+		}
+	}
+}
+
+on_game_started = {
+	on_actions = { te_nct_know_all }
+}
+te_nct_know_all = {
+	effect = {
+		every_country = { set_variable = te_nct_known }
+	}
+}
+# A country made in play, or a save from before the rule.
+on_yearly_pulse_country = {
+	on_actions = { te_nct_know }
+}
+te_nct_know = {
+	trigger = { NOT = { has_variable = te_nct_known } }
+	effect = { set_variable = te_nct_known }
+}

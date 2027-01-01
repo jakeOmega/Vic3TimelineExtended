@@ -122,8 +122,9 @@ holds itself, its war support is under 25 and the enemy's over 35 (`te_china_194
 China's seat in the United Nations stays with the Nationalists while they hold Formosa, as it did until 1971. If they are
 annexed, the seat goes with them.
 
-`te_ai_may_found_unions` fits as it is. Of China's formations it holds back only the AI's Greater China (ZHO), which would
-change the winner's tag, until 1966. No step here forms a country.
+No step here forms a country. The main mod's late China (ZHO) bears the same name, so the Nation Formation tab shows it only to a side
+that isn't China (`te_ls_is_china`): the Communists until they win, the Nationalists once they are left with Formosa. It asks
+for 65% of the Chinese homelands and would change the tag. `te_ai_may_found_unions` keeps the AI from it until 1966.
 
 ## Sources
 

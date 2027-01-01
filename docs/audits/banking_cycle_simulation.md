@@ -2657,3 +2657,27 @@ whatever the player then did. So it keeps its figures.
 
 `--event-channel`, still a crude aggregate, was rescaled the same way: a third as often, twice the bubble. Figures
 quoted with it in earlier sections are from before.
+
+## 32. What the cycle does to the economy slides with the cycle value (2027-01-01)
+
+Owner's request: reaching 60 should not add +25% services and +5% manufacturing in one month. Each figure now runs
+in straight lines between anchor points. Two sets of anchors were measured on the same cycles (the dynamics
+untouched, so crashes and phase occupancy are the old ones): the phases' **midpoints**, and their **far edges**
+(Expansion full at 75, Boom at 88, and the mirror below 50). Average over the twelve market cells (commodity,
+gold, fiat and digital money; no rate and 0 points, price and growth mandates at 5 points), 60 centuries a cell:
+
+| Arm | Services, average | Manufacturing, average |
+|---|---|---|
+| stepped (before) | +6.4% | +0.9% |
+| **midpoints (shipped)** | +6.5% | +0.8% |
+| far edges | +5.4% | +0.6% |
+
+**F43. Midpoints keep the average, far edges cut services' by a sixth.** Command manufacturing goes from +3.1% to
++3.2%, and cooperative services from +5.7% to +6.0%.
+
+**F44. The cycle's own dynamics must not be blended.** With bubble pressure, momentum and cycle value adds sliding
+too, fiat / price at 5 points (30 centuries) went from 8.3 crashes a century to 10.2 with midpoints and 5.4 with far
+edges, because the bubble then builds or drains through the upper half of Stable. Those still step at the phase's edge.
+
+The comparison was a scratch harness over `run_once` (not committed). `phase_economy` in the simulator is the shipped
+curve, read from `te_banking_phase_values.txt`; `--tune pre_slide` restores the steps.

@@ -161,8 +161,8 @@ te_modern_start_ALD_said_chengriha = {
 	home_region = STATE_CONSTANTINE
 }
 te_modern_start_ARA_king_salman = {
-	first_name = te_modern_start_king
-	last_name = te_modern_start_salman
+	first_name = te_modern_start_salman
+	last_name = te_modern_start_al_saud
 	historical = yes
 	birth_date = 1935.12.31
 	noble = yes
@@ -469,8 +469,8 @@ te_modern_start_EGY_ahmed_fathy_khalifa = {
 	ideology = ideology_moderate
 }
 te_modern_start_EOT_king_abdullah_ii = {
-	first_name = te_modern_start_king
-	last_name = te_modern_start_abdullah_ii
+	first_name = te_modern_start_abdullah_ii
+	last_name = te_modern_start_bin_al_hussein
 	historical = yes
 	birth_date = 1962.1.30
 	noble = yes
@@ -495,8 +495,8 @@ te_modern_start_EOT_jafar_hassan = {
 	traits = { experienced_political_operator }
 }
 te_modern_start_EOT_crown_prince_hussein = {
-	first_name = te_modern_start_crown_prince
-	last_name = te_modern_start_hussein
+	first_name = te_modern_start_hussein
+	last_name = te_modern_start_bin_abdullah
 	historical = yes
 	birth_date = 1994.6.28
 	noble = yes
@@ -906,8 +906,8 @@ te_modern_start_MAL_oumar_diarra = {
 	ideology = ideology_moderate
 }
 te_modern_start_MOR_king_mohammed_vi = {
-	first_name = te_modern_start_king
-	last_name = te_modern_start_mohammed_vi
+	first_name = te_modern_start_mohammed_vi
+	last_name = te_modern_start_alaoui
 	historical = yes
 	birth_date = 1963.8.21
 	noble = yes

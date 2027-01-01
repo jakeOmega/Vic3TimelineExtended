@@ -584,9 +584,10 @@ te_mon_mod_remove = {
 # pulse produces a sane rate instead of a zero. te_rate_paid_applied seeds to 0
 # so step 9's 0.05 threshold always fires on that first pulse.
 #
-# te_mon_gdp_last_year is seeded here as well as in the yearly snapshot, so the
-# first January after the game starts yields a real growth reading rather than a
-# 100% one against an empty baseline.
+# te_mon_gdp_last_year is NOT seeded here: its baseline belongs to the country's
+# own yearly pulse (te_monetary_yearly_growth_snapshot), which falls on a
+# different day for each country. Seeded at game start, the first reading set
+# anything from a day's to a year's growth against a whole year's 2%.
 te_monetary_init_variables = {
 	# Self-healing read of the world reference rate: this also covers a save
 	# made before the system existed (no on_game_started fires for those) and
@@ -789,10 +790,6 @@ te_monetary_init_variables = {
 	if = {
 		limit = { NOT = { has_variable = te_mon_growth_term } }
 		set_variable = { name = te_mon_growth_term value = 0 }
-	}
-	if = {
-		limit = { NOT = { has_variable = te_mon_gdp_last_year } }
-		set_variable = { name = te_mon_gdp_last_year value = te_mon_gdp_current }
 	}
 	if = {
 		limit = { NOT = { has_variable = te_mon_stance_gap } }
@@ -3617,12 +3614,13 @@ te_monetary_yearly_growth_snapshot = {
 		set_variable = { name = te_mon_work value = 0 }
 	}
 	if = {
-		limit = { NOT = { has_variable = te_mon_gdp_last_year } }
-		set_variable = { name = te_mon_gdp_last_year value = te_mon_gdp_current }
-	}
-	if = {
-		# A zero baseline would divide by zero; leave the term where it was.
-		limit = { var:te_mon_gdp_last_year > 0 }
+		# A country's first yearly pulse has no year behind it: it only takes the
+		# baseline below, and the term stays 0 until the second. A zero baseline
+		# would divide by zero; leave the term where it was.
+		limit = {
+			has_variable = te_mon_gdp_last_year
+			var:te_mon_gdp_last_year > 0
+		}
 		set_variable = { name = te_mon_work value = te_mon_gdp_current }
 		change_variable = { name = te_mon_work subtract = var:te_mon_gdp_last_year }
 		change_variable = { name = te_mon_work divide = var:te_mon_gdp_last_year }

@@ -129,7 +129,8 @@ class NativeTariffPolicyTest(unittest.TestCase):
 
 
 class RenewableInvestmentCostTest(unittest.TestCase):
-    """Renewable Investment pays 0.5% of GDP a year, not forced plant subsidies (2026-10-20)."""
+    """Renewable Investment pays the plants a tenth of their electricity's value and heating grants by the head
+    (2026-12-31), not a share of GDP."""
 
     COST = "renewable_investment_cost_modifier"
 
@@ -142,6 +143,9 @@ class RenewableInvestmentCostTest(unittest.TestCase):
         self.assertEqual(modifier["building_group_bg_clean_power_construction_efficiency_add"], "0.25")
         self.assertNotIn("building_group_bg_power_construction_efficiency_add", modifier)
         self.assertNotIn("country_expenses_add", modifier)
+        # Industry's emissions fall only as clean power replaces coal and oil; households keep their cut.
+        self.assertNotIn("country_greenhouse_gas_emissions_mult", modifier)
+        self.assertEqual(modifier["country_household_greenhouse_gas_emissions_mult"], "-0.25")
         # The retired bool has no definition and no loc left behind.
         self.assertNotIn("country_building_renewable_energy_plant_require_subsidies_bool",
                          load("common/modifier_type_definitions/global_warming_modifier_types.txt"))
@@ -173,16 +177,47 @@ class RenewableInvestmentCostTest(unittest.TestCase):
                     "building_group_bg_clean_power_construction_efficiency_add_desc"):
             self.assertTrue(_loc(key), key)
 
-    def test_cost_is_a_gdp_scaled_expense_mirrored_into_the_budget_breakdown(self):
+    def test_cost_is_a_real_expense_mirrored_into_the_budget_breakdown(self):
         modifier = load("common/static_modifiers/extra_modifiers.txt")[self.COST]
         self.assertEqual(modifier["country_expenses_add"], "1")
         self.assertEqual(modifier["country_te_budget_expense_climate_add"], "1")
-        # 0.5% of a year's GDP, paid weekly.
-        self.assertEqual(load("common/script_values/global_warming_cost_values.txt")["gw_renewable_investment_cost_value"],
-                         {"value": "gdp", "multiply": "0.005", "divide": "52", "min": "0"})
+        values = load("common/script_values/global_warming_cost_values.txt")
+        self.assertEqual(values["gw_renewable_investment_cost_value"],
+                         {"value": "gw_renewable_subsidy_value", "add": "gw_heating_grants_value", "min": "0"})
+        self.assertEqual(values["gw_renewable_subsidy_value"],
+                         {"value": "gw_renewable_power_sales", "multiply": "0.1", "min": "0"})
+        self.assertEqual(values["gw_heating_grants_value"],
+                         {"value": "total_population", "divide": "1000000", "multiply": "50", "min": "0"})
+        # 30 is electricity's base price.
+        self.assertEqual(values["gw_state_renewable_power_sales"]["multiply"][0], "30")
+        self.assertNotIn("gdp", str(values))
         from test_gw_top_emitters import _loc
         for key in (self.COST, self.COST + "_desc", "renewable_investment_modifier_desc"):
             self.assertTrue(_loc(key), key)
+
+    def test_every_plant_method_mirrors_the_electricity_it_makes(self):
+        """The subsidy counts state_te_renewable_power_add, so a method without it, or with another figure,
+        would be paid wrongly and nothing would show it."""
+        methods = load("common/production_methods/extra_pms.txt")
+        groups = {k.split(":")[-1]: v for k, v in load("common/production_method_groups/extra_pm_groups.txt").items()}
+        plant = load("common/buildings/06_zz_te_clean_power.txt")["building_renewable_energy_plant"]
+        names = [m for g in plant["production_method_groups"] if g in groups for m in groups[g]["production_methods"]]
+        made = {}
+        for name in names:
+            pm = methods.get(name, {})
+            out = pm.get("building_modifiers", {}).get("workforce_scaled", {}).get("goods_output_electricity_add")
+            mirror = pm.get("state_modifiers", {}).get("workforce_scaled", {}).get("state_te_renewable_power_add")
+            self.assertEqual(out, mirror, name)
+            if out:
+                made[name] = out
+        self.assertEqual(len(made), 3, made)
+        self.assertEqual([n for n, pm in methods.items() if "state_te_renewable_power_add" in str(pm)
+                          and n not in made], [])
+
+    def test_the_sales_are_stored_monthly_with_or_without_the_policy(self):
+        entry = load("common/journal_entries/je_global_warming.txt")["je_global_warming"]
+        self.assertEqual(entry["on_monthly_pulse"]["effect"]["set_variable"],
+                         {"name": "te_gw_renewable_sales", "value": "gw_renewable_power_sales_now"})
 
     def declared(self):
         entry = load("common/journal_entries/je_global_warming.txt")["je_global_warming"]
@@ -190,7 +225,7 @@ class RenewableInvestmentCostTest(unittest.TestCase):
 
     def test_cost_is_declared_on_the_entry_while_the_policy_is_in_force(self):
         """A scaling modifier on je_global_warming since #1404: the value's root is the country, so it reads
-        gdp, and it follows the policy however that went on or off (the button, the widget, treaty 109, the
+        its sales, and it follows the policy however that went on or off (the button, the widget, treaty 109, the
         debug console), with the climate rule on or off."""
         self.assertEqual(self.declared()[self.COST], {
             "value": "0",
@@ -284,6 +319,30 @@ class PolicyDeclarationTest(unittest.TestCase):
         "fossil_fuel_tariffs_modifier": ("gw_fossil_fuel_tariffs_policy", "gw_runs_fossil_fuel_tariffs",
                                          "fossil_fuel_tariffs"),
     }
+
+    def test_every_plant_method_mirrors_the_electricity_it_makes(self):
+        """The subsidy counts state_te_renewable_power_add, so a method without it, or with another figure,
+        would be paid wrongly and nothing would show it."""
+        methods = load("common/production_methods/extra_pms.txt")
+        groups = {k.split(":")[-1]: v for k, v in load("common/production_method_groups/extra_pm_groups.txt").items()}
+        plant = load("common/buildings/06_zz_te_clean_power.txt")["building_renewable_energy_plant"]
+        names = [m for g in plant["production_method_groups"] if g in groups for m in groups[g]["production_methods"]]
+        made = {}
+        for name in names:
+            pm = methods.get(name, {})
+            out = pm.get("building_modifiers", {}).get("workforce_scaled", {}).get("goods_output_electricity_add")
+            mirror = pm.get("state_modifiers", {}).get("workforce_scaled", {}).get("state_te_renewable_power_add")
+            self.assertEqual(out, mirror, name)
+            if out:
+                made[name] = out
+        self.assertEqual(len(made), 3, made)
+        self.assertEqual([n for n, pm in methods.items() if "state_te_renewable_power_add" in str(pm)
+                          and n not in made], [])
+
+    def test_the_sales_are_stored_monthly_with_or_without_the_policy(self):
+        entry = load("common/journal_entries/je_global_warming.txt")["je_global_warming"]
+        self.assertEqual(entry["on_monthly_pulse"]["effect"]["set_variable"],
+                         {"name": "te_gw_renewable_sales", "value": "gw_renewable_power_sales_now"})
 
     def declared(self):
         entry = load("common/journal_entries/je_global_warming.txt")["je_global_warming"]
