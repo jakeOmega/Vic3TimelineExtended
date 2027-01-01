@@ -1,6 +1,7 @@
 tag,building,state,levels,sources,note
 BOL,lead_mine,POTOSI,6,comibol,"Tin, which the game hasn't got, stands as lead. The three big companies had about 29,000 miners and made 27,000 tons of tin when they were nationalized in 1952, and smaller firms had more. A level has 7,000 workers"
 KUW,oil_rig,BASRA,1,kuwait_oil,"Burgan, drilled before the war and capped. The first cargo left in June 1946, and the year's 5.9 million barrels are 16,000 a day"
+JAP,automotive_industry,TOKAI,2,,"Toyota's works at Koromo. Trade and output give Japan four levels of car plants, one short of what the game asks of a company, so this is one more than the sums say"
 JAP,silk_plantation,KANTO,2,usda_japan_1961,"Gunma and Saitama. Japan reeled a tenth of its prewar silk in 1945, and raised 53,000 tons of cocoons in 1947 against 400,000 in 1930. The six levels in this table are about what its own mills and people use; the split by region is an estimate"
 JAP,silk_plantation,HOKUSHINETSU,2,usda_japan_1961,"Nagano, the leading silk country"
 JAP,silk_plantation,TOKAI,1,usda_japan_1961,Yamanashi and Aichi

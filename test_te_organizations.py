@@ -1155,6 +1155,11 @@ class SeatsTest(unittest.TestCase):
         self.assertIn("NOT = { has_variable = te_io_jn }", block(TRIGGERS, "te_io_btn_influence"))
         self.assertIn("NOT = { has_variable = te_io_jn }", EVENTS[:EVENTS.index("te_io_join_tt")])
 
+    def test_a_free_seat_makes_a_player_wait_for_nothing(self):
+        mark = block(code("common/scripted_effects/te_io_effects.txt"), "te_io_seat_mark")
+        self.assertRegex(mark, r"limit = \{ scope:te_io_o = \{ te_io_seat_free = no \} \}\s*"
+                               r"set_variable = \{ name = te_io_jn value = 1 days = 3 \}")
+
 
 class FoundingTest(unittest.TestCase):
     def test_an_ai_drafts_only_what_it_may_found(self):
