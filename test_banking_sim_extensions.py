@@ -365,12 +365,13 @@ class Extensions(unittest.TestCase):
         # its pre_1084 preset restores the script as captured, so the
         # extensions are still measured against the same baseline. The crash
         # responses that switch a dashboard tool on (2026-12-18) moved it on
-        # purpose too, and pre_crash_tools restores them.
+        # purpose too, and pre_crash_tools restores them. So did the phases'
+        # economic figures sliding with the cycle value (2027-01-01): pre_slide.
         with tempfile.TemporaryDirectory() as temp:
             result = Path(temp) / 'baseline.json'
             subprocess.run([sys.executable, str(ROOT / 'scripts/analysis/banking_cycle_sim.py'),
                             '--runs', '2', '--years', '10', '--only', 'fiat',
-                            '--points', '0,4,8', '--jobs', '1', '--tune', 'pre_1084,pre_crash_tools',
+                            '--points', '0,4,8', '--jobs', '1', '--tune', 'pre_1084,pre_crash_tools,pre_slide',
                             '--json', str(result)],
                            env={**os.environ, 'PYTHONHASHSEED': '0'}, check=True,
                            capture_output=True)

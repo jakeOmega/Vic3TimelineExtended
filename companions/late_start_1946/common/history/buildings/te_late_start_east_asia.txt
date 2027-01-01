@@ -3137,7 +3137,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_automotive_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
+					company = { type = company_toyota country = "c:JAP" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
@@ -3417,7 +3417,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_automotive_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
+					company = { type = company_toyota country = "c:JAP" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
@@ -3465,7 +3465,8 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 16 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 10 region = "STATE_KANTO" }
+					company = { type = company_ajinomoto country = "c:JAP" levels = 6 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sweeteners" "pm_disabled_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -3820,7 +3821,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_automotive_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
+					company = { type = company_toyota country = "c:JAP" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
@@ -7541,7 +7542,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_automotive_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
+					company = { type = company_toyota country = "c:JAP" levels = 2 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
