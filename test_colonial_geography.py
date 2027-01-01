@@ -708,11 +708,21 @@ class ScriptShapeTests(unittest.TestCase):
 
     def test_the_tests_read_the_cache(self):
         self.assertIn("var:ce_separated ?= scope:ce_sep_owner", _block(TRIGGERS, "is_separated_from_capital"))
-        self.assertIn("var:ce_subject_separated ?= scope:ce_overlord_ref",
-                      _block(TRIGGERS, "is_qualifying_colonial_subject"))
-        self.assertIn("shares_heritage_trait_with_any_primary_culture",
-                      _block(TRIGGERS, "is_qualifying_colonial_subject"))
-        self.assertNotIn("shares_heritage_trait_group", _block(TRIGGERS, "is_qualifying_colonial_subject"))
+        self.assertRegex(_block(TRIGGERS, "is_qualifying_colonial_subject"),
+                         r"subject_type_protectorate\s+colonial_subject_is_apart = yes")
+        apart = _block(TRIGGERS, "colonial_subject_is_apart")
+        self.assertIn("var:ce_subject_separated ?= scope:ce_overlord_ref", apart)
+        self.assertIn("shares_heritage_trait_with_any_primary_culture", apart)
+        self.assertNotIn("shares_heritage_trait_group", apart)
+
+    def test_the_pass_marks_every_subject_the_tests_read(self):
+        """A kind of subject with no mark would never be apart, and weigh nothing on overreach."""
+        skipped = set(re.findall(r"subject_type_(\w+)", _block(GEO_TRIGGERS, "ce_subject_needs_mark")))
+        for name in ("colonial_subject_is_governed", "colonial_subject_is_overseen"):
+            marked = _block(TRIGGERS, name).split("AND = {")[1]
+            self.assertFalse(skipped & set(re.findall(r"subject_type_(\w+)", marked)))
+        self.assertIn("ce_subject_needs_mark = yes", _block(GEO_EFFECTS, "ce_refresh_separation"))
+        self.assertIn("ce_subject_needs_mark = yes", _block(GEO_TRIGGERS, "ce_needs_separation"))
 
     def test_the_voluntary_end_waits_for_the_cache(self):
         je = _read("common", "journal_entries", "je_colonial_empire.txt")
