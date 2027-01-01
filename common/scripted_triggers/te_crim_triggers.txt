@@ -264,7 +264,10 @@ te_crim_pv_ai_truce_fits = {
 	te_crim_v_heat >= te_crim_ai_pv_heat
 	NOT = { has_variable = te_pa_pv_trc }
 	te_pa_pv_ai_room = { W = 2 }
-	scope:te_pa_home = { authority <= te_crim_ai_auth }
+	scope:te_pa_home = {
+		authority <= te_crim_ai_auth
+		te_pa_pv_ai_can_pay = { ID = trc }
+	}
 }
 # An Informant Network: an organization of its country holds an armed wing.
 te_crim_pv_ai_inf_fits = {
@@ -276,6 +279,7 @@ te_crim_pv_ai_inf_fits = {
 			te_pa_is_ma = yes
 			te_pa_v_arm > 0
 		}
+		te_pa_pv_ai_can_pay = { ID = inf }
 	}
 }
 
