@@ -154,6 +154,8 @@ countries, since the Congo is too poor in the plan to run more mines.
   State by state, highways then go until the state buys at least four fifths of their transportation (`TRAFFIC`), which can't leave it, as long as there is
   infrastructure to spare. Every country's economic law subsidizes highways, so those without buyers drained the treasury from the first day: in the long test
   game 284 of 2,192 levels, in 63 countries, sold theirs for nothing and took half of all highway subsidies.
+- **Airports** in countries with incomes under 10,000 are a part of what technology allows, in proportion (`FLIES`). None pays for itself: in the long test game all 543 levels
+  bought more than they sold, and North Korea's 12 cost a tenth of what it spent.
   Two games on one economy have differed by up to 4 points for the large countries and 11 for France, Italy and Taiwan, so one game's dip says
   little. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
   are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since

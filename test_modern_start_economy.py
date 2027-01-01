@@ -621,6 +621,14 @@ class ModernEconomyTest(EconomyTest):
             self.assertAlmostEqual((bought - left) * each, local["transportation"])
             self.assertEqual(left == 4, lost == 0)
 
+    def test_poor_countries_have_few_airports(self):
+        economy = self.tools["build_economy"]
+        for t in economy.zones():
+            if t.owner in ("NKO", "USA"):
+                with self.subTest(tag=t.owner):
+                    full = sum(v for tech, v in economy.growth("state_building_airport_max_level_add").items() if tech in t.techs)
+                    self.assertEqual(t.owner == "USA", t.room("building_airport") == round(full))
+
     def test_every_large_country_keeps_highways(self):
         """Railways do the same work, so a plan once left America, France and Britain without a single highway."""
         for tag in ("USA", "GER", "FRA", "GBR", "ITA", "SPA", "CAN", "JAP", "CHI"):

@@ -65,6 +65,8 @@ TRAFFIC = 0.8               # the part of a state's highway transportation that 
 ROADS = {"building_highway", "building_airport"}        # a few in each state, as technology allows
 HIGHWAYS = 0.5              # the least part of the highways its technology allows that a country opens with. Railways do the same work at nearly the
                             # same cost, so a plan took all of them or none: America had 264 in one and none in the next
+FLIES = 10000               # the income from which a country has all the airports its technology allows, and below it a part. An airport never pays for itself, and
+                            # North Korea opened with 12, at a tenth of all it spent
 SERVICES = {f"building_{b}" for b in "power_plant railway port urban_center construction_sector art_academy".split()} \
     | MODERN_SERVICES | ROADS
 SECTORS = {**{b: "farm" for b in FARMS | WILD}, **{b: "industry" for b in MINES | FACTORIES},
@@ -694,7 +696,8 @@ class Territory:
 
     def room(self, building: str) -> int:
         """The highways, airports or dams its technology allows in one state."""
-        return round(sum(v for tech, v in growth(f"state_{building}_max_level_add").items() if tech in self.techs))
+        most = sum(v for tech, v in growth(f"state_{building}_max_level_add").items() if tech in self.techs)
+        return round(most * (min(1.0, self.income / FLIES) if building == "building_airport" else 1))
 
     def cap(self, building: str) -> float:
         """The most levels its land allows."""
