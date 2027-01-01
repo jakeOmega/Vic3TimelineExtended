@@ -405,9 +405,12 @@ class ServicesTest(unittest.TestCase):
         offered = set(re.findall(r"NOT = \{ has_variable = (te_edu_offered_\w+) \}", main))
         self.assertEqual(offered, set(re.findall(r"\t\tset_variable = (te_edu_offered_\w+)\n", effects)))
         self.assertEqual(len(self.tool.SCHOOLING), len(offered))
-        waits = "set_variable = { name = te_ap_recent_petition years = 5 }"
-        self.assertIn(waits, effects)
-        self.assertIn(waits, main)
+        # The main mod's second chance waits five years. Petitions for other amendments don't (te_ap_recent_petition locks them all)
+        self.assertIn("set_variable = { name = te_edu_again_waits years = 5 }", effects)
+        self.assertIn("set_variable = { name = te_ap_recent_petition days = 90 }", effects)
+        again = (REPO / "common/on_actions/te_schooling_on_actions.txt").read_text(encoding="utf-8-sig")
+        for offer in offered:
+            self.assertIn("NOT = { has_variable = te_edu_again_waits }", again.split(f"\t\thas_variable = {offer}\n")[1].split("\n\t}")[0])
         for amendment, laws, needs, _ in self.tool.SCHOOLING.values():
             block = amendments.split(f"amendment_{amendment} = {{")[1].split("\n}")[0]
             allowed = re.search(r"allowed_laws = \{(.*?)\}", block, re.S)[1].split()

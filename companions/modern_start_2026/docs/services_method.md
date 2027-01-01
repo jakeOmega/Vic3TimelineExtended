@@ -48,7 +48,9 @@ start's: 1 is a service that barely runs, 2 one that reaches part of the country
 ## Free universities, guaranteed places and adult education
 
 The main mod asks every country about these three in its first months (`te_schooling_events.1` to `.3`). In 2026 each had settled them long
-ago, so all three count as asked everywhere (`te_modern_start_schooling`). Each can come back from 2031, at the main mod's 2.5% a year.
+ago, so all three count as asked everywhere (`te_modern_start_schooling`). Each can come back from 2031, at the main mod's 2.5% a year
+(`te_edu_again_waits`). Interest groups may petition for other amendments from April 2026: each country rolls once a year on a day of its own, and
+one petition keeps the next away for five years, so they don't come in a wave.
 `data/schooling.csv` has the countries that open with an amendment, each with a source:
 
 - **`tuition`, Tuition-Free Higher Education (51 countries)**: public universities charge their own citizens no tuition for a first degree.

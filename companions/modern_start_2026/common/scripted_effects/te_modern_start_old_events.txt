@@ -48,6 +48,11 @@ te_modern_start_old_armies = {
 # No scope, as the campaign opens
 te_modern_start_old_events_opening = {
 	every_country = { te_modern_start_old_armies = yes }
+	# Ten years of a campaign against religion, which State Atheism starts when it passes: China, Vietnam and North Korea passed it long ago
+	every_country = {
+		limit = { has_modifier = antireligious_policies }
+		remove_modifier = antireligious_policies
+	}
 	te_modern_start_settled_revolutions = yes
 	te_modern_start_no_old_kings = yes
 }
