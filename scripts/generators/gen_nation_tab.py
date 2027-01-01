@@ -204,7 +204,7 @@ SECTIONS = {
         "te_io_mod_rce1", "te_io_mod_rce2", "te_io_mod_rce3",
         *(f"te_io_mod_jp{work}" for work in range(1, 7)),
         "te_io_mod_int",
-        "te_io_mod_sam", "te_io_mod_sah", "te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap",
+        "te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap",
         "te_io_mod_sagx", "te_io_mod_sapx",
         # Sanctions with a cause (te_sx_target_month, te_sx_refund)
         "te_sx_bite", "te_sx_upkeep",
@@ -577,7 +577,8 @@ SOURCE_GROUPS = {
     "red_cross": ("te_io_mod_rc*",),
     "joint_projects": ("te_io_mod_jp*",),
     "shared_intelligence": ("te_io_mod_int",),
-    "space_agency": ("te_io_mod_sa*", "te_io_mod_sr_*"),
+    "space_agency": ("te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap", "te_io_mod_sagx", "te_io_mod_sapx",
+                     "te_io_mod_sr_*"),
     "caused_sanctions": ("te_sx_*",),
     # A dynasty's continuity
     "inheritance": ("inh_*",),

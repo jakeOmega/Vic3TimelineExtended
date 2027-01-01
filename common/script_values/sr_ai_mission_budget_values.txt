@@ -179,9 +179,9 @@ sr_ai_program_throughput_funded = {
 sr_ai_mission_bill_earth_orbit = {
 	value = sr_mission_units_earth_orbit
 	multiply = sr_ai_program_throughput_unfunded
+	multiply = te_io_sa_own_part
 	add = sr_ccost_lc_now
 	multiply = sr_launch_capacity_unit_price
-	multiply = te_io_sa_own_part
 }
 sr_ai_mission_bill_moon = {
 	value = sr_mission_units_moon
@@ -600,17 +600,17 @@ sr_ai_mission_target_tier = {
 sr_ai_mission_bill_current = {
 	value = sr_ai_mission_units_current
 	multiply = sr_ai_program_throughput_unfunded
+	multiply = te_io_sa_own_part
 	add = sr_ccost_lc_now
 	multiply = sr_launch_capacity_unit_price
-	multiply = te_io_sa_own_part
 }
 
 sr_ai_mission_bill_now = {
 	value = sr_ai_mission_units_current
 	multiply = sr_ai_program_throughput_funded
+	multiply = te_io_sa_own_part
 	add = sr_ccost_lc_now
 	multiply = sr_launch_capacity_unit_price
-	multiply = te_io_sa_own_part
 }
 
 # Earth Orbit's bill over the step-down share (over 0: even the cheapest mission

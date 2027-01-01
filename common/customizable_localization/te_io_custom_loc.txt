@@ -7741,12 +7741,8 @@ te_io_sa_ms_suborbital_t = {
 		localization_key = te_io_sa_ms_suborbital_done
 	}
 	text = {
-		trigger = { te_io_sa_show_suborbital > 0 }
-		localization_key = te_io_sa_ms_suborbital
-	}
-	text = {
 		trigger = { always = yes }
-		localization_key = te_io_motion_0
+		localization_key = te_io_sa_ms_suborbital
 	}
 }
 te_io_sa_ms_orbital_t = {
@@ -7757,12 +7753,8 @@ te_io_sa_ms_orbital_t = {
 		localization_key = te_io_sa_ms_orbital_done
 	}
 	text = {
-		trigger = { te_io_sa_show_orbital > 0 }
-		localization_key = te_io_sa_ms_orbital
-	}
-	text = {
 		trigger = { always = yes }
-		localization_key = te_io_motion_0
+		localization_key = te_io_sa_ms_orbital
 	}
 }
 te_io_sa_ms_moon_landing_t = {
@@ -7773,12 +7765,8 @@ te_io_sa_ms_moon_landing_t = {
 		localization_key = te_io_sa_ms_moon_landing_done
 	}
 	text = {
-		trigger = { te_io_sa_show_moon_landing > 0 }
-		localization_key = te_io_sa_ms_moon_landing
-	}
-	text = {
 		trigger = { always = yes }
-		localization_key = te_io_motion_0
+		localization_key = te_io_sa_ms_moon_landing
 	}
 }
 te_io_sa_ms_probe_t = {
@@ -7789,12 +7777,8 @@ te_io_sa_ms_probe_t = {
 		localization_key = te_io_sa_ms_probe_done
 	}
 	text = {
-		trigger = { te_io_sa_show_probe > 0 }
-		localization_key = te_io_sa_ms_probe
-	}
-	text = {
 		trigger = { always = yes }
-		localization_key = te_io_motion_0
+		localization_key = te_io_sa_ms_probe
 	}
 }
 te_io_sa_ms_mars_landing_t = {
@@ -7805,12 +7789,8 @@ te_io_sa_ms_mars_landing_t = {
 		localization_key = te_io_sa_ms_mars_landing_done
 	}
 	text = {
-		trigger = { te_io_sa_show_mars_landing > 0 }
-		localization_key = te_io_sa_ms_mars_landing
-	}
-	text = {
 		trigger = { always = yes }
-		localization_key = te_io_motion_0
+		localization_key = te_io_sa_ms_mars_landing
 	}
 }
 # What we pay. Scope: country, with te_io_vo the page's organization.

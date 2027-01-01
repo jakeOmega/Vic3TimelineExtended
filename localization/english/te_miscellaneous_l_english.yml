@@ -14594,7 +14594,7 @@
  te_io_sa_no_host_tt:0 "We do not host a space agency"
  te_io_sa_ours:0 "[GetPlayer.GetCustom('te_io_sa_ours_t')]"
  te_io_sa_ours_double:0 "We pay double, @money!#negative_value [GetPlayer.MakeScope.ScriptValue('te_io_sa_pay_now')|D]#! a week, and #v [GetPlayer.MakeScope.ScriptValue('te_io_sa_part_now')|0]%#! of the program is ours."
- te_io_sa_ours_host:0 "We host. The others repay us @money!#positive_value [ScriptContainer.GetVariableValue('te_io_sai')|D]#! a week, and #v [GetPlayer.MakeScope.ScriptValue('te_io_sa_part_now')|0]%#! of the program is ours."
+ te_io_sa_ours_host:0 "We host. The others repay us @money!#positive_value [GetPlayer.MakeScope.ScriptValue('te_io_sa_back_now')|D]#! a week, and #v [GetPlayer.MakeScope.ScriptValue('te_io_sa_part_now')|0]%#! of the program is ours."
  te_io_sa_ours_none:0 "We pay nothing, so we earn nothing from what the program does now."
  te_io_sa_ours_out:0 "We have no part in the program now, so we pay nothing and get nothing."
  te_io_sa_ours_share:0 "We pay our share, @money!#negative_value [GetPlayer.MakeScope.ScriptValue('te_io_sa_pay_now')|D]#! a week, and #v [GetPlayer.MakeScope.ScriptValue('te_io_sa_part_now')|0]%#! of the program is ours."

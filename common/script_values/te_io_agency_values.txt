@@ -627,6 +627,13 @@ te_io_sa_pay_now = {
 		value = var:te_io_sau
 	}
 }
+te_io_sa_back_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_v_sah }
+		value = var:te_io_v_sah
+	}
+}
 te_io_sa_part_now = {
 	value = te_io_sa_own_share
 	multiply = 100
