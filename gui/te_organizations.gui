@@ -2740,7 +2740,7 @@ types te_organizations_types
 			maximumsize = { 1396 -1 }
 			align = left|nobaseline
 			using = te_nation_fontsize_row
-			tooltip = "te_io_lg_line_tt"
+			tooltip = "te_io_lg_about"
 			text = "te_io_lg_line"
 		}
 
@@ -4324,6 +4324,22 @@ types te_organizations_types
 				}
 				blockoverride "view_text" {
 					text = "te_io_lg_c_4"
+				}
+			}
+			te_lum_view_button = {
+				blockoverride "view_size" {
+					size = { 150 34 }
+				}
+				blockoverride "view_datacontext" {
+					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)65' ) ).End )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_lg_k_now'), '(CFixedPoint)5' )]"
+					tooltip = "te_io_lg_c_5_tt"
+				}
+				blockoverride "view_text" {
+					text = "te_io_lg_c_5"
 				}
 			}
 		}
