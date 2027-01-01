@@ -31,6 +31,7 @@ A fixed item is struck through with the commit that fixed it.
 | Check | Expect | If it fails |
 |---|---|---|
 | **The AI.** Watch an AI country with a monument for a decade. | It builds sites in other states before it builds beside one, and dedicates each once nothing more is queued. It never downsizes a site (`downsizeable = yes`). | It downsizes sites: the engine's AI treats a site as an unprofitable building; set `downsizeable = no` on `building_grand_monument_site`. |
+| **Dedicate When Ready.** With both checkboxes on (Opportunity section), seize an opportunity and let its site finish. To see the top-up, cancel the last queued level. | Within a month of the last level finishing the site is dedicated as the opportunity asks, the style or name popup opens, and An Opportunity Seized follows that month or the next. A site that stopped short gets exactly the missing levels queued, with a notice. | Nothing happens: read `gm_state_com_site_ready` on the state. Levels are queued every month: `gm_state_site_grandeur_now` disagrees with `gm_state_count_site_levels`. |
 
 **2026-10-25:** `gm_world_base` read BROKEN in a new game: world GDP 402,505,869 at the first pass (February 1836) against the constant's 334,000,000, which had summed a save's GDP records. The constant is now 402,500,000, the rate's own read. In 1836 a level now adds the 5 grandeur the rule says (it added about 4.15), and every count after that is a fifth higher than before, in running saves too.
 

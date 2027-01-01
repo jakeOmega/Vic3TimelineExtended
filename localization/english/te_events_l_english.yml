@@ -3276,6 +3276,7 @@
  monument_events.21.a:0 "Seize the opportunity"
  monument_events.21.b:0 "Let it pass"
  monument_events.21.c:0 "Seize it and start building"
+ monument_events.21.d:0 "Seize it, build it and dedicate it when ready"
  monument_events.21.d_centenary:0 "[ROOT.GetCountry.GetCustom('gm_com_centenary_years')] years have passed since [ROOT.GetCountry.GetName] was founded, and the [SCOPE.gsInterestGroup('gm_com_ig_scope').GetName] want the anniversary marked: [ROOT.GetCountry.GetCustom('gm_com_form_phrase')] To the Nation in [SCOPE.sState('gm_com_where').GetNameNoFormatting], raised within [ROOT.GetCountry.GetCustom('gm_com_time_words')]."
  monument_events.21.d_centenary_anywhere:0 "[ROOT.GetCountry.GetCustom('gm_com_centenary_years')] years have passed since [ROOT.GetCountry.GetName] was founded, and the [SCOPE.gsInterestGroup('gm_com_ig_scope').GetName] want the anniversary marked: [ROOT.GetCountry.GetCustom('gm_com_form_phrase')] To the Nation, raised within [ROOT.GetCountry.GetCustom('gm_com_time_words')]."
  monument_events.21.d_defeat:0 "The war is lost. The [SCOPE.gsInterestGroup('gm_com_ig_scope').GetName] ask that the dead at least be honored: a memorial to the fallen, raised within [ROOT.GetCountry.GetCustom('gm_com_time_words')]."
