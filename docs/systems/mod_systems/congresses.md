@@ -8,7 +8,8 @@ Behind its switch, off: `te_bc_on = { always = no }` in `common/scripted_trigger
 writes to the log.** With the switch on, the conference is worked out once as AI powers would play it and printed to `debug.log`
 as `TE_BC` lines. No land, money, claim or relation changes, and there is no window, event or text. The design, with the
 figures measured from saves and what is still to build, is in the owner's design document
-([Berlin Conference design](https://claude.ai/artifact/BZdjecN41pv4ijnFGP61BR), which only the owner can open). Not yet seen in game.
+([Berlin Conference design](https://claude.ai/artifact/BZdjecN41pv4ijnFGP61BR), which only the owner can open), with a
+[mock-up of the window](https://claude.ai/artifact/EvAUCHEAWfPdJFjAZhfv2A). Not yet seen in game.
 
 ### The idea
 
