@@ -64,6 +64,8 @@ te_ecw_german_relations = {
 }
 
 te_ecw_hold_the_ruhr = {
+	# In place of the milder hold of 1949
+	te_ls_end_ruhr_authority = yes
 	if = {
 		limit = { exists = c:GER }
 		c:GER = { add_modifier = { name = te_ecw_ruhr_held months = 60 } }
@@ -77,6 +79,8 @@ te_ecw_hold_the_ruhr = {
 # Any scope
 te_ecw_open_pool = {
 	set_global_variable = te_ecw_pool_open
+	# The authority of 1949 handed its work over to the pool
+	hidden_effect = { te_ls_end_ruhr_authority = yes }
 	every_country = {
 		limit = { has_variable = te_ecw_pool }
 		add_modifier = { name = $MODIFIER$ months = 180 }

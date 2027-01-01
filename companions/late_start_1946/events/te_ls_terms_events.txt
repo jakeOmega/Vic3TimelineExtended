@@ -1,0 +1,347 @@
+﻿namespace = te_ls_terms
+
+# What Britain and France want for their zones in Germany, before America founds West Germany (te_late_start.6), and what the
+# Germans say about it afterward. common/scripted_effects/te_ls_terms.txt, docs/cold_war_method.md
+
+# France, April 1949
+te_ls_terms.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_terms.1.t
+	desc = te_ls_terms.1.d
+	flavor = te_ls_terms.1.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): te_ls_terms_month tests the same zone as it sends this; cancels if it has changed hands in the days between
+		c:FRA ?= this
+		exists = c:USA
+		te_late_start_zone_is_held = { TAG = GFR BY = FRA }
+	}
+
+	option = {
+		name = te_ls_terms.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_tt_ask_ruhr
+			set_variable = te_ls_wants_ruhr
+			te_ls_has_answered = { ANSWER = an_authority_over_the_Ruhr }
+		}
+		ai_chance = { base = 40 }
+	}
+
+	option = {
+		name = te_ls_terms.1.b
+		custom_tooltip = {
+			text = te_ls_tt_zone_free
+			te_ls_has_answered = { ANSWER = no_conditions }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 15 }
+		}
+		if = {
+			limit = { exists = c:GUS }
+			change_relations = { country = c:GUS value = 25 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ls_terms.1.c
+		custom_tooltip = {
+			text = te_ls_tt_zone_kept
+			te_ls_keep_the_zone = yes
+			te_ls_has_answered = { ANSWER = it_keeps_it }
+		}
+		add_modifier = { name = te_ls_zone_to_govern months = 24 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -30 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -15 }
+		}
+		c:GFR ?= { add_radicals = { value = 0.2 } }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = USA NOTE = zone_kept }
+		te_ls_notice = { TAG = GFR NOTE = zone_kept }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Britain, the same week
+te_ls_terms.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_terms.2.t
+	desc = te_ls_terms.2.d
+	flavor = te_ls_terms.2.f
+
+	event_image = { texture = "gfx/event_pictures/industrial_monopoly.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): te_ls_terms_month tests the same zone as it sends this; cancels if it has changed hands in the days between
+		c:GBR ?= this
+		exists = c:USA
+		te_late_start_zone_is_held = { TAG = GUK BY = GBR }
+	}
+
+	option = {
+		name = te_ls_terms.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_tt_zone_free_list
+			te_ls_has_answered = { ANSWER = no_conditions }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		if = {
+			limit = { exists = c:GUS }
+			change_relations = { country = c:GUS value = 20 }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 40 }
+	}
+
+	option = {
+		name = te_ls_terms.2.b
+		custom_tooltip = {
+			text = te_ls_tt_ask_plants
+			set_variable = te_ls_wants_plants
+			te_ls_has_answered = { ANSWER = the_plants_on_the_list }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ls_terms.2.c
+		custom_tooltip = {
+			text = te_ls_tt_zone_kept
+			te_ls_keep_the_zone = yes
+			te_ls_has_answered = { ANSWER = it_keeps_it }
+		}
+		add_modifier = { name = te_ls_zone_to_govern months = 24 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -30 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -15 }
+		}
+		c:GUK ?= { add_radicals = { value = 0.2 } }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = USA NOTE = zone_kept }
+		te_ls_notice = { TAG = GUK NOTE = zone_kept }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Britain or France, two years after it kept its zone
+te_ls_terms.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_terms.3.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_terms.3.d_west
+				trigger = { c:GUS ?= { has_variable = te_late_start_divided_germany } }
+			}
+			desc = te_ls_terms.3.d
+		}
+	}
+	flavor = te_ls_terms.3.f
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): te_ls_ask_for_zone_again tests the same as it sends this; cancels if the zone has changed hands in the days between
+		OR = {
+			AND = {
+				c:GBR ?= this
+				te_ls_keeps_zone = { TAG = GUK BY = GBR }
+			}
+			AND = {
+				c:FRA ?= this
+				te_ls_keeps_zone = { TAG = GFR BY = FRA }
+			}
+		}
+	}
+
+	option = {
+		name = te_ls_terms.3.a
+		default_option = yes
+		if = {
+			limit = { c:GUS ?= { has_variable = te_late_start_divided_germany } }
+			custom_tooltip = te_ls_tt_zone_joins_now
+		}
+		else = {
+			custom_tooltip = te_ls_tt_zone_may_join
+		}
+		hidden_effect = { te_ls_let_zone_go = yes }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		if = {
+			limit = { exists = c:GUS }
+			change_relations = { country = c:GUS value = 30 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_terms.3.b
+		custom_tooltip = te_ls_tt_zone_kept_for_good
+		te_ecw_drop_modifier = { NAME = te_ls_zone_to_govern }
+		add_modifier = { name = te_ls_zone_to_govern months = 120 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		if = {
+			limit = { exists = c:GUS }
+			change_relations = { country = c:GUS value = -20 }
+		}
+		if = {
+			limit = { c:GBR ?= this }
+			c:GUK ?= { add_radicals = { value = 0.3 } }
+			te_ls_notice = { TAG = GUK NOTE = zone_kept }
+		}
+		else = {
+			c:GFR ?= { add_radicals = { value = 0.3 } }
+			te_ls_notice = { TAG = GFR NOTE = zone_kept }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# West Germany, when that zone joins after all. It only tells, so it has no trigger
+te_ls_terms.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_terms.4.t
+	desc = te_ls_terms.4.d
+	flavor = te_ls_terms.4.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_terms.4.a
+		default_option = yes
+		custom_tooltip = te_ls_tt_zone_is_ours
+		ai_chance = { base = 10 }
+	}
+}
+
+# West Germany, November 1949: the three high commissioners on their hill above the Rhine
+te_ls_terms.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_terms.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_terms.5.d_both
+				trigger = {
+					has_modifier = te_ls_ruhr_authority
+					has_modifier = te_ls_plants_gone
+				}
+			}
+			triggered_desc = {
+				desc = te_ls_terms.5.d_plants
+				trigger = { has_modifier = te_ls_plants_gone }
+			}
+			desc = te_ls_terms.5.d
+		}
+	}
+	flavor = te_ls_terms.5.f
+
+	event_image = { texture = "gfx/event_pictures/nuclear_diplomacy_talks.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): te_ls_terms_month tests the same three weeks before; cancels if it changed since
+		c:GUS ?= this
+		has_variable = te_late_start_divided_germany
+		te_ls_industry_is_watched = yes
+	}
+
+	option = {
+		name = te_ls_terms.5.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = te_ls_ruhr_authority }
+			custom_tooltip = {
+				text = te_ls_tt_votes_of_our_own
+				te_ecw_drop_modifier = { NAME = te_ls_ruhr_authority }
+				add_modifier = { name = te_ls_ruhr_own_votes months = 48 }
+			}
+		}
+		if = {
+			limit = { has_modifier = te_ls_plants_gone }
+			custom_tooltip = {
+				text = te_ls_tt_plants_stay
+				te_ls_notice = { TAG = GBR NOTE = petersberg }
+				te_ls_end_dismantling = yes
+			}
+		}
+		add_modifier = { name = te_ls_allies_chancellor months = 24 }
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 20 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 15 }
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_terms.5.b
+		custom_tooltip = te_ls_tt_nothing_changes
+		add_modifier = { name = te_ls_would_not_sign months = 24 }
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -15 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}

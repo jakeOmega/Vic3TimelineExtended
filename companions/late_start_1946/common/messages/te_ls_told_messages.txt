@@ -182,6 +182,27 @@ te_ls_note_radio = {
 	color = bad
 }
 
+te_ls_note_zone_kept = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_ls_note_petersberg = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_ls_note_india_refuses = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
 te_ls_note_one_germany = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"

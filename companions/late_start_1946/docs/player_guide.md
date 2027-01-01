@@ -285,7 +285,9 @@ the question yourself.
 
 When another country's answer changes yours a great deal, an event tells you the next
 day: India hears what London decided about partition, and Japan what Washington did
-with its constitution. These events ask nothing. If an answer joins your country to
+with its constitution. These events ask nothing. On the two largest, partition and the
+founding of West Germany, India, Britain and France are asked what they want before the
+decision is made. If an answer joins your country to
 another one, as with Newfoundland and Canada, you go on as the country it joined.
 Smaller changes, such as American arms or a new mark, come as a notice in the feed.
 
@@ -738,7 +740,7 @@ a recovery program, an airlift, a NATO and a West Germany.
 | July 1948 | The New Mark, then Two Million People | A new currency for western Germany, and an airlift if Berlin is cut off |
 | Late summer 1948 | A Communist We Can Use | Money for Tito, if he has broken with Moscow |
 | April 1949 | An Attack on One | NATO, pacts with Britain and France, or neither |
-| May 1949 | West Germany or One Germany | West Germany, or an offer of one neutral Germany |
+| May 1949 | West Germany or One Germany | West Germany, on your allies' terms if they set any or on none, or an offer of one neutral Germany |
 | When a member turns Communist | Milk for the Comrades | Whether the recovery program still pays it. Asked once |
 | Spring 1949 | The Last Regiment | Leaving South Korea, with or without a pact |
 | After the Soviet bomb | Dust over the Pacific | A bigger bomb, a bigger army, or inspections |
@@ -874,7 +876,7 @@ Meanwhile the empire asks its questions one after another.
 | February 1947 | Whose City Is Trieste? | A free territory under your troops, Italy or Yugoslavia |
 | February 1947 | Fifty Years with France | An alliance against Germany, one against anyone, or neither |
 | March 1947 | A Note for Washington | Whether to go on paying for Greece's war |
-| June 1947 | A Date for India | Two countries, one dominion, or not yet |
+| June 1947 | A Date for India | Two countries, one dominion, or not yet; one free India in three groups of provinces, if India's leaders agreed to it |
 | August 1947 | The Dollars Run Out | Suspend, keep paying, or devalue, only if you took the loan |
 | November 1947 | The Mandate Comes Up for a Vote | Partition of Palestine, one state, or staying |
 | Early 1948 | What Burma Owes | Burma's debts, if it is a republic |
@@ -882,6 +884,7 @@ Meanwhile the empire asks its questions one after another.
 | February 1948 | Western Union | One treaty with France and the Low Countries, a promise of your own to the three, or neither |
 | March 1948 | The Crossroads at Christiansborg | Arrests, reforms or troops after riots in the Gold Coast |
 | July 1948 | Dakotas to Gatow | Whether the RAF joins the airlift |
+| April 1949 | Hamburg, Hanover and the Ruhr | What you want for your zone: nothing, its plants, or to keep it |
 | April 1949 | Our Own Bloc or Theirs | Join NATO and wind up your bloc, take a pact, or decline |
 | November 1949 | Half a Vote from Haiti | One free Libya, a divided one, or none |
 | December 1949 | A Letter from Ottawa | Independence for Canada, if it asks: now, in two years, or never |
@@ -934,6 +937,7 @@ government.
 | March 1948 | The Table at Brussels | Sign with Britain and the Low Countries, ask for American divisions as well, or refuse |
 | April 1948 | An Algerian Election | Whether to rig it |
 | April 1949 | An Invitation to Washington | Whether to join NATO |
+| April 1949 | What Paris Wants for Its Zone | Your zone for a say over the Ruhr, for nothing, or not at all |
 | May 1950 | An Authority for Coal and Steel | Whether to pool coal and steel with Germany |
 | Spring 1951 | A Treaty Without a Text | What kind of pool to sign |
 | December 1951 | A Note for the Bey | Home rule for Tunisia, or a refusal |
@@ -1009,8 +1013,13 @@ from the east.
 |---|---|---|---|
 | American and British Zones | June 1946 | A Room in Every House | Where to put the people arriving |
 | Soviet Zone | October 1946 | A Room in Every House | The same |
+| West Germany | November 1949 | On the Petersberg | Accept foreign controls over the Ruhr for a vote in them and an end to dismantling, or refuse, if your industry is under either |
 | West Germany | Late May 1950 | A Letter from Paris | Whether to pool coal and steel with France |
 | West Germany | June 1952 | The Equalization of Burdens * | Take half of what owners kept, over thirty years, for those who lost everything, set up a small fund, or do nothing |
+
+In April 1949 Britain and France say what they want for their zones. If one keeps its zone,
+West Germany is founded without it, nobody can agree on one neutral Germany, and the
+question comes back once, after two years.
 
 In May 1949 the United States usually joins the three western zones into West
 Germany, which grows out of the American Zone, and the Soviet Zone becomes East
@@ -1113,12 +1122,19 @@ Pakistan have to live with theirs. The last two have [Kashmir](#kashmir) between
 | Burma | January 1949 | The Karen Want a State | Fight, share power, or let them go |
 | Ceylon | August 1948 | Who Is a Citizen | The status of the Tamils who work the estates |
 | Pakistan | September 1947 | Trucks on the Abbottabad Road | Let the tribesmen into Kashmir, ask for a vote, or send the army |
+| British India | May 1947 | What Will India Accept? | Tell London: two countries, one India in three groups of provinces, or one India with a strong center |
+| British India | If London puts it off | London Names No Date | Wait a year, or strike and be asked again in four months |
 | India | September 1947 | The Maharaja's Letter | Fly in troops, ask the people first, or attack Pakistan |
 | India | October 1947 | His Exalted Highness | A year for Hyderabad, accession now, or its own country |
 | India | January 1948 | A Bomb in the Garden | How to guard Gandhi |
 | India | September 1948 | The Year Runs Out | Take Hyderabad, close its roads, or let it vote |
 | India | August 1949 | Born Criminals * | What follows the law that made 13 million people criminals by birth |
 | Nepal | November 1950 | The King's Hunting Trip * | Crown a child, share the government, or send envoys |
+
+British India can be played, as Britain's colony. What you tell London in May 1947 isn't
+binding, but the AI weighs it: three groups of provinces usually get you one free India,
+with less authority and 10% less in taxes for ten years. A strong center gets you one India
+about one time in three, as a dominion, and radicals at once.
 
 If you do nothing about the stolen guns in Burma, nothing stops the men who come for
 the council. A guard stops them half the time, and arresting U Saw settles it.

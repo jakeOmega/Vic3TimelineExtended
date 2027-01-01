@@ -702,3 +702,7 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   Japan in September 1955, with GATT standing: does the invitation come?
 - **Little-known laws, the second batch.** `event te_annals.11` in an 1836 game as Britain: does it name a small coastal country, and not an inland or a great one? As the United States,
   `event te_annals46.19`: do only the Indian peoples gain radicals? As Switzerland, `event te_annals46.25`, second option, a few times: does a win make women's suffrage law?
+- **Asked before the decision** (from January 1, 2027, unplayed; `TE_LATE_START` lines `India answers`, `about its zone:`). In an AI game: does India answer about May 10, 1947 and London decide in June, and do France
+  and Britain answer about April 5, 1949 and America decide in May? If London or Washington is never asked, `te_ls_india_answering` or `te_ls_zone_answering` was not cleared.
+- **A zone kept out.** As France, `event te_ls_terms.1` in April 1949, third option: West Germany should be founded without the French zone, with no offer of one Germany. Two years later
+  (`event te_ls_terms.3`, first option) the zone should join that day, and as the French Zone you should go on as West Germany.
