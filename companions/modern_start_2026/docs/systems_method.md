@@ -110,7 +110,7 @@ highest, at more than 3 points. The IMF has no figure for Syria or Cuba, and Ven
 
 ## Alliances
 
-NATO and the CSTO are also organizations whose members are asked to defend each other ([organizations_method.md](organizations_method.md)); the
+NATO, the CSTO, ANZUS and the Gulf Cooperation Council are also organizations whose members are asked to defend each other ([organizations_method.md](organizations_method.md)); the
 treaties here stay beside them, because the game's AI knows an ally by its treaty. NATO has all 31 allies of the United States and the EU all 27 members, so neither is touched. `te_modern_start_treaties_other.txt` adds
 defense treaties, one a pair, in the same form:
 
