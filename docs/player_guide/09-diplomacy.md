@@ -826,6 +826,7 @@ want in.
 | Relief | Modern Nursing | No influence, but a share of each appeal | Units recover faster for each convention on war you keep |
 | A joint project | The technology of the work | No influence, but a share of the bill | What the finished work gives, by how much of your part you paid |
 | Shared intelligence | Intergovernmental Organizations | 60 influence, and the Ministry of Intelligence and Security | Up to +12 intelligence capacity and a stronger intelligence ministry at the usual rules |
+| A space agency | Guided Missiles | No influence, but a share of the bill | A part of what one space program earns, by what you paid |
 
 A major power pays twice the influence and a great power four times. You can
 belong to several organizations for the same purpose, if their rules allow it.
@@ -838,8 +839,8 @@ each costs 25% more.
 
 Found an Organization asks what the body is for and whom it is for. It can have
 several purposes, and members then get every bonus and pay every price; only a
-league for a cause, the Red Cross, a joint project and shared intelligence have
-no other. It can be
+league for a cause, the Red Cross, a joint project, shared intelligence and a
+space agency have no other. It can be
 for a region, your heritage, your former empire, the countries outside any
 bloc, or anyone. The page lists the countries that would join today, and you
 need at least two, except for a joint project, which you can build alone.
@@ -1190,6 +1191,36 @@ Ministry of Intelligence and Security. It needs the Covert Warfare rule.
   share everything.
 
 You can spy on a fellow member, but if you are caught you lose your seat.
+
+### Space agencies
+
+Members of a space agency run one [Space Program](16-space.md#the-space-program-building)
+together, as far as Mars. You need to be a recognized country, and you can sit in
+only one.
+
+- **The host** has the building and flies the missions: it picks the approach and
+  the funding, and setbacks are its own. The founder hosts first. If it leaves
+  or falls, the member with the largest economy that has Guided Missiles takes
+  over with the same progress, and the members can vote to move the program.
+- **The bill** for Launch Capacity is the real one, split by the size of your
+  economies, and so is the innovation the missions take. The host pays the
+  staff. You can pay nothing, your share or double. The others then cover what
+  is missing, up to twice their usual share, and the host pays any rest.
+- **The missions.** Pick at the founding, or change by vote: a vote before each
+  costlier mission, or always the most advanced one the host can fly. Fewer
+  countries join under the second.
+- **What you get** follows what you paid: a part of the program's prestige,
+  innovation and innovation cap, and of each milestone's reward. Research speed
+  comes in full if you paid your share. Pay at least half your share toward a
+  milestone and it counts as yours. A world first is won once, and shared.
+- **Your own program** closes when you join, and where it was further along the
+  agency takes over its progress. Once you have been to Mars you can run your
+  own again beside the agency's, for the colonies, but then you have no part of
+  what the agency's running program gives.
+
+If you leave, you keep the milestones you have and nothing of the running
+program. A host that leaves keeps the building and the part of each unfinished
+milestone it paid for. Attack a fellow member and you lose your seat.
 
 ### The Catholic Church
 

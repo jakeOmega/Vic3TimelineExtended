@@ -169,4 +169,9 @@ sr_ai_may_build_space_program = {
 			sr_ai_may_found_space_program = yes
 		}
 	}
+	# A member of a shared space agency has none of its own (space_agency.md).
+	trigger_if = {
+		limit = { te_io_sa_may_run = no }
+		te_io_sa_may_run = yes
+	}
 }
