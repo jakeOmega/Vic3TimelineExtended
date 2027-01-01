@@ -695,6 +695,10 @@ te_nation_src_red_cross_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_rcf }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_io_mod_rcg }
 		add = 1
 	}
@@ -6374,6 +6378,10 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_io_mod_rcf }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_io_mod_rcg }
 		add = 1
 	}
@@ -6712,6 +6720,10 @@ te_nation_group_standing_count = {
 	}
 	if = {
 		limit = { has_modifier = te_io_mod_pmh }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_rcf }
 		add = 1
 	}
 	if = {
@@ -7300,6 +7312,10 @@ te_nation_type_country_infamy_decay_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = te_io_mod_con }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_io_mod_rcf }
 		add = 1
 	}
 	if = {
