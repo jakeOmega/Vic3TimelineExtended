@@ -546,6 +546,13 @@ class ModernEconomyTest(EconomyTest):
                 self.assertGreater(len(held), 5)
                 self.assertLess(max(held.values()), 0.3 * held.total())
 
+    def test_every_large_country_keeps_highways(self):
+        """Railways do the same work, so a plan once left America, France and Britain without a single highway."""
+        for tag in ("USA", "GER", "FRA", "GBR", "ITA", "SPA", "CAN", "JAP", "CHI"):
+            with self.subTest(tag):
+                self.assertGreater(self.levels[tag, "highway"], 10)
+                self.assertGreater(self.levels[tag, "railway"], 10)
+
     def most(self, building, among=6):
         """The countries with the most levels of a building, largest first."""
         found = Counter({tag: n for (tag, b), n in self.levels.items() if b == building})

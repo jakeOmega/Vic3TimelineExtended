@@ -146,6 +146,11 @@ COUNTRIES = {
 		}
 	}
 	c:FRA ?= {
+		add_company = company_type:company_dassault_aviation
+		company:company_dassault_aviation = {
+			set_company_establishment_date = 1929.1.1
+			set_company_state_region = s:STATE_ILE_DE_FRANCE
+		}
 		add_company = company_type:company_michelin
 		company:company_michelin = {
 			set_company_establishment_date = 1889.5.28
@@ -193,6 +198,11 @@ COUNTRIES = {
 			set_company_establishment_date = 1830.1.1
 			set_company_state_region = s:STATE_LOWLANDS
 		}
+		add_company = company_type:company_jardine_matheson
+		company:company_jardine_matheson = {
+			set_company_establishment_date = 1832.7.1
+			set_company_state_region = s:STATE_SHAOZHOU
+		}
 		add_company = company_type:company_rolls_royce
 		company:company_rolls_royce = {
 			set_company_establishment_date = 1906.3.15
@@ -204,6 +214,11 @@ COUNTRIES = {
 		company:company_bayer = {
 			set_company_establishment_date = 1863.8.1
 			set_company_state_region = s:STATE_NORTH_RHINE
+		}
+		add_company = company_type:company_thyssen
+		company:company_thyssen = {
+			set_company_establishment_date = 1926.1.14
+			set_company_state_region = s:STATE_RUHR
 		}
 		add_company = company_type:company_volkswagen
 		company:company_volkswagen = {
@@ -272,6 +287,11 @@ COUNTRIES = {
 		}
 	}
 	c:JAP ?= {
+		add_company = company_type:company_ajinomoto
+		company:company_ajinomoto = {
+			set_company_establishment_date = 1909.5.20
+			set_company_state_region = s:STATE_KANTO
+		}
 		add_company = company_type:company_mitsubishi
 		company:company_mitsubishi = {
 			set_company_establishment_date = 1870.1.1
@@ -286,6 +306,11 @@ COUNTRIES = {
 		company:company_sumitomo = {
 			set_company_establishment_date = 1615.1.1
 			set_company_state_region = s:STATE_KANSAI
+		}
+		add_company = company_type:company_toyota
+		company:company_toyota = {
+			set_company_establishment_date = 1937.8.28
+			set_company_state_region = s:STATE_TOKAI
 		}
 		add_company = company_type:company_yasuda
 		company:company_yasuda = {
@@ -431,6 +456,11 @@ COUNTRIES = {
 			set_company_establishment_date = 1841.1.1
 			set_company_state_region = s:STATE_GOTALAND
 		}
+		add_company = company_type:company_ikea
+		company:company_ikea = {
+			set_company_establishment_date = 1943.7.28
+			set_company_state_region = s:STATE_GOTALAND
+		}
 		add_company = company_type:company_lkab
 		company:company_lkab = {
 			set_company_establishment_date = 1890.12.18
@@ -475,6 +505,11 @@ COUNTRIES = {
 		add_company = company_type:company_general_electric
 		company:company_general_electric = {
 			set_company_establishment_date = 1892.4.15
+			set_company_state_region = s:STATE_NEW_YORK
+		}
+		add_company = company_type:company_pfizer
+		company:company_pfizer = {
+			set_company_establishment_date = 1849.1.1
 			set_company_state_region = s:STATE_NEW_YORK
 		}
 		add_company = company_type:company_standard_oil

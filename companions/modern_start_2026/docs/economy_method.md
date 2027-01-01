@@ -89,7 +89,14 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **Metals for chips.** That game opened with 2% less tech metals made than used. By September the AI had opened 76 rare earth mines in California beside
   the 22 there, and those were nearly half of what America's industry had gained since February. The plan counted mines for what the world used in its first pass, before trade,
   and the finished plan used more. It now counts mines a second time for what the finished plan uses, and asks for more of these metals (`SCARCE`), so that
-  it opens with a surplus like the games before, in which no such mines were opened.
+  it opens with a surplus. In the thirty-fourth test game the AI opened such mines all the same, 40 more in California and 75 in China by September, and the surplus
+  grew from 25% to 67%. The cause is their profit: they use what an iron or copper mine uses and sell for about twice as much.
+- **Jobs in every state.** Until then a country's jobs stood where its plan's first choices fell: 37% of Nebraska's workers and 56% of Quebec's had none, and California's
+  none to spare. Factories and services now go where the most hands are still free, counting the farms, the mines and the town centers that come with every building
+  (`spare_hands`, `settle`). The average part of a country's workers without a job stays the same; the spread between states falls from 11 points to 5 in America, 17 to 3
+  in Canada and 24 to 15 in France. The thirty-fifth test game opened as planned, state by state.
+- **Highways and railways** do the same work at nearly the same cost, so a plan took all of one or none. Every country now opens with at least half of the highways its
+  technology allows (`HIGHWAYS`), if a fiftieth of its workers can staff them. The few small markets that then have no plan go without.
   Two games on one economy have differed by up to 4 points for the large countries and 11 for France, Italy and Taiwan, so one game's dip says
   little. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
   are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since
