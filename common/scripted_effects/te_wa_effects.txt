@@ -1,0 +1,539 @@
+﻿# ============================================================================
+# WAR AID - effects (docs/systems/mod_systems/war_aid.md)
+#
+# Friends of a country attacked for its own land pay part of what the war costs
+# it, more as its credit runs out. The money is the base game's Money Transfer,
+# so the AI counts it as income, in a treaty made here with the mark
+# te_war_aid_payment beside it. One pass a month, run by the defender, works
+# out what it needs and what each friend can spare, and signs, replaces and
+# ends the payments.
+#
+# On the defender (scope:te_wa_c):
+#   te_wa_active    it has had War Aid in this war     te_wa_sum    this month's, a week
+#   te_wa_total     the months' sums added up          te_wa_told   what attackers were told
+#   te_wa_accepted  a player took the offer            te_wa_asked  timed: it was asked
+#   te_wa_friends_asked  timed: its player friends were asked
+#   te_wa_signed    a payment was signed (self-check)
+#   te_wa_noticed   list: friends that said they will stop (a player's only)
+#   te_wa_offerers  list: who stands behind te_wa.1, each with te_wa_offer
+#   te_wa_gap, te_wa_weeks, te_wa_other, te_wa_need, te_wa_rooms, and the list
+#   te_wa_givers    the month's workings
+# On a giver:
+#   te_wa_for, te_wa_months, te_wa_given   its record with one defender, kept until the peace
+#   te_wa_room, te_wa_sends, te_wa_order   the month's workings
+# ============================================================================
+
+# The month. Scope: ROOT, a country defending its land or one that has had War Aid (te_wa_on_actions.txt).
+te_wa_month = {
+	save_scope_as = te_wa_c
+	if = {
+		limit = { te_wa_can_receive = yes }
+		te_wa_self_check = yes
+		te_wa_read = yes
+		te_wa_gather = yes
+		te_wa_ask_players = yes
+		te_wa_pay = yes
+		te_wa_end_others = yes
+		te_wa_after = yes
+	}
+	else = {
+		te_wa_settle = yes
+	}
+}
+
+# The attacker, the strongest enemy with a claim on its land, and what the defender needs. Scope: scope:te_wa_c.
+te_wa_read = {
+	ordered_enemy_in_war = {
+		limit = {
+			save_temporary_scope_as = te_wa_t_foe
+			scope:te_wa_c = {
+				any_scope_state = {
+					is_incorporated = yes
+					is_target_of_wargoal = scope:te_wa_t_foe
+				}
+			}
+		}
+		order_by = army_power_projection
+		max = 1
+		check_range_bounds = no
+		save_scope_as = te_wa_e
+	}
+	set_variable = { name = te_wa_gap value = te_wa_gap_now }
+	set_variable = { name = te_wa_weeks value = te_wa_weeks_now }
+	set_variable = {
+		name = te_wa_other
+		value = {
+			value = te_wa_transfers_now
+			subtract = te_wa_paid_now
+			add = te_wa_by_script_now
+		}
+	}
+	set_variable = { name = te_wa_need value = te_wa_need_now }
+}
+
+# Who would pay, and the most each can. Scope: scope:te_wa_c.
+te_wa_gather = {
+	clear_variable_list = te_wa_givers
+	set_variable = { name = te_wa_rooms value = 0 }
+	if = {
+		limit = { var:te_wa_need > 0 }
+		every_country = {
+			limit = {
+				te_wa_not_barred = yes
+				te_wa_room_now >= te_wa_worth
+			}
+			save_scope_as = te_wa_g
+			set_variable = { name = te_wa_room value = te_wa_room_now }
+			scope:te_wa_c = {
+				add_to_variable_list = { name = te_wa_givers target = scope:te_wa_g }
+				change_variable = { name = te_wa_rooms add = scope:te_wa_g.var:te_wa_room }
+			}
+		}
+	}
+	# Not worth beginning for a small part of what the army costs, unless a player has pledged it
+	if = {
+		limit = {
+			te_wa_paid_now = 0
+			OR = {
+				var:te_wa_need < te_wa_start_line
+				AND = {
+					var:te_wa_rooms < te_wa_start_line
+					NAND = {
+						has_variable_list = te_wa_givers
+						any_in_list = {
+							variable = te_wa_givers
+							is_player = yes
+						}
+					}
+				}
+			}
+		}
+		clear_variable_list = te_wa_givers
+	}
+}
+
+# A player's country takes nobody's money unasked (te_wa.1), and gives none it hasn't pledged (te_wa.2).
+# Scope: scope:te_wa_c.
+te_wa_ask_players = {
+	if = {
+		limit = {
+			is_player = yes
+			NOT = { has_variable = te_wa_accepted }
+		}
+		if = {
+			limit = {
+				has_variable_list = te_wa_givers
+				NOT = { has_variable = te_wa_asked }
+			}
+			set_variable = { name = te_wa_asked days = 365 }
+			clear_variable_list = te_wa_offerers
+			set_variable = { name = te_wa_offer value = 0 }
+			every_in_list = {
+				variable = te_wa_givers
+				save_scope_as = te_wa_g
+				set_variable = { name = te_wa_offer value = te_wa_order_now }
+				scope:te_wa_c = {
+					add_to_variable_list = { name = te_wa_offerers target = scope:te_wa_g }
+					change_variable = { name = te_wa_offer add = scope:te_wa_g.var:te_wa_offer }
+				}
+			}
+			ordered_in_list = {
+				variable = te_wa_offerers
+				order_by = var:te_wa_offer
+				max = 1
+				check_range_bounds = no
+				save_scope_as = te_wa_first
+			}
+			trigger_event = { id = te_wa.1 popup = yes }
+		}
+		clear_variable_list = te_wa_givers
+	}
+	else_if = {
+		limit = {
+			var:te_wa_need > 0
+			var:te_wa_weeks < te_wa_ask_weeks
+			NOT = { has_variable = te_wa_friends_asked }
+			any_country = { te_wa_should_be_asked = yes }
+		}
+		set_variable = { name = te_wa_friends_asked days = 365 }
+		every_country = {
+			limit = { te_wa_should_be_asked = yes }
+			set_variable = {
+				name = te_wa_offer
+				value = {
+					value = te_wa_would_give
+					floor = yes
+				}
+			}
+			trigger_event = { id = te_wa.2 popup = yes }
+		}
+	}
+}
+
+# Each friend's payment: signed where there is none, replaced where the right sum has moved a quarter from it. One block may
+# end a treaty and sign the next (te_sh_good). Scope: scope:te_wa_c.
+te_wa_pay = {
+	set_variable = { name = te_wa_before value = te_wa_paid_now }
+	set_variable = { name = te_wa_sum value = 0 }
+	if = {
+		limit = { has_variable_list = te_wa_givers }
+		every_in_list = {
+			variable = te_wa_givers
+			save_scope_as = te_wa_g
+			set_variable = { name = te_wa_sends value = te_wa_sent_by }
+			set_variable = { name = te_wa_order value = te_wa_order_now }
+			if = {
+				limit = {
+					OR = {
+						var:te_wa_order > te_wa_grow_line
+						var:te_wa_order < te_wa_shrink_line
+					}
+				}
+				if = {
+					limit = { var:te_wa_sends > 0 }
+					every_scope_treaty = {
+						limit = { te_wa_is_payment_from = yes }
+						withdraw = { country = scope:te_wa_g }
+					}
+					debug_log = "TE_WAR_AID ended giver=[THIS.GetCountry.GetTagName] sum=[THIS.Var('te_wa_sends').GetValue|0] wanted=[THIS.Var('te_wa_order').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+					set_variable = { name = te_wa_sends value = 0 }
+				}
+				if = {
+					limit = { var:te_wa_order >= te_wa_least }
+					te_wa_sign = yes
+				}
+			}
+			scope:te_wa_c = {
+				change_variable = { name = te_wa_sum add = scope:te_wa_g.var:te_wa_sends }
+				if = {
+					limit = {
+						has_variable_list = te_wa_noticed
+						is_target_in_variable_list = { name = te_wa_noticed target = scope:te_wa_g }
+					}
+					remove_list_variable = { name = te_wa_noticed target = scope:te_wa_g }
+				}
+			}
+		}
+	}
+}
+
+# The one place that makes a payment. can_create_treaty is asked about the mark alone, with a binding period, without which it
+# is never true (te_sh_sign). Scope: scope:te_wa_g; scope:te_wa_c.
+te_wa_sign = {
+	set_variable = { name = te_wa_sending value = scope:te_wa_c }
+	if = {
+		limit = {
+			can_create_treaty = {
+				first_country = scope:te_wa_g
+				second_country = scope:te_wa_c
+				is_draft = no
+				binding_period = { months = 1 }
+				articles_to_create = {
+					{
+						article = te_war_aid_payment
+						source_country = scope:te_wa_g
+						target_country = scope:te_wa_c
+					}
+				}
+			}
+		}
+		create_treaty = {
+			name = treaty_name_te_war_aid_payment
+			first_country = scope:te_wa_g
+			second_country = scope:te_wa_c
+			is_draft = no
+			articles_to_create = {
+				{
+					article = money_transfer
+					source_country = scope:te_wa_g
+					target_country = scope:te_wa_c
+					inputs = {
+						{ quantity = var:te_wa_order }
+					}
+				}
+				{
+					article = te_war_aid_payment
+					source_country = scope:te_wa_g
+					target_country = scope:te_wa_c
+				}
+			}
+		}
+		set_variable = { name = te_wa_sends value = var:te_wa_order }
+		scope:te_wa_c = { set_variable = te_wa_signed }
+		debug_log = "TE_WAR_AID signed giver=[THIS.GetCountry.GetTagName] to=[THIS.Var('te_wa_sending').GetCountry.GetTagName] sum=[THIS.Var('te_wa_order').GetValue|0] most=[THIS.Var('te_wa_room').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_WAR_AID refused by the engine giver=[THIS.GetCountry.GetTagName] to=[THIS.Var('te_wa_sending').GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	remove_variable = te_wa_sending
+}
+
+# Payments from countries that are no longer on the list. A player's country hears of it a month ahead, unless the money
+# isn't needed or the giver may not pay at all. Scope: scope:te_wa_c.
+te_wa_end_others = {
+	every_scope_treaty = {
+		limit = { te_wa_is_payment = yes }
+		save_scope_as = te_wa_treaty
+		every_scope_article = {
+			limit = { has_type = te_war_aid_payment }
+			source_country = { save_scope_as = te_wa_g }
+		}
+		scope:te_wa_c = {
+			if = {
+				limit = {
+					has_variable_list = te_wa_givers
+					is_target_in_variable_list = { name = te_wa_givers target = scope:te_wa_g }
+				}
+			}
+			else_if = {
+				limit = {
+					is_player = yes
+					has_variable = te_wa_accepted
+					var:te_wa_need > 0
+					scope:te_wa_g = { te_wa_not_barred = yes }
+					NAND = {
+						has_variable_list = te_wa_noticed
+						is_target_in_variable_list = { name = te_wa_noticed target = scope:te_wa_g }
+					}
+				}
+				add_to_variable_list = { name = te_wa_noticed target = scope:te_wa_g }
+				post_notification = te_wa_stopping_notice
+				scope:te_wa_g = {
+					set_variable = { name = te_wa_sends value = te_wa_sent_by }
+				}
+				change_variable = { name = te_wa_sum add = scope:te_wa_g.var:te_wa_sends }
+			}
+			else = {
+				scope:te_wa_treaty = { withdraw = { country = scope:te_wa_g } }
+				scope:te_wa_g = { debug_log = "TE_WAR_AID stopped giver=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]" }
+				if = {
+					limit = {
+						has_variable_list = te_wa_noticed
+						is_target_in_variable_list = { name = te_wa_noticed target = scope:te_wa_g }
+					}
+					remove_list_variable = { name = te_wa_noticed target = scope:te_wa_g }
+				}
+			}
+		}
+	}
+}
+
+# What the month's payments mean: each giver's record and its relations with the attacker, and who is told.
+# Scope: scope:te_wa_c.
+te_wa_after = {
+	if = {
+		limit = { var:te_wa_sum > 0 }
+		set_variable = te_wa_active
+		if = {
+			limit = { NOT = { has_variable = te_wa_total } }
+			set_variable = { name = te_wa_total value = 0 }
+		}
+		change_variable = { name = te_wa_total add = var:te_wa_sum }
+		if = {
+			limit = { has_variable_list = te_wa_givers }
+			every_in_list = {
+				variable = te_wa_givers
+				limit = { var:te_wa_sends > 0 }
+				te_wa_record = yes
+				if = {
+					limit = {
+						exists = scope:te_wa_e
+						"relations(scope:te_wa_e)" > te_wa_foe_floor
+					}
+					change_relations = {
+						country = scope:te_wa_e
+						value = te_wa_foe_change
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				trigger_if = {
+					limit = { has_variable = te_wa_told }
+					var:te_wa_sum > te_wa_told_line
+				}
+			}
+			set_variable = { name = te_wa_told value = var:te_wa_sum }
+			every_enemy_in_war = {
+				limit = { is_player = yes }
+				post_notification = te_wa_enemy_notice
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			is_player = yes
+			var:te_wa_before > 0
+		}
+		post_notification = te_wa_over_notice
+	}
+	# Every month, for an AI that lives within its means too: does the aid stay in the treasury, or does the gap grow by it?
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_wa_active
+				var:te_wa_weeks < 156
+			}
+		}
+		debug_log = "TE_WAR_AID month country=[THIS.GetCountry.GetTagName] weeks_left=[THIS.Var('te_wa_weeks').GetValue|0] borrows_without_it=[THIS.Var('te_wa_gap').GetValue|0] needs=[THIS.Var('te_wa_need').GetValue|0] friends_could=[THIS.Var('te_wa_rooms').GetValue|0] gets=[THIS.Var('te_wa_sum').GetValue|0] other_foreign=[THIS.Var('te_wa_other').GetValue|0] income=[THIS.GetCountry.MakeScope.ScriptValue('te_wa_log_income')|0] spending=[THIS.GetCountry.MakeScope.ScriptValue('te_wa_log_spending')|0] military=[THIS.GetCountry.MakeScope.ScriptValue('te_wa_log_military')|0] debt=[THIS.GetCountry.MakeScope.ScriptValue('te_wa_log_debt')|0] cash=[THIS.GetCountry.MakeScope.ScriptValue('te_wa_log_cash')|0] occupied=[THIS.GetCountry.MakeScope.ScriptValue('te_wa_log_occupied')|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	if = {
+		limit = { has_variable_list = te_wa_givers }
+		every_in_list = {
+			variable = te_wa_givers
+			remove_variable = te_wa_room
+			remove_variable = te_wa_sends
+			remove_variable = te_wa_order
+		}
+		clear_variable_list = te_wa_givers
+	}
+}
+
+# A giver keeps one record, with the first defender it pays, until that war is over: a second one leaves no gratitude.
+# Scope: the giver; scope:te_wa_c.
+te_wa_record = {
+	if = {
+		limit = {
+			NOT = {
+				var:te_wa_for ?= {
+					is_country_alive = yes
+					OR = {
+						this = scope:te_wa_c
+						has_variable = te_wa_active
+					}
+				}
+			}
+		}
+		set_variable = { name = te_wa_for value = scope:te_wa_c }
+		set_variable = { name = te_wa_months value = 0 }
+		set_variable = { name = te_wa_given value = 0 }
+	}
+	if = {
+		limit = { var:te_wa_for = scope:te_wa_c }
+		change_variable = { name = te_wa_months add = 1 }
+		change_variable = { name = te_wa_given add = var:te_wa_sends }
+	}
+}
+
+# The war on its land is over: thanks to everyone who paid, by the months, and an obligation to whoever paid a tenth of it all
+# for six months or more, still paying or not. Scope: scope:te_wa_c.
+te_wa_settle = {
+	every_country = {
+		limit = {
+			var:te_wa_for ?= scope:te_wa_c
+			var:te_wa_months >= 1
+			NOT = { has_war_with = scope:te_wa_c }
+		}
+		save_scope_as = te_wa_g
+		change_relations = {
+			country = scope:te_wa_c
+			value = te_wa_thanks
+		}
+		if = {
+			limit = {
+				scope:te_wa_c = { has_variable = te_wa_total }
+				var:te_wa_months >= te_wa_debt_months
+				var:te_wa_given >= te_wa_debt_line
+			}
+			scope:te_wa_c = {
+				set_owes_obligation_to = { country = scope:te_wa_g setting = yes }
+				post_notification = te_wa_debt_notice
+			}
+			post_notification = te_wa_owed_notice
+		}
+		else = {
+			post_notification = te_wa_thanks_notice
+		}
+	}
+	every_country = {
+		limit = { var:te_wa_for ?= scope:te_wa_c }
+		remove_variable = te_wa_for
+		remove_variable = te_wa_months
+		remove_variable = te_wa_given
+	}
+	every_scope_treaty = {
+		limit = { te_wa_is_payment = yes }
+		save_scope_as = te_wa_treaty
+		every_scope_article = {
+			limit = { has_type = te_war_aid_payment }
+			source_country = { save_scope_as = te_wa_g }
+		}
+		scope:te_wa_treaty = { withdraw = { country = scope:te_wa_g } }
+	}
+	debug_log = "TE_WAR_AID over country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	remove_variable = te_wa_active
+	remove_variable = te_wa_accepted
+	remove_variable = te_wa_asked
+	remove_variable = te_wa_friends_asked
+	remove_variable = te_wa_told
+	remove_variable = te_wa_total
+	remove_variable = te_wa_signed
+	remove_variable = te_wa_sum
+	remove_variable = te_wa_before
+	remove_variable = te_wa_gap
+	remove_variable = te_wa_weeks
+	remove_variable = te_wa_other
+	remove_variable = te_wa_need
+	remove_variable = te_wa_rooms
+	remove_variable = te_wa_offer
+	clear_variable_list = te_wa_givers
+	clear_variable_list = te_wa_noticed
+	clear_variable_list = te_wa_offerers
+}
+
+# A player signs the pledge te_wa.2 asked for. Scope: the player; scope:te_wa_c.
+te_wa_pledge = {
+	save_scope_as = te_wa_g
+	if = {
+		limit = {
+			te_wa_may_pledge = { CLIENT = scope:te_wa_c }
+			te_wa_pledge_now = 0
+		}
+		create_treaty = {
+			name = treaty_name_te_war_aid
+			first_country = scope:te_wa_g
+			second_country = scope:te_wa_c
+			is_draft = no
+			articles_to_create = {
+				{
+					article = te_war_aid
+					source_country = scope:te_wa_g
+					target_country = scope:te_wa_c
+					inputs = {
+						{ quantity = var:te_wa_offer }
+					}
+				}
+			}
+		}
+		debug_log = "TE_WAR_AID pledged giver=[THIS.GetCountry.GetTagName] sum=[THIS.Var('te_wa_offer').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# A player's country that cancels a payment to it wants none: it isn't asked again for a year. Scope: the defender.
+te_wa_turn_down = {
+	remove_variable = te_wa_accepted
+	set_variable = { name = te_wa_asked days = 365 }
+}
+
+# Once a game, at the first pass after a payment was signed: does it stand, and is its money there to read?
+# Scope: scope:te_wa_c.
+te_wa_self_check = {
+	if = {
+		limit = {
+			has_variable = te_wa_signed
+			NOT = { has_global_variable = te_selfcheck_war_aid }
+		}
+		set_global_variable = te_selfcheck_war_aid
+		if = {
+			limit = {
+				te_wa_paid_now >= te_wa_least
+				te_wa_transfers_now >= te_wa_paid_now
+			}
+			debug_log = "TE_SELF_CHECK OK war_aid country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN war_aid country=[THIS.GetCountry.GetNameNoFormatting] (a payment was signed and none stands a month later: docs/testing/war-aid-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
