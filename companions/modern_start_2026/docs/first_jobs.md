@@ -121,6 +121,8 @@ because of who the migrants are, and no figure was found for most countries, so 
 - **Shown by `te_firstjobs4`, January 2.** In New York the six largest groups of laborers and the next one were hired whole, parts of one more, and eight had no work, while a fifth of the town center's posts stood empty. Of 226 states with
   more than six groups of laborers, 47 left over 3% of the laborers' jobs empty with laborers idle beside them. Hardly any building has more than seven groups in one profession. A week later the idle
   are peasants, and the largest group's people have part of their jobs: 100% of New York's Americans had work and 69% of everyone else.
+- **Laborers do come before peasants otherwise.** In the 475 states with up to six groups of laborers, 0.5% of those who opened as laborers were without work on January 2. In the 226 with
+  more it was 3.5%, 29.7 million people with their families, while others, above all the largest groups' peasants, took laborers' jobs for 16.6 million. Hence at most six groups of laborers, below.
 - **It matters where one building has most of a profession's jobs.** That is the town center for laborers and clerks. Engineers, machinists and shopkeepers are spread over many buildings, and 11, 9 and 13 of about 220 states show it.
 - It may be a limit on groups or on hiring steps. The defines name nothing of the kind.
 
