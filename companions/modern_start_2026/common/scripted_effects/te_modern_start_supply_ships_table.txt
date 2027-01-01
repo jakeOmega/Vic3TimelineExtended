@@ -46,6 +46,7 @@ te_modern_start_supply_ships = {
 	te_modern_start_supply = { TAG = BGD SHIPS = 50 }
 	te_modern_start_navy_yard = { TAG = ISR STATE = PALESTINE PM = pm_robotic_ship_assembly }
 	te_modern_start_supply = { TAG = ISR SHIPS = 50 }
+	te_modern_start_navy_yard = { TAG = ROM STATE = DOBRUDJA PM = pm_robotic_ship_assembly }
 	te_modern_start_supply = { TAG = ROM SHIPS = 40 }
 	te_modern_start_navy_yard = { TAG = BUL STATE = BULGARIA PM = pm_robotic_ship_assembly }
 	te_modern_start_supply = { TAG = BUL SHIPS = 40 }
