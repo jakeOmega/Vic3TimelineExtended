@@ -36,8 +36,30 @@ an oligarchy.
 | Courts | Constitutional Review in a democracy, but Statutory Courts in the United Kingdom, New Zealand and the Netherlands, where no court can strike down an act of parliament |
 | Language | Several languages official by region or state: Multilingual Federalism. Done so far for Belgium, Switzerland, Canada, Ethiopia, India, South Africa, Spain and Iraq; the others weren't compared |
 | Internet | Net neutrality only where a rule is in force. The United States' was struck down on January 2, 2025 |
-| Hungary | EU law binds it, so it shares the other members' laws on trade, data, the internet and competition |
+| Hungary | EU law binds it, so it shares the other members' laws on trade, data and the internet |
 | Next election | The next national vote that decides who governs, on its real date. A date known only by month is set to the 15th. Where Wikipedia's list has no date fixed yet it gives the latest one the law allows, and so do we. The law is that of January 1, 2026: Zimbabwe's vote is due in 2028, though an amendment of July 2026 moved it to 2030. Blank where no vote is due |
+
+### Laws from facts
+
+`data/law_facts.csv` holds one published fact a country for each law below, and `build_nations.py` turns it into the law
+(`fact_laws`). The order is profile, then facts, then the `laws` column, which is for exceptions. Armed movements and unrecognized
+governments that publish none of this have no row and keep their profile's laws.
+
+| Law | Fact | Rule |
+|---|---|---|
+| School-leaving age | UNESCO's entrance age plus the years of compulsory schooling, 2025 or the latest before it | The game has two laws: several years of primary school (so leaving at about 12) and school until 17. The nearer one: 15 and over, secondary; under 15, primary. Blank where UNESCO has no figure, and the profile decides |
+| Competition | Is there a competition authority? A member of the International Competition Network or on Wikipedia's list; for Cameroon, Mozambique and Uganda, Bowmans' guide | Yes: Trust Busting. No: Freedom of Contract. Dirigisme and planned economies keep theirs: there the state picks the champions, and having an authority as well (China, Russia) doesn't change that |
+| Ministries of the environment, science, culture, labor and religion | A minister whose title names the subject on January 1, 2026; for labor, "employment", "manpower" and "human resources" count. So does a body that answers to the head of government, such as the EPA (the `note` names each) | It has that ministry. A secular state can't have one of religion, whatever it's called, so its entry has no effect. Labor is pro-labor where unions are free and pro-capital elsewhere |
+
+How sure each is:
+
+- School and competition come straight from the sources.
+- Ministries were put together from Wikidata's and Wikipedia's lists and Wikipedia's cabinet pages, which miss ministries and keep
+  abolished ones, and from what was known of each cabinet. The CIA's World Leaders list for December 2025 was read for only about 15
+  countries, because its site could be read only a few pages at a time. It is the list to check the rest against. Least certain: the
+  agencies in the `note` column, small island states, and countries that changed government late in 2025 (Bolivia, Czechia, Madagascar,
+  Guinea-Bissau, Saint Vincent).
+- Afghanistan keeps Restricted Child Labor: UNESCO gives 16, but girls may not attend after primary school.
 
 ### Choose a law by what the player reads
 
