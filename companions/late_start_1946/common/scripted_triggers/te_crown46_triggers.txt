@@ -8,6 +8,15 @@ te_crown46_hungary_can_choose = {
 	has_law = law_type:law_monarchy
 }
 
+# Country scope: the throne is empty, and nobody in Moscow or at a front decides who sits on it
+te_crown46_hungary_may_crown = {
+	te_crown46_hungary_can_choose = yes
+	is_subject = no
+	is_at_war = no
+	te_ecw_in_moscows_camp = no
+	NOT = { has_variable = te_crown46_has_king }
+}
+
 # Country scope. Umberto is the one who was voted on
 te_crown46_italy_can_choose = {
 	te_ecw_italy_votes = yes

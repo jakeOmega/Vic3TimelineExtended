@@ -212,6 +212,12 @@ only while the country is still a monarchy and not Communist.
   comes once more in March 1948, with no third way out. Paul comes home if George II has died by then.
 - **The war in Greece** reads two answers, the fair vote and the open prisons: the government's hold rises by 0.5 more a month
   (`te_ecw_front_change`). The real course changes nothing, so the war still ends near its date.
+- **Hungary can have a king** (Jake, January 1, 2027; `.40` to `.42`): from July 1946, while it is a kingdom at peace, not Communist, nobody's
+  subject and outside Moscow's camp, and again five years after a refusal, up to 1966. Otto comes in two months with his brother Robert as
+  heir, and costs 40 relations with Moscow, 20 each with Prague, Belgrade and Bucharest, and 5 tension. A prince from the north, whom the
+  game names, costs the Church's approval and some legitimacy. The AI leaves the throne empty 14 times in 19.
+- **The ruler of Hungary is called Prime Minister until `te_crown46_has_king` is set**, by either king or by any month as a republic, so that
+  a monarchy brought back by law has a king too.
 - **Changing the ruler takes three days.** The law goes first, the game picks a head of government of its own, and `te_crown46.30` seats ours and sends
   the king abroad when he no longer rules.
 
@@ -220,7 +226,9 @@ Sources, read on January 1, 2027: the votes in [Italy](https://en.wikipedia.org/
 [Paul](https://en.wikipedia.org/wiki/Paul_of_Greece), the [Second Hungarian Republic](https://en.wikipedia.org/wiki/Second_Hungarian_Republic),
 [Mindszenty's opposition](https://www.mdpi.com/2077-1444/16/10/1219), and the delay to 1948 in
 [the American embassy's telegram](https://history.state.gov/historicaldocuments/frus1945v08/d145) and
-[Time](https://time.com/archive/6789967/greece-a-king-is-postponed/). From memory: how the cardinal argued, the lipstick on the Italian ballots, the Kossuth arms on the
+[Time](https://time.com/archive/6789967/greece-a-king-is-postponed/). [Otto von Habsburg](https://en.wikipedia.org/wiki/Otto_von_Habsburg) and the
+[Holy Crown](https://en.wikipedia.org/wiki/Hungarian_crown_jewels), in American hands from 1945 to 1978. From memory too: Charles's two
+attempts of 1921 and Robert's dates (1915 to 1996). From memory: how the cardinal argued, the lipstick on the Italian ballots, the Kossuth arms on the
 forint, and which Hungarian districts would have voted for the crown. The people in the flavor texts are invented.
 
 ## Defaults picked for the owner to change

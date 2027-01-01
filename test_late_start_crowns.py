@@ -24,7 +24,7 @@ class CrownsTest(unittest.TestCase):
         for path in (MOD / "common/character_templates").glob("*.txt"):
             known |= set(re.findall(r"^(\w+) = \{", path.read_text(encoding="utf-8-sig"), re.M))
         text = self.effects + read("common/scripted_triggers/te_crown46_triggers.txt")
-        named = set(re.findall(r"(?:has_template|template|WHO) = (\w+)", text))
+        named = set(re.findall(r"(?:has_template|template|WHO|KING|BROTHER) = (\w+)", text))
         self.assertGreater(len(named), 6)
         self.assertEqual(set(), named - known)
 

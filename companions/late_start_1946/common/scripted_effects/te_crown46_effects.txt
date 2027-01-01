@@ -2,7 +2,8 @@
 # Global variables: te_crown46_sent_N (an event went out), te_crown46_hungary_asks (the people vote in June),
 # te_crown46_italy_vote (1 the government kept out of it, 2 spoke for the republic, 3 for the king),
 # te_crown46_greek_vote (1 the vote of September 1946 as it was, 2 one without the bands), te_crown46_greece_waits (until March 1948),
-# te_crown46_greeks_trust (read by te_ecw_front_change)
+# te_crown46_greeks_trust (read by te_ecw_front_change).
+# Variables of Hungary: te_crown46_has_king, te_crown46_king_waits (no question about a king for now), te_crown46_king_refused (1 once, 2 for good)
 
 # Country scope, in an option. te_crown46.30 seats the one who led the republic three days later
 te_crown46_becomes_republic = {
@@ -74,7 +75,8 @@ te_crown46_king_comes_home = {
 			create_character = {
 				template = te_crown46_GRE_paul
 				on_created = {
-					te_crown46_as_paul = yes
+					te_late_start_lives_on = { DAYS = 6360 }
+					set_variable = is_married
 					set_character_as_ruler = yes
 				}
 			}
@@ -83,13 +85,14 @@ te_crown46_king_comes_home = {
 	}
 }
 
-# Scope: Greece. An heir the game made up gives way first, and the place is empty the next day
-te_crown46_paul_is_heir = {
+# Country scope, three days after KING took the throne: his brother is next in line. An heir the game made up gives way first, and the place
+# is empty the next day
+te_crown46_brother_is_heir = {
 	if = {
 		limit = {
 			has_law = law_type:law_monarchy
-			ruler ?= { has_template = te_late_start_GRE_king_george_ii }
-			NOT = { any_scope_character = { has_template = te_crown46_GRE_paul } }
+			ruler ?= { has_template = $KING$ }
+			NOT = { any_scope_character = { has_template = $BROTHER$ } }
 		}
 		if = {
 			limit = {
@@ -102,18 +105,103 @@ te_crown46_paul_is_heir = {
 		}
 		else = {
 			create_character = {
-				template = te_crown46_GRE_paul
+				template = $BROTHER$
 				heir = yes
-				on_created = { te_crown46_as_paul = yes }
+				on_created = { te_late_start_lives_on = { DAYS = $DAYS$ } }
 			}
 		}
 	}
 }
 
-# Character scope. He lived until March 6, 1964, and married Frederica of Hanover in 1938
-te_crown46_as_paul = {
-	te_late_start_lives_on = { DAYS = 6360 }
-	set_variable = is_married
+# Country scope
+te_crown46_settle_the_heir = {
+	if = {
+		limit = { c:GRE ?= this }
+		te_crown46_brother_is_heir = { KING = te_late_start_GRE_king_george_ii BROTHER = te_crown46_GRE_paul DAYS = 6360 }
+		# He married Frederica of Hanover in 1938
+		random_scope_character = {
+			limit = { has_template = te_crown46_GRE_paul }
+			set_variable = is_married
+		}
+	}
+	else_if = {
+		limit = {
+			c:HUN ?= this
+			ruler ?= { has_template = te_crown46_HUN_otto }
+		}
+		te_crown46_brother_is_heir = { KING = te_crown46_HUN_otto BROTHER = te_crown46_HUN_robert DAYS = 18000 }
+	}
+	else_if = {
+		# The one appointed to follow the prime minister doesn't follow the king
+		limit = {
+			c:HUN ?= this
+			exists = heir
+		}
+		heir = { disinherit_character = yes }
+	}
+}
+
+# Scope: Hungary, in an option. His family ruled the neighbors too, until 1918
+te_crown46_write_to_otto = {
+	custom_tooltip = {
+		text = te_crown46_tt_otto_comes
+		trigger_event = { id = te_crown46.41 days = 60 popup = yes }
+	}
+	ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+	ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+	ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+	te_ecw_raise_tension = { BY = 5 }
+	te_crown46_objects = { TAG = RUS BY = -40 }
+	te_crown46_objects = { TAG = CZH BY = -20 }
+	te_crown46_objects = { TAG = YUG BY = -20 }
+	te_crown46_objects = { TAG = ROM BY = -20 }
+}
+
+te_crown46_objects = {
+	if = {
+		limit = { exists = c:$TAG$ }
+		change_relations = { country = c:$TAG$ value = $BY$ }
+	}
+}
+
+# Scope: Hungary. te_crown46_has_king ends the title of prime minister (te_late_start_led_by_premier)
+te_crown46_otto_is_king = {
+	custom_tooltip = te_crown46_tt_otto_is_king
+	hidden_effect = {
+		set_variable = te_crown46_has_king
+		# See te_ecw_seat_ruler
+		set_variable = { name = keep_current_ruler_var days = 7 }
+		create_character = {
+			template = te_crown46_HUN_otto
+			on_created = {
+				te_late_start_lives_on = { DAYS = 23600 }
+				set_character_as_ruler = yes
+			}
+		}
+		trigger_event = { id = te_crown46.32 days = 3 }
+		trigger_event = { id = te_crown46.33 days = 30 }
+	}
+}
+
+# Scope: Hungary. The game names him
+te_crown46_northern_king = {
+	custom_tooltip = te_crown46_tt_northern_king
+	hidden_effect = {
+		set_variable = te_crown46_has_king
+		set_variable = { name = keep_current_ruler_var days = 7 }
+		create_character = {
+			noble = yes
+			female = no
+			age = 34
+			culture = cu:danish
+			religion = rel:protestant
+			interest_group = ig_landowners
+			ideology = ideology_moderate
+			on_created = { set_character_as_ruler = yes }
+		}
+		trigger_event = { id = te_crown46.32 days = 3 }
+		trigger_event = { id = te_crown46.33 days = 30 }
+	}
 }
 
 # No scope, June 1946. Unmeddled, the republic wins seven times in ten: it had 54% of the real vote
@@ -195,6 +283,16 @@ te_crown46_check = {
 					ruler ?= { has_template = te_late_start_HUN_zoltan_tildy }
 				}
 				AND = {
+					c:HUN ?= this
+					has_law = law_type:law_monarchy
+					has_variable = te_crown46_has_king
+					NOT = { has_government_type = gov_te_late_start_premiership }
+					trigger_if = {
+						limit = { ruler ?= { has_template = te_crown46_HUN_otto } }
+						heir ?= { has_template = te_crown46_HUN_robert }
+					}
+				}
+				AND = {
 					c:ITA ?= this
 					has_law = law_type:law_parliamentary_republic
 					NOT = { any_scope_character = { has_template = te_late_start_ITA_prince_umberto } }
@@ -220,6 +318,6 @@ te_crown46_check = {
 		debug_log = "TE_SELF_CHECK OK late_start_crowns country=[THIS.GetCountry.GetTagName]"
 	}
 	else = {
-		debug_log = "TE_SELF_CHECK BROKEN late_start_crowns country=[THIS.GetCountry.GetTagName] (a month on, the law, the ruler or the heir isn't the one the event chose)"
+		debug_log = "TE_SELF_CHECK BROKEN late_start_crowns country=[THIS.GetCountry.GetTagName] (a month on, the law, the ruler, the title or the heir isn't the one the event chose)"
 	}
 }

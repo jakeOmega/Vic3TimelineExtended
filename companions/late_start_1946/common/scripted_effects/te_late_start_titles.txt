@@ -4,6 +4,16 @@
 # ruler a child to follow them: in three test games the sons of Canada's and South Africa's governors general inherited the office. So someone
 # grown waits for the post, and a child who is there already gives it up first, which leaves the place empty for next month at the latest
 te_late_start_governors_general = {
+	# A Hungary that was a republic and brings the monarchy back by law gets a king of the game's making, no prime minister
+	c:HUN ?= {
+		if = {
+			limit = {
+				NOT = { has_law = law_type:law_monarchy }
+				NOT = { has_variable = te_crown46_has_king }
+			}
+			set_variable = te_crown46_has_king
+		}
+	}
 	every_country = {
 		limit = {
 			OR = {
