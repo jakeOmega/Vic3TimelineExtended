@@ -121,10 +121,10 @@ te_io_jp_may_stand = {
 		}
 	}
 }
-# An AI member does: at peace, with money, and with half the economy of the host or more. Scope: country, with scope:te_io_o.
+# An AI member does: at peace, able to pay in full, and with half the economy of the host or more. Scope: country, with scope:te_io_o.
 te_io_jp_ai_stands = {
 	is_at_war = no
-	gold_reserves > 0
+	te_io_sa_means >= 1
 	te_io_jp_may_stand = yes
 	save_temporary_scope_as = te_io_jpt
 	scope:te_io_o = {
@@ -226,14 +226,14 @@ te_io_found_enough = {
 		scope:te_io_o = { te_io_is_joint = yes }
 	}
 }
-# An AI country would start project $P$: it knows how, has money, and is a major power or holds the site. Scope: country.
+# An AI country would start project $P$: it knows how, can pay in full, and is a major power or holds the site. Scope: country.
 te_io_jp_ai_open = {
 	has_technology_researched = $T$
 	te_io_jp_open = { P = $P$ }
 }
 te_io_jp_ai_any = {
 	is_at_war = no
-	gold_reserves > 0
+	te_io_sa_means >= 1
 	OR = {
 		country_rank >= rank_value:major_power
 		owns_entire_state_region = STATE_SINAI
@@ -256,7 +256,7 @@ te_io_jp_ai_early_open = {
 }
 te_io_jp_ai_early = {
 	is_at_war = no
-	gold_reserves > 0
+	te_io_sa_means >= 1
 	country_rank >= rank_value:major_power
 	OR = {
 		te_io_jp_ai_early_open = { P = 5 T = world_wide_web }

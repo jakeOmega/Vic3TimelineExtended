@@ -199,7 +199,9 @@ SECTIONS = {
         "te_io_mod_def", "te_io_mod_trd", "te_io_mod_con", "te_io_mod_inf", "te_io_mod_charter", "te_io_mod_xdef",
         "te_io_mod_xtrd", "te_io_mod_xcon", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace", "te_io_mod_std",
         "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact", "te_io_mod_mystic", "te_io_mod_poor", "te_io_mod_xfth",
+        "te_io_mod_qu_*",
         *(f"te_io_mod_{part}{cause}" for cause in range(1, 5) for part in ("lg", "xlg", "t")),
+        "te_io_mod_lg5", "te_io_mod_xlg5", "te_io_mod_pmb", "te_io_mod_pmh",
         "te_io_mod_rcw", "te_io_mod_rcp", "te_io_mod_rch", "te_io_mod_rcg", "te_io_mod_rcs", "te_io_mod_rct",
         "te_io_mod_rce1", "te_io_mod_rce2", "te_io_mod_rce3",
         *(f"te_io_mod_jp{work}" for work in range(1, 7)),
@@ -572,8 +574,8 @@ SOURCE_GROUPS = {
     "organizations": ("te_io_mod_def", "te_io_mod_trd", "te_io_mod_con", "te_io_mod_std", "te_io_mod_inf",
                       "te_io_mod_charter", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace", "te_io_mod_xdef", "te_io_mod_xtrd",
                       "te_io_mod_xcon", "te_io_mod_xfth",
-                      "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact", "te_io_mod_mystic", "te_io_mod_poor"),
-    "leagues": ("te_io_mod_lg*", "te_io_mod_xlg*", "te_io_mod_t1", "te_io_mod_t2", "te_io_mod_t3", "te_io_mod_t4"),
+                      "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact", "te_io_mod_mystic", "te_io_mod_poor", "te_io_mod_qu_*"),
+    "leagues": ("te_io_mod_lg*", "te_io_mod_xlg*", "te_io_mod_t1", "te_io_mod_t2", "te_io_mod_t3", "te_io_mod_t4", "te_io_mod_pm*"),
     "red_cross": ("te_io_mod_rc*",),
     "joint_projects": ("te_io_mod_jp*",),
     "shared_intelligence": ("te_io_mod_int",),
@@ -651,7 +653,7 @@ TYPE_ROWS = {
             # standing from training)
             "interest_group_ig_*_approval_add",
             "interest_group_ig_*_pol_str_mult", "interest_group_ig_armed_forces_pop_attraction_mult",
-            "interest_group_ig_devout_pop_attraction_mult",
+            "interest_group_ig_devout_pop_attraction_mult", "interest_group_ig_trade_unions_pop_attraction_mult",
             "interest_group_in_government_attraction_mult",
         ),
     },
@@ -762,6 +764,7 @@ NOT_A_ROW = {
     "state_infection_treatment_add": "the Demographics tab (Healthcare Aid received)",
     "state_demog_absorbed_mortality_mult": "Healthcare Aid's mortality line, read only outside the Demographics rule's "
                                            "Full setting, where state mortality shows it",
+    "state_demog_absorbed_birth_rate_mult": "the Church's answer on families; the Demographics tab shows births",
     "country_colonial_*_effectiveness_add": "the Colonial Empire tab's Colonial Programs rows, each program's term "
                                             "(the Anti-Colonial Policy's hypocrite tax on them)",
     # The treaty articles that scale with the partners (owner, 2026-12-22)
@@ -786,6 +789,8 @@ NOT_A_ROW = {
     "state_tariff_export_add": "Tariffs Forgone on Exports' own line, and the Organizations window",
     "country_infamy_generation_mult": "Pledged to Peace's own line, and the Organizations window",
     "country_improve_relations_speed_mult": "Standing Consultation's own line, and the Organizations window",
+    "country_war_support_casualties_mult": "the League for Peace's own lines, and the Organizations window",
+    "country_te_renounced_plays_bool": "Promise to Open No War's own line: a bool has no figure",
     "country_war_support_battles_decrease_mult": "Condemned by the Church's own line, and the Organizations window",
     # A league for a cause: its members, its campaigns and the tide (te_io_mod_lg*, xlg*, t*)
     "country_enactment_success_chance_law_*_add": "the leagues' own lines, and the law panel's enactment",

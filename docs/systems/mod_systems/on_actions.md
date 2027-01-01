@@ -12,6 +12,7 @@ The mod uses 70 on-action files under `common/on_actions/`; the index below list
 |------|---------|-----------|
 | `extra_on_actions.txt` | Central hub: pulse wiring, dynamic modifiers, immediate triggers, company cleanup | Mixed |
 | `te_construction_market_on_actions.txt` | Construction-market site re-placement on diplomatic/territorial and building-lifecycle changes, plus its yearly heartbeat | Mixed |
+| `te_first_days_on_actions.txt` | `on_game_started_after_lobby`: shows on the first, second and tenth day what would wait for the first monthly pulse ([First Days of a Game](first_days.md)) | Immediate |
 | `headlines.txt` | "World first" tech notifications (`on_acquired_technology`) | Immediate |
 | `law_events_on_actions.txt` | Law enactment checkpoint events (advance/debate/stall) | Immediate |
 | `amendment_on_actions.txt` | Temporary-amendment expiry follow-up events (`on_amendment_timeout`) | Immediate |

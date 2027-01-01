@@ -797,9 +797,13 @@ te_io_why_joint = {
 		if = {
 			limit = {
 				scope:te_io_o = { te_io_jp_done = no }
-				gold_reserves <= 0
 			}
-			add = -40
+			# By degree as its debt grows, as for a space agency.
+			add = {
+				value = te_io_sa_means
+				subtract = 1
+				multiply = 40
+			}
 		}
 		# A canal is for those with ships to send through it.
 		if = {
@@ -1834,6 +1838,11 @@ te_io_op_need = {
 			}
 			add = 15
 		}
+		# The league for peace campaigns only in a country at war by its own doing.
+		else_if = {
+			limit = { scope:te_io_o = { te_io_is_peace = yes } }
+			add = 15
+		}
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 10 }
@@ -2050,9 +2059,13 @@ te_io_op_cost = {
 		limit = {
 			scope:te_io_o.var:te_io_mt = 5
 			scope:te_io_o = { te_io_is_league = yes }
-			gold_reserves <= 0
 		}
-		add = -60
+		# By degree as its debt grows, as for a space agency.
+		add = {
+			value = te_io_sa_means
+			subtract = 1
+			multiply = 60
+		}
 	}
 	# Two years of changing over to it.
 	else_if = {

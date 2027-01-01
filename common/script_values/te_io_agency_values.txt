@@ -170,7 +170,8 @@ te_io_sa_check_ratio = {
 
 # ---- who pays what ------------------------------------------------------------------
 # How much of its share an AI's debt leaves it: all of it in surplus or owing under half its credit limit (sr_ai_space_debt_line), less in
-# proportion from there, and nothing at the limit or in default. Not by its gold: half the countries of 2026 have none and can pay. Scope: country.
+# proportion from there, and nothing at the limit or in default. Not by its gold: half the countries of 2026 have none and can pay.
+# Also for a joint project (te_io_jp_level), the Red Cross's appeals (te_io_rc_giving) and a league's campaigns (te_io_op_cost). Scope: country.
 te_io_sa_means = {
 	value = 0
 	if = {
