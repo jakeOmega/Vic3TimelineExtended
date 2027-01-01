@@ -89,10 +89,10 @@ te_io_pm_month = {
 				debug_log = "TE_ORGANIZATIONS long_peace members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
-		# The war it campaigns against is over.
+		# The war it campaigns against is over, and no warheads are left to campaign against.
 		if = {
 			limit = {
-				var:te_io_ad ?= { NOT = { has_variable = te_io_pm_w } }
+				var:te_io_ad ?= { te_io_pm_cause = no }
 			}
 			var:te_io_ad = { save_scope_as = te_io_c }  # REVIEWED 2027-01-01 (tooltip_walk_new): the limit above tests it
 			every_in_list = {

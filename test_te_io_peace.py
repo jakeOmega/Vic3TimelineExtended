@@ -42,7 +42,7 @@ class SeatTest(unittest.TestCase):
     def test_the_windows_figures_are_the_modifiers(self):
         shown = {name: float(re.search(r"multiply = ([\d.]+)$", flat(block(LEAGUE_VALUES, f"te_io_show_{name}")).rstrip(" }")).group(1))
                  for name in ("6_3", "push_3", "push_25")}
-        self.assertEqual(figure("te_io_mod_lg5", "country_legitimacy_base_add"), shown["6_3"])
+        self.assertEqual(figure("te_io_mod_lgl", "country_legitimacy_base_add"), shown["6_3"])
         self.assertEqual(figure("te_io_mod_xlg5", "country_prestige_mult"), -shown["push_3"] / 100)
         for field in ("country_war_support_casualties_mult", "state_pop_support_movement_anti_war_mult"):
             self.assertEqual(figure("te_io_mod_xlg5", field), shown["push_25"] / 100)
@@ -67,9 +67,26 @@ class WarTest(unittest.TestCase):
         self.assertIn("NOT = { is_subject_of = scope:te_io_pm_tt }", attack)
 
     def test_a_campaign_needs_a_war_its_target_opened_and_ends_with_it(self):
-        self.assertIn("has_variable = te_io_pm_w", block(LEAGUE_TRIGGERS, "te_io_lg_target"))
+        self.assertIn("te_io_pm_cause = yes", block(LEAGUE_TRIGGERS, "te_io_lg_target"))
         self.assertIn("te_io_act_end = yes", block(EFFECTS, "te_io_pm_month"))
         self.assertIn("is_war_participant = ROOT.var:te_io_pm_w", WAR_SUPPORT)
+
+    def test_warheads_are_a_cause_for_a_campaign_too(self):
+        cause = block(TRIGGERS, "te_io_pm_cause")
+        self.assertIn("has_variable = te_io_pm_w", cause)
+        self.assertIn("nd_is_armed = yes", cause)
+        # An armed country that has opened no war holds the seat, and can be a target all the same.
+        target = flat(block(LEAGUE_TRIGGERS, "te_io_lg_target"))
+        self.assertIn("te_io_pm_cause = yes } trigger_else = { te_io_lg_holds = no }", target)
+        self.assertIn("var:te_io_ad ?= { te_io_pm_cause = no }", flat(block(EFFECTS, "te_io_pm_month")))
+
+    def test_the_unarmed_members_strengthen_the_taboo(self):
+        taboo = code("common/script_values/nuclear_taboo_values.txt")
+        part = block(VALUES, "te_io_pm_taboo")
+        self.assertIn("nd_is_armed = no", part)
+        self.assertIn("max = nd_taboo_league_cap", part)
+        self.assertIn("value = te_io_pm_taboo", block(taboo, "nd_taboo_part_league_value"))
+        self.assertIn("global_var:nd_tb_league", block(taboo, "nd_taboo_target_sum"))
 
     def test_a_second_war_outlasts_the_first(self):
         self.assertIn("var:te_io_pm_w ?= { has_war_with = scope:te_io_pm_us }", block(EFFECTS, "te_io_pm_war_note"))
