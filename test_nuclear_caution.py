@@ -73,6 +73,18 @@ class TestNuclearCaution(unittest.TestCase):
             for field in FIELDS:
                 self.assertNotRegex(body, rf"(?m)^\t{field}\s*=", name)
 
+    def test_pacts_without_a_direction_are_asked_for_the_treatys_countries(self):
+        """An alliance or defensive pact asked for its source_country logs an error and reads as absent (seen in game)."""
+        text = (ROOT / "common/scripted_triggers/nuclear_caution_triggers.txt").read_text(encoding="utf-8-sig")
+        body = text.split("\nnd_wf_protected_by_bomb = {")[1].split("\n}")[0]
+        mutual, guarantee = body.split("any_scope_treaty = {")[1:]
+        self.assertIn("has_type = defensive_pact", mutual)
+        self.assertNotIn("source_country", mutual.split("#")[0])
+        for side in ("first_country", "second_country"):
+            self.assertIn(f"SIDE = {side}", mutual)
+        self.assertIn("te_md_is_guarantee = yes", guarantee)
+        self.assertIn("SIDE = source_country", guarantee)
+
     def test_shares_are_as_agreed(self):
         table = model.table()
         self.assertEqual(sorted(table), sorted(AGREED))

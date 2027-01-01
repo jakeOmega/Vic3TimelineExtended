@@ -125,24 +125,32 @@ nd_wf_protected_by_bomb = {
 		save_temporary_scope_as = nd_wf_target
 		OR = {
 			nd_has_armed_guarantor_against = { AGAINST = scope:nd_wf_self }
+			# An alliance or a defensive pact has no direction, so the two countries are the
+			# treaty's; asked for a source_country, such an article logs an error (seen in
+			# game, 2027-01-01). A guarantee protects its target alone.
 			any_scope_treaty = {
 				any_scope_article = {
 					OR = {
 						has_type = alliance
 						has_type = defensive_pact
-						te_md_is_guarantee = yes
 					}
-					OR = {
-						nd_wf_armed_party = { SIDE = source_country }
-						nd_wf_armed_party = { SIDE = target_country }
-					}
+				}
+				OR = {
+					nd_wf_armed_party = { SIDE = first_country }
+					nd_wf_armed_party = { SIDE = second_country }
+				}
+			}
+			any_scope_treaty = {
+				any_scope_article = {
+					te_md_is_guarantee = yes
+					nd_wf_armed_party = { SIDE = source_country }
 				}
 			}
 		}
 	}
 }
 
-# Treaty article scope; expects scope:nd_wf_self and scope:nd_wf_target.
+# Treaty or treaty article scope; expects scope:nd_wf_self and scope:nd_wf_target.
 nd_wf_armed_party = {
 	$SIDE$ = {
 		nd_believed_armed = yes
