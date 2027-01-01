@@ -1,7 +1,8 @@
 # Laptop game: cease-fire lines after the edge-case fixes, one game, about 40 minutes
 
 Settles items 1 and 3 to 8 of `docs/testing/cease-fire-playtest.md`, "Questions for the next game". Item 2, whether the AI offers, needs a long run.
-**Don't launch before the coordinator says the turn is ours.**
+**Run 2027-01-01 on d4be51c5.** Results: `docs/testing/cease-fire-playtest.md`, "The game of 2027-01-01". Step 8 came too late: France had won. To stage it again,
+sign for Sardinia as soon as Savoy is occupied.
 
 Four wars are staged in the February 1836 save: France on Sardinia (for the island), Austria on Sardinia (for Savoy, a war of its own), Russia on Persia
 (for Tabriz), and Greece on the Ottomans with Britain behind it. Sardinia also gets a line with Tuscany, of the same people.
