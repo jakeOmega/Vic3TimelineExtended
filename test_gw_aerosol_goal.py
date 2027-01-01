@@ -238,6 +238,22 @@ class CountryTest(unittest.TestCase):
         del world.vars["gw_aerosol_effort"]
         self.assertEqual(world.number("gw_aerosol_sets_wanted"), 0)
 
+    def test_with_the_switch_off_an_ended_month_is_owed_too(self):
+        """Live play: repealed before the country's own day and adopted again before the 1st."""
+        world = World(3.0, {"gw_g_aerosol_target": 1.0}, {"gw_aerosol_injection_policy": 1}, switch=False,
+                      given={"gdp": PER_DEGREE, "gw_aerosol_world_capacity": 2.0, "gw_aerosol_target": 1.0})
+        _fly(world)
+        flying = world.number("gw_aerosol_sets_wanted")
+        self.assertAlmostEqual(flying, 500)
+        del world.vars["gw_aerosol_injection_policy"]
+        world.given["gw_aerosol_world_capacity"] = 0                         # nobody else flies
+        self.assertAlmostEqual(world.number("gw_aerosol_sets_wanted"), flying)
+        del world.vars["gw_aerosol_effort"]
+        self.assertEqual(world.number("gw_aerosol_sets_wanted"), 0)
+        step = _text(EFFECTS).split("gw_aerosol_goal_step_effect = {\n", 1)[1].split("\n}", 1)[0]
+        self.assertIn("\n\tevery_country = {\n\t\tlimit = { gw_policy_aerosol_injection_active = yes }\n"
+                      "\t\tset_variable = { name = gw_aerosol_effort", step)   # outside the switch
+
     def test_the_step_stores_and_drops_the_effort(self):
         step = _text(EFFECTS).split("gw_aerosol_goal_step_effect = {\n", 1)[1].split("\n}", 1)[0]
         store = step.index("name = gw_aerosol_effort value = gw_aerosol_effort_value")

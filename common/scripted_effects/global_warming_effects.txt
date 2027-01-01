@@ -677,7 +677,7 @@ gw_aerosol_update_mask_effect = {
 
 # ---- The temperature to hold (te_geoengineering_politics_on) ----------------
 # gw_aerosol_goal_values.txt has the rule. All of it is inert with the switch
-# off.
+# off but gw_aerosol_effort, which the last month's goods are bought for.
 #
 #   country  gw_aerosol_goal          1 to 6, the goal in half degrees
 #            gw_aerosol_wind          the share of its capacity a wind-down has left
@@ -766,8 +766,9 @@ gw_aerosol_refresh_pref_effect = {
 	}
 }
 
-# After the target is stored: where the world settles, each class's effort, and
-# then every deployer's month. Scope: any (gw_aerosol_update_mask_effect)
+# After the target is stored: where the world settles, each class's effort, each
+# deployer's share (with the switch off too), and then every deployer's month.
+# Scope: any (gw_aerosol_update_mask_effect)
 gw_aerosol_goal_step_effect = {
 	if = {
 		limit = { te_geoengineering_politics_on = yes }
@@ -778,19 +779,24 @@ gw_aerosol_goal_step_effect = {
 		gw_aerosol_store_effort_effect = { N = 4 ABOVE = 2.006 AT = 1.994 }
 		gw_aerosol_store_effort_effect = { N = 5 ABOVE = 2.506 AT = 2.494 }
 		gw_aerosol_store_effort_effect = { N = 6 ABOVE = 3.006 AT = 2.994 }
-		# Each deployer's share, kept until the next step, and dropped a step after
-		# the policy ended: the month it last flew is still to be paid for.
-		every_country = {
-			limit = { gw_policy_aerosol_injection_active = yes }
-			set_variable = { name = gw_aerosol_effort value = gw_aerosol_effort_value }
+	}
+	# Each deployer's share, kept until the next step, and dropped a step after
+	# the policy ended: the month it last flew is still to be paid for. With the
+	# switch off too, or ending it after the haze is counted and adopting it again
+	# before the next count would fly free.
+	every_country = {
+		limit = { gw_policy_aerosol_injection_active = yes }
+		set_variable = { name = gw_aerosol_effort value = gw_aerosol_effort_value }
+	}
+	every_country = {
+		limit = {
+			has_variable = gw_aerosol_effort
+			NOT = { gw_policy_aerosol_injection_active = yes }
 		}
-		every_country = {
-			limit = {
-				has_variable = gw_aerosol_effort
-				NOT = { gw_policy_aerosol_injection_active = yes }
-			}
-			remove_variable = gw_aerosol_effort
-		}
+		remove_variable = gw_aerosol_effort
+	}
+	if = {
+		limit = { te_geoengineering_politics_on = yes }
 		if = {
 			limit = { month = 0 }
 			gw_aerosol_objections_year_effect = yes

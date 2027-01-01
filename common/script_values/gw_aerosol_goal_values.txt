@@ -282,10 +282,14 @@ gw_aerosol_own_effort = {
 }
 
 # This month's share, for the step to store: its class's effort, or what a
-# wind-down has left of it.
+# wind-down has left of it. With the switch off, the share every deployer flies.
 gw_aerosol_effort_value = {
 	value = 0
 	if = {
+		limit = { te_geoengineering_politics_on = no }
+		add = gw_aerosol_own_effort
+	}
+	else_if = {
 		limit = { gw_aerosol_goal_now = 1 has_global_variable = gw_g_aerosol_effort_1 }
 		add = global_var:gw_g_aerosol_effort_1
 	}
