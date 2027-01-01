@@ -858,7 +858,7 @@ The consistency walk already covered this pair, so a country that arrived at it 
 
 ## Government Types: No Modifiers, First Match Wins
 
-A `common/government_types/` entry carries only `transfer_of_power`, `possible`, ruler/heir titles, `new_leader_on_reform_government` and the two `on_*government_type_change` hooks, and **no modifier block** (true of all 444 vanilla types). A per-combination effect has to live on a law, an amendment or a static modifier; the government type only names the result and picks the succession. Resolution appears to be **first match in load order**: vanilla puts `gov_papal_commune` first in `05_council_republics.txt` because `gov_soviet_republic` would also match. That is inferred rather than tested in-game. Vanilla's `0*_` files load before mod files named with letters, so order a family most-specific-first with a catch-all last, and key mod types on a mod law so no vanilla type competes (`timeline_extended_governments.txt`: Noble Commonwealth before Patrician Council, `gov_collective_governance` last). A mod type for a *vanilla* law (a tag-specific ruler title) has to load before vanilla's generic types instead, so its file's name sorts before theirs (§ "Load Order", fact 2): `00_te_byzantium_government_types.txt` loads after `00_chiefdoms.txt` and before `01_monarchies.txt`. Each hereditary one excludes regencies (`has_gov_regency = no`), or it takes vanilla's regency types' place; unread in game (`docs/testing/country-names-playtest.md`, Byzantium).
+A `common/government_types/` entry carries only `transfer_of_power`, `possible`, ruler/heir titles, `new_leader_on_reform_government` and the two `on_*government_type_change` hooks, and **no modifier block** (true of all 444 vanilla types). A per-combination effect has to live on a law, an amendment or a static modifier; the government type only names the result and picks the succession. Resolution appears to be **first match in load order**: vanilla puts `gov_papal_commune` first in `05_council_republics.txt` because `gov_soviet_republic` would also match. That is inferred rather than tested in-game. Vanilla's `0*_` files load before mod files named with letters, so order a family most-specific-first with a catch-all last, and key mod types on a mod law so no vanilla type competes (`timeline_extended_governments.txt`: Noble Commonwealth before Patrician Council, `gov_collective_governance` last). A mod type for a *vanilla* law (a tag-specific ruler title) has to load before vanilla's generic types instead, so its file's name sorts before theirs (§ "Load Order", fact 2): `00_te_byzantium_government_types.txt` loads after `00_chiefdoms.txt` and before `01_monarchies.txt`. Each hereditary one excludes regencies (`has_gov_regency = no`), or it takes vanilla's regency types' place; unread in game (`docs/testing/country-names-playtest.md`, Byzantium). **A country may match no type at all**: vanilla has none for a monarchy of tier `city_state` outside Europe, so Kuwait, Qatar and six island realms of the 2026 start opened with no government type and no ruler title (read in a save: the country has no `government=` line). A ruler's title is written before the name, so a character's own name must leave it out ("King King Charles III").
 
 ## Industry-Ban Triggers for New Buildings
 
@@ -3044,7 +3044,7 @@ Script values (`common/script_values/`) evaluate mathematical expressions with t
 - `sr_has_space_program`, `sr_has_running_milestone`
 
 **`wonder_triggers.txt`** — Wonder building checks:
-- `state_is_in_recognized_continent`, `continent_has_no_building_of_type`, `building_unique_per_owner_potential`
+- `state_is_in_recognized_continent`, `continent_has_no_building_of_type`, `building_unique_per_owner_potential`, `te_wonder_not_elsewhere`
 
 **`combined_arms_triggers.txt`** — Combat unit classification:
 - `combat_unit_is_infantry_group`, `combat_unit_is_artillery_group`, `combat_unit_is_cavalry_group`, etc.
@@ -7424,11 +7424,13 @@ him needs `set_character_immortal = yes`, as vanilla's history files give Franci
 his day lives 30 to 180 days more (`GUARANTEED_SURVIVABILITY_DAYS_*`). Stalin died in March 1950 in a 1946 test game this way. The 1946
 start keeps everyone born by 1892 this way until the year they really died (`te_late_start_lives_on`).
 
-## `country_cannot_join_power_bloc_bool` Does Nothing: `country_leverage_resistance_add` Keeps a Country Out of Blocs
+## Keep a Country Out of Blocs With Both `country_cannot_join_power_bloc_bool` and `country_leverage_resistance_add`
 
-Nothing in vanilla or the mod reads the bool (1.15.3); it only tells the player. Joining, being invited and the treaty article all ask for
+Vanilla never reads the bool (1.15.3), so for an ordinary bloc it only tells the player. Joining, being invited and the treaty article all ask for
 leverage, so a large `country_leverage_resistance_add` (1,000 in the 1946 start's `te_ecw_four_powers`) does the work. Script that puts a
-country in a bloc doesn't ask for leverage and still can. Found on 2026-12-27; not yet watched in a game.
+country in a bloc doesn't ask for leverage and still can. A Diplomatic Framework asks for no leverage and reads the bool (`te_df_may_enter`). Don't test
+`modifier:country_leverage_resistance_add` for it: every country has 250, 500, 750 or 1,000 by rank and 25 for each million people, so
+"under 500" shut out every minor power and above (2026-12-31).
 
 ## A Define the Engine Refuses Takes What Follows in Its Block With It
 

@@ -353,7 +353,7 @@ te_io_si_shield = {
 }
 
 # ---- the AI -------------------------------------------------------------------------
-# A member moves that the one a hostile network was found in go. Scope: organization, saved as te_io_o, idle, with
+# A member moves that the one a hostile network was found in go, unless they are good friends. Scope: organization, saved as te_io_o, idle, with
 # scope:te_io_mover.
 te_io_si_ai_cut = {
 	if = {
@@ -370,7 +370,7 @@ te_io_si_ai_cut = {
 			save_scope_as = te_io_c
 			save_scope_as = te_io_subj
 		}
-		te_io_motion = { M = 4 }
+		te_io_ai_expel = { BELOW = 50 }
 	}
 }
 

@@ -1,0 +1,66 @@
+﻿# Events from little-known laws and acts (docs/systems/mod_systems/annals.md)
+
+on_yearly_pulse_country = {
+	on_actions = {
+		te_annals_yearly
+	}
+}
+
+on_monthly_pulse_country = {
+	on_actions = {
+		te_annals_monthly
+	}
+}
+
+# One year in four, one of those whose conditions are met. Each is marked as it is sent and has no trigger of its own, so what
+# is counted is what arrives (the harvest, te_annals.5 and .6, comes of an answer)
+te_annals_yearly = {
+	trigger = {
+		te_annals_ready = yes
+		te_past_start_months = yes
+	}
+	effect = {
+		random = {
+			chance = 25
+			random_list = {
+				10 = {
+					trigger = { te_annals_can_childless = yes }
+					te_annals_take = { IDEA = childless }
+					trigger_event = { id = te_annals.1 days = 20 popup = yes }
+				}
+				20 = {
+					trigger = { te_annals_can_burden = yes }
+					te_annals_take = { IDEA = burden }
+					trigger_event = { id = te_annals.2 days = 20 popup = yes }
+				}
+				10 = {
+					trigger = { te_annals_can_groundnuts = yes }
+					te_annals_take = { IDEA = groundnuts }
+					trigger_event = { id = te_annals.4 days = 20 popup = yes }
+				}
+			}
+		}
+	}
+}
+
+# Remembers for five years that there was a war, and looks in on a health law while it goes through the chamber
+te_annals_monthly = {
+	trigger = { is_player = yes }
+	effect = {
+		if = {
+			limit = { is_at_war = yes }
+			set_variable = { name = te_annals_war_recent value = yes days = 1825 }
+		}
+		if = {
+			limit = {
+				te_annals_ready = yes
+				te_annals_can_clergy = yes
+			}
+			random = {
+				chance = 25
+				te_annals_take = { IDEA = clergy }
+				trigger_event = { id = te_annals.3 popup = yes }
+			}
+		}
+	}
+}

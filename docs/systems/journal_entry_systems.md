@@ -1622,7 +1622,7 @@ Areas (strike): **Strike** (open, while armed with a country we could strike; re
 
 Areas (world): **World Crises** (open, while any crisis runs anywhere, ours included) — a table, one row per crisis, most dangerous first (NUC-14): the issuer's and the target's flags, the stage and the danger, a crisis of ours tinted. Since 2026-12-01 (crisis backers) each row ends in a Back / Withdraw button for the local player (a `te_own_country_only` slot, `nd_world_crisis_back_sgui`, its tooltip rooted on `GetPlayer` per gotcha #24), a crisis we back is tinted lighter (`nd_world_crisis_backing_sgui`), and the hover ends with the crisis's backers; the stage and danger columns are 122 and 142 wide to make room. Hovering a row names both and gives the dispute, the weeks to the deadline (or that the threat is still in transit, or past its deadline), open talks, a guarantor standing with the target, and for a private warning that governments know of it though the public does not (owner, 2026-10-16). The rows are a `datamodel` over `nd_crises`, the issuers' capitals on the panel's global store, each issuer holding its target's capital (`nd_wc_target_cap`); `nd_world_crises_refresh` (`nuclear_crisis_effects.txt`) rebuilds the list and `nd_wc_count` when a crisis opens or closes, at the end of each issuer's weekly tick, and in the world's monthly step, so the panel never sorts the world's countries per frame. Not yet seen in game. Console: `event te_debug_deterrence.3`, option d, opens a private crisis between two other countries.
 
-**Arsenal rows** (the nuclear taboo, since 2026-09-26), at the foot of Forces: warheads held, with the world's estimate and any ceiling tighter than our own (a treaty's, the UN ban's) or the dismantling under way (NUC-12), the ceiling stepper (ops 60/61) with a hint of the size at which restraint groups would ease, each button's hover giving the burden of the bomb and the weekly upkeep at its next size against now (`nd_taboo_ceiling_lowered_value` / `_raised_value`, delivery spec §5.3), Lift the ceiling (62), Dismantle the arsenal (63) and Halt the dismantling (64).
+**Arsenal rows** (the nuclear taboo, since 2026-09-26), at the foot of Forces: warheads held, with the world's estimate and any ceiling tighter than our own (a treaty's, the UN ban's) or the dismantling under way (NUC-12), the ceiling stepper (ops 60/61, one warhead a click; 65/66 on a shift-click, 10% of the ceiling and at least 5) with a hint of the size at which restraint groups would ease, each button's hover giving the burden of the bomb and the weekly upkeep at its next size against now (`nd_taboo_ceiling_lowered_value` / `_raised_value`, delivery spec §5.3), Lift the ceiling (62), Dismantle the arsenal (63) and Halt the dismantling (64).
 
 Op table (repeated in the sgui header and the `.gui` header — keep all three in step):
 
@@ -1637,6 +1637,7 @@ Op table (repeated in the sgui header and the `.gui` header — keep all three i
 | | 62 | lift the arsenal ceiling |
 | | 63 | dismantle the arsenal |
 | | 64 | halt the dismantling |
+| | 65 / 66 | arsenal ceiling down / up by a shift-click's step (10%, at least 5) |
 | | 70 / 71 | Disavow our strikes on / off (rework phase 2) |
 | | 72 / 73 | Strike: previous / next enemy (rework phase 3) |
 | | 74–76 | Strike: mission 1–3 (Cities, Forces, Leadership) |

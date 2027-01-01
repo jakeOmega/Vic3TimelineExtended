@@ -30,18 +30,30 @@ diplomatic_actions/force_become_subject: possible > prestige (2 lines)
 diplomatic_actions/force_become_subject: selectable > power_bloc (1 line)
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > desc = "DIPLOMATIC_ACCEPTANCE_COHESION"
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > desc = "DIPLOMATIC_ACCEPTANCE_LEVERAGE"
+diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > else > min = 0
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > else_if > limit > scope:actor.power_bloc (1 line)
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > else_if > multiply = 2
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > if > add = leverage_threshold_to_invite
+diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > if > limit > "relations(scope:actor)" (4 lines)
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > if > limit > is_in_same_power_bloc (3 lines)
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > if > limit > scope:actor.power_bloc (1 line)
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > if > multiply (2 lines)
+diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > if > value = 0
+diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > if > value = 15
+diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > if > value = 30
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > max = 200
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > multiply = 0.5
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > subtract = 50
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > value = "scope:actor.power_bloc.current_cohesion_number"
 diplomatic_actions/invite_to_power_bloc: ai > accept_score > add > value = "scope:actor.power_bloc.leverage_advantage(root)"
+diplomatic_actions/invite_to_power_bloc: ai > accept_score > if > subtract > desc = "DIPLOMATIC_ACCEPTANCE_COHESION_OF_TARGET"
+diplomatic_actions/invite_to_power_bloc: ai > accept_score > if > subtract > else_if > limit > scope:target_country.power_bloc (1 line)
+diplomatic_actions/invite_to_power_bloc: ai > accept_score > if > subtract > else_if > multiply = 1.5
+diplomatic_actions/invite_to_power_bloc: ai > accept_score > if > subtract > if > limit > scope:target_country.power_bloc (1 line)
+diplomatic_actions/invite_to_power_bloc: ai > accept_score > if > subtract > if > multiply = 2
+diplomatic_actions/invite_to_power_bloc: ai > accept_score > if > subtract > subtract = 50
+diplomatic_actions/invite_to_power_bloc: ai > accept_score > if > subtract > value = "scope:target_country.power_bloc.current_cohesion_number"
 diplomatic_actions/invite_to_power_bloc: possible > power_bloc > leverage_advantage (2 lines)
 diplomatic_actions/join_power_bloc: ai > accept_score > add > if > limit > "power_bloc.current_cohesion_number" <= 20
 diplomatic_actions/join_power_bloc: ai > accept_score > add > if > multiply = 5
@@ -314,6 +326,12 @@ treaty_articles/join_power_bloc: ai > inherent_accept_score > if > add > multipl
 treaty_articles/join_power_bloc: ai > inherent_accept_score > if > add > subtract = 50
 treaty_articles/join_power_bloc: ai > inherent_accept_score > if > add > value = "scope:target_country.power_bloc.current_cohesion_number"
 treaty_articles/join_power_bloc: ai > inherent_accept_score > if > add > value = "scope:target_country.power_bloc.leverage_advantage(scope:source_country)"
+treaty_articles/join_power_bloc: ai > inherent_accept_score > if > if > subtract > desc = "DIPLOMATIC_ACCEPTANCE_COHESION_OF_TARGET"
+treaty_articles/join_power_bloc: ai > inherent_accept_score > if > if > subtract > else_if (2 lines)
+treaty_articles/join_power_bloc: ai > inherent_accept_score > if > if > subtract > if (2 lines)
+treaty_articles/join_power_bloc: ai > inherent_accept_score > if > if > subtract > max = 25
+treaty_articles/join_power_bloc: ai > inherent_accept_score > if > if > subtract > subtract = 50
+treaty_articles/join_power_bloc: ai > inherent_accept_score > if > if > subtract > value = "scope:source_country.power_bloc.current_cohesion_number"
 treaty_articles/join_power_bloc: can_ratify > scope:target_country > power_bloc > leverage_advantage (2 lines)
 treaty_articles/military_access: visible = {}
 treaty_articles/money_transfer: ai > inherent_accept_score > else > if > add > divide = 100

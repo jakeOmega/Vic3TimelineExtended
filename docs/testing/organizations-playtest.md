@@ -166,9 +166,11 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     an independence war or a country that only joined. Two years after such a war `cause_gone` follows. If great powers live under sanctions most of the time, shorten `te_sx_war_days`.
 67. Sanctions beside a treaty (2026-12-31): a start whose country holds investment rights or a trade privilege and is under `te_sx_lay` from the same partner still has the embargo two months on
     (no `lost` line). If it is gone, the engine ends embargoes by a rule script can't waive: end the treaty in the start instead.
-68. Shared space agencies (2027-01-01), an AI game past Guided Missiles: `debug.log` has some `founded` of purpose 10 and, years later, `agency_milestone`. None founded: raise the 40 in `te_io_ai_found`.
+68. Motions to expel (2027-01-01), an AI game of 20 years or more: `debug.log` has some `TE_ORGANIZATIONS expel_moved`, never the same member of the same organization twice within five years of a refusal.
+    None at all means the AI weighs the cost too heavily: raise the 0 in `te_io_ai_move`'s `te_io_ai_expel`.
+69. Shared space agencies (2027-01-01), an AI game past Guided Missiles: `debug.log` has some `founded` of purpose 10 and, years later, `agency_milestone`. None founded: raise the 40 in `te_io_ai_found`.
     Nobody but great powers alone in the race: lower the 15 in `te_io_why_agency`.
-69. The host leaves or is annexed with a milestone half done: `agency_host` names another member, which has a Space Program the same month and the same progress within two (`sr_progress_<m>` against
+70. The host leaves or is annexed with a milestone half done: `agency_host` names another member, which has a Space Program the same month and the same progress within two (`sr_progress_<m>` against
     `te_io_sap_<m>`). Progress back at 0: its entry opened after the copy was given, so give it again in `te_io_sa_count`.
-70. A member with a program of its own joins: the program is gone, its milestones' entries close with no report of a lost program, and no event of failure comes.
-71. A milestone: the members' parts of its reward (`te_io_saq_<m>`) add up to 1, and each has its modifier once, also a year later and after a revolution in one of them.
+71. A member with a program of its own joins: the program is gone, its milestones' entries close with no report of a lost program, and no event of failure comes.
+72. A milestone: the members' parts of its reward (`te_io_saq_<m>`) add up to 1, and each has its modifier once, also a year later and after a revolution in one of them.

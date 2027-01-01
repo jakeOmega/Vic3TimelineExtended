@@ -11,6 +11,18 @@ te_china_1946_both_fight = {
 	c:CHI ?= { has_war_with = c:PCN }
 }
 
+# Country scope: this is the China of the day, so it has no China left to form (common/country_formation). The Nationalists until they
+# are left with Formosa, and the Communists once they hold the mainland.
+te_ls_is_china = {
+	OR = {
+		AND = {
+			c:CHI ?= this
+			NOT = { has_variable = te_china_1946_on_the_island }
+		}
+		has_variable = te_china_1946_holds_the_mainland
+	}
+}
+
 # Any scope: both stand, and are neither at war with each other nor on opposite sides of a diplomatic play
 te_china_1946_quiet = {
 	te_china_1946_both_stand = yes

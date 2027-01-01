@@ -49,6 +49,13 @@ year: that screen names countries before ranks are worked out, so a name that wa
 `gui/00_te_late_start_selection_screen.gui` takes the "Unique Journal Entries" list off that screen: vanilla fills it by country tag,
 whatever the year, and offered the Soviet Union the Russian Revolution. It is a copy of vanilla's template without the list.
 
+## Nations to form
+
+`common/country_formation/` decides what the Nation Formation tab offers. `zz_te_late_start_formations.txt` holds the AI back from unions
+until 1966. `zz_te_late_start_hidden_formations.txt` takes out what made no sense in 1946: a country's own name under another tag, a
+neighbor's nation, states of the distant past. A country new to the map may share a culture with a nation it has no claim to, as
+Malaya does with India by its Tamils, and then needs a line there. `test_late_start_formations.py` checks it.
+
 ## People and buildings
 
 `tools/build_economy.py` turns `data/economy/` into populations and buildings.
@@ -193,6 +200,9 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 - The `te_asia46` files (`events/te_asia46_*_events.txt` and beside them): the occupation of Japan and its peace, Kashmir and
   Hyderabad, and the Malayan Emergency. `MLY`, the free Malaya, is a country of its own there.
   [docs/asia_method.md](docs/asia_method.md) has the dates, the AI's weights, the sources and what is a guess.
+- The `te_annals46` files: one-off events from little-known laws and acts, 1946 to 1952, for players alone. They share the main
+  mod's limit of two a campaign (`docs/systems/mod_systems/annals.md`). `FAR`, the Faroe Islands, is a country of its own there.
+  [docs/annals_method.md](docs/annals_method.md) has the dates, the AI's weights and the sources.
 - `events/00_te_late_start_retired_events.txt`, the closed pools at the end of the on_actions file and more flags do
   the same for 116 of vanilla's 2,407 events, from [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).
 

@@ -37,6 +37,8 @@
 #   te_io_ms, te_io_tg   a motion to adopt one: which, and the GDP of the largest member economy
 #   te_io_kd   list: the members asked for their vote on the motion (te_io_ask_struck)
 #   te_io_mw   the country the motion is about
+#   te_io_mb   the member that moved to expel it, none where the rules did (te_io_expel_moved)
+#   te_io_es, te_io_ez   the member it last refused to expel, and the year
 #   te_io_ml, te_io_mc   months left to vote, months until the next motion
 #   te_io_vy, te_io_vn   lists: who voted for and against; te_io_y, te_io_x
 #              their counts
@@ -1841,6 +1843,7 @@ te_io_motion_open = {
 			scope:te_io_mover = { save_scope_as = te_io_c }
 			te_io_vote = { L = te_io_vy N = te_io_y }
 		}
+		te_io_expel_moved = yes
 		if = {
 			limit = { var:te_io_mt = 1 }  # REVIEWED 2026-12-28 (tooltip_walk_new): te_io_motion_kind sets it first
 			te_io_pledges_cast = yes
@@ -1858,6 +1861,51 @@ te_io_motion_open = {
 			te_io_ballot = yes
 		}
 		te_io_motion_check = yes
+	}
+}
+# Moving to expel a member costs relations with it at once, whatever comes of the vote, and it is
+# told who moved it. A vote that the rules ask for has no mover (te_io_put_to_vote names the
+# country itself), and costs nobody this. Scope: organization, saved as te_io_o, its motion set.
+te_io_expel_moved = {
+	if = {
+		limit = {
+			var:te_io_mt = 4  # REVIEWED 2027-01-01 (tooltip_walk_new): te_io_motion_kind sets it first
+			NOT = { scope:te_io_mover = { this = scope:te_io_subj } }
+		}
+		set_variable = { name = te_io_mb value = scope:te_io_mover }
+		scope:te_io_mover = {
+			change_relations = { country = scope:te_io_subj value = te_io_expel_move_relations }
+		}
+		scope:te_io_subj = {
+			if = {
+				limit = { is_player = yes }
+				set_variable = { name = te_io_ev_mb value = scope:te_io_mover }
+				te_io_tell = { MSG = te_io_msg_expel_moved }
+			}
+		}
+		debug_log = "TE_ORGANIZATIONS expel_moved by=[THIS.Var('te_io_mb').GetCountry.GetNameNoFormatting] member=[THIS.Var('te_io_mw').GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+# An AI member weighs moving to expel scope:te_io_subj: not one it has relations of $BELOW$ or better
+# with, nor one the members refused to expel lately, and not where no split of the undecided would
+# carry it, since moving costs it relations either way. Scope: organization, saved as te_io_o, idle.
+te_io_ai_expel = {
+	if = {
+		limit = {
+			te_io_spared_lately = no
+			scope:te_io_mover = { "relations(scope:te_io_subj)" < $BELOW$ }
+		}
+		te_io_motion_kind = { M = 4 }
+		te_io_forecast = yes
+		if = {
+			limit = { te_io_margin_best >= 0 }  # REVIEWED 2027-01-01 (tooltip_walk_new): te_io_forecast sets what it reads
+			te_io_forecast_clear = yes
+			te_io_motion = { M = 4 }
+		}
+		else = {
+			te_io_forecast_clear = yes
+			te_io_motion_kind = { M = 0 }
+		}
 	}
 }
 # Whoever promised scope:te_io_subj its vote by treaty casts it, players too: the vote is part
@@ -2162,6 +2210,12 @@ te_io_motion_close = {
 				limit = { var:te_io_mt = 1 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				te_io_tell_applicant = { MSG = te_io_msg_failed }
 			}
+			# The AI doesn't move to expel it again soon (te_io_spared_lately).
+			if = {
+				limit = { var:te_io_mt = 4 }  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
+				set_variable = { name = te_io_es value = scope:te_io_c }
+				set_variable = { name = te_io_ez value = year }
+			}
 		}
 	}
 	te_io_motion_end = yes
@@ -2176,6 +2230,7 @@ te_io_motion_end = {
 	te_io_var_forget = { N = te_io_mg }
 	te_io_var_forget = { N = te_io_ms }
 	te_io_var_forget = { N = te_io_tg }
+	te_io_var_forget = { N = te_io_mb }
 	te_io_votes_clear = yes
 	te_io_ask_over = yes
 	te_io_count = yes
@@ -2187,7 +2242,8 @@ te_io_motion_end = {
 # about (te_io_mw), the votes (te_io_y, te_io_x), the year, whether it carried (te_io_hc) and
 # the list of who voted against (te_io_vn); te_io_hg marks a league's, as a record has no
 # purpose of its own. The country it was about remembers: 5 better
-# with each that voted its way, 5 worse with the rest. Scope: organization, saved as te_io_o,
+# with each that voted its way, 5 worse with the rest, or 10 with each that voted to expel it. Whoever
+# moved that has paid already (te_io_expel_moved). Scope: organization, saved as te_io_o,
 # with scope:te_io_c the country it is about.
 te_io_record = {
 	if = {
@@ -2292,6 +2348,11 @@ te_io_remember = {
 			te_io_remember_list = { L = te_io_vy V = 5 }
 			te_io_remember_list = { L = te_io_vn V = -5 }
 		}
+		else_if = {
+			limit = { var:te_io_mt = 4 }  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
+			te_io_remember_list = { L = te_io_vy V = te_io_expel_vote_relations }
+			te_io_remember_list = { L = te_io_vn V = 5 }
+		}
 		else = {
 			te_io_remember_list = { L = te_io_vy V = -5 }
 			te_io_remember_list = { L = te_io_vn V = 5 }
@@ -2303,7 +2364,10 @@ te_io_remember_list = {
 		limit = { has_variable_list = $L$ }
 		every_in_list = {
 			variable = $L$
-			limit = { NOT = { this = scope:te_io_c } }
+			limit = {
+				NOT = { this = scope:te_io_c }
+				te_io_moved_expulsion = no
+			}
 			change_relations = { country = scope:te_io_c value = $V$ }
 		}
 	}
@@ -2944,7 +3008,7 @@ te_io_ai_move = {
 						}
 						any_in_list = { variable = te_io_m this = scope:te_io_subj }
 					}
-					te_io_motion = { M = 4 }
+					te_io_ai_expel = { BELOW = 0 }
 				}
 			}
 			4 = {

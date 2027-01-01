@@ -310,6 +310,11 @@ te_io_refused_for = {
 	value = year
 	subtract = var:te_io_rz
 }
+# Years since its members last refused to expel one of them (te_io_ez).
+te_io_spared_for = {
+	value = year
+	subtract = var:te_io_ez
+}
 # Years since it was founded.
 te_io_age = {
 	value = year
@@ -569,6 +574,10 @@ te_io_joint_cover = {
 # What a member's relations with the target fall by as it lays the embargo, which stands only
 # while they are Poor or worse: the UN's sanctions do the same (un_embargo_relations_drop).
 te_io_joint_relations = -30
+# What moving to expel a member does to relations with it, at once, and what a vote for it does when
+# the motion is settled.
+te_io_expel_move_relations = -25
+te_io_expel_vote_relations = -10
 
 # What a country thinks of a seat, by its parts. Scope: country, with
 # scope:te_io_c the same country and scope:te_io_o the organization.

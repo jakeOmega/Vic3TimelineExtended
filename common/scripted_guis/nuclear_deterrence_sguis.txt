@@ -32,6 +32,7 @@
 #   62      lift the ceiling              -> nd_taboo_ceiling_lift
 #   63      dismantle the arsenal         -> nd_taboo_dismantle_start
 #   64      halt the dismantling          -> nd_taboo_dismantle_halt
+#   65 / 66 arsenal ceiling down / up by a shift-click's step
 #   70 / 71 Disavow our strikes on / off  -> nd_disavow_strikes
 #   72 / 73 Strike: previous / next enemy -> nd_plan_step_enemy
 #   74..76  Strike: mission 1..3          -> nd_plan_set_mission
@@ -153,7 +154,15 @@ nd_posture_sgui = {
 			nd_taboo_can_lower_ceiling = yes
 		}
 		trigger_else_if = {
+			limit = { exists = scope:op  scope:op = 65 }
+			nd_taboo_can_lower_ceiling = yes
+		}
+		trigger_else_if = {
 			limit = { exists = scope:op  scope:op = 61 }
+			nd_taboo_can_raise_ceiling = yes
+		}
+		trigger_else_if = {
+			limit = { exists = scope:op  scope:op = 66 }
 			nd_taboo_can_raise_ceiling = yes
 		}
 		trigger_else_if = {
@@ -313,10 +322,38 @@ nd_posture_sgui = {
 			}
 		}
 		else_if = {
+			limit = { exists = scope:op  scope:op = 65 }
+			custom_tooltip = {
+				text = nd_taboo_tt_ceiling_lower
+				set_variable = { name = nd_warhead_ceiling value = nd_taboo_ceiling_shift_lowered_value }
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_variable = nd_ai_ceiling_from_review }
+					remove_variable = nd_ai_ceiling_from_review
+				}
+				nd_taboo_refresh_held = yes
+			}
+		}
+		else_if = {
 			limit = { exists = scope:op  scope:op = 61 }
 			custom_tooltip = {
 				text = nd_taboo_tt_ceiling_raise
 				set_variable = { name = nd_warhead_ceiling value = nd_taboo_ceiling_raised_value }
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_variable = nd_ai_ceiling_from_review }
+					remove_variable = nd_ai_ceiling_from_review
+				}
+				nd_taboo_refresh_held = yes
+			}
+		}
+		else_if = {
+			limit = { exists = scope:op  scope:op = 66 }
+			custom_tooltip = {
+				text = nd_taboo_tt_ceiling_raise
+				set_variable = { name = nd_warhead_ceiling value = nd_taboo_ceiling_shift_raised_value }
 			}
 			hidden_effect = {
 				if = {
@@ -420,7 +457,7 @@ nd_posture_sgui = {
 			limit = {
 				exists = scope:op
 				scope:op >= 11
-				scope:op <= 64
+				scope:op <= 66
 			}
 			hidden_effect = {
 				set_variable = nd_posture_click
