@@ -522,13 +522,13 @@ te_crown46.31 = {
 	}
 }
 
-# Greece, three days after George II came home
+# Three days after a king took his throne
 te_crown46.32 = {
 	type = country_event
 	hidden = yes
 
 	immediate = {
-		te_crown46_paul_is_heir = yes
+		te_crown46_settle_the_heir = yes
 	}
 }
 
@@ -539,5 +539,152 @@ te_crown46.33 = {
 
 	immediate = {
 		te_crown46_check = yes
+	}
+}
+
+# Hungary, from July 1946 while the throne is empty, and once more five years after a refusal
+te_crown46.40 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.40.t
+	desc = te_crown46.40.d
+	flavor = te_crown46.40.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): it holds when queued, and a war or Moscow's camp in between ends the matter
+		te_crown46_hungary_may_crown = yes
+	}
+
+	option = {
+		name = te_crown46.40.a
+		default_option = yes
+		if = {
+			limit = { NOT = { has_variable = te_crown46_king_refused } }
+			custom_tooltip = {
+				text = te_crown46_tt_asked_in_five_years
+				set_variable = { name = te_crown46_king_refused value = 1 }
+				set_variable = { name = te_crown46_king_waits value = yes days = 1825 }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = te_late_start_refused_for_good_tt
+				set_variable = { name = te_crown46_king_refused value = 2 }
+			}
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_crown46.40.b
+		te_crown46_write_to_otto = yes
+		te_ls_notice = { TAG = CZH NOTE = habsburg }
+		te_ls_notice = { TAG = YUG NOTE = habsburg }
+		te_ls_notice = { TAG = ROM NOTE = habsburg }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_crown46.40.c
+		custom_tooltip = {
+			text = te_crown46_tt_envoy_goes_north
+			trigger_event = { id = te_crown46.42 days = 120 popup = yes }
+		}
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Hungary, two months after it wrote to Otto
+te_crown46.41 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.41.t
+	desc = te_crown46.41.d
+	flavor = te_crown46.41.f
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): it holds when queued, and a war or Moscow's camp in between ends the matter
+		te_crown46_hungary_may_crown = yes
+	}
+
+	option = {
+		name = te_crown46.41.a
+		trigger = {
+			c:USA ?= {
+				NOT = { has_war_with = ROOT }
+				relations:root >= 0
+			}
+		}
+		te_crown46_otto_is_king = yes
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_ecw_raise_tension = { BY = 5 }
+		te_crown46_objects = { TAG = RUS BY = -20 }
+		add_modifier = { name = te_crown46_holy_crown months = 60 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_crown46.41.b
+		default_option = yes
+		te_crown46_otto_is_king = yes
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_crown46_oath_of_office months = 36 }
+		ai_chance = { base = 8 }
+	}
+}
+
+# Hungary, four months after its envoy went north
+te_crown46.42 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.42.t
+	desc = te_crown46.42.d
+	flavor = te_crown46.42.f
+
+	event_image = { video = "unspecific_signed_contract" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): it holds when queued, and a war or Moscow's camp in between ends the matter
+		te_crown46_hungary_may_crown = yes
+	}
+
+	option = {
+		name = te_crown46.42.a
+		default_option = yes
+		te_crown46_northern_king = yes
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_crown46_objects = { TAG = RUS BY = -10 }
+		add_modifier = { name = te_crown46_stranger_king months = 36 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_crown46.42.b
+		te_crown46_write_to_otto = yes
+		te_ls_notice = { TAG = CZH NOTE = habsburg }
+		te_ls_notice = { TAG = YUG NOTE = habsburg }
+		te_ls_notice = { TAG = ROM NOTE = habsburg }
+		ai_chance = { base = 4 }
 	}
 }

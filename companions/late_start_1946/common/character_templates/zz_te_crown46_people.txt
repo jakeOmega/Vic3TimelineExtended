@@ -1,4 +1,4 @@
-﻿# George II's brother, who followed him in 1947 (events/te_crown46_events.txt)
+﻿# George II's brother, who followed him in 1947, and the last king of Hungary's sons (events/te_crown46_events.txt)
 
 te_crown46_GRE_paul = {
 	first_name = te_crown46_name_paul
@@ -11,4 +11,32 @@ te_crown46_GRE_paul = {
 	ideology = ideology_royalist
 	home_region = STATE_ATTICA
 	traits = { honorable basic_political_operator }
+}
+
+te_crown46_HUN_otto = {
+	first_name = te_crown46_name_otto
+	last_name = te_crown46_name_habsburg
+	historical = yes
+	birth_date = 1912.11.20
+	noble = yes
+	culture = cu:cm_german
+	religion = rel:catholic
+	interest_group = ig_devout
+	ideology = ideology_moderate
+	home_region = STATE_AUSTRIA
+	traits = { tactful basic_political_operator }
+}
+
+te_crown46_HUN_robert = {
+	first_name = te_crown46_name_robert
+	last_name = te_crown46_name_habsburg
+	historical = yes
+	birth_date = 1915.2.8
+	noble = yes
+	culture = cu:cm_german
+	religion = rel:catholic
+	interest_group = ig_devout
+	ideology = ideology_moderate
+	home_region = STATE_AUSTRIA
+	traits = { reserved }
 }

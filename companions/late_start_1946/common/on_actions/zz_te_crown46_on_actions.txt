@@ -3,6 +3,31 @@
 on_monthly_pulse = {
 	on_actions = {
 		te_crown46_month
+		te_crown46_empty_throne_month
+	}
+}
+
+# A kingdom without a king, once the vote of June 1946 is over
+te_crown46_empty_throne_month = {
+	trigger = {
+		game_date >= 1946.7.1
+		game_date < 1966.1.1
+	}
+	effect = {
+		if = {
+			limit = {
+				c:HUN ?= {
+					te_crown46_hungary_may_crown = yes
+					NOT = { has_variable = te_crown46_king_waits }
+					NOT = { var:te_crown46_king_refused ?= 2 }
+				}
+			}
+			c:HUN = {
+				# A refusal sets five years. Otherwise a throne that is still empty is asked about again after one
+				set_variable = { name = te_crown46_king_waits value = yes days = 365 }
+				trigger_event = { id = te_crown46.40 days = 9 popup = yes }
+			}
+		}
 	}
 }
 

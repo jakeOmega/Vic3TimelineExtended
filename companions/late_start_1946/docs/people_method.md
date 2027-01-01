@@ -99,7 +99,7 @@ country: a monarchy as big as Canada has a king, a smaller one a prince, and eve
 - **Left as they are:** Franco (Jefe), Stalin (Premier), Hoxha, Tito, Mao and Choibalsan (Chairman), the Sultan of Morocco, the Bey of Tunis,
   the Hakim of Bahrain. De Gaulle is shown as Prime Minister, which he was as well as head of state. Laos's Prince Phetsarath keeps
   his rank in his name, as his title is Prime Minister. Hungary is a kingdom until the event of February 1, 1946 (`te_crown46.1`),
-  and Tildy is President from then on.
+  and Tildy is President from then on. If it stays one, its ruler is Prime Minister until it gets a king (`te_crown46.40`).
 
 ## Forces: `data/forces/<group>.csv`
 
