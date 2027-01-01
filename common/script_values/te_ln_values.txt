@@ -194,9 +194,25 @@ te_ln_lent_sum = {
 	every_country = {
 		limit = {
 			te_ln_owes = yes
+			is_revolutionary = no
 			var:te_ln_lender ?= scope:te_ln_counted_lender
 		}
 		add = var:te_ln_left
+	}
+}
+# Country scope, a lender (te_ln_lent, last month's count): what it is owed less of than its debtors' payments explain. A
+# debtor annexed by somebody takes its debt with it.
+te_ln_lost_since = {
+	value = var:te_ln_lent
+	subtract = te_ln_lent_sum
+	save_temporary_scope_as = te_ln_counted_lender
+	every_country = {
+		limit = {
+			te_ln_owes = yes
+			is_revolutionary = no
+			var:te_ln_lender ?= scope:te_ln_counted_lender
+		}
+		subtract = var:te_ln_part
 	}
 }
 # Country scope, a debtor that will not pay: 5, and 2 for every 1% of GDP it owes.

@@ -26,7 +26,11 @@ te_ln.1 = {
 	option = {
 		name = te_ln.1.a
 		default_option = yes
-		change_relations = { country = scope:te_ln_debtor value = 10 }
+		# Nothing, where the debt was paid or refinanced while the letter lay on the desk
+		if = {
+			limit = { scope:te_ln_debtor = { te_ln_owes_root = yes } }
+			change_relations = { country = scope:te_ln_debtor value = 10 }
+		}
 		custom_tooltip = {
 			text = te_ln.1.a_tt
 			scope:te_ln_debtor = {
@@ -44,7 +48,10 @@ te_ln.1 = {
 	# A quarter less to pay
 	option = {
 		name = te_ln.1.b
-		change_relations = { country = scope:te_ln_debtor value = 25 }
+		if = {
+			limit = { scope:te_ln_debtor = { te_ln_owes_root = yes } }
+			change_relations = { country = scope:te_ln_debtor value = 25 }
+		}
 		custom_tooltip = {
 			text = te_ln.1.b_tt
 			scope:te_ln_debtor = {

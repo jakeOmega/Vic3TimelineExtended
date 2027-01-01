@@ -47,3 +47,15 @@ te_ln_aid_withdrawn = {
 	notification_type = toast
 	color = bad
 }
+te_ln_debtor_gone = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = bad
+}
+te_ln_nobody_asked = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = bad
+}

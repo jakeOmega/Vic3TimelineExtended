@@ -108,6 +108,20 @@ class MoneyTests(unittest.TestCase):
                  for text in (offer, _block(EFFECTS, "te_ln_sign_aid"))]
         self.assertEqual(*gates)
 
+    def test_aid_treaties_dont_stack_or_end_unpaid(self):
+        """Ten treaties at the least sum would bring ten times the leverage, and a broken promise has a price."""
+        aid = _block(ARTICLES, "te_economic_aid")
+        self.assertIn("no_duplicate_treaty_article = { ARTICLE_TYPE = te_economic_aid }", aid)
+        self.assertRegex(aid, r"on_break = \{\s*if = \{\s*limit = \{ scope:withdrawing_country = scope:article.source_country \}")
+        self.assertRegex(_block(EFFECTS, "te_ln_aid_month"), r"binding_period > 0\s*remaining_binding_period <= 0")
+
+    def test_a_lender_hears_of_a_debtor_that_is_gone(self):
+        """Every other way a balance falls counts the loans again, or is a month's payment."""
+        month = _block(EFFECTS, "te_ln_month")
+        self.assertLess(month.index("te_ln_lost_since"), month.index("te_ln_count_lent"))
+        for name in ("te_ln_record", "te_ln_close", "te_ln_longer", "te_ln_write_off"):
+            self.assertIn("te_ln_count_lent = yes", _block(EFFECTS, name))
+
     def test_a_loan_repays_in_twenty_years(self):
         """The script's own arithmetic, stepped: 240 payments, and the total a level principal gives."""
         left, rate, months = 1_000_000.0, 5.0, _value("te_ln_months")

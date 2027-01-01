@@ -104,6 +104,11 @@ te_ln_pay_off = {
 te_ln_month = {
 	if = {
 		limit = { has_variable = te_ln_lent }
+		# More gone than a month's payments: every other way a loan ends counts it again at once.
+		if = {
+			limit = { te_ln_lost_since >= 1 }
+			post_notification = te_ln_debtor_gone
+		}
 		te_ln_count_lent = yes
 	}
 	if = {
@@ -159,6 +164,7 @@ te_ln_debt_month = {
 # Country scope, a debtor: the lender's answers to a request for better terms (te_ln.1).
 te_ln_longer = {
 	set_variable = { name = te_ln_part value = te_ln_part_longer }
+	var:te_ln_lender ?= { te_ln_count_lent = yes }
 	post_notification = te_ln_terms_longer
 }
 te_ln_write_off = {
@@ -231,6 +237,8 @@ te_ln_aid_month = {
 		}
 		if = {
 			limit = {
+				# One that never bound anybody runs until somebody leaves it, or it would end before its first payment.
+				binding_period > 0
 				remaining_binding_period <= 0
 				te_ln_only_aid = yes
 			}
@@ -334,6 +342,12 @@ te_ln_announce = {
 		else = { remove_variable = te_ln_offer_bp }
 	}
 	debug_log = "TE_LN program [THIS.GetCountry.GetTagName] pledges [THIS.Var('te_ln_pledged').GetValue|0] a year date=[TimeKeeper.GetCurrentDate.GetString]"
+	# Nobody could be asked: the ten years don't begin.
+	if = {
+		limit = { var:te_ln_pledged <= 0 }
+		set_variable = { name = te_ln_program years = 1 }
+		post_notification = te_ln_nobody_asked
+	}
 	remove_variable = te_ln_pledged
 }
 
