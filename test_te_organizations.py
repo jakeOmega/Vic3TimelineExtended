@@ -674,12 +674,26 @@ class HomeSoilTest(unittest.TestCase):
 
 
 class AiRuleTest(unittest.TestCase):
+    def test_an_ai_moves_only_what_the_votes_might_carry(self):
+        for name in ("te_io_ai_motion", "te_io_ai_rule_move"):
+            body = block(EFFECTS, name)
+            self.assertLess(body.index("te_io_forecast = yes"), body.index("te_io_margin_best >= 0"), name)
+            self.assertLess(body.index("te_io_motion_kind = { M ="), body.index("te_io_forecast = yes"), name)
+            self.assertIn("te_io_motion_kind = { M = 0 }", body[body.index("else = {"):], name)
+        dropped = block(EFFECTS, "te_io_ai_rule_move")
+        for var in ("te_io_mr", "te_io_mv", "te_io_mg", "te_io_wx"):
+            self.assertIn(f"te_io_var_forget = {{ N = {var} }}", dropped[dropped.index("else = {"):])
+        # its motions against a country, and embargoes, go through it
+        move = block(EFFECTS, "te_io_ai_move")
+        self.assertNotIn("te_io_motion = { M", move)
+        self.assertEqual(move.count("te_io_ai_motion = { M = 7 }"), 3)
+
     def test_the_rule_an_ai_moves_outlasts_the_draw(self):
         """Its number was saved as a scope in the random_list, so each AI motion on a rule had none (2026 test game, 2026-12-28)."""
         body = block(EFFECTS, "te_io_ai_rule")
         draw, rest = body.split("save_scope_value_as = { name = te_io_rn value = scope:te_io_o.var:te_io_mr }")
         self.assertEqual(re.findall(r"name = te_io_mr value = (\d+)", draw), ["11", "12", "13"])
-        self.assertIn("te_io_rule_move = yes", rest)
+        self.assertIn("te_io_ai_rule_move = yes", rest)
 
     def test_a_motion_that_lost_its_rule_is_dropped(self):
         self.assertRegex(block(EFFECTS, "te_io_rules_fill"),
@@ -896,7 +910,7 @@ class SubjectsTest(unittest.TestCase):
             self.assertNotIn("te_io_can_act", block(EFFECTS, name), name)
 
     def test_one_that_came_with_its_overlord_has_no_say_and_no_price(self):
-        for name in ("te_io_ballot", "te_io_forecast", "te_io_weigh", "te_io_rule_move", "te_io_org_month"):
+        for name in ("te_io_ballot", "te_io_forecast", "te_io_weigh", "te_io_rule_set", "te_io_org_month"):
             self.assertIn("te_io_brought = no", block(EFFECTS, name), name)
         self.assertIn("te_io_brought = no", block(TRIGGERS, "te_io_may_move"))
         self.assertIn("NOT = { te_io_sits_under = { C = $C$ } }", block(TRIGGERS, "te_io_waits"))

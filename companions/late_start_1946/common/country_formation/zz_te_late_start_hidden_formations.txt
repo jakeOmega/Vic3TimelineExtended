@@ -312,6 +312,11 @@ INJECT:NGF = {
 	potential = { always = no }
 }
 
+# Prussia. Only Luxembourg could see it
+INJECT:PRU = {
+	potential = { always = no }
+}
+
 # South German Federation
 INJECT:SGF = {
 	potential = { always = no }

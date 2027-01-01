@@ -154,6 +154,8 @@ te_ls_orgs.5 = {
 		custom_tooltip = te_ls_orgs_stay_out_tt
 		change_relations = { country = c:USA value = -5 }
 		change_relations = { country = c:GBR value = -5 }
+		te_ls_notice = { TAG = USA NOTE = ukusa_refused }
+		te_ls_notice = { TAG = GBR NOTE = ukusa_refused }
 		ai_chance = { base = 1 }
 	}
 }

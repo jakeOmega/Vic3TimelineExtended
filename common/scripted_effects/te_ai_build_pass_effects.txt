@@ -51,6 +51,7 @@ te_ai_build_pass_effect = {
 		te_ai_build_pass_try = { KIND = university }
 		te_ai_build_pass_try = { KIND = highway }
 		te_ai_build_pass_try = { KIND = airport }
+		te_ai_build_pass_try = { KIND = public_housing }
 		if = {
 			limit = {
 				has_variable = te_ai_build_pass_industry
@@ -96,7 +97,7 @@ te_ai_build_pass_try = {
 
 # Country scope: each entry's site, the state its trigger's site rule allows that ranks first, then the level.
 # KIND numbers what te_ai_build_pass_follow reads: 1 a university, 2 a Government Administration, 3 a railway, 4 a
-# power plant, 5 a highway, 6 an airport.
+# power plant, 5 a highway, 6 an airport, 7 public housing.
 te_ai_build_pass_queue_administration = {
 	ordered_scope_state = {
 		limit = {
@@ -170,6 +171,19 @@ te_ai_build_pass_queue_airport = {
 	te_ai_build_pass_queue = { KIND = 6 BUILDING = building_airport }
 }
 
+te_ai_build_pass_queue_public_housing = {
+	ordered_scope_state = {
+		limit = {
+			te_ai_build_pass_public_housing_site = yes
+		}
+		order_by = migration_crowding_ratio
+		position = 0
+		check_range_bounds = no
+		save_scope_as = te_ai_build_pass_site
+	}
+	te_ai_build_pass_queue = { KIND = 7 BUILDING = building_public_housing }
+}
+
 # Country scope: queues one level of $BUILDING$ in the saved site and starts following it.
 te_ai_build_pass_queue = {
 	if = {
@@ -210,6 +224,8 @@ te_ai_build_pass_pending_start = {
 		limit = {
 			NOT = { has_global_variable = te_ai_build_pass_checked }
 			NOT = { var:te_ai_build_pass_pending_kind = 2 }
+			# Nor public housing, last on the list and added after the cohort was first read (2027-01-01).
+			NOT = { var:te_ai_build_pass_pending_kind = 7 }
 			te_ai_build_pass_in_sample = yes
 		}
 		if = {
@@ -232,6 +248,7 @@ te_ai_build_pass_pending_start = {
 			te_ai_build_pass_down_start = { KIND = power_plant }
 			te_ai_build_pass_down_start = { KIND = highway }
 			te_ai_build_pass_down_start = { KIND = airport }
+			te_ai_build_pass_down_start = { KIND = public_housing }
 		}
 		if = {
 			limit = {
@@ -279,6 +296,7 @@ te_ai_build_pass_follow = {
 	te_ai_build_pass_watch_one = { KIND = power_plant BUILDING = building_power_plant }
 	te_ai_build_pass_watch_one = { KIND = highway BUILDING = building_highway }
 	te_ai_build_pass_watch_one = { KIND = airport BUILDING = building_airport }
+	te_ai_build_pass_watch_one = { KIND = public_housing BUILDING = building_public_housing }
 	if = {
 		limit = {
 			has_variable = te_ai_build_pass_pending_kind
@@ -339,6 +357,12 @@ te_ai_build_pass_follow = {
 				}
 				te_ai_build_pass_watch_set = { KIND = airport }
 			}
+			else_if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 7
+				}
+				te_ai_build_pass_watch_set = { KIND = public_housing }
+			}
 			te_ai_build_pass_pending_clear = yes
 		}
 		else_if = {
@@ -391,6 +415,12 @@ te_ai_build_pass_follow = {
 					var:te_ai_build_pass_pending_kind = 6
 				}
 				set_variable = { name = te_ai_build_pass_backoff_airport value = yes days = 365 }
+			}
+			else_if = {
+				limit = {
+					var:te_ai_build_pass_pending_kind = 7
+				}
+				set_variable = { name = te_ai_build_pass_backoff_public_housing value = yes days = 365 }
 			}
 			te_ai_build_pass_pending_clear = yes
 		}

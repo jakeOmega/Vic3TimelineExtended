@@ -643,6 +643,7 @@ te_peg.3 = {
 					is_enacting_law = law_type:law_decentralized_cryptocurrency
 				}
 			}
+			hidden_effect = { te_leg_settle_by_event = { LAW = law_fiat_currency } }
 			cancel_enactment = yes
 		}
 		te_enact_law_checked = { LAW = law_type:law_fiat_currency AS = te_enact_law }

@@ -305,6 +305,8 @@ te_prc_ai_clearance = {
 # great power makes one worth its cost, or there are Pent-up Prices to let down
 # slowly. It keeps the stage it has while that still puts it in a lower price band.
 # Controls start only with nothing pent up. A stage goes when bureaucracy runs out.
+# In peacetime ceilings also stay while letting go would put a country under the
+# Very High band into it.
 te_prc_ai_stage = {
 	value = 0
 	if = {
@@ -350,7 +352,13 @@ te_prc_ai_stage = {
 	else_if = {
 		limit = {
 			te_prc_controlled = yes
-			var:te_prc_pent >= te_prc_ai_pent
+			OR = {
+				var:te_prc_pent >= te_prc_ai_pent
+				AND = {
+					var:te_inflation < te_mon_band_edge_very_high
+					te_prc_paid_at_0 >= te_mon_band_edge_very_high
+				}
+			}
 			te_prc_paid_at_1 >= {
 				value = var:te_inflation
 				add = te_prc_ai_falling

@@ -114,6 +114,14 @@ imperial_federation_act_iron_fist = {
 			text = imperial_federation_act_solidified_tt
 			colonial_solidified_months_value >= colonial_empire_federation_months
 		}
+		# An empire that is letting go isn't a federation (te_self_government_triggers.txt)
+		trigger_if = {
+			limit = { te_sg_runs = yes }
+			custom_tooltip = {
+				text = te_sg_none_promised_tt
+				NOT = { has_variable = te_sg_open }
+			}
+		}
 		# Power and scale
 		country_rank >= rank_value:great_power
 		# colonial_state_count >= 4, written as the count itself so the
@@ -187,6 +195,14 @@ imperial_federation_act_civilizing_mission = {
 		custom_tooltip = {
 			text = imperial_federation_act_solidified_tt
 			colonial_solidified_months_value >= colonial_empire_federation_months
+		}
+		# An empire that is letting go isn't a federation (te_self_government_triggers.txt)
+		trigger_if = {
+			limit = { te_sg_runs = yes }
+			custom_tooltip = {
+				text = te_sg_none_promised_tt
+				NOT = { has_variable = te_sg_open }
+			}
 		}
 		country_rank >= rank_value:great_power
 		any_scope_state = {  # colonial_state_count >= 4, listing the colonies
