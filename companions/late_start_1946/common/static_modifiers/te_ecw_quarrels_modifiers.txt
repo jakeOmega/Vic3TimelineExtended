@@ -261,6 +261,61 @@ te_ecw_chinese_guns = {
 	building_training_rate_mult = 0.1
 }
 
+# The Nationalists on Formosa (te_ecw.99 and .100)
+te_ecw_every_man_on_the_island = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_defense_mult = 0.1
+	country_prestige_mult = -0.05
+}
+
+te_ecw_raids_on_the_coast = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.05
+	country_military_goods_cost_mult = 0.05
+}
+
+te_ecw_americas_war = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = 0.05
+	country_legitimacy_base_add = -5
+}
+
+te_ecw_american_advisers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_defense_mult = 0.1
+	building_training_rate_mult = 0.1
+}
+
+# Japan, and the Americans without its ports (te_ecw.102 and .103)
+te_ecw_sweepers_at_sea = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.03
+	country_legitimacy_base_add = -3
+}
+
+te_ecw_boats_stay_home = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 3
+	country_prestige_mult = -0.03
+}
+
+te_ecw_told_the_diet = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = -0.03
+}
+
+te_ecw_found_out = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_ecw_far_from_any_port = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_army_offense_mult = -0.05
+	country_military_goods_cost_mult = 0.1
+}
+
 te_ecw_brigade_abroad = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	country_prestige_mult = 0.05

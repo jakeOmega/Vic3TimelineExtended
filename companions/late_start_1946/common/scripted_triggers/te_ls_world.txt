@@ -43,6 +43,14 @@ te_ls_knows_of_joining = {
 	scope:te_ls_joined ?= this
 }
 
+# Japan closes its ports to Korea's war: te_ecw.102, te_ls_note_ports_closed
+te_ls_knows_of_japans_ports = {
+	OR = {
+		c:JAP ?= this
+		c:USA ?= this
+	}
+}
+
 # North Korea leaves Moscow's camp: te_ecw.98, te_ls_note_north_left_us, te_ls_note_north_turned_to_us
 te_ls_knows_of_the_north_turning = {
 	OR = {
@@ -143,15 +151,39 @@ te_ls_knows_of_rockets = {
 	}
 }
 
-# te_thaw46.49, te_thaw46.50, te_ls_note_rockets_leave. Washington hears of it with everybody else
+# te_thaw46.49, te_thaw46.50. Washington hears of it with everybody else, and so does Turkey, which learns of its own rockets in January
 te_ls_knows_of_rockets_home = {
 	OR = {
 		c:RUS ?= this
 		c:CUB ?= this
-		AND = {
-			c:TUR ?= this
-			te_thaw46_rockets_in_turkey = yes
-		}
+	}
+}
+
+# te_thaw46.56, te_ls_note_turkey_prints
+te_ls_knows_of_turkeys_rockets = {
+	OR = {
+		c:TUR ?= this
+		c:USA ?= this
+	}
+}
+
+# Poland in October 1956: te_thaw46.60 to .63 and the notices there
+te_ls_knows_of_warsaws_october = {
+	OR = {
+		c:RUS ?= this
+		c:POL ?= this
+		c:HUN ?= this
+		c:CZH ?= this
+		c:ROM ?= this
+		c:GSV ?= this
+	}
+}
+
+# The same, and Yugoslavia
+te_ls_knows_of_warsaws_end = {
+	OR = {
+		te_ls_knows_of_warsaws_october = yes
+		c:YUG ?= this
 	}
 }
 

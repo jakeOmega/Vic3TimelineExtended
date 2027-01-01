@@ -70,6 +70,23 @@ class ThawTest(unittest.TestCase):
         self.assertIn("NOT = { global_var:te_thaw46_hungary ?= 4 }", self.option("te_thaw46.4.b"))
         self.assertIn("\t\t\tglobal_var:te_thaw46_hungary ?= 4", self.option("te_thaw46.4.c"))
 
+    def test_tanks_in_warsaw_keep_budapest_quiet(self):
+        self.assertIn("name = te_thaw46_warsaw_is_held value = yes days = 365", self.body("te_thaw46_tanks_in_warsaw"))
+        self.assertIn("NOT = { has_global_variable = te_thaw46_warsaw_is_held }", self.body("te_thaw46_hungary_can_rise"))
+        days = [int(re.search(rf"id = te_thaw46\.{event} days = (\d+)", self.effects)[1]) for event in (60, 61, 2)]
+        self.assertLess(days[0] + days[1], days[2])
+
+    def test_poland_leaves_only_when_moscow_lets_it(self):
+        self.assertNotIn("te_thaw46_poland_leaves", self.events)
+        self.assertIn("te_thaw46_poland_leaves = yes", self.body("te_thaw46_poland_is_let_go"))
+        for letter, state in (("a", 1), ("c", 1), ("e", 3)):
+            self.assertIn(f"global_var:te_thaw46_poland ?= {state}", self.option(f"te_thaw46.61.{letter}").split("trigger = {")[1].split("}")[0])
+
+    def test_turkey_is_asked_only_about_rockets_it_had(self):
+        home = self.option("te_thaw46.49.a")
+        self.assertRegex(home, r"limit = \{ te_thaw46_rockets_in_turkey = yes \}[^}]*\n?.*id = te_thaw46\.56")
+        self.assertIn("te_thaw46_rockets_in_turkey = yes", self.body("te_thaw46.56"))
+
     def test_the_wall_stands_on_its_conditions_and_not_on_a_date(self):
         self.assertIn("\t\tadd_modifier = { name = te_thaw46_behind_the_wall }\n", self.body("te_thaw46_wall_goes_up"))
         month = re.search(r"^te_thaw46_berlin_month = \{\n(.*?)^\}", self.pulse, re.M | re.S)[1]
