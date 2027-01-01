@@ -104,6 +104,20 @@ te_io_msg_concordat = {
 	color = bad
 }
 
+# A question has come up that the Church's councils may settle, and a council has settled one that touches the world.
+te_io_msg_question = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+te_io_msg_council = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
 # We gave up the law our seat in a league rested on.
 te_io_msg_lapsed = {
 	type = country

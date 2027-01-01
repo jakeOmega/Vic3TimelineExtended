@@ -10,7 +10,7 @@ window, votes and yearly log line, with purpose 5, basis 7, name 501 and emblem 
 are taken. `global_var:te_io_church` is it, and `te_io_is_church = yes` asks an organization.
 
 **Built so far (2026-12-30):** seats by faith, votes by believers, Standing with Rome, concordats, missions and condemning an
-attacker; since 2026-12-31 popes, cardinals and conclaves (below; seen in game the same day, February 1836 to January 1837). **Still to come, agreed by the owner:** the questions of the age. Every
+attacker; since 2026-12-31 popes, cardinals and conclaves (below; seen in game the same day, February 1836 to January 1837). Since 2027-01-01 councils settle the questions of the age (below). Every
 figure is a first proposal. Seen in game on 2026-12-30 (February 1836): the page, Standing, missions and a concordat. Not yet: condemning.
 
 **Files:** `te_io_church_*` in `common/` (`script_values`, `scripted_triggers`, `scripted_effects`, `scripted_guis`),
@@ -52,8 +52,8 @@ stops the day the Papal States fall; it stays for a country without a Standing.
 
 - **Concordat** (`te_io_ch_co`, the year it was signed): a button on the Church's page, not a treaty article, because the pope may hold no country to
   sign with. It needs State Religion or Religious Schools and takes 50 authority. It binds for ten years. Giving up both laws ends it and
-  costs 20, ending it early 15. Once a council has met (`te_io_ch_hold_council`, a global flag, for good) it stands under any law but State Atheism, as after the
-  Second Vatican Council, and takes 10 authority and gives 5 Standing instead of 50 and 10 (`te_io_ch_pact_cost`, `te_io_ch_pact_gain`); 50 is still the least. Nothing in ordinary play sets the flag yet; the questions of the age may. A later start calls the effect in its set-up.
+  costs 20, ending it early 15. Once a council has said that a state can be separate from the Church (`te_io_ch_hold_council`, a global flag, until another says otherwise) it stands under any law but State Atheism, as after the
+  Second Vatican Council, and takes 10 authority and gives 5 Standing instead of 50 and 10 (`te_io_ch_pact_cost`, `te_io_ch_pact_gain`); 50 is still the least. A later start calls the effect in its set-up.
 - **Missions** (`te_io_ch_gf`): a thousandth of GDP a year, until stopped. In the budget's Breakdown
   it is part of Cultural Hegemony's spending.
 - **The AI** signs where its Standing is below 45 or it holds Rome, with 100 authority free (2% a month), and gives to the missions with two years'
@@ -104,3 +104,34 @@ kills him on his date. Any other death comes in through `on_character_death`. Du
 successor doesn't follow him there. With the rule switched off he stays, mortal.
 
 **Not built from the ideas doc:** paying for votes with an obligation, scholars improving schools, extra weight for a Mystic after a great war, a list of past popes.
+
+## Questions of the Age
+
+**Files:** `te_io_question_*` in `common/` (effects, triggers, values, scripted_guis, custom loc, ideologies, static modifiers), `te_io_pope_events.11` and `.12`, `test_te_io_questions.py`.
+The header of the effects file lists every variable.
+
+A council settles one question, and the answer, yes or no, holds in every Catholic country until a council under a later pope gives another.
+
+| | Question | Comes up with | Yes | No |
+|---|---|---|---|---|
+| 1 | Is slavery a sin? | a Catholic country with slavery | Keeping slaves costs 15 Standing | The Devout accept Legacy Slavery |
+| 2 | Can a state be separate from the Church? | Nationalism | Total Separation stops costing Standing, Freedom of Conscience earns 5, the concordat is the lighter one | Both cost more (10 and 5), a concordat needs its laws again |
+| 3 | Do workers have rights the Church defends? | Socialism | No Workers' Rights costs 10, any other earns 5; the Devout draw people from the Trade Unions | The reverse pull |
+| 4 | May a couple plan its family? | Contraceptive Pill | Births down about 5% | Births up about 5%; family planning laws cost 10 |
+| 5 | Can a nuclear war be just? | Nuclear Weapons | The nuclear taboo's target -2.5 at most | +5 at most, and an armed country on a doctrine of compellence or warfighting loses 10 |
+| 6 | May we remake the human body? | Human Augmentation | The Devout stop fighting augmentation | Augmentation beyond healing costs 10 |
+
+- **What an answer is:** an ideology on the Devout (`ideology_te_qu_<q>_<yes|no>`, priority 210, above the group's own), a modifier (`te_io_mod_qu_<q>_<yes|no>`) and a part of
+  Standing (`te_io_qu_st_<q>`, summed in `te_io_why_chcouncil`). `te_io_qu_hold` puts them right each month from what the globals say, so a new Devout, a converted country or a revolution's winner needs nothing of its own.
+- **The taboo** hears question 5 through `nd_taboo_part_church_value`: `nd_taboo_rank_weight` of the Catholic countries, 5 at most, halved and negative for a yes. It is a part of the monthly target, so it moves the score over years.
+- **Calling one** (`te_io_qu_month`): 3% a month, two years after the start at the earliest and eight after the last council. Six times in ten the pope takes the question his temper holds dear, if it is open
+  (`te_io_qu_row_dear`). He doesn't call one to hear the answer there already is. A player whom the pope rules calls them himself, from the question's line on the page.
+- **The vote** takes a year. A cardinal says yes with a chance of 25, 50 or 75 by his camp (turned round for question 5), moved by his country's laws (`te_io_qu_home_<q>`) and 15 by the pope's word.
+  Three in four of a country's cardinals follow it; Soft Power wins 15% of the others. An empty chair stops the clock. A tie goes to the pope.
+- **Starts:** answers are globals, so a start sets `te_io_qu_a_<q>` (1 yes, 2 no) and, if it likes, `te_io_qu_y_<q>` (the year) before there is a Church. Without a year any pope may reopen it.
+  `te_io_ch_hold_council` sets the answer to question 2.
+
+**Adding a question:** give it the next number, add `te_io_qu_watch = { Q = 7 }` to `te_io_qu_month`, and run `test_te_io_questions.py`. It names each piece still missing: when the question comes up, what countries
+want, what the answers do to Standing, the two ideologies and modifiers, and five texts. The page, the events, the vote and the teardown need nothing.
+
+Every figure is Claude's, not confirmed by the owner.

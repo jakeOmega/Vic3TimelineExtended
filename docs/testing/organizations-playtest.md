@@ -165,3 +165,6 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     an independence war or a country that only joined. Two years after such a war `cause_gone` follows. If great powers live under sanctions most of the time, shorten `te_sx_war_days`.
 67. Sanctions beside a treaty (2026-12-31): a start whose country holds investment rights or a trade privilege and is under `te_sx_lay` from the same partner still has the embargo two months on
     (no `lost` line). If it is gone, the engine ends embargoes by a rule script can't waive: end the treaty in the start instead.
+68. Questions of the age (2027-01-01), a new 1836 game run by the AI for 40 years: `debug.log` has a `council_open` and, twelve months later, a `council_closed` every ten to fifteen years, with both
+    answers among them. After one, a Catholic country's Devout show the answer among their ideologies once, and its modifier is in the list once.
+69. The organizations rule switched off after an answer: within a month no `te_io_mod_qu_*` modifier, no `ideology_te_qu_*` on a Devout and no `te_io_qu_*` global is left.
