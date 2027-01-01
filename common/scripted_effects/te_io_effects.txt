@@ -225,6 +225,7 @@ te_io_org_month = {
 		te_io_name_capital = yes
 	}
 	te_io_lg_month = yes
+	te_io_pm_month = yes
 	te_io_rc_month = yes
 	te_io_jp_month = yes
 	te_io_si_month = yes
@@ -1017,6 +1018,11 @@ te_io_name_pick = {
 	else_if = {
 		limit = { te_io_is_league = yes }
 		set_variable = { name = te_io_nm value = var:te_io_lg }
+		# 605 is the Holy Alliance's.
+		if = {
+			limit = { var:te_io_lg = 5 }
+			set_variable = { name = te_io_nm value = 6 }
+		}
 	}
 	else_if = {
 		limit = { te_io_is_relief = yes }
@@ -1627,6 +1633,7 @@ te_io_refresh = {
 			var:te_io_v_xlg2 <= 0
 			var:te_io_v_xlg3 <= 0
 			var:te_io_v_xlg4 <= 0
+			var:te_io_v_xlg5 <= 0
 		}
 		remove_variable = te_io_v_seat
 	}

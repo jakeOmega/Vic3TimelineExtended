@@ -42,6 +42,7 @@ until the next month, and three of four conclaves ended on the first ballot. Not
 |---|---|---|
 | `te_io_pope_rules` | A week after a conclave the pope's country is ruled by him, a character script made (`te_io_po_make`). `create_character` might refuse `age`, or the seat go to another | In `te_io_po_born`, leave out `age`; if the seat is lost, create him with `ruler = yes` |
 | `te_io_joint_built` | Two days after a joint project is finished, the building stands in the host's land. `create_building` might honor a building's `possible`, which the organizations rule closes | In `te_io_jp_alone`, let a host with `te_io_jpc` through and set that before `te_io_jp_raise` |
+| `te_io_congress` | Two days after both sides came to a peace congress, the play is gone and the two are not at war. Nobody has seen `end_play` on a crisis before its war | In `te_io_pm_come`, end it with `resolve_play_for` for the side attacked, after taking its demands away |
 | `te_io_backers` | A day after a member answered a call, it stands on the target's side of the play. Once a game for one with no part in the play (`undecided=0`), once for a neighbor that was still undecided in it (`undecided=1`) | `add_target_backers` refuses it: have `te_io_answer` wait and use `join_war` when the war starts |
 
 **Passed, twice in each of three games** (read from the full logs on 2026-12-28; staged attack on Paraguay, March 1947): a day
@@ -168,3 +169,6 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 68. Questions of the age (2027-01-01), a new 1836 game run by the AI for 40 years: `debug.log` has a `council_open` and, twelve months later, a `council_closed` every ten to fifteen years, with both
     answers among them. After one, a Catholic country's Devout show the answer among their ideologies once, and its modifier is in the list once.
 69. The organizations rule switched off after an answer: within a month no `te_io_mod_qu_*` modifier, no `ideology_te_qu_*` on a Devout and no `te_io_qu_*` global is left.
+70. The league for peace (2027-01-01), a new 1836 game run by the AI for 40 years: some AI countries found one, mostly lesser powers (`census` lines with cause 5), no member opens a play, and
+    `debug.log` has a few `congress_called` with both `congress_kept` and `congress_refused` after them. More than half kept means the AI comes too readily: lower the 50 in `te_io_pm_yes`.
+71. A campaign of the league for peace in an attacker: its war support breakdown has a line The League for Peace in the war it opened and not in others, and both are gone the month after the war.

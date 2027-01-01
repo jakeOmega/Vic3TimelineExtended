@@ -194,6 +194,50 @@ te_io_mod_xlg4 = {
 	country_enactment_success_chance_law_freedom_of_conscience_add = 0.1
 	country_enactment_success_chance_law_total_separation_add = 0.1
 }
+# The league for peace: a member's seat, a campaign in a country that opened a war (te_io_pm_tire takes its war support
+# as well), the bond every member is under, and the honor of a long peace, a hundredth for each year (te_io_pm_honor).
+te_io_mod_lg5 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 3
+	state_pop_support_movement_anti_war_mult = 0.25
+	interest_group_ig_intelligentsia_approval_add = 1
+	interest_group_ig_armed_forces_approval_add = -2
+	country_war_support_casualties_mult = 0.1
+}
+te_io_mod_xlg5 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+	state_pop_support_movement_anti_war_mult = 0.25
+	country_war_support_casualties_mult = 0.25
+}
+te_io_mod_pmb = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_te_renounced_plays_bool = yes
+}
+te_io_mod_pmh = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.01
+}
+# After a peace congress: who came and settled, who stayed away, and its host either way.
+te_io_pm_kept = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+	interest_group_ig_armed_forces_approval_add = -2
+}
+te_io_pm_refused = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+	interest_group_ig_intelligentsia_approval_add = -2
+	country_war_support_casualties_mult = 0.15
+}
+te_io_pm_hosted = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.1
+}
+te_io_pm_failed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+}
 # Our part of our leagues' campaigns: pounds a week.
 te_io_mod_lgc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds

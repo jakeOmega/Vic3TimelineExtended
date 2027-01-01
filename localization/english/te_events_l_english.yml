@@ -7178,6 +7178,7 @@
  te_io_events.1.d_def:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for common defense, and asks us to take a place in it."
  te_io_events.1.d_jp:0 "[SCOPE.sCountry('te_io_fo').GetName] proposes to build a great work together with other countries and share what it gives by what each has paid. It asks us to take a seat and a part of the bill."
  te_io_events.1.d_lg:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that share one of our laws, to win it a place in the rest of the world, and asks us to take a seat in it."
+ te_io_events.1.d_pm:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that promise to open no wars and to help settle other people's, and asks us to make the same promise."
  te_io_events.1.d_rc:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a society to nurse the wounded of every army and send help wherever disaster strikes. It asks us to take a seat beside friends and rivals alike."
  te_io_events.1.d_std:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded a union whose members keep the same standards, and asks us to take a place in it."
  te_io_events.1.d_trd:0 "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for trade among its members, and asks us to take a place in it."
@@ -7195,6 +7196,25 @@
  te_io_events.2.d:0 "[SCOPE.sCountry('te_io_att').GetName] has moved against [SCOPE.sCountry('te_io_target').GetName], with whom we share an organization for common defense. Its members are asked to stand with the one attacked."
  te_io_events.2.f:0 "The telegram quoted the charter's fifth article in full, then asked for an answer by morning."
  te_io_events.2.t:0 "An Ally Calls"
+
+#
+# TE_IO_PEACE_EVENTS
+#
+ te_io_peace_events.1.a:0 "Send the invitations."
+ te_io_peace_events.1.b:0 "It is not our quarrel."
+ te_io_peace_events.1.d:0 "[SCOPE.sCountry('te_io_att').GetName] has made demands of [SCOPE.sCountry('te_io_target').GetName], and it could come to war. The members of our league for peace look to us to invite both to a congress."
+ te_io_peace_events.1.f:0 "\"The hall is ours from Tuesday, and the hotel will keep the two delegations on separate floors. I have written both invitations in the same words, on the same paper, so that neither can complain of the other's. They need your signature.\""
+ te_io_peace_events.1.t:0 "A Crisis the League Could Settle"
+ te_io_peace_events.2.a:0 "We will take our seat at the table."
+ te_io_peace_events.2.b:0 "We have nothing to discuss."
+ te_io_peace_events.2.d:0 "[SCOPE.sCountry('te_io_pm_host').GetName] invites us and [SCOPE.sCountry('te_io_pm_other').GetName] to a congress of the league for peace. If both sides come, all demands are dropped and there is no war. If either stays away, the congress is over before it begins."
+ te_io_peace_events.2.f:0 "Arrangements agreed for the hall: a round table, so that nobody sits at its head. Two doors, opened at the same moment. No flags. The interpreters to be paid by the host, and to be searched by both sides."
+ te_io_peace_events.2.t:0 "An Invitation to the Congress"
+ te_io_peace_events.3.a:0 "So that is settled."
+ te_io_peace_events.3.d_failed:0 "[SCOPE.sCountry('te_io_pm_away').GetName] sent nobody to the congress, so there was nothing to settle and the crisis goes on."
+ te_io_peace_events.3.d_kept:0 "Both [SCOPE.sCountry('te_io_att').GetName] and [SCOPE.sCountry('te_io_target').GetName] came to the congress. The demands are dropped, and the crisis is over."
+ te_io_peace_events.3.f:0 "The caretaker's report lists forty chairs returned to the school next door, two inkwells broken, and one pair of gloves, left on the table, which nobody has claimed."
+ te_io_peace_events.3.t:0 "How the Congress Ended"
 
 #
 # TE_IO_POPE_EVENTS

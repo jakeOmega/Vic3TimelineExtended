@@ -677,6 +677,10 @@ te_io_pick_sgui = {
 				te_io_lg_pick_cause = { C = 4 }
 			}
 			else_if = {
+				limit = { scope:op = 65 }
+				te_io_lg_pick_cause = { C = 5 }
+			}
+			else_if = {
 				limit = { scope:op = 31 }
 				te_io_pick_region = { R = 1 }
 			}

@@ -1075,6 +1075,7 @@ Each cause has a rival:
 | The Republic | Presidential or Parliamentary Republic | The Old Order |
 | A Godly State | Theocracy, or State Religion with Religious Schools, for one faith | Separation |
 | Separation of Faith and State | Freedom of Conscience or Total Separation | A Godly State |
+| Peace | None: they have opened no war for ten years | None |
 
 A country that gives up the law loses its seat. The Holy Alliance of Russia,
 Austria and Prussia stands from the start of an 1836 game.
@@ -1091,6 +1092,23 @@ likelier to pass everywhere else, up to 15%. At 90% the cause is won: the
 league closes, and for ten years its members have 10% more prestige, or up to
 30% for the longest seated. A league that began with over 60% of the world only
 guards what it has.
+
+The league for peace works differently. Its members can't start a diplomatic
+play or join the side that started one, though they may defend themselves and
+others. Leave it before you attack; once you open a war you can't return until
+ten years after it ends. At home the Intelligentsia approve, the Armed Forces
+resent the seat, and losses in a war cost you more war support.
+
+- **Congresses.** When one country makes demands of another, a league of three
+  or more members can invite both to a congress, once a year at most. If both
+  come, the crisis ends with nothing gained and a five-year truce. Whoever stays
+  away loses prestige and war support. You may be asked to host, which earns 10%
+  prestige if it works and costs 5% if it doesn't.
+- **Campaigns.** The league campaigns only in a country fighting a war it
+  opened. Its people tire of that war sooner.
+- **The long peace.** After ten years without a war between great powers, each
+  member has 1% more prestige, rising by 1% a year to 15%. Such a war starts the
+  count again.
 
 ### The Red Cross
 

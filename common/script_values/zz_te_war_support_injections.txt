@@ -177,6 +177,20 @@ war_support_from_journal_entries = {
 		}
 	}
 
+	# ---- The league for peace (te_io_peace_values.txt) ----
+	# Its campaign in a country that opened a war, in the war on that target alone.
+	if = {
+		limit = {
+			var:te_io_v_xlg5 ?= { this > 0 }
+			exists = var:te_io_pm_w
+			scope:war = { is_war_participant = ROOT.var:te_io_pm_w }
+		}
+		add = {
+			value = te_io_pm_tire
+			desc = "WAR_SUPPORT_TE_PEACE_CAMPAIGN"
+		}
+	}
+
 	# ---- Covert warfare: an enemy comms-disruption operation runs against us ----
 	# Same "am I the target" idiom as covert_warfare_on_actions.txt, narrowed to
 	# an attacker fighting in this war. Operation phase lives on the attacker's

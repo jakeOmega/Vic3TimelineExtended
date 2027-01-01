@@ -213,3 +213,51 @@ te_io_msg_leak_ours = {
 	notification_type = feed
 	color = bad
 }
+
+# The war that a league for peace campaigned against is over.
+te_io_msg_war_over = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# Two great powers are at war: a league for peace counts its years again.
+te_io_msg_great_war = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+# Ten years without a war between great powers.
+te_io_msg_long_peace = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# A fellow member has called a peace congress.
+te_io_msg_congress = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# Both sides came, and the crisis is over.
+te_io_msg_congress_kept = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# One side stayed away.
+te_io_msg_congress_failed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}

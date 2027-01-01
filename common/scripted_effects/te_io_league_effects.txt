@@ -38,7 +38,7 @@ te_io_lg_draft = {
 		set_variable = { name = te_io_lg_0 value = var:te_io_lg_w }
 	}
 }
-# Its emblem by its cause: the helmet, the ballot box, the dove, the quill. Scope: organization, a draft.
+# Its emblem by its cause: the helmet, the ballot box, the dove (peace has it too), the quill. Scope: organization, a draft.
 te_io_lg_emblem = {
 	if = {
 		limit = { var:te_io_lg ?= 1 }
@@ -49,7 +49,12 @@ te_io_lg_emblem = {
 		set_variable = { name = te_io_em value = 14 }
 	}
 	else_if = {
-		limit = { var:te_io_lg ?= 3 }
+		limit = {
+			OR = {
+				var:te_io_lg ?= 3
+				var:te_io_lg ?= 5
+			}
+		}
 		set_variable = { name = te_io_em value = 3 }
 	}
 	else = {
@@ -139,6 +144,10 @@ te_io_lg_ai_pick = {
 			}
 			set_variable = { name = te_io_lg_k value = 4 }
 		}
+		1 = {
+			trigger = { te_io_lg_ai_open = { C = 5 } }
+			set_variable = { name = te_io_lg_k value = 5 }
+		}
 	}
 }
 
@@ -224,6 +233,7 @@ te_io_lg_month = {
 	if = {
 		limit = {
 			te_io_is_league = yes
+			te_io_is_peace = no
 			var:te_io_ad ?= {
 				is_country_alive = yes
 				te_io_lg_holds = yes
@@ -408,6 +418,10 @@ te_io_lg_zero = {
 	set_variable = { name = te_io_v_xlg3 value = 0 }
 	set_variable = { name = te_io_v_xlg4 value = 0 }
 	set_variable = { name = te_io_v_lgc value = 0 }
+	set_variable = { name = te_io_v_lg5 value = 0 }
+	set_variable = { name = te_io_v_xlg5 value = 0 }
+	set_variable = { name = te_io_v_pmb value = 0 }
+	set_variable = { name = te_io_v_pmh value = 0 }
 }
 te_io_lg_seat = {
 	if = {
@@ -416,6 +430,12 @@ te_io_lg_seat = {
 		te_io_lg_take = { N = lg2 C = 2 V = te_io_power_6 }
 		te_io_lg_take = { N = lg3 C = 3 V = te_io_power_6 }
 		te_io_lg_take = { N = lg4 C = 4 V = te_io_power_6 }
+		te_io_lg_take = { N = lg5 C = 5 V = te_io_power_6 }
+		te_io_lg_take = { N = pmh C = 5 V = te_io_pm_honor }
+		if = {
+			limit = { scope:te_io_o = { te_io_is_peace = yes } }
+			set_variable = { name = te_io_v_pmb value = 1 }
+		}
 		if = {
 			limit = {
 				te_io_brought = no
@@ -435,6 +455,7 @@ te_io_lg_struck = {
 		te_io_lg_take = { N = xlg2 C = 2 V = te_io_lg_push }
 		te_io_lg_take = { N = xlg3 C = 3 V = te_io_lg_push }
 		te_io_lg_take = { N = xlg4 C = 4 V = te_io_lg_push }
+		te_io_lg_take = { N = xlg5 C = 5 V = te_io_lg_push }
 	}
 }
 te_io_lg_take = {
@@ -456,6 +477,10 @@ te_io_lg_put = {
 	te_io_apply = { N = xlg3 }
 	te_io_apply = { N = xlg4 }
 	te_io_apply = { N = lgc }
+	te_io_apply = { N = lg5 }
+	te_io_apply = { N = xlg5 }
+	te_io_apply = { N = pmb }
+	te_io_apply = { N = pmh }
 	te_io_lg_since = { C = 1 }
 	te_io_lg_since = { C = 2 }
 	te_io_lg_since = { C = 3 }
@@ -523,6 +548,10 @@ te_io_lg_teardown = {
 		te_io_var_forget = { N = te_io_lg_j_3 }
 		te_io_var_forget = { N = te_io_lg_j_4 }
 		te_io_var_forget = { N = te_io_lg_k }
+		te_io_var_forget = { N = te_io_pm_y }
+		te_io_var_forget = { N = te_io_pm_w }
+		te_io_var_forget = { N = te_io_ev_pa }
+		te_io_var_forget = { N = te_io_ev_pb }
 		if = {
 			limit = { has_modifier = te_io_lg_victor }
 			remove_modifier = te_io_lg_victor
