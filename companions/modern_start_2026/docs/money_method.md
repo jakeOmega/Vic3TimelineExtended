@@ -17,6 +17,8 @@ and goes into `common/scripted_effects/te_modern_start_central_bank_table.txt`.
   known by now, but nobody expected them on January 1, so they aren't used.
 - **Venezuela, Iran and both Sudans open above 50**, where the main mod's hyperinflation crisis begins. They are spared it for
   a year (`te_mon_hyper_cooldown`), so that it isn't the first thing a player sees.
+- **January's prices are forgotten in April.** The main mod measures goods against their average, which it takes from the first month, when
+  they are too dear. Until April it takes it anew (`te_modern_start_prices_settle`, [growth_by_country.md](growth_by_country.md)).
 - A country the IMF has no figure for takes a neighbor's or a guess, and `note` says so.
 
 ## Interest rates

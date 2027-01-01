@@ -1,7 +1,25 @@
 ﻿# The 2026 start's money and treasuries: set again after one month and after three, checked after two, and logged through the first year
+on_monthly_pulse_country = {
+	on_actions = {
+		te_modern_start_prices_settle
+	}
+}
+
 on_monthly_pulse = {
 	on_actions = {
 		te_modern_start_economy_month
+	}
+}
+
+# The main mod measures a country's prices against their own average, which it takes from the first month. Until April it takes it anew,
+# because January's prices are not yet the market's (te_modern_start_forget_opening_prices)
+te_modern_start_prices_settle = {
+	trigger = {
+		game_date < 2026.4.1
+		has_variable = te_basket_seeded
+	}
+	effect = {
+		te_modern_start_forget_opening_prices = yes
 	}
 }
 
@@ -36,6 +54,14 @@ te_modern_start_economy_month = {
 			set_global_variable = { name = te_modern_start_treasuries_last value = 1 }
 			# China's credit went from 4,733M on February 1 to 11,557M on April 1 in the sixth test game
 			te_modern_start_budget_treasuries = yes
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_prices_checked }
+				game_date >= 2026.6.15
+			}
+			set_global_variable = { name = te_modern_start_prices_checked value = 1 }
+			te_modern_start_prices_selfcheck = yes
 		}
 		te_modern_start_economy_log_budgets = yes
 		te_modern_start_economy_log_money = yes
