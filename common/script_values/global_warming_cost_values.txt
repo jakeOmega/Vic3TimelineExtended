@@ -6,22 +6,84 @@
 #
 # Each value is the scaling value je_global_warming declares a cost modifier at
 # (scaling_modifiers_while_active), and the modifier's one money field is
-# country_expenses_add = 1, so it is the WEEKLY cost: gdp is a year's, so a
-# share of GDP a year is divided by 52 (scripting_best_practices.md, "Expense
-# Scaling with GDP"). Same shape as the Family Policy upkeep
-# (te_demog_ms_cost_*, te_demog_measure_values.txt).
+# country_expenses_add = 1, so it is the WEEKLY cost.
 #
-# Scope: country.
+# Scope: country, unless noted.
 # ============================================================================
 
-# Renewable Investment (renewable_investment_cost_modifier): 0.5% of GDP a
-# year. It replaced the forced plant subsidies the policy used to carry, whose
-# bill moved with every plant's losses; this one is fixed and shows in the
-# Budget Breakdown under Climate Policy. In the range of the Family Policy
-# measures (0.1-0.5%), below a mid-size nuclear arsenal (up to 2%).
+# Renewable Investment (renewable_investment_cost_modifier), since 2026-12-31 (the
+# owner: real costs, not shares of GDP; it was 0.5% of GDP a year). Two bills:
+# the treasury pays Renewable Energy Plants a tenth of the value of the
+# electricity they sell, at the price where they sell it, and pays home heating
+# grants by the head. A country without plants pays only the grants.
 gw_renewable_investment_cost_value = {
-	value = gdp
-	multiply = 0.005
-	divide = 52
+	value = gw_renewable_subsidy_value
+	add = gw_heating_grants_value
+	min = 0
+}
+
+# The subsidy a week: a tenth of the plants' sales.
+gw_renewable_subsidy_value = {
+	value = gw_renewable_power_sales
+	multiply = 0.1
+	min = 0
+}
+
+# The grants a week: 50 pounds for each million people.
+gw_heating_grants_value = {
+	value = total_population
+	divide = 1000000
+	multiply = 50
+	min = 0
+}
+
+# The plants' sales a week. The entry's monthly pulse stores the count
+# (te_gw_renewable_sales), policy or not, so the declared value above doesn't walk
+# the states every few days and the adopt tooltip has its figure; until the first
+# pulse it is counted live.
+gw_renewable_power_sales = {
+	value = 0
+	if = {
+		limit = { has_variable = te_gw_renewable_sales }
+		add = var:te_gw_renewable_sales
+	}
+	else = { add = gw_renewable_power_sales_now }
+}
+
+gw_renewable_power_sales_now = {
+	value = 0
+	every_scope_state = {
+		limit = { has_building = building_renewable_energy_plant }
+		add = gw_state_renewable_power_sales
+	}
+	min = 0
+}
+
+# State scope. The methods mirror their electricity in a script-only state
+# modifier, which follows staffing, shortages and throughput, the policy's own
+# +20% included. Electricity is sold in its own state, so the price is the state's,
+# 30 pounds at base; pricier and cheaper are each clamped
+# (scripting_best_practices.md, "Is it signed below base price?").
+gw_state_renewable_power_sales = {
+	value = modifier:state_te_renewable_power_add
+	multiply = 30
+	multiply = {
+		value = 1
+		add = gw_state_electricity_pricier
+		subtract = gw_state_electricity_cheaper
+		min = 0
+	}
+	min = 0
+}
+
+gw_state_electricity_pricier = {
+	value = 0
+	sg:electricity ?= { add = state_goods_pricier }
+	min = 0
+}
+
+gw_state_electricity_cheaper = {
+	value = 0
+	sg:electricity ?= { add = state_goods_cheaper }
 	min = 0
 }

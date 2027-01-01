@@ -316,6 +316,18 @@ nuclear_program_is_proliferating = {
 	}
 }
 
+# Country scope: a programme an event may push on (nuclear_weapon_events.18
+# options b and c): not one frozen by a treaty, a crisis or a ceiling, nor one
+# being disarmed. Funding isn't asked for, since a crash effort may start one.
+# Britain's gained 12 points in a freeze (1946 test game, 2026-12-31).
+nuclear_program_may_advance = {
+	nuclear_program_has_programme = yes
+	has_variable = nuclear_weapon_program_progress
+	has_variable = nuclear_weapons_program_funding
+	NOT = { modifier:country_nuclear_program_pause_bool = yes }
+	NOT = { modifier:country_nuclear_disarmament_bool = yes }
+}
+
 # Country scope: does the funding gain progress at all this week? Funded, and
 # free of a pause and a disarmament: the Focus rows' months
 # (nd_display_proj_months_*, extra_script_values.txt) are 0 otherwise, as the

@@ -515,13 +515,14 @@ over the last three years. As a member you can settle your own vote beforehand w
 Oppose Its Entry or Back Its Entry.
 
 Cohesion starts low, near 25 for a new union of six, and grows slowly: with the
-years the members have spent together (up to 30), with the share of them on a common
-currency, and with the average legitimacy of all their governments. Each member
-costs half a point. A Shared Threat adds up to 20: a strong outsider that fights a
-member or a member's neighbor, or that several members have as a rival. It fades
-over five years once the danger is past. The bloc also outlives a weak leader. It
-stands while the members' combined prestige is that of a major power, and escapes
-the penalty of a weak bloc while it is that of a great power.
+years the members have spent together (up to 30), with the share of them on a
+common currency, and with the average legitimacy of all their governments. Each
+member costs half a point. A Shared Threat adds up to 20: a strong outsider that
+fights a member or attacks a member's neighbor, or that several members have as
+a rival. It fades over five years once the danger is past. The bloc also
+outlives a weak leader. It stands while the members' combined prestige is that
+of a major power, and escapes the penalty of a weak bloc while it is that of a
+great power.
 
 The leader can use Diplomatic
 Alignment, a pact that slowly aligns a country's relations with third parties to

@@ -150,6 +150,13 @@ class SharedThreatTest(unittest.TestCase):
             self.assertNotIn("te_df_", code)
             self.assertNotIn("identity", code)
 
+    def test_who_defends_itself_next_door_frightens_nobody(self):
+        """Modern Day's 2026 game: NATO feared Ukraine, which was at war with Russia on its members' border."""
+        code = bare(text(COMMON / "scripted_triggers/te_shared_threat_triggers.txt"))
+        reach = code.split("te_thr_war_reaches_us = {")[1].split("te_thr_is_our_enemy = {")[0]
+        self.assertNotIn("any_enemy_in_war", reach)
+        self.assertRegex(reach, r"attacker_warleader \?= \{\s*OR = \{\s*this = scope:te_thr_o\s*NOT = \{ has_war_with = scope:te_thr_o \}")
+
 
 class ParseTest(unittest.TestCase):
     def test_the_files_parse_balanced(self):
