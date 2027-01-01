@@ -51,6 +51,13 @@ REPLACE:join_power_bloc = {  # REVIEWED 2026-12-31 (involvement): vanilla's own 
 					text = te_df_may_enter_tt
 					scope:source_country = { te_df_may_enter = yes }
 				}
+				trigger_if = {
+					limit = { scope:source_country = { te_tie_by_leverage = yes } }
+					custom_tooltip = {
+						text = te_tie_article_leverage_tt
+						scope:source_country = { te_tie_not_held = yes }
+					}
+				}
 				custom_tooltip = {
 					text = te_df_article_consent_tt
 					te_df_has_consent = { L = scope:target_country C = scope:source_country }
@@ -152,21 +159,33 @@ REPLACE:join_power_bloc = {  # REVIEWED 2026-12-31 (involvement): vanilla's own 
 					}
 
 					### Cohesion of current Bloc
-					subtract = {
-						desc = "DIPLOMATIC_ACCEPTANCE_COHESION_OF_TARGET"
-						value = "scope:source_country.power_bloc.current_cohesion_number"
-						subtract = 50
+					if = {	# TE: a union's cohesion is low by design
+						limit = { te_df_in_union = yes }
+						subtract = {
+							desc = "DIPLOMATIC_ACCEPTANCE_COHESION_OF_TARGET"
+							value = "scope:source_country.power_bloc.current_cohesion_number"
+							subtract = te_df_ai_fair_cohesion
+							min = -25
+							max = 25
+						}
+					}
+					else = {
+						subtract = {
+							desc = "DIPLOMATIC_ACCEPTANCE_COHESION_OF_TARGET"
+							value = "scope:source_country.power_bloc.current_cohesion_number"
+							subtract = 50
 
-						### Low cohesion is more impactful than high cohesion
-						if = {
-							limit = { scope:source_country.power_bloc = { current_cohesion_number < 20 } }
-							multiply = 2
+							### Low cohesion is more impactful than high cohesion
+							if = {
+								limit = { scope:source_country.power_bloc = { current_cohesion_number < 20 } }
+								multiply = 2
+							}
+							else_if = {
+								limit = { scope:source_country.power_bloc = { current_cohesion_number < 40 } }
+								multiply = 1.5
+							}
+							max = 25
 						}
-						else_if = {
-							limit = { scope:source_country.power_bloc = { current_cohesion_number < 40 } }
-							multiply = 1.5
-						}
-						max = 25
 					}
 				}
 
@@ -201,6 +220,8 @@ REPLACE:join_power_bloc = {  # REVIEWED 2026-12-31 (involvement): vanilla's own 
 					limit = { scope:target_country = { te_df_leads_union = yes } }
 					add = te_df_ai_seat_score
 				}
+				# TE: what it would leave behind in its present bloc, whichever bloc asks
+				add = te_tie_score
 
 				if = {
 					limit = {

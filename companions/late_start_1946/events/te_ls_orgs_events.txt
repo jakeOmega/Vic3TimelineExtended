@@ -1,0 +1,224 @@
+﻿namespace = te_ls_orgs
+
+# The agreement on intelligence of 1946 and GATT (common/scripted_effects/te_ls_orgs.txt; docs/organizations_method.md). The Arab League and the
+# Red Cross stand from day one and need no event.
+
+# The United States, March 5, 1946
+te_ls_orgs.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_orgs.1.t
+	desc = te_ls_orgs.1.d
+	flavor = te_ls_orgs.1.f
+
+	event_image = { texture = "gfx/event_pictures/espionage_dead_drop.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:USA ?= this
+		te_ls_orgs_may_share = yes
+	}
+
+	option = {
+		name = te_ls_orgs.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_orgs_ask_london_tt
+			c:GBR ?= { trigger_event = { id = te_ls_orgs.2 popup = yes } }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_orgs.1.b
+		add_modifier = { name = te_ls_orgs_own_books months = 60 }
+		change_relations = { country = c:GBR value = -10 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Britain, the same day
+te_ls_orgs.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_orgs.2.t
+	desc = te_ls_orgs.2.d
+	flavor = te_ls_orgs.2.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:GBR ?= this
+		te_ls_orgs_may_share = yes
+	}
+
+	option = {
+		name = te_ls_orgs.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_orgs_ukusa_tt
+			c:USA ?= { trigger_event = { id = te_ls_orgs.3 } }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_orgs.2.b
+		add_modifier = { name = te_ls_orgs_own_books months = 60 }
+		change_relations = { country = c:USA value = -10 }
+		c:USA ?= { trigger_event = { id = te_ls_orgs.4 popup = yes } }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Hidden, the United States. An option's tooltip walks its effects, so the founding is done here
+te_ls_orgs.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ls_orgs_found_ukusa = yes
+	}
+}
+
+# The United States, if Britain declines. It decides nothing, so the option only says what has happened
+te_ls_orgs.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_orgs.4.t
+	desc = te_ls_orgs.4.d
+	flavor = te_ls_orgs.4.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_espionage_scandal.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_orgs.4.a
+		default_option = yes
+		custom_tooltip = te_ls_orgs_london_declined_tt
+		ai_chance = { base = 10 }
+	}
+}
+
+# Canada in 1949, Australia and New Zealand in 1956 (te_ls_orgs_ask)
+te_ls_orgs.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_orgs.5.t
+	desc = te_ls_orgs.5.d
+	flavor = te_ls_orgs.5.f
+
+	event_image = { texture = "gfx/event_pictures/foreign_security_advisors.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		te_io_on = yes
+		te_covert_warfare_on = yes
+		c:USA ?= { is_country_alive = yes }
+		c:GBR ?= { is_country_alive = yes }
+	}
+
+	option = {
+		name = te_ls_orgs.5.a
+		default_option = yes
+		if = {
+			limit = { te_io_si_service = no }
+			te_enact_law_checked = { LAW = law_type:law_ministry_of_intelligence_and_security AS = te_enact_law }
+		}
+		custom_tooltip = {
+			text = te_ls_orgs_join_tt
+			trigger_event = { id = te_ls_orgs.6 days = 5 }
+		}
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = te_ls_orgs.5.b
+		custom_tooltip = te_ls_orgs_stay_out_tt
+		change_relations = { country = c:USA value = -5 }
+		change_relations = { country = c:GBR value = -5 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Hidden, the same country, once a new ministry stands. No trigger
+te_ls_orgs.6 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ls_orgs_take_ukusa_seat = yes
+	}
+}
+
+# The United States, January 1, 1948
+te_ls_orgs.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_orgs.7.t
+	desc = te_ls_orgs.7.d
+	flavor = te_ls_orgs.7.f
+
+	event_image = { texture = "gfx/event_pictures/trade_commerce_port.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:USA ?= this
+		te_ls_orgs_may_trade = yes
+	}
+
+	option = {
+		name = te_ls_orgs.7.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_orgs_gatt_tt
+			trigger_event = { id = te_ls_orgs.8 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_orgs.7.b
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		custom_tooltip = {
+			text = te_ls_orgs_no_gatt_tt
+			every_country = {
+				limit = { te_ls_orgs_gatt_first = yes }
+				change_relations = { country = ROOT value = -10 }
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Hidden, the United States, the same day, for the same reason as the third
+te_ls_orgs.8 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ls_orgs_found_gatt = yes
+	}
+}

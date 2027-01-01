@@ -1,0 +1,7 @@
+﻿# Events from little-known laws and acts (common/scripted_triggers/te_annals_triggers.txt)
+
+# The year a generation must have died since (te_dg_wv_lost holds the year of The Lost Generation)
+te_annals_six_years_ago = {
+	value = te_demog_ms_now
+	subtract = 6
+}

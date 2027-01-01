@@ -10,6 +10,11 @@ cancels its base method's per-level workforce exactly and a fixed crew of 1,000 
 available to staff them. Where the base methods' crews differ, the method is split by base
 and hidden when unavailable (Robotic Food Processing, 3D Printed Buildings).
 
+NoCrewTest holds the other end: a building that employs people employs someone on every
+combination, a monument's prestige-only methods aside. The company shipyards' two later
+methods employed nobody (2027-01-01), so a yard that modernized dismissed all 2,000 of a
+level's workers; the Cultural Coalition's statue was the one identity statue with no staff.
+
 TokenCrewTest holds the rule across the whole mod: no combination of a building's methods
 leaves a level 1 to 99 staff, so a new method keeps a real crew a level or hires a flat one.
 FlatCrewTest holds the crews themselves: each runs some combination with no per-level staff
@@ -37,6 +42,7 @@ REPO = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, REPO)
 
 MIN_STAFF = 100  # a level that keeps a crew of its own keeps at least this many
+SCALING = ("workforce_scaled", "level_scaled", "unscaled")
 CREW = 1000      # the flat crew, as pm_ai_managed_fab (owner, 2026-10-16)
 
 # The methods that left a level 10 to 20 staff and took a flat crew (owner, 2026-11-13).
@@ -99,6 +105,17 @@ PARTNERSHIP_BUILDINGS = {
     "building_financial_district",
     "building_company_headquarter",
     "building_company_regional_headquarter",
+}
+# Buildings whose methods take goods and employ nobody by design.
+NO_CREW_EXEMPT = {
+    "building_barrack": "its soldiers come with its battalions, not its methods",
+}
+# A monument's methods for standing there and no more.
+NO_CREW_METHODS = {
+    "pm_monument_prestige_only",
+    "pm_monument_prestige_only_vatican_city",
+    "pm_monument_no_effects",
+    "pm_power_bloc_prestige_only",
 }
 TOKEN_CREW_IGNORED_GROUPS = {
     # The state's clergy (Decentralized Religious Structures keeps 50 a level), not the
@@ -172,6 +189,15 @@ class _Data:
         """The method's flat crew (unscaled)."""
         return self._staff(name, "unscaled")
 
+    def all_staff(self, name):
+        """Everyone the method employs, however the number scales."""
+        return sum(self._staff(name, bucket) for bucket in SCALING)
+
+    def moves_goods(self, name):
+        modifiers = _body(self.pms[name].get("building_modifiers")) or {}
+        return any(k.startswith(("goods_input_", "goods_output_")) and k.endswith("_add")
+                   for bucket in SCALING for block in _blocks(modifiers, bucket) for k in block)
+
     def valid(self, combo):
         chosen = set(combo)
         for name in combo:
@@ -238,6 +264,38 @@ class TokenCrewTest(unittest.TestCase):
                 self.assertIn(building, data.buildings)
                 self.assertTrue(any(0 < sum(data.staff(m) for m in c) < MIN_STAFF
                                     for c in data.combos(building, TOKEN_CREW_IGNORED_GROUPS)))
+
+
+class NoCrewTest(unittest.TestCase):
+    def empty_combos(self, building):
+        """The building's combinations that employ no one, where another of them does or
+        where they take or make goods."""
+        data = _data()
+        combos = data.combos(building)
+        staff = [sum(data.all_staff(m) for m in c) for c in combos]
+        staffed = any(s > 0 for s in staff)
+        return [c for c, s in zip(combos, staff)
+                if s <= 0 and (staffed or any(data.moves_goods(m) for m in c))]
+
+    def test_every_combination_employs_someone(self):
+        data = _data()
+        empty = {}
+        for building in sorted(data.buildings):
+            if building in NO_CREW_EXEMPT:
+                continue
+            for combo in self.empty_combos(building):
+                if not NO_CREW_METHODS & set(combo):
+                    empty.setdefault(" + ".join(combo), []).append(building)
+        self.assertEqual(empty, {}, "these methods employ nobody in these buildings; give them jobs")
+
+    def test_the_exemptions_still_need_it(self):
+        used = set()
+        for building in _data().buildings:
+            combos = self.empty_combos(building)
+            if building in NO_CREW_EXEMPT:
+                self.assertTrue(combos, building)
+            used |= {m for c in combos for m in c}
+        self.assertEqual(NO_CREW_METHODS - used, set())
 
 
 class FlatCrewTest(unittest.TestCase):
