@@ -197,6 +197,7 @@ covert_op_type_running_sgui = {
 	saved_scopes = { op }
 
 	is_shown = {
+		exists = scope:op
 		has_variable_list = iw_ops
 		any_in_list = {
 			variable = iw_ops
