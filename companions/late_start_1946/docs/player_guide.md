@@ -246,7 +246,7 @@ Several of the main mod's systems open with a history behind them.
 | Culture merges | The American, German, Italian and French merges are complete. Yugoslavia's takes about 40 years under its starting laws: Memories of the War slow it by 60%, fading until 1976, and Federal System and Multilingual Federalism by 55% |
 | Air War | Thirteen countries have Air Bases with their wings already formed: 40 wings in the Soviet Union, 30 in the United States, 18 in Britain and six or fewer elsewhere. American and British wings take two years to change over to jets |
 | Rebellions | From February 1946 the Soviet Union faces one in Eastern Galicia and one in Lithuania, and Poland one in Lesser Poland. Until the wars that this start's own events tell are over, no others begin in Greece, Palestine, Luzon, Hyderabad, Tenasserim, Malaya, Kenya and Algeria |
-| Companies | More than eighty companies stand in about 40 countries, and each of those countries has a slot free |
+| Companies | More than eighty companies stand in about 40 countries, and each of those countries has a slot free. A company founded later than 1946 can only be founded at home until the year it really was: the country needs incorporated land in the region of its headquarters. Hyundai, for example, is for the Koreas alone until 1967, and Intel for the United States until 1968 |
 
 The base game's journal entries and events about the nineteenth century are
 closed. Its flu pandemic can't break out before 1957.
