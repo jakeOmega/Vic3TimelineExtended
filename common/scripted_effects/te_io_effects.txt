@@ -1374,24 +1374,6 @@ te_io_activate = {
 	}
 }
 
-# The founder pays for the diplomacy of it, once (te_io_found_cost). Whoever founds one in play calls it after
-# te_io_activate; an organization a start date has, or a companion mod's history opens, costs nothing. Scope: the founder,
-# with scope:te_io_o.
-te_io_found_charge = {
-	if = {
-		limit = { scope:te_io_o = { te_io_founds_dear = yes } }
-		add_modifier = { name = te_io_founding days = normal_modifier_time is_decaying = yes }
-	}
-	else = {
-		add_modifier = { name = te_io_founding_small days = normal_modifier_time is_decaying = yes }
-	}
-	# The figure lags: a player waits before the next, though the seat itself be free (te_io_seat_mark).
-	if = {
-		limit = { is_player = yes }
-		set_variable = { name = te_io_jn value = 1 days = 3 }
-	}
-}
-
 # scope:te_io_c takes a seat in scope:te_io_o.
 te_io_join = {
 	if = {
@@ -1420,6 +1402,24 @@ te_io_seat_mark = {
 	if = {
 		limit = { NOT = { has_variable = te_io_v_seat } }
 		set_variable = { name = te_io_v_seat value = 0 }
+	}
+}
+
+# The founder pays for the diplomacy of it, once (te_io_found_cost). Whoever founds one in play calls it after
+# te_io_activate; an organization a start date has, or a companion mod's history opens, costs nothing. Scope: the founder,
+# with scope:te_io_o.
+te_io_found_charge = {
+	if = {
+		limit = { scope:te_io_o = { te_io_founds_dear = yes } }
+		add_modifier = { name = te_io_founding days = normal_modifier_time is_decaying = yes }
+	}
+	else = {
+		add_modifier = { name = te_io_founding_small days = normal_modifier_time is_decaying = yes }
+	}
+	# The figure lags: a player waits before the next, though the seat itself be free (te_io_seat_mark).
+	if = {
+		limit = { is_player = yes }
+		set_variable = { name = te_io_jn value = 1 days = 3 }
 	}
 }
 
