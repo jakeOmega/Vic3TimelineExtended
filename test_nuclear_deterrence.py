@@ -4062,6 +4062,9 @@ class TestCustody(unittest.TestCase):
         seed = block(ensure, "every_country")
         self.assertIn("civil_war_origin_country ?= scope:nd_ledger_parent", seed)
         self.assertIn("name = nuclear_weapon_stockpile value = 0", seed)
+        # Nor does a merge hand the winner the store the settlement brings.
+        self.assertIn("name = nd_plutonium value = 0", seed)
+        self.assertIn("name = nd_plutonium value = 0", rebel)
         self.assertIn("nd_ledger_create = yes", seed)
 
     def test_the_new_regime_reads_the_record_before_the_settlement(self):
@@ -4096,6 +4099,9 @@ class TestCustody(unittest.TestCase):
         self.assertIn("nd_cw_dismantle_as = { TT = nd_tt_cw_dismantle }", option_body(self.ev, "nuclear_custody.1.c"))
         self.assertIn("default_option = yes", option_body(self.ev, "nuclear_custody.1.a"))
         self.assertIn("nd_cw_roll_split = yes", block(self.ev, "nuclear_custody.1"))
+        # Taken apart, they aren't rebuilt from the store the next week.
+        dismantle = block(self.ce, "nd_cw_dismantle_as")
+        self.assertLess(dismantle.index("remove_variable = nd_plutonium"), dismantle.index("nd_ledger_refresh = yes"))
 
     def test_a_second_outbreak_rolls_its_own_split(self):
         # Two uprisings in one tick open two of these events, which roll into

@@ -843,6 +843,30 @@
   "en": "Both Banks of the River",
   "ja": "川の両岸"
  },
+ "te_meaf46.150.a": {
+  "en": "Hand out the rifles, and sink the ships.",
+  "ja": "ライフルを配り、船を沈めよ。"
+ },
+ "te_meaf46.150.b": {
+  "en": "Save the army. The United Nations will stop them.",
+  "ja": "軍を温存する。国際連合が彼らを止める。"
+ },
+ "te_meaf46.150.d": {
+  "en": "British planes have bombed our airfields for five nights. This morning paratroops came down beside Port Said, and there are warships off the beach. We have trucks full of rifles that could be in the town within the hour. Forty old ships loaded with cement are tied up along the canal, and if we sank them nothing could pass for months. The generals would rather save the army for Cairo.",
+  "ja": "イギリスの航空機は五夜にわたり我が国の飛行場を爆撃しました。今朝、空挺部隊がポートサイドのそばに降下し、沖には軍艦がいます。ライフルを満載したトラックがあり、一時間以内に町に届けられます。セメントを積んだ古い船40隻が運河沿いに係留されており、これを沈めれば数か月は何も通れなくなります。将軍たちは、むしろカイロのために軍を温存したいと考えています。"
+ },
+ "te_meaf46.150.d_israel": {
+  "en": "British planes have bombed our airfields for five nights. This morning paratroops came down beside Port Said, and there are warships off the beach. The army in Sinai is on its way back with Israeli tanks behind it. We have trucks full of rifles that could be in the town within the hour. Forty old ships loaded with cement are tied up along the canal, and if we sank them nothing could pass for months. The generals would rather save the army for Cairo.",
+  "ja": "イギリスの航空機は五夜にわたり我が国の飛行場を爆撃しました。今朝、空挺部隊がポートサイドのそばに降下し、沖には軍艦がいます。シナイの軍は、イスラエルの戦車に追われながら引き返しています。ライフルを満載したトラックがあり、一時間以内に町に届けられます。セメントを積んだ古い船40隻が運河沿いに係留されており、これを沈めれば数か月は何も通れなくなります。将軍たちは、むしろカイロのために軍を温存したいと考えています。"
+ },
+ "te_meaf46.150.f": {
+  "en": "Heard on the stairs of a building near the harbor, on the morning of the landing.\\n\\n\\\"Fill the bath. Fill everything.\\\"\\n\\n\\\"They gave my son a rifle and nobody has shown him how it opens.\\\"\\n\\n\\\"The schoolteacher will. He's doing the whole street, floor by floor.\\\"\\n\\n\\\"I counted eighty of them and then I stopped.\\\"\\n\\n\\\"Is the baker open?\\\"\\n\\n\\\"He's on the roof with the others.\\\"",
+  "ja": "上陸の朝、港に近い建物の階段で聞かれた話し声。\\n\\n「風呂に水を張れ。入れ物は全部満たせ」\\n\\n「うちの息子はライフルを渡されたが、開け方を誰も教えていない」\\n\\n「学校の先生が教えるよ。通り中を、一階ずつ回っている」\\n\\n「80まで数えて、やめた」\\n\\n「パン屋は開いてる？」\\n\\n「皆と一緒に屋根の上だ」"
+ },
+ "te_meaf46.150.t": {
+  "en": "Parachutes over Port Said",
+  "ja": "ポートサイドの落下傘"
+ },
  "te_meaf46.16.a": {
   "en": "The colonel has the keys. Let him try.",
   "ja": "鍵は大佐にある。やらせてみよう。"
@@ -1406,6 +1430,198 @@
  "te_meaf46.42.t": {
   "en": "Guns for Cotton",
   "ja": "綿花と引き換えの武器"
+ },
+ "te_meaf46.43.a": {
+  "en": "The canal is ours. Pay the shareholders yesterday's price.",
+  "ja": "運河は我々のものだ。株主には昨日の株価で払う。"
+ },
+ "te_meaf46.43.b": {
+  "en": "Half of the tolls, and they keep it until 1968.",
+  "ja": "通航料の半分をもらい、1968年まで持たせる。"
+ },
+ "te_meaf46.43.c": {
+  "en": "Let the countries that use it run it together.",
+  "ja": "利用する国々で共同運営させる。"
+ },
+ "te_meaf46.43.d": {
+  "en": "The Suez Canal runs through our country and belongs to a company in Paris. The British government is its largest shareholder. The company takes in about a hundred million dollars a year, gives us three million of it, and has a contract until 1968. We need the money for a dam at Aswan, and this month the Americans and the British said that they won't lend it. The tolls would build the dam. The pilots who take the ships through are nearly all foreigners.",
+  "ja": "スエズ運河は我が国を貫き、パリの会社が所有しています。イギリス政府はその最大の株主です。会社の年間収入は約1億ドル、そのうち我が国に渡るのは300万ドルで、契約は1968年まで続きます。アスワンのダム建設には資金が必要ですが、今月、アメリカとイギリスは融資しないと告げてきました。通航料があればダムは造れます。船を通す水先案内人は、ほとんど全員が外国人です。"
+ },
+ "te_meaf46.43.d_garrison": {
+  "en": "The Suez Canal runs through our country and belongs to a company in Paris. The British government is its largest shareholder. The company takes in about a hundred million dollars a year, gives us three million of it, and has a contract until 1968. We need the money for a dam at Aswan, and this month the Americans and the British said that they won't lend it. The tolls would build the dam. There are still British soldiers in camp beside the canal.",
+  "ja": "スエズ運河は我が国を貫き、パリの会社が所有しています。イギリス政府はその最大の株主です。会社の年間収入は約1億ドル、そのうち我が国に渡るのは300万ドルで、契約は1968年まで続きます。アスワンのダム建設には資金が必要ですが、今月、アメリカとイギリスは融資しないと告げてきました。通航料があればダムは造れます。運河のかたわらの兵営には、今もイギリス兵がいます。"
+ },
+ "te_meaf46.43.f": {
+  "en": "The engineer had an envelope on his knee and a radio on the dashboard. They were to open the envelope when the man on the radio said the name of the Frenchman who dug the canal. The speech was long, and people kept laughing at it.\\n\\n\\\"Was that it?\\\" asked the driver.\\n\\n\\\"No. That was somebody from the bank.\\\"\\n\\nThen the name came, and it came again, and again after that, in case one of the radios was bad. They crossed the street to the company's offices. The night clerk was doing a crossword. He asked them to wait for the manager. They said that they would, and sat down at the desks.",
+  "ja": "技師は膝の上に封筒を置き、ダッシュボードにはラジオがあった。ラジオの男が、運河を掘ったフランス人の名を口にしたら、封筒を開けることになっていた。演説は長く、聴衆はしきりに笑った。\\n\\n「今のですか」と運転手が聞いた。\\n\\n「いや。あれは銀行の誰かだ」\\n\\nやがて名前が出た。もう一度出て、そのあとまた出た。どこかのラジオの調子が悪い場合に備えて。彼らは通りを渡り、会社の事務所へ向かった。夜勤の事務員はクロスワードを解いていた。支配人が来るまでお待ちください、と言われた。待ちましょう、と彼らは答え、机の前に座った。"
+ },
+ "te_meaf46.43.t": {
+  "en": "The Frenchman's Canal",
+  "ja": "フランス人の運河"
+ },
+ "te_meaf46.44.a": {
+  "en": "Take it to London, and tell nobody else.",
+  "ja": "ロンドンに持ち込み、ほかの誰にも言わない。"
+ },
+ "te_meaf46.44.b": {
+  "en": "No plan. The shareholders can hire a lawyer.",
+  "ja": "計画はなしだ。株主は弁護士を雇えばいい。"
+ },
+ "te_meaf46.44.d": {
+  "en": "Egypt took the Suez Canal in July, and ten weeks of conferences haven't moved it. General Challe has a plan. Israel would attack across the Sinai desert. We and the British would tell both armies to keep away from the canal, and land there when Egypt refused. The Israelis are willing to talk. The British have to be asked, and they would have to deny it afterward.",
+  "ja": "エジプトは7月にスエズ運河を接収し、10週間の会議を重ねても状況は動きません。シャール将軍に一案があります。イスラエルがシナイ砂漠を越えて攻撃する。我が国とイギリスが両軍に運河から離れるよう通告し、エジプトが拒否すれば上陸する、というものです。イスラエルは話し合いに応じる用意があります。イギリスには打診が必要で、彼らは後でこれを否定しなければなりません。"
+ },
+ "te_meaf46.44.d_algeria": {
+  "en": "Egypt took the Suez Canal in July, and ten weeks of conferences haven't moved it. Cairo's radio tells the Algerians every night to fight us, and the army is sure that their rifles come from there too. General Challe has a plan. Israel would attack across the Sinai desert. We and the British would tell both armies to keep away from the canal, and land there when Egypt refused. The British would have to deny it afterward.",
+  "ja": "エジプトは7月にスエズ運河を接収し、10週間の会議を重ねても状況は動きません。カイロのラジオは毎晩アルジェリア人に我々と戦えと呼びかけ、軍は彼らのライフルもそこから来ていると確信しています。シャール将軍に一案があります。イスラエルがシナイ砂漠を越えて攻撃する。我が国とイギリスが両軍に運河から離れるよう通告し、エジプトが拒否すれば上陸する、というものです。イギリスは後でこれを否定しなければなりません。"
+ },
+ "te_meaf46.44.d_alone": {
+  "en": "Egypt took the Suez Canal in July, and ten weeks of conferences haven't moved it. General Challe has a plan. Our paratroops and the British would come down at Port Said on the same morning and be at the other end of the canal in a week. We can't do it without the British airfields on Cyprus. London hasn't made up its mind.",
+  "ja": "エジプトは7月にスエズ運河を接収し、10週間の会議を重ねても状況は動きません。シャール将軍に一案があります。我が国の空挺部隊とイギリス軍が同じ朝にポートサイドに降下し、一週間で運河の反対側の端に達する、というものです。キプロスのイギリスの飛行場がなければ実行できません。ロンドンはまだ決心していません。"
+ },
+ "te_meaf46.44.f": {
+  "en": "For the caretaker of the house at Sèvres, if the meeting goes ahead.\\n\\nThe guests will come in separate cars and will leave in them. Please have the cars put in the orchard and not in the street. The first party will have been flying all night and will want eggs and a bed. The gentlemen from London won't give their names and won't stay to dinner. The cook has the week off, so we count on your wife. Nobody is to use the typewriter in the kitchen until the last evening. If the neighbors ask, the family's son is home from the army.",
+  "ja": "会合が開かれる場合の、セーヴルの家の管理人へ。\\n\\n客は別々の車で来て、その車で帰ります。車は通りではなく果樹園に停めさせてください。最初の一行は夜通し飛んで来るので、卵と寝床が必要です。ロンドンの紳士方は名乗らず、夕食にも残りません。料理人はその週休みなので、奥さんを当てにしています。台所のタイプライターは、最後の晩まで誰も使わないこと。近所に聞かれたら、この家の息子が軍隊から帰ったと言ってください。"
+ },
+ "te_meaf46.44.t": {
+  "en": "The General's Plan",
+  "ja": "将軍の計画"
+ },
+ "te_meaf46.45.a": {
+  "en": "We'll go first, if they sign for it.",
+  "ja": "先に動く。向こうが署名するなら。"
+ },
+ "te_meaf46.45.b": {
+  "en": "Not for them. But we'll buy their planes.",
+  "ja": "彼らのためには動かない。だが戦闘機は買う。"
+ },
+ "te_meaf46.45.d": {
+  "en": "The French have asked us to begin a war. Our army would cross the Sinai desert toward the canal. A day later Britain and France would order both sides to draw back from it, and would land there when Egypt refused. Their planes would deal with Egypt's bombers, which could otherwise reach our cities. We could open the Gulf of Aqaba, where Egyptian guns stop our ships. The British don't want it known that they ever spoke to us.",
+  "ja": "フランスは我が国に戦争を始めるよう求めています。我が軍がシナイ砂漠を越えて運河に向かう。一日後、イギリスとフランスが双方に運河から退くよう命じ、エジプトが拒否すれば上陸する、というものです。両国の航空機がエジプトの爆撃機を片づけます。そうでなければ爆撃機は我が国の都市に届きかねません。エジプトの砲が我が国の船を阻んでいるアカバ湾を開くこともできます。イギリスは、我々と話したこと自体を知られたくないと考えています。"
+ },
+ "te_meaf46.45.f": {
+  "en": "\\\"They came for the van on Friday. I sell ice cream from it in Netanya, it's got a cow on the side and a bell. I asked the boy with the clipboard what the army wants with a cow. He said it holds four hundred liters of water. He gave me a form, and under condition he'd put good, and I made him write very good. My nephew got his papers the same evening. A neighbor brought them around by hand. His mother asked which border, and the neighbor said the eastern one, everybody was saying the eastern one. He packed the wool hat and left the raincoat on the hook, and she put it in the bag when he wasn't looking.\\\"",
+  "ja": "「金曜に車を取りに来た。ネタニヤでアイスを売っている車で、横に牛の絵と、鐘がついている。書類挟みを持った若いのに、軍は牛に何の用があるんだと聞いた。水が400リットル入るからだと言う。用紙を渡されて、状態の欄に良と書くから、優良と書かせた。甥もその晩に召集令状が来た。近所の人が手で届けて回っていた。母親がどっちの国境かと聞くと、東のほうだと言われた。皆が東だと言っていた。甥は毛の帽子を詰めて、雨合羽はかけたままにした。母親は見ていない隙にそれを鞄に入れた」"
+ },
+ "te_meaf46.45.t": {
+  "en": "Across the Sinai Desert",
+  "ja": "シナイ砂漠を越えて"
+ },
+ "te_meaf46.46.a": {
+  "en": "Land, and say that it's to keep the peace.",
+  "ja": "上陸し、平和維持のためだと言う。"
+ },
+ "te_meaf46.46.b": {
+  "en": "Found an association of the countries that use it.",
+  "ja": "利用国の協会を設立する。"
+ },
+ "te_meaf46.46.c": {
+  "en": "Egypt has it. Pay Egypt the tolls.",
+  "ja": "運河はエジプトのものだ。通航料はエジプトに払え。"
+ },
+ "te_meaf46.46.d": {
+  "en": "Egypt took the Suez Canal in July. Eighteen countries met in London and asked it to let an international board run the canal, and it refused. Most of the oil that western Europe burns comes that way. The chiefs of staff can put paratroops on Port Said in twelve days, with a fleet behind them. They can't keep the ships waiting past the end of autumn. The Americans have told us that they won't shoot their way through.",
+  "ja": "エジプトは7月にスエズ運河を接収しました。18か国がロンドンに集まり、国際理事会に運河を運営させるよう求めましたが、拒否されました。西ヨーロッパが燃やす石油の大半は、この道を通って来ます。参謀総長たちは、12日後には艦隊を後ろ盾にポートサイドへ空挺部隊を降下させられます。ただし艦船を秋の終わりを越えて待たせることはできません。アメリカは、武力で押し通ることはしないと告げてきました。"
+ },
+ "te_meaf46.46.d_france": {
+  "en": "Egypt took the Suez Canal in July. Eighteen countries met in London and asked it to let an international board run the canal, and it refused. Most of the oil that western Europe burns comes that way. The French want to land at Port Said together with us, and they have paratroops waiting on Cyprus. The chiefs of staff can't keep the ships ready past the end of autumn. The Americans have told us that they won't shoot their way through.",
+  "ja": "エジプトは7月にスエズ運河を接収しました。18か国がロンドンに集まり、国際理事会に運河を運営させるよう求めましたが、拒否されました。西ヨーロッパが燃やす石油の大半は、この道を通って来ます。フランスは我が国とともにポートサイドに上陸することを望み、キプロスに空挺部隊を待機させています。参謀総長たちは、艦船の即応態勢を秋の終わりを越えて保つことはできません。アメリカは、武力で押し通ることはしないと告げてきました。"
+ },
+ "te_meaf46.46.d_israel": {
+  "en": "Egypt took the Suez Canal in July. Eighteen countries met in London and asked it to let an international board run the canal, and it refused. Most of the oil that western Europe burns comes that way. The French have brought us a plan that has to stay secret for good. Israel attacks across Sinai. We and the French call on both sides to stop, and land at Port Said to keep them apart. The Americans have told us that they won't shoot their way through.",
+  "ja": "エジプトは7月にスエズ運河を接収しました。18か国がロンドンに集まり、国際理事会に運河を運営させるよう求めましたが、拒否されました。西ヨーロッパが燃やす石油の大半は、この道を通って来ます。フランスは、永久に秘密にしなければならない計画を持ち込んできました。イスラエルがシナイを越えて攻撃する。我が国とフランスが双方に停戦を呼びかけ、両軍を引き離すためにポートサイドに上陸する、というものです。アメリカは、武力で押し通ることはしないと告げてきました。"
+ },
+ "te_meaf46.46.f": {
+  "en": "Loaded at Southampton, for what the newspapers call an exercise:\\n\\nTanks, brought to the docks by a furniture remover, whose men stopped for tea at four.\\nSand-colored paint, for trucks that were painted green in June.\\nMaps of Port Said, with the tram lines marked.\\nA piano, by mistake. Sent back.\\nReservists who left the army in 1952, with their own socks.\\nA letter to the War Office from the wife of one of them, asking who is to do the milking.",
+  "ja": "サウサンプトンで積み込み。新聞が言うところの演習用：\\n\\n戦車。引っ越し業者が埠頭まで運んだ。作業員は4時にお茶の休憩を取った。\\n砂色の塗料。6月に緑に塗ったトラック用。\\nポートサイドの地図。路面電車の路線記入済み。\\nピアノ1台。手違い。返送。\\n1952年に除隊した予備役。靴下は自前。\\nそのうち一人の妻から陸軍省への手紙。乳搾りは誰がするのかとの問い合わせ。"
+ },
+ "te_meaf46.46.t": {
+  "en": "Before the Winter Storms",
+  "ja": "冬の嵐の前に"
+ },
+ "te_meaf46.47.a": {
+  "en": "Not a dollar and not a barrel until they stop.",
+  "ja": "やめるまで、一ドルも一バレルも出さない。"
+ },
+ "te_meaf46.47.b": {
+  "en": "Say nothing, and let them finish it.",
+  "ja": "何も言わず、最後までやらせる。"
+ },
+ "te_meaf46.47.c": {
+  "en": "They're our allies. Lend them the money.",
+  "ja": "同盟国だ。金を貸してやれ。"
+ },
+ "te_meaf46.47.d": {
+  "en": "British planes are bombing Egypt, and a British fleet is on its way to Port Said. London didn't tell us. The pound is falling, and Britain will soon have to ask the International Monetary Fund for dollars, which it can't get without our vote. If the canal closes, its oil will have to come from us as well. The United Nations is about to vote on a cease-fire. Some of our own generals would like to see the landing succeed, if it's quick.",
+  "ja": "イギリスの航空機がエジプトを爆撃し、艦隊がポートサイドへ向かっています。ロンドンは我々に知らせませんでした。ポンドは下落しており、イギリスはまもなく国際通貨基金にドルを求めることになりますが、我が国の票がなければ得られません。運河が閉鎖されれば、同国の石油も我が国が供給せねばなりません。国際連合は停戦決議の採決を控えています。我が国の将軍の一部は、上陸が速やかに済むなら、成功するところを見たいと考えています。"
+ },
+ "te_meaf46.47.f": {
+  "en": "\\\"How much have they lost?\\\"\\n\\n\\\"Fifty million last week. It'll be more this week.\\\"\\n\\n\\\"And they want how much?\\\"\\n\\n\\\"A billion, from the Fund. They'd like it by Friday.\\\"\\n\\n\\\"What does the secretary say?\\\"\\n\\n\\\"He says that they can have it on the day they stop shooting. He says it very nicely.\\\"\\n\\n\\\"They were in the next landing craft to my brother's, in '44.\\\"\\n\\n\\\"I know. Mine too.\\\" He put a sheet of paper in the typewriter. \\\"Do you want to do the cable, or should I?\\\"",
+  "ja": "「どれだけ失った？」\\n\\n「先週は5000万。今週はもっとだ」\\n\\n「で、いくら欲しいんだ？」\\n\\n「基金から10億。金曜までに欲しいそうだ」\\n\\n「長官は何と？」\\n\\n「撃つのをやめた日に渡すと言っている。とても丁寧な言い方でな」\\n\\n「あいつら、44年には兄貴の隣の上陸用舟艇にいたんだ」\\n\\n「知っている。私の兄もだ」彼はタイプライターに紙を挟んだ。「電報は君がやるか、それとも私が？」"
+ },
+ "te_meaf46.47.t": {
+  "en": "The Pound on Monday",
+  "ja": "月曜のポンド"
+ },
+ "te_meaf46.48.a": {
+  "en": "Ask them how they'd like rockets on London.",
+  "ja": "ロンドンにロケットが降ったらどうかと尋ねる。"
+ },
+ "te_meaf46.48.b": {
+  "en": "Protest, and send wheat to Alexandria.",
+  "ja": "抗議し、アレクサンドリアに小麦を送る。"
+ },
+ "te_meaf46.48.c": {
+  "en": "It's not our canal. Stay out of it.",
+  "ja": "我々の運河ではない。関わるな。"
+ },
+ "te_meaf46.48.d": {
+  "en": "The British are landing in Egypt, and Egypt has asked us for help. We can't get an army there. The marshals say that only a few of our rockets could reach London, and that London doesn't know how few. We could send the prime minister a letter and ask how Britain would feel if rockets fell on it. Every capital would read that letter, and Washington might believe it.",
+  "ja": "イギリスはエジプトに上陸しつつあり、エジプトは我が国に支援を求めています。軍を送ることはできません。元帥たちによれば、ロンドンに届くロケットはわずかしかなく、しかもロンドンはその少なさを知りません。首相に書簡を送り、ロケットが降ってきたらイギリスはどう感じるかと尋ねることもできます。各国の首都がその書簡を読み、ワシントンは信じるかもしれません。"
+ },
+ "te_meaf46.48.d_no_bomb": {
+  "en": "The British are landing in Egypt, and Egypt has asked us for help. We can't get an army there. The marshals point out that Britain has friends with atomic bombs and that we have none. We could speak for Egypt at the United Nations and send it wheat. Or we could keep out of it, and remind the British of that when we next want something from them.",
+  "ja": "イギリスはエジプトに上陸しつつあり、エジプトは我が国に支援を求めています。軍を送ることはできません。元帥たちは、イギリスには原子爆弾を持つ友好国があり、我が国には一つもないと指摘しています。国際連合でエジプトを擁護し、小麦を送ることはできます。あるいは関与せず、次にイギリスに何か求めるときに、その恩を思い出させることもできます。"
+ },
+ "te_meaf46.48.f": {
+  "en": "The interpreter got the letter at eleven at night, and it had to be in English by one. She had worked on herring treaties until then. There was a word in the fourth paragraph that could be a rocket or a missile, and she telephoned upstairs to ask. A voice told her to use the one that the English newspapers use. She asked how to address the prime minister. The voice said that he was to be addressed with respect. She typed it out twice, because the first ribbon was faint. At ten to one a man with a motorcycle helmet under his arm signed for both copies.",
+  "ja": "通訳が書簡を受け取ったのは夜の11時で、1時までに英語にしなければならなかった。それまではニシン協定の仕事をしていた。第4段落に、ロケットともミサイルとも取れる語があり、彼女は上の階に電話して尋ねた。イギリスの新聞が使うほうにしろ、という声がした。首相にはどう呼びかけるのかと尋ねた。敬意をもって呼びかけるべきだ、と声は言った。最初のリボンは薄かったので、二度打った。1時10分前、オートバイのヘルメットを脇に抱えた男が、二通の受領に署名した。"
+ },
+ "te_meaf46.48.t": {
+  "en": "A Letter to London",
+  "ja": "ロンドンへの書簡"
+ },
+ "te_meaf46.49.a": {
+  "en": "Cease fire at midnight, and bring them home.",
+  "ja": "真夜中に停戦し、兵を帰国させる。"
+ },
+ "te_meaf46.49.b": {
+  "en": "Two more days, and we have all of it.",
+  "ja": "あと二日で、すべて手に入る。"
+ },
+ "te_meaf46.49.d": {
+  "en": "Our troops hold Port Said and are moving down the canal. They could be at Suez in two days. The bank has been selling dollars to hold up the pound and doesn't have many left. The Americans haven't told us what they mean to do. The United Nations has voted for a cease-fire by a large majority, and half the country is against the war.",
+  "ja": "我が軍はポートサイドを確保し、運河沿いに南下しています。二日でスエズに到達できます。イングランド銀行はポンドを支えるためにドルを売り続け、残りはわずかです。アメリカは方針を伝えてきません。国際連合は大差で停戦を決議し、国民の半数はこの戦争に反対しています。"
+ },
+ "te_meaf46.49.d_dollars": {
+  "en": "Our troops hold Port Said and are moving down the canal. They could be at Suez in two days. The chancellor says that we'll run out of dollars before the new year. The Americans will block every loan until we cease fire, and they won't sell us oil. The United Nations has voted for a cease-fire by a large majority, and half the country is against the war.",
+  "ja": "我が軍はポートサイドを確保し、運河沿いに南下しています。二日でスエズに到達できます。蔵相は、新年までにドルが底をつくと言っています。アメリカは停戦するまですべての融資を阻止し、石油も売りません。国際連合は大差で停戦を決議し、国民の半数はこの戦争に反対しています。"
+ },
+ "te_meaf46.49.d_loan": {
+  "en": "Our troops hold Port Said and are moving down the canal. They could be at Suez in two days. The Americans have lent us enough dollars to hold up the pound, and they would like it to be over soon. The United Nations has voted for a cease-fire by a large majority, and half the country is against the war.",
+  "ja": "我が軍はポートサイドを確保し、運河沿いに南下しています。二日でスエズに到達できます。アメリカはポンドを支えるのに足るドルを貸してくれましたが、早く終わらせてほしいと望んでいます。国際連合は大差で停戦を決議し、国民の半数はこの戦争に反対しています。"
+ },
+ "te_meaf46.49.d_silence": {
+  "en": "Our troops hold Port Said and are moving down the canal. They could be at Suez in two days. The bank has been selling dollars to hold up the pound and doesn't have many left. The Americans have said nothing in public, and nothing in private either. The United Nations has voted for a cease-fire by a large majority, and half the country is against the war.",
+  "ja": "我が軍はポートサイドを確保し、運河沿いに南下しています。二日でスエズに到達できます。イングランド銀行はポンドを支えるためにドルを売り続け、残りはわずかです。アメリカは公には何も言わず、内々にも何も言ってきません。国際連合は大差で停戦を決議し、国民の半数はこの戦争に反対しています。"
+ },
+ "te_meaf46.49.f": {
+  "en": "Log of a signals truck on the road south of Port Said:\\n\\n1710. Leading tanks at the twentieth mile. Road clear ahead except for a donkey.\\n1725. Asked brigade how far we go tonight. Brigade is asking.\\n1740. Donkey claimed by its owner.\\n1810. Asked again. Told to stay by the set.\\n1835. The BBC says that there will be a statement. Asked brigade if that means us. Brigade is asking.\\n1900. Tea.",
+  "ja": "ポートサイド南方の道路上、通信車の記録：\\n\\n1710　先頭戦車が20マイル地点に到達。前方はロバ一頭を除き障害なし。\\n1725　今夜どこまで進むか旅団に照会。旅団は問い合わせ中。\\n1740　ロバの持ち主が名乗り出る。\\n1810　再度照会。無線機のそばを離れるなとのこと。\\n1835　BBCによれば声明があるとのこと。我々に関係するか旅団に照会。旅団は問い合わせ中。\\n1900　お茶。"
+ },
+ "te_meaf46.49.t": {
+  "en": "Midnight, London Time",
+  "ja": "ロンドン時間の真夜中"
  },
  "te_meaf46.5.a": {
   "en": "Accept. The men need water and sleep.",
@@ -2331,6 +2547,14 @@
   "en": "The Algerian Assembly has an opposition, and it speaks good French.",
   "ja": "アルジェリア議会には野党があり、流暢なフランス語を話します。"
  },
+ "te_meaf46_across_sinai": {
+  "en": "Across Sinai",
+  "ja": "シナイを越えて"
+ },
+ "te_meaf46_across_sinai_desc": {
+  "en": "The reserves are in the desert, and so are the milk trucks.",
+  "ja": "予備役は砂漠にいます。牛乳運搬車もです。"
+ },
  "te_meaf46_algeria_bar": {
   "en": "The FLN's Strength",
   "ja": "FLNの戦力"
@@ -2406,6 +2630,14 @@
  "te_meaf46_army_of_the_frontiers_desc": {
   "en": "The best-dressed soldiers in Algeria decide who governs it.",
   "ja": "アルジェリアで一番身なりのよい兵士たちが、誰が統治するかを決めます。"
+ },
+ "te_meaf46_army_saved": {
+  "en": "Behind the Canal",
+  "ja": "運河の背後で"
+ },
+ "te_meaf46_army_saved_desc": {
+  "en": "We pulled the army back and left Port Said to its police.",
+  "ja": "我々は軍を後退させ、ポートサイドを警察に委ねました。"
  },
  "te_meaf46_as_before": {
   "en": "As Before",
@@ -2543,6 +2775,14 @@
   "en": "People who fled Palestine live in tents outside our towns.",
   "ja": "パレスチナを逃れた人々が、町の外のテントで暮らしています。"
  },
+ "te_meaf46_canal_closed": {
+  "en": "The Canal Is Closed",
+  "ja": "運河の閉鎖"
+ },
+ "te_meaf46_canal_closed_desc": {
+  "en": "Forty sunken ships block the Suez Canal, and tankers go around Africa.",
+  "ja": "沈められた40隻の船がスエズ運河をふさぎ、タンカーはアフリカを回っています。"
+ },
  "te_meaf46_canal_garrison": {
   "en": "The Canal Garrison",
   "ja": "運河の駐屯軍"
@@ -2586,6 +2826,30 @@
  "te_meaf46_canal_struggle_desc": {
   "en": "Egyptians refuse to work for the British base and raid it at night.",
   "ja": "エジプト人はイギリス軍基地で働くことを拒み、夜には基地を襲撃しています。"
+ },
+ "te_meaf46_canal_taken_back": {
+  "en": "The Canal Taken Back",
+  "ja": "奪還された運河"
+ },
+ "te_meaf46_canal_taken_back_desc": {
+  "en": "The British hold the Suez Canal and take its tolls.",
+  "ja": "イギリスはスエズ運河を押さえ、その通航料を徴収しています。"
+ },
+ "te_meaf46_canal_tolls": {
+  "en": "Tolls for Egypt",
+  "ja": "エジプトの通航料収入"
+ },
+ "te_meaf46_canal_tolls_desc": {
+  "en": "We have taken over the Suez Canal. The ships that pass through it pay us.",
+  "ja": "我々はスエズ運河を接収しました。通航する船は我々に料金を払います。"
+ },
+ "te_meaf46_canal_under_a_board": {
+  "en": "The Canal Board",
+  "ja": "運河理事会"
+ },
+ "te_meaf46_canal_under_a_board_desc": {
+  "en": "We gave the Suez Canal to a board of the countries that use it. We have one seat.",
+  "ja": "我々はスエズ運河を利用国の理事会に委ねました。我が国は一議席を持ちます。"
  },
  "te_meaf46_case_at_the_un": {
   "en": "Our Case at the United Nations",
@@ -2771,6 +3035,14 @@
   "en": "The strength of the forest fighters in Kenya, from 0 to 100. The emergency is over at 0.",
   "ja": "ケニアの森の戦士の戦力を0から100で示します。0になると非常事態は終結します。"
  },
+ "te_meaf46_french_planes": {
+  "en": "French Fighters",
+  "ja": "フランス製戦闘機"
+ },
+ "te_meaf46_french_planes_desc": {
+  "en": "France sold us jet fighters while it was planning its war without us.",
+  "ja": "フランスは、我々抜きの戦争を計画しながら、我が国にジェット戦闘機を売りました。"
+ },
  "te_meaf46_frozen_shops": {
   "en": "Frozen Property",
   "ja": "凍結された財産"
@@ -2859,6 +3131,14 @@
   "en": "The armistice in Palestine holds.",
   "ja": "パレスチナの休戦は守られています。"
  },
+ "te_meaf46_half_the_tolls": {
+  "en": "Half the Tolls",
+  "ja": "通航料の半分"
+ },
+ "te_meaf46_half_the_tolls_desc": {
+  "en": "The Suez Canal Company gives us half of what the ships pay, until its contract ends.",
+  "ja": "スエズ運河会社は、契約が切れるまで、船が支払う料金の半分を我々に渡します。"
+ },
  "te_meaf46_hand_on_cairo": {
   "en": "A Hand on Cairo",
   "ja": "カイロに置いた手"
@@ -2906,6 +3186,14 @@
  "te_meaf46_hofmeyrs_reforms_desc": {
   "en": "Africans in the cities are getting rights step by step.",
   "ja": "都市のアフリカ人は、少しずつ権利を得ています。"
+ },
+ "te_meaf46_holds_the_canal": {
+  "en": "Port Said to Suez",
+  "ja": "ポートサイドからスエズまで"
+ },
+ "te_meaf46_holds_the_canal_desc": {
+  "en": "We took the Suez Canal back and keep an army on both sides of it.",
+  "ja": "我々はスエズ運河を取り戻し、両岸に軍を置いています。"
  },
  "te_meaf46_house_searches": {
   "en": "House Searches",
@@ -2958,6 +3246,14 @@
  "te_meaf46_kenya_talks_header": {
   "en": "#title Will be settled when:\\n#!",
   "ja": "#title 和解の条件：\\n#!"
+ },
+ "te_meaf46_kept_the_charter": {
+  "en": "The Same Law for Allies",
+  "ja": "同盟国にも同じ法を"
+ },
+ "te_meaf46_kept_the_charter_desc": {
+  "en": "We voted against Britain at the United Nations and stopped its loans.",
+  "ja": "我々は国際連合でイギリスに反対票を投じ、同国への融資を止めました。"
  },
  "te_meaf46_king_bargains": {
   "en": "The King’s Bargain",
@@ -3026,6 +3322,14 @@
  "te_meaf46_line_header": {
   "en": "#title Will end in an armistice when:\\n#!",
   "ja": "#title 次の場合に休戦で終了します：\\n#!"
+ },
+ "te_meaf46_looked_away": {
+  "en": "Suez on Our Conscience",
+  "ja": "良心に残るスエズ"
+ },
+ "te_meaf46_looked_away_desc": {
+  "en": "We could have stopped the British at Suez, and we didn't.",
+  "ja": "スエズでイギリスを止めることもできたのに、我々はそうしませんでした。"
  },
  "te_meaf46_loud_parliament": {
   "en": "A Loud Parliament",
@@ -3407,6 +3711,14 @@
   "en": "Officers who planned a coup are in prison, and the army is being searched for more.",
   "ja": "クーデターを企てた士官たちは投獄され、軍内ではさらに仲間が捜索されています。"
  },
+ "te_meaf46_port_said_fights": {
+  "en": "Port Said",
+  "ja": "ポートサイド"
+ },
+ "te_meaf46_port_said_fights_desc": {
+  "en": "The people of Port Said were given rifles and fought in the streets.",
+  "ja": "ポートサイドの住民はライフルを渡され、市街で戦いました。"
+ },
  "te_meaf46_prague_arms": {
   "en": "Tanks for Cotton",
   "ja": "綿花と戦車"
@@ -3414,6 +3726,14 @@
  "te_meaf46_prague_arms_desc": {
   "en": "Czechoslovakia sells us tanks and jet aircraft for cotton.",
   "ja": "チェコスロバキアは綿花と引き換えに、我が国に戦車とジェット機を売っています。"
+ },
+ "te_meaf46_prime_minister_gone": {
+  "en": "A Change of Prime Minister",
+  "ja": "首相の交代"
+ },
+ "te_meaf46_prime_minister_gone_desc": {
+  "en": "The prime minister sent the army to Suez, brought it back and has resigned.",
+  "ja": "首相は軍をスエズに送り、呼び戻し、そして辞任しました。"
  },
  "te_meaf46_protectorates_over": {
   "en": "The Protectorates Ended",
@@ -3542,6 +3862,30 @@
  "te_meaf46_right_of_return_desc": {
   "en": "We gave up the canal base and may use it again in a war.",
   "ja": "我が国は運河基地を手放しましたが、戦争の際には再び使用できます。"
+ },
+ "te_meaf46_road_to_eilat": {
+  "en": "The Way to Eilat",
+  "ja": "エイラートへの道"
+ },
+ "te_meaf46_road_to_eilat_desc": {
+  "en": "We gave Sinai back, and United Nations soldiers keep the Gulf of Aqaba open to our ships.",
+  "ja": "我々はシナイを返還し、国際連合の兵士が我が国の船のためにアカバ湾を開いています。"
+ },
+ "te_meaf46_rocket_letters": {
+  "en": "A Letter About Rockets",
+  "ja": "ロケットに関する書簡"
+ },
+ "te_meaf46_rocket_letters_desc": {
+  "en": "We asked the British what they would do if rockets fell on London, and then they stopped.",
+  "ja": "ロンドンにロケットが降ったらどうするかとイギリスに尋ねると、彼らは手を止めました。"
+ },
+ "te_meaf46_run_on_sterling": {
+  "en": "The Run on Sterling",
+  "ja": "ポンド危機"
+ },
+ "te_meaf46_run_on_sterling_desc": {
+  "en": "Everybody is selling pounds. The United States won't lend us dollars to buy them back.",
+  "ja": "誰もがポンドを売っています。アメリカは、買い戻すためのドルを貸してくれません。"
  },
  "te_meaf46_sebha_airstrip": {
   "en": "The Airstrip at Sebha",
@@ -3915,9 +4259,25 @@
   "en": "The devout are very angry for a long time.",
   "ja": "信者は長期間にわたって激怒します。"
  },
+ "te_meaf46_tt_canal_accepted": {
+  "en": "Egypt keeps the Suez Canal.",
+  "ja": "エジプトがスエズ運河を保持します。"
+ },
+ "te_meaf46_tt_canal_board": {
+  "en": "An international board runs the Suez Canal.",
+  "ja": "国際理事会がスエズ運河を運営します。"
+ },
  "te_meaf46_tt_canal_over": {
   "en": "The British army has left Egypt.",
   "ja": "イギリス軍がエジプトから撤退した。"
+ },
+ "te_meaf46_tt_canal_stays": {
+  "en": "The Suez Canal Company keeps the canal until 1968.",
+  "ja": "スエズ運河会社は1968年まで運河を保持します。"
+ },
+ "te_meaf46_tt_canal_taken": {
+  "en": "We take over the Suez Canal. France and Britain decide within three months what to do about it.",
+  "ja": "我が国はスエズ運河を接収します。フランスとイギリスは3か月以内に対応を決めます。"
  },
  "te_meaf46_tt_country_seats": {
   "en": "The National Party's chance of winning in May goes down to about 47%.",
@@ -3934,6 +4294,14 @@
  "te_meaf46_tt_divide_palestine": {
   "en": "We annex Israel. Transjordan gets the coast, Galilee and the west bank, and we keep Gaza and the Negev.",
   "ja": "我が国はイスラエルを併合します。トランスヨルダンは沿岸部、ガリラヤ、ヨルダン川西岸を獲得し、我が国はガザとネゲヴを保持します。"
+ },
+ "te_meaf46_tt_dollars_lent": {
+  "en": "Britain gets 1% of its GDP and is likelier to go on to Suez.",
+  "ja": "イギリスはGDPの1%を得て、スエズまで進む可能性が高まります。"
+ },
+ "te_meaf46_tt_dollars_stop": {
+  "en": "Britain gets no loans while it is fighting in Egypt. It decides within a week whether to cease fire.",
+  "ja": "エジプトで戦っている間、イギリスは融資を受けられません。1週間以内に停戦するかを決定します。"
  },
  "te_meaf46_tt_egypt_arms": {
   "en": "The FLN's strength in Algeria grows by 0.25 more each month.",
@@ -4103,6 +4471,10 @@
   "en": "The forest fighters lose 20 points of strength at once.",
   "ja": "森の戦士の戦力が直ちに20ポイント減少します。"
  },
+ "te_meaf46_tt_hold_suez": {
+  "en": "We hold the Suez Canal and take its tolls from Egypt.",
+  "ja": "我が国はスエズ運河を押さえ、その通航料をエジプトから奪います。"
+ },
  "te_meaf46_tt_home_guard": {
   "en": "The forest fighters lose one more point of strength a month.",
   "ja": "森の戦士の戦力が毎月さらに1ポイント減少します。"
@@ -4126,6 +4498,10 @@
  "te_meaf46_tt_ismailia": {
   "en": "The barracks are taken by force. Cairo hears of it tomorrow.",
   "ja": "兵舎は力ずくで占拠されます。カイロがそれを知るのは明日です。"
+ },
+ "te_meaf46_tt_israel_crosses": {
+  "en": "If Britain lands in Egypt, our army attacks across Sinai.",
+  "ja": "イギリスがエジプトに上陸すれば、我が軍はシナイを越えて攻撃します。"
  },
  "te_meaf46_tt_join": {
   "en": "We join the war against Israel on Egypt's side. Until it is settled we have:\\n[GetStaticModifier('te_meaf46_no_single_command').GetDesc]",
@@ -4154,6 +4530,14 @@
  "te_meaf46_tt_king_shot": {
   "en": "The king is shot dead.",
   "ja": "国王は射殺されます。"
+ },
+ "te_meaf46_tt_land_at_port_said": {
+  "en": "We land at Port Said in twelve days. The United States and the Soviet Union may answer, and then we decide whether to go on.",
+  "ja": "12日後にポートサイドに上陸します。アメリカとソ連が反応する可能性があり、その後、続行するかを決定します。"
+ },
+ "te_meaf46_tt_leave_suez": {
+  "en": "Our troops leave Egypt, and Egypt keeps the Suez Canal.",
+  "ja": "我が軍はエジプトから撤退し、エジプトがスエズ運河を保持します。"
  },
  "te_meaf46_tt_libya_free": {
   "en": "Libya becomes an independent country, with the Fezzan if France agreed to that.",
@@ -4230,6 +4614,10 @@
  "te_meaf46_tt_no_commission": {
   "en": "There is no commission. The Gold Coast will still ask for a constitution.",
   "ja": "委員会は設置されません。それでもゴールドコーストは憲法を要求するでしょう。"
+ },
+ "te_meaf46_tt_nobody_stops_them": {
+  "en": "Britain is likelier to go on to Suez.",
+  "ja": "イギリスがスエズまで進む可能性が高まります。"
  },
  "te_meaf46_tt_nothing_changes": {
   "en": "The National Party's chance of winning in May goes down to about 58%.",
@@ -4339,6 +4727,10 @@
   "en": "We pay 2% of our yearly output for their homes.",
   "ja": "彼らの家の代価として、年間生産の2%を支払います。"
  },
+ "te_meaf46_tt_plan_for_london": {
+  "en": "If Britain sends its army to the canal, ours goes too.",
+  "ja": "イギリスが運河に軍を送れば、我が軍も向かいます。"
+ },
  "te_meaf46_tt_plot_stopped": {
   "en": "The army's plot against the government is over.",
   "ja": "政府に対する軍の陰謀は終わります。"
@@ -4362,6 +4754,10 @@
  "te_meaf46_tt_sadawi": {
   "en": "Bashir al-Sadawi becomes president.",
   "ja": "バシール・サアダーウィーが大統領になります。"
+ },
+ "te_meaf46_tt_ships_sunk": {
+  "en": "The Suez Canal is closed for six months.",
+  "ja": "スエズ運河は6か月間閉鎖されます。"
  },
  "te_meaf46_tt_small_israel": {
   "en": "Israel keeps the coast and Galilee. We take Gaza and the Negev.",
@@ -4539,6 +4935,22 @@
   "en": "United Nations inspectors visit South West Africa.",
   "ja": "国際連合の視察官が南西アフリカを訪れます。"
  },
+ "te_meaf46_users_association": {
+  "en": "The Canal Users’ Association",
+  "ja": "運河利用国協会"
+ },
+ "te_meaf46_users_association_desc": {
+  "en": "We founded an association of the countries that use the Suez Canal. Egypt won't deal with it.",
+  "ja": "我々はスエズ運河を利用する国々の協会を設立しました。エジプトは相手にしません。"
+ },
+ "te_meaf46_victory_at_suez": {
+  "en": "Victory at Suez",
+  "ja": "スエズの勝利"
+ },
+ "te_meaf46_victory_at_suez_desc": {
+  "en": "The British landed at Port Said and had to leave again. The canal is still ours.",
+  "ja": "イギリス軍はポートサイドに上陸し、再び去らざるを得ませんでした。運河は今も我々のものです。"
+ },
  "te_meaf46_voice_of_the_arabs": {
   "en": "The Voice of the Arabs",
   "ja": "アラブの声"
@@ -4594,6 +5006,14 @@
  "te_meaf46_war_won_desc": {
   "en": "Our side won the war for Palestine.",
   "ja": "味方側がパレスチナをめぐる戦争に勝利しました。"
+ },
+ "te_meaf46_wheat_for_egypt": {
+  "en": "Wheat for Egypt",
+  "ja": "エジプトへの小麦"
+ },
+ "te_meaf46_wheat_for_egypt_desc": {
+  "en": "Our ships brought wheat to Alexandria while Egypt was being bombed.",
+  "ja": "エジプトが爆撃を受ける中、我が国の船がアレクサンドリアに小麦を運びました。"
  },
  "te_meaf46_wind_from_accra": {
   "en": "News from Accra",

@@ -41,6 +41,11 @@ te_rec_refuse_action = {
 				}
 			}
 		}
+		# It would end the refusal at once, and for good.
+		custom_tooltip = {
+			text = te_rec_need_no_obligation_tt
+			NOT = { scope:target_country = { owes_obligation_to = ROOT } }
+		}
 	}
 
 	accept_effect = {
@@ -73,6 +78,9 @@ te_rec_refuse_action = {
 		max_target_involvement = 1000
 		target_involvement_applies_to = source_country
 		relations_progress_per_day = -1
+		# One above poor (-20): poor relations are a cause of their own (te_rec_wish, and the
+		# answer to te_rec_ask_action), which a refusal mustn't make by itself.
+		relations_improvement_min = -19
 
 		# The refused country asks (te_rec_ask_action); it can't simply cancel.
 		target_can_break = {
@@ -92,6 +100,17 @@ te_rec_refuse_action = {
 				custom_tooltip = {
 					text = te_rec_need_no_obligation_tt
 					NOT = { scope:target_country = { owes_obligation_to = ROOT } }
+				}
+			}
+		}
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = te_rec_need_no_subject_tt
+					is_subject = no
+					scope:target_country = {
+						NOT = { is_subject_of = ROOT }
+					}
 				}
 			}
 		}
@@ -120,6 +139,7 @@ te_rec_refuse_action = {
 
 		will_propose = {
 			te_rec_wish > 0
+			NOT = { scope:target_country = { owes_obligation_to = ROOT } }
 			# A small country leaves alone what doesn't touch it.
 			OR = {
 				country_rank >= rank_value:major_power

@@ -146,7 +146,9 @@ under Indifference or better, Federal Protection under Protection or Affirmative
 Action, Cooptation under Discrimination, the crackdowns under Violent Hostility
 or Ghettoization, and Gradualist Accommodation anywhere. The Intelligentsia in
 government also draw them to Grassroots Organizing, and the Landowners to
-Suppression / Crackdown. They never switch a policy off.
+Suppression / Crackdown while a minority-rights law discriminates. Of these
+policies they switch off only the two crackdowns, once the law no longer
+discriminates.
 
 ## Debates settled by law
 

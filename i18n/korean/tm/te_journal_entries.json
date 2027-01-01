@@ -284,8 +284,8 @@
   "ko": "#v [Country.MakeScope.ScriptValue('ch_prog_max_display')|0]#!개 중 #v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#!개 운영 중"
  },
  "je_ch_ov_prog_tt_list": {
-  "en": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFunding: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/week",
-  "ko": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\n자금 지원: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! / #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/주"
+  "en": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\nFunding: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @fine_art! #R [Country.MakeScope.ScriptValue('ch_program_funding_art')|1]#!/week",
+  "ko": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\n$je_ch_widget_prog_sponsor_orgs$: $je_ch_widget_prog_sponsor_orgs_status$\\n자금 지원: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! / #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @fine_art! #R [Country.MakeScope.ScriptValue('ch_program_funding_art')|1]#!/주"
  },
  "je_ch_ov_rank_label": {
   "en": "World Rank",
@@ -340,16 +340,16 @@
   "ko": "자금 지원과 모든 프로그램에는 [GetLawType('law_ministry_of_culture').GetName](이)가 필요합니다."
  },
  "je_ch_prog_outreach_tt": {
-  "en": "#title International Cultural Outreach#!\\nWhile it runs:\\n[GetStaticModifier('ch_world_exposition').GetDesc]\\nCost: @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_step_cost_display')|D]#!/week, the price of one funding step",
-  "ko": "#title 국제 문화 교류#!\\n운영하는 동안:\\n[GetStaticModifier('ch_world_exposition').GetDesc]\\n비용: @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_step_cost_display')|D]#!/주, 자금 단계 하나의 값"
+  "en": "#title International Cultural Outreach#!\\nWhile it runs:\\n[GetStaticModifier('ch_world_exposition').GetDesc]\\nCost: @fine_art! #R [Country.MakeScope.ScriptValue('ch_program_art_step')|1]#! $fine_art$ a week, about @money![Country.MakeScope.ScriptValue('ch_program_art_step_money')|D], as much as one funding step",
+  "ko": "#title 국제 문화 교류#!\\n운영하는 동안:\\n[GetStaticModifier('ch_world_exposition').GetDesc]\\n비용: 매주 @fine_art! #R [Country.MakeScope.ScriptValue('ch_program_art_step')|1]#! $fine_art$, 약 @money![Country.MakeScope.ScriptValue('ch_program_art_step_money')|D]이며 자금 단계 하나와 같습니다"
  },
  "je_ch_prog_protectionism_tt": {
   "en": "#title $je_ch_widget_prog_protectionism$#!\\nWhile it runs:\\n[GetStaticModifier('ch_cultural_protectionism_program').GetDesc]",
   "ko": "#title $je_ch_widget_prog_protectionism$#!\\n운영하는 동안:\\n[GetStaticModifier('ch_cultural_protectionism_program').GetDesc]"
  },
  "je_ch_prog_sponsor_orgs_tt": {
-  "en": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nOrganizations backed now: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nRequires the Private Actors rule. While it runs it costs one funding step's money a week and:\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]",
-  "ko": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\n현재 후원하는 조직: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\n민간 행위자 규칙이 필요합니다. 운영하는 동안 매주 자금 단계 하나의 비용이 들며, 다음 효과가 있습니다:\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]"
+  "en": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\nOrganizations backed now: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\nRequires the Private Actors rule. While it runs it takes @fine_art! [Country.MakeScope.ScriptValue('ch_sponsor_art_step')|1] $fine_art$ a week and:\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]",
+  "ko": "#title $je_ch_widget_prog_sponsor_orgs$#!\\n$ch_policy_sponsor_orgs_does_tt$\\n현재 후원하는 조직: #v [Country.MakeScope.ScriptValue('ch_sponsor_orgs_count')|0]#!\\n민간 행위자 규칙이 필요합니다. 운영하는 동안 매주 @fine_art! [Country.MakeScope.ScriptValue('ch_sponsor_art_step')|1] $fine_art$(을)를 소모하며 다음 효과가 있습니다:\\n[GetStaticModifier('ch_sponsor_orgs_influence').GetDesc]"
  },
  "je_ch_softpower_abroad_note": {
   "en": "#lore Charm Offensive, Champion a Movement, Scholarships, Court a Bloc Member, Offer Mediation and Institute as Cover are launched from the target country's diplomatic actions. One of each runs at a time, for five years.#!",
@@ -644,8 +644,8 @@
   "ko": "계획 예산"
  },
  "je_ch_widget_funding_value_tt": {
-  "en": "#title Funding Level#!\\nMaximum: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\nEach level of investment in the [GetInstitutionType('institution_ministry_of_culture').GetName] raises it by one, as do [GetTechnology('mass_media').GetName] and [GetTechnology('television').GetName].\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]",
-  "ko": "#title 자금 지원 수준#!\\n최대: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\n[GetInstitutionType('institution_ministry_of_culture').GetName]의 투자 단계마다 1씩 오르며, [GetTechnology('mass_media').GetName](와)과 [GetTechnology('television').GetName]도 마찬가지입니다.\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]"
+  "en": "#title Funding Level#!\\nMaximum: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\nEach level of investment in the [Country.GetCustom('te_institution_name_ministry_of_culture')] raises it by one, as do [GetTechnology('mass_media').GetName] and [GetTechnology('television').GetName].\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]",
+  "ko": "#title 자금 지원 수준#!\\n최대: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\n[Country.GetCustom('te_institution_name_ministry_of_culture')]의 투자 단계마다 1씩 오르며, [GetTechnology('mass_media').GetName](와)과 [GetTechnology('television').GetName]도 마찬가지입니다.\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]"
  },
  "je_ch_widget_models_header": {
   "en": "Political Models",
@@ -904,8 +904,8 @@
   "ko": "월간"
  },
  "je_colonial_empire_acceptance_head_effect_tt": {
-  "en": "What the state adds to or takes from [concept_colonial_stability] each month, before the monthly limit. A colony takes away more the more of its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, counting up to #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full_people')|D]#! of them, and the further below that they are on average. What an overseas state adds is the same whatever its size.",
-  "ko": "월간 한도를 적용하기 전, 해당 주가 매월 [concept_colonial_stability]에 더하거나 빼는 값입니다. 식민지는 #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#! 미만으로 수용받는 인구가 많을수록(최대 #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full_people')|D]#!까지 계산), 그리고 평균적으로 그 아래로 멀수록 더 많이 뺍니다. 해외 주가 더하는 값은 크기와 상관없이 같습니다."
+  "en": "What the state adds to or takes from [concept_colonial_stability] each month, before the monthly limit. Each state counts by its share of the people in our overseas states, so a large one moves it more than a small one. If all of them had an [concept_acceptance] of #v 0#!, they would move it by #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full')|=+2]#! in all. If all of them were accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#! or more, they would move it by #v [GetPlayer.MakeScope.ScriptValue('colonial_high_acceptance_full')|=+2]#!.",
+  "ko": "월간 한도를 적용하기 전, 해당 주가 매월 [concept_colonial_stability]에 더하거나 빼는 값입니다. 각 주는 해외 주 전체 인구에서 차지하는 비율만큼 반영되므로, 큰 주가 작은 주보다 더 많이 움직입니다. 모든 해외 주의 [concept_acceptance]가 #v 0#!이면 합계 #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full')|=+2]#!만큼 움직입니다. 모든 해외 주가 #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#! 이상으로 수용받으면 합계 #v [GetPlayer.MakeScope.ScriptValue('colonial_high_acceptance_full')|=+2]#!만큼 움직입니다."
  },
  "je_colonial_empire_acceptance_head_name": {
   "en": "State",
@@ -928,16 +928,16 @@
   "ko": "주별 수용도"
  },
  "je_colonial_empire_acceptance_header_tt": {
-  "en": "#header Acceptance by State#!\\nEvery state behind the Colonial [concept_acceptance] row. A colony lowers stability by how many of its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, and how far below. A colony where this comes to almost nothing is not listed. A colony whose own ministers govern it on a promised date does not count. An overseas state raises stability while all of its people are accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more. A state between the two does neither and is not listed. Updated monthly.",
-  "ko": "#header 주별 수용도#!\\n식민지 [concept_acceptance] 항목의 바탕이 되는 모든 주입니다. 식민지는 #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#! 미만으로 수용받는 인구의 수와 그 아래로 먼 정도에 따라 안정도를 낮춥니다. 그 영향이 거의 없는 식민지는 나열하지 않습니다. 약속한 날짜까지 자국 장관들이 통치하는 식민지는 계산하지 않습니다. 해외 주는 모든 사람이 #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! 이상으로 수용받는 동안 안정도를 높입니다. 그 사이의 주는 어느 쪽도 아니며 나열하지 않습니다. 매월 갱신됩니다."
+  "en": "#header Acceptance by State#!\\nEvery state behind the Colonial [concept_acceptance] row, by its share of the people overseas. A colony lowers stability by how far its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, unless its own ministers govern it on a promised date. An overseas state raises it while all its people are accepted above #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!, by how far above. A state that does neither, or next to nothing, is not listed. Updated monthly.",
+  "ko": "#header 주별 수용도#!\\n식민지 [concept_acceptance] 항목의 바탕이 되는 모든 주를, 해외 인구에서 차지하는 비율에 따라 보여 줍니다. 식민지는 그 인구가 #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#! 아래로 먼 정도에 따라 안정도를 낮춥니다. 다만 약속한 날짜까지 자국 장관들이 통치하는 식민지는 예외입니다. 해외 주는 모든 인구가 #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!보다 높게 수용받는 동안, 그보다 높은 정도에 따라 안정도를 높입니다. 어느 쪽도 아니거나 영향이 거의 없는 주는 나열하지 않습니다. 매월 갱신됩니다."
  },
  "je_colonial_empire_acceptance_row_lowering_tt": {
   "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\n#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_unaccepted')|D]#! people here are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This shrinks as their acceptance rises, and stops once nobody here is below that line.",
   "ko": "#header [State.GetName]#!\\n이곳에서 가장 수용받지 못하는 사람들은 #v $je_colonial_empire_acceptance_people$#!이며, [concept_acceptance]는 #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!입니다.\\n이곳에서 #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_unaccepted')|D]#!명이 #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#! 미만으로 수용받고 있어, 이 주는 매월 [concept_colonial_stability]를 #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#!만큼 움직입니다. 그들의 수용도가 오르면 줄어들고, 이곳에 그 선 아래인 사람이 없으면 멈춥니다."
  },
  "je_colonial_empire_acceptance_row_raising_tt": {
-  "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nEveryone here is accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This stops if anybody here falls below that line.",
-  "ko": "#header [State.GetName]#!\\n이곳에서 가장 수용받지 못하는 사람들은 #v $je_colonial_empire_acceptance_people$#!이며, [concept_acceptance]는 #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!입니다.\\n이곳의 모든 사람이 #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! 이상으로 수용받고 있어, 이 주는 매월 [concept_colonial_stability]를 #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#!만큼 움직입니다. 이곳의 누군가가 그 선 아래로 떨어지면 멈춥니다."
+  "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nEveryone here is accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This grows until they are accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#!, and stops if anybody here falls below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!.",
+  "ko": "#header [State.GetName]#!\\n이곳에서 가장 수용받지 못하는 사람들은 #v $je_colonial_empire_acceptance_people$#!이며, [concept_acceptance]는 #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!입니다.\\n이곳의 모든 사람이 #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! 이상으로 수용받고 있어, 이 주는 매월 [concept_colonial_stability]를 #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#!만큼 움직입니다. 이 값은 그들이 #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#!에 수용받을 때까지 커지며, 이곳의 누군가가 #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! 아래로 떨어지면 멈춥니다."
  },
  "je_colonial_empire_act_civilizing_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded when we adopted the #b Civilizing Mission Compact#!",
@@ -1092,8 +1092,8 @@
   "ko": "$je_colonial_empire_drift_acceptance_tt_theirs$ 이 표 아래의 $je_colonial_empire_acceptance_header$에 목록이 있습니다."
  },
  "je_colonial_empire_drift_acceptance_tt_theirs": {
-  "en": "Colonies drain stability by how many unaccepted people they have, and how unaccepted those are. Overseas states where everyone is well accepted add to it.",
-  "ko": "식민지는 수용받지 못하는 인구의 수와 그 정도에 따라 안정도를 깎습니다. 모두가 잘 수용받는 해외 주는 안정도를 높입니다."
+  "en": "This is an average over everyone in the overseas states, however many states there are. Unaccepted people in the colonies drain stability by how unaccepted they are. Overseas states where everyone is well accepted add to it.",
+  "ko": "이 값은 주의 수와 상관없이 해외 주의 모든 사람에 대한 평균입니다. 식민지의 수용받지 못하는 사람들은 수용받지 못하는 정도에 따라 안정도를 깎습니다. 모두가 잘 수용받는 해외 주는 안정도를 높입니다."
  },
  "je_colonial_empire_drift_actors": {
   "en": "Private actors",
@@ -1139,6 +1139,18 @@
   "en": "Condemnation and support from great powers, each weighed by its [concept_prestige] against the country's.",
   "ko": "열강의 규탄과 지지는 해당 국가 대비 그 열강의 [concept_prestige]으로 가중됩니다."
  },
+ "je_colonial_empire_drift_held": {
+  "en": "Held steady",
+  "ko": "안정 유지"
+ },
+ "je_colonial_empire_drift_held_tt_empty": {
+  "en": "No territory is left for a collapse to free, so stability can rise but doesn't fall. This is what the hold takes off the rows above.",
+  "ko": "붕괴로 해방될 영토가 남아 있지 않으므로 안정도는 오를 수는 있어도 내리지 않습니다. 이것은 위 행들에서 이 유지 효과가 상쇄하는 값입니다."
+ },
+ "je_colonial_empire_drift_held_tt_start": {
+  "en": "For the first years of this start, the AI keeps its empires together. While this country's stability is under #v 20#!, it can rise but doesn't fall. This is what the hold takes off the rows above.",
+  "ko": "이 시작 설정의 처음 몇 해 동안 AI는 제국을 유지합니다. 이 국가의 안정도가 #v 20#! 미만인 동안에는 오를 수는 있어도 내리지 않습니다. 이것은 위 행들에서 이 유지 효과가 상쇄하는 값입니다."
+ },
  "je_colonial_empire_drift_igs_tt": {
   "en": "Powerful Landowners and Armed Forces steady the empire. Powerful Intelligentsia and Trade Unions erode it.",
   "ko": "강력한 지주와 군부는 제국을 안정시킵니다. 강력한 지식인과 노동조합은 제국을 약화시킵니다."
@@ -1156,8 +1168,8 @@
   "ko": "#header 법, 기술, 이벤트#!\\n해당 국가의 법, 일부 기술, 최근 이벤트가 남긴 변화 요인이 더하거나 빼는 값입니다."
  },
  "je_colonial_empire_drift_overreach_tt": {
-  "en": "Holding more colonies than the metropole can support.",
-  "ko": "본국이 감당할 수 있는 것보다 많은 식민지를 보유하고 있습니다."
+  "en": "Holding colonies with more people than live at home.",
+  "ko": "본국보다 인구가 많은 식민지를 보유하고 있습니다."
  },
  "je_colonial_empire_drift_policies": {
   "en": "Programs",
@@ -1336,8 +1348,8 @@
   "ko": "식민 제국의 작동 방식"
  },
  "je_colonial_empire_how_moves": {
-  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by how many unaccepted people they have and how unaccepted those are, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
-  "ko": "1위 국가와 비교한 우리의 [concept_prestige]이 막대를 올리거나 깎습니다. 법, 일부 기술, 최근 이벤트, 강력한 이해 집단도 더하거나 뺍니다. 전쟁, 혁명, [concept_turmoil], [concept_colonial_overreach]이 막대를 깎습니다. 식민지는 수용받지 못하는 인구의 수와 그 정도에 따라 막대를 깎으며, 모두가 잘 수용받는 해외 주는 막대를 올립니다. 월간 평가에서 과잉 확장, 열강의 압력, 수용도를 산정합니다. 다른 그룹은 원인이 바뀌면 곧바로 바뀝니다. '안정도가 변하는 이유'의 각 행 막대는 해당 항목의 통상 범위를 나타내며, 옆의 수치는 정확한 값입니다."
+  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by the share of our overseas people who are unaccepted and by how unaccepted those are, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
+  "ko": "1위 국가와 비교한 우리의 [concept_prestige]이 막대를 올리거나 깎습니다. 법, 일부 기술, 최근 이벤트, 강력한 이해 집단도 더하거나 뺍니다. 전쟁, 혁명, [concept_turmoil], [concept_colonial_overreach]이 막대를 깎습니다. 식민지는 해외 인구 중 수용받지 못하는 사람의 비율과 그 정도에 따라 막대를 깎으며, 모두가 잘 수용받는 해외 주는 막대를 올립니다. 월간 평가에서 과잉 확장, 열강의 압력, 수용도를 산정합니다. 다른 그룹은 원인이 바뀌면 곧바로 바뀝니다. '안정도가 변하는 이유'의 각 행 막대는 해당 항목의 통상 범위를 나타내며, 옆의 수치는 정확한 값입니다."
  },
  "je_colonial_empire_how_pressure": {
   "en": "Each [concept_great_power] may condemn colonialism, back the colonial powers or stay out. Each power counts in proportion to its [concept_prestige] against ours, from 25% of a peer's weight up to double. When the condemning powers hold 33% of the prestige of all great powers and ourselves, we face diplomatic isolation. At 67%, an international consensus forms against us. Each is a further monthly loss, and they stack. Support adds to stability every month but does not count against these thresholds.",
@@ -2048,20 +2060,20 @@
   "ko": "#header [State.GetCountry.GetNameNoFormatting]#!\\n수도: [State.GetName]\\n[State.GetCountry.GetCustom('colonial_subject_reason_custom')]"
  },
  "je_colonial_empire_subject_reason_colony": {
-  "en": "A colony. Release frees it. Dominion makes it a dominion, a looser tie that no longer counts as colonial.",
-  "ko": "식민지입니다. 해방하면 자유로워집니다. 자치령화하면 더 느슨한 관계인 자치령이 되어 더 이상 식민지로 간주되지 않습니다."
+  "en": "A colony. Release frees it. Dominion makes it a dominion, a looser tie that no longer counts as colonial. #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! of its people count toward its overlord's [concept_colonial_overreach].",
+  "ko": "식민지입니다. 해방하면 자유로워집니다. 자치령화하면 더 느슨한 관계인 자치령이 되어 더 이상 식민지로 간주되지 않습니다. 그 인구의 #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#!가 지배국의 [concept_colonial_overreach]에 반영됩니다."
  },
  "je_colonial_empire_subject_reason_company": {
-  "en": "A chartered company. A company has no looser kind of subject to become, so its way out is independence.",
-  "ko": "특허 회사입니다. 회사는 더 느슨한 종류의 종속국이 될 수 없으므로 벗어나는 길은 독립뿐입니다."
+  "en": "A chartered company. A company has no looser kind of subject to become, so its way out is independence. #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#! of its people count toward its overlord's [concept_colonial_overreach].",
+  "ko": "특허 회사입니다. 회사는 더 느슨한 종류의 종속국이 될 수 없으므로 벗어나는 길은 독립뿐입니다. 그 인구의 #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!가 지배국의 [concept_colonial_overreach]에 반영됩니다."
  },
  "je_colonial_empire_subject_reason_other": {
   "en": "A colonial subject.",
   "ko": "식민지 종속국입니다."
  },
  "je_colonial_empire_subject_reason_protectorate": {
-  "en": "A protectorate separated from our capital by sea, whose people share no [concept_heritage_trait] with ours. A protectorate has no looser kind of subject to become, so its way out is independence.",
-  "ko": "바다로 우리 수도와 떨어져 있고, 그 주민이 우리와 [concept_heritage_trait]을 전혀 공유하지 않는 피보호국입니다. 피보호국은 더 느슨한 종류의 종속국이 될 수 없으므로 벗어나는 길은 독립뿐입니다."
+  "en": "A protectorate separated from our capital by sea, whose people share no [concept_heritage_trait] with ours. A protectorate has no looser kind of subject to become, so its way out is independence. #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#! of its people count toward its overlord's [concept_colonial_overreach].",
+  "ko": "바다로 우리 수도와 떨어져 있고, 그 주민이 우리와 [concept_heritage_trait]을 전혀 공유하지 않는 피보호국입니다. 피보호국은 더 느슨한 종류의 종속국이 될 수 없으므로 벗어나는 길은 독립뿐입니다. 그 인구의 #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!가 지배국의 [concept_colonial_overreach]에 반영됩니다."
  },
  "je_colonial_empire_subjects_none_ours": {
   "en": "#lore We hold no colonial subject.#!",
@@ -2424,8 +2436,8 @@
   "ko": "#bold 온난화:#! #R 파국적#! - 기온 상승이 3°C를 넘었습니다. 연쇄적인 생태계 붕괴는 이제 돌이킬 수 없습니다."
  },
  "je_global_warming_status_inactive": {
-  "en": "Global temperatures remain near pre-industrial levels. The entry opens once the world has warmed by #v 0.1 °C#!, or once we adopt [GetLawType('law_fossil_expansion_moratorium').GetName] or [GetLawType('law_managed_fossil_phaseout').GetName]. Its climate policies open at #v 0.5 °C#!.",
-  "ko": "지구 기온은 산업화 이전 수준에 가깝게 유지되고 있습니다. 이 일지 항목은 지구가 #v 0.1 °C#! 더워지거나 우리가 [GetLawType('law_fossil_expansion_moratorium').GetName] 또는 [GetLawType('law_managed_fossil_phaseout').GetName] 법을 채택하면 열립니다. 기후 정책은 #v 0.5 °C#!에 열립니다."
+  "en": "Global temperatures remain near pre-industrial levels. The entry opens once the world has warmed by #v 0.1 °C#!, once smoke from nuclear strikes cools it, or once we adopt [GetLawType('law_fossil_expansion_moratorium').GetName] or [GetLawType('law_managed_fossil_phaseout').GetName]. Its climate policies open at #v 0.5 °C#!.",
+  "ko": "지구 기온은 산업화 이전 수준에 가깝게 유지되고 있습니다. 이 일지 항목은 지구가 #v 0.1 °C#! 더워지거나, 핵 공격의 연기가 지구를 식히거나, 우리가 [GetLawType('law_fossil_expansion_moratorium').GetName] 또는 [GetLawType('law_managed_fossil_phaseout').GetName] 법을 채택하면 열립니다. 기후 정책은 #v 0.5 °C#!에 열립니다."
  },
  "je_global_warming_status_moderate": {
   "en": "#bold Warming:#! #bold;yellow Moderate#! - The planet has warmed noticeably. Crop disruptions and erratic weather become common.",
@@ -2620,8 +2632,8 @@
   "ko": "[Concept('concept_intelligence_capacity','역량')]"
  },
  "je_iw_fund_tbl_head_cost": {
-  "en": "Cost/week",
-  "ko": "주간 비용"
+  "en": "[Concept('concept_bureaucracy','Cost')]",
+  "ko": "[Concept('concept_bureaucracy','비용')]"
  },
  "je_iw_fund_tbl_head_level": {
   "en": "Level",
@@ -2644,8 +2656,8 @@
   "ko": "이 단계에서는 다른 국가를 상대로 한 공작이 없어도 우리의 [concept_tradecraft] 점수가 유지됩니다. 따라서 하락하지 않습니다."
  },
  "je_iw_funding_cost_tt": {
-  "en": "The weekly cost grows with our [Concept('concept_gdp', 'GDP')], the funding level and the operations running, each weighted by its priority. A base share is paid even with no operation running: the defensive benefits are part of what funding buys.",
-  "ko": "주간 비용은 우리의 [Concept('concept_gdp', 'GDP')], 자금 지원 단계, 우선순위로 가중한 진행 중인 공작에 따라 늘어납니다. 진행 중인 공작이 없어도 기본 몫은 지불합니다: 방어상의 이점도 자금으로 사는 것의 일부입니다."
+  "en": "Funding is paid in [concept_bureaucracy], the agency's staff. Each level takes #v [GetPlayer.MakeScope.ScriptValue('covert_bur_home')|0]#! for the service at home, which grows with the people in our incorporated states, and #v [GetPlayer.MakeScope.ScriptValue('covert_bur_operation')|0]#! for each operation, more at a higher priority.",
+  "ko": "자금은 정보기관의 인력인 [concept_bureaucracy]으로 치릅니다. 각 단계는 국내 업무에 #v [GetPlayer.MakeScope.ScriptValue('covert_bur_home')|0]#!을 쓰며, 이는 편입 주의 인구에 따라 늘어납니다. 또 작전마다 #v [GetPlayer.MakeScope.ScriptValue('covert_bur_operation')|0]#!을 쓰며, 우선순위가 높을수록 더 듭니다."
  },
  "je_iw_funding_dormant_banner": {
   "en": "@warning! #R Funding is at zero.#! No operation runs, none can be launched, and any pact still standing will lapse.",
@@ -2684,8 +2696,8 @@
   "ko": "다른 국가를 상대로 한 각 공작에는 자체 월간 [concept_operation_detection]이 있으며, 해당 행에 표시됩니다. 방첩 지원은 공개된 활동이라 위험이 없습니다. 위험은 기본 위험에서 시작합니다. [concept_funding_stealth]와 대상 내의 우리 첩보망에 따라 낮아집니다. 우선순위, 대상의 [concept_covert_funding], 대상의 방첩, 우리 정보기관 내부에 대상이 둔 첩보망에 따라 높아집니다. 대상의 방첩은 대상의 [concept_intelligence_capacity]에 해당 종류의 공작에 대한 [concept_target_defenses]을 더한 값을 우리 값과 비교한 것입니다. 그런 다음 우리의 [concept_covert_efficiency]가 합계에 적용됩니다. 이 계수는 우리의 공작 효율을 대상의 효율과 비교합니다. 한 달에 최대 한 건의 공작이 적발됩니다.\\n\\n폭로된 공작은 끝납니다. [concept_infamy]과 관계를 대가로 치르며, 더 적대적인 공작일수록, 더 오래 진행한 공작일수록 대가가 큽니다. 또한 [concept_tradecraft]을 잃고, 해당 첩보망의 강도가 #R [GetPlayer.MakeScope.ScriptValue('covert_net_burn_loss')|0]#! 감소합니다."
  },
  "je_iw_how_funding": {
-  "en": "Every operation needs [concept_covert_funding] of at least 1, so stepping down to 0 ends them all. The step down warns first. Each level from 2 up adds [concept_funding_stealth], which cuts every operation's [concept_operation_detection]. It also adds [concept_intelligence_capacity], as the Funding Levels table shows. Each level from 2 up also raises the risk of every foreign operation against us, as the Counterintelligence section shows. The weekly cost grows with our [Concept('concept_gdp', 'GDP')], the level and the operations running, each weighted by its priority. A base share is paid even with no operation running, because the defensive benefits are part of what funding buys. From level [GetPlayer.MakeScope.ScriptValue('covert_net_maintain_funding_level')|0], idle networks decay half as fast. From level [GetPlayer.MakeScope.ScriptValue('covert_tradecraft_hold_funding_level')|0], idle [concept_tradecraft] doesn't drift down.",
-  "ko": "모든 공작에는 1 이상의 [concept_covert_funding]이 필요하므로, 0으로 낮추면 모든 공작이 끝납니다. 낮추기 전에 먼저 경고가 표시됩니다. 2단계부터는 각 단계가 [concept_funding_stealth]를 더해 모든 공작의 [concept_operation_detection]을 줄입니다. 또한 자금 지원 등급 표와 같이 [concept_intelligence_capacity]을 더합니다. 2단계부터는 각 단계가 방첩 항목에 나온 대로 우리를 노리는 모든 외국 공작의 위험도 높입니다. 주간 비용은 우리의 [Concept('concept_gdp', 'GDP')], 단계, 우선순위로 가중한 진행 중인 공작에 따라 늘어납니다. 방어상의 이점은 자금으로 사는 것의 일부이므로, 진행 중인 공작이 없어도 기본 몫은 지불합니다. [GetPlayer.MakeScope.ScriptValue('covert_net_maintain_funding_level')|0]단계부터는 활동 없는 첩보망의 약화 속도가 절반이 됩니다. [GetPlayer.MakeScope.ScriptValue('covert_tradecraft_hold_funding_level')|0]단계부터는 활동이 없어도 [concept_tradecraft]이 하락하지 않습니다."
+  "en": "Every operation needs [concept_covert_funding] of at least 1, so stepping down to 0 ends them all. The step down warns first. Each level from 2 up adds [concept_funding_stealth], which cuts every operation's [concept_operation_detection]. It also adds [concept_intelligence_capacity], as the Funding Levels table shows. Each level from 2 up also raises the risk of every foreign operation against us, as the Counterintelligence section shows. Funding is paid in [concept_bureaucracy]: it grows with the people in our incorporated states, the level and the operations running, each weighted by its priority. The service at home takes its share even with no operation running. From level [GetPlayer.MakeScope.ScriptValue('covert_net_maintain_funding_level')|0], idle networks decay half as fast. From level [GetPlayer.MakeScope.ScriptValue('covert_tradecraft_hold_funding_level')|0], idle [concept_tradecraft] doesn't drift down.",
+  "ko": "모든 공작에는 1 이상의 [concept_covert_funding]이 필요하므로, 0으로 낮추면 모든 공작이 끝납니다. 낮추기 전에 먼저 경고가 표시됩니다. 2단계부터는 각 단계가 [concept_funding_stealth]를 더해 모든 공작의 [concept_operation_detection]을 줄입니다. 또한 자금 지원 등급 표와 같이 [concept_intelligence_capacity]을 더합니다. 2단계부터는 각 단계가 방첩 항목에 나온 대로 우리를 노리는 모든 외국 공작의 위험도 높입니다. 자금은 [concept_bureaucracy]으로 치릅니다. 비용은 편입 주의 인구, 단계, 우선순위로 가중한 진행 중인 공작에 따라 늘어납니다. 국내 업무는 진행 중인 공작이 없어도 제 몫을 씁니다. [GetPlayer.MakeScope.ScriptValue('covert_net_maintain_funding_level')|0]단계부터는 활동 없는 첩보망의 약화 속도가 절반이 됩니다. [GetPlayer.MakeScope.ScriptValue('covert_tradecraft_hold_funding_level')|0]단계부터는 활동이 없어도 [concept_tradecraft]이 하락하지 않습니다."
  },
  "je_iw_how_header": {
   "en": "How Covert Warfare Works",
@@ -2988,8 +3000,8 @@
   "ko": "우리의 [concept_intelligence_capacity] #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#! 대 상대의 #R [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#!, 여기에 [concept_target_defenses] #R [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#!. 전체 내역은 우리 정보기관의 다음 월간 검토 때 표시됩니다."
  },
  "je_iw_op_row_det_table": {
-  "en": "#bold [concept_operation_detection]: [ScriptContainer.GetVariableValue('iw_detect')|1]% a month#!\\nBase: #R [GetPlayer.MakeScope.ScriptValue('covert_detection_base_display')|0]#! points\\nTheir counterintelligence: #R +[ScriptContainer.GetVariableValue('iw_det_ci')|1]#!\\n  their [concept_intelligence_capacity] #v [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#! and [concept_target_defenses] #v [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#!, against our #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#!\\nTheir network inside our service: #R +[ScriptContainer.GetVariableValue('iw_det_their_net')|1]#!\\nOur network there: #G -[ScriptContainer.GetVariableValue('iw_det_net')|1]#!\\nOur Cultural Institute as cover: #G -[ScriptContainer.GetVariableValue('iw_det_cover')|0]#!\\n[concept_funding_stealth]: #G -[ScriptContainer.GetVariableValue('iw_det_fund')|0]#!\\nTheir [concept_covert_funding]: #R +[ScriptContainer.GetVariableValue('iw_det_tgt_fund')|1]#!\\n  Matched funding cancels out. Their lead counts at half.\\nPriority: #R +[ScriptContainer.GetVariableValue('iw_det_prio')|0]#!\\n[concept_covert_efficiency]: #v ×[ScriptContainer.GetVariableValue('iw_det_eff')|2]#!\\n  our #v [ScriptContainer.GetVariableValue('iw_our_eff')|0]%#! against their #v [ScriptContainer.GetVariableValue('iw_tgt_eff')|0]%#!\\n#lore The points add up, then efficiency scales them. The risk stays between [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_floor')|1]% and [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_ceiling')|0]% a month.#!",
-  "ko": "#bold [concept_operation_detection]: 월 [ScriptContainer.GetVariableValue('iw_detect')|1]%#!\\n기본: #R [GetPlayer.MakeScope.ScriptValue('covert_detection_base_display')|0]#!점\\n상대의 방첩: #R +[ScriptContainer.GetVariableValue('iw_det_ci')|1]#!\\n  상대의 [concept_intelligence_capacity] #v [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#! 및 [concept_target_defenses] #v [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#!, 우리의 #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#! 대비\\n우리 정보기관 내부의 상대 첩보망: #R +[ScriptContainer.GetVariableValue('iw_det_their_net')|1]#!\\n그곳의 우리 첩보망: #G -[ScriptContainer.GetVariableValue('iw_det_net')|1]#!\\n위장용 문화원: #G -[ScriptContainer.GetVariableValue('iw_det_cover')|0]#!\\n[concept_funding_stealth]: #G -[ScriptContainer.GetVariableValue('iw_det_fund')|0]#!\\n상대의 [concept_covert_funding]: #R +[ScriptContainer.GetVariableValue('iw_det_tgt_fund')|1]#!\\n  같은 수준의 자금은 상쇄됩니다. 상대의 우위는 절반으로 계산됩니다.\\n우선순위: #R +[ScriptContainer.GetVariableValue('iw_det_prio')|0]#!\\n[concept_covert_efficiency]: #v ×[ScriptContainer.GetVariableValue('iw_det_eff')|2]#!\\n  우리 #v [ScriptContainer.GetVariableValue('iw_our_eff')|0]%#! 대 상대 #v [ScriptContainer.GetVariableValue('iw_tgt_eff')|0]%#!\\n#lore 점수를 합한 다음 효율을 적용합니다. 위험은 월 [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_floor')|1]%에서 [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_ceiling')|0]% 사이로 유지됩니다.#!"
+  "en": "#bold [concept_operation_detection]: [ScriptContainer.GetVariableValue('iw_detect')|1]% a month#!\\nBase: #R [GetPlayer.MakeScope.ScriptValue('covert_detection_base_display')|0]#! points\\nTheir counterintelligence: #R +[ScriptContainer.GetVariableValue('iw_det_ci')|1]#!\\n  their [concept_intelligence_capacity] #v [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#! and [concept_target_defenses] #v [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#!, against our #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#!\\nTheir network inside our service: #R +[ScriptContainer.GetVariableValue('iw_det_their_net')|1]#!\\nOur network there: #G -[ScriptContainer.GetVariableValue('iw_det_net')|1]#!\\nThose they share intelligence with, on watch: #R +[ScriptContainer.GetVariableValue('iw_det_watch')|0]#!\\nOur Cultural Institute as cover: #G -[ScriptContainer.GetVariableValue('iw_det_cover')|0]#!\\n[concept_funding_stealth]: #G -[ScriptContainer.GetVariableValue('iw_det_fund')|0]#!\\nTheir [concept_covert_funding]: #R +[ScriptContainer.GetVariableValue('iw_det_tgt_fund')|1]#!\\n  Matched funding cancels out. Their lead counts at half.\\nPriority: #R +[ScriptContainer.GetVariableValue('iw_det_prio')|0]#!\\n[concept_covert_efficiency]: #v ×[ScriptContainer.GetVariableValue('iw_det_eff')|2]#!\\n  our #v [ScriptContainer.GetVariableValue('iw_our_eff')|0]%#! against their #v [ScriptContainer.GetVariableValue('iw_tgt_eff')|0]%#!\\n#lore The points add up, then efficiency scales them. The risk stays between [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_floor')|1]% and [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_ceiling')|0]% a month.#!",
+  "ko": "#bold [concept_operation_detection]: 월 [ScriptContainer.GetVariableValue('iw_detect')|1]%#!\\n기본: #R [GetPlayer.MakeScope.ScriptValue('covert_detection_base_display')|0]#!점\\n상대의 방첩: #R +[ScriptContainer.GetVariableValue('iw_det_ci')|1]#!\\n  상대의 [concept_intelligence_capacity] #v [ScriptContainer.GetVariableValue('iw_tgt_ic')|0]#! 및 [concept_target_defenses] #v [ScriptContainer.GetVariableValue('iw_tgt_td')|0]#!, 우리의 #v [GetPlayer.MakeScope.ScriptValue('intelligence_capacity_display')|0]#! 대비\\n우리 정보기관 내부의 상대 첩보망: #R +[ScriptContainer.GetVariableValue('iw_det_their_net')|1]#!\\n그곳의 우리 첩보망: #G -[ScriptContainer.GetVariableValue('iw_det_net')|1]#!\\n상대와 정보를 공유하는 국가들의 감시: #R +[ScriptContainer.GetVariableValue('iw_det_watch')|0]#!\\n위장용 문화원: #G -[ScriptContainer.GetVariableValue('iw_det_cover')|0]#!\\n[concept_funding_stealth]: #G -[ScriptContainer.GetVariableValue('iw_det_fund')|0]#!\\n상대의 [concept_covert_funding]: #R +[ScriptContainer.GetVariableValue('iw_det_tgt_fund')|1]#!\\n  같은 수준의 자금은 상쇄됩니다. 상대의 우위는 절반으로 계산됩니다.\\n우선순위: #R +[ScriptContainer.GetVariableValue('iw_det_prio')|0]#!\\n[concept_covert_efficiency]: #v ×[ScriptContainer.GetVariableValue('iw_det_eff')|2]#!\\n  우리 #v [ScriptContainer.GetVariableValue('iw_our_eff')|0]%#! 대 상대 #v [ScriptContainer.GetVariableValue('iw_tgt_eff')|0]%#!\\n#lore 점수를 합한 다음 효율을 적용합니다. 위험은 월 [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_floor')|1]%에서 [GetPlayer.MakeScope.ScriptValue('covert_ops_detection_ceiling')|0]% 사이로 유지됩니다.#!"
  },
  "je_iw_op_row_detection": {
   "en": "[concept_operation_detection]: #R [ScriptContainer.GetVariableValue('iw_detect')|1]%#! a month",
@@ -3212,8 +3224,8 @@
   "ko": "자금 지원 [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_level_display')|0]"
  },
  "je_iw_ov_funding_tt": {
-  "en": "#bold [concept_covert_funding]: level [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_level_display')|0] of [JournalEntry.GetCountry.MakeScope.ScriptValue('iw_funding_level_max')|0], [JournalEntry.GetCountry.GetCustom('covert_funding_level_name')]#!\\n[JournalEntry.GetCountry.GetCustom('covert_funding_state_line')]\\nCost: @money!#R [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_operation_cost_display')|D]#!/week",
-  "ko": "#bold [concept_covert_funding]: [JournalEntry.GetCountry.MakeScope.ScriptValue('iw_funding_level_max')|0]단계 중 [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_level_display')|0]단계, [JournalEntry.GetCountry.GetCustom('covert_funding_level_name')]#!\\n[JournalEntry.GetCountry.GetCustom('covert_funding_state_line')]\\n비용: @money!#R [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_operation_cost_display')|D]#!/주"
+  "en": "#bold [concept_covert_funding]: level [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_level_display')|0] of [JournalEntry.GetCountry.MakeScope.ScriptValue('iw_funding_level_max')|0], [JournalEntry.GetCountry.GetCustom('covert_funding_level_name')]#!\\n[JournalEntry.GetCountry.GetCustom('covert_funding_state_line')]\\nCost: @bur!#R [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_operation_cost_display')|0]#! [concept_bureaucracy]",
+  "ko": "#bold [concept_covert_funding]: [JournalEntry.GetCountry.MakeScope.ScriptValue('iw_funding_level_max')|0]단계 중 [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_funding_level_display')|0]단계, [JournalEntry.GetCountry.GetCustom('covert_funding_level_name')]#!\\n[JournalEntry.GetCountry.GetCustom('covert_funding_state_line')]\\n비용: @bur!#R [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_operation_cost_display')|0]#! [concept_bureaucracy]"
  },
  "je_iw_ov_standing_0": {
   "en": "Vulnerable",
@@ -3484,8 +3496,8 @@
   "ko": "태세는 세 가지 별개의 선택으로 이루어집니다:\\n• [concept_nuclear_doctrine]: 핵무기를 사용하겠다고 말하는 상황.\\n• [concept_nuclear_readiness]: 우리 전력이 얼마나 빨리 대응할 수 있는지.\\n• [concept_launch_authority]: 경보가 불확실할 때 누가 발사할 수 있는지.\\n\\n각 선택에는 자금, 해외 평판, 국내 위험의 대가가 따릅니다. 각각은 일정한 간격으로만 바꿀 수 있으며, 핵 태세 아래 각 선택 위의 줄에 다음에 바꿀 수 있는 시점이 표시됩니다.\\n\\n태세를 뒷받침하는 전력은 매월 변합니다. 생존성은 방호 강화 지출에, 지휘 신뢰성은 안전장치에, 승무원의 긴장은 대비 태세에 따라 변합니다. 생존성은 구성 요소가 정한 목표를 향해 올라갑니다. 각 요소는 선제공격이 여전히 닿을 수 있는 부분의 일부를 노출시키므로, 각각 앞의 것보다 적게 더합니다. 발사 크레딧은 선제공격이 파괴할 핵탄두 중 빠른 발사 권한 덕분에 먼저 발사되는 비율입니다. 어차피 살아남을 전력이 많을수록 구해 내는 것이 적습니다. 각 발사 권한과 대비 태세 단계에 커서를 올리면 주요 경쟁국의 전면 공격이 그 아래에서 우리 핵탄두를 몇 개 파괴할지 볼 수 있습니다. 작지만 생존 가능한 보유고가 크지만 취약한 보유고보다 억지력이 뛰어납니다.\\n\\n경보 즉시 발사, 조건부 위임, 자동 보복 아래에서는 평시든 전시든 사고가 추가 명령 없이 발사로 끝날 수 있습니다. 평시의 핵 공방은 발사가 멈춘 후 두 정부가 모두 제시된 물러서기를 받아들여야만 재래식 전쟁 없이 끝납니다."
  },
  "je_nuclear_how_programme": {
-  "en": "Each step of funding spends weekly [concept_innovation] on the program, and the bar below the program shows its progress. Until the first device exists, all of it goes into that device. After it, the program's focus says what funding builds. Warheads come [GetPlayer.MakeScope.ScriptValue('nuclear_weapon_program_additional_nuke_progress_multiplier')|0] times as fast as the first device did.\\n\\nA delivery project, the ICBM force or missile submarines, runs at the first device's rate. It keeps its progress while another focus runs. Once finished, it fields its leg and the focus returns to warheads. A fielded leg stays until the Nuclear Disarmament article or a completed dismantling takes it away. Missile submarines lapse while we hold no coastal state, and return with one.\\n\\nProgram aid from another power speeds the work. Sabotage and United Nations inspections slow it. A pause treaty, a crisis freeze or dismantling stops all of it. An arsenal ceiling stops only warheads.",
-  "ko": "자금 지원의 각 단계는 주간 [concept_innovation]을 계획에 투입하며, 계획 아래의 막대가 진척을 보여 줍니다. 최초의 핵장치가 만들어지기 전까지는 모두 그 장치에 투입됩니다. 그 후에는 계획의 중점이 자금 지원으로 개발하는 것을 정합니다. 핵탄두는 최초의 핵장치보다 [GetPlayer.MakeScope.ScriptValue('nuclear_weapon_program_additional_nuke_progress_multiplier')|0]배 빠르게 만들어집니다.\\n\\n투발 사업인 ICBM 전력이나 미사일 잠수함은 최초의 핵장치와 같은 속도로 진행됩니다. 다른 중점이 진행되는 동안에도 진척은 유지됩니다. 완료되면 해당 전력을 배치하고 중점은 핵탄두로 돌아갑니다. 배치된 전력은 핵 군축 조항이나 완료된 해체로 제거될 때까지 유지됩니다. 미사일 잠수함은 해안 주가 없는 동안 효력을 잃고, 다시 생기면 돌아옵니다.\\n\\n다른 국가의 계획 지원은 작업을 앞당깁니다. 방해 공작과 국제 연합 사찰은 늦춥니다. 중단 조약, 위기 동결, 해체는 모든 작업을 멈춥니다. 보유고 상한은 핵탄두만 멈춥니다."
+  "en": "The first bomb needs two things. Funding, paid in weekly [concept_innovation] and goods, finishes its design. $building_te_plutonium_works$ make the plutonium for it, and the government can order them once the design is [GetPlayer.MakeScope.ScriptValue('nd_pu_design_third')|0]% done.\\n\\nAfter the first bomb, warheads are made from plutonium alone, one each time the store holds enough, and at most one a week. Each warhead also uses up [GetPlayer.MakeScope.ScriptValue('nd_pu_upkeep_share')|%0] of its plutonium a year. A country whose works can't replace that slowly loses warheads.\\n\\nFunding then goes to a project: the hydrogen bomb, the ICBM force or missile submarines. A project keeps its progress while we work on another. The hydrogen bomb cuts the plutonium in each warhead to [GetPlayer.MakeScope.ScriptValue('nd_pu_hydrogen_part')|%0], and without it ICBMs take twice as long. Fielded missiles and submarines stay until the Nuclear Disarmament article or a completed dismantling takes them away. Missile submarines lapse while we hold no coastal state, and return with one.\\n\\nProgram aid from another power speeds the work and the plutonium. Sabotage and United Nations inspections slow both. A pause treaty, a crisis freeze or a disarmament stops both. An arsenal ceiling stops only new warheads.",
+  "ko": "최초 핵폭탄에는 두 가지가 필요합니다. 매주 [concept_innovation]과 상품으로 지불하는 자금 지원이 설계를 완성합니다. $building_te_plutonium_works$에서 그에 쓸 플루토늄을 만들며, 설계가 [GetPlayer.MakeScope.ScriptValue('nd_pu_design_third')|0]% 완료되면 정부가 건설을 지시할 수 있습니다.\\n\\n최초 핵폭탄 이후에는 플루토늄만으로 핵탄두를 만듭니다. 저장량이 충분해질 때마다 하나씩이며, 많아도 일주일에 하나입니다. 또한 핵탄두 하나는 해마다 자체 플루토늄의 [GetPlayer.MakeScope.ScriptValue('nd_pu_upkeep_share')|%0]를 소모합니다. 공장이 이를 보충하지 못하는 국가는 핵탄두가 서서히 줄어듭니다.\\n\\n그 뒤의 자금 지원은 사업 하나에 투입됩니다: 수소폭탄, ICBM 전력, 미사일 잠수함입니다. 다른 사업을 진행하는 동안에도 진척은 유지됩니다. 수소폭탄은 핵탄두 하나의 플루토늄을 [GetPlayer.MakeScope.ScriptValue('nd_pu_hydrogen_part')|%0]로 줄이며, 수소폭탄이 없으면 ICBM에 두 배의 시간이 걸립니다. 배치된 미사일과 잠수함은 핵 군축 조항이나 완료된 해체로 제거될 때까지 유지됩니다. 미사일 잠수함은 해안 주가 없는 동안 효력을 잃고, 다시 생기면 돌아옵니다.\\n\\n다른 국가의 계획 지원은 작업과 플루토늄 생산을 앞당깁니다. 방해 공작과 국제 연합 사찰은 둘 다 늦춥니다. 중단 조약, 위기 동결, 군축은 둘 다 멈춥니다. 보유고 상한은 새 핵탄두만 멈춥니다."
  },
  "je_nuclear_how_strike": {
   "en": "A single city is the [concept_nuclear_strike] diplomatic action. The Strike section orders a salvo: several warheads at one country we are at war with, or in a peacetime nuclear exchange with, by mission. Cities spreads them over the states a single strike would choose. Forces aims at their arsenal, and each warhead that lands destroys some of it before it can fly, unless it would ride out a strike or flies first under Launch on Warning. Leadership aims half its warheads at the capital and the rest at other states, the military sites first, and against Central Authorization enough warheads cut the chain of command for two to four weeks. However many warheads it fires, a salvo is one use: its record grows with the square root of the warheads that land. Under each mission, an Estimate row gives what the salvo as set would do. An order is confirmed before it is carried out.",
@@ -3619,9 +3631,13 @@
   "en": "Sub Project",
   "ko": "잠수함 계획"
  },
+ "je_nuclear_ov_prog_11": {
+  "en": "H-Bomb Project",
+  "ko": "수소폭탄 계획"
+ },
  "je_nuclear_ov_prog_2": {
-  "en": "Producing",
-  "ko": "생산 중"
+  "en": "No Project",
+  "ko": "계획 없음"
  },
  "je_nuclear_ov_prog_3": {
   "en": "Frozen",
@@ -3764,16 +3780,16 @@
   "ko": "계획 예산"
  },
  "je_nuclear_program_widget_funding_tt": {
-  "en": "#tooltip_header Program Funding#!\\n$TOOLTIP_DELIMITER$\\nEach step of funding is paid for out of weekly [concept_innovation]. It adds one unit of progress every four weeks toward the first device or a delivery project. It adds #v [Country.MakeScope.ScriptValue('nuclear_weapon_program_additional_nuke_progress_multiplier')|0]#! units toward each warhead after the first device. These figures are before aid, sabotage or inspections. Funding now goes to [Country.GetCustom('nd_prog_focus_object')]. One step is worth:\\n[GetStaticModifier('nuclear_weapon_program_funding').GetDesc]",
-  "ko": "#tooltip_header 계획 예산#!\\n$TOOLTIP_DELIMITER$\\n자금 지원의 각 단계는 주간 [concept_innovation]에서 지불됩니다. 최초의 핵장치나 투발 사업에는 4주마다 진척 1단위를 더합니다. 최초의 핵장치 이후에는 핵탄두마다 #v [Country.MakeScope.ScriptValue('nuclear_weapon_program_additional_nuke_progress_multiplier')|0]#!단위를 더합니다. 이 수치는 지원, 방해 공작, 사찰을 반영하기 전입니다. 현재 자금은 [Country.GetCustom('nd_prog_focus_object')]에 투입됩니다. 한 단계의 가치:\\n[GetStaticModifier('nuclear_weapon_program_funding').GetDesc]"
+  "en": "#tooltip_header Program Funding#!\\n$TOOLTIP_DELIMITER$\\nEach step of funding is paid for out of weekly [concept_innovation], and buys goods. It goes to the first bomb's design, then to the project we choose. It never builds warheads after the first: our $building_te_plutonium_works$ do. Funding with nothing to build costs nothing.\\n\\nFunding now goes to [Country.GetCustom('nd_prog_focus_object')]. One step is worth:\\n[GetStaticModifier('nuclear_weapon_program_funding').GetDesc]",
+  "ko": "#tooltip_header 계획 예산#!\\n$TOOLTIP_DELIMITER$\\n자금 지원의 각 단계는 주간 [concept_innovation]에서 지불되며 상품을 구매합니다. 자금은 최초 핵폭탄 설계에 투입되고, 그다음에는 우리가 고른 사업에 투입됩니다. 최초 이후의 핵탄두는 자금으로 만들지 않으며, 우리의 $building_te_plutonium_works$에서 만듭니다. 만들 것이 없을 때의 자금 지원에는 비용이 들지 않습니다.\\n\\n현재 자금은 [Country.GetCustom('nd_prog_focus_object')]에 투입됩니다. 한 단계의 가치:\\n[GetStaticModifier('nuclear_weapon_program_funding').GetDesc]"
  },
  "je_nuclear_program_widget_funding_value": {
   "en": "Step #v [Country.MakeScope.ScriptValue('nuclear_program_display_funding')|0]#! · @innovation! #N [Country.MakeScope.ScriptValue('nuclear_program_display_weekly_cost')|0]#!/week",
   "ko": "#v [Country.MakeScope.ScriptValue('nuclear_program_display_funding')|0]#!단계 · @innovation! 주당 #N [Country.MakeScope.ScriptValue('nuclear_program_display_weekly_cost')|0]#!"
  },
  "je_nuclear_program_widget_next_tt": {
-  "en": "#tooltip_header Time to Finish#!\\n$TOOLTIP_DELIMITER$\\nThe remaining #v [Country.MakeScope.ScriptValue('nuclear_program_display_progress_remaining')|1]#! of progress toward [Country.GetCustom('nd_prog_focus_object')], at the current rate. The bar below this panel draws the same figure against the #v [Country.MakeScope.ScriptValue('nuclear_weapon_program_goal_value')|0]#! it takes.",
-  "ko": "#tooltip_header 완료까지 시간#!\\n$TOOLTIP_DELIMITER$\\n현재 속도에서 [Country.GetCustom('nd_prog_focus_object')]까지 남은 진척은 #v [Country.MakeScope.ScriptValue('nuclear_program_display_progress_remaining')|1]#!입니다. 이 패널 아래의 막대는 필요한 #v [Country.MakeScope.ScriptValue('nuclear_weapon_program_goal_value')|0]#! 대비 같은 수치를 표시합니다."
+  "en": "#tooltip_header Time to Finish#!\\n$TOOLTIP_DELIMITER$\\nHow long it takes at the current rate. The first bomb waits for the slower of two things, its design and one warhead's plutonium.\\n\\nThe bar below shows our progress toward [Country.GetCustom('nd_prog_focus_object')], with #v [Country.MakeScope.ScriptValue('nuclear_program_display_progress_remaining')|1]#! of #v [Country.MakeScope.ScriptValue('nuclear_weapon_program_goal_value')|0]#! to go.",
+  "ko": "#tooltip_header 완료까지 시간#!\\n$TOOLTIP_DELIMITER$\\n현재 속도에서 걸리는 시간입니다. 최초 핵폭탄은 설계와 핵탄두 하나분의 플루토늄 중 더 늦는 쪽을 기다립니다.\\n\\n아래 막대는 [Country.GetCustom('nd_prog_focus_object')]까지의 진척을 보여 주며, #v [Country.MakeScope.ScriptValue('nuclear_weapon_program_goal_value')|0]#! 중 #v [Country.MakeScope.ScriptValue('nuclear_program_display_progress_remaining')|1]#!이 남았습니다."
  },
  "je_nuclear_program_widget_odds_header": {
   "en": "Delivery and Defense",
@@ -3782,6 +3798,14 @@
  "je_nuclear_program_widget_odds_note": {
   "en": "#lore A strike's chance of landing is our delivery capability less the defender's interception, held inside a floor and a ceiling so that neither side is ever certain.#!",
   "ko": "#lore 공격의 착탄 확률은 우리의 투발 능력에서 방어 측의 요격을 뺀 값이며, 어느 쪽도 확신할 수 없도록 하한과 상한 안에 유지됩니다.#!"
+ },
+ "je_nuclear_program_widget_plutonium_label": {
+  "en": "Plutonium in store",
+  "ko": "비축 플루토늄"
+ },
+ "je_nuclear_program_widget_plutonium_tt": {
+  "en": "#tooltip_header Plutonium#!\\n$TOOLTIP_DELIMITER$\\nOne unit is the plutonium of one first-generation warhead. We can store #v [Country.MakeScope.ScriptValue('nd_pu_store_cap')|0]#!.\\n\\n• A warhead takes #v [Country.MakeScope.ScriptValue('nd_pu_display_need')|1]#!. Once we have the bomb, each is assembled by itself.\\n• Our warheads use up #v [Country.MakeScope.ScriptValue('nd_pu_need')|2]#! a year, #v [Country.MakeScope.ScriptValue('nd_pu_upkeep_share')|%0]#! of what is in them. If we run out, the oldest warheads go out of service.",
+  "ko": "#tooltip_header 플루토늄#!\\n$TOOLTIP_DELIMITER$\\n1단위는 1세대 핵탄두 하나분의 플루토늄입니다. #v [Country.MakeScope.ScriptValue('nd_pu_store_cap')|0]#!단위까지 저장할 수 있습니다.\\n\\n• 핵탄두 하나에는 #v [Country.MakeScope.ScriptValue('nd_pu_display_need')|1]#!단위가 듭니다. 핵폭탄을 갖춘 뒤에는 저절로 조립됩니다.\\n• 우리 핵탄두는 해마다 #v [Country.MakeScope.ScriptValue('nd_pu_need')|2]#!단위를 소모하며, 이는 탄두에 든 양의 #v [Country.MakeScope.ScriptValue('nd_pu_upkeep_share')|%0]#!입니다. 플루토늄이 바닥나면 가장 오래된 핵탄두부터 퇴역합니다."
  },
  "je_nuclear_program_widget_powers_head_country": {
   "en": "Country",
@@ -3812,8 +3836,8 @@
   "ko": "핵 개발 계획"
  },
  "je_nuclear_program_widget_rate_tt": {
-  "en": "#tooltip_header Rate of Progress#!\\n$TOOLTIP_DELIMITER$\\nProgress toward [Country.GetCustom('nd_prog_focus_object')], per month.[Country.GetCustom('nuclear_program_rate_note')][Country.GetCustom('nuclear_program_aid_note')]",
-  "ko": "#tooltip_header 진척 속도#!\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('nd_prog_focus_object')]까지의 월간 진척입니다.[Country.GetCustom('nuclear_program_rate_note')][Country.GetCustom('nuclear_program_aid_note')]"
+  "en": "#tooltip_header Rate of Progress#!\\n$TOOLTIP_DELIMITER$\\nProgress toward [Country.GetCustom('nd_prog_focus_object')], per month.[Country.GetCustom('nuclear_program_rate_note')][Country.GetCustom('nuclear_program_shortage_note')][Country.GetCustom('nuclear_program_aid_note')]",
+  "ko": "#tooltip_header 진척 속도#!\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('nd_prog_focus_object')]까지의 월간 진척입니다.[Country.GetCustom('nuclear_program_rate_note')][Country.GetCustom('nuclear_program_shortage_note')][Country.GetCustom('nuclear_program_aid_note')]"
  },
  "je_nuclear_program_widget_rate_value": {
   "en": "#v [Country.MakeScope.ScriptValue('nuclear_program_display_monthly_progress')|1]#! / month",
@@ -3886,6 +3910,14 @@
  "je_nuclear_program_widget_taboo_threat_value": {
   "en": "#R +[Country.MakeScope.ScriptValue('nd_taboo_infamy_threat')|0]#! infamy",
   "ko": "악명 #R +[Country.MakeScope.ScriptValue('nd_taboo_infamy_threat')|0]#!"
+ },
+ "je_nuclear_program_widget_works_label": {
+  "en": "Plutonium Works",
+  "ko": "플루토늄 공장"
+ },
+ "je_nuclear_program_widget_works_tt": {
+  "en": "#tooltip_header $building_te_plutonium_works$#!\\n$TOOLTIP_DELIMITER$\\nOur works can make plutonium for #v [Country.MakeScope.ScriptValue('nd_pu_capacity')|2]#! first-generation warheads a year, and run at #v [Country.MakeScope.ScriptValue('nd_pu_display_run_pct')|0]#!%. Too few workers or scarce goods lower the first figure. When the store is full they make only what our warheads use up, and buy fewer goods.\\n\\nThe government can build $building_te_plutonium_works$ in any state once our first bomb's design is #v [Country.MakeScope.ScriptValue('nd_pu_design_third')|0]#!% done. A freeze or a disarmament stops them.",
+  "ko": "#tooltip_header $building_te_plutonium_works$#!\\n$TOOLTIP_DELIMITER$\\n우리 공장은 1년에 1세대 핵탄두 #v [Country.MakeScope.ScriptValue('nd_pu_capacity')|2]#!개분의 플루토늄을 만들 수 있으며, #v [Country.MakeScope.ScriptValue('nd_pu_display_run_pct')|0]#!%로 가동 중입니다. 노동자가 부족하거나 상품이 귀하면 앞의 수치가 낮아집니다. 저장고가 가득 차면 핵탄두가 소모하는 만큼만 만들고 상품을 덜 구매합니다.\\n\\n최초 핵폭탄 설계가 #v [Country.MakeScope.ScriptValue('nd_pu_design_third')|0]#!% 완료되면 정부가 어느 주에든 $building_te_plutonium_works$(을)를 건설할 수 있습니다. 동결이나 군축은 가동을 멈춥니다."
  },
  "je_opium_fail_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded with the #b International Opium Convention#!",
@@ -7572,8 +7604,8 @@
   "ko": "우주 경쟁의 작동 방식"
  },
  "je_space_race_widget_how_orbit": {
-  "en": "An [concept_asat_strike] disrupts a country's orbital network and leaves [concept_orbital_debris] that every country in orbit flies through. The tab's Orbit section shows the debris, our satellites, the strikes so far, the Moratorium on Destructive Anti-Satellite Tests and whether we could strike now.",
-  "ko": "[concept_asat_strike]은 국가의 궤도 통신망을 교란하고, 궤도에 있는 모든 국가가 지나야 하는 [concept_orbital_debris]를 남깁니다. 탭의 궤도 구역에는 잔해, 우리 위성, 지금까지의 공격, 파괴적 위성 요격 시험 유예, 지금 공격할 수 있는지가 표시됩니다."
+  "en": "A [concept_te_satellite_network] helps a country's air wings and armies. An [concept_asat_strike] destroys an enemy's, and leaves [concept_orbital_debris] that every country in orbit flies through.\\n\\nThe tab's Orbit section shows our network and the enemy's, with last month's losses. Its buttons order extra launches: each point a month takes 100 Launch Capacity a week, and only what the network needs is bought. Full buys whatever keeps it at its ceiling.",
+  "ko": "[concept_te_satellite_network]은 국가의 비행단과 육군을 돕습니다. [concept_asat_strike]은 적의 위성망을 파괴하고, 궤도에 있는 모든 국가가 지나야 하는 [concept_orbital_debris]를 남깁니다.\\n\\n탭의 궤도 구역에는 우리와 적의 위성망과 지난달 손실이 표시됩니다. 그 버튼으로 추가 발사를 지시합니다: 월 1포인트마다 매주 발사 역량 100이 들며, 위성망에 필요한 만큼만 구매합니다. '가득'은 상한을 유지할 만큼 구매합니다."
  },
  "je_space_race_widget_how_powers": {
   "en": "The Space Race tab of the Timeline Extended window opens with our first milestone. It stays open whether or not a milestone is under way. Its Space Powers section shows our program, then every other power in the race, furthest along first. As in the program row, each entry is lit once achieved, half-lit while under way, and faint otherwise. Each power's row shows its furthest milestone under way, with its progress. Our own progress is exact. A rival's is an estimate, in the same band as the Rivals list. The other powers are listed afresh at the start of each month.",
@@ -8238,14 +8270,6 @@
  "je_space_race_widget_orbit_moratorium_label": {
   "en": "Anti-Satellite Moratorium",
   "ko": "위성 공격 유예"
- },
- "je_space_race_widget_orbit_satellites_label": {
-  "en": "Our Satellites",
-  "ko": "우리 위성"
- },
- "je_space_race_widget_orbit_satellites_ni_label": {
-  "en": "Satellites",
-  "ko": "위성"
  },
  "je_space_race_widget_orbit_strike_label": {
   "en": "Our Anti-Satellite Strike",
@@ -10772,8 +10796,8 @@
   "ko": "우리에게는 자체 [concept_te_aw_wing]이 없습니다. 우리 주는 우리 군사 기지와 함께 싸우는 이웃 국가의 비행단만이 지킵니다."
  },
  "je_te_air_war_reason": {
-  "en": "Bombers can pass over the armies and strike the factories, railways and cities behind them. Each government must decide how many of its [concept_te_aw_wing] will bomb an enemy, and how many will stay home to meet the enemy's.\\n\\nTheir missions are set in the Military panel's $te_military_tab_air_war$ tab.",
-  "ko": "폭격기는 군대 위를 지나 그 뒤의 공장, 철도, 도시를 타격할 수 있다. 각국 정부는 [concept_te_aw_wing] 가운데 몇 개를 적을 폭격하는 데 보내고 몇 개를 적의 공습에 맞서 본토에 남길지 결정해야 한다.\\n\\n임무는 군사 패널의 $te_military_tab_air_war$ 탭에서 정합니다."
+  "en": "Bombers can pass over the armies and strike the factories, railways, power stations and cities behind them. Each government must decide how many of its [concept_te_aw_wing] will bomb an enemy, and how many will stay home to meet the enemy's.\\n\\nTheir missions are set in the Military panel's $te_military_tab_air_war$ tab.",
+  "ko": "폭격기는 군대 위를 지나 그 뒤의 공장, 철도, 발전소, 도시를 타격할 수 있다. 각국 정부는 [concept_te_aw_wing] 가운데 몇 개를 적을 폭격하는 데 보내고 몇 개를 적의 공습에 맞서 본토에 남길지 결정해야 한다.\\n\\n임무는 군사 패널의 $te_military_tab_air_war$ 탭에서 정합니다."
  },
  "je_te_cease_fire_line": {
   "en": "The Cease-Fire Line",
@@ -11050,6 +11074,10 @@
  "je_te_occupation_invalid_conclusion_desc": {
   "en": "We no longer hold land whose people resist us.",
   "ko": "우리에게 저항하는 사람들의 땅을 더는 점령하고 있지 않습니다."
+ },
+ "je_te_occupation_news": {
+  "en": "Our people see how we fight. War in the News: [concept_war_support] [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2] a week in the war they object to most. See [concept_te_conduct].",
+  "ko": "우리 국민은 우리가 싸우는 방식을 봅니다. 뉴스 속의 전쟁: 국민이 가장 반감을 가지는 전쟁에서 매주 [concept_war_support] [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2]. [concept_te_conduct]를 참고하십시오."
  },
  "je_te_occupation_over": {
   "en": "The war is over, and so is what the occupation cost us. This entry closes within a few days.",

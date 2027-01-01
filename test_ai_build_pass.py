@@ -37,7 +37,8 @@ PLAYTEST = ROOT / "docs/testing/ai-economy-playtest.md"
 COVERAGE_TRIGGERS = ROOT / "common/scripted_triggers/te_ai_coverage_triggers.txt"
 
 # THE ORDER as built, and each kind's number (te_ai_build_pass_pending_kind), building and site ranking.
-ORDER = ["administration", "power_plant", "railway", "university", "highway", "airport"]
+ORDER = ["administration", "power_plant", "railway", "university", "highway", "airport",
+         "public_housing"]
 KINDS = {
     "university": (1, "building_university", "state_population"),
     "administration": (2, "building_government_administration", "te_ai_build_pass_tax_shortfall"),
@@ -45,7 +46,10 @@ KINDS = {
     "power_plant": (4, "building_power_plant", "te_ai_build_pass_power_users"),
     "highway": (5, "building_highway", "te_ai_build_pass_manufacturing_levels"),
     "airport": (6, "building_airport", "te_ai_build_pass_manufacturing_levels"),
+    "public_housing": (7, "building_public_housing", "migration_crowding_ratio"),
 }
+# The kinds the self-check's cohort leaves out.
+UNCOUNTED = ("administration", "public_housing")
 # The short names the self-check's line prints each kind under.
 SHORT = {"university": "uni", "administration": "adm", "railway": "rail", "power_plant": "power",
          "highway": "road", "airport": "air"}
@@ -155,7 +159,7 @@ class TheOrder(unittest.TestCase):
         listed = re.findall(r"(?m)^#   \d\. ([^,]+),", triggers)
         names = {"A Government Administration": "administration", "The country's first power plant": "power_plant",
                  "A railway": "railway", "A university": "university", "A highway": "highway",
-                 "An airport": "airport"}
+                 "An airport": "airport", "Public Housing": "public_housing"}
         self.assertEqual([names.get(name, name) for name in listed], ORDER)
 
     def test_an_entry_is_skipped_once_one_has_queued(self):
@@ -591,13 +595,14 @@ class TheFollow(unittest.TestCase):
         # The cohort: a sampled government's level of any kind but an administration (2).
         self.assertEqual(KINDS["administration"][0], 2)
         self.assertIn("if = { limit = { NOT = { has_global_variable = te_ai_build_pass_checked } NOT = { "
-                      "var:te_ai_build_pass_pending_kind = 2 } te_ai_build_pass_in_sample = yes }", start)
+                      "var:te_ai_build_pass_pending_kind = 2 } NOT = { var:te_ai_build_pass_pending_kind = 7 } "
+                      "te_ai_build_pass_in_sample = yes }", start)
         init = start.index("if = { limit = { NOT = { has_global_variable = te_ai_build_pass_cohort } }")
         for counter in ("cohort", "cohort_months", "built", "waiting", "lost"):
             self.assertIn(f"set_global_variable = {{ name = te_ai_build_pass_{counter} value = 0 }}", start[init:])
         # Every kind's counters start with the totals; no administration in the cohort's.
         self.assertEqual(sorted(re.findall(r"te_ai_build_pass_tally_start = \{ KIND = ([a-z_]+) \}", start)),
-                         sorted(kind for kind in KINDS if kind != "administration"))
+                         sorted(kind for kind in KINDS if kind not in UNCOUNTED))
         self.assertEqual(sorted(re.findall(r"te_ai_build_pass_down_start = \{ KIND = ([a-z_]+) \}", start)),
                          sorted(KINDS))
         self.assertEqual(_norm(_block(_code(EFFECTS), "te_ai_build_pass_tally_start")),
@@ -721,9 +726,9 @@ class TheFollow(unittest.TestCase):
         self.assertTrue(tally.startswith("change_global_variable = { name = te_ai_build_pass_$OUTCOME$ add = 1 }"))
         branches = re.findall(r"limit = \{ var:te_ai_build_pass_pending_kind = (\d) \} change_global_variable = \{ "
                               r"name = te_ai_build_pass_\$OUTCOME\$_([a-z_]+) add = 1 \}", tally)
-        # No administration: the cohort holds none.
+        # Neither an administration nor public housing: the cohort holds none.
         self.assertEqual({kind: int(number) for number, kind in branches},
-                         {kind: number for kind, (number, _, _) in KINDS.items() if kind != "administration"})
+                         {kind: number for kind, (number, _, _) in KINDS.items() if kind not in UNCOUNTED})
 
     def test_the_reserve_gates_check_leaves_out_what_the_pass_queued(self):
         gate = _norm(_code(GATE_CHECK))
@@ -788,7 +793,7 @@ class TheSelfCheck(unittest.TestCase):
                     f"[SCOPE.ScriptValue('te_ai_build_pass_down_{kind}_g')|0]" for kind in (
                         "university", "administration", "railway", "power_plant", "highway", "airport")), line)
         for kind in KINDS:
-            outcomes = ("down",) if kind == "administration" else ("built", "lost", "down")
+            outcomes = ("down",) if kind in UNCOUNTED else ("built", "lost", "down")
             for outcome in outcomes:
                 self.assertIn(f"te_ai_build_pass_{outcome}_{kind}_g = {{ value = "
                               f"global_var:te_ai_build_pass_{outcome}_{kind} }}", values)

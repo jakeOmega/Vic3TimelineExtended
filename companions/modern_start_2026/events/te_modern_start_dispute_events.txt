@@ -812,7 +812,24 @@ te_dispute.23 = {
 	placement = ROOT
 
 	title = te_dispute.23.t
-	desc = te_dispute.23.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_dispute.23.d_amended
+				trigger = { has_global_variable = te_dispute_amended }
+			}
+			triggered_desc = {
+				desc = te_dispute.23.d
+				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = te_dispute.23.d_road
+				trigger = { has_global_variable = te_dispute_road_offered }
+			}
+		}
+	}
 	flavor = te_dispute.23.f
 
 	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }

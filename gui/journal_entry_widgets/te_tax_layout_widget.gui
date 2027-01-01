@@ -250,6 +250,11 @@ types te_tax_layout_widget_types
 				visible = "[GetScriptedGui('te_tax_show_customs_option_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				text = "te_tax_how_customs"
 			}
+			# The − and +'s clicks, which the workbench said above its rows.
+			te_tax_note = {
+				visible = "[GetScriptedGui('te_tax_show_customs_option_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				text = "te_tax_wb_customs_intro"
+			}
 			te_tax_note = {
 				visible = "[GetScriptedGui('te_tax_show_customs_option_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				text = "te_tax_how_customs_sync"

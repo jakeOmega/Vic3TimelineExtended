@@ -81,7 +81,7 @@ class HiddenFormationsTest(unittest.TestCase):
 
     def test_no_event_forms_a_hidden_nation(self):
         gone = {tag for tag, (_, body) in self.hidden.items() if "potential = { always = no }" in body}
-        self.assertEqual({"HRE", "RHN", "NGF", "SGF", "BYZ", "RME", "FRK", "CLT"}, gone)
+        self.assertEqual({"HRE", "RHN", "NGF", "PRU", "SGF", "BYZ", "RME", "FRK", "CLT"}, gone)
         for path in [*(MOD / "common").rglob("*.txt"), *(MOD / "events").rglob("*.txt")]:
             self.assertFalse(re.search(rf"(?:change_tag|can_form_nation|has_potential_to_form_country|country_formation) = (?:{'|'.join(gone)}|ZHO|BHA|BHT|NUS)\b",
                                        re.sub(r"#.*", "", read(path))), path.name)

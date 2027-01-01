@@ -141,8 +141,11 @@ te_annals46_can_karelians = {
 # Country scope: The Netherlands, March 1951
 te_annals46_can_moluccans = {
 	is_subject = no
-	c:IDN ?= { is_subject = no }
-	NOT = { any_scope_state = { state_region = s:STATE_MOLUCCAS } }
+	# Indonesia was a republic in Java from the first day; the islands were Dutch until the Indies were given up
+	c:IDN ?= {
+		is_subject = no
+		any_scope_state = { state_region = s:STATE_MOLUCCAS }
+	}
 }
 
 # Country scope: Portugal, June 1951
@@ -189,13 +192,19 @@ te_annals46_can_embassy = {
 	is_subject = no
 	has_law = law_type:law_monarchy
 	has_law = law_type:law_hereditary_bureaucrats
+	ruler ?= { has_template = te_late_start_NEP_king_tribhuvan_shah }
 	c:HND ?= { is_subject = no }
 }
 
 # Country scope: Switzerland, February 1, 1959
 te_annals46_can_men_vote = {
 	is_subject = no
-	NOT = { has_law = law_type:law_womens_suffrage }
+	# All the men vote, and no women. Protected Class goes further than Women's Suffrage
+	has_law = law_type:law_universal_suffrage
+	NOR = {
+		has_law = law_type:law_womens_suffrage
+		has_law = law_type:law_protected_class
+	}
 }
 
 # Country scope: Britain, Christmas 1950

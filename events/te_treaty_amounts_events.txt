@@ -6,8 +6,9 @@
 # The aid articles (both Modernization Aids, Development Assistance, Education,
 # Healthcare, Security and Nuclear Program Aid) and Forced Disarmament's
 # battalion limit take an amount in the treaty draft. Cultural Exchange,
-# Intelligence Sharing, Joint Military Exercises and the Currency Peg scale
-# with how large the country's partners are. An article's modifier blocks are fixed,
+# Intelligence Sharing, Joint Military Exercises, the Currency Peg, the Swap Line
+# and the Lender of Last Resort scale with how large the country's partners are, and
+# free ports, missions and protected minorities share one capped prestige. An article's modifier blocks are fixed,
 # so the part of the aid that scales with the amount comes from unit modifiers
 # (common/static_modifiers/te_treaty_amount_modifiers.txt) re-applied here,
 # the one refresh site, with the sums in
@@ -23,7 +24,7 @@ te_treaty_amounts.1 = {
 	hidden = yes
 
 	# A cheap no-op for a country with no aid article and no modifier left over.
-	trigger = {  # REVIEWED 2026-12-19 (delayed_trigger): queued from an article's on_entry_into_force, where a party already holds the article being signed or an older one; if the engine drops it, the monthly pulse applies the modifiers within a month, so nothing is lost but the day [25 calls]
+	trigger = {  # REVIEWED 2026-12-19 (delayed_trigger): queued from an article's on_entry_into_force, where a party already holds the article being signed or an older one; if the engine drops it, the monthly pulse applies the modifiers within a month, so nothing is lost but the day [30 calls]
 		OR = {
 			any_scope_treaty = {
 				any_scope_article = {
@@ -42,6 +43,11 @@ te_treaty_amounts.1 = {
 						has_type = intelligence_sharing_pact
 						has_type = joint_military_exercises
 						has_type = currency_peg
+						has_type = swap_line
+						has_type = lender_of_last_resort
+						has_type = free_port_concession
+						has_type = religious_mission_rights
+						has_type = minority_protection
 					}
 				}
 			}
@@ -62,6 +68,8 @@ te_treaty_amounts.1 = {
 			has_modifier = te_ta_intelligence_sharing
 			has_modifier = te_ta_joint_exercises
 			has_modifier = te_ta_reserve_currency
+			has_modifier = te_ta_backstop
+			has_modifier = te_ta_concessions
 			has_variable = te_ta_army_limit
 			has_modifier = te_ta_un_support_paid
 			has_variable = te_visa_tourism
@@ -89,6 +97,8 @@ te_treaty_amounts.1 = {
 		remove_modifier = te_ta_intelligence_sharing
 		remove_modifier = te_ta_joint_exercises
 		remove_modifier = te_ta_reserve_currency
+		remove_modifier = te_ta_backstop
+		remove_modifier = te_ta_concessions
 		if = {
 			limit = { te_ta_science_aid_given > 0 }
 			add_modifier = { name = te_ta_innovation_given multiplier = te_ta_science_aid_given }
@@ -159,6 +169,14 @@ te_treaty_amounts.1 = {
 		if = {
 			limit = { te_ta_anchor_strength > 0 }
 			add_modifier = { name = te_ta_reserve_currency multiplier = te_ta_anchor_strength }
+		}
+		if = {
+			limit = { te_ta_backstop_strength > 0 }
+			add_modifier = { name = te_ta_backstop multiplier = te_ta_backstop_strength }
+		}
+		if = {
+			limit = { te_ta_concessions_strength > 0 }
+			add_modifier = { name = te_ta_concessions multiplier = te_ta_concessions_strength }
 		}
 		# Forced Disarmament's battalion limit (te_treaty_amount_effects.txt)
 		te_ta_army_limit_refresh = yes

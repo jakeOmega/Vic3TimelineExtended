@@ -29,7 +29,7 @@ LEAST_YEARS = 1     # of research left, however soon a country turns to it
 PENALTY = 0.25      # TECH_AHEAD_OF_TIME_PENALTY_FACTOR in the game's defines
 # Points a week on the technology under research, February to December 2026 of the twenty-fifth test game
 PACE = {"USA": 3155, "CHI": 4199, "SKO": 573, "FRA": 2145, "GBR": 767, "JAP": 1183, "CAN": 387, "RUS": 1263, "SGP": 179,
-        "AST": 288, "EST": 461}
+        "AST": 288, "EST": 461, "GER": 707}
 
 
 def costs() -> dict[int, int]:
@@ -38,14 +38,14 @@ def costs() -> dict[int, int]:
     return {int(e): int(c) for e, c in re.findall(r"^era_(\d+) = \{[^}]*?technology_cost = (\d+)", text, re.M)}
 
 
-def grants() -> list[tuple[str, str, int, int]]:
+def grants() -> list[tuple[str, str, float, int]]:
     """[(tag, technology, percent, points)]. The effect takes only a number written out, so the era's cost is worked in here."""
     cost, techs = costs(), build_nations.technologies()
-    return [(r["tag"], r["technology"], int(r["percent"]), cost[techs[r["technology"]][0]] * int(r["percent"]) // 100)
+    return [(r["tag"], r["technology"], float(r["percent"]), round(cost[techs[r["technology"]][0]] * float(r["percent"]) / 100))
             for r in build_map.read_table(RESEARCH)]
 
 
-def share_shown(tag: str, tech: str, percent: int) -> float:
+def share_shown(tag: str, tech: str, percent: float) -> float:
     """The share of the technology the game reads and shows. It costs more for each technology of an earlier era that the
     country lacks in its category, so the same points are a smaller share."""
     techs = build_nations.technologies()
@@ -55,7 +55,7 @@ def share_shown(tag: str, tech: str, percent: int) -> float:
     return percent / 100 / (1 + PENALTY * behind)
 
 
-def years_left(tag: str, percent: int, points: int) -> float:
+def years_left(tag: str, percent: float, points: int) -> float:
     return points * (100 - percent) / percent / PACE[tag] / 52
 
 
@@ -75,7 +75,7 @@ def problems() -> list[str]:
         # Without them the game adds nothing
         if missing := sorted(set(techs[r["technology"]][2]) - known[r["tag"]]):
             found.append(f"{name}: needs {', '.join(missing)} first")
-        if not 1 <= int(r["percent"]) <= MOST:
+        if not 1 <= float(r["percent"]) <= MOST:
             found.append(f"{name}: {r['percent']}% isn't between 1 and {MOST}")
         if not build_map.tags(r["sources"]) or set(build_map.tags(r["sources"])) - keys:
             found.append(f"{name}: a source is missing or isn't in sources/research.csv")
@@ -89,7 +89,7 @@ def outputs() -> dict[Path, str]:
     rows = grants()
     lines = [STAMP, "# No scope. Runs once when the campaign opens: research already begun, as points of the era's cost", "te_modern_start_research_opening = {"]
     for tag in dict.fromkeys(t for t, *_ in rows):
-        lines += [f"\tc:{tag} ?= {{", *(f"\t\tadd_technology_progress = {{ technology = {tech} progress = {points} }}\t# {percent}%"
+        lines += [f"\tc:{tag} ?= {{", *(f"\t\tadd_technology_progress = {{ technology = {tech} progress = {points} }}\t# {percent:g}%"
                                         for t, tech, percent, points in rows if t == tag), "\t}"]
     # The trigger reads a share of the cost, penalty included, not points; a hundredth less, for rounding. A line for each that is missing, then the verdict
     lines += ["}", "", "# No scope. In February: is it all there?", "te_modern_start_research_check = {",
@@ -99,7 +99,7 @@ def outputs() -> dict[Path, str]:
                   f"\t\t\tc:{tag} = {{", f"\t\t\t\tNOT = {{ has_technology_researched = {tech} }}",
                   f"\t\t\t\tNOT = {{ has_technology_progress = {{ technology = {tech} progress >= {share_shown(tag, tech, percent) - 0.01:.3f} }} }}",
                   "\t\t\t}", "\t\t}", "\t\tset_global_variable = te_modern_start_research_gone",
-                  f"\t\tdebug_log = \"TE_MODERN_START research missing | {tag} | {tech} | {percent}%\"", "\t}"]
+                  f"\t\tdebug_log = \"TE_MODERN_START research missing | {tag} | {tech} | {percent:g}%\"", "\t}"]
     lines += ["\tif = {", "\t\tlimit = { has_global_variable = te_modern_start_research_gone }",
               "\t\tdebug_log = \"TE_SELF_CHECK BROKEN modern_start_research (countries lack research they should open with, named above)"
               " date=[TimeKeeper.GetCurrentDate.GetString]\"", "\t}", "\telse = {",
@@ -110,7 +110,7 @@ def outputs() -> dict[Path, str]:
 def main(argv: list[str]) -> int:
     if argv == ["report"]:
         for tag, tech, percent, points in grants():
-            print(f"{tag} {tech:28}{percent:3}% (shown {share_shown(tag, tech, percent):4.0%}) {points:8,} points, {years_left(tag, percent, points):5.1f} years left, {points / PACE[tag] / 52:4.1f} saved")
+            print(f"{tag} {tech:28}{percent:4g}% (shown {share_shown(tag, tech, percent):4.0%}) {points:8,} points, {years_left(tag, percent, points):5.1f} years left, {points / PACE[tag] / 52:4.1f} saved")
         return 0
     if argv not in ([], ["--check"]):
         print(__doc__)

@@ -3,12 +3,210 @@
 # VANILLA OVERRIDE. A government type carries the ruler's title, and vanilla keys some on a culture: a German
 # empire's monarch is a Kaiser because North or South German is a primary culture. Those cultures leave the primary
 # cultures once they have switched into the merged one (te_cm_monthly_switched_culture), so each type here is
-# vanilla's own, restated with the merged culture beside the parts (owner, 2026-11-09). Only types that name every
-# core culture of a merge (culture_merge_primary_ledger.restated_government_types): the title then belonged to the
-# whole merged people already. A REPLACE, not a sibling type: the engine takes the first type whose `possible` holds,
-# and vanilla lists the dual monarchy and the crown lands before gov_kaiser, so a copy in a file of its own would
-# take them. A REPLACE keeps vanilla's place. Vanilla's text is read from culture_merge_primary_reads.json; another
-# mod's INJECT into one of these types is lost (every INJECT applies before a plain REPLACE).
+# vanilla's own, restated with the merged culture beside the parts (owner, 2026-11-09). A type that names every core
+# culture of a merge takes the merged culture as it is (culture_merge_primary_ledger.restated_government_types): the
+# title belonged to the whole merged people already. A type that names one nation of a merge takes it only with the
+# capital in a homeland of that nation, and of no other people of the merge (nation_government_types, #1564): a Latin
+# France stays a French Third Republic and a Latin Spain never becomes one. A REPLACE, not a sibling type: the
+# engine takes the first type whose `possible` holds, and vanilla lists the dual monarchy and the crown lands before
+# gov_kaiser, so a copy in a file of its own would take them. A REPLACE keeps vanilla's place. Vanilla's text is read
+# from culture_merge_primary_reads.json; another mod's INJECT into one of these types is lost (every INJECT applies
+# before a plain REPLACE).
+
+# vanilla: common/government_types/01_colonial_administrations.txt
+REPLACE:gov_ezo_republic_colonial = {
+	transfer_of_power = hereditary
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_SOSAI"
+	female_ruler = "RULER_TITLE_SOSAI"
+
+	possible = {
+		country_has_voting_franchise = yes
+		c:EZO ?= this
+		OR = {
+			country_has_primary_culture = cu:japanese
+			AND = {
+				exists = cu:cm_east_asian
+				country_has_primary_culture = cu:cm_east_asian
+				capital ?= { state_region = { is_homeland = cu:japanese } }
+			}
+			AND = {
+				exists = cu:cm_pan_asian
+				country_has_primary_culture = cu:cm_pan_asian
+				capital ?= { state_region = { is_homeland = cu:japanese } }
+			}
+		}
+		has_law = law_type:law_colonial_administration
+		has_variable = ezo_republic_var
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# vanilla: common/government_types/01_monarchies.txt
+REPLACE:gov_fra_absolute_monarchy_legitimist = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	male_heir = "RULER_TITLE_DAUPHIN"
+	female_heir = "RULER_TITLE_DAUPHINE"
+
+	possible = {
+		has_law = law_type:law_monarchy
+		country_has_voting_franchise = no
+		has_variable = legitimist_restoration_var
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# vanilla: common/government_types/01_monarchies.txt
+REPLACE:gov_fra_absolute_monarchy_orleanist = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	male_heir = "RULER_TITLE_PRINCE_ROYAL"
+	female_heir = "RULER_TITLE_PRINCESS_ROYAL"
+
+	possible = {
+		has_law = law_type:law_monarchy
+		country_has_voting_franchise = no
+		has_variable = orleanist_restoration_var
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# vanilla: common/government_types/01_monarchies.txt
+REPLACE:gov_fra_constitutional_monarchy_legitimist = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	male_heir = "RULER_TITLE_DAUPHIN"
+	female_heir = "RULER_TITLE_DAUPHINE"
+
+	possible = {
+		has_law = law_type:law_monarchy
+		country_has_voting_franchise = yes
+		has_variable = legitimist_restoration_var
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# vanilla: common/government_types/01_monarchies.txt
+REPLACE:gov_fra_constitutional_monarchy_orleanist = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	male_heir = "RULER_TITLE_PRINCE_ROYAL"
+	female_heir = "RULER_TITLE_PRINCESS_ROYAL"
+
+	possible = {
+		has_law = law_type:law_monarchy
+		country_has_voting_franchise = yes
+		has_variable = orleanist_restoration_var
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
 
 # vanilla: common/government_types/01_monarchies.txt
 REPLACE:gov_kaiser = {
@@ -60,6 +258,45 @@ REPLACE:gov_kaiser = {
 	}
 }
 
+# vanilla: common/government_types/01_monarchies.txt
+REPLACE:gov_shogunate = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_SHOGUN"
+	female_ruler = "RULER_TITLE_SHOGUN"
+
+	male_heir = "RULER_TITLE_KEISHI"
+	female_heir = "RULER_TITLE_KEISHI"
+
+	possible = {
+		OR = {
+			country_has_primary_culture = cu:japanese
+			AND = {
+				exists = cu:cm_east_asian
+				country_has_primary_culture = cu:cm_east_asian
+				capital ?= { state_region = { is_homeland = cu:japanese } }
+			}
+			AND = {
+				exists = cu:cm_pan_asian
+				country_has_primary_culture = cu:cm_pan_asian
+				capital ?= { state_region = { is_homeland = cu:japanese } }
+			}
+		}
+		has_law = law_type:law_monarchy
+		has_law = law_type:law_bakufu
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
 # vanilla: common/government_types/01_regencies.txt
 REPLACE:gov_regency_kaiser = {
 	transfer_of_power = hereditary
@@ -81,6 +318,44 @@ REPLACE:gov_regency_kaiser = {
 			country_has_primary_culture = cu:south_german
 			AND = { exists = cu:cm_german country_has_primary_culture = cu:cm_german }
 		}
+		NOT = { is_subject_type = subject_type_crown_land }
+		has_gov_regency = yes
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# vanilla: common/government_types/01_regencies.txt
+REPLACE:gov_regency_shogunate = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_SHOGUN_KOKEN_SHOKU"
+	female_ruler = "RULER_TITLE_SHOGUN_KOKEN_SHOKU"
+
+	male_heir = "RULER_TITLE_SHOGUN"
+	female_heir = "RULER_TITLE_SHOGUN"
+
+	possible = {
+		OR = {
+			country_has_primary_culture = cu:japanese
+			AND = {
+				exists = cu:cm_east_asian
+				country_has_primary_culture = cu:cm_east_asian
+				capital ?= { state_region = { is_homeland = cu:japanese } }
+			}
+			AND = {
+				exists = cu:cm_pan_asian
+				country_has_primary_culture = cu:cm_pan_asian
+				capital ?= { state_region = { is_homeland = cu:japanese } }
+			}
+		}
+		country_has_monarchy_law = yes
+		has_law = law_type:law_bakufu
 		NOT = { is_subject_type = subject_type_crown_land }
 		has_gov_regency = yes
 	}
@@ -197,6 +472,322 @@ REPLACE:gov_social_monarchy_kaiser_fascist = {
 	}
 }
 
+# vanilla: common/government_types/02_presidential_republics.txt
+REPLACE:gov_brazil_oligarchic_republic_presidential = {
+	transfer_of_power = presidential_elective
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		OR = {
+			country_has_primary_culture = cu:brazilian
+			AND = {
+				exists = cu:cm_latin_american
+				country_has_primary_culture = cu:cm_latin_american
+				capital ?= { state_region = { is_homeland = cu:brazilian } }
+			}
+			AND = {
+				exists = cu:cm_pan_american
+				country_has_primary_culture = cu:cm_pan_american
+				capital ?= { state_region = { is_homeland = cu:brazilian } }
+			}
+		}
+		has_law_or_variant = law_type:law_presidential_republic
+		has_law_or_variant = law_type:law_landed_voting
+		OR = {
+			has_law_or_variant = law_type:law_tenant_farmers
+			has_law_or_variant = law_type:law_serfdom
+		}
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+}
+
+# vanilla: common/government_types/02_presidential_republics.txt
+REPLACE:gov_domain_frontier = {
+	transfer_of_power = dictatorial
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_KARO"
+	female_ruler = "RULER_TITLE_KARO"
+
+	possible = {
+		c:EZO ?= this
+		any_overlord_or_above = {
+			OR = {
+				country_has_primary_culture = cu:japanese
+				AND = {
+					exists = cu:cm_east_asian
+					country_has_primary_culture = cu:cm_east_asian
+					capital ?= { state_region = { is_homeland = cu:japanese } }
+				}
+				AND = {
+					exists = cu:cm_pan_asian
+					country_has_primary_culture = cu:cm_pan_asian
+					capital ?= { state_region = { is_homeland = cu:japanese } }
+				}
+			}
+		}
+		has_law_or_variant = law_type:law_presidential_republic
+		is_subject_type = subject_type_vassal
+		NOT = { has_variable = ezo_republic_var }
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+# vanilla: common/government_types/02_presidential_republics.txt
+REPLACE:gov_ezo_republic = {
+	transfer_of_power = presidential_elective
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_SOSAI"
+	female_ruler = "RULER_TITLE_SOSAI"
+
+	possible = {
+		country_has_voting_franchise = yes
+		c:EZO ?= this
+		OR = {
+			country_has_primary_culture = cu:japanese
+			AND = {
+				exists = cu:cm_east_asian
+				country_has_primary_culture = cu:cm_east_asian
+				capital ?= { state_region = { is_homeland = cu:japanese } }
+			}
+			AND = {
+				exists = cu:cm_pan_asian
+				country_has_primary_culture = cu:cm_pan_asian
+				capital ?= { state_region = { is_homeland = cu:japanese } }
+			}
+		}
+		has_law_or_variant = law_type:law_presidential_republic
+		has_variable = ezo_republic_var
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+}
+
+# vanilla: common/government_types/02_presidential_republics.txt
+REPLACE:gov_french_2nd_republic_presidential = {
+	transfer_of_power = presidential_elective
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		has_law_or_variant = law_type:law_presidential_republic
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		has_variable = fra_republic_counter
+		var:fra_republic_counter ?= 2
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+# vanilla: common/government_types/02_presidential_republics.txt
+REPLACE:gov_french_2nd_republic_presidential_dictator = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		has_law_or_variant = law_type:law_presidential_republic
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		country_has_voting_franchise = no
+		has_variable = fra_republic_counter
+		var:fra_republic_counter ?= 2
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+# vanilla: common/government_types/02_presidential_republics.txt
+REPLACE:gov_french_3rd_republic_presidential = {
+	transfer_of_power = presidential_elective
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		has_law_or_variant = law_type:law_presidential_republic
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		has_variable = fra_republic_counter
+		var:fra_republic_counter ?= 3
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+# vanilla: common/government_types/02_presidential_republics.txt
+REPLACE:gov_french_3rd_republic_presidential_dictator = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		has_law_or_variant = law_type:law_presidential_republic
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		country_has_voting_franchise = no
+		has_variable = fra_republic_counter
+		var:fra_republic_counter ?= 3
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+# vanilla: common/government_types/02_presidential_republics.txt
+REPLACE:gov_french_4th_republic_presidential = {
+	transfer_of_power = presidential_elective
+	new_leader_on_reform_government = no
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		has_law_or_variant = law_type:law_presidential_republic
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		has_variable = fra_republic_counter
+		var:fra_republic_counter ?= 4
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+# vanilla: common/government_types/02_presidential_republics.txt
+REPLACE:gov_french_4th_republic_presidential_dictator = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		has_law_or_variant = law_type:law_presidential_republic
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		country_has_voting_franchise = no
+		has_variable = fra_republic_counter
+		var:fra_republic_counter ?= 4
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
 # vanilla: common/government_types/03_parliamentary_republics.txt
 REPLACE:gov_american_parliamentary = {
 	transfer_of_power = parliamentary_elective
@@ -241,6 +832,216 @@ REPLACE:gov_american_parliamentary_dictator = {
 			AND = { exists = cu:cm_american country_has_primary_culture = cu:cm_american }
 		}
 		country_has_voting_franchise = no
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+# vanilla: common/government_types/03_parliamentary_republics.txt
+REPLACE:gov_french_2nd_republic_parliamentary = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_CHANCELLOR"
+	female_ruler = "RULER_TITLE_CHANCELLOR"
+
+	possible = {
+		has_law_or_variant = law_type:law_parliamentary_republic
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		has_variable = fra_republic_counter
+		var:fra_republic_counter ?= 2
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+# vanilla: common/government_types/03_parliamentary_republics.txt
+REPLACE:gov_french_2nd_republic_parliamentary_dictator = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_CHANCELLOR"
+	female_ruler = "RULER_TITLE_CHANCELLOR"
+
+	possible = {
+		has_law_or_variant = law_type:law_parliamentary_republic
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		country_has_voting_franchise = no
+		has_variable = fra_republic_counter
+		var:fra_republic_counter ?= 2
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+# vanilla: common/government_types/03_parliamentary_republics.txt
+REPLACE:gov_french_3rd_republic_parliamentary = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_CHANCELLOR"
+	female_ruler = "RULER_TITLE_CHANCELLOR"
+
+	possible = {
+		has_law_or_variant = law_type:law_parliamentary_republic
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		has_variable = fra_republic_counter
+		var:fra_republic_counter ?= 3
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+# vanilla: common/government_types/03_parliamentary_republics.txt
+REPLACE:gov_french_3rd_republic_parliamentary_dictator = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_CHANCELLOR"
+	female_ruler = "RULER_TITLE_CHANCELLOR"
+
+	possible = {
+		has_law_or_variant = law_type:law_parliamentary_republic
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		country_has_voting_franchise = no
+		has_variable = fra_republic_counter
+		var:fra_republic_counter ?= 3
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+# vanilla: common/government_types/03_parliamentary_republics.txt
+REPLACE:gov_french_4th_republic_parliamentary = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_CHANCELLOR"
+	female_ruler = "RULER_TITLE_CHANCELLOR"
+
+	possible = {
+		has_law_or_variant = law_type:law_parliamentary_republic
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		has_variable = fra_republic_counter
+		var:fra_republic_counter ?= 4
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+# vanilla: common/government_types/03_parliamentary_republics.txt
+REPLACE:gov_french_4th_republic_parliamentary_dictator = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_CHANCELLOR"
+	female_ruler = "RULER_TITLE_CHANCELLOR"
+
+	possible = {
+		has_law_or_variant = law_type:law_parliamentary_republic
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		country_has_voting_franchise = no
+		has_variable = fra_republic_counter
+		var:fra_republic_counter ?= 4
 	}
 
 	on_government_type_change = {
@@ -301,6 +1102,39 @@ REPLACE:gov_american_theocracy_dictatorial = {
 	}
 }
 
+# vanilla: common/government_types/05_council_republics.txt
+REPLACE:gov_phalanstere = {
+	transfer_of_power = presidential_elective
+
+	male_ruler = "RULER_CHAIRMAN"
+	female_ruler = "RULER_CHAIRWOMAN"
+
+	possible = {
+		OR = {
+			country_has_primary_culture = cu:french
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:french NOR = { is_homeland = cu:alemannic is_homeland = cu:breton is_homeland = cu:flemish is_homeland = cu:francoprovencal is_homeland = cu:north_italian is_homeland = cu:south_german } } }
+			}
+			AND = {
+				exists = cu:cm_latin
+				country_has_primary_culture = cu:cm_latin
+				capital ?= { state_region = { is_homeland = cu:french NOT = { is_homeland = cu:north_italian } } }
+			}
+		}
+		has_law_or_variant = law_type:law_council_republic
+		has_law_or_variant = law_type:law_technocracy
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
 # vanilla: common/government_types/06_corporate_states.txt
 REPLACE:gov_fascist_corporate_state = {
 	transfer_of_power = dictatorial
@@ -341,6 +1175,42 @@ REPLACE:gov_fascist_corporate_state = {
 	}
 	on_post_government_type_change = {
 		post_change_to_dictatorial = yes
+	}
+}
+
+# vanilla: common/government_types/06_corporate_states.txt
+REPLACE:gov_folkhemmet = {
+	transfer_of_power = parliamentary_elective
+
+	male_ruler = "RULER_TITLE_STATSMINISTER"
+	female_ruler = "RULER_TITLE_STATSMINISTER"
+
+	possible = {
+		has_law = law_type:law_corporate_state
+		country_has_voting_franchise = yes
+		NOT = {
+			has_law_or_variant = law_type:law_single_party_state
+		}
+		OR = {
+			country_has_primary_culture = cu:swedish
+			AND = {
+				exists = cu:cm_european
+				country_has_primary_culture = cu:cm_european
+				capital ?= { state_region = { is_homeland = cu:swedish NOR = { is_homeland = cu:finnish is_homeland = cu:sami } } }
+			}
+			AND = {
+				exists = cu:cm_scandinavian
+				country_has_primary_culture = cu:cm_scandinavian
+				capital ?= { state_region = { is_homeland = cu:swedish } }
+			}
+		}
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
 	}
 }
 

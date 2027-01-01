@@ -33,7 +33,7 @@ te_asat_strike_ready_sgui = {
 		}
 		custom_tooltip = {
 			text = te_asat_tt_own_program
-			sr_has_space_program = yes
+			te_sat_has_program = yes
 		}
 	}
 

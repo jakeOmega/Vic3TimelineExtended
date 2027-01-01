@@ -12,6 +12,8 @@ SUBJECTS = {"EOT", "RHS", "CAN", "AST", "NZL", "SAF", "CEY", "BUR", "INC"}
 
 
 class TitlesTest(unittest.TestCase):
+    history = False     # True while laws are set and a country has no ruler and no overlord yet
+
     @classmethod
     def setUpClass(cls):
         people = shared.load_tool("build_people")
@@ -29,6 +31,8 @@ class TitlesTest(unittest.TestCase):
     def holds(self, tag: str, key: str, value) -> bool:
         """One condition on January 1, 1946. An unknown one fails the test."""
         laws = self.laws[tag]
+        if key == "is_subject" and self.history:
+            return value == "no"
         if key in self.triggers:
             return all(self.holds(tag, k, v) for k, v in conditions(self.triggers[key][1])) == (value == "yes")
         if key == "OR":
@@ -43,11 +47,13 @@ class TitlesTest(unittest.TestCase):
             return key[2:] == tag
         if key == "has_law":
             return value.removeprefix("law_type:") in laws
+        if key == "country_has_monarchy_law":
+            return bool(laws & {"law_monarchy", "law_social_monarchy"}) == (value == "yes")
         if key == "has_law_or_variant":
             law = value.removeprefix("law_type:")
             return any(law in (mine, str(self.parents.get(mine)).removeprefix("law_type:")) for mine in laws)
         if key == "ruler":
-            return all(self.holds(tag, k, v) for k, v in conditions(value))
+            return not self.history and all(self.holds(tag, k, v) for k, v in conditions(value))
         if key == "has_template":
             return value == self.template(self.rulers[tag])
         known = {"country_has_voting_franchise": "no" if laws & NO_VOTE or "law_single_party_state" in laws else "yes",
@@ -96,6 +102,29 @@ class TitlesTest(unittest.TestCase):
             if self.title(tag):
                 have.setdefault(self.title(tag), set()).add(tag)
         self.assertEqual({title: set(tags.split()) for title, tags in wanted.items()}, have)
+
+    def test_the_type_picked_in_history_gives_way_or_is_the_right_one(self):
+        """The game keeps a country's type while it still fits, and picks the first before the country has a ruler."""
+        types = {**self.first, **self.replaced}
+        for tag in self.rulers:
+            wanted = self.government(tag)
+            self.history = True
+            picked = self.government(tag)
+            self.history = False
+            if picked != wanted:
+                with self.subTest(tag):
+                    self.assertIsNotNone(picked, f"one of vanilla's types holds the place of {wanted}")
+                    self.assertFalse(all(self.holds(tag, k, v) for k, v in conditions(types[picked][1]["possible"][1])), picked)
+
+    def test_a_stand_in_is_named_wherever_a_type_asks_for_one(self):
+        named = {t for t, title in ((t, self.title(t)) for t in self.rulers) if title in ("REGENT", "GENERAL", "TE_LATE_START_LIEUTENANT")}
+        effect = (MOD / "common/scripted_effects/te_late_start_titles.txt").read_text(encoding="utf-8-sig")
+        leaves = effect.split("te_late_start_stand_ins_leave = {")[1].split("\n}")[0]
+        self.assertEqual(named, set(re.findall(r"c:(\w+)", leaves)))
+        self.assertEqual({self.template(self.rulers[t]) for t in named},
+                         {v for _, v in conditions(dict(conditions(dict(conditions(self.triggers["te_late_start_has_stand_in"][1]))["ruler"]))["OR"])})
+        for tag in named:
+            self.assertIn(f"c:{tag} ?= {{ has_government_type = {self.government(tag)} }}", effect)
 
     def test_every_country_and_person_named_is_there(self):
         """A misspelled tag or template is no error in the game: the type just never applies."""

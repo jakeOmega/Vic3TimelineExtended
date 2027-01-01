@@ -563,7 +563,10 @@ which is what the Map Room showed before it had options.
 - **A change repaints at once.** Each option button (`te_jmap_option_button`) runs its scripted GUI and then fires
   `te_jmap_repaint`, the picks' own state on `te_jmap_repainter`, unchanged: the option's effect has marked the area
   and measured the pick's range before the page reopens, so a paused map repaints on them.
-- **What the page says.** The Map Options header names the options in force at its right, closed or open
+- **What the page says.** A line under the heading names the map on the page, its legend (the pick's own description) on
+  hover (`te_jmap_room_map_now`, from `te_jmap_map_name` and `te_jmap_map_legend`, two custom localizations
+  `gen_journal_map_picks.py` writes): every group starts closed, so a map opened from a system's tab showed no name
+  at all. The Map Options header names the options in force at its right, closed or open
   (`te_jmap_options_now`); while any is off its default a line under the page's heading says so too
   (`te_jmap_options_in_use`, on `te_jmap_options_set`), since a map limited to one continent looks broken to someone
   who forgot they set it. The open section ends on what the map on the page was measured over: the area by name, the

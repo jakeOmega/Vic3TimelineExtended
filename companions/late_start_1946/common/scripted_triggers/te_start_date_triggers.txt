@@ -125,3 +125,9 @@ te_start_runs_organizations = {
 te_start_keeps_companies_home = {
 	always = yes
 }
+
+# Any scope. The Allies seized IG Farben (company_ig_farben) on November 30, 1945, to break it up, so nobody
+# founds it before 1966. In four test games the American zone's AI had it by 1949, and in both read for April 1946 it had it then.
+te_start_has_seized_ig_farben = {
+	always = yes
+}

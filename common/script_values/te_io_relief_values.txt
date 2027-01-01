@@ -127,6 +127,14 @@ te_io_rc_giving = {
 		multiply = te_io_sa_means
 	}
 }
+# The same on the Red Cross's page, for the pressed button: a country whose overlord brought it gives nothing. Scope: country.
+te_io_rc_giving_pressed = {
+	value = 0
+	if = {
+		limit = { te_io_rc_own_seat_now = yes }
+		value = te_io_rc_giving
+	}
+}
 # A share, in thousandths of a member's economy a year: as asked, and as limited. Scope: organization with an appeal.
 te_io_rc_people = {
 	value = 0
@@ -252,13 +260,14 @@ te_io_show_7_3 = {
 	value = te_io_power_7
 	multiply = 3
 }
-# What we would pay a week: a share and double, 0 without an appeal. Scope: country, with scope:te_io_o its page's organization.
+# What we would pay a week: a share and double, 0 without an appeal, for the country it is for, and for a subject that came with its overlord. Scope: country, with scope:te_io_o its page's organization.
 te_io_rc_share_now = {
 	value = 0
 	if = {
 		limit = {
 			has_variable = te_io_vo
 			var:te_io_vo = { has_variable = te_io_rcw }
+			te_io_rc_asked_now = yes
 		}
 		value = gdp
 		divide = 52000

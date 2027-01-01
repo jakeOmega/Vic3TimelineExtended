@@ -8,7 +8,7 @@
 #
 # On a country:
 #   te_io_ch_st   its Standing with Rome, 0 to 100, and te_io_ch_sn what is held against it
-#   te_io_ch_mn   another faith's, with a tenth of its people Catholic; te_io_ch_n thousands of Catholics
+#   te_io_ch_mn   a tenth of its people are Catholic, whatever its faith; te_io_ch_n thousands of Catholics
 #   te_io_ch_co   the year it signed its concordat; te_io_ch_gf it supports the missions
 #   te_io_ch_ag   it attacked a Catholic country, for two years
 # On the Church: te_io_ad and te_io_am, whom it has condemned and for how long, as elsewhere.
@@ -69,20 +69,26 @@ te_io_ch_make = {
 	}
 }
 
-# Who has enough Catholics to count, and how many: once a year. Scope: none.
+# Who has enough Catholics to count, and how many: once a year. A Catholic country is marked too: one that gives up the
+# faith then keeps its Standing, and pays for the concordat it breaks. Scope: none.
 te_io_ch_census = {
 	every_country = {
 		limit = { NOT = { is_country_type = decentralized } }
 		if = {
-			limit = { te_io_ch_faithful = yes }
-			set_variable = { name = te_io_ch_n value = te_io_ch_flock }
-			te_io_var_forget = { N = te_io_ch_mn }
-		}
-		else_if = {
 			limit = { te_io_ch_minority = yes }
 			set_variable = { name = te_io_ch_mn value = 1 }
 		}
 		else = { te_io_var_forget = { N = te_io_ch_mn } }
+		if = {
+			limit = {
+				OR = {
+					te_io_ch_faithful = yes
+					has_variable = te_io_ch_mn
+				}
+			}
+			set_variable = { name = te_io_ch_n value = te_io_ch_flock }
+		}
+		else = { te_io_var_forget = { N = te_io_ch_n } }
 	}
 }
 
@@ -217,7 +223,7 @@ te_io_ch_ai_move = {
 			}
 			random = {
 				chance = 25
-				te_io_motion = { M = 5 }
+				te_io_ai_motion = { M = 5 }
 			}
 		}
 	}

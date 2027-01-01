@@ -207,6 +207,32 @@ class DiplomaticActionTests(unittest.TestCase):
                 self.assertIn(key, loc)
 
 
+class CapLineListTests(unittest.TestCase):
+    """The per-type cap's line names whom that type already runs against (#1436)."""
+
+    def test_each_actions_cap_line_lists_its_own_type(self):
+        body, loc = _text(ACTIONS), _text(ROOT / "localization/english/te_miscellaneous_l_english.yml")
+        for t, code, _, _, _ in OPS:
+            with self.subTest(type=t):
+                block = _top_level_block(body, "covert_%s_action = {" % t)
+                key = re.search(
+                    r"text = (\w+)\s+covert_ops_type_below_cap = \{ TYPE = covert_%s_action \}" % t, block
+                ).group(1)
+                line = re.search(r'(?m)^ %s:\d* "(.*)"' % key, loc).group(1)
+                self.assertIn("$iw_op_name_%s$" % t, line)
+                self.assertEqual(
+                    re.findall(r"AddScope\( 'op', MakeScopeValue\( '\(CFixedPoint\)(\d+)' \) \)", line),
+                    [str(code)] * 2,
+                )
+                for call in ("IsShown", "ExecuteTooltip"):
+                    self.assertIn("GetScriptedGui('covert_op_type_running_sgui').%s(" % call, line)
+
+    def test_the_list_only_reads(self):
+        block = _top_level_block(_text(SGUIS), "covert_op_type_running_sgui = {")
+        self.assertEqual(block.count("var:iw_type_code ?= scope:op"), 2)
+        self.assertNotRegex(block, r"(set|change|remove)_\w*variable|trigger_event")
+
+
 class PactIdentityTests(unittest.TestCase):
     def test_is_covert_operation_pact_lists_every_action(self):
         block = _top_level_block(_text(TRIGGERS), "is_covert_operation_pact = {")

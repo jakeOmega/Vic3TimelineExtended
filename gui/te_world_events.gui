@@ -95,6 +95,16 @@ types te_world_events_types
 				visible = "[Character.MakeScope.Var('te_wp_pct').IsSet]"
 				text = "te_wp_cand_pct"
 			}
+			textbox = {
+				visible = "[Not( Character.MakeScope.Var('te_wp_pct').IsSet )]"
+				position = { 398 7 }
+				size = { 138 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_wp_cand_unlisted"
+			}
 		}
 	}
 
@@ -165,6 +175,7 @@ types te_world_events_types
 			visible = "[And( NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_fair_mode'), '(CFixedPoint)0' ), NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_fair_mode'), '(CFixedPoint)5' ) )]"
 			size = { 536 10 }
 			position = { 12 70 }
+			tooltip = "te_we_fair_bar_tt"
 			default_progressbar_horizontal = {
 				size = { 100% 100% }
 				blockoverride "values" {
@@ -172,32 +183,6 @@ types te_world_events_types
 					min = 0
 					max = 100
 				}
-			}
-		}
-		widget = {
-			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_fair_mode'), '(CFixedPoint)0' )]"
-			size = { 536 150 }
-			position = { 12 86 }
-
-			textbox = {
-				position = { 0 0 }
-				size = { 536 22 }
-				align = left|nobaseline
-				using = te_nation_fontsize_row
-				fontsize_min = 13
-				elide = right
-				default_format = "#title"
-				text = "te_we_sec_will"
-			}
-			textbox = {
-				position = { 0 26 }
-				autoresize = yes
-				multiline = yes
-				minimumsize = { 536 -1 }
-				maximumsize = { 536 -1 }
-				align = left|nobaseline
-				using = te_nation_fontsize_row
-				text = "te_we_fair_about"
 			}
 		}
 		widget = {
@@ -213,7 +198,7 @@ types te_world_events_types
 				fontsize_min = 13
 				elide = right
 				default_format = "#title"
-				text = "te_we_sec_next"
+				text = "te_we_sec_strength"
 			}
 			textbox = {
 				position = { 0 26 }
@@ -223,7 +208,8 @@ types te_world_events_types
 				maximumsize = { 536 -1 }
 				align = left|nobaseline
 				using = te_nation_fontsize_row
-				text = "te_we_fair_about"
+				tooltip = "te_we_strength_tt"
+				text = "te_we_fair_strength"
 			}
 		}
 		widget = {
@@ -268,18 +254,7 @@ types te_world_events_types
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)100' )]"
 				text = "te_we_fair_odds_1"
-			}
-			textbox = {
-				position = { 0 60 }
-				size = { 176 22 }
-				align = center|nobaseline
-				using = te_nation_fontsize_row
-				fontsize_min = 13
-				elide = right
-				visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)100' )]"
-				text = "te_we_short_1"
 			}
 			te_we_bid_button = {
 				position = { 180 26 }
@@ -299,18 +274,7 @@ types te_world_events_types
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)250' )]"
 				text = "te_we_fair_odds_2"
-			}
-			textbox = {
-				position = { 180 60 }
-				size = { 176 22 }
-				align = center|nobaseline
-				using = te_nation_fontsize_row
-				fontsize_min = 13
-				elide = right
-				visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)250' )]"
-				text = "te_we_short_2"
 			}
 			te_we_bid_button = {
 				position = { 360 26 }
@@ -330,18 +294,7 @@ types te_world_events_types
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)500' )]"
 				text = "te_we_fair_odds_3"
-			}
-			textbox = {
-				position = { 360 60 }
-				size = { 176 22 }
-				align = center|nobaseline
-				using = te_nation_fontsize_row
-				fontsize_min = 13
-				elide = right
-				visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)500' )]"
-				text = "te_we_short_3"
 			}
 		}
 		widget = {
@@ -351,13 +304,43 @@ types te_world_events_types
 
 			textbox = {
 				position = { 0 0 }
-				size = { 536 22 }
+				size = { 270 22 }
 				align = left|nobaseline
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
 				default_format = "#title"
 				text = "te_we_sec_placed"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_fair_bid_now'), '(CFixedPoint)1' )]"
+				position = { 270 0 }
+				size = { 266 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_we_bid_modest"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_fair_bid_now'), '(CFixedPoint)2' )]"
+				position = { 270 0 }
+				size = { 266 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_we_bid_serious"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_fair_bid_now'), '(CFixedPoint)3' )]"
+				position = { 270 0 }
+				size = { 266 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_we_bid_lavish"
 			}
 			textbox = {
 				position = { 0 26 }
@@ -367,6 +350,7 @@ types te_world_events_types
 				maximumsize = { 536 -1 }
 				align = left|nobaseline
 				using = te_nation_fontsize_row
+				tooltip = "te_we_placed_tt"
 				text = "te_we_fair_placed"
 			}
 		}
@@ -432,6 +416,18 @@ types te_world_events_types
 				text = "te_we_fair_away_t"
 			}
 			textbox = {
+				visible = "[GetPlayer.MakeScope.Var('ch_we_fair_boycott').IsSet]"
+				tooltip = "te_we_boycotting_tt"
+				position = { 0 26 }
+				size = { 536 22 }
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_we_boycotting"
+			}
+			textbox = {
+				visible = "[Not( GetPlayer.MakeScope.Var('ch_we_fair_boycott').IsSet )]"
 				position = { 0 26 }
 				autoresize = yes
 				multiline = yes
@@ -442,6 +438,7 @@ types te_world_events_types
 				text = "te_we_boycott_text"
 			}
 			button = {
+				visible = "[Not( GetPlayer.MakeScope.Var('ch_we_fair_boycott').IsSet )]"
 				datacontext = "[GetScriptedGui('ch_we_boycott_sgui')]"
 				using = default_button_action
 				size = { 150 34 }
@@ -508,6 +505,7 @@ types te_world_events_types
 				maximumsize = { 536 -1 }
 				align = left|nobaseline
 				using = te_nation_fontsize_row
+				tooltip = "te_we_year_tt"
 				text = "te_we_year_text"
 			}
 		}
@@ -649,9 +647,10 @@ types te_world_events_types
 			text = "te_we_games_line_t"
 		}
 		widget = {
-			visible = "[And( NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_games_mode'), '(CFixedPoint)0' ), NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_games_mode'), '(CFixedPoint)5' ) )]"
+			visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_games_mode'), '(CFixedPoint)2' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_games_mode'), '(CFixedPoint)5' ) )]"
 			size = { 536 10 }
 			position = { 12 70 }
+			tooltip = "te_we_games_bar_tt"
 			default_progressbar_horizontal = {
 				size = { 100% 100% }
 				blockoverride "values" {
@@ -659,32 +658,6 @@ types te_world_events_types
 					min = 0
 					max = 100
 				}
-			}
-		}
-		widget = {
-			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_games_mode'), '(CFixedPoint)0' )]"
-			size = { 536 150 }
-			position = { 12 86 }
-
-			textbox = {
-				position = { 0 0 }
-				size = { 536 22 }
-				align = left|nobaseline
-				using = te_nation_fontsize_row
-				fontsize_min = 13
-				elide = right
-				default_format = "#title"
-				text = "te_we_sec_will"
-			}
-			textbox = {
-				position = { 0 26 }
-				autoresize = yes
-				multiline = yes
-				minimumsize = { 536 -1 }
-				maximumsize = { 536 -1 }
-				align = left|nobaseline
-				using = te_nation_fontsize_row
-				text = "te_we_games_about"
 			}
 		}
 		widget = {
@@ -700,7 +673,7 @@ types te_world_events_types
 				fontsize_min = 13
 				elide = right
 				default_format = "#title"
-				text = "te_we_sec_next"
+				text = "te_we_sec_strength"
 			}
 			textbox = {
 				position = { 0 26 }
@@ -710,7 +683,8 @@ types te_world_events_types
 				maximumsize = { 536 -1 }
 				align = left|nobaseline
 				using = te_nation_fontsize_row
-				text = "te_we_games_about"
+				tooltip = "te_we_strength_tt"
+				text = "te_we_games_strength"
 			}
 		}
 		widget = {
@@ -719,24 +693,14 @@ types te_world_events_types
 			position = { 12 86 }
 
 			textbox = {
+				tooltip = "te_we_games_draw"
 				position = { 0 0 }
 				size = { 536 22 }
 				align = left|nobaseline
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
-				default_format = "#title"
-				text = "te_we_sec_next"
-			}
-			textbox = {
-				position = { 0 26 }
-				autoresize = yes
-				multiline = yes
-				minimumsize = { 536 -1 }
-				maximumsize = { 536 -1 }
-				align = left|nobaseline
-				using = te_nation_fontsize_row
-				text = "te_we_games_draw"
+				text = "te_we_games_drawn"
 			}
 		}
 		widget = {
@@ -781,18 +745,7 @@ types te_world_events_types
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)100' )]"
 				text = "te_we_games_odds_1"
-			}
-			textbox = {
-				position = { 0 60 }
-				size = { 176 22 }
-				align = center|nobaseline
-				using = te_nation_fontsize_row
-				fontsize_min = 13
-				elide = right
-				visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)100' )]"
-				text = "te_we_short_1"
 			}
 			te_we_bid_button = {
 				position = { 180 26 }
@@ -812,18 +765,7 @@ types te_world_events_types
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)250' )]"
 				text = "te_we_games_odds_2"
-			}
-			textbox = {
-				position = { 180 60 }
-				size = { 176 22 }
-				align = center|nobaseline
-				using = te_nation_fontsize_row
-				fontsize_min = 13
-				elide = right
-				visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)250' )]"
-				text = "te_we_short_2"
 			}
 			te_we_bid_button = {
 				position = { 360 26 }
@@ -843,18 +785,7 @@ types te_world_events_types
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)500' )]"
 				text = "te_we_games_odds_3"
-			}
-			textbox = {
-				position = { 360 60 }
-				size = { 176 22 }
-				align = center|nobaseline
-				using = te_nation_fontsize_row
-				fontsize_min = 13
-				elide = right
-				visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)500' )]"
-				text = "te_we_short_3"
 			}
 		}
 		widget = {
@@ -864,13 +795,43 @@ types te_world_events_types
 
 			textbox = {
 				position = { 0 0 }
-				size = { 536 22 }
+				size = { 270 22 }
 				align = left|nobaseline
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
 				default_format = "#title"
 				text = "te_we_sec_placed"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_games_bid_now'), '(CFixedPoint)1' )]"
+				position = { 270 0 }
+				size = { 266 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_we_bid_modest"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_games_bid_now'), '(CFixedPoint)2' )]"
+				position = { 270 0 }
+				size = { 266 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_we_bid_serious"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_games_bid_now'), '(CFixedPoint)3' )]"
+				position = { 270 0 }
+				size = { 266 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_we_bid_lavish"
 			}
 			textbox = {
 				position = { 0 26 }
@@ -880,6 +841,7 @@ types te_world_events_types
 				maximumsize = { 536 -1 }
 				align = left|nobaseline
 				using = te_nation_fontsize_row
+				tooltip = "te_we_placed_tt"
 				text = "te_we_games_placed"
 			}
 		}
@@ -945,6 +907,18 @@ types te_world_events_types
 				text = "te_we_games_away_t"
 			}
 			textbox = {
+				visible = "[GetPlayer.MakeScope.Var('ch_we_games_boycott').IsSet]"
+				tooltip = "te_we_boycotting_tt"
+				position = { 0 26 }
+				size = { 536 22 }
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_we_boycotting"
+			}
+			textbox = {
+				visible = "[Not( GetPlayer.MakeScope.Var('ch_we_games_boycott').IsSet )]"
 				position = { 0 26 }
 				autoresize = yes
 				multiline = yes
@@ -955,6 +929,7 @@ types te_world_events_types
 				text = "te_we_boycott_text"
 			}
 			button = {
+				visible = "[Not( GetPlayer.MakeScope.Var('ch_we_games_boycott').IsSet )]"
 				datacontext = "[GetScriptedGui('ch_we_boycott_sgui')]"
 				using = default_button_action
 				size = { 150 34 }
@@ -1021,6 +996,7 @@ types te_world_events_types
 				maximumsize = { 536 -1 }
 				align = left|nobaseline
 				using = te_nation_fontsize_row
+				tooltip = "te_we_year_tt"
 				text = "te_we_year_text"
 			}
 		}
@@ -1161,9 +1137,10 @@ types te_world_events_types
 			text = "te_we_cup_line_t"
 		}
 		widget = {
-			visible = "[And( NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_cup_mode'), '(CFixedPoint)0' ), NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_cup_mode'), '(CFixedPoint)5' ) )]"
+			visible = "[And( GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_cup_mode'), '(CFixedPoint)2' ), LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_cup_mode'), '(CFixedPoint)5' ) )]"
 			size = { 536 10 }
 			position = { 12 70 }
+			tooltip = "te_we_cup_bar_tt"
 			default_progressbar_horizontal = {
 				size = { 100% 100% }
 				blockoverride "values" {
@@ -1171,32 +1148,6 @@ types te_world_events_types
 					min = 0
 					max = 100
 				}
-			}
-		}
-		widget = {
-			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_cup_mode'), '(CFixedPoint)0' )]"
-			size = { 536 150 }
-			position = { 12 86 }
-
-			textbox = {
-				position = { 0 0 }
-				size = { 536 22 }
-				align = left|nobaseline
-				using = te_nation_fontsize_row
-				fontsize_min = 13
-				elide = right
-				default_format = "#title"
-				text = "te_we_sec_will"
-			}
-			textbox = {
-				position = { 0 26 }
-				autoresize = yes
-				multiline = yes
-				minimumsize = { 536 -1 }
-				maximumsize = { 536 -1 }
-				align = left|nobaseline
-				using = te_nation_fontsize_row
-				text = "te_we_cup_about"
 			}
 		}
 		widget = {
@@ -1212,7 +1163,7 @@ types te_world_events_types
 				fontsize_min = 13
 				elide = right
 				default_format = "#title"
-				text = "te_we_sec_next"
+				text = "te_we_sec_strength"
 			}
 			textbox = {
 				position = { 0 26 }
@@ -1222,7 +1173,8 @@ types te_world_events_types
 				maximumsize = { 536 -1 }
 				align = left|nobaseline
 				using = te_nation_fontsize_row
-				text = "te_we_cup_about"
+				tooltip = "te_we_strength_tt"
+				text = "te_we_cup_strength"
 			}
 		}
 		widget = {
@@ -1267,18 +1219,7 @@ types te_world_events_types
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)100' )]"
 				text = "te_we_cup_odds_1"
-			}
-			textbox = {
-				position = { 0 60 }
-				size = { 176 22 }
-				align = center|nobaseline
-				using = te_nation_fontsize_row
-				fontsize_min = 13
-				elide = right
-				visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)100' )]"
-				text = "te_we_short_1"
 			}
 			te_we_bid_button = {
 				position = { 180 26 }
@@ -1298,18 +1239,7 @@ types te_world_events_types
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)250' )]"
 				text = "te_we_cup_odds_2"
-			}
-			textbox = {
-				position = { 180 60 }
-				size = { 176 22 }
-				align = center|nobaseline
-				using = te_nation_fontsize_row
-				fontsize_min = 13
-				elide = right
-				visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)250' )]"
-				text = "te_we_short_2"
 			}
 			te_we_bid_button = {
 				position = { 360 26 }
@@ -1329,18 +1259,7 @@ types te_world_events_types
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
-				visible = "[GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)500' )]"
 				text = "te_we_cup_odds_3"
-			}
-			textbox = {
-				position = { 360 60 }
-				size = { 176 22 }
-				align = center|nobaseline
-				using = te_nation_fontsize_row
-				fontsize_min = 13
-				elide = right
-				visible = "[LessThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('ch_soft_power_value'), '(CFixedPoint)500' )]"
-				text = "te_we_short_3"
 			}
 		}
 		widget = {
@@ -1350,13 +1269,43 @@ types te_world_events_types
 
 			textbox = {
 				position = { 0 0 }
-				size = { 536 22 }
+				size = { 270 22 }
 				align = left|nobaseline
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
 				default_format = "#title"
 				text = "te_we_sec_placed"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_cup_bid_now'), '(CFixedPoint)1' )]"
+				position = { 270 0 }
+				size = { 266 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_we_bid_modest"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_cup_bid_now'), '(CFixedPoint)2' )]"
+				position = { 270 0 }
+				size = { 266 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_we_bid_serious"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_cup_bid_now'), '(CFixedPoint)3' )]"
+				position = { 270 0 }
+				size = { 266 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_we_bid_lavish"
 			}
 			textbox = {
 				position = { 0 26 }
@@ -1366,6 +1315,7 @@ types te_world_events_types
 				maximumsize = { 536 -1 }
 				align = left|nobaseline
 				using = te_nation_fontsize_row
+				tooltip = "te_we_placed_tt"
 				text = "te_we_cup_placed"
 			}
 		}
@@ -1431,6 +1381,18 @@ types te_world_events_types
 				text = "te_we_cup_away_t"
 			}
 			textbox = {
+				visible = "[GetPlayer.MakeScope.Var('ch_we_cup_boycott').IsSet]"
+				tooltip = "te_we_boycotting_tt"
+				position = { 0 26 }
+				size = { 536 22 }
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_we_boycotting"
+			}
+			textbox = {
+				visible = "[Not( GetPlayer.MakeScope.Var('ch_we_cup_boycott').IsSet )]"
 				position = { 0 26 }
 				autoresize = yes
 				multiline = yes
@@ -1441,6 +1403,7 @@ types te_world_events_types
 				text = "te_we_boycott_text"
 			}
 			button = {
+				visible = "[Not( GetPlayer.MakeScope.Var('ch_we_cup_boycott').IsSet )]"
 				datacontext = "[GetScriptedGui('ch_we_boycott_sgui')]"
 				using = default_button_action
 				size = { 150 34 }
@@ -1507,6 +1470,7 @@ types te_world_events_types
 				maximumsize = { 536 -1 }
 				align = left|nobaseline
 				using = te_nation_fontsize_row
+				tooltip = "te_we_year_tt"
 				text = "te_we_year_text"
 			}
 		}
@@ -1650,6 +1614,7 @@ types te_world_events_types
 			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_wp_mode'), '(CFixedPoint)2' )]"
 			size = { 536 10 }
 			position = { 12 70 }
+			tooltip = "te_wp_bar_tt"
 			default_progressbar_horizontal = {
 				size = { 100% 100% }
 				blockoverride "values" {
@@ -1714,6 +1679,7 @@ types te_world_events_types
 				fontsize_min = 13
 				elide = right
 				default_format = "#title"
+				tooltip = "te_wp_running"
 				text = "te_wp_sec_favorites"
 			}
 			textbox = {
@@ -1723,7 +1689,7 @@ types te_world_events_types
 				using = te_nation_fontsize_row
 				fontsize_min = 13
 				elide = right
-				text = "te_wp_running"
+				text = "te_we_we_have"
 			}
 			textbox = {
 				visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_wp_rows') )]"
@@ -1996,6 +1962,7 @@ types te_world_events_types
 			text = "te_wr_event_t"
 		}
 		textbox = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wr_grp'), '(CFixedPoint)4' )]"
 			position = { 370 10 }
 			size = { 250 22 }
 			align = left|nobaseline
@@ -2224,6 +2191,27 @@ types te_world_events_types
 						align = left|nobaseline
 						using = te_nation_fontsize_row
 						text = "te_we_records_none"
+					}
+					textbox = {
+						visible = "[And( GetVariableSystem.HasValue('te_we_filter', 'hosts'), And( NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_log_n'), '(CFixedPoint)0' ), And( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_past_any_1'), '(CFixedPoint)0' ), And( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_past_any_2'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_past_any_3'), '(CFixedPoint)0' ) ) ) ) )]"
+						size = { 1130 40 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						text = "te_we_records_no_hosts"
+					}
+					textbox = {
+						visible = "[And( GetVariableSystem.HasValue('te_we_filter', 'prizes'), And( NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_log_n'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_past_any_4'), '(CFixedPoint)0' ) ) )]"
+						size = { 1130 40 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						text = "te_we_records_no_prizes"
+					}
+					textbox = {
+						visible = "[And( GetVariableSystem.HasValue('te_we_filter', 'ours'), And( NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_log_n'), '(CFixedPoint)0' ), And( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_ours_hosted'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_ours_won'), '(CFixedPoint)0' ) ) ) )]"
+						size = { 1130 40 }
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						text = "te_we_records_no_ours"
 					}
 					flowcontainer = {
 						visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_ready'), '(CFixedPoint)1' )]"

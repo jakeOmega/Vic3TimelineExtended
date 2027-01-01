@@ -1,0 +1,10 @@
+﻿# The infantry draft's AI side (docs/systems/mod_systems/war.md, "Infantry Draft"). Country scope, read by the AI's unit
+# group weights (common/ai_strategies/edited_default_strategy.txt). Guided Missiles is the technology that limits the
+# draft to infantry: if the rule moves, move this line with it. In peace the weights stay whole, so barracks keep their mix.
+te_ai_drafts_infantry_only = {
+	has_technology_researched = guided_missiles
+	OR = {
+		is_at_war = yes
+		is_diplomatic_play_committed_participant = yes
+	}
+}

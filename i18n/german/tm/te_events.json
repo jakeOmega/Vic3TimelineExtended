@@ -699,6 +699,46 @@
   "en": "No Box for the Mill",
   "de": "Kein Feld für die Fabrik"
  },
+ "amendment_petition_events.33.a": {
+  "en": "The party will appoint their leaders.",
+  "de": "Die Partei wird ihre Vorsitzenden ernennen."
+ },
+ "amendment_petition_events.33.b": {
+  "en": "The unions may keep the leaders they have.",
+  "de": "Die Gewerkschaften dürfen die Vorsitzenden behalten, die sie haben."
+ },
+ "amendment_petition_events.33.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_unions_ig').GetName] are less content with the government than the party that runs it. The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] blame the unions' officials, who owe their posts to their members. They ask for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] under which the ruling party appoints the unions' leaders.",
+  "de": "Die [SCOPE.gsInterestGroup('petition_unions_ig').GetName] sind mit der Regierung weniger zufrieden als die Partei, die sie führt. Die [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] geben den Gewerkschaftsfunktionären die Schuld, die ihre Posten ihren Mitgliedern verdanken. Sie fordern einen [concept_amendment] zu [SCOPE.sLaw('petition_law').GetName], nach dem die Regierungspartei die Vorsitzenden der Gewerkschaften ernennt."
+ },
+ "amendment_petition_events.33.f": {
+  "en": "Instructions to newly appointed union officials:\\n\\n1. Hold a meeting in every workshop once a month. Attendance is to be recorded.\\n2. Explain the government's production targets before taking questions.\\n3. Complaints about housing, meals and safety are to be written down and passed to the works manager.\\n4. Complaints about wages are to be passed to the party committee, with the name of the person who raised them.\\n5. Keep the dues and the welfare fund in separate accounts. Both will be audited.",
+  "de": "Anweisungen an neu ernannte Gewerkschaftsfunktionäre:\\n\\n1. Halten Sie in jeder Werkstatt einmal im Monat eine Versammlung ab. Die Teilnahme ist festzuhalten.\\n2. Erläutern Sie die Produktionsziele der Regierung, bevor Sie Fragen annehmen.\\n3. Beschwerden über Wohnungen, Mahlzeiten und Sicherheit sind aufzuschreiben und an den Werksleiter weiterzugeben.\\n4. Beschwerden über Löhne sind mit dem Namen der Person, die sie vorgebracht hat, an das Parteikomitee weiterzugeben.\\n5. Führen Sie Beiträge und Wohlfahrtskasse auf getrennten Konten. Beide werden geprüft."
+ },
+ "amendment_petition_events.33.t": {
+  "en": "One Party, One Union",
+  "de": "Eine Partei, eine Gewerkschaft"
+ },
+ "amendment_petition_events.34.a": {
+  "en": "Write them into law.",
+  "de": "Schreibt sie ins Gesetz."
+ },
+ "amendment_petition_events.34.b": {
+  "en": "The government should be free to lift them.",
+  "de": "Der Regierung muss es freistehen, sie aufzuheben."
+ },
+ "amendment_petition_events.34.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have petitioned for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] that would write our foreign sanctions into law. They have stood for more than five years as orders of the government, and the petitioners fear that a later one will trade them away. Once they are law, no government could lift them without repealing the amendment first. The manufacturers answer that we would be tied to them long after anybody remembers what they were for.",
+  "de": "Die [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] haben einen [concept_amendment] zu [SCOPE.sLaw('petition_law').GetName] beantragt, der unsere Auslandssanktionen gesetzlich festschreiben würde. Sie bestehen seit mehr als fünf Jahren als Anordnungen der Regierung, und die Antragsteller fürchten, dass eine spätere sie eintauschen wird. Sind sie erst Gesetz, könnte keine Regierung sie aufheben, ohne zuvor den Nachtrag aufzuheben. Die Industriellen erwidern, wir wären noch lange an sie gebunden, nachdem niemand mehr weiß, wozu sie dienten."
+ },
+ "amendment_petition_events.34.f": {
+  "en": "Question: If the other side does everything we asked, what happens then?\\n\\nAnswer: The act would still be in force.\\n\\nQuestion: So we would have to make another law.\\n\\nAnswer: To repeal it, yes. That is how it has been drafted.\\n\\nQuestion: And if nobody can be brought to repeal it?\\n\\nAnswer: Then the sanctions continue.",
+  "de": "Frage: Wenn die andere Seite alles tut, was wir verlangt haben, was geschieht dann?\\n\\nAntwort: Das Gesetz wäre weiterhin in Kraft.\\n\\nFrage: Wir müssten also ein neues Gesetz erlassen.\\n\\nAntwort: Um es aufzuheben, ja. So ist es abgefasst.\\n\\nFrage: Und wenn sich niemand dazu bewegen lässt, es aufzuheben?\\n\\nAntwort: Dann gelten die Sanktionen weiter."
+ },
+ "amendment_petition_events.34.t": {
+  "en": "So That It Stays",
+  "de": "Damit es bleibt"
+ },
  "amendment_petition_events.4.a": {
   "en": "In hard times, the nation needs its champions whole.",
   "de": "In schweren Zeiten braucht die Nation ihre Champions unzerschlagen."
@@ -5756,8 +5796,8 @@
   "de": "Wir führen weniger als drei Unabhängigkeitskriege; mehr als drei können wir nicht gleichzeitig führen. Sobald einer endet, können wir um das nächste Gebiet kämpfen, das sich für unabhängig erklärt"
  },
  "decolonization_events.70.c_tt": {
-  "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. The next day they open a [concept_diplomatic_play] against us, and some three weeks later we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
-  "de": "#header Ein Unabhängigkeitskrieg#!\\nDie Rebellen konstituieren sich als Nation, mit dem Gebiet und jedem benachbarten Staat von uns, in dem ihr Volk zu Hause ist. Am nächsten Tag eröffnen sie ein [concept_diplomatic_play] gegen uns, und etwa drei Wochen später befinden wir uns im Krieg, um es zurückzuholen. Ihr Land besetzt zu halten beendet den Krieg nicht: Sie müssen kapitulieren, oder ein Frieden lässt sie frei. Jeden Monat zehrt er an der [concept_colonial_stability], unsere [concept_legitimacy] sinkt, je länger er dauert, und die Großmächte ergreifen Partei. Gewinnen wir, ist das Gebiet wieder unser und zehn Jahre lang ruhig. Verlieren wir, verlässt es uns zu den schlechtesten Bedingungen."
+  "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. They raise an army, and the next day we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
+  "de": "#header Ein Unabhängigkeitskrieg#!\\nDie Rebellen konstituieren sich als Nation, mit dem Gebiet und jedem benachbarten Staat von uns, in dem ihr Volk zu Hause ist. Sie stellen eine Armee auf, und am nächsten Tag befinden wir uns im Krieg, um es zurückzuholen. Ihr Land besetzt zu halten beendet den Krieg nicht: Sie müssen kapitulieren, oder ein Frieden lässt sie frei. Jeden Monat zehrt er an der [concept_colonial_stability], unsere [concept_legitimacy] sinkt, je länger er dauert, und die Großmächte ergreifen Partei. Gewinnen wir, ist das Gebiet wieder unser und zehn Jahre lang ruhig. Verlieren wir, verlässt es uns zu den schlechtesten Bedingungen."
  },
  "decolonization_events.70.d": {
   "en": "A congress in [SCOPE.sState('decol_iw_territory').GetName] has declared independence and named a provisional government. [SCOPE.sCulture('decol_iw_culture').GetName] fighters hold the countryside outside our garrison towns, and the congress has sent word to our capital that it will discuss the date of our withdrawal and nothing else.\\n\\nWe can let it go, negotiate the handover with those who signed the declaration, or send the army to put it down.",
@@ -8850,6 +8890,26 @@
  "extra_law_events.96.t": {
   "en": "A Schedule of Qualifying Property",
   "de": "Ein Verzeichnis anrechenbaren Eigentums"
+ },
+ "extra_law_events.97.a": {
+  "en": "The party will draw up the list.",
+  "de": "Die Partei wird die Liste aufstellen."
+ },
+ "extra_law_events.97.b": {
+  "en": "Let the members choose their own delegates.",
+  "de": "Lasst die Mitglieder ihre eigenen Delegierten wählen."
+ },
+ "extra_law_events.97.d": {
+  "en": "The new law places the unions under the state, but it doesn't say who will lead them. The [SCOPE.gsInterestGroup('party_ig').GetName] want an [concept_amendment] under which the ruling party appoints every union official, from the national board down to the workshop delegate. The [SCOPE.gsInterestGroup('unions_ig').GetName] want their members to go on choosing their own.",
+  "de": "Das neue Gesetz stellt die Gewerkschaften unter den Staat, sagt aber nicht, wer sie führen soll. Die [SCOPE.gsInterestGroup('party_ig').GetName] wollen einen [concept_amendment], nach dem die Regierungspartei jeden Gewerkschaftsfunktionär ernennt, vom nationalen Vorstand bis hinab zum Vertrauensmann der Werkstatt. Die [SCOPE.gsInterestGroup('unions_ig').GetName] wollen, dass ihre Mitglieder weiterhin selbst wählen."
+ },
+ "extra_law_events.97.f": {
+  "en": "The branch secretary read out the names of the new committee, and those present were asked to raise their hands. A woman at the back said that she did not know the third man.\\n\\n\\\"He comes from the district office,\\\" said the secretary.\\n\\n\\\"Which shop did he work in?\\\"\\n\\nThe secretary looked through the papers and could not find it. He wrote down the question and her name, and asked for the hands again.",
+  "de": "Der Ortssekretär verlas die Namen des neuen Ausschusses, und die Anwesenden wurden gebeten, die Hand zu heben. Eine Frau ganz hinten sagte, sie kenne den dritten Mann nicht.\\n\\n„Er kommt vom Bezirksbüro“, sagte der Sekretär.\\n\\n„In welcher Werkstatt hat er gearbeitet?“\\n\\nDer Sekretär blätterte in den Papieren und fand es nicht. Er schrieb die Frage und ihren Namen auf und bat noch einmal um die Handzeichen."
+ },
+ "extra_law_events.97.t": {
+  "en": "The Names on the List",
+  "de": "Die Namen auf der Liste"
  },
  "forced_law_through_event": {
   "en": "Authority Spent Bypassing Procedure",
@@ -13243,6 +13303,10 @@
   "en": "Seize it and start building",
   "de": "Sie ergreifen und mit dem Bau beginnen"
  },
+ "monument_events.21.d": {
+  "en": "Seize it, build it and dedicate it when ready",
+  "de": "Beschlagnahmen, erbauen und widmen, wenn es so weit ist"
+ },
  "monument_events.21.d_centenary": {
   "en": "[ROOT.GetCountry.GetCustom('gm_com_centenary_years')] years have passed since [ROOT.GetCountry.GetName] was founded, and the [SCOPE.gsInterestGroup('gm_com_ig_scope').GetName] want the anniversary marked: [ROOT.GetCountry.GetCustom('gm_com_form_phrase')] To the Nation in [SCOPE.sState('gm_com_where').GetNameNoFormatting], raised within [ROOT.GetCountry.GetCustom('gm_com_time_words')].",
   "de": "Seit der Gründung [ROOT.GetCountry.GetAltName('GEN')] sind [ROOT.GetCountry.GetCustom('gm_com_centenary_years')] Jahre vergangen, und [SCOPE.gsInterestGroup('gm_com_ig_scope').GetName] wünschen sich, dass der Jahrestag begangen wird: [ROOT.GetCountry.GetCustom('gm_com_form_phrase')] für die Nation in [SCOPE.sState('gm_com_where').GetNameNoFormatting], errichtet binnen [ROOT.GetCountry.GetCustom('gm_com_time_words')]."
@@ -15368,8 +15432,8 @@
   "de": "Wir vertrauen dem diensthabenden Offizier. Wir warten auf eine zweite Bestätigung."
  },
  "nuclear_incident.1.a.tt": {
-  "en": "Nothing is launched; the inquiry into the warning follows in a few days.",
-  "de": "Es wird nichts gestartet; die Untersuchung der Warnung folgt in den nächsten Tagen."
+  "en": "Nothing is launched. In a few days we will know what the warning was. If it was true, their strike lands.",
+  "de": "Es wird nichts gestartet. In einigen Tagen wissen wir, was die Warnung war. War sie echt, schlägt ihr Angriff ein."
  },
  "nuclear_incident.1.b": {
   "en": "Put the forces on alert, and let them see that we are ready.",
@@ -16924,16 +16988,12 @@
   "de": "Unsere Planer klären lassen, was das für uns bedeutet."
  },
  "nuclear_weapon_events.35.d_own": {
-  "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program's focus returns to warheads. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
-  "de": "Unsere ersten Interkontinentalraketen stehen in ihren Silos. Ein Sprengkopf, der von einer abgefeuert wird, kann jedes Land der Welt erreichen, und mit Sprengköpfen in Silos ist unser Arsenal bei einem Erstschlag schwerer zu zerstören. Der Schwerpunkt des Programms kehrt zu Sprengköpfen zurück. Unsere Rivalen, unsere Nachbarn und jedes Land, das Nuklearwaffen besitzen soll, erfahren innerhalb einer Woche von den Raketen."
- },
- "nuclear_weapon_events.35.d_own_held": {
-  "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program's focus returns to warheads, but while our arsenal is at its ceiling the program builds none. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
-  "de": "Unsere ersten Interkontinentalraketen stehen in ihren Silos. Ein Sprengkopf, der von einer abgefeuert wird, kann jedes Land der Welt erreichen, und mit Sprengköpfen in Silos ist unser Arsenal bei einem Erstschlag schwerer zu zerstören. Der Schwerpunkt des Programms kehrt zu Sprengköpfen zurück, aber solange unser Arsenal an seiner Obergrenze steht, baut das Programm keine. Unsere Rivalen, unsere Nachbarn und jedes Land, das Nuklearwaffen besitzen soll, erfahren innerhalb einer Woche von den Raketen."
+  "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program is free for another project. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
+  "de": "Unsere ersten Interkontinentalraketen stehen in ihren Silos. Ein Sprengkopf, der von einer abgefeuert wird, kann jedes Land der Welt erreichen, und mit Sprengköpfen in Silos ist unser Arsenal bei einem Erstschlag schwerer zu zerstören. Das Programm ist frei für ein anderes Projekt. Unsere Rivalen, unsere Nachbarn und jedes Land, das Nuklearwaffen besitzen soll, erfahren innerhalb einer Woche von den Raketen."
  },
  "nuclear_weapon_events.35.d_own_place": {
-  "en": "Our first intercontinental missiles are built, and the silos for them are ours to site. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike, but none can fly until a [concept_missile_field] stands. The program's focus returns to warheads. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
-  "de": "Unsere ersten Interkontinentalraketen sind gebaut, und die Silos dafür dürfen wir selbst festlegen. Ein Sprengkopf, der von einem davon gestartet wird, kann jedes Land der Welt erreichen, und mit Sprengköpfen in Silos ist unser Arsenal bei einem Erstschlag schwerer zu zerstören, aber keiner kann fliegen, bis ein [concept_missile_field] steht. Der Schwerpunkt des Programms kehrt zu den Sprengköpfen zurück. Unsere Rivalen, unsere Nachbarn und jedes Land, das vermutlich Nuklearwaffen besitzt, werden innerhalb einer Woche von den Raketen erfahren."
+  "en": "Our first intercontinental missiles are built, and the silos for them are ours to site. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike, but none can fly until a [concept_missile_field] stands. The program is free for another project. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
+  "de": "Unsere ersten Interkontinentalraketen sind gebaut, und die Silos dafür dürfen wir selbst festlegen. Ein Sprengkopf, der von einem davon gestartet wird, kann jedes Land der Welt erreichen, und mit Sprengköpfen in Silos ist unser Arsenal bei einem Erstschlag schwerer zu zerstören, aber keiner kann fliegen, bis ein [concept_missile_field] steht. Das Programm ist frei für ein anderes Projekt. Unsere Rivalen, unsere Nachbarn und jedes Land, das vermutlich Nuklearwaffen besitzt, werden innerhalb einer Woche von den Raketen erfahren."
  },
  "nuclear_weapon_events.35.d_world": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put intercontinental missiles in silos. A warhead launched from one can reach any country in the world, ours among them, and with warheads in silos its arsenal is harder to destroy in a first strike.",
@@ -16960,12 +17020,8 @@
   "de": "Unsere Planer fragen, was eine Rakete vom Meer für uns ändert."
  },
  "nuclear_weapon_events.36.d_own": {
-  "en": "Our first missile submarines have left port. From the sea a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal to find and destroy. The boats add to our upkeep and need a coastal state of ours to sail from. The program's focus returns to warheads, and our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the submarines within a week.",
-  "de": "Unsere ersten Raketen-U-Boote haben den Hafen verlassen. Vom Meer aus kann ein Sprengkopf jeden Küstenstaat der Welt erreichen, und ein U-Boot auf Patrouille ist der am schwersten zu findende und zu zerstörende Teil eines Arsenals. Die Boote erhöhen unseren Unterhalt und brauchen einen Küstenstaat von uns, von dem aus sie auslaufen. Der Schwerpunkt des Programms kehrt zu Sprengköpfen zurück, und unsere Rivalen, unsere Nachbarn und jedes Land, das Nuklearwaffen besitzen soll, erfahren innerhalb einer Woche von den U-Booten."
- },
- "nuclear_weapon_events.36.d_own_held": {
-  "en": "Our first missile submarines have left port. From the sea a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal to find and destroy. The boats add to our upkeep and need a coastal state of ours to sail from. The program's focus returns to warheads, but while our arsenal is at its ceiling the program builds none. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the submarines within a week.",
-  "de": "Unsere ersten Raketen-U-Boote haben den Hafen verlassen. Vom Meer aus kann ein Sprengkopf jeden Küstenstaat der Welt erreichen, und ein U-Boot auf Patrouille ist der am schwersten zu findende und zu zerstörende Teil eines Arsenals. Die Boote erhöhen unseren Unterhalt und brauchen einen Küstenstaat von uns, von dem aus sie auslaufen. Der Schwerpunkt des Programms kehrt zu Sprengköpfen zurück, aber solange unser Arsenal an seiner Obergrenze steht, baut das Programm keine. Unsere Rivalen, unsere Nachbarn und jedes Land, das Nuklearwaffen besitzen soll, erfahren innerhalb einer Woche von den U-Booten."
+  "en": "Our first missile submarines have left port. From the sea a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal to find and destroy. The boats add to our upkeep and need a coastal state of ours to sail from. The program is free for another project. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the submarines within a week.",
+  "de": "Unsere ersten Raketen-U-Boote haben den Hafen verlassen. Vom Meer aus kann ein Sprengkopf jeden Küstenstaat der Welt erreichen, und ein U-Boot auf Patrouille ist der am schwersten zu findende und zu zerstörende Teil eines Arsenals. Die Boote erhöhen unseren Unterhalt und brauchen einen Küstenstaat von uns, von dem aus sie auslaufen. Das Programm ist frei für ein anderes Projekt. Unsere Rivalen, unsere Nachbarn und jedes Land, das Nuklearwaffen besitzen soll, erfahren innerhalb einer Woche von den U-Booten."
  },
  "nuclear_weapon_events.36.d_world": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has sent its first missile submarines to sea. From there a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal for an enemy to find and destroy.",
@@ -16978,6 +17034,34 @@
  "nuclear_weapon_events.36.t": {
   "en": "Submarines at Sea",
   "de": "U-Boote auf See"
+ },
+ "nuclear_weapon_events.37.a": {
+  "en": "Refit the warheads we have.",
+  "de": "Rüstet die vorhandenen Sprengköpfe um."
+ },
+ "nuclear_weapon_events.37.b": {
+  "en": "Ask our own scientists what it would take.",
+  "de": "Fragt unsere eigenen Wissenschaftler, was nötig wäre."
+ },
+ "nuclear_weapon_events.37.d_own": {
+  "en": "Our [concept_nuclear_program] has set off its first hydrogen bomb. In the new design a small plutonium charge sets off a second stage of light elements, so a warhead takes 40% of the plutonium it took before. Our $building_te_plutonium_works$ can now build and keep more than twice as many. The warheads are also lighter, and an ICBM to carry one takes half the work. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the test within a week.",
+  "de": "Unser [concept_nuclear_program] hat seine erste Wasserstoffbombe gezündet. Bei der neuen Bauart zündet eine kleine Plutoniumladung eine zweite Stufe aus leichten Elementen, sodass ein Sprengkopf nur noch 40% des bisherigen Plutoniums braucht. Mit unseren Gebäuden vom Typ $building_te_plutonium_works$ können wir nun mehr als doppelt so viele bauen und unterhalten. Die Sprengköpfe sind auch leichter, und eine ICBM, die einen trägt, erfordert nur die halbe Arbeit. Unsere Rivalen, unsere Nachbarn und jedes Land, das Nuklearwaffen besitzen soll, erfahren innerhalb einer Woche von dem Test."
+ },
+ "nuclear_weapon_events.37.d_world": {
+  "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has set off a hydrogen bomb. A warhead of this kind takes less than half the plutonium of the older design, so its arsenal can now grow more than twice as fast. The warheads are also light enough to make missiles easier to build.",
+  "de": "[SCOPE.sCountry('nd_leg_fielder').GetAltName('NOM')|U] hat eine Wasserstoffbombe gezündet. Ein solcher Sprengkopf braucht weniger als halb so viel Plutonium wie die ältere Bauart, sodass das Arsenal nun mehr als doppelt so schnell wachsen kann. Die Sprengköpfe sind auch so leicht, dass Raketen einfacher zu bauen sind."
+ },
+ "nuclear_weapon_events.37.f_own": {
+  "en": "The countdown was read over loudspeakers to men lying face down with their backs to the site. When the light had passed they were told to stand and turn around. The cloud kept widening for the next hour, and the ships' cooks brought coffee up on deck. The instrument crews logged the readings from each station in turn, and two stations did not answer.",
+  "de": "Der Countdown wurde über Lautsprecher vorgelesen, vor Männern, die mit dem Rücken zum Testgelände auf dem Bauch lagen. Als das Licht vorüber war, sagte man ihnen, sie sollten aufstehen und sich umdrehen. Die Wolke wurde noch eine Stunde lang breiter, und die Schiffsköche brachten Kaffee an Deck. Die Messtrupps trugen nacheinander die Werte jeder Station ein, und zwei Stationen antworteten nicht."
+ },
+ "nuclear_weapon_events.37.f_world": {
+  "en": "Seismographs in four countries recorded the shock within the same quarter hour. Aircraft with paper filters under their wings were sent downwind to collect dust, and the filters went to a laboratory in sealed tins. The chemists' report, two pages long, lists the elements they found and names the only process that makes all of them together.",
+  "de": "Seismografen in vier Ländern verzeichneten den Stoß innerhalb derselben Viertelstunde. Flugzeuge mit Papierfiltern unter den Tragflächen wurden in Windrichtung geschickt, um Staub zu sammeln, und die Filter gingen in versiegelten Dosen an ein Labor. Der zwei Seiten lange Bericht der Chemiker listet die gefundenen Elemente auf und nennt das einzige Verfahren, das sie alle zusammen erzeugt."
+ },
+ "nuclear_weapon_events.37.t": {
+  "en": "The Hydrogen Bomb",
+  "de": "Die Wasserstoffbombe"
  },
  "nuclear_weapon_events.4.a": {
   "en": "We must strengthen our resolve and prepare for what comes next.",
@@ -18900,8 +18984,8 @@
   "de": "Die Freiwilligen entsenden."
  },
  "society_technology_events.23.c": {
-  "en": "Send in the emergency teams of the $institution_ministry_of_consumer_protection$.",
-  "de": "Die Notfallteams der Institution $institution_ministry_of_consumer_protection$ entsenden."
+  "en": "Send in the emergency teams of the [ROOT.GetCountry.GetCustom('te_institution_name_ministry_of_consumer_protection')].",
+  "de": "Die Notfallteams der Institution [ROOT.GetCountry.GetCustom('te_institution_name_ministry_of_consumer_protection')] entsenden."
  },
  "society_technology_events.23.d": {
   "en": "A reactor at the nuclear plant in [SCOPE.sState('meltdown_state').GetName] has broken open, and a cloud of radioactive material is drifting from the site. The towns downwind must be evacuated. Inside the plant the breach is still open, and sealing it means sending workers into radiation that will kill some of them.",
@@ -23611,6 +23695,362 @@
   "en": "Inside Our Networks",
   "de": "In unseren Netzen"
  },
+ "te_annals.1.a": {
+  "en": "Those without children will pay a little more.",
+  "de": "Wer keine Kinder hat, zahlt ein wenig mehr."
+ },
+ "te_annals.1.b": {
+  "en": "If we want children, we can help to feed them.",
+  "de": "Wenn wir Kinder wollen, können wir sie mit ernähren."
+ },
+ "te_annals.1.c": {
+  "en": "Leave their bedrooms alone.",
+  "de": "Lasst ihre Schlafzimmer in Ruhe."
+ },
+ "te_annals.1.d": {
+  "en": "The country is short of people, and the newspapers have found someone to blame: the bachelor, and the couple who never got around to it. A bill before us would take a share of the wages of every grown man and married woman without a child, and stop taking it on the day one is born. The Treasury likes it. We could also pay families to have more children, which costs money, or decide that this is nobody's business.",
+  "de": "Dem Land fehlen Menschen, und die Zeitungen haben einen Schuldigen gefunden: den Junggesellen und das Ehepaar, das nie dazu gekommen ist. Ein Gesetzentwurf liegt uns vor, der von jedem erwachsenen Mann und jeder verheirateten Frau ohne Kind einen Teil des Lohns einbehalten würde, bis zu dem Tag, an dem eines geboren wird. Dem Schatzamt gefällt das. Wir könnten den Familien auch Geld für mehr Kinder zahlen, was etwas kostet, oder entscheiden, dass das niemanden etwas angeht."
+ },
+ "te_annals.1.f": {
+  "en": "Letters received at the ministry since the bill was printed:\\n- A man of 44 asks if a long engagement counts. His has lasted nineteen years.\\n- A woman of 45 asks whether the tax ends on her birthday or the day after.\\n- Two brothers keep their widowed mother, and want her entered as a dependent.\\n- A couple whose son died in the spring ask which line of the form is theirs.\\n- A schoolteacher has thirty-one children from eight until three, and encloses their names.\\n- A landlord would like to see the list of those who apply.",
+  "de": "Briefe, die seit dem Druck des Gesetzentwurfs im Ministerium eingegangen sind:\\n- Ein Mann von 44 Jahren fragt, ob eine lange Verlobung zählt. Seine dauert neunzehn Jahre.\\n- Eine Frau von 45 Jahren fragt, ob die Steuer an ihrem Geburtstag oder am Tag danach endet.\\n- Zwei Brüder unterhalten ihre verwitwete Mutter und wollen sie als Angehörige eingetragen haben.\\n- Ein Paar, dessen Sohn im Frühjahr gestorben ist, fragt, welche Zeile des Formulars die ihre ist.\\n- Eine Lehrerin hat von acht bis drei einunddreißig Kinder und legt deren Namen bei.\\n- Ein Vermieter möchte die Liste der Antragsteller sehen."
+ },
+ "te_annals.1.t": {
+  "en": "A Tax on the Childless",
+  "de": "Eine Steuer für Kinderlose"
+ },
+ "te_annals.10.a": {
+  "en": "Everyone picks from our list, in our language.",
+  "de": "Alle wählen aus unserer Liste, in unserer Sprache."
+ },
+ "te_annals.10.b": {
+  "en": "Any name they like, in any language they speak.",
+  "de": "Jeder Name nach Wunsch, in jeder Sprache, die man spricht."
+ },
+ "te_annals.10.c": {
+  "en": "They have always known who they are.",
+  "de": "Sie haben immer gewusst, wer sie sind."
+ },
+ "te_annals.10.d": {
+  "en": "Most of our people have a name of their own and no other. In a large town there may be four hundred men whom the tax office can tell apart only by their fathers, their trades or their limps. The registrars want a law that gives every family two years to choose a surname and hand it down. They would also like to say what a proper name sounds like. Those who speak another language at home have noticed that part.",
+  "de": "Die meisten unserer Leute haben einen eigenen Namen und keinen weiteren. In einer großen Stadt mag es vierhundert Männer geben, die das Steueramt nur nach ihren Vätern, ihrem Gewerbe oder ihrem Hinken unterscheiden kann. Die Standesbeamten wollen ein Gesetz, das jeder Familie zwei Jahre gibt, einen Nachnamen zu wählen und weiterzugeben. Sie würden auch gern festlegen, wie ein anständiger Name klingt. Wer zu Hause eine andere Sprache spricht, hat diesen Teil bemerkt."
+ },
+ "te_annals.10.f": {
+  "en": "A registrar writes to the district office.\\n\\\"I have done eleven villages and send you the lists. In the first the headman chose for everybody, and there are now sixty families called Headman. In the third they asked me for ideas, and I regret to say that I was hungry. You will find Bread, Plum, Goat and two kinds of Onion. One old man wished to be called what his wife calls him. I have left the space empty and would be glad of advice.\\\"",
+  "de": "Ein Standesbeamter schreibt an das Bezirksamt.\\n„Ich habe elf Dörfer erledigt und sende Ihnen die Listen. Im ersten hat der Dorfälteste für alle gewählt, und es gibt nun sechzig Familien namens Ältester. Im dritten baten sie mich um Vorschläge, und ich muss leider sagen, dass ich Hunger hatte. Sie werden Brot, Pflaume, Ziege und zweierlei Zwiebel finden. Ein alter Mann wollte heißen, wie seine Frau ihn nennt. Ich habe das Feld leer gelassen und wäre für Rat dankbar.“"
+ },
+ "te_annals.10.t": {
+  "en": "Everyone Needs a Surname",
+  "de": "Jeder braucht einen Nachnamen"
+ },
+ "te_annals.11.a": {
+  "en": "Raise our flag on it, birds and all.",
+  "de": "Unsere Flagge darauf hissen, samt Vögeln."
+ },
+ "te_annals.11.b": {
+  "en": "Pay [SCOPE.sCountry('te_annals_rival').GetName] for the right to dig.",
+  "de": "[SCOPE.sCountry('te_annals_rival').GetAltName('DAT')|U] das Recht zu graben abkaufen."
+ },
+ "te_annals.11.c": {
+  "en": "It is theirs. Let them have it.",
+  "de": "Sie gehört ihnen. Sollen sie sie haben."
+ },
+ "te_annals.11.d": {
+  "en": "A captain has come home with a sack of gray powder from an island where nobody lives except birds. It is their droppings, many meters deep, and there is hardly a better fertilizer to be had. He asks us to declare the island ours, so that no one can chase his men off it. [SCOPE.sCountry('te_annals_rival').GetName] says that the island is its own. We could take it, or buy the digging rights, or tell the captain to look for other birds.",
+  "de": "Ein Kapitän ist mit einem Sack grauen Pulvers von einer Insel heimgekehrt, auf der niemand lebt außer Vögeln. Es ist ihr Kot, viele Meter tief, und einen besseren Dünger gibt es kaum. Er bittet uns, die Insel für unser zu erklären, damit niemand seine Männer davon verjagen kann. [SCOPE.sCountry('te_annals_rival').GetAltName('NOM')|U] behauptet, die Insel gehöre ihnen. Wir könnten sie nehmen, die Grabungsrechte kaufen oder dem Kapitän sagen, er solle sich andere Vögel suchen."
+ },
+ "te_annals.11.f": {
+  "en": "Report of the ship's surgeon on the island.\\n1. It can be smelled before it can be seen.\\n2. It is about a mile long. I walked around it in an hour with a cloth over my face.\\n3. Nothing grows. There is no water. The men who dig would have to be brought everything, including the wish to stay.\\n4. The birds do not move aside.\\n5. I brought some of it home and put it on my wife's roses. She says I may go again.",
+  "de": "Bericht des Schiffsarztes über die Insel.\\n1. Man riecht sie, bevor man sie sieht.\\n2. Sie ist etwa eine Meile lang. Ich bin in einer Stunde mit einem Tuch vor dem Gesicht um sie herumgegangen.\\n3. Nichts wächst. Es gibt kein Wasser. Den Männern, die graben, müsste alles gebracht werden, auch der Wunsch zu bleiben.\\n4. Die Vögel weichen nicht aus.\\n5. Ich habe etwas davon mit heimgenommen und auf die Rosen meiner Frau gestreut. Sie sagt, ich dürfe wieder hinfahren."
+ },
+ "te_annals.11.t": {
+  "en": "An Island of Droppings",
+  "de": "Eine Insel aus Vogelkot"
+ },
+ "te_annals.12.a": {
+  "en": "Leave it alone. It has never done any harm.",
+  "de": "In Ruhe lassen. Es hat nie jemandem geschadet."
+ },
+ "te_annals.12.b": {
+  "en": "All of it is ours, and always was.",
+  "de": "Alles gehört uns, und das schon immer."
+ },
+ "te_annals.12.c": {
+  "en": "Draw the line through the middle, and pay for the mine.",
+  "de": "Die Grenze durch die Mitte ziehen und für das Bergwerk zahlen."
+ },
+ "te_annals.12.d": {
+  "en": "Between us and Belgium lies a village that belongs to neither. When the border was drawn nobody would give up its zinc mine, so it was left out, with a mayor, one policeman and a few hundred families who pay hardly any tax. It was meant to last for a year or two. The mine has less in it every year, and young men who don't care to be soldiers have been moving in. Officials on both sides ask whether it is time to settle the matter.",
+  "de": "Zwischen uns und Belgien liegt ein Dorf, das keinem von beiden gehört. Als die Grenze gezogen wurde, wollte niemand auf sein Zinkbergwerk verzichten, also ließ man es außen vor, mit einem Bürgermeister, einem Polizisten und ein paar Hundert Familien, die kaum Steuern zahlen. Das sollte ein oder zwei Jahre dauern. Das Bergwerk gibt jedes Jahr weniger her, und junge Männer, die keine Lust haben, Soldat zu werden, ziehen dorthin. Beamte beider Seiten fragen, ob es Zeit ist, die Sache zu regeln."
+ },
+ "te_annals.12.f": {
+  "en": "\\\"How do you arrest a man there?\\\"\\n\\\"You ask the policeman.\\\"\\n\\\"And if he won't?\\\"\\n\\\"Then you wait until the man goes to the shop. The shop is ours.\\\"\\n\\\"Whose law do they have?\\\"\\n\\\"The French Emperor's. Nobody has given them a newer one.\\\"\\n\\\"And what do they want to be?\\\"\\n\\\"The doctor wants them to have a country of their own, with a language that he learned from a book. The others would like to be left as they are.\\\"",
+  "de": "„Wie verhaftet man dort einen Mann?“\\n„Man fragt den Polizisten.“\\n„Und wenn er nicht will?“\\n„Dann wartet man, bis der Mann in den Laden geht. Der Laden gehört uns.“\\n„Wessen Recht gilt dort?“\\n„Das des französischen Kaisers. Ein neueres hat ihnen niemand gegeben.“\\n„Und was wollen sie sein?“\\n„Der Doktor will, dass sie ein eigenes Land haben, mit einer Sprache, die er aus einem Buch gelernt hat. Die anderen möchten gelassen werden, wie sie sind.“"
+ },
+ "te_annals.12.t": {
+  "en": "The Village Nobody Owned",
+  "de": "Das Dorf, das niemandem gehörte"
+ },
+ "te_annals.13.a": {
+  "en": "Every car goes behind a man with a red flag.",
+  "de": "Vor jedem Automobil geht ein Mann mit roter Flagge."
+ },
+ "te_annals.13.b": {
+  "en": "Let them drive. The horses will get used to it.",
+  "de": "Lasst sie fahren. Die Pferde werden sich daran gewöhnen."
+ },
+ "te_annals.13.c": {
+  "en": "Number plates, a license, and a limit on their speed.",
+  "de": "Nummernschilder, Führerschein und eine Höchstgeschwindigkeit."
+ },
+ "te_annals.13.d": {
+  "en": "There are motorcars on the roads now, a few hundred of them, and there have been complaints. Horses bolt. Hens die. The railway companies and the coachmen ask us for a law they have admired elsewhere. Each car would keep to a walking pace, and a man on foot would go ahead of it with a red flag. The car makers say that nobody will buy a machine that has to follow a man. Some officials suggest number plates and a speed limit.",
+  "de": "Auf den Straßen fahren jetzt Automobile, ein paar Hundert davon, und es gibt Klagen. Pferde gehen durch. Hühner sterben. Die Eisenbahngesellschaften und die Kutscher bitten uns um ein Gesetz, das sie anderswo bewundert haben. Jedes Automobil dürfte nur im Schritttempo fahren, und ein Mann zu Fuß ginge ihm mit einer roten Flagge voraus. Die Automobilbauer sagen, niemand werde eine Maschine kaufen, die einem Mann folgen muss. Einige Beamte schlagen Nummernschilder und eine Höchstgeschwindigkeit vor."
+ },
+ "te_annals.13.f": {
+  "en": "Statement of Constable 41.\\nAt ten past four I saw a motorcar come down the hill at what I took to be fifteen miles an hour. I raised my hand. The driver raised his. I pursued on foot as far as the bridge, and then borrowed the baker's bicycle. I found the car stopped at the ford with two hens on the seat. The driver said that they had got in by themselves. He asked me to push. I did push, and it went.",
+  "de": "Aussage des Wachtmeisters Nr. 41.\\nUm zehn nach vier sah ich ein Automobil den Hügel herabkommen, nach meiner Schätzung mit fünfzehn Meilen in der Stunde. Ich hob die Hand. Der Fahrer hob die seine. Ich nahm die Verfolgung zu Fuß bis zur Brücke auf und borgte mir dann das Fahrrad des Bäckers. Ich fand den Wagen an der Furt stehend, mit zwei Hühnern auf dem Sitz. Der Fahrer sagte, sie seien von selbst eingestiegen. Er bat mich zu schieben. Ich schob, und er fuhr."
+ },
+ "te_annals.13.t": {
+  "en": "A Man With a Red Flag",
+  "de": "Ein Mann mit roter Flagge"
+ },
+ "te_annals.14.a": {
+  "en": "All of us, on one night, at five in the morning.",
+  "de": "Alle zusammen, in einer Nacht, um fünf Uhr früh."
+ },
+ "te_annals.14.b": {
+  "en": "Ask the voters first, and do as they say.",
+  "de": "Erst die Wähler fragen und tun, was sie sagen."
+ },
+ "te_annals.14.c": {
+  "en": "The left will do. Paint arrows at the border.",
+  "de": "Links genügt. Pfeile an die Grenze malen."
+ },
+ "te_annals.14.d": {
+  "en": "We drive on the left. Our neighbors drive on the right, and where the roads meet, everyone has to change over and some forget. Most of the cars sold here have the wheel on the wrong side for our roads, so nobody can see around a truck. The road engineers want us to change in a single night. Every sign, bus door and tram stop would have to be moved. Most voters, if asked, would say that the left has always been good enough.",
+  "de": "Wir fahren links. Unsere Nachbarn fahren rechts, und wo sich die Straßen treffen, muss jeder die Seite wechseln, und manche vergessen es. Die meisten hier verkauften Automobile haben das Lenkrad auf der für unsere Straßen falschen Seite, sodass niemand an einem Lastwagen vorbeisehen kann. Die Straßenbauingenieure wollen, dass wir in einer einzigen Nacht umstellen. Jedes Schild, jede Bustür und jede Straßenbahnhaltestelle müsste versetzt werden. Die meisten Wähler würden, fragte man sie, sagen, links sei immer gut genug gewesen."
+ },
+ "te_annals.14.f": {
+  "en": "Notice to everyone who uses the roads.\\nAt one o'clock all cars leave the roads, except ambulances and the trucks with the signs. At ten to five everything stops where it is. It then crosses slowly to the other side and waits. At five it may go on. Drivers are asked not to be clever. Cows that are walked to milking along a public road should be walked on the other side too, and may take some days to agree.",
+  "de": "Bekanntmachung an alle Verkehrsteilnehmer.\\nUm ein Uhr verlassen alle Fahrzeuge die Straßen, ausgenommen Krankenwagen und die Lastwagen mit den Schildern. Um zehn vor fünf bleibt alles stehen, wo es ist. Dann fährt es langsam auf die andere Seite hinüber und wartet. Um fünf darf es weiterfahren. Die Fahrer werden gebeten, nicht schlau sein zu wollen. Kühe, die auf öffentlichen Wegen zum Melken getrieben werden, sollen ebenfalls auf der anderen Seite gehen und werden vielleicht einige Tage brauchen, um einzuwilligen."
+ },
+ "te_annals.14.t": {
+  "en": "Everyone to the Right",
+  "de": "Alle nach rechts"
+ },
+ "te_annals.15.a": {
+  "en": "Let their advisers in, and open the files.",
+  "de": "Ihre Berater hereinlassen und die Akten öffnen."
+ },
+ "te_annals.15.b": {
+  "en": "The officials they name will go. We will do the rest ourselves.",
+  "de": "Die genannten Beamten gehen. Den Rest erledigen wir selbst."
+ },
+ "te_annals.15.c": {
+  "en": "No foreigner will tell us how our people work.",
+  "de": "Kein Ausländer sagt uns, wie unsere Leute arbeiten."
+ },
+ "te_annals.15.d": {
+  "en": "Three strangers spent four months in our country for the United Nations, and their report has been printed. It says that people here are held to labor they can't leave, and that officials take money for handing them over. It names the officials. It gives the price of a man. Newspapers abroad have copied out the worst pages. The commission wants foreign advisers in our ministries, and some governments hint that they would stop knowing us if we refuse.",
+  "de": "Drei Fremde haben im Auftrag der Vereinten Nationen vier Monate in unserem Land verbracht, und ihr Bericht ist gedruckt. Darin steht, dass Menschen hier zu Arbeit festgehalten werden, die sie nicht verlassen können, und dass Beamte Geld dafür nehmen, sie auszuliefern. Er nennt die Beamten beim Namen. Er nennt den Preis eines Mannes. Die Zeitungen im Ausland haben die schlimmsten Seiten abgedruckt. Die Kommission will ausländische Berater in unseren Ministerien, und manche Regierungen deuten an, sie würden uns nicht mehr kennen, wenn wir ablehnen."
+ },
+ "te_annals.15.f": {
+  "en": "From the evidence, witness 31.\\n\\\"The soldiers came to the village and told the chief they wanted twelve. We hid in the swamp for two days. Then they took the chief, and his brother asked us to come out. We walked for six days. I was told it was for a road. I worked on a farm for a man I never saw. It was fourteen months. When I came home they asked me for the tax for the year I was away.\\\"",
+  "de": "Aus der Beweisaufnahme, Zeuge 31.\\n„Die Soldaten kamen ins Dorf und sagten dem Häuptling, sie wollten zwölf. Wir versteckten uns zwei Tage im Sumpf. Dann nahmen sie den Häuptling mit, und sein Bruder bat uns, herauszukommen. Wir marschierten sechs Tage. Man sagte mir, es sei für eine Straße. Ich arbeitete auf einer Farm für einen Mann, den ich nie gesehen habe. Es waren vierzehn Monate. Als ich heimkam, verlangten sie von mir die Steuer für das Jahr, in dem ich fort war.“"
+ },
+ "te_annals.15.t": {
+  "en": "The Commission's Report",
+  "de": "Der Bericht der Kommission"
+ },
+ "te_annals.2.a": {
+  "en": "Those who still have a house will help those who don't.",
+  "de": "Wer noch ein Haus hat, hilft denen ohne."
+ },
+ "te_annals.2.b": {
+  "en": "A fund for the worst cases, and nothing more.",
+  "de": "Ein Fonds für die schlimmsten Fälle, und mehr nicht."
+ },
+ "te_annals.2.c": {
+  "en": "Everyone bears what the war did to them.",
+  "de": "Jeder trägt, was der Krieg ihm angetan hat."
+ },
+ "te_annals.2.d": {
+  "en": "The war flattened some streets and missed others. One family still has its house and its workshop, and the family across the road has a receipt for furniture that burned. A bill would put a value on everything that came through the war, take half of it from the owners in small installments over many years, and give it to those who lost theirs. The owners say that they fired on nobody's house. A fund for the worst cases would cost us money and them nothing.",
+  "de": "Der Krieg hat manche Straßen dem Erdboden gleichgemacht und andere verfehlt. Eine Familie hat noch ihr Haus und ihre Werkstatt, und die Familie gegenüber hat eine Quittung für verbrannte Möbel. Ein Gesetzentwurf würde alles schätzen, was den Krieg überstanden hat, den Eigentümern die Hälfte davon in kleinen Raten über viele Jahre abnehmen und sie jenen geben, die das Ihre verloren haben. Die Eigentümer sagen, sie hätten auf niemandes Haus geschossen. Ein Fonds für die schlimmsten Fälle würde uns Geld kosten und sie nichts."
+ },
+ "te_annals.2.f": {
+  "en": "Heard in the line outside a valuation office.\\n\\\"We lost the shop and the stock. I have the ledger, if they will take a ledger.\\\"\\n\\\"My roof is whole because I was up on it with buckets of sand for eleven nights.\\\"\\n\\\"He said half. I asked him which half, and he wrote that down.\\\"\\n\\\"My sister's husband sold his place the week before. Ask him how he knew.\\\"\\n\\\"I only want the price of a stove.\\\"",
+  "de": "In der Schlange vor einem Schätzungsamt gehört.\\n„Wir haben den Laden und die Ware verloren. Ich habe das Geschäftsbuch, falls sie ein Geschäftsbuch nehmen.“\\n„Mein Dach ist heil, weil ich elf Nächte lang mit Sandeimern oben war.“\\n„Er sagte, die Hälfte. Ich fragte, welche Hälfte, und das hat er aufgeschrieben.“\\n„Der Mann meiner Schwester hat sein Haus eine Woche vorher verkauft. Fragt ihn, woher er es wusste.“\\n„Ich will nur den Preis eines Herdes.“"
+ },
+ "te_annals.2.t": {
+  "en": "Half of Everything",
+  "de": "Die Hälfte von allem"
+ },
+ "te_annals.3.a": {
+  "en": "The bill goes forward as it is written.",
+  "de": "Das Gesetz geht so durch, wie es geschrieben ist."
+ },
+ "te_annals.3.b": {
+  "en": "Add a test of means, and keep the peace.",
+  "de": "Eine Bedürftigkeitsprüfung einfügen und Frieden halten."
+ },
+ "te_annals.3.c": {
+  "en": "Withdraw it. We can't fight the clergy over this.",
+  "de": "Zurückziehen. Dafür können wir die Geistlichkeit nicht bekämpfen."
+ },
+ "te_annals.3.d": {
+  "en": "The health bill now going through would let anybody walk into a hospital and be treated, without paying and without proving that they are poor. Many of those hospitals belong to the clergy, who run them on gifts. Their leaders have written to us. They ask who will decide what a public doctor tells a young mother, and they say the state should leave families who can pay to look after themselves. Doctors with private patients agree. A test of means would satisfy all of them.",
+  "de": "Das Gesundheitsgesetz, das gerade beraten wird, würde jedem erlauben, in ein Krankenhaus zu gehen und behandelt zu werden, ohne zu zahlen und ohne zu beweisen, dass er arm ist. Viele dieser Krankenhäuser gehören der Geistlichkeit, die sie mit Spenden führt. Ihre Oberhäupter haben uns geschrieben. Sie fragen, wer entscheiden wird, was ein Amtsarzt einer jungen Mutter sagt, und sie meinen, der Staat solle Familien, die zahlen können, für sich selbst sorgen lassen. Ärzte mit Privatpatienten stimmen zu. Eine Bedürftigkeitsprüfung würde sie alle zufriedenstellen."
+ },
+ "te_annals.3.f": {
+  "en": "\\\"I have the admissions desk. My first question is what hurts, and my second is what they earn. Under a certain wage they go up the left-hand stairs and pay nothing. Over it they go up the right-hand stairs and are sent a bill. People lie about it in both directions. A man told me in the autumn that he was doing well, because his wife was standing next to him, and she sold the clock to pay us.\\\"",
+  "de": "„Ich sitze am Aufnahmeschalter. Meine erste Frage ist, was wehtut, und meine zweite, was sie verdienen. Unter einem bestimmten Lohn gehen sie die linke Treppe hinauf und zahlen nichts. Darüber gehen sie die rechte Treppe hinauf und bekommen eine Rechnung. Gelogen wird in beide Richtungen. Im Herbst hat mir ein Mann gesagt, es gehe ihm gut, weil seine Frau neben ihm stand, und sie hat die Uhr verkauft, um uns zu bezahlen.“"
+ },
+ "te_annals.3.t": {
+  "en": "The Clergy and the Minister",
+  "de": "Die Geistlichkeit und der Minister"
+ },
+ "te_annals.4.a": {
+  "en": "Order the tractors. We can test the soil as we go.",
+  "de": "Die Traktoren bestellen. Den Boden prüfen wir unterwegs."
+ },
+ "te_annals.4.b": {
+  "en": "One trial plot first.",
+  "de": "Erst eine Versuchsfläche."
+ },
+ "te_annals.4.c": {
+  "en": "Pay the farmers who are already there.",
+  "de": "Die Bauern bezahlen, die schon dort sind."
+ },
+ "te_annals.4.d": {
+  "en": "Cooking oil costs more than people like to pay, and a company director back from [SCOPE.sState('te_annals_state').GetName] has an answer. There is empty land there, he says. With enough tractors we could clear the bush, plant peanuts by the million acres and have oil for every kitchen in two years. The soil has not been tested. Our own agricultural officers would rather begin with a trial plot, or pay the farmers already there to grow more.",
+  "de": "Speiseöl kostet mehr, als die Leute gern zahlen, und ein Firmendirektor, zurück aus [SCOPE.sState('te_annals_state').GetName], hat eine Antwort. Dort gebe es leeres Land, sagt er. Mit genug Traktoren könnten wir den Busch roden, Erdnüsse auf Millionen Acres pflanzen und in zwei Jahren Öl für jede Küche haben. Der Boden ist nicht untersucht worden. Unsere eigenen Landwirtschaftsbeamten würden lieber mit einer Versuchsfläche beginnen oder die Bauern bezahlen, die schon dort sind, damit sie mehr anbauen."
+ },
+ "te_annals.4.f": {
+  "en": "From the report of the survey party.\\nWe were in the country for nine weeks and saw most of it from the road. The soil is red, and it was soft when we came, after the rains. We are told that it sets hard in the dry months, but we could not stay for them. Water was brought to us in drums. The local farmers grow peanuts on small plots and move the plots every few years. We did not learn why. We recommend eighty farms of thirty thousand acres each, and that the tractors be ordered now, as there is a long wait for them.",
+  "de": "Aus dem Bericht des Erkundungstrupps.\\nWir waren neun Wochen im Land und haben das meiste davon von der Straße aus gesehen. Der Boden ist rot, und er war weich, als wir kamen, nach dem Regen. Man sagt uns, er werde in den trockenen Monaten hart, aber wir konnten nicht so lange bleiben. Wasser wurde uns in Fässern gebracht. Die Bauern dort bauen Erdnüsse auf kleinen Parzellen an und verlegen sie alle paar Jahre. Warum, haben wir nicht erfahren. Wir empfehlen achtzig Farmen zu je dreißigtausend Acres und die sofortige Bestellung der Traktoren, da die Wartezeit lang ist."
+ },
+ "te_annals.4.t": {
+  "en": "Peanuts by the Million Acres",
+  "de": "Erdnüsse auf Millionen Acres"
+ },
+ "te_annals.5.a": {
+  "en": "Write it off, and say so before the newspapers do.",
+  "de": "Abschreiben, und es sagen, bevor die Zeitungen es tun."
+ },
+ "te_annals.5.b": {
+  "en": "One more season, and the same money again.",
+  "de": "Noch eine Saison, und noch einmal dasselbe Geld."
+ },
+ "te_annals.5.c": {
+  "en": "Leave the cleared land to the farmers next door.",
+  "de": "Das gerodete Land den Bauern nebenan überlassen."
+ },
+ "te_annals.5.d": {
+  "en": "The first harvest from [SCOPE.sState('te_annals_state').GetName] is in, and it weighs less than the seed we planted. Roots broke the plows. The ground set hard as soon as the rains stopped, and there are more tractors in the repair yard than in the fields. The director asks for one more season and the same sum again. The Treasury asks us to stop. We could also leave the cleared land to the farmers who live beside it, with a little money for wells.",
+  "de": "Die erste Ernte aus [SCOPE.sState('te_annals_state').GetName] ist eingebracht, und sie wiegt weniger als das Saatgut, das wir ausgebracht haben. Wurzeln haben die Pflüge zerbrochen. Der Boden wurde hart, sobald der Regen aufhörte, und in der Werkstatt stehen mehr Traktoren als auf den Feldern. Der Direktor bittet um eine weitere Saison und noch einmal dieselbe Summe. Das Schatzamt bittet uns aufzuhören. Wir könnten auch das gerodete Land den Bauern überlassen, die daneben wohnen, mit ein wenig Geld für Brunnen."
+ },
+ "te_annals.5.f": {
+  "en": "\\\"How many are running?\\\"\\n\\\"Out of how many?\\\"\\n\\\"Out of all of them.\\\"\\n\\\"Six. Seven, if you count the one that tows the others.\\\"\\n\\\"The minister's office wants a figure for acres cleared.\\\"\\n\\\"Cleared, or cleared and still clear? It grows back.\\\"\\n\\\"There is only one box on the form.\\\"\\n\\\"Then put down the first one, and the date.\\\"",
+  "de": "„Wie viele laufen?“\\n„Von wie vielen?“\\n„Von allen.“\\n„Sechs. Sieben, wenn man den mitzählt, der die anderen abschleppt.“\\n„Das Ministerbüro will eine Zahl für die gerodeten Acres.“\\n„Gerodet, oder gerodet und noch frei? Das wächst wieder zu.“\\n„Auf dem Vordruck gibt es nur ein Feld.“\\n„Dann trag die erste ein, und das Datum.“"
+ },
+ "te_annals.5.t": {
+  "en": "Less Than the Seed",
+  "de": "Weniger als das Saatgut"
+ },
+ "te_annals.6.a": {
+  "en": "Keep the farms public, and keep clearing.",
+  "de": "Die Farmen staatlich halten und weiter roden."
+ },
+ "te_annals.6.b": {
+  "en": "Sell while the price is good.",
+  "de": "Verkaufen, solange der Preis gut ist."
+ },
+ "te_annals.6.d": {
+  "en": "The peanuts came up. The rains in [SCOPE.sState('te_annals_state').GetName] arrived on time, the plows held, and the first ships are loading more than the planners had promised us. The managers want to keep the farms in public hands and go on clearing. Private companies would buy the land from us now, at a good price. They mean to move off the people who graze their cattle along its edge.",
+  "de": "Die Erdnüsse sind aufgegangen. Der Regen in [SCOPE.sState('te_annals_state').GetName] kam pünktlich, die Pflüge hielten, und die ersten Schiffe laden mehr, als die Planer uns versprochen hatten. Die Verwalter wollen die Farmen in öffentlicher Hand behalten und weiter roden. Private Gesellschaften würden uns das Land jetzt zu einem guten Preis abkaufen. Sie wollen die Menschen vertreiben, die ihr Vieh an seinem Rand weiden."
+ },
+ "te_annals.6.f": {
+  "en": "The mill at the port runs all night. Men white with dust to the elbows tip sacks into the hopper, and the sacks still to come are stacked four deep along the quay. Boys go around them with brooms, because the clerk pays by weight for whatever is swept up. Somebody has kept the tally in chalk on the wall of the shed. The first columns are neat. Farther along the figures are larger and the writing is worse, and at the corner they have started on the door.",
+  "de": "Die Mühle am Hafen läuft die ganze Nacht. Männer, bis zu den Ellbogen weiß vor Staub, kippen Säcke in den Trichter, und die Säcke, die noch kommen, liegen vier hoch den Kai entlang. Jungen gehen mit Besen um sie herum, denn der Schreiber bezahlt nach Gewicht für alles, was zusammengefegt wird. Jemand hat mit Kreide an der Schuppenwand Buch geführt. Die ersten Spalten sind ordentlich. Weiter hinten werden die Zahlen größer und die Schrift schlechter, und an der Ecke hat man auf der Tür angefangen."
+ },
+ "te_annals.6.t": {
+  "en": "Oil for Every Kitchen",
+  "de": "Öl für jede Küche"
+ },
+ "te_annals.7.a": {
+  "en": "A booklet for each of them, and a stamp for each bottle.",
+  "de": "Für jeden ein Büchlein, und für jede Flasche einen Stempel."
+ },
+ "te_annals.7.b": {
+  "en": "Ban it. A little poison is still poison.",
+  "de": "Verbieten. Ein wenig Gift ist immer noch Gift."
+ },
+ "te_annals.7.c": {
+  "en": "What a man drinks is not our business.",
+  "de": "Was ein Mann trinkt, geht uns nichts an."
+ },
+ "te_annals.7.d": {
+  "en": "The temperance societies want spirits banned. The distillers, and most of the men who drink, want to be left alone. A doctor has proposed something in between. Everyone allowed to buy spirits would get a booklet, a clerk would stamp it at each purchase, and after so much in a month the shop would serve them no more. A committee in each town would decide who gets a booklet and how large a ration. We would need a good many clerks.",
+  "de": "Die Mäßigkeitsvereine wollen den Branntwein verbieten. Die Brenner und die meisten Männer, die trinken, wollen in Ruhe gelassen werden. Ein Arzt hat etwas dazwischen vorgeschlagen. Jeder, der Branntwein kaufen darf, bekäme ein Büchlein, ein Schreiber würde es bei jedem Kauf stempeln, und nach einer bestimmten Menge im Monat würde der Laden ihm nichts mehr verkaufen. Ein Ausschuss in jeder Stadt entschiede, wer ein Büchlein bekommt und wie groß die Ration ist. Wir bräuchten ziemlich viele Schreiber."
+ },
+ "te_annals.7.f": {
+  "en": "Decisions of a town committee, first week.\\nMr. A., carpenter, two liters. Mr. B., director of the savings bank, four liters, since he entertains. Mr. C., widower, two liters, to be looked at again if the neighbors write again. Mrs. D., refused, as her husband has a booklet. Mr. D., her husband, one liter. He was asked who had drunk the rest. Miss E., teacher, half a liter for cherries. She brought the cherries.",
+  "de": "Beschlüsse eines Stadtausschusses, erste Woche.\\nHerr A., Zimmermann, zwei Liter. Herr B., Direktor der Sparkasse, vier Liter, da er Gäste empfängt. Herr C., Witwer, zwei Liter, erneut zu prüfen, falls die Nachbarn wieder schreiben. Frau D., abgelehnt, da ihr Mann ein Büchlein hat. Herr D., ihr Mann, ein Liter. Er wurde gefragt, wer den Rest getrunken habe. Fräulein E., Lehrerin, einen halben Liter für Kirschen. Sie hat die Kirschen mitgebracht."
+ },
+ "te_annals.7.t": {
+  "en": "The Drinker's Booklet",
+  "de": "Das Büchlein des Trinkers"
+ },
+ "te_annals.8.a": {
+  "en": "No more white phosphorus, whatever a match costs.",
+  "de": "Schluss mit weißem Phosphor, was immer ein Streichholz kostet."
+ },
+ "te_annals.8.b": {
+  "en": "Washrooms, a dentist, and an inspector twice a year.",
+  "de": "Waschräume, ein Zahnarzt und zweimal im Jahr ein Inspektor."
+ },
+ "te_annals.8.c": {
+  "en": "People need matches, and people need work.",
+  "de": "Die Leute brauchen Streichhölzer, und die Leute brauchen Arbeit."
+ },
+ "te_annals.8.d": {
+  "en": "Most of our matches are tipped with white phosphorus, which lights on any wall and costs next to nothing. The people who dip them breathe its fumes, and after some years of that their teeth loosen and the jawbone rots. Doctors have asked us to forbid it. There is a safer kind of phosphorus, but matches made with it cost more and strike only on the box. The owners offer washrooms and a dentist instead.",
+  "de": "Die meisten unserer Streichhölzer haben Köpfe aus weißem Phosphor, der sich an jeder Wand entzündet und so gut wie nichts kostet. Wer sie eintaucht, atmet die Dämpfe ein, und nach einigen Jahren lockern sich die Zähne, und der Kieferknochen verfault. Ärzte haben uns gebeten, ihn zu verbieten. Es gibt eine ungefährlichere Art von Phosphor, aber Hölzer damit kosten mehr und zünden nur an der Schachtel. Die Besitzer bieten stattdessen Waschräume und einen Zahnarzt an."
+ },
+ "te_annals.8.f": {
+  "en": "\\\"They look at our teeth on the first Monday. If you have a bad one you're sent home until it is out, without pay, so we don't say. My sister had a toothache in March. By summer she kept a scarf around her face, and nobody would sit by her at table because of the smell. At night, when she took it off, her chin shone a little. I thought it was the lamp.\\\"",
+  "de": "„Am ersten Montag schauen sie sich unsere Zähne an. Wer einen schlechten hat, wird nach Hause geschickt, bis er raus ist, ohne Lohn, also sagen wir nichts. Meine Schwester hatte im März Zahnschmerzen. Im Sommer trug sie ein Tuch um das Gesicht, und wegen des Geruchs wollte niemand bei Tisch neben ihr sitzen. Nachts, wenn sie es abnahm, leuchtete ihr Kinn ein wenig. Ich dachte, es sei die Lampe.“"
+ },
+ "te_annals.8.t": {
+  "en": "The Match Factory",
+  "de": "Die Zündholzfabrik"
+ },
+ "te_annals.9.a": {
+  "en": "Five colors, and the machines never stop.",
+  "de": "Fünf Farben, und die Maschinen stehen nie still."
+ },
+ "te_annals.9.b": {
+  "en": "One day of rest in six, the same for everybody.",
+  "de": "Ein Ruhetag in sechs, für alle derselbe."
+ },
+ "te_annals.9.c": {
+  "en": "They keep their Sunday, and the machines rest too.",
+  "de": "Sie behalten ihren Sonntag, und auch die Maschinen ruhen."
+ },
+ "te_annals.9.d": {
+  "en": "Once a week every machine in the country stands still, and the planners hate to see it. They propose to do away with the common day of rest. The workers would be divided into five groups, each with a color of its own. Every day one group would rest and the other four would work, so that no factory ever stopped. Husbands and wives in different factories would not often rest on the same day. The machines would have no rest at all.",
+  "de": "Einmal in der Woche steht jede Maschine im Land still, und die Planer sehen das höchst ungern. Sie schlagen vor, den gemeinsamen Ruhetag abzuschaffen. Die Arbeiter würden in fünf Gruppen eingeteilt, jede mit einer eigenen Farbe. Jeden Tag ruhte eine Gruppe, und die anderen vier arbeiteten, sodass keine Fabrik je stillstünde. Mann und Frau in verschiedenen Fabriken hätten selten am selben Tag frei. Die Maschinen hätten überhaupt keine Ruhe."
+ },
+ "te_annals.9.f": {
+  "en": "A notice on a factory gate.\\nYellow rests today. Pink rests tomorrow. Anyone who doesn't know their color should ask the timekeeper.\\nRequests to change color so as to match a wife or husband go to Window 3. Window 3 is closed today, as the clerk is Yellow.\\nThe choir will meet when a day can be found on which it has both tenors and basses.\\nWhoever uses Lathe 14 on Green's day is to stop adjusting it. Its own operator can't get it back.",
+  "de": "Ein Anschlag am Fabriktor.\\nGelb ruht heute. Rosa ruht morgen. Wer seine Farbe nicht kennt, frage den Zeitnehmer.\\nAnträge auf Farbwechsel zur Angleichung an Ehefrau oder Ehemann an Schalter 3. Schalter 3 ist heute geschlossen, da der Angestellte Gelb ist.\\nDer Chor trifft sich, sobald ein Tag gefunden ist, an dem er sowohl Tenöre als auch Bässe hat.\\nWer an Drehbank 14 am Tag von Grün arbeitet, hat das Verstellen zu unterlassen. Ihr eigentlicher Dreher bekommt sie nicht wieder hin."
+ },
+ "te_annals.9.t": {
+  "en": "The Week Without Sunday",
+  "de": "Die Woche ohne Sonntag"
+ },
  "te_aw.1.a": {
   "en": "Dig shelters in every city.",
   "de": "In jeder Stadt Schutzräume graben."
@@ -23666,6 +24106,18 @@
  "te_aw.2.t": {
   "en": "What the Photographs Show",
   "de": "Was die Fotografien zeigen"
+ },
+ "te_aw.6.d": {
+  "en": "Bombs from [SCOPE.sCountry('te_aw_a').GetName] have hit the reactors in [SCOPE.sState('te_aw_rx_state').GetName] and broken one of them open. The fire is carrying radioactive smoke over the towns downwind while the raids go on.\\n\\nOther reactors within reach of the enemy's bombers can be shut down from the Air War tab.",
+  "de": "Bomben [SCOPE.sCountry('te_aw_a').GetAltName('GEN')] haben die Reaktoren in [SCOPE.sState('te_aw_rx_state').GetName] getroffen und einen davon aufgebrochen. Das Feuer trägt radioaktiven Rauch über die Städte in Windrichtung, während die Angriffe weitergehen.\\n\\nAndere Reaktoren in Reichweite der feindlichen Bomber können im Reiter Luftkrieg abgeschaltet werden."
+ },
+ "te_aw.6.f": {
+  "en": "The shift foreman wrote his report on the back of a delivery note, because the office was gone.\\n\\n\\\"Two bombs in the yard, one through the turbine hall. Pumps lost at 3:12. We ran hoses from the river until the river pump went too. I have sent the young ones home. Eleven of us are staying. Please tell the fire brigades from town that they must not come in their ordinary coats.\\\"",
+  "de": "Der Schichtleiter schrieb seinen Bericht auf die Rückseite eines Lieferscheins, weil das Büro weg war.\\n\\n„Zwei Bomben im Hof, eine durch die Turbinenhalle. Pumpen um 3:12 Uhr ausgefallen. Wir haben Schläuche vom Fluss gelegt, bis auch die Flusspumpe ausfiel. Die Jungen habe ich heimgeschickt. Elf von uns bleiben. Bitte sagt den Feuerwehren aus der Stadt, dass sie nicht in ihren gewöhnlichen Mänteln herein dürfen.“"
+ },
+ "te_aw.6.t": {
+  "en": "The Roof of Unit Two",
+  "de": "Das Dach von Block zwei"
  },
  "te_cc.1.a": {
   "en": "Pay its creditors.",
@@ -23880,16 +24332,16 @@
   "de": "Der Krieg endet, sobald jeder Verbündete, der zustimmen muss, dies getan hat. Keines unserer Kriegsziele wird durchgesetzt, von uns besetztes Land geht an seine Besitzer zurück, ebenso unseres, und mit jedem Land, gegen das wir gekämpft haben, beginnt ein [concept_truce] von [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] Monaten."
  },
  "te_cfl.13.b": {
-  "en": "No. We have war aims of our own.",
-  "de": "Nein. Wir haben eigene Kriegsziele."
+  "en": "No. We didn't fight this war to go home with nothing.",
+  "de": "Nein. Wir haben diesen Krieg nicht geführt, um mit leeren Händen heimzukehren."
  },
  "te_cfl.13.b_tt": {
   "en": "The war goes on, and [SCOPE.sCountry('te_cfl_us').GetName] and [SCOPE.sCountry('te_cfl_enemy').GetName] can't offer each other an armistice for six months.",
   "de": "Der Krieg geht weiter, und [SCOPE.sCountry('te_cfl_us').GetAltName('NOM')] und [SCOPE.sCountry('te_cfl_enemy').GetAltName('NOM')] können einander sechs Monate lang keinen Waffenstillstand anbieten."
  },
  "te_cfl.13.d": {
-  "en": "[SCOPE.sCountry('te_cfl_us').GetName] has agreed with [SCOPE.sCountry('te_cfl_enemy').GetName] to stop the war where the armies stand. Each of the two would keep the land it held of the other when they agreed. They can't sign without us, because we fight beside [SCOPE.sCountry('te_cfl_us').GetName] for war aims of our own, and nothing in the paper mentions those. We have a month to answer.",
-  "de": "[SCOPE.sCountry('te_cfl_us').GetAltName('NOM')|U] hat sich mit [SCOPE.sCountry('te_cfl_enemy').GetAltName('DAT')] darauf geeinigt, den Krieg dort zu beenden, wo die Armeen stehen. Jede der beiden Seiten würde das Land behalten, das sie bei der Einigung von der anderen hielt. Ohne uns können sie nicht unterzeichnen, weil wir an der Seite [SCOPE.sCountry('te_cfl_us').GetAltName('GEN')] für eigene Kriegsziele kämpfen, und davon steht nichts in dem Papier. Wir haben einen Monat Zeit für eine Antwort."
+  "en": "[SCOPE.sCountry('te_cfl_us').GetName] has agreed with [SCOPE.sCountry('te_cfl_enemy').GetName] to stop the war where the armies stand. Each of the two would keep the land it held of the other when they agreed. They can't sign without us, because much of the fighting on the side of [SCOPE.sCountry('te_cfl_us').GetName] is ours, and nothing in the paper says what we get for it. We have a month to answer.",
+  "de": "[SCOPE.sCountry('te_cfl_us').GetAltName('NOM')|U] hat sich mit [SCOPE.sCountry('te_cfl_enemy').GetAltName('DAT')] darauf geeinigt, den Krieg dort zu beenden, wo die Armeen stehen. Jede der beiden Seiten würde das Land behalten, das sie bei der Einigung von der anderen hielt. Ohne uns können sie nicht unterzeichnen, weil ein großer Teil der Kämpfe auf der Seite [SCOPE.sCountry('te_cfl_us').GetAltName('GEN')] unser ist, und in dem Papier steht nichts darüber, was wir dafür bekommen. Wir haben einen Monat Zeit für eine Antwort."
  },
  "te_cfl.13.f": {
   "en": "The draft had one line at the bottom for our signature. The others had two each, one for the government and one for the army.\\n\\n\\\"Who wrote this?\\\" the general asked.\\n\\n\\\"They did, together. We were sent the fair copy.\\\"\\n\\n\\\"Is there a map with it?\\\"\\n\\nThe secretary unfolded the map and held down the corners. The general found the place where our own troops were and put a finger on it. The line on the map ran some way off, between the other two armies.\\n\\n\\\"There is a note about us on the back,\\\" the secretary said. \\\"It says that our troops go home by the road they came on.\\\"",
@@ -23912,8 +24364,8 @@
   "de": "Gebt ihnen ihre Ämter, ihr Siegel und unseren Schutz."
  },
  "te_cfl.2.b_tt": {
-  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that taking those states cost us.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
-  "de": "Die von uns genommenen Staaten, die [Concept('concept_homeland','$concept_homelands|q$')] der Menschen [SCOPE.sCountry('te_cfl_them').GetAltName('GEN')] sind, werden ein eigenes Land und unsere [concept_puppet]. Anderes Land, das wir genommen haben, behalten wir. Wir erhalten die Hälfte der [concept_infamy] zurück, die uns die Einnahme dieser Staaten gekostet hat.\\nDie Waffenstillstandslinie verläuft dann zwischen dem neuen Land und [SCOPE.sCountry('te_cfl_them').GetAltName('DAT')]. Dieses Land kann von uns verlangen, unsere Marionette aufzugeben."
+  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that the armistice cost us for those states.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
+  "de": "Die von uns genommenen Staaten, die [Concept('concept_homeland','$concept_homelands|q$')] der Menschen [SCOPE.sCountry('te_cfl_them').GetAltName('GEN')] sind, werden ein eigenes Land und unsere [concept_puppet]. Anderes Land, das wir genommen haben, behalten wir. Wir erhalten die Hälfte der [concept_infamy] zurück, die uns der Waffenstillstand für diese Staaten gekostet hat.\\nDie Waffenstillstandslinie verläuft dann zwischen dem neuen Land und [SCOPE.sCountry('te_cfl_them').GetAltName('DAT')]. Dieses Land kann von uns verlangen, unsere Marionette aufzugeben."
  },
  "te_cfl.2.d": {
   "en": "Our army governs the land that it took from [SCOPE.sCountry('te_cfl_them').GetName]. A group of politicians from that land has come to us. They offer to form a government of their own, which would claim to speak for their whole people and would look to us for protection. [SCOPE.sCountry('te_cfl_them').GetName] calls them traitors.",
@@ -24156,8 +24608,8 @@
   "de": "Findet die übrigen. Sonst ändert sich nichts."
  },
  "te_ct.1.c_tt": {
-  "en": "For a year:\\n[concept_te_ct_foil]: #G +10%#!\\nAuthority held by our [concept_te_ct_doctrine]: #R +20#!\\nCost of our [concept_te_ct_doctrine]: #R +£[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_cost_level_week')|K]#! a week",
-  "de": "Ein Jahr lang:\\n[concept_te_ct_foil]: #G +10%#!\\nVon unserer [concept_te_ct_doctrine] gebundene Autorität: #R +20#!\\nKosten unserer [concept_te_ct_doctrine]: #R +£[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_cost_level_week')|K]#! pro Woche"
+  "en": "For a year:\\n[concept_te_ct_foil]: #G +10%#!\\nAuthority held by our [concept_te_ct_doctrine]: #R +20#!\\n[concept_bureaucracy] taken by our [concept_te_ct_doctrine]: #R +[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_bur_level')|0]#!",
+  "de": "Ein Jahr lang:\\n[concept_te_ct_foil]: #G +10%#!\\nVon unserer [concept_te_ct_doctrine] gebundene Autorität: #R +20#!\\nVon unserer [concept_te_ct_doctrine] beanspruchte [concept_bureaucracy]: #R +[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_bur_level')|0]#!"
  },
  "te_ct.1.d": {
   "en": "There has been an attack in [SCOPE.sState('te_ct_state').GetName]. People are dead and more are injured. The officers who reached the place first believe it was the work of [ROOT.GetCountry.GetCustom('te_ct_cause_cell')], acting without orders from any larger organization. The government is expected to speak before the day is out, and the ministers do not agree on what it should say.",
@@ -25048,8 +25500,8 @@
   "de": "Finanzierung 2 – Professionell"
  },
  "te_debug_covert.1.d": {
-  "en": "Console-only shortcuts for testing the covert-warfare command center. None of these can happen in normal play.\\n\\nEach option puts funding at an exact level and reapplies everything that depends on it, so the ladder row, the weekly cost, the counterintelligence bonus and the detection factors should all move in the same instant.\\n\\n#R Level 0 stands every running operation down#! - each pact's requirement to maintain fails at its next evaluation.",
-  "de": "Nur für die Konsole: Abkürzungen zum Testen der Kommandozentrale der Verdeckten Kriegsführung. Nichts davon kann im normalen Spiel vorkommen.\\n\\nJede Option setzt die Finanzierung auf eine genaue Stufe und wendet alles neu an, was davon abhängt, sodass sich die Stufenleiste, die wöchentlichen Kosten, der Spionageabwehrbonus und die Entdeckungsfaktoren alle im selben Moment ändern sollten.\\n\\n#R Stufe 0 stellt jede laufende Operation ein#! – die Erhaltungsvoraussetzung jedes Pakts scheitert bei seiner nächsten Auswertung."
+  "en": "Console-only shortcuts for testing the covert-warfare command center. None of these can happen in normal play.\\n\\nEach option puts funding at an exact level and reapplies everything that depends on it, so the ladder row, the bureaucracy it costs, the counterintelligence bonus and the detection factors should all move in the same instant.\\n\\n#R Level 0 stands every running operation down#! - each pact's requirement to maintain fails at its next evaluation.",
+  "de": "Nur für die Konsole: Abkürzungen zum Testen der Kommandozentrale der Verdeckten Kriegsführung. Nichts davon kann im normalen Spiel vorkommen.\\n\\nJede Option setzt die Finanzierung auf eine genaue Stufe und wendet alles neu an, was davon abhängt, sodass sich die Stufenleiste, die beanspruchte Bürokratie, der Spionageabwehrbonus und die Entdeckungsfaktoren alle im selben Moment ändern sollten.\\n\\n#R Stufe 0 stellt jede laufende Operation ein#! – die Erhaltungsvoraussetzung jedes Pakts scheitert bei seiner nächsten Auswertung."
  },
  "te_debug_covert.1.e": {
   "en": "Funding 3 - Covert Network",
@@ -27903,6 +28355,30 @@
   "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for common defense, and asks us to take a place in it.",
   "de": "[SCOPE.sCountry('te_io_fo').GetAltName('NOM')|U] hat eine Organisation zur gemeinsamen Verteidigung gegründet und lädt uns ein, darin Platz zu nehmen."
  },
+ "te_io_events.1.d_jp": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] proposes to build a great work together with other countries and share what it gives by what each has paid. It asks us to take a seat and a part of the bill.",
+  "de": "[SCOPE.sCountry('te_io_fo').GetAltName('NOM')|U] schlägt vor, mit anderen Ländern gemeinsam ein großes Werk zu bauen und seinen Nutzen nach dem Anteil jedes Landes an den Kosten zu teilen. Wir sollen einen Sitz und einen Teil der Rechnung übernehmen."
+ },
+ "te_io_events.1.d_lg": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that share one of our laws, to win it a place in the rest of the world, and asks us to take a seat in it.",
+  "de": "[SCOPE.sCountry('te_io_fo').GetAltName('NOM')|U] hat eine Liga von Ländern gegründet, die eines unserer Gesetze teilen, um ihm in der übrigen Welt einen Platz zu erkämpfen, und lädt uns ein, darin Platz zu nehmen."
+ },
+ "te_io_events.1.d_pm": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that promise to open no wars and to help settle other people's, and asks us to make the same promise.",
+  "de": "[SCOPE.sCountry('te_io_fo').GetAltName('NOM')|U] hat eine Liga von Ländern gegründet, die versprechen, keine Kriege zu eröffnen und die anderer beilegen zu helfen, und bittet uns um dasselbe Versprechen."
+ },
+ "te_io_events.1.d_rc": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a society to nurse the wounded of every army and send help wherever disaster strikes. It asks us to take a seat beside friends and rivals alike.",
+  "de": "[SCOPE.sCountry('te_io_fo').GetAltName('NOM')|U] hat eine Gesellschaft gegründet, die die Verwundeten aller Heere pflegt und Hilfe schickt, wo immer Unheil hereinbricht. Wir sollen neben Freunden und Rivalen gleichermaßen Platz nehmen."
+ },
+ "te_io_events.1.d_sa": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] proposes one space program for several countries, with the bill and the glory shared by what each pays. It asks us to take a seat and close any program of our own.",
+  "de": "[SCOPE.sCountry('te_io_fo').GetAltName('NOM')|U] schlägt ein gemeinsames Raumfahrtprogramm für mehrere Länder vor, bei dem Rechnung und Ruhm nach dem geteilt werden, was jedes zahlt. Wir sollen einen Sitz übernehmen und jedes eigene Programm schließen."
+ },
+ "te_io_events.1.d_std": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a union whose members keep the same standards, and asks us to take a place in it.",
+  "de": "[SCOPE.sCountry('te_io_fo').GetAltName('NOM')|U] hat eine Union gegründet, deren Mitglieder dieselben Normen einhalten, und lädt uns ein, darin Platz zu nehmen."
+ },
  "te_io_events.1.d_trd": {
   "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for trade among its members, and asks us to take a place in it.",
   "de": "[SCOPE.sCountry('te_io_fo').GetAltName('NOM')|U] hat eine Organisation für den Handel unter ihren Mitgliedern gegründet und lädt uns ein, darin Platz zu nehmen."
@@ -27914,6 +28390,54 @@
  "te_io_events.1.t": {
   "en": "An Invitation to Join",
   "de": "Eine Einladung zum Beitritt"
+ },
+ "te_io_events.11.a": {
+  "en": "We back [SCOPE.sCountry('te_io_cv1').GetName].",
+  "de": "Unsere Stimme für: [SCOPE.sCountry('te_io_cv1').GetName]."
+ },
+ "te_io_events.11.b": {
+  "en": "We back [SCOPE.sCountry('te_io_cv2').GetName].",
+  "de": "Unsere Stimme für: [SCOPE.sCountry('te_io_cv2').GetName]."
+ },
+ "te_io_events.11.c": {
+  "en": "We back [SCOPE.sCountry('te_io_cv3').GetName].",
+  "de": "Unsere Stimme für: [SCOPE.sCountry('te_io_cv3').GetName]."
+ },
+ "te_io_events.11.d": {
+  "en": "An organization we belong to elects its chair next month. The three members with the most [concept_prestige] stand, and each member backs one of them. Whoever wins decides for three years which motions come to the vote.",
+  "de": "Eine Organisation, der wir angehören, wählt im nächsten Monat ihren Vorsitz. Die drei Mitglieder mit dem meisten [concept_prestige] treten an, und jedes Mitglied unterstützt eines davon. Wer gewinnt, entscheidet drei Jahre lang, welche Anträge zur Abstimmung kommen."
+ },
+ "te_io_events.11.e": {
+  "en": "Let the others decide.",
+  "de": "Sollen die anderen entscheiden."
+ },
+ "te_io_events.11.f": {
+  "en": "\\\"Each delegation will write one name, fold the paper once and hand it to the clerk. Papers with two names will be returned. The clerk will read the count aloud before luncheon.\\\"",
+  "de": "„Jede Delegation schreibt einen Namen auf, faltet den Zettel einmal und übergibt ihn dem Schriftführer. Zettel mit zwei Namen werden zurückgegeben. Der Schriftführer verliest das Ergebnis noch vor dem Mittagessen.“"
+ },
+ "te_io_events.11.t": {
+  "en": "An Election for the Chair",
+  "de": "Wahl des Vorsitzes"
+ },
+ "te_io_events.15.a": {
+  "en": "We helped put it there.",
+  "de": "Wir haben mitgeholfen, es dorthin zu bringen."
+ },
+ "te_io_events.15.a_tt": {
+  "en": "We paid for and receive #v [GetPlayer.MakeScope.Var('te_io_sa_won').GetValue|0]%#! of the reward. [ROOT.GetCountry.GetCustom('te_io_sa_won_part_t')]",
+  "de": "Wir haben dafür gezahlt und erhalten #v [GetPlayer.MakeScope.Var('te_io_sa_won').GetValue|0]%#! der Belohnung. [ROOT.GetCountry.GetCustom('te_io_sa_won_part_t')]"
+ },
+ "te_io_events.15.d": {
+  "en": "The space agency we belong to has achieved [GetPlayer.GetCustom('te_io_sa_won_t')]. Each member shares in the honor by what it has paid.",
+  "de": "Die Weltraumorganisation, der wir angehören, hat Folgendes erreicht: [GetPlayer.GetCustom('te_io_sa_won_t')]. Jedes Mitglied hat nach seiner Zahlung Anteil an der Ehre."
+ },
+ "te_io_events.15.f": {
+  "en": "In the control room a technician set out a row of small flags along the top of the console, ours among them. Nobody had asked for them.",
+  "de": "Im Kontrollraum stellte ein Techniker eine Reihe kleiner Flaggen oben auf das Pult, unsere darunter. Niemand hatte darum gebeten."
+ },
+ "te_io_events.15.t": {
+  "en": "A Shared Achievement",
+  "de": "Eine gemeinsame Leistung"
  },
  "te_io_events.2.a": {
   "en": "We stand with them.",
@@ -27934,6 +28458,254 @@
  "te_io_events.2.t": {
   "en": "An Ally Calls",
   "de": "Ein Verbündeter ruft"
+ },
+ "te_io_peace_events.1.a": {
+  "en": "Send the invitations.",
+  "de": "Verschickt die Einladungen."
+ },
+ "te_io_peace_events.1.b": {
+  "en": "It is not our quarrel.",
+  "de": "Es ist nicht unser Streit."
+ },
+ "te_io_peace_events.1.d": {
+  "en": "[SCOPE.sCountry('te_io_att').GetName] has made demands of [SCOPE.sCountry('te_io_target').GetName], and it could come to war. The members of our league for peace look to us to invite both to a congress.",
+  "de": "[SCOPE.sCountry('te_io_att').GetAltName('NOM')|U] hat Forderungen an [SCOPE.sCountry('te_io_target').GetAltName('AKK')] gestellt, und es könnte zum Krieg kommen. Die Mitglieder unserer Liga für den Frieden erwarten, dass wir beide zu einem Kongress einladen."
+ },
+ "te_io_peace_events.1.f": {
+  "en": "\\\"The hall is ours from Tuesday, and the hotel will keep the two delegations on separate floors. I have written both invitations in the same words, on the same paper, so that neither can complain of the other's. They need your signature.\\\"",
+  "de": "„Der Saal gehört uns ab Dienstag, und das Hotel bringt die beiden Delegationen auf getrennten Stockwerken unter. Ich habe beide Einladungen mit denselben Worten auf demselben Papier geschrieben, damit sich keine über die der anderen beklagen kann. Sie brauchen Ihre Unterschrift.“"
+ },
+ "te_io_peace_events.1.t": {
+  "en": "A Crisis the League Could Settle",
+  "de": "Eine Krise, die die Liga beilegen könnte"
+ },
+ "te_io_peace_events.2.a": {
+  "en": "We will take our seat at the table.",
+  "de": "Wir nehmen unseren Platz am Tisch ein."
+ },
+ "te_io_peace_events.2.b": {
+  "en": "We have nothing to discuss.",
+  "de": "Wir haben nichts zu besprechen."
+ },
+ "te_io_peace_events.2.d": {
+  "en": "[SCOPE.sCountry('te_io_pm_host').GetName] invites us and [SCOPE.sCountry('te_io_pm_other').GetName] to a congress of the League for Peace. If both sides come, all demands are dropped and there is no war. If either stays away, the congress is over before it begins.",
+  "de": "[SCOPE.sCountry('te_io_pm_host').GetAltName('NOM')|U] lädt uns und [SCOPE.sCountry('te_io_pm_other').GetAltName('AKK')] zu einem Kongress der Liga für den Frieden ein. Kommen beide Seiten, werden alle Forderungen fallen gelassen, und es gibt keinen Krieg. Bleibt eine fern, ist der Kongress vorbei, ehe er beginnt."
+ },
+ "te_io_peace_events.2.f": {
+  "en": "Arrangements agreed for the hall: a round table, so that nobody sits at its head. Two doors, opened at the same moment. No flags. The interpreters to be paid by the host, and to be searched by both sides.",
+  "de": "Vereinbarungen für den Saal: ein runder Tisch, damit niemand an seinem Kopf sitzt. Zwei Türen, die im selben Augenblick geöffnet werden. Keine Flaggen. Die Dolmetscher werden vom Gastgeber bezahlt und von beiden Seiten durchsucht."
+ },
+ "te_io_peace_events.2.t": {
+  "en": "An Invitation to the Congress",
+  "de": "Eine Einladung zum Kongress"
+ },
+ "te_io_peace_events.3.a": {
+  "en": "So that is settled.",
+  "de": "Damit wäre das erledigt."
+ },
+ "te_io_peace_events.3.d_failed": {
+  "en": "[SCOPE.sCountry('te_io_pm_away').GetName] sent nobody to the congress, so there was nothing to settle and the crisis goes on.",
+  "de": "[SCOPE.sCountry('te_io_pm_away').GetAltName('NOM')|U] hat niemanden zum Kongress geschickt, also gab es nichts beizulegen, und die Krise dauert an."
+ },
+ "te_io_peace_events.3.d_kept": {
+  "en": "Both [SCOPE.sCountry('te_io_att').GetName] and [SCOPE.sCountry('te_io_target').GetName] came to the congress. The demands are dropped, and the crisis is over.",
+  "de": "Sowohl [SCOPE.sCountry('te_io_att').GetAltName('NOM')] als auch [SCOPE.sCountry('te_io_target').GetAltName('NOM')] sind zum Kongress erschienen. Die Forderungen sind fallen gelassen, die Krise ist vorbei."
+ },
+ "te_io_peace_events.3.f": {
+  "en": "The caretaker's report lists forty chairs returned to the school next door, two inkwells broken, and one pair of gloves, left on the table, which nobody has claimed.",
+  "de": "Der Bericht des Hausmeisters verzeichnet vierzig an die Schule nebenan zurückgegebene Stühle, zwei zerbrochene Tintenfässer und ein Paar Handschuhe, auf dem Tisch liegen gelassen, die niemand beansprucht hat."
+ },
+ "te_io_peace_events.3.t": {
+  "en": "How the Congress Ended",
+  "de": "Wie der Kongress endete"
+ },
+ "te_io_pope_events.1.a": {
+  "en": "We back the cardinal from [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag].",
+  "de": "Unser Mann: der Kardinal, Herkunftsland [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]."
+ },
+ "te_io_pope_events.1.b": {
+  "en": "We back the cardinal from [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag].",
+  "de": "Unser Mann: der Kardinal, Herkunftsland [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]."
+ },
+ "te_io_pope_events.1.c": {
+  "en": "We back the cardinal from [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag].",
+  "de": "Unser Mann: der Kardinal, Herkunftsland [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]."
+ },
+ "te_io_pope_events.1.d": {
+  "en": "[GetPlayer.GetCustom('te_io_pe_name_t')] is dead, and the cardinals have gone in to elect the next pope. Three of them are talked of, from these countries:\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]\\n\\n[GetPlayer.GetCustom('te_io_pe_cards_t')]",
+  "de": "[GetPlayer.GetCustom('te_io_pe_name_t')] ist tot, und die Kardinäle haben sich zur Wahl des nächsten Papstes zurückgezogen. Von dreien wird gesprochen, aus diesen Ländern:\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, Alter [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, Alter [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, Alter [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]\\n\\n[GetPlayer.GetCustom('te_io_pe_cards_t')]"
+ },
+ "te_io_pope_events.1.e": {
+  "en": "The cardinals will decide.",
+  "de": "Die Kardinäle werden entscheiden."
+ },
+ "te_io_pope_events.1.f": {
+  "en": "Carried in through the last open door before it was bricked up:\\n\\n• Beds, iron, with one blanket each\\n• Candles, tallow, enough for ten days\\n• Ink, and paper cut to the width of a ballot\\n• Oil for the lamps, and lemons for the oldest, who takes them against his cough\\n• A stove, for burning the ballots after each count, and a bale of damp straw to go in with them when nobody has won",
+  "de": "Durch die letzte offene Tür hineingetragen, ehe sie zugemauert wurde:\\n\\n• Betten, eisern, mit je einer Decke\\n• Talgkerzen, genug für zehn Tage\\n• Tinte und Papier, auf die Breite eines Stimmzettels geschnitten\\n• Öl für die Lampen und Zitronen für den Ältesten, der sie gegen seinen Husten nimmt\\n• Ein Ofen, um nach jeder Zählung die Stimmzettel zu verbrennen, und ein Ballen feuchtes Stroh, das mit hineinkommt, wenn niemand gewonnen hat"
+ },
+ "te_io_pope_events.1.t": {
+  "en": "The Chair Is Empty",
+  "de": "Der Stuhl Petri ist leer"
+ },
+ "te_io_pope_events.10.a": {
+  "en": "We deny everything.",
+  "de": "Wir streiten alles ab."
+ },
+ "te_io_pope_events.10.d": {
+  "en": "The guards searched the laundry on its way into the conclave, and found our letter in a collar. The cardinals have read it aloud to each other.",
+  "de": "Die Wachen haben die Wäsche auf dem Weg ins Konklave durchsucht und unseren Brief in einem Kragen gefunden. Die Kardinäle haben ihn einander vorgelesen."
+ },
+ "te_io_pope_events.10.f": {
+  "en": "Report of the captain of the guard.\\n\\nAt six in the morning the laundry was searched, as it is every day. In the collar of one shirt was a folded paper with a foreign seal. The laundress says that she starches as her mother taught her. The paper was carried to the cardinals unopened, and the eldest read it to the rest. He was asked to read the last line again. The guard on the laundry door has been doubled, and the basket is kept as evidence.",
+  "de": "Bericht des Hauptmanns der Wache.\\n\\nUm sechs Uhr morgens wurde die Wäsche durchsucht, wie jeden Tag. Im Kragen eines Hemdes lag ein gefaltetes Papier mit fremdem Siegel. Die Wäscherin sagt, sie stärke, wie ihre Mutter es sie gelehrt habe. Das Papier wurde ungeöffnet zu den Kardinälen gebracht, und der Älteste las es den übrigen vor. Man bat ihn, die letzte Zeile noch einmal zu lesen. Die Wache an der Wäschetür wurde verdoppelt, und der Korb wird als Beweisstück verwahrt."
+ },
+ "te_io_pope_events.10.t": {
+  "en": "The Message Was Found",
+  "de": "Die Botschaft wurde gefunden"
+ },
+ "te_io_pope_events.11.a": {
+  "en": "We argue for yes.",
+  "de": "Wir treten für Ja ein."
+ },
+ "te_io_pope_events.11.b": {
+  "en": "We argue for no.",
+  "de": "Wir treten für Nein ein."
+ },
+ "te_io_pope_events.11.c": {
+  "en": "The cardinals will answer.",
+  "de": "Die Kardinäle werden antworten."
+ },
+ "te_io_pope_events.11.d": {
+  "en": "[GetPlayer.GetCustom('te_io_pe_name_t')] has called the bishops to Rome to settle one question: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! They will argue for a year. Then the cardinals vote, and the answer will hold in every Catholic country. The pope himself leans to #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. Today #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#! cardinals would say yes and #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#! no.\\n\\n[GetPlayer.GetCustom('te_io_qe_side_t')]\\n\\n[GetPlayer.GetCustom('te_io_qe_tt_t')]",
+  "de": "[GetPlayer.GetCustom('te_io_pe_name_t')] hat die Bischöfe nach Rom gerufen, um eine Frage zu klären: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! Sie werden ein Jahr lang streiten. Dann stimmen die Kardinäle ab, und die Antwort gilt in jedem katholischen Land. Der Papst selbst neigt zu #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. Heute würden #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#! Kardinäle Ja und #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#! Nein sagen.\\n\\n[GetPlayer.GetCustom('te_io_qe_side_t')]\\n\\n[GetPlayer.GetCustom('te_io_qe_tt_t')]"
+ },
+ "te_io_pope_events.11.t": {
+  "en": "A Council Is Called",
+  "de": "Ein Konzil wird einberufen"
+ },
+ "te_io_pope_events.12.a": {
+  "en": "So it is taught.",
+  "de": "So wird es gelehrt."
+ },
+ "te_io_pope_events.12.d": {
+  "en": "For a year the council argued over one question: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! Its answer is #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. The vote was #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#! for yes and #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#! for no. It will be read from every pulpit in our country on Sunday, and it holds until another pope's council says otherwise.",
+  "de": "Ein Jahr lang hat das Konzil über eine Frage gestritten: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! Seine Antwort lautet #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. Es stimmten #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#! für Ja und #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#! für Nein. Die Antwort wird am Sonntag von jeder Kanzel unseres Landes verlesen und gilt, bis das Konzil eines anderen Papstes anders entscheidet."
+ },
+ "te_io_pope_events.12.f": {
+  "en": "The porter found forty-one umbrellas in the cloakroom when the bishops had gone, nine pairs of spectacles and a set of teeth. He also found the papers. They were under the seats, folded small, in eleven languages that he could tell apart and some that he couldn't. He had been told to burn them. On the top one somebody had drawn a careful picture of the man who sat in front of him, asleep.",
+  "de": "Als die Bischöfe gegangen waren, fand der Pförtner einundvierzig Regenschirme in der Garderobe, neun Brillen und ein Gebiss. Er fand auch die Papiere. Sie lagen klein gefaltet unter den Sitzen, in elf Sprachen, die er unterscheiden konnte, und in einigen, die er nicht unterscheiden konnte. Man hatte ihm gesagt, er solle sie verbrennen. Auf das oberste hatte jemand sorgfältig den Mann gezeichnet, der vor ihm saß, schlafend."
+ },
+ "te_io_pope_events.12.t": {
+  "en": "The Council Has Answered",
+  "de": "Das Konzil hat geantwortet"
+ },
+ "te_io_pope_events.2.a": {
+  "en": "We send our congratulations.",
+  "de": "Wir senden unsere Glückwünsche."
+ },
+ "te_io_pope_events.2.d": {
+  "en": "The cardinals have elected a cardinal of [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0] from [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag]. He takes the name [GetPlayer.GetCustom('te_io_pe_name_t')], and those who know him have one word for his temper: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!.",
+  "de": "Die Kardinäle haben einen Kardinal von [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0] Jahren gewählt, Herkunftsland [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag]. Er nimmt den Namen [GetPlayer.GetCustom('te_io_pe_name_t')] an, und wer ihn kennt, hat für sein Wesen nur ein Wort: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!."
+ },
+ "te_io_pope_events.2.d_cmp": {
+  "en": "The long conclave is over. Neither side could win, so the cardinals have elected a cardinal of [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0] from [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag], whom nobody had thought of. He takes the name [GetPlayer.GetCustom('te_io_pe_name_t')], and those who know him have one word for his temper: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!.",
+  "de": "Das lange Konklave ist vorbei. Keine Seite konnte gewinnen, also haben die Kardinäle einen Kardinal von [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0] Jahren gewählt, Herkunftsland [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag], an den niemand gedacht hatte. Er nimmt den Namen [GetPlayer.GetCustom('te_io_pe_name_t')] an, und wer ihn kennt, hat für sein Wesen nur ein Wort: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!."
+ },
+ "te_io_pope_events.2.f": {
+  "en": "Remarks heard in the square after the bells began.\\n\\n\\\"I had him down for the libraries. Shows how much a printer knows.\\\"\\n\\n\\\"I've been on this step since five and I couldn't see a thing. Was he tall?\\\"\\n\\n\\\"My mother saw the last one and the one before, and she says this one has the kindest voice.\\\"\\n\\n\\\"He forgot to raise his hand until the priest beside him raised it for him.\\\"",
+  "de": "Auf dem Platz gehört, nachdem die Glocken zu läuten begannen.\\n\\n„Ich hatte ihn für die Bibliotheken vorgesehen. So viel weiß ein Drucker also.“\\n\\n„Ich stehe seit fünf auf dieser Stufe und habe nichts gesehen. War er groß?“\\n\\n„Meine Mutter hat den letzten und den davor gesehen, und sie sagt, dieser habe die freundlichste Stimme.“\\n\\n„Er vergaß, die Hand zu heben, bis der Priester neben ihm sie für ihn hob.“"
+ },
+ "te_io_pope_events.2.t": {
+  "en": "A New Pope",
+  "de": "Ein neuer Papst"
+ },
+ "te_io_pope_events.3.a": {
+  "en": "Lock the doors, and send up less food.",
+  "de": "Türen abschließen und weniger Essen hinaufschicken."
+ },
+ "te_io_pope_events.3.b": {
+  "en": "Leave them in peace.",
+  "de": "Lasst sie in Ruhe."
+ },
+ "te_io_pope_events.3.d": {
+  "en": "The cardinals have voted every week for two months, and neither of the last two candidates can reach two thirds. Rome is in our hands. When this happened at Viterbo in 1268, the townspeople locked the cardinals in and cut their meals down to bread and water.",
+  "de": "Seit zwei Monaten stimmen die Kardinäle jede Woche ab, und keiner der letzten beiden Kandidaten erreicht zwei Drittel. Rom ist in unserer Hand. Als das 1268 in Viterbo geschah, schlossen die Bürger die Kardinäle ein und kürzten ihre Mahlzeiten auf Brot und Wasser."
+ },
+ "te_io_pope_events.3.f": {
+  "en": "To the governor of the city, from the steward of the conclave.\\n\\nSir, I send you the kitchen's account for the second month. You will see that wine now costs more than bread, and that seven of their eminences have asked for a second mattress. They are in good health. They walk in the courtyard from ten to eleven, and no two from different sides walk together. I am asked every day by the bakers when this will end, and I have stopped making up an answer. I await your instructions about the doors.",
+  "de": "An den Statthalter der Stadt, vom Verwalter des Konklaves.\\n\\nHerr, ich sende Euch die Küchenrechnung für den zweiten Monat. Ihr werdet sehen, dass der Wein jetzt mehr kostet als das Brot und dass sieben Ihrer Eminenzen um eine zweite Matratze gebeten haben. Sie sind bei guter Gesundheit. Von zehn bis elf gehen sie im Hof spazieren, und nie gehen zwei von verschiedenen Seiten zusammen. Die Bäcker fragen mich jeden Tag, wann das enden wird, und ich habe aufgehört, mir eine Antwort auszudenken. Ich erwarte Eure Weisungen wegen der Türen."
+ },
+ "te_io_pope_events.3.t": {
+  "en": "Two Months Without a Pope",
+  "de": "Zwei Monate ohne Papst"
+ },
+ "te_io_pope_events.4.a": {
+  "en": "Ask for someone both sides could accept.",
+  "de": "Um jemanden bitten, den beide Seiten annehmen können."
+ },
+ "te_io_pope_events.4.b": {
+  "en": "Press for our own candidate.",
+  "de": "Auf unseren eigenen Kandidaten drängen."
+ },
+ "te_io_pope_events.4.c": {
+  "en": "Slip a message under the door.",
+  "de": "Eine Botschaft unter der Tür durchschieben."
+ },
+ "te_io_pope_events.4.d": {
+  "en": "The conclave is still locked, and the cardinals' home countries have begun to write to them. Ours will listen to us. We could ask for someone neither side has thought of, or help the candidate we back.",
+  "de": "Das Konklave ist noch verschlossen, und die Heimatländer der Kardinäle schreiben ihnen inzwischen. Unsere werden auf uns hören. Wir könnten um jemanden bitten, an den keine Seite gedacht hat, oder dem Kandidaten helfen, den wir unterstützen."
+ },
+ "te_io_pope_events.4.f": {
+  "en": "\\\"You are the laundress, so nobody will look at you twice, and I need you to listen. There are nineteen shirts in this basket and one of them has a stiff collar. That collar goes to the old man in the corner room and to nobody else. If a guard asks, you starch the way your mother taught you. If the old man asks who sent it, say that a friend of his country did, and go. Don't wait for an answer. I will be at the fountain until dark, and I'd like the basket back.\\\"",
+  "de": "„Du bist die Wäscherin, also wird dich keiner zweimal ansehen, und du musst mir zuhören. In diesem Korb liegen neunzehn Hemden, und eines davon hat einen steifen Kragen. Dieser Kragen geht an den alten Mann im Eckzimmer und an niemanden sonst. Fragt eine Wache, so stärkst du, wie deine Mutter es dich gelehrt hat. Fragt der alte Mann, wer ihn geschickt hat, sag, ein Freund seines Landes, und geh. Warte nicht auf Antwort. Ich bin bis zur Dunkelheit am Brunnen, und den Korb hätte ich gern zurück.“"
+ },
+ "te_io_pope_events.4.t": {
+  "en": "Three Months Without a Pope",
+  "de": "Drei Monate ohne Papst"
+ },
+ "te_io_pope_events.5.a": {
+  "en": "Take the roof off.",
+  "de": "Das Dach abdecken."
+ },
+ "te_io_pope_events.5.b": {
+  "en": "Wait a little longer.",
+  "de": "Noch etwas warten."
+ },
+ "te_io_pope_events.5.d": {
+  "en": "The cardinals still can't agree, and crowds stand in the square all day. At Viterbo, in the third year, the townspeople took the roof off over the cardinals' heads. Our own builders say it could be done in an afternoon.",
+  "de": "Die Kardinäle können sich noch immer nicht einigen, und den ganzen Tag stehen Menschenmengen auf dem Platz. In Viterbo deckten die Bürger im dritten Jahr das Dach über den Köpfen der Kardinäle ab. Unsere eigenen Baumeister sagen, es ließe sich an einem Nachmittag machen."
+ },
+ "te_io_pope_events.5.f": {
+  "en": "The builder went up alone first, to look. From the ridge he could see into the courtyard, where a few men in red were walking in a slow circle. He put his palm on the tiles and found them warm. They were good tiles, older than his grandfather, and somebody had scratched a set of initials into one of them before it was fired. He pried it loose and set it down beside him, then the next, until there was a gap wide enough to look through. A man on a narrow bed was looking back up at him.",
+  "de": "Der Baumeister stieg zuerst allein hinauf, um nachzusehen. Vom First aus sah er in den Hof, wo einige Männer in Rot langsam im Kreis gingen. Er legte die Handfläche auf die Ziegel und fand sie warm. Es waren gute Ziegel, älter als sein Großvater, und in einen hatte jemand vor dem Brennen seine Initialen geritzt. Er hebelte ihn los und legte ihn neben sich, dann den nächsten, bis die Lücke weit genug war, um hindurchzusehen. Ein Mann auf einem schmalen Bett sah zu ihm herauf."
+ },
+ "te_io_pope_events.5.t": {
+  "en": "Four Months Without a Pope",
+  "de": "Vier Monate ohne Papst"
+ },
+ "te_io_pope_events.6.a": {
+  "en": "The red hat goes to [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag].",
+  "de": "Den roten Hut erhält: [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]."
+ },
+ "te_io_pope_events.6.b": {
+  "en": "The red hat goes to [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag].",
+  "de": "Den roten Hut erhält: [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]."
+ },
+ "te_io_pope_events.6.c": {
+  "en": "The red hat goes to [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag].",
+  "de": "Den roten Hut erhält: [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]."
+ },
+ "te_io_pope_events.6.d": {
+  "en": "A cardinal's seat is empty, and the pope, who rules us, has three men in mind, from these countries:\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]",
+  "de": "Ein Kardinalssitz ist frei, und der Papst, der uns regiert, hat drei Männer im Sinn, aus diesen Ländern:\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, Alter [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, Alter [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, Alter [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]"
+ },
+ "te_io_pope_events.6.f": {
+  "en": "\\\"I'm the hatter, and I have made these for thirty years, so let me tell the new clerk how it goes. You will bring me a name, and I'll already have the head. I measure every bishop who comes through the city, for his ordinary hat, and I write it in the book. When the letter comes from the palace I send the red one the same evening. Twice I have sent it to a man who hadn't been told yet. He wept, the second one. He asked me whether there had been a mistake, and I showed him the figure in the book.\\\"",
+  "de": "„Ich bin der Hutmacher und mache diese Hüte seit dreißig Jahren, also lass mich dem neuen Schreiber erklären, wie das geht. Du bringst mir einen Namen, und den Kopf habe ich schon. Ich messe jeden Bischof, der durch die Stadt kommt, für seinen gewöhnlichen Hut und trage es ins Buch ein. Kommt der Brief aus dem Palast, schicke ich den roten noch am selben Abend. Zweimal habe ich ihn einem Mann geschickt, dem man es noch nicht gesagt hatte. Der zweite weinte. Er fragte mich, ob ein Irrtum vorliege, und ich zeigte ihm das Maß im Buch.“"
+ },
+ "te_io_pope_events.6.t": {
+  "en": "An Empty Seat Among the Cardinals",
+  "de": "Ein freier Sitz unter den Kardinälen"
  },
  "te_jud_docket_events.1.a": {
   "en": "Let the judges decide.",
@@ -29003,6 +29775,34 @@
   "en": "The Long Debate",
   "de": "Die lange Debatte"
  },
+ "te_ll.2.a": {
+  "en": "Send all you can spare.",
+  "de": "Schickt alles, was ihr entbehren könnt."
+ },
+ "te_ll.2.a_tt": {
+  "en": "We sign a treaty with $te_lend_lease$.",
+  "de": "Wir schließen einen Vertrag über $te_lend_lease$."
+ },
+ "te_ll.2.b": {
+  "en": "We will arm ourselves.",
+  "de": "Wir rüsten uns selbst."
+ },
+ "te_ll.2.b_tt": {
+  "en": "We sign no treaty and receive no weapons.",
+  "de": "Wir schließen keinen Vertrag und erhalten keine Waffen."
+ },
+ "te_ll.2.d": {
+  "en": "[SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] will not join the war, but it offers to supply our army with weapons until the war is over. We would not have to pay for them. While the agreement lasts, [SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] gains influence over us.",
+  "de": "[SCOPE.sCountry('te_ll_donor').GetAltNameNoFormatting('NOM')|U] wird nicht in den Krieg eintreten, bietet aber an, unsere Armee bis Kriegsende mit Waffen zu versorgen. Bezahlen müssten wir sie nicht. Solange das Abkommen besteht, gewinnt [SCOPE.sCountry('te_ll_donor').GetAltNameNoFormatting('NOM')] Einfluss auf uns."
+ },
+ "te_ll.2.f": {
+  "en": "The crates came with a printed inventory, and the quartermaster checked every line of it. At the bottom was a space marked \\\"Returned.\\\"\\n\\n\\\"What do I write here?\\\"\\n\\n\\\"Nothing yet.\\\"\\n\\n\\\"They want the shells back?\\\"\\n\\n\\\"They want us to sign that we were asked.\\\"",
+  "de": "Die Kisten kamen mit einem gedruckten Inventar, und der Quartiermeister prüfte jede Zeile. Ganz unten war ein Feld mit der Aufschrift „Zurückgegeben“.\\n\\n„Was trage ich hier ein?“\\n\\n„Noch nichts.“\\n\\n„Die wollen die Granaten zurück?“\\n\\n„Die wollen unsere Unterschrift, dass wir gefragt wurden.“"
+ },
+ "te_ll.2.t": {
+  "en": "Arms on Loan",
+  "de": "Geliehene Waffen"
+ },
  "te_ln.1.a": {
   "en": "Give them five more years.",
   "de": "Gebt ihnen fünf Jahre mehr."
@@ -29683,6 +30483,42 @@
   "en": "The Price of It",
   "de": "Sein Preis"
  },
+ "te_new_trade.6.a": {
+  "en": "Open every center the merchants ask for.",
+  "de": "Eröffnet jedes Zentrum, das die Kaufleute verlangen."
+ },
+ "te_new_trade.6.a_tt": {
+  "en": "We pay @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_all')|K]#! from the treasury. We gain #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! government-owned levels of [GetBuildingType('building_trade_center').GetName]. Levels that find no trade still cost upkeep.",
+  "de": "Wir zahlen @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_all')|K]#! aus der Staatskasse. Wir erhalten #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! staatseigene Stufen von [GetBuildingType('building_trade_center').GetName]. Stufen, die keinen Handel finden, kosten trotzdem Unterhalt."
+ },
+ "te_new_trade.6.b": {
+  "en": "Open some of them, and see how they fill.",
+  "de": "Eröffnet einige davon und seht, wie sie sich füllen."
+ },
+ "te_new_trade.6.b_tt": {
+  "en": "We pay @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_part')|K]#! from the treasury. We gain #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_need_part')|0]#! government-owned levels of [GetBuildingType('building_trade_center').GetName].",
+  "de": "Wir zahlen @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_part')|K]#! aus der Staatskasse. Wir erhalten #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_need_part')|0]#! staatseigene Stufen von [GetBuildingType('building_trade_center').GetName]."
+ },
+ "te_new_trade.6.c": {
+  "en": "The merchants can build their own.",
+  "de": "Die Kaufleute können ihre eigenen bauen."
+ },
+ "te_new_trade.6.c_tt": {
+  "en": "We pay nothing. New Trade Centers have to be constructed.",
+  "de": "Wir zahlen nichts. Neue Handelszentren müssen gebaut werden."
+ },
+ "te_new_trade.6.d": {
+  "en": "Our country has a market of its own. What we sold inside the old shared market, and what we bought there, now has to be traded across a border, and we have too few Trade Centers for it. By the ministry's count we lack #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! levels. Building them in the usual way would leave merchants idle for months. The treasury can pay now to have them opened at once, for the price of building them.",
+  "de": "Unser Land hat jetzt einen eigenen Markt. Was wir im alten gemeinsamen Markt verkauft und gekauft haben, muss nun über eine Grenze gehandelt werden, und dafür haben wir zu wenige Handelszentren. Nach Zählung des Ministeriums fehlen uns #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! Stufen. Sie auf dem üblichen Weg zu bauen, ließe die Kaufleute monatelang untätig. Die Staatskasse kann jetzt bezahlen, damit sie sofort eröffnet werden, zum Preis ihres Baus."
+ },
+ "te_new_trade.6.f": {
+  "en": "From a wholesaler's letter to a customer:\\n\\nYour order is packed and has been standing in our yard since the rules changed. The carrier wants a stamp that he says you must obtain, and your clerk says that we must. I have sent a boy to ask at the new office. There are forty people ahead of him and one desk. Please do not cancel. If you can send somebody to your side of the border with the papers, I will have the crates there the same day.",
+  "de": "Aus dem Brief eines Großhändlers an einen Kunden:\\n\\nIhre Bestellung ist verpackt und steht in unserem Hof, seit sich die Regeln geändert haben. Der Spediteur will einen Stempel, von dem er sagt, Sie müssten ihn besorgen, und Ihr Angestellter sagt, wir müssten es. Ich habe einen Jungen zum neuen Amt geschickt, um nachzufragen. Vor ihm stehen vierzig Leute und ein Schreibtisch. Bitte stornieren Sie nicht. Wenn Sie jemanden mit den Papieren auf Ihre Seite der Grenze schicken können, sind die Kisten noch am selben Tag dort."
+ },
+ "te_new_trade.6.t": {
+  "en": "Goods at the Border",
+  "de": "Waren an der Grenze"
+ },
  "te_occ.1.a": {
   "en": "The army stays until the work is done.",
   "de": "Die Armee bleibt, bis die Arbeit getan ist."
@@ -30027,17 +30863,37 @@
   "en": "Get replacements into orbit.",
   "de": "Ersatz in die Umlaufbahn bringen."
  },
+ "te_orbital_debris.2.a.tt": {
+  "en": "Our Space Program buys whatever launches keep the [concept_te_satellite_network] full, from next month. Each point a month takes #v [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_units_per_point')|0]#! Launch Capacity a week, about #v £[ROOT.GetCountry.MakeScope.ScriptValue('te_sat_point_cost')|D]#!. The order can be changed in the Space Race tab.",
+  "de": "Unser Raumfahrtprogramm kauft ab nächstem Monat so viele Starts, wie nötig sind, um das [concept_te_satellite_network] voll zu halten. Jeder Punkt pro Monat erfordert #v [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_units_per_point')|0]#! Startkapazität pro Woche, etwa #v £[ROOT.GetCountry.MakeScope.ScriptValue('te_sat_point_cost')|D]#!. Der Auftrag kann im Reiter Wettlauf ins All geändert werden."
+ },
+ "te_orbital_debris.2.b": {
+  "en": "Then they will lose theirs.",
+  "de": "Dann werden sie ihre verlieren."
+ },
+ "te_orbital_debris.2.b.tt": {
+  "en": "We open a campaign against their [concept_te_satellite_network], for half the usual infamy. It adds [concept_orbital_debris], and costs relations and case strength at the UN as any campaign does.",
+  "de": "Wir beginnen eine Kampagne gegen ihr [concept_te_satellite_network] für die halbe übliche Verrufenheit. Sie vergrößert den [concept_orbital_debris] und kostet Beziehungen und Fallstärke bei den VN wie jede Kampagne."
+ },
+ "te_orbital_debris.2.c": {
+  "en": "Let the General Assembly see the wreckage.",
+  "de": "Die Generalversammlung soll die Trümmer sehen."
+ },
+ "te_orbital_debris.2.c.tt": {
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName]: case strength at the UN #G +[SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('un_dos_points_asat')|0]#!",
+  "de": "[SCOPE.sCountry('te_asat_striker').GetAltName('NOM')|U]: Fallstärke bei den VN #G +[SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('un_dos_points_asat')|0]#!"
+ },
  "te_orbital_debris.2.d": {
-  "en": "[SCOPE.sCountry('te_asat_striker').GetName] has destroyed our satellites with interceptor missiles. Our forces have lost their reconnaissance and their links, and our tracking network its view of orbit, until replacements are launched. The wreckage stays in orbit, a hazard to every country's spacecraft, theirs and ours included.",
-  "de": "[SCOPE.sCountry('te_asat_striker').GetAltName('NOM')|U] hat unsere Satelliten mit Abfangraketen zerstört. Unsere Streitkräfte haben ihre Aufklärung und ihre Verbindungen verloren und unser Verfolgungsnetz den Blick auf die Umlaufbahn, bis Ersatz gestartet ist. Die Trümmer bleiben im Orbit, eine Gefahr für die Raumfahrzeuge jedes Landes, ihre und unsere eingeschlossen."
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName] is destroying our satellites with interceptor missiles. Our network has fallen to [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_net_own')|0], and more will follow each month until they stop or the war ends. The wreckage stays in orbit, a hazard to every country's spacecraft, theirs and ours included.",
+  "de": "[SCOPE.sCountry('te_asat_striker').GetAltName('NOM')|U] zerstört unsere Satelliten mit Abfangraketen. Unser Netz ist auf [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_net_own')|0] gefallen, und jeden Monat folgen weitere, bis sie aufhören oder der Krieg endet. Die Trümmer bleiben im Orbit, eine Gefahr für die Raumfahrzeuge jedes Landes, ihre und unsere eingeschlossen."
  },
  "te_orbital_debris.2.f": {
   "en": "The officer on watch at the tracking station saw the first satellite drop off the board a little after her shift began. She marked the time and logged it as a fault. The second went four minutes later, on the far side of the world from the first, and she stopped writing and picked up the direct line. By the time it was answered there were six gaps on the board, and she read out each one's name and the minute it had gone.",
   "de": "Die diensthabende Offizierin der Verfolgungsstation sah den ersten Satelliten kurz nach Beginn ihrer Schicht von der Tafel verschwinden. Sie notierte die Zeit und trug es als Störung ein. Der zweite fiel vier Minuten später aus, auf der anderen Seite der Welt, und sie hörte auf zu schreiben und griff zur direkten Leitung. Als dort jemand abnahm, gab es sechs Lücken auf der Tafel, und sie nannte von jeder den Namen und die Minute, in der sie entstanden war."
  },
  "te_orbital_debris.2.t": {
-  "en": "Our Satellites Destroyed",
-  "de": "Unsere Satelliten zerstört"
+  "en": "Our Satellites Under Attack",
+  "de": "Unsere Satelliten unter Beschuss"
  },
  "te_pa.1.a": {
   "en": "Grant it. The trade is theirs already in all but law.",
@@ -32051,6 +32907,22 @@
   "en": "Bubbles Over the Slope",
   "de": "Blasen über dem Hang"
  },
+ "te_seat_event_art_purchase": {
+  "en": "Steel and Art for a World Event",
+  "de": "Stahl und Kunst für ein Weltereignis"
+ },
+ "te_seat_event_art_purchase_desc": {
+  "en": "What we buy to build for the world event we host, set by the bid that won it.",
+  "de": "Was wir für den Bau zum Weltereignis kaufen, das wir ausrichten, je nach dem Angebot, das den Zuschlag erhalten hat."
+ },
+ "te_seat_event_purchase": {
+  "en": "Goods for a World Event",
+  "de": "Güter für ein Weltereignis"
+ },
+ "te_seat_event_purchase_desc": {
+  "en": "What we buy to build for the world event we host, set by the bid that won it.",
+  "de": "Was wir für den Bau zum Weltereignis kaufen, das wir ausrichten, je nach dem Angebot, das den Zuschlag erhalten hat."
+ },
  "te_self_government.1.a": {
   "en": "In five years.",
   "de": "In fünf Jahren."
@@ -32255,6 +33127,50 @@
   "en": "The End of the Rivalry",
   "de": "Das Ende der Rivalität"
  },
+ "te_sx_events.1.a": {
+  "en": "We will sell to somebody else.",
+  "de": "Dann verkaufen wir an jemand anderen."
+ },
+ "te_sx_events.1.b": {
+  "en": "Ask them what they want in writing.",
+  "de": "Sie sollen uns schriftlich geben, was sie wollen."
+ },
+ "te_sx_events.1.d": {
+  "en": "[ROOT.GetCountry.MakeScope.ScriptValue('te_sx_makers')|0] foreign governments now keep sanctions on our trade. The reason they state is that our country [ROOT.GetCountry.GetCustom('te_sx_cause_t')]. Their notes say that the sanctions will last as long as the reason does, whether or not relations between us improve in the meantime. Our traders ask what we mean to answer.",
+  "de": "[ROOT.GetCountry.MakeScope.ScriptValue('te_sx_makers')|0] ausländische Regierungen halten nun Sanktionen gegen unseren Handel aufrecht. Als Grund nennen sie: Unser Land [ROOT.GetCountry.GetCustom('te_sx_cause_t')]. In ihren Noten heißt es, die Sanktionen dauerten so lange wie der Grund, ob sich die Beziehungen zwischen uns inzwischen verbessern oder nicht. Unsere Händler fragen, was wir antworten wollen."
+ },
+ "te_sx_events.1.f": {
+  "en": "Your freight is in my warehouse and I can't send it on. The agent abroad has written that he may no longer accept anything that comes from our country, and that this goes for goods already paid for. He was polite about it and sent the deposit back. I have asked two other carriers. One has the same instructions. The other will take it by a longer way, at almost double the rate, and wants the money first.\\n\\nPlease tell me by Friday whether I should send it all back to you.",
+  "de": "Ihre Fracht liegt in meinem Lager, und ich kann sie nicht weiterschicken. Der Vertreter im Ausland hat geschrieben, er dürfe nichts mehr annehmen, was aus unserem Land kommt, und das gelte auch für bereits bezahlte Ware. Er war höflich dabei und hat die Anzahlung zurückgeschickt. Ich habe zwei andere Spediteure gefragt. Einer hat dieselben Anweisungen. Der andere nimmt es auf einem längeren Weg mit, zu fast doppeltem Preis, und will das Geld im Voraus.\\n\\nBitte teilen Sie mir bis Freitag mit, ob ich Ihnen alles zurückschicken soll."
+ },
+ "te_sx_events.1.t": {
+  "en": "Closed to Our Goods",
+  "de": "Für unsere Waren gesperrt"
+ },
+ "te_sx_events.2.a": {
+  "en": "Lift the sanctions.",
+  "de": "Hebt die Sanktionen auf."
+ },
+ "te_sx_events.2.b": {
+  "en": "The embargo stays.",
+  "de": "Das Embargo bleibt."
+ },
+ "te_sx_events.2.b.tt": {
+  "en": "The [concept_embargo] stays at its full price in [concept_influence], and ends if relations rise above Poor.",
+  "de": "Das [concept_embargo] bleibt zum vollen Preis an [concept_influence] bestehen und endet, wenn die Beziehungen über Schlecht steigen."
+ },
+ "te_sx_events.2.d": {
+  "en": "We put sanctions on [SCOPE.sCountry('te_sx_t').GetName] for a stated reason, and that reason no longer holds. Our merchants have asked when they may trade there again. The embargo can be lifted, or kept as an ordinary one, which would cost us its full price in influence.",
+  "de": "Wir haben aus einem erklärten Grund Sanktionen gegen [SCOPE.sCountry('te_sx_t').GetAltName('AKK')] verhängt, und dieser Grund besteht nicht mehr. Unsere Kaufleute fragen, wann sie dort wieder handeln dürfen. Das Embargo kann aufgehoben oder als gewöhnliches beibehalten werden, was uns den vollen Preis an Einfluss kosten würde."
+ },
+ "te_sx_events.2.f": {
+  "en": "The list of forbidden goods runs to forty pages. I am told it will be withdrawn, and I would like to know on what day, because we have customers there who have waited for spare parts since it was printed. If it is to stay, then please say so plainly, and we will write to them and close their accounts.",
+  "de": "Die Liste der verbotenen Waren ist vierzig Seiten lang. Man sagt mir, sie werde zurückgezogen, und ich möchte wissen, an welchem Tag, denn wir haben dort Kunden, die seit dem Druck der Liste auf Ersatzteile warten. Falls sie bleiben soll, dann sagen Sie es bitte offen, damit wir ihnen schreiben und ihre Konten schließen."
+ },
+ "te_sx_events.2.t": {
+  "en": "A Reason Gone",
+  "de": "Ein Grund weniger"
+ },
  "te_treaty_ai.3.a": {
   "en": "Remind them what the partnership is worth to them.",
   "de": "Sie daran erinnern, was ihnen die Partnerschaft wert ist."
@@ -32283,6 +33199,62 @@
   "en": "A Donor's Second Thoughts",
   "de": "Zweifel eines Geldgebers"
  },
+ "te_tv.1.a": {
+  "en": "Let them film",
+  "de": "Lasst sie filmen"
+ },
+ "te_tv.1.b": {
+  "en": "Send them with the troops",
+  "de": "Schickt sie mit der Truppe"
+ },
+ "te_tv.1.c": {
+  "en": "Keep them away",
+  "de": "Haltet sie fern"
+ },
+ "te_tv.1.d": {
+  "en": "Our people are watching the war with [ROOT.GetCountry.MakeScope.Var('te_tv_foe_who').GetCountry.GetName], and many of them now object to how we fight it. Their [concept_te_conduct] figure for us is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_own_now')|0]#!, and what the enemy has done excuses only part of it.\\n\\nThis costs us [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2] [concept_war_support] a week. The army asks what the cameras may film.",
+  "de": "Unser Volk verfolgt den Krieg mit [ROOT.GetCountry.MakeScope.Var('te_tv_foe_who').GetCountry.GetAltName('DAT')], und viele Menschen lehnen nun ab, wie wir ihn führen. Unser Wert für [concept_te_conduct] liegt bei #v [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_own_now')|0]#!, und was der Feind getan hat, entschuldigt nur einen Teil davon.\\n\\nDas kostet uns [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2] [concept_war_support] pro Woche. Die Armee fragt, was die Kameras filmen dürfen."
+ },
+ "te_tv.1.e": {
+  "en": "Decide it for every war",
+  "de": "Entscheidet es für jeden Krieg"
+ },
+ "te_tv.1.e_tt": {
+  "en": "We choose an order that stands in every war. It can be changed in the Nation tab, under Governance.",
+  "de": "Wir wählen eine Anordnung, die in jedem Krieg gilt. Sie kann im Reiter Nation unter Regierungsführung geändert werden."
+ },
+ "te_tv.1.f": {
+  "en": "The film arrived by courier in the morning and was shown that evening, after the weather. It ran for four minutes: a street with no roofs, a line of people with buckets, and a woman who told the reporter the names of her neighbors.",
+  "de": "Der Film kam am Morgen per Kurier und wurde am selben Abend nach dem Wetterbericht gezeigt. Er lief vier Minuten: eine Straße ohne Dächer, eine Schlange von Menschen mit Eimern und eine Frau, die dem Reporter die Namen ihrer Nachbarn nannte."
+ },
+ "te_tv.1.t": {
+  "en": "Pictures from the Front",
+  "de": "Bilder von der Front"
+ },
+ "te_tv.2.a": {
+  "en": "They may film in every war",
+  "de": "Sie dürfen in jedem Krieg filmen"
+ },
+ "te_tv.2.b": {
+  "en": "They travel with the troops",
+  "de": "Sie reisen mit der Truppe"
+ },
+ "te_tv.2.c": {
+  "en": "No cameras at the front",
+  "de": "Keine Kameras an der Front"
+ },
+ "te_tv.2.d": {
+  "en": "The army wants one rule for reporters at the front, in this war and in later ones. It would stand until we change it in the Nation tab, and we would not be asked again.",
+  "de": "Die Armee will eine einzige Regel für Reporter an der Front, in diesem und in späteren Kriegen. Sie würde gelten, bis wir sie im Reiter Nation ändern, und man würde uns nicht erneut fragen."
+ },
+ "te_tv.2.f": {
+  "en": "The draft order is two pages long. The first sets out who may issue a pass, and the second lists what may not be photographed: maps, radio sets, the wounded before their families are told.",
+  "de": "Der Entwurf der Anordnung ist zwei Seiten lang. Die erste legt fest, wer einen Passierschein ausstellen darf, und die zweite listet auf, was nicht fotografiert werden darf: Karten, Funkgeräte, die Verwundeten, bevor ihre Familien benachrichtigt sind."
+ },
+ "te_tv.2.t": {
+  "en": "The Order for the Cameras",
+  "de": "Die Anordnung für die Kameras"
+ },
  "te_union.1.a": {
   "en": "Our future is in the union.",
   "de": "Unsere Zukunft liegt in der Union."
@@ -32294,6 +33266,10 @@
  "te_union.1.b.tt": {
   "en": "We stay outside and keep our own dial. While the leader keeps pressing us, we go on missing the cooperation benefit.",
   "de": "Wir bleiben draußen und behalten unseren eigenen Regler. Solange der Anführer uns weiter bedrängt, entgeht uns weiterhin der Kooperationsvorteil."
+ },
+ "te_union.1.c": {
+  "en": "Ask that our exception be put in writing.",
+  "de": "Bittet darum, unsere Ausnahme schriftlich festzuhalten."
  },
  "te_union.1.d": {
   "en": "[SCOPE.sCountry('te_union_leader').GetName] has stopped hinting. Its envoys arrive with charts: the bloc's trade, the cost of changing money at every border, the rate at which our bonds sell beside theirs. Until the question is settled, they add, the bloc's monetary cooperation is withheld from us. A single currency would mean a single interest rate, set in their capital for their economy.",
@@ -32315,6 +33291,10 @@
   "en": "We did not choose this, and it costs what leaving by choice costs. Our exchange rate has fallen to where it would have floated. We lost #v 2%#! of GDP from the investment pool, or all of the pool if it held less, and #R 5%#! of our people turned radical. We cannot adopt a common currency again for #b ten years#!.",
   "de": "Wir haben das nicht gewählt, und es kostet, was ein freiwilliger Austritt kostet. Unser Wechselkurs ist auf den Stand gefallen, den er bei freiem Floaten gehabt hätte. Wir haben #v 2%#! des BIP aus dem Investitionspool verloren, oder den ganzen Pool, wenn er weniger enthielt, und #R 5%#! unserer Bevölkerung sind radikal geworden. Wir können #b zehn Jahre#! lang nicht wieder eine gemeinsame Währung einführen."
  },
+ "te_union.2.a.tt_pegged": {
+  "en": "We did not choose this, and it costs what leaving by choice costs. Our exchange rate still follows our anchor's under the peg we signed. We lost #v 2%#! of GDP from the investment pool, or all of the pool if it held less, and #R 5%#! of our people turned radical. We cannot adopt a common currency again for #b ten years#!.",
+  "de": "Wir haben das nicht gewählt, und es kostet, was ein freiwilliger Austritt kostet. Unser Wechselkurs folgt unter der Bindung, die wir unterzeichnet haben, weiterhin dem unserer Ankerwährung. Wir haben #v 2%#! des BIP aus dem Investitionsfonds verloren, oder den ganzen Fonds, wenn er weniger enthielt, und #R 5%#! unserer Bevölkerung sind radikal geworden. Wir können #b zehn Jahre#! lang keine gemeinsame Währung mehr einführen."
+ },
  "te_union.2.d": {
   "en": "The common currency we adopted has ended. Our money is our own again from today, and its exchange rate has fallen at once to where it would have floated. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it.",
   "de": "Die gemeinsame Währung, die wir eingeführt hatten, ist beendet. Unser Geld gehört ab heute wieder uns, und sein Wechselkurs ist sofort auf den Stand gefallen, den er bei freiem Floaten gehabt hätte. Kreditgeber, die unsere Schulden in der alten Währung hielten, werden in der neuen bezahlt, und sie haben uns dafür herabgestuft."
@@ -32327,6 +33307,10 @@
   "en": "We are no longer in the power bloc of [ROOT.GetCountry.MakeScope.Var('te_union_exit_from').GetCountry.GetName], and its common currency went with our membership. Our money is our own again from today, and its exchange rate has fallen at once to where it would have floated. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it.",
   "de": "Wir gehören nicht mehr zum Machtblock [ROOT.GetCountry.MakeScope.Var('te_union_exit_from').GetCountry.GetAltName('GEN')], und seine gemeinsame Währung ging mit unserer Mitgliedschaft verloren. Unser Geld gehört ab heute wieder uns, und sein Wechselkurs ist sofort auf den Stand gefallen, den er bei freiem Floaten gehabt hätte. Kreditgeber, die unsere Schulden in der alten Währung hielten, werden in der neuen bezahlt, und sie haben uns dafür herabgestuft."
  },
+ "te_union.2.d_pegged": {
+  "en": "The common currency we adopted has ended for us, and our money is our own again from today. The currency peg we signed is still in force, so its rate has not moved. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it.",
+  "de": "Die gemeinsame Währung, die wir eingeführt hatten, ist für uns beendet, und unser Geld gehört ab heute wieder uns. Die Währungsbindung, die wir unterzeichnet haben, ist weiterhin in Kraft, sodass sich ihr Kurs nicht geändert hat. Kreditgeber, die unsere Schulden in der alten Währung hielten, werden in der neuen bezahlt, und sie haben uns dafür herabgestuft."
+ },
  "te_union.2.f": {
   "en": "Notice to depositors, posted at the counters this morning. Accounts held in the common currency are converted today into our own, at the rate printed below. Whatever you hold in the common currency outside this bank can be exchanged here until the end of the month and not after. Foreign bills falling due are payable in the currency they name. Tomorrow's rate will be posted when the exchange opens.",
   "de": "Mitteilung an die Einleger, heute Morgen an den Schaltern ausgehängt. Guthaben in der gemeinsamen Währung werden heute zu dem unten angegebenen Kurs in unsere eigene umgestellt. Was Sie außerhalb dieser Bank in der gemeinsamen Währung halten, kann hier bis zum Monatsende umgetauscht werden und danach nicht mehr. Fällige Wechsel auf das Ausland sind in der Währung zahlbar, die sie nennen. Der Kurs von morgen wird bei Öffnung der Wechselstube ausgehängt."
@@ -32334,6 +33318,70 @@
  "te_union.2.t": {
   "en": "Out of the Common Currency",
   "de": "Raus aus der gemeinsamen Währung"
+ },
+ "te_union.3.a": {
+  "en": "Put it in writing.",
+  "de": "Haltet es schriftlich fest."
+ },
+ "te_union.3.a.tt": {
+  "en": "[SCOPE.sCountry('te_union_asker').GetName] receives an #b opt-out#! and can no longer be pressed to adopt our currency.",
+  "de": "[SCOPE.sCountry('te_union_asker').GetAltName('NOM')|U] erhält eine #b Ausnahme#! und kann nicht mehr zur Einführung unserer Währung gedrängt werden."
+ },
+ "te_union.3.b": {
+  "en": "No member gets its own terms.",
+  "de": "Kein Mitglied bekommt eigene Bedingungen."
+ },
+ "te_union.3.b.tt": {
+  "en": "[SCOPE.sCountry('te_union_asker').GetName] receives no opt-out and cannot ask again for #b five years#!. Its people's support for the common currency falls by #R 10#! points.",
+  "de": "[SCOPE.sCountry('te_union_asker').GetAltName('NOM')|U] erhält keine Ausnahme und kann #b fünf Jahre#! lang nicht erneut darum bitten. Die Unterstützung der dortigen Bevölkerung für die gemeinsame Währung sinkt um #R 10#! Punkte."
+ },
+ "te_union.3.d": {
+  "en": "The government of [SCOPE.sCountry('te_union_asker').GetName] says its people will not give up their own currency, and it has asked us to stop expecting them to. It wants the exception written into the terms of our bloc: a right to keep its own money, which we could not press it to surrender. It would remain a member in every other respect. The other members will read whatever we sign.",
+  "de": "Die Regierung [SCOPE.sCountry('te_union_asker').GetAltName('GEN')] sagt, ihre Bevölkerung werde die eigene Währung nicht aufgeben, und sie bittet uns, nicht länger damit zu rechnen. Sie will die Ausnahme in die Bedingungen unseres Blocks geschrieben haben: ein Recht, ihr eigenes Geld zu behalten, zu dessen Aufgabe wir sie nicht drängen könnten. Sie bliebe in jeder anderen Hinsicht Mitglied. Die anderen Mitglieder werden lesen, was immer wir unterzeichnen."
+ },
+ "te_union.3.f": {
+  "en": "Draft protocol, as submitted by [SCOPE.sCountry('te_union_asker').GetName].\\n\\nFirst. The member shall keep its own currency and its own central bank.\\nSecond. No other benefit of the bloc shall depend on adopting the common currency.\\nThird. The member may end this protocol by giving notice. The other members may not.\\nFourth. The obligations of the member in all other matters are unchanged.",
+  "de": "Protokollentwurf, vorgelegt [SCOPE.sCountry('te_union_asker').GetAltName('VON')].\\n\\nErstens. Das Mitglied behält seine eigene Währung und seine eigene Zentralbank.\\nZweitens. Kein anderer Vorteil des Blocks darf von der Einführung der gemeinsamen Währung abhängen.\\nDrittens. Das Mitglied kann dieses Protokoll durch Kündigung beenden. Die anderen Mitglieder können es nicht.\\nViertens. Die Pflichten des Mitglieds in allen anderen Belangen bleiben unverändert."
+ },
+ "te_union.3.t": {
+  "en": "A Member Asks to Keep Its Money",
+  "de": "Ein Mitglied bittet, sein Geld zu behalten"
+ },
+ "te_union.4.a": {
+  "en": "We will keep it, then.",
+  "de": "Dann behalten wir es."
+ },
+ "te_union.4.a.tt": {
+  "en": "We gain the $amendment_common_currency_opt_out$ amendment on our monetary law. It lowers our $concept_influence$ by #R 5%#!, and we can no longer be pressed to adopt the common currency.",
+  "de": "Wir erhalten den Nachtrag $amendment_common_currency_opt_out$ zu unserem Währungsgesetz. Er senkt unseren $concept_influence$ um #R 5%#!, und wir können nicht mehr zur Einführung der gemeinsamen Währung gedrängt werden."
+ },
+ "te_union.4.b": {
+  "en": "We will ask again.",
+  "de": "Wir werden erneut fragen."
+ },
+ "te_union.4.b.tt": {
+  "en": "Our relations with the leader have fallen by #R 15#!, and support for the common currency by #v 10#! points. We cannot ask again for #b five years#!.",
+  "de": "Unsere Beziehungen zum Anführer sind um #R 15#! gesunken und die Unterstützung für die gemeinsame Währung um #v 10#! Punkte. Wir können #b fünf Jahre#! lang nicht erneut fragen."
+ },
+ "te_union.4.d_granted": {
+  "en": "[SCOPE.sCountry('te_union_leader').GetName] has agreed to our terms. The bloc recognizes in writing that we keep our own money, and we will not be asked to give it up. We stay in the bloc on the same footing as before in trade and defense, but on questions of money the others will now settle matters without waiting for us.",
+  "de": "[SCOPE.sCountry('te_union_leader').GetAltName('NOM')|U] hat unseren Bedingungen zugestimmt. Der Block erkennt schriftlich an, dass wir unser eigenes Geld behalten, und wir werden nicht gebeten, es aufzugeben. Wir bleiben im Block, in Handel und Verteidigung auf derselben Grundlage wie zuvor, doch in Geldfragen werden die anderen nun entscheiden, ohne auf uns zu warten."
+ },
+ "te_union.4.d_refused": {
+  "en": "[SCOPE.sCountry('te_union_leader').GetName] has refused to exempt us from the common currency. Its reply says that a union in which each member chooses its own obligations is not one. Nothing obliges us to adopt the currency, but we can still be pressed to, and our people have taken the refusal badly.",
+  "de": "[SCOPE.sCountry('te_union_leader').GetAltName('NOM')|U] hat es abgelehnt, uns von der gemeinsamen Währung auszunehmen. In der Antwort heißt es, eine Union, in der jedes Mitglied seine Pflichten selbst wählt, sei keine. Nichts verpflichtet uns, die Währung einzuführen, doch wir können weiterhin dazu gedrängt werden, und unsere Bevölkerung hat die Absage übel genommen."
+ },
+ "te_union.4.f_granted": {
+  "en": "To the central bank, from the treasury. The next issue of our currency, held back until the talks were over, may now go ahead. The name, the units and the approved designs stay as they are. The staff lent to the committee on conversion can return to their departments. Please close the committee's file and send it to the archive.",
+  "de": "An die Zentralbank, vom Schatzamt. Die nächste Ausgabe unserer Währung, die bis zum Ende der Gespräche zurückgehalten wurde, kann nun erfolgen. Name, Einheiten und genehmigte Entwürfe bleiben, wie sie sind. Die an den Umstellungsausschuss abgeordneten Mitarbeiter können in ihre Abteilungen zurückkehren. Bitte schließen Sie die Akte des Ausschusses und senden Sie sie ins Archiv."
+ },
+ "te_union.4.f_refused": {
+  "en": "\\\"They asked us in for our goods and our customers, and now they want the money out of our pockets as well. I have been paid in this money since my first week of work. If the government signs it away after this, it can explain itself to me at my own door.\\\"\\n— from a letter to the treasury, one of several hundred received since the reply was published",
+  "de": "„Sie haben uns wegen unserer Waren und unserer Kunden hineingebeten, und jetzt wollen sie uns auch noch das Geld aus der Tasche ziehen. Seit meiner ersten Arbeitswoche werde ich in diesem Geld bezahlt. Wenn die Regierung es nach alledem abschreibt, kann sie sich mir an meiner eigenen Tür erklären.“\\n– aus einem Brief an das Schatzamt, einem von mehreren Hundert, die seit Veröffentlichung der Antwort eingegangen sind"
+ },
+ "te_union.4.t": {
+  "en": "The Answer on Our Currency",
+  "de": "Die Antwort zu unserer Währung"
  },
  "te_we_col_event": {
   "en": "Event",
@@ -32362,6 +33410,10 @@
  "te_world_prize_events.2.f": {
   "en": "\\\"The telegram came at breakfast. I read it, and then I read it to the cook, who asked whether there was money in it. I said there was. She asked whether I would be wanting a new coat for the dinner. I had not thought about a dinner. By ten there were eleven people in the front room, and somebody had let the dog out. I should like it put on record that I still had work to finish that day, and that I did not finish it.\\\"",
   "de": "„Das Telegramm kam beim Frühstück. Ich las es, und dann las ich es der Köchin vor, die fragte, ob Geld dabei sei. Ich sagte Ja. Sie fragte, ob ich für das Festessen einen neuen Mantel wolle. An ein Festessen hatte ich nicht gedacht. Um zehn waren elf Leute im Vorderzimmer, und jemand hatte den Hund hinausgelassen. Ich möchte festgehalten wissen, dass ich an diesem Tag noch Arbeit zu erledigen hatte und dass ich sie nicht erledigt habe.“"
+ },
+ "te_world_prize_events.2.f_plain": {
+  "en": "The teacher wrote the winner's name on the board and asked who could say what the prize was for. A boy at the back said it was for money. A girl by the window said it was for the longest homework in the country. The teacher held up the committee's statement, which was two pages, and said they would start with the first sentence. There were four words in it that nobody knew, and it took them until lunch.",
+  "de": "Die Lehrerin schrieb den Namen des Gewinners an die Tafel und fragte, wer sagen könne, wofür der Preis sei. Ein Junge hinten sagte, für Geld. Ein Mädchen am Fenster sagte, für die längste Hausaufgabe des Landes. Die Lehrerin hielt die Erklärung des Komitees hoch, die zwei Seiten lang war, und sagte, sie würden mit dem ersten Satz anfangen. Darin kamen vier Wörter vor, die niemand kannte, und das dauerte bis zum Mittagessen."
  },
  "te_world_prize_events.2.t": {
   "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] Wins the Prize for [ROOT.GetCountry.GetCustom('te_wp_ev_field')]",
@@ -32416,8 +33468,8 @@
   "de": "Den Erfolg öffentlich machen"
  },
  "treaty_article_events.1.d": {
-  "en": "Our intelligence service has stopped a planned attack on our soil. The warning came from [SCOPE.sCountry('intel_partner').GetName] under our $intelligence_sharing_pact$, and the people involved were identified and watched until they could be arrested. [SCOPE.sCountry('intel_partner').GetName] would rather its part were not made public.",
-  "de": "Unser Geheimdienst hat einen geplanten Anschlag auf unserem Boden verhindert. Die Warnung kam von [SCOPE.sCountry('intel_partner').GetAltName('DAT')] unter unserem $intelligence_sharing_pact$, und die Beteiligten wurden identifiziert und beobachtet, bis sie festgenommen werden konnten. [SCOPE.sCountry('intel_partner').GetAltName('NOM')|U] möchte lieber nicht, dass sein Anteil öffentlich wird."
+  "en": "Our intelligence service has stopped a planned attack on our soil. The warning came from [SCOPE.sCountry('intel_partner').GetName], which shares intelligence with us, and the people involved were identified and watched until they could be arrested. [SCOPE.sCountry('intel_partner').GetName] would rather its part were not made public.",
+  "de": "Unser Geheimdienst hat einen geplanten Anschlag auf unserem Boden verhindert. Die Warnung kam [SCOPE.sCountry('intel_partner').GetAltName('VON')], mit dem wir Geheimdiensterkenntnisse teilen, und die Beteiligten wurden identifiziert und beobachtet, bis sie festgenommen werden konnten. [SCOPE.sCountry('intel_partner').GetAltName('NOM')|U] möchte lieber nicht, dass der eigene Anteil öffentlich wird."
  },
  "treaty_article_events.1.f": {
   "en": "To the government, from the duty officer of our intelligence service. Our partner's warning reached us before dawn: a description of four persons, the address where they were meeting, and the day on which they intended to act. Within the hour we had officers at the address. By the end of the day all four were under watch, and on the second day we found what they had gathered for the attack in a rented storeroom, which we have emptied. Our partner asks that nothing be said in public about how the warning came, since it would show what they are able to hear. We recommend that the government agree.",
@@ -32604,8 +33656,8 @@
   "de": "Unsere Verteidigung wurde kompromittiert"
  },
  "treaty_article_events.2.d": {
-  "en": "A warning from [SCOPE.sCountry('intel_partner').GetName] under our $intelligence_sharing_pact$ reached us in good time. It then waited in a queue of routine files and passed from office to office, and it reached the right desk only after the harm it warned of was done. The delay was ours, and an inquiry has begun asking who held it up.",
-  "de": "Eine Warnung [SCOPE.sCountry('intel_partner').GetAltName('GEN')] unter unserem $intelligence_sharing_pact$ erreichte uns rechtzeitig. Danach wartete sie in einer Schlange von Routineakten und wanderte von Amt zu Amt, und sie erreichte den richtigen Schreibtisch erst, nachdem der Schaden, vor dem sie warnte, eingetreten war. Die Verzögerung geht auf uns, und eine Untersuchung hat begonnen, wer sie aufgehalten hat."
+  "en": "A warning from [SCOPE.sCountry('intel_partner').GetName], which shares intelligence with us, reached us in good time. It then waited in a queue of routine files and passed from office to office, and it reached the right desk only after the harm it warned of was done. The delay was ours, and an inquiry has begun asking who held it up.",
+  "de": "Eine Warnung [SCOPE.sCountry('intel_partner').GetAltName('GEN')], mit dem wir Geheimdiensterkenntnisse teilen, erreichte uns rechtzeitig. Danach wartete sie in einer Schlange von Routineakten und wanderte von Amt zu Amt, und sie erreichte den richtigen Schreibtisch erst, nachdem der Schaden, vor dem sie warnte, eingetreten war. Die Verzögerung geht auf uns, und eine Untersuchung hat begonnen, wer sie aufgehalten hat."
  },
  "treaty_article_events.2.f": {
   "en": "\\\"I am the analyst on the night desk. The file came to me marked for routine handling. Our section has two people who read that partner's traffic, and the other one was on leave. I read it in the order it came, after six files that had been marked urgent. When I saw what it was I took it straight to the head of the section, but by then it was eleven days old. I have the logbook here. It shows when each file came in and when I signed it out. I ask the inquiry to find out who marked it routine, and why.\\\"",
@@ -36026,6 +37078,10 @@
  "world_war_events.20.b": {
   "en": "Provide material support only.",
   "de": "Nur materielle Unterstützung leisten."
+ },
+ "world_war_events.20.b_tt": {
+  "en": "Sign $te_lend_lease$ with [SCOPE.sCountry('ww_main_defender').GetNameNoFormatting] and up to two countries on its side, if they are on terms with us and goods can reach them.",
+  "de": "$te_lend_lease$ mit [SCOPE.sCountry('ww_main_defender').GetAltNameNoFormatting('DAT')] und bis zu zwei Ländern auf dessen Seite vereinbaren, sofern sie mit uns gut stehen und Waren sie erreichen können."
  },
  "world_war_events.20.c": {
   "en": "Maintain our neutrality.",

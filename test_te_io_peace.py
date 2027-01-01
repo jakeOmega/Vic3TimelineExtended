@@ -71,6 +71,12 @@ class WarTest(unittest.TestCase):
         self.assertIn("te_io_act_end = yes", block(EFFECTS, "te_io_pm_month"))
         self.assertIn("is_war_participant = ROOT.var:te_io_pm_w", WAR_SUPPORT)
 
+    def test_a_second_war_outlasts_the_first(self):
+        self.assertIn("var:te_io_pm_w ?= { has_war_with = scope:te_io_pm_us }", block(EFFECTS, "te_io_pm_war_note"))
+        over = flat(block(EFFECTS, "te_io_pm_wars_over"))
+        self.assertLess(over.index("remove_variable = te_io_pm_w"), over.index("random_diplomatic_play = { limit = { is_war = yes"))
+        self.assertIn("te_io_pm_attack = yes", over)
+
     def test_it_neither_closes_nor_has_a_tide(self):
         self.assertIn("te_io_is_peace = no", block(LEAGUE_TRIGGERS, "te_io_lg_can_win"))
         self.assertIn("te_io_is_peace = no", block(LEAGUE_VALUES, "te_io_lg_tide"))

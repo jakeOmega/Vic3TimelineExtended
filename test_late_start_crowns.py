@@ -52,6 +52,16 @@ class CrownsTest(unittest.TestCase):
             self.assertIn(name, self.events)
             self.assertIn(f"has_global_variable = {name}", self.pulse)
 
+    def test_each_answer_in_greece_counts_for_the_war(self):
+        front = read("common/script_values/te_ecw_values.txt")
+        for flag in ("te_crown46_greeks_trust", "te_crown46_greeks_freed"):
+            self.assertEqual(1, self.events.count(f"set_global_variable = {flag}"), flag)
+            self.assertEqual(1, front.count(f"has_global_variable = {flag}"), flag)
+
+    def test_a_social_monarchy_is_no_republic(self):
+        for name in ("common/scripted_effects/te_late_start_titles.txt", "common/scripted_triggers/te_late_start_titles.txt"):
+            self.assertNotIn("has_law = law_type:law_monarchy", read(name))
+
     def test_hungarys_president_is_called_one(self):
         titles = read("common/scripted_triggers/te_late_start_titles.txt")
         self.assertIn("c:HUN ?= this", titles.split("te_late_start_led_by_president = {")[1].split("\n}")[0])

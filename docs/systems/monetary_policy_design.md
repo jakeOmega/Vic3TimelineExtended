@@ -3226,13 +3226,19 @@ The hike's
 number; a per-era constant would be learnable in one campaign and make "hidden" hollow.
 
 ```
-neutral_rate = clamp( era_base + growth_term + walk , 1 , 6 )
+neutral_rate = clamp( era_base + growth_term + walk , 1 , 6 ) - ageing_term
   era_base    3.0 (eras 1–4) → 2.5 (5–8) → 2.0 (9–12)
   growth_term 0.25 × (trailing GDP growth % − 2), clamped ±1.5
               — yearly: store last year's gdp in a var, compare
   walk        mean-reverting random walk, ±0.1 per month, reusing the cycle's
               random_list nudge machinery (banking_cycle_effects.txt:1670-1723)
+  ageing_term 12 × (share aged 65 and over − 0.10), clamped 0..2 (2027-01-01, owner)
 ```
+
+**The ageing term** (`te_mon_ageing_term`) brings old countries to their central banks' own estimates: about
+0.1 for Germany's 24% and −0.3 for Japan's 30%, where the rule used to ask 1.7 to 1.8 of both. It is zero until a tenth of the
+people are 65 or over, so an 1836 game is unchanged until it has such a country, and it comes off after the 1–6 clamp, so
+the rate can reach −1. It needs Demographics: Full. Measured in `docs/audits/banking_cycle_simulation.md` §33.
 
 The stance **band** shown to the player, and the mandate formulas, use
 `neutral_rate + estimation_error`, never the true value.
@@ -4669,7 +4675,7 @@ has and an unlucky one hasn't.
 
 **Superseded for the anchor, 2026-12-22 (owner):** its prestige now follows its peggers' share of world GDP, up to +10% (`docs/systems/mod_systems/treaties.md` § Negotiated Amounts).
 
-**Owner ruling 2026-09-21: leave the three articles' prestige lines as they are** — the anchor's
+**Owner ruling 2026-09-21 (superseded: the anchor's on 2026-12-22, the providers' on 2027-01-01; both now scale with the partners' GDP, [treaties.md](mod_systems/treaties.md) § Negotiated Amounts): leave the three articles' prestige lines as they are** — the anchor's
 `target_modifier = { country_prestige_mult = 0.02 }` per pegger, the providers' 0.01 / 0.02 per
 line or guarantee. The plan had proposed one managed, capped term in their place
 (`te_mon_arrangement_prestige`, points = the reserve-currency cut × 10 plus provider cost × 2, so
@@ -5099,7 +5105,7 @@ arrangement modifiers.
 | `te_mon_mandate_statute` / `_pending` / `_pending_months` / `_last` / `_lock_months` / `_cred` | 0, 1 or 4 / 0, 1 or 4 / 0–12 / 1–4 / 0–12 / 0–0.1 | #799 |
 | `te_premium_structural` / `te_premium_cyclical` | floor–30 / −10–40 | 1 |
 | `te_rate_paid_pts` | 0.5–60 | 1 |
-| `te_neutral_rate` / `te_neutral_error` | 1–6 / ±1.5 (hidden) | 1 |
+| `te_neutral_rate` / `te_neutral_error` | −1–6 / ±1.5 (hidden) | 1 |
 | `te_mon_stance_gap` / `te_mon_stance_band` | −10–10 (hidden) / 1–5 (displayed) | 1 |
 | `te_inflation_core` / `te_inflation` (headline) / `te_inflation_expected` | −10–100 | 2 |
 | `te_basket_index` / `te_basket_avg` | −1–1 | 2 |

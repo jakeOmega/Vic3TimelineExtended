@@ -19,7 +19,7 @@ With the International Organizations rule off none of this happens. UKUSA also n
 - **Held until 1966** (`te_io_hy`): the Arab League and UKUSA. Nobody left either before then. Yemen has Isolationism, which alone takes 60 off
   what it thinks of a seat, so it would walk out at once. UKUSA has two members for three years, and the AI would otherwise found others beside it.
   The Red Cross and GATT are open to leave: China, Lebanon, Syria and Liberia left GATT in fact.
-- **Players:** the seats of day one are theirs without a question, like the 2026 start's. Later seats are asked for, by an event.
+- **Players:** the seats of day one are theirs without a question, like the 2026 start's. Later seats are asked for, by an event, those of GATT's later rounds too (`te_ls_orgs_open_to`).
 
 **Arab League.** One vote each, big decisions by all (articles 6 and 7), infamy for attacking a member (article 5), leaving costs relations
 (article 18: a year's notice). It is for Egypt's heritage, so Arab states that become free may ask. Seven members give about 70% of the full

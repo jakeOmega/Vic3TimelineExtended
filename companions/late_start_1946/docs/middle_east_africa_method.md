@@ -12,7 +12,7 @@ day it arrives. The figures after an answer are the AI's weights; "+" is what th
 
 | Event | When | Answers, history first |
 |---|---|---|
-| `.1` Egypt: the mandate ends | May 1948, or up to 1951 if Israel is founded late; neither is at war | Invade 14 (+3 with the armed forces in office, -8 under 5 battalions); volunteers 4; stay out 2 |
+| `.1` Egypt: the mandate ends | May 1948, or up to 1951 if Israel is founded late; neither is at war | Invade 20 (+3 with the armed forces in office, -14 under 5 battalions); volunteers 4; stay out 2 |
 | `.2` Syria, Lebanon, Iraq, Saudi Arabia | Egypt is at war | Join 15 (Saudi Arabia 4; -6 under 2 battalions); volunteers 5 (Saudi Arabia 14); stay out 2 |
 | `.3` Transjordan's Legion | The same | Hold the hills 14; go to the sea 3; stay out 4 |
 | `.4` Israel's arms | A week in | Czech rifles 14; volunteers from overseas 4; everyone called up 3 |
@@ -33,7 +33,9 @@ day it arrives. The figures after an answer are the AI's weights; "+" is what th
 **The war.** Egypt opens the play, so Britain isn't called in by its pact of 1936 with Egypt; the others join the war, not the
 play. `te_meaf46.100` makes it a war the next day, because `war = yes` isn't honored in a running game. Until it is settled the
 Arab armies have 15% less offense ("No Common Command"), and Israel 35% more defense, half as many conscripts again and faster
-recovery. Israel starts it with about 3 battalions, or 12 if it was founded that month. **How it ends:**
+recovery. Israel starts it with about 3 battalions, or 12 if it was founded that month. It regains 20 war support a month while less
+than a quarter of it is occupied, as the Communists do in China (unplayed): of the five wars whose end is known it had lost four, one after seven months
+in which nobody held any of its land. **How it ends:**
 
 - **An armistice** (`.9`, or the button from the fourth month): each side keeps what it holds in the state of Palestine, Gaza
   goes to Egypt, and a part of the west bank that Israel's army holds goes to Israel. If everything Israel has is occupied when
@@ -55,7 +57,7 @@ a year.
 
 | Event | When | Answers, history first |
 |---|---|---|
-| `.30` The garrisons | October 1946, Britain | To the canal 14; out altogether 3; stay in Cairo 2 |
+| `.30` The garrisons | October 1946, Britain | To the canal 14; out altogether 1, since it ends the Canal Zone raids and two of the officers' reasons (it was 3, and came in five of twelve test games); stay in Cairo 2 |
 | `.31` The treaty of 1936 | October 1951 | Torn up 13; more talks 4; a Western command 2 |
 | `.32` Ismailia | January 1952, if it was torn up | The barracks stormed 14; surrounded 4; pull back 2 |
 | `.33` Cairo burns | The day after `.32`'s first answer | The government dismissed 14; kept 3; the king turns to London 3 |
@@ -80,16 +82,21 @@ grievance. Storming the barracks at Ismailia restores order on the canal (3% mor
 
 | Event | When | Answers, history first |
 |---|---|---|
-| `.43` Egypt takes the canal | July 1956 if the British have left or promised to, otherwise July 1957; Egypt independent and at peace | Nationalized, with payment 18 (-8 if the officers don't govern); half of the tolls 2; an international board 1 |
+| `.43` Egypt takes the canal | July 1956 if the British have left or promised to, otherwise July 1957; Egypt independent and at peace | Nationalized, with payment 18 (if the officers don't govern, -8 with the British still there and -3 once they've gone); half of the tolls 2; an international board 1 |
 | `.44` France's plan | October 1956 | To London with it 16 (-6 at war); no 3 |
 | `.45` Israel | A week later, if France has a plan | Attack across Sinai 16 (-10 at war); French planes instead 4 |
-| `.46` Britain | Ninety days after `.43` | Land 18 (-10 at war); a users' association 2; let Egypt have it 1 |
+| `.46` Britain | Ninety days after `.43` | Land 18 (-10 at war, -12 if it left in 1946); a users' association 2 (+3 if it left in 1946); let Egypt have it 1 |
 | `.47` The United States | Eight days later | No dollars and no oil 16; silence 2; a loan 1 |
 | `.48` The Soviet Union | Eleven days | A letter about rockets 14 (only with the bomb); protest and wheat 4; nothing 1 |
 | `.150` Port Said | The landing, on the twelfth day | Rifles for the town and ships sunk in the canal 15; the army saved 3 |
-| `.49` Britain again | The fourteenth day | Cease fire and leave 17; go on 2 (+12 if the Americans didn't object) |
+| `.49` Britain again | The fourteenth day | Cease fire and leave 17; go on 2 (+12 if the Americans didn't object, or +6 if Britain left in 1946) |
 
 By the weights a landing that ends in a withdrawal comes about 6 times in 10, if the officers govern Egypt and nobody is at war.
+
+**After an early exit** (`te_meaf46_left_in_1946`, `.30`'s second answer) the crisis comes all the same: Egypt takes the canal about 8 times
+in 10, whoever governs it. Britain then lands about 1 time in 2 instead of 6 in 7. With no base in Egypt and no right to return, the landing
+costs 1% of a year's output instead of 0.5% and 15 infamy instead of 10, and staying costs another 1% for a new base. The figures are
+guesses (Jake's yes, January 1, 2027).
 
 **What it costs.** Britain's prestige falls by 20% if it lands and withdraws, 10% if it goes on against the Americans' will, 8% if it
 lets Egypt have the canal and 5% with a users' association. France's falls by 10% if it took part in a landing that failed. One

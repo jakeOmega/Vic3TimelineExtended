@@ -326,7 +326,23 @@ te_late_start.4 = {
 	placement = ROOT
 
 	title = te_late_start.4.t
-	desc = te_late_start.4.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_late_start.4.d_two
+				trigger = { global_var:te_ls_india_answer ?= 1 }
+			}
+			triggered_desc = {
+				desc = te_late_start.4.d_groups
+				trigger = { global_var:te_ls_india_answer ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_late_start.4.d_center
+				trigger = { global_var:te_ls_india_answer ?= 3 }
+			}
+			desc = te_late_start.4.d
+		}
+	}
 	flavor = te_late_start.4.f
 
 	event_image = { texture = "gfx/event_pictures/post_colonial_nation_building.dds" }
@@ -355,7 +371,17 @@ te_late_start.4 = {
 			change_relations = { country = c:PAK value = 30 }
 		}
 		te_ls_tell = { TAG = HND EVENT = te_ls_told.7 WHAT = partition }
-		ai_chance = { base = 40 }
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { global_var:te_ls_india_answer ?= 2 }
+				add = -30
+			}
+			modifier = {
+				trigger = { global_var:te_ls_india_answer ?= 3 }
+				add = -15
+			}
+		}
 	}
 
 	option = {
@@ -373,7 +399,30 @@ te_late_start.4 = {
 		}
 		add_modifier = { name = te_late_start_order_in_india months = 36 }
 		te_ls_tell = { TAG = HND EVENT = te_ls_told.7 WHAT = dominion }
-		ai_chance = { base = 2 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { global_var:te_ls_india_answer ?= 3 }
+				add = 13
+			}
+		}
+	}
+
+	# The Cabinet Mission's plan of May 1946. Only if India's leaders will work it
+	option = {
+		name = te_late_start.4.e
+		trigger = { global_var:te_ls_india_answer ?= 2 }
+		custom_tooltip = {
+			text = te_ls_tt_india_groups
+			te_ls_federate_india = yes
+		}
+		if = {
+			limit = { exists = c:HND }
+			change_relations = { country = c:HND value = 40 }
+		}
+		add_modifier = { name = te_late_start_order_in_india months = 18 }
+		te_ls_tell = { TAG = HND EVENT = te_ls_told.7 WHAT = groups }
+		ai_chance = { base = 30 }
 	}
 
 	option = {
@@ -394,8 +443,21 @@ te_late_start.4 = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = -20 }
 		}
-		te_ls_tell = { TAG = HND EVENT = te_ls_told.7 WHAT = wait }
-		ai_chance = { base = 1 }
+		# India answers for itself, and is asked again what it will accept before the question comes back
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = te_ls_india_asked }
+				remove_global_variable = te_ls_india_asked
+			}
+			c:HND ?= { trigger_event = { id = te_ls_india.2 days = 1 popup = yes } }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { global_var:te_ls_india_answer ?= 3 }
+				add = 4
+			}
+		}
 	}
 }
 
@@ -505,12 +567,24 @@ te_late_start.6 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				desc = te_late_start.6.d_kept_gbr
+				trigger = { te_ls_keeps_zone = { TAG = GUK BY = GBR } }
+			}
+			triggered_desc = {
+				desc = te_late_start.6.d_kept_fra
+				trigger = { te_ls_keeps_zone = { TAG = GFR BY = FRA } }
+			}
+			triggered_desc = {
 				desc = te_late_start.6.d_some
 				trigger = { te_late_start_zones_are_whole = no }
 			}
 			triggered_desc = {
 				desc = te_late_start.6.d_again
 				trigger = { has_global_variable = te_late_start_refused_zones }
+			}
+			triggered_desc = {
+				desc = te_late_start.6.d_terms
+				trigger = { te_ls_allies_have_terms = yes }
 			}
 			desc = te_late_start.6.d
 		}
@@ -524,7 +598,7 @@ te_late_start.6 = {
 					te_late_start_zone_is_held = { TAG = GFR BY = FRA }
 					OR = {
 						has_global_variable = te_late_start_refused_zones
-						NOT = { te_late_start_zone_is_held = { TAG = GUK BY = GBR } }
+						NOT = { te_ls_zone_will_join = { TAG = GUK BY = GBR } }
 					}
 				}
 			}
@@ -550,8 +624,20 @@ te_late_start.6 = {
 			limit = { te_late_start_zones_are_whole = yes }
 			custom_tooltip = te_late_start_germany_west
 		}
+		else_if = {
+			limit = { te_ls_nobody_keeps_a_zone = no }
+			custom_tooltip = te_ls_tt_west_without
+		}
 		else = {
 			custom_tooltip = te_late_start_germany_west_some
+		}
+		if = {
+			limit = { c:FRA ?= { has_variable = te_ls_wants_ruhr } }
+			custom_tooltip = te_ls_tt_usa_ruhr
+		}
+		if = {
+			limit = { c:GBR ?= { has_variable = te_ls_wants_plants } }
+			custom_tooltip = te_ls_tt_usa_plants
 		}
 		te_late_start_two_germanies = yes
 		if = {
@@ -570,8 +656,38 @@ te_late_start.6 = {
 	}
 
 	option = {
+		name = te_late_start.6.e
+		trigger = { te_ls_allies_have_terms = yes }
+		if = {
+			limit = { te_ls_nobody_keeps_a_zone = no }
+			custom_tooltip = te_ls_tt_west_without
+		}
+		else = {
+			custom_tooltip = te_late_start_germany_west
+		}
+		custom_tooltip = te_ls_tt_usa_no_terms
+		# Before the terms are forgotten
+		if = {
+			limit = { c:FRA ?= { has_variable = te_ls_wants_ruhr } }
+			change_relations = { country = c:FRA value = -25 }
+		}
+		if = {
+			limit = { c:GBR ?= { has_variable = te_ls_wants_plants } }
+			change_relations = { country = c:GBR value = -25 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		hidden_effect = { te_ls_refuse_terms = yes }
+		te_late_start_two_germanies = yes
+		ai_chance = { base = 2 }
+	}
+
+	option = {
 		name = te_late_start.6.b
 		trigger = {
+			te_ls_nobody_keeps_a_zone = yes
 			exists = c:RUS
 			exists = c:GSV
 			c:GSV = { is_subject_of = c:RUS }
@@ -673,7 +789,19 @@ te_late_start.8 = {
 	placement = ROOT
 
 	title = te_late_start.8.t
-	desc = te_late_start.8.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_late_start.8.d_all
+				trigger = { global_var:te_ls_indonesia_answer ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_late_start.8.d_cease_fire
+				trigger = { global_var:te_ls_indonesia_answer ?= 3 }
+			}
+			desc = te_late_start.8.d
+		}
+	}
 	flavor = te_late_start.8.f
 
 	event_image = { texture = "gfx/event_pictures/colonial_resistance_fighters.dds" }
@@ -692,6 +820,7 @@ te_late_start.8 = {
 	option = {
 		name = te_late_start.8.a
 		default_option = yes
+		trigger = { te_ls_indonesia_will_sign = yes }
 		custom_tooltip = te_late_start_indies_sign
 		te_late_start_british_leave_java = yes
 		create_bidirectional_truce = { country = c:IDN months = 24 }
@@ -699,8 +828,22 @@ te_late_start.8 = {
 			limit = { exists = c:IDN }
 			change_relations = { country = c:IDN value = 30 }
 		}
+		c:IDN ?= { add_modifier = { name = te_ls_union_under_the_crown months = 24 } }
 		te_ls_tell = { TAG = IDN EVENT = te_ls_told.8 WHAT = signed }
 		ai_chance = { base = 20 }
+	}
+
+	# The Republic won't sign that treaty, so there is none. The truce of October 14, 1946 goes on
+	option = {
+		name = te_late_start.8.e
+		default_option = yes
+		trigger = { te_ls_indonesia_will_sign = no }
+		custom_tooltip = te_ls_tt_net_cease_fire
+		te_late_start_british_leave_java = yes
+		create_bidirectional_truce = { country = c:IDN months = 12 }
+		te_ls_close_the_java_sea = { MONTHS = 12 }
+		te_ls_tell = { TAG = IDN EVENT = te_ls_told.8 WHAT = cease_fire }
+		ai_chance = { base = 14 }
 	}
 
 	option = {
@@ -725,8 +868,40 @@ te_late_start.8 = {
 			limit = { exists = c:AST }
 			change_relations = { country = c:AST value = -20 }
 		}
+		te_ls_close_the_java_sea = { MONTHS = 24 }
 		te_ls_tell = { TAG = IDN EVENT = te_ls_told.8 WHAT = refused }
-		ai_chance = { base = 4 }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { global_var:te_ls_indonesia_answer ?= 2 }
+				add = 6
+			}
+			modifier = {
+				trigger = { global_var:te_ls_indonesia_answer ?= 3 }
+				add = 2
+			}
+		}
+	}
+
+	# Only if the Republic asked for all of it
+	option = {
+		name = te_late_start.8.c
+		trigger = { global_var:te_ls_indonesia_answer ?= 2 }
+		te_late_start_british_leave_java = yes
+		hidden_effect = { c:DEI ?= { te_ls_play_on_as = { TAG = IDN } } }
+		c:IDN = { annex = c:DEI }
+		if = {
+			limit = { exists = c:IDN }
+			change_relations = { country = c:IDN value = 60 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		ig:ig_armed_forces ?= { add_modifier = { name = te_late_start_army_overruled months = 60 } }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = long_modifier_time }
+		te_ls_tell = { TAG = IDN EVENT = te_ls_told.9 WHAT = whole }
+		ai_chance = { base = 1 }
 	}
 }
 
@@ -735,7 +910,23 @@ te_late_start.9 = {
 	placement = ROOT
 
 	title = te_late_start.9.t
-	desc = te_late_start.9.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_late_start.9.d_debt
+				trigger = { global_var:te_ls_the_hague_answer ?= 1 }
+			}
+			triggered_desc = {
+				desc = te_late_start.9.d_new_guinea
+				trigger = { global_var:te_ls_the_hague_answer ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_late_start.9.d_no_debt
+				trigger = { global_var:te_ls_the_hague_answer ?= 3 }
+			}
+			desc = te_late_start.9.d
+		}
+	}
 	flavor = te_late_start.9.f
 
 	event_image = { texture = "gfx/event_pictures/colonial_flag_lowering.dds" }
@@ -765,9 +956,28 @@ te_late_start.9 = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = 20 }
 		}
+		te_ls_open_the_java_sea = yes
+		if = {
+			limit = { global_var:te_ls_the_hague_answer ?= 1 }
+			te_ls_hand_over_the_debt = yes
+		}
 		te_ls_tell = { TAG = IDN EVENT = te_ls_told.9 WHAT = handed }
 		te_ls_tell = { TAG = DEI EVENT = te_ls_told.10 WHAT = news }
-		ai_chance = { base = 20 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { global_var:te_ls_the_hague_answer ?= 2 }
+				add = -6
+			}
+			modifier = {
+				trigger = { global_var:te_ls_the_hague_answer ?= 3 }
+				add = -10
+			}
+			modifier = {
+				trigger = { has_global_variable = te_ls_indonesia_envoys }
+				add = 15
+			}
+		}
 	}
 
 	option = {
@@ -783,8 +993,28 @@ te_late_start.9 = {
 			change_relations = { country = c:USA value = 20 }
 		}
 		ig:ig_armed_forces ?= { add_modifier = { name = te_late_start_army_overruled months = 60 } }
+		te_ls_open_the_java_sea = yes
+		if = {
+			limit = {
+				OR = {
+					global_var:te_ls_the_hague_answer ?= 1
+					global_var:te_ls_the_hague_answer ?= 2
+				}
+			}
+			te_ls_hand_over_the_debt = yes
+		}
 		te_ls_tell = { TAG = IDN EVENT = te_ls_told.9 WHAT = whole }
-		ai_chance = { base = 3 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { global_var:te_ls_the_hague_answer ?= 2 }
+				add = 7
+			}
+			modifier = {
+				trigger = { global_var:te_ls_the_hague_answer ?= 3 }
+				add = -2
+			}
+		}
 	}
 
 	option = {
@@ -800,8 +1030,18 @@ te_late_start.9 = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = -40 }
 		}
-		te_ls_tell = { TAG = IDN EVENT = te_ls_told.9 WHAT = held }
-		ai_chance = { base = 2 }
+		te_ls_keep_the_indies = yes
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { global_var:te_ls_the_hague_answer ?= 2 }
+				add = 2
+			}
+			modifier = {
+				trigger = { global_var:te_ls_the_hague_answer ?= 3 }
+				add = 6
+			}
+		}
 	}
 }
 
@@ -810,7 +1050,15 @@ te_late_start.10 = {
 	placement = ROOT
 
 	title = te_late_start.10.t
-	desc = te_late_start.10.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_late_start.10.d_again
+				trigger = { has_global_variable = te_late_start_refused_nato }
+			}
+			desc = te_late_start.10.d
+		}
+	}
 	flavor = te_late_start.10.f
 
 	event_image = { texture = "gfx/event_pictures/detente_summit_meeting.dds" }
@@ -867,6 +1115,7 @@ te_late_start.10 = {
 		name = te_late_start.10.c
 		hidden_effect = { debug_log = "TE_LATE_START NATO: the United States stays out date=[TimeKeeper.GetCurrentDate.GetString]" }
 		custom_tooltip = te_late_start_nato_none
+		te_late_start_ask_once_more = { WHAT = nato SENT = te_late_start_sent_10 }
 		if = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = 20 }

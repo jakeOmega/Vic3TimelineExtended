@@ -85,6 +85,18 @@ class AnnalsTest(unittest.TestCase):
                 for option in found:            # somebody is always cross, or somebody pays
                     self.assertRegex(option, r"negative_modifier|multiply = -|value = -|add_radicals", name)
 
+    def test_an_event_waits_for_what_its_text_says(self):
+        ours = top(self.mods[1][1]["common/scripted_triggers"])
+        # The first Republic of Indonesia was in Java: the Dutch held Ambon
+        self.assertRegex(ours["te_annals46_can_moluccans"], r"c:IDN \?= \{[^}]*any_scope_state = \{ state_region = s:STATE_MOLUCCAS")
+        self.assertIn("te_late_start_NEP_king_tribhuvan_shah", ours["te_annals46_can_embassy"])
+        self.assertIn("law_universal_suffrage", ours["te_annals46_can_men_vote"])
+        # Aachen, across the road from Moresnet, is in North Rhine
+        self.assertIn("s:STATE_NORTH_RHINE", top(self.mods[0][1]["common/scripted_triggers"])["te_annals_can_moresnet"])
+        promise = "te_annals46_home_rule_promised"
+        self.assertIn(f"set_variable = {promise}", self.events["te_annals46.4"])
+        self.assertIn(f"remove_variable = {promise}", self.mods[1][1]["common/on_actions"])
+
     def test_texts_and_modifiers(self):
         for mod, text in self.mods:
             loc = english(mod)

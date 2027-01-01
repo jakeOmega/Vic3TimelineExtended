@@ -600,6 +600,9 @@ te_lum_worth = {
 		value = 2
 	}
 }
+# How fast a scientist past te_lum_full (te_lum_falls) counts for less.
+te_lum_full = 2
+te_lum_fall_rate = 0.21
 # A field's bonus for the text: te_lum_field_<field>'s figure, in percent where
 # it is one, twice it for a laureate (character scope).
 te_lum_field_size = {

@@ -7,6 +7,7 @@ the AI's two scores leave room for asking, and the texts give the script's figur
 Run: python3 test_coups.py
 """
 import glob
+import json
 import os
 import re
 import unittest
@@ -91,7 +92,71 @@ class TestCoup(unittest.TestCase):
         self.assertEqual(set(re.findall(r"add = (\d+)", VALUES["te_coup_chance"])), {"5"})
 
 
+    def test_a_government_answers_for_its_own_wars_only(self):
+        lost = TRIGGERS["te_coup_war_lost"]
+        self.assertIn("NOT = { has_variable = te_coup_war_old }", lost)
+        # te_rec_new would excuse a war that the new government loses itself.
+        self.assertNotIn("te_rec_new", lost)
+        regime_change = _blocks(_read("common", "scripted_effects", "te_occupation_effects.txt"))["te_occ_note_regime_change"]
+        self.assertIn("set_variable = te_coup_war_old", EFFECTS["te_rec_open"])
+        self.assertIn("name = te_coup_campaign_old days = 730", EFFECTS["te_rec_open"])
+        # A Regime Change makes a new government too, and whoever installed it can't refuse it:
+        # te_rec_open empties the list, so the installer goes on it afterwards.
+        ours = regime_change.split("te_coup_on = yes")[1]
+        self.assertLess(ours.index("te_rec_open = yes"), ours.index("name = te_rec_settled target = scope:te_rec_installer"))
+        hook = ON_ACTIONS["te_coup_lost_war"]
+        self.assertIn("te_coup_on = yes", hook)
+        self.assertIn("exists = scope:victim_of_wargoal", hook)
+        # The end of the war that brought the government in doesn't clear the mark.
+        self.assertLess(hook.index("remove_variable = te_coup_war_ending"), hook.index("else_if"))
+        self.assertGreater(hook.index("remove_variable = te_coup_war_old"), hook.index("else_if"))
+
+    def test_a_long_campaign_is_still_fought(self):
+        campaign = TRIGGERS["te_coup_long_campaign"]
+        self.assertIn("te_reb_uses_force = yes", campaign)
+        self.assertIn("NOT = { has_variable = te_coup_campaign_old }", campaign)
+
+    def test_a_revolutions_winner_starts_afresh(self):
+        won = _blocks(_read("common", "on_actions", "te_civil_war_on_actions.txt"))["te_civil_war_on_won"]
+        repair = won[:won.index("te_rec_open = yes")].rsplit("limit = {", 1)[1]
+        self.assertIn("te_coup_on = yes", repair)
+        self.assertIn("var:te_cw_rebels_won ?= 1", repair)
+        for name in ("te_coup_paid", "te_coup_reason", "te_rec_vote_gone", "te_rec_coup_seen", "te_rec_ruler_before",
+                     "coup_event_active", "coup_cooldown_var", "coup_sponsor", "coup_reason_var"):
+            self.assertRegex(repair, rf"remove_variable = {name}\b")
+        # The base game's journal entries read it.
+        self.assertNotIn("recently_lost_war", repair)
+
+
 class TestRecognition(unittest.TestCase):
+    def test_only_a_new_ruler_makes_a_coup_count(self):
+        watch = EFFECTS["te_rec_watch_coups"]
+        self.assertNotIn("country_has_monarchy_law", watch)
+        self.assertRegex(watch, r"limit = \{ has_variable = te_rec_ruler_before \}\s*NOT = \{ var:te_rec_ruler_before \?= ruler \}")
+        with open(os.path.join(REPO, "vanilla_parsed", "lookup", "scripted_effects.json"), encoding="utf-8") as handle:
+            seats = json.dumps(json.load(handle)["ip4_coup_victory_government_effects"])
+        laws = re.findall(r"has_law = (law_type:\w+)", watch)
+        self.assertEqual(sorted(laws), sorted(set(re.findall(r"law_type:\w+", seats))))
+
+    def test_a_second_coup_counts_only_if_it_wins(self):
+        watch = EFFECTS["te_rec_watch_coups"]
+        self.assertRegex(watch, r"NOT = \{ has_variable = coup_aftermath_var \}\s*\}\s*set_variable = \{ name = te_rec_coup_seen value = 2 \}")
+        self.assertRegex(watch, r"var:te_rec_coup_seen \?= 2\s*has_variable = coup_aftermath_var")
+
+    def test_what_closes_a_refusal_also_ends_it(self):
+        action = ACTIONS["te_rec_refuse_action"]
+        kept = action.split("requirement_to_maintain", 1)[1].split("manual_break_effect")[0]
+        self.assertRegex(kept, r"is_subject = no\s*scope:target_country = \{\s*NOT = \{ is_subject_of = ROOT \}")
+        owed = "NOT = { scope:target_country = { owes_obligation_to = ROOT } }"
+        for part in (action.split("possible = {")[1].split("accept_effect")[0], kept, action.split("will_propose")[1].split("will_break")[0]):
+            self.assertIn(owed, part)
+
+    def test_a_refusal_alone_never_makes_relations_poor(self):
+        floor = int(re.search(r"relations_improvement_min = (-?\d+)", ACTIONS["te_rec_refuse_action"]).group(1))
+        with open(os.path.join(REPO, "vanilla_parsed", "defines.json"), encoding="utf-8") as handle:
+            poor = re.search(r'"RELATIONS_THRESHOLD_POOR": "(-?\d+)"', handle.read()).group(1)
+        self.assertEqual(floor, int(poor) + 1)
+
     def test_one_place_sets_the_modifier(self):
         count = 0
         for folder in ("common", "events"):
@@ -117,6 +182,8 @@ class TestRecognition(unittest.TestCase):
         text = _loc("concept_te_new_government_desc")
         for part in ("great power: 3", "major power: 2", "country: 1, and 3 for all", "10 at most", "5 at most"):
             self.assertIn(part, text)
+        for part in ("#v 3#! if we are a great", "#v 2#! if we are a major", "#v 10#! at most", "#v 5#! if it rules half"):
+            self.assertIn(part, _loc("te_rec_refuse_effect_tt"))
         self.assertRegex(VALUES["te_rec_points"], r"max = 10\b[\s\S]*max = 5\b")
         self.assertRegex(VALUES["te_rec_small_refusals"], r"max = 3\b")
 

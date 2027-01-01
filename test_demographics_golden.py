@@ -384,11 +384,11 @@ OLDSAVE_DIGESTS = {
         "a5d12450a900acc480beef05f4b1462b9d84ac5c14d1e78720fa5a61f9e8dc5f",
     ("line_effects", "te_demog_lines_refresh"): "1a0591a62e33de9586551a24793b8d46e0c1dd05a398a2bab382f1957756d0bb",
 }
-# The census's guards (#1476, 2026-11-06): crowding's infection factor stops at a pull of 5
-# (P.CROWDING_INFECTION_PULL_MAX), past every sane state; no recorded case's crowding comes near it.
+# Crowding's infection factor stops at a pull of 1 (#2172, 2027-01-01; at 5 since #1476)
+# (P.CROWDING_INFECTION_PULL_MAX), and what it adds shrinks with medicine and public health (2027-01-01).
 GUARDS_DIGESTS = {
     ("generated_values", "te_demog_f_infection_crowding"):
-        "e1bee69b4cf134356a618db0a2d8514e766b0c109d8569abcaa69db7617c0ed7",
+        "27b04100f730937de0478a9d4cb2b6a6b5bb85a0b16dfa9ec8f7aaef295be12f",
 }
 # Fast mode's class pairs (#1046): the walk's Full-only sums gain the moved lines' class pairs at their pops' bare deaths
 # (te_dg_w_edl), which only fast mode's first Full step reads; no recorded case holds a class pair, so no number changes.

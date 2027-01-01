@@ -1035,6 +1035,22 @@
   "en": "A Year Left on the Opportunity",
   "es": "Queda un año para la oportunidad"
  },
+ "notification_gm_com_short_notice_desc": {
+  "en": "Building has stopped on the monument in [SCOPE.sState('gm_com_auto_site').GetName] before it has the [concept_grandeur] the opportunity asks for. Levels still needed at today's rate: #v [SCOPE.sState('gm_com_auto_site').MakeScope.ScriptValue('gm_state_com_site_levels_short')|0]#!. Raise It on the Grand Monuments tab queues them.",
+  "es": "Las obras del monumento de [SCOPE.sState('gm_com_auto_site').GetName] se han detenido antes de alcanzar la [concept_grandeur|l] que pide la oportunidad. Niveles que aún faltan al ritmo de hoy: #v [SCOPE.sState('gm_com_auto_site').MakeScope.ScriptValue('gm_state_com_site_levels_short')|0]#!. El botón Erigirlo de la pestaña Grandes monumentos los pone en cola."
+ },
+ "notification_gm_com_short_notice_name": {
+  "en": "The Monument Falls Short",
+  "es": "El monumento se queda corto"
+ },
+ "notification_gm_com_topped_up_notice_desc": {
+  "en": "The monument in [SCOPE.sState('gm_com_auto_site').GetName] stopped short of the [concept_grandeur] the opportunity asks for. The missing levels have been queued as government construction.",
+  "es": "El monumento de [SCOPE.sState('gm_com_auto_site').GetName] se ha quedado sin alcanzar la [concept_grandeur|l] que pide la oportunidad. Los niveles que faltan se han puesto en cola como construcción gubernamental."
+ },
+ "notification_gm_com_topped_up_notice_name": {
+  "en": "More Levels for the Opportunity",
+  "es": "Más niveles para la oportunidad"
+ },
  "notification_gm_tr_home_reach_notice_desc": {
   "en": "We hold a trophy taken from [SCOPE.sState('gm_tr_notice_state').GetName], one of our own states. Bring It Home, on its row under Trophies, rebuilds it where it stood.",
   "es": "Poseemos un trofeo arrebatado de [SCOPE.sState('gm_tr_notice_state').GetName], uno de nuestros propios estados. Traerlo a casa, en su fila bajo Trofeos, lo reconstruye donde se alzaba."
@@ -1154,6 +1170,14 @@
  "notification_gw_haze_bill_refused_notice_name": {
   "en": "Our Claim Over the Haze Is Refused",
   "es": "Nuestra reclamación por la bruma, rechazada"
+ },
+ "notification_headlines_nd_hydrogen_fielded_desc": {
+  "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has set off the world's first hydrogen bomb. A warhead of this kind takes less than half the plutonium of the older design.",
+  "es": "[SCOPE.sCountry('nd_leg_fielder').GetName] ha detonado la primera bomba de hidrógeno del mundo. Una ojiva de este tipo requiere menos de la mitad del plutonio que el diseño anterior."
+ },
+ "notification_headlines_nd_hydrogen_fielded_name": {
+  "en": "#b THE FIRST HYDROGEN BOMB IS TESTED #!",
+  "es": "#b SE PRUEBA LA PRIMERA BOMBA DE HIDRÓGENO #!"
  },
  "notification_headlines_nd_icbms_fielded_desc": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put the world's first intercontinental missiles in silos. A nuclear warhead launched from one can reach any country in the world.",
@@ -2755,6 +2779,22 @@
   "en": "Forces Still on High Alert",
   "es": "Fuerzas aún en alerta máxima"
  },
+ "notification_nd_pu_warhead_lost_notice_desc": {
+  "en": "We do not have the plutonium to keep all of our warheads, and the oldest has been taken out of service. More $building_te_plutonium_works$ would stop this, and so would a smaller arsenal.",
+  "es": "No tenemos plutonio para mantener todas nuestras ojivas, y la más antigua ha quedado fuera de servicio. Más $building_te_plutonium_works$ evitarían esto, y también un arsenal más pequeño."
+ },
+ "notification_nd_pu_warhead_lost_notice_name": {
+  "en": "A Warhead Goes Out of Service",
+  "es": "Una ojiva queda fuera de servicio"
+ },
+ "notification_nd_pu_works_given_notice_desc": {
+  "en": "Warheads are now made from plutonium, and each uses up a little every year. We have been given $building_te_plutonium_works$ large enough to keep the arsenal we hold. Further warheads need more plutonium, and the program's funding now goes to projects only.",
+  "es": "Las ojivas se fabrican ahora con plutonio, y cada una consume un poco cada año. Se nos ha entregado una $building_te_plutonium_works$ lo bastante grande para mantener el arsenal que tenemos. Más ojivas requieren más plutonio, y la financiación del programa va ahora solo a proyectos."
+ },
+ "notification_nd_pu_works_given_notice_name": {
+  "en": "Plutonium Works for Our Arsenal",
+  "es": "Plantas de plutonio para nuestro arsenal"
+ },
  "notification_nd_raze_foreign_assets_lost_desc": {
   "en": "A nuclear weapon has destroyed buildings in [SCOPE.sCountry('nd_raze_owner').GetName] in which our investors held shares, and its government has taken every level still standing into state ownership. Our investors' shares in those buildings are gone.",
   "es": "Un arma nuclear ha destruido edificios de [SCOPE.sCountry('nd_raze_owner').GetName] en los que nuestros inversores tenían participaciones, y su gobierno ha puesto en propiedad del Estado todos los niveles que seguían en pie. Las participaciones de nuestros inversores en esos edificios se han perdido."
@@ -3023,6 +3063,22 @@
   "en": "The Antarctic Treaty Lapses",
   "es": "El Tratado Antártico caduca"
  },
+ "notification_te_aw_reactor_opened_notice_desc": {
+  "en": "Our raid on [SCOPE.sState('te_aw_rx_state').GetName] broke a nuclear reactor open. The world blames us: we gain #N 5#! [concept_infamy].",
+  "es": "Nuestra incursión sobre [SCOPE.sState('te_aw_rx_state').GetName] ha reventado un reactor nuclear. El mundo nos culpa: ganamos #N 5#! de [concept_infamy|l]."
+ },
+ "notification_te_aw_reactor_opened_notice_name": {
+  "en": "Our Bombs Hit a Reactor",
+  "es": "Nuestras bombas alcanzan un reactor"
+ },
+ "notification_te_aw_reactors_reached_notice_desc": {
+  "en": "Enemy bombers can reach our reactor in [SCOPE.sState('te_aw_rx_state').GetName]. A raid could break it open. The Air War tab of the Military panel can shut down every reactor in reach.",
+  "es": "Los bombarderos enemigos pueden alcanzar nuestro reactor de [SCOPE.sState('te_aw_rx_state').GetName]. Una incursión podría reventarlo. La pestaña Guerra aérea del panel Ejército permite apagar todos los reactores al alcance."
+ },
+ "notification_te_aw_reactors_reached_notice_name": {
+  "en": "Reactors in Bombing Range",
+  "es": "Reactores al alcance de los bombarderos"
+ },
  "notification_te_cfl_ally_refused_notice_desc": {
   "en": "[SCOPE.sCountry('te_cfl_ally').GetName] has refused to agree to the armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName]. The war goes on, and neither of the two can offer the other an armistice for six months.",
   "es": "[SCOPE.sCountry('te_cfl_ally').GetName] se ha negado a aceptar el armisticio entre [SCOPE.sCountry('te_cfl_a').GetName] y [SCOPE.sCountry('te_cfl_b').GetName]. La guerra continúa, y ninguno de los dos puede ofrecer al otro un armisticio durante seis meses."
@@ -3055,6 +3111,14 @@
   "en": "A Rival Government",
   "es": "Un gobierno rival"
  },
+ "notification_te_cfl_no_line_notice_desc": {
+  "en": "The armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName] is in force, and the land has changed hands. No cease-fire line was drawn, because one of the two already stands at a line that divides its own people.",
+  "es": "El armisticio entre [SCOPE.sCountry('te_cfl_a').GetName] y [SCOPE.sCountry('te_cfl_b').GetName] está en vigor, y la tierra ha cambiado de manos. No se ha trazado ninguna línea de alto el fuego, porque uno de los dos ya está tras una línea que divide a su propio pueblo."
+ },
+ "notification_te_cfl_no_line_notice_name": {
+  "en": "An Armistice Without a Line",
+  "es": "Un armisticio sin línea"
+ },
  "notification_te_cfl_offer_lapsed_notice_desc": {
   "en": "The armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName] was not signed. Either their war is no longer one that an armistice can end, or an ally that must agree was never reached. The war goes on.",
   "es": "No se ha firmado el armisticio entre [SCOPE.sCountry('te_cfl_a').GetName] y [SCOPE.sCountry('te_cfl_b').GetName]. O su guerra ya no es de las que un armisticio puede terminar, o nunca se llegó a consultar a un aliado que debía dar su acuerdo. La guerra continúa."
@@ -3086,6 +3150,14 @@
  "notification_te_cfl_reunited_notice_name": {
   "en": "One Country Again",
   "es": "Un solo país otra vez"
+ },
+ "notification_te_cfl_war_notice_desc": {
+  "en": "We are at war with [SCOPE.sCountry('te_cfl_them').GetName] again. The cease-fire line between us is gone.",
+  "es": "Volvemos a estar en guerra con [SCOPE.sCountry('te_cfl_them').GetName]. La línea de alto el fuego entre nosotros ha desaparecido."
+ },
+ "notification_te_cfl_war_notice_name": {
+  "en": "War Across the Line",
+  "es": "Guerra a través de la línea"
  },
  "notification_te_cfl_ward_notice_desc": {
   "en": "[SCOPE.sCountry('te_cfl_x').GetName] has ended its truce with [SCOPE.sCountry('te_cfl_y').GetName], which is under our protection, and demands land from it.",
@@ -3158,6 +3230,14 @@
  "notification_te_ct_strike_serious_name": {
   "en": "Serious Attack in [SCOPE.sState('te_ct_state').GetName]",
   "es": "Atentado grave en [SCOPE.sState('te_ct_state').GetName]"
+ },
+ "notification_te_debris_climb_notice_desc": {
+  "en": "[concept_orbital_debris] has climbed to #v [GetPlayer.MakeScope.ScriptValue('te_debris_index')|0]#!. It costs every country in orbit #v [GetPlayer.MakeScope.ScriptValue('te_debris_disp_pace_pct')|0]%#! of its space race pace, and as much as #v [GetPlayer.MakeScope.ScriptValue('te_sat_debris_takes')|0]#! points of our network.",
+  "es": "La [concept_orbital_debris|l] ha subido a #v [GetPlayer.MakeScope.ScriptValue('te_debris_index')|0]#!. Cuesta a todos los países en órbita el #v [GetPlayer.MakeScope.ScriptValue('te_debris_disp_pace_pct')|0]%#! de su ritmo en la carrera espacial, y hasta #v [GetPlayer.MakeScope.ScriptValue('te_sat_debris_takes')|0]#! puntos de nuestra red."
+ },
+ "notification_te_debris_climb_notice_name": {
+  "en": "Orbital Debris Climbs",
+  "es": "La basura orbital aumenta"
  },
  "notification_te_demog_ms_crash_campaign_over_desc": {
   "en": "The Crash Campaign has run its five years and ended. It can't return for ten years.",
@@ -3255,6 +3335,46 @@
   "en": "Sex Education Ended",
   "es": "Fin de la educación sexual"
  },
+ "notification_te_df_msg_admitted_desc": {
+  "en": "The members of the union led by [SCOPE.sCountry('te_df_host').GetName] have agreed to take us in.",
+  "es": "Los miembros de la unión liderada por [SCOPE.sCountry('te_df_host').GetName] han aceptado admitirnos."
+ },
+ "notification_te_df_msg_admitted_name": {
+  "en": "Admitted to the Union",
+  "es": "Admitidos en la unión"
+ },
+ "notification_te_df_msg_entry_desc": {
+  "en": "[SCOPE.sCountry('te_df_host').GetName] has brought [SCOPE.sCountry('te_df_cand').GetName] into our union, with #v [GetPlayer.MakeScope.Var('te_df_for').GetValue|0]#! of #v [GetPlayer.MakeScope.Var('te_df_of').GetValue|0]#! members in favor.",
+  "es": "[SCOPE.sCountry('te_df_host').GetName] ha incorporado a [SCOPE.sCountry('te_df_cand').GetName] a nuestra unión, con #v [GetPlayer.MakeScope.Var('te_df_for').GetValue|0]#! de #v [GetPlayer.MakeScope.Var('te_df_of').GetValue|0]#! miembros a favor."
+ },
+ "notification_te_df_msg_entry_name": {
+  "en": "New Member of the Union",
+  "es": "Nuevo miembro de la unión"
+ },
+ "notification_te_df_msg_feared_desc": {
+  "en": "The union led by [SCOPE.sCountry('te_df_host').GetName] has come to fear us. Its [concept_te_shared_threat] holds its members closer together while it lasts.",
+  "es": "La unión liderada por [SCOPE.sCountry('te_df_host').GetName] ha llegado a temernos. Su [concept_te_shared_threat|l] mantiene más unidos a sus miembros mientras dure."
+ },
+ "notification_te_df_msg_feared_name": {
+  "en": "A Union Against Us",
+  "es": "Una unión contra nosotros"
+ },
+ "notification_te_df_msg_low_leader_desc": {
+  "en": "[SCOPE.sCountry('te_df_host').GetName] is no longer a major power. Our union stands on the combined [concept_prestige] of its members, and stays together under the same [concept_power_bloc_leader] for as long as that is enough.",
+  "es": "[SCOPE.sCountry('te_df_host').GetName] ya no es una potencia importante. Nuestra unión se sustenta en el [concept_prestige|l] combinado de sus miembros, y se mantiene unida bajo el mismo [concept_power_bloc_leader|l] mientras eso baste."
+ },
+ "notification_te_df_msg_low_leader_name": {
+  "en": "The Union Outlives Its Leader",
+  "es": "La unión sobrevive a su líder"
+ },
+ "notification_te_df_msg_threat_desc": {
+  "en": "The members of our union have come to fear [SCOPE.sCountry('te_df_foe').GetName]. The [concept_te_shared_threat] holds us closer together while it lasts.",
+  "es": "Los miembros de nuestra unión han llegado a temer a [SCOPE.sCountry('te_df_foe').GetName]. La [concept_te_shared_threat|l] nos mantiene más unidos mientras dure."
+ },
+ "notification_te_df_msg_threat_name": {
+  "en": "A Danger We Share",
+  "es": "Un peligro compartido"
+ },
  "notification_te_gar_taken_notice_desc": {
   "en": "People in [SCOPE.sState('te_gar_taken').GetName], which we took in the war, do not want us there. Without a [concept_te_reb_garrison], they may rebel.",
   "es": "La gente de [SCOPE.sState('te_gar_taken').GetName], que tomamos en la guerra, no nos quiere allí. Sin una [concept_te_reb_garrison|l], puede rebelarse."
@@ -3263,6 +3383,30 @@
   "en": "Conquered Land Needs a Garrison",
   "es": "Las tierras conquistadas necesitan guarnición"
  },
+ "notification_te_grid_cut_rebels_notice_desc": {
+  "en": "Rebels have blown up pylons in [SCOPE.sState('te_grid_cut_state').GetName]. From the next monthly balancing, it is off its [concept_power_grid] for three months.",
+  "es": "Los rebeldes han volado torres de alta tensión en [SCOPE.sState('te_grid_cut_state').GetName]. A partir del próximo equilibrado mensual, queda fuera de su [concept_power_grid|l] durante tres meses."
+ },
+ "notification_te_grid_cut_rebels_notice_name": {
+  "en": "Rebels Cut the Lines",
+  "es": "Los rebeldes cortan las líneas"
+ },
+ "notification_te_grid_cut_sabotage_notice_desc": {
+  "en": "Someone has brought down the power lines in [SCOPE.sState('te_grid_cut_state').GetName]. From the next monthly balancing, it is off its [concept_power_grid] for three months.",
+  "es": "Alguien ha derribado las líneas eléctricas en [SCOPE.sState('te_grid_cut_state').GetName]. A partir del próximo equilibrado mensual, queda fuera de su [concept_power_grid|l] durante tres meses."
+ },
+ "notification_te_grid_cut_sabotage_notice_name": {
+  "en": "Saboteurs Cut the Lines",
+  "es": "Los saboteadores cortan las líneas"
+ },
+ "notification_te_grid_cut_weather_notice_desc": {
+  "en": "The grid was already short of power when the weather brought down its lines in [SCOPE.sState('te_grid_cut_state').GetName]. It is off its [concept_power_grid] for a month.",
+  "es": "A la red ya le faltaba energía cuando el mal tiempo derribó sus líneas en [SCOPE.sState('te_grid_cut_state').GetName]. Queda fuera de su [concept_power_grid|l] durante un mes."
+ },
+ "notification_te_grid_cut_weather_notice_name": {
+  "en": "Weather Brings Down the Lines",
+  "es": "El mal tiempo derriba las líneas"
+ },
  "notification_te_io_msg_against_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to act against us for five years.",
   "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha votado actuar contra nosotros durante cinco años."
@@ -3270,6 +3414,22 @@
  "notification_te_io_msg_against_name": {
   "en": "Organization Against Us",
   "es": "Organización en nuestra contra"
+ },
+ "notification_te_io_msg_alarm_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName] caught an operation by [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]. The members of the [GetPlayer.GetCustom('te_io_ev_name')] watch for its agents for two years.",
+  "es": "[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName] ha descubierto una operación de [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]. Los miembros de la organización «[GetPlayer.GetCustom('te_io_ev_name')]» vigilarán a sus agentes durante dos años."
+ },
+ "notification_te_io_msg_alarm_name": {
+  "en": "Members on Watch",
+  "es": "Miembros en guardia"
+ },
+ "notification_te_io_msg_appeal_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] appeals for [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName], struck by [GetPlayer.GetCustom('te_io_ev_rc_kind_t')]. Its members pay for relief there for a year.",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» hace un llamamiento en favor de [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName], que sufre [GetPlayer.GetCustom('te_io_ev_rc_kind_t')]. Sus miembros pagan el socorro allí durante un año."
+ },
+ "notification_te_io_msg_appeal_name": {
+  "en": "Red Cross Appeal",
+  "es": "Llamamiento de la Cruz Roja"
  },
  "notification_te_io_msg_called_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has asked its members to stand with us against [SCOPE.sCountry('te_io_att').GetName].",
@@ -3287,6 +3447,70 @@
   "en": "Motion Carried",
   "es": "Moción aprobada"
  },
+ "notification_te_io_msg_cause_gone_desc": {
+  "en": "The cause of the embargo by the members of the [GetPlayer.GetCustom('te_io_ev_name')] is gone, so it has ended.",
+  "es": "La causa del embargo de los miembros de la organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha desaparecido, así que ha terminado."
+ },
+ "notification_te_io_msg_cause_gone_name": {
+  "en": "A Joint Embargo Ends",
+  "es": "Termina un embargo conjunto"
+ },
+ "notification_te_io_msg_cause_won_desc": {
+  "en": "The law that the [GetPlayer.GetCustom('te_io_ev_name')] stands for holds over 90% of the world. The league has closed, and its members are honored for ten years, the longest seated the most.",
+  "es": "La ley que defiende la organización «[GetPlayer.GetCustom('te_io_ev_name')]» rige en más del 90% del mundo. La liga se ha disuelto, y sus miembros son honrados durante diez años, sobre todo los más antiguos."
+ },
+ "notification_te_io_msg_cause_won_name": {
+  "en": "A Cause Won",
+  "es": "Una causa ganada"
+ },
+ "notification_te_io_msg_chair_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_ch').GetCountry.GetName] has taken the chair of the [GetPlayer.GetCustom('te_io_ev_name')].",
+  "es": "[GetPlayer.MakeScope.Var('te_io_ev_ch').GetCountry.GetName] ha asumido la presidencia de la organización «[GetPlayer.GetCustom('te_io_ev_name')]»."
+ },
+ "notification_te_io_msg_chair_name": {
+  "en": "A New Chair",
+  "es": "Nueva presidencia"
+ },
+ "notification_te_io_msg_concordat_desc": {
+  "en": "[GetPlayer.GetCustom('te_io_ch_broke_t')], so our concordat with Rome is over. Rome holds #negative_value 20#! Standing against us.",
+  "es": "[GetPlayer.GetCustom('te_io_ch_broke_t')], así que nuestro concordato con Roma ha terminado. Roma nos descuenta #negative_value 20#! de reputación."
+ },
+ "notification_te_io_msg_concordat_name": {
+  "en": "Concordat Broken",
+  "es": "Concordato roto"
+ },
+ "notification_te_io_msg_congress_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has invited [GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] to a congress. Each answers in two weeks.",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha invitado a [GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] y a [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] a un congreso. Cada uno responde en dos semanas."
+ },
+ "notification_te_io_msg_congress_failed_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] did not both come to the congress of the [GetPlayer.GetCustom('te_io_ev_name')]. Their crisis goes on.",
+  "es": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] y [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] no acudieron ambos al congreso de la organización «[GetPlayer.GetCustom('te_io_ev_name')]». Su crisis continúa."
+ },
+ "notification_te_io_msg_congress_failed_name": {
+  "en": "A Congress Fails",
+  "es": "Fracasa un congreso"
+ },
+ "notification_te_io_msg_congress_kept_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] both came to the congress of the [GetPlayer.GetCustom('te_io_ev_name')]. Their crisis is over without a war.",
+  "es": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] y [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] acudieron ambos al congreso de la organización «[GetPlayer.GetCustom('te_io_ev_name')]». Su crisis ha terminado sin guerra."
+ },
+ "notification_te_io_msg_congress_kept_name": {
+  "en": "A Congress Keeps the Peace",
+  "es": "Un congreso mantiene la paz"
+ },
+ "notification_te_io_msg_congress_name": {
+  "en": "A Peace Congress Is Called",
+  "es": "Se convoca un congreso de paz"
+ },
+ "notification_te_io_msg_council_desc": {
+  "en": "The Catholic Church's council has said whether a nuclear war can be just. Its answer is #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!, and the [concept_nuclear_taboo] moves with it.",
+  "es": "El concilio de la Iglesia católica ha dicho si una guerra nuclear puede ser justa. Su respuesta es #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!, y el [concept_nuclear_taboo|l] varía en consecuencia."
+ },
+ "notification_te_io_msg_council_name": {
+  "en": "The Church on Nuclear War",
+  "es": "La Iglesia y la guerra nuclear"
+ },
  "notification_te_io_msg_embargo_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to embargo us. Every member that voted for it takes part.",
   "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha votado embargarnos. Participan todos los miembros que votaron a favor."
@@ -3303,6 +3527,14 @@
   "en": "Organization Dissolved",
   "es": "Organización disuelta"
  },
+ "notification_te_io_msg_expel_moved_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_mb').GetCountry.GetName] has moved to expel us from the [GetPlayer.GetCustom('te_io_ev_name')]. Our relations with it fall by #negative_value 25#!.",
+  "es": "[GetPlayer.MakeScope.Var('te_io_ev_mb').GetCountry.GetName] ha propuesto expulsarnos de la organización «[GetPlayer.GetCustom('te_io_ev_name')]». Nuestras relaciones con él bajan #negative_value 25#!."
+ },
+ "notification_te_io_msg_expel_moved_name": {
+  "en": "A Motion to Expel Us",
+  "es": "Moción para expulsarnos"
+ },
  "notification_te_io_msg_expelled_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has expelled us for moving against [SCOPE.sCountry('te_io_target').GetName], a fellow member.",
   "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» nos ha expulsado por actuar contra [SCOPE.sCountry('te_io_target').GetName], otro miembro."
@@ -3312,8 +3544,8 @@
   "es": "Expulsados por agresión"
  },
  "notification_te_io_msg_failed_desc": {
-  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].",
-  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha rechazado en votación [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')]."
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].[GetPlayer.GetCustom('te_io_ev_vetoed_t')]",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha rechazado en votación [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].[GetPlayer.GetCustom('te_io_ev_vetoed_t')]"
  },
  "notification_te_io_msg_failed_name": {
   "en": "Motion Defeated",
@@ -3327,6 +3559,22 @@
   "en": "Organization Founded",
   "es": "Organización fundada"
  },
+ "notification_te_io_msg_great_war_desc": {
+  "en": "Two great powers are at war. The [GetPlayer.GetCustom('te_io_ev_name')] counts its years of peace from the beginning again, and its members lose the [concept_prestige] the last ones earned.",
+  "es": "Dos grandes potencias están en guerra. La organización «[GetPlayer.GetCustom('te_io_ev_name')]» vuelve a contar sus años de paz desde el principio, y sus miembros pierden el [concept_prestige|l] que habían ganado con los últimos."
+ },
+ "notification_te_io_msg_great_war_name": {
+  "en": "Great Powers at War",
+  "es": "Grandes potencias en guerra"
+ },
+ "notification_te_io_msg_host_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] now hosts the [GetPlayer.GetCustom('te_io_ev_name')].",
+  "es": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] acoge ahora la organización «[GetPlayer.GetCustom('te_io_ev_name')]»."
+ },
+ "notification_te_io_msg_host_name": {
+  "en": "A New Host",
+  "es": "Nuevo anfitrión"
+ },
  "notification_te_io_msg_joined_desc": {
   "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] has taken a seat in the [GetPlayer.GetCustom('te_io_ev_name')].",
   "es": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] ha ocupado un puesto en la organización «[GetPlayer.GetCustom('te_io_ev_name')]»."
@@ -3335,6 +3583,54 @@
   "en": "New Member",
   "es": "Nuevo miembro"
  },
+ "notification_te_io_msg_lapsed_desc": {
+  "en": "We no longer keep what our seat in the [GetPlayer.GetCustom('te_io_ev_name')] asks of us, so the seat is gone.",
+  "es": "Ya no cumplimos lo que exige nuestro puesto en la organización «[GetPlayer.GetCustom('te_io_ev_name')]», así que lo hemos perdido."
+ },
+ "notification_te_io_msg_lapsed_name": {
+  "en": "Seat Lost with the Cause",
+  "es": "Puesto perdido con la causa"
+ },
+ "notification_te_io_msg_leak_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has found a network of [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] inside [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName], which had been reading what the members share.",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha hallado una red de [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] dentro de [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName], que había estado leyendo lo que comparten los miembros."
+ },
+ "notification_te_io_msg_leak_name": {
+  "en": "Hostile Network Found",
+  "es": "Hallada una red hostil"
+ },
+ "notification_te_io_msg_leak_ours_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has found our network in [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName] and arrested many of our agents. Its members watch for us for two years.",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ha hallado nuestra red en [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName] y ha detenido a muchos de nuestros agentes. Sus miembros nos vigilarán durante dos años."
+ },
+ "notification_te_io_msg_leak_ours_name": {
+  "en": "Our Network Was Found",
+  "es": "Han hallado nuestra red"
+ },
+ "notification_te_io_msg_long_peace_desc": {
+  "en": "No two great powers have been at war for ten years. Each member of the [GetPlayer.GetCustom('te_io_ev_name')] has #positive_value +1%#! [concept_prestige], and more for every further year.",
+  "es": "Ningún par de grandes potencias ha estado en guerra en diez años. Cada miembro de la organización «[GetPlayer.GetCustom('te_io_ev_name')]» tiene #positive_value +1%#! de [concept_prestige|l], y más por cada año adicional."
+ },
+ "notification_te_io_msg_long_peace_name": {
+  "en": "Ten Years of Peace",
+  "es": "Diez años de paz"
+ },
+ "notification_te_io_msg_question_desc": {
+  "en": "The Church has a question to answer: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! The pope may call a council to settle it. What each answer would do is on the Church's page.",
+  "es": "La Iglesia tiene una cuestión que responder: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! El papa puede convocar un concilio para resolverla. Lo que haría cada respuesta figura en la página de la Iglesia."
+ },
+ "notification_te_io_msg_question_name": {
+  "en": "A Question for the Church",
+  "es": "Una cuestión para la Iglesia"
+ },
+ "notification_te_io_msg_spy_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] was caught spying on [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName], though both share intelligence in the [GetPlayer.GetCustom('te_io_ev_name')]. It has lost its seat.",
+  "es": "Han descubierto a [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] espiando a [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName], aunque ambos comparten inteligencia en la organización «[GetPlayer.GetCustom('te_io_ev_name')]». Ha perdido su puesto."
+ },
+ "notification_te_io_msg_spy_name": {
+  "en": "Spy among the Members",
+  "es": "Un espía entre los miembros"
+ },
  "notification_te_io_msg_turned_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has expelled us for our embargo on a fellow member.",
   "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» nos ha expulsado por nuestro embargo a otro miembro."
@@ -3342,6 +3638,54 @@
  "notification_te_io_msg_turned_name": {
   "en": "Expelled for an Embargo",
   "es": "Expulsados por un embargo"
+ },
+ "notification_te_io_msg_war_over_desc": {
+  "en": "The war that [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] opened is over, and so is the campaign of the [GetPlayer.GetCustom('te_io_ev_name')] against it.",
+  "es": "La guerra que inició [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] ha terminado, y con ella la campaña de la organización «[GetPlayer.GetCustom('te_io_ev_name')]» en su contra."
+ },
+ "notification_te_io_msg_war_over_name": {
+  "en": "The War Is Over",
+  "es": "La guerra ha terminado"
+ },
+ "notification_te_io_msg_won_over_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] has taken up the law that the [GetPlayer.GetCustom('te_io_ev_name')] stands for. The campaign there is over.",
+  "es": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] ha adoptado la ley que defiende la organización «[GetPlayer.GetCustom('te_io_ev_name')]». La campaña allí ha terminado."
+ },
+ "notification_te_io_msg_won_over_name": {
+  "en": "A Country Won Over",
+  "es": "Un país convencido"
+ },
+ "notification_te_io_msg_work_done_desc": {
+  "en": "The work of the [GetPlayer.GetCustom('te_io_ev_name')] is finished, in [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]. Its members share what it gives by how well each paid.",
+  "es": "La obra de la organización «[GetPlayer.GetCustom('te_io_ev_name')]» está terminada, en [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]. Sus miembros comparten lo que aporta según lo que haya pagado cada uno."
+ },
+ "notification_te_io_msg_work_done_name": {
+  "en": "Joint Project Finished",
+  "es": "Proyecto conjunto terminado"
+ },
+ "notification_te_io_msg_work_gone_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] is no more: the work it built has been destroyed. Any organization may build it again.",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ya no existe: la obra que construyó ha sido destruida. Cualquier organización puede volver a construirla."
+ },
+ "notification_te_io_msg_work_gone_name": {
+  "en": "Joint Project Destroyed",
+  "es": "Proyecto conjunto destruido"
+ },
+ "notification_te_io_msg_work_lost_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] holds the work of the [GetPlayer.GetCustom('te_io_ev_name')] and isn't a member. Those who paid for it have nothing from it until that changes.",
+  "es": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] posee la obra de la organización «[GetPlayer.GetCustom('te_io_ev_name')]» y no es miembro. Quienes la pagaron no obtienen nada de ella hasta que eso cambie."
+ },
+ "notification_te_io_msg_work_lost_name": {
+  "en": "Joint Project Out of Reach",
+  "es": "Proyecto conjunto fuera de alcance"
+ },
+ "notification_te_io_msg_work_over_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] is no more: its work stands already, or no host was found for it in ten years.",
+  "es": "La organización «[GetPlayer.GetCustom('te_io_ev_name')]» ya no existe: su obra ya está en pie, o en diez años no se encontró anfitrión para ella."
+ },
+ "notification_te_io_msg_work_over_name": {
+  "en": "Joint Project Given Up",
+  "es": "Proyecto conjunto abandonado"
  },
  "notification_te_law_replaced_notice_desc": {
   "en": "One of our laws could no longer stand with our other laws or with what we have researched. [SCOPE.sLaw('te_law_sweep_new_law').GetName] has taken its place.",
@@ -3463,6 +3807,22 @@
   "en": "An Athlete Retires",
   "es": "Retirada en el atletismo"
  },
+ "notification_te_mob_enemy_notice_desc": {
+  "en": "[SCOPE.sCountry('te_mob_who').GetName] has called a General Mobilization. It can draft many more soldiers until the war ends.",
+  "es": "[SCOPE.sCountry('te_mob_who').GetName] ha decretado una Movilización general. Puede reclutar a muchos más soldados hasta que termine la guerra."
+ },
+ "notification_te_mob_enemy_notice_name": {
+  "en": "Enemy Mobilization",
+  "es": "Movilización enemiga"
+ },
+ "notification_te_mob_over_notice_desc": {
+  "en": "The war is over, and those called up for it go home.",
+  "es": "La guerra ha terminado, y los llamados a filas para ella vuelven a casa."
+ },
+ "notification_te_mob_over_notice_name": {
+  "en": "General Mobilization Ends",
+  "es": "Fin de la Movilización general"
+ },
  "notification_te_mon_swap_repaid_notice_desc": {
   "en": "Our $swap_line$ to [SCOPE.sCountry('te_mon_swap_settle_recipient').GetName] has ended, and it has repaid the whole balance it had drawn in one payment: @money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!.",
   "es": "Nuestra $swap_line$ con [SCOPE.sCountry('te_mon_swap_settle_recipient').GetName] ha terminado, y ha devuelto de una vez todo el saldo que había utilizado: @money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!."
@@ -3478,6 +3838,30 @@
  "notification_te_mon_swap_settled_notice_name": {
   "en": "Swap Line Called In",
   "es": "Línea de swap reclamada"
+ },
+ "notification_te_nct_closed_notice_desc": {
+  "en": "No merchants came to some of the Trade Centers opened after independence. The state has closed #v [GetPlayer.MakeScope.Var('te_nct_taken').GetValue|0]#! empty levels, so we no longer pay for their upkeep.",
+  "es": "Ningún comerciante acudió a algunos de los Centros de comercio abiertos tras la independencia. El Estado ha cerrado #v [GetPlayer.MakeScope.Var('te_nct_taken').GetValue|0]#! niveles vacíos, así que ya no pagamos su mantenimiento."
+ },
+ "notification_te_nct_closed_notice_name": {
+  "en": "Empty Trade Centers Close",
+  "es": "Cierran los Centros de comercio vacíos"
+ },
+ "notification_te_nct_given_notice_desc": {
+  "en": "Our country is independent and has a market of its own. The state has opened #v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#! levels of Trade Centers, so that goods can cross the new border. In a year, more will open if these have staff, profit and cash. Given levels that stay empty will close in later years.",
+  "es": "Nuestro país es independiente y tiene un mercado propio. El Estado ha abierto #v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#! niveles de Centros de comercio para que las mercancías puedan cruzar la nueva frontera. Dentro de un año se abrirán más si estos tienen personal, beneficios y efectivo. Los niveles entregados que sigan vacíos se cerrarán en años posteriores."
+ },
+ "notification_te_nct_given_notice_name": {
+  "en": "Trade Centers for a New Market",
+  "es": "Centros de comercio para un nuevo mercado"
+ },
+ "notification_te_nct_more_notice_desc": {
+  "en": "Our first Trade Centers are staffed and profitable, and there is trade left for more. The state has opened #v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#! more levels.",
+  "es": "Nuestros primeros Centros de comercio tienen personal y son rentables, y queda comercio para más. El Estado ha abierto #v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#! niveles más."
+ },
+ "notification_te_nct_more_notice_name": {
+  "en": "More Trade Centers Open",
+  "es": "Abren más Centros de comercio"
  },
  "notification_te_nz_claim_dropped_desc": {
   "en": "Nobody claims anything from us any longer for the foreign property we nationalized.",
@@ -4059,6 +4443,14 @@
   "en": "Rights Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Fall Due",
   "es": "Vencen los derechos comprometidos con [SCOPE.sCompany('te_pa_note_firm').GetName]"
  },
+ "notification_te_party_split_notice_desc": {
+  "en": "Many members of the [SCOPE.gsInterestGroup('te_split_group').GetName] disagree with their leader, [SCOPE.sCharacter('te_split_leader').GetFullName]. They are campaigning for the [SCOPE.sParty('te_split_party').GetName], which gains [concept_momentum] in this election.",
+  "es": "Muchos miembros del grupo de interés [SCOPE.gsInterestGroup('te_split_group').GetName] discrepan de su líder, [SCOPE.sCharacter('te_split_leader').GetFullName]. Hacen campaña a favor del partido [SCOPE.sParty('te_split_party').GetName], que gana [concept_momentum|l] en estas elecciones."
+ },
+ "notification_te_party_split_notice_name": {
+  "en": "[SCOPE.gsInterestGroup('te_split_group').GetName] Split",
+  "es": "Escisión: [SCOPE.gsInterestGroup('te_split_group').GetName]"
+ },
  "notification_te_pb_regime_swapped_desc": {
   "en": "Our form of government has changed, and our [concept_power_bloc] has replaced its regime principle with the new government's own at the same tier.",
   "es": "Nuestra forma de gobierno ha cambiado, y nuestro [concept_power_bloc|l] ha sustituido su principio de régimen por el del nuevo gobierno en el mismo nivel."
@@ -4187,6 +4579,22 @@
   "en": "A Rebellion Begins",
   "es": "Comienza una rebelión"
  },
+ "notification_te_sat_answer_notice_desc": {
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName] has answered our strikes and begun to destroy our satellites.",
+  "es": "[SCOPE.sCountry('te_asat_striker').GetName] ha respondido a nuestros ataques y ha empezado a destruir nuestros satélites."
+ },
+ "notification_te_sat_answer_notice_name": {
+  "en": "They Strike Our Satellites Too",
+  "es": "También atacan nuestros satélites"
+ },
+ "notification_te_sat_campaign_notice_desc": {
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName] has begun to destroy the satellites of [SCOPE.sCountry('te_asat_target').GetName]. Every point of their network leaves debris in the orbits we use. The index is now #v [SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('te_debris_index')|0]#!.",
+  "es": "[SCOPE.sCountry('te_asat_striker').GetName] ha empezado a destruir los satélites de [SCOPE.sCountry('te_asat_target').GetName]. Cada punto de su red deja restos en las órbitas que usamos. El índice es ahora de #v [SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('te_debris_index')|0]#!."
+ },
+ "notification_te_sat_campaign_notice_name": {
+  "en": "Satellites Under Attack",
+  "es": "Satélites bajo ataque"
+ },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
   "es": "Cada [concept_seabed_licence|l] del océano $te_seabed_basin_arctic$ está en manos de un nivel de $building_ocean_mine$, construido o en cola. Nadie tiene ya una [concept_seabed_claim|l] allí hasta que se reduzca o destruya un nivel. Una nueva $building_ocean_mine$ nuestra en las costas del océano toma una licencia de otra cuenca donde tengamos reclamaciones, con un rendimiento reducido. Consulta la pestaña Lecho marino de la ventana $te_systems_window_title$."
@@ -4306,6 +4714,14 @@
  "notification_te_spr_summit_notice_name": {
   "en": "The Summit Is Held",
   "es": "Se celebra la cumbre"
+ },
+ "notification_te_sx_msg_lifted_desc": {
+  "en": "Nobody keeps [concept_te_sanctions] on us any longer.",
+  "es": "Ya nadie mantiene [concept_te_sanctions|l] contra nosotros."
+ },
+ "notification_te_sx_msg_lifted_name": {
+  "en": "Sanctions Lifted",
+  "es": "Sanciones levantadas"
  },
  "notification_te_we_host_chosen_cup_desc": {
   "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_cup_name$. $ch_we_award_other_tt$",

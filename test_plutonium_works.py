@@ -179,9 +179,18 @@ class TestAI(unittest.TestCase):
                                  "min = nuclear_ai_desired_stockpile")
 
     def test_an_ai_that_builds_no_more_keeps_a_small_store(self):
-        self.assertIn("limit = { nuclear_program_ai_at_stockpile_cap = yes } value = nd_pu_store_first",
+        self.assertIn("limit = { OR = { nuclear_program_ai_at_stockpile_cap = yes "
+                      "AND = { is_ai = yes nd_at_arsenal_ceiling = yes } } } value = nd_pu_store_first",
                       flat(VALUES, "nd_pu_store_wanted"))
         self.assertIn("value = nd_pu_store_wanted subtract = nd_pu_store min = 0", flat(VALUES, "nd_pu_run_wanted"))
+
+    def test_a_ceiling_caps_the_arsenal_it_orders_for(self):
+        self.assertIn("if = { limit = { nd_taboo_has_ceiling = yes } max = nd_taboo_effective_ceiling_value } "
+                      "subtract = nd_stockpile", flat(VALUES, "nd_pu_ai_rate_wanted"))
+
+    def test_idle_funding_cannot_be_raised(self):
+        self.assertIn("nuclear_program_funding_idle = no",
+                      flat(ROOT / "common/scripted_triggers/nuke_triggers.txt", "nuclear_program_possible_increase_funding"))
 
     def test_the_works_it_orders(self):
         orders = flat(TRIGGERS, "nd_pu_ai_orders_works")

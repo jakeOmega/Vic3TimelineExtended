@@ -78,6 +78,7 @@ te_nationalization.1 = {
 		if = {
 			limit = { has_variable = te_nz_promised }
 			add_radicals = { value = small_radicals strata = lower }
+			hidden_effect = { remove_variable = te_nz_promised }
 		}
 		ai_chance = { base = 1 }
 	}
@@ -146,7 +147,15 @@ te_nationalization.2 = {
 		name = te_nationalization.2.c
 		custom_tooltip = {
 			text = te_nationalization.2.c_tt
-			hidden_effect = { te_nz_reply_with = { REPLY = 3 } }
+			hidden_effect = {
+				te_nz_reply_with = { REPLY = 3 }
+				# Or the button, pressed and paid for in the same month, would look unpaid (te_nz_watch)
+				scope:te_nz_host = {
+					te_nz_watch_allow = { N = 1 }
+					te_nz_watch_allow = { N = 2 }
+					te_nz_watch_allow = { N = 3 }
+				}
+			}
 		}
 		change_relations = { country = scope:te_nz_host value = -10 }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
@@ -443,6 +452,8 @@ te_nationalization.10 = {
 		}
 		add_modifier = { name = te_nz_boycott_kept days = normal_modifier_time }
 		change_relations = { country = scope:te_nz_host value = -20 }
+		# Not the button's doing (te_nz_watch)
+		hidden_effect = { scope:te_nz_host = { te_nz_forget_watch = yes } }
 		ai_chance = {
 			base = 25
 			modifier = {
@@ -473,6 +484,8 @@ te_nationalization.10 = {
 			}
 		}
 		change_relations = { country = scope:te_nz_host value = -30 }
+		# Not the button's doing (te_nz_watch)
+		hidden_effect = { scope:te_nz_host = { te_nz_forget_watch = yes } }
 		ai_chance = {
 			base = 5
 			modifier = {
@@ -660,10 +673,21 @@ te_nationalization.12 = {
 		custom_tooltip = {
 			text = te_nationalization.12.b_tt
 			hidden_effect = {
-				scope:te_nz_host = { post_notification = te_nz_offer_refused }
+				scope:te_nz_host = {
+					if = {
+						limit = { var:te_nz_claimant ?= root }
+						post_notification = te_nz_offer_refused
+					}
+				}
 			}
 		}
-		change_relations = { country = scope:te_nz_host value = -10 }
+		# Nothing, where the claim was paid while we thought
+		if = {
+			limit = { te_nz_claim_stands = yes }
+			change_relations = { country = scope:te_nz_host value = -10 }
+			# Not the button's doing (te_nz_watch)
+			hidden_effect = { scope:te_nz_host = { te_nz_forget_watch = yes } }
+		}
 		ai_chance = {
 			base = 40
 			modifier = {

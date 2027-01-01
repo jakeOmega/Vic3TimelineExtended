@@ -366,6 +366,10 @@ types te_ct_widget_types
 				text = "te_ct_doctrine_heading"
 			}
 		}
+		te_ct_line = {
+			max_width = 472
+			text = "te_ct_doctrine_each"
+		}
 		te_ct_doctrine_row = {
 			datacontext = "[GetScriptedGui('te_ct_doctrine_protection_sgui')]"
 			blockoverride "doctrine_open" {
@@ -520,6 +524,7 @@ types te_ct_widget_types
 			}
 		}
 		te_ct_cause_row = {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_causes_home'), '(CFixedPoint)0' )]"
 			tooltip = "te_ct_causes_hover"
 			blockoverride "cause_name" {
 				text = "te_ct_causes_head_name"

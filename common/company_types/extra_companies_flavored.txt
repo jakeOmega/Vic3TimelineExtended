@@ -4683,6 +4683,10 @@ company_ig_farben = {
 	}
 	attainable = {
 		te_company_home_first = { HOME = STATE_HESSE UNTIL = 1966.1.1 }
+		trigger_if = {
+			limit = { te_start_has_seized_ig_farben = yes }
+			game_date >= 1966.1.1
+		}
 		has_technology_researched = isoprene
 	}
 	possible = {

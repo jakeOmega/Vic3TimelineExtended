@@ -1,0 +1,154 @@
+{
+ "te_ls_canada.1.a": {
+  "en": "Ask for all of it, and offer London an alliance.",
+  "zh": "全部都要，并向伦敦提议结盟。"
+ },
+ "te_ls_canada.1.b": {
+  "en": "Ask for all of it, and promise to fight for nobody.",
+  "zh": "全部都要，并承诺不为任何人打仗。"
+ },
+ "te_ls_canada.1.c": {
+  "en": "Leave it be. The old ties do us no harm.",
+  "zh": "由它去吧。旧纽带对我们无害。"
+ },
+ "te_ls_canada.1.d": {
+  "en": "Canada makes its own laws and sends its own ambassadors, but some of the old ties to London are left. A Canadian who loses a case can still appeal to the judges of the Privy Council there. Our constitution is an act of the British Parliament, and only that Parliament can change it. We could ask for the rest of our independence now. It would take us out of Britain's market, and our wells, farms and mines would sell to the United States instead.",
+  "zh": "加拿大自行立法、自派大使，但与伦敦仍有一些旧日纽带。加拿大人输了官司，还可以向那里的枢密院法官上诉。我国的宪法是英国议会的一项法案，只有英国议会能修改它。我们现在就可以要求余下的独立。这会使我们退出英国的市场，我们的油井、农场和矿山将转而卖给美国。"
+ },
+ "te_ls_canada.1.f": {
+  "en": "\\\"I am a lawyer in Winnipeg, and I have argued before the judges in London eleven times. We take the ship in May, two of us and the boxes, and rent rooms near the Strand. The judges are courteous. None of them has seen the Saskatchewan River, so I spend the first hour explaining where it runs and why two provinces are quarreling about it. Then we go home, and it is four months before the letter comes. The last case was about a grain elevator. It took six years.\\\"",
+  "zh": "“我是温尼伯的一名律师，在伦敦的法官面前出庭过十一次。我们五月上船，两个人加几只箱子，在斯特兰德大街附近租房住。法官们很客气。他们谁也没见过萨斯喀彻温河，所以头一个小时我得解释它流经何处，以及两个省为什么为它争吵。然后我们回家，四个月后判决书才到。上一个案子是关于一座谷仓的。打了六年。”"
+ },
+ "te_ls_canada.1.t": {
+  "en": "The Judges in London",
+  "zh": "伦敦的法官"
+ },
+ "te_ls_canada.2.a": {
+  "en": "Canada has been a country for years. Say so.",
+  "zh": "加拿大早就是一个国家了。照实说。"
+ },
+ "te_ls_canada.2.again": {
+  "en": "Canada has written again, as we told it that it might. It asks for the last word on its own court cases and for the right to change its own constitution, and its terms are the ones of the first letter. It would leave our market, and its oil, wheat and metals would go to the Americans.",
+  "zh": "加拿大又来信了，我们当初说过它可以这么做。它要求对本国法庭案件的最终裁决权和修改本国宪法的权利，条件和第一封信相同。它将退出我们的市场，它的石油、小麦和金属将改卖给美国人。"
+ },
+ "te_ls_canada.2.b": {
+  "en": "Parliament has no time for this. In two years, perhaps.",
+  "zh": "议会没空办这事。两年后也许吧。"
+ },
+ "te_ls_canada.2.c": {
+  "en": "Canada is British. The answer is no.",
+  "zh": "加拿大是英国的。回答是不行。"
+ },
+ "te_ls_canada.2.d": {
+  "en": "Canada has asked us to give up what we still hold over it: our judges' last word on Canadian cases, and the acts of our Parliament that make up its constitution. It wants to be a country of its own in every respect, and it offers us a defensive pact. It would leave our market. The oil, wheat and metals that Canada sends us now would go to the Americans.",
+  "zh": "加拿大要求我们放弃对它仍保有的权力：我国法官对加拿大案件的最终裁决权，以及构成其宪法的我国议会法案。它想在各个方面都成为一个独立的国家，并向我们提议订立共同防御条约。它将退出我们的市场。加拿大现在运给我们的石油、小麦和金属将改卖给美国人。"
+ },
+ "te_ls_canada.2.f": {
+  "en": "To the Secretary of State, from the office that keeps the Canadian papers.\\n\\nThere is less to hand over than the House may expect. The acts fill one cupboard. We need them for our own records, so Ottawa would receive copies. Our judges hear a few Canadian appeals each year, and those already entered should be heard to the end. A bill of two or three clauses would do. The Canadian lawyers have sent us a draft, which we have read and corrected in two places. It is attached, with the list of pending cases.",
+  "zh": "呈国务大臣，自保管加拿大文件的办公室。\\n\\n要移交的东西比议院可能预想的少。那些法案装满一只柜子。我们自己存档也需要，所以渥太华将收到副本。我国法官每年审理几起加拿大上诉案，已经立案的应当审结。一项两三条的议案就够了。加拿大的律师寄来了一份草案，我们看过并改了两处。草案附后，另附待审案件清单。"
+ },
+ "te_ls_canada.2.no_pact": {
+  "en": "Canada has asked us to give up what we still hold over it: our judges' last word on Canadian cases, and the acts of our Parliament that make up its constitution. It wants to be a country of its own in every respect. It would leave our market, and its oil, wheat and metals would go to the Americans. It offers no alliance, and says that it will decide about each war when it comes.",
+  "zh": "加拿大要求我们放弃对它仍保有的权力：我国法官对加拿大案件的最终裁决权，以及构成其宪法的我国议会法案。它想在各个方面都成为一个独立的国家。它将退出我们的市场，它的石油、小麦和金属将改卖给美国人。它不提结盟，并说每一场战争都要到时候再决定。"
+ },
+ "te_ls_canada.2.t": {
+  "en": "A Letter from Ottawa",
+  "zh": "渥太华来信"
+ },
+ "te_ls_canada.3.a": {
+  "en": "Good. Tomorrow is a working day like any other.",
+  "zh": "很好。明天照常上班。"
+ },
+ "te_ls_canada.3.b": {
+  "en": "Then we should have a flag of our own, too.",
+  "zh": "那我们也该有面自己的旗了。"
+ },
+ "te_ls_canada.3.d": {
+  "en": "Britain has agreed. Our constitution is ours to change, and our own Supreme Court has the last word. We have left Britain's market, so part of our oil, wheat and metals has no buyer this week. Contracts with the United States for what we can't use ourselves are ready to sign. The agreement with Britain contains no promise to fight beside it.",
+  "zh": "英国同意了。我国的宪法由我们自己修改，最终裁决权归我国自己的最高法院。我们退出了英国的市场，所以这个星期一部分石油、小麦和金属没有买主。向美国出售自用之余的合同已备好待签。与英国的协议中没有任何并肩作战的承诺。"
+ },
+ "te_ls_canada.3.d_pact": {
+  "en": "Britain has agreed. Our constitution is ours to change, and our own Supreme Court has the last word. We have left Britain's market, so part of our oil, wheat and metals has no buyer this week. Contracts with the United States for what we can't use ourselves are ready to sign. So is the defensive pact with Britain.",
+  "zh": "英国同意了。我国的宪法由我们自己修改，最终裁决权归我国自己的最高法院。我们退出了英国的市场，所以这个星期一部分石油、小麦和金属没有买主。向美国出售自用之余的合同已备好待签。与英国的共同防御条约也一样。"
+ },
+ "te_ls_canada.3.f": {
+  "en": "The night cleaner found the lights still on in the committee room. There were eleven coffee cups on the table, and the letter from London lay among them with a brown ring on its second page. The cleaner moved it to the dry end, wiped the table and emptied the ashtrays. Somebody had written a list of names on the blotter and crossed out all but three. The cleaner left the blotter as it was, turned out the lights and went down to start on the stairs.",
+  "zh": "夜班清洁工发现委员会会议室的灯还亮着。桌上有十一只咖啡杯，伦敦来的信就夹在中间，第二页上印着一圈褐色的杯渍。清洁工把信挪到干的一头，擦了桌子，倒了烟灰缸。有人在吸墨纸上写了一串名字，划得只剩三个。清洁工没动那张吸墨纸，关了灯，下楼去打扫楼梯。"
+ },
+ "te_ls_canada.3.t": {
+  "en": "Ours to Change",
+  "zh": "由我们自己来改"
+ },
+ "te_ls_canada.4.a": {
+  "en": "Let it rest. We have a country to run.",
+  "zh": "就此作罢。我们还有国家要治理。"
+ },
+ "te_ls_canada.4.b": {
+  "en": "Call our High Commissioner home from London.",
+  "zh": "把我国高级专员从伦敦召回。"
+ },
+ "te_ls_canada.4.d": {
+  "en": "London has said no. The letter says that Canada is a dominion and will stay one. The British Parliament keeps our constitution, and Canadian cases still go to the judges in London. The newspapers have printed the letter in full and ask what we mean to do about it.",
+  "zh": "伦敦说不行。信上说加拿大是自治领，将继续是自治领。英国议会继续保管我国的宪法，加拿大的案件仍交伦敦的法官审理。各家报纸全文刊登了这封信，并问我们打算怎么办。"
+ },
+ "te_ls_canada.4.d_put_off": {
+  "en": "London has asked us to wait. The letter says that the British Parliament has no time for our constitution now, and that we may ask again in two years. Until then Canadian cases still go to the judges in London. The newspapers have printed the letter in full.",
+  "zh": "伦敦要我们等一等。信上说英国议会眼下没空处理我国的宪法，我们可以两年后再提。在那之前，加拿大的案件仍交伦敦的法官审理。各家报纸全文刊登了这封信。"
+ },
+ "te_ls_canada.4.f": {
+  "en": "Remarks heard in Canada on the day the letter was printed:\\n\\n\\\"My brother is buried at Dieppe, and this is how they write to us.\\\"\\n\\n\\\"It makes no difference to the price of eggs.\\\"\\n\\n\\\"I came out from Glasgow in 1912, and I say they are right.\\\"\\n\\n\\\"We asked very politely. I typed it myself.\\\"",
+  "zh": "信件见报当天在加拿大听到的议论：\\n\\n“我弟弟埋在迪耶普，他们就这样给我们写信。”\\n\\n“鸡蛋价钱又不会变。”\\n\\n“我1912年从格拉斯哥过来，我说他们是对的。”\\n\\n“我们问得非常客气。信是我亲手打的。”"
+ },
+ "te_ls_canada.4.t": {
+  "en": "London's Reply",
+  "zh": "伦敦的答复"
+ },
+ "te_ls_canada_asks_with_pact_tt": {
+  "en": "Britain is asked to make us independent and answers in ten days. If it agrees, we get a [concept_market] of our own, open 24 levels of Trade Centers, sign a defensive pact with Britain for 20 years, and sell the United States the oil, grain, fertilizer and metals that we can't use.",
+  "zh": "要求英国让我们独立，英国将在十天内答复。如果它同意，我们将拥有自己的[concept_market]，开设24级贸易中心，与英国签订为期20年的共同防御条约，并向美国出售我们自用不了的石油、谷物、化肥和金属。"
+ },
+ "te_ls_canada_asks_without_pact_tt": {
+  "en": "Britain is asked to make us independent and answers in ten days. If it agrees, we get a [concept_market] of our own, open 24 levels of Trade Centers, and sell the United States the oil, grain, fertilizer and metals that we can't use. We sign no defensive pact.",
+  "zh": "要求英国让我们独立，英国将在十天内答复。如果它同意，我们将拥有自己的[concept_market]，开设24级贸易中心，并向美国出售我们自用不了的石油、谷物、化肥和金属。我们不签订任何共同防御条约。"
+ },
+ "te_ls_canada_contract": {
+  "en": "Canadian-American Supply Contract",
+  "zh": "加美供应合同"
+ },
+ "te_ls_canada_leaves_market_tt": {
+  "en": "Canada leaves our [concept_market] and gets one of its own. What we buy from it now becomes scarcer and dearer here.",
+  "zh": "加拿大退出我们的[concept_market]，建立自己的市场。我们现在从它那里购买的商品在本地将变得更稀缺、更昂贵。"
+ },
+ "te_ls_canada_put_off_tt": {
+  "en": "Canada asks once more in two years.",
+  "zh": "加拿大将在两年后再次提出要求。"
+ },
+ "te_ls_canada_refused_tt": {
+  "en": "Canada stays our dominion, and the question doesn't come back.",
+  "zh": "加拿大继续做我们的自治领，此事不会再提。"
+ },
+ "te_ls_canada_sells_south": {
+  "en": "Contracts with the United States",
+  "zh": "与美国的合同"
+ },
+ "te_ls_canada_sells_south_desc": {
+  "en": "We sell the United States what our wells, farms and mines make beyond our own needs.",
+  "zh": "我们把油井、农场和矿山所产超出自身需要的部分卖给美国。"
+ },
+ "te_ls_canada_stays_tt": {
+  "en": "We stay a dominion of Britain, and the question doesn't come back.",
+  "zh": "我们继续做英国的自治领，此事不会再提。"
+ },
+ "te_ls_canada_trade_centers_tt": {
+  "en": "Canada's government opens 24 levels of Trade Centers in Ontario, Quebec and British Columbia.",
+  "zh": "加拿大政府在安大略、魁北克和不列颠哥伦比亚开设24级贸易中心。"
+ },
+ "te_ls_canada_treaty_ottawa": {
+  "en": "Anglo-Canadian Defense Agreement",
+  "zh": "英加防务协定"
+ },
+ "te_ls_canada_treaty_tt": {
+  "en": "Two days later we sign a defensive pact with Canada for 20 years.",
+  "zh": "两天后，我们与加拿大签订为期20年的共同防御条约。"
+ }
+}

@@ -237,12 +237,21 @@ ww_lend_lease_button = {
 			text = WW_LEND_LEASE_EFFECT_TT
 			te_ll_sign_up = yes
 		}
-		every_interest_group = {
-			limit = { is_interest_group_type = ig_industrialists }
-			add_modifier = {
-				name = ig_approval_positive_modifier
-				days = normal_modifier_time
-				is_decaying = yes
+		# Once while it lasts: ending Lend-Lease and signing again would stack it.
+		if = {
+			limit = {
+				NOT = { has_variable = te_ll_industry_pleased }
+			}
+			every_interest_group = {
+				limit = { is_interest_group_type = ig_industrialists }
+				add_modifier = {
+					name = ig_approval_positive_modifier
+					days = normal_modifier_time
+					is_decaying = yes
+				}
+			}
+			hidden_effect = {
+				set_variable = { name = te_ll_industry_pleased days = normal_modifier_time }
 			}
 		}
 	}
@@ -462,7 +471,7 @@ ww_wartime_rationing_button = {
 			add = 50
 		}
 		if = {
-			limit = { te_prc_runs = yes }
+			limit = { te_prc_sets_war_rationing = yes }
 			multiply = 0
 		}
 	}
@@ -474,7 +483,7 @@ ww_wartime_rationing_button = {
 			is_at_war = yes
 		}
 		trigger_if = {
-			limit = { te_prc_runs = yes }
+			limit = { te_prc_sets_war_rationing = yes }
 			te_prc_worth_holding = yes
 			te_prc_unlocked = yes
 		}
@@ -482,7 +491,7 @@ ww_wartime_rationing_button = {
 
 	effect = {
 		if = {
-			limit = { te_prc_runs = yes }
+			limit = { te_prc_sets_war_rationing = yes }
 			custom_tooltip = {
 				text = te_prc_to_rationing_tt
 				te_prc_choose_stage = { N = 2 }

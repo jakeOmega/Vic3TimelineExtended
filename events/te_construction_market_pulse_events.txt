@@ -113,5 +113,20 @@ te_construction_market_pulse_events.3 = {
 
 	immediate = {
 		te_construction_market_on_weekly_pulse = yes
+		# Megaproject sites build by the week, under either construction setting.
+		every_scope_state = {
+			limit = {
+				OR = {
+					has_building = building_space_elevator_construction_site
+					has_building = building_solar_collector_construction_site
+					has_building = building_orbital_battlestation_construction_site
+					has_building = building_mind_upload_nexus_construction_site
+					has_building = building_antimatter_facility_construction_site
+					has_building = building_nanofabrication_center_construction_site
+					has_building = building_consciousness_network_construction_site
+				}
+			}
+			trigger_event = { id = wonder_events.40 }
+		}
 	}
 }

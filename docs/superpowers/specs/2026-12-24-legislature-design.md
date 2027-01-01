@@ -77,7 +77,7 @@ while a bill runs.
   for five years. A group still enjoying the last deal can't be bought again. *You buy a vote by making a rival stronger
   at the next election.*
 - **Question of Confidence** (once a bill). Government benches +30. If the law passes, up to +10 legitimacy fading over
-  five years: nothing at a success chance of 60% or more when staked, all of it at 20% or less. If it fails or is
+  five years: nothing where the bill's success chance has been 60% or more, all of it where it was never over 20%. If it fails or is
   withdrawn, −15 legitimacy, or the price of dissolving if that is higher, and an election in six months. A bill that
   another change of law made impossible costs nothing.
 - **Dissolve the Chamber.** An election in six months. The younger the chamber, the more it costs: −20 legitimacy on
@@ -95,7 +95,7 @@ Three events, each with a cost on every side:
 
 - **Motion of No Confidence.** Yearly, when government benches hold under 40% of the seats and the count is at least six
   months old: a chance of twice the shortfall in points, a quarter of that under Presidential Republic, and none once an early election is called. Go to the
-  country; hand the government to the largest opposition party, if there is one; or stay on at −15 legitimacy (−5 for a
+  country at −5 legitimacy; hand the government to the largest opposition party, if there is one; or stay on at −15 legitimacy (−5 for a
   president).
 - **Crossing the Floor.** Yearly 20%, in a year no motion is due, for a government group at −5 approval or worse with 5% of the seats: a quarter of
   its bench goes to the largest opposition bench, or pay to keep them, or threaten them (−5 approval).

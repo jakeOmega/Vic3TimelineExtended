@@ -2681,3 +2681,33 @@ edges, because the bubble then builds or drains through the upper half of Stable
 
 The comparison was a scratch harness over `run_once` (not committed). `phase_economy` in the simulator is the shipped
 curve, read from `te_banking_phase_values.txt`; `--tune pre_slide` restores the steps.
+
+## 33. An old population lowers the neutral rate (2027-01-01)
+
+A 2026 test game had the euro area's bank aim for 5% from a 2% start. The formula was working as written: neutral 2.0 +
+core 2.34 + (core 2.34 − 2) = 4.7. The neutral rate is the part that was wrong: 2% above inflation for every modern economy
+(before its growth term), where the central banks' own estimates are well under 1 for the old ones.
+
+`te_mon_ageing_term` takes 0.12 points off for each point of the people aged 65 and over past 10%, up to 2. Shares are the
+UN's for 2026 (`companions/modern_start_2026/data/ages/un_2026.csv`), and the neutral rate includes the growth term at the growth named.
+
+| Country | 65+ | Growth | Neutral before | After | Published |
+|---|---|---|---|---|---|
+| Euro area (Germany's ages) | 23.9% | 1.2% | 1.8 | 0.1 | −0.5 to 0.5, to 1 with the widest models (ECB, early 2025) |
+| Japan | 29.8% | 0.7% | 1.7 | −0.3 | −0.9 to 0.5 (Bank of Japan, March 2026) |
+| United States | 18.5% | 2.3% | 2.1 | 1.1 | 0.5 (New York Fed staff, 2024; the 95% band is −1.5 to over 2) |
+| India | 7.5% | 6.5% | 3.1 | 3.1 | 1.4 to 1.9 (Reserve Bank of India, 2024) |
+
+A century at the last era base (`era_offset=80`), fiat money, 5 points, 200 runs a cell, before / after:
+
+| Country, mandate | Policy rate | Inflation | Crashes a century | Bubble | Recession | Months at the 0% floor |
+|---|---|---|---|---|---|---|
+| United States, dual | 4.2 / 3.1 | 2.0 / 2.0 | 8.1 / 7.6 | 21.6 / 21.5 | 2.0% / 1.7% | 0.7% / 2.2% |
+| Euro area, inflation | 3.9 / 2.2 | 2.0 / 2.0 | 8.6 / 8.4 | 16.9 / 16.6 | 3.0% / 2.6% | 0.4% / 6.2% |
+| Japan, inflation | 3.8 / 1.7 | 2.1 / 2.0 | 9.0 / 8.3 | 17.2 / 16.7 | 3.0% / 2.7% | 0.5% / 12.1% |
+
+**F45. The level of rates moves, the cycle does not.** The stance is the real rate less the neutral rate, so a bank that
+follows its neutral rate down leaves the gap, and with it momentum, bubble pressure and the crash rate, where it was. What
+changes is the rate itself, what the treasury pays while that is above the lenders' floor (which stays on the era base), the
+world rate, and how often a slump meets the 0% floor, where the bank's own asset purchases take over. A dial held by
+hand does feel it: the same rate reads tighter in an old country.

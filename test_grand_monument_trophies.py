@@ -1328,14 +1328,14 @@ class OurMonumentsListTests(unittest.TestCase):
         # (test_grand_monuments_layout.ControlsGateTest pins its gate).
         self.assertRegex(rest, re.escape("gm_mon_row_site = { datacontext = \"[Scope.GetScriptContainer]\" "
                          "visible = \"[NotEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_status_code'), "
-                         "'(CFixedPoint)4' )]\" blockoverride \"mon_where\" { gm_tr_line = { text = \"gm_mon_row_where\" } } "
+                         "'(CFixedPoint)4' )]\" blockoverride \"mon_where\" { gm_row_line = { text = \"gm_mon_row_where\" } } "
                          "blockoverride \"mon_controls\" { flowcontainer = { visible = \"[And( Country.IsLocalPlayer, ")
                          + r"[^\"]*" + re.escape("\" direction = vertical ignoreinvisible = yes minimumsize = { 480 -1 } "
                                                   f"maximumsize = {{ 480 -1 }} {guard} }} }} }} }} }}"))
         decide = squash(strip_comments(raw_block_at(widget, r"(?m)^\ttype te_gm_sec_decisions = flowcontainer \{")))
         self.assertIn("gm_mon_row_site = { datacontext = \"[Scope.GetScriptContainer]\" "
                       "visible = \"[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_status_code'), "
-                      "'(CFixedPoint)4' )]\" blockoverride \"mon_where\" { gm_tr_line = { text = \"gm_mon_row_where\" } } "
+                      "'(CFixedPoint)4' )]\" blockoverride \"mon_where\" { gm_row_line = { text = \"gm_mon_row_where\" } } "
                       f"blockoverride \"mon_controls\" {{}} blockoverride \"mon_choices\" {{ {guard} flowcontainer = {{",
                       decide)
         row = squash(strip_comments(raw_block_at(read(TR_GUI), r"(?m)^\ttype gm_mon_row_site = flowcontainer \{")))

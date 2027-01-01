@@ -475,6 +475,24 @@ te_io_sa_next_room = {
 		value = sr_ai_mission_room_mars
 	}
 }
+# The same, with scope:te_io_o. A member has closed its own program, so its next mission is the one after the agency's. So is that of
+# an outsider that flies further already: it would go back to the agency's. Scope: country, with scope:te_io_o.
+te_io_sa_next_room_with = {
+	value = te_io_sa_next_room
+	if = {
+		limit = {
+			OR = {
+				te_io_outsider = no
+				sr_ai_mission_tier_current >= 2
+			}
+		}
+		value = sr_ai_mission_room_mars
+		if = {
+			limit = { scope:te_io_o.var:te_io_sam <= 1 }
+			value = sr_ai_mission_room_moon
+		}
+	}
+}
 # A tenth of its government's own income, what the AI spends on a mission (sr_ai_mission_share_up).
 te_io_sa_purse = {
 	value = fixed_income
@@ -651,6 +669,10 @@ te_io_sa_k_now = {
 te_io_sa_show_suborbital = {
 	value = 0
 	if = {
+		limit = { has_variable = te_io_sad_suborbital }
+		value = 100
+	}
+	else_if = {
 		limit = { has_variable = te_io_sap_suborbital }
 		value = var:te_io_sap_suborbital
 		multiply = 100
@@ -662,6 +684,10 @@ te_io_sa_show_suborbital = {
 te_io_sa_show_orbital = {
 	value = 0
 	if = {
+		limit = { has_variable = te_io_sad_orbital }
+		value = 100
+	}
+	else_if = {
 		limit = { has_variable = te_io_sap_orbital }
 		value = var:te_io_sap_orbital
 		multiply = 100
@@ -673,6 +699,10 @@ te_io_sa_show_orbital = {
 te_io_sa_show_moon_landing = {
 	value = 0
 	if = {
+		limit = { has_variable = te_io_sad_moon_landing }
+		value = 100
+	}
+	else_if = {
 		limit = { has_variable = te_io_sap_moon_landing }
 		value = var:te_io_sap_moon_landing
 		multiply = 100
@@ -684,6 +714,10 @@ te_io_sa_show_moon_landing = {
 te_io_sa_show_probe = {
 	value = 0
 	if = {
+		limit = { has_variable = te_io_sad_probe }
+		value = 100
+	}
+	else_if = {
 		limit = { has_variable = te_io_sap_probe }
 		value = var:te_io_sap_probe
 		multiply = 100
@@ -695,6 +729,10 @@ te_io_sa_show_probe = {
 te_io_sa_show_mars_landing = {
 	value = 0
 	if = {
+		limit = { has_variable = te_io_sad_mars_landing }
+		value = 100
+	}
+	else_if = {
 		limit = { has_variable = te_io_sap_mars_landing }
 		value = var:te_io_sap_mars_landing
 		multiply = 100
@@ -710,6 +748,23 @@ te_io_sa_pay_now = {
 		limit = { has_variable = te_io_sau }
 		value = var:te_io_sau
 	}
+}
+# What our share and twice it would come to a week at the present rate, for the two buttons.
+te_io_sa_share_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_vo
+			var:te_io_vo = { has_variable = te_io_sar }
+		}
+		value = gdp
+		divide = 52000
+		multiply = var:te_io_vo.var:te_io_sar
+	}
+}
+te_io_sa_double_now = {
+	value = te_io_sa_share_now
+	multiply = 2
 }
 te_io_sa_back_now = {
 	value = 0

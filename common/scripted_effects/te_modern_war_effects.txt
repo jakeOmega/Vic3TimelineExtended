@@ -108,9 +108,12 @@ te_mw_weigh_sides = {
 	set_local_variable = { name = te_mw_theirs value = 0 }
 	every_scope_war = {
 		every_war_participant = {
+			# A country that shares two wars with us counts once.
 			limit = {
 				NOT = { this = scope:te_mw_me }
+				NOT = { is_in_list = te_mw_weighed }
 			}
+			add_to_temporary_list = te_mw_weighed
 			if = {
 				limit = { has_war_with = scope:te_mw_me }
 				change_local_variable = { name = te_mw_theirs add = army_power_projection }

@@ -1,8 +1,9 @@
 ﻿# Country scope: whose ruler has which title (common/government_types/00_te_late_start_government_types.txt)
 
 # What vanilla asks of nearly every monarchy's type
+# A Social Monarchy keeps its titles, as vanilla's own do
 te_late_start_crowned = {
-	has_law = law_type:law_monarchy
+	country_has_monarchy_law = yes
 	NOT = { has_law_or_variant = law_type:law_technocracy }
 	NOT = { is_subject_type = subject_type_crown_land }
 	has_gov_regency = no
@@ -28,7 +29,8 @@ te_late_start_british_governor = {
 	}
 }
 
-# The events seat Nkrumah or Danquah, Tunku Abdul Rahman, Senanayake and Aung San: heads of government under a monarch who isn't shown
+# The events seat Nkrumah or Danquah, Tunku Abdul Rahman, Senanayake and Aung San: heads of government under a monarch who isn't shown.
+# Ceylon and Burma have theirs only once they are free: as dominions they keep a governor general
 te_late_start_led_by_premier = {
 	OR = {
 		AND = {
@@ -37,8 +39,13 @@ te_late_start_led_by_premier = {
 		}
 		c:GHA ?= this
 		c:MLY ?= this
-		c:CEY ?= this
-		c:BUR ?= this
+		AND = {
+			OR = {
+				c:CEY ?= this
+				c:BUR ?= this
+			}
+			is_subject = no
+		}
 	}
 	te_late_start_british_governor = no
 }
@@ -104,8 +111,26 @@ te_late_start_led_by_president = {
 }
 
 te_late_start_led_by_occupier = {
+	OR = {
+		c:SKO ?= this
+		c:NKO ?= this
+		c:GSV ?= this
+	}
+	te_late_start_stand_in_rules = yes
+}
+
+# The ruler of January 1, 1946 is a regent, a lieutenant or an occupier's general, and still there. The types ask for a variable and not for
+# the person, because history gives a country its laws, and so its type, before it has a ruler
+te_late_start_stand_in_rules = {
+	NOT = { has_variable = te_late_start_stand_in_gone }
+}
+
+te_late_start_has_stand_in = {
 	ruler ?= {
 		OR = {
+			has_template = te_late_start_GRE_archbishop_damaskinos
+			has_template = te_late_start_BEL_prince_charles
+			has_template = te_late_start_ITA_prince_umberto
 			has_template = te_late_start_SKO_john_r_hodge
 			has_template = te_late_start_NKO_ivan_chistyakov
 			has_template = te_late_start_GSV_vasily_sokolovsky

@@ -115,9 +115,9 @@ A locked good still has capacity and its bookkeeping variables, but its rate sta
 | 1 | Storing | Configured intake applied in full |
 | 2 | Releasing | Configured release applied in full |
 | 3 | Storing | Clipped by the hub's weekly flow cap |
-| 4 | Releasing | Clipped by the hub's weekly flow cap |
+| 4 | Releasing | Clipped by the hub's weekly flow cap (not reached while every caller clamps first) |
 | 5 | Blocked | Stockpile at capacity |
-| 6 | Blocked | Stockpile empty with a release configured |
+| 6 | Blocked | Stockpile empty: a release is configured, or the last tick ran it dry |
 | 7 | Blocked | Hub understaffed (occupancy below 100%) |
 | 8 | Blocked | No Strategic Reserve Hub |
 
@@ -127,7 +127,7 @@ Both variables are **save-safe**: absent on a save made before the widget existe
 
 Two precedence details worth knowing, both consequences of `st_res_clamp_stockpiles_effect` driving the configured rate to 0 once a stockpile hits a bound:
 - **Full** accepts `rate >= 0`, not `rate > 0`. Otherwise a full reserve would report *Idle* the tick after the auto-clamp fires.
-- **Empty** deliberately keeps `rate < 0`. A stockpile that is empty *and* unconfigured is genuinely idle; the row tooltip still says it is empty.
+- **Empty** takes `rate < 0`, or a rate of 0 with `last_delta < 0`: the clamp has already zeroed the release of a stockpile that ran dry this week. After that week a stockpile that is empty *and* unconfigured is genuinely idle; the row tooltip still says it is empty.
 
 `st_res_init_effect` defaults stored amounts and signed rates to 0, `st_res_adjust_step_tier` to 1, and the hub caches to 0. `st_res_reset_vars_effect` zeros the same live vars when a foreign power captures the country's last hub (§2). Display-mode text is derived on demand in [common/customizable_localization/st_res_custom_loc.txt](../../common/customizable_localization/st_res_custom_loc.txt), so the live system no longer keeps persistent `sr_<good>_mode` variables.
 
@@ -137,7 +137,10 @@ Two precedence details worth knowing, both consequences of `st_res_clamp_stockpi
 
 1. Adds `sr_<good>_weekly_delta`.
 2. Clamps to `[0, sr_<good>_capacity]`.
-3. Rebuilds the hub's transient flow modifiers so market input/output stays aligned with the stored country vars.
+3. Clamps the rates to the flow cap, the stock and the room left (`st_res_clamp_stockpiles_effect`).
+4. Rebuilds the hub's transient flow modifiers and books the sales income (`st_res_refresh_hub_flow_effect`), so market input/output and income follow the stored country vars.
+
+**The clamp always runs before the refresh**, here and in every button and policy press: the refresh prices and orders whatever the rate reads. Until 2027-01-01 the order was the reverse, and a step of 1,000 with one unit in stock was paid for 1,000. `test_strategic_reserve_lifecycle.py` pins the order.
 
 With no hub it does none of this: each good's net movement is 0 and its status 8 (Blocked, no hub), and the policy tick still runs so the price averages keep tracking (§6).
 
@@ -362,7 +365,7 @@ One interaction to know: the hub buys enough to replace decay even at a configur
 
 Automation has exactly one path to a configured rate: `st_res_apply_rate_target_base`. It writes `st_res_<good>_rate` and then applies the same two clamps `st_res_clamp_stockpiles_effect` applies — the hub's signed weekly flow cap, and the remaining storage room / remaining stockpile — which are the same bounds the manual +/− buttons are gated on. Everything downstream therefore applies to an automated lane exactly as to a hand-driven one: the flow cap, hub throughput, staffing, capacity, decay, the per-good tech unlocks, and the cost of the goods themselves. **Automation creates no goods and bypasses no bookkeeping**, and there are no new money effects anywhere in the feature.
 
-Order inside the weekly pulse matters and is deliberate: last week's movement is booked first (`st_res_apply_weekly_good_effect`), then the price average advances and the policy re-decides (`st_res_policy_tick_good_effect`), then the existing shared refresh/clamp tail runs **once**. The evaluator rewrites the rate unconditionally every tick, which is what makes it immune to the auto-clamp having zeroed that rate at a stockpile bound last week.
+Order inside the weekly pulse matters and is deliberate: last week's movement is booked first (`st_res_apply_weekly_good_effect`), then the price average advances and the policy re-decides (`st_res_policy_tick_good_effect`), then the shared clamp/refresh tail runs **once**. The evaluator rewrites the rate unconditionally every tick, which is what makes it immune to the auto-clamp having zeroed that rate at a stockpile bound last week.
 
 #### Manual takeover
 
@@ -475,7 +478,7 @@ Reserve policies close that second gap without giving the AI a UI path. `st_res_
 
 | Stance (`st_res_ai_stance`) | When | Military goods |
 |---|---|---|
-| 1 Stockpile | `st_res_ai_wants_stockpile`: not in default, not taking loans, and either already stockpiling or holding at least `st_res_ai_stockpile_min_reserves` (25%) of its gold reserves' limit | Stockpile policy on the Stockpile preset: buy at or below +5%, sell above +20% at war |
+| 1 Stockpile | `st_res_ai_wants_stockpile`: not in default, not taking loans, and either already stockpiling or with a weekly surplus and holding at least `st_res_ai_stockpile_min_reserves` (25%) of its gold reserves' limit | Stockpile policy on the Stockpile preset: buy at or below +5%, sell above +20% at war |
 | 2 Stabilize (absent reads as 2) | otherwise | Stabilize Prices on Conservative, where seeding put them |
 
 Grain, chemicals and conductive metals stay on Stabilize Prices on Conservative throughout. Starting to stockpile needs money in hand, carrying on only needs no borrowing, so a treasury near the line does not flip the stance week to week. The goods are rewritten only when the stance changes, so a settled AI pays a trigger and a comparison a week; each change logs a `TE_ST_RES:` line. A locked good is set too, ready for the week it unlocks (the evaluator treats it as Manual until then).
