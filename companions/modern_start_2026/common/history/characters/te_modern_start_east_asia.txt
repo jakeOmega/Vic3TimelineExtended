@@ -18,8 +18,8 @@ CHARACTERS = {
 		create_character = { template = te_modern_start_LAO_sonexay_siphandone }
 	}
 	c:MGL ?= {
-		create_character = { template = te_modern_start_MGL_ukhnaagiin_khurelsukh }
-		create_character = { template = te_modern_start_MGL_gombojavyn_zandanshatar }
+		create_character = { template = te_modern_start_MGL_khurelsukh_ukhnaagiin }
+		create_character = { template = te_modern_start_MGL_zandanshatar_gombojavyn }
 	}
 	c:NKO ?= {
 		create_character = { template = te_modern_start_NKO_jong_un_kim }
