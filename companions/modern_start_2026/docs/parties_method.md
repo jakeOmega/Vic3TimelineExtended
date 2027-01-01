@@ -42,6 +42,9 @@ keep the main mod's names.
   Cambodia, Chad, DR Congo, Egypt, Ethiopia, Uzbekistan and Western Sahara. `TE_SELF_CHECK OK|BROKEN modern_start_one_party`.
 - While the game loads, vanilla's one-party law logs `set_only_legal_party_from_ig effect [ Invalid target interestgroup ]` once for
   each one-party state, because history sets laws before there are rulers. It does no harm: the lines above name the party.
+- The Elections map shows the US's Republicans red and its Democrats blue (`te_el_red_blue`, set in `extra_history.txt`), and
+  Britain's Conservatives blue, Liberal Democrats amber, Scottish National Party yellow and Reform UK turquoise
+  (`te_el_british_colors`); Labour and the Greens already had their own. The politics panel can't: a party type has one color, the same in every country.
 - **All this ends on January 1, 2036.** The names stay, and the groups choose for themselves.
 - With the check on the rulers, `TE_SELF_CHECK OK|BROKEN modern_start_parties`, and a `TE_MODERN_START stray` line for each group that
   is still elsewhere.
