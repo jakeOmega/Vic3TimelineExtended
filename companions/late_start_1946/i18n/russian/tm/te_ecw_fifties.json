@@ -1229,7 +1229,7 @@
  },
  "te_ecw_tt_austria_given_up": {
   "en": "When the occupation ends, we lose Austria's monthly payments and this:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nIf we lead a power bloc, it loses this:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]",
-  "ru": "Когда оккупация закончится, мы потеряем ежемесячные выплаты Австрии и следующее:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nЕсли мы возглавляем силовой блок, он потеряет следующее:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]"
+  "ru": "Когда оккупация закончится, мы потеряем ежемесячные выплаты Австрии и следующее:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nЕсли мы возглавляем блок государств, он потеряет следующее:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]"
  },
  "te_ecw_tt_austria_neutral": {
   "en": "We stay out of every bloc of the great powers.",
@@ -1241,7 +1241,7 @@
  },
  "te_ecw_tt_austria_occupied": {
   "en": "The occupation goes on. We keep Austria's monthly payments and this:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nIf we lead a power bloc, it keeps this:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]\\nAustria still can't join a power bloc or an alliance. For two years it also has:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]\\nWhile we stay, tension with the United States settles #b 5#! points higher. We will be asked again in about two years.",
-  "ru": "Оккупация продолжается. Мы сохраняем ежемесячные выплаты Австрии и следующее:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nЕсли мы возглавляем силовой блок, он сохраняет следующее:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]\\nАвстрия по-прежнему не может вступить ни в силовой блок, ни в союз. Два года она также имеет:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]\\nПока мы остаёмся, напряжённость с Соединёнными Штатами держится на #b 5#! пунктов выше. Примерно через два года нас спросят снова."
+  "ru": "Оккупация продолжается. Мы сохраняем ежемесячные выплаты Австрии и следующее:\\n[GetStaticModifier('te_ecw_zone_in_austria').GetDesc]\\nЕсли мы возглавляем блок государств, он сохраняет следующее:\\n[GetStaticModifier('te_ecw_road_to_vienna').GetDesc]\\nАвстрия по-прежнему не может вступить ни в блок государств, ни в союз. Два года она также имеет:\\n[GetStaticModifier('te_ecw_still_occupied').GetDesc]\\nПока мы остаёмся, напряжённость с Соединёнными Штатами держится на #b 5#! пунктов выше. Примерно через два года нас спросят снова."
  },
  "te_ecw_tt_austria_offer": {
   "en": "Austria is free to decide where it stands.",
@@ -1321,7 +1321,7 @@
  },
  "te_ecw_tt_occupation_ends": {
   "en": "The occupation ends. We stop paying the Soviet Union each month. We may join power blocs and alliances again.",
-  "ru": "Оккупация заканчивается. Мы больше не платим Советскому Союзу каждый месяц. Мы снова можем вступать в силовые блоки и союзы."
+  "ru": "Оккупация заканчивается. Мы больше не платим Советскому Союзу каждый месяц. Мы снова можем вступать в блоки государств и союзы."
  },
  "te_ecw_tt_oil_boycott": {
   "en": "Until the quarrel is settled, Iran has:\\n[GetStaticModifier('te_ecw_oil_boycott').GetDesc]\\nand we have:\\n[GetStaticModifier('te_ecw_abadan_lost').GetDesc]",

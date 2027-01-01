@@ -194,6 +194,9 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   Philippines, Burma and Ceylon on their real dates, with other answers than history's.
   [docs/independence_method.md](docs/independence_method.md) has the dates, the answers and what follows.
   The `te_ls_canada` files do the same for Canada in December 1949, and sell what it can't use to the United States.
+- The `te_ls_terms` and `te_ls_india` files ask those others decided about before the decision: France and Britain about their zones in
+  1949, West Germany about its industry, and British India about partition. [docs/cold_war_method.md](docs/cold_war_method.md) and
+  [docs/asia_method.md](docs/asia_method.md) have the answers and the AI's weights.
 - The `te_meaf46` files: the Middle East and Africa to 1962, with the war of 1948, Egypt's officers and the canal base,
   Libya, apartheid, the Gold Coast, Kenya, Tunisia, Morocco and the war in Algeria.
   [docs/middle_east_africa_method.md](docs/middle_east_africa_method.md) has the events, the AI's weights and the sources.

@@ -1,0 +1,70 @@
+{
+ "RULER_TITLE_TE_LATE_START_ADMINISTRATOR": {
+  "en": "Administrator",
+  "de": "Verwalter"
+ },
+ "RULER_TITLE_TE_LATE_START_CROWN_PRINCESS": {
+  "en": "Crown Princess",
+  "de": "Kronprinzessin"
+ },
+ "RULER_TITLE_TE_LATE_START_DEPUTY": {
+  "en": "Deputy Prime Minister",
+  "de": "Stellvertretender Premierminister"
+ },
+ "RULER_TITLE_TE_LATE_START_DESIGNATE": {
+  "en": "Governor-General Designate",
+  "de": "Designierter Generalgouverneur"
+ },
+ "RULER_TITLE_TE_LATE_START_GOVERNOR_DESIGNATE": {
+  "en": "Governor Designate",
+  "de": "Designierter Gouverneur"
+ },
+ "RULER_TITLE_TE_LATE_START_HIGH_COMMISSIONER": {
+  "en": "High Commissioner",
+  "de": "Hochkommissar"
+ },
+ "RULER_TITLE_TE_LATE_START_LIEUTENANT": {
+  "en": "Lieutenant of the Realm",
+  "de": "Statthalter des Königreichs"
+ },
+ "gov_te_late_start_emirate_desc": {
+  "en": "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_EMIR|q$')], under the protection of a greater power.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "de": "Dies ist eine [concept_government_type], bei der die Macht vor allem bei [Concept('concept_ruler','$RULER_TITLE_EMIR|q$')] liegt, unter dem Schutz einer größeren Macht.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_international_zone": {
+  "en": "International Zone",
+  "de": "Internationale Zone"
+ },
+ "gov_te_late_start_international_zone_desc": {
+  "en": "This is a [concept_government_type] set up by treaty. An [Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_ADMINISTRATOR|q$')] runs it for the powers that signed.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "de": "Dies ist eine [concept_government_type], die durch Vertrag geschaffen wurde. Ein [Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_ADMINISTRATOR|q$')] verwaltet sie für die Unterzeichnermächte.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_lieutenancy": {
+  "en": "Lieutenancy",
+  "de": "Statthalterschaft"
+ },
+ "gov_te_late_start_lieutenancy_desc": {
+  "en": "This is a [concept_government_type] where a [Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_LIEUTENANT|q$')] holds the powers of a king who has withdrawn, while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "de": "Dies ist eine [concept_government_type], bei der ein [Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_LIEUTENANT|q$')] die Befugnisse eines Königs ausübt, der sich zurückgezogen hat, während [Concept('concept_votes','$concept_voting|q$')] und eine Verfassung über die [Concept('concept_law','$concept_laws|q$')] bestimmen.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_premiership_desc": {
+  "en": "This is a [concept_government_type] with a monarch in name, or a throne left empty. The [concept_country] is led by its [Concept('concept_ruler','$RULER_TITLE_PRIME_MINISTER|q$')], while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "de": "Dies ist eine [concept_government_type] mit einem Monarchen dem Namen nach oder einem leeren Thron. [Concept('concept_country','Das Land')] wird von seinem [Concept('concept_ruler','$RULER_TITLE_PRIME_MINISTER|q$')] geführt, während [Concept('concept_votes','$concept_voting|q$')] und eine Verfassung über die [Concept('concept_law','$concept_laws|q$')] bestimmen.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_realm": {
+  "en": "Commonwealth Realm",
+  "de": "Commonwealth-Königreich"
+ },
+ "gov_te_late_start_realm_desc": {
+  "en": "This is a [concept_government_type] that shares its monarch with Great Britain. A [Concept('concept_ruler','$RULER_TITLE_GOVERNOR_GENERAL|q$')] stands in for the monarch as [concept_head_of_state], while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "de": "Dies ist eine [concept_government_type], die ihren Monarchen mit Großbritannien teilt. Ein [Concept('concept_ruler','$RULER_TITLE_GOVERNOR_GENERAL|q$')] vertritt den Monarchen als [concept_head_of_state], während [Concept('concept_votes','$concept_voting|q$')] und eine Verfassung über die [Concept('concept_law','$concept_laws|q$')] bestimmen.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_self_governing_colony": {
+  "en": "Self-Governing Colony",
+  "de": "Selbstverwaltete Kolonie"
+ },
+ "gov_te_late_start_self_governing_colony_desc": {
+  "en": "This is a [concept_government_type] that runs its own affairs under the British Crown. A [Concept('concept_ruler','$RULER_TITLE_GOVERNOR|q$')] sent from London is the [concept_head_of_state], while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "de": "Dies ist eine [concept_government_type], die unter der britischen Krone ihre Angelegenheiten selbst regelt. Ein aus London entsandter [Concept('concept_ruler','$RULER_TITLE_GOVERNOR|q$')] ist das [concept_head_of_state], während [Concept('concept_votes','$concept_voting|q$')] und eine Verfassung über die [Concept('concept_law','$concept_laws|q$')] bestimmen.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ }
+}

@@ -23611,6 +23611,362 @@
   "en": "Inside Our Networks",
   "ru": "Внутри наших сетей"
  },
+ "te_annals.1.a": {
+  "en": "Those without children will pay a little more.",
+  "ru": "Бездетные будут платить чуть больше."
+ },
+ "te_annals.1.b": {
+  "en": "If we want children, we can help to feed them.",
+  "ru": "Если нам нужны дети, мы можем помочь их прокормить."
+ },
+ "te_annals.1.c": {
+  "en": "Leave their bedrooms alone.",
+  "ru": "Оставьте их спальни в покое."
+ },
+ "te_annals.1.d": {
+  "en": "The country is short of people, and the newspapers have found someone to blame: the bachelor, and the couple who never got around to it. A bill before us would take a share of the wages of every grown man and married woman without a child, and stop taking it on the day one is born. The Treasury likes it. We could also pay families to have more children, which costs money, or decide that this is nobody's business.",
+  "ru": "Стране не хватает людей, и газеты нашли виноватых: холостяка и пару, у которой всё руки не доходили. Перед нами законопроект, по которому у каждого взрослого мужчины и замужней женщины без детей будут удерживать часть заработка и перестанут в тот день, когда родится ребёнок. Казначейству это нравится. Мы могли бы также платить семьям за то, чтобы детей было больше, что стоит денег, или решить, что это никого не касается."
+ },
+ "te_annals.1.f": {
+  "en": "Letters received at the ministry since the bill was printed:\\n- A man of 44 asks if a long engagement counts. His has lasted nineteen years.\\n- A woman of 45 asks whether the tax ends on her birthday or the day after.\\n- Two brothers keep their widowed mother, and want her entered as a dependent.\\n- A couple whose son died in the spring ask which line of the form is theirs.\\n- A schoolteacher has thirty-one children from eight until three, and encloses their names.\\n- A landlord would like to see the list of those who apply.",
+  "ru": "Письма, полученные министерством после обнародования законопроекта:\\n- Мужчина 44 лет спрашивает, считается ли долгая помолвка. Его помолвка длится девятнадцать лет.\\n- Женщина 45 лет спрашивает, прекращается ли налог в день её рождения или на следующий.\\n- Двое братьев содержат овдовевшую мать и просят записать её иждивенкой.\\n- Супруги, чей сын умер весной, спрашивают, какая строка в бланке — их.\\n- У школьной учительницы с восьми до трёх тридцать один ребёнок, и она прилагает их имена.\\n- Один домовладелец хотел бы видеть список подавших заявления."
+ },
+ "te_annals.1.t": {
+  "en": "A Tax on the Childless",
+  "ru": "Налог на бездетность"
+ },
+ "te_annals.10.a": {
+  "en": "Everyone picks from our list, in our language.",
+  "ru": "Все выбирают из нашего списка, на нашем языке."
+ },
+ "te_annals.10.b": {
+  "en": "Any name they like, in any language they speak.",
+  "ru": "Любое имя, какое захотят, на любом языке, на котором говорят."
+ },
+ "te_annals.10.c": {
+  "en": "They have always known who they are.",
+  "ru": "Они и так всегда знали, кто они такие."
+ },
+ "te_annals.10.d": {
+  "en": "Most of our people have a name of their own and no other. In a large town there may be four hundred men whom the tax office can tell apart only by their fathers, their trades or their limps. The registrars want a law that gives every family two years to choose a surname and hand it down. They would also like to say what a proper name sounds like. Those who speak another language at home have noticed that part.",
+  "ru": "У большинства наших людей есть только собственное имя, и никакого другого. В большом городе может найтись четыреста мужчин, которых налоговое ведомство различает лишь по отцам, ремёслам или хромоте. Регистраторы хотят закон, дающий каждой семье два года, чтобы выбрать фамилию и передавать её по наследству. Они также не прочь указать, как должна звучать приличная фамилия. Те, кто дома говорит на другом языке, это место заметили."
+ },
+ "te_annals.10.f": {
+  "en": "A registrar writes to the district office.\\n\\\"I have done eleven villages and send you the lists. In the first the headman chose for everybody, and there are now sixty families called Headman. In the third they asked me for ideas, and I regret to say that I was hungry. You will find Bread, Plum, Goat and two kinds of Onion. One old man wished to be called what his wife calls him. I have left the space empty and would be glad of advice.\\\"",
+  "ru": "Регистратор пишет в окружную контору.\\n«Я обошёл одиннадцать деревень и посылаю вам списки. В первой староста выбрал за всех, и теперь там шестьдесят семей по фамилии Староста. В третьей попросили меня подсказать, и, к сожалению, должен сказать, что я был голоден. Вы найдёте там Хлеба, Сливу, Козу и два сорта Лука. Один старик пожелал называться так, как зовёт его жена. Я оставил место пустым и буду рад совету»."
+ },
+ "te_annals.10.t": {
+  "en": "Everyone Needs a Surname",
+  "ru": "Каждому нужна фамилия"
+ },
+ "te_annals.11.a": {
+  "en": "Raise our flag on it, birds and all.",
+  "ru": "Поднять над ним наш флаг, вместе с птицами и всем прочим."
+ },
+ "te_annals.11.b": {
+  "en": "Pay [SCOPE.sCountry('te_annals_rival').GetName] for the right to dig.",
+  "ru": "Заплатить стране [SCOPE.sCountry('te_annals_rival').GetName] за право копать."
+ },
+ "te_annals.11.c": {
+  "en": "It is theirs. Let them have it.",
+  "ru": "Он их. Пусть забирают."
+ },
+ "te_annals.11.d": {
+  "en": "A captain has come home with a sack of gray powder from an island where nobody lives except birds. It is their droppings, many meters deep, and there is hardly a better fertilizer to be had. He asks us to declare the island ours, so that no one can chase his men off it. [SCOPE.sCountry('te_annals_rival').GetName] says that the island is its own. We could take it, or buy the digging rights, or tell the captain to look for other birds.",
+  "ru": "Капитан вернулся домой с мешком серого порошка с острова, где никто не живёт, кроме птиц. Это их помёт, слоем во много метров, и лучшего удобрения почти не найти. Капитан просит объявить остров нашим, чтобы никто не мог прогнать оттуда его людей. Страна [SCOPE.sCountry('te_annals_rival').GetName] говорит, что остров принадлежит ей. Мы могли бы занять его, купить право копать или велеть капитану искать других птиц."
+ },
+ "te_annals.11.f": {
+  "en": "Report of the ship's surgeon on the island.\\n1. It can be smelled before it can be seen.\\n2. It is about a mile long. I walked around it in an hour with a cloth over my face.\\n3. Nothing grows. There is no water. The men who dig would have to be brought everything, including the wish to stay.\\n4. The birds do not move aside.\\n5. I brought some of it home and put it on my wife's roses. She says I may go again.",
+  "ru": "Отчёт судового врача об острове.\\n1. Его чуешь раньше, чем видишь.\\n2. Длиной он около мили. Я обошёл его за час, закрыв лицо тряпкой.\\n3. Ничего не растёт. Воды нет. Копателям придётся привозить всё, включая желание остаться.\\n4. Птицы не уступают дорогу.\\n5. Я привёз немного домой и посыпал им розы жены. Она говорит, что я могу ехать снова."
+ },
+ "te_annals.11.t": {
+  "en": "An Island of Droppings",
+  "ru": "Остров из помёта"
+ },
+ "te_annals.12.a": {
+  "en": "Leave it alone. It has never done any harm.",
+  "ru": "Оставить в покое. Она никому не сделала зла."
+ },
+ "te_annals.12.b": {
+  "en": "All of it is ours, and always was.",
+  "ru": "Она вся наша и всегда была нашей."
+ },
+ "te_annals.12.c": {
+  "en": "Draw the line through the middle, and pay for the mine.",
+  "ru": "Провести границу посередине и заплатить за рудник."
+ },
+ "te_annals.12.d": {
+  "en": "Between us and Belgium lies a village that belongs to neither. When the border was drawn nobody would give up its zinc mine, so it was left out, with a mayor, one policeman and a few hundred families who pay hardly any tax. It was meant to last for a year or two. The mine has less in it every year, and young men who don't care to be soldiers have been moving in. Officials on both sides ask whether it is time to settle the matter.",
+  "ru": "Между нами и Бельгией лежит деревня, не принадлежащая ни той, ни другой стороне. Когда проводили границу, никто не хотел уступить цинковый рудник, и деревню оставили за чертой — с мэром, одним полицейским и несколькими сотнями семей, почти не платящих налогов. Предполагалось, что так будет год или два. Руды в руднике с каждым годом всё меньше, а туда переселяются молодые люди, не желающие идти в солдаты. Чиновники с обеих сторон спрашивают, не пора ли решить дело."
+ },
+ "te_annals.12.f": {
+  "en": "\\\"How do you arrest a man there?\\\"\\n\\\"You ask the policeman.\\\"\\n\\\"And if he won't?\\\"\\n\\\"Then you wait until the man goes to the shop. The shop is ours.\\\"\\n\\\"Whose law do they have?\\\"\\n\\\"The French Emperor's. Nobody has given them a newer one.\\\"\\n\\\"And what do they want to be?\\\"\\n\\\"The doctor wants them to have a country of their own, with a language that he learned from a book. The others would like to be left as they are.\\\"",
+  "ru": "«Как там арестовать человека?»\\n«Попросить полицейского».\\n«А если он не станет?»\\n«Тогда ждёшь, пока тот человек пойдёт в лавку. Лавка наша».\\n«По какому закону они живут?»\\n«По закону французского императора. Поновее им никто не дал».\\n«А кем они хотят быть?»\\n«Доктор хочет, чтобы у них была своя страна с языком, который он выучил по книжке. Остальные хотели бы, чтобы их оставили как есть»."
+ },
+ "te_annals.12.t": {
+  "en": "The Village Nobody Owned",
+  "ru": "Ничейная деревня"
+ },
+ "te_annals.13.a": {
+  "en": "Every car goes behind a man with a red flag.",
+  "ru": "Перед каждым автомобилем идёт человек с красным флагом."
+ },
+ "te_annals.13.b": {
+  "en": "Let them drive. The horses will get used to it.",
+  "ru": "Пусть ездят. Лошади привыкнут."
+ },
+ "te_annals.13.c": {
+  "en": "Number plates, a license, and a limit on their speed.",
+  "ru": "Номерные знаки, права и ограничение скорости."
+ },
+ "te_annals.13.d": {
+  "en": "There are motorcars on the roads now, a few hundred of them, and there have been complaints. Horses bolt. Hens die. The railway companies and the coachmen ask us for a law they have admired elsewhere. Each car would keep to a walking pace, and a man on foot would go ahead of it with a red flag. The car makers say that nobody will buy a machine that has to follow a man. Some officials suggest number plates and a speed limit.",
+  "ru": "На дорогах появились автомобили, уже несколько сотен, и на них жалуются. Лошади несут. Куры гибнут. Железнодорожные компании и извозчики просят у нас закона, которым они восхищались в других краях. Каждая машина должна будет ехать шагом, а впереди неё пойдёт человек с красным флагом. Производители автомобилей говорят, что никто не купит машину, которая вынуждена тащиться за человеком. Некоторые чиновники предлагают номерные знаки и ограничение скорости."
+ },
+ "te_annals.13.f": {
+  "en": "Statement of Constable 41.\\nAt ten past four I saw a motorcar come down the hill at what I took to be fifteen miles an hour. I raised my hand. The driver raised his. I pursued on foot as far as the bridge, and then borrowed the baker's bicycle. I found the car stopped at the ford with two hens on the seat. The driver said that they had got in by themselves. He asked me to push. I did push, and it went.",
+  "ru": "Объяснение констебля № 41.\\nВ десять минут пятого я увидел, как с горы спускается автомобиль на скорости, как мне показалось, в пятнадцать миль в час. Я поднял руку. Водитель поднял свою. Я преследовал его пешком до моста, а затем позаимствовал у булочника велосипед. Машину я нашёл стоящей у брода с двумя курами на сиденье. Водитель сказал, что они сели сами. Он попросил меня подтолкнуть. Я подтолкнул, и машина уехала."
+ },
+ "te_annals.13.t": {
+  "en": "A Man With a Red Flag",
+  "ru": "Человек с красным флагом"
+ },
+ "te_annals.14.a": {
+  "en": "All of us, on one night, at five in the morning.",
+  "ru": "Всем разом, в одну ночь, в пять утра."
+ },
+ "te_annals.14.b": {
+  "en": "Ask the voters first, and do as they say.",
+  "ru": "Сначала спросить избирателей и сделать, как они скажут."
+ },
+ "te_annals.14.c": {
+  "en": "The left will do. Paint arrows at the border.",
+  "ru": "Левая сторона сойдёт. Нарисовать стрелки на границе."
+ },
+ "te_annals.14.d": {
+  "en": "We drive on the left. Our neighbors drive on the right, and where the roads meet, everyone has to change over and some forget. Most of the cars sold here have the wheel on the wrong side for our roads, so nobody can see around a truck. The road engineers want us to change in a single night. Every sign, bus door and tram stop would have to be moved. Most voters, if asked, would say that the left has always been good enough.",
+  "ru": "Мы ездим по левой стороне. Соседи ездят по правой, и там, где дороги встречаются, всем приходится перестраиваться, а кое-кто забывает. У большинства продаваемых здесь машин руль не с той стороны для наших дорог, так что из-за грузовика ничего не видно. Дорожные инженеры хотят, чтобы мы перешли в одну ночь. Каждый знак, дверь автобуса и трамвайную остановку придётся перенести. Большинство избирателей, если их спросить, сказали бы, что левая сторона всегда всех устраивала."
+ },
+ "te_annals.14.f": {
+  "en": "Notice to everyone who uses the roads.\\nAt one o'clock all cars leave the roads, except ambulances and the trucks with the signs. At ten to five everything stops where it is. It then crosses slowly to the other side and waits. At five it may go on. Drivers are asked not to be clever. Cows that are walked to milking along a public road should be walked on the other side too, and may take some days to agree.",
+  "ru": "Объявление для всех, кто пользуется дорогами.\\nВ час ночи все машины покидают дороги, кроме санитарных карет и грузовиков со знаками. Без десяти пять всё останавливается там, где оно есть. Затем медленно переезжает на другую сторону и ждёт. В пять можно ехать дальше. Водителей просят не умничать. Коров, которых водят на дойку по общественной дороге, тоже следует водить по другой стороне, и на то, чтобы они согласились, может уйти несколько дней."
+ },
+ "te_annals.14.t": {
+  "en": "Everyone to the Right",
+  "ru": "Все направо"
+ },
+ "te_annals.15.a": {
+  "en": "Let their advisers in, and open the files.",
+  "ru": "Впустить их советников и открыть им дела."
+ },
+ "te_annals.15.b": {
+  "en": "The officials they name will go. We will do the rest ourselves.",
+  "ru": "Названные ими чиновники уйдут. Остальное сделаем сами."
+ },
+ "te_annals.15.c": {
+  "en": "No foreigner will tell us how our people work.",
+  "ru": "Никакой иностранец не будет указывать нам, как трудиться нашим людям."
+ },
+ "te_annals.15.d": {
+  "en": "Three strangers spent four months in our country for the United Nations, and their report has been printed. It says that people here are held to labor they can't leave, and that officials take money for handing them over. It names the officials. It gives the price of a man. Newspapers abroad have copied out the worst pages. The commission wants foreign advisers in our ministries, and some governments hint that they would stop knowing us if we refuse.",
+  "ru": "Трое чужестранцев провели в нашей стране четыре месяца по поручению Организации Объединённых Наций, и их доклад напечатан. В нём сказано, что людей здесь держат на работах, с которых они не могут уйти, и что чиновники берут деньги за то, что их поставляют. Чиновники названы поимённо. Указано, сколько стоит человек. Заграничные газеты перепечатали самые скверные страницы. Комиссия хочет посадить в наши министерства иностранных советников, а некоторые правительства намекают, что перестанут нас знать, если мы откажемся."
+ },
+ "te_annals.15.f": {
+  "en": "From the evidence, witness 31.\\n\\\"The soldiers came to the village and told the chief they wanted twelve. We hid in the swamp for two days. Then they took the chief, and his brother asked us to come out. We walked for six days. I was told it was for a road. I worked on a farm for a man I never saw. It was fourteen months. When I came home they asked me for the tax for the year I was away.\\\"",
+  "ru": "Из показаний, свидетель 31.\\n«Солдаты пришли в деревню и сказали вождю, что им нужно двенадцать человек. Мы два дня прятались в болоте. Тогда они забрали вождя, и его брат попросил нас выйти. Мы шли шесть дней. Мне сказали, что это на дорогу. Я работал на ферме у человека, которого ни разу не видел. Четырнадцать месяцев. Когда я вернулся домой, с меня потребовали налог за тот год, что меня не было»."
+ },
+ "te_annals.15.t": {
+  "en": "The Commission's Report",
+  "ru": "Доклад комиссии"
+ },
+ "te_annals.2.a": {
+  "en": "Those who still have a house will help those who don't.",
+  "ru": "Те, у кого остался дом, помогут тем, у кого его нет."
+ },
+ "te_annals.2.b": {
+  "en": "A fund for the worst cases, and nothing more.",
+  "ru": "Фонд для самых тяжёлых случаев, и ничего больше."
+ },
+ "te_annals.2.c": {
+  "en": "Everyone bears what the war did to them.",
+  "ru": "Каждый сам несёт то, что сделала с ним война."
+ },
+ "te_annals.2.d": {
+  "en": "The war flattened some streets and missed others. One family still has its house and its workshop, and the family across the road has a receipt for furniture that burned. A bill would put a value on everything that came through the war, take half of it from the owners in small installments over many years, and give it to those who lost theirs. The owners say that they fired on nobody's house. A fund for the worst cases would cost us money and them nothing.",
+  "ru": "Война сровняла с землёй одни улицы и обошла другие. У одной семьи по-прежнему есть дом и мастерская, а у семьи напротив — квитанция на сгоревшую мебель. Законопроект предусматривает оценить всё, что пережило войну, взять у владельцев половину стоимости небольшими взносами за много лет и отдать тем, кто своё потерял. Владельцы говорят, что по чужим домам не стреляли. Фонд для самых тяжёлых случаев стоил бы денег нам, а им — ничего."
+ },
+ "te_annals.2.f": {
+  "en": "Heard in the line outside a valuation office.\\n\\\"We lost the shop and the stock. I have the ledger, if they will take a ledger.\\\"\\n\\\"My roof is whole because I was up on it with buckets of sand for eleven nights.\\\"\\n\\\"He said half. I asked him which half, and he wrote that down.\\\"\\n\\\"My sister's husband sold his place the week before. Ask him how he knew.\\\"\\n\\\"I only want the price of a stove.\\\"",
+  "ru": "Услышано в очереди у конторы оценщиков.\\n«Мы потеряли лавку и товар. У меня есть книга учёта, если они возьмут книгу».\\n«Моя крыша цела, потому что я одиннадцать ночей сидел на ней с вёдрами песка».\\n«Он сказал: половину. Я спросил, которую, и он это записал».\\n«Муж моей сестры продал свой дом за неделю до того. Спросите его, откуда он знал».\\n«Мне бы только на печку»."
+ },
+ "te_annals.2.t": {
+  "en": "Half of Everything",
+  "ru": "Половина всего"
+ },
+ "te_annals.3.a": {
+  "en": "The bill goes forward as it is written.",
+  "ru": "Законопроект идёт дальше в том виде, как написан."
+ },
+ "te_annals.3.b": {
+  "en": "Add a test of means, and keep the peace.",
+  "ru": "Добавить проверку нуждаемости и сохранить мир."
+ },
+ "te_annals.3.c": {
+  "en": "Withdraw it. We can't fight the clergy over this.",
+  "ru": "Отозвать. Воевать из-за этого с духовенством мы не можем."
+ },
+ "te_annals.3.d": {
+  "en": "The health bill now going through would let anybody walk into a hospital and be treated, without paying and without proving that they are poor. Many of those hospitals belong to the clergy, who run them on gifts. Their leaders have written to us. They ask who will decide what a public doctor tells a young mother, and they say the state should leave families who can pay to look after themselves. Doctors with private patients agree. A test of means would satisfy all of them.",
+  "ru": "По обсуждаемому законопроекту о здравоохранении любой сможет прийти в больницу и получить лечение, не платя и не доказывая, что он беден. Многие из этих больниц принадлежат духовенству, которое содержит их на пожертвования. Его предстоятели написали нам. Они спрашивают, кто будет решать, что казённый врач говорит молодой матери, и утверждают, что государству следует оставить семьи, способные платить, заботиться о себе самим. Врачи с частной практикой согласны. Проверка нуждаемости удовлетворила бы всех."
+ },
+ "te_annals.3.f": {
+  "en": "\\\"I have the admissions desk. My first question is what hurts, and my second is what they earn. Under a certain wage they go up the left-hand stairs and pay nothing. Over it they go up the right-hand stairs and are sent a bill. People lie about it in both directions. A man told me in the autumn that he was doing well, because his wife was standing next to him, and she sold the clock to pay us.\\\"",
+  "ru": "«Я сижу в приёмном покое. Первый мой вопрос — что болит, второй — сколько зарабатываете. Кто зарабатывает меньше положенного, идёт по левой лестнице и ничего не платит. Кто больше, идёт по правой, и ему присылают счёт. Врут об этом в обе стороны. Осенью один человек сказал мне, что дела у него идут хорошо, потому что рядом стояла жена, а она продала часы, чтобы нам заплатить»."
+ },
+ "te_annals.3.t": {
+  "en": "The Clergy and the Minister",
+  "ru": "Духовенство и министр"
+ },
+ "te_annals.4.a": {
+  "en": "Order the tractors. We can test the soil as we go.",
+  "ru": "Заказывать тракторы. Почву проверим по ходу дела."
+ },
+ "te_annals.4.b": {
+  "en": "One trial plot first.",
+  "ru": "Сначала один опытный участок."
+ },
+ "te_annals.4.c": {
+  "en": "Pay the farmers who are already there.",
+  "ru": "Заплатить фермерам, которые уже там."
+ },
+ "te_annals.4.d": {
+  "en": "Cooking oil costs more than people like to pay, and a company director back from [SCOPE.sState('te_annals_state').GetName] has an answer. There is empty land there, he says. With enough tractors we could clear the bush, plant peanuts by the million acres and have oil for every kitchen in two years. The soil has not been tested. Our own agricultural officers would rather begin with a trial plot, or pay the farmers already there to grow more.",
+  "ru": "Растительное масло стоит дороже, чем людям хотелось бы платить, а у директора одной компании, вернувшегося из области [SCOPE.sState('te_annals_state').GetName], есть решение. Там, говорит он, лежит пустая земля. Имея достаточно тракторов, мы могли бы расчистить буш, засадить арахисом миллионы акров и через два года дать масло на каждую кухню. Почву не проверяли. Наши агрономы предпочли бы начать с опытного участка или заплатить фермерам, уже живущим там, чтобы они выращивали больше."
+ },
+ "te_annals.4.f": {
+  "en": "From the report of the survey party.\\nWe were in the country for nine weeks and saw most of it from the road. The soil is red, and it was soft when we came, after the rains. We are told that it sets hard in the dry months, but we could not stay for them. Water was brought to us in drums. The local farmers grow peanuts on small plots and move the plots every few years. We did not learn why. We recommend eighty farms of thirty thousand acres each, and that the tractors be ordered now, as there is a long wait for them.",
+  "ru": "Из отчёта изыскательской партии.\\nМы пробыли в стране девять недель и видели её большей частью с дороги. Почва красная и, когда мы прибыли, после дождей, была мягкой. Нам сообщили, что в сухие месяцы она твердеет, но задержаться до них мы не могли. Воду нам доставляли в бочках. Местные крестьяне выращивают арахис на небольших участках и каждые несколько лет переносят их на новое место. Почему, мы не выяснили. Рекомендуем восемьдесят ферм по тридцать тысяч акров каждая и заказать тракторы немедленно, так как очередь на них длинная."
+ },
+ "te_annals.4.t": {
+  "en": "Peanuts by the Million Acres",
+  "ru": "Арахис на миллионы акров"
+ },
+ "te_annals.5.a": {
+  "en": "Write it off, and say so before the newspapers do.",
+  "ru": "Списать и сказать об этом раньше газет."
+ },
+ "te_annals.5.b": {
+  "en": "One more season, and the same money again.",
+  "ru": "Ещё один сезон и ещё столько же денег."
+ },
+ "te_annals.5.c": {
+  "en": "Leave the cleared land to the farmers next door.",
+  "ru": "Оставить расчищенную землю соседним фермерам."
+ },
+ "te_annals.5.d": {
+  "en": "The first harvest from [SCOPE.sState('te_annals_state').GetName] is in, and it weighs less than the seed we planted. Roots broke the plows. The ground set hard as soon as the rains stopped, and there are more tractors in the repair yard than in the fields. The director asks for one more season and the same sum again. The Treasury asks us to stop. We could also leave the cleared land to the farmers who live beside it, with a little money for wells.",
+  "ru": "Первый урожай из области [SCOPE.sState('te_annals_state').GetName] собран, и весит он меньше, чем посеянные нами семена. Корни ломали плуги. Едва кончились дожди, земля окаменела, а тракторов в ремонтном дворе больше, чем в поле. Директор просит ещё один сезон и ту же сумму снова. Казначейство просит нас остановиться. Мы могли бы также оставить расчищенную землю фермерам, живущим по соседству, и дать им немного денег на колодцы."
+ },
+ "te_annals.5.f": {
+  "en": "\\\"How many are running?\\\"\\n\\\"Out of how many?\\\"\\n\\\"Out of all of them.\\\"\\n\\\"Six. Seven, if you count the one that tows the others.\\\"\\n\\\"The minister's office wants a figure for acres cleared.\\\"\\n\\\"Cleared, or cleared and still clear? It grows back.\\\"\\n\\\"There is only one box on the form.\\\"\\n\\\"Then put down the first one, and the date.\\\"",
+  "ru": "«Сколько на ходу?»\\n«Из скольких?»\\n«Из всех».\\n«Шесть. Семь, если считать тот, что тащит остальные».\\n«В канцелярии министра хотят цифру по расчищенным акрам».\\n«Расчищенным или расчищенным и всё ещё чистым? Оно ведь зарастает».\\n«В бланке только одна графа».\\n«Тогда пиши первое и ставь дату»."
+ },
+ "te_annals.5.t": {
+  "en": "Less Than the Seed",
+  "ru": "Меньше, чем посеяли"
+ },
+ "te_annals.6.a": {
+  "en": "Keep the farms public, and keep clearing.",
+  "ru": "Сохранить фермы за государством и расчищать дальше."
+ },
+ "te_annals.6.b": {
+  "en": "Sell while the price is good.",
+  "ru": "Продать, пока дают хорошую цену."
+ },
+ "te_annals.6.d": {
+  "en": "The peanuts came up. The rains in [SCOPE.sState('te_annals_state').GetName] arrived on time, the plows held, and the first ships are loading more than the planners had promised us. The managers want to keep the farms in public hands and go on clearing. Private companies would buy the land from us now, at a good price. They mean to move off the people who graze their cattle along its edge.",
+  "ru": "Арахис взошёл. Дожди в области [SCOPE.sState('te_annals_state').GetName] пришли вовремя, плуги выдержали, и на первые суда грузят больше, чем нам обещали плановики. Управляющие хотят оставить фермы в государственных руках и расчищать дальше. Частные компании готовы купить у нас землю сейчас, за хорошую цену. Они намерены согнать тех, кто пасёт скот по её краю."
+ },
+ "te_annals.6.f": {
+  "en": "The mill at the port runs all night. Men white with dust to the elbows tip sacks into the hopper, and the sacks still to come are stacked four deep along the quay. Boys go around them with brooms, because the clerk pays by weight for whatever is swept up. Somebody has kept the tally in chalk on the wall of the shed. The first columns are neat. Farther along the figures are larger and the writing is worse, and at the corner they have started on the door.",
+  "ru": "Маслобойня в порту работает всю ночь. Люди, белые от пыли по локти, опрокидывают мешки в бункер, а мешки, ждущие своей очереди, уложены вдоль причала в четыре ряда. Вокруг ходят мальчишки с мётлами, потому что приказчик платит по весу за всё, что наметут. Кто-то ведёт счёт мелом на стене сарая. Первые столбцы аккуратны. Дальше цифры крупнее, а почерк хуже, и за углом уже взялись за дверь."
+ },
+ "te_annals.6.t": {
+  "en": "Oil for Every Kitchen",
+  "ru": "Масло на каждую кухню"
+ },
+ "te_annals.7.a": {
+  "en": "A booklet for each of them, and a stamp for each bottle.",
+  "ru": "Каждому по книжке и на каждую бутылку по штампу."
+ },
+ "te_annals.7.b": {
+  "en": "Ban it. A little poison is still poison.",
+  "ru": "Запретить. Немного яда — всё равно яд."
+ },
+ "te_annals.7.c": {
+  "en": "What a man drinks is not our business.",
+  "ru": "Что человек пьёт, не наше дело."
+ },
+ "te_annals.7.d": {
+  "en": "The temperance societies want spirits banned. The distillers, and most of the men who drink, want to be left alone. A doctor has proposed something in between. Everyone allowed to buy spirits would get a booklet, a clerk would stamp it at each purchase, and after so much in a month the shop would serve them no more. A committee in each town would decide who gets a booklet and how large a ration. We would need a good many clerks.",
+  "ru": "Общества трезвости хотят запретить крепкие напитки. Винокуры и большинство пьющих хотят, чтобы их оставили в покое. Один врач предложил нечто среднее. Всякий, кому разрешено покупать крепкое, получал бы книжку, приказчик ставил бы в ней штамп при каждой покупке, и после известного количества в месяц лавка больше бы ему не отпускала. Комиссия в каждом городе решала бы, кому положена книжка и какова норма. Писарей нам понадобилось бы немало."
+ },
+ "te_annals.7.f": {
+  "en": "Decisions of a town committee, first week.\\nMr. A., carpenter, two liters. Mr. B., director of the savings bank, four liters, since he entertains. Mr. C., widower, two liters, to be looked at again if the neighbors write again. Mrs. D., refused, as her husband has a booklet. Mr. D., her husband, one liter. He was asked who had drunk the rest. Miss E., teacher, half a liter for cherries. She brought the cherries.",
+  "ru": "Решения городской комиссии, первая неделя.\\nГ-н А., столяр, два литра. Г-н Б., директор сберегательного банка, четыре литра, так как принимает гостей. Г-н В., вдовец, два литра, вернуться к вопросу, если соседи напишут снова. Г-жа Г., отказано, поскольку книжка есть у мужа. Г-н Г., её муж, один литр. Его спросили, кто выпил остальное. Девица Д., учительница, пол-литра на вишнёвую настойку. Вишню она принесла."
+ },
+ "te_annals.7.t": {
+  "en": "The Drinker's Booklet",
+  "ru": "Книжка выпивающего"
+ },
+ "te_annals.8.a": {
+  "en": "No more white phosphorus, whatever a match costs.",
+  "ru": "Никакого белого фосфора, сколько бы ни стоили спички."
+ },
+ "te_annals.8.b": {
+  "en": "Washrooms, a dentist, and an inspector twice a year.",
+  "ru": "Умывальные, зубной врач и инспектор дважды в год."
+ },
+ "te_annals.8.c": {
+  "en": "People need matches, and people need work.",
+  "ru": "Людям нужны спички, и людям нужна работа."
+ },
+ "te_annals.8.d": {
+  "en": "Most of our matches are tipped with white phosphorus, which lights on any wall and costs next to nothing. The people who dip them breathe its fumes, and after some years of that their teeth loosen and the jawbone rots. Doctors have asked us to forbid it. There is a safer kind of phosphorus, but matches made with it cost more and strike only on the box. The owners offer washrooms and a dentist instead.",
+  "ru": "Головки большинства наших спичек покрыты белым фосфором: они зажигаются о любую стену и стоят сущие гроши. Те, кто их макает, дышат его парами, и через несколько лет у них начинают шататься зубы, а челюстная кость гниёт. Врачи просят нас его запретить. Есть более безопасный сорт фосфора, но спички с ним дороже и зажигаются только о коробку. Хозяева взамен предлагают умывальные и зубного врача."
+ },
+ "te_annals.8.f": {
+  "en": "\\\"They look at our teeth on the first Monday. If you have a bad one you're sent home until it is out, without pay, so we don't say. My sister had a toothache in March. By summer she kept a scarf round her face, and nobody would sit by her at table because of the smell. At night, when she took it off, her chin shone a little. I thought it was the lamp.\\\"",
+  "ru": "«В первый понедельник они смотрят нам зубы. Если есть плохой, отправляют домой, пока не вырвешь, без оплаты, так что мы не говорим. У сестры в марте болел зуб. К лету она повязывала лицо платком, и из-за запаха никто не садился с ней за стол. Ночью, когда она его снимала, подбородок у неё чуть светился. Я думала, это от лампы»."
+ },
+ "te_annals.8.t": {
+  "en": "The Match Factory",
+  "ru": "Спичечная фабрика"
+ },
+ "te_annals.9.a": {
+  "en": "Five colors, and the machines never stop.",
+  "ru": "Пять цветов, и машины никогда не стоят."
+ },
+ "te_annals.9.b": {
+  "en": "One day of rest in six, the same for everybody.",
+  "ru": "Один выходной из шести дней, общий для всех."
+ },
+ "te_annals.9.c": {
+  "en": "They keep their Sunday, and the machines rest too.",
+  "ru": "Воскресенье остаётся за ними, и машины тоже отдыхают."
+ },
+ "te_annals.9.d": {
+  "en": "Once a week every machine in the country stands still, and the planners hate to see it. They propose to do away with the common day of rest. The workers would be divided into five groups, each with a color of its own. Every day one group would rest and the other four would work, so that no factory ever stopped. Husbands and wives in different factories would not often rest on the same day. The machines would have no rest at all.",
+  "ru": "Раз в неделю все машины в стране стоят, и плановикам больно на это смотреть. Они предлагают покончить с общим выходным. Рабочих разделят на пять групп, каждой дадут свой цвет. Каждый день одна группа отдыхает, а остальные четыре работают, так что ни одна фабрика не останавливается. Мужья и жёны с разных фабрик нечасто будут отдыхать в один день. Машины не будут отдыхать вовсе."
+ },
+ "te_annals.9.f": {
+  "en": "A notice on a factory gate.\\nYellow rests today. Pink rests tomorrow. Anyone who doesn't know their color should ask the timekeeper.\\nRequests to change color so as to match a wife or husband go to Window 3. Window 3 is closed today, as the clerk is Yellow.\\nThe choir will meet when a day can be found on which it has both tenors and basses.\\nWhoever uses Lathe 14 on Green's day is to stop adjusting it. Its own operator can't get it back.",
+  "ru": "Объявление на фабричных воротах.\\nСегодня отдыхают жёлтые. Завтра отдыхают розовые. Кто не знает своего цвета, пусть спросит у табельщика.\\nПросьбы сменить цвет, чтобы совпасть с женой или мужем, подавать в окно № 3. Окно № 3 сегодня закрыто, так как служащий — жёлтый.\\nХор соберётся, когда найдётся день, в который у него будут и тенора, и басы.\\nТого, кто работает на станке № 14 в день зелёных, просят больше его не налаживать. Его собственный рабочий не может вернуть всё как было."
+ },
+ "te_annals.9.t": {
+  "en": "The Week Without Sunday",
+  "ru": "Неделя без воскресенья"
+ },
  "te_aw.1.a": {
   "en": "Dig shelters in every city.",
   "ru": "Вырыть убежища в каждом городе."

@@ -687,6 +687,14 @@
   "en": "The Last Flag in the Indies",
   "ru": "Последний флаг в Ост-Индии"
  },
+ "te_late_start_after_suez": {
+  "en": "After Suez",
+  "ru": "После Суэца"
+ },
+ "te_late_start_after_suez_desc": {
+  "en": "Egypt took the Suez Canal and kept it. A point comes back each year.",
+  "ru": "Египет забрал Суэцкий канал и удержал его. Каждый год возвращается одно очко."
+ },
  "te_late_start_american_reach": {
   "en": "American Commitments",
   "ru": "Обязательства Америки"
@@ -806,6 +814,14 @@
  "te_late_start_east_turkestan_adj": {
   "en": "East Turkestani",
   "ru": "восточнотуркестанский"
+ },
+ "te_late_start_empire_lost": {
+  "en": "The End of Empire",
+  "ru": "Конец империи"
+ },
+ "te_late_start_empire_lost_desc": {
+  "en": "London has lost large colonies. In each year in which it loses no other, half a point comes back.",
+  "ru": "Лондон потерял крупные колонии. За каждый год, в который он не теряет новых, возвращается половина очка."
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",
@@ -969,7 +985,7 @@
  },
  "te_late_start_nato_found": {
   "en": "We found NATO, a power bloc of the $identity_military_treaty_organization$ kind. A member that is attacked can call the others to its side. The bloc gets two free mandates.",
-  "ru": "Мы основываем НАТО — силовой блок типа «$identity_military_treaty_organization$». Участник, подвергшийся нападению, может призвать остальных на свою сторону. Блок получает два бесплатных мандата."
+  "ru": "Мы основываем НАТО — блок государств типа «$identity_military_treaty_organization$». Участник, подвергшийся нападению, может призвать остальных на свою сторону. Блок получает два бесплатных мандата."
  },
  "te_late_start_nato_invited": {
   "en": "Belgium, Britain, Canada, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway and Portugal are invited. A country at war with us or in the Soviet Union's bloc isn't asked, and neither is Italy if the Popular Front governs it. A subject can't join on its own, because it follows its overlord. If Britain leads a bloc, it may ask for a defensive pact with us instead.",
@@ -1029,7 +1045,7 @@
  },
  "te_late_start_no_strings_desc": {
   "en": "A stronger country has promised to defend this one, and has not asked it to join a power bloc in return.",
-  "ru": "Более сильная страна обещала защищать эту и не просила её взамен вступить в силовой блок."
+  "ru": "Более сильная страна обещала защищать эту и не просила её взамен вступить в блок государств."
  },
  "te_late_start_north_closed": {
   "en": "Iran closes the Soviet company in the north.",
@@ -1251,6 +1267,10 @@
   "en": "An Understanding with Washington",
   "ru": "Договорённость с Вашингтоном"
  },
+ "te_late_start_treaty_american_zone_transit": {
+  "en": "The Bremen Enclave Agreement",
+  "ru": "Соглашение о Бременском анклаве"
+ },
  "te_late_start_treaty_anglo_egyptian": {
   "en": "The Anglo-Egyptian Treaty",
   "ru": "Англо-египетский договор"
@@ -1274,10 +1294,6 @@
  "te_late_start_treaty_austrian_control": {
   "en": "The Control Agreement for Austria",
   "ru": "Соглашение о контроле над Австрией"
- },
- "te_late_start_treaty_american_zone_transit": {
-  "en": "The Bremen Enclave Agreement",
-  "ru": "Соглашение о Бременском анклаве"
  },
  "te_late_start_treaty_austrian_transit": {
   "en": "The Trieste Transit Agreement",

@@ -1,0 +1,106 @@
+﻿namespace = te_wa
+
+# War Aid (docs/systems/mod_systems/war_aid.md).
+#
+# te_wa.1    to a player attacked for its own land: its friends offer to pay (te_wa_ask_players)
+# te_wa.2    to a player whose friend is attacked and runs out of credit: will we pay?
+# te_wa.10   hidden: the day after a yes, the first payments
+
+te_wa.1 = {
+	type = country_event
+	placement = scope:te_wa_first
+
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = te_wa.1.t
+	desc = te_wa.1.d
+	flavor = te_wa.1.f
+
+	duration = 3
+
+	option = {
+		name = te_wa.1.a
+		default_option = yes
+		custom_tooltip = te_wa.1.a_tt
+		every_in_list = {
+			variable = te_wa_offerers
+			limit = { has_variable = te_wa_offer }
+			custom_tooltip = te_wa_offer_line_tt
+		}
+		custom_tooltip = te_wa.1.a_after_tt
+		hidden_effect = {
+			set_variable = te_wa_accepted
+			trigger_event = { id = te_wa.10 days = 1 }
+		}
+	}
+
+	option = {
+		name = te_wa.1.b
+		custom_tooltip = {
+			text = te_wa.1.b_tt
+			te_wa_turn_down = yes
+		}
+	}
+}
+
+te_wa.2 = {
+	type = country_event
+	placement = scope:te_wa_c
+
+	event_image = { video = "africa_diplomats_negotiating" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = te_wa.2.t
+	desc = {
+		desc = te_wa.2.d
+		first_valid = {
+			triggered_desc = {
+				desc = te_wa.2.d_others
+				trigger = {
+					scope:te_wa_c = { te_wa_paid_now > 0 }
+				}
+			}
+			triggered_desc = {
+				desc = te_wa.2.d_alone
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_wa.2.f
+
+	duration = 3
+
+	trigger = {
+		has_variable = te_wa_offer
+		te_wa_may_pledge = { CLIENT = scope:te_wa_c }
+	}
+
+	option = {
+		name = te_wa.2.a
+		custom_tooltip = {
+			text = te_wa.2.a_tt
+			te_wa_pledge = yes
+		}
+		custom_tooltip = te_wa.2.a_after_tt
+	}
+
+	option = {
+		name = te_wa.2.b  # REVIEWED 2027-01-01 (no_effect_option): a no changes nothing; te_wa_friends_asked already bars asking again for a year
+		default_option = yes
+		custom_tooltip = te_wa.2.b_tt
+	}
+}
+
+te_wa.10 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_wa_month = yes
+	}
+}

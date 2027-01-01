@@ -71,7 +71,7 @@ class SwitchTests(unittest.TestCase):
 class RecordTests(unittest.TestCase):
     TIMED_WHILE_SIGNING = {"te_cfl_moved", "te_cfl_to", "te_cfl_bill", "te_cfl_pending", "te_cfl_cede",
                            "te_cfl_held", "te_cfl_set_up", "te_cfl_mixed", "te_cfl_entry_added",
-                           "te_cfl_refund"}
+                           "te_cfl_refund", "te_cfl_paid", "te_cfl_took"}
 
     def test_clear_removes_every_variable_of_a_line(self):
         written = set()
@@ -148,6 +148,10 @@ class ArmisticeTests(unittest.TestCase):
         ally = _block(TRIGGERS, "te_cfl_must_agree")
         self.assertIn("country_rank >= $SIGNER$.country_rank", ally)
         self.assertIn("is_holder_of_wargoal_in_war = scope:te_cfl_t_ally", ally)
+        # its overlord, whoever has the larger army, and an equal that holds land of the enemy (edge cases, 2027-01-01)
+        self.assertIn("$SIGNER$ = { is_subject_of = scope:te_cfl_t_ally }", ally)
+        self.assertIn("army_power_projection > $SIGNER$.army_power_projection", ally)
+        self.assertIn("any_scope_state = { controller ?= scope:te_cfl_t_ally }", ally)
         for text, name in ((TRIGGERS, "te_cfl_waits_for_ally"), (EFFECTS, "te_cfl_stop_war")):
             block = _block(text, name)
             self.assertIn("{ SIGNER = scope:te_cfl_a ENEMY = scope:te_cfl_b }", block)
@@ -261,7 +265,10 @@ class ArmisticeTests(unittest.TestCase):
                          r"min = \{\s*value = te_cfl_sign_infamy\s*multiply = -1\s*\}")
 
     def test_the_ai_counts_the_protectors_army(self):
-        self.assertIn("overlord.army_power_projection", _block(VALUES, "te_cfl_ai_army_needed"))
+        self.assertIn("overlord.army_power_projection", _block(VALUES, "te_cfl_army_across"))
+        needed = _block(VALUES, "te_cfl_ai_army_needed")
+        self.assertIn("value = te_cfl_army_across", needed)
+        self.assertIn("te_cfl_sworn_to", needed)
 
     def test_a_broken_line_frees_the_victims_organization(self):
         """An organization asks no member that has a truce with the attacker, so theirs end before the play opens."""
@@ -280,6 +287,75 @@ class ArmisticeTests(unittest.TestCase):
                      "dp_unify_russia", "dp_balkan_war",
                      "dp_te_colonial_uprising"):
             self.assertRegex(rising, rf"\b{play}\b")
+
+    def test_another_war_s_goal_keeps_the_land(self):
+        """An armistice that moved it would void the goal of a country that isn't asked."""
+        self.assertRegex(_block(TRIGGERS, "te_cfl_state_would_go"), r"NOT = \{\s*te_cfl_wanted_by_third = ")
+        third = _block(TRIGGERS, "te_cfl_wanted_by_third")
+        self.assertIn("NOT = { is_war_participant = $TAKER$ }", third)
+        self.assertIn("is_target_of_wargoal", third)
+
+    def test_two_wars_between_the_pair_stop_the_offer(self):
+        possible = ACTION[ACTION.index("possible = {"):ACTION.index("accept_effect = {")]
+        for text in (possible, _block(EFFECTS, "te_cfl_stop_war")):
+            self.assertRegex(text, r"NOT = \{\s*te_cfl_two_wars = ")
+
+    def test_infamy_is_paid_once(self):
+        """Noted while the war goal is there, shown and billed by the same test."""
+        sign = _block(EFFECTS, "te_cfl_sign")
+        self.assertIn("te_cfl_goal_paid_for", _block(EFFECTS, "te_cfl_keep_marks"))
+        self.assertLess(sign.rindex("te_cfl_keep_marks"), sign.index("end_play = yes"))
+        self.assertRegex(_block(EFFECTS, "te_cfl_take_land"),
+                         r"NOT = \{ has_variable = te_cfl_paid \} \}\s*\}\s*change_variable = \{ name = te_cfl_bill")
+        self.assertRegex(_block(VALUES, "te_cfl_sign_infamy"), r"NOT = \{\s*te_cfl_goal_paid_for = ")
+
+    def test_a_divided_people_keeps_its_line(self):
+        draw = _block(EFFECTS, "te_cfl_draw_line")
+        self.assertEqual(draw.count("te_cfl_keeps_older_line"), 2)
+        self.assertLess(draw.index("te_cfl_truce_for_all = yes"), draw.index("te_cfl_keeps_older_line"))
+        none = _block(EFFECTS, "te_cfl_sign_without_line")
+        self.assertNotIn("te_cfl_open_line", none)
+        self.assertEqual(none.count("te_cfl_forget_signing"), 2)
+        # and the offer says which of the two it is
+        show = _block(EFFECTS, "te_cfl_show_line")
+        for key in ("te_cfl_line_kept_tt", "te_cfl_line_lost_tt"):
+            self.assertIn(key, show)
+            self.assertIn(key, LOC)
+
+    def test_a_gift_to_a_subject_ends_no_line(self):
+        self.assertEqual(_block(TRIGGERS, "te_cfl_something_left").count("te_cfl_subject_holds_land = yes"), 2)
+        self.assertIn("every_subject_or_below", _block(EFFECTS, "te_cfl_clear"))
+
+    def test_a_war_that_ends_a_line_is_announced(self):
+        for text in (_block(EFFECTS, "te_cfl_month"), ENTRY):
+            self.assertIn("te_cfl_end_fallen_line = yes", text)
+        self.assertIn("te_cfl_war_notice", _block(EFFECTS, "te_cfl_end_fallen_line"))
+
+    def test_an_ai_asks_only_an_ai_that_would_agree(self):
+        offer = _block(TRIGGERS, "te_cfl_ai_would_offer")
+        self.assertEqual(offer.count("te_cfl_ai_wish > 0"), 2)
+        self.assertIn("te_cfl_ai_would_offer = yes", ACTION)
+        # the wish is read from both chairs, so it names neither
+        self.assertNotIn("scope:target_country", _block(VALUES, "te_cfl_ai_wish"))
+
+    def test_two_years_of_deadlock_are_enough_but_not_for_a_quarter_of_the_country(self):
+        def wish(years, lost):
+            return (_value("te_cfl_w_base") + _value("te_cfl_w_stalemate") + years * _value("te_cfl_w_year")
+                    - lost - 2 * max(lost - 10, 0))
+        self.assertLessEqual(wish(1, 0), 0)
+        self.assertGreater(wish(2, 5), 0)
+        self.assertLess(wish(4, 25), 0)
+        self.assertLess(wish(2, 0) + _value("te_cfl_w_ahead"), 0)
+
+    def test_every_notice_has_its_texts(self):
+        for key in set(re.findall(r"post_notification = (te_cfl_\w+)", EFFECTS)):
+            for part in ("name", "desc", "tooltip"):
+                self.assertIn(f"notification_{key}_{part}", LOC)
+
+    def test_every_tooltip_has_a_text(self):
+        for text in (ACTION, EFFECTS, BUTTONS, EVENTS):
+            for key in re.findall(r"(?:custom_tooltip|text) = (te_cfl\w*_tt)\b", text):
+                self.assertIn(key, LOC)
 
     def test_an_armistice_is_no_cheaper_than_a_conquest(self):
         self.assertEqual(_value("te_cfl_infamy_share"), 1)

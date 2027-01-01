@@ -1,0 +1,69 @@
+﻿# The terms for the German zones in 1949 and India's answer in 1947 (te_ls_terms, te_ls_india). All of them are timed.
+
+# France: a seat on the International Authority for the Ruhr, which stood from April 28, 1949 to June 25, 1952. Its five years
+# end early with the coal and steel pool (te_ls_end_ruhr_authority)
+te_ls_ruhr_seat = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_heavy_industry_throughput_add = 0.03
+	country_legitimacy_base_add = 3
+}
+
+# West Germany: the same authority, without a vote of its own
+te_ls_ruhr_authority = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_group_bg_heavy_industry_throughput_add = -0.05
+	country_legitimacy_base_add = -3
+}
+
+# West Germany, once it has taken its three votes of fifteen
+te_ls_ruhr_own_votes = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	building_group_bg_heavy_industry_throughput_add = -0.02
+}
+
+# Britain. By 1950 equipment had gone from 706 plants in the west
+te_ls_plants_taken = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_heavy_industry_throughput_add = 0.03
+	state_construction_mult = 0.02
+}
+
+te_ls_plants_gone = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_group_bg_heavy_industry_throughput_add = -0.05
+	building_group_bg_manufacturing_throughput_add = -0.04
+}
+
+# Britain or France, which kept its zone
+te_ls_zone_to_govern = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.05
+	country_influence_mult = -0.05
+}
+
+# West Germany, which took its seat or wouldn't (te_ls_terms.5)
+te_ls_allies_chancellor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_ls_would_not_sign = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+# India under the plan of May 1946: a center for foreign affairs, defense and communications, and ten years before a province
+# could ask to look at it again
+te_ls_provinces_first = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_mult = -0.15
+	state_tax_collection_mult = -0.1
+	country_legitimacy_base_add = 5
+}
+
+# India, which won't wait another year (te_ls_india.2)
+te_ls_india_refuses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_tax_collection_mult = -0.2
+	country_legitimacy_base_add = -5
+}

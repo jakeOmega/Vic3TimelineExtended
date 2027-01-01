@@ -455,6 +455,30 @@
   "en": "The South Joins Hanoi",
   "ja": "南はハノイへ"
  },
+ "te_ls_told.29.a": {
+  "en": "Clear the wrecks and open it to everyone.",
+  "ja": "沈没船を撤去し、すべての国に開く。"
+ },
+ "te_ls_told.29.b": {
+  "en": "They've taken it once. They can lose it again.",
+  "ja": "一度奪えたのだ。また失うこともある。"
+ },
+ "te_ls_told.29.d_lost": {
+  "en": "The British didn't stop at Port Said. They hold both banks of the canal down to Suez, and an office of theirs collects the tolls. Our army is on the road to Cairo and hasn't been attacked there. London says that it will talk to a government that it can trust, and it hasn't said who should be in it.",
+  "ja": "イギリス軍はポートサイドで止まりませんでした。スエズまで運河の両岸を押さえ、彼らの事務所が通航料を徴収しています。我が軍はカイロへの道にあり、そこでは攻撃を受けていません。ロンドンは、信頼できる政府となら話し合うと言っていますが、誰がその政府にいるべきかは口にしていません。"
+ },
+ "te_ls_told.29.d_won": {
+  "en": "The British have stopped firing and are going home. United Nations soldiers in blue helmets will stand between us until the last of them has sailed. A good part of Port Said's harbor quarter has burned down. The canal is still ours.",
+  "ja": "イギリス軍は射撃をやめ、本国へ引き揚げます。その最後の一兵が出港するまで、青いヘルメットの国際連合の兵士が両軍の間に立ちます。ポートサイドの港湾地区のかなりの部分が焼け落ちました。運河は今も我々のものです。"
+ },
+ "te_ls_told.29.f": {
+  "en": "The diver from the salvage company had a list of wrecks and a school map to mark them on. The harbor master's clerk went through it with him. This one was a dredger. That one was a ferry, and her captain would like to have the bell. The third was no wreck at all, only a crane that had been in the water since before the war. \\\"Shall we leave that?\\\" asked the diver. The clerk said that if they were lifting things anyway, he had been writing to people about that crane for eleven years.",
+  "ja": "サルベージ会社の潜水夫は、沈没船の一覧と、印をつけるための学校の地図を持っていた。港長の事務員が一緒に目を通した。これは浚渫船。あれはフェリーで、船長が鐘を欲しがっている。三つ目は沈没船ではなく、戦前から水に浸かっているクレーンだった。「放っておきますか」と潜水夫は尋ねた。どうせ何かを引き揚げるのなら、あのクレーンについては11年間、方々に手紙を書いてきたのだ、と事務員は言った。"
+ },
+ "te_ls_told.29.t": {
+  "en": "The Landing Is Over",
+  "ja": "上陸作戦の終わり"
+ },
  "te_ls_told.3.a": {
   "en": "They signed a date. We'll read it out in New York.",
   "ja": "日付に署名したのは彼らだ。ニューヨークで読み上げよう。"
@@ -710,6 +734,14 @@
  "te_ls_told_tt_still_occupied": {
   "en": "The four powers stay. We still can't join a power bloc or an alliance. The Soviet Union will be asked again in about two years.",
   "ja": "4か国の軍が残ります。我々は引き続き勢力ブロックにも同盟にも加われません。約2年後に再びソ連に問われます。"
+ },
+ "te_ls_told_tt_suez_lost": {
+  "en": "Britain holds the Suez Canal and takes its tolls.",
+  "ja": "イギリスはスエズ運河を押さえ、その通航料を徴収します。"
+ },
+ "te_ls_told_tt_suez_won": {
+  "en": "The British leave Egypt. The Suez Canal and its tolls stay ours.",
+  "ja": "イギリス軍はエジプトを去ります。スエズ運河とその通航料は我々のものです。"
  },
  "te_ls_told_tt_sultan_away": {
   "en": "Mohammed V stays in exile.",
