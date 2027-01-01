@@ -301,6 +301,8 @@ sr_notify_milestone_achievement = {
 			limit = {
 				NOT = { THIS = scope:sr_achiever }
 				is_country_type = recognized
+				# A fellow member of its space agency has its own notice (te_io_events.15).
+				NOT = { has_variable = te_io_san_$MILESTONE$ }
 			}
 			if = {
 				limit = { sr_milestone_notice_is_popup = { MILESTONE = $MILESTONE$ } }
@@ -372,6 +374,8 @@ sr_complete_milestone_effect_base = {
 		set_global_variable = { name = sr_global_first_$MILESTONE$ value = yes }
 		set_variable = { name = sr_was_first_$MILESTONE$ value = yes }
 	}
+	# A shared space agency's is its members' too (space_agency.md).
+	hidden_effect = { te_io_sa_done = { M = $MILESTONE$ } }
 	sr_notify_milestone_achievement = { MILESTONE = $MILESTONE$ }
 	if = { limit = { has_variable = sr_funding_$MILESTONE$ } remove_variable = sr_funding_$MILESTONE$ }
 	if = { limit = { has_variable = sr_safe_$MILESTONE$ } remove_variable = sr_safe_$MILESTONE$ }
@@ -386,7 +390,13 @@ sr_complete_milestone_effect_base = {
 # sr_restore_milestone_reward_base runs it again for a revolution's winner, so
 # a one-off added here (prestige, an event) would be paid twice.
 sr_apply_milestone_reward_base = {
+	# A part of it, where a shared space agency won it (te_io_sa_rewards).
 	if = {
+		limit = { has_variable = te_io_saq_$MILESTONE$ }
+		custom_tooltip = te_io_sa_part_tt
+		trigger_event = { id = te_io_events.14 }
+	}
+	else_if = {
 		limit = { has_variable = sr_was_first_$MILESTONE$ }
 		add_modifier = { name = sr_first_$MILESTONE$ }
 	}
@@ -1301,9 +1311,16 @@ sr_powers_clear = {
 # out, so every journal entry failing over the same change has recorded itself
 # by the time it fires. Country scope. Called from the seven on_fail blocks.
 sr_report_program_loss = {
-	set_variable = { name = sr_program_lost_$MILESTONE$ value = yes }
+	# Not one closed as the country joined a shared space agency (te_io_sa_close).
 	if = {
-		limit = { NOT = { has_variable = sr_program_loss_report_queued } }
+		limit = { NOT = { has_variable = te_io_sa_gone } }
+		set_variable = { name = sr_program_lost_$MILESTONE$ value = yes }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = te_io_sa_gone }
+			NOT = { has_variable = sr_program_loss_report_queued }
+		}
 		# .76's immediate removes this; the timer only guards against a report
 		# that never fires (the country gone within the five days).
 		set_variable = { name = sr_program_loss_report_queued value = yes days = 30 }

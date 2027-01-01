@@ -1,0 +1,114 @@
+﻿# Country scope: whose ruler has which title (common/government_types/00_te_late_start_government_types.txt)
+
+# What vanilla asks of nearly every monarchy's type
+te_late_start_crowned = {
+	has_law = law_type:law_monarchy
+	NOT = { has_law_or_variant = law_type:law_technocracy }
+	NOT = { is_subject_type = subject_type_crown_land }
+	has_gov_regency = no
+	is_domain_alliance_gov = no
+}
+
+# What vanilla asks of gov_colonial_administration_fallback
+te_late_start_plain_colony = {
+	has_law = law_type:law_colonial_administration
+	NOR = {
+		is_subject_type = subject_type_dominion
+		is_subject_type = subject_type_protectorate
+	}
+}
+
+# A British governor still in office in Ceylon or Burma, which the independence events hand to their own leaders
+te_late_start_british_governor = {
+	ruler ?= {
+		OR = {
+			has_template = te_late_start_CEY_sir_henry_monck_mason_moore
+			has_template = te_late_start_BUR_sir_reginald_dorman_smith
+		}
+	}
+}
+
+# The events seat Nkrumah or Danquah, Tunku Abdul Rahman, Senanayake and Aung San: heads of government under a monarch who isn't shown
+te_late_start_led_by_premier = {
+	OR = {
+		AND = {
+			c:HUN ?= this
+			NOT = { has_variable = te_crown46_has_king }
+		}
+		c:GHA ?= this
+		c:MLY ?= this
+		c:CEY ?= this
+		c:BUR ?= this
+	}
+	te_late_start_british_governor = no
+}
+
+# The dominions, India and Pakistan until they are republics, and the colonies Britain frees later that keep its monarch
+te_late_start_british_realm = {
+	OR = {
+		c:CAN ?= this
+		c:AST ?= this
+		c:NZL ?= this
+		c:SAF ?= this
+		c:HND ?= this
+		c:PAK ?= this
+		c:CEY ?= this
+		c:BUR ?= this
+		AND = {
+			var:former_overlord ?= c:GBR
+			country_has_voting_franchise = yes
+			te_late_start_own_monarch = no
+		}
+	}
+}
+
+# Countries Britain ruled or protected that had a king, sultan or sheikh of their own
+te_late_start_own_monarch = {
+	OR = {
+		c:ABU ?= this
+		c:BHN ?= this
+		c:BHU ?= this
+		c:BST ?= this
+		c:BUG ?= this
+		c:EGY ?= this
+		c:EOT ?= this
+		c:HYD ?= this
+		c:IRQ ?= this
+		c:KAS ?= this
+		c:KUW ?= this
+		c:LBY ?= this
+		c:MLD ?= this
+		c:NEP ?= this
+		c:OMA ?= this
+		c:QTR ?= this
+		c:SUD ?= this
+		c:SWZ ?= this
+		c:TNG ?= this
+		c:ZAN ?= this
+	}
+}
+
+# The president is the ruler here, though the law is that of a parliamentary republic
+te_late_start_led_by_president = {
+	OR = {
+		c:CZH ?= this
+		c:FIN ?= this
+		c:HUN ?= this
+		c:IDN ?= this
+		c:LEB ?= this
+		c:POL ?= this
+		c:SWI ?= this
+		c:SYR ?= this
+		c:VNM ?= this
+	}
+}
+
+te_late_start_led_by_occupier = {
+	ruler ?= {
+		OR = {
+			has_template = te_late_start_SKO_john_r_hodge
+			has_template = te_late_start_NKO_ivan_chistyakov
+			has_template = te_late_start_GSV_vasily_sokolovsky
+		}
+	}
+}

@@ -1,0 +1,784 @@
+﻿namespace = te_annals
+
+# Events from little-known laws and acts, for every start (docs/systems/mod_systems/annals.md). te_annals_yearly and
+# te_annals_monthly (common/on_actions/te_annals_on_actions.txt) send them, to players alone, two a campaign at most.
+
+# A tax on the childless. The Soviet Union had one from November 1941 to 1992, 6% of wages for men of 20 to 50 and women of
+# 20 to 45; Poland from January 1946; Romania from the 1960s. Gates: te_annals_can_childless
+te_annals.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.1.t
+	desc = te_annals.1.d
+	flavor = te_annals.1.f
+
+	event_image = { video = "votp_realist_household" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.1.a
+		default_option = yes
+		add_modifier = { name = te_annals_childless_tax days = long_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.01 }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.1.b
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.05
+		}
+		add_modifier = { name = te_annals_child_grants days = long_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.1.c
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Half of everything. West Germany's Equalization of Burdens Act of August 14, 1952 took half of what each owner still had at the currency reform
+# of 1948, over thirty years, for those who had lost theirs. Gates: te_annals_can_burden
+te_annals.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.2.t
+	desc = te_annals.2.d
+	flavor = te_annals.2.f
+
+	event_image = { texture = "gfx/event_pictures/strategic_bombing_ruins.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.2.a
+		default_option = yes
+		add_modifier = { name = te_annals_shared_burden days = very_long_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.02 }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.2.b
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.05
+		}
+		add_modifier = { name = te_annals_hardship_fund days = long_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.2.c
+		add_modifier = { name = te_annals_own_losses days = normal_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The clergy and the minister. Ireland, April 1951: Noel Browne's free care for mothers and children, with no test of means, fell to the
+# bishops and the doctors. The 1946 start tells that one itself. Gates: te_annals_can_clergy, on the day it is sent
+te_annals.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.3.t
+	desc = te_annals.3.d
+	flavor = te_annals.3.f
+
+	event_image = { video = "unspecific_sick_in_hospital" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.3.a
+		default_option = yes
+		add_modifier = { name = te_annals_scheme_unchanged months = 24 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.3.b
+		add_modifier = { name = te_annals_scheme_agreed months = 24 }
+		add_modifier = { name = te_annals_means_test days = long_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.3.c
+		if = {
+			limit = { is_enacting_law = law_type:law_public_health_insurance }
+			cancel_enactment = yes
+		}
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Peanuts by the million acres. Britain's Tanganyika groundnut scheme: agreed in January 1947, given up in January 1951, 36.5 million pounds
+# lost. The 1946 start tells that one itself. Gates: te_annals_can_groundnuts. te_annals_land is the colony; the capital stands in
+# for it only when the console sends this to a country with none
+te_annals.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.4.t
+	desc = te_annals.4.d
+	flavor = te_annals.4.f
+
+	event_image = { texture = "gfx/event_pictures/deforestation_contrast.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	immediate = {
+		ordered_scope_state = {
+			limit = { te_annals_empty_land = yes }
+			order_by = free_arable_land
+			max = 1
+			check_range_bounds = no
+			save_scope_as = te_annals_state
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_annals_state } }
+			capital ?= { save_scope_as = te_annals_state }
+		}
+		set_variable = { name = te_annals_land value = scope:te_annals_state }
+	}
+
+	option = {
+		name = te_annals.4.a
+		default_option = yes
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.05
+		}
+		var:te_annals_land ?= {
+			add_modifier = { name = te_annals_clearing months = 24 }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		custom_tooltip = {
+			text = te_annals_tt_harvest
+			random_list = {
+				7 = { trigger_event = { id = te_annals.5 days = 730 popup = yes } }
+				3 = { trigger_event = { id = te_annals.6 days = 730 popup = yes } }
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.4.b
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.01
+		}
+		var:te_annals_land ?= {
+			add_modifier = { name = te_annals_trial_plot days = long_modifier_time }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.4.c
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.03
+		}
+		var:te_annals_land ?= {
+			add_modifier = { name = te_annals_local_farmers days = long_modifier_time }
+			add_loyalists_in_state = { value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The first harvest, 7 times in 10: less than the seed
+te_annals.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.5.t
+	desc = te_annals.5.d
+	flavor = te_annals.5.f
+
+	event_image = { texture = "gfx/event_pictures/dust_storm_homestead.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): sent two years ahead; it should be dropped if the colony has been lost or freed since
+		var:te_annals_land ?= { owner = ROOT }
+	}
+
+	immediate = {
+		var:te_annals_land ?= { save_scope_as = te_annals_state }
+	}
+
+	option = {
+		name = te_annals.5.a
+		default_option = yes
+		add_modifier = { name = te_annals_written_off days = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.5.b
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.05
+		}
+		var:te_annals_land ?= {
+			random_list = {
+				4 = { add_modifier = { name = te_annals_oilseed_farms days = long_modifier_time } }
+				6 = { ROOT = { add_modifier = { name = te_annals_written_off days = long_modifier_time } } }
+			}
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.5.c
+		add_modifier = { name = te_annals_written_off days = normal_modifier_time }
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.01
+		}
+		var:te_annals_land ?= {
+			add_modifier = { name = te_annals_cleared_land days = long_modifier_time }
+			add_loyalists_in_state = { value = 0.05 }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The first harvest, 3 times in 10: it worked
+te_annals.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.6.t
+	desc = te_annals.6.d
+	flavor = te_annals.6.f
+
+	event_image = { video = "africa_prosperous_farm" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): sent two years ahead; it should be dropped if the colony has been lost or freed since
+		var:te_annals_land ?= { owner = ROOT }
+	}
+
+	immediate = {
+		var:te_annals_land ?= { save_scope_as = te_annals_state }
+	}
+
+	option = {
+		name = te_annals.6.a
+		default_option = yes
+		var:te_annals_land ?= {
+			add_modifier = { name = te_annals_oilseed_farms days = long_modifier_time }
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.6.b
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = 0.04
+		}
+		var:te_annals_land ?= {
+			add_modifier = { name = te_annals_oilseed_estates days = long_modifier_time }
+			add_radicals_in_state = { value = 0.05 }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The drinker's booklet. Sweden's Bratt system, 1919 to 1955: every permitted buyer of spirits had one, with a monthly ration. A ban had lost a
+# vote in 1922 by 51 to 49. Gates: te_annals_can_booklet
+te_annals.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.7.t
+	desc = te_annals.7.d
+	flavor = te_annals.7.f
+
+	event_image = { texture = "gfx/event_pictures/drug_policy_hearing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.7.a
+		default_option = yes
+		add_modifier = { name = te_annals_booklet days = long_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.7.b
+		add_modifier = { name = te_annals_dry days = long_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = small_radicals }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.7.c
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The match factory. White phosphorus rotted the jaws of match workers. Finland banned it in 1872, most of Europe by the treaty of Bern of 1906,
+# and the United States taxed it away in 1912. Gates: te_annals_can_matches
+te_annals.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.8.t
+	desc = te_annals.8.d
+	flavor = te_annals.8.f
+
+	event_image = { texture = "gfx/event_pictures/fertilizer_works.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.8.a
+		default_option = yes
+		add_modifier = { name = te_annals_matches_banned days = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.8.b
+		add_modifier = { name = te_annals_matches_inspected days = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.8.c
+		add_modifier = { name = te_annals_matches_left days = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The week without Sunday. The Soviet Union's continuous week of 1929: five groups of workers, each with a rest day of its own. Most factories
+# had given it up by the end of 1931. Gates: te_annals_can_week
+te_annals.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.9.t
+	desc = te_annals.9.d
+	flavor = te_annals.9.f
+
+	event_image = { texture = "gfx/event_pictures/gosplan_factory_hall.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.9.a
+		default_option = yes
+		add_modifier = { name = te_annals_no_sunday months = 24 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.9.b
+		add_modifier = { name = te_annals_sixth_day months = 60 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.9.c
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Everyone needs a surname. Japan asked it of its commoners in 1875, Siam in 1913, Persia in 1925 and Turkey in 1934, where foreign endings
+# were banned. Gates: te_annals_can_surname
+te_annals.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.10.t
+	desc = te_annals.10.d
+	flavor = te_annals.10.f
+
+	event_image = { texture = "gfx/event_pictures/language_reform_classroom.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.10.a
+		default_option = yes
+		add_modifier = { name = te_annals_one_register days = long_modifier_time }
+		add_radicals = { value = small_radicals }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.10.b
+		add_modifier = { name = te_annals_own_names days = long_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.10.c
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# An island of droppings. By the Guano Islands Act of 1856 an American could claim an empty guano island for the country. About a hundred were,
+# and Haiti still disputes one. Gates: te_annals_can_guano
+te_annals.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.11.t
+	desc = te_annals.11.d
+	flavor = te_annals.11.f
+
+	event_image = { texture = "gfx/event_pictures/trade_commerce_port.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	immediate = {
+		random_country = {
+			limit = { te_annals_guano_rival = yes }
+			save_scope_as = te_annals_rival
+		}
+		if = { # the one it was sent about was lost in the days between, or the console sent this
+			limit = { NOT = { exists = scope:te_annals_rival } }
+			random_country = {
+				limit = {
+					NOT = { THIS = ROOT }
+					is_subject = no
+				}
+				save_scope_as = te_annals_rival
+			}
+		}
+	}
+
+	option = {
+		name = te_annals.11.a
+		default_option = yes
+		add_modifier = { name = te_annals_guano_claimed days = normal_modifier_time }
+		change_infamy = 2
+		scope:te_annals_rival ?= { change_relations = { country = ROOT value = -30 } }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.11.b
+		add_modifier = { name = te_annals_guano_bought days = normal_modifier_time }
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.01
+		}
+		scope:te_annals_rival ?= { change_relations = { country = ROOT value = 10 } }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.11.c
+		scope:te_annals_rival ?= { change_relations = { country = ROOT value = 25 } }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The village nobody owned. Neutral Moresnet, 1816 to 1920: 3.5 square kilometers and a zinc mine that Prussia and the Netherlands, then Belgium,
+# both wanted. Gates: te_annals_can_moresnet
+te_annals.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.12.t
+	desc = te_annals.12.d
+	flavor = te_annals.12.f
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.12.a
+		default_option = yes
+		if = {
+			limit = { exists = c:BEL }
+			change_relations = { country = c:BEL value = 15 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.12.b
+		change_infamy = 3
+		if = {
+			limit = { exists = c:BEL }
+			change_relations = { country = c:BEL value = -40 }
+		}
+		add_modifier = { name = te_annals_moresnet_taken days = long_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.12.c
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.01
+		}
+		if = {
+			limit = { exists = c:BEL }
+			change_relations = { country = c:BEL value = -5 }
+		}
+		add_modifier = { name = te_annals_moresnet_divided days = long_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# A man with a red flag. Britain's Locomotives Act of 1865 held road engines to 4 miles an hour, and 2 in towns, behind a man on foot. Cars
+# were freed of him in 1896. Gates: te_annals_can_red_flag
+te_annals.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.13.t
+	desc = te_annals.13.d
+	flavor = te_annals.13.f
+
+	event_image = { video = "europenorthamerica_london_center" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.13.a
+		default_option = yes
+		add_modifier = { name = te_annals_red_flag days = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.13.b
+		add_modifier = { name = te_annals_open_road days = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.13.c
+		add_modifier = { name = te_annals_licensed days = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.005 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Everyone to the right. Sweden changed sides overnight on September 3, 1967, twelve years after 83% had voted against it. Austria, Hungary,
+# Portugal and others had done it before. Gates: te_annals_can_right
+te_annals.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.14.t
+	desc = te_annals.14.d
+	flavor = te_annals.14.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.14.a
+		default_option = yes
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.03
+		}
+		add_modifier = { name = te_annals_to_the_right days = long_modifier_time }
+		add_radicals = { value = small_radicals }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.14.b
+		add_modifier = { name = te_annals_asked_and_no days = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.14.c
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.005
+		}
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The commission's report. In 1930 a League of Nations inquiry found forced labor and the shipping of men to Fernando Po in Liberia, and its
+# president resigned. Gates: te_annals_can_commission
+te_annals.15 = {
+	# REVIEWED 2027-01-01 (system_ungated): te_annals_can_commission, which picks it, asks for un_founded
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.15.t
+	desc = te_annals.15.d
+	flavor = te_annals.15.f
+
+	event_image = { texture = "gfx/event_pictures/international_court_chamber.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.15.a
+		default_option = yes
+		add_modifier = { name = te_annals_advisers days = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.15.b
+		add_modifier = { name = te_annals_officials_gone days = normal_modifier_time }
+		add_radicals = { value = small_radicals }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.15.c
+		change_infamy = 5
+		add_modifier = { name = te_annals_stood_alone days = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}

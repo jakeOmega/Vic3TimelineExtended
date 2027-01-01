@@ -1,0 +1,898 @@
+﻿# ============================================================================
+# SHARED SPACE AGENCIES: effects
+# (docs/systems/mod_systems/space_agency.md)
+# ============================================================================
+# An organization like the others (te_io_effects.txt), with purpose 10 and no other beside it: its members run one Space Program
+# together, up to Mars. One of them, the host, has the building and flies the missions; the others repay it by the size of their
+# economies, and what the program earns is shared by what each has paid.
+#
+# <m> is a milestone: suborbital, orbital, moon_landing, probe, mars_landing.
+# On the organization:
+#   te_io_sah    the host
+#   te_io_sam    the dearest mission its members have agreed to: 1 Earth Orbit, 2 the Moon, 3 Mars
+#   te_io_saa    its missions rule is always the most advanced; without it, a vote each time
+#   te_io_saw    months without a host
+#   te_io_sab, te_io_sak   the weekly bill the members share, and the whole of it up to Mars, in pounds
+#   te_io_sar    one share, in thousandths of an economy a year; te_io_sai, what the others repay the host a week
+#   te_io_sa_in, te_io_sa_gi, te_io_sa_gp   the innovation the host spends; what its program gives in innovation and prestige
+#   te_io_saz    the shares that count for that (te_io_sa_counts)
+#   te_io_sap_<m>, te_io_sae_<m>   its progress, and that the host has still to be given it
+#   te_io_sad_<m>   the year it reached the milestone
+#   te_io_sag, te_io_saq   for the length of one effect
+# On a country:
+#   te_io_sa_h   it hosts, and the mission it flies for them
+#   te_io_sal    what the player pays: 0 nothing, 1 its share, 2 double (te_io_sa_level)
+#   te_io_sas, te_io_sau   its part of the bill this month (the members' add up to 1), and that in pounds a week
+#   te_io_say_<m>   its part of the progress, in the milestone's own points
+#   te_io_saq_<m>, te_io_saf_<m>, te_io_sax_<m>   the part of the reward it has; it was the world's first; the research speed
+#                beside it, as a part of the reward's. They outlive its seat.
+#   te_io_san_<m>, te_io_sa_won   it has just been reached, and our part of its reward in hundredths: the notice's (te_io_events.15)
+#   te_io_sa_gone   its own program closed as it joined, so nobody reports a loss
+#   te_io_sa_k   the missions rule picked on the founding page: 1 a vote each time, 2 always the most advanced
+# ============================================================================
+
+# ---- founding ---------------------------------------------------------------
+# What makes the draft an agency. Scope: organization, a draft saved as te_io_o, with scope:te_io_fo.
+te_io_sa_draft = {
+	if = {
+		limit = { te_io_is_agency = yes }
+		set_variable = { name = te_io_sah value = scope:te_io_fo }
+		set_variable = { name = te_io_sam value = scope:te_io_fo.te_io_sa_flown }
+		set_variable = { name = te_io_sap_suborbital value = 0 }
+		set_variable = { name = te_io_sap_orbital value = 0 }
+		set_variable = { name = te_io_sap_moon_landing value = 0 }
+		set_variable = { name = te_io_sap_probe value = 0 }
+		set_variable = { name = te_io_sap_mars_landing value = 0 }
+		if = {
+			limit = {
+				scope:te_io_fo = { is_player = yes }
+			}
+			if = {
+				limit = {
+					scope:te_io_fo = { te_io_sa_k_now = 2 }
+				}
+				set_variable = { name = te_io_saa value = 1 }
+			}
+		}
+		else = {
+			random = {
+				chance = 25
+				set_variable = { name = te_io_saa value = 1 }
+			}
+		}
+	}
+}
+# The founding page. Scope: the player.
+te_io_sa_pick = {
+	# Those were for everyone, or for whoever has a law.
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pk_6
+				has_variable = te_io_pk_7
+				has_variable = te_io_pk_8
+			}
+		}
+		set_variable = { name = te_io_pb value = 1 }
+	}
+	te_io_var_forget = { N = te_io_pk_1 }
+	te_io_var_forget = { N = te_io_pk_2 }
+	te_io_var_forget = { N = te_io_pk_3 }
+	te_io_var_forget = { N = te_io_pk_4 }
+	te_io_var_forget = { N = te_io_pk_6 }
+	te_io_var_forget = { N = te_io_pk_7 }
+	te_io_var_forget = { N = te_io_pk_8 }
+	te_io_var_forget = { N = te_io_pk_9 }
+	set_variable = { name = te_io_pk_10 value = 1 }
+	set_variable = { name = te_io_pk value = 10 }
+}
+# From te_io_activate, before anyone else sits down: the founder's program and its progress become the agency's. Scope: organization,
+# saved as te_io_o.
+te_io_sa_open = {
+	if = {
+		limit = {
+			te_io_is_agency = yes
+			var:te_io_sah ?= { te_io_sa_can_host = yes }
+		}
+		var:te_io_sah = { save_scope_as = te_io_sac }  # REVIEWED 2027-01-01 (tooltip_walk_new): the limit tests it
+		te_io_sa_bring = { M = suborbital }
+		te_io_sa_bring = { M = orbital }
+		te_io_sa_bring = { M = moon_landing }
+		te_io_sa_bring = { M = probe }
+		te_io_sa_bring = { M = mars_landing }
+		te_io_sa_seat_host = yes
+	}
+}
+te_io_sa_bring = {
+	if = {
+		limit = {
+			scope:te_io_sac = { has_variable = sr_completed_$M$ }
+		}
+		set_variable = { name = te_io_sad_$M$ value = year }
+	}
+	else_if = {
+		limit = {
+			scope:te_io_sac = { has_variable = sr_progress_$M$ }
+			scope:te_io_sac.var:sr_progress_$M$ > var:te_io_sap_$M$
+		}
+		set_variable = { name = te_io_sap_$M$ value = scope:te_io_sac.var:sr_progress_$M$ }
+		scope:te_io_sac = {
+			set_variable = { name = te_io_say_$M$ value = var:sr_progress_$M$ }
+		}
+	}
+}
+
+# ---- the host ---------------------------------------------------------------
+# scope:te_io_sac hosts from now on: it gets a Space Program, the same mission and the agency's progress, and any milestone of the
+# agency's that it lacks, with no reward, since later missions build on it. Scope: organization, saved as te_io_o.
+te_io_sa_seat_host = {
+	set_variable = { name = te_io_sah value = scope:te_io_sac }
+	set_variable = { name = te_io_saw value = 0 }
+	te_io_sa_grant = { M = suborbital }
+	te_io_sa_grant = { M = orbital }
+	te_io_sa_grant = { M = moon_landing }
+	te_io_sa_grant = { M = probe }
+	te_io_sa_grant = { M = mars_landing }
+	scope:te_io_sac = {
+		te_io_var_forget = { N = te_io_sal }
+		set_variable = { name = te_io_sa_h value = 1 }
+	}
+	te_io_sa_aim = yes
+}
+te_io_sa_grant = {
+	if = {
+		limit = { has_variable = te_io_sad_$M$ }
+		scope:te_io_sac = {
+			if = {
+				limit = { NOT = { has_variable = sr_completed_$M$ } }
+				set_variable = { name = sr_completed_$M$ value = yes }
+				if = {
+					limit = { NOT = { has_variable = te_io_saq_$M$ } }
+					set_variable = { name = te_io_saq_$M$ value = 0 }
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { var:te_io_sap_$M$ > 0 }  # REVIEWED 2027-01-01 (tooltip_walk_new): no button of the window previews its effect, and it is set before this
+		set_variable = { name = te_io_sae_$M$ value = 1 }
+	}
+}
+# The mission the agency flies, and the host's program on it, built anew where it was lost. Scope: organization, saved as te_io_o, with
+# scope:te_io_sac, the host.
+te_io_sa_aim = {
+	if = {
+		limit = {
+			has_variable = te_io_saa
+			scope:te_io_sac.te_io_sa_open_to > var:te_io_sam  # REVIEWED 2027-01-01 (tooltip_walk_new): no button of the window previews its effect, and it is set before this
+		}
+		set_variable = { name = te_io_sam value = scope:te_io_sac.te_io_sa_open_to }
+	}
+	scope:te_io_sac = {
+		set_variable = { name = te_io_sa_h value = te_io_sa_due_mission }  # REVIEWED 2027-01-01 (tooltip_walk_new): no button of the window previews its effect, and it is set before this
+		if = {
+			limit = { sr_has_space_program = no }
+			te_io_var_forget = { N = sr_ai_mission_built_seen }
+			te_io_var_forget = { N = sr_ai_mission_none_seen }
+			capital = {
+				te_mark_script_pm_switch = yes
+				create_building = {
+					building = building_space_program
+					level = 1
+					activate_production_methods = { pm_earth_orbit } # REVIEWED 2027-01-01: a create_building parameter (effects.log 1.14.5 § create_building), not an effect
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				sr_ai_mission_tier_current < var:te_io_sa_h  # REVIEWED 2027-01-01 (tooltip_walk_new): no button of the window previews its effect, and it is set before this
+				# An AI in default flies Earth Orbit until it is out of it (sr_ai_mission_budget_review).
+				OR = {
+					is_ai = no
+					sr_ai_space_budget_in_trouble = no
+				}
+			}
+			set_variable = { name = sr_ai_mission_target value = var:te_io_sa_h }  # REVIEWED 2027-01-01 (tooltip_walk_new): no button of the window previews its effect, and it is set before this
+			if = {
+				limit = { is_ai = yes }
+				set_variable = { name = sr_ai_mission_ceiling value = var:te_io_sa_h }  # REVIEWED 2027-01-01 (tooltip_walk_new): no button of the window previews its effect, and it is set before this
+				sr_ai_mission_set_ceiling = yes
+			}
+			else = { sr_ai_mission_ceiling_lift = yes }
+			sr_ai_mission_set_mission = yes
+			if = {
+				limit = { is_ai = no }
+				remove_variable = sr_ai_mission_target
+			}
+		}
+	}
+}
+# The host is going: it keeps the building and, of each milestone not reached yet, the part it paid for. Scope: organization, saved as
+# te_io_o, whose te_io_sah is alive.
+te_io_sa_release = {
+	var:te_io_sah = { save_scope_as = te_io_sac }  # REVIEWED 2027-01-01 (tooltip_walk_new): every caller tests it
+	te_io_sa_keep = { M = suborbital }
+	te_io_sa_keep = { M = orbital }
+	te_io_sa_keep = { M = moon_landing }
+	te_io_sa_keep = { M = probe }
+	te_io_sa_keep = { M = mars_landing }
+	scope:te_io_sac = { te_io_sa_forget = yes }
+	remove_variable = te_io_sah
+}
+te_io_sa_keep = {
+	if = {
+		limit = {
+			scope:te_io_sac = { has_variable = sr_progress_$M$ }
+			any_in_list = {
+				variable = te_io_m
+				has_variable = te_io_say_$M$
+				var:te_io_say_$M$ > 0
+			}
+		}
+		te_io_sa_sum = { M = $M$ }
+		scope:te_io_sac = {
+			if = {
+				limit = { has_variable = te_io_say_$M$ }
+				set_variable = {
+					name = sr_progress_$M$
+					value = {
+						value = var:sr_progress_$M$
+						multiply = var:te_io_say_$M$
+						divide = scope:te_io_o.var:te_io_saq  # REVIEWED 2027-01-01 (tooltip_walk): no button of the window previews its effect, and it is set before this
+					}
+				}
+			}
+			else = { set_variable = { name = sr_progress_$M$ value = 0 } }
+		}
+		remove_variable = te_io_saq
+	}
+}
+# What all of them have put into a milestone, in te_io_saq. Scope: organization, saved as te_io_o.
+te_io_sa_sum = {
+	set_variable = { name = te_io_saq value = 0 }
+	every_in_list = {
+		variable = te_io_m
+		limit = { has_variable = te_io_say_$M$ }
+		scope:te_io_o = {
+			change_variable = { name = te_io_saq add = PREV.var:te_io_say_$M$ }
+		}
+	}
+}
+# The member with the largest economy that can host takes over. Scope: organization, saved as te_io_o, with no host.
+te_io_sa_choose = {
+	if = {
+		limit = {
+			any_in_list = { variable = te_io_m te_io_sa_can_host = yes }
+		}
+		ordered_in_list = {
+			variable = te_io_m
+			limit = { te_io_sa_can_host = yes }
+			order_by = gdp
+			max = 1
+			check_range_bounds = no
+			save_scope_as = te_io_sac
+		}
+		te_io_sa_seat_host = yes
+		te_io_sa_tell_host = yes
+	}
+}
+te_io_sa_tell_host = {
+	every_in_list = {
+		variable = te_io_m
+		limit = { is_player = yes }
+		te_io_ev_set = yes
+		set_variable = { name = te_io_ev_s value = scope:te_io_sac }
+		post_notification = te_io_msg_host
+	}
+	debug_log = "TE_ORGANIZATIONS agency_host host=[THIS.Var('te_io_sah').GetCountry.GetNameNoFormatting] mission=[THIS.Var('te_io_sam').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# ---- its month ----------------------------------------------------------------
+# From te_io_org_month. Scope: organization, saved as te_io_o.
+te_io_sa_month = {
+	if = {
+		limit = { te_io_is_agency = yes }
+		if = {
+			limit = {
+				has_variable = te_io_sah
+				te_io_sa_hosted = no
+			}
+			if = {
+				limit = {
+					var:te_io_sah ?= { is_country_alive = yes }
+				}
+				te_io_sa_release = yes
+			}
+			else = { remove_variable = te_io_sah }
+		}
+		if = {
+			limit = { has_variable = te_io_sah }
+			var:te_io_sah = { save_scope_as = te_io_sac }  # REVIEWED 2027-01-01 (tooltip_walk_new): te_io_sa_hosted holds
+			te_io_sa_check = yes
+			te_io_sa_count = { M = suborbital }
+			te_io_sa_count = { M = orbital }
+			te_io_sa_count = { M = moon_landing }
+			te_io_sa_count = { M = probe }
+			te_io_sa_count = { M = mars_landing }
+			te_io_sa_aim = yes
+		}
+		else = { te_io_sa_choose = yes }
+		if = {
+			limit = { NOT = { has_variable = te_io_sah } }
+			if = {
+				limit = { NOT = { has_variable = te_io_saw } }
+				set_variable = { name = te_io_saw value = 0 }
+			}
+			change_variable = { name = te_io_saw add = 1 }
+		}
+		te_io_sa_split = yes
+	}
+}
+# Self-check, once a game: the host has been repaid what the others were billed a month ago (docs/testing/organizations-playtest.md). It is
+# put on through te_io_apply, a modifier with a multiplier, and read back here. Scope: organization, with scope:te_io_sac.
+te_io_sa_check = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_io_sa_checked }
+			has_variable = te_io_sai
+			var:te_io_sai > 100
+			scope:te_io_sac = { has_modifier = te_io_mod_sah }
+		}
+		set_global_variable = { name = te_io_sa_checked value = 1 }
+		# A debug_log sees no saved scope.
+		set_variable = { name = te_io_sag value = te_io_sa_check_ratio }
+		if = {
+			limit = {
+				te_io_sa_check_ratio >= 0.95
+				te_io_sa_check_ratio <= 1.05
+			}
+			debug_log = "TE_SELF_CHECK OK te_io_agency_repaid (a space agency's host gets what its members are billed) billed=[THIS.Var('te_io_sai').GetValue|0] ratio=[THIS.Var('te_io_sag').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN te_io_agency_repaid (a space agency's host gets another sum than its members are billed: docs/testing/organizations-playtest.md) billed=[THIS.Var('te_io_sai').GetValue|0] ratio=[THIS.Var('te_io_sag').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_variable = te_io_sag
+	}
+}
+# What the host's program gained in the month goes to the members' accounts. One that took over is first given what the agency had;
+# one whose entry has closed, its program lost or refitted, gets it back once it runs again. A setback takes nothing from the
+# accounts, which only weigh the members against each other. Scope: organization, with scope:te_io_sac.
+te_io_sa_count = {
+	if = {
+		limit = {
+			NOT = { has_variable = te_io_sad_$M$ }
+			scope:te_io_sac = { has_variable = sr_completed_$M$ }
+		}
+		set_variable = { name = te_io_sad_$M$ value = year }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_io_sad_$M$ }
+			scope:te_io_sac = {
+				has_variable = sr_active_$M$
+				has_variable = sr_progress_$M$
+			}
+		}
+		if = {
+			limit = { has_variable = te_io_sae_$M$ }
+			remove_variable = te_io_sae_$M$
+			if = {
+				limit = { scope:te_io_sac.var:sr_progress_$M$ < var:te_io_sap_$M$ }
+				scope:te_io_sac = {
+					set_variable = { name = sr_progress_$M$ value = scope:te_io_o.var:te_io_sap_$M$ }
+				}
+			}
+		}
+		te_io_sa_gain = { M = $M$ }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_io_sad_$M$ }
+			var:te_io_sap_$M$ > 0
+		}
+		set_variable = { name = te_io_sae_$M$ value = 1 }
+	}
+}
+te_io_sa_gain = {
+	set_variable = {
+		name = te_io_sag
+		value = {
+			value = scope:te_io_sac.var:sr_progress_$M$
+			subtract = var:te_io_sap_$M$
+		}
+	}
+	if = {
+		limit = { var:te_io_sag > 0 }  # REVIEWED 2027-01-01 (tooltip_walk_new): set just above, in a month's pulse
+		every_in_list = {
+			variable = te_io_m
+			limit = { has_variable = te_io_sas }
+			if = {
+				limit = { NOT = { has_variable = te_io_say_$M$ } }
+				set_variable = { name = te_io_say_$M$ value = 0 }
+			}
+			change_variable = {
+				name = te_io_say_$M$
+				add = {
+					value = var:te_io_sas
+					multiply = scope:te_io_o.var:te_io_sag
+				}
+			}
+		}
+	}
+	set_variable = { name = te_io_sap_$M$ value = scope:te_io_sac.var:sr_progress_$M$ }
+	remove_variable = te_io_sag
+}
+# The bill and everyone's part of it. Again as a player changes what it pays. Scope: organization, saved as te_io_o.
+te_io_sa_split = {
+	if = {
+		limit = { te_io_sa_hosted = yes }
+		var:te_io_sah = { save_scope_as = te_io_sac }  # REVIEWED 2027-01-01 (tooltip_walk_new): te_io_sa_hosted holds
+		set_variable = { name = te_io_sab value = scope:te_io_sac.te_io_sa_bill }
+		set_variable = { name = te_io_sak value = scope:te_io_sac.te_io_sa_bill_whole }
+		set_variable = { name = te_io_sar value = te_io_sa_rate }  # REVIEWED 2027-01-01 (tooltip_walk_new): no button of the window previews its effect, and it is set before this
+		set_variable = { name = te_io_sa_in value = scope:te_io_sac.te_io_sa_innovation }
+		set_variable = { name = te_io_sa_gi value = scope:te_io_sac.te_io_sa_gives_innovation }
+		set_variable = { name = te_io_sa_gp value = scope:te_io_sac.te_io_sa_gives_prestige }
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				te_io_brought = no
+				NOT = { this = scope:te_io_sac }
+			}
+			set_variable = { name = te_io_sau value = te_io_sa_due }  # REVIEWED 2027-01-01 (tooltip_walk_new): no button of the window previews its effect, and it is set before this
+			set_variable = { name = te_io_sas value = te_io_sa_part_paid }  # REVIEWED 2027-01-01 (tooltip_walk_new): no button of the window previews its effect, and it is set before this
+		}
+		set_variable = { name = te_io_sai value = te_io_sa_repaid }
+		scope:te_io_sac = {
+			set_variable = { name = te_io_sau value = 0 }
+			set_variable = { name = te_io_sas value = te_io_sa_part_host }
+		}
+		set_variable = { name = te_io_saz value = te_io_sa_counted }
+	}
+	else = {
+		set_variable = { name = te_io_sab value = 0 }
+		set_variable = { name = te_io_sar value = 0 }
+		every_in_list = {
+			variable = te_io_m
+			te_io_var_forget = { N = te_io_sas }
+			te_io_var_forget = { N = te_io_sau }
+		}
+	}
+}
+
+# ---- who comes and who goes ------------------------------------------------------
+# scope:te_io_c has just sat down (te_io_join): its own program closes, and where that was further along the agency takes over its progress. A
+# revolution's winner takes its old seat, and a member's subject comes in with it, as they are. A player's program past Mars is its
+# own affair. Scope: none, with scope:te_io_o.
+te_io_sa_enter = {
+	if = {
+		limit = {
+			scope:te_io_o = {
+				te_io_is_agency = yes
+				NOT = { var:te_io_sah ?= scope:te_io_c }
+			}
+			NOT = { exists = scope:te_cw_loser }
+			scope:te_io_c = { te_io_brought = no }
+		}
+		scope:te_io_c = {
+			te_io_sa_forget = yes
+			if = {
+				limit = {
+					sr_has_space_program = yes
+					te_io_sa_past_mars = no
+				}
+				te_io_sa_hand = { M = suborbital }
+				te_io_sa_hand = { M = orbital }
+				te_io_sa_hand = { M = moon_landing }
+				te_io_sa_hand = { M = probe }
+				te_io_sa_hand = { M = mars_landing }
+				te_io_sa_close = yes
+			}
+		}
+	}
+}
+te_io_sa_hand = {
+	if = {
+		limit = {
+			has_variable = sr_progress_$M$
+			scope:te_io_o = { NOT = { has_variable = te_io_sad_$M$ } }
+			var:sr_progress_$M$ > scope:te_io_o.var:te_io_sap_$M$  # REVIEWED 2027-01-01 (tooltip_walk_new): no button of the window previews its effect, and it is set before this
+		}
+		set_variable = {
+			name = te_io_say_$M$
+			value = {
+				value = var:sr_progress_$M$
+				subtract = scope:te_io_o.var:te_io_sap_$M$  # REVIEWED 2027-01-01 (tooltip_walk_new): no button of the window previews its effect, and it is set before this
+			}
+		}
+		scope:te_io_o = {
+			set_variable = { name = te_io_sap_$M$ value = PREV.var:sr_progress_$M$ }
+			set_variable = { name = te_io_sae_$M$ value = 1 }
+		}
+	}
+}
+te_io_sa_close = {
+	set_variable = { name = te_io_sa_gone value = 1 days = 30 }
+	every_scope_state = {
+		limit = { has_building = building_space_program }
+		remove_building = building_space_program
+	}
+}
+# scope:te_io_c is about to lose its seat (te_io_seat_empty). Scope: none, with scope:te_io_o.
+te_io_sa_exit = {
+	if = {
+		limit = {
+			scope:te_io_o = { te_io_is_agency = yes }
+		}
+		scope:te_io_o = {
+			if = {
+				limit = { var:te_io_sah ?= scope:te_io_c }
+				te_io_sa_release = yes
+			}
+		}
+		scope:te_io_c = { te_io_sa_forget = yes }
+	}
+}
+# It has lost it: another host at once, if it was the host. Scope: organization, saved as te_io_o.
+te_io_sa_settle = {
+	if = {
+		limit = { te_io_is_agency = yes }
+		if = {
+			limit = { NOT = { has_variable = te_io_sah } }
+			te_io_sa_choose = yes
+		}
+		te_io_sa_split = yes
+		te_io_members_refresh = yes
+	}
+}
+# Its account with an agency. What it has of milestones reached stays. Scope: country.
+te_io_sa_forget = {
+	te_io_var_forget = { N = te_io_sa_h }
+	te_io_var_forget = { N = te_io_sal }
+	te_io_var_forget = { N = te_io_sas }
+	te_io_var_forget = { N = te_io_sau }
+	te_io_var_forget = { N = te_io_say_suborbital }
+	te_io_var_forget = { N = te_io_say_orbital }
+	te_io_var_forget = { N = te_io_say_moon_landing }
+	te_io_var_forget = { N = te_io_say_probe }
+	te_io_var_forget = { N = te_io_say_mars_landing }
+}
+# It is dissolved: the host keeps the program and all its progress. Scope: organization.
+te_io_sa_drop = {
+	if = {
+		limit = { te_io_is_agency = yes }
+		every_in_list = {
+			variable = te_io_m
+			te_io_sa_forget = yes
+		}
+	}
+}
+# The rule switched off. Scope: none.
+te_io_sa_teardown = {
+	every_country = { te_io_sa_forget = yes }
+}
+
+# ---- a milestone ----------------------------------------------------------------------
+# From sr_complete_milestone_effect_base, for every milestone of every country, before its progress is forgotten: if the country hosts an
+# agency, the milestone is the members' too. Scope: country.
+te_io_sa_done = {
+	if = {
+		limit = { te_io_sa_hosts = yes }
+		save_scope_as = te_io_sac
+		random_in_list = {
+			variable = te_io_in
+			limit = { te_io_is_agency = yes }
+			save_scope_as = te_io_o
+		}
+		scope:te_io_o = {
+			if = {
+				limit = {
+					has_variable = te_io_sap_$M$
+					NOT = { has_variable = te_io_sad_$M$ }
+					scope:te_io_sac = { has_variable = sr_progress_$M$ }
+				}
+				te_io_sa_gain = { M = $M$ }
+				set_variable = { name = te_io_sad_$M$ value = year }
+				te_io_sa_sum = { M = $M$ }
+				every_in_list = {
+					variable = te_io_m
+					limit = {
+						te_io_brought = no
+						scope:te_io_o.var:te_io_saq > 0
+						OR = {
+							this = scope:te_io_sac
+							NOT = { has_variable = sr_completed_$M$ }
+						}
+					}
+					te_io_sa_award = { M = $M$ }
+				}
+				every_in_list = {
+					variable = te_io_m
+					te_io_var_forget = { N = te_io_say_$M$ }
+				}
+				remove_variable = te_io_saq
+				debug_log = "TE_ORGANIZATIONS agency_milestone milestone=$M$ host=[THIS.Var('te_io_sah').GetCountry.GetNameNoFormatting] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+	# It did this one alone, so a small part of an old agency's makes way for the whole.
+	else = { te_io_sa_shed = { M = $M$ } }
+}
+# A member's part, by what it has paid of the whole; the milestone itself for at least half a share. Scope: member, with scope:te_io_o
+# (te_io_saq) and scope:te_io_sac.
+te_io_sa_award = {
+	te_io_sa_shed = { M = $M$ }
+	set_variable = { name = te_io_saq_$M$ value = 0 }
+	if = {
+		limit = { has_variable = te_io_say_$M$ }
+		set_variable = {
+			name = te_io_saq_$M$
+			value = {
+				value = var:te_io_say_$M$
+				divide = scope:te_io_o.var:te_io_saq
+			}
+		}
+	}
+	# How well it paid, 1 at most, less what the part gives already.
+	set_variable = {
+		name = te_io_sax_$M$
+		value = {
+			value = var:te_io_saq_$M$
+			multiply = te_io_sa_weight
+			max = 1
+		}
+	}
+	if = {
+		limit = { var:te_io_sax_$M$ >= 0.5 }  # REVIEWED 2027-01-01 (tooltip_walk_new): set just above, in a pulse
+		set_variable = { name = sr_completed_$M$ value = yes }
+	}
+	change_variable = { name = te_io_sax_$M$ subtract = var:te_io_saq_$M$ }
+	if = {
+		limit = {
+			scope:te_io_sac = { has_variable = sr_was_first_$M$ }
+		}
+		set_variable = { name = te_io_saf_$M$ value = 1 }
+	}
+	# The host's comes with its own event (sr_apply_milestone_reward_base).
+	if = {
+		limit = { NOT = { this = scope:te_io_sac } }
+		set_variable = { name = te_io_san_$M$ value = 1 days = 30 }
+		trigger_event = { id = te_io_events.14 }
+		if = {
+			limit = { is_player = yes }
+			set_variable = {
+				name = te_io_sa_won
+				value = {
+					value = var:te_io_saq_$M$
+					multiply = 100
+					round = yes
+				}
+				days = 30
+			}
+			trigger_event = { id = te_io_events.15 }
+		}
+	}
+}
+te_io_sa_shed = {
+	if = {
+		limit = { has_variable = te_io_saq_$M$ }
+		remove_variable = te_io_saq_$M$
+		te_io_var_forget = { N = te_io_saf_$M$ }
+		te_io_var_forget = { N = te_io_sax_$M$ }
+		if = {
+			limit = { has_modifier = sr_first_$M$ }
+			remove_modifier = sr_first_$M$
+		}
+		if = {
+			limit = { has_modifier = sr_$M$ }
+			remove_modifier = sr_$M$
+		}
+		trigger_event = { id = te_io_events.14 }
+	}
+}
+# Puts on what the country's parts give and it hasn't got: as they are won, and for a revolution's winner. Only from te_io_events.14,
+# whose ROOT is the country, since add_modifier reads its multiplier against ROOT. Scope: country.
+te_io_sa_rewards = {
+	te_io_sa_reward = { M = suborbital }
+	te_io_sa_reward = { M = orbital }
+	te_io_sa_reward = { M = moon_landing }
+	te_io_sa_reward = { M = probe }
+	te_io_sa_reward = { M = mars_landing }
+	te_io_sa_research = { M = moon_landing }
+	te_io_sa_research = { M = probe }
+	te_io_sa_research = { M = mars_landing }
+}
+te_io_sa_reward = {
+	if = {
+		limit = {
+			has_variable = te_io_saq_$M$
+			var:te_io_saq_$M$ > 0
+			NOT = { has_modifier = sr_first_$M$ }
+			NOT = { has_modifier = sr_$M$ }
+		}
+		if = {
+			limit = { has_variable = te_io_saf_$M$ }
+			add_modifier = { name = sr_first_$M$ multiplier = te_io_sa_part_$M$ }
+		}
+		else = {
+			add_modifier = { name = sr_$M$ multiplier = te_io_sa_part_$M$ }
+		}
+	}
+}
+te_io_sa_research = {
+	if = {
+		limit = {
+			has_modifier = te_io_mod_sr_$M$
+			NOT = { has_variable = te_io_sax_$M$ }
+		}
+		remove_modifier = te_io_mod_sr_$M$
+	}
+	else_if = {
+		limit = {
+			has_variable = te_io_sax_$M$
+			var:te_io_sax_$M$ > 0
+			NOT = { has_modifier = te_io_mod_sr_$M$ }
+		}
+		add_modifier = { name = te_io_mod_sr_$M$ multiplier = te_io_sa_research_$M$ }
+	}
+}
+# For a start date whose agency has reached a milestone already: every member has it, with a part of the ordinary reward by the size of
+# its economy, or the part the start has set (te_io_saq_<m>) before calling this. Once the members sit. Scope: organization, saved
+# as te_io_o.
+te_io_sa_start_milestone = {
+	set_variable = { name = te_io_sad_$M$ value = year }
+	every_in_list = {
+		variable = te_io_m
+		limit = {
+			te_io_brought = no
+			NOT = { has_variable = sr_completed_$M$ }
+		}
+		set_variable = { name = sr_completed_$M$ value = yes }
+		if = {
+			limit = { NOT = { has_variable = te_io_saq_$M$ } }
+			set_variable = { name = te_io_saq_$M$ value = te_io_sa_start_part }
+		}
+		set_variable = {
+			name = te_io_sax_$M$
+			value = {
+				value = 1
+				subtract = var:te_io_saq_$M$
+			}
+		}
+		trigger_event = { id = te_io_events.14 }
+	}
+}
+
+# ---- votes ------------------------------------------------------------------------
+# Puts motion 11 to the members. $C$, its code in te_io_ms: 12 the Moon Mission, 13 the Mars Mission, 14 another host, 15 a vote on each
+# mission, 16 always the most advanced. It is about its mover, but for 14, which is about the host to be (scope:te_io_subj). Scope: none, with
+# scope:te_io_o and scope:te_io_mover.
+te_io_sa_move = {
+	scope:te_io_o = { set_variable = { name = te_io_ms value = $C$ } }
+	te_io_motion = { M = 11 }
+}
+# The next mission. Scope: organization, with scope:te_io_mover.
+te_io_sa_move_mission = {
+	scope:te_io_mover = { save_scope_as = te_io_subj }
+	if = {
+		limit = { var:te_io_sam = 1 }
+		te_io_sa_move = { C = 12 }
+	}
+	else = { te_io_sa_move = { C = 13 } }
+}
+# The members have agreed. Scope: organization, saved as te_io_o, with scope:te_io_c, whom it was about.
+te_io_sa_adopt = {
+	if = {
+		limit = { var:te_io_ms ?= 12 }
+		set_variable = { name = te_io_sam value = 2 }
+	}
+	else_if = {
+		limit = { var:te_io_ms ?= 13 }
+		set_variable = { name = te_io_sam value = 3 }
+	}
+	else_if = {
+		limit = { var:te_io_ms ?= 15 }
+		te_io_var_forget = { N = te_io_saa }
+	}
+	else_if = {
+		limit = { var:te_io_ms ?= 16 }
+		set_variable = { name = te_io_saa value = 1 }
+	}
+	else_if = {
+		limit = {
+			var:te_io_ms ?= 14
+			scope:te_io_c = { te_io_sa_can_host = yes }
+			NOT = { var:te_io_sah ?= scope:te_io_c }
+		}
+		# The old host stays a member, and its program goes the way any member's does.
+		var:te_io_sah ?= {
+			te_io_var_forget = { N = te_io_sa_h }
+			if = {
+				limit = { te_io_sa_past_mars = no }
+				te_io_sa_close = yes
+			}
+		}
+		scope:te_io_c = { save_scope_as = te_io_sac }
+		te_io_sa_seat_host = yes
+		te_io_sa_tell_host = yes
+	}
+	if = {
+		limit = { te_io_sa_hosted = yes }
+		var:te_io_sah = { save_scope_as = te_io_sac }  # REVIEWED 2027-01-01 (tooltip_walk_new): te_io_sa_hosted holds
+		te_io_sa_aim = yes
+	}
+	te_io_sa_split = yes
+	debug_log = "TE_ORGANIZATIONS agency_motion code=[THIS.Var('te_io_ms').GetValue|0] mission=[THIS.Var('te_io_sam').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+# An AI member that can afford its part of the next mission puts it forward. Scope: organization, idle, saved as te_io_o.
+te_io_sa_ai_move = {
+	random_in_list = {
+		variable = te_io_m
+		limit = {
+			is_player = no
+			te_io_may_move = yes
+			te_io_sa_affords_next = yes
+		}
+		save_scope_as = te_io_mover
+	}
+	if = {
+		limit = {
+			exists = scope:te_io_mover
+			any_in_list = { variable = te_io_m this = scope:te_io_mover }
+			scope:te_io_mover = {
+				is_player = no
+				te_io_sa_affords_next = yes
+			}
+		}
+		te_io_sa_move_mission = yes
+	}
+}
+
+# ---- what a seat does ------------------------------------------------------------
+# From te_io_refresh, whose scope and scopes they share. A country sits in one agency at most.
+te_io_sa_zero = {
+	set_variable = { name = te_io_v_sam value = 0 }
+	set_variable = { name = te_io_v_sah value = 0 }
+	set_variable = { name = te_io_v_sai value = 0 }
+	set_variable = { name = te_io_v_saj value = 0 }
+	set_variable = { name = te_io_v_sag value = 0 }
+	set_variable = { name = te_io_v_sap value = 0 }
+	set_variable = { name = te_io_v_sagx value = 0 }
+	set_variable = { name = te_io_v_sapx value = 0 }
+}
+te_io_sa_seat = {
+	if = {
+		limit = {
+			scope:te_io_o = {
+				te_io_is_agency = yes
+				te_io_sa_hosted = yes
+				has_variable = te_io_sa_gp
+			}
+			has_variable = te_io_sas
+			te_io_brought = no
+		}
+		if = {
+			limit = { te_io_sa_hosts = yes }
+			set_variable = { name = te_io_v_sah value = scope:te_io_o.var:te_io_sai }
+			set_variable = { name = te_io_v_saj value = te_io_sa_innovation_back }
+			set_variable = { name = te_io_v_sagx value = te_io_sa_innovation_lent }
+			set_variable = { name = te_io_v_sapx value = te_io_sa_prestige_lent }
+		}
+		else = {
+			set_variable = { name = te_io_v_sam value = var:te_io_sau }
+			set_variable = { name = te_io_v_sai value = te_io_sa_innovation_paid }
+			set_variable = { name = te_io_v_sag value = te_io_sa_innovation_got }
+			set_variable = { name = te_io_v_sap value = te_io_sa_prestige_got }
+		}
+	}
+}
+te_io_sa_put = {
+	te_io_apply = { N = sam }
+	te_io_apply = { N = sah }
+	te_io_apply = { N = sai }
+	te_io_apply = { N = saj }
+	te_io_apply = { N = sag }
+	te_io_apply = { N = sap }
+	te_io_apply = { N = sagx }
+	te_io_apply = { N = sapx }
+}

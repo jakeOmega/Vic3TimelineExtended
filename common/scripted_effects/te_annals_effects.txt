@@ -1,0 +1,15 @@
+﻿# Events from little-known laws and acts (common/scripted_triggers/te_annals_triggers.txt says what the variables mean)
+
+# Country scope, as one is sent. IDEA is its mark
+te_annals_take = {
+	if = {
+		limit = { has_variable = te_annals_count }
+		change_variable = { name = te_annals_count add = 1 }
+	}
+	else = {
+		set_variable = { name = te_annals_count value = 1 }
+	}
+	set_variable = { name = te_annals_wait value = yes days = 3650 }
+	set_variable = { name = te_annals_had_$IDEA$ value = yes }
+	debug_log = "TE_ANNALS $IDEA$ sent to [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+}

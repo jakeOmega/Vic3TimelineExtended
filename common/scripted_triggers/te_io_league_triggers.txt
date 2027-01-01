@@ -5,7 +5,8 @@
 
 # The organization is a league for a cause (purpose 6): only countries that have the law may sit, and it works to spread it.
 # Its cause is te_io_lg: 1 the old order, 2 the republic, 3 a godly state (of the faith te_io_lg_f), 4 separation of faith
-# and state. 1 and 2 are rivals, and so are 3 and 4. Scope: organization.
+# and state, 5 peace, which goes by conduct and not by a law (te_io_peace_triggers.txt). 1 and 2 are rivals, and so are 3 and 4.
+# Scope: organization.
 te_io_is_league = { te_io_does = { K = 6 } }
 
 # ---- the causes --------------------------------------------------------------
@@ -59,6 +60,10 @@ te_io_lg_holds = {
 			scope:te_io_o = { var:te_io_lg ?= 4 }
 			te_io_lg_holds_4 = yes
 		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 5 }
+			te_io_lg_holds_5 = yes
+		}
 	}
 }
 # It has the law of the rival cause. Scope: country, with scope:te_io_o.
@@ -92,6 +97,11 @@ te_io_lg_target = {
 	country_rank >= rank_value:unrecognized_regional_power
 	te_io_lg_holds = no
 	te_io_lg_kin = yes
+	# A league for peace: one fighting a war it opened.
+	trigger_if = {
+		limit = { scope:te_io_o = { var:te_io_lg ?= 5 } }
+		has_variable = te_io_pm_w
+	}
 }
 
 # ---- what a government thinks of it --------------------------------------------
@@ -287,6 +297,10 @@ te_io_lg_liked = {
 			scope:te_io_o = { var:te_io_lg ?= 4 }
 			te_io_lg_liked_4 = yes
 		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 5 }
+			te_io_lg_liked_5 = yes
+		}
 	}
 }
 # Scope: country, with scope:te_io_o.
@@ -307,6 +321,10 @@ te_io_lg_disliked = {
 		AND = {
 			scope:te_io_o = { var:te_io_lg ?= 4 }
 			te_io_lg_disliked_4 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 5 }
+			te_io_lg_disliked_5 = yes
 		}
 	}
 }
@@ -385,6 +403,7 @@ te_io_lg_ai_any = {
 			has_technology_researched = rationalism
 			te_io_lg_ai_open = { C = 4 }
 		}
+		te_io_lg_ai_open = { C = 5 }
 	}
 }
 
@@ -409,6 +428,7 @@ te_io_lg_other_faith = {
 # It began with its cause short of te_io_lg_close_from, so it can win it and close. One that began with most of the world
 # already guards what it has. Scope: organization.
 te_io_lg_can_win = {
+	te_io_is_peace = no
 	has_variable = te_io_lg_0
 	var:te_io_lg_0 <= te_io_lg_close_from
 }
@@ -426,9 +446,18 @@ te_io_lg_any = {
 te_io_btn_cause = {
 	trigger_if = {
 		limit = { scope:te_io_o = { te_io_is_league = yes } }
-		custom_tooltip = {
-			text = te_io_need_cause
-			te_io_lg_holds = yes
+		trigger_if = {
+			limit = { scope:te_io_o = { te_io_is_peace = yes } }
+			custom_tooltip = {
+				text = te_io_need_peace
+				te_io_lg_holds = yes
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = te_io_need_cause
+				te_io_lg_holds = yes
+			}
 		}
 	}
 }

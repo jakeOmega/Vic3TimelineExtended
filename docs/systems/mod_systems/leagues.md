@@ -14,15 +14,16 @@ organization, and `te_io_lg` says which cause:
 | 2 The Republic | Presidential or Parliamentary Republic | 1 | Democracy | 602 |
 | 3 A Godly State | Theocracy, or State Religion with Religious Schools | 4 | nothing | 603 |
 | 4 Separation of Faith and State | Freedom of Conscience or Total Separation | 3 | Rationalism | 604 |
+| 5 Peace | none: has opened no war for ten years | none | nothing | 606 |
 
 A godly league is for one faith, its founder's (`te_io_lg_f`), and counts and speaks to countries of that state religion alone
 (`te_io_lg_kin`). Name 605 is the Holy Alliance, 610 the fallback where a name is taken.
+Peace goes by conduct, and has a section of its own below; the sections before it are about the other four.
 
-**Not built:** a peace movement, which the owner asked for and which admits by conduct and not by law, and the other causes of the
-ideas doc. Every figure is a first proposal, and none of it has been seen in game (2026-12-30).
+**Not built:** the other causes of the ideas doc. Every figure is a first proposal, and none of it has been seen in game (2026-12-30).
 
 **Files:** `te_io_league_*` in `common/` (`script_values`, `scripted_triggers`, `scripted_effects`), the modifiers at the end of
-`te_io_modifiers.txt`, `te_io_events.9`, the mark in `common/history/extra_history.txt` and `test_te_io_league.py`.
+`te_io_modifiers.txt`, `te_io_events.9`, `te_io_peace_*` with `te_io_peace_events` and `test_te_io_peace.py` for cause 5, the mark in `common/history/extra_history.txt` and `test_te_io_league.py`.
 
 ## Seats
 
@@ -53,6 +54,28 @@ The window's button is a second one on the same row (op 5 of `te_io_row_sgui`), 
   already has guards it instead and never closes. Each member then has +10% prestige for ten years, twice that after ten years in a
   league for the cause, three times after twenty (`te_io_lg_honor`).
 
+## The League for Peace
+
+Cause 5 (`te_io_is_peace`), asked for by the owner on 2026-12-30. `te_io_peace_effects.txt` lists its variables.
+
+- **The seat is conduct** (`te_io_lg_holds_5`). `on_diplo_play_war_start` notes who opened a war (`te_io_pm_w`, on whom; `te_io_pm_y`, the year, set again when it ends), league or
+  none, so that one founded later knows. What counts is `te_io_pm_attack`: not a civil war, a subject's bid for freedom, a unification or a UN mandate. Wars from before the patch don't count.
+- **The promise** is the mark of Renunciation of War (`te_io_mod_pmb` carries `country_te_renounced_plays_bool`), so the two scripted rules on plays and the mod's own plays already obey it. To attack, a
+  member leaves first. A war some event opens for it costs the seat within the month.
+- **At home** (`te_io_mod_lg5`, times `te_io_power_6`): +3 legitimacy, the anti-war movement +25% support, Intelligentsia +1, Armed Forces -2, and losses cost 10% more war support.
+- **The AI** wants in with a pacifist or humanitarian in power (+15) and not with the Armed Forces or a jingoist in it (-30); great powers -20, major powers -10 (`te_io_pm_view`; at +10 for the others, 102 countries sat in it within three months, seen in game 2027-01-01).
+
+**A congress.** When a play opens that is such an attack, one league with 3 members or more may call both sides together, once a year. A player with a seat is asked to host (three days in), else the
+leader, else any member. Each side answers two weeks later, in `te_io_peace_events.2`. If both come, `end_play` ends the crisis with nothing won, and a five-year truce follows; an AI comes with 50% between equal armies, less when
+stronger, 20 more when attacked (`te_io_pm_yes`). Who stays away pays for two years (`te_io_pm_refused`), and the host gains or loses prestige by how it went. An answer after war has begun changes nothing (`te_io_pm_sits`).
+
+**A campaign** is motion 5 as for every league, but only in a country fighting a war it opened, and it ends with that war. Beside `te_io_mod_xlg5` it takes 0.5 war support, times `te_io_lg_push`, at each step in that war
+(`te_io_pm_tire`), which works before there is an anti-war movement. An AI member leans 15 more toward one than in
+another league (`te_io_op_need`).
+
+**The long peace.** `te_io_pm_q` counts the months without a war between two great powers, from the founding. From ten years each member has 1% prestige, and 1% more a year up to 15% (`te_io_pm_honor`). Such a
+war sets the count to 0. The league never closes, and has no tide.
+
 ## The Holy Alliance
 
 A new game of 1836 has one from its first month: Russia, Austria and Prussia, since 1815. `te_io_lg_holy` is set for 100 days in
@@ -62,8 +85,8 @@ order: other monarchies may apply, and it goes if they leave.
 ## The AI
 
 It founds a league only for a law it has and its government likes, and one per cause (per faith for a godly state). As the mover of a
-league it proposes a campaign, first where the rival cause holds and never where its own relations are 20 or more. With no
-gold reserves it votes against the cost.
+league it proposes a campaign, first where the rival cause holds and never where its own relations are 20 or more. The more
+of its credit limit it owes, past half, the more it votes against the cost (`te_io_sa_means`), up to 60 points.
 
 ## Tuning
 

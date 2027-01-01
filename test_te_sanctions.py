@@ -124,6 +124,16 @@ class CausesTest(unittest.TestCase):
         for name in ("te_sx_attacked", "te_sx_causes"):
             self.assertEqual(re.findall(r"name = te_sx_c5 (\S+ = \S+)", block(EFFECTS, name)), ["days = te_sx_war_days"])
 
+    def test_a_lawful_nuclear_power_gives_no_cause(self):
+        """Cuba and Venezuela sanctioned a player's U.S. in 2026 for building weapons as a party to the treaty. Membership is
+        what excuses it, and the mark of an earlier month goes first."""
+        lawful = block(TRIGGERS, "te_sx_bomb_lawful")
+        for line in ("un_propose_npt_in_force = yes", "has_modifier = nuclear_power",
+                     "has_variable = un_nonproliferation_modifier_on", "te_sx_bomb_breach = no"):
+            self.assertIn(line, lawful)
+        self.assertRegex(block(EFFECTS, "te_sx_causes"),
+                         r"if = \{\s*limit = \{ te_sx_bomb_lawful = yes \}\s*te_pa_drop = \{ VAR = te_sx_c2 \}\s*\}\s*else_if")
+
     def test_nothing_names_a_country(self):
         for path in FILES:
             text = re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig"))

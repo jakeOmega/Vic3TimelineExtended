@@ -11,10 +11,12 @@
 #   te_io_jpb, te_io_jpd   the bill and what is paid of it, in pounds; te_io_jpr, one share this month (te_io_jp_rate)
 #   te_io_jpm   months to go at this pace (te_io_jp_time)
 #   te_io_jpw   months it has waited for a host
+#   te_io_jpg   the quarters of the bill whose research is given (te_io_jp_teach)
+#   te_io_jpv   list: who has asked to host it
 #   te_io_jpx   the members have given it up, or the finished work is gone (te_io_jp_over)
 #   te_io_jpf   the year it was finished; te_io_jph, the host it serves its members under
 # On a country, for work <p>: te_io_jpl_<p>, what the player pays (te_io_jp_level); te_io_jpy_<p>, paid in; te_io_jpq_<p>, its part
-#   of the reward; te_io_jp_k, the work picked on the founding page; te_io_v_jpd and te_io_v_jp<p> with their te_io_a_ (te_io_apply).
+#   of the reward; te_io_jpe_<p>, the steps of research it has ever had from it, which outlives the project; te_io_jp_k, the work picked on the founding page; te_io_v_jpd and te_io_v_jp<p> with their te_io_a_ (te_io_apply).
 # Global: te_io_jpw_<p>, the work stands somewhere.
 # ============================================================================
 
@@ -29,7 +31,32 @@ te_io_jp_draft = {
 			limit = { var:te_io_jp <= 3 }
 			te_io_jp_place = yes
 		}
-		else = { set_variable = { name = te_io_jps value = scope:te_io_fo.capital } }
+		else = {
+			scope:te_io_fo = { save_scope_as = te_io_jp_host }
+			te_io_jp_settle = yes
+		}
+	}
+}
+# scope:te_io_jp_host gives the work its state: the one te_io_jp_site_worth picks, or its capital. Scope: organization, saved as te_io_o.
+te_io_jp_settle = {
+	set_variable = { name = te_io_jps value = scope:te_io_jp_host.capital }
+	scope:te_io_jp_host = {
+		ordered_scope_state = {
+			limit = { te_io_jp_site_worth > 0 }
+			order_by = te_io_jp_site_worth
+			max = 1
+			check_range_bounds = no
+			save_scope_as = te_io_jp_at
+		}
+	}
+	if = {
+		limit = {
+			scope:te_io_jp_at ?= {
+				owner = scope:te_io_jp_host
+				te_io_jp_site_worth > 0
+			}
+		}
+		set_variable = { name = te_io_jps value = scope:te_io_jp_at }
 	}
 }
 # The founding page. Scope: the player.
@@ -39,6 +66,7 @@ te_io_jp_pick = {
 	te_io_var_forget = { N = te_io_pk_3 }
 	te_io_var_forget = { N = te_io_pk_4 }
 	te_io_var_forget = { N = te_io_pk_9 }
+	te_io_var_forget = { N = te_io_pk_10 }
 	te_io_var_forget = { N = te_io_pk_6 }
 	te_io_var_forget = { N = te_io_pk_7 }
 	set_variable = { name = te_io_pk_8 value = 1 }
@@ -93,6 +121,21 @@ te_io_jp_ai_pick = {
 		}
 	}
 }
+# The same for one it would begin early (te_io_jp_ai_early).
+te_io_jp_ai_pick_early = {
+	te_io_jp_scan = yes
+	set_variable = { name = te_io_pk value = 8 }
+	random_list = {
+		1 = {
+			trigger = { te_io_jp_ai_early_open = { P = 5 T = world_wide_web } }
+			set_variable = { name = te_io_jp_k value = 5 }
+		}
+		1 = {
+			trigger = { te_io_jp_ai_early_open = { P = 6 T = fusion_power } }
+			set_variable = { name = te_io_jp_k value = 6 }
+		}
+	}
+}
 # Which works stand already, built by one country in an older save or with the rule off. One that is gone may be built again. Once a
 # year, and as a country picks one. Scope: any.
 te_io_jp_scan = {
@@ -137,9 +180,16 @@ te_io_jp_month = {
 		}
 		else = {
 			te_io_jp_collect = yes
+			te_io_jp_teach = yes
 			te_io_jp_place = yes
 			te_io_jp_welcome = yes
+			# Nobody is asked for more, and it waits as long as the host needs.
 			if = {
+				limit = { te_io_jp_waits = yes }
+				set_variable = { name = te_io_jpw value = 0 }
+				set_variable = { name = te_io_jpr value = 0 }
+			}
+			else_if = {
 				limit = {
 					has_variable = te_io_jpb
 					var:te_io_jpd >= var:te_io_jpb  # REVIEWED 2026-12-31 (tooltip_walk_new): the line above tests it
@@ -204,8 +254,66 @@ te_io_jp_credit = {
 		change_variable = { name = te_io_jpy_$P$ add = te_io_jp_month_paid }
 	}
 }
-# Where it stands: the canals and the tunnel in their own land, the rest in the capital of the founder, or of the member with the
-# largest economy once that one has left.
+# What is learned on the way: at each quarter of the bill, every member that has all that leads to the work's technology and not that
+# is nearer to it, by how well it has paid its part. A step is a quarter of a percent of the technology's cost (00_eras.txt), as
+# add_technology_progress takes a literal. Scope: organization, saved as te_io_o.
+te_io_jp_teach = {
+	if = {
+		limit = {
+			te_io_jp_research = yes
+			has_variable = te_io_jpb
+		}
+		# A start that has part of the bill paid has given that part's research.
+		if = {
+			limit = { NOT = { has_variable = te_io_jpg } }
+			set_variable = {
+				name = te_io_jpg
+				value = {
+					value = var:te_io_jpd
+					divide = te_io_jp_quarter
+					floor = yes
+					max = 4
+				}
+			}
+		}
+		if = {
+			limit = {
+				var:te_io_jpg < 4
+				te_io_jp_next_quarter <= var:te_io_jpd
+			}
+			change_variable = { name = te_io_jpg add = 1 }
+			te_io_jp_teach_one = { P = 5 T = world_wide_web N = 525 }
+			te_io_jp_teach_one = { P = 6 T = fusion_power N = 2000 }
+			debug_log = "TE_ORGANIZATIONS project_research work=[THIS.Var('te_io_jp').GetValue|0] quarter=[THIS.Var('te_io_jpg').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+te_io_jp_teach_one = {
+	if = {
+		limit = { var:te_io_jp = $P$ }
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				te_io_brought = no
+				te_io_jp_learns = yes
+				te_io_jp_research_now > 0
+			}
+			while = {
+				count = te_io_jp_research_now
+				add_technology_progress = { technology = $T$ progress = $N$ }
+			}
+			if = {
+				limit = { NOT = { has_variable = te_io_jpe_$P$ } }
+				set_variable = { name = te_io_jpe_$P$ value = te_io_jp_research_now }
+			}
+			else = {
+				change_variable = { name = te_io_jpe_$P$ add = te_io_jp_research_now }
+			}
+		}
+	}
+}
+# Where it stands: the canals and the tunnel in their own land, the rest with the founder, or the member with the
+# largest economy once the host has left.
 te_io_jp_place = {
 	te_io_jp_place_in = { P = 1 R = STATE_SINAI }
 	te_io_jp_place_in = { P = 2 R = STATE_PANAMA }
@@ -245,8 +353,56 @@ te_io_jp_place = {
 					exists = capital
 				}
 			}
-			set_variable = { name = te_io_jps value = scope:te_io_jp_host.capital }
+			te_io_jp_settle = yes
 		}
+	}
+}
+# ---- the vote on the host --------------------------------------------------------
+# scope:te_io_subj, a member, asks to host the work, once: motion 11 with the code 17 (te_io_agency_effects.txt has the others). Scope:
+# none, with scope:te_io_o and scope:te_io_mover.
+te_io_jp_move_host = {
+	scope:te_io_o = {
+		set_variable = { name = te_io_ms value = 17 }
+		add_to_variable_list = { name = te_io_jpv target = scope:te_io_subj }
+	}
+	te_io_motion = { M = 11 }
+}
+# The members have agreed. Scope: organization, saved as te_io_o, with scope:te_io_c, whom it was about.
+te_io_jp_adopt = {
+	if = {
+		limit = {
+			te_io_jp_site_open = yes
+			scope:te_io_c = {
+				te_io_jp_can_host = yes
+				exists = capital
+			}
+		}
+		scope:te_io_c = { save_scope_as = te_io_jp_host }
+		te_io_jp_settle = yes
+		debug_log = "TE_ORGANIZATIONS project_host work=[THIS.Var('te_io_jp').GetValue|0] host=[THIS.Var('te_io_mw').GetCountry.GetNameNoFormatting] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+# An AI member asks (te_io_jp_ai_stands). Scope: organization, idle, saved as te_io_o.
+te_io_jp_ai_bid = {
+	random_in_list = {
+		variable = te_io_m
+		limit = {
+			is_player = no
+			te_io_may_move = yes
+			te_io_jp_ai_stands = yes
+		}
+		save_scope_as = te_io_mover
+	}
+	if = {
+		limit = {
+			exists = scope:te_io_mover
+			scope:te_io_mover = {
+				is_player = no
+				te_io_jp_ai_stands = yes
+			}
+		}
+		scope:te_io_mover = { save_scope_as = te_io_subj }
+		te_io_jp_move_host = yes
 	}
 }
 te_io_jp_place_in = {

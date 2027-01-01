@@ -143,6 +143,7 @@ te_io_ch_target = {
 	add = te_io_why_chgift
 	add = te_io_why_chpact
 	add = te_io_why_chtemper
+	add = te_io_why_chcouncil
 	min = te_io_ch_floor
 	max = 100
 }

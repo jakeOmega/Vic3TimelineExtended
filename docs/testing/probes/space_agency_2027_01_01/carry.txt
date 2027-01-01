@@ -1,0 +1,13 @@
+debug_log = "QA ran: carry"
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			te_io_is_agency = yes
+			var:te_io_f ?= c:GBR
+		}
+		save_scope_as = te_io_o
+		set_variable = { name = te_io_y value = 9000 }
+		set_variable = { name = te_io_ml value = 1 }
+	}
+}

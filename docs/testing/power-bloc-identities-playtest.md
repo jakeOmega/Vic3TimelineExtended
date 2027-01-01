@@ -13,6 +13,7 @@ System: `docs/systems/mod_systems/power_blocs.md` § "Diplomatic Framework". A l
 | # | Check | How | Expected |
 |---|---|---|---|
 | DF1 | AI members stay and AI leaders keep them | The census lines of a long run | Members don't fall away year after year at a cohesion of 20 to 40. If they do, raise `te_df_ai_belongs` |
+| DF3 | AI countries change blocs, but seldom | Who sits in which bloc at the start and end of a long run | A few leave failing or hostile blocs and hardly any leave a strong one. If nobody ever moves, lower the `te_tie_*` weights |
 | DF2 | AI unions grow, but not without end | The same lines | A few entries a decade among neighbors. If none, lower `te_df_consent_share` or raise `te_df_opinion_base`; if a union takes in a continent in ten years, raise the weight of `te_df_pace` |
 | DF3 | The threat rises and fades | `threat=` in the lines around a great power's war | Up within a month of a war on a member's border, gone about five years after it |
 
@@ -22,6 +23,7 @@ System: `docs/systems/mod_systems/power_blocs.md` § "Diplomatic Framework". A l
 |---|---|---|---|
 | `df_tenure` | `tenure_in_current_power_bloc_years` reads as a value: a leader of a year or more reads at least 1 | It reads 0, so years together add nothing | Build `te_df_member_years` from comparisons, one `if` for each three years |
 | `df_standing` | The bloc stands a month after its leader fell below major power | The bloc was gone within the month, so the rule isn't read as expected (void if the leader dissolved it) | None in script: say in the identity's text that the leader's rank decides |
+| `tie_leaving` | `can_leave_power_bloc` is no above a Leverage Advantage of 30 in vanilla's blocs and yes at 30 or below | It doesn't follow the leverage, so a union's invitation is barred or open for the wrong members | In `te_tie_not_held`, compare `te_tie_leverage <= 30` instead |
 
 ## Creditors' Consortium
 

@@ -615,7 +615,7 @@ One world score, `global_var:nd_taboo` (0-100), for how unthinkable nuclear weap
 | `common/scripted_buttons/nuclear_program_buttons.txt` | proliferation restraint |
 | `common/decisions/extra_decisions.txt` | Resume the Nuclear Programme |
 | `common/script_values/zz_te_war_support_injections.txt` | civil defence halves the nuclear shadow |
-| `common/scripted_guis/nuclear_deterrence_sguis.txt`, `gui/journal_entry_widgets/nuclear_deterrence_widget.gui` | ops 60–64 and the Arsenal rows |
+| `common/scripted_guis/nuclear_deterrence_sguis.txt`, `gui/journal_entry_widgets/nuclear_deterrence_widget.gui` | ops 60–66 and the Arsenal rows |
 | `common/scripted_guis/nuclear_program_sguis.txt`, `gui/journal_entry_widgets/nuclear_program_widget.gui` | the taboo panel, breakdown (base/tradition/postures/restraint/UN/World Campaigns/ledger/target), chart |
 | `common/customizable_localization/nuclear_program_custom_loc.txt` | status line, band name, burden hint, rate note, the Warheads row's treaty branch (`nd_taboo_arsenal_treaty`) |
 | `events/te_debug_nuclear_events.txt` | `te_debug_nuclear.3` |

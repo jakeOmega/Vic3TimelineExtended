@@ -16,6 +16,7 @@
 #   restraint    0 .. +15    non-use pledges, arms-control treaties, former
 #                            nuclear states
 #   un           0 .. +18    the NPT (8), CPPNM (4) and the nuclear ban (6) in force, x UN authority / 100 (cap 20)
+#   church       -2.5 .. +5  the Catholic Church's answer on whether a nuclear war can be just
 #   ledger       -30 .. +10  the decaying record of acts (global_var:nd_taboo_ledger)
 #
 # Drift alone tops out at 55 (base + full tradition); the rest needs
@@ -47,6 +48,7 @@ nd_taboo_pledge_point = 1
 nd_taboo_pledge_cap = 5
 nd_taboo_renounced_point = 3
 nd_taboo_renounced_cap = 10
+nd_taboo_church_cap = 5	# the Catholic Church's word on nuclear war, by the weight of the Catholic powers
 nd_taboo_weight_great = 1
 nd_taboo_weight_major = 0.5
 nd_taboo_weight_minor = 0.25
@@ -100,11 +102,9 @@ nd_taboo_dismantle_free_warheads = 20
 nd_taboo_dismantle_warheads_per_month = 10
 nd_taboo_dismantle_max_months = 36
 nd_taboo_retire_share = 0.1
-nd_taboo_ceiling_step_small = 1
-nd_taboo_ceiling_step_medium = 5
-nd_taboo_ceiling_step_large = 25
-nd_taboo_ceiling_medium_from = 10
-nd_taboo_ceiling_large_from = 50
+nd_taboo_ceiling_step = 1	# a click on the ceiling stepper
+nd_taboo_ceiling_shift_share = 0.1	# a shift-click: this share of the ceiling ...
+nd_taboo_ceiling_shift_least = 5	# ... and at least this many
 nd_taboo_halt_credibility = 10
 nd_taboo_renounce_relations_per_point = 0.2
 nd_taboo_resume_relations_per_point = -0.2
@@ -516,6 +516,11 @@ nd_taboo_part_campaigns_value = {
 	value = ch_campaign_nuclear_effect
 }
 
+# A council of the Catholic Church has answered whether a nuclear war can be just (te_io_question_values.txt).
+nd_taboo_part_church_value = {
+	value = te_io_qu_taboo
+}
+
 # ---- THE TARGET AND THE STEP ---------------------------------------------------
 
 # The equilibrium, from the snapshots the monthly update has just written.
@@ -529,6 +534,10 @@ nd_taboo_target_sum = {
 	if = {
 		limit = { has_global_variable = nd_tb_campaigns }
 		add = global_var:nd_tb_campaigns
+	}
+	if = {
+		limit = { has_global_variable = nd_tb_church }
+		add = global_var:nd_tb_church
 	}
 	add = global_var:nd_tb_ledger
 	min = 0
@@ -616,6 +625,14 @@ nd_disp_tb_campaigns = {
 	if = {
 		limit = { has_global_variable = nd_tb_campaigns }
 		value = global_var:nd_tb_campaigns
+	}
+}
+
+nd_disp_tb_church = {
+	value = 0
+	if = {
+		limit = { has_global_variable = nd_tb_church }
+		value = global_var:nd_tb_church
 	}
 }
 
@@ -776,28 +793,35 @@ nd_taboo_ceiling_now_value = {
 	}
 }
 
-# 1 warhead at a time up to 10, 5 up to 50, then 25.
-nd_taboo_ceiling_step_value = {
-	value = nd_taboo_ceiling_step_small
-	if = {
-		limit = { nd_taboo_ceiling_now_value > nd_taboo_ceiling_medium_from }
-		value = nd_taboo_ceiling_step_medium
-	}
-	if = {
-		limit = { nd_taboo_ceiling_now_value > nd_taboo_ceiling_large_from }
-		value = nd_taboo_ceiling_step_large
-	}
+# A click moves the ceiling 1 warhead; a shift-click moves it 10%, and at least
+# 5, so that it is always the longer step (owner, 2026-12-31).
+nd_taboo_ceiling_shift_step_value = {
+	value = nd_taboo_ceiling_now_value
+	multiply = nd_taboo_ceiling_shift_share
+	round = yes
+	min = nd_taboo_ceiling_shift_least
 }
 
 nd_taboo_ceiling_lowered_value = {
 	value = nd_taboo_ceiling_now_value
-	subtract = nd_taboo_ceiling_step_value
+	subtract = nd_taboo_ceiling_step
+	min = 1
+}
+
+nd_taboo_ceiling_shift_lowered_value = {
+	value = nd_taboo_ceiling_now_value
+	subtract = nd_taboo_ceiling_shift_step_value
 	min = 1
 }
 
 nd_taboo_ceiling_raised_value = {
 	value = nd_taboo_ceiling_now_value
-	add = nd_taboo_ceiling_step_value
+	add = nd_taboo_ceiling_step
+}
+
+nd_taboo_ceiling_shift_raised_value = {
+	value = nd_taboo_ceiling_now_value
+	add = nd_taboo_ceiling_shift_step_value
 }
 
 # The arsenal a step down leaves: the lowered ceiling, or the stockpile when
