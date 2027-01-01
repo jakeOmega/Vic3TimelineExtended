@@ -9,12 +9,12 @@ loading thread waits for the lock it holds and the game never finishes loading. 
 (docs/guides/scripting_best_practices.md, "An Effect or Trigger With Parameters Must Not Lead Back to Itself").
 
 Every call is followed with its arguments in place, so a name built from a parameter (`sr_bt_$DO$`) is followed to
-what it spells, through the mod and both starts in `companions/`, each start read over the main mod as the game does.
+what it spells, and through effects without parameters too (whether the engine can lock itself out there isn't known),
+through the mod and both starts in `companions/`, each start read over the main mod as the game does.
 
     python3 scripts/analysis/template_reentry.py            # the loops, each with its path
     python3 scripts/analysis/template_reentry.py --check    # exit 1 if there is one (preflight's `template-reentry`)
-    python3 scripts/analysis/template_reentry.py --all      # also loops through an effect without parameters, and
-                                                            # pairs that call each other only on separate paths
+    python3 scripts/analysis/template_reentry.py --all      # also names that call each other, never on one path
 """
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ import re
 import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -81,6 +82,7 @@ def read_files(root: Path, start: str | None = None) -> dict[str, str]:
 class Templates:
     def __init__(self, files: dict[str, str]) -> None:
         self.bodies: dict[str, list[str]] = {}
+        self.values: set[str] = set()
         self.source: dict[str, str] = {}
         roots: list[tuple[str, list[str]]] = []
         for rel in sorted(files):
@@ -96,6 +98,8 @@ class Templates:
                 elif m or name not in self.bodies:   # a second definition of a name is dropped
                     self.bodies[name] = body
                 self.source.setdefault(name, rel)
+                if Path(rel).parent.as_posix() == VALUE_DIR:
+                    self.values.add(name)
         self.param = {n for n, b in self.bodies.items() if any("$" in t for t in b)}
         self.sites = {n: self.possible_calls(b) for n, b in self.bodies.items()}
         self.calls_of: dict[Call, tuple[Call, ...]] = {}
@@ -149,12 +153,15 @@ class Templates:
                     if tok not in self.bodies:
                         continue
             if tok not in self.param:
-                out[tok, ()] = None
+                # An effect or trigger without parameters is called with yes or no; a value only has to be named. (A
+                # variable may share an effect's name.)
+                if args is not None or tok in self.values:
+                    out[tok, ()] = None
             elif args is not None:
                 out[tok, tuple(map(fill, args))] = None
         return tuple(out)
 
-    def _path_back(self, start: Call, through_plain: bool) -> list[Call] | None:
+    def _path_back(self, start: Call) -> list[Call] | None:
         """The shortest way from a copy to another copy of the same effect, or None."""
         before: dict[Call, Call | None] = {start: None}
         line = [start]
@@ -167,17 +174,16 @@ class Templates:
                         path.append(at)
                         at = before[at]
                     return path[::-1]
-                if nxt not in before and (through_plain or nxt[0] in self.param):
+                if nxt not in before:
                     before[nxt] = call
                     line.append(nxt)
         return None
 
-    def knots(self, through_plain: bool) -> list[set[str]]:
+    def knots(self) -> list[set[str]]:
         """Names that can reach each other, arguments ignored: where a loop has to be."""
         edges: dict[str, set[str]] = defaultdict(set)
         for (name, _), calls in self.calls_of.items():
-            if through_plain or name in self.param:
-                edges[name].update(c[0] for c in calls if through_plain or c[0] in self.param)
+            edges[name].update(c[0] for c in calls)
         index: dict[str, int] = {}
         low: dict[str, int] = {}
         stack: list[str] = []
@@ -210,13 +216,13 @@ class Templates:
                 visit(v)
         return out
 
-    def loops(self, through_plain: bool = False) -> dict[str, list[Call]]:
+    def loops(self) -> dict[str, list[Call]]:
         """Each template with parameters that leads back to itself: its name -> the shortest path."""
-        names = {n for knot in self.knots(through_plain) for n in knot if n in self.param}
+        names = {n for knot in self.knots() for n in knot if n in self.param}
         out: dict[str, list[Call]] = {}
         for call in self.calls_of:
             if call[0] in names:
-                path = self._path_back(call, through_plain)
+                path = self._path_back(call)
                 if path and (call[0] not in out or len(path) < len(out[call[0]])):
                     out[call[0]] = path
         return out
@@ -234,14 +240,10 @@ def survey(root: Path, start: str | None, everything: bool) -> tuple[str, dict[s
     head = (f"{start or 'main mod'}: {len(t.param):,} effects and triggers with parameters, {len(t.calls_of):,} copies, "
             f"{len(loops)} that lead back to themselves.")
 
-    def path_lines(name: str, path: list[Call], label: str = "") -> str:
-        return f"  {label}{name} ({t.source[name]}):\n    " + "\n      -> ".join(map(shown, path))
-
-    found = {name: path_lines(name, path) for name, path in sorted(loops.items())}
+    found = {name: f"  {name} ({t.source[name]}):\n    " + "\n      -> ".join(map(shown, path))
+             for name, path in sorted(loops.items())}
     if everything:
-        for name, path in sorted(t.loops(through_plain=True).items()):
-            found.setdefault(name, path_lines(name, path, "through a plain one: "))
-        for knot in t.knots(False):
+        for knot in t.knots():
             if not knot & found.keys():
                 found[", ".join(sorted(knot))] = "  call each other, never on one path: " + ", ".join(sorted(knot))
     return head, found
@@ -250,12 +252,12 @@ def survey(root: Path, start: str | None, everything: bool) -> tuple[str, dict[s
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="exit 1 if there is a loop")
-    ap.add_argument("--all", action="store_true", help="also loops through an effect without parameters, and knots")
+    ap.add_argument("--all", action="store_true", help="also names that call each other, but never on one path")
     ap.add_argument("--root", type=Path, default=REPO_ROOT)
     args = ap.parse_args(argv)
     mods = (None, *(s for s in STARTS if (args.root / "companions" / s).is_dir()))
     seen: set[str] = set()
-    with ProcessPoolExecutor(len(mods)) as pool:
+    with ProcessPoolExecutor(len(mods), mp_context=get_context("spawn")) as pool:
         for head, found in pool.map(survey, [args.root] * len(mods), mods, [args.all and not args.check] * len(mods)):
             print(head)
             for name, lines in found.items():

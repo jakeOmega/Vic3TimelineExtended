@@ -731,7 +731,16 @@ sr_loc_rebuild = {
 			variable = sr_fleet_powers
 			limit = { is_country_alive = yes }
 			sr_loc_clear_country = yes
-			sr_fl_each_slot = { DO = note }
+			# Written out: an effect that leads back to itself can hang a load (template_reentry.py).
+			sr_fl_note_at = { N = 1 }
+			sr_fl_note_at = { N = 2 }
+			sr_fl_note_at = { N = 3 }
+			sr_fl_note_at = { N = 4 }
+			sr_fl_note_at = { N = 5 }
+			sr_fl_note_at = { N = 6 }
+			sr_fl_note_at = { N = 7 }
+			sr_fl_note_at = { N = 8 }
+			sr_fl_note_at = { N = 9 }
 			sr_icpt_rebuild = yes
 		}
 		sr_loc_rank = yes
