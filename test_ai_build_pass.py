@@ -472,11 +472,11 @@ class WhatEachEntryNeeds(unittest.TestCase):
     def test_the_two_laws_that_force_a_subsidy_on_both(self):
         laws = _code(ROOT / "common/laws/construction_system_law_injections.txt")
         forcing = sorted(re.findall(r"(?m)^INJECT:(law_[a-z_]+) = \{", laws))
-        forced = [law for law in forcing if "country_building_airport_require_subsidies_bool = yes" in _block(
+        forced = [law for law in forcing if "country_law_subsidizes_airport_bool = yes" in _block(
             laws, f"INJECT:{law}")]
         self.assertEqual(forced, ["law_command_economy", "law_interventionism"])
         for law in forced:
-            self.assertIn("country_building_highway_require_subsidies_bool = yes", _block(laws, f"INJECT:{law}"))
+            self.assertIn("country_law_subsidizes_highway_bool = yes", _block(laws, f"INJECT:{law}"))
 
     def test_manufacturing_is_the_three_industry_groups(self):
         groups = buildings.vanilla("building_groups")
