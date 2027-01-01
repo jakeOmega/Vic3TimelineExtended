@@ -64,7 +64,7 @@ class ChurchTest(unittest.TestCase):
 
     def test_it_may_condemn_a_member_that_has_no_vote_on_it(self):
         self.assertIn("te_io_is_church = yes", block(EFFECTS, "te_io_refresh"))
-        self.assertIn("te_io_is_church = no", block(EFFECTS, "te_io_motion_close"))
+        self.assertIn("te_io_is_church = no", block(code("common/scripted_triggers/te_io_triggers.txt"), "te_io_lapses"))
         self.assertIn("te_io_ch_ag", block(TRIGGERS, "te_io_threat"))
         self.assertIn("K = 5", block(TRIGGERS, "te_io_opposes"))
 
