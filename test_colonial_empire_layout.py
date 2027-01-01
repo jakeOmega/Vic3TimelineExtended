@@ -1433,10 +1433,11 @@ class AcceptanceByStateTest(unittest.TestCase):
             weighed |= set(re.findall(r"is_subject_type = (subject_type_\w+)", _block(_read(TRIGGERS), name)))
         self.assertEqual(types - weighed, {"subject_type_dominion"})
 
-    def test_home_is_taken_before_the_subjects_join_the_colonies(self):
+    def test_the_territory_list_counts_the_subjects_and_home_does_not(self):
         refresh = _read("common/scripted_effects/colonial_empire_display_effects.txt")
-        home = refresh.index("name = colonial_empire_home_people subtract = var:colonial_empire_colony_people")
-        self.assertLess(home, refresh.index("name = colonial_empire_colony_people add = colonial_subject_people"))
+        self.assertIn("name = colonial_empire_colony_people value = { value = te_jmap_ce_colony_people add = "
+                      "colonial_subject_people }", refresh)
+        self.assertIn("name = colonial_empire_home_people subtract = te_jmap_ce_colony_people", refresh)
 
     def test_the_people_overseas_are_stored_before_the_rows_read_them(self):
         refresh = _block(_read(DISPLAY), "colonial_empire_refresh_display")
