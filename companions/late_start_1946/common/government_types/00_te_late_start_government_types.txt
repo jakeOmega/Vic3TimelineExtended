@@ -19,7 +19,7 @@ gov_te_late_start_regency_greece = {
 
 	possible = {
 		c:GRE ?= this
-		ruler ?= { has_template = te_late_start_GRE_archbishop_damaskinos }
+		te_late_start_stand_in_rules = yes
 		te_late_start_crowned = yes
 	}
 
@@ -43,7 +43,7 @@ gov_te_late_start_regency_belgium = {
 
 	possible = {
 		c:BEL ?= this
-		ruler ?= { has_template = te_late_start_BEL_prince_charles }
+		te_late_start_stand_in_rules = yes
 		te_late_start_crowned = yes
 	}
 
@@ -67,7 +67,7 @@ gov_te_late_start_lieutenancy = {
 
 	possible = {
 		c:ITA ?= this
-		ruler ?= { has_template = te_late_start_ITA_prince_umberto }
+		te_late_start_stand_in_rules = yes
 		game_date < 1946.5.9
 		te_late_start_crowned = yes
 	}
@@ -142,6 +142,7 @@ gov_te_late_start_realm = {
 
 	possible = {
 		te_late_start_british_realm = yes
+		te_late_start_led_by_premier = no
 		te_late_start_crowned = yes
 	}
 
@@ -191,7 +192,10 @@ gov_te_late_start_kingdom = {
 		OR = {
 			c:ARA ?= this
 			c:EGY ?= this
-			c:EOT ?= this
+			AND = {
+				c:EOT ?= this
+				is_subject = no
+			}
 			c:NEP ?= this
 			c:TNG ?= this
 		}
@@ -220,7 +224,10 @@ gov_te_late_start_kingdom_absolute = {
 		OR = {
 			c:ARA ?= this
 			c:EGY ?= this
-			c:EOT ?= this
+			AND = {
+				c:EOT ?= this
+				is_subject = no
+			}
 			c:NEP ?= this
 			c:TNG ?= this
 		}
