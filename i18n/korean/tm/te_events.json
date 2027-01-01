@@ -699,6 +699,46 @@
   "en": "No Box for the Mill",
   "ko": "공장을 적을 칸이 없다"
  },
+ "amendment_petition_events.33.a": {
+  "en": "The party will appoint their leaders.",
+  "ko": "당이 그들의 지도부를 임명할 것이다."
+ },
+ "amendment_petition_events.33.b": {
+  "en": "The unions may keep the leaders they have.",
+  "ko": "조합은 지금의 지도부를 유지해도 좋다."
+ },
+ "amendment_petition_events.33.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_unions_ig').GetName] are less content with the government than the party that runs it. The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] blame the unions' officials, who owe their posts to their members. They ask for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] under which the ruling party appoints the unions' leaders.",
+  "ko": "[SCOPE.gsInterestGroup('petition_unions_ig').GetName](은)는 조합을 운영하는 당보다 정부에 불만이 많다. [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName](은)는 조합원 덕에 자리를 얻은 조합 간부들을 탓한다. 그들은 [SCOPE.sLaw('petition_law').GetName]에 집권당이 조합 지도부를 임명하게 하는 [concept_amendment]를 요청하고 있다."
+ },
+ "amendment_petition_events.33.f": {
+  "en": "Instructions to newly appointed union officials:\\n\\n1. Hold a meeting in every workshop once a month. Attendance is to be recorded.\\n2. Explain the government's production targets before taking questions.\\n3. Complaints about housing, meals and safety are to be written down and passed to the works manager.\\n4. Complaints about wages are to be passed to the party committee, with the name of the person who raised them.\\n5. Keep the dues and the welfare fund in separate accounts. Both will be audited.",
+  "ko": "새로 임명된 조합 간부에게 내리는 지시:\\n\\n1. 모든 작업장에서 한 달에 한 번 회합을 열 것. 출석은 기록한다.\\n2. 질문을 받기 전에 정부의 생산 목표를 설명할 것.\\n3. 주거, 급식, 안전에 관한 불만은 적어서 공장 관리자에게 넘길 것.\\n4. 임금에 관한 불만은 제기한 사람의 이름과 함께 당 위원회에 넘길 것.\\n5. 조합비와 복지 기금은 별도의 장부에 둘 것. 둘 다 감사를 받는다."
+ },
+ "amendment_petition_events.33.t": {
+  "en": "One Party, One Union",
+  "ko": "하나의 당, 하나의 조합"
+ },
+ "amendment_petition_events.34.a": {
+  "en": "Write them into law.",
+  "ko": "법으로 명문화한다."
+ },
+ "amendment_petition_events.34.b": {
+  "en": "The government should be free to lift them.",
+  "ko": "정부는 제재를 자유로이 풀 수 있어야 한다."
+ },
+ "amendment_petition_events.34.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have petitioned for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] that would write our foreign sanctions into law. They have stood for more than five years as orders of the government, and the petitioners fear that a later one will trade them away. Once they are law, no government could lift them without repealing the amendment first. The manufacturers answer that we would be tied to them long after anybody remembers what they were for.",
+  "ko": "[SCOPE.gsInterestGroup('petition_sponsor_ig').GetName](이)가 우리의 대외 제재를 법으로 명문화하는 [concept_amendment]를 [SCOPE.sLaw('petition_law').GetName]에 추가해 달라고 청원했다. 제재는 5년 넘게 정부의 명령으로 유지되어 왔으며, 청원인들은 훗날의 정부가 이를 거래해 버릴까 우려한다. 일단 법이 되면 어떤 정부도 먼저 증보를 폐지하지 않고는 제재를 풀 수 없다. 제조업자들은 무엇 때문에 시작했는지 아무도 기억하지 못하게 된 뒤에도 우리가 제재에 묶여 있을 것이라고 반박한다."
+ },
+ "amendment_petition_events.34.f": {
+  "en": "Question: If the other side does everything we asked, what happens then?\\n\\nAnswer: The act would still be in force.\\n\\nQuestion: So we would have to make another law.\\n\\nAnswer: To repeal it, yes. That is how it has been drafted.\\n\\nQuestion: And if nobody can be brought to repeal it?\\n\\nAnswer: Then the sanctions continue.",
+  "ko": "문: 상대방이 우리가 요구한 것을 모두 들어주면 어떻게 됩니까?\\n\\n답: 법은 여전히 효력이 있습니다.\\n\\n문: 그러면 다른 법을 만들어야겠군요.\\n\\n답: 폐지하려면 그렇습니다. 그렇게 작성되었습니다.\\n\\n문: 아무도 폐지하게 만들 수 없다면요?\\n\\n답: 그러면 제재는 계속됩니다."
+ },
+ "amendment_petition_events.34.t": {
+  "en": "So That It Stays",
+  "ko": "그대로 남도록"
+ },
  "amendment_petition_events.4.a": {
   "en": "In hard times, the nation needs its champions whole.",
   "ko": "어려운 때일수록 국가의 대표 기업은 온전해야 한다."
@@ -5756,8 +5796,8 @@
   "ko": "우리가 치르는 독립 전쟁이 셋 미만이며, 셋은 한 번에 치를 수 있는 최대 수임. 하나가 끝나면 다음에 선언하는 영토를 두고 싸울 수 있음"
  },
  "decolonization_events.70.c_tt": {
-  "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. The next day they open a [concept_diplomatic_play] against us, and some three weeks later we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
-  "ko": "#header 독립 전쟁#!\\n반란군은 이 영토와 그 주민의 본토인 우리의 모든 인접 주를 가지고 국가를 세웁니다. 다음 날 우리를 상대로 [concept_diplomatic_play]을 개시하며, 약 3주 뒤 우리는 이를 되찾기 위한 전쟁에 들어갑니다. 땅을 점령해도 전쟁은 끝나지 않습니다. 그들이 항복해야 하며, 강화로 끝나면 그들은 자유로워집니다. 달마다 [concept_colonial_stability]가 줄고, 전쟁이 길어질수록 우리의 [concept_legitimacy]이 하락하며, 열강들은 편을 듭니다. 이기면 이 영토는 다시 우리 것이 되고 10년간 조용합니다. 지면 최악의 조건으로 떠납니다."
+  "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. They raise an army, and the next day we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
+  "ko": "#header 독립 전쟁#!\\n반란군은 이 영토와 그 주민의 본토인 우리의 모든 인접 주를 가지고 국가를 세웁니다. 그들은 군대를 일으키고, 다음 날 우리는 이를 되찾기 위한 전쟁에 들어갑니다. 땅을 점령해도 전쟁은 끝나지 않습니다. 그들이 항복해야 하며, 강화로 끝나면 그들은 자유로워집니다. 달마다 [concept_colonial_stability]가 줄고, 전쟁이 길어질수록 우리의 [concept_legitimacy]이 하락하며, 열강들은 편을 듭니다. 이기면 이 영토는 다시 우리 것이 되고 10년간 조용합니다. 지면 최악의 조건으로 떠납니다."
  },
  "decolonization_events.70.d": {
   "en": "A congress in [SCOPE.sState('decol_iw_territory').GetName] has declared independence and named a provisional government. [SCOPE.sCulture('decol_iw_culture').GetName] fighters hold the countryside outside our garrison towns, and the congress has sent word to our capital that it will discuss the date of our withdrawal and nothing else.\\n\\nWe can let it go, negotiate the handover with those who signed the declaration, or send the army to put it down.",
@@ -8850,6 +8890,26 @@
  "extra_law_events.96.t": {
   "en": "A Schedule of Qualifying Property",
   "ko": "인정 재산 목록"
+ },
+ "extra_law_events.97.a": {
+  "en": "The party will draw up the list.",
+  "ko": "당이 명단을 작성할 것이다."
+ },
+ "extra_law_events.97.b": {
+  "en": "Let the members choose their own delegates.",
+  "ko": "조합원이 직접 대표를 뽑게 한다."
+ },
+ "extra_law_events.97.d": {
+  "en": "The new law places the unions under the state, but it doesn't say who will lead them. The [SCOPE.gsInterestGroup('party_ig').GetName] want an [concept_amendment] under which the ruling party appoints every union official, from the national board down to the workshop delegate. The [SCOPE.gsInterestGroup('unions_ig').GetName] want their members to go on choosing their own.",
+  "ko": "새 법은 조합을 국가 아래에 두지만 누가 조합을 이끌지는 말하지 않는다. [SCOPE.gsInterestGroup('party_ig').GetName](은)는 전국 위원회부터 작업장 대표까지 모든 조합 간부를 집권당이 임명하는 [concept_amendment]를 원한다. [SCOPE.gsInterestGroup('unions_ig').GetName](은)는 조합원이 계속 직접 뽑기를 원한다."
+ },
+ "extra_law_events.97.f": {
+  "en": "The branch secretary read out the names of the new committee, and those present were asked to raise their hands. A woman at the back said that she did not know the third man.\\n\\n\\\"He comes from the district office,\\\" said the secretary.\\n\\n\\\"Which shop did he work in?\\\"\\n\\nThe secretary looked through the papers and could not find it. He wrote down the question and her name, and asked for the hands again.",
+  "ko": "지부 서기가 새 위원회의 명단을 읽고, 참석자들에게 손을 들라고 청했다. 뒤쪽의 한 여성이 세 번째 남자를 모른다고 말했다.\\n\\n\\\"지구 사무소에서 온 사람이오.\\\" 서기가 말했다.\\n\\n\\\"어느 작업장에서 일했나요?\\\"\\n\\n서기는 서류를 뒤졌으나 찾지 못했다. 그는 질문과 그녀의 이름을 적고는 다시 손을 들라고 청했다."
+ },
+ "extra_law_events.97.t": {
+  "en": "The Names on the List",
+  "ko": "명단의 이름들"
  },
  "forced_law_through_event": {
   "en": "Authority Spent Bypassing Procedure",
@@ -13243,6 +13303,10 @@
   "en": "Seize it and start building",
   "ko": "기회를 잡고 건설을 시작한다"
  },
+ "monument_events.21.d": {
+  "en": "Seize it, build it and dedicate it when ready",
+  "ko": "기회를 잡아 건설하고 준비되면 봉헌한다"
+ },
  "monument_events.21.d_centenary": {
   "en": "[ROOT.GetCountry.GetCustom('gm_com_centenary_years')] years have passed since [ROOT.GetCountry.GetName] was founded, and the [SCOPE.gsInterestGroup('gm_com_ig_scope').GetName] want the anniversary marked: [ROOT.GetCountry.GetCustom('gm_com_form_phrase')] To the Nation in [SCOPE.sState('gm_com_where').GetNameNoFormatting], raised within [ROOT.GetCountry.GetCustom('gm_com_time_words')].",
   "ko": "[ROOT.GetCountry.GetName](이)가 세워진 지 [ROOT.GetCountry.GetCustom('gm_com_centenary_years')]년이 지났고, [SCOPE.gsInterestGroup('gm_com_ig_scope').GetName](은)는 이 기념일을 기리기를 원한다. [SCOPE.sState('gm_com_where').GetNameNoFormatting]에 국가에 헌정하는 [ROOT.GetCountry.GetCustom('gm_com_form_phrase')](을)를 [ROOT.GetCountry.GetCustom('gm_com_time_words')] 안에 세우자는 것이다."
@@ -15368,8 +15432,8 @@
   "ko": "당직 장교를 믿어라. 두 번째 확인을 기다린다."
  },
  "nuclear_incident.1.a.tt": {
-  "en": "Nothing is launched; the inquiry into the warning follows in a few days.",
-  "ko": "아무것도 발사되지 않음. 며칠 뒤 경보에 대한 조사가 이어짐"
+  "en": "Nothing is launched. In a few days we will know what the warning was. If it was true, their strike lands.",
+  "ko": "아무것도 발사되지 않음. 며칠 뒤면 그 경보가 무엇이었는지 알게 됨. 경보가 사실이었다면 상대의 공격이 떨어짐"
  },
  "nuclear_incident.1.b": {
   "en": "Put the forces on alert, and let them see that we are ready.",
@@ -16924,16 +16988,12 @@
   "ko": "우리에게 어떤 의미인지 참모들에게 분석하게 하라."
  },
  "nuclear_weapon_events.35.d_own": {
-  "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program's focus returns to warheads. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
-  "ko": "우리의 첫 대륙간 미사일이 사일로에 배치되었다. 거기서 발사한 핵탄두는 세계 어느 나라에도 닿을 수 있으며, 핵탄두가 사일로에 있으면 선제공격으로 우리 핵무기를 파괴하기가 더 어려워진다. 핵 개발 계획의 초점은 다시 핵탄두로 돌아간다. 경쟁국과 이웃 나라, 핵무기를 보유했다고 여겨지는 모든 나라가 일주일 안에 이 미사일 소식을 듣게 될 것이다."
- },
- "nuclear_weapon_events.35.d_own_held": {
-  "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program's focus returns to warheads, but while our arsenal is at its ceiling the program builds none. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
-  "ko": "우리의 첫 대륙간 미사일이 사일로에 배치되었다. 거기서 발사한 핵탄두는 세계 어느 나라에도 닿을 수 있으며, 핵탄두가 사일로에 있으면 선제공격으로 우리 핵무기를 파괴하기가 더 어려워진다. 핵 개발 계획의 초점은 다시 핵탄두로 돌아가지만, 핵무기 보유량이 상한에 있는 동안에는 새로 만들지 않는다. 경쟁국과 이웃 나라, 핵무기를 보유했다고 여겨지는 모든 나라가 일주일 안에 이 미사일 소식을 듣게 될 것이다."
+  "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program is free for another project. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
+  "ko": "우리의 첫 대륙간 미사일이 사일로에 배치되었다. 거기서 발사한 핵탄두는 세계 어느 나라에도 닿을 수 있으며, 핵탄두가 사일로에 있으면 선제공격으로 우리 핵무기를 파괴하기가 더 어려워진다. 핵 개발 계획은 이제 다른 사업을 맡을 수 있다. 경쟁국과 이웃 나라, 핵무기를 보유했다고 여겨지는 모든 나라가 일주일 안에 이 미사일 소식을 듣게 될 것이다."
  },
  "nuclear_weapon_events.35.d_own_place": {
-  "en": "Our first intercontinental missiles are built, and the silos for them are ours to site. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike, but none can fly until a [concept_missile_field] stands. The program's focus returns to warheads. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
-  "ko": "우리의 첫 대륙간 미사일이 완성되었으며, 사일로를 어디에 둘지는 우리가 정하면 된다. 거기서 발사한 핵탄두는 세계 어느 나라에도 닿을 수 있고, 핵탄두가 사일로에 있으면 선제공격으로 우리 핵무기를 파괴하기가 더 어려워진다. 다만 [concept_missile_field]가 세워지기 전까지는 어떤 미사일도 날아갈 수 없다. 핵 개발 계획의 초점은 다시 핵탄두로 돌아간다. 경쟁국과 이웃 나라, 핵무기를 보유했다고 여겨지는 모든 나라가 일주일 안에 이 미사일 소식을 듣게 될 것이다."
+  "en": "Our first intercontinental missiles are built, and the silos for them are ours to site. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike, but none can fly until a [concept_missile_field] stands. The program is free for another project. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
+  "ko": "우리의 첫 대륙간 미사일이 완성되었으며, 사일로를 어디에 둘지는 우리가 정하면 된다. 거기서 발사한 핵탄두는 세계 어느 나라에도 닿을 수 있고, 핵탄두가 사일로에 있으면 선제공격으로 우리 핵무기를 파괴하기가 더 어려워진다. 다만 [concept_missile_field]가 세워지기 전까지는 어떤 미사일도 날아갈 수 없다. 핵 개발 계획은 이제 다른 사업을 맡을 수 있다. 경쟁국과 이웃 나라, 핵무기를 보유했다고 여겨지는 모든 나라가 일주일 안에 이 미사일 소식을 듣게 될 것이다."
  },
  "nuclear_weapon_events.35.d_world": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put intercontinental missiles in silos. A warhead launched from one can reach any country in the world, ours among them, and with warheads in silos its arsenal is harder to destroy in a first strike.",
@@ -16960,12 +17020,8 @@
   "ko": "바다에서 쏘는 미사일이 무엇을 바꾸는지 참모들에게 묻는다."
  },
  "nuclear_weapon_events.36.d_own": {
-  "en": "Our first missile submarines have left port. From the sea a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal to find and destroy. The boats add to our upkeep and need a coastal state of ours to sail from. The program's focus returns to warheads, and our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the submarines within a week.",
-  "ko": "우리의 첫 미사일 잠수함이 출항했다. 바다에서 발사한 핵탄두는 세계의 어느 연안국에도 닿을 수 있으며, 초계 중인 잠수함은 핵전력 가운데 찾아내어 파괴하기 가장 어려운 부분이다. 잠수함은 유지비를 늘리며, 출항하려면 우리의 연안 주가 필요하다. 핵 개발 계획의 초점은 다시 핵탄두로 돌아가며, 경쟁국과 이웃 나라, 핵무기를 보유했다고 여겨지는 모든 나라가 일주일 안에 이 잠수함 소식을 듣게 될 것이다."
- },
- "nuclear_weapon_events.36.d_own_held": {
-  "en": "Our first missile submarines have left port. From the sea a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal to find and destroy. The boats add to our upkeep and need a coastal state of ours to sail from. The program's focus returns to warheads, but while our arsenal is at its ceiling the program builds none. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the submarines within a week.",
-  "ko": "우리의 첫 미사일 잠수함이 출항했다. 바다에서 발사한 핵탄두는 세계의 어느 연안국에도 닿을 수 있으며, 초계 중인 잠수함은 핵전력 가운데 찾아내어 파괴하기 가장 어려운 부분이다. 잠수함은 유지비를 늘리며, 출항하려면 우리의 연안 주가 필요하다. 핵 개발 계획의 초점은 다시 핵탄두로 돌아가지만, 핵무기 보유량이 상한에 있는 동안에는 새로 만들지 않는다. 경쟁국과 이웃 나라, 핵무기를 보유했다고 여겨지는 모든 나라가 일주일 안에 이 잠수함 소식을 듣게 될 것이다."
+  "en": "Our first missile submarines have left port. From the sea a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal to find and destroy. The boats add to our upkeep and need a coastal state of ours to sail from. The program is free for another project. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the submarines within a week.",
+  "ko": "우리의 첫 미사일 잠수함이 출항했다. 바다에서 발사한 핵탄두는 세계의 어느 연안국에도 닿을 수 있으며, 초계 중인 잠수함은 핵전력 가운데 찾아내어 파괴하기 가장 어려운 부분이다. 잠수함은 유지비를 늘리며, 출항하려면 우리의 연안 주가 필요하다. 핵 개발 계획은 이제 다른 사업을 맡을 수 있다. 경쟁국과 이웃 나라, 핵무기를 보유했다고 여겨지는 모든 나라가 일주일 안에 이 잠수함 소식을 듣게 될 것이다."
  },
  "nuclear_weapon_events.36.d_world": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has sent its first missile submarines to sea. From there a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal for an enemy to find and destroy.",
@@ -16978,6 +17034,34 @@
  "nuclear_weapon_events.36.t": {
   "en": "Submarines at Sea",
   "ko": "바다의 잠수함"
+ },
+ "nuclear_weapon_events.37.a": {
+  "en": "Refit the warheads we have.",
+  "ko": "가지고 있는 핵탄두를 개조한다."
+ },
+ "nuclear_weapon_events.37.b": {
+  "en": "Ask our own scientists what it would take.",
+  "ko": "무엇이 필요할지 우리 과학자들에게 묻는다."
+ },
+ "nuclear_weapon_events.37.d_own": {
+  "en": "Our [concept_nuclear_program] has set off its first hydrogen bomb. In the new design a small plutonium charge sets off a second stage of light elements, so a warhead takes 40% of the plutonium it took before. Our $building_te_plutonium_works$ can now build and keep more than twice as many. The warheads are also lighter, and an ICBM to carry one takes half the work. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the test within a week.",
+  "ko": "우리의 [concept_nuclear_program]이 첫 수소폭탄을 터뜨렸다. 새 설계에서는 작은 플루토늄 장약이 가벼운 원소로 된 2단계를 점화하므로, 핵탄두 하나에 드는 플루토늄이 이전의 40%가 된다. 우리의 $building_te_plutonium_works$(은)는 이제 두 배가 넘는 핵탄두를 만들고 유지할 수 있다. 핵탄두는 더 가벼워졌고, 이를 실을 ICBM은 절반의 작업으로 만들 수 있다. 경쟁국과 이웃 나라, 핵무기를 보유했다고 여겨지는 모든 나라가 일주일 안에 이 실험 소식을 듣게 될 것이다."
+ },
+ "nuclear_weapon_events.37.d_world": {
+  "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has set off a hydrogen bomb. A warhead of this kind takes less than half the plutonium of the older design, so its arsenal can now grow more than twice as fast. The warheads are also light enough to make missiles easier to build.",
+  "ko": "[SCOPE.sCountry('nd_leg_fielder').GetName](이)가 수소폭탄을 터뜨렸다. 이런 핵탄두에는 이전 설계의 절반에도 못 미치는 플루토늄이 들므로, 그 핵전력은 이제 두 배 넘게 빠르게 늘어날 수 있다. 핵탄두는 미사일을 만들기 더 쉬울 만큼 가볍기도 하다."
+ },
+ "nuclear_weapon_events.37.f_own": {
+  "en": "The countdown was read over loudspeakers to men lying face down with their backs to the site. When the light had passed they were told to stand and turn around. The cloud kept widening for the next hour, and the ships' cooks brought coffee up on deck. The instrument crews logged the readings from each station in turn, and two stations did not answer.",
+  "ko": "폭발 지점을 등지고 엎드린 사람들에게 확성기로 초읽기가 울려 퍼졌다. 섬광이 지나가자 일어서서 돌아보라는 지시가 내려왔다. 구름은 그 뒤 한 시간 동안 계속 퍼졌고, 함정의 취사병들은 갑판으로 커피를 날랐다. 계측반은 관측소마다 차례로 측정값을 기록했는데, 두 곳은 응답이 없었다."
+ },
+ "nuclear_weapon_events.37.f_world": {
+  "en": "Seismographs in four countries recorded the shock within the same quarter hour. Aircraft with paper filters under their wings were sent downwind to collect dust, and the filters went to a laboratory in sealed tins. The chemists' report, two pages long, lists the elements they found and names the only process that makes all of them together.",
+  "ko": "네 나라의 지진계가 같은 15분 안에 충격을 기록했다. 날개 밑에 종이 필터를 단 항공기들이 바람이 향하는 쪽으로 날아가 먼지를 모았고, 필터는 밀봉한 깡통에 담겨 연구소로 보내졌다. 두 쪽짜리 화학자들의 보고서는 검출한 원소를 나열하고, 그 모두를 한꺼번에 만들어 내는 유일한 과정을 지목한다."
+ },
+ "nuclear_weapon_events.37.t": {
+  "en": "The Hydrogen Bomb",
+  "ko": "수소폭탄"
  },
  "nuclear_weapon_events.4.a": {
   "en": "We must strengthen our resolve and prepare for what comes next.",
@@ -23611,6 +23695,362 @@
   "en": "Inside Our Networks",
   "ko": "우리 전산망 안에서"
  },
+ "te_annals.1.a": {
+  "en": "Those without children will pay a little more.",
+  "ko": "자녀 없는 이들은 조금 더 내야 한다."
+ },
+ "te_annals.1.b": {
+  "en": "If we want children, we can help to feed them.",
+  "ko": "아이를 원한다면, 먹여 키우는 것을 도우면 된다."
+ },
+ "te_annals.1.c": {
+  "en": "Leave their bedrooms alone.",
+  "ko": "남의 침실은 내버려 두자."
+ },
+ "te_annals.1.d": {
+  "en": "The country is short of people, and the newspapers have found someone to blame: the bachelor, and the couple who never got around to it. A bill before us would take a share of the wages of every grown man and married woman without a child, and stop taking it on the day one is born. The Treasury likes it. We could also pay families to have more children, which costs money, or decide that this is nobody's business.",
+  "ko": "나라에 사람이 모자라고, 신문들은 탓할 상대를 찾아냈다. 독신 남성, 그리고 어쩌다 아이를 갖지 못한 채 지내는 부부다. 우리 앞에 올라온 법안은 자녀 없는 모든 성인 남성과 기혼 여성의 임금 일부를 거두고, 아이가 태어나는 날부터는 거두지 않으려 한다. 재무부는 이 법안을 마음에 들어 한다. 돈이 들더라도 자녀를 더 낳도록 가족에게 지원할 수도 있고, 이는 누구도 상관할 일이 아니라고 정할 수도 있다."
+ },
+ "te_annals.1.f": {
+  "en": "Letters received at the ministry since the bill was printed:\\n- A man of 44 asks if a long engagement counts. His has lasted nineteen years.\\n- A woman of 45 asks whether the tax ends on her birthday or the day after.\\n- Two brothers keep their widowed mother, and want her entered as a dependent.\\n- A couple whose son died in the spring ask which line of the form is theirs.\\n- A schoolteacher has thirty-one children from eight until three, and encloses their names.\\n- A landlord would like to see the list of those who apply.",
+  "ko": "법안이 인쇄된 뒤 부처에 도착한 편지들:\\n- 44세 남성이 긴 약혼도 인정되느냐고 묻는다. 그의 약혼은 19년째다.\\n- 45세 여성이 세금이 생일날 끝나는지, 다음 날 끝나는지 묻는다.\\n- 홀어머니를 모시는 두 형제가 어머니를 피부양자로 올려 달라고 한다.\\n- 봄에 아들을 잃은 부부가 서식의 어느 줄이 자기들 것이냐고 묻는다.\\n- 한 교사는 8시부터 3시까지 아이가 서른한 명이라며 이름을 동봉했다.\\n- 한 집주인은 신청자 명단을 보고 싶어 한다."
+ },
+ "te_annals.1.t": {
+  "en": "A Tax on the Childless",
+  "ko": "무자녀세"
+ },
+ "te_annals.10.a": {
+  "en": "Everyone picks from our list, in our language.",
+  "ko": "모두가 우리말로 된 우리 목록에서 고른다."
+ },
+ "te_annals.10.b": {
+  "en": "Any name they like, in any language they speak.",
+  "ko": "어떤 이름이든, 어느 말이든 원하는 대로."
+ },
+ "te_annals.10.c": {
+  "en": "They have always known who they are.",
+  "ko": "사람들은 자기가 누구인지 늘 알고 있었다."
+ },
+ "te_annals.10.d": {
+  "en": "Most of our people have a name of their own and no other. In a large town there may be four hundred men whom the tax office can tell apart only by their fathers, their trades or their limps. The registrars want a law that gives every family two years to choose a surname and hand it down. They would also like to say what a proper name sounds like. Those who speak another language at home have noticed that part.",
+  "ko": "우리 국민 대부분은 이름만 있고 다른 것은 없다. 큰 읍내에는 세무서가 아버지나 생업이나 걸음걸이의 절뚝임으로만 구별할 수 있는 남자가 400명쯤 될 수도 있다. 호적 담당관들은 모든 가족에게 2년 안에 성을 골라 대물림하게 하는 법을 원한다. 제대로 된 이름이 어떤 소리를 내야 하는지도 정하고 싶어 한다. 집에서 다른 말을 쓰는 사람들은 이 대목을 놓치지 않았다."
+ },
+ "te_annals.10.f": {
+  "en": "A registrar writes to the district office.\\n\\\"I have done eleven villages and send you the lists. In the first the headman chose for everybody, and there are now sixty families called Headman. In the third they asked me for ideas, and I regret to say that I was hungry. You will find Bread, Plum, Goat and two kinds of Onion. One old man wished to be called what his wife calls him. I have left the space empty and would be glad of advice.\\\"",
+  "ko": "한 호적 담당관이 군청에 보낸 편지.\\n\\\"마을 열한 곳을 마치고 명부를 보냅니다. 첫 마을에서는 촌장이 모두의 성을 골라 주어, 지금 '촌장'이라는 성을 가진 집이 예순입니다. 셋째 마을에서는 제게 좋은 생각이 없느냐고 묻기에, 송구스럽게도 저는 배가 고팠습니다. 빵, 자두, 염소, 그리고 두 종류의 양파가 보일 겁니다. 한 노인은 아내가 자기를 부르는 그대로 불리고 싶어 했습니다. 그 칸은 비워 두었으니 조언을 주시면 좋겠습니다.\\\""
+ },
+ "te_annals.10.t": {
+  "en": "Everyone Needs a Surname",
+  "ko": "누구에게나 성이 필요하다"
+ },
+ "te_annals.11.a": {
+  "en": "Raise our flag on it, birds and all.",
+  "ko": "새까지 몽땅, 그 위에 우리 국기를 올린다."
+ },
+ "te_annals.11.b": {
+  "en": "Pay [SCOPE.sCountry('te_annals_rival').GetName] for the right to dig.",
+  "ko": "[SCOPE.sCountry('te_annals_rival').GetName]에 채굴권료를 낸다."
+ },
+ "te_annals.11.c": {
+  "en": "It is theirs. Let them have it.",
+  "ko": "그들의 것이다. 가지라고 하자."
+ },
+ "te_annals.11.d": {
+  "en": "A captain has come home with a sack of gray powder from an island where nobody lives except birds. It is their droppings, many meters deep, and there is hardly a better fertilizer to be had. He asks us to declare the island ours, so that no one can chase his men off it. [SCOPE.sCountry('te_annals_rival').GetName] says that the island is its own. We could take it, or buy the digging rights, or tell the captain to look for other birds.",
+  "ko": "한 선장이 새 말고는 아무도 살지 않는 섬에서 잿빛 가루 한 자루를 가지고 돌아왔다. 새똥이 몇 미터 깊이로 쌓인 것인데, 이보다 좋은 비료는 구하기 어렵다. 선장은 아무도 자기 사람들을 쫓아내지 못하도록 그 섬을 우리 영토로 선언해 달라고 한다. [SCOPE.sCountry('te_annals_rival').GetName](은)는 그 섬이 자기 것이라고 말한다. 우리는 섬을 차지할 수도, 채굴권을 살 수도, 선장에게 다른 새를 찾아보라고 할 수도 있다."
+ },
+ "te_annals.11.f": {
+  "en": "Report of the ship's surgeon on the island.\\n1. It can be smelled before it can be seen.\\n2. It is about a mile long. I walked around it in an hour with a cloth over my face.\\n3. Nothing grows. There is no water. The men who dig would have to be brought everything, including the wish to stay.\\n4. The birds do not move aside.\\n5. I brought some of it home and put it on my wife's roses. She says I may go again.",
+  "ko": "섬에 관한 선의의 보고.\\n1. 섬은 보이기 전에 냄새가 납니다.\\n2. 길이는 1마일쯤입니다. 얼굴에 천을 두르고 한 시간 만에 한 바퀴 돌았습니다.\\n3. 아무것도 자라지 않습니다. 물도 없습니다. 채굴할 사람들에게는 모든 것을 가져다주어야 하며, 거기 남고 싶은 마음까지 가져다주어야 합니다.\\n4. 새들은 비켜 주지 않습니다.\\n5. 조금 집에 가져가 아내의 장미에 뿌렸습니다. 아내는 또 가도 좋다고 합니다."
+ },
+ "te_annals.11.t": {
+  "en": "An Island of Droppings",
+  "ko": "새똥의 섬"
+ },
+ "te_annals.12.a": {
+  "en": "Leave it alone. It has never done any harm.",
+  "ko": "그냥 두자. 해를 끼친 적이 없다."
+ },
+ "te_annals.12.b": {
+  "en": "All of it is ours, and always was.",
+  "ko": "전부 우리 것이고, 늘 그랬다."
+ },
+ "te_annals.12.c": {
+  "en": "Draw the line through the middle, and pay for the mine.",
+  "ko": "가운데로 선을 긋고, 광산값을 치른다."
+ },
+ "te_annals.12.d": {
+  "en": "Between us and Belgium lies a village that belongs to neither. When the border was drawn nobody would give up its zinc mine, so it was left out, with a mayor, one policeman and a few hundred families who pay hardly any tax. It was meant to last for a year or two. The mine has less in it every year, and young men who don't care to be soldiers have been moving in. Officials on both sides ask whether it is time to settle the matter.",
+  "ko": "우리와 벨기에 사이에는 어느 쪽에도 속하지 않는 마을이 있다. 국경을 그을 때 아무도 아연 광산을 내놓으려 하지 않아서 마을은 국경에서 빠졌고, 면장 한 명과 경찰 한 명, 세금을 거의 내지 않는 수백 가구가 남았다. 한두 해만 그렇게 둘 작정이었다. 광산의 산출은 해마다 줄고, 군인이 되기 싫은 젊은이들이 옮겨 들어오고 있다. 양쪽 관리들은 이 문제를 매듭지을 때가 아니냐고 묻는다."
+ },
+ "te_annals.12.f": {
+  "en": "\\\"How do you arrest a man there?\\\"\\n\\\"You ask the policeman.\\\"\\n\\\"And if he won't?\\\"\\n\\\"Then you wait until the man goes to the shop. The shop is ours.\\\"\\n\\\"Whose law do they have?\\\"\\n\\\"The French Emperor's. Nobody has given them a newer one.\\\"\\n\\\"And what do they want to be?\\\"\\n\\\"The doctor wants them to have a country of their own, with a language that he learned from a book. The others would like to be left as they are.\\\"",
+  "ko": "\\\"거기서는 사람을 어떻게 체포하지?\\\"\\n\\\"경찰에게 부탁합니다.\\\"\\n\\\"경찰이 안 하겠다면?\\\"\\n\\\"그럼 그 사람이 가게에 갈 때까지 기다립니다. 가게는 우리 땅이니까요.\\\"\\n\\\"거기 사람들은 어느 나라 법을 쓰나?\\\"\\n\\\"프랑스 황제의 법입니다. 아무도 더 새 것을 주지 않았거든요.\\\"\\n\\\"그럼 그들은 뭐가 되고 싶어 하나?\\\"\\n\\\"의사는 책에서 배운 언어를 쓰는 자기들만의 나라를 갖게 하고 싶어 합니다. 나머지는 그냥 이대로 두었으면 합니다.\\\""
+ },
+ "te_annals.12.t": {
+  "en": "The Village Nobody Owned",
+  "ko": "주인 없는 마을"
+ },
+ "te_annals.13.a": {
+  "en": "Every car goes behind a man with a red flag.",
+  "ko": "모든 자동차는 붉은 깃발을 든 사람 뒤를 따라간다."
+ },
+ "te_annals.13.b": {
+  "en": "Let them drive. The horses will get used to it.",
+  "ko": "달리게 두자. 말들도 익숙해질 것이다."
+ },
+ "te_annals.13.c": {
+  "en": "Number plates, a license, and a limit on their speed.",
+  "ko": "번호판과 면허, 그리고 속도 제한."
+ },
+ "te_annals.13.d": {
+  "en": "There are motorcars on the roads now, a few hundred of them, and there have been complaints. Horses bolt. Hens die. The railway companies and the coachmen ask us for a law they have admired elsewhere. Each car would keep to a walking pace, and a man on foot would go ahead of it with a red flag. The car makers say that nobody will buy a machine that has to follow a man. Some officials suggest number plates and a speed limit.",
+  "ko": "이제 도로에 자동차가 수백 대 다니고, 불만이 들어왔다. 말이 놀라 달아난다. 암탉이 죽는다. 철도 회사와 마부들은 다른 곳에서 보고 감탄한 법을 만들어 달라고 한다. 모든 자동차는 걷는 속도를 지켜야 하고, 한 사람이 붉은 깃발을 들고 그 앞에서 걸어야 한다는 것이다. 자동차 제조업자들은 사람 뒤를 따라가야 하는 기계는 아무도 사지 않을 거라고 말한다. 일부 관리는 번호판과 속도 제한을 제안한다."
+ },
+ "te_annals.13.f": {
+  "en": "Statement of Constable 41.\\nAt ten past four I saw a motorcar come down the hill at what I took to be fifteen miles an hour. I raised my hand. The driver raised his. I pursued on foot as far as the bridge, and then borrowed the baker's bicycle. I found the car stopped at the ford with two hens on the seat. The driver said that they had got in by themselves. He asked me to push. I did push, and it went.",
+  "ko": "41번 순경의 진술.\\n4시 10분에 본관은 자동차 한 대가 시속 15마일로 짐작되는 속도로 언덕을 내려오는 것을 보았습니다. 본관은 손을 들었습니다. 운전자도 손을 들었습니다. 본관은 다리까지 걸어서 추격한 뒤 빵집 주인의 자전거를 빌렸습니다. 차는 여울에 멈춰 있었고 좌석에 암탉 두 마리가 있었습니다. 운전자는 닭들이 제 발로 탔다고 말했습니다. 그는 본관에게 밀어 달라고 했습니다. 본관이 밀었고, 차는 갔습니다."
+ },
+ "te_annals.13.t": {
+  "en": "A Man With a Red Flag",
+  "ko": "붉은 깃발을 든 사람"
+ },
+ "te_annals.14.a": {
+  "en": "All of us, on one night, at five in the morning.",
+  "ko": "모두 함께, 하룻밤에, 새벽 5시에."
+ },
+ "te_annals.14.b": {
+  "en": "Ask the voters first, and do as they say.",
+  "ko": "먼저 유권자에게 묻고, 그 뜻을 따른다."
+ },
+ "te_annals.14.c": {
+  "en": "The left will do. Paint arrows at the border.",
+  "ko": "왼쪽이면 된다. 국경에 화살표를 그리자."
+ },
+ "te_annals.14.d": {
+  "en": "We drive on the left. Our neighbors drive on the right, and where the roads meet, everyone has to change over and some forget. Most of the cars sold here have the wheel on the wrong side for our roads, so nobody can see around a truck. The road engineers want us to change in a single night. Every sign, bus door and tram stop would have to be moved. Most voters, if asked, would say that the left has always been good enough.",
+  "ko": "우리는 왼쪽으로 다닌다. 이웃 나라들은 오른쪽으로 다니니, 길이 만나는 곳에서는 모두가 바꿔 타야 하고 더러는 깜빡한다. 이 나라에서 팔리는 차는 대부분 운전대가 우리 도로와 맞지 않는 쪽에 있어, 아무도 화물차 너머를 볼 수 없다. 도로 기술자들은 하룻밤 사이에 바꾸자고 한다. 모든 표지판과 버스 문과 전차 정류장을 옮겨야 한다. 유권자에게 묻는다면 대부분은 왼쪽으로도 늘 충분했다고 말할 것이다."
+ },
+ "te_annals.14.f": {
+  "en": "Notice to everyone who uses the roads.\\nAt one o'clock all cars leave the roads, except ambulances and the trucks with the signs. At ten to five everything stops where it is. It then crosses slowly to the other side and waits. At five it may go on. Drivers are asked not to be clever. Cows that are walked to milking along a public road should be walked on the other side too, and may take some days to agree.",
+  "ko": "도로를 이용하는 모든 분께 알립니다.\\n1시에 구급차와 표지를 단 화물차를 뺀 모든 차량은 도로에서 나갑니다. 5시 10분 전에 모든 것은 있는 자리에 멈춥니다. 그다음 천천히 반대편으로 건너가 기다립니다. 5시에 다시 출발할 수 있습니다. 운전자는 꾀를 부리지 마시기 바랍니다. 젖을 짜러 공용 도로를 걸어 다니는 소도 반대편으로 걷게 해야 하며, 소가 동의하기까지 며칠이 걸릴 수 있습니다."
+ },
+ "te_annals.14.t": {
+  "en": "Everyone to the Right",
+  "ko": "모두 오른쪽으로"
+ },
+ "te_annals.15.a": {
+  "en": "Let their advisers in, and open the files.",
+  "ko": "고문들을 들이고, 서류를 연다."
+ },
+ "te_annals.15.b": {
+  "en": "The officials they name will go. We will do the rest ourselves.",
+  "ko": "거명된 관리들은 내보낸다. 나머지는 우리가 알아서 한다."
+ },
+ "te_annals.15.c": {
+  "en": "No foreigner will tell us how our people work.",
+  "ko": "우리 국민이 어떻게 일하는지 외국인이 이래라저래라 할 수 없다."
+ },
+ "te_annals.15.d": {
+  "en": "Three strangers spent four months in our country for the United Nations, and their report has been printed. It says that people here are held to labor they can't leave, and that officials take money for handing them over. It names the officials. It gives the price of a man. Newspapers abroad have copied out the worst pages. The commission wants foreign advisers in our ministries, and some governments hint that they would stop knowing us if we refuse.",
+  "ko": "낯선 이 셋이 국제 연합을 대신해 우리나라에서 넉 달을 보냈고, 그들의 보고서가 인쇄되었다. 보고서는 이곳 사람들이 벗어날 수 없는 노동에 묶여 있으며, 관리들이 사람을 넘기는 대가로 돈을 받는다고 말한다. 관리들의 이름도 밝힌다. 사람 하나의 값도 적혀 있다. 해외 신문들은 가장 나쁜 대목을 베껴 실었다. 위원회는 우리 부처에 외국인 고문을 두기를 원하며, 몇몇 정부는 우리가 거절하면 우리와의 관계를 끊을 수도 있다고 넌지시 말한다."
+ },
+ "te_annals.15.f": {
+  "en": "From the evidence, witness 31.\\n\\\"The soldiers came to the village and told the chief they wanted twelve. We hid in the swamp for two days. Then they took the chief, and his brother asked us to come out. We walked for six days. I was told it was for a road. I worked on a farm for a man I never saw. It was fourteen months. When I came home they asked me for the tax for the year I was away.\\\"",
+  "ko": "증언 기록, 31번 증인.\\n\\\"군인들이 마을에 와서 촌장에게 열두 명이 필요하다고 했습니다. 우리는 이틀 동안 늪에 숨었습니다. 그러자 그들은 촌장을 잡아갔고, 촌장의 동생이 우리에게 나오라고 부탁했습니다. 우리는 엿새를 걸었습니다. 도로 공사라고 들었습니다. 저는 한 번도 본 적 없는 사람의 농장에서 일했습니다. 열넉 달이었습니다. 집에 돌아오니 제가 없던 해의 세금을 내라고 하더군요.\\\""
+ },
+ "te_annals.15.t": {
+  "en": "The Commission's Report",
+  "ko": "위원회의 보고서"
+ },
+ "te_annals.2.a": {
+  "en": "Those who still have a house will help those who don't.",
+  "ko": "아직 집이 있는 이들이 집 없는 이들을 돕는다."
+ },
+ "te_annals.2.b": {
+  "en": "A fund for the worst cases, and nothing more.",
+  "ko": "가장 딱한 이들을 위한 기금, 그 이상은 없다."
+ },
+ "te_annals.2.c": {
+  "en": "Everyone bears what the war did to them.",
+  "ko": "전쟁이 남긴 일은 각자가 감당한다."
+ },
+ "te_annals.2.d": {
+  "en": "The war flattened some streets and missed others. One family still has its house and its workshop, and the family across the road has a receipt for furniture that burned. A bill would put a value on everything that came through the war, take half of it from the owners in small installments over many years, and give it to those who lost theirs. The owners say that they fired on nobody's house. A fund for the worst cases would cost us money and them nothing.",
+  "ko": "전쟁은 어떤 거리는 쓸어버리고 어떤 거리는 비껴갔다. 한 가족은 아직 집과 작업장이 있고, 길 건너 가족은 불타 버린 가구의 영수증만 가지고 있다. 법안은 전쟁을 견디고 남은 모든 것의 값을 매겨 그 절반을 여러 해에 걸쳐 조금씩 소유자에게서 거두고, 재산을 잃은 이들에게 주려 한다. 소유자들은 자기들이 누구의 집에 포를 쏜 적은 없다고 말한다. 가장 딱한 이들을 위한 기금은 우리에게는 돈이 들고 그들에게는 아무것도 들지 않는다."
+ },
+ "te_annals.2.f": {
+  "en": "Heard in the line outside a valuation office.\\n\\\"We lost the shop and the stock. I have the ledger, if they will take a ledger.\\\"\\n\\\"My roof is whole because I was up on it with buckets of sand for eleven nights.\\\"\\n\\\"He said half. I asked him which half, and he wrote that down.\\\"\\n\\\"My sister's husband sold his place the week before. Ask him how he knew.\\\"\\n\\\"I only want the price of a stove.\\\"",
+  "ko": "평가 사무소 앞 줄에서 들은 말.\\n\\\"우리는 가게와 물건을 잃었어요. 장부는 있는데, 장부를 받아 준다면 말이지요.\\\"\\n\\\"우리 지붕이 멀쩡한 건 내가 열하루 밤을 모래 양동이를 들고 그 위에 있었기 때문이오.\\\"\\n\\\"절반이라더군. 어느 쪽 절반이냐고 물었더니 그걸 받아 적었어.\\\"\\n\\\"우리 매부는 일주일 전에 집을 팔았다네. 어떻게 알았는지 물어보게.\\\"\\n\\\"난 난로 하나 값만 있으면 돼요.\\\""
+ },
+ "te_annals.2.t": {
+  "en": "Half of Everything",
+  "ko": "모든 것의 절반"
+ },
+ "te_annals.3.a": {
+  "en": "The bill goes forward as it is written.",
+  "ko": "법안을 쓰인 그대로 밀고 나간다."
+ },
+ "te_annals.3.b": {
+  "en": "Add a test of means, and keep the peace.",
+  "ko": "자산 조사를 넣고, 평화를 지키자."
+ },
+ "te_annals.3.c": {
+  "en": "Withdraw it. We can't fight the clergy over this.",
+  "ko": "철회한다. 이런 일로 성직자와 싸울 수는 없다."
+ },
+ "te_annals.3.d": {
+  "en": "The health bill now going through would let anybody walk into a hospital and be treated, without paying and without proving that they are poor. Many of those hospitals belong to the clergy, who run them on gifts. Their leaders have written to us. They ask who will decide what a public doctor tells a young mother, and they say the state should leave families who can pay to look after themselves. Doctors with private patients agree. A test of means would satisfy all of them.",
+  "ko": "지금 심의 중인 보건 법안은 누구든 병원에 걸어 들어가 돈을 내지 않고, 가난하다는 것을 증명하지도 않고 치료받게 하려 한다. 그런 병원 가운데 상당수는 성직자의 것으로, 기부금으로 운영된다. 성직자 지도자들이 우리에게 편지를 보냈다. 공직 의사가 젊은 어머니에게 하는 말을 누가 정하느냐고 묻고, 국가는 돈을 낼 수 있는 가족은 스스로 돌보게 내버려 두어야 한다고 말한다. 개인 환자를 보는 의사들도 같은 생각이다. 자산 조사를 두면 이들 모두가 만족할 것이다."
+ },
+ "te_annals.3.f": {
+  "en": "\\\"I have the admissions desk. My first question is what hurts, and my second is what they earn. Under a certain wage they go up the left-hand stairs and pay nothing. Over it they go up the right-hand stairs and are sent a bill. People lie about it in both directions. A man told me in the autumn that he was doing well, because his wife was standing next to him, and she sold the clock to pay us.\\\"",
+  "ko": "\\\"저는 접수 창구를 맡고 있습니다. 첫 질문은 어디가 아프냐이고, 둘째는 얼마를 버느냐입니다. 일정 임금 아래면 왼쪽 계단으로 올라가 돈을 내지 않습니다. 그보다 많으면 오른쪽 계단으로 올라가 청구서를 받습니다. 사람들은 양쪽 모두로 거짓말을 합니다. 가을에 한 남자는 벌이가 괜찮다고 말했는데, 아내가 옆에 서 있어서였지요. 아내는 우리에게 돈을 내려고 시계를 팔았습니다.\\\""
+ },
+ "te_annals.3.t": {
+  "en": "The Clergy and the Minister",
+  "ko": "성직자와 장관"
+ },
+ "te_annals.4.a": {
+  "en": "Order the tractors. We can test the soil as we go.",
+  "ko": "트랙터를 주문한다. 토양 검사는 해 나가면서 하면 된다."
+ },
+ "te_annals.4.b": {
+  "en": "One trial plot first.",
+  "ko": "시험 재배지 하나부터."
+ },
+ "te_annals.4.c": {
+  "en": "Pay the farmers who are already there.",
+  "ko": "이미 거기 있는 농민들에게 돈을 준다."
+ },
+ "te_annals.4.d": {
+  "en": "Cooking oil costs more than people like to pay, and a company director back from [SCOPE.sState('te_annals_state').GetName] has an answer. There is empty land there, he says. With enough tractors we could clear the bush, plant peanuts by the million acres and have oil for every kitchen in two years. The soil has not been tested. Our own agricultural officers would rather begin with a trial plot, or pay the farmers already there to grow more.",
+  "ko": "식용유값은 사람들이 치르고 싶은 것보다 비싼데, [SCOPE.sState('te_annals_state').GetName]에서 돌아온 어느 회사 중역에게 답이 있다. 거기에는 빈 땅이 있다고 한다. 트랙터만 충분하면 덤불을 걷어 내고 100만 에이커 단위로 땅콩을 심어, 2년 안에 모든 부엌에 기름을 댈 수 있다는 것이다. 토양은 검사한 적이 없다. 우리 농업 담당관들은 시험 재배지로 시작하거나, 이미 그곳에 있는 농민들에게 돈을 주어 더 많이 기르게 하는 편을 택하려 한다."
+ },
+ "te_annals.4.f": {
+  "en": "From the report of the survey party.\\nWe were in the country for nine weeks and saw most of it from the road. The soil is red, and it was soft when we came, after the rains. We are told that it sets hard in the dry months, but we could not stay for them. Water was brought to us in drums. The local farmers grow peanuts on small plots and move the plots every few years. We did not learn why. We recommend eighty farms of thirty thousand acres each, and that the tractors be ordered now, as there is a long wait for them.",
+  "ko": "답사대의 보고서에서.\\n우리는 그 땅에 9주 머물렀고 대부분을 길에서 보았다. 흙은 붉으며, 우리가 갔을 때는 비가 온 뒤라 부드러웠다. 건기에는 단단하게 굳는다고 들었으나, 그때까지 머물 수는 없었다. 물은 드럼통으로 공급받았다. 현지 농민들은 작은 밭에 땅콩을 기르고 몇 해마다 밭을 옮긴다. 그 까닭은 알아내지 못했다. 각 3만 에이커의 농장 80곳을 권고하며, 트랙터는 대기가 기므로 지금 주문할 것을 권고한다."
+ },
+ "te_annals.4.t": {
+  "en": "Peanuts by the Million Acres",
+  "ko": "100만 에이커의 땅콩"
+ },
+ "te_annals.5.a": {
+  "en": "Write it off, and say so before the newspapers do.",
+  "ko": "손실로 처리하고, 신문보다 먼저 우리가 말한다."
+ },
+ "te_annals.5.b": {
+  "en": "One more season, and the same money again.",
+  "ko": "한 철 더, 같은 돈을 다시."
+ },
+ "te_annals.5.c": {
+  "en": "Leave the cleared land to the farmers next door.",
+  "ko": "개간한 땅은 이웃 농민에게 맡긴다."
+ },
+ "te_annals.5.d": {
+  "en": "The first harvest from [SCOPE.sState('te_annals_state').GetName] is in, and it weighs less than the seed we planted. Roots broke the plows. The ground set hard as soon as the rains stopped, and there are more tractors in the repair yard than in the fields. The director asks for one more season and the same sum again. The Treasury asks us to stop. We could also leave the cleared land to the farmers who live beside it, with a little money for wells.",
+  "ko": "[SCOPE.sState('te_annals_state').GetName]에서 첫 수확이 들어왔는데, 우리가 심은 종자보다 가볍다. 뿌리가 쟁기를 부러뜨렸다. 비가 그치자마자 땅은 단단히 굳었고, 밭보다 수리장에 트랙터가 더 많다. 책임자는 한 철 더, 같은 금액을 다시 달라고 한다. 재무부는 그만두자고 한다. 개간한 땅을 그 옆에 사는 농민들에게 우물 팔 돈 약간과 함께 맡길 수도 있다."
+ },
+ "te_annals.5.f": {
+  "en": "\\\"How many are running?\\\"\\n\\\"Out of how many?\\\"\\n\\\"Out of all of them.\\\"\\n\\\"Six. Seven, if you count the one that tows the others.\\\"\\n\\\"The minister's office wants a figure for acres cleared.\\\"\\n\\\"Cleared, or cleared and still clear? It grows back.\\\"\\n\\\"There is only one box on the form.\\\"\\n\\\"Then put down the first one, and the date.\\\"",
+  "ko": "\\\"몇 대나 돌아가나?\\\"\\n\\\"몇 대 중에서요?\\\"\\n\\\"전부 중에서.\\\"\\n\\\"여섯 대입니다. 나머지를 끄는 놈까지 치면 일곱 대고요.\\\"\\n\\\"장관실에서 개간한 에이커 수를 달라는데.\\\"\\n\\\"개간한 것 말입니까, 개간해서 아직도 개간된 상태인 것 말입니까? 다시 자라거든요.\\\"\\n\\\"서식에 칸이 하나뿐이야.\\\"\\n\\\"그럼 앞의 것을 쓰고, 날짜를 적으세요.\\\""
+ },
+ "te_annals.5.t": {
+  "en": "Less Than the Seed",
+  "ko": "종자보다 적다"
+ },
+ "te_annals.6.a": {
+  "en": "Keep the farms public, and keep clearing.",
+  "ko": "농장은 국유로 두고, 개간을 계속한다."
+ },
+ "te_annals.6.b": {
+  "en": "Sell while the price is good.",
+  "ko": "값이 좋을 때 판다."
+ },
+ "te_annals.6.d": {
+  "en": "The peanuts came up. The rains in [SCOPE.sState('te_annals_state').GetName] arrived on time, the plows held, and the first ships are loading more than the planners had promised us. The managers want to keep the farms in public hands and go on clearing. Private companies would buy the land from us now, at a good price. They mean to move off the people who graze their cattle along its edge.",
+  "ko": "땅콩이 잘 자랐다. [SCOPE.sState('te_annals_state').GetName]의 비는 제때 왔고, 쟁기는 버텼으며, 첫 배들은 계획 당국이 우리에게 약속한 것보다 많은 양을 싣고 있다. 관리자들은 농장을 국가 소유로 두고 개간을 계속하기를 원한다. 민간 회사들은 지금 좋은 값에 이 땅을 사겠다고 한다. 이들은 그 가장자리에서 소를 치는 사람들을 내보낼 작정이다."
+ },
+ "te_annals.6.f": {
+  "en": "The mill at the port runs all night. Men white with dust to the elbows tip sacks into the hopper, and the sacks still to come are stacked four deep along the quay. Boys go around them with brooms, because the clerk pays by weight for whatever is swept up. Somebody has kept the tally in chalk on the wall of the shed. The first columns are neat. Farther along the figures are larger and the writing is worse, and at the corner they have started on the door.",
+  "ko": "항구의 착유소는 밤새 돌아간다. 팔꿈치까지 하얗게 가루를 뒤집어쓴 사내들이 자루를 투입구에 쏟고, 기다리는 자루는 부두를 따라 네 겹으로 쌓여 있다. 서기가 쓸어 담은 것을 무게로 쳐서 값을 주기 때문에 아이들이 빗자루를 들고 그 주위를 돈다. 누군가 창고 벽에 분필로 장부를 적어 왔다. 첫 줄들은 반듯하다. 갈수록 숫자는 커지고 글씨는 나빠지며, 모퉁이에 이르러서는 문에까지 쓰기 시작했다."
+ },
+ "te_annals.6.t": {
+  "en": "Oil for Every Kitchen",
+  "ko": "모든 부엌에 기름을"
+ },
+ "te_annals.7.a": {
+  "en": "A booklet for each of them, and a stamp for each bottle.",
+  "ko": "각자에게 수첩을 주고, 병마다 도장을 찍는다."
+ },
+ "te_annals.7.b": {
+  "en": "Ban it. A little poison is still poison.",
+  "ko": "금지한다. 조금이라도 독은 독이다."
+ },
+ "te_annals.7.c": {
+  "en": "What a man drinks is not our business.",
+  "ko": "남이 무엇을 마시든 우리가 상관할 일이 아니다."
+ },
+ "te_annals.7.d": {
+  "en": "The temperance societies want spirits banned. The distillers, and most of the men who drink, want to be left alone. A doctor has proposed something in between. Everyone allowed to buy spirits would get a booklet, a clerk would stamp it at each purchase, and after so much in a month the shop would serve them no more. A committee in each town would decide who gets a booklet and how large a ration. We would need a good many clerks.",
+  "ko": "금주 단체들은 증류주를 금지하기를 원한다. 양조업자들과 술을 마시는 남자 대부분은 내버려 두기를 원한다. 한 의사가 절충안을 내놓았다. 증류주를 살 수 있는 사람에게는 모두 수첩을 주고, 살 때마다 서기가 도장을 찍으며, 한 달에 일정량이 넘으면 가게에서 더는 팔지 않는다는 것이다. 읍마다 위원회를 두어 누구에게 수첩을 주고 얼마를 배정할지 정한다. 서기가 아주 많이 필요할 것이다."
+ },
+ "te_annals.7.f": {
+  "en": "Decisions of a town committee, first week.\\nMr. A., carpenter, two liters. Mr. B., director of the savings bank, four liters, since he entertains. Mr. C., widower, two liters, to be looked at again if the neighbors write again. Mrs. D., refused, as her husband has a booklet. Mr. D., her husband, one liter. He was asked who had drunk the rest. Miss E., teacher, half a liter for cherries. She brought the cherries.",
+  "ko": "어느 읍 위원회의 결정, 첫 주.\\n목수 A 씨, 2리터. 저축은행장 B 씨, 손님 접대를 하므로 4리터. 홀아비 C 씨, 2리터, 이웃이 또 편지를 보내면 재심. D 부인, 남편에게 수첩이 있으므로 불허. 남편 D 씨, 1리터. 나머지는 누가 마셨느냐는 질문을 받음. 교사 E 양, 버찌 담금용 반 리터. 버찌를 가져왔음."
+ },
+ "te_annals.7.t": {
+  "en": "The Drinker's Booklet",
+  "ko": "음주 수첩"
+ },
+ "te_annals.8.a": {
+  "en": "No more white phosphorus, whatever a match costs.",
+  "ko": "성냥값이 얼마가 되든 백린은 더는 안 된다."
+ },
+ "te_annals.8.b": {
+  "en": "Washrooms, a dentist, and an inspector twice a year.",
+  "ko": "세면장과 치과의사, 그리고 1년에 두 번 오는 감독관."
+ },
+ "te_annals.8.c": {
+  "en": "People need matches, and people need work.",
+  "ko": "사람들에게는 성냥도 필요하고 일자리도 필요하다."
+ },
+ "te_annals.8.d": {
+  "en": "Most of our matches are tipped with white phosphorus, which lights on any wall and costs next to nothing. The people who dip them breathe its fumes, and after some years of that their teeth loosen and the jawbone rots. Doctors have asked us to forbid it. There is a safer kind of phosphorus, but matches made with it cost more and strike only on the box. The owners offer washrooms and a dentist instead.",
+  "ko": "우리 성냥은 대부분 머리에 백린을 쓰는데, 어느 벽에 그어도 불이 붙고 값이 거의 들지 않는다. 성냥개비에 백린을 묻히는 사람들은 그 증기를 들이마시고, 몇 해가 지나면 이가 흔들리고 턱뼈가 썩는다. 의사들은 이를 금지해 달라고 요청했다. 인에는 더 안전한 종류도 있지만, 그것으로 만든 성냥은 더 비싸고 성냥갑에 그어야만 켜진다. 업주들은 대신 세면장과 치과의사를 두겠다고 한다."
+ },
+ "te_annals.8.f": {
+  "en": "\\\"They look at our teeth on the first Monday. If you have a bad one you're sent home until it is out, without pay, so we don't say. My sister had a toothache in March. By summer she kept a scarf around her face, and nobody would sit by her at table because of the smell. At night, when she took it off, her chin shone a little. I thought it was the lamp.\\\"",
+  "ko": "\\\"매달 첫 월요일에 이를 검사합니다. 안 좋은 이가 있으면 빠질 때까지 무급으로 집에 보내니까 우리는 말하지 않습니다. 언니는 3월에 치통이 있었어요. 여름에는 얼굴에 스카프를 두르고 다녔고, 냄새 때문에 아무도 식탁에서 곁에 앉으려 하지 않았어요. 밤에 스카프를 벗으면 턱이 희미하게 빛났어요. 등잔 불빛 때문이라고 생각했지요.\\\""
+ },
+ "te_annals.8.t": {
+  "en": "The Match Factory",
+  "ko": "성냥 공장"
+ },
+ "te_annals.9.a": {
+  "en": "Five colors, and the machines never stop.",
+  "ko": "다섯 가지 색, 그리고 멈추지 않는 기계."
+ },
+ "te_annals.9.b": {
+  "en": "One day of rest in six, the same for everybody.",
+  "ko": "엿새에 하루 휴일, 모두가 같은 날."
+ },
+ "te_annals.9.c": {
+  "en": "They keep their Sunday, and the machines rest too.",
+  "ko": "사람들은 일요일을 지키고, 기계도 쉰다."
+ },
+ "te_annals.9.d": {
+  "en": "Once a week every machine in the country stands still, and the planners hate to see it. They propose to do away with the common day of rest. The workers would be divided into five groups, each with a color of its own. Every day one group would rest and the other four would work, so that no factory ever stopped. Husbands and wives in different factories would not often rest on the same day. The machines would have no rest at all.",
+  "ko": "일주일에 한 번 나라의 모든 기계가 멈추는데, 계획 당국은 그 꼴을 보기 싫어한다. 이들은 다 함께 쉬는 휴일을 없애자고 제안한다. 노동자를 다섯 조로 나누고 조마다 색을 정해 준다. 날마다 한 조는 쉬고 네 조는 일하므로 어떤 공장도 멈추지 않는다. 서로 다른 공장에 다니는 부부는 같은 날 쉬는 일이 드물 것이다. 기계는 전혀 쉬지 못한다."
+ },
+ "te_annals.9.f": {
+  "en": "A notice on a factory gate.\\nYellow rests today. Pink rests tomorrow. Anyone who doesn't know their color should ask the timekeeper.\\nRequests to change color so as to match a wife or husband go to Window 3. Window 3 is closed today, as the clerk is Yellow.\\nThe choir will meet when a day can be found on which it has both tenors and basses.\\nWhoever uses Lathe 14 on Green's day is to stop adjusting it. Its own operator can't get it back.",
+  "ko": "공장 정문의 게시문.\\n오늘은 노랑이 쉰다. 내일은 분홍이 쉰다. 자기 색을 모르는 사람은 시간 기록원에게 물을 것.\\n아내나 남편과 맞추기 위한 색 변경 신청은 3번 창구로. 담당 서기가 노랑이므로 3번 창구는 오늘 닫음.\\n합창단은 테너와 베이스가 모두 있는 날을 찾는 대로 모임.\\n초록이 쉬는 날에 14번 선반을 쓰는 사람은 조정 장치에 손대지 말 것. 원래 작업자가 되돌려 놓지 못함."
+ },
+ "te_annals.9.t": {
+  "en": "The Week Without Sunday",
+  "ko": "일요일 없는 한 주"
+ },
  "te_aw.1.a": {
   "en": "Dig shelters in every city.",
   "ko": "모든 도시에 방공호를 파라."
@@ -23666,6 +24106,18 @@
  "te_aw.2.t": {
   "en": "What the Photographs Show",
   "ko": "사진이 보여 주는 것"
+ },
+ "te_aw.6.d": {
+  "en": "Bombs from [SCOPE.sCountry('te_aw_a').GetName] have hit the reactors in [SCOPE.sState('te_aw_rx_state').GetName] and broken one of them open. The fire is carrying radioactive smoke over the towns downwind while the raids go on.\\n\\nOther reactors within reach of the enemy's bombers can be shut down from the Air War tab.",
+  "ko": "[SCOPE.sCountry('te_aw_a').GetName]의 폭탄이 [SCOPE.sState('te_aw_rx_state').GetName]의 원자로들을 타격해 그중 하나를 깨뜨렸다. 공습이 이어지는 가운데 화재가 방사능 연기를 바람 아래 도시들로 실어 나르고 있다.\\n\\n적 폭격기의 사정권에 있는 다른 원자로들은 항공전 탭에서 가동을 중단할 수 있다."
+ },
+ "te_aw.6.f": {
+  "en": "The shift foreman wrote his report on the back of a delivery note, because the office was gone.\\n\\n\\\"Two bombs in the yard, one through the turbine hall. Pumps lost at 3:12. We ran hoses from the river until the river pump went too. I have sent the young ones home. Eleven of us are staying. Please tell the fire brigades from town that they must not come in their ordinary coats.\\\"",
+  "ko": "사무실이 사라진 탓에 교대 조장은 납품서 뒷면에 보고서를 썼다.\\n\\n\\\"마당에 폭탄 두 발, 터빈실을 뚫고 한 발. 3시 12분에 펌프 상실. 강에서 호스를 끌어왔지만 강 펌프마저 나감. 젊은 사람들은 집에 보냈음. 우리 열한 명은 남음. 시내 소방대에 평소 외투 차림으로 오면 안 된다고 꼭 전해 주기 바람.\\\""
+ },
+ "te_aw.6.t": {
+  "en": "The Roof of Unit Two",
+  "ko": "2호기의 지붕"
  },
  "te_cc.1.a": {
   "en": "Pay its creditors.",
@@ -23880,16 +24332,16 @@
   "ko": "동의해야 하는 모든 동맹국이 동의하면 전쟁이 끝납니다. 우리의 전쟁 목표는 하나도 집행되지 않고, 우리가 점령한 땅과 우리의 땅은 원래 주인에게 돌아가며, 우리가 싸운 모든 국가와 [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0]개월의 [concept_truce]이 시작됩니다."
  },
  "te_cfl.13.b": {
-  "en": "No. We have war aims of our own.",
-  "ko": "안 된다. 우리에게는 우리의 전쟁 목적이 있다."
+  "en": "No. We didn't fight this war to go home with nothing.",
+  "ko": "안 된다. 빈손으로 돌아가려고 이 전쟁을 치른 게 아니다."
  },
  "te_cfl.13.b_tt": {
   "en": "The war goes on, and [SCOPE.sCountry('te_cfl_us').GetName] and [SCOPE.sCountry('te_cfl_enemy').GetName] can't offer each other an armistice for six months.",
   "ko": "전쟁은 계속되며, [SCOPE.sCountry('te_cfl_us').GetName](와)과 [SCOPE.sCountry('te_cfl_enemy').GetName](은)는 6개월 동안 서로에게 정전 협정을 제안할 수 없습니다."
  },
  "te_cfl.13.d": {
-  "en": "[SCOPE.sCountry('te_cfl_us').GetName] has agreed with [SCOPE.sCountry('te_cfl_enemy').GetName] to stop the war where the armies stand. Each of the two would keep the land it held of the other when they agreed. They can't sign without us, because we fight beside [SCOPE.sCountry('te_cfl_us').GetName] for war aims of our own, and nothing in the paper mentions those. We have a month to answer.",
-  "ko": "[SCOPE.sCountry('te_cfl_us').GetName](이)가 [SCOPE.sCountry('te_cfl_enemy').GetName](와)과 군대가 서 있는 자리에서 전쟁을 멈추기로 합의했다. 양국은 합의 당시 상대에게서 차지한 땅을 그대로 갖게 된다. 우리도 우리의 전쟁 목적을 위해 [SCOPE.sCountry('te_cfl_us').GetName](와)과 함께 싸우고 있으므로 우리 없이는 서명할 수 없지만, 문서에는 그 목적이 한마디도 없다. 우리에게는 답할 시간이 한 달 있다."
+  "en": "[SCOPE.sCountry('te_cfl_us').GetName] has agreed with [SCOPE.sCountry('te_cfl_enemy').GetName] to stop the war where the armies stand. Each of the two would keep the land it held of the other when they agreed. They can't sign without us, because much of the fighting on the side of [SCOPE.sCountry('te_cfl_us').GetName] is ours, and nothing in the paper says what we get for it. We have a month to answer.",
+  "ko": "[SCOPE.sCountry('te_cfl_us').GetName](이)가 [SCOPE.sCountry('te_cfl_enemy').GetName](와)과 군대가 서 있는 자리에서 전쟁을 멈추기로 합의했다. 양국은 합의 당시 상대에게서 차지한 땅을 그대로 갖게 된다. [SCOPE.sCountry('te_cfl_us').GetName] 진영의 전투 중 상당 부분을 우리가 치르고 있으므로 우리 없이는 서명할 수 없지만, 문서에는 우리가 그 대가로 무엇을 얻는지 한마디도 없다. 우리에게는 답할 시간이 한 달 있다."
  },
  "te_cfl.13.f": {
   "en": "The draft had one line at the bottom for our signature. The others had two each, one for the government and one for the army.\\n\\n\\\"Who wrote this?\\\" the general asked.\\n\\n\\\"They did, together. We were sent the fair copy.\\\"\\n\\n\\\"Is there a map with it?\\\"\\n\\nThe secretary unfolded the map and held down the corners. The general found the place where our own troops were and put a finger on it. The line on the map ran some way off, between the other two armies.\\n\\n\\\"There is a note about us on the back,\\\" the secretary said. \\\"It says that our troops go home by the road they came on.\\\"",
@@ -23912,8 +24364,8 @@
   "ko": "그들에게 관청과 국새, 그리고 우리의 보호를 주라."
  },
  "te_cfl.2.b_tt": {
-  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that taking those states cost us.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
-  "ko": "우리가 차지한 주 가운데 [SCOPE.sCountry('te_cfl_them').GetName] 사람들의 [Concept('concept_homeland','$concept_homelands|q$')]인 곳은 독립국이 되어 우리의 [concept_puppet]이 됩니다. 그 밖에 차지한 땅은 우리가 계속 보유합니다. 해당 주를 빼앗으며 쌓인 [concept_infamy]의 절반을 돌려받습니다.\\n그러면 휴전선은 새 나라와 [SCOPE.sCountry('te_cfl_them').GetName] 사이를 지나며, 해당 국가는 우리에게 괴뢰국을 포기하라고 요청할 수 있습니다."
+  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that the armistice cost us for those states.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
+  "ko": "우리가 차지한 주 가운데 [SCOPE.sCountry('te_cfl_them').GetName] 사람들의 [Concept('concept_homeland','$concept_homelands|q$')]인 곳은 독립국이 되어 우리의 [concept_puppet]이 됩니다. 그 밖에 차지한 땅은 우리가 계속 보유합니다. 해당 주 때문에 휴전으로 쌓인 [concept_infamy]의 절반을 돌려받습니다.\\n그러면 휴전선은 새 나라와 [SCOPE.sCountry('te_cfl_them').GetName] 사이를 지나며, 해당 국가는 우리에게 괴뢰국을 포기하라고 요청할 수 있습니다."
  },
  "te_cfl.2.d": {
   "en": "Our army governs the land that it took from [SCOPE.sCountry('te_cfl_them').GetName]. A group of politicians from that land has come to us. They offer to form a government of their own, which would claim to speak for their whole people and would look to us for protection. [SCOPE.sCountry('te_cfl_them').GetName] calls them traitors.",
@@ -24156,8 +24608,8 @@
   "ko": "나머지를 찾아내라. 그 밖에는 아무것도 바꾸지 않는다."
  },
  "te_ct.1.c_tt": {
-  "en": "For a year:\\n[concept_te_ct_foil]: #G +10%#!\\nAuthority held by our [concept_te_ct_doctrine]: #R +20#!\\nCost of our [concept_te_ct_doctrine]: #R +£[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_cost_level_week')|K]#! a week",
-  "ko": "1년 동안:\\n[concept_te_ct_foil]: #G +10%#!\\n우리 [concept_te_ct_doctrine]가 차지하는 권위: #R +20#!\\n우리 [concept_te_ct_doctrine]의 비용: 주당 #R +£[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_cost_level_week')|K]#!"
+  "en": "For a year:\\n[concept_te_ct_foil]: #G +10%#!\\nAuthority held by our [concept_te_ct_doctrine]: #R +20#!\\n[concept_bureaucracy] taken by our [concept_te_ct_doctrine]: #R +[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_bur_level')|0]#!",
+  "ko": "1년 동안:\\n[concept_te_ct_foil]: #G +10%#!\\n우리 [concept_te_ct_doctrine]가 차지하는 권위: #R +20#!\\n우리 [concept_te_ct_doctrine]가 차지하는 [concept_bureaucracy]: #R +[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_bur_level')|0]#!"
  },
  "te_ct.1.d": {
   "en": "There has been an attack in [SCOPE.sState('te_ct_state').GetName]. People are dead and more are injured. The officers who reached the place first believe it was the work of [ROOT.GetCountry.GetCustom('te_ct_cause_cell')], acting without orders from any larger organization. The government is expected to speak before the day is out, and the ministers do not agree on what it should say.",
@@ -25048,8 +25500,8 @@
   "ko": "자금 2 - 전문"
  },
  "te_debug_covert.1.d": {
-  "en": "Console-only shortcuts for testing the covert-warfare command center. None of these can happen in normal play.\\n\\nEach option puts funding at an exact level and reapplies everything that depends on it, so the ladder row, the weekly cost, the counterintelligence bonus and the detection factors should all move in the same instant.\\n\\n#R Level 0 stands every running operation down#! - each pact's requirement to maintain fails at its next evaluation.",
-  "ko": "비밀전 지휘 본부를 시험하기 위한 콘솔 전용 단축 기능입니다. 일반 플레이에서는 일어날 수 없습니다.\\n\\n각 선택지는 자금을 정확한 단계에 놓고 그에 따르는 모든 것을 다시 적용하므로, 단계 행, 주간 비용, 방첩 보너스, 발각 요인이 모두 같은 순간에 움직여야 합니다.\\n\\n#R 0단계는 진행 중인 모든 공작을 철수시킵니다#! - 각 조약의 유지 조건이 다음 평가에서 충족되지 않습니다."
+  "en": "Console-only shortcuts for testing the covert-warfare command center. None of these can happen in normal play.\\n\\nEach option puts funding at an exact level and reapplies everything that depends on it, so the ladder row, the bureaucracy it costs, the counterintelligence bonus and the detection factors should all move in the same instant.\\n\\n#R Level 0 stands every running operation down#! - each pact's requirement to maintain fails at its next evaluation.",
+  "ko": "비밀전 지휘 본부를 시험하기 위한 콘솔 전용 단축 기능입니다. 일반 플레이에서는 일어날 수 없습니다.\\n\\n각 선택지는 자금을 정확한 단계에 놓고 그에 따르는 모든 것을 다시 적용하므로, 단계 행, 드는 행정력, 방첩 보너스, 발각 요인이 모두 같은 순간에 움직여야 합니다.\\n\\n#R 0단계는 진행 중인 모든 공작을 철수시킵니다#! - 각 조약의 유지 조건이 다음 평가에서 충족되지 않습니다."
  },
  "te_debug_covert.1.e": {
   "en": "Funding 3 - Covert Network",
@@ -27903,6 +28355,30 @@
   "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for common defense, and asks us to take a place in it.",
   "ko": "[SCOPE.sCountry('te_io_fo').GetName](이)가 공동 방위를 위한 기구를 창설하고, 우리에게도 참여해 달라고 요청했다."
  },
+ "te_io_events.1.d_jp": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] proposes to build a great work together with other countries and share what it gives by what each has paid. It asks us to take a seat and a part of the bill.",
+  "ko": "[SCOPE.sCountry('te_io_fo').GetName](이)가 다른 나라들과 함께 거대한 사업을 벌이고, 각국이 낸 비용에 따라 그 성과를 나누자고 제안했다. 우리에게 자리를 맡고 비용 일부를 부담해 달라고 한다."
+ },
+ "te_io_events.1.d_lg": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that share one of our laws, to win it a place in the rest of the world, and asks us to take a seat in it.",
+  "ko": "[SCOPE.sCountry('te_io_fo').GetName](이)가 우리 법 가운데 하나를 공유하는 나라들의 연맹을 창설하여 그 법을 세계 각지에 퍼뜨리려 하며, 우리에게도 함께해 달라고 요청한다."
+ },
+ "te_io_events.1.d_pm": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that promise to open no wars and to help settle other people's, and asks us to make the same promise.",
+  "ko": "[SCOPE.sCountry('te_io_fo').GetName](이)가 전쟁을 일으키지 않고 다른 나라의 분쟁 해결을 돕겠다고 약속하는 나라들의 연맹을 창설했으며, 우리에게도 같은 약속을 해 달라고 요청한다."
+ },
+ "te_io_events.1.d_rc": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a society to nurse the wounded of every army and send help wherever disaster strikes. It asks us to take a seat beside friends and rivals alike.",
+  "ko": "[SCOPE.sCountry('te_io_fo').GetName](이)가 모든 군대의 부상자를 돌보고 재난이 닥친 곳에 도움을 보내는 단체를 세웠다. 우리에게 우방과 경쟁국이 함께하는 자리에 참여해 달라고 한다."
+ },
+ "te_io_events.1.d_sa": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] proposes one space program for several countries, with the bill and the glory shared by what each pays. It asks us to take a seat and close any program of our own.",
+  "ko": "[SCOPE.sCountry('te_io_fo').GetName](이)가 여러 나라가 함께하는 하나의 우주 계획을 제안했다. 비용과 영광은 각국이 낸 만큼 나눈다. 우리에게 참여하고 자국의 우주 계획은 접어 달라고 한다."
+ },
+ "te_io_events.1.d_std": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a union whose members keep the same standards, and asks us to take a place in it.",
+  "ko": "[SCOPE.sCountry('te_io_fo').GetName](이)가 회원국이 같은 표준을 지키는 연합을 창설했으며, 우리에게도 가입을 요청한다."
+ },
  "te_io_events.1.d_trd": {
   "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for trade among its members, and asks us to take a place in it.",
   "ko": "[SCOPE.sCountry('te_io_fo').GetName](이)가 회원국 간 무역을 위한 기구를 창설하고, 우리에게도 참여해 달라고 요청했다."
@@ -27914,6 +28390,54 @@
  "te_io_events.1.t": {
   "en": "An Invitation to Join",
   "ko": "가입 초청"
+ },
+ "te_io_events.11.a": {
+  "en": "We back [SCOPE.sCountry('te_io_cv1').GetName].",
+  "ko": "우리는 [SCOPE.sCountry('te_io_cv1').GetName](을)를 지지한다."
+ },
+ "te_io_events.11.b": {
+  "en": "We back [SCOPE.sCountry('te_io_cv2').GetName].",
+  "ko": "우리는 [SCOPE.sCountry('te_io_cv2').GetName](을)를 지지한다."
+ },
+ "te_io_events.11.c": {
+  "en": "We back [SCOPE.sCountry('te_io_cv3').GetName].",
+  "ko": "우리는 [SCOPE.sCountry('te_io_cv3').GetName](을)를 지지한다."
+ },
+ "te_io_events.11.d": {
+  "en": "An organization we belong to elects its chair next month. The three members with the most [concept_prestige] stand, and each member backs one of them. Whoever wins decides for three years which motions come to the vote.",
+  "ko": "우리가 속한 기구가 다음 달 의장을 선출한다. [concept_prestige]이 가장 높은 회원국 셋이 입후보하고, 각 회원국이 그중 하나를 지지한다. 당선된 나라는 3년 동안 어떤 안건을 표결에 부칠지 결정한다."
+ },
+ "te_io_events.11.e": {
+  "en": "Let the others decide.",
+  "ko": "다른 나라들이 정하게 두자."
+ },
+ "te_io_events.11.f": {
+  "en": "\\\"Each delegation will write one name, fold the paper once and hand it to the clerk. Papers with two names will be returned. The clerk will read the count aloud before luncheon.\\\"",
+  "ko": "\\\"각 대표단은 이름 하나를 적어 한 번 접은 뒤 서기에게 제출해 주십시오. 두 이름이 적힌 용지는 반려합니다. 개표 결과는 서기가 오찬 전에 낭독하겠습니다.\\\""
+ },
+ "te_io_events.11.t": {
+  "en": "An Election for the Chair",
+  "ko": "의장 선거"
+ },
+ "te_io_events.15.a": {
+  "en": "We helped put it there.",
+  "ko": "우리도 힘을 보탰지."
+ },
+ "te_io_events.15.a_tt": {
+  "en": "We paid for and receive #v [GetPlayer.MakeScope.Var('te_io_sa_won').GetValue|0]%#! of the reward. [ROOT.GetCountry.GetCustom('te_io_sa_won_part_t')]",
+  "ko": "우리가 낸 비용에 따라 보상의 #v [GetPlayer.MakeScope.Var('te_io_sa_won').GetValue|0]%#!를 받습니다. [ROOT.GetCountry.GetCustom('te_io_sa_won_part_t')]"
+ },
+ "te_io_events.15.d": {
+  "en": "The space agency we belong to has achieved [GetPlayer.GetCustom('te_io_sa_won_t')]. Each member shares in the honor by what it has paid.",
+  "ko": "우리가 속한 우주국이 [GetPlayer.GetCustom('te_io_sa_won_t')](을)를 달성했다. 각 회원국은 낸 비용에 따라 그 영예를 나눈다."
+ },
+ "te_io_events.15.f": {
+  "en": "In the control room a technician set out a row of small flags along the top of the console, ours among them. Nobody had asked for them.",
+  "ko": "관제실에서 한 기술자가 계기판 위쪽에 작은 국기들을 한 줄로 세웠다. 우리 국기도 그 속에 있었다. 누가 시킨 일은 아니었다."
+ },
+ "te_io_events.15.t": {
+  "en": "A Shared Achievement",
+  "ko": "함께 이룬 성과"
  },
  "te_io_events.2.a": {
   "en": "We stand with them.",
@@ -27934,6 +28458,254 @@
  "te_io_events.2.t": {
   "en": "An Ally Calls",
   "ko": "동맹의 부름"
+ },
+ "te_io_peace_events.1.a": {
+  "en": "Send the invitations.",
+  "ko": "초청장을 보내라."
+ },
+ "te_io_peace_events.1.b": {
+  "en": "It is not our quarrel.",
+  "ko": "우리가 끼어들 다툼이 아니다."
+ },
+ "te_io_peace_events.1.d": {
+  "en": "[SCOPE.sCountry('te_io_att').GetName] has made demands of [SCOPE.sCountry('te_io_target').GetName], and it could come to war. The members of our league for peace look to us to invite both to a congress.",
+  "ko": "[SCOPE.sCountry('te_io_att').GetName](이)가 [SCOPE.sCountry('te_io_target').GetName]에 요구를 내걸었고, 전쟁으로 번질 수 있다. 우리 평화 연맹의 회원국들은 우리가 두 나라를 회의에 초청하기를 기대한다."
+ },
+ "te_io_peace_events.1.f": {
+  "en": "\\\"The hall is ours from Tuesday, and the hotel will keep the two delegations on separate floors. I have written both invitations in the same words, on the same paper, so that neither can complain of the other's. They need your signature.\\\"",
+  "ko": "\\\"회의장은 화요일부터 우리가 쓸 수 있고, 호텔은 두 대표단을 서로 다른 층에 묵게 하겠답니다. 어느 쪽도 상대의 초청장을 트집 잡지 못하도록 똑같은 종이에 똑같은 문구로 두 통을 써 두었습니다. 서명만 해 주시면 됩니다.\\\""
+ },
+ "te_io_peace_events.1.t": {
+  "en": "A Crisis the League Could Settle",
+  "ko": "연맹이 풀 수 있는 위기"
+ },
+ "te_io_peace_events.2.a": {
+  "en": "We will take our seat at the table.",
+  "ko": "협상 자리에 참석하겠다."
+ },
+ "te_io_peace_events.2.b": {
+  "en": "We have nothing to discuss.",
+  "ko": "논의할 것은 없다."
+ },
+ "te_io_peace_events.2.d": {
+  "en": "[SCOPE.sCountry('te_io_pm_host').GetName] invites us and [SCOPE.sCountry('te_io_pm_other').GetName] to a congress of the League for Peace. If both sides come, all demands are dropped and there is no war. If either stays away, the congress is over before it begins.",
+  "ko": "[SCOPE.sCountry('te_io_pm_host').GetName](이)가 우리와 [SCOPE.sCountry('te_io_pm_other').GetName](을)를 평화 연맹의 회의에 초청했다. 양측이 모두 참석하면 모든 요구가 철회되고 전쟁은 일어나지 않는다. 어느 한쪽이라도 불참하면 회의는 시작도 하기 전에 끝난다."
+ },
+ "te_io_peace_events.2.f": {
+  "en": "Arrangements agreed for the hall: a round table, so that nobody sits at its head. Two doors, opened at the same moment. No flags. The interpreters to be paid by the host, and to be searched by both sides.",
+  "ko": "회의장에 관한 합의 사항: 아무도 상석에 앉지 않도록 원탁을 쓴다. 문은 두 개이며 동시에 연다. 국기는 걸지 않는다. 통역사의 보수는 주최국이 지급하고, 몸수색은 양측이 모두 한다."
+ },
+ "te_io_peace_events.2.t": {
+  "en": "An Invitation to the Congress",
+  "ko": "평화 회의 초청"
+ },
+ "te_io_peace_events.3.a": {
+  "en": "So that is settled.",
+  "ko": "그럼 그렇게 매듭지어졌군."
+ },
+ "te_io_peace_events.3.d_failed": {
+  "en": "[SCOPE.sCountry('te_io_pm_away').GetName] sent nobody to the congress, so there was nothing to settle and the crisis goes on.",
+  "ko": "[SCOPE.sCountry('te_io_pm_away').GetName](이)가 회의에 아무도 보내지 않아 타결할 것이 없었고, 위기는 계속된다."
+ },
+ "te_io_peace_events.3.d_kept": {
+  "en": "Both [SCOPE.sCountry('te_io_att').GetName] and [SCOPE.sCountry('te_io_target').GetName] came to the congress. The demands are dropped, and the crisis is over.",
+  "ko": "[SCOPE.sCountry('te_io_att').GetName](와)과 [SCOPE.sCountry('te_io_target').GetName](이)가 모두 회의에 참석했다. 요구는 철회되었고 위기는 끝났다."
+ },
+ "te_io_peace_events.3.f": {
+  "en": "The caretaker's report lists forty chairs returned to the school next door, two inkwells broken, and one pair of gloves, left on the table, which nobody has claimed.",
+  "ko": "관리인의 보고서에는 옆 학교에 돌려준 의자 마흔 개, 깨진 잉크병 두 개, 그리고 탁자 위에 남아 아직 주인이 나타나지 않은 장갑 한 켤레가 적혀 있다."
+ },
+ "te_io_peace_events.3.t": {
+  "en": "How the Congress Ended",
+  "ko": "회의의 결말"
+ },
+ "te_io_pope_events.1.a": {
+  "en": "We back the cardinal from [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag].",
+  "ko": "우리는 [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag] 출신 추기경을 지지한다."
+ },
+ "te_io_pope_events.1.b": {
+  "en": "We back the cardinal from [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag].",
+  "ko": "우리는 [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag] 출신 추기경을 지지한다."
+ },
+ "te_io_pope_events.1.c": {
+  "en": "We back the cardinal from [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag].",
+  "ko": "우리는 [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag] 출신 추기경을 지지한다."
+ },
+ "te_io_pope_events.1.d": {
+  "en": "[GetPlayer.GetCustom('te_io_pe_name_t')] is dead, and the cardinals have gone in to elect the next pope. Three of them are talked of, from these countries:\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]\\n\\n[GetPlayer.GetCustom('te_io_pe_cards_t')]",
+  "ko": "[GetPlayer.GetCustom('te_io_pe_name_t')](이)가 선종하여 추기경들이 다음 교황을 선출하러 들어갔다. 다음 나라 출신의 세 사람이 거론된다.\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]세\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]세\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]세\\n\\n[GetPlayer.GetCustom('te_io_pe_cards_t')]"
+ },
+ "te_io_pope_events.1.e": {
+  "en": "The cardinals will decide.",
+  "ko": "결정은 추기경들의 몫이다."
+ },
+ "te_io_pope_events.1.f": {
+  "en": "Carried in through the last open door before it was bricked up:\\n\\n• Beds, iron, with one blanket each\\n• Candles, tallow, enough for ten days\\n• Ink, and paper cut to the width of a ballot\\n• Oil for the lamps, and lemons for the oldest, who takes them against his cough\\n• A stove, for burning the ballots after each count, and a bale of damp straw to go in with them when nobody has won",
+  "ko": "벽돌로 막기 전, 마지막으로 열려 있던 문으로 들여간 물품:\\n\\n• 철제 침대, 담요 한 장씩\\n• 수지 양초, 열흘치\\n• 잉크, 그리고 투표용지 너비로 자른 종이\\n• 등잔 기름, 그리고 가장 나이 많은 분이 기침약 삼아 드시는 레몬\\n• 개표할 때마다 투표용지를 태울 난로, 당선자가 없을 때 함께 넣을 축축한 짚 한 단"
+ },
+ "te_io_pope_events.1.t": {
+  "en": "The Chair Is Empty",
+  "ko": "비어 있는 교황좌"
+ },
+ "te_io_pope_events.10.a": {
+  "en": "We deny everything.",
+  "ko": "전부 부인한다."
+ },
+ "te_io_pope_events.10.d": {
+  "en": "The guards searched the laundry on its way into the conclave, and found our letter in a collar. The cardinals have read it aloud to each other.",
+  "ko": "경비병이 콘클라베로 들어가는 세탁물을 뒤지다가 옷깃 속에서 우리의 편지를 찾아냈다. 추기경들은 편지를 서로에게 소리 내어 읽어 주었다."
+ },
+ "te_io_pope_events.10.f": {
+  "en": "Report of the captain of the guard.\\n\\nAt six in the morning the laundry was searched, as it is every day. In the collar of one shirt was a folded paper with a foreign seal. The laundress says that she starches as her mother taught her. The paper was carried to the cardinals unopened, and the eldest read it to the rest. He was asked to read the last line again. The guard on the laundry door has been doubled, and the basket is kept as evidence.",
+  "ko": "경비대장의 보고.\\n\\n오전 여섯 시, 여느 날처럼 세탁물을 수색했습니다. 셔츠 한 벌의 옷깃에 외국의 인장이 찍힌 접은 종이가 들어 있었습니다. 세탁부는 어머니에게 배운 대로 풀을 먹였을 뿐이라고 합니다. 종이는 펴지 않은 채 추기경들께 전달되었고, 가장 연로하신 분이 모두에게 읽어 주셨습니다. 마지막 줄을 다시 읽어 달라는 요청이 있었습니다. 세탁물 출입문의 경비는 두 배로 늘렸고, 바구니는 증거로 보관 중입니다."
+ },
+ "te_io_pope_events.10.t": {
+  "en": "The Message Was Found",
+  "ko": "발각된 전갈"
+ },
+ "te_io_pope_events.11.a": {
+  "en": "We argue for yes.",
+  "ko": "우리는 찬성을 주장한다."
+ },
+ "te_io_pope_events.11.b": {
+  "en": "We argue for no.",
+  "ko": "우리는 반대를 주장한다."
+ },
+ "te_io_pope_events.11.c": {
+  "en": "The cardinals will answer.",
+  "ko": "추기경들이 답할 것이다."
+ },
+ "te_io_pope_events.11.d": {
+  "en": "[GetPlayer.GetCustom('te_io_pe_name_t')] has called the bishops to Rome to settle one question: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! They will argue for a year. Then the cardinals vote, and the answer will hold in every Catholic country. The pope himself leans to #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. Today #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#! cardinals would say yes and #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#! no.\\n\\n[GetPlayer.GetCustom('te_io_qe_side_t')]\\n\\n[GetPlayer.GetCustom('te_io_qe_tt_t')]",
+  "ko": "[GetPlayer.GetCustom('te_io_pe_name_t')](이)가 한 가지 물음을 매듭짓기 위해 주교들을 로마로 불렀다. #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! 주교들은 1년 동안 논쟁을 벌일 것이다. 그 뒤 추기경들이 표결하며, 그 답은 모든 가톨릭 국가에 적용된다. 교황 본인은 #v [GetPlayer.GetCustom('te_io_qe_word_t')]#! 쪽으로 기울어 있다. 지금이라면 추기경 #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#!명이 찬성, #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#!명이 반대할 것이다.\\n\\n[GetPlayer.GetCustom('te_io_qe_side_t')]\\n\\n[GetPlayer.GetCustom('te_io_qe_tt_t')]"
+ },
+ "te_io_pope_events.11.t": {
+  "en": "A Council Is Called",
+  "ko": "공의회 소집"
+ },
+ "te_io_pope_events.12.a": {
+  "en": "So it is taught.",
+  "ko": "이제 그것이 교회의 가르침이다."
+ },
+ "te_io_pope_events.12.d": {
+  "en": "For a year the council argued over one question: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! Its answer is #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. The vote was #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#! for yes and #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#! for no. It will be read from every pulpit in our country on Sunday, and it holds until another pope's council says otherwise.",
+  "ko": "공의회는 1년 동안 하나의 물음을 두고 논쟁했다. #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! 공의회의 답은 #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. 표결 결과는 찬성 #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#!표, 반대 #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#!표였다. 이 답은 일요일에 우리나라의 모든 강론대에서 낭독될 것이며, 다른 교황의 공의회가 달리 말하기 전까지 유효하다."
+ },
+ "te_io_pope_events.12.f": {
+  "en": "The porter found forty-one umbrellas in the cloakroom when the bishops had gone, nine pairs of spectacles and a set of teeth. He also found the papers. They were under the seats, folded small, in eleven languages that he could tell apart and some that he couldn't. He had been told to burn them. On the top one somebody had drawn a careful picture of the man who sat in front of him, asleep.",
+  "ko": "주교들이 떠난 뒤 문지기는 외투 보관실에서 우산 마흔한 개, 안경 아홉 개, 틀니 한 벌을 발견했다. 종이 뭉치도 나왔다. 자리 밑에 작게 접혀 있었고, 그가 구별할 수 있는 말만 열한 가지였으며 구별 못 하는 말도 있었다. 태워 버리라는 지시를 받은 터였다. 맨 위 종이에는 누군가가 앞자리에 앉아 잠든 사람을 공들여 그려 놓았다."
+ },
+ "te_io_pope_events.12.t": {
+  "en": "The Council Has Answered",
+  "ko": "공의회의 답"
+ },
+ "te_io_pope_events.2.a": {
+  "en": "We send our congratulations.",
+  "ko": "축하의 뜻을 전한다."
+ },
+ "te_io_pope_events.2.d": {
+  "en": "The cardinals have elected a cardinal of [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0] from [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag]. He takes the name [GetPlayer.GetCustom('te_io_pe_name_t')], and those who know him have one word for his temper: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!.",
+  "ko": "추기경들이 [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag] 출신의 [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0]세 추기경을 선출했다. 새 교황의 이름은 [GetPlayer.GetCustom('te_io_pe_name_t')]이며, 그를 아는 이들은 그의 성향을 한마디로 이렇게 말한다. #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!."
+ },
+ "te_io_pope_events.2.d_cmp": {
+  "en": "The long conclave is over. Neither side could win, so the cardinals have elected a cardinal of [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0] from [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag], whom nobody had thought of. He takes the name [GetPlayer.GetCustom('te_io_pe_name_t')], and those who know him have one word for his temper: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!.",
+  "ko": "긴 콘클라베가 끝났다. 어느 쪽도 이길 수 없었기에 추기경들은 아무도 생각지 못했던 [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag] 출신의 [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0]세 추기경을 선출했다. 새 교황의 이름은 [GetPlayer.GetCustom('te_io_pe_name_t')]이며, 그를 아는 이들은 그의 성향을 한마디로 이렇게 말한다. #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!."
+ },
+ "te_io_pope_events.2.f": {
+  "en": "Remarks heard in the square after the bells began.\\n\\n\\\"I had him down for the libraries. Shows how much a printer knows.\\\"\\n\\n\\\"I've been on this step since five and I couldn't see a thing. Was he tall?\\\"\\n\\n\\\"My mother saw the last one and the one before, and she says this one has the kindest voice.\\\"\\n\\n\\\"He forgot to raise his hand until the priest beside him raised it for him.\\\"",
+  "ko": "종이 울리기 시작한 뒤 광장에서 들려온 말들.\\n\\n\\\"난 도서관 하시던 분일 줄 알았는데. 인쇄공이 뭘 알겠어.\\\"\\n\\n\\\"다섯 시부터 이 계단에 서 있었는데 하나도 안 보였어. 키가 크시던가?\\\"\\n\\n\\\"우리 어머니는 지난번 분도, 그 전 분도 뵈었는데, 이번 분 목소리가 제일 자상하시대.\\\"\\n\\n\\\"손 드는 걸 깜빡하셔서 옆에 있던 신부님이 대신 들어 드리더라.\\\""
+ },
+ "te_io_pope_events.2.t": {
+  "en": "A New Pope",
+  "ko": "새 교황"
+ },
+ "te_io_pope_events.3.a": {
+  "en": "Lock the doors, and send up less food.",
+  "ko": "문을 잠그고 음식을 줄여 보내라."
+ },
+ "te_io_pope_events.3.b": {
+  "en": "Leave them in peace.",
+  "ko": "그대로 두어라."
+ },
+ "te_io_pope_events.3.d": {
+  "en": "The cardinals have voted every week for two months, and neither of the last two candidates can reach two thirds. Rome is in our hands. When this happened at Viterbo in 1268, the townspeople locked the cardinals in and cut their meals down to bread and water.",
+  "ko": "추기경들은 두 달 동안 매주 표결했지만, 마지막 두 후보 중 누구도 3분의 2를 얻지 못하고 있다. 로마는 우리 손안에 있다. 1268년 비테르보에서 이런 일이 벌어졌을 때, 주민들은 추기경들을 가두고 식사를 빵과 물로 줄였다."
+ },
+ "te_io_pope_events.3.f": {
+  "en": "To the governor of the city, from the steward of the conclave.\\n\\nSir, I send you the kitchen's account for the second month. You will see that wine now costs more than bread, and that seven of their eminences have asked for a second mattress. They are in good health. They walk in the courtyard from ten to eleven, and no two from different sides walk together. I am asked every day by the bakers when this will end, and I have stopped making up an answer. I await your instructions about the doors.",
+  "ko": "도시 총독께, 콘클라베 관리인 올림.\\n\\n각하, 두 번째 달의 주방 장부를 보냅니다. 이제 포도주가 빵보다 비싸고, 추기경 일곱 분이 요를 한 장 더 청하신 것을 보실 수 있을 것입니다. 건강은 모두 좋으십니다. 열 시부터 열한 시까지 안뜰을 거니시는데, 편이 다른 분끼리는 함께 걷지 않으십니다. 빵 장수들이 날마다 언제 끝나느냐고 묻는데, 이제는 답을 지어내는 것도 그만두었습니다. 문에 관한 지시를 기다리겠습니다."
+ },
+ "te_io_pope_events.3.t": {
+  "en": "Two Months Without a Pope",
+  "ko": "교황 없는 두 달"
+ },
+ "te_io_pope_events.4.a": {
+  "en": "Ask for someone both sides could accept.",
+  "ko": "양측이 받아들일 만한 사람을 요청한다."
+ },
+ "te_io_pope_events.4.b": {
+  "en": "Press for our own candidate.",
+  "ko": "우리 후보를 밀어붙인다."
+ },
+ "te_io_pope_events.4.c": {
+  "en": "Slip a message under the door.",
+  "ko": "문 밑으로 전갈을 밀어 넣는다."
+ },
+ "te_io_pope_events.4.d": {
+  "en": "The conclave is still locked, and the cardinals' home countries have begun to write to them. Ours will listen to us. We could ask for someone neither side has thought of, or help the candidate we back.",
+  "ko": "콘클라베는 여전히 잠겨 있고, 추기경들의 본국에서 편지를 보내기 시작했다. 우리 추기경은 우리 말을 들을 것이다. 어느 쪽도 생각지 못한 인물을 요청할 수도 있고, 우리가 지지하는 후보를 도울 수도 있다."
+ },
+ "te_io_pope_events.4.f": {
+  "en": "\\\"You are the laundress, so nobody will look at you twice, and I need you to listen. There are nineteen shirts in this basket and one of them has a stiff collar. That collar goes to the old man in the corner room and to nobody else. If a guard asks, you starch the way your mother taught you. If the old man asks who sent it, say that a friend of his country did, and go. Don't wait for an answer. I will be at the fountain until dark, and I'd like the basket back.\\\"",
+  "ko": "\\\"너는 세탁부니까 아무도 두 번 쳐다보지 않을 거야. 잘 들어. 이 바구니에 셔츠가 열아홉 벌 있는데, 그중 하나는 옷깃이 빳빳해. 그 옷깃은 모퉁이 방의 노인에게만 가야 해. 경비가 물으면 어머니에게 배운 대로 풀을 먹였다고 해. 노인이 누가 보냈느냐고 물으면 그분 나라의 친구가 보냈다 하고 나와. 답은 기다리지 말고. 나는 어두워질 때까지 분수대에 있을 거고, 바구니는 돌려받았으면 해.\\\""
+ },
+ "te_io_pope_events.4.t": {
+  "en": "Three Months Without a Pope",
+  "ko": "교황 없는 석 달"
+ },
+ "te_io_pope_events.5.a": {
+  "en": "Take the roof off.",
+  "ko": "지붕을 걷어 내라."
+ },
+ "te_io_pope_events.5.b": {
+  "en": "Wait a little longer.",
+  "ko": "조금 더 기다리자."
+ },
+ "te_io_pope_events.5.d": {
+  "en": "The cardinals still can't agree, and crowds stand in the square all day. At Viterbo, in the third year, the townspeople took the roof off over the cardinals' heads. Our own builders say it could be done in an afternoon.",
+  "ko": "추기경들은 여전히 합의하지 못하고, 군중은 온종일 광장에 서 있다. 비테르보에서는 3년째 되던 해에 주민들이 추기경들의 머리 위 지붕을 걷어 냈다. 우리 건축업자들은 반나절이면 할 수 있다고 한다."
+ },
+ "te_io_pope_events.5.f": {
+  "en": "The builder went up alone first, to look. From the ridge he could see into the courtyard, where a few men in red were walking in a slow circle. He put his palm on the tiles and found them warm. They were good tiles, older than his grandfather, and somebody had scratched a set of initials into one of them before it was fired. He pried it loose and set it down beside him, then the next, until there was a gap wide enough to look through. A man on a narrow bed was looking back up at him.",
+  "ko": "건축업자가 먼저 혼자 올라가 살폈다. 용마루에서 내려다보니 붉은 옷을 입은 몇 사람이 안뜰에서 천천히 원을 그리며 걷고 있었다. 기와에 손바닥을 대 보니 따뜻했다. 할아버지보다 오래된 좋은 기와였고, 그중 한 장에는 굽기 전에 누가 긁어 새긴 머리글자가 있었다. 그는 그것을 떼어 곁에 내려놓고, 다음 장을 떼어 냈다. 안을 들여다볼 만한 틈이 생길 때까지. 좁은 침대에 누운 한 남자가 그를 올려다보고 있었다."
+ },
+ "te_io_pope_events.5.t": {
+  "en": "Four Months Without a Pope",
+  "ko": "교황 없는 넉 달"
+ },
+ "te_io_pope_events.6.a": {
+  "en": "The red hat goes to [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag].",
+  "ko": "붉은 모자는 [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag] 출신에게."
+ },
+ "te_io_pope_events.6.b": {
+  "en": "The red hat goes to [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag].",
+  "ko": "붉은 모자는 [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag] 출신에게."
+ },
+ "te_io_pope_events.6.c": {
+  "en": "The red hat goes to [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag].",
+  "ko": "붉은 모자는 [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag] 출신에게."
+ },
+ "te_io_pope_events.6.d": {
+  "en": "A cardinal's seat is empty, and the pope, who rules us, has three men in mind, from these countries:\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]",
+  "ko": "추기경 자리 하나가 비었고, 우리를 다스리는 교황은 다음 나라 출신의 세 사람을 염두에 두고 있다.\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]세\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]세\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]세"
+ },
+ "te_io_pope_events.6.f": {
+  "en": "\\\"I'm the hatter, and I have made these for thirty years, so let me tell the new clerk how it goes. You will bring me a name, and I'll already have the head. I measure every bishop who comes through the city, for his ordinary hat, and I write it in the book. When the letter comes from the palace I send the red one the same evening. Twice I have sent it to a man who hadn't been told yet. He wept, the second one. He asked me whether there had been a mistake, and I showed him the figure in the book.\\\"",
+  "ko": "\\\"나는 모자 장수요. 이 모자를 삼십 년 만들었으니 새 서기에게 일이 어떻게 돌아가는지 알려 주겠소. 당신이 이름을 가져올 때면 나는 이미 머리 치수를 갖고 있을 거요. 이 도시를 지나는 주교마다 평소 모자를 맞추느라 치수를 재어 장부에 적어 두니까. 궁에서 편지가 오면 그날 저녁에 붉은 모자를 보내오. 아직 통보받지 못한 사람에게 보낸 적도 두 번 있소. 두 번째 분은 우셨지. 착오가 있는 게 아니냐고 묻기에 장부의 숫자를 보여 드렸소.\\\""
+ },
+ "te_io_pope_events.6.t": {
+  "en": "An Empty Seat Among the Cardinals",
+  "ko": "비어 있는 추기경 자리"
  },
  "te_jud_docket_events.1.a": {
   "en": "Let the judges decide.",
@@ -29003,6 +29775,34 @@
   "en": "The Long Debate",
   "ko": "긴 토론"
  },
+ "te_ll.2.a": {
+  "en": "Send all you can spare.",
+  "ko": "내줄 수 있는 것은 모두 보내 주시오."
+ },
+ "te_ll.2.a_tt": {
+  "en": "We sign a treaty with $te_lend_lease$.",
+  "ko": "$te_lend_lease$ 조약에 서명함"
+ },
+ "te_ll.2.b": {
+  "en": "We will arm ourselves.",
+  "ko": "우리 무기는 우리 손으로 마련하겠다."
+ },
+ "te_ll.2.b_tt": {
+  "en": "We sign no treaty and receive no weapons.",
+  "ko": "조약에 서명하지 않고 무기를 받지 않음"
+ },
+ "te_ll.2.d": {
+  "en": "[SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] will not join the war, but it offers to supply our army with weapons until the war is over. We would not have to pay for them. While the agreement lasts, [SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] gains influence over us.",
+  "ko": "[SCOPE.sCountry('te_ll_donor').GetNameNoFormatting](은)는 참전하지 않겠지만, 전쟁이 끝날 때까지 우리 육군에 무기를 공급하겠다고 제안한다. 대금은 치를 필요가 없다. 협정이 이어지는 동안 [SCOPE.sCountry('te_ll_donor').GetNameNoFormatting](은)는 우리에 대한 영향력을 얻는다."
+ },
+ "te_ll.2.f": {
+  "en": "The crates came with a printed inventory, and the quartermaster checked every line of it. At the bottom was a space marked \\\"Returned.\\\"\\n\\n\\\"What do I write here?\\\"\\n\\n\\\"Nothing yet.\\\"\\n\\n\\\"They want the shells back?\\\"\\n\\n\\\"They want us to sign that we were asked.\\\"",
+  "ko": "상자에는 인쇄된 물품 목록이 딸려 왔고, 병참 장교는 한 줄도 빠짐없이 대조했다. 맨 아래에는 \\\"반납\\\"이라고 표시된 칸이 있었다.\\n\\n\\\"여기에는 뭐라고 씁니까?\\\"\\n\\n\\\"아직 아무것도.\\\"\\n\\n\\\"포탄을 돌려 달라는 겁니까?\\\"\\n\\n\\\"요청을 받았다는 서명을 해 달라는 거야.\\\""
+ },
+ "te_ll.2.t": {
+  "en": "Arms on Loan",
+  "ko": "빌려온 무기"
+ },
  "te_ln.1.a": {
   "en": "Give them five more years.",
   "ko": "5년을 더 준다."
@@ -29683,6 +30483,42 @@
   "en": "The Price of It",
   "ko": "그 대가"
  },
+ "te_new_trade.6.a": {
+  "en": "Open every center the merchants ask for.",
+  "ko": "상인이 요청하는 모든 무역소를 연다."
+ },
+ "te_new_trade.6.a_tt": {
+  "en": "We pay @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_all')|K]#! from the treasury. We gain #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! government-owned levels of [GetBuildingType('building_trade_center').GetName]. Levels that find no trade still cost upkeep.",
+  "ko": "국고에서 @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_all')|K]#!를 지불합니다. 국영 [GetBuildingType('building_trade_center').GetName] #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#!레벨을 얻습니다. 교역을 찾지 못한 레벨도 유지비는 듭니다."
+ },
+ "te_new_trade.6.b": {
+  "en": "Open some of them, and see how they fill.",
+  "ko": "일부만 열고 어떻게 채워지는지 본다."
+ },
+ "te_new_trade.6.b_tt": {
+  "en": "We pay @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_part')|K]#! from the treasury. We gain #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_need_part')|0]#! government-owned levels of [GetBuildingType('building_trade_center').GetName].",
+  "ko": "국고에서 @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_part')|K]#!를 지불합니다. 국영 [GetBuildingType('building_trade_center').GetName] #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_need_part')|0]#!레벨을 얻습니다."
+ },
+ "te_new_trade.6.c": {
+  "en": "The merchants can build their own.",
+  "ko": "상인들이 직접 지으면 된다."
+ },
+ "te_new_trade.6.c_tt": {
+  "en": "We pay nothing. New Trade Centers have to be constructed.",
+  "ko": "아무것도 지불하지 않습니다. 새 무역소는 건설해야 합니다."
+ },
+ "te_new_trade.6.d": {
+  "en": "Our country has a market of its own. What we sold inside the old shared market, and what we bought there, now has to be traded across a border, and we have too few Trade Centers for it. By the ministry's count we lack #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! levels. Building them in the usual way would leave merchants idle for months. The treasury can pay now to have them opened at once, for the price of building them.",
+  "ko": "우리나라는 이제 자체 시장을 갖게 되었다. 옛 공동 시장 안에서 팔고 사던 것을 이제 국경을 넘어 거래해야 하는데, 그러기에는 무역소가 너무 적다. 부처의 셈으로는 #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#!레벨이 모자란다. 통상적인 방식으로 지으면 상인들이 몇 달 동안 일손을 놓게 된다. 국고에서 지금 건설비를 치르면 곧바로 열 수 있다."
+ },
+ "te_new_trade.6.f": {
+  "en": "From a wholesaler's letter to a customer:\\n\\nYour order is packed and has been standing in our yard since the rules changed. The carrier wants a stamp that he says you must obtain, and your clerk says that we must. I have sent a boy to ask at the new office. There are forty people ahead of him and one desk. Please do not cancel. If you can send somebody to your side of the border with the papers, I will have the crates there the same day.",
+  "ko": "어느 도매상이 고객에게 보낸 편지:\\n\\n주문하신 물건은 포장을 마쳤으며, 규정이 바뀐 뒤로 우리 마당에 쌓여 있습니다. 운송업자는 귀하가 받아야 할 도장을 요구하고, 귀하의 직원은 우리가 받아야 한다고 합니다. 새 사무소에 물어보러 아이를 보냈습니다. 그 앞에 마흔 명이 있고 책상은 하나입니다. 부디 취소하지 마십시오. 서류를 들려 귀하 쪽 국경으로 누군가를 보내 주시면 당일에 상자를 그곳에 가져다 놓겠습니다."
+ },
+ "te_new_trade.6.t": {
+  "en": "Goods at the Border",
+  "ko": "국경에 묶인 상품"
+ },
  "te_occ.1.a": {
   "en": "The army stays until the work is done.",
   "ko": "일이 끝날 때까지 군대는 남는다."
@@ -30027,17 +30863,37 @@
   "en": "Get replacements into orbit.",
   "ko": "대체 위성을 궤도에 올려라."
  },
+ "te_orbital_debris.2.a.tt": {
+  "en": "Our Space Program buys whatever launches keep the [concept_te_satellite_network] full, from next month. Each point a month takes #v [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_units_per_point')|0]#! Launch Capacity a week, about #v £[ROOT.GetCountry.MakeScope.ScriptValue('te_sat_point_cost')|D]#!. The order can be changed in the Space Race tab.",
+  "ko": "다음 달부터 우리 우주 계획이 [concept_te_satellite_network]을 가득 유지하는 데 필요한 만큼 발사를 구매합니다. 한 달에 1포인트마다 주당 발사 역량 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_units_per_point')|0]#!, 약 #v £[ROOT.GetCountry.MakeScope.ScriptValue('te_sat_point_cost')|D]#!이 듭니다. 이 지시는 우주 경쟁 탭에서 바꿀 수 있습니다."
+ },
+ "te_orbital_debris.2.b": {
+  "en": "Then they will lose theirs.",
+  "ko": "그렇다면 상대도 위성을 잃게 될 것이다."
+ },
+ "te_orbital_debris.2.b.tt": {
+  "en": "We open a campaign against their [concept_te_satellite_network], for half the usual infamy. It adds [concept_orbital_debris], and costs relations and case strength at the UN as any campaign does.",
+  "ko": "상대의 [concept_te_satellite_network]에 대한 공격 작전을 개시하며, 악명은 평소의 절반입니다. [concept_orbital_debris]가 늘고, 여느 작전처럼 관계와 유엔에서의 명분 강도를 잃습니다."
+ },
+ "te_orbital_debris.2.c": {
+  "en": "Let the General Assembly see the wreckage.",
+  "ko": "총회에 잔해를 똑똑히 보여 주자."
+ },
+ "te_orbital_debris.2.c.tt": {
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName]: case strength at the UN #G +[SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('un_dos_points_asat')|0]#!",
+  "ko": "[SCOPE.sCountry('te_asat_striker').GetName]: 유엔에서의 명분 강도 #G +[SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('un_dos_points_asat')|0]#!"
+ },
  "te_orbital_debris.2.d": {
-  "en": "[SCOPE.sCountry('te_asat_striker').GetName] has destroyed our satellites with interceptor missiles. Our forces have lost their reconnaissance and their links, and our tracking network its view of orbit, until replacements are launched. The wreckage stays in orbit, a hazard to every country's spacecraft, theirs and ours included.",
-  "ko": "[SCOPE.sCountry('te_asat_striker').GetName](이)가 요격 미사일로 우리 위성을 파괴했다. 대체 위성을 발사할 때까지 우리 군은 정찰 능력과 통신망을, 우리 추적망은 궤도를 내다보는 눈을 잃었다. 잔해는 궤도에 남아, 상대의 것과 우리의 것을 포함한 모든 국가의 우주선에 위협이 된다."
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName] is destroying our satellites with interceptor missiles. Our network has fallen to [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_net_own')|0], and more will follow each month until they stop or the war ends. The wreckage stays in orbit, a hazard to every country's spacecraft, theirs and ours included.",
+  "ko": "[SCOPE.sCountry('te_asat_striker').GetName](이)가 요격 미사일로 우리 위성을 파괴하고 있다. 우리 위성망은 [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_net_own')|0]까지 떨어졌고, 상대가 멈추거나 전쟁이 끝날 때까지 매달 더 많이 파괴될 것이다. 잔해는 궤도에 남아, 상대의 것과 우리의 것을 포함한 모든 국가의 우주선에 위협이 된다."
  },
  "te_orbital_debris.2.f": {
   "en": "The officer on watch at the tracking station saw the first satellite drop off the board a little after her shift began. She marked the time and logged it as a fault. The second went four minutes later, on the far side of the world from the first, and she stopped writing and picked up the direct line. By the time it was answered there were six gaps on the board, and she read out each one's name and the minute it had gone.",
   "ko": "추적 기지의 당직 장교는 근무를 시작하고 얼마 지나지 않아 첫 번째 위성이 현황판에서 사라지는 것을 보았다. 그녀는 시각을 적고 고장으로 기록했다. 4분 뒤 첫 번째와 지구 반대편에 있던 두 번째가 사라지자, 그녀는 기록을 멈추고 직통 전화를 들었다. 상대가 전화를 받았을 때는 현황판의 빈자리가 여섯이었고, 그녀는 각 위성의 이름과 사라진 시각을 하나씩 불러 주었다."
  },
  "te_orbital_debris.2.t": {
-  "en": "Our Satellites Destroyed",
-  "ko": "우리 위성 파괴"
+  "en": "Our Satellites Under Attack",
+  "ko": "공격받는 우리 위성"
  },
  "te_pa.1.a": {
   "en": "Grant it. The trade is theirs already in all but law.",
@@ -32051,6 +32907,22 @@
   "en": "Bubbles Over the Slope",
   "ko": "사면 위의 거품"
  },
+ "te_seat_event_art_purchase": {
+  "en": "Steel and Art for a World Event",
+  "ko": "세계 행사용 강철과 예술품"
+ },
+ "te_seat_event_art_purchase_desc": {
+  "en": "What we buy to build for the world event we host, set by the bid that won it.",
+  "ko": "우리가 개최하는 세계 행사를 위한 건설에 구매하는 것으로, 유치에 성공한 제안에 따라 정해집니다."
+ },
+ "te_seat_event_purchase": {
+  "en": "Goods for a World Event",
+  "ko": "세계 행사용 물자"
+ },
+ "te_seat_event_purchase_desc": {
+  "en": "What we buy to build for the world event we host, set by the bid that won it.",
+  "ko": "우리가 개최하는 세계 행사를 위한 건설에 구매하는 것으로, 유치에 성공한 제안에 따라 정해집니다."
+ },
  "te_self_government.1.a": {
   "en": "In five years.",
   "ko": "5년 후."
@@ -32255,6 +33127,50 @@
   "en": "The End of the Rivalry",
   "ko": "경쟁의 끝"
  },
+ "te_sx_events.1.a": {
+  "en": "We will sell to somebody else.",
+  "ko": "다른 곳에 팔면 그만이다."
+ },
+ "te_sx_events.1.b": {
+  "en": "Ask them what they want in writing.",
+  "ko": "원하는 바를 서면으로 달라고 한다."
+ },
+ "te_sx_events.1.d": {
+  "en": "[ROOT.GetCountry.MakeScope.ScriptValue('te_sx_makers')|0] foreign governments now keep sanctions on our trade. The reason they state is that our country [ROOT.GetCountry.GetCustom('te_sx_cause_t')]. Their notes say that the sanctions will last as long as the reason does, whether or not relations between us improve in the meantime. Our traders ask what we mean to answer.",
+  "ko": "[ROOT.GetCountry.MakeScope.ScriptValue('te_sx_makers')|0]개 외국 정부가 이제 우리 무역에 제재를 유지하고 있다. 그들이 내세우는 이유는 우리나라가 [ROOT.GetCountry.GetCustom('te_sx_cause_t')]는 것이다. 통고문에는 그동안 우리와의 관계가 개선되든 아니든, 이유가 남아 있는 한 제재도 계속된다고 적혀 있다. 우리 상인들은 어떻게 답할 작정인지 묻고 있다."
+ },
+ "te_sx_events.1.f": {
+  "en": "Your freight is in my warehouse and I can't send it on. The agent abroad has written that he may no longer accept anything that comes from our country, and that this goes for goods already paid for. He was polite about it and sent the deposit back. I have asked two other carriers. One has the same instructions. The other will take it by a longer way, at almost double the rate, and wants the money first.\\n\\nPlease tell me by Friday whether I should send it all back to you.",
+  "ko": "맡기신 화물이 제 창고에 있는데 더는 보낼 수가 없습니다. 현지 대리인이 편지하기를, 우리나라에서 온 것은 이제 어떤 것도 받을 수 없을지 모른다고, 이미 대금을 치른 물건도 마찬가지라고 합니다. 정중하게 말하며 보증금은 돌려보냈더군요. 다른 운송업자 두 곳에 물어보았습니다. 한 곳은 같은 지시를 받았답니다. 다른 한 곳은 더 먼 길로 거의 두 배 운임에 실어 주겠다는데, 돈부터 달랍니다.\\n\\n전부 돌려보내야 할지 금요일까지 알려 주십시오."
+ },
+ "te_sx_events.1.t": {
+  "en": "Closed to Our Goods",
+  "ko": "닫혀 버린 판로"
+ },
+ "te_sx_events.2.a": {
+  "en": "Lift the sanctions.",
+  "ko": "제재를 해제한다."
+ },
+ "te_sx_events.2.b": {
+  "en": "The embargo stays.",
+  "ko": "통상 금지는 유지한다."
+ },
+ "te_sx_events.2.b.tt": {
+  "en": "The [concept_embargo] stays at its full price in [concept_influence], and ends if relations rise above Poor.",
+  "ko": "[concept_embargo]는 [concept_influence]을 전액 소모하며 유지되고, 관계가 미흡보다 좋아지면 끝납니다."
+ },
+ "te_sx_events.2.d": {
+  "en": "We put sanctions on [SCOPE.sCountry('te_sx_t').GetName] for a stated reason, and that reason no longer holds. Our merchants have asked when they may trade there again. The embargo can be lifted, or kept as an ordinary one, which would cost us its full price in influence.",
+  "ko": "우리는 분명한 이유를 들어 [SCOPE.sCountry('te_sx_t').GetName]에 제재를 가했는데, 그 이유가 이제 사라졌다. 우리 상인들은 언제 다시 그곳과 거래할 수 있는지 묻고 있다. 통상 금지를 해제할 수도 있고, 일반 통상 금지로 유지할 수도 있는데, 그러면 영향력을 전액 치러야 한다."
+ },
+ "te_sx_events.2.f": {
+  "en": "The list of forbidden goods runs to forty pages. I am told it will be withdrawn, and I would like to know on what day, because we have customers there who have waited for spare parts since it was printed. If it is to stay, then please say so plainly, and we will write to them and close their accounts.",
+  "ko": "금수 품목 목록이 마흔 쪽에 달합니다. 철회될 것이라고 들었는데, 며칠부터인지 알고 싶습니다. 목록이 인쇄된 뒤로 줄곧 예비 부품을 기다려 온 그곳 거래처들이 있어서 말입니다. 계속 남는다면 분명히 말씀해 주십시오. 그러면 거래처에 편지를 보내 계정을 닫겠습니다."
+ },
+ "te_sx_events.2.t": {
+  "en": "A Reason Gone",
+  "ko": "사라진 명분"
+ },
  "te_treaty_ai.3.a": {
   "en": "Remind them what the partnership is worth to them.",
   "ko": "이 협력 관계가 그들에게 어떤 가치가 있는지 일깨운다."
@@ -32283,6 +33199,62 @@
   "en": "A Donor's Second Thoughts",
   "ko": "원조국의 재고"
  },
+ "te_tv.1.a": {
+  "en": "Let them film",
+  "ko": "촬영을 허용하라"
+ },
+ "te_tv.1.b": {
+  "en": "Send them with the troops",
+  "ko": "군대와 함께 보내라"
+ },
+ "te_tv.1.c": {
+  "en": "Keep them away",
+  "ko": "접근을 막아라"
+ },
+ "te_tv.1.d": {
+  "en": "Our people are watching the war with [ROOT.GetCountry.MakeScope.Var('te_tv_foe_who').GetCountry.GetName], and many of them now object to how we fight it. Their [concept_te_conduct] figure for us is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_own_now')|0]#!, and what the enemy has done excuses only part of it.\\n\\nThis costs us [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2] [concept_war_support] a week. The army asks what the cameras may film.",
+  "ko": "우리 국민은 [ROOT.GetCountry.MakeScope.Var('te_tv_foe_who').GetCountry.GetName](와)과의 전쟁을 지켜보고 있으며, 이제 많은 이가 우리의 전쟁 방식에 반대한다. 우리에 대한 [concept_te_conduct] 수치는 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_own_now')|0]#!이며, 적의 소행으로는 그중 일부만 변명이 된다.\\n\\n그 대가로 우리는 주당 [concept_war_support] [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2]의 영향을 받는다. 군은 카메라가 무엇을 찍어도 되는지 묻고 있다."
+ },
+ "te_tv.1.e": {
+  "en": "Decide it for every war",
+  "ko": "모든 전쟁에 적용할 방침을 정한다"
+ },
+ "te_tv.1.e_tt": {
+  "en": "We choose an order that stands in every war. It can be changed in the Nation tab, under Governance.",
+  "ko": "모든 전쟁에 적용되는 명령을 고릅니다. 국가 탭의 통치 항목에서 바꿀 수 있습니다."
+ },
+ "te_tv.1.f": {
+  "en": "The film arrived by courier in the morning and was shown that evening, after the weather. It ran for four minutes: a street with no roofs, a line of people with buckets, and a woman who told the reporter the names of her neighbors.",
+  "ko": "필름은 아침에 특사 편으로 도착해 그날 저녁 일기 예보 다음에 방영되었다. 4분짜리였다. 지붕 하나 남지 않은 거리, 양동이를 든 사람들의 행렬, 그리고 기자에게 이웃들의 이름을 대는 한 여인."
+ },
+ "te_tv.1.t": {
+  "en": "Pictures from the Front",
+  "ko": "전선에서 온 영상"
+ },
+ "te_tv.2.a": {
+  "en": "They may film in every war",
+  "ko": "모든 전쟁에서 촬영을 허용한다"
+ },
+ "te_tv.2.b": {
+  "en": "They travel with the troops",
+  "ko": "군대와 함께 다닌다"
+ },
+ "te_tv.2.c": {
+  "en": "No cameras at the front",
+  "ko": "전선에 카메라는 없다"
+ },
+ "te_tv.2.d": {
+  "en": "The army wants one rule for reporters at the front, in this war and in later ones. It would stand until we change it in the Nation tab, and we would not be asked again.",
+  "ko": "군은 이번 전쟁과 앞으로의 전쟁에서 전선의 기자에게 적용할 하나의 규칙을 원한다. 이 규칙은 국가 탭에서 바꿀 때까지 유지되며, 다시는 묻지 않을 것이다."
+ },
+ "te_tv.2.f": {
+  "en": "The draft order is two pages long. The first sets out who may issue a pass, and the second lists what may not be photographed: maps, radio sets, the wounded before their families are told.",
+  "ko": "명령 초안은 두 쪽이었다. 첫 쪽에는 누가 출입증을 발급할 수 있는지, 둘째 쪽에는 촬영해서는 안 되는 것이 적혀 있었다. 지도, 무전기, 가족에게 알려지기 전의 부상자."
+ },
+ "te_tv.2.t": {
+  "en": "The Order for the Cameras",
+  "ko": "카메라에 관한 명령"
+ },
  "te_union.1.a": {
   "en": "Our future is in the union.",
   "ko": "우리의 미래는 연합에 있다."
@@ -32294,6 +33266,10 @@
  "te_union.1.b.tt": {
   "en": "We stay outside and keep our own dial. While the leader keeps pressing us, we go on missing the cooperation benefit.",
   "ko": "우리는 가입하지 않고 금리 조정권을 지킵니다. 대표국이 계속 압박하는 동안에는 협력 혜택을 계속 받지 못합니다."
+ },
+ "te_union.1.c": {
+  "en": "Ask that our exception be put in writing.",
+  "ko": "우리의 예외를 문서로 남겨 달라고 요청한다."
  },
  "te_union.1.d": {
   "en": "[SCOPE.sCountry('te_union_leader').GetName] has stopped hinting. Its envoys arrive with charts: the bloc's trade, the cost of changing money at every border, the rate at which our bonds sell beside theirs. Until the question is settled, they add, the bloc's monetary cooperation is withheld from us. A single currency would mean a single interest rate, set in their capital for their economy.",
@@ -32315,6 +33291,10 @@
   "en": "We did not choose this, and it costs what leaving by choice costs. Our exchange rate has fallen to where it would have floated. We lost #v 2%#! of GDP from the investment pool, or all of the pool if it held less, and #R 5%#! of our people turned radical. We cannot adopt a common currency again for #b ten years#!.",
   "ko": "우리가 선택한 일은 아니지만, 자진 탈퇴와 같은 대가를 치릅니다. 환율은 변동환율이었다면 있었을 수준으로 떨어졌습니다. 투자 원천금에서 GDP의 #v 2%#!를 잃었거나, 잔액이 그보다 적었다면 전부를 잃었고, 국민의 #R 5%#!가 급진파가 되었습니다. #b 10년#! 동안 다시 공동 통화를 채택할 수 없습니다."
  },
+ "te_union.2.a.tt_pegged": {
+  "en": "We did not choose this, and it costs what leaving by choice costs. Our exchange rate still follows our anchor's under the peg we signed. We lost #v 2%#! of GDP from the investment pool, or all of the pool if it held less, and #R 5%#! of our people turned radical. We cannot adopt a common currency again for #b ten years#!.",
+  "ko": "우리가 선택한 일이 아니지만, 스스로 탈퇴했을 때와 같은 대가를 치릅니다. 환율은 우리가 서명한 고정환율에 따라 여전히 기준 통화의 환율을 따릅니다. 투자 원천금에서 GDP의 #v 2%#!를 잃었으며(원천금이 그보다 적었으면 전부), 인구의 #R 5%#!가 급진파로 돌아섰습니다. #b 10년 동안#!은 공동 통화를 다시 도입할 수 없습니다."
+ },
  "te_union.2.d": {
   "en": "The common currency we adopted has ended. Our money is our own again from today, and its exchange rate has fallen at once to where it would have floated. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it.",
   "ko": "우리가 채택했던 공동 통화가 끝났다. 오늘부터 우리 돈은 다시 우리 것이며, 그 환율은 곧바로 변동환율이었다면 있었을 수준으로 떨어졌다. 옛 통화로 우리 부채를 보유하던 채권자들은 새 통화로 상환받게 되며, 그 때문에 우리를 낮게 평가했다."
@@ -32327,6 +33307,10 @@
   "en": "We are no longer in the power bloc of [ROOT.GetCountry.MakeScope.Var('te_union_exit_from').GetCountry.GetName], and its common currency went with our membership. Our money is our own again from today, and its exchange rate has fallen at once to where it would have floated. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it.",
   "ko": "우리는 더 이상 [ROOT.GetCountry.MakeScope.Var('te_union_exit_from').GetCountry.GetName]의 세력 블록에 속하지 않으며, 그 공동 통화도 회원 자격과 함께 사라졌다. 오늘부터 우리 돈은 다시 우리 것이며, 그 환율은 곧바로 변동환율이었다면 있었을 수준으로 떨어졌다. 옛 통화로 우리 부채를 보유하던 채권자들은 새 통화로 상환받게 되며, 그 때문에 우리를 낮게 평가했다."
  },
+ "te_union.2.d_pegged": {
+  "en": "The common currency we adopted has ended for us, and our money is our own again from today. The currency peg we signed is still in force, so its rate has not moved. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it.",
+  "ko": "우리가 도입했던 공동 통화는 우리에게는 끝났고, 오늘부터 우리 화폐는 다시 우리의 것이다. 우리가 서명한 통화 고정 조약은 여전히 유효하므로 환율은 움직이지 않았다. 옛 통화로 우리 부채를 보유한 채권자들은 새 통화로 상환받게 되며, 그 때문에 우리를 낮게 평가했다."
+ },
  "te_union.2.f": {
   "en": "Notice to depositors, posted at the counters this morning. Accounts held in the common currency are converted today into our own, at the rate printed below. Whatever you hold in the common currency outside this bank can be exchanged here until the end of the month and not after. Foreign bills falling due are payable in the currency they name. Tomorrow's rate will be posted when the exchange opens.",
   "ko": "예금주 안내문, 오늘 아침 창구에 게시. 공동 통화로 보유한 계좌는 오늘 아래의 환율로 우리 통화로 전환됩니다. 본 은행 밖에서 보유한 공동 통화는 이달 말까지만 이곳에서 교환할 수 있으며 그 이후에는 불가합니다. 만기가 도래하는 외국환 어음은 어음에 표시된 통화로 지급합니다. 내일의 환율은 거래소가 열리면 게시됩니다."
@@ -32334,6 +33318,70 @@
  "te_union.2.t": {
   "en": "Out of the Common Currency",
   "ko": "공동 통화 이탈"
+ },
+ "te_union.3.a": {
+  "en": "Put it in writing.",
+  "ko": "문서로 남긴다."
+ },
+ "te_union.3.a.tt": {
+  "en": "[SCOPE.sCountry('te_union_asker').GetName] receives an #b opt-out#! and can no longer be pressed to adopt our currency.",
+  "ko": "[SCOPE.sCountry('te_union_asker').GetName](은)는 #b 적용 제외#!를 받으며, 더 이상 우리 통화를 도입하라는 압박을 받지 않습니다."
+ },
+ "te_union.3.b": {
+  "en": "No member gets its own terms.",
+  "ko": "어느 회원국에도 특별한 조건은 없다."
+ },
+ "te_union.3.b.tt": {
+  "en": "[SCOPE.sCountry('te_union_asker').GetName] receives no opt-out and cannot ask again for #b five years#!. Its people's support for the common currency falls by #R 10#! points.",
+  "ko": "[SCOPE.sCountry('te_union_asker').GetName](은)는 적용 제외를 받지 못하며 #b 5년 동안#!은 다시 요청할 수 없습니다. 해당 국가 국민의 공동 통화 지지가 #R 10#!포인트 하락합니다."
+ },
+ "te_union.3.d": {
+  "en": "The government of [SCOPE.sCountry('te_union_asker').GetName] says its people will not give up their own currency, and it has asked us to stop expecting them to. It wants the exception written into the terms of our bloc: a right to keep its own money, which we could not press it to surrender. It would remain a member in every other respect. The other members will read whatever we sign.",
+  "ko": "[SCOPE.sCountry('te_union_asker').GetName] 정부는 자국민이 자기 화폐를 포기하지 않을 것이라며, 우리에게 기대를 접어 달라고 요청했다. 그 예외를 블록의 조건에 명문화하기를 원한다. 자국 화폐를 계속 쓸 권리이며, 우리가 포기를 압박할 수 없게 하는 것이다. 그 밖의 모든 면에서는 회원국으로 남는다. 다른 회원국들은 우리가 서명하는 것을 모두 읽을 것이다."
+ },
+ "te_union.3.f": {
+  "en": "Draft protocol, as submitted by [SCOPE.sCountry('te_union_asker').GetName].\\n\\nFirst. The member shall keep its own currency and its own central bank.\\nSecond. No other benefit of the bloc shall depend on adopting the common currency.\\nThird. The member may end this protocol by giving notice. The other members may not.\\nFourth. The obligations of the member in all other matters are unchanged.",
+  "ko": "[SCOPE.sCountry('te_union_asker').GetName](이)가 제출한 의정서 초안.\\n\\n제1조. 회원국은 자국 통화와 자국 중앙은행을 유지한다.\\n제2조. 블록의 다른 어떤 혜택도 공동 통화 도입을 조건으로 하지 않는다.\\n제3조. 회원국은 통고로써 이 의정서를 종료할 수 있다. 다른 회원국은 그럴 수 없다.\\n제4조. 그 밖의 모든 사항에 대한 회원국의 의무는 변하지 않는다."
+ },
+ "te_union.3.t": {
+  "en": "A Member Asks to Keep Its Money",
+  "ko": "자국 화폐를 지키려는 회원국"
+ },
+ "te_union.4.a": {
+  "en": "We will keep it, then.",
+  "ko": "그렇다면 우리 화폐를 지키겠다."
+ },
+ "te_union.4.a.tt": {
+  "en": "We gain the $amendment_common_currency_opt_out$ amendment on our monetary law. It lowers our $concept_influence$ by #R 5%#!, and we can no longer be pressed to adopt the common currency.",
+  "ko": "우리 통화 법에 $amendment_common_currency_opt_out$ 증보를 얻습니다. 우리의 $concept_influence$이 #R 5%#! 낮아지며, 더 이상 공동 통화를 도입하라는 압박을 받지 않습니다."
+ },
+ "te_union.4.b": {
+  "en": "We will ask again.",
+  "ko": "다시 요청하겠다."
+ },
+ "te_union.4.b.tt": {
+  "en": "Our relations with the leader have fallen by #R 15#!, and support for the common currency by #v 10#! points. We cannot ask again for #b five years#!.",
+  "ko": "대표국과의 관계가 #R 15#! 하락했고, 공동 통화 지지가 #v 10#!포인트 하락했습니다. #b 5년 동안#!은 다시 요청할 수 없습니다."
+ },
+ "te_union.4.d_granted": {
+  "en": "[SCOPE.sCountry('te_union_leader').GetName] has agreed to our terms. The bloc recognizes in writing that we keep our own money, and we will not be asked to give it up. We stay in the bloc on the same footing as before in trade and defense, but on questions of money the others will now settle matters without waiting for us.",
+  "ko": "[SCOPE.sCountry('te_union_leader').GetName](이)가 우리의 조건에 동의했다. 블록은 우리가 자국 화폐를 계속 쓴다는 것을 문서로 인정하며, 우리는 그것을 포기하라는 요청을 받지 않을 것이다. 무역과 방위에서는 이전과 같은 지위로 블록에 남지만, 화폐 문제는 이제 다른 회원국들이 우리를 기다리지 않고 처리할 것이다."
+ },
+ "te_union.4.d_refused": {
+  "en": "[SCOPE.sCountry('te_union_leader').GetName] has refused to exempt us from the common currency. Its reply says that a union in which each member chooses its own obligations is not one. Nothing obliges us to adopt the currency, but we can still be pressed to, and our people have taken the refusal badly.",
+  "ko": "[SCOPE.sCountry('te_union_leader').GetName](이)가 우리를 공동 통화에서 면제해 달라는 요청을 거절했다. 답서에는 회원국마다 의무를 스스로 고르는 연합은 연합이 아니라고 적혀 있다. 통화를 도입해야 할 의무는 없지만 압박은 여전히 받을 수 있으며, 우리 국민은 이 거절을 좋지 않게 받아들였다."
+ },
+ "te_union.4.f_granted": {
+  "en": "To the central bank, from the treasury. The next issue of our currency, held back until the talks were over, may now go ahead. The name, the units and the approved designs stay as they are. The staff lent to the committee on conversion can return to their departments. Please close the committee's file and send it to the archive.",
+  "ko": "재무부가 중앙은행에. 협상이 끝날 때까지 보류했던 다음 화폐 발행은 이제 진행해도 좋습니다. 명칭, 단위, 승인된 도안은 그대로입니다. 전환 위원회에 파견한 직원은 원 부서로 돌아가도 됩니다. 위원회 서류철을 닫아 문서고로 보내 주십시오."
+ },
+ "te_union.4.f_refused": {
+  "en": "\\\"They asked us in for our goods and our customers, and now they want the money out of our pockets as well. I have been paid in this money since my first week of work. If the government signs it away after this, it can explain itself to me at my own door.\\\"\\n— from a letter to the treasury, one of several hundred received since the reply was published",
+  "ko": "\\\"우리 상품과 고객 때문에 우리를 불러들이더니, 이제는 우리 주머니의 돈까지 내놓으라는군. 나는 첫 출근 주부터 이 돈으로 급료를 받아 왔소. 이런 일을 겪고도 정부가 이 돈을 넘겨준다면, 우리 집 문 앞에 와서 직접 해명하시오.\\\"\\n— 답서가 공개된 뒤 재무부에 도착한 수백 통의 편지 중 하나에서"
+ },
+ "te_union.4.t": {
+  "en": "The Answer on Our Currency",
+  "ko": "우리 화폐에 대한 답"
  },
  "te_we_col_event": {
   "en": "Event",
@@ -32362,6 +33410,10 @@
  "te_world_prize_events.2.f": {
   "en": "\\\"The telegram came at breakfast. I read it, and then I read it to the cook, who asked whether there was money in it. I said there was. She asked whether I would be wanting a new coat for the dinner. I had not thought about a dinner. By ten there were eleven people in the front room, and somebody had let the dog out. I should like it put on record that I still had work to finish that day, and that I did not finish it.\\\"",
   "ko": "\\\"아침을 먹는데 전보가 왔소. 내가 읽고 나서 요리사에게 읽어 주었더니 돈이 따라오느냐고 묻더군. 그렇다고 했소. 그녀는 만찬에 입을 새 외투가 필요하냐고 물었소. 만찬은 생각도 못 했는데 말이오. 열 시가 되자 응접실에는 열한 명이 와 있었고, 누군가 개를 풀어 놓았소. 그날 마쳐야 할 일이 아직 남아 있었고, 결국 마치지 못했다는 것을 기록으로 남겨 두고 싶소.\\\""
+ },
+ "te_world_prize_events.2.f_plain": {
+  "en": "The teacher wrote the winner's name on the board and asked who could say what the prize was for. A boy at the back said it was for money. A girl by the window said it was for the longest homework in the country. The teacher held up the committee's statement, which was two pages, and said they would start with the first sentence. There were four words in it that nobody knew, and it took them until lunch.",
+  "ko": "선생님은 수상자의 이름을 칠판에 쓰고 무엇에 대한 상인지 말할 사람이 있느냐고 물었다. 뒤쪽의 남자아이가 돈에 대한 상이라고 말했다. 창가의 여자아이는 나라에서 가장 긴 숙제를 낸 데 대한 상이라고 말했다. 선생님은 두 쪽짜리 위원회 발표문을 들어 보이며 첫 문장부터 시작하자고 했다. 거기에는 아무도 모르는 단어가 넷 있었고, 점심때까지 걸렸다."
  },
  "te_world_prize_events.2.t": {
   "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] Wins the Prize for [ROOT.GetCountry.GetCustom('te_wp_ev_field')]",
@@ -32416,8 +33468,8 @@
   "ko": "성과를 널리 알린다"
  },
  "treaty_article_events.1.d": {
-  "en": "Our intelligence service has stopped a planned attack on our soil. The warning came from [SCOPE.sCountry('intel_partner').GetName] under our $intelligence_sharing_pact$, and the people involved were identified and watched until they could be arrested. [SCOPE.sCountry('intel_partner').GetName] would rather its part were not made public.",
-  "ko": "우리 정보기관이 국내에서 계획된 공격을 막아냈다. 경고는 $intelligence_sharing_pact$에 따라 [SCOPE.sCountry('intel_partner').GetName]에서 왔고, 관련자들은 신원이 확인되어 체포할 수 있을 때까지 감시를 받았다. [SCOPE.sCountry('intel_partner').GetName](은)는 자국의 역할이 공개되지 않기를 바란다."
+  "en": "Our intelligence service has stopped a planned attack on our soil. The warning came from [SCOPE.sCountry('intel_partner').GetName], which shares intelligence with us, and the people involved were identified and watched until they could be arrested. [SCOPE.sCountry('intel_partner').GetName] would rather its part were not made public.",
+  "ko": "우리 정보기관이 국내에서 계획된 공격을 막아냈다. 경고는 우리와 정보를 공유하는 [SCOPE.sCountry('intel_partner').GetName]에서 왔고, 관련자들은 신원이 확인되어 체포할 수 있을 때까지 감시를 받았다. [SCOPE.sCountry('intel_partner').GetName](은)는 자국의 역할이 공개되지 않기를 바란다."
  },
  "treaty_article_events.1.f": {
   "en": "To the government, from the duty officer of our intelligence service. Our partner's warning reached us before dawn: a description of four persons, the address where they were meeting, and the day on which they intended to act. Within the hour we had officers at the address. By the end of the day all four were under watch, and on the second day we found what they had gathered for the attack in a rented storeroom, which we have emptied. Our partner asks that nothing be said in public about how the warning came, since it would show what they are able to hear. We recommend that the government agree.",
@@ -32604,8 +33656,8 @@
   "ko": "우리의 방어망이 뚫렸다"
  },
  "treaty_article_events.2.d": {
-  "en": "A warning from [SCOPE.sCountry('intel_partner').GetName] under our $intelligence_sharing_pact$ reached us in good time. It then waited in a queue of routine files and passed from office to office, and it reached the right desk only after the harm it warned of was done. The delay was ours, and an inquiry has begun asking who held it up.",
-  "ko": "$intelligence_sharing_pact$에 따른 [SCOPE.sCountry('intel_partner').GetName]의 경고는 제때 도착했다. 그러나 일상 서류 더미 속에서 대기하다 이 부서 저 부서를 거쳤고, 경고한 피해가 이미 벌어진 뒤에야 담당자의 책상에 닿았다. 지연은 우리 책임이었고, 누가 붙잡고 있었는지 묻는 조사가 시작되었다."
+  "en": "A warning from [SCOPE.sCountry('intel_partner').GetName], which shares intelligence with us, reached us in good time. It then waited in a queue of routine files and passed from office to office, and it reached the right desk only after the harm it warned of was done. The delay was ours, and an inquiry has begun asking who held it up.",
+  "ko": "우리와 정보를 공유하는 [SCOPE.sCountry('intel_partner').GetName]의 경고는 제때 도착했다. 그러나 일상 서류 더미 속에서 대기하다 이 부서 저 부서를 거쳤고, 경고한 피해가 이미 벌어진 뒤에야 담당자의 책상에 닿았다. 지연은 우리 책임이었고, 누가 붙잡고 있었는지 묻는 조사가 시작되었다."
  },
  "treaty_article_events.2.f": {
   "en": "\\\"I am the analyst on the night desk. The file came to me marked for routine handling. Our section has two people who read that partner's traffic, and the other one was on leave. I read it in the order it came, after six files that had been marked urgent. When I saw what it was I took it straight to the head of the section, but by then it was eleven days old. I have the logbook here. It shows when each file came in and when I signed it out. I ask the inquiry to find out who marked it routine, and why.\\\"",
@@ -36026,6 +37078,10 @@
  "world_war_events.20.b": {
   "en": "Provide material support only.",
   "ko": "물자 지원만 제공한다."
+ },
+ "world_war_events.20.b_tt": {
+  "en": "Sign $te_lend_lease$ with [SCOPE.sCountry('ww_main_defender').GetNameNoFormatting] and up to two countries on its side, if they are on terms with us and goods can reach them.",
+  "ko": "[SCOPE.sCountry('ww_main_defender').GetNameNoFormatting] 및 그 편의 국가 최대 두 곳과, 우리와 사이가 괜찮고 상품이 도착할 수 있으면 $te_lend_lease$ 협정을 맺습니다."
  },
  "world_war_events.20.c": {
   "en": "Maintain our neutrality.",

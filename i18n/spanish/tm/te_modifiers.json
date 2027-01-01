@@ -351,6 +351,30 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
  },
+ "country_enactment_success_chance_law_freedom_of_conscience_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_freedom_of_conscience').GetName]",
+  "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_freedom_of_conscience').GetName]"
+ },
+ "country_enactment_success_chance_law_freedom_of_conscience_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
+ },
+ "country_enactment_success_chance_law_humanitarian_regulations_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_humanitarian_regulations').GetName]",
+  "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_humanitarian_regulations').GetName]"
+ },
+ "country_enactment_success_chance_law_humanitarian_regulations_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
+ },
+ "country_enactment_success_chance_law_limited_war_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_limited_war').GetName]",
+  "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_limited_war').GetName]"
+ },
+ "country_enactment_success_chance_law_limited_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
+ },
  "country_enactment_success_chance_law_ministry_of_commerce_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_ministry_of_commerce').GetName]",
   "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_ministry_of_commerce').GetName]"
@@ -423,11 +447,43 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
  },
+ "country_enactment_success_chance_law_monarchy_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_monarchy').GetName]",
+  "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_monarchy').GetName]"
+ },
+ "country_enactment_success_chance_law_monarchy_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
+ },
  "country_enactment_success_chance_law_national_bank_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_national_bank').GetName]",
   "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_national_bank').GetName]"
  },
  "country_enactment_success_chance_law_national_bank_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
+ },
+ "country_enactment_success_chance_law_parliamentary_republic_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_parliamentary_republic').GetName]",
+  "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_parliamentary_republic').GetName]"
+ },
+ "country_enactment_success_chance_law_parliamentary_republic_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
+ },
+ "country_enactment_success_chance_law_presidential_republic_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_presidential_republic').GetName]",
+  "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_presidential_republic').GetName]"
+ },
+ "country_enactment_success_chance_law_presidential_republic_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
+ },
+ "country_enactment_success_chance_law_religious_schools_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_religious_schools').GetName]",
+  "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_religious_schools').GetName]"
+ },
+ "country_enactment_success_chance_law_religious_schools_add_desc": {
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
  },
@@ -438,6 +494,46 @@
  "country_enactment_success_chance_law_slavery_banned_add_desc": {
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "es": "Un aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley en concreto"
+ },
+ "country_enactment_success_chance_law_state_religion_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_state_religion').GetName]",
+  "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_state_religion').GetName]"
+ },
+ "country_enactment_success_chance_law_state_religion_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
+ },
+ "country_enactment_success_chance_law_theocracy_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_theocracy').GetName]",
+  "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_theocracy').GetName]"
+ },
+ "country_enactment_success_chance_law_theocracy_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
+ },
+ "country_enactment_success_chance_law_total_separation_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_total_separation').GetName]",
+  "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_total_separation').GetName]"
+ },
+ "country_enactment_success_chance_law_total_separation_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
+ },
+ "country_enactment_success_chance_law_traditional_rules_of_war_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_traditional_rules_of_war').GetName]",
+  "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_traditional_rules_of_war').GetName]"
+ },
+ "country_enactment_success_chance_law_traditional_rules_of_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
+ },
+ "country_enactment_success_chance_law_war_crimes_forbidden_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_war_crimes_forbidden').GetName]",
+  "es": "Probabilidad de [concept_enactment_success|l] de [GetLawType('law_war_crimes_forbidden').GetName]"
+ },
+ "country_enactment_success_chance_law_war_crimes_forbidden_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "es": "Aumento fijo, en puntos porcentuales, de la probabilidad de promulgar esta ley concreta"
  },
  "country_environmental_movement_radicalism_add": {
   "en": "Environmental Movement Radicalism",
@@ -2187,6 +2283,14 @@
   "en": "The share of what the members of this country's Research Commons send it that is added to its weekly [concept_innovation] cap, beside the tenth the Commons adds itself.",
   "es": "La parte de lo que los miembros de la Comunidad de investigación de este país le envían que se suma a su tope semanal de [concept_innovation|l], además de la décima parte que la Comunidad suma por sí misma."
  },
+ "country_te_satellite_ceiling_add": {
+  "en": "Satellite Network Ceiling",
+  "es": "Tope de la red de satélites"
+ },
+ "country_te_satellite_ceiling_add_desc": {
+  "en": "How strong a [concept_te_satellite_network] can grow",
+  "es": "Lo fuerte que puede llegar a ser una [concept_te_satellite_network|l]"
+ },
  "country_te_soldiers_caste_acceptance_max_add": {
   "en": "Maximum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
   "es": "[concept_acceptance] máxima para la [concept_social_class|l] «$te_soldiers_caste$»"
@@ -2282,6 +2386,22 @@
  "country_te_spacers_class_caste_acceptance_min_add_desc": {
   "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class_caste$ [concept_social_class] won't be able to fall below",
   "es": "Umbral que indica el valor de [concept_acceptance|l] por debajo del cual no podrán caer los [Concept('concept_pop', '$concept_pops|q$')|l] de la [concept_social_class|l] «$te_spacers_class_caste$»"
+ },
+ "country_te_war_reporting_add": {
+  "en": "War Reporting",
+  "es": "Cobertura de guerra"
+ },
+ "country_te_war_reporting_add_desc": {
+  "en": "How much of a war our people see at home. The more they see, the more [concept_war_support] our raids on cities and our reprisals cost us, unless the enemy behaves worse. See [concept_te_war_reporting].",
+  "es": "Cuánto de una guerra ve en casa nuestra población. Cuanto más ve, más [concept_war_support|l] nos cuestan las incursiones contra ciudades y las represalias, salvo que el enemigo se comporte peor. Véase [concept_te_war_reporting|l]."
+ },
+ "country_te_war_reporting_mult": {
+  "en": "War Reporting",
+  "es": "Cobertura de guerra"
+ },
+ "country_te_war_reporting_mult_desc": {
+  "en": "How much of what the cameras show of a war reaches the people at home. See [concept_te_war_reporting].",
+  "es": "Cuánto de lo que muestran las cámaras de una guerra llega a la población en casa. Véase [concept_te_war_reporting|l]."
  },
  "country_un_authority_target_add": {
   "en": "UN Authority Target",
@@ -2531,6 +2651,22 @@
   "en": "The amount of @electronic_components! $electronic_components$ consumed by buildings",
   "es": "Cantidad de $electronic_components$ @electronic_components! que consumen los edificios"
  },
+ "goods_input_engines_mult": {
+  "en": "@engines! $engines$ Input",
+  "es": "Insumo de $engines$ @engines!"
+ },
+ "goods_input_engines_mult_desc": {
+  "en": "The amount of @engines! $engines$ consumed by buildings",
+  "es": "La cantidad de @engines! $engines$ que consumen los edificios"
+ },
+ "goods_input_explosives_mult": {
+  "en": "@explosives! $explosives$ Input",
+  "es": "Insumo de $explosives$ @explosives!"
+ },
+ "goods_input_explosives_mult_desc": {
+  "en": "The amount of @explosives! $explosives$ consumed by buildings",
+  "es": "La cantidad de @explosives! $explosives$ que consumen los edificios"
+ },
  "goods_input_fertilizer_mult": {
   "en": "@fertilizer! $fertilizer$ Input",
   "es": "Insumo de $fertilizer$ @fertilizer!"
@@ -2546,6 +2682,22 @@
  "goods_input_fine_art_add_desc": {
   "en": "The amount of @fine_art! $fine_art$ consumed by buildings",
   "es": "Cantidad de $fine_art$ @fine_art! que consumen los edificios"
+ },
+ "goods_input_fine_art_mult": {
+  "en": "@fine_art! $fine_art$ Input",
+  "es": "Insumo de $fine_art$ @fine_art!"
+ },
+ "goods_input_fine_art_mult_desc": {
+  "en": "The amount of @fine_art! $fine_art$ consumed by buildings",
+  "es": "Cantidad de $fine_art$ @fine_art! que consumen los edificios"
+ },
+ "goods_input_glass_mult": {
+  "en": "@glass! $glass$ Input",
+  "es": "Insumo de $glass$ @glass!"
+ },
+ "goods_input_glass_mult_desc": {
+  "en": "The amount of @glass! $glass$ consumed by buildings",
+  "es": "La cantidad de @glass! $glass$ que consumen los edificios"
  },
  "goods_input_gold_add": {
   "en": "@gold! $gold$ Input",
@@ -2594,6 +2746,14 @@
  "goods_input_launch_capacity_mult_desc": {
   "en": "The amount of @launch_capacity! $launch_capacity$ consumed by buildings",
   "es": "Cantidad de $launch_capacity$ @launch_capacity! que consumen los edificios"
+ },
+ "goods_input_lead_mult": {
+  "en": "@lead! $lead$ Input",
+  "es": "Insumo de $lead$ @lead!"
+ },
+ "goods_input_lead_mult_desc": {
+  "en": "The amount of @lead! $lead$ consumed by buildings",
+  "es": "La cantidad de @lead! $lead$ que consumen los edificios"
  },
  "goods_input_luxury_clothes_add": {
   "en": "@luxury_clothes! $luxury_clothes$ Input",
@@ -2659,6 +2819,30 @@
   "en": "The amount of @services! $services$ consumed by buildings",
   "es": "Cantidad de $services$ @services! que consumen los edificios"
  },
+ "goods_input_services_mult": {
+  "en": "@services! $services$ Input",
+  "es": "Insumo de $services$ @services!"
+ },
+ "goods_input_services_mult_desc": {
+  "en": "The amount of @services! $services$ consumed by buildings",
+  "es": "Cantidad de $services$ @services! que consumen los edificios"
+ },
+ "goods_input_steel_mult": {
+  "en": "@steel! $steel$ Input",
+  "es": "Insumo de $steel$ @steel!"
+ },
+ "goods_input_steel_mult_desc": {
+  "en": "The amount of @steel! $steel$ consumed by buildings",
+  "es": "La cantidad de @steel! $steel$ que consumen los edificios"
+ },
+ "goods_input_sulfur_mult": {
+  "en": "@sulfur! $sulfur$ Input",
+  "es": "Insumo de $sulfur$ @sulfur!"
+ },
+ "goods_input_sulfur_mult_desc": {
+  "en": "The amount of @sulfur! $sulfur$ consumed by buildings",
+  "es": "La cantidad de @sulfur! $sulfur$ que consumen los edificios"
+ },
  "goods_input_tea_add": {
   "en": "@tea! $tea$ Input",
   "es": "Insumo de $tea$ @tea!"
@@ -2682,6 +2866,14 @@
  "goods_input_telephones_mult_desc": {
   "en": "The amount of @telephones! $telephones$ consumed by buildings",
   "es": "Cantidad de $telephones$ @telephones! que consumen los edificios"
+ },
+ "goods_input_tools_mult": {
+  "en": "@tools! $tools$ Input",
+  "es": "Insumo de $tools$ @tools!"
+ },
+ "goods_input_tools_mult_desc": {
+  "en": "The amount of @tools! $tools$ consumed by buildings",
+  "es": "La cantidad de @tools! $tools$ que consumen los edificios"
  },
  "goods_input_wood_mult": {
   "en": "@wood! $wood$ Input",
@@ -6639,6 +6831,14 @@
   "en": "Low-orbit debris this state's ground lasers clear each month, while its owner controls the state and is at war with no one",
   "es": "Restos de órbita baja que los láseres terrestres de este estado despejan cada mes, mientras su propietario controla el estado y no está en guerra con nadie"
  },
+ "state_people_taught_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]People Taught[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "es": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Personas instruidas[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_people_taught_add_desc": {
+  "en": "How many people this teaches to twice their skill. The census counts them against everyone in the state, so a [GetBuildingType('building_university').GetName] does far more for a small state than for a crowded one. Each further level adds a little less. This takes the place of the same building's Qualifications bonus when the census works out Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "A cuántas personas forma hasta el doble de su habilidad. El censo las compara con todos los habitantes del estado, así que una [GetBuildingType('building_university').GetName] hace mucho más por un estado pequeño que por uno muy poblado. Cada nivel adicional añade un poco menos. Esto sustituye a la bonificación de Cualificaciones del mismo edificio cuando el censo calcula las Habilidades en la pestaña Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "state_pollution_generation_mult": {
   "en": "Generated [concept_pollution_system]",
   "es": "[concept_pollution_system] generada"
@@ -7022,6 +7222,30 @@
  "state_te_aw_base_add_desc": {
   "en": "How many [concept_te_aw_wing] this state's $building_air_base$ can supply. The goods its methods list keep one wing standing by. Wings that form or raid buy more.",
   "es": "Cuántas [concept_te_aw_wing|l] puede abastecer la $building_air_base$ de este estado. Los bienes que figuran en sus métodos mantienen un ala a la espera. Las alas en formación o en incursión compran más."
+ },
+ "state_te_aw_ground_add": {
+  "en": "Ground Air Defense",
+  "es": "Defensa antiaérea terrestre"
+ },
+ "state_te_aw_ground_add_desc": {
+  "en": "What this state's missile batteries add to the country's defense against [concept_te_aw_campaign], beside the 0.4 each level of a $building_military_base$ gives. A country's batteries count for at most 24.",
+  "es": "Lo que las baterías de misiles de este estado suman a la defensa del país contra la [concept_te_aw_campaign|l], además del 0,4 que aporta cada nivel de una $building_military_base$. Las baterías de un país cuentan como máximo 24."
+ },
+ "state_te_plutonium_add": {
+  "en": "Plutonium Made a Year",
+  "es": "Plutonio producido al año"
+ },
+ "state_te_plutonium_add_desc": {
+  "en": "How many first-generation warheads this state's $building_te_plutonium_works$ can make plutonium for in a year",
+  "es": "Para cuántas ojivas de primera generación puede producir plutonio al año la $building_te_plutonium_works$ de este estado"
+ },
+ "state_te_renewable_power_add": {
+  "en": "Renewable Electricity Made",
+  "es": "Electricidad renovable producida"
+ },
+ "state_te_renewable_power_add_desc": {
+  "en": "How much @electricity! $electricity$ this state's $building_renewable_energy_plant$s make each week. Renewable Investment pays them 10% of its value.",
+  "es": "Cuánta @electricity! $electricity$ producen cada semana las $building_renewable_energy_plant$ de este estado. La Inversión en energías renovables les paga el 10% de su valor."
  },
  "state_te_resistance_add": {
   "en": "[concept_te_resistance] under Occupation",

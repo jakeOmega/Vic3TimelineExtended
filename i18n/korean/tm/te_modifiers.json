@@ -351,6 +351,30 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
  },
+ "country_enactment_success_chance_law_freedom_of_conscience_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_freedom_of_conscience').GetName]",
+  "ko": "[GetLawType('law_freedom_of_conscience').GetName]의 [concept_enactment_success] 확률"
+ },
+ "country_enactment_success_chance_law_freedom_of_conscience_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
+ },
+ "country_enactment_success_chance_law_humanitarian_regulations_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_humanitarian_regulations').GetName]",
+  "ko": "[GetLawType('law_humanitarian_regulations').GetName]의 [concept_enactment_success] 확률"
+ },
+ "country_enactment_success_chance_law_humanitarian_regulations_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
+ },
+ "country_enactment_success_chance_law_limited_war_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_limited_war').GetName]",
+  "ko": "[GetLawType('law_limited_war').GetName]의 [concept_enactment_success] 확률"
+ },
+ "country_enactment_success_chance_law_limited_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
+ },
  "country_enactment_success_chance_law_ministry_of_commerce_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_ministry_of_commerce').GetName]",
   "ko": "[GetLawType('law_ministry_of_commerce').GetName]의 [concept_enactment_success] 확률"
@@ -423,6 +447,14 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
  },
+ "country_enactment_success_chance_law_monarchy_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_monarchy').GetName]",
+  "ko": "[GetLawType('law_monarchy').GetName]의 [concept_enactment_success] 확률"
+ },
+ "country_enactment_success_chance_law_monarchy_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
+ },
  "country_enactment_success_chance_law_national_bank_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_national_bank').GetName]",
   "ko": "[GetLawType('law_national_bank').GetName]의 [concept_enactment_success] 확률"
@@ -431,11 +463,75 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
  },
+ "country_enactment_success_chance_law_parliamentary_republic_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_parliamentary_republic').GetName]",
+  "ko": "[GetLawType('law_parliamentary_republic').GetName]의 [concept_enactment_success] 확률"
+ },
+ "country_enactment_success_chance_law_parliamentary_republic_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
+ },
+ "country_enactment_success_chance_law_presidential_republic_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_presidential_republic').GetName]",
+  "ko": "[GetLawType('law_presidential_republic').GetName]의 [concept_enactment_success] 확률"
+ },
+ "country_enactment_success_chance_law_presidential_republic_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
+ },
+ "country_enactment_success_chance_law_religious_schools_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_religious_schools').GetName]",
+  "ko": "[GetLawType('law_religious_schools').GetName]의 [concept_enactment_success] 확률"
+ },
+ "country_enactment_success_chance_law_religious_schools_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
+ },
  "country_enactment_success_chance_law_slavery_banned_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_slavery_banned').GetName]",
   "ko": "[GetLawType('law_slavery_banned').GetName]의 [concept_enactment_success] 확률"
  },
  "country_enactment_success_chance_law_slavery_banned_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
+ },
+ "country_enactment_success_chance_law_state_religion_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_state_religion').GetName]",
+  "ko": "[GetLawType('law_state_religion').GetName]의 [concept_enactment_success] 확률"
+ },
+ "country_enactment_success_chance_law_state_religion_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
+ },
+ "country_enactment_success_chance_law_theocracy_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_theocracy').GetName]",
+  "ko": "[GetLawType('law_theocracy').GetName]의 [concept_enactment_success] 확률"
+ },
+ "country_enactment_success_chance_law_theocracy_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
+ },
+ "country_enactment_success_chance_law_total_separation_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_total_separation').GetName]",
+  "ko": "[GetLawType('law_total_separation').GetName]의 [concept_enactment_success] 확률"
+ },
+ "country_enactment_success_chance_law_total_separation_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
+ },
+ "country_enactment_success_chance_law_traditional_rules_of_war_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_traditional_rules_of_war').GetName]",
+  "ko": "[GetLawType('law_traditional_rules_of_war').GetName]의 [concept_enactment_success] 확률"
+ },
+ "country_enactment_success_chance_law_traditional_rules_of_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
+ },
+ "country_enactment_success_chance_law_war_crimes_forbidden_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_war_crimes_forbidden').GetName]",
+  "ko": "[GetLawType('law_war_crimes_forbidden').GetName]의 [concept_enactment_success] 확률"
+ },
+ "country_enactment_success_chance_law_war_crimes_forbidden_add_desc": {
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
  },
@@ -2187,6 +2283,14 @@
   "en": "The share of what the members of this country's Research Commons send it that is added to its weekly [concept_innovation] cap, beside the tenth the Commons adds itself.",
   "ko": "이 국가의 연구 공유재 회원국이 보내는 양 중, 공유재가 스스로 더하는 10분의 1 외에 주간 [concept_innovation] 상한에 더해지는 비율입니다."
  },
+ "country_te_satellite_ceiling_add": {
+  "en": "Satellite Network Ceiling",
+  "ko": "위성망 상한"
+ },
+ "country_te_satellite_ceiling_add_desc": {
+  "en": "How strong a [concept_te_satellite_network] can grow",
+  "ko": "[concept_te_satellite_network]이 얼마나 강해질 수 있는지"
+ },
  "country_te_soldiers_caste_acceptance_max_add": {
   "en": "Maximum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
   "ko": "$te_soldiers_caste$ [concept_social_class]의 최대 [concept_acceptance]"
@@ -2282,6 +2386,22 @@
  "country_te_spacers_class_caste_acceptance_min_add_desc": {
   "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class_caste$ [concept_social_class] won't be able to fall below",
   "ko": "$te_spacers_class_caste$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 그 아래로 떨어질 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
+ "country_te_war_reporting_add": {
+  "en": "War Reporting",
+  "ko": "전쟁 보도"
+ },
+ "country_te_war_reporting_add_desc": {
+  "en": "How much of a war our people see at home. The more they see, the more [concept_war_support] our raids on cities and our reprisals cost us, unless the enemy behaves worse. See [concept_te_war_reporting].",
+  "ko": "우리 국민이 국내에서 전쟁을 얼마나 보는지를 나타냅니다. 많이 볼수록 우리의 도시 공습과 보복이 [concept_war_support]를 더 많이 깎습니다. 적이 더 나쁘게 행동하면 예외입니다. [concept_te_war_reporting]를 참고하십시오."
+ },
+ "country_te_war_reporting_mult": {
+  "en": "War Reporting",
+  "ko": "전쟁 보도"
+ },
+ "country_te_war_reporting_mult_desc": {
+  "en": "How much of what the cameras show of a war reaches the people at home. See [concept_te_war_reporting].",
+  "ko": "카메라가 보여 주는 전쟁 가운데 국내의 사람들에게 닿는 몫입니다. [concept_te_war_reporting]를 참고하십시오."
  },
  "country_un_authority_target_add": {
   "en": "UN Authority Target",
@@ -2531,6 +2651,22 @@
   "en": "The amount of @electronic_components! $electronic_components$ consumed by buildings",
   "ko": "건물이 소비하는 @electronic_components! $electronic_components$의 양"
  },
+ "goods_input_engines_mult": {
+  "en": "@engines! $engines$ Input",
+  "ko": "@engines! $engines$ 투입량"
+ },
+ "goods_input_engines_mult_desc": {
+  "en": "The amount of @engines! $engines$ consumed by buildings",
+  "ko": "건물이 소비하는 @engines! $engines$의 양"
+ },
+ "goods_input_explosives_mult": {
+  "en": "@explosives! $explosives$ Input",
+  "ko": "@explosives! $explosives$ 투입량"
+ },
+ "goods_input_explosives_mult_desc": {
+  "en": "The amount of @explosives! $explosives$ consumed by buildings",
+  "ko": "건물이 소비하는 @explosives! $explosives$의 양"
+ },
  "goods_input_fertilizer_mult": {
   "en": "@fertilizer! $fertilizer$ Input",
   "ko": "@fertilizer! $fertilizer$ 투입량"
@@ -2546,6 +2682,22 @@
  "goods_input_fine_art_add_desc": {
   "en": "The amount of @fine_art! $fine_art$ consumed by buildings",
   "ko": "건물이 소비하는 @fine_art! $fine_art$의 양"
+ },
+ "goods_input_fine_art_mult": {
+  "en": "@fine_art! $fine_art$ Input",
+  "ko": "@fine_art! $fine_art$ 투입량"
+ },
+ "goods_input_fine_art_mult_desc": {
+  "en": "The amount of @fine_art! $fine_art$ consumed by buildings",
+  "ko": "건물이 소비하는 @fine_art! $fine_art$의 양"
+ },
+ "goods_input_glass_mult": {
+  "en": "@glass! $glass$ Input",
+  "ko": "@glass! $glass$ 투입량"
+ },
+ "goods_input_glass_mult_desc": {
+  "en": "The amount of @glass! $glass$ consumed by buildings",
+  "ko": "건물에서 소비하는 @glass! $glass$의 양"
  },
  "goods_input_gold_add": {
   "en": "@gold! $gold$ Input",
@@ -2594,6 +2746,14 @@
  "goods_input_launch_capacity_mult_desc": {
   "en": "The amount of @launch_capacity! $launch_capacity$ consumed by buildings",
   "ko": "건물이 소비하는 @launch_capacity! $launch_capacity$의 양"
+ },
+ "goods_input_lead_mult": {
+  "en": "@lead! $lead$ Input",
+  "ko": "@lead! $lead$ 투입량"
+ },
+ "goods_input_lead_mult_desc": {
+  "en": "The amount of @lead! $lead$ consumed by buildings",
+  "ko": "건물에서 소비하는 @lead! $lead$의 양"
  },
  "goods_input_luxury_clothes_add": {
   "en": "@luxury_clothes! $luxury_clothes$ Input",
@@ -2659,6 +2819,30 @@
   "en": "The amount of @services! $services$ consumed by buildings",
   "ko": "건물이 소비하는 @services! $services$의 양"
  },
+ "goods_input_services_mult": {
+  "en": "@services! $services$ Input",
+  "ko": "@services! $services$ 투입량"
+ },
+ "goods_input_services_mult_desc": {
+  "en": "The amount of @services! $services$ consumed by buildings",
+  "ko": "건물이 소비하는 @services! $services$의 양"
+ },
+ "goods_input_steel_mult": {
+  "en": "@steel! $steel$ Input",
+  "ko": "@steel! $steel$ 투입량"
+ },
+ "goods_input_steel_mult_desc": {
+  "en": "The amount of @steel! $steel$ consumed by buildings",
+  "ko": "건물이 소비하는 @steel! $steel$의 양"
+ },
+ "goods_input_sulfur_mult": {
+  "en": "@sulfur! $sulfur$ Input",
+  "ko": "@sulfur! $sulfur$ 투입량"
+ },
+ "goods_input_sulfur_mult_desc": {
+  "en": "The amount of @sulfur! $sulfur$ consumed by buildings",
+  "ko": "건물에서 소비하는 @sulfur! $sulfur$의 양"
+ },
  "goods_input_tea_add": {
   "en": "@tea! $tea$ Input",
   "ko": "@tea! $tea$ 투입량"
@@ -2682,6 +2866,14 @@
  "goods_input_telephones_mult_desc": {
   "en": "The amount of @telephones! $telephones$ consumed by buildings",
   "ko": "건물에서 소비하는 @telephones! $telephones$의 양"
+ },
+ "goods_input_tools_mult": {
+  "en": "@tools! $tools$ Input",
+  "ko": "@tools! $tools$ 투입량"
+ },
+ "goods_input_tools_mult_desc": {
+  "en": "The amount of @tools! $tools$ consumed by buildings",
+  "ko": "건물이 소비하는 @tools! $tools$의 양"
  },
  "goods_input_wood_mult": {
   "en": "@wood! $wood$ Input",
@@ -6639,6 +6831,14 @@
   "en": "Low-orbit debris this state's ground lasers clear each month, while its owner controls the state and is at war with no one",
   "ko": "소유국이 주를 장악하고 누구와도 전쟁 중이 아닌 동안, 이 주의 지상 레이저가 매달 청소하는 저궤도 잔해"
  },
+ "state_people_taught_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]People Taught[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]교육받은 인원[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_people_taught_add_desc": {
+  "en": "How many people this teaches to twice their skill. The census counts them against everyone in the state, so a [GetBuildingType('building_university').GetName] does far more for a small state than for a crowded one. Each further level adds a little less. This takes the place of the same building's Qualifications bonus when the census works out Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ko": "이 건물이 숙련도를 두 배로 가르치는 사람 수입니다. 인구조사는 이를 주의 전체 인구와 견주므로, [GetBuildingType('building_university').GetName]은 인구가 많은 주보다 작은 주에서 훨씬 큰 효과를 냅니다. 레벨이 하나 늘 때마다 더해지는 효과는 조금씩 줄어듭니다. 인구조사가 인구통계 탭에서 숙련 기능을 산출할 때에는 같은 건물의 자격 보너스를 대신합니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "state_pollution_generation_mult": {
   "en": "Generated [concept_pollution_system]",
   "ko": "발생 [concept_pollution_system]"
@@ -7022,6 +7222,30 @@
  "state_te_aw_base_add_desc": {
   "en": "How many [concept_te_aw_wing] this state's $building_air_base$ can supply. The goods its methods list keep one wing standing by. Wings that form or raid buy more.",
   "ko": "이 주의 $building_air_base$가 보급할 수 있는 [concept_te_aw_wing] 수입니다. 생산 방식에 표시된 상품은 비행단 하나를 대기 상태로 유지합니다. 편성 중이거나 공습하는 비행단은 더 많이 사들입니다."
+ },
+ "state_te_aw_ground_add": {
+  "en": "Ground Air Defense",
+  "ko": "지상 방공"
+ },
+ "state_te_aw_ground_add_desc": {
+  "en": "What this state's missile batteries add to the country's defense against [concept_te_aw_campaign], beside the 0.4 each level of a $building_military_base$ gives. A country's batteries count for at most 24.",
+  "ko": "이 주의 미사일 포대가 [concept_te_aw_campaign]에 대한 국가의 방어에 더하는 수치로, $building_military_base$ 레벨당 0.4와는 별도입니다. 한 국가의 포대는 최대 24까지 계산됩니다."
+ },
+ "state_te_plutonium_add": {
+  "en": "Plutonium Made a Year",
+  "ko": "연간 플루토늄 생산량"
+ },
+ "state_te_plutonium_add_desc": {
+  "en": "How many first-generation warheads this state's $building_te_plutonium_works$ can make plutonium for in a year",
+  "ko": "이 주의 $building_te_plutonium_works$(이)가 1년에 플루토늄을 만들 수 있는 1세대 핵탄두의 수"
+ },
+ "state_te_renewable_power_add": {
+  "en": "Renewable Electricity Made",
+  "ko": "재생 에너지 발전량"
+ },
+ "state_te_renewable_power_add_desc": {
+  "en": "How much @electricity! $electricity$ this state's $building_renewable_energy_plant$s make each week. Renewable Investment pays them 10% of its value.",
+  "ko": "이 주의 $building_renewable_energy_plant$(이)가 매주 생산하는 @electricity! $electricity$의 양입니다. 재생 에너지 투자는 그 가치의 10%를 지급합니다."
  },
  "state_te_resistance_add": {
   "en": "[concept_te_resistance] under Occupation",

@@ -399,7 +399,7 @@
  DECOL_SUPPORT_PROPOSE_NEED:0 "Their colonial empire is unstable"
  DECOL_SUPPORT_PROPOSE_PROTECTIVE:0 "We are protective of them"
  DECREASE_NUCLEAR_WEAPON_PROGRAM_FUNDING:0 "Decrease Program Funding"
- DECREASE_NUCLEAR_WEAPON_PROGRAM_FUNDING_DESC:0 "Decrease the funding of the [concept_nuclear_program]. This will reduce innovation usage by #P [SCOPE.GetRootScope.ScriptValue('nuclear_weapon_program_funding_step')]#! and end the goods that the step takes. While the program has nothing to build, a step costs nothing anyway.$te_pa_gen_ps_sys_nuclear_programme$"
+ DECREASE_NUCLEAR_WEAPON_PROGRAM_FUNDING_DESC:0 "Decrease the funding of the [concept_nuclear_program]. This will reduce innovation usage by #P [SCOPE.GetRootScope.ScriptValue('nuclear_weapon_program_funding_step')]#! and stop buying the goods that the step takes. While the program has nothing to build, a step costs nothing anyway.$te_pa_gen_ps_sys_nuclear_programme$"
  DIPLOMATIC_ACCEPTANCE_DIPLOMATIC_RELATIONS:"Diplomatic Relations"
  DIPLOMATIC_ACCEPTANCE_RESEARCH_COMMONS_GREAT_POWER:0 "A great power would give up its own research"
  DIPLOMATIC_ACCEPTANCE_RESEARCH_COMMONS_TECH_GAP:0 "Technologies the Research Commons would share"
@@ -6781,7 +6781,7 @@
  gw_emis_world_label:0 "World Emissions"
  gw_emis_world_tt:0 "Every market's [concept_greenhouse_gas_emissions] over the last calendar year, added together. Every million a year warms the world by #v 0.1 °C#! a year.\n\n#lore Measured as the change in the world's cumulative total. Updated each January.#!"
  gw_emis_world_value:0 "[JournalEntry.GetCountry.MakeScope.ScriptValue('gw_global_emis_display')|K]/yr"
- gw_entry_unlock_tt:0 "The world has warmed by 0.1 °C, smoke from nuclear strikes is cooling it, or you hold [GetLawType('law_fossil_expansion_moratorium').GetName] or [GetLawType('law_managed_fossil_phaseout').GetName]"
+ gw_entry_unlock_tt:0 "The world has warmed by 0.1 °C, smoke from nuclear strikes is cooling it, or we adopt [GetLawType('law_fossil_expansion_moratorium').GetName] or [GetLawType('law_managed_fossil_phaseout').GetName]"
  gw_haze_accept_tt:0 "Stops objecting to any country's Aerosol Injection for #v 10#! years"
  gw_haze_send_bill_tt:0 "[SCOPE.sCountry('gw_haze_flier').GetName] is asked to pay for the harm. If it pays, we accept the haze for #v 10#! years"
  gw_hist_chart_share_legend:0 "#lore Per cent of world annual emissions, one bar a year.#!"
@@ -10326,7 +10326,7 @@
  te_aw_buys_oil_modifier:0 "Aviation Fuel for the Wings"
  te_aw_buys_radios_modifier:0 "Radios for the Wings"
  te_aw_cities_allowed_tt:0 "None of $law_limited_war$, $law_humanitarian_regulations$ or $law_war_crimes_forbidden$ is in force"
- te_aw_cities_button_tt:0 "#header $te_aw_order_cities$#!\n$TOOLTIP_DELIMITER$\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_3')|1]#!\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_3')|K]#! a week\n\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\n\nA raid kills up to #R 0.3%#! of a state's people.\nDamaged cities lower a state's [concept_sol] by up to #G 4#! and its tax collection by up to #G 25%#!.\nThe raids leave [concept_devastation] behind.\nFactories take #v 30%#! of the damage.\nThe enemy loses [concept_war_support], by 67% less after a year than at first.\nWe gain #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] a month. The $united_nations$ can hold the raids against us.\nSeen at home, our own [concept_war_support] goes by [GetPlayer.MakeScope.ScriptValue('te_tv_cities_cost')|+=2] a week if the raids go on as ordered.\nThis mission returns to 0% after each war." # REVIEWED 2026-12-29 (long_tooltip): a mission's card, read before wings are given to it: its wings, its cost and each effect of the raids, a line each, as its siblings
+ te_aw_cities_button_tt:0 "#header $te_aw_order_cities$#!\n$TOOLTIP_DELIMITER$\nBombers on this mission: #v [GetPlayer.MakeScope.ScriptValue('te_aw_on_3')|1]#!\nAmmunition and fuel, at base prices: #R @money![GetPlayer.MakeScope.ScriptValue('te_aw_raid_cost_3')|K]#! a week\n\nIn a war, they hit the most valuable states in reach each month, one wing for each million people in a state, until no wings are left.\n\nA raid kills up to #R 0.3%#! of a state's people.\nDamaged cities lower a state's [concept_sol] by up to #G 4#! and its tax collection by up to #G 25%#!.\nThe raids leave [concept_devastation] behind.\nFactories take #v 30%#! of the damage.\nThe enemy loses [concept_war_support], by 67% less after a year than at first.\nWe gain #R [GetPlayer.MakeScope.ScriptValue('te_aw_cities_infamy')|2]#! [concept_infamy] a month. The $united_nations$ can hold the raids against us.\nSeen at home, our own [concept_war_support] changes by [GetPlayer.MakeScope.ScriptValue('te_tv_cities_cost')|+=2] a week if the raids go on as ordered.\nThis mission returns to 0% after each war." # REVIEWED 2026-12-29 (long_tooltip): a mission's card, read before wings are given to it: its wings, its cost and each effect of the raids, a line each, as its siblings
  te_aw_city_damage_modifier:0 "Bombed Cities"
  te_aw_col_after:0 "After"
  te_aw_col_damage:0 "Damage"
@@ -13819,7 +13819,7 @@
  te_io_lg_c_2:0 "The Republic"
  te_io_lg_c_2_tt:0 "#header The Republic#!\nFor countries with [GetLawType('law_presidential_republic').GetName] or [GetLawType('law_parliamentary_republic').GetName]. It takes [GetTechnology('democracy').GetName] to found. Its rival is the Old Order."
  te_io_lg_c_3:0 "A Godly State"
- te_io_lg_c_3_tt:0 "#header A Godly State#!\nFor countries with [GetLawType('law_theocracy').GetName], or [GetLawType('law_state_religion').GetName] with [GetLawType('law_religious_schools').GetName]. It can be founded from the start. One league speaks for one faith, its founder's. Its rival is separation of Faith and State."
+ te_io_lg_c_3_tt:0 "#header A Godly State#!\nFor countries with [GetLawType('law_theocracy').GetName], or [GetLawType('law_state_religion').GetName] with [GetLawType('law_religious_schools').GetName]. It can be founded from the start. One league speaks for one faith, its founder's. Its rival is Separation of Faith and State."
  te_io_lg_c_4:0 "Separation of Faith and State"
  te_io_lg_c_4_tt:0 "#header Separation of Faith and State#!\nFor countries with [GetLawType('law_freedom_of_conscience').GetName] or [GetLawType('law_total_separation').GetName]. It takes [GetTechnology('rationalism').GetName] to found. Its rival is a Godly State."
  te_io_lg_c_5:0 "Peace"
@@ -13854,7 +13854,7 @@
  te_io_mod_lg1:0 "League for the Old Order"
  te_io_mod_lg2:0 "League for the Republic"
  te_io_mod_lg3:0 "League for a Godly State"
- te_io_mod_lg4:0 "League for separation of Faith and State"
+ te_io_mod_lg4:0 "League for Separation of Faith and State"
  te_io_mod_lg5:0 "League for Peace"
  te_io_mod_lgc:0 "Dues for a League’s Campaign"
  te_io_mod_mystic:0 "A Mystic in the Chair of Peter"
@@ -13909,7 +13909,7 @@
  te_io_mod_xlg1:0 "Foreign Campaign for the Old Order"
  te_io_mod_xlg2:0 "Foreign Campaign for the Republic"
  te_io_mod_xlg3:0 "Foreign Campaign for a Godly State"
- te_io_mod_xlg4:0 "Foreign Campaign for separation of Faith and State"
+ te_io_mod_xlg4:0 "Foreign Campaign for Separation of Faith and State"
  te_io_mod_xlg5:0 "Foreign Campaign Against the War"
  te_io_mod_xtrd:0 "Shut Out of a Common Market"
  te_io_motion_0:0 " "
@@ -14405,9 +14405,9 @@
  te_io_po_caught_tt:0 "Rome holds #negative_value 10#! Standing against us."
  te_io_po_door_tt:0 "Each week three times as many cardinals go over to whoever leads. Rome holds #negative_value 5#! Standing against us."
  te_io_po_elected_tt:0 "[GetPlayer.GetCustom('te_io_pe_asks_t')]\n\nFor us that comes to [GetPlayer.MakeScope.ScriptValue('te_io_why_chtemper')|+0] Standing with Rome."
- te_io_po_hat_1_tt:0 "He is a #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]. He keeps the seat for life, and votes for the next pope."  # REVIEWED 2026-12-31 (faith_scene): sent only to countries with a Standing with Rome, or whoever holds the city
- te_io_po_hat_2_tt:0 "He is a #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]. He keeps the seat for life, and votes for the next pope."  # REVIEWED 2026-12-31 (faith_scene): sent only to countries with a Standing with Rome, or whoever holds the city
- te_io_po_hat_3_tt:0 "He is a #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]. He keeps the seat for life, and votes for the next pope."  # REVIEWED 2026-12-31 (faith_scene): sent only to countries with a Standing with Rome, or whoever holds the city
+ te_io_po_hat_1_tt:0 "He is [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]. His temper: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!. He keeps the seat for life, and votes for the next pope."  # REVIEWED 2026-12-31 (faith_scene): sent only to countries with a Standing with Rome, or whoever holds the city
+ te_io_po_hat_2_tt:0 "He is [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]. His temper: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!. He keeps the seat for life, and votes for the next pope."  # REVIEWED 2026-12-31 (faith_scene): sent only to countries with a Standing with Rome, or whoever holds the city
+ te_io_po_hat_3_tt:0 "He is [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]. His temper: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!. He keeps the seat for life, and votes for the next pope."  # REVIEWED 2026-12-31 (faith_scene): sent only to countries with a Standing with Rome, or whoever holds the city
  te_io_po_leave_tt:0 "Our cardinals vote as they see fit."
  te_io_po_line:0 "[ScriptContainer.GetCustom('te_io_po_line_t')]"
  te_io_po_line_empty:0 "The chair is empty. The cardinals meet at the start of next month."
@@ -14761,7 +14761,7 @@
  te_io_sa_btn_host:0 "Propose a New Host"
  te_io_sa_btn_host_tt:0 "Moves that we host the program. If we host it now, it moves that the member with the largest economy among those able to takes it over. The program and its progress move whole."
  te_io_sa_btn_mission:0 "Propose the Next Mission"
- te_io_sa_btn_mission_tt:0 "Moves that the program fly the next mission, the Moon's and then Mars's. Members vote for it if their share is within 10% of their government's income."
+ te_io_sa_btn_mission_tt:0 "Moves that the program fly the next mission, the Moon's and then Mars's. Members vote for it if their share is at most 10% of their government's income."
  te_io_sa_btn_none:0 "Pay Nothing"
  te_io_sa_btn_none_tt:0 "We pay nothing. What we have paid toward a milestone still counts."
  te_io_sa_btn_rule:0 "Change the Missions Rule"
@@ -14998,7 +14998,7 @@
  te_io_u_2_3:0 "All Agree"
  te_io_u_2_3_tt:0 "#header $te_io_u_2$: $te_io_u_2_3$#!\nOne vote against stops it. Countries are a little readier to join."
  te_io_u_2_4:0 "Great-Power Veto"
- te_io_u_2_4_tt:0 "#header $te_io_u_2$: $te_io_u_2_4$#!\nTwo votes for each one against. A [concept_great_power] that votes against can also veto, which stops the motion. A veto costs the [concept_great_power] #negative_value 10#! relations with each member that voted for. Great powers are readier to join, and other countries a little less."
+ te_io_u_2_4_tt:0 "#header $te_io_u_2$: $te_io_u_2_4$#!\nTwo votes for each one against. A [concept_great_power] that votes against can also veto, which stops the motion. A veto costs the [concept_great_power] #negative_value 10#! relations with each member that voted for it. Great powers are readier to join, and other countries a little less."
  te_io_u_2_tt:0 "#header $te_io_u_2$#!\nThe votes it takes to expel a member, act against a country or change a rule. A change that takes strength away always needs just more votes for than against."
  te_io_u_3:0 "Weight of a Vote"
  te_io_u_3_1:0 "One Each"
