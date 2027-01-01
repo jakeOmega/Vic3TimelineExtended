@@ -579,6 +579,14 @@ te_io_name = {
 		localization_key = te_io_nm_908
 	}
 	text = {
+		trigger = { var:te_io_nm = 911 }
+		localization_key = te_io_nm_911
+	}
+	text = {
+		trigger = { var:te_io_nm = 912 }
+		localization_key = te_io_nm_912
+	}
+	text = {
 		trigger = { var:te_io_nm = 1000 var:te_io_np = 1 }
 		localization_key = te_io_nq_1
 	}
@@ -1166,6 +1174,14 @@ te_io_ev_name = {
 	text = {
 		trigger = { var:te_io_ev_nm ?= 908 }
 		localization_key = te_io_nm_908
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 911 }
+		localization_key = te_io_nm_911
+	}
+	text = {
+		trigger = { var:te_io_ev_nm ?= 912 }
+		localization_key = te_io_nm_912
 	}
 	text = {
 		trigger = { var:te_io_ev_nm ?= 1000 var:te_io_ev_np ?= 1 }

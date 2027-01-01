@@ -1,0 +1,85 @@
+﻿# The real organizations of 1946 to 1955 (common/scripted_effects/te_ls_orgs.txt).
+
+# Any scope: the United States and Britain can sign, and each has the ministry a seat asks for
+te_ls_orgs_may_share = {
+	te_io_on = yes
+	te_covert_warfare_on = yes
+	c:GBR ?= { te_ls_orgs_has_secrets = yes }
+	c:USA ?= {
+		te_ls_orgs_has_secrets = yes
+		te_ls_orgs_at_odds_with_london = no
+	}
+}
+
+# Scope: the United States
+te_ls_orgs_at_odds_with_london = {
+	OR = {
+		has_war_with = c:GBR
+		"relations(c:GBR)" < 0
+	}
+}
+
+# Country scope
+te_ls_orgs_has_secrets = {
+	is_country_alive = yes
+	is_subject = no
+	is_revolutionary = no
+	te_io_si_service = yes
+}
+
+# Country scope, with scope:te_io_o the agreement on intelligence: a Dominion, or once one, on good terms with both who signed it
+te_ls_orgs_may_be_asked = {
+	is_country_alive = yes
+	NOT = { has_variable = te_ls_orgs_asked }
+	te_io_can_act = yes
+	te_io_outsider = yes
+	c:USA ?= { is_country_alive = yes }
+	c:GBR ?= { is_country_alive = yes }
+	NOT = { has_war_with = c:USA }
+	NOT = { has_war_with = c:GBR }
+	"relations(c:USA)" >= 0
+	"relations(c:GBR)" >= 0
+}
+
+# Scope: the United States. An organization of fewer than three doesn't last
+te_ls_orgs_may_trade = {
+	is_country_alive = yes
+	is_subject = no
+	is_revolutionary = no
+	country_has_isolationism = no
+	te_io_on = yes
+	any_country = {
+		count >= 2
+		te_ls_orgs_gatt_first = yes
+	}
+}
+
+# Country scope: one of the other 22 that made the agreement in Geneva in 1947
+te_ls_orgs_gatt_first = {
+	OR = {
+		c:AST ?= this
+		c:BEL ?= this
+		c:BRZ ?= this
+		c:BUR ?= this
+		c:CAN ?= this
+		c:CEY ?= this
+		c:CHI ?= this
+		c:CHL ?= this
+		c:CUB ?= this
+		c:CZH ?= this
+		c:FRA ?= this
+		c:HND ?= this
+		c:LEB ?= this
+		c:LUX ?= this
+		c:NET ?= this
+		c:NZL ?= this
+		c:NOR ?= this
+		c:PAK ?= this
+		c:RHS ?= this
+		c:SAF ?= this
+		c:SYR ?= this
+		c:GBR ?= this
+	}
+	is_country_alive = yes
+	is_revolutionary = no
+}

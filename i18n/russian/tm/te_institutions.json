@@ -31,6 +31,14 @@
   "en": "No [GetInstitutionType('institution_ministry_of_the_environment').GetName]",
   "ru": "Отсутствует: [GetInstitutionType('institution_ministry_of_the_environment').GetName]"
  },
+ "institution_health_system_hhs": {
+  "en": "Department of Health and Human Services",
+  "ru": "Министерство здравоохранения и социальных служб"
+ },
+ "institution_health_system_nhs": {
+  "en": "National Health Service",
+  "ru": "Национальная служба здравоохранения"
+ },
  "institution_migration_controls": {
   "en": "Migration Controls",
   "ru": "Миграционный контроль"
@@ -127,6 +135,14 @@
   "en": "National Intelligence Agency",
   "ru": "Национальное разведывательное управление"
  },
+ "institution_ministry_of_intelligence_and_security_bnd": {
+  "en": "Federal Intelligence Service (BND)",
+  "ru": "Федеральная разведывательная служба (БНД)"
+ },
+ "institution_ministry_of_intelligence_and_security_cia": {
+  "en": "Central Intelligence Agency",
+  "ru": "Центральное разведывательное управление"
+ },
  "institution_ministry_of_intelligence_and_security_committee": {
   "en": "Committee for State Security",
   "ru": "Комитет государственной безопасности"
@@ -135,9 +151,41 @@
   "en": "The nation's intelligence services, gathering secrets and running covert operations.",
   "ru": "Разведывательные службы страны, добывающие секреты и проводящие тайные операции."
  },
+ "institution_ministry_of_intelligence_and_security_dgse": {
+  "en": "DGSE",
+  "ru": "ДГСЕ"
+ },
  "institution_ministry_of_intelligence_and_security_directorate": {
   "en": "Directorate of State Security",
   "ru": "Управление государственной безопасности"
+ },
+ "institution_ministry_of_intelligence_and_security_fsb": {
+  "en": "Federal Security Service (FSB)",
+  "ru": "Федеральная служба безопасности (ФСБ)"
+ },
+ "institution_ministry_of_intelligence_and_security_isi": {
+  "en": "Inter-Services Intelligence (ISI)",
+  "ru": "Межведомственная разведка (ИСИ)"
+ },
+ "institution_ministry_of_intelligence_and_security_kgb": {
+  "en": "KGB",
+  "ru": "КГБ"
+ },
+ "institution_ministry_of_intelligence_and_security_mi6": {
+  "en": "Secret Intelligence Service (MI6)",
+  "ru": "Секретная разведывательная служба (МИ-6)"
+ },
+ "institution_ministry_of_intelligence_and_security_mossad": {
+  "en": "Mossad",
+  "ru": "Моссад"
+ },
+ "institution_ministry_of_intelligence_and_security_mss": {
+  "en": "Ministry of State Security",
+  "ru": "Министерство государственной безопасности"
+ },
+ "institution_ministry_of_intelligence_and_security_raw": {
+  "en": "Research and Analysis Wing",
+  "ru": "Отдел исследований и анализа"
  },
  "institution_ministry_of_international_aid": {
   "en": "Ministry of International Aid",
@@ -362,5 +410,17 @@
  "institution_national_bank_state_bank": {
   "en": "State Bank",
   "ru": "Государственный банк"
+ },
+ "institution_schools_department": {
+  "en": "Department of Education",
+  "ru": "Министерство образования"
+ },
+ "institution_workplace_safety_hse": {
+  "en": "Health and Safety Executive",
+  "ru": "Управление по охране труда"
+ },
+ "institution_workplace_safety_osha": {
+  "en": "OSHA",
+  "ru": "OSHA"
  }
 }
