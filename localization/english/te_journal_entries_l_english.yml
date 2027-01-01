@@ -3308,7 +3308,7 @@
  je_te_government_loans_reason:0 "Governments lend to each other by treaty, with a $te_government_loan$. The borrower pays the lender every month until the debt is gone. It can also pay early, ask for better terms, or refuse to pay."
  je_te_government_loans_waits:0 "We owe [ROOT.GetCountry.MakeScope.Var('te_ln_lender').GetCountry.GetName] #R @money![ROOT.GetCountry.MakeScope.Var('te_ln_left').GetValue|K]#!. Our payments start in #v [ROOT.GetCountry.MakeScope.Var('te_ln_wait').GetValue|0]#! months, and no interest is charged until then."
  je_te_map_room:0 "Map Room"
- je_te_map_room_reason:0 "Maps of the world drawn from the census and the state of the realm. Pick a map with the buttons above. Hover a state for its figure. The map shows only while this page is open. The eye at the top left fades the page, so you can see the map behind it."
+ je_te_map_room_reason:0 "Maps of the world, one at a time. Hover a state for its figure, and a map's button for what it shows and its colors."
  je_te_occ_land:0 "Under Foreign Occupation"
  je_te_occ_land_broken:0 "We have replaced the laws of the settlement on who governs or who votes, so the new government is losing #R 4#! points a month. It is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_occ_rooted_now')|0]%#! rooted."
  je_te_occ_land_fc_falls:0 "If the occupier left today, the new government would #R fall or be fought#!: the old laws could come back, or its opponents take up arms."
