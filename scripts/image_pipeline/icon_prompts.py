@@ -639,7 +639,7 @@ CATEGORIES = {
            ("council", (132, 84, 160), (66, 34, 92)), ("standards", (42, 142, 142), (14, 72, 76)),
            ("region", (190, 108, 52), (104, 50, 18)), ("league", (150, 62, 104), (78, 24, 52)),
            ("relief", (214, 206, 188), (150, 138, 116)), ("joint", (106, 114, 128), (48, 54, 66)),
-           ("intel", (70, 72, 78), (24, 26, 32)), ("space", (52, 66, 124), (14, 20, 52)))},
+           ("intel", (70, 72, 78), (24, 26, 32)), ("space", (52, 66, 124), (14, 20, 52)), ("fund", (118, 128, 56), (54, 60, 20)))},
     # Space Fleets' banner (space_race_gui_icons.md, "Space Fleets: the banner"): the picture that
     # heads the section, one per drive level, in te_sr_fleet_banner (480 x 110). Written at twice
     # that, 960 x 220: the widget's own shape, so the game crops nothing, and both sides multiples of
@@ -2374,6 +2374,11 @@ ICONS: dict[str, dict[str, dict]] = {
         "space_dish": {"subject": "a large silver satellite dish on a short orange stand, seen at an angle", "seed": None, "now": f"{_GI}/un_icons/agency_unoosa.dds"},
         "space_planet": {"subject": "a tan and cream banded ringed planet like Saturn, its wide ring tilted", "seed": None, "now": f"{_GI}/un_icons/agency_unoosa.dds"},
         "space_observatory": {"subject": "a silver observatory dome on a round brick base, a golden telescope poking out", "seed": None, "now": f"{_GI}/un_icons/agency_unoosa.dds"},
+    },
+    "org_fund": {
+        "fund_lifebuoy": {"subject": "a red and white striped ring lifebuoy leaning on a big pile of plain gold coins", "seed": None, "now": f"{_GI}/un_icons/topic_development_fund.dds"},
+        "fund_vault": {"subject": "a fat silver steel safe with its round door open, full of plain gold bars", "seed": None, "now": f"{_GI}/un_icons/topic_development_fund.dds"},
+        "fund_umbrella": {"subject": "an open red umbrella standing over two tall stacks of plain gold coins", "seed": None, "now": f"{_GI}/un_icons/topic_development_fund.dds"},
     },
     # The UN's GUI icons (docs/systems/un_gui_icons.md). Keys are the file
     # names. `now` is the vanilla placeholder the .gui drew before them. Symbols on the blue disc are warm or light, for contrast.
