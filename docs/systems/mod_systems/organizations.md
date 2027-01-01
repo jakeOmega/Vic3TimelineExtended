@@ -70,7 +70,7 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
   Economic Community", "Organization of American States"), one of thirteen bodies (`te_io_nb`; Alliance, Pact and Treaty
   Organization for defense alone) and a place (`te_io_nl`: country, capital, continent, culture, world). An AI founder builds one
   where no proper name is free. The capital and culture are kept as they were at the founding (`te_io_ns`, `te_io_nu`). No text can reach a
-  container by name, so `te_io_ev_copy` gives a notice's reader every part. There is no typed name (the owner, 2026-12-28).
+  container by name, so `te_io_ev_copy` gives a notice's reader every part, and a text that stays open reads `te_io_told_name` (§ The Window). There is no typed name (the owner, 2026-12-28).
 - **Names the world knows** (European Economic Community, Arab League and four more) take five members and, for the European ones and the
   Pan-American Union, major powers (`te_io_name_earned`, asked by `te_io_draft` once the willing are known). In a 1946 game Poland had
   founded the first.
@@ -562,8 +562,10 @@ The founding page lists every willing country, each asked unless the player leav
 says why (`te_io_draft_choose`). AI founders ask everyone willing.
 A page is the one item of a list on the player (`te_io_view`, `te_io_dl`), because a container becomes a data context only
 as a list's item. Its rows are containers drawn again by `te_io_show` each month and after each press. The members that an embargo stands between the player and are listed under the buttons (`te_io_embargoes`). Notices and events
-can't reach a container by name. `te_io_ev_set` copies what a notice says to the player's `te_io_ev_*`; the event of a call stays open
-while other notices overwrite those, so it names countries (saved scopes), not the organization.
+can't reach a container by name. `te_io_ev_set` copies what a notice says to the player's `te_io_ev_*`. A text that stays open while other
+notices overwrite those calls `te_io_told_name` on a country that carries the organization as `te_io_told`: a request for a vote on the asker
+(`te_io_ask_named`), and a call to defend, an election and an agency's milestone on a country no player rules, saved as `te_io_carrier`
+(`te_io_ev_carry`, 120 days). Every text about one organization names it (the owner, 2027-01-01); only the two alerts, which may stand for several, don't.
 How a vote ended goes through `te_io_tell_vote`: in the feed, on screen or not at all, as Popups is set (`popup_settings.md`).
 
 ## On the Map
