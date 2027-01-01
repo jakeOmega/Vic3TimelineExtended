@@ -11,7 +11,7 @@ What this start holds in place for a time, and when each hold ends. Worked out o
 | December 31, 2026 | the US treaty with Ukraine stops binding | `history/treaties/te_modern_start_treaties_aid.txt` | the AI may leave. In test game 29 it was still there in April 2027 |
 | December 31, 2027 | the other fourteen treaties with Ukraine, 475,500 a week, stop binding | the same | the AI may leave. All end at the peace, or from January 2028 if it came before |
 | each treaty's end | Ukraine's 25 influence for it | `te_modern_start_aid_follows_war` | with the treaty |
-| December 31, 2027 | extra defense in Sudan | `te_modern_start_static_front` | at once, for both sides |
+| its cause | extra defense in Sudan | `te_modern_start_static_front_follows` | with the peace, or for each side when it learns `unmanned_aerial_vehicles` |
 | December 31, 2027 | vanilla's death of an old party leader in an election campaign may come again | `election_leader_death_cooldown` | everywhere, but each only at a campaign |
 | its cause | the AI's war support in the two opening wars, up to 20 a month | `te_modern_start_fronts_resolve`, from 2028 `te_modern_start_front_goes_on` | with peace, half the country lost, or from 2028 the attacker's bankruptcy |
 | January 1, 2028 | rebellions can't end for lack of anger | `te_modern_start_rebellions_keep` | the earliest end follows six quiet months later |
@@ -28,7 +28,7 @@ What this start holds in place for a time, and when each hold ends. Worked out o
 | January 1, 2036 | parties' groups, regional unions, new blocs, arsenals, threats over a war | `te_start_date_triggers.txt`, `te_modern_start_parties.txt`, forces values | see their own documents |
 | 2046 | national unions, irredentism, freeing empires, disarming | the same | |
 
-A war goal held since the start is full after about 100 weeks, in December 2027, so most of what ends at New Year 2028 bears on wars near their end.
+A war goal held since the start is full after about 100 weeks, in December 2027, so what ends at New Year 2028 bears on wars near their end.
 
 ## What the first year points to
 

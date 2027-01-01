@@ -63,7 +63,7 @@ te_modern_start_men_already_called = {
 	state_conscription_rate_mult = -1.6
 }
 
-# On Sudan's two governments for two years: fronts that drones watch hardly move, and neither knows the technology that does this in
+# On Sudan's two governments until their peace or the technology (te_modern_start_static_front_follows): fronts that drones watch hardly move, and neither knows the technology that does this in
 # the main mod (unmanned_aerial_vehicles), which Russia and Ukraine have
 te_modern_start_static_front = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds

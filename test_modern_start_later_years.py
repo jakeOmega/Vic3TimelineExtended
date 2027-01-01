@@ -66,5 +66,13 @@ class ModernStartLaterYearsTest(unittest.TestCase):
         self.assertIn(f"max = {count}\n", read(MOD / "common" / "script_values" / "te_modern_start_later_years_values.txt"))
 
 
+    def test_sudans_static_front_is_held_before_it_runs_out(self):
+        """730 days from January 1, 2026 end on December 31, 2027."""
+        setup = read(MOD / "common" / "scripted_effects" / "te_modern_start_forces.txt")
+        self.assertEqual({"SUD", "RSF"}, set(re.findall(r"c:(\w+) \?= \{ add_modifier = \{ name = te_modern_start_static_front days = 730 \}", setup)))
+        self.assertEqual({"SUD", "RSF"}, set(re.findall(r"te_modern_start_static_front_follows = \{ TAG = (\w+)", self.pulse)))
+        self.assertIn("game_date >= 2027.11.1", self.effects)
+
+
 if __name__ == "__main__":
     unittest.main()

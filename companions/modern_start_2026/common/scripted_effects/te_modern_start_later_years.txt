@@ -194,3 +194,39 @@ te_modern_start_aid_follows_war = {
 		}
 	}
 }
+
+# No scope, each month. te_modern_start_static_front stands in for drones over Sudan's fronts, which neither side can build yet. So it lasts until
+# the peace, or until the country learns the main mod's technology that does the same, instead of for two years
+te_modern_start_static_front_follows = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				has_modifier = te_modern_start_static_front
+				OR = {
+					NOT = { exists = c:$ENEMY$ }
+					NOT = { has_war_with = c:$ENEMY$ }
+					has_technology_researched = unmanned_aerial_vehicles
+				}
+			}
+		}
+		c:$TAG$ = {
+			remove_modifier = te_modern_start_static_front
+			debug_log = "TE_MODERN_START static front over $TAG$ [TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	else_if = {
+		limit = {
+			game_date >= 2027.11.1
+			c:$TAG$ ?= {
+				has_modifier = te_modern_start_static_front
+				NOT = { has_variable = te_modern_start_static_held_on }
+			}
+		}
+		c:$TAG$ = {
+			set_variable = te_modern_start_static_held_on
+			remove_modifier = te_modern_start_static_front
+			add_modifier = { name = te_modern_start_static_front }
+			debug_log = "TE_MODERN_START static front held on $TAG$ [TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
