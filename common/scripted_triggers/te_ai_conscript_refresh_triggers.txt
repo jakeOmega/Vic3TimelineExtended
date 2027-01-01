@@ -32,6 +32,17 @@ te_ai_conscript_center_stale = {
 # least three eras newer. The lines are derived from the unit-type and technology data, and
 # test_ai_conscript_refresh.py fails until a new type's line is here (it prints the line it expects).
 te_ai_conscript_unit_stale = {  # REVIEWED 2026-12-11: each OR lists every technology that unlocks a newer type, as test_ai_conscript_refresh.py derives it; hidden AI test
+	# A draft limited to infantry (from Guided Missiles, or under Peasant Levies) gets nothing newer than these, so clearing
+	# them would bring the same battalions back.
+	NOT = {
+		AND = {
+			owner = { modifier:country_can_only_conscript_peasants_bool = yes }
+			OR = {
+				has_unit_type = unit_type:combat_unit_type_armored_infantry
+				has_unit_type = unit_type:combat_unit_type_combined_arms_marines
+			}
+		}
+	}
 	OR = {
 		# infantry
 		AND = {  # era 0

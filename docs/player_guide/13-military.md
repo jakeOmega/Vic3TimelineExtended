@@ -130,6 +130,11 @@ industrial robotics, and launch capacity for the orbital units. Tanks, aircraft,
 and the new artillery, cavalry and marines after Combined Arms Marines can't be
 built under the Peasant Levies law.
 
+**Conscripts are infantry.** From Guided Missiles on,
+conscription centers raise only infantry or marines, and nothing more modern
+than Armored Infantry and Combined Arms Marines. Artillery, reconnaissance
+vehicles, tanks, aircraft and later infantry come from Barracks.
+
 AI countries don't upgrade the conscript battalions they already have. Once a
 year an AI country at peace removes each conscription center holding a
 battalion three or more eras behind its own technology, and builds it again
