@@ -9,7 +9,7 @@ te_modern_start_log_later_quarter = {
 	te_modern_start_log_seats_unpaid = yes
 	te_modern_start_log_danger = yes
 	te_modern_start_log_in_trouble = yes
-	# The opening wars print theirs each month until 2028, where the help to them ends (te_modern_start_fronts_resolve)
+	# The opening wars print theirs each month until 2028 (te_modern_start_fronts_resolve)
 	if = {
 		limit = { game_date >= 2028.1.1 }
 		te_modern_start_log_later_front = { TAG = RUS ENEMY = UKR }
@@ -101,6 +101,41 @@ te_modern_start_draft_follows_one = {
 				set_variable = { name = te_mob_spent value = 1 }
 			}
 			debug_log = "TE_MODERN_START draft held on $TAG$ [TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# No scope, each month from 2028 on, where te_modern_start_front_resolve ends: the same help to an AI's war support, for as long as it has
+# a cause to hold out (te_modern_start_fights_on) instead of until a date. Peace, a lost front or an attacker's bankruptcy ends it
+te_modern_start_front_goes_on = {
+	if = {
+		limit = {
+			exists = c:$ENEMY$
+			c:$TAG$ ?= {
+				is_ai = yes
+				has_war_with = c:$ENEMY$
+			}
+		}
+		c:$TAG$ = {
+			every_scope_war = {
+				limit = {
+					is_war_participant = c:$ENEMY$
+					has_war_support = { target = c:$TAG$ value < 75 }
+				}
+				if = {
+					limit = {
+						c:$TAG$ = { te_modern_start_fights_on = { ENEMY = c:$ENEMY$ } }
+					}
+					add_war_war_support = {
+						target = c:$TAG$
+						value = 20
+					}
+					debug_log = "TE_MODERN_START front $TAG$ helped: war support under 75 [TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_MODERN_START front $TAG$ no longer helped: half the country lost, or the attacker bankrupt [TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
 		}
 	}
 }

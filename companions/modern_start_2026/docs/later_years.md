@@ -13,7 +13,7 @@ What this start holds in place for a time, and when each hold ends. Worked out o
 | December 31, 2027 | Ukraine's 375 influence for them | `history/diplomacy/te_modern_start_aid_upkeep.txt` | at once, whether the treaties go or stay |
 | December 31, 2027 | extra defense in Sudan | `te_modern_start_static_front` | at once, for both sides |
 | December 31, 2027 | vanilla's death of an old party leader in an election campaign may come again | `election_leader_death_cooldown` | everywhere, but each only at a campaign |
-| January 1, 2028 | the AI's war support in the two opening wars, up to 20 a month | `te_modern_start_fronts_resolve` | at once |
+| its cause | the AI's war support in the two opening wars, up to 20 a month | `te_modern_start_fronts_resolve`, from 2028 `te_modern_start_front_goes_on` | with peace, half the country lost, or from 2028 the attacker's bankruptcy |
 | January 1, 2028 | rebellions can't end for lack of anger | `te_modern_start_rebellions_keep` | the earliest end follows six quiet months later |
 | January 2028 | the EU takes no new members | `te_df_close_union` | each needs the members' votes |
 | January 2028 | five members of the EU wait with the euro | `te_modern_start_keep_own_money` | by their own support and inflation |

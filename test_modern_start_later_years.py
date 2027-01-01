@@ -50,5 +50,13 @@ class ModernStartLaterYearsTest(unittest.TestCase):
         self.assertEqual(1, len(set(lines)))
 
 
+    def test_help_to_the_fronts_goes_on_where_the_first_years_stops(self):
+        forces = read(MOD / "common" / "on_actions" / "zz_te_modern_start_forces_on_actions.txt")
+        self.assertRegex(forces, r"limit = \{ game_date < 2028\.1\.1 \}\s+te_modern_start_fronts_resolve = yes")
+        self.assertRegex(self.pulse, r"te_modern_start_fronts_go_on = \{\s+trigger = \{ game_date >= 2028\.1\.1 \}")
+        pairs = r"_one = \{ TAG = (\w+) ENEMY = (\w+)", r"front_goes_on = \{ TAG = (\w+) ENEMY = (\w+)"
+        self.assertEqual(*(set(re.findall(pair, self.pulse)) for pair in pairs))
+
+
 if __name__ == "__main__":
     unittest.main()
