@@ -74,6 +74,7 @@ class TestRiskBalance(unittest.TestCase):
     def test_delegation_leaves_warnings_to_the_government_outside_war(self):
         p = Posture(readiness=3, danger=100, stage=3, authority=2)
         warning_only = self.model.unheld_share(p) - self.model.weights(p)["isolated_commander"] * (
+            self.model.number("nd_alarm_credible_percent", p) / 100) * (
             1 - self.model.number("nd_hold_chance", p) / 100)
         self.assertAlmostEqual(warning_only, 0)
         effects = strip_comments(read(ROOT / "common/scripted_effects/nuclear_deterrence_effects.txt"))
@@ -389,30 +390,42 @@ class TestCrisisAndWarModel(unittest.TestCase):
         self.assertGreater(side_week, 0)
         self.assertAlmostEqual(self.model.acute_crisis(p, p), 1 - (1 - side_week) ** 16)
 
-    def test_order_chance_zero_outside_war_or_acute(self):
-        self.assertEqual(self.model.order_chance(Posture(readiness=3, stage=2, danger=60)), 0.0)
-        self.assertEqual(self.model.order_chance(Posture(readiness=3, stage=0, war=False)), 0.0)
-
     def test_unknown_trigger_raises(self):
         with self.assertRaises(ValueError):
             self.model.condition([("no_such_trigger", "=", "yes")], Posture())
 
 
 class TestLaunchUnderAttack(unittest.TestCase):
-    """The government may order a launch under attack in a war or an Acute
-    crisis with the suspect, under every doctrine but No First Use (rework
-    spec §5.3; owner, 2026-10-28)."""
+    """The government may order a launch on a warning under every doctrine but
+    No First Use (rework spec §5.3; owner, 2026-10-28), at peace too since 2027-01-01."""
 
     @classmethod
     def setUpClass(cls):
         cls.model = RiskModel()
         cls.events = strip_comments(read(ROOT / "events/nuclear_incident_events.txt"))
 
-    def test_order_needs_war_or_acute(self):
-        acute = Posture(readiness=3, stage=3, danger=80, doctrine=2)
-        self.assertGreater(self.model.order_chance(acute), 0)
-        self.assertGreater(self.model.order_chance(Posture(readiness=3, war=True, doctrine=2)), 0)
-        self.assertEqual(self.model.order_chance(Posture(readiness=3, stage=2, danger=60, doctrine=2)), 0)
+    def test_a_warning_is_dangerous(self):
+        # Owner, 2027-01-01: a quarter to a half of the false warnings anyone
+        # hears of end in a launch. Neutral ruler, every satellite up or none.
+        for satellites in (True, False):
+            for moment in (dict(), dict(stage=2, danger=60), dict(stage=3, danger=80), dict(war=True, war_band=2)):
+                p = self.model.at_reliability_target(Posture(
+                    readiness=3, second_warning_source=satellites, satellite_communications=satellites, **moment))
+                self.assertTrue(0.24 < self.model.warning_week(p)[1] <= 0.5, moment)
+        for authority in (2, 3):
+            p = self.model.at_reliability_target(Posture(readiness=3, authority=authority, war=True, war_band=2))
+            self.assertTrue(0.25 <= self.model.warning_week(p)[1] < 0.55)
+
+    def test_warnings_are_rare(self):
+        p = self.model.as_played(Posture(readiness=2))
+        self.assertTrue(45 < 1 / (2 * self.model.warnings(p, 52)) < 80, "a calm pair: one in about 60 years")
+
+    def test_a_war_matches_the_1946_game(self):
+        # 20 false warnings in 73 country-months of the US-Soviet war, before
+        # the filter: 3.3 a year for each side.
+        war = self.model.as_played(Posture(readiness=3, war=True))
+        weeks = self.model.war_weeks(war, 3)[1] / self.model.believable(war)
+        self.assertTrue(2.5 < weeks < 9, weeks)
 
     def test_order_blocked_only_by_nfu(self):
         self.assertEqual(self.model.order_chance(Posture(readiness=3, stage=3, danger=80, doctrine=1)), 0)
@@ -424,7 +437,6 @@ class TestLaunchUnderAttack(unittest.TestCase):
         order = body[body.index("name = nuclear_incident.1.c"):]
         trigger = block(order, "trigger")
         self.assertNotIn("nd_doctrine_permits_strike", trigger)
-        self.assertIn("nd_launch_under_attack_context = { SUSPECT = scope:nd_warning_suspect }", trigger)
         self.assertIn("nd_launch_under_attack_doctrine = { SUSPECT = scope:nd_warning_suspect }", trigger)
         for gate in ("nd_pledge_permits_strike", "nd_war_law_permits_strategic_strike", "nd_forces_assembled"):
             self.assertIn(gate, trigger)
@@ -436,8 +448,10 @@ class TestLaunchUnderAttack(unittest.TestCase):
         # Use's breach follow-up, and No First Use cannot give this order.
         body = block(self.events, "nuclear_incident.1")
         order = body[body.index("name = nuclear_incident.1.c"):]
-        self.assertIn("nd_launch_or_intercept = { VICTIM = scope:nd_warning_suspect NARRATE = yes KIND = warning }", order)
+        self.assertIn("nd_launch_on_warning = yes", order)
         effects = strip_comments(read(ROOT / "common/scripted_effects/nuclear_deterrence_effects.txt"))
+        self.assertIn("nd_launch_or_intercept = { VICTIM = scope:nd_warning_suspect NARRATE = yes KIND = warning }",
+                      block(effects, "nd_launch_on_warning"))
         recorder = block(effects, "nd_record_nuclear_use")
         self.assertEqual(recorder.count("nd_incident_launch_warning"), 1)
         nfu = recorder[recorder.index("nd_doctrine_nfu = yes"):]
@@ -455,7 +469,8 @@ class TestLaunchUnderAttack(unittest.TestCase):
 
 class TestBomberAge(unittest.TestCase):
     """Owner, 2026-12-31: against an attacker with only bombers an AI never
-    delegates, and orders a launch on a warning a fifth as often."""
+    delegates, and is a fifth as likely to launch on a warning: since 2027-01-01
+    because a fifth as many warnings of them are believable."""
 
     @classmethod
     def setUpClass(cls):
@@ -468,18 +483,17 @@ class TestBomberAge(unittest.TestCase):
             self.assertEqual(self.model.condition(trigger, Posture(icbms=icbms, missile_submarines=submarines)),
                              not (icbms or submarines))
 
-    def test_the_order_weighs_a_fifth(self):
-        order = self.model.warning_options["nuclear_incident.1.c"]
-        for p in (Posture(war=True), Posture(readiness=3, stage=3, danger=80, survivors=2)):
-            self.assertAlmostEqual(self.model.option_weight(order, replace(p, suspect_only_bombers=True)),
-                                   self.model.option_weight(order, p) / 5)
+    def test_a_fifth_as_many_warnings_are_believable(self):
+        for p in (Posture(war=True), Posture(readiness=3, stage=3, danger=80)):
+            self.assertAlmostEqual(self.model.believable(replace(p, suspect_only_bombers=True)),
+                                   self.model.believable(p) / 5)
 
     def test_the_risk_is_small_but_real(self):
-        side = self.model.bomber_age(Posture(readiness=3))
-        crisis = replace(side, stage=3, danger=80)
-        for risk, low, high in ((self.model.war_year(side, side, 2), 0.04, 0.09),
-                                (self.model.war_year(side, side, 3), 0.08, 0.15),
-                                (self.model.acute_crisis(crisis, crisis), 0.01, 0.03)):
+        side = self.model.bomber_age(self.model.as_played(Posture(readiness=3, war=True)))
+        crisis = replace(side, war=False, strain=40, stage=3, danger=80)
+        for risk, low, high in ((self.model.war_year(side, side, 2), 0.01, 0.03),
+                                (self.model.war_year(side, side, 3), 0.02, 0.06),
+                                (self.model.acute_crisis(crisis, crisis), 0.005, 0.02)):
             self.assertTrue(low < risk < high, risk)
 
     def test_the_ai_never_delegates_against_bombers(self):
@@ -494,21 +508,58 @@ class TestBomberAge(unittest.TestCase):
                             for limit, a in limits if a == "1"))
 
     def test_an_ai_government_decides_on_a_warning_of_bombers(self):
-        warning = " ".join(block(self.effects, "nd_start_unconfirmed_warning").split())
+        warning = " ".join(block(self.effects, "nd_answer_warning").split())
         self.assertIn("NOT = { AND = { is_ai = yes scope:nd_warning_suspect = { nd_has_only_bombers = yes } } } "
                       "OR = { nd_authority_launch_on_warning = yes", warning)
 
 
+class TestTrueWarnings(unittest.TestCase):
+    """About one warning in four is true (owner, 2027-01-01): a launch on a false
+    warning gives the country it is aimed at the same warning, before it lands."""
+
+    def setUp(self):
+        self.effects = strip_comments(read(ROOT / "common/scripted_effects/nuclear_deterrence_effects.txt"))
+        self.events = strip_comments(read(ROOT / "events/nuclear_incident_events.txt"))
+
+    def test_both_kinds_reach_the_government_the_same_way(self):
+        self.assertIn("nd_answer_warning = yes", block(self.effects, "nd_start_unconfirmed_warning"))
+        self.assertIn("nd_answer_warning = yes", block(self.events, "nuclear_incident.7"))
+        # Nothing the player can read before the strike may tell them apart.
+        for text, name in ((self.effects, "nd_answer_warning"), (self.events, "nuclear_incident.1"),
+                           (self.events, "nuclear_incident.2")):
+            self.assertNotIn("nd_warning_cause", block(text, name), name)
+
+    def test_the_answer_lands_after_the_strike(self):
+        launch = block(self.effects, "nd_launch_on_warning")
+        days = {k: int(v) for k, v in re.findall(r"id = (nuclear_incident\.[78]) days = (\d+)", launch[launch.index("else_if"):])}
+        answer = int(re.search(r"id = nuclear_incident\.8 days = (\d+)", launch[:launch.index("else_if")])[1])
+        decides = int(re.search(r"duration = (\d+)", block(self.events, "nuclear_incident.1"))[1])
+        lands, warned = days["nuclear_incident.8"], days["nuclear_incident.7"]
+        self.assertLess(warned + decides, lands + 1, "it decides before the strike lands")
+        self.assertGreater(warned + answer, lands, "an immediate answer still lands second")
+        body = block(self.events, "nuclear_incident.8")
+        self.assertLess(body.index("name = nuked_by_country"), body.index("nd_launch_or_intercept"))
+
+    def test_no_inquiry_follows_a_true_warning(self):
+        self.assertIn("NOT = { nd_warning_cause_is = { C = 9 } }", block(self.events, "nuclear_incident.3"))
+
+    def test_waiting_has_a_price(self):
+        losses = " ".join(block(self.effects, "nd_true_warning_losses").split())
+        self.assertIn("var:nd_warning_launched = 0", losses)
+        self.assertIn("change_variable = { name = nuclear_weapon_stockpile subtract = var:nd_warning_at_risk }", losses)
+        self.assertEqual(losses.count("nd_ledger_refresh = yes"), 2)
+
+
 class TestSpecBands(unittest.TestCase):
-    """The rework spec's calibration targets (§2.1, §2.3): no posture is safe,
-    and recklessness is not free."""
+    """No posture is safe, and recklessness is not free (rework spec §2.3). The
+    bands are the owner's of 2027-01-01: fewer warnings, each more dangerous."""
 
     @classmethod
     def setUpClass(cls):
         cls.model = RiskModel()
 
     def acute(self, authority, safeguards):
-        side = self.model.acute_posture(authority, safeguards)
+        side = self.model.as_played(self.model.acute_posture(authority, safeguards))
         return self.model.acute_crisis(side, side)
 
     def assertBand(self, value, low, high):
@@ -516,11 +567,11 @@ class TestSpecBands(unittest.TestCase):
         self.assertLessEqual(value, high)
 
     def test_acute_bands(self):
-        self.assertBand(self.acute(1, 3), 0.02, 0.03)
-        self.assertBand(self.acute(1, 0), 0.04, 0.06)
-        self.assertBand(self.acute(2, 3), 0.03, 0.05)
-        self.assertBand(self.acute(3, 3), 0.08, 0.12)
-        self.assertBand(self.acute(3, 0), 0.20, 0.30)
+        self.assertBand(self.acute(1, 3), 0.015, 0.035)
+        self.assertBand(self.acute(1, 0), 0.025, 0.05)
+        self.assertBand(self.acute(2, 3), 0.015, 0.035)
+        self.assertBand(self.acute(3, 3), 0.025, 0.05)
+        self.assertBand(self.acute(3, 0), 0.04, 0.08)
 
     def test_delegation_beats_central_none(self):
         # Owner call 6: Delegation with safeguards is comparable in risk to
@@ -528,13 +579,13 @@ class TestSpecBands(unittest.TestCase):
         self.assertLessEqual(self.acute(2, 3), self.acute(1, 0) * 1.25)
 
     def war_side(self):
-        return self.model.at_reliability_target(Posture(readiness=3, authority=1, safeguards=1))
+        return self.model.as_played(Posture(readiness=3, authority=1, safeguards=1, war=True))
 
     def test_war_year_band2(self):
-        self.assertBand(self.model.war_year(self.war_side(), self.war_side(), 2), 0.08, 0.15)
+        self.assertBand(self.model.war_year(self.war_side(), self.war_side(), 2), 0.03, 0.05)
 
     def test_war_year_band3(self):
-        self.assertBand(self.model.war_year(self.war_side(), self.war_side(), 3), 0.15, 0.30)
+        self.assertBand(self.model.war_year(self.war_side(), self.war_side(), 3), 0.07, 0.12)
 
     def test_a_war_spaces_out_its_false_warnings(self):
         # #1904: the owner's 1977 posture (Warfighting, strain 100) drew one every five weeks or so.
@@ -549,15 +600,15 @@ class TestSpecBands(unittest.TestCase):
         self.assertEqual(self.model.weights(replace(crisis, warning_quiet=True)), self.model.weights(crisis))
 
     def test_peace_pair_year(self):
-        side = self.model.at_reliability_target(Posture(readiness=2, authority=2, safeguards=2))
-        self.assertBand(self.model.peace_pair_year(side, side), 0.0005, 0.0015)
+        side = self.model.as_played(Posture(readiness=2, authority=1, safeguards=1))
+        self.assertBand(self.model.peace_pair_year(side, side), 0.002, 0.006)
 
-    def test_near_misses_several_times_unheld(self):
-        self.assertGreaterEqual(self.model.near_miss_ratio(self.model.acute_posture(3, 3)), 3)
+    def test_a_few_near_misses_for_each_launch(self):
+        self.assertTrue(1 <= self.model.near_miss_ratio(self.model.acute_posture(3, 3)) <= 3)
 
 
 class TestHoldAndExposure(unittest.TestCase):
-    """The chance of a halt has a ceiling by context and reads the suspect, the
+    """The chance of a halt has a ceiling and reads the suspect, the
     hotline and our own vulnerability (rework spec §4.3); a war with an armed
     enemy adds the crisis surcharge (§5.1)."""
 
@@ -568,18 +619,16 @@ class TestHoldAndExposure(unittest.TestCase):
     def hold(self, **kw):
         return self.model.number("nd_hold_chance", Posture(**kw))
 
-    def test_hold_ceiling_by_context(self):
+    def test_hold_ceiling(self):
         high = dict(readiness=3, reliability=98, safeguards=3)
-        self.assertEqual(self.hold(**high), 97)
-        self.assertEqual(self.hold(stage=2, danger=50, **high), 92)
-        self.assertEqual(self.hold(stage=3, danger=80, **high), 85)
-        self.assertEqual(self.hold(war=True, **high), 85)
+        for moment in (dict(), dict(stage=2, danger=50), dict(stage=3, danger=80), dict(war=True)):
+            self.assertEqual(self.hold(**moment, **high), 75)
 
     def test_hold_chance_suspect_terms(self):
-        low = dict(readiness=3, reliability=0, safeguards=0, stage=3, danger=80)
+        low = dict(readiness=3, reliability=40, safeguards=0, stage=3, danger=80)
         base = self.hold(suspect_readiness=1, **low)
         # Room above and below for every term: no clamp interferes.
-        self.assertLessEqual(base + 20, 85)
+        self.assertLessEqual(base + 20, 75)
         self.assertGreaterEqual(base - 10, 20)
         self.assertEqual(self.hold(suspect_readiness=0, **low), base + 20)
         self.assertEqual(self.hold(suspect_readiness=3, **low), base - 5)
@@ -597,7 +646,7 @@ class TestHoldAndExposure(unittest.TestCase):
         self.assertEqual(body.count("scope:nd_hold_suspect = {"), 1)
         effects = strip_comments(read(ROOT / "common/scripted_effects/nuclear_deterrence_effects.txt"))
         events = strip_comments(read(ROOT / "events/nuclear_incident_events.txt"))
-        for text, name in ((effects, "nd_start_unconfirmed_warning"), (effects, "nd_system_reads_attack"),
+        for text, name in ((effects, "nd_answer_warning"), (effects, "nd_system_reads_attack"),
                            (events, "nuclear_incident.20")):
             self.assertIn("save_scope_as = nd_hold_suspect", block(text, name), name)
 

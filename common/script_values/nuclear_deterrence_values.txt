@@ -864,6 +864,43 @@ nd_incident_tenth_permille = { value = nd_incident_weekly_permille multiply = 10
 nd_incident_permille_whole = { value = nd_incident_weekly_permille round = yes }
 nd_incident_weekly_percent = { value = nd_incident_weekly_permille divide = 10 round = yes }
 
+# The chance (percent) that a false warning, or a commander who takes silence for
+# an attack, is believable enough to reach anyone who could launch. The rest are
+# caught at the warning center and nobody hears of them, so that the few that
+# come are rare and dangerous: a quarter to a half end in a launch (owner,
+# 2027-01-01). Lower where alarms are commoner: a war outside a crisis, then a
+# crisis, then calm. Set for the forces a game's AIs hold (worn, and under a bold
+# doctrine), which draw about three times a rested force's alarms: 3.3 a year for
+# each side of the US-Soviet war in the 1946 game of 2026-12-31. A warning of bombers leaves hours to check it, so a fifth as
+# many survive. scripts/analysis/nuclear_incident_rates.py gives what it comes to.
+nd_alarm_credible_percent = {
+	value = 12
+	if = { limit = { nd_in_crisis = yes } value = 6 }
+	else_if = { limit = { is_at_war = yes } value = 2 }
+	if = { limit = { has_variable = nd_debug_incident_odds } value = 100 }
+}
+nd_alarm_credible_bombers_percent = 20
+
+# The warheads a country that waits stands to lose if a warning is true: half of
+# what a full strike would destroy (nd_survivors_vs_suspect), stored with the
+# warning as var:nd_warning_at_risk. Half again once its forces are on alert.
+nd_warning_at_risk_value = {
+	value = nd_stockpile
+	subtract = var:nd_survivors_vs_suspect
+	divide = 2
+	round = yes
+	min = 0
+}
+nd_warning_at_risk_alerted = {
+	value = 0
+	if = {
+		limit = { has_variable = nd_warning_at_risk }
+		add = var:nd_warning_at_risk
+		divide = 2
+		round = yes
+	}
+}
+
 # Halved 2026-10-16 (it fired every two years or so at High Alert and read as
 # repetitive); keep each value a whole number of tenths for the inner roll.
 nd_routine_mishap_monthly_percent = {
@@ -922,13 +959,12 @@ nd_hold_chance_unclamped = {
 		limit = { has_variable = nd_reliability }
 		value = var:nd_reliability
 	}
-	# Half of it, on a floor of 53: someone in the chain doubts a warning
+	# Half of it, on a floor of 23: someone in the chain doubts a warning
 	# however poorly the force is run, and safeguards already raise
-	# reliability. Calibrated 2026-10-28 so that Launch on Warning with no
-	# safeguards is reckless (a quarter over an Acute crisis), not suicidal
-	# (two thirds): rework spec §2.3.
+	# reliability. The floor was 53 until 2027-01-01, when false alarms became
+	# rare and believable (nd_alarm_credible_percent).
 	multiply = 0.5
-	add = 53
+	add = 23
 	if = {
 		limit = { has_variable = nd_safeguards }
 		add = {
@@ -989,25 +1025,9 @@ nd_hold_chance_unclamped = {
 	subtract = nd_own_vulnerability_value
 }
 
-# The highest chance of a halt in this moment: 97 at peace with no crisis, 92
-# in a Warning or a Confrontation, 85 in an Acute crisis or a war.
-nd_hold_ceiling = {
-	value = 85
-	if = {
-		limit = {
-			is_at_war = no
-			nd_in_crisis = no
-		}
-		value = 97
-	}
-	else_if = {
-		limit = {
-			is_at_war = no
-			NOT = { nd_crisis_stage_at_least = { STAGE = 3 } }
-		}
-		value = 92
-	}
-}
+# The highest chance of a halt: at least a quarter of the launches that begin
+# are completed (owner, 2027-01-01; was 97 in calm, 92 and 85 in a crisis or war).
+nd_hold_ceiling = 75
 
 # How exposed our forces are, as a pressure on the people holding them:
 # (50 − effective survivability) ÷ 5, between 0 and 10. The chance of a halt
