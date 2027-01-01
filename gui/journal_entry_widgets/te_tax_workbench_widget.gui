@@ -637,6 +637,50 @@ types te_tax_workbench_widget_types
 		}
 	}
 
+	### The states' column heads, in te_tax_relief_state_row's cells.
+	type te_tax_relief_state_head = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 4
+		margin = { 2 1 }
+
+		widget = {
+			size = { 170 22 }
+		}
+		widget = {
+			size = { 60 22 }
+			textbox = {
+				parentanchor = right|vcenter
+				autoresize = yes
+				max_width = 60
+				elide = right
+				align = right|nobaseline
+				using = te_tax_fontsize_row
+				text = "te_tax_wb_relief_col_pop"
+				tooltip = "te_tax_wb_relief_state_pop_tt"
+			}
+		}
+		widget = {
+			size = { 76 22 }
+			textbox = {
+				parentanchor = right|vcenter
+				autoresize = yes
+				max_width = 76
+				elide = right
+				align = right|nobaseline
+				using = te_tax_fontsize_row
+				text = "te_tax_wb_relief_col_tax"
+				tooltip = "te_tax_wb_relief_state_tax_tt"
+			}
+		}
+		widget = {
+			size = { 68 22 }
+		}
+		widget = {
+			size = { 70 22 }
+		}
+	}
+
 	### ======================================================================
 	### WORKBENCH (open: the live draft, style guide rule 1)
 	### ======================================================================
@@ -711,12 +755,13 @@ types te_tax_workbench_widget_types
 						blockoverride "subheader_margin" {}
 						blockoverride "subheader_text" {
 							text = "te_tax_rv_rebase_header"
+							tooltip = "te_tax_rv_rebase_tt"
 						}
 					}
 					te_tax_rebase_row = {
 						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_wage_rebase'), '(CFixedPoint)0' )]"
 						blockoverride "rebase_text" {
-							text = "te_tax_rv_rebase_wage"
+							text = "te_tax_inst_wage"
 						}
 						blockoverride "rebase_button" {
 							button = {
@@ -734,7 +779,7 @@ types te_tax_workbench_widget_types
 					te_tax_rebase_row = {
 						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_div_rebase'), '(CFixedPoint)0' )]"
 						blockoverride "rebase_text" {
-							text = "te_tax_rv_rebase_div"
+							text = "te_tax_inst_div"
 						}
 						blockoverride "rebase_button" {
 							button = {
@@ -752,7 +797,7 @@ types te_tax_workbench_widget_types
 					te_tax_rebase_row = {
 						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_land_rebase'), '(CFixedPoint)0' )]"
 						blockoverride "rebase_text" {
-							text = "te_tax_rv_rebase_land"
+							text = "te_tax_inst_land"
 						}
 						blockoverride "rebase_button" {
 							button = {
@@ -770,7 +815,7 @@ types te_tax_workbench_widget_types
 					te_tax_rebase_row = {
 						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_head_rebase'), '(CFixedPoint)0' )]"
 						blockoverride "rebase_text" {
-							text = "te_tax_rv_rebase_head"
+							text = "te_tax_inst_head"
 						}
 						blockoverride "rebase_button" {
 							button = {
@@ -788,7 +833,7 @@ types te_tax_workbench_widget_types
 					te_tax_rebase_row = {
 						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_cons_rebase'), '(CFixedPoint)0' )]"
 						blockoverride "rebase_text" {
-							text = "te_tax_rv_rebase_cons"
+							text = "te_tax_inst_cons"
 						}
 						blockoverride "rebase_button" {
 							button = {
@@ -806,7 +851,7 @@ types te_tax_workbench_widget_types
 					te_tax_rebase_row = {
 						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_goods_rebase'), '(CFixedPoint)0' )]"
 						blockoverride "rebase_text" {
-							text = "te_tax_rv_rebase_goods"
+							text = "te_tax_en_goods"
 						}
 						blockoverride "rebase_button" {
 							button = {
@@ -824,7 +869,7 @@ types te_tax_workbench_widget_types
 					te_tax_rebase_row = {
 						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_relief_rebase'), '(CFixedPoint)0' )]"
 						blockoverride "rebase_text" {
-							text = "te_tax_rv_rebase_relief"
+							text = "te_tax_wb_sub_relief"
 						}
 						blockoverride "rebase_button" {
 							button = {
@@ -842,7 +887,7 @@ types te_tax_workbench_widget_types
 					te_tax_rebase_row = {
 						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_customs_rebase'), '(CFixedPoint)0' )]"
 						blockoverride "rebase_text" {
-							text = "te_tax_rv_rebase_customs"
+							text = "te_tax_wb_sub_customs"
 						}
 						blockoverride "rebase_button" {
 							button = {
@@ -1129,6 +1174,9 @@ types te_tax_workbench_widget_types
 							}
 						}
 					}
+					te_tax_relief_state_head = {
+						visible = "[And( NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_on'), '(CFixedPoint)0' ), Not( IsDataModelEmpty( Country.MakeScope.GetList('te_tax_dr_relief_states') ) ) )]"
+					}
 					flowcontainer = {
 						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_on'), '(CFixedPoint)0' )]"
 						direction = vertical
@@ -1177,6 +1225,9 @@ types te_tax_workbench_widget_types
 						blockoverride "onclick_showless" {
 							visible = "[Not(GetVariableSystem.Exists('te_tax_wb_relief_states_closed'))]"
 						}
+					}
+					te_tax_relief_state_head = {
+						visible = "[And( And( NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_on'), '(CFixedPoint)0' ), Not(GetVariableSystem.Exists('te_tax_wb_relief_states_closed')) ), Not( IsDataModelEmpty( Country.MakeScope.GetList('te_tax_dr_relief_candidates') ) ) )]"
 					}
 					flowcontainer = {
 						visible = "[And( NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_on'), '(CFixedPoint)0' ), Not(GetVariableSystem.Exists('te_tax_wb_relief_states_closed')) )]"
@@ -1228,10 +1279,8 @@ types te_tax_workbench_widget_types
 						visible = "[And( GetVariableSystem.Exists('te_tax_wb_customs_open'), EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_customs_mode'), '(CFixedPoint)2' ) )]"
 						text = "te_tax_wb_customs_member"
 					}
-					te_tax_text = {
-						visible = "[And( GetVariableSystem.Exists('te_tax_wb_customs_open'), EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_customs_mode'), '(CFixedPoint)1' ) )]"
-						text = "te_tax_wb_customs_intro"
-					}
+					# The steppers' clicks are on the Help page, under Customs, as the taxes'
+					# are under Drafting.
 					te_tax_text = {
 						visible = "[And( GetVariableSystem.Exists('te_tax_wb_customs_open'), EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_customs_mode'), '(CFixedPoint)3' ) )]"
 						text = "te_tax_wb_customs_pending"

@@ -264,7 +264,7 @@ TOPICS = {
         "te_tax_how_commencement_held", "te_tax_how_sub_promises", "te_tax_how_promises",
         "te_tax_how_promises_kinds", "te_tax_how_promises_outcomes", "te_tax_how_sub_replaces",
         "te_tax_how_replaces", "te_tax_how_replaces_views", "te_tax_how_sub_customs", "te_tax_how_customs",
-        "te_tax_how_customs_sync",
+        "te_tax_wb_customs_intro", "te_tax_how_customs_sync",
     ],
     "space_race": [
         "je_space_race_widget_how_sub_approach", "je_space_race_widget_how_approach",
