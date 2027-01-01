@@ -39,7 +39,7 @@ progress become the agency's (`te_io_sa_open`); the founder gets a program if it
 for each dearer mission, or always the most advanced (`te_io_saa`). `te_io_sa_aim` sets the host's program to it each month, never down. With the
 second rule an AI weighs the dearest mission open to the host before it joins.
 
-Motion 11 has a code in `te_io_ms`: 12 the Moon Mission, 13 the Mars Mission, 14 another host, 15 a vote each time, 16 always the most advanced.
+Motion 11 has a code in `te_io_ms`: 12 the Moon Mission, 13 the Mars Mission, 14 another host, 15 a vote each time, 16 always the most advanced; 17 is a joint project's (joint_projects.md).
 
 ## The Bill
 
