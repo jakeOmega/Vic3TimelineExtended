@@ -90,6 +90,10 @@ Influential unions that approve of their country (5 or more) add 20% to its fact
 Twenty-two governments began an inheritance law in the two games. The AI weighs which of its interest groups want a law, not what the others
 take away when it starts. In the real 2026 no government of the civil-law countries is about to end forced shares.
 
+**Done:** until 2031 an AI leaves inheritance law alone unless a strong movement asks for it, as it does with the choice between a
+unitary and a federal state (`zz_te_modern_start_law_weights.txt`). That rule has held: none of the 384 laws begun in the two games was
+about the regions.
+
 **What it needs in general, in the main mod:** an AI that counts a bonus it would lose before it begins a law. The unions' bonus itself stays as it is.
 
 ## What it isn't

@@ -3,7 +3,9 @@
 # it to the AI's weight for the law, with scope:law set to that law
 
 # Until 2031 an AI country leaves alone whether it is a unitary or a federal state: in the fourth test game India stopped being a
-# federation in ten months, and the United States had a bill for it. Only a strong movement can outweigh this. Other laws stay free
+# federation in ten months, and the United States had a bill for it. Only a strong movement can outweigh this. So with who inherits: in test games 36 and 37 some ten governments a year, France's and Germany's among them, set
+# out to end the forced shares of their civil codes, and a bill that stays open for months costs the trade unions' good will and its output
+# (docs/growth_by_country.md). Other laws stay free
 te_ai_mod_law_group_offset = {
 	value = 0
 	if = {
@@ -19,6 +21,12 @@ te_ai_mod_law_group_offset = {
 					type = law_type:law_unitary_state
 					type = law_type:law_federal_system
 					type = law_type:law_devolution
+					type = law_type:law_primogeniture
+					type = law_type:law_partible
+					type = law_type:law_equal_inheritance
+					type = law_type:law_non_inheritable_usage_rights
+					type = law_type:law_free_testation
+					type = law_type:law_state_universal_heir
 				}
 			}
 		}
