@@ -14,8 +14,13 @@ CHI,quantum_communications,40,jamestown_quantum,"A fiber network of over 10,000 
 CHI,advanced_fission,40,power_china_nuclear,"A pebble-bed plant in commercial operation since December 2023, a thorium reactor since October 2023, a fast reactor on test"
 RUS,advanced_fission,40,wna_fast_reactors,"Two sodium-cooled fast reactors on the grid, and a lead-cooled one under construction since 2021"
 USA,advanced_fission,10,wna_fast_reactors,A sodium-cooled reactor whose construction permit came in 2026
-USA,fusion_power,10,f4e_fusion_2025,6.9 billion euros of private money by November 2025: 53% of the world's
-CHI,fusion_power,10,f4e_fusion_2025,4.4 billion euros: 34% of the world's
+USA,fusion_power,12,f4e_fusion_2025;iter_members,"10 for 6.9 billion euros of private money by November 2025, 53% of the world's, and 2 from ITER"
+CHI,fusion_power,11.5,f4e_fusion_2025;iter_members,"10 for 4.4 billion euros, 34% of the world's, and 1.5 from ITER"
+FRA,fusion_power,7.5,iter_members,"ITER: what its member has learned from the three fifths that are paid, by the main mod's rule"
+GER,fusion_power,7.5,iter_members,"ITER: what its member has learned from the three fifths that are paid, by the main mod's rule"
+JAP,fusion_power,7.5,iter_members,"ITER: what its member has learned from the three fifths that are paid, by the main mod's rule"
+SKO,fusion_power,7.5,iter_members,"ITER: what its member has learned from the three fifths that are paid, by the main mod's rule"
+RUS,fusion_power,7.5,iter_members,"ITER: what its member has learned from the three fifths that are paid, by the main mod's rule"
 USA,genetic_engineering,20,sciam_casgevy,The first approved CRISPR medicine is by Vertex of Boston and CRISPR Therapeutics of Switzerland
 GBR,genetic_engineering,15,sciam_casgevy,"The first country to approve a CRISPR medicine, in November 2023"
 USA,brain_computer_interfaces,10,rnz_bci_2025,"Neuralink and Synchron: about a dozen people with implants in America by mid-2025"

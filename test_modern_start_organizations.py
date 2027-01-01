@@ -31,7 +31,7 @@ class ModernStartOrganizationsTest(unittest.TestCase):
     def test_members_are_counted(self):
         seats = {name: 1 + len(row["members"].split()) for name, row in self.rows.items()}
         self.assertEqual({"nato": 32, "csto": 5, "asean": 11, "african_union": 48, "anzus": 3, "five_eyes": 5, "gulf_cooperation_council": 6, "mercosur": 5,
-                          "rcep": 14, "space_agency": 23}, {name: count for name, count in seats.items() if name != "red_cross"})
+                          "rcep": 14, "space_agency": 23, "iter": 34}, {name: count for name, count in seats.items() if name != "red_cross"})
         self.assertEqual(7, len(self.rows["african_union"]["may_join"].split()))
 
     def test_every_ally_with_a_treaty_sits_in_nato(self):
@@ -181,6 +181,29 @@ class ModernStartOrganizationsTest(unittest.TestCase):
         opening = block(systems, "te_modern_start_systems_opening")
         self.assertLess(opening.index("te_modern_start_award_milestones"), opening.index("te_modern_start_organizations_opening"))
 
+    def test_iter_is_under_way(self):
+        """Three fifths paid, by those who paid it, and the research of two quarters in data/research.csv."""
+        text = re.split(r"(?m)^\t# iter$", self.table)[1].split("\n}\n")[0]
+        self.assertNotIn("te_io_sp", text)
+        order = [text.index(step) for step in ("te_io_jp_k value = 6", "te_io_draft", "remove_variable = te_io_jp_k", "te_io_jps value = s:STATE_PROVENCE.region_state:FRA",
+                                               "te_io_activate", "te_io_jpy_6")]
+        self.assertEqual(sorted(order), order)
+        bill, done = (int(re.search(rf"name = {name} value = (\d+)", text)[1]) for name in ("te_io_jpb", "te_io_jpd"))
+        paid = {tag: int(pounds) for tag, pounds in re.findall(r"c:(\w+) \?= { set_variable = { name = te_io_jpy_6 value = (\d+)", text)}
+        self.assertEqual(done, sum(paid.values()))
+        self.assertAlmostEqual(0.6, done / bill, places=3)
+        row = self.rows["iter"]
+        self.assertEqual({row["founder"], *row["members"].split()} - {"SWI"}, set(paid))
+        self.assertEqual("FRA", max(paid, key=paid.get))
+        private = {"USA": 10, "CHI": 10}  # of the 2026 start's own
+        steps = {tag: int(count) for tag, count in re.findall(r"c:(\w+) \?= { set_variable = { name = te_io_jpe_6 value = (\d+)", text)}
+        with (MOD / "data/research.csv").open(encoding="utf-8", newline="") as f:
+            begun = {line["tag"]: float(line["percent"]) for line in csv.DictReader(f) if line["technology"] == "fusion_power"}
+        self.assertEqual({tag: count / 4 + private.get(tag, 0) for tag, count in steps.items()}, begun)
+        values = read(REPO / "common/script_values/te_io_joint_values.txt")
+        self.assertRegex(values, r"(?m)^te_io_jp_research_steps = 10\b")
+        self.assertRegex(values, r"(?m)^te_io_jp_part_most = 1\.5\b")
+
     def test_five_eyes_have_the_ministry_a_seat_asks_for(self):
         """And nothing is founded where the main mod would close it at once."""
         self.assertIn("limit = { te_covert_warfare_on = yes }", self.organization("five_eyes"))
@@ -217,7 +240,11 @@ class ModernStartOrganizationsTest(unittest.TestCase):
         with (MOD / "data/ties/embargoes.csv").open(encoding="utf-8", newline="") as f:
             embargoes = [(row["maker"], row["target"]) for row in csv.DictReader(f)]
         self.assertTrue(embargoes)
+        # ITER seats Russia with three that have one on it, and the main mod's rule lets it
+        self.assertIn("te_io_jp_research = no", block(read(REPO / "common/scripted_triggers/te_io_triggers.txt"), "te_io_heeds_embargoes"))
         for name, row in self.rows.items():
+            if name == "iter":
+                continue
             seated = {row["founder"], *row["members"].split()}
             self.assertEqual([], [pair for pair in embargoes if seated.issuperset(pair)], name)
 

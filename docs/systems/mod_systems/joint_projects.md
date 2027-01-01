@@ -52,7 +52,10 @@ peace, has money and has half the host's economy or more. It votes by half its r
 
 **What a start has to set** for one under way, after `te_io_draft` with `te_io_pk` = 8, `te_io_pb` = 5 and the founder's `te_io_jp_k`: `te_io_jps`, the state (its owner,
 a member, is the host; it stays as set while that one sits); `te_io_jpb` and `te_io_jpd`, the bill and what is paid of it, in pounds; `te_io_y0`; and on each
-member `te_io_jpy_<p>`, its payments, all adding up to `te_io_jpd`. The research of the quarters already paid counts as given. The building mustn't stand.
+member `te_io_jpy_<p>`, its payments, all adding up to `te_io_jpd`. The research of the quarters already paid counts as given (`te_io_jpe_<p>` on each member, its steps so far, keeps the 15% limit right). The building mustn't stand.
+The 2026 start's ITER is one.
+
+**Embargoes** between members of these two, or with one that applies, count for nothing (`te_io_heeds_embargoes`).
 
 ## The Bill
 
