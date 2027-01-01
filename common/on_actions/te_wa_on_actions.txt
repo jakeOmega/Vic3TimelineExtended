@@ -1,0 +1,19 @@
+﻿# War Aid (docs/systems/mod_systems/war_aid.md). One that has had aid gets the pass until its war is settled.
+on_monthly_pulse_country = {
+	on_actions = {
+		te_wa_monthly_country
+	}
+}
+
+te_wa_monthly_country = {
+	trigger = {
+		OR = {
+			has_variable = te_wa_active
+			has_variable = te_wa_accepted
+			te_wa_can_receive = yes
+		}
+	}
+	effect = {
+		te_wa_month = yes
+	}
+}
