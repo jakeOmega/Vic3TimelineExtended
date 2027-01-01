@@ -612,7 +612,8 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   land is left behind in the wrong zone. After `end=1` or `end=2`, Cambodia is still France's.
 - **Japan** (a game to June 1952). Is it independent between April and June 1952, with a pact with America and still trading?
   Watch its GDP over the year after it leaves the American market. If it falls by more than a tenth, raise the trade centers in
-  `te_asia46_free_japan`.
+  `te_asia46_free_japan`, or take out its `te_nct_skip` line and let the main mod's rule add to them. No `TE_NEW_TRADE:` line may name
+  Japan in 1952.
   If America's subject was called into the war in Korea, does peace with it in 1952 leave it out of that war or in it?
 - **Cabinets that events change.** An event moves one interest group (`te_amer46_joins`, `te_amer46_leaves`), but a party governs
   whole. After a French government falls (`TE_LATE_START France, a new government`), is the cabinet the one that the answer
