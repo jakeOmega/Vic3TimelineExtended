@@ -564,6 +564,7 @@ A page is the one item of a list on the player (`te_io_view`, `te_io_dl`), becau
 as a list's item. Its rows are containers drawn again by `te_io_show` each month and after each press. The members that an embargo stands between the player and are listed under the buttons (`te_io_embargoes`). Notices and events
 can't reach a container by name. `te_io_ev_set` copies what a notice says to the player's `te_io_ev_*`; the event of a call stays open
 while other notices overwrite those, so it names countries (saved scopes), not the organization.
+How a vote ended goes through `te_io_tell_vote`: in the feed, on screen or not at all, as Popups is set (`popup_settings.md`).
 
 ## On the Map
 

@@ -133,6 +133,7 @@ class SwitchTest(unittest.TestCase):
                           ("te_journal_map_sguis.txt", "te_io_on"),
                           ("te_journal_map_values.txt", "te_io_on"),
                           ("te_system_alerts.txt", "te_io_on"),
+                          ("te_popup_setting_triggers.txt", "te_io_on"),
                           ("te_sanctions_triggers.txt", "te_io_play_no_attack")})  # which plays are no attack, one list for both
 
 
@@ -262,6 +263,8 @@ class WordsTest(unittest.TestCase):
     def test_every_message_sent_is_defined_and_worded(self):
         sent = set(re.findall(r"MSG = (te_io_msg_\w+)", EFFECTS)) | {"te_io_msg_concordat"}  # te_io_church_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("lapsed", "won_over", "cause_won")}  # te_io_league_effects.txt
+        for how in re.findall(r"HOW = (\w+)", EFFECTS):  # te_io_tell_vote, in the feed or on screen
+            sent |= {f"te_io_msg_{how}", f"te_io_msg_{how}_toast"}
         sent |= {"te_io_msg_appeal", "te_io_msg_host"}  # te_io_relief_effects.txt
         sent |= {f"te_io_msg_work_{name}" for name in ("done", "lost", "over", "gone")}  # te_io_joint_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("spy", "alarm", "leak", "leak_ours")}  # te_io_intel_effects.txt
