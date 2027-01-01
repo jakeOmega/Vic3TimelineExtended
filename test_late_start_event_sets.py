@@ -366,7 +366,8 @@ class EventSetsTest(unittest.TestCase):
                 self.assertFalse(told & {tag for tag, _ in noticed}, option[:80])
         # What chance decides is told where it is drawn
         sent |= set(re.findall(r"te_ls_notice = \{ TAG = \w+ NOTE = (\w+) \}", read(MOD / "common/scripted_effects/te_thaw46_effects.txt")))
-        sent |= set(re.findall(r"post_notification = te_ls_note_(\w+)", read(MOD / "common/scripted_effects/te_ls_standing.txt")))
+        for name in ("te_ls_standing", "te_late_start_cabinets"):
+            sent |= set(re.findall(r"post_notification = te_ls_note_(\w+)", read(MOD / f"common/scripted_effects/{name}.txt")))
         self.assertEqual(notes, sent)
 
     def test_the_world_hears_of_the_largest_events(self):

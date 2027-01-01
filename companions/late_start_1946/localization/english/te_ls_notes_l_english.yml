@@ -384,3 +384,6 @@
  notification_te_ls_note_hk_given_name:0 "Britain Gives Up Hong Kong"
  notification_te_ls_note_hk_given_desc:0 "Britain has given us Hong Kong. Its garrison left by sea."
  notification_te_ls_note_hk_given_tooltip:0 "#header $notification_te_ls_note_hk_given_name$#!\n$notification_te_ls_note_hk_given_desc$"
+ notification_te_ls_note_one_party_name:0 "One Party Is Left"
+ notification_te_ls_note_one_party_desc:0 "Our law allows a single party, the one our ruler belongs to. The others have been dissolved. Their interest groups keep the ministries they hold and may join the ruling party."
+ notification_te_ls_note_one_party_tooltip:0 "#header $notification_te_ls_note_one_party_name$#!\n$notification_te_ls_note_one_party_desc$"
