@@ -984,7 +984,10 @@ time to improve relations with the undecided. Before you propose anything,
 hover the country to see how the vote would go today.
 
 A country remembers a vote about itself: 5 better relations with each member
-that voted its way, 5 worse with the rest.
+that voted its way, 5 worse with the rest. Expelling a member costs more: whoever
+proposes it loses 25 relations with that member at once, even if the motion
+fails, and each other member that votes for it loses 10. A vote that the rules
+call for has no proposer.
 
 You can also buy votes. Ask for a Vote, in a fellow member's diplomatic actions
 or on its row of the page, has it vote your way at once, and you owe it an
