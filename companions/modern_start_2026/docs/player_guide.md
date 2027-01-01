@@ -41,7 +41,8 @@ Nigeria. Every other country gets a general one.
 
 Twenty-five countries have today's parties under their own names: those fifteen, and Australia, Canada, Indonesia, Ireland, Mexico,
 New Zealand, Pakistan, Poland, South Africa and Turkey. An interest group keeps its party until 2036 and chooses for itself afterward.
-On the Map Room's Elections map the United States is red for Republicans and blue for Democrats.
+On the Map Room's Elections map the United States is red for Republicans and blue for Democrats,
+and Britain's parties have their own colors: blue for the Conservatives, red for Labour, turquoise for Reform UK.
 
 American states lean as they voted in 2024: Vermont is Democratic and Wyoming Republican, though both are rural. The leaning acts on
 whom people support, so jobs, wages and leaders still move a state, and half of it is gone in about ten years.

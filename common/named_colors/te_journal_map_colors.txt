@@ -568,9 +568,14 @@ colors = {
 	te_jmap_el_13_pale = hsv360 { 315 26 96 }
 	te_jmap_el_14 = hsv360 { 207 62 68 } # technocratic
 	te_jmap_el_14_pale = hsv360 { 207 24 96 }
-	# The conservatives and liberals of a country with te_el_red_blue: the US in the 2026 start.
+	# The parties of a country with te_el_red_blue (the US in the 2026 start: red and blue) or te_el_british_colors (Britain
+	# there: blue, amber and turquoise, and the liberals' yellow for the Scottish National Party).
 	te_jmap_el_red = hsv360 { 356 82 80 }
 	te_jmap_el_red_pale = hsv360 { 356 26 97 }
 	te_jmap_el_blue = hsv360 { 216 82 72 }
 	te_jmap_el_blue_pale = hsv360 { 216 24 97 }
+	te_jmap_el_amber = hsv360 { 31 90 96 }
+	te_jmap_el_amber_pale = hsv360 { 31 32 97 }
+	te_jmap_el_turquoise = hsv360 { 184 88 78 }
+	te_jmap_el_turquoise_pale = hsv360 { 184 26 96 }
 }

@@ -139,6 +139,21 @@ class ModernStartParties(unittest.TestCase):
             self.assertLess(ours, own)
             self.assertIn(f'max_color = "te_jmap_el_{color}"', maps[ours:ours + 250])
 
+    def test_britains_elections_map_has_its_parties_colors(self):
+        self.assertRegex(read("common/history/extra_history.txt"), r"c:GBR \?= \{[^}]*set_variable = te_el_british_colors")
+        rows = {row["party"]: row["name"] for row in self.tool.table() if row["tag"] == "GBR"}
+        maps = (REPO / "common/journal_entries/te_journal_maps.txt").read_text(encoding="utf-8-sig")
+        colors = (REPO / "common/named_colors/te_journal_map_colors.txt").read_text(encoding="utf-8-sig")
+        for number, party, name, color in ((4, "conservative", "Conservative Party", "blue"), (7, "liberal", "Liberal Democrats", "amber"),
+                                           (9, "radical", "Scottish National Party", "7"), (13, "populist", "Reform UK", "turquoise")):
+            self.assertEqual(name, rows[party])
+            own = maps.index(f"te_jmap_selector = 120\n\t\t\t\tte_jmap_el_led_by = {{ C = {number} }}")
+            ours = maps.index(f"te_jmap_el_british = yes\n\t\t\t\tte_jmap_el_led_by = {{ C = {number} }}")
+            self.assertLess(ours, own)
+            self.assertIn(f'max_color = "te_jmap_el_{color}"', maps[ours:ours + 250])
+            self.assertRegex(colors, rf"te_jmap_el_{color} = hsv360")
+            self.assertRegex(colors, rf"te_jmap_el_{color}_pale = hsv360")
+
 
 if __name__ == "__main__":
     unittest.main()
