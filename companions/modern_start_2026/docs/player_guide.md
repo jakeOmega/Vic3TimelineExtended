@@ -118,7 +118,8 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
   those on Russia, for the land it took from Ukraine, last while Ukraine claims it, Japan's and South Korea's on North Korea last while it keeps
   its bombs, and the four American ones stand by the Sanctions Act, so as the United States you must repeal it first. The AI keeps the other two,
   Germany's and Britain's on Iran, for five years. You may end yours.
-- **The United Nations** opens with its members, five permanent seats and the conventions in force.
+- **The United Nations** opens with its members, five permanent seats and the conventions in force. The
+  [World Food Reserve](../../../docs/player_guide/10-united-nations.md) stands from the first day, in the place of the World Food Programme.
 
 ### Nuclear weapons
 
