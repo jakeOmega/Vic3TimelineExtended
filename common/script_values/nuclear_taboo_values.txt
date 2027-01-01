@@ -128,7 +128,8 @@ nd_taboo_ai_arsenal_span_high = 60
 nd_taboo_ai_arsenal_cut = 0.5
 nd_taboo_ai_programme_restraint_line = 70
 nd_taboo_ai_programme_restraint_factor = 0.25
-nd_taboo_ai_reduce_margin = 1.5
+nd_taboo_ai_reduce_margin_calm = 1.5
+nd_taboo_ai_reduce_margin_race = 2
 nd_taboo_ai_reduce_keep = 0.8
 nd_taboo_ai_dismantle_burden = 0.3
 nd_taboo_ai_dismantle_line = 70
@@ -1127,6 +1128,17 @@ nd_taboo_ai_nfu_weight = {
 	subtract = nd_taboo_line_established
 	multiply = nd_taboo_ai_nfu_weight_per_point
 	min = 0
+}
+
+# How far above its wish an AI's arsenal may stand before it trims. Further in an
+# arms race: the wish follows a yearly estimate of the rival that can be 40% low,
+# and one low reading shouldn't scrap warheads the next one asks back.
+nd_taboo_ai_reduce_margin = {
+	value = nd_taboo_ai_reduce_margin_calm
+	if = {
+		limit = { nd_in_arms_race = yes }
+		value = nd_taboo_ai_reduce_margin_race
+	}
 }
 
 # Above this the AI trims its arsenal back to what it wants. Scope: country
