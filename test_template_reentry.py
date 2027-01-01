@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import re
 import sys
 import tempfile
 import unittest
@@ -21,8 +22,8 @@ ENGAGED = "te_engaged = {\n\tset_variable = a_$N$\n\tte_each = { DO = add }\n}\n
 ADD = "te_add = {\n\tset_variable = b_$N$\n}\n"
 
 
-def loops(effects: str, events: str = "", triggers: str = "", plain: bool = False) -> dict:
-    return tr.Templates({EFFECTS: effects, EVENTS: events, TRIGGERS: triggers}).loops(plain)
+def loops(effects: str, events: str = "", triggers: str = "") -> dict:
+    return tr.Templates({EFFECTS: effects, EVENTS: events, TRIGGERS: triggers}).loops()
 
 
 class LoopTest(unittest.TestCase):
@@ -49,13 +50,38 @@ class LoopTest(unittest.TestCase):
     def test_triggers(self):
         self.assertIn("te_t", loops("", triggers="te_t = { var:$N$ = 1 NOT = { te_t = { N = b } } }\n"))
 
-    def test_a_loop_through_an_effect_without_parameters_is_told_apart(self):
-        script = "te_a = { set_variable = $N$ te_plain = yes }\nte_plain = { te_a = { N = 2 } }\n"
-        self.assertEqual(loops(script), {})
-        self.assertIn("te_a", loops(script, plain=True))
+    def test_a_loop_through_an_effect_without_parameters(self):
+        self.assertIn("te_a", loops("te_a = { set_variable = $N$ te_plain = yes }\nte_plain = { te_a = { N = 2 } }\n"))
+
+    def test_a_variable_that_shares_an_effects_name_is_no_call(self):
+        self.assertEqual(loops("te_a = { set_variable = { name = te_plain value = $N$ } }\nte_plain = { te_a = { N = 2 } }\n"), {})
 
     def test_a_comment_is_not_a_call(self):
         self.assertEqual(loops("te_r = {\n\tset_variable = a_$N$ # te_r = { N = 2 }\n}\n"), {})
+
+
+class WrittenOutTest(unittest.TestCase):
+    """The passes written out to end a loop still run every unit their dispatcher does."""
+
+    # the dispatcher and the call it would make, the pass written out, the file that writes it out
+    PASSES = (
+        ("sr_bt_each_unit", "sr_bt_$DO$", "sr_bt_add_engaged", "sr_fleet_combat_effects.txt"),
+        ("sr_bt_each_unit", "sr_bt_$DO$", "sr_bt_add_fire", "sr_fleet_combat_effects.txt"),
+        ("sr_fl_each_slot", "sr_fl_$DO$_at", "sr_fl_note_at", "sr_fleet_effects.txt"),
+        ("te_pa_gen_ma_each_slot", "$DO$", "te_pa_org_slot_guard_one", "te_pa_org_slot_effects.txt"),
+        ("te_pa_gen_ma_each_slot", "$DO$", "te_pa_org_selfcheck_slots_waiting", "te_pa_org_slot_effects.txt"),
+    )
+
+    def test_same_units_in_the_same_order(self):
+        folder = ROOT / "common/scripted_effects"
+        everything = "\n".join(p.read_text(encoding="utf-8-sig") for p in sorted(folder.glob("*.txt")))
+        for dispatcher, call, effect, file in self.PASSES:
+            with self.subTest(effect=effect):
+                body = re.search(rf"^{dispatcher} = \{{\n(.*?)^\}}", everything, re.M | re.S).group(1)
+                units = re.findall(rf"{re.escape(call)} = \{{ N = (\w+) \}}", body)
+                out = re.findall(rf"\b{effect} = \{{ N = (\w+) \}}", (folder / file).read_text(encoding="utf-8-sig"))
+                self.assertGreater(len(units), 1)
+                self.assertEqual(out, units)
 
 
 class CheckTest(unittest.TestCase):

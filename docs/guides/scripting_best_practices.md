@@ -7039,14 +7039,14 @@ call with its arguments in place, and preflight's `template-reentry` fails on a 
 
 **What it may explain (inferred, not shown).** Most builds with the loop loaded. If the copies `engaged` needs happen to
 be built first, nothing waits, so the order of building would decide, and any effect added anywhere could change it.
-The loop was the only one in the mod, its two starts and vanilla, and it came in on 2026-11-25 (#2069), five days
+This was the only loop from copy to copy in the mod, its two starts and vanilla, and it came in on 2026-11-25 (#2069), five days
 before the first of the hangs in the next section and the ones after it. So the line at 8,190 effects, the
 expanded-size theory and the corporate colonies may all be this one fault. Keep those budgets until a build past one
 of them has loaded several times without the loop.
 
-**Not known: a loop through an effect without parameters.** `--all` lists four (`sr_fl_each_slot` by way of
-`sr_loc_rebuild`, `sr_site_by_key`, `te_pa_gen_ma_each_slot`, and `te_modern_start_supply` in the 2026 start). They are
-the next suspects if a build without the loop above hangs.
+**A loop through an effect without parameters is not known to hang.** The stuck process doesn't say either way. Three stood
+in the mod, and are written out as well, to be safe: `sr_fl_each_slot` by way of `sr_loc_rebuild`, `sr_site_by_key` by way
+of `sr_site_sync`, and `te_pa_gen_ma_each_slot` by way of `te_pa_org_slot_guard` and a self-check. The check fails on these too.
 
 ## The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects (1.15.2 and 1.15.3)
 
