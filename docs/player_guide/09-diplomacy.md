@@ -859,7 +859,8 @@ the others enough may leave. An outsider to the circle can still apply, but the
 members are much less likely to have it.
 
 Two countries can't join the same organization while one has an embargo on the
-other. If the embargo comes later, an AI member under it soon leaves. An
+other. If the embargo comes later, an AI member under it soon leaves. The Red
+Cross, the collider and the fusion reactor are open to both all the same. An
 organization's page lists the members an embargo stands between you and.
 
 ### Rules of an organization

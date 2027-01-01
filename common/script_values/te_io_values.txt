@@ -862,7 +862,7 @@ te_io_why_agency = {
 			}
 		}
 		else_if = {
-			limit = { te_io_sa_next_room < 0 }
+			limit = { te_io_sa_next_room_with < 0 }
 			add = 20
 		}
 		else_if = {
@@ -1575,7 +1575,12 @@ te_io_duty = {
 # What it adds to the chance of an answer. Scope: country, with scope:te_io_o.
 te_io_duty_chance = {
 	value = 0
+	# No rule moves one that has suspended its duty: what it thinks of the two decides.
 	if = {
+		limit = { te_io_unsworn = yes }
+		value = 0
+	}
+	else_if = {
 		limit = { scope:te_io_o.var:te_io_u_5 = 1 }
 		value = -10
 	}

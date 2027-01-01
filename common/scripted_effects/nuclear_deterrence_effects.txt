@@ -2560,6 +2560,10 @@ nd_answer_warning = {
 		limit = { has_variable = nd_warning_alerted }
 		remove_variable = nd_warning_alerted
 	}
+	if = {
+		limit = { has_variable = nd_warning_over }
+		remove_variable = nd_warning_over
+	}
 	# Who decides (§8.1). Under launch on warning — or delegated authority
 	# in a war with the suspect — the warning reaches the launch crews
 	# before it reaches the government, and the outcome is rolled with no
@@ -2664,9 +2668,9 @@ nd_true_warning_losses = {
 				nd_warning_cause_is = { C = 9 }
 				var:nd_warning_launched = 0
 				has_variable = nd_warning_at_risk
-				has_variable = nuked_by_country
-				var:nuked_by_country ?= scope:nd_incoming_launcher
 			}
+			# This strike hit: nuked_by_country may be an earlier one's.
+			var:nd_strike_hit_today ?= scope:nd_incoming_victim
 		}
 		scope:nd_incoming_victim = {
 			if = {
@@ -3197,6 +3201,8 @@ nd_record_nuclear_use = {
 				}
 			}
 			remove_variable = nd_strike_landed
+			# For nd_true_warning_losses, which runs after this.
+			set_variable = { name = nd_strike_hit_today value = $VICTIM$ days = 1 }
 		}
 		# The victim's guarantors are asked whether they will honour it — or,
 		# if the victim struck first, whether they will answer for it

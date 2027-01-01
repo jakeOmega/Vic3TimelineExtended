@@ -699,6 +699,46 @@
   "en": "No Box for the Mill",
   "zh": "没有填工厂的那一栏"
  },
+ "amendment_petition_events.33.a": {
+  "en": "The party will appoint their leaders.",
+  "zh": "由党任命他们的领导人。"
+ },
+ "amendment_petition_events.33.b": {
+  "en": "The unions may keep the leaders they have.",
+  "zh": "工会可以保留现有的领导人。"
+ },
+ "amendment_petition_events.33.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_unions_ig').GetName] are less content with the government than the party that runs it. The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] blame the unions' officials, who owe their posts to their members. They ask for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] under which the ruling party appoints the unions' leaders.",
+  "zh": "[SCOPE.gsInterestGroup('petition_unions_ig').GetName]对政府的满意程度不如执政党。[SCOPE.gsInterestGroup('petition_sponsor_ig').GetName]归咎于工会干部，他们的职位是由会员给的。他们要求对[SCOPE.sLaw('petition_law').GetName]增添一项[concept_amendment]，由执政党任命工会领导人。"
+ },
+ "amendment_petition_events.33.f": {
+  "en": "Instructions to newly appointed union officials:\\n\\n1. Hold a meeting in every workshop once a month. Attendance is to be recorded.\\n2. Explain the government's production targets before taking questions.\\n3. Complaints about housing, meals and safety are to be written down and passed to the works manager.\\n4. Complaints about wages are to be passed to the party committee, with the name of the person who raised them.\\n5. Keep the dues and the welfare fund in separate accounts. Both will be audited.",
+  "zh": "新任工会干部须知：\\n\\n1. 每月在每个车间召开一次会议。出席情况应予记录。\\n2. 在接受提问之前，先解释政府的生产指标。\\n3. 有关住房、伙食和安全的意见应记录下来，转交厂长。\\n4. 有关工资的意见应连同提出者姓名一并转交党委。\\n5. 会费与福利基金分账记账。两者都将接受审计。"
+ },
+ "amendment_petition_events.33.t": {
+  "en": "One Party, One Union",
+  "zh": "一党一工会"
+ },
+ "amendment_petition_events.34.a": {
+  "en": "Write them into law.",
+  "zh": "写入法律。"
+ },
+ "amendment_petition_events.34.b": {
+  "en": "The government should be free to lift them.",
+  "zh": "政府应当能自由解除它们。"
+ },
+ "amendment_petition_events.34.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have petitioned for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] that would write our foreign sanctions into law. They have stood for more than five years as orders of the government, and the petitioners fear that a later one will trade them away. Once they are law, no government could lift them without repealing the amendment first. The manufacturers answer that we would be tied to them long after anybody remembers what they were for.",
+  "zh": "[SCOPE.gsInterestGroup('petition_sponsor_ig').GetName]请愿要求对[SCOPE.sLaw('petition_law').GetName]增添一项[concept_amendment]，将我们对外国的制裁写入法律。这些制裁作为政府命令已实行五年以上，请愿者担心日后某届政府会拿它们做交易。一旦成为法律，任何政府都必须先废除该修正案才能解除制裁。制造商们则回应说，这会把我们绑在它们身上很久，久到没人记得当初为何而设。"
+ },
+ "amendment_petition_events.34.f": {
+  "en": "Question: If the other side does everything we asked, what happens then?\\n\\nAnswer: The act would still be in force.\\n\\nQuestion: So we would have to make another law.\\n\\nAnswer: To repeal it, yes. That is how it has been drafted.\\n\\nQuestion: And if nobody can be brought to repeal it?\\n\\nAnswer: Then the sanctions continue.",
+  "zh": "问：如果对方做到了我们要求的一切，那会怎样？\\n\\n答：法案仍然有效。\\n\\n问：那我们就得另立一部法律。\\n\\n答：是的，要废除它就得如此。当初就是这么起草的。\\n\\n问：要是没人肯出面废除呢？\\n\\n答：那么制裁就继续下去。"
+ },
+ "amendment_petition_events.34.t": {
+  "en": "So That It Stays",
+  "zh": "使之长存"
+ },
  "amendment_petition_events.4.a": {
   "en": "In hard times, the nation needs its champions whole.",
   "zh": "艰难时世里，国家需要它的龙头企业完整无缺。"
@@ -5756,8 +5796,8 @@
   "zh": "我们正在进行的独立战争不足三场，这是我们能同时进行的上限。一场结束后，我们就可以为下一块宣布独立的领地而战"
  },
  "decolonization_events.70.c_tt": {
-  "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. The next day they open a [concept_diplomatic_play] against us, and some three weeks later we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
-  "zh": "#header 独立战争#!\\n叛乱者组成国家，拥有该领地以及我们毗邻的、其民众聚居的每个地区。次日，他们对我们发起[concept_diplomatic_play]，大约三周后，我们为夺回它而开战。占领他们的土地并不能结束战争：他们必须投降，否则和平协议会让他们获得自由。战争每个月都会消耗[concept_colonial_stability]，战争持续越久，我们的[concept_legitimacy]下降越多，列强也会选边站队。获胜，则领地重归我们所有并安定十年。战败，则它将以最糟的条件离去。"
+  "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. They raise an army, and the next day we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
+  "zh": "#header 独立战争#!\\n叛乱者组成国家，拥有该领地以及我们毗邻的、其民众聚居的每个地区。他们组建军队，次日我们便为夺回它而开战。占领他们的土地并不能结束战争：他们必须投降，否则和平协议会让他们获得自由。战争每个月都会消耗[concept_colonial_stability]，战争持续越久，我们的[concept_legitimacy]下降越多，列强也会选边站队。获胜，则领地重归我们所有并安定十年。战败，则它将以最糟的条件离去。"
  },
  "decolonization_events.70.d": {
   "en": "A congress in [SCOPE.sState('decol_iw_territory').GetName] has declared independence and named a provisional government. [SCOPE.sCulture('decol_iw_culture').GetName] fighters hold the countryside outside our garrison towns, and the congress has sent word to our capital that it will discuss the date of our withdrawal and nothing else.\\n\\nWe can let it go, negotiate the handover with those who signed the declaration, or send the army to put it down.",
@@ -8850,6 +8890,26 @@
  "extra_law_events.96.t": {
   "en": "A Schedule of Qualifying Property",
   "zh": "合格财产清单"
+ },
+ "extra_law_events.97.a": {
+  "en": "The party will draw up the list.",
+  "zh": "由党拟定名单。"
+ },
+ "extra_law_events.97.b": {
+  "en": "Let the members choose their own delegates.",
+  "zh": "让会员自己推选代表。"
+ },
+ "extra_law_events.97.d": {
+  "en": "The new law places the unions under the state, but it doesn't say who will lead them. The [SCOPE.gsInterestGroup('party_ig').GetName] want an [concept_amendment] under which the ruling party appoints every union official, from the national board down to the workshop delegate. The [SCOPE.gsInterestGroup('unions_ig').GetName] want their members to go on choosing their own.",
+  "zh": "新法律将工会置于国家之下，但没有说明由谁来领导它们。[SCOPE.gsInterestGroup('party_ig').GetName]要求增添一项[concept_amendment]，由执政党任命从全国理事会到车间代表的每一位工会干部。[SCOPE.gsInterestGroup('unions_ig').GetName]则要求会员继续自己推选。"
+ },
+ "extra_law_events.97.f": {
+  "en": "The branch secretary read out the names of the new committee, and those present were asked to raise their hands. A woman at the back said that she did not know the third man.\\n\\n\\\"He comes from the district office,\\\" said the secretary.\\n\\n\\\"Which shop did he work in?\\\"\\n\\nThe secretary looked through the papers and could not find it. He wrote down the question and her name, and asked for the hands again.",
+  "zh": "支部书记宣读了新委员会的名单，请在场者举手表决。后排一位妇女说她不认识第三个人。\\n\\n“他是从区办事处来的，”书记说。\\n\\n“他在哪个车间干过？”\\n\\n书记翻遍了文件也没找到。他记下了这个问题和她的名字，然后请大家再举一次手。"
+ },
+ "extra_law_events.97.t": {
+  "en": "The Names on the List",
+  "zh": "名单上的名字"
  },
  "forced_law_through_event": {
   "en": "Authority Spent Bypassing Procedure",
@@ -13243,6 +13303,10 @@
   "en": "Seize it and start building",
   "zh": "抓住机遇并开工建造"
  },
+ "monument_events.21.d": {
+  "en": "Seize it, build it and dedicate it when ready",
+  "zh": "夺过来，建成它，就绪后献礼"
+ },
  "monument_events.21.d_centenary": {
   "en": "[ROOT.GetCountry.GetCustom('gm_com_centenary_years')] years have passed since [ROOT.GetCountry.GetName] was founded, and the [SCOPE.gsInterestGroup('gm_com_ig_scope').GetName] want the anniversary marked: [ROOT.GetCountry.GetCustom('gm_com_form_phrase')] To the Nation in [SCOPE.sState('gm_com_where').GetNameNoFormatting], raised within [ROOT.GetCountry.GetCustom('gm_com_time_words')].",
   "zh": "[ROOT.GetCountry.GetName]建国已有[ROOT.GetCountry.GetCustom('gm_com_centenary_years')]年，[SCOPE.gsInterestGroup('gm_com_ig_scope').GetName]希望纪念这一周年：在[SCOPE.sState('gm_com_where').GetNameNoFormatting]建[ROOT.GetCountry.GetCustom('gm_com_form_phrase')]献给国家，须在[ROOT.GetCountry.GetCustom('gm_com_time_words')]内建成。"
@@ -15368,8 +15432,8 @@
   "zh": "相信值班军官。我们等待第二次确认。"
  },
  "nuclear_incident.1.a.tt": {
-  "en": "Nothing is launched; the inquiry into the warning follows in a few days.",
-  "zh": "不发射任何武器；几天后将对这一警告展开调查。"
+  "en": "Nothing is launched. In a few days we will know what the warning was. If it was true, their strike lands.",
+  "zh": "不发射任何武器。几天后我们就会知道那则警告究竟是什么。如果警告属实，他们的打击就会落下。"
  },
  "nuclear_incident.1.b": {
   "en": "Put the forces on alert, and let them see that we are ready.",
@@ -16924,16 +16988,12 @@
   "zh": "让我们的规划人员弄清这对我们意味着什么。"
  },
  "nuclear_weapon_events.35.d_own": {
-  "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program's focus returns to warheads. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
-  "zh": "我们的首批洲际导弹已进入发射井。从中发射的弹头可以抵达世界上任何一个国家，而弹头部署在发射井中，使我们的武库在首轮打击中更难被摧毁。该计划的重心重新回到弹头上。我们的对手、邻国以及一切被认为拥有核武器的国家，将在一周之内得知这些导弹的消息。"
- },
- "nuclear_weapon_events.35.d_own_held": {
-  "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program's focus returns to warheads, but while our arsenal is at its ceiling the program builds none. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
-  "zh": "我们的首批洲际导弹已进入发射井。从中发射的弹头可以抵达世界上任何一个国家，而弹头部署在发射井中，使我们的武库在首轮打击中更难被摧毁。该计划的重心重新回到弹头上，但只要我们的武库已达上限，该计划就不会再制造弹头。我们的对手、邻国以及一切被认为拥有核武器的国家，将在一周之内得知这些导弹的消息。"
+  "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program is free for another project. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
+  "zh": "我们的首批洲际导弹已进入发射井。从中发射的弹头可以抵达世界上任何一个国家，而弹头部署在发射井中，使我们的武库在首轮打击中更难被摧毁。该计划可以转向另一个项目了。我们的对手、邻国以及一切被认为拥有核武器的国家，将在一周之内得知这些导弹的消息。"
  },
  "nuclear_weapon_events.35.d_own_place": {
-  "en": "Our first intercontinental missiles are built, and the silos for them are ours to site. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike, but none can fly until a [concept_missile_field] stands. The program's focus returns to warheads. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
-  "zh": "我们的第一批洲际导弹已经造好，为它们选址的发射井由我们自己决定。从其中一座发射的弹头可以抵达世界上任何国家，而弹头存放在发射井中，也使我们的武库更难在先发打击中被摧毁，但在建成[concept_missile_field]之前，没有一枚能够升空。该计划的重心回到弹头上。我们的对手、邻国，以及每一个被认为拥有核武器的国家，将在一周之内得知这些导弹的消息。"
+  "en": "Our first intercontinental missiles are built, and the silos for them are ours to site. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike, but none can fly until a [concept_missile_field] stands. The program is free for another project. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
+  "zh": "我们的第一批洲际导弹已经造好，为它们选址的发射井由我们自己决定。从其中一座发射的弹头可以抵达世界上任何国家，而弹头存放在发射井中，也使我们的武库更难在先发打击中被摧毁，但在建成[concept_missile_field]之前，没有一枚能够升空。该计划可以转向另一个项目了。我们的对手、邻国，以及每一个被认为拥有核武器的国家，将在一周之内得知这些导弹的消息。"
  },
  "nuclear_weapon_events.35.d_world": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put intercontinental missiles in silos. A warhead launched from one can reach any country in the world, ours among them, and with warheads in silos its arsenal is harder to destroy in a first strike.",
@@ -16960,12 +17020,8 @@
   "zh": "问问我们的规划人员，来自海上的导弹对我们意味着什么。"
  },
  "nuclear_weapon_events.36.d_own": {
-  "en": "Our first missile submarines have left port. From the sea a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal to find and destroy. The boats add to our upkeep and need a coastal state of ours to sail from. The program's focus returns to warheads, and our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the submarines within a week.",
-  "zh": "我们的首批导弹潜艇已驶离港口。从海上发射的弹头可以抵达世界上任何一个沿海地区，而在巡逻中的潜艇是武库中最难被发现和摧毁的部分。这些潜艇会增加我们的维持费用，并且需要我们的一个沿海地区作为出航基地。该计划的重心重新回到弹头上，而我们的对手、邻国以及一切被认为拥有核武器的国家，将在一周之内得知这些潜艇的消息。"
- },
- "nuclear_weapon_events.36.d_own_held": {
-  "en": "Our first missile submarines have left port. From the sea a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal to find and destroy. The boats add to our upkeep and need a coastal state of ours to sail from. The program's focus returns to warheads, but while our arsenal is at its ceiling the program builds none. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the submarines within a week.",
-  "zh": "我们的首批导弹潜艇已驶离港口。从海上发射的弹头可以抵达世界上任何一个沿海地区，而在巡逻中的潜艇是武库中最难被发现和摧毁的部分。这些潜艇会增加我们的维持费用，并且需要我们的一个沿海地区作为出航基地。该计划的重心重新回到弹头上，但只要我们的武库已达上限，该计划就不会再制造弹头。我们的对手、邻国以及一切被认为拥有核武器的国家，将在一周之内得知这些潜艇的消息。"
+  "en": "Our first missile submarines have left port. From the sea a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal to find and destroy. The boats add to our upkeep and need a coastal state of ours to sail from. The program is free for another project. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the submarines within a week.",
+  "zh": "我们的首批导弹潜艇已驶离港口。从海上发射的弹头可以抵达世界上任何一个沿海地区，而在巡逻中的潜艇是武库中最难被发现和摧毁的部分。这些潜艇会增加我们的维持费用，并且需要我们的一个沿海地区作为出航基地。该计划可以转向另一个项目了。我们的对手、邻国以及一切被认为拥有核武器的国家，将在一周之内得知这些潜艇的消息。"
  },
  "nuclear_weapon_events.36.d_world": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has sent its first missile submarines to sea. From there a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal for an enemy to find and destroy.",
@@ -16978,6 +17034,34 @@
  "nuclear_weapon_events.36.t": {
   "en": "Submarines at Sea",
   "zh": "出海的潜艇"
+ },
+ "nuclear_weapon_events.37.a": {
+  "en": "Refit the warheads we have.",
+  "zh": "改装我们现有的弹头。"
+ },
+ "nuclear_weapon_events.37.b": {
+  "en": "Ask our own scientists what it would take.",
+  "zh": "问问我国的科学家需要什么条件。"
+ },
+ "nuclear_weapon_events.37.d_own": {
+  "en": "Our [concept_nuclear_program] has set off its first hydrogen bomb. In the new design a small plutonium charge sets off a second stage of light elements, so a warhead takes 40% of the plutonium it took before. Our $building_te_plutonium_works$ can now build and keep more than twice as many. The warheads are also lighter, and an ICBM to carry one takes half the work. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the test within a week.",
+  "zh": "我们的[concept_nuclear_program]引爆了首枚氢弹。在新设计中，少量钚装药引爆由轻元素构成的第二级，因此每枚弹头所需的钚只有以前的40%。如今我国的$building_te_plutonium_works$能够制造并维持两倍以上的弹头。弹头也更轻，搭载它的洲际导弹所需的工作量减半。我们的对手、邻国以及一切被认为拥有核武器的国家，将在一周之内得知这次试验的消息。"
+ },
+ "nuclear_weapon_events.37.d_world": {
+  "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has set off a hydrogen bomb. A warhead of this kind takes less than half the plutonium of the older design, so its arsenal can now grow more than twice as fast. The warheads are also light enough to make missiles easier to build.",
+  "zh": "[SCOPE.sCountry('nd_leg_fielder').GetName]引爆了一枚氢弹。这种弹头所需的钚不到旧式设计的一半，因此其武库如今的增长速度可以快上一倍以上。弹头还足够轻，使导弹更容易制造。"
+ },
+ "nuclear_weapon_events.37.f_own": {
+  "en": "The countdown was read over loudspeakers to men lying face down with their backs to the site. When the light had passed they were told to stand and turn around. The cloud kept widening for the next hour, and the ships' cooks brought coffee up on deck. The instrument crews logged the readings from each station in turn, and two stations did not answer.",
+  "zh": "倒计时通过扩音器念给背对爆心、俯卧在地的人们听。强光过后，他们被告知起身转过来。此后一个钟头里，蘑菇云不断扩大，舰上的炊事兵把咖啡端上了甲板。仪器组依次记录各观测站的读数，有两个观测站没有回应。"
+ },
+ "nuclear_weapon_events.37.f_world": {
+  "en": "Seismographs in four countries recorded the shock within the same quarter hour. Aircraft with paper filters under their wings were sent downwind to collect dust, and the filters went to a laboratory in sealed tins. The chemists' report, two pages long, lists the elements they found and names the only process that makes all of them together.",
+  "zh": "四个国家的地震仪在同一刻钟内记录到了冲击波。机翼下装有滤纸的飞机被派往下风处收集尘埃，滤纸装在密封的铁罐里送进实验室。化学家们两页长的报告列出了他们找到的元素，并指出了唯一能同时产生所有这些元素的过程。"
+ },
+ "nuclear_weapon_events.37.t": {
+  "en": "The Hydrogen Bomb",
+  "zh": "氢弹"
  },
  "nuclear_weapon_events.4.a": {
   "en": "We must strengthen our resolve and prepare for what comes next.",
@@ -23936,8 +24020,8 @@
   "zh": "我国多数火柴用白磷做头，随便哪面墙上一划就着，价钱几乎等于白给。蘸火柴头的工人吸入磷烟，几年之后牙齿松动，颌骨腐烂。医生们请我们下令禁用。有一种较安全的磷，但用它做的火柴更贵，而且只能在盒子上划着。厂主们提出以盥洗室和牙医代替。"
  },
  "te_annals.8.f": {
-  "en": "\\\"They look at our teeth on the first Monday. If you have a bad one you're sent home until it is out, without pay, so we don't say. My sister had a toothache in March. By summer she kept a scarf round her face, and nobody would sit by her at table because of the smell. At night, when she took it off, her chin shone a little. I thought it was the lamp.\\\"",
-  "zh": "“每月头一个星期一他们查牙。要是有颗坏牙，就打发你回家，拔了才许回来，没有工钱，所以我们都不吭声。我姐姐三月里牙疼。到了夏天，她脸上总裹着围巾，因为那股味道，吃饭时没人肯挨着她坐。夜里她解下围巾，下巴微微发亮。我还以为是灯光。”"
+  "en": "\\\"They look at our teeth on the first Monday. If you have a bad one you're sent home until it is out, without pay, so we don't say. My sister had a toothache in March. By summer she kept a scarf around her face, and nobody would sit by her at table because of the smell. At night, when she took it off, her chin shone a little. I thought it was the lamp.\\\"",
+  "zh": "“每月第一个星期一他们查我们的牙。要是有颗坏牙，就打发你回家，直到拔掉为止，没有工钱，所以我们不说。我姐姐三月里牙疼。到了夏天她脸上总围着围巾，吃饭时因为那股味儿没人肯挨着她坐。晚上摘下围巾，她的下巴微微发亮。我还以为是灯光。”"
  },
  "te_annals.8.t": {
   "en": "The Match Factory",
@@ -24022,6 +24106,18 @@
  "te_aw.2.t": {
   "en": "What the Photographs Show",
   "zh": "照片里的景象"
+ },
+ "te_aw.6.d": {
+  "en": "Bombs from [SCOPE.sCountry('te_aw_a').GetName] have hit the reactors in [SCOPE.sState('te_aw_rx_state').GetName] and broken one of them open. The fire is carrying radioactive smoke over the towns downwind while the raids go on.\\n\\nOther reactors within reach of the enemy's bombers can be shut down from the Air War tab.",
+  "zh": "来自[SCOPE.sCountry('te_aw_a').GetName]的炸弹击中了[SCOPE.sState('te_aw_rx_state').GetName]的反应堆，并炸开了其中一座。空袭仍在继续，大火正把放射性烟雾带向下风处的城镇。\\n\\n敌方轰炸机打击范围内的其他反应堆可以在空中战争页签中关停。"
+ },
+ "te_aw.6.f": {
+  "en": "The shift foreman wrote his report on the back of a delivery note, because the office was gone.\\n\\n\\\"Two bombs in the yard, one through the turbine hall. Pumps lost at 3:12. We ran hoses from the river until the river pump went too. I have sent the young ones home. Eleven of us are staying. Please tell the fire brigades from town that they must not come in their ordinary coats.\\\"",
+  "zh": "值班工长把报告写在一张送货单背面，因为办公室已经没了。\\n\\n“院子里落了两枚炸弹，一枚穿过了汽轮机厂房。3点12分水泵失灵。我们从河里接水管，直到河边的水泵也坏了。年轻人我已经打发回家。我们十一个人留下。请告诉城里的消防队，千万不要穿平时的外套来。”"
+ },
+ "te_aw.6.t": {
+  "en": "The Roof of Unit Two",
+  "zh": "二号机组的屋顶"
  },
  "te_cc.1.a": {
   "en": "Pay its creditors.",
@@ -24236,16 +24332,16 @@
   "zh": "待所有必须同意的盟友都表示同意后，战争即告结束。我们的战争目标一个也不会强制执行，我们占领的土地归还原主，我们失去的土地也一样归还，并与每个交战国开始为期[GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0]个月的[concept_truce]。"
  },
  "te_cfl.13.b": {
-  "en": "No. We have war aims of our own.",
-  "zh": "不。我们有自己的战争目标。"
+  "en": "No. We didn't fight this war to go home with nothing.",
+  "zh": "不。我们打这场仗不是为了空手而归。"
  },
  "te_cfl.13.b_tt": {
   "en": "The war goes on, and [SCOPE.sCountry('te_cfl_us').GetName] and [SCOPE.sCountry('te_cfl_enemy').GetName] can't offer each other an armistice for six months.",
   "zh": "战争继续，[SCOPE.sCountry('te_cfl_us').GetName]与[SCOPE.sCountry('te_cfl_enemy').GetName]在六个月内不能向对方提出停战。"
  },
  "te_cfl.13.d": {
-  "en": "[SCOPE.sCountry('te_cfl_us').GetName] has agreed with [SCOPE.sCountry('te_cfl_enemy').GetName] to stop the war where the armies stand. Each of the two would keep the land it held of the other when they agreed. They can't sign without us, because we fight beside [SCOPE.sCountry('te_cfl_us').GetName] for war aims of our own, and nothing in the paper mentions those. We have a month to answer.",
-  "zh": "[SCOPE.sCountry('te_cfl_us').GetName]已同意与[SCOPE.sCountry('te_cfl_enemy').GetName]在两军现所在之处停战。两国各自保有达成一致时所占的对方土地。没有我们，他们无法签字，因为我们为了自己的战争目标与[SCOPE.sCountry('te_cfl_us').GetName]并肩作战，而那份文件对此只字未提。我们有一个月的时间答复。"
+  "en": "[SCOPE.sCountry('te_cfl_us').GetName] has agreed with [SCOPE.sCountry('te_cfl_enemy').GetName] to stop the war where the armies stand. Each of the two would keep the land it held of the other when they agreed. They can't sign without us, because much of the fighting on the side of [SCOPE.sCountry('te_cfl_us').GetName] is ours, and nothing in the paper says what we get for it. We have a month to answer.",
+  "zh": "[SCOPE.sCountry('te_cfl_us').GetName]已同意与[SCOPE.sCountry('te_cfl_enemy').GetName]在两军现所在之处停战。两国各自保有达成一致时所占的对方土地。没有我们，他们无法签字，因为[SCOPE.sCountry('te_cfl_us').GetName]一方的战斗有很大一部分是我们打的，而那份文件对我们能得到什么只字未提。我们有一个月的时间答复。"
  },
  "te_cfl.13.f": {
   "en": "The draft had one line at the bottom for our signature. The others had two each, one for the government and one for the army.\\n\\n\\\"Who wrote this?\\\" the general asked.\\n\\n\\\"They did, together. We were sent the fair copy.\\\"\\n\\n\\\"Is there a map with it?\\\"\\n\\nThe secretary unfolded the map and held down the corners. The general found the place where our own troops were and put a finger on it. The line on the map ran some way off, between the other two armies.\\n\\n\\\"There is a note about us on the back,\\\" the secretary said. \\\"It says that our troops go home by the road they came on.\\\"",
@@ -24268,8 +24364,8 @@
   "zh": "给他们官署、印信和我们的保护。"
  },
  "te_cfl.2.b_tt": {
-  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that taking those states cost us.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
-  "zh": "我们占取的地区中，属于[SCOPE.sCountry('te_cfl_them').GetName]人民的[Concept('concept_homeland','$concept_homelands|q$')]的部分将自成一国，成为我们的[concept_puppet]。我们保有占取的其他土地。占取这些地区让我们背负的[concept_infamy]可收回一半。\\n停火线随后位于这个新国家与[SCOPE.sCountry('te_cfl_them').GetName]之间，后者可以要求我们放弃傀儡国。"
+  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that the armistice cost us for those states.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
+  "zh": "我们占取的地区中，属于[SCOPE.sCountry('te_cfl_them').GetName]人民的[Concept('concept_homeland','$concept_homelands|q$')]的部分将自成一国，成为我们的[concept_puppet]。我们保有占取的其他土地。停战协定让我们因这些地区背负的[concept_infamy]可收回一半。\\n停火线随后位于这个新国家与[SCOPE.sCountry('te_cfl_them').GetName]之间，后者可以要求我们放弃傀儡国。"
  },
  "te_cfl.2.d": {
   "en": "Our army governs the land that it took from [SCOPE.sCountry('te_cfl_them').GetName]. A group of politicians from that land has come to us. They offer to form a government of their own, which would claim to speak for their whole people and would look to us for protection. [SCOPE.sCountry('te_cfl_them').GetName] calls them traitors.",
@@ -24512,8 +24608,8 @@
   "zh": "把其余的人找出来。其他一切照旧。"
  },
  "te_ct.1.c_tt": {
-  "en": "For a year:\\n[concept_te_ct_foil]: #G +10%#!\\nAuthority held by our [concept_te_ct_doctrine]: #R +20#!\\nCost of our [concept_te_ct_doctrine]: #R +£[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_cost_level_week')|K]#! a week",
-  "zh": "一年内：\\n[concept_te_ct_foil]：#G +10%#!\\n[concept_te_ct_doctrine]占用的权威力：#R +20#!\\n[concept_te_ct_doctrine]的花费：每周#R +£[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_cost_level_week')|K]#!"
+  "en": "For a year:\\n[concept_te_ct_foil]: #G +10%#!\\nAuthority held by our [concept_te_ct_doctrine]: #R +20#!\\n[concept_bureaucracy] taken by our [concept_te_ct_doctrine]: #R +[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_bur_level')|0]#!",
+  "zh": "一年内：\\n[concept_te_ct_foil]：#G +10%#!\\n[concept_te_ct_doctrine]占用的权威力：#R +20#!\\n[concept_te_ct_doctrine]耗用的[concept_bureaucracy]：#R +[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_bur_level')|0]#!"
  },
  "te_ct.1.d": {
   "en": "There has been an attack in [SCOPE.sState('te_ct_state').GetName]. People are dead and more are injured. The officers who reached the place first believe it was the work of [ROOT.GetCountry.GetCustom('te_ct_cause_cell')], acting without orders from any larger organization. The government is expected to speak before the day is out, and the ministers do not agree on what it should say.",
@@ -25404,8 +25500,8 @@
   "zh": "经费2——专业化"
  },
  "te_debug_covert.1.d": {
-  "en": "Console-only shortcuts for testing the covert-warfare command center. None of these can happen in normal play.\\n\\nEach option puts funding at an exact level and reapplies everything that depends on it, so the ladder row, the weekly cost, the counterintelligence bonus and the detection factors should all move in the same instant.\\n\\n#R Level 0 stands every running operation down#! - each pact's requirement to maintain fails at its next evaluation.",
-  "zh": "仅限控制台的快捷方式，用于测试隐秘战争指挥中心。这些情形在正常游戏中都不会发生。\\n\\n每个选项都会把经费设为确切的等级，并重新应用一切取决于它的内容，因此梯级行、每周成本、反间谍加成和侦测系数应当在同一时刻一起变化。\\n\\n#R 等级0会让所有正在进行的行动全部停止#!——每份条约的维持要求将在下一次评估时失败。"
+  "en": "Console-only shortcuts for testing the covert-warfare command center. None of these can happen in normal play.\\n\\nEach option puts funding at an exact level and reapplies everything that depends on it, so the ladder row, the bureaucracy it costs, the counterintelligence bonus and the detection factors should all move in the same instant.\\n\\n#R Level 0 stands every running operation down#! - each pact's requirement to maintain fails at its next evaluation.",
+  "zh": "仅限控制台的快捷方式，用于测试隐秘战争指挥中心。这些情形在正常游戏中都不会发生。\\n\\n每个选项都会把经费设为确切的等级，并重新应用一切取决于它的内容，因此梯级行、所耗的行政力、反间谍加成和侦测系数应当在同一时刻一起变化。\\n\\n#R 等级0会让所有正在进行的行动全部停止#!——每份条约的维持要求将在下一次评估时失败。"
  },
  "te_debug_covert.1.e": {
   "en": "Funding 3 - Covert Network",
@@ -28259,6 +28355,30 @@
   "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for common defense, and asks us to take a place in it.",
   "zh": "[SCOPE.sCountry('te_io_fo').GetName]创建了一个共同防务组织，并邀请我国加入。"
  },
+ "te_io_events.1.d_jp": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] proposes to build a great work together with other countries and share what it gives by what each has paid. It asks us to take a seat and a part of the bill.",
+  "zh": "[SCOPE.sCountry('te_io_fo').GetName]提议与其他国家共同建造一项宏大工程，并按各自出资分享其成果。它邀请我国占一个席位，并分担一部分费用。"
+ },
+ "te_io_events.1.d_lg": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that share one of our laws, to win it a place in the rest of the world, and asks us to take a seat in it.",
+  "zh": "[SCOPE.sCountry('te_io_fo').GetName]创建了一个由实行我国某项法律的国家组成的联盟，旨在为这项法律在世界其他地方争得一席之地，并邀请我国占一个席位。"
+ },
+ "te_io_events.1.d_pm": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that promise to open no wars and to help settle other people's, and asks us to make the same promise.",
+  "zh": "[SCOPE.sCountry('te_io_fo').GetName]创建了一个联盟，其成员承诺不发动战争，并协助调解他国的战争，现在它请我们也作出同样的承诺。"
+ },
+ "te_io_events.1.d_rc": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a society to nurse the wounded of every army and send help wherever disaster strikes. It asks us to take a seat beside friends and rivals alike.",
+  "zh": "[SCOPE.sCountry('te_io_fo').GetName]创立了一个协会，救护各国军队的伤员，并向任何遭灾之地伸出援手。它邀请我国与朋友和对手一同列席。"
+ },
+ "te_io_events.1.d_sa": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] proposes one space program for several countries, with the bill and the glory shared by what each pays. It asks us to take a seat and close any program of our own.",
+  "zh": "[SCOPE.sCountry('te_io_fo').GetName]提议由几个国家合办一项太空计划，按各自出资分担费用、分享荣耀。它邀请我国占一个席位，并关闭我国自己的任何计划。"
+ },
+ "te_io_events.1.d_std": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a union whose members keep the same standards, and asks us to take a place in it.",
+  "zh": "[SCOPE.sCountry('te_io_fo').GetName]创建了一个成员遵守相同标准的联盟，并邀请我国加入。"
+ },
  "te_io_events.1.d_trd": {
   "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for trade among its members, and asks us to take a place in it.",
   "zh": "[SCOPE.sCountry('te_io_fo').GetName]创建了一个成员间开展贸易的组织，并邀请我国加入。"
@@ -28270,6 +28390,54 @@
  "te_io_events.1.t": {
   "en": "An Invitation to Join",
   "zh": "入会邀请"
+ },
+ "te_io_events.11.a": {
+  "en": "We back [SCOPE.sCountry('te_io_cv1').GetName].",
+  "zh": "我们支持[SCOPE.sCountry('te_io_cv1').GetName]。"
+ },
+ "te_io_events.11.b": {
+  "en": "We back [SCOPE.sCountry('te_io_cv2').GetName].",
+  "zh": "我们支持[SCOPE.sCountry('te_io_cv2').GetName]。"
+ },
+ "te_io_events.11.c": {
+  "en": "We back [SCOPE.sCountry('te_io_cv3').GetName].",
+  "zh": "我们支持[SCOPE.sCountry('te_io_cv3').GetName]。"
+ },
+ "te_io_events.11.d": {
+  "en": "An organization we belong to elects its chair next month. The three members with the most [concept_prestige] stand, and each member backs one of them. Whoever wins decides for three years which motions come to the vote.",
+  "zh": "我国所属的一个组织将在下个月选举主席。[concept_prestige]最高的三个成员参选，每个成员支持其中一个。胜者在三年内决定哪些动议付诸表决。"
+ },
+ "te_io_events.11.e": {
+  "en": "Let the others decide.",
+  "zh": "让别人去决定吧。"
+ },
+ "te_io_events.11.f": {
+  "en": "\\\"Each delegation will write one name, fold the paper once and hand it to the clerk. Papers with two names will be returned. The clerk will read the count aloud before luncheon.\\\"",
+  "zh": "“各代表团写下一个名字，把纸对折一次，交给书记员。写了两个名字的纸将被退回。书记员会在午餐前宣读计票结果。”"
+ },
+ "te_io_events.11.t": {
+  "en": "An Election for the Chair",
+  "zh": "主席选举"
+ },
+ "te_io_events.15.a": {
+  "en": "We helped put it there.",
+  "zh": "把它送上去也有我们一份力。"
+ },
+ "te_io_events.15.a_tt": {
+  "en": "We paid for and receive #v [GetPlayer.MakeScope.Var('te_io_sa_won').GetValue|0]%#! of the reward. [ROOT.GetCountry.GetCustom('te_io_sa_won_part_t')]",
+  "zh": "我们出过钱，获得奖励的#v [GetPlayer.MakeScope.Var('te_io_sa_won').GetValue|0]%#!。[ROOT.GetCountry.GetCustom('te_io_sa_won_part_t')]"
+ },
+ "te_io_events.15.d": {
+  "en": "The space agency we belong to has achieved [GetPlayer.GetCustom('te_io_sa_won_t')]. Each member shares in the honor by what it has paid.",
+  "zh": "我国所属的航天局实现了[GetPlayer.GetCustom('te_io_sa_won_t')]。每个成员按其出资分享这份荣耀。"
+ },
+ "te_io_events.15.f": {
+  "en": "In the control room a technician set out a row of small flags along the top of the console, ours among them. Nobody had asked for them.",
+  "zh": "控制室里，一名技术员沿着控制台顶端摆了一排小旗，其中就有我们的。并没有人要求他这么做。"
+ },
+ "te_io_events.15.t": {
+  "en": "A Shared Achievement",
+  "zh": "共同的成就"
  },
  "te_io_events.2.a": {
   "en": "We stand with them.",
@@ -28290,6 +28458,254 @@
  "te_io_events.2.t": {
   "en": "An Ally Calls",
   "zh": "盟友召唤"
+ },
+ "te_io_peace_events.1.a": {
+  "en": "Send the invitations.",
+  "zh": "发出邀请。"
+ },
+ "te_io_peace_events.1.b": {
+  "en": "It is not our quarrel.",
+  "zh": "这不是我们的争端。"
+ },
+ "te_io_peace_events.1.d": {
+  "en": "[SCOPE.sCountry('te_io_att').GetName] has made demands of [SCOPE.sCountry('te_io_target').GetName], and it could come to war. The members of our league for peace look to us to invite both to a congress.",
+  "zh": "[SCOPE.sCountry('te_io_att').GetName]向[SCOPE.sCountry('te_io_target').GetName]提出了要求，局势可能走向战争。我们和平联盟的成员期待我们邀请双方出席一次和平大会。"
+ },
+ "te_io_peace_events.1.f": {
+  "en": "\\\"The hall is ours from Tuesday, and the hotel will keep the two delegations on separate floors. I have written both invitations in the same words, on the same paper, so that neither can complain of the other's. They need your signature.\\\"",
+  "zh": "“大厅从星期二起归我们使用，旅馆会把两个代表团安排在不同楼层。两份邀请函我用了同样的措辞、同样的纸张，谁也别想挑对方那份的毛病。现在只差您的签名。”"
+ },
+ "te_io_peace_events.1.t": {
+  "en": "A Crisis the League Could Settle",
+  "zh": "联盟可以化解的危机"
+ },
+ "te_io_peace_events.2.a": {
+  "en": "We will take our seat at the table.",
+  "zh": "我们将在谈判桌前就座。"
+ },
+ "te_io_peace_events.2.b": {
+  "en": "We have nothing to discuss.",
+  "zh": "我们没什么可谈的。"
+ },
+ "te_io_peace_events.2.d": {
+  "en": "[SCOPE.sCountry('te_io_pm_host').GetName] invites us and [SCOPE.sCountry('te_io_pm_other').GetName] to a congress of the League for Peace. If both sides come, all demands are dropped and there is no war. If either stays away, the congress is over before it begins.",
+  "zh": "[SCOPE.sCountry('te_io_pm_host').GetName]邀请我国和[SCOPE.sCountry('te_io_pm_other').GetName]出席和平联盟的一次大会。若双方都到场，所有要求将被撤销，战争不会发生。若任何一方缺席，大会尚未开始便告结束。"
+ },
+ "te_io_peace_events.2.f": {
+  "en": "Arrangements agreed for the hall: a round table, so that nobody sits at its head. Two doors, opened at the same moment. No flags. The interpreters to be paid by the host, and to be searched by both sides.",
+  "zh": "大厅安排已议定：用圆桌，无人居于首位。两扇门同时打开。不挂旗帜。口译员由东道国付酬，并接受双方搜查。"
+ },
+ "te_io_peace_events.2.t": {
+  "en": "An Invitation to the Congress",
+  "zh": "和平大会的邀请"
+ },
+ "te_io_peace_events.3.a": {
+  "en": "So that is settled.",
+  "zh": "那么事情就这样定了。"
+ },
+ "te_io_peace_events.3.d_failed": {
+  "en": "[SCOPE.sCountry('te_io_pm_away').GetName] sent nobody to the congress, so there was nothing to settle and the crisis goes on.",
+  "zh": "[SCOPE.sCountry('te_io_pm_away').GetName]没有派任何人出席大会，于是无事可决，危机仍在继续。"
+ },
+ "te_io_peace_events.3.d_kept": {
+  "en": "Both [SCOPE.sCountry('te_io_att').GetName] and [SCOPE.sCountry('te_io_target').GetName] came to the congress. The demands are dropped, and the crisis is over.",
+  "zh": "[SCOPE.sCountry('te_io_att').GetName]和[SCOPE.sCountry('te_io_target').GetName]都出席了大会。要求被撤销，危机结束。"
+ },
+ "te_io_peace_events.3.f": {
+  "en": "The caretaker's report lists forty chairs returned to the school next door, two inkwells broken, and one pair of gloves, left on the table, which nobody has claimed.",
+  "zh": "看门人的报告列明：四十把椅子归还给了隔壁的学校，打碎墨水瓶两个，桌上还遗留一副手套，至今无人认领。"
+ },
+ "te_io_peace_events.3.t": {
+  "en": "How the Congress Ended",
+  "zh": "大会如何收场"
+ },
+ "te_io_pope_events.1.a": {
+  "en": "We back the cardinal from [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag].",
+  "zh": "我们支持来自[GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]的枢机。"
+ },
+ "te_io_pope_events.1.b": {
+  "en": "We back the cardinal from [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag].",
+  "zh": "我们支持来自[GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]的枢机。"
+ },
+ "te_io_pope_events.1.c": {
+  "en": "We back the cardinal from [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag].",
+  "zh": "我们支持来自[GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]的枢机。"
+ },
+ "te_io_pope_events.1.d": {
+  "en": "[GetPlayer.GetCustom('te_io_pe_name_t')] is dead, and the cardinals have gone in to elect the next pope. Three of them are talked of, from these countries:\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]\\n\\n[GetPlayer.GetCustom('te_io_pe_cards_t')]",
+  "zh": "[GetPlayer.GetCustom('te_io_pe_name_t')]去世了，枢机们已进入秘密会议选举下一任教宗。传言有三位人选，来自以下国家：\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]：#v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!，[GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]岁\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]：#v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!，[GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]岁\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]：#v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!，[GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]岁\\n\\n[GetPlayer.GetCustom('te_io_pe_cards_t')]"
+ },
+ "te_io_pope_events.1.e": {
+  "en": "The cardinals will decide.",
+  "zh": "让枢机们决定吧。"
+ },
+ "te_io_pope_events.1.f": {
+  "en": "Carried in through the last open door before it was bricked up:\\n\\n• Beds, iron, with one blanket each\\n• Candles, tallow, enough for ten days\\n• Ink, and paper cut to the width of a ballot\\n• Oil for the lamps, and lemons for the oldest, who takes them against his cough\\n• A stove, for burning the ballots after each count, and a bale of damp straw to go in with them when nobody has won",
+  "zh": "在最后一扇门被砖封死之前送进去的东西：\\n\\n• 铁床，每张配一条毯子\\n• 牛油蜡烛，够用十天\\n• 墨水，以及裁成选票宽度的纸\\n• 灯油，还有给最年长者的柠檬，他靠它来压咳嗽\\n• 一只炉子，每次计票后焚烧选票用，外加一捆湿稻草，在无人胜出时一并烧掉"
+ },
+ "te_io_pope_events.1.t": {
+  "en": "The Chair Is Empty",
+  "zh": "宗座空缺"
+ },
+ "te_io_pope_events.10.a": {
+  "en": "We deny everything.",
+  "zh": "我们一概否认。"
+ },
+ "te_io_pope_events.10.d": {
+  "en": "The guards searched the laundry on its way into the conclave, and found our letter in a collar. The cardinals have read it aloud to each other.",
+  "zh": "卫兵在洗好的衣物送进秘密会议途中搜查，在一个衣领里发现了我们的信。枢机们已经把它互相念过了。"
+ },
+ "te_io_pope_events.10.f": {
+  "en": "Report of the captain of the guard.\\n\\nAt six in the morning the laundry was searched, as it is every day. In the collar of one shirt was a folded paper with a foreign seal. The laundress says that she starches as her mother taught her. The paper was carried to the cardinals unopened, and the eldest read it to the rest. He was asked to read the last line again. The guard on the laundry door has been doubled, and the basket is kept as evidence.",
+  "zh": "卫队长报告。\\n\\n清晨六点，照每日惯例搜查了洗衣篮。在一件衬衫的衣领里发现一张折起的纸，上面盖着外国印章。洗衣女工说，她是照母亲教的办法上浆的。这张纸未经拆阅即送交枢机，由最年长的一位念给其他人听。有人请他把最后一行再念一遍。洗衣房门口的守卫已增加一倍，篮子作为证物扣留。"
+ },
+ "te_io_pope_events.10.t": {
+  "en": "The Message Was Found",
+  "zh": "密信被发现"
+ },
+ "te_io_pope_events.11.a": {
+  "en": "We argue for yes.",
+  "zh": "我们主张肯定。"
+ },
+ "te_io_pope_events.11.b": {
+  "en": "We argue for no.",
+  "zh": "我们主张否定。"
+ },
+ "te_io_pope_events.11.c": {
+  "en": "The cardinals will answer.",
+  "zh": "让枢机们回答吧。"
+ },
+ "te_io_pope_events.11.d": {
+  "en": "[GetPlayer.GetCustom('te_io_pe_name_t')] has called the bishops to Rome to settle one question: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! They will argue for a year. Then the cardinals vote, and the answer will hold in every Catholic country. The pope himself leans to #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. Today #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#! cardinals would say yes and #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#! no.\\n\\n[GetPlayer.GetCustom('te_io_qe_side_t')]\\n\\n[GetPlayer.GetCustom('te_io_qe_tt_t')]",
+  "zh": "[GetPlayer.GetCustom('te_io_pe_name_t')]已召集主教们前往罗马解决一个问题：#v [GetPlayer.GetCustom('te_io_qe_name_t')]#!他们将辩论一年，然后由枢机投票，答案在所有天主教国家生效。教宗本人倾向于#v [GetPlayer.GetCustom('te_io_qe_word_t')]#!。如今有#v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#!位枢机会投赞成，#v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#!位反对。\\n\\n[GetPlayer.GetCustom('te_io_qe_side_t')]\\n\\n[GetPlayer.GetCustom('te_io_qe_tt_t')]"
+ },
+ "te_io_pope_events.11.t": {
+  "en": "A Council Is Called",
+  "zh": "大公会议召开"
+ },
+ "te_io_pope_events.12.a": {
+  "en": "So it is taught.",
+  "zh": "教导便是如此。"
+ },
+ "te_io_pope_events.12.d": {
+  "en": "For a year the council argued over one question: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! Its answer is #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. The vote was #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#! for yes and #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#! for no. It will be read from every pulpit in our country on Sunday, and it holds until another pope's council says otherwise.",
+  "zh": "大公会议为一个问题辩论了一年：#v [GetPlayer.GetCustom('te_io_qe_name_t')]#!它的答案是#v [GetPlayer.GetCustom('te_io_qe_word_t')]#!。表决结果是赞成#v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#!票，反对#v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#!票。星期日我国的每一座讲坛都将宣读它，直到另一位教宗的大公会议另作结论之前，它一直有效。"
+ },
+ "te_io_pope_events.12.f": {
+  "en": "The porter found forty-one umbrellas in the cloakroom when the bishops had gone, nine pairs of spectacles and a set of teeth. He also found the papers. They were under the seats, folded small, in eleven languages that he could tell apart and some that he couldn't. He had been told to burn them. On the top one somebody had drawn a careful picture of the man who sat in front of him, asleep.",
+  "zh": "主教们走后，门房在衣帽间里找到四十一把伞、九副眼镜和一副假牙。他还找到了那些纸。它们塞在座位底下，折得很小，用的语言他能分辨出十一种，还有几种认不出来。上头吩咐他把纸烧掉。最上面那张，有人细心地画了坐在自己前面那位的睡相。"
+ },
+ "te_io_pope_events.12.t": {
+  "en": "The Council Has Answered",
+  "zh": "大公会议作出答复"
+ },
+ "te_io_pope_events.2.a": {
+  "en": "We send our congratulations.",
+  "zh": "我们致以祝贺。"
+ },
+ "te_io_pope_events.2.d": {
+  "en": "The cardinals have elected a cardinal of [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0] from [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag]. He takes the name [GetPlayer.GetCustom('te_io_pe_name_t')], and those who know him have one word for his temper: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!.",
+  "zh": "枢机们选出了一位来自[GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag]的[GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0]岁枢机。他取名号[GetPlayer.GetCustom('te_io_pe_name_t')]，熟识他的人用一个词概括他的性情：#v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!。"
+ },
+ "te_io_pope_events.2.d_cmp": {
+  "en": "The long conclave is over. Neither side could win, so the cardinals have elected a cardinal of [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0] from [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag], whom nobody had thought of. He takes the name [GetPlayer.GetCustom('te_io_pe_name_t')], and those who know him have one word for his temper: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!.",
+  "zh": "漫长的秘密会议结束了。双方谁也赢不了，于是枢机们选出了一位谁都没想到的、来自[GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag]的[GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0]岁枢机。他取名号[GetPlayer.GetCustom('te_io_pe_name_t')]，熟识他的人用一个词概括他的性情：#v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!。"
+ },
+ "te_io_pope_events.2.f": {
+  "en": "Remarks heard in the square after the bells began.\\n\\n\\\"I had him down for the libraries. Shows how much a printer knows.\\\"\\n\\n\\\"I've been on this step since five and I couldn't see a thing. Was he tall?\\\"\\n\\n\\\"My mother saw the last one and the one before, and she says this one has the kindest voice.\\\"\\n\\n\\\"He forgot to raise his hand until the priest beside him raised it for him.\\\"",
+  "zh": "钟声响起后广场上听到的议论。\\n\\n“我本来押的是他去管图书馆呢。可见一个印刷匠能懂多少。”\\n\\n“我从五点就站在这级台阶上，什么也没看见。他个子高吗？”\\n\\n“我母亲见过上一任和上上任，她说这一位的声音最和善。”\\n\\n“他忘了抬手，还是旁边的神父替他抬起来的。”"
+ },
+ "te_io_pope_events.2.t": {
+  "en": "A New Pope",
+  "zh": "新教宗"
+ },
+ "te_io_pope_events.3.a": {
+  "en": "Lock the doors, and send up less food.",
+  "zh": "锁上门，少送些饭食上去。"
+ },
+ "te_io_pope_events.3.b": {
+  "en": "Leave them in peace.",
+  "zh": "让他们安静地商议。"
+ },
+ "te_io_pope_events.3.d": {
+  "en": "The cardinals have voted every week for two months, and neither of the last two candidates can reach two thirds. Rome is in our hands. When this happened at Viterbo in 1268, the townspeople locked the cardinals in and cut their meals down to bread and water.",
+  "zh": "两个月来枢机们每周投票，最后两名候选人谁也达不到三分之二。罗马在我们手中。1268年在维泰博遇到这种事时，市民把枢机们锁在屋里，把他们的伙食减到只剩面包和水。"
+ },
+ "te_io_pope_events.3.f": {
+  "en": "To the governor of the city, from the steward of the conclave.\\n\\nSir, I send you the kitchen's account for the second month. You will see that wine now costs more than bread, and that seven of their eminences have asked for a second mattress. They are in good health. They walk in the courtyard from ten to eleven, and no two from different sides walk together. I am asked every day by the bakers when this will end, and I have stopped making up an answer. I await your instructions about the doors.",
+  "zh": "秘密会议管事致本城总督。\\n\\n阁下，现呈上第二个月的厨房账目。您会看到，如今酒钱已超过面包钱，还有七位枢机阁下要求再添一张床垫。他们身体安好，每天十点到十一点在庭院里散步，分属两派的绝不并肩而行。面包师们天天问我这事何时了结，我已经不再编答案了。关于那几扇门，恭候您的指示。"
+ },
+ "te_io_pope_events.3.t": {
+  "en": "Two Months Without a Pope",
+  "zh": "两个月没有教宗"
+ },
+ "te_io_pope_events.4.a": {
+  "en": "Ask for someone both sides could accept.",
+  "zh": "推举一位双方都能接受的人选。"
+ },
+ "te_io_pope_events.4.b": {
+  "en": "Press for our own candidate.",
+  "zh": "力推我方候选人。"
+ },
+ "te_io_pope_events.4.c": {
+  "en": "Slip a message under the door.",
+  "zh": "从门缝里塞一张字条。"
+ },
+ "te_io_pope_events.4.d": {
+  "en": "The conclave is still locked, and the cardinals' home countries have begun to write to them. Ours will listen to us. We could ask for someone neither side has thought of, or help the candidate we back.",
+  "zh": "秘密会议仍然锁着门，枢机们的本国已开始写信给他们。我国枢机会听我们的。我们可以推举一个双方都没想到的人，或者帮助我们支持的候选人。"
+ },
+ "te_io_pope_events.4.f": {
+  "en": "\\\"You are the laundress, so nobody will look at you twice, and I need you to listen. There are nineteen shirts in this basket and one of them has a stiff collar. That collar goes to the old man in the corner room and to nobody else. If a guard asks, you starch the way your mother taught you. If the old man asks who sent it, say that a friend of his country did, and go. Don't wait for an answer. I will be at the fountain until dark, and I'd like the basket back.\\\"",
+  "zh": "“你是洗衣女工，没人会多看你一眼，我需要你听仔细了。篮子里有十九件衬衫，其中一件的领子是硬的。那件衣领只交给角落房间里的老人，不给别人。卫兵若问起，就说你是照母亲教的办法上浆。老人若问是谁派你来的，就说是他国家的一位朋友，然后走开。别等回话。我在喷泉边等到天黑，篮子我还想要回来。”"
+ },
+ "te_io_pope_events.4.t": {
+  "en": "Three Months Without a Pope",
+  "zh": "三个月没有教宗"
+ },
+ "te_io_pope_events.5.a": {
+  "en": "Take the roof off.",
+  "zh": "把屋顶掀掉。"
+ },
+ "te_io_pope_events.5.b": {
+  "en": "Wait a little longer.",
+  "zh": "再等一等。"
+ },
+ "te_io_pope_events.5.d": {
+  "en": "The cardinals still can't agree, and crowds stand in the square all day. At Viterbo, in the third year, the townspeople took the roof off over the cardinals' heads. Our own builders say it could be done in an afternoon.",
+  "zh": "枢机们仍然无法达成一致，人群整天站在广场上。在维泰博，到了第三年，市民把枢机头顶的屋顶拆了。我们的工匠说，一个下午就能办到。"
+ },
+ "te_io_pope_events.5.f": {
+  "en": "The builder went up alone first, to look. From the ridge he could see into the courtyard, where a few men in red were walking in a slow circle. He put his palm on the tiles and found them warm. They were good tiles, older than his grandfather, and somebody had scratched a set of initials into one of them before it was fired. He pried it loose and set it down beside him, then the next, until there was a gap wide enough to look through. A man on a narrow bed was looking back up at him.",
+  "zh": "工匠先独自上去查看。从屋脊上，他能望进庭院，几个身穿红衣的人正缓缓绕着圈走。他把手掌按在瓦上，发现瓦是温的。那是好瓦，比他祖父的年纪还大，有人在烧制前还在其中一块上刻了姓名缩写。他把它撬松，放在身旁，接着是下一块，直到露出一个足以望进去的缺口。一个躺在窄床上的人正仰头看着他。"
+ },
+ "te_io_pope_events.5.t": {
+  "en": "Four Months Without a Pope",
+  "zh": "四个月没有教宗"
+ },
+ "te_io_pope_events.6.a": {
+  "en": "The red hat goes to [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag].",
+  "zh": "红帽授予[GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]人选。"
+ },
+ "te_io_pope_events.6.b": {
+  "en": "The red hat goes to [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag].",
+  "zh": "红帽授予[GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]人选。"
+ },
+ "te_io_pope_events.6.c": {
+  "en": "The red hat goes to [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag].",
+  "zh": "红帽授予[GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]人选。"
+ },
+ "te_io_pope_events.6.d": {
+  "en": "A cardinal's seat is empty, and the pope, who rules us, has three men in mind, from these countries:\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]",
+  "zh": "一个枢机席位空缺，统治我国的教宗心中有三位人选，来自以下国家：\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]：#v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!，[GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]岁\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]：#v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!，[GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]岁\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]：#v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!，[GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]岁"
+ },
+ "te_io_pope_events.6.f": {
+  "en": "\\\"I'm the hatter, and I have made these for thirty years, so let me tell the new clerk how it goes. You will bring me a name, and I'll already have the head. I measure every bishop who comes through the city, for his ordinary hat, and I write it in the book. When the letter comes from the palace I send the red one the same evening. Twice I have sent it to a man who hadn't been told yet. He wept, the second one. He asked me whether there had been a mistake, and I showed him the figure in the book.\\\"",
+  "zh": "“我是做帽子的，给他们做了三十年，让我告诉新来的书记员是怎么回事。你给我拿来一个名字时，我早就有他的头围了。凡是路过本城的主教，来订常戴的帽子时我都量过，记在本子上。宫里的信一到，当晚我就把红帽送去。有两回，帽子送到时本人还没接到消息。第二位哭了。他问我是不是弄错了，我就把本子上的尺寸指给他看。”"
+ },
+ "te_io_pope_events.6.t": {
+  "en": "An Empty Seat Among the Cardinals",
+  "zh": "枢机团中的空席"
  },
  "te_jud_docket_events.1.a": {
   "en": "Let the judges decide.",
@@ -29359,6 +29775,34 @@
   "en": "The Long Debate",
   "zh": "漫长的辩论"
  },
+ "te_ll.2.a": {
+  "en": "Send all you can spare.",
+  "zh": "能腾出多少就送多少。"
+ },
+ "te_ll.2.a_tt": {
+  "en": "We sign a treaty with $te_lend_lease$.",
+  "zh": "我们签署一项包含$te_lend_lease$的条约。"
+ },
+ "te_ll.2.b": {
+  "en": "We will arm ourselves.",
+  "zh": "我们自己武装自己。"
+ },
+ "te_ll.2.b_tt": {
+  "en": "We sign no treaty and receive no weapons.",
+  "zh": "我们不签署条约，也不接收任何武器。"
+ },
+ "te_ll.2.d": {
+  "en": "[SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] will not join the war, but it offers to supply our army with weapons until the war is over. We would not have to pay for them. While the agreement lasts, [SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] gains influence over us.",
+  "zh": "[SCOPE.sCountry('te_ll_donor').GetNameNoFormatting]不会参战，但它提出向我军供应武器，直到战争结束。我们无需为此付款。协议持续期间，[SCOPE.sCountry('te_ll_donor').GetNameNoFormatting]会增强对我们的影响力。"
+ },
+ "te_ll.2.f": {
+  "en": "The crates came with a printed inventory, and the quartermaster checked every line of it. At the bottom was a space marked \\\"Returned.\\\"\\n\\n\\\"What do I write here?\\\"\\n\\n\\\"Nothing yet.\\\"\\n\\n\\\"They want the shells back?\\\"\\n\\n\\\"They want us to sign that we were asked.\\\"",
+  "zh": "箱子附带一张印好的清单，军需官逐行核对。清单底部有一栏空白，标着“归还”。\\n\\n“这里我写什么？”\\n\\n“暂时什么都不写。”\\n\\n“他们还想把炮弹要回去？”\\n\\n“他们想要我们签字，表明我们被问过了。”"
+ },
+ "te_ll.2.t": {
+  "en": "Arms on Loan",
+  "zh": "借来的武器"
+ },
  "te_ln.1.a": {
   "en": "Give them five more years.",
   "zh": "再给他们五年。"
@@ -30039,6 +30483,42 @@
   "en": "The Price of It",
   "zh": "代价几何"
  },
+ "te_new_trade.6.a": {
+  "en": "Open every center the merchants ask for.",
+  "zh": "商人要多少中心就开多少。"
+ },
+ "te_new_trade.6.a_tt": {
+  "en": "We pay @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_all')|K]#! from the treasury. We gain #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! government-owned levels of [GetBuildingType('building_trade_center').GetName]. Levels that find no trade still cost upkeep.",
+  "zh": "我们从国库支付@money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_all')|K]#!。我们获得#v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#!级政府所有的[GetBuildingType('building_trade_center').GetName]。找不到生意的等级仍需支付维护费。"
+ },
+ "te_new_trade.6.b": {
+  "en": "Open some of them, and see how they fill.",
+  "zh": "先开一部分，看看生意如何。"
+ },
+ "te_new_trade.6.b_tt": {
+  "en": "We pay @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_part')|K]#! from the treasury. We gain #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_need_part')|0]#! government-owned levels of [GetBuildingType('building_trade_center').GetName].",
+  "zh": "我们从国库支付@money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_part')|K]#!。我们获得#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_need_part')|0]#!级政府所有的[GetBuildingType('building_trade_center').GetName]。"
+ },
+ "te_new_trade.6.c": {
+  "en": "The merchants can build their own.",
+  "zh": "商人们可以自己建。"
+ },
+ "te_new_trade.6.c_tt": {
+  "en": "We pay nothing. New Trade Centers have to be constructed.",
+  "zh": "我们分文不付。新的贸易中心必须另行建造。"
+ },
+ "te_new_trade.6.d": {
+  "en": "Our country has a market of its own. What we sold inside the old shared market, and what we bought there, now has to be traded across a border, and we have too few Trade Centers for it. By the ministry's count we lack #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! levels. Building them in the usual way would leave merchants idle for months. The treasury can pay now to have them opened at once, for the price of building them.",
+  "zh": "我国有了自己的市场。从前在旧共同市场内卖出和买进的货物，如今都得跨境交易，而我们的贸易中心太少。据部里统计，我们缺#v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#!级。按常规方式建造会让商人数月无事可做。国库现在就可以出钱让它们立即开张，价格与建造相同。"
+ },
+ "te_new_trade.6.f": {
+  "en": "From a wholesaler's letter to a customer:\\n\\nYour order is packed and has been standing in our yard since the rules changed. The carrier wants a stamp that he says you must obtain, and your clerk says that we must. I have sent a boy to ask at the new office. There are forty people ahead of him and one desk. Please do not cancel. If you can send somebody to your side of the border with the papers, I will have the crates there the same day.",
+  "zh": "摘自一位批发商给客户的信：\\n\\n您的订货已打包完毕，自规则改变以来一直堆在我们院里。承运人要一枚印章，说非得由您去办，而您的办事员说该由我们办。我派了个伙计去新办事处打听。他前面排着四十个人，只有一张桌子。请不要取消订单。如果您能派人带着文件到边境您那一侧，我当天就能把货箱送到。"
+ },
+ "te_new_trade.6.t": {
+  "en": "Goods at the Border",
+  "zh": "货阻边境"
+ },
  "te_occ.1.a": {
   "en": "The army stays until the work is done.",
   "zh": "事情办完之前，军队留下。"
@@ -30383,17 +30863,37 @@
   "en": "Get replacements into orbit.",
   "zh": "把替换卫星送入轨道。"
  },
+ "te_orbital_debris.2.a.tt": {
+  "en": "Our Space Program buys whatever launches keep the [concept_te_satellite_network] full, from next month. Each point a month takes #v [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_units_per_point')|0]#! Launch Capacity a week, about #v £[ROOT.GetCountry.MakeScope.ScriptValue('te_sat_point_cost')|D]#!. The order can be changed in the Space Race tab.",
+  "zh": "从下个月起，我国太空计划将购买维持[concept_te_satellite_network]满额所需的任意发射量。每月每增加一点，每周需要#v [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_units_per_point')|0]#!发射能力，约合#v £[ROOT.GetCountry.MakeScope.ScriptValue('te_sat_point_cost')|D]#!。该订单可在太空竞赛页签中更改。"
+ },
+ "te_orbital_debris.2.b": {
+  "en": "Then they will lose theirs.",
+  "zh": "那他们也别想保住自己的。"
+ },
+ "te_orbital_debris.2.b.tt": {
+  "en": "We open a campaign against their [concept_te_satellite_network], for half the usual infamy. It adds [concept_orbital_debris], and costs relations and case strength at the UN as any campaign does.",
+  "zh": "我们对其[concept_te_satellite_network]发起一场打击行动，恶名为通常的一半。它会增加[concept_orbital_debris]，并像任何打击行动一样损害关系、增加我方在联合国的案件强度。"
+ },
+ "te_orbital_debris.2.c": {
+  "en": "Let the General Assembly see the wreckage.",
+  "zh": "让联合国大会看看这些残骸。"
+ },
+ "te_orbital_debris.2.c.tt": {
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName]: case strength at the UN #G +[SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('un_dos_points_asat')|0]#!",
+  "zh": "[SCOPE.sCountry('te_asat_striker').GetName]：在联合国的案件强度#G +[SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('un_dos_points_asat')|0]#!"
+ },
  "te_orbital_debris.2.d": {
-  "en": "[SCOPE.sCountry('te_asat_striker').GetName] has destroyed our satellites with interceptor missiles. Our forces have lost their reconnaissance and their links, and our tracking network its view of orbit, until replacements are launched. The wreckage stays in orbit, a hazard to every country's spacecraft, theirs and ours included.",
-  "zh": "[SCOPE.sCountry('te_asat_striker').GetName]用拦截导弹摧毁了我们的卫星。在发射替换卫星之前，我们的部队失去了侦察和通信链路，我们的跟踪网络也看不到轨道。残骸留在轨道上，对各国的航天器，无论是他们的还是我们的，都是威胁。"
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName] is destroying our satellites with interceptor missiles. Our network has fallen to [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_net_own')|0], and more will follow each month until they stop or the war ends. The wreckage stays in orbit, a hazard to every country's spacecraft, theirs and ours included.",
+  "zh": "[SCOPE.sCountry('te_asat_striker').GetName]正在用拦截导弹摧毁我们的卫星。我们的网络已降至[ROOT.GetCountry.MakeScope.ScriptValue('te_sat_net_own')|0]，在他们停手或战争结束之前，每月还会有更多卫星被毁。残骸留在轨道上，对各国的航天器，无论是他们的还是我们的，都是威胁。"
  },
  "te_orbital_debris.2.f": {
   "en": "The officer on watch at the tracking station saw the first satellite drop off the board a little after her shift began. She marked the time and logged it as a fault. The second went four minutes later, on the far side of the world from the first, and she stopped writing and picked up the direct line. By the time it was answered there were six gaps on the board, and she read out each one's name and the minute it had gone.",
   "zh": "跟踪站的值班军官在轮班开始后不久，看到第一颗卫星从屏幕上消失。她记下时间，作为故障登记。四分钟后第二颗消失，在地球的另一面，她停下笔，拿起了直通电话。电话接通时，屏幕上已有六处空缺，她逐一念出每一颗卫星的名称和消失的那一分钟。"
  },
  "te_orbital_debris.2.t": {
-  "en": "Our Satellites Destroyed",
-  "zh": "我们的卫星被摧毁"
+  "en": "Our Satellites Under Attack",
+  "zh": "我们的卫星遭到攻击"
  },
  "te_pa.1.a": {
   "en": "Grant it. The trade is theirs already in all but law.",
@@ -32407,6 +32907,22 @@
   "en": "Bubbles Over the Slope",
   "zh": "斜坡上方的气泡"
  },
+ "te_seat_event_art_purchase": {
+  "en": "Steel and Art for a World Event",
+  "zh": "用于世界事件的钢铁和艺术品"
+ },
+ "te_seat_event_art_purchase_desc": {
+  "en": "What we buy to build for the world event we host, set by the bid that won it.",
+  "zh": "我们为主办的世界事件进行建设而采购的商品，数额取决于中标时的申办方案。"
+ },
+ "te_seat_event_purchase": {
+  "en": "Goods for a World Event",
+  "zh": "用于世界事件的商品"
+ },
+ "te_seat_event_purchase_desc": {
+  "en": "What we buy to build for the world event we host, set by the bid that won it.",
+  "zh": "我们为主办的世界事件进行建设而采购的商品，数额取决于中标时的申办方案。"
+ },
  "te_self_government.1.a": {
   "en": "In five years.",
   "zh": "五年后。"
@@ -32611,6 +33127,50 @@
   "en": "The End of the Rivalry",
   "zh": "对抗的终结"
  },
+ "te_sx_events.1.a": {
+  "en": "We will sell to somebody else.",
+  "zh": "我们会卖给别人。"
+ },
+ "te_sx_events.1.b": {
+  "en": "Ask them what they want in writing.",
+  "zh": "请他们把要求写成书面文字。"
+ },
+ "te_sx_events.1.d": {
+  "en": "[ROOT.GetCountry.MakeScope.ScriptValue('te_sx_makers')|0] foreign governments now keep sanctions on our trade. The reason they state is that our country [ROOT.GetCountry.GetCustom('te_sx_cause_t')]. Their notes say that the sanctions will last as long as the reason does, whether or not relations between us improve in the meantime. Our traders ask what we mean to answer.",
+  "zh": "[ROOT.GetCountry.MakeScope.ScriptValue('te_sx_makers')|0]个外国政府现在对我国贸易维持制裁。他们给出的理由是，我国[ROOT.GetCountry.GetCustom('te_sx_cause_t')]。他们的照会称，只要理由存在，制裁就一直持续，无论其间彼此关系是否改善。我国商人询问我们打算如何答复。"
+ },
+ "te_sx_events.1.f": {
+  "en": "Your freight is in my warehouse and I can't send it on. The agent abroad has written that he may no longer accept anything that comes from our country, and that this goes for goods already paid for. He was polite about it and sent the deposit back. I have asked two other carriers. One has the same instructions. The other will take it by a longer way, at almost double the rate, and wants the money first.\\n\\nPlease tell me by Friday whether I should send it all back to you.",
+  "zh": "您的货物在我的仓库里，我没法发出去。国外的代理人来信说，他可能再也不能接收任何来自我国的东西，已经付过款的货物也一样。他说得很客气，还把定金退了回来。我问过另外两家承运商。一家接到了同样的指示。另一家愿意绕远路运，运费几乎翻倍，还要先付款。\\n\\n请在周五之前告诉我，是否要把货全部给您送回去。"
+ },
+ "te_sx_events.1.t": {
+  "en": "Closed to Our Goods",
+  "zh": "我国货物遭拒之门外"
+ },
+ "te_sx_events.2.a": {
+  "en": "Lift the sanctions.",
+  "zh": "解除制裁。"
+ },
+ "te_sx_events.2.b": {
+  "en": "The embargo stays.",
+  "zh": "禁运保持。"
+ },
+ "te_sx_events.2.b.tt": {
+  "en": "The [concept_embargo] stays at its full price in [concept_influence], and ends if relations rise above Poor.",
+  "zh": "[concept_embargo]以全额[concept_influence]代价保留，当关系升至不睦以上时终止。"
+ },
+ "te_sx_events.2.d": {
+  "en": "We put sanctions on [SCOPE.sCountry('te_sx_t').GetName] for a stated reason, and that reason no longer holds. Our merchants have asked when they may trade there again. The embargo can be lifted, or kept as an ordinary one, which would cost us its full price in influence.",
+  "zh": "我们以明确的理由对[SCOPE.sCountry('te_sx_t').GetName]实施了制裁，而该理由已不复存在。我国商人询问何时可以再次在那里做生意。这项禁运可以解除，也可以作为普通禁运保留，那样我们要付出全额影响力。"
+ },
+ "te_sx_events.2.f": {
+  "en": "The list of forbidden goods runs to forty pages. I am told it will be withdrawn, and I would like to know on what day, because we have customers there who have waited for spare parts since it was printed. If it is to stay, then please say so plainly, and we will write to them and close their accounts.",
+  "zh": "违禁货物清单长达四十页。听说它将被撤销，我想知道是哪一天，因为自清单印发以来，那边的客户一直在等备件。如果要保留，也请直说，我们好写信给他们，结清账户。"
+ },
+ "te_sx_events.2.t": {
+  "en": "A Reason Gone",
+  "zh": "理由已逝"
+ },
  "te_treaty_ai.3.a": {
   "en": "Remind them what the partnership is worth to them.",
   "zh": "提醒他们，这项伙伴关系对他们价值几何。"
@@ -32639,6 +33199,62 @@
   "en": "A Donor's Second Thoughts",
   "zh": "捐助国的再三考虑"
  },
+ "te_tv.1.a": {
+  "en": "Let them film",
+  "zh": "让他们拍"
+ },
+ "te_tv.1.b": {
+  "en": "Send them with the troops",
+  "zh": "让他们随军行动"
+ },
+ "te_tv.1.c": {
+  "en": "Keep them away",
+  "zh": "把他们挡在外面"
+ },
+ "te_tv.1.d": {
+  "en": "Our people are watching the war with [ROOT.GetCountry.MakeScope.Var('te_tv_foe_who').GetCountry.GetName], and many of them now object to how we fight it. Their [concept_te_conduct] figure for us is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_own_now')|0]#!, and what the enemy has done excuses only part of it.\\n\\nThis costs us [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2] [concept_war_support] a week. The army asks what the cameras may film.",
+  "zh": "我国人民正在观看与[ROOT.GetCountry.MakeScope.Var('te_tv_foe_who').GetCountry.GetName]的战争，其中许多人如今反对我们的打法。我们在他们眼中的[concept_te_conduct]数值为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_own_now')|0]#!，敌人的所作所为只能为其中一部分开脱。\\n\\n这使我们每周损失[ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2][concept_war_support]。军方询问摄像机可以拍什么。"
+ },
+ "te_tv.1.e": {
+  "en": "Decide it for every war",
+  "zh": "为每一场战争定下规矩"
+ },
+ "te_tv.1.e_tt": {
+  "en": "We choose an order that stands in every war. It can be changed in the Nation tab, under Governance.",
+  "zh": "我们选定一项适用于每场战争的命令。可在国家页签的治理部分更改。"
+ },
+ "te_tv.1.f": {
+  "en": "The film arrived by courier in the morning and was shown that evening, after the weather. It ran for four minutes: a street with no roofs, a line of people with buckets, and a woman who told the reporter the names of her neighbors.",
+  "zh": "胶片早上由信使送到，当晚在天气预报之后播出。片长四分钟：一条没有屋顶的街道，一排提着水桶的人，还有一名妇女向记者说出她邻居们的名字。"
+ },
+ "te_tv.1.t": {
+  "en": "Pictures from the Front",
+  "zh": "前线影像"
+ },
+ "te_tv.2.a": {
+  "en": "They may film in every war",
+  "zh": "每场战争都允许拍摄"
+ },
+ "te_tv.2.b": {
+  "en": "They travel with the troops",
+  "zh": "让他们随军行动"
+ },
+ "te_tv.2.c": {
+  "en": "No cameras at the front",
+  "zh": "前线不许摄像机"
+ },
+ "te_tv.2.d": {
+  "en": "The army wants one rule for reporters at the front, in this war and in later ones. It would stand until we change it in the Nation tab, and we would not be asked again.",
+  "zh": "军方希望对前线记者制定一条统一规定，适用于本次及以后的战争。在我们于国家页签中更改之前它一直有效，以后也不会再来请示。"
+ },
+ "te_tv.2.f": {
+  "en": "The draft order is two pages long. The first sets out who may issue a pass, and the second lists what may not be photographed: maps, radio sets, the wounded before their families are told.",
+  "zh": "命令草案有两页。第一页规定谁可以签发通行证，第二页列出不得拍摄的内容：地图、无线电设备，以及家属尚未得到通知的伤员。"
+ },
+ "te_tv.2.t": {
+  "en": "The Order for the Cameras",
+  "zh": "摄像机管理令"
+ },
  "te_union.1.a": {
   "en": "Our future is in the union.",
   "zh": "我们的未来在联盟之中。"
@@ -32650,6 +33266,10 @@
  "te_union.1.b.tt": {
   "en": "We stay outside and keep our own dial. While the leader keeps pressing us, we go on missing the cooperation benefit.",
   "zh": "我们留在联盟之外，保留自己的利率调控权。只要领导国继续施压，我们就一直享受不到合作带来的好处。"
+ },
+ "te_union.1.c": {
+  "en": "Ask that our exception be put in writing.",
+  "zh": "要求把我们的例外写成书面文字。"
  },
  "te_union.1.d": {
   "en": "[SCOPE.sCountry('te_union_leader').GetName] has stopped hinting. Its envoys arrive with charts: the bloc's trade, the cost of changing money at every border, the rate at which our bonds sell beside theirs. Until the question is settled, they add, the bloc's monetary cooperation is withheld from us. A single currency would mean a single interest rate, set in their capital for their economy.",
@@ -32671,6 +33291,10 @@
   "en": "We did not choose this, and it costs what leaving by choice costs. Our exchange rate has fallen to where it would have floated. We lost #v 2%#! of GDP from the investment pool, or all of the pool if it held less, and #R 5%#! of our people turned radical. We cannot adopt a common currency again for #b ten years#!.",
   "zh": "这不是我们的选择，它的代价与主动退出相同。我们的汇率已跌至自由浮动时本应达到的水平。我们从投资池中损失了#v 2%#!的GDP，若池中不足则全部损失，并有#R 5%#!的人口转为激进派。我们在#b 十年#!内不能再次采用共同货币。"
  },
+ "te_union.2.a.tt_pegged": {
+  "en": "We did not choose this, and it costs what leaving by choice costs. Our exchange rate still follows our anchor's under the peg we signed. We lost #v 2%#! of GDP from the investment pool, or all of the pool if it held less, and #R 5%#! of our people turned radical. We cannot adopt a common currency again for #b ten years#!.",
+  "zh": "这并非我们的选择，代价却与主动退出相同。按我们签署的挂钩协定，汇率仍跟随锚定国。我们损失了投资池中#v 2%#!的GDP（若投资池不足此数则全部损失），#R 5%#!的人口变得激进。#b 十年#!内我们无法再次采用共同货币。"
+ },
  "te_union.2.d": {
   "en": "The common currency we adopted has ended. Our money is our own again from today, and its exchange rate has fallen at once to where it would have floated. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it.",
   "zh": "我们采用的共同货币已经终止。从今天起，我们的货币重归自己，汇率立刻跌到自由浮动时本应达到的水平。持有我们以旧货币计价的债务的放贷者将以新货币获得偿付，他们已因此调低了对我们的评价。"
@@ -32683,6 +33307,10 @@
   "en": "We are no longer in the power bloc of [ROOT.GetCountry.MakeScope.Var('te_union_exit_from').GetCountry.GetName], and its common currency went with our membership. Our money is our own again from today, and its exchange rate has fallen at once to where it would have floated. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it.",
   "zh": "我们已不在[ROOT.GetCountry.MakeScope.Var('te_union_exit_from').GetCountry.GetName]的国家集团之中，其共同货币也随我们的成员资格一并失去。从今天起，我们的货币重归自己，汇率立刻跌到自由浮动时本应达到的水平。持有我们以旧货币计价的债务的放贷者将以新货币获得偿付，他们已因此调低了对我们的评价。"
  },
+ "te_union.2.d_pegged": {
+  "en": "The common currency we adopted has ended for us, and our money is our own again from today. The currency peg we signed is still in force, so its rate has not moved. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it.",
+  "zh": "我们采用的共同货币已与我们无关，自今日起我们的货币重归本国。我们签署的货币挂钩仍然有效，因此汇率没有变动。以旧货币持有我国债务的债权人将以新货币获得偿付，他们已因此调低了对我们的评价。"
+ },
  "te_union.2.f": {
   "en": "Notice to depositors, posted at the counters this morning. Accounts held in the common currency are converted today into our own, at the rate printed below. Whatever you hold in the common currency outside this bank can be exchanged here until the end of the month and not after. Foreign bills falling due are payable in the currency they name. Tomorrow's rate will be posted when the exchange opens.",
   "zh": "今晨张贴在各柜台的储户通告。以共同货币计价的账户今日按下列汇率折换为我国货币。您在本银行之外持有的共同货币，可在月底前在此兑换，逾期不再办理。到期的外国票据以其注明的货币支付。明日汇率将在兑换处开门时公布。"
@@ -32690,6 +33318,70 @@
  "te_union.2.t": {
   "en": "Out of the Common Currency",
   "zh": "退出共同货币"
+ },
+ "te_union.3.a": {
+  "en": "Put it in writing.",
+  "zh": "写成书面文字。"
+ },
+ "te_union.3.a.tt": {
+  "en": "[SCOPE.sCountry('te_union_asker').GetName] receives an #b opt-out#! and can no longer be pressed to adopt our currency.",
+  "zh": "[SCOPE.sCountry('te_union_asker').GetName]获得一项#b 退出条款#!，此后不能再向它施压要求采用我们的货币。"
+ },
+ "te_union.3.b": {
+  "en": "No member gets its own terms.",
+  "zh": "任何成员都不得享有特殊条件。"
+ },
+ "te_union.3.b.tt": {
+  "en": "[SCOPE.sCountry('te_union_asker').GetName] receives no opt-out and cannot ask again for #b five years#!. Its people's support for the common currency falls by #R 10#! points.",
+  "zh": "[SCOPE.sCountry('te_union_asker').GetName]不会获得退出条款，且#b 五年#!内不能再次提出请求。其人民对共同货币的支持下降#R 10#!点。"
+ },
+ "te_union.3.d": {
+  "en": "The government of [SCOPE.sCountry('te_union_asker').GetName] says its people will not give up their own currency, and it has asked us to stop expecting them to. It wants the exception written into the terms of our bloc: a right to keep its own money, which we could not press it to surrender. It would remain a member in every other respect. The other members will read whatever we sign.",
+  "zh": "[SCOPE.sCountry('te_union_asker').GetName]政府称其人民不愿放弃本国货币，请求我们不要再指望他们放弃。它希望把这一例外写入我们集团的章程：即保留本国货币的权利，我们不能迫使它交出。在其他各方面它仍是成员。其他成员会读到我们签署的任何文字。"
+ },
+ "te_union.3.f": {
+  "en": "Draft protocol, as submitted by [SCOPE.sCountry('te_union_asker').GetName].\\n\\nFirst. The member shall keep its own currency and its own central bank.\\nSecond. No other benefit of the bloc shall depend on adopting the common currency.\\nThird. The member may end this protocol by giving notice. The other members may not.\\nFourth. The obligations of the member in all other matters are unchanged.",
+  "zh": "议定书草案，由[SCOPE.sCountry('te_union_asker').GetName]提交。\\n\\n第一条。该成员保留本国货币和本国中央银行。\\n第二条。集团的任何其他利益均不以采用共同货币为条件。\\n第三条。该成员可经通知终止本议定书。其他成员不得终止。\\n第四条。该成员在所有其他事项上的义务不变。"
+ },
+ "te_union.3.t": {
+  "en": "A Member Asks to Keep Its Money",
+  "zh": "一个成员要求保留本币"
+ },
+ "te_union.4.a": {
+  "en": "We will keep it, then.",
+  "zh": "那我们就保留本币。"
+ },
+ "te_union.4.a.tt": {
+  "en": "We gain the $amendment_common_currency_opt_out$ amendment on our monetary law. It lowers our $concept_influence$ by #R 5%#!, and we can no longer be pressed to adopt the common currency.",
+  "zh": "我们的货币法律获得$amendment_common_currency_opt_out$修正案。它使我们的$concept_influence$降低#R 5%#!，此后不能再向我们施压要求采用共同货币。"
+ },
+ "te_union.4.b": {
+  "en": "We will ask again.",
+  "zh": "我们还会再提。"
+ },
+ "te_union.4.b.tt": {
+  "en": "Our relations with the leader have fallen by #R 15#!, and support for the common currency by #v 10#! points. We cannot ask again for #b five years#!.",
+  "zh": "我们与领袖的关系下降了#R 15#!，对共同货币的支持下降了#v 10#!点。#b 五年#!内我们不能再次提出请求。"
+ },
+ "te_union.4.d_granted": {
+  "en": "[SCOPE.sCountry('te_union_leader').GetName] has agreed to our terms. The bloc recognizes in writing that we keep our own money, and we will not be asked to give it up. We stay in the bloc on the same footing as before in trade and defense, but on questions of money the others will now settle matters without waiting for us.",
+  "zh": "[SCOPE.sCountry('te_union_leader').GetName]同意了我们的条件。集团书面承认我们保留本国货币，且不会要求我们放弃它。在贸易和防务上我们在集团中的地位一如从前，但在货币问题上，其他成员今后将不等我们便自行决定。"
+ },
+ "te_union.4.d_refused": {
+  "en": "[SCOPE.sCountry('te_union_leader').GetName] has refused to exempt us from the common currency. Its reply says that a union in which each member chooses its own obligations is not one. Nothing obliges us to adopt the currency, but we can still be pressed to, and our people have taken the refusal badly.",
+  "zh": "[SCOPE.sCountry('te_union_leader').GetName]拒绝让我们豁免于共同货币。它的答复称，每个成员自行挑选义务的联盟算不上联盟。没有什么强制我们采用该货币，但仍可能向我们施压，而我国人民对这一拒绝十分不满。"
+ },
+ "te_union.4.f_granted": {
+  "en": "To the central bank, from the treasury. The next issue of our currency, held back until the talks were over, may now go ahead. The name, the units and the approved designs stay as they are. The staff lent to the committee on conversion can return to their departments. Please close the committee's file and send it to the archive.",
+  "zh": "财政部致中央银行。为等待谈判结束而暂缓的下一批本国货币现在可以发行。名称、单位和核定的图样保持不变。借调至兑换委员会的人员可返回原部门。请结清该委员会的卷宗，送交档案室。"
+ },
+ "te_union.4.f_refused": {
+  "en": "\\\"They asked us in for our goods and our customers, and now they want the money out of our pockets as well. I have been paid in this money since my first week of work. If the government signs it away after this, it can explain itself to me at my own door.\\\"\\n— from a letter to the treasury, one of several hundred received since the reply was published",
+  "zh": "“他们请我们入伙是为了我们的货物和顾客，现在又想掏走我们口袋里的钱。从上班第一周起，我领的就是这种钱。要是政府在这之后把它签掉了，就到我家门口来给我解释清楚。”\\n——摘自一封致财政部的信，答复公布以来收到的数百封之一"
+ },
+ "te_union.4.t": {
+  "en": "The Answer on Our Currency",
+  "zh": "关于本币的答复"
  },
  "te_we_col_event": {
   "en": "Event",
@@ -32718,6 +33410,10 @@
  "te_world_prize_events.2.f": {
   "en": "\\\"The telegram came at breakfast. I read it, and then I read it to the cook, who asked whether there was money in it. I said there was. She asked whether I would be wanting a new coat for the dinner. I had not thought about a dinner. By ten there were eleven people in the front room, and somebody had let the dog out. I should like it put on record that I still had work to finish that day, and that I did not finish it.\\\"",
   "zh": "“电报是早饭时送到的。我看了，又念给厨子听，她问里面有没有钱。我说有。她问我出席宴会要不要做件新外套。我压根没想过有什么宴会。到十点，前厅已经挤了十一个人，还有人把狗放了出去。请记录在案：那天我本来还有工作要做完，结果没有做完。”"
+ },
+ "te_world_prize_events.2.f_plain": {
+  "en": "The teacher wrote the winner's name on the board and asked who could say what the prize was for. A boy at the back said it was for money. A girl by the window said it was for the longest homework in the country. The teacher held up the committee's statement, which was two pages, and said they would start with the first sentence. There were four words in it that nobody knew, and it took them until lunch.",
+  "zh": "老师把获奖者的名字写在黑板上，问谁能说出这个奖是为什么颁的。后排一个男孩说是为了钱。窗边一个女孩说是为了全国最长的家庭作业。老师举起委员会的声明，有两页长，说就从第一句讲起。那一句里有四个词谁也不认识，他们一直讲到午饭时间。"
  },
  "te_world_prize_events.2.t": {
   "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] Wins the Prize for [ROOT.GetCountry.GetCustom('te_wp_ev_field')]",
@@ -32772,8 +33468,8 @@
   "zh": "公开宣扬这一成功"
  },
  "treaty_article_events.1.d": {
-  "en": "Our intelligence service has stopped a planned attack on our soil. The warning came from [SCOPE.sCountry('intel_partner').GetName] under our $intelligence_sharing_pact$, and the people involved were identified and watched until they could be arrested. [SCOPE.sCountry('intel_partner').GetName] would rather its part were not made public.",
-  "zh": "我国情报部门挫败了一起针对我国领土的袭击计划。预警来自[SCOPE.sCountry('intel_partner').GetName]，依据的是我们的$intelligence_sharing_pact$，涉案人员在被捕之前一直被识别并监视。[SCOPE.sCountry('intel_partner').GetName]希望不要公开它所起的作用。"
+  "en": "Our intelligence service has stopped a planned attack on our soil. The warning came from [SCOPE.sCountry('intel_partner').GetName], which shares intelligence with us, and the people involved were identified and watched until they could be arrested. [SCOPE.sCountry('intel_partner').GetName] would rather its part were not made public.",
+  "zh": "我国情报部门挫败了一起针对我国领土的袭击计划。预警来自与我们共享情报的[SCOPE.sCountry('intel_partner').GetName]，涉案人员在被捕之前一直被识别并监视。[SCOPE.sCountry('intel_partner').GetName]希望不要公开它所起的作用。"
  },
  "treaty_article_events.1.f": {
   "en": "To the government, from the duty officer of our intelligence service. Our partner's warning reached us before dawn: a description of four persons, the address where they were meeting, and the day on which they intended to act. Within the hour we had officers at the address. By the end of the day all four were under watch, and on the second day we found what they had gathered for the attack in a rented storeroom, which we have emptied. Our partner asks that nothing be said in public about how the warning came, since it would show what they are able to hear. We recommend that the government agree.",
@@ -32960,8 +33656,8 @@
   "zh": "我们的防线已被攻破"
  },
  "treaty_article_events.2.d": {
-  "en": "A warning from [SCOPE.sCountry('intel_partner').GetName] under our $intelligence_sharing_pact$ reached us in good time. It then waited in a queue of routine files and passed from office to office, and it reached the right desk only after the harm it warned of was done. The delay was ours, and an inquiry has begun asking who held it up.",
-  "zh": "[SCOPE.sCountry('intel_partner').GetName]依据我们的$intelligence_sharing_pact$发出的预警及时送到了我们手中。随后它却被留在例行文件的队列里，在各办公室之间传递，直到预警所说的损害已经造成，它才到达该到的案头。延误出在我们自己，调查已经展开，追问是谁耽搁了它。"
+  "en": "A warning from [SCOPE.sCountry('intel_partner').GetName], which shares intelligence with us, reached us in good time. It then waited in a queue of routine files and passed from office to office, and it reached the right desk only after the harm it warned of was done. The delay was ours, and an inquiry has begun asking who held it up.",
+  "zh": "与我们共享情报的[SCOPE.sCountry('intel_partner').GetName]发出的预警及时送到了我们手中。随后它却被留在例行文件的队列里，在各办公室之间传递，直到预警所说的损害已经造成，它才到达该到的案头。延误出在我们自己，调查已经展开，追问是谁耽搁了它。"
  },
  "treaty_article_events.2.f": {
   "en": "\\\"I am the analyst on the night desk. The file came to me marked for routine handling. Our section has two people who read that partner's traffic, and the other one was on leave. I read it in the order it came, after six files that had been marked urgent. When I saw what it was I took it straight to the head of the section, but by then it was eleven days old. I have the logbook here. It shows when each file came in and when I signed it out. I ask the inquiry to find out who marked it routine, and why.\\\"",
@@ -36382,6 +37078,10 @@
  "world_war_events.20.b": {
   "en": "Provide material support only.",
   "zh": "只提供物资支持。"
+ },
+ "world_war_events.20.b_tt": {
+  "en": "Sign $te_lend_lease$ with [SCOPE.sCountry('ww_main_defender').GetNameNoFormatting] and up to two countries on its side, if they are on terms with us and goods can reach them.",
+  "zh": "与[SCOPE.sCountry('ww_main_defender').GetNameNoFormatting]及其一方至多两个国家签署$te_lend_lease$，前提是它们与我们关系尚可且货物能运抵它们。"
  },
  "world_war_events.20.c": {
   "en": "Maintain our neutrality.",

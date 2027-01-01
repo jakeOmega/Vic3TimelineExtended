@@ -2281,6 +2281,11 @@ class LinesTest(unittest.TestCase):
         days = int(re.search(r"WHY = weather DAYS = (\d+)", _read(EFFECTS))[1])
         self.assertTrue(31 < days < 59)
 
+    def test_sabotage_misses_the_three_balancings_its_notice_says(self):
+        """Rolled on the 1st too: past the third next 1st and short of the fourth."""
+        days = int(re.search(r"WHY = sabotage DAYS = (\d+)", _read("common/scripted_effects/covert_warfare_effects.txt"))[1])
+        self.assertTrue(92 < days < 120)
+
 
 if __name__ == "__main__":
     unittest.main()

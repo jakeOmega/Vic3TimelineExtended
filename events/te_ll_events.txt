@@ -44,5 +44,9 @@ te_ll.2 = {
 		name = te_ll.2.b
 		change_relations = { country = scope:te_ll_donor value = -10 }
 		custom_tooltip = te_ll.2.b_tt
+		# No AI offers again for a year (te_ll_suitable).
+		hidden_effect = {
+			set_variable = { name = te_ll_declined days = 365 }
+		}
 	}
 }

@@ -275,6 +275,102 @@
   "en": "This movement wants its faith's place in the law: an established church, religious schools and, at its furthest, government by the faith. It speaks for the faithful across borders, abroad as well as at home.",
   "ko": "이 운동은 법 속에 신앙의 자리를 원합니다. 국교, 종교 학교, 나아가 신앙에 의한 통치입니다. 국내뿐 아니라 국경 너머의 신도를 대변합니다."
  },
+ "ideology_te_qu_1_no": {
+  "en": "Master and Servant",
+  "ko": "주인과 종"
+ },
+ "ideology_te_qu_1_no_desc": {
+  "en": "The Church has said that slavery is no sin in itself, and asks only that masters be just.",
+  "ko": "교회는 노예제 자체는 죄가 아니라고 밝혔으며, 주인에게 정의롭기만을 요구합니다."
+ },
+ "ideology_te_qu_1_yes": {
+  "en": "Abolitionist Faith",
+  "ko": "노예제 폐지의 신앙"
+ },
+ "ideology_te_qu_1_yes_desc": {
+  "en": "The Church has said that slavery is a sin, and the faithful want it ended.",
+  "ko": "교회는 노예제가 죄라고 밝혔으며, 신자들은 노예제가 끝나기를 바랍니다."
+ },
+ "ideology_te_qu_2_no": {
+  "en": "Throne and Altar",
+  "ko": "왕좌와 제단"
+ },
+ "ideology_te_qu_2_no_desc": {
+  "en": "The Church has said that no state can be separate from it, and the faithful hold governments to that.",
+  "ko": "교회는 어떤 국가도 교회와 분리될 수 없다고 밝혔으며, 신자들은 정부가 이를 따르기를 요구합니다."
+ },
+ "ideology_te_qu_2_yes": {
+  "en": "A Free Church",
+  "ko": "자유로운 교회"
+ },
+ "ideology_te_qu_2_yes_desc": {
+  "en": "The Church has said that a state can be separate from it, and asks only to be left free.",
+  "ko": "교회는 국가가 교회와 분리될 수 있다고 밝혔으며, 자유를 보장받기만을 요청합니다."
+ },
+ "ideology_te_qu_3_no": {
+  "en": "Charity Alone",
+  "ko": "오직 자선"
+ },
+ "ideology_te_qu_3_no_desc": {
+  "en": "The Church has said that the poor are owed charity and not rights, and leaves wages to those who pay them.",
+  "ko": "교회는 가난한 이들이 받아야 할 것은 권리가 아니라 자선이라고 밝혔으며, 임금은 주는 이에게 맡깁니다."
+ },
+ "ideology_te_qu_3_yes": {
+  "en": "Social Catholicism",
+  "ko": "사회 가톨릭주의"
+ },
+ "ideology_te_qu_3_yes_desc": {
+  "en": "The Church has said that workers have rights it defends, and the faithful have taken up their cause.",
+  "ko": "교회는 노동자에게 교회가 옹호하는 권리가 있다고 밝혔으며, 신자들은 노동자의 대의를 받아들였습니다."
+ },
+ "ideology_te_qu_4_no": {
+  "en": "Be Fruitful",
+  "ko": "생육하고 번성하라"
+ },
+ "ideology_te_qu_4_no_desc": {
+  "en": "The Church has said that no couple may plan its family, and the faithful fight whoever helps them to.",
+  "ko": "교회는 어떤 부부도 가족 계획을 해서는 안 된다고 밝혔으며, 신자들은 이를 돕는 이들에 맞서 싸웁니다."
+ },
+ "ideology_te_qu_4_yes": {
+  "en": "Responsible Parenthood",
+  "ko": "책임 있는 부모 됨"
+ },
+ "ideology_te_qu_4_yes_desc": {
+  "en": "The Church has said that a couple may plan its family.",
+  "ko": "교회는 부부가 가족 계획을 해도 된다고 밝혔습니다."
+ },
+ "ideology_te_qu_5_no": {
+  "en": "No Just Nuclear War",
+  "ko": "정의로운 핵전쟁은 없다"
+ },
+ "ideology_te_qu_5_no_desc": {
+  "en": "The Church has said that a nuclear war can never be just, and the faithful ask for humane rules in every other.",
+  "ko": "교회는 핵전쟁은 결코 정의로울 수 없다고 밝혔으며, 신자들은 그 밖의 모든 전쟁에서 인도적인 규칙을 요구합니다."
+ },
+ "ideology_te_qu_5_yes": {
+  "en": "Just Deterrence",
+  "ko": "정당한 억지"
+ },
+ "ideology_te_qu_5_yes_desc": {
+  "en": "The Church has said that even a nuclear war can be just, if it defends the innocent.",
+  "ko": "교회는 무고한 이들을 지키기 위한 것이라면 핵전쟁조차 정의로울 수 있다고 밝혔습니다."
+ },
+ "ideology_te_qu_6_no": {
+  "en": "The Body as Given",
+  "ko": "주어진 그대로의 몸"
+ },
+ "ideology_te_qu_6_no_desc": {
+  "en": "The Church has said that nobody may remake the body they were given, except to heal it.",
+  "ko": "교회는 치유를 위한 경우가 아니면 누구도 타고난 몸을 고쳐 만들 수 없다고 밝혔습니다."
+ },
+ "ideology_te_qu_6_yes": {
+  "en": "A Body to Tend",
+  "ko": "돌보아야 할 몸"
+ },
+ "ideology_te_qu_6_yes_desc": {
+  "en": "The Church has said that people may remake the body they were given.",
+  "ko": "교회는 사람이 타고난 몸을 고쳐 만들 수 있다고 밝혔습니다."
+ },
  "ideology_technocratic_movement_desc": {
   "en": "This movement wants the state run by experts: engineers, scientists and career officials chosen for what they know. It opposes rule by monarchs, by elites and by elections.",
   "ko": "이 운동은 국가를 전문가가 운영하기를 원합니다. 지식으로 선발된 공학자, 과학자, 직업 관료입니다. 군주의 통치, 엘리트의 통치, 선거에 의한 통치를 모두 반대합니다."

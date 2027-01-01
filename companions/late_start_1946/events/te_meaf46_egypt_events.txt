@@ -43,13 +43,7 @@ te_meaf46.30 = {
 		te_meaf46_relations = { TAG = EGY VALUE = 50 }
 		te_meaf46_relations = { TAG = USA VALUE = 10 }
 		te_ls_tell = { TAG = EGY EVENT = te_ls_told.20 WHAT = leave }
-		ai_chance = {
-			base = 3
-			modifier = {
-				trigger = { ig:ig_trade_unions ?= { is_in_government = yes } }
-				add = 1
-			}
-		}
+		ai_chance = { base = 1 }
 	}
 
 	option = {

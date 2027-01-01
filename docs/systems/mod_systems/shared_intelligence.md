@@ -43,7 +43,7 @@ alone, not for a head start or a report.
 
 ## The Watch
 
-- An operation caught in a member (`te_io_si_burned`, from `covert_op_burn`) marks its operator (`te_io_si_al`) for two years: +4 raw points
+- An operation caught in a member (`te_io_si_burned`, from `covert_op_burn`) puts its operator on the watch list of each pool that member sits in (`te_io_si_al`, on the organization) for two years: +4 raw points
   (`te_io_si_watch_points`) in every member, a line of its own in the operation's breakdown (`iw_det_watch`).
 - Acting against a country (motion 5) does the same while it lasts.
 - An operator that shares the pool loses its seat (`te_io_part`), and the launch preview and the exposure event say so.

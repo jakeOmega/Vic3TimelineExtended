@@ -275,6 +275,102 @@
   "en": "This movement wants its faith's place in the law: an established church, religious schools and, at its furthest, government by the faith. It speaks for the faithful across borders, abroad as well as at home.",
   "ru": "Это движение хочет места для своей веры в законе: государственной церкви, религиозных школ и, в пределе, правления веры. Оно говорит от имени верующих по обе стороны границ, за рубежом так же, как и дома."
  },
+ "ideology_te_qu_1_no": {
+  "en": "Master and Servant",
+  "ru": "Господин и слуга"
+ },
+ "ideology_te_qu_1_no_desc": {
+  "en": "The Church has said that slavery is no sin in itself, and asks only that masters be just.",
+  "ru": "Церковь сказала, что рабство само по себе не грех, и требует лишь, чтобы хозяева были справедливы."
+ },
+ "ideology_te_qu_1_yes": {
+  "en": "Abolitionist Faith",
+  "ru": "Аболиционистская вера"
+ },
+ "ideology_te_qu_1_yes_desc": {
+  "en": "The Church has said that slavery is a sin, and the faithful want it ended.",
+  "ru": "Церковь сказала, что рабство — грех, и верующие хотят покончить с ним."
+ },
+ "ideology_te_qu_2_no": {
+  "en": "Throne and Altar",
+  "ru": "Трон и алтарь"
+ },
+ "ideology_te_qu_2_no_desc": {
+  "en": "The Church has said that no state can be separate from it, and the faithful hold governments to that.",
+  "ru": "Церковь сказала, что ни одно государство не может быть отделено от неё, и верующие требуют этого от правительств."
+ },
+ "ideology_te_qu_2_yes": {
+  "en": "A Free Church",
+  "ru": "Свободная церковь"
+ },
+ "ideology_te_qu_2_yes_desc": {
+  "en": "The Church has said that a state can be separate from it, and asks only to be left free.",
+  "ru": "Церковь сказала, что государство может быть отделено от неё, и просит лишь оставить её свободной."
+ },
+ "ideology_te_qu_3_no": {
+  "en": "Charity Alone",
+  "ru": "Одна лишь благотворительность"
+ },
+ "ideology_te_qu_3_no_desc": {
+  "en": "The Church has said that the poor are owed charity and not rights, and leaves wages to those who pay them.",
+  "ru": "Церковь сказала, что бедным положена милостыня, а не права, и оставляет зарплаты на усмотрение тех, кто их платит."
+ },
+ "ideology_te_qu_3_yes": {
+  "en": "Social Catholicism",
+  "ru": "Социальный католицизм"
+ },
+ "ideology_te_qu_3_yes_desc": {
+  "en": "The Church has said that workers have rights it defends, and the faithful have taken up their cause.",
+  "ru": "Церковь сказала, что у рабочих есть права, которые она защищает, и верующие встали на их сторону."
+ },
+ "ideology_te_qu_4_no": {
+  "en": "Be Fruitful",
+  "ru": "Плодитесь и размножайтесь"
+ },
+ "ideology_te_qu_4_no_desc": {
+  "en": "The Church has said that no couple may plan its family, and the faithful fight whoever helps them to.",
+  "ru": "Церковь сказала, что ни одна пара не вправе планировать семью, и верующие борются со всеми, кто им в этом помогает."
+ },
+ "ideology_te_qu_4_yes": {
+  "en": "Responsible Parenthood",
+  "ru": "Ответственное родительство"
+ },
+ "ideology_te_qu_4_yes_desc": {
+  "en": "The Church has said that a couple may plan its family.",
+  "ru": "Церковь сказала, что пара вправе планировать семью."
+ },
+ "ideology_te_qu_5_no": {
+  "en": "No Just Nuclear War",
+  "ru": "Ядерной войны не оправдать"
+ },
+ "ideology_te_qu_5_no_desc": {
+  "en": "The Church has said that a nuclear war can never be just, and the faithful ask for humane rules in every other.",
+  "ru": "Церковь сказала, что ядерная война никогда не может быть справедливой, а во всякой другой верующие требуют гуманных правил."
+ },
+ "ideology_te_qu_5_yes": {
+  "en": "Just Deterrence",
+  "ru": "Оправданное сдерживание"
+ },
+ "ideology_te_qu_5_yes_desc": {
+  "en": "The Church has said that even a nuclear war can be just, if it defends the innocent.",
+  "ru": "Церковь сказала, что даже ядерная война может быть справедливой, если она защищает невинных."
+ },
+ "ideology_te_qu_6_no": {
+  "en": "The Body as Given",
+  "ru": "Тело как дар"
+ },
+ "ideology_te_qu_6_no_desc": {
+  "en": "The Church has said that nobody may remake the body they were given, except to heal it.",
+  "ru": "Церковь сказала, что никто не вправе переделывать данное ему тело, кроме как ради исцеления."
+ },
+ "ideology_te_qu_6_yes": {
+  "en": "A Body to Tend",
+  "ru": "Тело, требующее заботы"
+ },
+ "ideology_te_qu_6_yes_desc": {
+  "en": "The Church has said that people may remake the body they were given.",
+  "ru": "Церковь сказала, что люди вправе переделывать данное им тело."
+ },
  "ideology_technocratic_movement_desc": {
   "en": "This movement wants the state run by experts: engineers, scientists and career officials chosen for what they know. It opposes rule by monarchs, by elites and by elections.",
   "ru": "Это движение хочет, чтобы государством управляли эксперты: инженеры, учёные и профессиональные чиновники, отобранные за свои знания. Оно выступает против власти монархов, элит и выборов."

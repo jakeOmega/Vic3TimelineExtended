@@ -61,10 +61,7 @@ te_io_sa_sgui = {
 						subtract = 1
 					}
 				}
-				scope:te_io_o = {
-					te_io_sa_split = yes
-					te_io_members_refresh = yes
-				}
+				# It counts from the agency's next month (te_io_sa_month): paying double for a day would be credited as a month of it.
 			}
 			else_if = {
 				limit = {
@@ -72,6 +69,7 @@ te_io_sa_sgui = {
 				}
 				save_scope_as = te_io_mover
 				save_scope_as = te_io_subj
+				te_io_chair_debt = yes
 				if = {
 					limit = { scope:te_io_sao = 4 }
 					scope:te_io_o = { te_io_sa_move_mission = yes }
