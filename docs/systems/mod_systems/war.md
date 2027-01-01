@@ -185,7 +185,7 @@ The rule weakens every drafted army alike, a player's too, so wars lean on the b
 
 **Leaner AI weights, weighed and not built.** The AI aims at infantry 100, artillery 25, reconnaissance 30, tanks 20, aircraft 10 and marines 10 in every formation, regulars too (`combat_unit_group_weights`), in all eras from Mobile Armor on. The last columns show 100, 40, 3, 5, 2, 2, the mix found to lose the least strength for the money. With drafted men as infantry the weights reach only the barracks, in peace and war. Armies a start date sets up keep their own mix; China's 407 regulars of 2026 cost about £1.3 million a week, which it can pay. Look again if a long game shows AI countries going bankrupt on their barracks.
 
-Not seen in game since the AI's part was added. The check, before this merges: `docs/testing/infantry-draft-playtest.md`. Pins: `test_infantry_draft.py`.
+Seen in game 2027-01-01: the one-month 2026 check with the AI's part. On February 1 Ukraine had drafted 106 battalions and Russia 126, all Armored Infantry, and their regulars were unchanged. They held 6,720 and 9,009 men, against 5,458 and 8,650 a month in without the rule, so the draft fills as fast. Still open: `docs/testing/infantry-draft-playtest.md`. Pins: `test_infantry_draft.py`.
 
 ## Seize Strait War Goal
 
