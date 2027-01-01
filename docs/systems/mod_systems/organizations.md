@@ -262,7 +262,7 @@ found in the 1800s. Its members adopt one standard of each kind, and each is som
   an AI member it is worth half its relations with the owner, up to 30 for the size of the owner's economy beside the
   largest member's (`te_io_tg`), 20 for an ally or bloc partner, -40 for a rival, and -25 where the voter has such a standard too and an economy at
   least three quarters as large (`te_io_standard_vies`).
-- **Adopted** (`te_io_standard_adopt`), it stays: `te_io_sd_<S>` keeps the year and `te_io_so_<S>` the owner. The owner has 5% prestige for ten
+- **Adopted** (`te_io_standard_adopt`), it stays: `te_io_sd_<S>` keeps the year and `te_io_so_<S>` the owner. The owner has, once for each standard however many unions adopt it (`te_io_hb_<S>`; owner, 2027-01-01), 5% prestige for ten
   years, every other member -5% bureaucracy for two. One that joins later changes over to all of them at once
   (`te_io_catch_up`), so waiting outside saves nothing.
 - **The bonus** grows with each standard and with the members' share of the world's economy, so one union for the world beats several.
@@ -280,7 +280,7 @@ The rest of the mod asks through triggers that read only those, so with the rule
 
 | Trigger | Asked by |
 |---|---|
-| `te_io_defends_with` | `covert_is_friend` (spying on a friend), `te_px_stands_with` (arming a client), `te_treaty_parties_have_military_ties` (Nuclear Guarantee, Joint Military Exercises) |
+| `te_io_defends_with` | `covert_is_friend` (spying on a friend), `te_px_stands_with` (arming a client), `te_treaty_parties_have_military_ties` (Nuclear Guarantee, Joint Military Exercises), `te_spr_no_pact` (who can be non-aligned) |
 | `te_io_sits_with` (defense or consultation) | the UN's lean: +15 toward a fellow member's proposal, -25 against censuring one |
 | `te_io_unites_with` (trade or consultation, with 50 authority shared) | `is_aligned_with_root`, which United Earth asks of great powers outside its bloc |
 | `te_io_unites_long_with` (the same, ten years old) | `te_union_long_partner`, so a European Economic Community can become the European Union without a shared bloc |
@@ -293,13 +293,13 @@ A call to defend a member leaves out whoever a treaty, a bloc, a truce or an ove
 
 ## Votes
 
-One motion at a time (`te_io_motion`): admit, expel, act against, change a rule, embargo a country, lift that embargo, adopt a standard. One vote a member unless rule 3 says otherwise. AI members vote by
+One motion at a time (`te_io_motion`; an AI member's through `te_io_ai_motion` or `te_io_ai_rule_move`, which since 2027-01-01 move nothing that no split of the undecided would carry): admit, expel, act against, change a rule, embargo a country, lift that embargo, adopt a standard. One vote a member unless rule 3 says otherwise. AI members vote by
 `te_io_opinion`. In an organization with no player they vote as it opens and it is settled at once. With one, they vote in
 the last of three months (`te_io_mo`, `te_io_ballot`), and until then the window says how each leans and why: the opinion is
 the sum of five parts (`te_io_op_rel`, `_need`, `_ties`, `_cost`, `_base`), read again each month. More for than
 against carries it, or two for each one against to expel, act against, embargo or change a rule, unless rules 1 and
 2 say otherwise (`te_io_needed`). The next
-motion waits one month after an admission, six after anything else carried, three after a defeat. A motion about a country that is gone, or has left or joined meanwhile, lapses.
+motion waits one month after an admission, six after anything else carried, three after a defeat. A motion about a country that is gone, or has left or joined meanwhile, lapses, and so does a league's campaign against one that no longer gives it cause (`te_io_lapses`). No veto is used on a motion that lapses.
 
 **The forecast** (`te_io_forecast`) counts who leans for (10 or more: at least a 70% chance of that vote), against (-10 or
 less) and neither, a player among the last. Where every member must agree, whoever leans for votes for it (`te_io_yes_chance`; 2026-12-31): at 98% each, 31 members that all
@@ -379,6 +379,8 @@ where the attacker sees it and can still back down, or the war if it has begun (
 relations at the first level, 25 and `te_io_forsaken` (-10% prestige for five years) above it, or what rule 5 says (`te_io_duty`). When the war starts, members
 fighting on the attacker's side lose their seats beside the target too.
 
+`te_io_pa` holds the latest attacker alone. When that attack ends and an earlier one goes on, `te_io_call_again` takes the earlier one up again, so relief from the fund and calls over home soil last as long as the war.
+
 Civil wars call nobody. Nor does a play that is no attack (`te_io_play_no_attack`), which puts nobody out either: a
 unification or leadership play (`te_io_play_unifies`, vanilla's and ours; Arabia's and Ethiopia's annex one country for
 infamy, so they do count), the enforcement of a UN mandate, and the play a nationalization decree opens and wins at once. In the World War's opening play the
@@ -401,7 +403,7 @@ What holds an organization together and brings its members to each other's defen
 - **A danger shared.** In a common defense, `te_shared_threat_measure` ([`power_blocs.md`](power_blocs.md) § "The shared threat") runs each month and leaves how much the
   members fear one outsider (`te_io_th`, 0 to 100, and `te_io_tn`). It rises at once and fades over five years. It gives up to 20 points to wanting to stay, except for a member on cordial
   terms with that country, and up to 20 on answering a call against that country alone. The page shows it.
-- **What loses years.** Leaving loses all of them. Staying out of a call takes five where rule 5 costs 25 relations or more (`te_io_seat_shaken`), so those who don't come are defended less readily themselves.
+- **What loses years.** Leaving loses all of them. Staying out of a call takes five where rule 5 costs 25 relations or more (`te_io_seat_shaken`), off the 30 that count however long it has sat there, so those who don't come are defended less readily themselves.
 - **A revolution's winner** keeps the old government's years (`te_io_seat_heir`).
 - **Saves from before this** count every member from the founding: nobody had kept the year it joined.
 - **In the log:** the January `census` line has the members' average `years` (not capped) and the `danger`.
@@ -421,7 +423,7 @@ What holds an organization together and brings its members to each other's defen
   founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`), and so does one whose stance
   beside the others is below 0; for trade it is the members' share of world GDP, up to 25, for standards the same and 5, up to 20.
   Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat (a player waits three days after a seat that takes influence, since the figure lags),
-  60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member, 200 for an embargo.
+  60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member, 200 for an embargo (a member outside a common defense: up to 100, by degree).
 - **Whom it would have to defend** (`te_io_why_worst`, the owner, 2026-12-29: his game had two defense organizations of 55 and 53). Relations
   with the member it likes least, below 30 (`te_io_worst_at`), count against a common defense point for point, to 80: a stranger at 0 takes
   30. A sitting member weighs half, or every pact would come apart with its members' moods. Trade and consultation don't ask.
@@ -433,8 +435,12 @@ What holds an organization together and brings its members to each other's defen
   `te_io_st_need`, `te_io_st_against` or `te_io_st_terms`, in the row, and in `te_io_why_all` with its words; the test holds them together.
 - **An embargo keeps two countries apart** (`te_io_embargoed`), for every purpose: no AI country asks in or is asked, a player's
   Apply button is shut, and a motion to admit lapses if one has begun. If it comes between two members, the one it was laid
-  on wants to leave and the one that laid it doesn't, so sanctions don't empty a council. A player stays until voted out,
-  and a start's founding members are held. The UN's arms embargo is no such pact and doesn't count.
+  on wants to leave and the one that laid it doesn't, so sanctions don't empty a council. In a common defense it loses the full 200.
+  Elsewhere it loses 100 times the part of the others' economy that embargoes it (`te_io_embargo_weight`), so one member's quarrel
+  rarely drives another out and most of the group's does: Japan's alone cost the RCEP China in a 2026 game (2027-01-01). Nor does the
+  AI embargo a fellow member for its laws alone (`te_io_fellow`, [sanctions.md](sanctions.md)). A player stays until voted out,
+  and a start's founding members are held. The UN's arms embargo is no such pact and doesn't count. The Red Cross and a joint
+  project that is research (the collider, the reactor) take no notice of embargoes (`te_io_heeds_embargoes`), as ITER kept Russia.
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
   stance of 0, and a member whose influence has run out counts 100 against each seat and is looked at first. One whose
   authority has run out proposes to share no more, and counts 60 against it.
@@ -474,7 +480,7 @@ game opened with four (2026-12-28).
 | `te_io_rd` | Adds this many points to the chance that an AI member answers a call, before the limits of 2 and 95 | Level 3 gives 70% to two countries at 0 with each other and with the attacker, and 45% to a small one far away |
 | `te_io_hy` | Until January 1 of this year its founding members, all who sit in it as it is activated, are held (`te_io_held`): the AI doesn't review them, doesn't move to expel them, and counts no other seat for the purpose against this one | A country in three councils always wants to leave one |
 | `te_io_b` = 6 and the list `te_io_l` | It is for the countries on the list. Others may still apply and are much less welcome | A European NATO holds America an outsider |
-| `te_io_nm` = 901 to 908, 911, 912 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States, Comecon, UKUSA Agreement, GATT. 306 is the Arab League, 701 the International Red Cross. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`, or any part's `te_io_rg_<n>` (`te_io_rg` may be a part too). Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
+| `te_io_nm` = 901 to 914 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States, Comecon, ANZUS, Five Eyes, UKUSA Agreement, GATT, Mercosur, RCEP. 306 is the Arab League, 701 the International Red Cross. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`, or any part's `te_io_rg_<n>` (`te_io_rg` may be a part too). Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
 
 In the start's effect, with `te_start_runs_organizations` answered yes in its copy of `te_start_date_triggers.txt`:
 
@@ -504,6 +510,12 @@ te_io_seat_since = { WHO = c:GBR YEAR = 1973 }	# then the true year of whoever c
 - **Years instead of holds:** with `te_io_y0` and those calls, a 77-year-old alliance starts with its first members at the full 30 points of loyalty and readiness, and 20 more
   against the country they fear once the first month has measured it. That is what `te_io_rd` = 50 gave, so leave out `te_io_rd` and `te_io_hy`, or it counts twice.
 
+- **A duty suspended:** `te_io_duty_suspend = { BY = c:USA WHO = c:NZL }`, after `te_io_activate`, keeps both seats. A call to defend
+  the second still asks the first, but the rules move it no more (`te_io_unsworn`: no points from rule 5 in `te_io_duty_chance`) and staying out costs it nothing. It runs one way, ends while their relations are 80 or better (`te_io_duty_back`), and the
+  member's hover on the page says so. A seat holds one such member. For ANZUS, where the United States has done so since 1986.
+- **The Red Cross at a start:** draft it with `te_io_pk` 7 and `te_io_pb` 6, so that it sounds nobody out, then set `te_io_b` = 5 (for anyone), `te_io_rv_1` to
+  `te_io_rv_3`, the years of the conventions in force, and `te_io_u_6` = 1, and seat everyone with `te_io_join`. Leave out `te_io_sp`: with it the free seat takes influence.
+- **Several purposes:** set `te_io_pk_<k>` on the founder beside `te_io_pk` before the draft and remove it after. The first names it and counts toward `te_io_max`.
 - **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_14` on it beside the rest, for example
   `te_io_u_1` = 4 and `te_io_u_4` = 3 for NATO.
 - **What still ends a held seat:** the member's own attack on another, the loss of its foreign policy (`te_io_can_act`), a
@@ -523,6 +535,12 @@ te_io_seat_since = { WHO = c:GBR YEAR = 1973 }	# then the true year of whoever c
 
 The Diplomacy tab of every country's panel lists the organizations it sits in (`te_io_country_list`; the owner, 2026-12-28), from the
 country's own list `te_io_in`, which `te_io_refresh` rebuilds with its seats. A press opens the window on that page.
+
+The motion stands right under the name, and nothing is drawn there when there is none (the owner approved the mock-up, 2027-01-01). Its bar
+(`te_io_vote_bar`, `te_io_bar_*`) is every vote from the left: cast for, leaning for, undecided, leaning against, cast against. The
+mark is fixed by what the motion needs, for only votes cast count: half, two thirds or all (`te_io_mx` 1, 2, 1000). Leave, Apply
+and Lift Embargo are in the head. The facts and the gifts are a box each. The Church's page has our Standing beside the pope
+instead. A league has a bar with a mark at 90% where it can win, and a joint project one of its bill.
 
 The rules are a row of buttons each, on the founding page and, folded under Show Rules, on an organization's. A player who can't move a change now, as one who isn't a member or while a motion stands, reads a list of the rules in force instead (`te_io_rules_read`): disabled buttons don't show which one is pressed. While a motion on a rule stands, that rule's row says what is proposed, and the motion box names the rule, the choice in force and what the change does to the strength (`te_io_prop`, `te_io_show_gain`).
 

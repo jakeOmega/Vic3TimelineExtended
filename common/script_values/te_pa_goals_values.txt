@@ -200,11 +200,12 @@ te_pa_p_inputs_value = {
 # ---------------------------------------------------------------------------
 # 2. A protected market: the home market's price of its output below base while the market imports it (a local
 # output has no market price, te_pa_g_out_local). 30% below base reads 36. No tariff on that import (none set, a
-# subvention, or a trade policy under which none collects) adds 15 whatever the price (Task 5b).
+# subvention, or a trade policy under which none collects) adds 35 whatever the price (Task 5b; 15 until 2027-01-01, when the goal hardly ever
+# led and so no firm asked for a tariff).
 # ---------------------------------------------------------------------------
 
 te_pa_p_market_scale = 120
-te_pa_p_market_no_tariff = 15
+te_pa_p_market_no_tariff = 35
 
 te_pa_p_market_tariff = {
 	value = 0

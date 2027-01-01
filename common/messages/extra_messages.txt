@@ -288,6 +288,28 @@ colonial_independence_granted_notice = {
 	color = good
 }
 
+# The road to self-government, to the subject it is about
+te_sg_promised_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_sg_put_off_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_sg_broken_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
 colonial_neocolonial_terms_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
@@ -599,6 +621,13 @@ te_occ_begun_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/military.dds"
 	notification_type = feed
+	color = bad
+}
+
+te_occ_overthrown_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = toast
 	color = bad
 }
 
@@ -3269,6 +3298,49 @@ te_grid_cut_weather_notice = {
 te_party_split_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# War Aid (te_wa_effects.txt)
+te_wa_stopping_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_wa_over_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_wa_enemy_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_wa_thanks_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_wa_owed_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_wa_debt_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
 	notification_type = feed
 	color = neutral
 }

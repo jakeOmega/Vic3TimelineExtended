@@ -70,3 +70,8 @@ te_start_runs_organizations = {
 te_start_keeps_companies_home = {
 	always = no
 }
+
+# Any scope. Does IG Farben stay closed until 1966? That is long past.
+te_start_has_seized_ig_farben = {
+	always = no
+}

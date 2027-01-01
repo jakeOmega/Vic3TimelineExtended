@@ -1523,19 +1523,35 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "zh": "部分碳捕集（10石油）"
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "zh": "部分碳捕集（14石油）"
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil14_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "zh": "部分碳捕集（5石油）"
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "zh": "部分碳捕集（21石油）"
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil21_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "zh": "部分碳捕集（45石油）"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil45_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "zh": "部分碳捕集（55石油）"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil55_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
  },
@@ -1571,35 +1587,67 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "zh": "部分碳捕集（10石油）"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "zh": "部分碳捕集（14石油）"
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil14_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "zh": "部分碳捕集（5石油）"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "zh": "部分碳捕集（21石油）"
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil21_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "zh": "部分碳捕集（10石油）"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "zh": "部分碳捕集（45石油）"
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil45_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "zh": "部分碳捕集（5石油）"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "zh": "部分碳捕集（55石油）"
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil55_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "zh": "部分碳捕集（14石油）"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil14_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "zh": "部分碳捕集（21石油）"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "zh": "部分碳捕集（45石油）"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "zh": "部分碳捕集（55石油）"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil55_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
  },
@@ -1635,19 +1683,35 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "zh": "部分碳捕集（10石油）"
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "zh": "部分碳捕集（14石油）"
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil14_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "zh": "部分碳捕集（5石油）"
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "zh": "部分碳捕集（21石油）"
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "zh": "部分碳捕集（45石油）"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "zh": "部分碳捕集（55石油）"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil55_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集该生产组燃料排放的25.00%。人员配置和吞吐量会按比例影响去除量和运营成本。"
  },
@@ -2819,19 +2883,35 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "zh": "碳捕集与封存（10石油）"
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "zh": "碳捕集与封存（14石油）"
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil14_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "zh": "碳捕集与封存（5石油）"
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "zh": "碳捕集与封存（21石油）"
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil21_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "zh": "碳捕集与封存（45石油）"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil45_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "zh": "碳捕集与封存（55石油）"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil55_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
@@ -2867,35 +2947,67 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "zh": "碳捕集与封存（10石油）"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "zh": "碳捕集与封存（14石油）"
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil14_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "zh": "碳捕集与封存（5石油）"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "zh": "碳捕集与封存（21石油）"
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil21_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "zh": "碳捕集与封存（10石油）"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "zh": "碳捕集与封存（45石油）"
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil45_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "zh": "碳捕集与封存（5石油）"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "zh": "碳捕集与封存（55石油）"
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil55_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "zh": "碳捕集与封存（14石油）"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil14_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "zh": "碳捕集与封存（21石油）"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "zh": "碳捕集与封存（45石油）"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "zh": "碳捕集与封存（55石油）"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil55_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
@@ -2931,19 +3043,35 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "zh": "碳捕集与封存（10石油）"
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "zh": "碳捕集与封存（14石油）"
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil14_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "zh": "碳捕集与封存（5石油）"
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "zh": "碳捕集与封存（21石油）"
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "zh": "碳捕集与封存（45石油）"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "zh": "碳捕集与封存（55石油）"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil55_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的50.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
@@ -4115,19 +4243,35 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "zh": "先进碳捕集（10石油）"
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "zh": "先进碳捕集（14石油）"
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil14_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "zh": "先进碳捕集（5石油）"
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "zh": "先进碳捕集（21石油）"
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil21_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "zh": "先进碳捕集（45石油）"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil45_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "zh": "先进碳捕集（55石油）"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil55_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
@@ -4163,35 +4307,67 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "zh": "先进碳捕集（10石油）"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "zh": "先进碳捕集（14石油）"
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil14_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "zh": "先进碳捕集（5石油）"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "zh": "先进碳捕集（21石油）"
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil21_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "zh": "先进碳捕集（10石油）"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "zh": "先进碳捕集（45石油）"
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil45_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "zh": "先进碳捕集（5石油）"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "zh": "先进碳捕集（55石油）"
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil55_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "zh": "先进碳捕集（14石油）"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil14_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "zh": "先进碳捕集（21石油）"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "zh": "先进碳捕集（45石油）"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "zh": "先进碳捕集（55石油）"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil55_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
@@ -4227,19 +4403,35 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "zh": "先进碳捕集（10石油）"
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "zh": "先进碳捕集（14石油）"
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil14_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "zh": "先进碳捕集（5石油）"
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "zh": "先进碳捕集（21石油）"
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "zh": "先进碳捕集（45石油）"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "zh": "先进碳捕集（55石油）"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil55_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "zh": "捕集此生产方式组燃料排放的75.00%。人员配置与吞吐量决定清除成本和运营成本。"
  },
@@ -5258,6 +5450,54 @@
  "pm_continuous_processing": {
   "en": "Continuous Processing",
   "zh": "连续加工"
+ },
+ "pm_contracted_services_building_automotive_industry": {
+  "en": "Contracted Services",
+  "zh": "合同服务"
+ },
+ "pm_contracted_services_building_electrics_industry": {
+  "en": "Contracted Services",
+  "zh": "合同服务"
+ },
+ "pm_contracted_services_building_electrics_industry_appliances": {
+  "en": "Contracted Services",
+  "zh": "合同服务"
+ },
+ "pm_contracted_services_building_electrics_industry_radio": {
+  "en": "Contracted Services",
+  "zh": "合同服务"
+ },
+ "pm_contracted_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Contracted Services",
+  "zh": "合同服务"
+ },
+ "pm_contracted_services_building_food_industry": {
+  "en": "Contracted Services",
+  "zh": "合同服务"
+ },
+ "pm_contracted_services_building_motor_industry": {
+  "en": "Contracted Services",
+  "zh": "合同服务"
+ },
+ "pm_contracted_services_building_robotics_industry": {
+  "en": "Contracted Services",
+  "zh": "合同服务"
+ },
+ "pm_contracted_services_building_software_industry": {
+  "en": "Contracted Services",
+  "zh": "合同服务"
+ },
+ "pm_contracted_services_building_steel_mill": {
+  "en": "Contracted Services",
+  "zh": "合同服务"
+ },
+ "pm_contracted_services_building_synthetics_plant_opium": {
+  "en": "Contracted Services",
+  "zh": "合同服务"
+ },
+ "pm_contracted_services_building_tooling_workshop": {
+  "en": "Contracted Services",
+  "zh": "合同服务"
  },
  "pm_cordoba_railway_alta_gracia_works": {
   "en": "Córdoba Railway Alta Gracia Works",
@@ -6355,6 +6595,54 @@
   "en": "Integrated Optical Chip Networks",
   "zh": "集成光芯片网络"
  },
+ "pm_integrated_services_building_automotive_industry": {
+  "en": "Integrated Services",
+  "zh": "一体化服务"
+ },
+ "pm_integrated_services_building_electrics_industry": {
+  "en": "Integrated Services",
+  "zh": "一体化服务"
+ },
+ "pm_integrated_services_building_electrics_industry_appliances": {
+  "en": "Integrated Services",
+  "zh": "一体化服务"
+ },
+ "pm_integrated_services_building_electrics_industry_radio": {
+  "en": "Integrated Services",
+  "zh": "一体化服务"
+ },
+ "pm_integrated_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Integrated Services",
+  "zh": "一体化服务"
+ },
+ "pm_integrated_services_building_food_industry": {
+  "en": "Integrated Services",
+  "zh": "一体化服务"
+ },
+ "pm_integrated_services_building_motor_industry": {
+  "en": "Integrated Services",
+  "zh": "一体化服务"
+ },
+ "pm_integrated_services_building_robotics_industry": {
+  "en": "Integrated Services",
+  "zh": "一体化服务"
+ },
+ "pm_integrated_services_building_software_industry": {
+  "en": "Integrated Services",
+  "zh": "一体化服务"
+ },
+ "pm_integrated_services_building_steel_mill": {
+  "en": "Integrated Services",
+  "zh": "一体化服务"
+ },
+ "pm_integrated_services_building_synthetics_plant_opium": {
+  "en": "Integrated Services",
+  "zh": "一体化服务"
+ },
+ "pm_integrated_services_building_tooling_workshop": {
+  "en": "Integrated Services",
+  "zh": "一体化服务"
+ },
  "pm_intel_ronler_acres": {
   "en": "Intel Ronler Acres Campus",
   "zh": "英特尔朗勒埃克斯园区"
@@ -7291,6 +7579,10 @@
   "en": "Local Recognition",
   "zh": "本地知名度"
  },
+ "pm_no_business_services": {
+  "en": "In-House Services",
+  "zh": "内部服务"
+ },
  "pm_no_carbon_capture_aeroplanes": {
   "en": "No Carbon Capture",
   "zh": "无碳捕集"
@@ -7850,6 +8142,54 @@
  "pm_oriental_dev_kunsan_granary": {
   "en": "Oriental Development Kunsan Granary",
   "zh": "东洋拓殖群山粮仓"
+ },
+ "pm_outsourced_services_building_automotive_industry": {
+  "en": "Outsourced Services",
+  "zh": "外包服务"
+ },
+ "pm_outsourced_services_building_electrics_industry": {
+  "en": "Outsourced Services",
+  "zh": "外包服务"
+ },
+ "pm_outsourced_services_building_electrics_industry_appliances": {
+  "en": "Outsourced Services",
+  "zh": "外包服务"
+ },
+ "pm_outsourced_services_building_electrics_industry_radio": {
+  "en": "Outsourced Services",
+  "zh": "外包服务"
+ },
+ "pm_outsourced_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Outsourced Services",
+  "zh": "外包服务"
+ },
+ "pm_outsourced_services_building_food_industry": {
+  "en": "Outsourced Services",
+  "zh": "外包服务"
+ },
+ "pm_outsourced_services_building_motor_industry": {
+  "en": "Outsourced Services",
+  "zh": "外包服务"
+ },
+ "pm_outsourced_services_building_robotics_industry": {
+  "en": "Outsourced Services",
+  "zh": "外包服务"
+ },
+ "pm_outsourced_services_building_software_industry": {
+  "en": "Outsourced Services",
+  "zh": "外包服务"
+ },
+ "pm_outsourced_services_building_steel_mill": {
+  "en": "Outsourced Services",
+  "zh": "外包服务"
+ },
+ "pm_outsourced_services_building_synthetics_plant_opium": {
+  "en": "Outsourced Services",
+  "zh": "外包服务"
+ },
+ "pm_outsourced_services_building_tooling_workshop": {
+  "en": "Outsourced Services",
+  "zh": "外包服务"
  },
  "pm_panama_company_culebra_cut": {
   "en": "Panama Company Culebra Cut",
@@ -8983,6 +9323,10 @@
   "en": "Tata Jamshedpur Works",
   "zh": "塔塔贾姆谢德布尔工厂"
  },
+ "pm_te_automated_reprocessing": {
+  "en": "Automated Reprocessing",
+  "zh": "自动化后处理"
+ },
  "pm_te_construction_market_base": {
   "en": "Basic Construction Market",
   "zh": "基础建造市场"
@@ -8994,6 +9338,18 @@
  "pm_te_pa_works_none": {
   "en": "No Works Purchasing",
   "zh": "无工程采购"
+ },
+ "pm_te_production_piles": {
+  "en": "Production Piles",
+  "zh": "生产堆"
+ },
+ "pm_te_production_reactors": {
+  "en": "Production Reactors",
+  "zh": "生产反应堆"
+ },
+ "pm_te_seat_of_government": {
+  "en": "Government Offices",
+  "zh": "政府办公机构"
  },
  "pm_teletype_communications": {
   "en": "Teletype Communications",
@@ -9746,6 +10102,54 @@
  "pmg_bunge_born_buenos_aires_grain_silo": {
   "en": "Bunge & Born Buenos Aires Grain Silo",
   "zh": "邦吉与博恩公司布宜诺斯艾利斯粮仓"
+ },
+ "pmg_business_services_building_automotive_industry": {
+  "en": "Business Services",
+  "zh": "商业服务"
+ },
+ "pmg_business_services_building_electrics_industry": {
+  "en": "Business Services",
+  "zh": "商业服务"
+ },
+ "pmg_business_services_building_electrics_industry_appliances": {
+  "en": "Business Services",
+  "zh": "商业服务"
+ },
+ "pmg_business_services_building_electrics_industry_radio": {
+  "en": "Business Services",
+  "zh": "商业服务"
+ },
+ "pmg_business_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Business Services",
+  "zh": "商业服务"
+ },
+ "pmg_business_services_building_food_industry": {
+  "en": "Business Services",
+  "zh": "商业服务"
+ },
+ "pmg_business_services_building_motor_industry": {
+  "en": "Business Services",
+  "zh": "商业服务"
+ },
+ "pmg_business_services_building_robotics_industry": {
+  "en": "Business Services",
+  "zh": "商业服务"
+ },
+ "pmg_business_services_building_software_industry": {
+  "en": "Business Services",
+  "zh": "商业服务"
+ },
+ "pmg_business_services_building_steel_mill": {
+  "en": "Business Services",
+  "zh": "商业服务"
+ },
+ "pmg_business_services_building_synthetics_plant_opium": {
+  "en": "Business Services",
+  "zh": "商业服务"
+ },
+ "pmg_business_services_building_tooling_workshop": {
+  "en": "Business Services",
+  "zh": "商业服务"
  },
  "pmg_bytedance_data_fortress": {
   "en": "TikTok Data Fortress",
@@ -11406,6 +11810,14 @@
  "pmg_te_pa_works": {
   "en": "Build Works",
   "zh": "建设工程"
+ },
+ "pmg_te_plutonium_works": {
+  "en": "Plutonium Production",
+  "zh": "钚生产"
+ },
+ "pmg_te_seat_of_government": {
+  "en": "State Purchases",
+  "zh": "国家采购"
  },
  "pmg_tencent_seafront_towers": {
   "en": "Tencent Seafront Towers",

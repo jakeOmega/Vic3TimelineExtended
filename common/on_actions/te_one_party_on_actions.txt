@@ -43,7 +43,8 @@ te_ops_election_on_action = {
 # ROOT = the new ruler. The game also seats one outside an election: at a reform of
 # the government where the government type has new_leader_on_reform_government, and
 # when a law changes the government type. Two days later te_one_party.13 puts the
-# party's leader back, unless the change was somebody's doing.
+# party's leader back, unless the change was somebody's doing. While a vote against the
+# leader is open (te_ops_chosen) it only looks whether a coup won, which ends the vote.
 on_new_ruler = {
 	on_actions = { te_ops_new_ruler_on_action }
 }
@@ -54,7 +55,10 @@ te_ops_new_ruler_on_action = {
 		NOT = { has_variable = te_ops_leads }
 		owner ?= {
 			te_ops_runs = yes
-			NOT = { has_variable = te_ops_awaiting }
+			OR = {
+				te_ops_changing = no
+				has_variable = te_ops_chosen
+			}
 		}
 	}
 	effect = {
@@ -78,7 +82,7 @@ te_ops_death_on_action = {
 	}
 	effect = {
 		owner = {
-			set_variable = { name = te_ops_awaiting days = 100 }
+			set_variable = { name = te_ops_mourning days = 100 }
 			trigger_event = { id = te_one_party.9 days = 3 }
 		}
 	}
@@ -98,9 +102,26 @@ te_ops_won_war_on_action = {
 		exists = scope:benefitted_from_wargoal
 		NOT = { has_variable = te_nz_got }
 	}
+	# By the enemy's size (te_ops_win_points): a win over a country too small to count
+	# brings nothing, and a smaller win doesn't replace a larger one that still counts.
 	effect = {
-		remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_won }
-		add_modifier = { name = te_ops_war_won years = 3 }
+		if = {
+			limit = {
+				te_ops_win_points >= 1
+				OR = {
+					NOT = { has_modifier = te_ops_war_won }
+					NOT = { has_variable = te_ops_win }
+					te_ops_win_points >= var:te_ops_win
+				}
+			}
+			set_variable = { name = te_ops_win value = te_ops_win_points }
+			remove_modifier_if_exists_effect = { MODIFIER = te_ops_war_won }
+			add_modifier = {
+				name = te_ops_war_won
+				multiplier = te_ops_win_share
+				years = 3
+			}
+		}
 	}
 }
 

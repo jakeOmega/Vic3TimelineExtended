@@ -11,6 +11,9 @@ te_ln_bp_default = 500
 te_ln_months = 240
 # Better terms: five years more.
 te_ln_months_more = 60
+# No debt grows past this many times the sum lent, and none is repudiated in its first two years.
+te_ln_most_owed = 1.5
+te_ln_young_months = 24
 # What a lender may have out in all, as a share of its GDP.
 te_ln_lent_share_max = 0.05
 
@@ -64,6 +67,19 @@ te_ln_interest_now = {
 	divide = 1200
 	multiply = var:te_ln_rate
 }
+# Interest in default, up to the limit. A record from before it was kept has none.
+te_ln_interest_kept = {
+	value = te_ln_interest_now
+	if = {
+		limit = { has_variable = te_ln_sum }
+		max = {
+			value = var:te_ln_sum
+			multiply = te_ln_most_owed
+			subtract = var:te_ln_left
+			min = 0
+		}
+	}
+}
 te_ln_principal_now = {
 	value = var:te_ln_part
 	max = var:te_ln_left
@@ -116,7 +132,8 @@ te_ln_part_longer = {
 # ---- Aid ---------------------------------------------------------------------------------------------------------
 
 # The article's quantity: a year's aid, in basis points of the recipient's GDP.
-te_ln_aid_bp_min = 25
+# Any sum brings the full leverage, so the least is worth having.
+te_ln_aid_bp_min = 100
 te_ln_aid_bp_max = 400
 te_ln_aid_bp_default = 200
 # A donor past this share of its debt limit promises no new aid.
@@ -194,9 +211,25 @@ te_ln_lent_sum = {
 	every_country = {
 		limit = {
 			te_ln_owes = yes
+			is_revolutionary = no
 			var:te_ln_lender ?= scope:te_ln_counted_lender
 		}
 		add = var:te_ln_left
+	}
+}
+# Country scope, a lender (te_ln_lent, last month's count): what it is owed less of than its debtors' payments explain. A
+# debtor annexed by somebody takes its debt with it.
+te_ln_lost_since = {
+	value = var:te_ln_lent
+	subtract = te_ln_lent_sum
+	save_temporary_scope_as = te_ln_counted_lender
+	every_country = {
+		limit = {
+			te_ln_owes = yes
+			is_revolutionary = no
+			var:te_ln_lender ?= scope:te_ln_counted_lender
+		}
+		subtract = var:te_ln_part
 	}
 }
 # Country scope, a debtor that will not pay: 5, and 2 for every 1% of GDP it owes.

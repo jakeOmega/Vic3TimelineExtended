@@ -1,0 +1,40 @@
+﻿# Hungary's prime minister of October 1956 and the man who followed (events/te_thaw46_hungary_events.txt)
+
+te_thaw46_HUN_imre_nagy = {
+	first_name = te_thaw46_name_imre
+	last_name = te_thaw46_name_nagy
+	historical = yes
+	birth_date = 1896.6.7
+	culture = cu:hungarian
+	religion = rel:atheist
+	interest_group = ig_trade_unions
+	ideology = ideology_reformer
+	home_region = STATE_TRANSDANUBIA
+	traits = { honorable basic_political_operator }
+}
+
+te_thaw46_HUN_janos_kadar = {
+	first_name = te_thaw46_name_janos
+	last_name = te_thaw46_name_kadar
+	historical = yes
+	birth_date = 1912.5.26
+	culture = cu:hungarian
+	religion = rel:atheist
+	interest_group = ig_trade_unions
+	ideology = ideology_vanguardist
+	home_region = STATE_CENTRAL_HUNGARY
+	traits = { cautious experienced_political_operator }
+}
+
+# In power from January 1959 (events/te_thaw46_cuba_events.txt). He turns to Moscow's ideas with the break of 1960
+te_thaw46_CUB_fidel_castro = {
+	first_name = te_thaw46_name_fidel
+	last_name = te_thaw46_name_castro
+	historical = yes
+	birth_date = 1926.8.13
+	culture = cu:caribeno
+	interest_group = ig_rural_folk
+	ideology = ideology_land_reformer
+	home_region = STATE_EASTERN_CUBA
+	traits = { charismatic expert_political_operator }
+}

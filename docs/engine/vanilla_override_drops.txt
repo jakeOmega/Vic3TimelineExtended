@@ -22,6 +22,7 @@ company_types/company_construction_power_bloc: building_types = building_steel_m
 company_types/company_construction_power_bloc: building_types = building_tooling_workshop
 company_types/company_construction_power_bloc: possible > any_scope_state > any_scope_building > OR (3 lines)
 company_types/company_construction_power_bloc: prosperity_modifier > building_construction_sector_throughput_add = 0.2
+diplomatic_actions/embargo: ai > will_propose > OR > scope:target_country > OR (2 lines)
 diplomatic_actions/embargo: pact > requirement_to_maintain > trigger > NOT > scope:target_country > has_treaty_foreign_investment_rights_with (1 line)
 diplomatic_actions/embargo: pact > requirement_to_maintain > trigger > custom_tooltip > scope:target_country.relations:root <= relations_threshold:poor
 diplomatic_actions/embargo: pact > requirement_to_maintain > trigger > has_diplomatic_relevance = scope:target_country
@@ -75,6 +76,30 @@ diplomatic_plays/dp_unify_indonesia: possible > scope:target_country (2 lines)
 diplomatic_plays/dp_unify_indonesia: selectable_in_lens > can_form_nation = IDN
 game_rules/free_construction: free_construction_scaled_all = {}
 game_rules/free_construction: free_construction_unscaled (1 line)
+government_types/gov_brazil_oligarchic_republic_presidential: possible > country_has_primary_culture = cu:brazilian
+government_types/gov_domain_frontier: possible > any_overlord_or_above > country_has_primary_culture = cu:japanese
+government_types/gov_ezo_republic: possible > country_has_primary_culture = cu:japanese
+government_types/gov_ezo_republic_colonial: possible > country_has_primary_culture = cu:japanese
+government_types/gov_folkhemmet: possible > country_has_primary_culture = cu:swedish
+government_types/gov_fra_absolute_monarchy_legitimist: possible > country_has_primary_culture = cu:french
+government_types/gov_fra_absolute_monarchy_orleanist: possible > country_has_primary_culture = cu:french
+government_types/gov_fra_constitutional_monarchy_legitimist: possible > country_has_primary_culture = cu:french
+government_types/gov_fra_constitutional_monarchy_orleanist: possible > country_has_primary_culture = cu:french
+government_types/gov_french_2nd_republic_parliamentary: possible > country_has_primary_culture = cu:french
+government_types/gov_french_2nd_republic_parliamentary_dictator: possible > country_has_primary_culture = cu:french
+government_types/gov_french_2nd_republic_presidential: possible > country_has_primary_culture = cu:french
+government_types/gov_french_2nd_republic_presidential_dictator: possible > country_has_primary_culture = cu:french
+government_types/gov_french_3rd_republic_parliamentary: possible > country_has_primary_culture = cu:french
+government_types/gov_french_3rd_republic_parliamentary_dictator: possible > country_has_primary_culture = cu:french
+government_types/gov_french_3rd_republic_presidential: possible > country_has_primary_culture = cu:french
+government_types/gov_french_3rd_republic_presidential_dictator: possible > country_has_primary_culture = cu:french
+government_types/gov_french_4th_republic_parliamentary: possible > country_has_primary_culture = cu:french
+government_types/gov_french_4th_republic_parliamentary_dictator: possible > country_has_primary_culture = cu:french
+government_types/gov_french_4th_republic_presidential: possible > country_has_primary_culture = cu:french
+government_types/gov_french_4th_republic_presidential_dictator: possible > country_has_primary_culture = cu:french
+government_types/gov_phalanstere: possible > country_has_primary_culture = cu:french
+government_types/gov_regency_shogunate: possible > country_has_primary_culture = cu:japanese
+government_types/gov_shogunate: possible > country_has_primary_culture = cu:japanese
 ideologies/ideology_market_liberal: country_trigger > trigger_if > limit > game_date > 1836.1.1
 interest_groups/ig_petty_bourgeoisie: pop_weight > add > if > add = standard_of_living
 journal_entries/je_egalitarian_society: outcome > trigger > OR > NOT > has_law_or_variant = law_type:law_compulsory_primary_school

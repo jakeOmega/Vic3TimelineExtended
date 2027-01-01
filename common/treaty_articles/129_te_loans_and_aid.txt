@@ -347,7 +347,13 @@ te_economic_aid = {
 		}
 	}
 
+	# One treaty at a time between the two: usage_limit stops a second article in one treaty, not a second treaty, and
+	# each would bring the full leverage for the smallest sum.
 	can_ratify = {
+		custom_tooltip = {
+			text = DUPLICATE_ARTICLE_SAME_INPUTS
+			no_duplicate_treaty_article = { ARTICLE_TYPE = te_economic_aid }
+		}
 		custom_tooltip = {
 			text = te_ln_donor_can_pay_tt
 			scope:source_country = { te_ln_can_give = yes }
@@ -375,6 +381,30 @@ te_economic_aid = {
 	}
 
 	on_withdrawal = {}
+
+	# A donor that promised four years and leaves before them: vanilla's price for a broken Money Transfer
+	# (05_transfer_money.txt). The recipient may leave as it likes. A treaty that ends with its term is withdrawn from by
+	# script, which charges nothing.
+	on_break = {
+		if = {
+			limit = { scope:withdrawing_country = scope:article.source_country }
+			scope:withdrawing_country = {
+				change_infamy = {
+					value = {
+						add = 1
+						multiply = {
+							value = scope:treaty_options.remaining_binding_period
+							min = 365
+							divide = 365
+						}
+						max = 20
+						min = 5
+					}
+				}
+				change_relations = { country = scope:non_withdrawing_country value = -10 }
+			}
+		}
+	}
 
 	ai = {
 		treaty_categories = { economy }

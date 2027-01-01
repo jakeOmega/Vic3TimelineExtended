@@ -76,7 +76,7 @@ events](09-diplomacy.md#international-relations-events).
 | The War of Words | Covert Warfare off; Mass Media; a rival that is a major power or greater | Open a propaganda offensive against the rival, or not. |
 | The Iron Purse | Keynesian Economics; a rival that is a major power or greater | Impose an embargo (−30 relations), or keep trading. |
 | An Agent in Place | Covert Warfare off; Cryptography; a rival that is a major power or greater | Plant an agent in the rival's defense ministry, or not. |
-| The Heavens Beckon | Space Race off; Space Exploration; great power | Celebrate a space milestone, or spend on the people. |
+| The Heavens Beckon | Space Race off; Space Exploration; great power with a Space Program | Celebrate a space milestone, or spend on the people. |
 | Nuclear Brinkmanship | You and an opponent in a play both hold nuclear weapons, outside a nuclear crisis | Stand firm, open back channels, or mobilize. |
 
 ### Rival-choice chain list
@@ -308,7 +308,7 @@ Ministry of Consumer Protection at level 3.
 | The Congress of Smoke (a climate summit) | 1.0 °C, a major or great power with Pollution Control, and no United Nations |
 | The Barren Harvest | 2.0 °C, any grain farm or livestock ranch, and a Ministry of the Environment below level 5. The Seed Keepers, an extra answer, needs the Svalbard Seed Vault or five of the six kinds of grain farm and livestock ranch |
 | The Wells Run Dry | 2.0 °C |
-| The Fever's March | 2.0 °C and a Ministry of Consumer Protection below level 5 |
+| The Fever's March | 2.0 °C, an incorporated state in the tropics, and a Ministry of Consumer Protection below level 5 |
 | The Great Thaw | 2.5 °C and a coast |
 | Green and Gold | 3.0 °C, Clean Energy Technologies and industrialists in government |
 | Quiet Power | The Environmental Movement technology and a Renewable Energy Plant |

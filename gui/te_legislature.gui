@@ -42,6 +42,81 @@ types te_legislature_types
 		}
 	}
 
+	### The same row once the move is made on this bill: the button's place
+	### holds a pressed stand-in (te_pa_current_mark, gui/te_pa_widgets.gui:
+	### the real button is disabled by then, which grays it), and the text says
+	### what is in force, since the offer's figures would quote a second move.
+	type te_leg_done_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 8
+
+		te_pa_current_mark = {
+			parentanchor = vcenter
+			block "done_tooltip" {}
+			blockoverride "mark_size" {
+				size = { 176 30 }
+			}
+			blockoverride "mark_text" {
+				max_width = 168
+				fontsize_min = 13
+				block "done_name" {}
+			}
+		}
+		textbox = {
+			minimumsize = { 296 -1 }
+			maximumsize = { 296 -1 }
+			autoresize = yes
+			multiline = yes
+			align = left|nobaseline
+			parentanchor = vcenter
+			using = te_nation_fontsize_row
+			block "terms" {}
+		}
+	}
+
+	### The benches' head row: the widths of te_leg_bench_row.
+	type te_leg_bench_head = flowcontainer {
+		direction = horizontal
+
+		widget = {
+			size = { 32 24 }
+		}
+		textbox = {
+			size = { 164 24 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			default_format = "#title"
+			text = "te_leg_ui_head_group"
+		}
+		textbox = {
+			size = { 52 24 }
+			align = right|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 14
+			default_format = "#title"
+			text = "te_leg_ui_head_seats"
+			tooltip = "te_leg_ui_bench_seats_tt"
+		}
+		widget = {
+			size = { 108 24 }
+
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_leg_ui_state'), '(CFixedPoint)2' )]"
+				size = { 100% 100% }
+				align = center|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				default_format = "#title"
+				text = "te_leg_ui_head_votes"
+				tooltip = "te_leg_ui_head_votes_tt"
+			}
+		}
+		widget = {
+			size = { 120 24 }
+		}
+	}
+
 	### An interest group's bench: icon, name, seats, its votes on the bill
 	### (why on hover) and Strike a Deal. The last two keep their place with no
 	### bill before the chamber.
@@ -221,6 +296,7 @@ types te_legislature_types
 					spacing = 4
 
 					te_leg_action_row = {
+						visible = "[Not( Country.MakeScope.Var('te_leg_whip').IsSet )]"
 						blockoverride "action" {
 							text = "te_leg_ui_whip_btn"
 							enabled = "[GetScriptedGui('te_leg_whip_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
@@ -231,7 +307,20 @@ types te_legislature_types
 							text = "te_leg_ui_whip_terms"
 						}
 					}
+					te_leg_done_row = {
+						visible = "[Country.MakeScope.Var('te_leg_whip').IsSet]"
+						blockoverride "done_tooltip" {
+							tooltip = "te_leg_ui_whip_done_tt"
+						}
+						blockoverride "done_name" {
+							text = "te_leg_ui_whip_btn"
+						}
+						blockoverride "terms" {
+							text = "te_leg_ui_whip_done"
+						}
+					}
 					te_leg_action_row = {
+						visible = "[Not( Country.MakeScope.Var('te_leg_stake').IsSet )]"
 						blockoverride "action" {
 							text = "te_leg_ui_stake_btn"
 							enabled = "[GetScriptedGui('te_leg_stake_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
@@ -240,6 +329,18 @@ types te_legislature_types
 						}
 						blockoverride "terms" {
 							text = "te_leg_ui_stake_terms"
+						}
+					}
+					te_leg_done_row = {
+						visible = "[Country.MakeScope.Var('te_leg_stake').IsSet]"
+						blockoverride "done_tooltip" {
+							tooltip = "te_leg_ui_stake_done_tt"
+						}
+						blockoverride "done_name" {
+							text = "te_leg_ui_stake_btn"
+						}
+						blockoverride "terms" {
+							text = "te_leg_ui_stake_done"
 						}
 					}
 				}
@@ -254,6 +355,7 @@ types te_legislature_types
 				te_np_card_subheader = {
 					text = "te_leg_ui_sub_benches"
 				}
+				te_leg_bench_head = {}
 				flowcontainer = {
 					datamodel = "[AccessPlayer.AccessAllInterestGroups]"
 					direction = vertical

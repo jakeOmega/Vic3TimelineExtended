@@ -1434,6 +1434,14 @@ te_nation_src_treaty_aid_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_ta_backstop }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_concessions }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_cultural_exchange }
 		add = 1
 	}
@@ -6458,6 +6466,14 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_ta_backstop }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_concessions }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_cultural_exchange }
 		add = 1
 	}
@@ -6787,6 +6803,14 @@ te_nation_group_standing_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_ta_backstop }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_concessions }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_cultural_exchange }
 		add = 1
 	}
@@ -7038,6 +7062,14 @@ te_nation_type_country_prestige_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = te_lum_pioneers }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_backstop }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_ta_concessions }
 		add = 1
 	}
 	if = {

@@ -12,6 +12,24 @@ te_ln_owes = {
 	has_variable = te_ln_lender
 }
 
+# Country scope, a debtor: two years have passed since it borrowed.
+te_ln_may_repudiate = {
+	var:te_ln_age >= te_ln_young_months
+}
+
+# Country scope; scope:te_ln_forgiver a lender: it has stopped paying that lender, in default.
+te_ln_is_bad_debtor = {
+	te_ln_owes = yes
+	in_default = yes
+	is_revolutionary = no
+	var:te_ln_lender ?= scope:te_ln_forgiver
+}
+# Country scope, a lender.
+te_ln_has_bad_debtor = {
+	save_temporary_scope_as = te_ln_forgiver
+	any_country = { te_ln_is_bad_debtor = yes }
+}
+
 # Country scope: the entry stands, for a debtor and for a lender. The monthly pulse adds it on this and its invalid
 # outcome ends it on this.
 te_ln_stands = {

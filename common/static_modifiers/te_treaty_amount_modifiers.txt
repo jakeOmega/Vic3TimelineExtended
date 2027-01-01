@@ -139,3 +139,14 @@ te_ta_reserve_currency = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_prestige_mult = 0.1
 }
+# Swap Line and Lender of Last Resort, the provider: te_ta_backstop_strength.
+te_ta_backstop = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.15
+}
+# Free ports, missions and protected minorities, the side that gains them:
+# te_ta_concessions_strength, by their number rather than the partners' size.
+te_ta_concessions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.12
+}

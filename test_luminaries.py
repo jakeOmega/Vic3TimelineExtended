@@ -84,6 +84,27 @@ class StatedFiguresTest(unittest.TestCase):
         for name in ("te_lum_bonus_sci", "te_lum_bonus_art"):
             self.assertIn("multiply = 5", block(VALUES, name))
 
+    def test_each_further_scientist_counts_for_less(self):
+        full, rate = constant("te_lum_full"), constant("te_lum_fall_rate")
+        self.assertRegex(re.sub(r"\s+", " ", block(EFFECTS, "te_lum_falls")), re.escape(
+            "value = { value = var:$VAR$ subtract = te_lum_full divide = { value = var:$VAR$ subtract = te_lum_full "
+            "multiply = te_lum_fall_rate add = 1 } add = te_lum_full }"))
+
+        def percent(heads):
+            return 5 * (heads if heads <= full else full + (heads - full) / (1 + rate * (heads - full)))
+
+        self.assertEqual(percent(2), 10)
+        self.assertGreater(percent(3), 14)
+        self.assertEqual(round(percent(10)), 25)
+        self.assertLessEqual(percent(10), 25)
+        self.assertIn("ten give about #P +25%#!", LOC["te_lum_ov_sci_tt"])
+        # The count's own sums, after the loop: the kind's and each scientist field's.
+        count = block(EFFECTS, "te_lum_count")
+        falls = re.findall(r"te_lum_falls = \{ VAR = (\w+) \}", count)
+        fields = re.findall(r"JOB = [1-6] K = (\w+)", block(EFFECTS, "te_lum_field_count"))
+        self.assertEqual(falls, ["te_lum_b_sci"] + [f"te_lum_fd_{name}" for name in fields])
+        self.assertLess(count.rindex("te_lum_count_one"), count.index("te_lum_falls"))
+
     def test_the_offer(self):
         self.assertEqual((constant("te_lum_offer_base"), constant("te_lum_offer_per_point")), (50, 2))
         self.assertIn("#v 50%#! to start, plus #v 2%#!", LOC["te_lum_offer_tt"])
@@ -102,7 +123,7 @@ class StatedFiguresTest(unittest.TestCase):
     def test_an_answer_comes_within_six_months(self):
         months = [int(n) for n in re.findall(r"name = te_lum_ofr_m value = (\d+)", block(EFFECTS, "te_lum_offer"))]
         self.assertEqual((min(months), max(months)), (2, 6))
-        self.assertIn("within six months", LOC["te_lum_note"])
+        self.assertIn("within six months", LOC["te_lum_offer_tt"])
 
     def test_a_year_to_leave(self):
         self.assertEqual(constant("te_lum_leave_months"), 12)

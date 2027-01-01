@@ -2715,6 +2715,22 @@
   "en": "The Tata Iron and Steel Company works at Jamshedpur, India's first integrated steel plant and symbol of indigenous industrialization.",
   "ru": "Завод Tata Iron and Steel Company в Джамшедпуре, первое в Индии интегрированное сталелитейное предприятие и символ отечественной индустриализации."
  },
+ "building_te_plutonium_works": {
+  "en": "Plutonium Works",
+  "ru": "Плутониевый комбинат"
+ },
+ "building_te_plutonium_works_desc": {
+  "en": "Reactors that turn uranium into plutonium, and the plant that separates it out. Every nuclear warhead is made from this plutonium, and old warheads need a little of it each year. The works sell nothing, and buy less when the plutonium store is full.",
+  "ru": "Реакторы, превращающие уран в плутоний, и установка, которая его выделяет. Все ядерные боезаряды делаются из этого плутония, и старым боезарядам каждый год нужно его немного. Комбинат ничего не продаёт и закупает меньше, когда хранилище плутония заполнено."
+ },
+ "building_te_seat_of_government": {
+  "en": "Seat of Government",
+  "ru": "Резиденция правительства"
+ },
+ "building_te_seat_of_government_desc": {
+  "en": "The offices of the national government, in the capital of every country. It buys the goods that the state's own programs use, such as the @fine_art! $fine_art$ for cultural programs and the @steel! $steel$, @oil! $oil$, @explosives! $explosives$ and @electronic_components! $electronic_components$ for a nuclear deterrent. A nuclear weapons program takes more @steel! $steel$, with @engines! $engines$, @tools! $tools$ and @electricity! $electricity$. Aerosol Injection takes @sulfur! $sulfur$, @oil! $oil$, @aeroplanes! $aeroplanes$ and @engines! $engines$. Building for a world event takes @steel! $steel$, @glass! $glass$, @services! $services$ and @fine_art! $fine_art$. It can't be built or demolished, and it follows the capital when that moves.",
+  "ru": "Учреждения национального правительства в столице каждой страны. Закупает товары, которые используют собственные программы государства, например @fine_art! $fine_art$ для культурных программ и @steel! $steel$, @oil! $oil$, @explosives! $explosives$ и @electronic_components! $electronic_components$ для ядерного сдерживания. Программа ядерного оружия требует больше @steel! $steel$, а также @engines! $engines$, @tools! $tools$ и @electricity! $electricity$. Закачка аэрозолей требует @sulfur! $sulfur$, @oil! $oil$, @aeroplanes! $aeroplanes$ и @engines! $engines$. Строительство к мировому событию требует @steel! $steel$, @glass! $glass$, @services! $services$ и @fine_art! $fine_art$. Это здание нельзя построить или снести, и оно переезжает вместе со столицей."
+ },
  "building_tencent_seafront_towers": {
   "en": "Tencent Seafront Towers",
   "ru": "Приморские башни Tencent"

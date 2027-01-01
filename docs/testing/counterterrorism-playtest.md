@@ -11,7 +11,7 @@ What only the game can show of political violence and counterterrorism ([`counte
 ## To look at
 
 1. The standing modifiers follow their meters: a month after Effort goes up, the weekly expenses carry the doctrine's bill at the figure its button names, and it is gone a year after Effort returns to 0.
-2. AI countries use it: after ten years, `TE_CT strike` and `TE_CT foiled` lines name several countries, and no AI country's budget is broken by the bill.
+2. AI countries use it: after ten years, `TE_CT strike` and `TE_CT foiled` lines name several countries, and an AI country short of bureaucracy or authority runs one level less Effort than its Threat calls for.
 3. A revolution's winner: the meters carry on, and the doctrine is the one the old government held.
 4. The system turned off (`te_ct_on`, or its game rule once that is back) in a save that had it on: within a month the entry, its modifiers and its `te_ct_*` variables are gone. Turned on again, the entry is back within two months where a group hides or is armed (`te_ct_entry_return`).
 5. An event's timed answer ends: a year after Hunt the Cell (`te_ct.1`, third option) the weekly expenses and the authority held are back to the doctrine's own.

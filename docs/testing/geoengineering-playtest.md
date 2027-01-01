@@ -8,6 +8,7 @@ Set-up: the Geoengineering technology and 3 °C of warming (`event te_debug_gw.1
 
 - **An older save's haze.** Load a save from before 2026-12-24 in which countries already fly: after two monthly steps the mask should be within a few hundredths of what it was, unless it held the world under 0.5 °C.
 - **The bill against the haze.** The entry's Expenses line should be the weekly figure in the effort line's hover, and near 0 while the line says "standing by".
+- **No free month.** Fly at full effort, then pick 3.0° between the 1st and our own monthly pulse, and the old goal again before the next 1st: the Seat of Government should go on buying the goods.
 - **How many AI countries object, and to whom.** Ten years into a deep haze, count the countries losing relations with a flier each January. A handful to a third of the world is the aim; nearly all, or none, means the preferences need moving (`gw_aerosol_pref_*`).
 - **AI fliers' goals.** They should differ. If the settled temperature sits at the 2 °C cap in every game, the goals decide nothing and the ladder needs to go higher.
 - **A revolution in a flying country.** The winner should keep the policy and the goal.

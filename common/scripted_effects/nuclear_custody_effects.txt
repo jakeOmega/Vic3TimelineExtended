@@ -43,11 +43,11 @@
 #                         (nuclear_loose_effects.txt)
 #
 # Invariant: both sides of a civil war whose origin has a record hold their own
-# nuclear_weapon_stockpile and their own record from the outbreak on
+# nuclear_weapon_stockpile, nd_plutonium and their own record from the outbreak on
 # (nd_custody_on_civil_war_start), or from the moment the origin first gets a
 # record, if that is later (nd_ledger_ensure). A revolution's winner keeps its
 # own value of every variable both sides hold, so the merge never hands it the
-# loser's stockpile or record pointer, and no settlement is counted twice.
+# loser's stockpile, store or record pointer, and no settlement is counted twice.
 
 # Country scope, any ROOT. Gives this country a record of its own if it has
 # none — including when its pointer names another country's record. A country
@@ -71,6 +71,10 @@ nd_ledger_ensure = {
 			if = {
 				limit = { NOT = { has_variable = nuclear_weapon_stockpile } }
 				set_variable = { name = nuclear_weapon_stockpile value = 0 }
+			}
+			if = {
+				limit = { NOT = { has_variable = nd_plutonium } }
+				set_variable = { name = nd_plutonium value = 0 }
 			}
 			set_variable = { name = nd_cw_origin_record value = scope:nd_ledger_parent.var:nd_arsenal_record }
 			nd_ledger_create = yes
@@ -660,6 +664,22 @@ nd_cw_dismantle_as = {
 		text = $TT$
 		set_variable = { name = nuclear_weapon_stockpile value = 0 }
 	}
+	# The store would be warheads again within weeks (nd_pu_weekly).
+	if = {
+		limit = { has_variable = nd_plutonium }
+		custom_tooltip = {
+			text = nd_tt_cw_dismantle_plutonium
+			remove_variable = nd_plutonium
+		}
+	}
+	# None is built until the war is over (nd_pu_stopped; owner, 2027-01-01).
+	if = {
+		limit = { nd_in_civil_war = yes }
+		custom_tooltip = {
+			text = nd_tt_cw_dismantle_hold
+			set_variable = { name = nd_cw_gave_up value = 1 }
+		}
+	}
 	if = {
 		limit = { has_modifier = nuclear_power }
 		remove_modifier = nuclear_power
@@ -865,6 +885,10 @@ nd_custody_new_regime = {
 	if = {
 		limit = { has_variable = nd_cw_withdrawn }
 		remove_variable = nd_cw_withdrawn
+	}
+	if = {
+		limit = { has_variable = nd_cw_gave_up }
+		remove_variable = nd_cw_gave_up
 	}
 	# For nuclear_custody.2: this arrival is a new regime's. It is sent a day
 	# from now, so the settlement that follows (which finds it pending and only

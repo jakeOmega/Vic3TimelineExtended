@@ -40,9 +40,8 @@ religious_mission_rights = {
 		country_legitimacy_base_add = -5
 	}
 
-	target_modifier = {
-		country_prestige_mult = 0.03
-	}
+	# The target's prestige is te_ta_concessions, from te_treaty_amounts.1: each
+	# further state adds less. It was a flat +3% a state until 2027-01-01.
 
 	visible = {
 		always = yes
@@ -69,6 +68,13 @@ religious_mission_rights = {
 					has_identity = identity:identity_religious
 				}
 			}
+		}
+		# Missions to a country of the same faith convert few or nobody, yet the
+		# AI granted them gladly (AI_SAME_RELIGION), a state at a time. It never
+		# asks for them (AI_SAME_RELIGION_NO_NEED). Missions in force stay.
+		custom_tooltip = {
+			text = religious_mission_rights_other_faith_tt
+			NOT = { religion = scope:other_country.religion }
 		}
 	}
 
@@ -121,6 +127,12 @@ religious_mission_rights = {
 	}
 
 	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_ta_concessions_tt
+		hidden_effect = {
+			scope:article_options ?= {
+				target_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
 		scope:article_options = {
 			target_country = {
 				save_scope_as = mission_country

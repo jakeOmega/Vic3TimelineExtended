@@ -91,7 +91,8 @@ class TestSameAsTheMonth(unittest.TestCase):
 
     def test_starting_funds_are_topped_up_not_paid_twice(self):
         funds = block(FIRST, "te_first_days_funds")
-        self.assertIn("var:te_pa_turns ?= 0", funds)
+        # A firm whose first turn came before day ten was recorded short too.
+        self.assertNotIn("te_pa_turns", funds)
         self.assertLess(funds.index("name = te_pa_levels"), funds.index("AMOUNT = te_pa_funds_starting_short"))
         short = squash(block(read("common/script_values/te_pa_core_values.txt"), "te_pa_funds_starting_short"))
         self.assertEqual(short, "value = te_pa_funds_starting subtract = te_pa_v_funds min = 0")
@@ -128,6 +129,19 @@ class TestNoMonthRuns(unittest.TestCase):
                             ("NOT = { has_global_variable = un_authority_target }", "un_authority_monthly_update"),
                             ("NOT = { has_global_variable = ch_ldr_lock }", "ch_yearly_global_update")):
             self.assertLess(world.index(guard), world.index(f"{call} = yes"))
+
+    def test_the_un_pages_count_afresh(self):
+        world = squash(block(FIRST, "te_first_days_world"))
+        for call in ("un_dev_fund_monthly_update", "un_food_reserve_figures", "un_hq_refresh_state", "un_p5_display_refresh"):
+            self.assertIn(f"{call} = yes", world)
+        # The grants are paid from the budget, so it goes first.
+        self.assertLess(world.index("name = un_budget_weekly"), world.index("un_dev_fund_monthly_update = yes"))
+        economy = read("common/scripted_effects/un_economy_effects.txt")
+        self.assertNotIn("change_", block(economy, "un_dev_fund_monthly_update"))
+        reserve = block(economy, "un_food_reserve_figures")
+        for name in re.findall(r"change_global_variable = \{ name = (\w+)", reserve):
+            self.assertLess(reserve.index(f"set_global_variable = {{ name = {name} value = 0 }}"),
+                            reserve.index(f"change_global_variable = {{ name = {name} "))
 
     def test_the_census_waits_for_living_standards(self):
         census = block(read("common/scripted_effects/cultural_hegemony_effects.txt"), "ch_yearly_global_update")

@@ -44,6 +44,25 @@ sr_sites_late_open = {
 	}
 }
 
+# ... and one we can reach: a lunar one, or, for the solar expansion's, as Begin
+# Solar Colonization's. Resume Solar System Colonization shows by it and a resumed
+# programme stops by it, so none goes on billing for sites that wait for Deep
+# Space Exploration. Country scope.
+sr_sites_late_reach = {
+	sr_sites_late_open = yes
+	OR = {
+		sr_sites_lunar_open = yes
+		AND = {
+			sr_colonization_beyond_moon = yes
+			OR = {
+				sr_has_colony_beyond_moon = yes
+				sr_colonization_inner_open = yes
+				modifier:country_sr_deep_space_exploration_program_bool = yes
+			}
+		}
+	}
+}
+
 # Fleets (full only; later slices).
 sr_colonies_full_enabled = {
 	has_game_rule = space_race_colonies_full

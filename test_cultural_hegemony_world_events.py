@@ -358,6 +358,11 @@ class GreeceTests(unittest.TestCase):
         self.assertIn("set_variable = { name = ch_we_games_bid value = 0 }", enter)
         self.assertIn("ScriptValue('te_we_games_cost')", loc()["te_we_games_building"])
 
+    def test_the_host_buys_nothing_while_the_rule_is_off(self):
+        now = " ".join(block(read(VALUES), "ch_we_sets_now").split())
+        self.assertRegex(now, r"value = 0 if = \{ limit = \{ te_cultural_hegemony_on = yes \} add = ch_we_fair_sets")
+        self.assertEqual(now.count("add = ch_we_"), 3)
+
     def test_the_seat_of_government_buys_the_set_the_price_reads(self):
         """1,000 at base: what the method's lines times the purchases come to (owner, 2026-12-31: goods, not GDP)."""
         method = read(ROOT / "common/production_methods/te_seat_of_government_pms.txt")
@@ -393,10 +398,12 @@ class GreeceTests(unittest.TestCase):
         self.assertRegex(mode, r"NOT = \{ has_global_variable = ch_we_bids_on \} \}\s*value = 6")
         gui = read(ROOT / "gui/te_world_events.gui")
         self.assertEqual(gui.count("ScriptValue('te_we_games_mode'), '(CFixedPoint)6'"), 1)
-        self.assertIn('text = "te_we_games_draw"', gui)
+        # the rule is the hover of the card's one line, "Host: Drawn by Lot", since the window review
+        self.assertRegex(gui, r'tooltip = "te_we_games_draw"[^}]*(?:\}[^}]*){2}text = "te_we_games_drawn"')
         month = block(read(ROOT / "common/scripted_effects/te_world_event_effects.txt"), "te_we_month")
         self.assertRegex(month, r"(?s)NOT = \{ has_global_variable = ch_we_bids_on \} \}.*?name = te_wy_b2 value = 0")
-        self.assertIn("A host is drawn in", loc()["te_we_games_l6"])
+        # "Label: N", since "in N months" read "in 1 months"
+        self.assertIn("Months to the draw: ", loc()["te_we_games_l6"])
 
 
 class BoycottTests(unittest.TestCase):

@@ -1,0 +1,398 @@
+﻿# 1956 to 1963 (events/te_thaw46_*.txt). All are timed, but for te_thaw46_behind_the_wall, which te_thaw46_wall_month takes away
+
+te_thaw46_speech_read = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.08
+	country_legitimacy_base_add = -5
+	state_turmoil_effects_mult = -0.05
+}
+
+te_thaw46_mistakes_were_made = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = 3
+	country_influence_mult = -0.03
+}
+
+te_thaw46_portraits_stay = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = -0.08
+	country_weekly_innovation_mult = -0.03
+}
+
+te_thaw46_between_two_fires = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_thaw46_council_men_sent_home = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = -10
+	state_turmoil_effects_mult = -0.1
+}
+
+te_thaw46_after_budapest = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.05
+	country_influence_mult = -0.1
+	country_military_goods_cost_mult = 0.03
+}
+
+te_thaw46_let_hungary_go = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.1
+	country_prestige_mult = -0.05
+	country_military_goods_cost_mult = -0.02
+}
+
+te_thaw46_room_for_refugees = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_thaw46_promised_on_the_radio = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.05
+	country_legitimacy_base_add = -3
+}
+
+te_thaw46_said_nothing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.05
+}
+
+te_thaw46_open_border = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.1
+	country_legitimacy_base_add = 5
+	state_trade_capacity_mult = -0.02
+}
+
+te_thaw46_closed_border = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.1
+	country_legitimacy_base_add = -5
+}
+
+te_thaw46_under_kadar = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = -15
+	state_construction_mult = -0.05
+	country_leverage_resistance_add = -100
+}
+
+te_thaw46_trials_in_budapest = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_turmoil_effects_mult = -0.2
+	country_influence_mult = -0.05
+	country_weekly_innovation_mult = -0.03
+}
+
+te_thaw46_goods_and_silence = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_legitimacy_base_add = 8
+	state_standard_of_living_add = 1
+	state_construction_mult = -0.03
+}
+
+te_thaw46_councils_stay = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	building_group_bg_manufacturing_throughput_add = -0.03
+}
+
+te_thaw46_councils_run_it = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 10
+	building_group_bg_manufacturing_throughput_add = -0.03
+}
+
+te_thaw46_elections_in_spring = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 8
+	state_turmoil_effects_mult = 0.1
+}
+
+te_thaw46_quiet_neighbor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.05
+	country_legitimacy_base_add = -3
+	country_influence_mult = -0.03
+}
+
+te_thaw46_neutral_hungary = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_cannot_join_power_bloc_bool = yes
+	country_leverage_resistance_add = 1000
+}
+
+te_thaw46_six_months = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.03
+	country_military_goods_cost_mult = 0.02
+}
+
+te_thaw46_letters_to_bonn = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_prestige_mult = -0.02
+}
+
+te_thaw46_goods_in_the_shops = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_standard_of_living_add = 1
+	country_legitimacy_base_add = 5
+	state_construction_mult = -0.05
+}
+
+te_thaw46_visitor_in_iowa = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_military_goods_cost_mult = -0.02
+	country_prestige_mult = -0.02
+}
+
+te_thaw46_bigger_garrison = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.03
+	country_military_goods_cost_mult = 0.03
+}
+
+te_thaw46_left_berlin = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.1
+	country_influence_mult = -0.1
+	country_military_goods_cost_mult = -0.02
+}
+
+te_thaw46_arrests_on_the_trains = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = -8
+	state_turmoil_effects_mult = -0.05
+	state_construction_mult = -0.03
+}
+
+te_thaw46_behind_the_wall = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_migration_restrictiveness_add = 101
+	country_legitimacy_base_add = -5
+	state_construction_mult = 0.05
+	country_influence_mult = -0.15
+}
+
+te_thaw46_wall_in_berlin = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.05
+}
+
+te_thaw46_mayor_at_the_wire = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_prestige_mult = -0.02
+}
+
+te_thaw46_no_trade_with_the_east = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_trade_capacity_mult = -0.03
+	country_prestige_mult = 0.02
+}
+
+te_thaw46_western_goods_stopped = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	state_trade_capacity_mult = -0.1
+	building_group_bg_manufacturing_throughput_add = -0.03
+}
+
+te_thaw46_campaign_goes_on = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_thaw46_vice_president_in_berlin = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_influence_mult = 0.05
+	country_military_goods_cost_mult = 0.02
+}
+
+te_thaw46_protest_note = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.05
+	country_prestige_mult = -0.02
+}
+
+te_thaw46_gate_is_open = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 10
+	state_construction_mult = -0.05
+}
+
+te_thaw46_passes_at_the_gate = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_migration_restrictiveness_add = 20
+	country_legitimacy_base_add = 3
+}
+
+te_thaw46_army_in_the_sierra = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.1
+	country_legitimacy_base_add = -5
+}
+
+te_thaw46_no_arms_for_havana = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.03
+}
+
+te_thaw46_rifles_for_batista = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.05
+}
+
+te_thaw46_vote_in_march = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	state_turmoil_effects_mult = 0.1
+}
+
+te_thaw46_batista_holds_on = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = -10
+	country_military_goods_cost_mult = 0.05
+}
+
+te_thaw46_land_for_bonds = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 8
+	building_group_bg_plantations_throughput_add = -0.05
+}
+
+te_thaw46_loan_from_new_york = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_legitimacy_base_add = -8
+	country_influence_mult = -0.05
+	state_construction_mult = 0.05
+}
+
+te_thaw46_sugar_for_oil = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.05
+	country_influence_mult = 0.1
+	state_standard_of_living_add = -1
+}
+
+te_thaw46_bay_of_pigs = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.05
+	country_influence_mult = -0.05
+}
+
+te_thaw46_marines_in_havana = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_influence_mult = -0.15
+	country_military_goods_cost_mult = 0.05
+}
+
+te_thaw46_brigade_in_miami = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.02
+	country_legitimacy_base_add = -3
+}
+
+te_thaw46_giron = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.1
+	country_legitimacy_base_add = 8
+}
+
+te_thaw46_under_moscows_wing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_leverage_resistance_add = -200
+	country_legitimacy_base_add = 3
+	country_military_goods_cost_mult = -0.1
+}
+
+te_thaw46_trials_in_havana = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_influence_mult = -0.1
+	country_legitimacy_base_add = 5
+}
+
+te_thaw46_somebody_elses_rockets = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.05
+	country_military_goods_cost_mult = -0.1
+	country_leverage_resistance_add = -200
+}
+
+te_thaw46_old_owners_return = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_legitimacy_base_add = -10
+	building_group_bg_plantations_throughput_add = 0.05
+}
+
+te_thaw46_land_stays_shared = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	building_group_bg_plantations_throughput_add = -0.05
+}
+
+te_thaw46_crates_for_cuba = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_goods_cost_mult = 0.03
+}
+
+te_thaw46_open_about_it = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.04
+	country_influence_mult = -0.05
+}
+
+te_thaw46_tractors_for_cuba = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.03
+}
+
+te_thaw46_quarantine = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_goods_cost_mult = 0.05
+	country_influence_mult = 0.05
+}
+
+te_thaw46_rockets_next_door = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.08
+	country_legitimacy_base_add = -3
+}
+
+te_thaw46_rockets_taken_home = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.05
+	country_influence_mult = 0.03
+}
+
+te_thaw46_rockets_kept = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_military_goods_cost_mult = 0.05
+	country_influence_mult = -0.05
+}
+
+te_thaw46_five_demands = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_mult = 0.05
+	country_legitimacy_base_add = 8
+	state_trade_capacity_mult = -0.05
+}
+
+te_thaw46_sugar_at_moscows_price = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.05
+	country_influence_mult = -0.1
+}
+
+te_thaw46_letters_both_ways = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.1
+	country_legitimacy_base_add = -5
+}

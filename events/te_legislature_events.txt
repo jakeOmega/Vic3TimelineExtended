@@ -49,6 +49,7 @@ te_legislature_events.2 = {
 	option = { # Go to the country
 		name = te_legislature_events.2.a
 		trigger = { te_leg_can_call_election = yes }
+		te_leg_charge_election = { TOTAL = motion_election_total }
 		te_leg_call_election = yes
 		ai_chance = { base = 3 }
 	}
@@ -63,15 +64,7 @@ te_legislature_events.2 = {
 	option = { # Stay on
 		name = te_legislature_events.2.c
 		default_option = yes
-		hidden_effect = {
-			remove_modifier_if_exists_effect = { MODIFIER = te_leg_motion_defied }
-		}
-		add_modifier = {
-			name = te_leg_motion_defied
-			multiplier = te_leg_motion_cost
-			years = 3
-			is_decaying = yes
-		}
+		te_leg_defy_motion = yes
 		ai_chance = {
 			base = 2
 			modifier = {

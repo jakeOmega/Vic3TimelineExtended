@@ -27,12 +27,20 @@ te_geoengineering.1 = {
 	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): gw_aerosol_events_year_effect tests the same conditions before each of its three delays [3 calls]
 		gw_haze_flier_flies = yes
 		gw_aerosol_objects_to_haze = yes
+		NOT = { gw_aerosol_consents_to = { FLIER = scope:gw_haze_flier } }
 	}
 
 	option = {
 		name = te_geoengineering.1.a
 		default_option = yes
 		change_relations = { country = scope:gw_haze_flier value = -10 }
+		save_scope_as = gw_haze_claimant
+		scope:gw_haze_flier ?= {
+			if = {
+				limit = { is_player = yes }
+				post_notification = gw_haze_protest_notice
+			}
+		}
 		add_loyalists = { value = very_small_radicals }
 		ai_chance = {
 			base = 10
@@ -79,7 +87,7 @@ te_geoengineering.2 = {
 
 	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): gw_aerosol_events_year_effect tests the same conditions before each of its three delays [3 calls]
 		gw_haze_flier_flies = yes
-		gw_aerosol_haze >= 0.5
+		gw_haze_rains_may_fail = yes
 	}
 
 	option = {
@@ -96,6 +104,13 @@ te_geoengineering.2 = {
 		name = te_geoengineering.2.b
 		default_option = yes
 		change_relations = { country = scope:gw_haze_flier value = -15 }
+		save_scope_as = gw_haze_claimant
+		scope:gw_haze_flier ?= {
+			if = {
+				limit = { is_player = yes }
+				post_notification = gw_haze_protest_notice
+			}
+		}
 		ai_chance = {
 			base = 8
 			modifier = {

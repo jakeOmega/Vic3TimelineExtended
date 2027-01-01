@@ -1,7 +1,8 @@
 ﻿### The Map Room's page (je_te_map_room, common/journal_entries/te_journal_maps.txt; journal_map_modes.md).
 ###
 ###   widget_je_te_map_room   custom_widget_container_1 (above the description)
-###     The options in force, while any is off its default (te_jmap_options_set): one line under the heading.
+###     The map on the page by name, its legend on hover (te_jmap_room_map_now), once one is picked.
+###     The options in force, while any is off its default (te_jmap_options_set): one line under that.
 ###     One Firm's firm, while that map is the pick (te_jmap_fp_page_firm), or that none is chosen.
 ###     The picks (te_jmap_pick_row, gui/te_map_widgets.gui): one button per map, the current one pressed.
 ###     The options (te_jmap_options, the same file): Area and Outliers, one collapsed section below the picks.
@@ -29,6 +30,20 @@ flowcontainer = {
 		text = "te_jmap_room_pick_heading"
 	}
 
+	### The map on the page by name, its legend (the pick's own description) as the hover. Every group of picks starts
+	### closed, so the pressed button may be out of sight, and the map itself has no legend. Both come from custom
+	### localizations written from the picks' table (te_journal_map_picks_generated.txt).
+	textbox = {
+		parentanchor = hcenter
+		autoresize = yes
+		multiline = yes
+		max_width = 500
+		align = center|nobaseline
+		visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_selector'), '(CFixedPoint)0' )]"
+		text = "te_jmap_room_map_now"
+		tooltip = "te_jmap_room_map_now_tt"
+	}
+
 	### A map limited to one continent looks broken to someone who forgot they set it, and the options' own section
 	### may be closed or below the open groups, so the page says it here, at the top, while an option is off its
 	### default. The tooltip says where to change it.
@@ -44,7 +59,7 @@ flowcontainer = {
 	}
 
 	### One Firm (93, 2026-12-07): while it is the pick, which firm it shows, since the map itself names none until a
-	### hover; or, its firm gone, that none is chosen. Both say where to choose one (te_jmap_fp_map_button).
+	### hover; or, its firm gone, that none is chosen. Both say where to choose one (te_jmap_fp_map_button), the first on hover.
 	textbox = {
 		parentanchor = hcenter
 		autoresize = yes
@@ -53,6 +68,7 @@ flowcontainer = {
 		align = center|nobaseline
 		visible = "[And( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_selector'), '(CFixedPoint)93' ), EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_fp_ready'), '(CFixedPoint)1' ) )]"
 		text = "te_jmap_fp_page_firm"
+		tooltip = "te_jmap_fp_page_firm_tt"
 	}
 	textbox = {
 		parentanchor = hcenter
@@ -82,6 +98,7 @@ flowcontainer = {
 				max_width = 500
 				align = center|nobaseline
 				text = "te_jmap_io_page_org"
+				tooltip = "te_jmap_io_page_org_tt"
 			}
 		}
 	}

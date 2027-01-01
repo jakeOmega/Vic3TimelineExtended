@@ -130,7 +130,7 @@ class TabTest(unittest.TestCase):
         self.assertNotIn('text = "te_pa_ov_rs"', overview)
 
     def test_its_text(self):
-        for key in ("te_pa_bs_sub", "te_pa_bs_intro", "te_pa_bs_intro_tt", "te_pa_bs_net", "te_pa_bs_net_tt",
+        for key in ("te_pa_bs_sub", "te_pa_bs_intro_tt", "te_pa_bs_net", "te_pa_bs_net_tt",
                     "te_pa_bs_lab", "te_pa_bs_lab_tt", "te_pa_bs_firm", "te_pa_bs_firm_tt"):
             with self.subTest(key=key):
                 self.assertIn(key, LOC_KEYS)

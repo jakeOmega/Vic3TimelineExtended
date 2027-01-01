@@ -165,6 +165,16 @@ class PageTest(unittest.TestCase):
         self.assertIn("ScriptContainer.MakeScope.GetList('te_pa_mk_firms')", self.gui)
         self.assertIn("AddScope( 'te_pa_mk_entry', ScriptContainer.MakeScope )", self.gui)
 
+    def test_names_and_figures_are_not_cut(self):
+        """The card's head holds the name alone, its levels on lines of their own under it; a firm's name takes two
+        lines, and its button's hover gives it whole."""
+        card = self.gui[self.gui.index("type te_pa_mk_card = "):self.gui.index("type te_pa_mk_head = ")]
+        self.assertIn("size = { 442 36 }\n\t\t\t\tfontsize_min = 14", card)
+        self.assertIn('te_pa_line = {\n\t\t\ttooltip = "te_pa_mk_card_levels_tt"', card)
+        entry = self.gui[self.gui.index("type te_pa_mk_entry = "):self.gui.index("type te_pa_mk_cell = ")]
+        self.assertIn("maximumsize = { 148 44 }", entry)
+        self.assertRegex(self.loc, r"\n te_pa_mk_open_firm_tt:0 \"#b \[[^\]]*te_pa_mke_firm[^\]]*GetNameNoFormatting\]#!")
+
     def test_every_key_the_page_names_has_text(self):
         names = set(re.findall(r'(?:text|tooltip) = "(te_pa_mk_\w+)"', self.gui))
         # the keys the cells' SelectLocalization picks, and the buttons' tooltips

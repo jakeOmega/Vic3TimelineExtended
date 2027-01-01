@@ -887,7 +887,7 @@ te_debug_demog_cause_deaths_selfcheck = {
 #      a merge, 2,453,762 of 2,464,737; Nauru 1907, no province change, 17,437 of 17,910). A runaway's own rise is
 #      births and too few deaths, so it is skipped only where arrivals are three times its natural increase, and the
 #      skip spends nothing: the next census reads the state afresh
-#   6  crowding's input over te_demog_k_crowding_pull_max, 5, where its infection factor stops (sane states: 1.64 at
+#   6  crowding's input over te_demog_k_crowding_runaway, 5; its infection factor stops at 1 (sane states: 1.64 at
 #      most)
 #   7  the births term at its ceiling, te_demog_k_rate_births_ceiling, 10 (sane states: 4.05 at most)
 #   8  none of those, but the census's guards 1 to 3 cleared its terms this step (te_dg_rate_guard: a model rate below
@@ -979,6 +979,22 @@ te_debug_demog_runaway_selfcheck = {
 				add = { value = var:te_dg_land_net divide = { value = local_var:te_dg_rw_rise min = 1 } }
 			}
 		}
+		# sign 6's growth: births over deaths, a share of last year's people
+		set_local_variable = {
+			name = te_dg_rw_natural
+			value = { value = local_var:te_dg_rw_rise subtract = var:te_dg_net_migration }
+		}
+		if = {
+			limit = { has_variable = te_dg_land_net }
+			change_local_variable = { name = te_dg_rw_natural subtract = var:te_dg_land_net }
+		}
+		set_local_variable = {
+			name = te_dg_rw_natural
+			value = {
+				value = local_var:te_dg_rw_natural
+				divide = { value = var:te_dg_walk_pop_prev min = 1 }
+			}
+		}
 		# sign 4's exceptions: a famine in a state that isn't growing, or a change of land at this census or the last
 		set_local_variable = { name = te_dg_rw_short_ok value = 0 }
 		if = {
@@ -1052,7 +1068,12 @@ te_debug_demog_runaway_selfcheck = {
 				set_local_variable = { name = te_dg_rw_why value = 5 }
 			}
 			else_if = {
-				limit = { var:te_dg_in_crowd > te_demog_k_crowding_pull_max }
+				limit = {
+					var:te_dg_in_crowd > te_demog_k_crowding_runaway
+					# a city state on a few units of farmland sits past the bound for good (the 2026 start's Abu
+					# Dhabi): a runaway also grows by its own births
+					local_var:te_dg_rw_natural >= te_demog_k_natural_growth_runaway
+				}
 				set_local_variable = { name = te_dg_rw_why value = 6 }
 			}
 			else_if = {
@@ -1085,7 +1106,7 @@ te_debug_demog_runaway_selfcheck = {
 			}
 			set_variable = { name = te_dg_chk_runaway value = local_var:te_dg_rw_why }
 			set_variable = { name = te_dg_chk_runaway_year value = var:te_dg_year }
-			debug_log = "TE_SELF_CHECK BROKEN demog_runaway why=[THIS.Var('te_dg_chk_runaway').GetValue|0] guard=[THIS.Var('te_dg_rate_guard').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] year=[THIS.Var('te_dg_year').GetValue|0] people=[THIS.Var('te_dg_walk_pop').GetValue|0] prev=[THIS.Var('te_dg_walk_pop_prev').GetValue|0] provinces=[THIS.Var('te_dg_provinces').GetValue|0] e0=[THIS.Var('te_dg_e0').GetValue|2] e0_own=[THIS.Var('te_dg_e0_own').GetValue|2] cbr=[THIS.Var('te_dg_cbr').GetValue|2] cdr=[THIS.Var('te_dg_cdr').GetValue|2] mig=[THIS.Var('te_dg_net_migration').GetValue|0] crowd=[THIS.Var('te_dg_in_crowd').GetValue|3] m_inf=[THIS.Var('te_dg_m_inf').GetValue|3] (the census's guards cleared its terms, so the engine's own rates run here; guard: 1 its people's sum wrapped or over 500 million, 2 the model's own life expectancy (e0_own) under 5, 3 a model rate below 0, 4 known kills of a third or more of its people in the step's window; why: 1 the people's sum wrapped, 2 over 500 million, 3 tenfold in a year with no province change, under three quarters migration, 4 the model's own life expectancy (e0_own) under 5, 6 crowding over 5, 8 only the guard; docs/testing/demographics-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN demog_runaway why=[THIS.Var('te_dg_chk_runaway').GetValue|0] guard=[THIS.Var('te_dg_rate_guard').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] year=[THIS.Var('te_dg_year').GetValue|0] people=[THIS.Var('te_dg_walk_pop').GetValue|0] prev=[THIS.Var('te_dg_walk_pop_prev').GetValue|0] provinces=[THIS.Var('te_dg_provinces').GetValue|0] e0=[THIS.Var('te_dg_e0').GetValue|2] e0_own=[THIS.Var('te_dg_e0_own').GetValue|2] cbr=[THIS.Var('te_dg_cbr').GetValue|2] cdr=[THIS.Var('te_dg_cdr').GetValue|2] mig=[THIS.Var('te_dg_net_migration').GetValue|0] crowd=[THIS.Var('te_dg_in_crowd').GetValue|3] m_inf=[THIS.Var('te_dg_m_inf').GetValue|3] (the census's guards cleared its terms, so the engine's own rates run here; guard: 1 its people's sum wrapped or over 500 million, 2 the model's own life expectancy (e0_own) under 5, 3 a model rate below 0, 4 known kills of a third or more of its people in the step's window; why: 1 the people's sum wrapped, 2 over 500 million, 3 tenfold in a year with no province change, under three quarters migration, 4 the model's own life expectancy (e0_own) under 5, 6 crowding over 5 and births over deaths adding 4% or more in the year, 8 only the guard; docs/testing/demographics-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 			debug_log_scopes = yes
 		}
 		else_if = {
@@ -1093,7 +1114,7 @@ te_debug_demog_runaway_selfcheck = {
 			set_variable = { name = te_dg_chk_runaway value = local_var:te_dg_rw_why }
 			# the census year beside the code: debug.log rolls over in minutes in a long run, a save keeps both
 			set_variable = { name = te_dg_chk_runaway_year value = var:te_dg_year }
-			debug_log = "TE_SELF_CHECK BROKEN demog_runaway why=[THIS.Var('te_dg_chk_runaway').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] year=[THIS.Var('te_dg_year').GetValue|0] people=[THIS.Var('te_dg_walk_pop').GetValue|0] prev=[THIS.Var('te_dg_walk_pop_prev').GetValue|0] provinces=[THIS.Var('te_dg_provinces').GetValue|0] e0=[THIS.Var('te_dg_e0').GetValue|2] e0_own=[THIS.Var('te_dg_e0_own').GetValue|2] cbr=[THIS.Var('te_dg_cbr').GetValue|2] cdr=[THIS.Var('te_dg_cdr').GetValue|2] mig=[THIS.Var('te_dg_net_migration').GetValue|0] mb=[THIS.Var('te_dg_mb').GetValue|3] md=[THIS.Var('te_dg_md').GetValue|3] tb_b=[THIS.Var('te_dg_tb_b').GetValue|3] tb_d=[THIS.Var('te_dg_tb_d').GetValue|3] os_b=[THIS.Var('te_dg_os_b').GetValue|3] os_d=[THIS.Var('te_dg_os_d').GetValue|3] q_b=[THIS.Var('te_dg_q_b').GetValue|3] q_d=[THIS.Var('te_dg_q_d').GetValue|3] floor_d=[THIS.Var('te_dg_rate_clamp_d').GetValue|0] crowd=[THIS.Var('te_dg_in_crowd').GetValue|3] m_inf=[THIS.Var('te_dg_m_inf').GetValue|3] (why: 1 the people's sum wrapped, 2 over 500 million, 3 tenfold in a year with no province change, under three quarters migration, 4 the model's own life expectancy (e0_own) under 5, 5 the window measured ran with the deaths term at its floor and killed under 5 per 1,000 at a life expectancy under 60, in a census whose rise is under three quarters migration, 6 crowding over 5, 7 the births term at its ceiling of 10; docs/testing/demographics-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN demog_runaway why=[THIS.Var('te_dg_chk_runaway').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] year=[THIS.Var('te_dg_year').GetValue|0] people=[THIS.Var('te_dg_walk_pop').GetValue|0] prev=[THIS.Var('te_dg_walk_pop_prev').GetValue|0] provinces=[THIS.Var('te_dg_provinces').GetValue|0] e0=[THIS.Var('te_dg_e0').GetValue|2] e0_own=[THIS.Var('te_dg_e0_own').GetValue|2] cbr=[THIS.Var('te_dg_cbr').GetValue|2] cdr=[THIS.Var('te_dg_cdr').GetValue|2] mig=[THIS.Var('te_dg_net_migration').GetValue|0] mb=[THIS.Var('te_dg_mb').GetValue|3] md=[THIS.Var('te_dg_md').GetValue|3] tb_b=[THIS.Var('te_dg_tb_b').GetValue|3] tb_d=[THIS.Var('te_dg_tb_d').GetValue|3] os_b=[THIS.Var('te_dg_os_b').GetValue|3] os_d=[THIS.Var('te_dg_os_d').GetValue|3] q_b=[THIS.Var('te_dg_q_b').GetValue|3] q_d=[THIS.Var('te_dg_q_d').GetValue|3] floor_d=[THIS.Var('te_dg_rate_clamp_d').GetValue|0] crowd=[THIS.Var('te_dg_in_crowd').GetValue|3] m_inf=[THIS.Var('te_dg_m_inf').GetValue|3] (why: 1 the people's sum wrapped, 2 over 500 million, 3 tenfold in a year with no province change, under three quarters migration, 4 the model's own life expectancy (e0_own) under 5, 5 the window measured ran with the deaths term at its floor and killed under 5 per 1,000 at a life expectancy under 60, in a census whose rise is under three quarters migration, 6 crowding over 5 and births over deaths adding 4% or more in the year, 7 the births term at its ceiling of 10; docs/testing/demographics-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 			debug_log_scopes = yes
 		}
 	}

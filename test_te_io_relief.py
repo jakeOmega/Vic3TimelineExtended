@@ -50,7 +50,8 @@ class SeatTest(unittest.TestCase):
 
     def test_rivals_and_enemies_sit_side_by_side(self):
         for trigger in ("te_io_embargo_on", "te_io_embargoed"):
-            self.assertIn("scope:te_io_o = { te_io_is_relief = no }", block(IO_TRIGGERS, trigger))
+            self.assertIn("scope:te_io_o = { te_io_heeds_embargoes = yes }", block(IO_TRIGGERS, trigger))
+        self.assertIn("te_io_is_relief = no", block(IO_TRIGGERS, "te_io_heeds_embargoes"))
         self.assertIn("te_io_is_relief = no", block(IO_VALUES, "te_io_why_war"))
         # A vote on a seat asks how a member fights before it asks whom.
         ties = block(IO_VALUES, "te_io_op_ties")
@@ -125,6 +126,18 @@ class AppealTest(unittest.TestCase):
         need = block(IO_VALUES, "te_io_op_cost")    # a league's campaign
         self.assertIn("value = te_io_sa_means subtract = 1 multiply = 60", flat(need))
         self.assertNotIn("gold_reserves", EFFECTS + VALUES + need)
+
+    def test_an_ai_looks_again_each_month_at_whom_it_helps(self):
+        send = block(EFFECTS, "te_io_rc_send")
+        self.assertLess(send.index("te_io_rc_ai_gives = yes"), send.index("name = te_io_rcm"))
+
+    def test_the_page_asks_nothing_of_who_pays_nothing(self):
+        self.assertIn("te_io_rc_asked_now = yes", block(VALUES, "te_io_rc_share_now"))
+        # The sentence on what we give is gone: the pressed button says it, so the value behind it has the seat test.
+        self.assertIn("limit = { te_io_rc_own_seat_now = yes }", flat(block(VALUES, "te_io_rc_giving_pressed")))
+        gui = code("gui/te_organizations.gui")
+        self.assertEqual(gui.count("ScriptValue('te_io_rc_giving_pressed')"), 3)
+        self.assertNotIn("ScriptValue('te_io_rc_giving')", gui)
 
     def test_the_share_and_the_need_add_up(self):
         """A flood of a million among half a billion is met in full by a fifth of the cap; a famine of 100 million isn't."""

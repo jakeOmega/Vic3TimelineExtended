@@ -85,7 +85,9 @@ nuclear_program_entry_unlocked = {
 }
 
 # Country scope: may funding be stepped up? Body of
-# increase_funding_nuclear_program's `possible`. The engine renders the last
+# increase_funding_nuclear_program's `possible`. Not while it is idle: a step
+# then costs nothing, so the innovation test never stops it, and any number of
+# them would fall due with the next project. The engine renders the last
 # three clauses with a tick or a cross each, which is both more informative
 # than a hand-written line and impossible to let drift away from the real
 # condition. The first is wrapped because it would otherwise expand into five
@@ -95,6 +97,10 @@ nuclear_program_possible_increase_funding = {
 	custom_tooltip = {
 		text = nuclear_program_tt_has_programme
 		nuclear_program_has_programme = yes
+	}
+	custom_tooltip = {
+		text = nuclear_program_tt_has_work
+		nuclear_program_funding_idle = no
 	}
 	country_innovation > nuclear_weapon_program_funding_step
 	NOT = {

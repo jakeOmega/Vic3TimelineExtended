@@ -89,6 +89,11 @@ te_ct_effort_raise_sgui = {
 		custom_tooltip = {
 			text = te_ct_effort_raise_tt
 			change_variable = { name = te_ct_effort add = 1 }
+			te_ct_end_home = yes
+		}
+		if = {
+			limit = { te_ct_raise_ends_home = yes }
+			custom_tooltip = te_ct_effort_raise_home_tt
 		}
 	}
 }

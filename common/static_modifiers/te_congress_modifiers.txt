@@ -1,0 +1,17 @@
+﻿# The Berlin Conference (docs/systems/mod_systems/congresses.md).
+
+# The host, ten years, once the act is signed
+te_bc_host_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_add = 50
+}
+# The host, five years, when nothing is signed
+te_bc_failed_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_add = -25
+}
+# A state in a region reserved for its owner, for as long as the reservation lasts
+te_bc_reserved_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_colony_growth_speed_mult = 0.5
+}

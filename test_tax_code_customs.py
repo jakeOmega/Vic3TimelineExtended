@@ -961,12 +961,14 @@ class GuiTest(unittest.TestCase):
     def test_the_workbench_has_a_collapsed_customs_accordion(self):
         self.assertIn("GetVariableSystem.Toggle('te_tax_wb_customs_open')", self.workbench)
         for mode, key in ((0, "te_tax_wb_customs_native"), (2, "te_tax_wb_customs_member"),
-                          (1, "te_tax_wb_customs_intro"), (3, "te_tax_wb_customs_pending")):
+                          (3, "te_tax_wb_customs_pending")):
             with self.subTest(mode=mode):
                 self.assertRegex(squash(self.workbench),
                                  r"visible = \"\[And\( GetVariableSystem\.Exists\('te_tax_wb_customs_open'\), "
                                  r"EqualTo_CFixedPoint\( Country\.MakeScope\.ScriptValue\('te_tax_view_customs_mode'\), "
                                  rf"'\(CFixedPoint\){mode}' \) \)\]\" text = \"{key}\"")
+        # The editor's (mode 1) line only said how to click: it is on the Help page, as the taxes' is.
+        self.assertNotIn("te_tax_wb_customs_intro", self.workbench)
         for category in CATEGORIES:
             with self.subTest(category=category):
                 self.assertIn(f"te_tax_wb_customs_rows_{category} = {{", self.workbench)
@@ -1036,7 +1038,9 @@ class GuiTest(unittest.TestCase):
                       squash(block(values, f"te_tax_view_cu_imp_{catalog()[0]}_blocked")))
 
     def test_the_estimate_says_customs_are_not_estimated(self):
-        self.assertIn("text = \"te_tax_est_customs\"", self.review)
+        # A row of the estimate, "Customs | Not estimated", with the reason on its hover.
+        self.assertRegex(squash(self.review), r'tooltip = "te_tax_est_customs" blockoverride "row_label" \{ '
+                         r'text = "te_tax_wb_sub_customs" \} blockoverride "row_value" \{ text = "te_tax_est_none_made"')
         self.assertIn("no estimate", self.loc_value("te_tax_est_customs"))
         self.assertIn("trade volumes", self.loc_value("te_tax_est_customs"))
 

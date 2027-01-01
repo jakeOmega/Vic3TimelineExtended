@@ -1322,7 +1322,7 @@ class OrbitTest(unittest.TestCase):
         # the readiness check is the action's own: what it asks of the striker
         ready = _block(sguis, "te_asat_strike_ready_sgui")
         action = _read(os.path.join(REPO, "common", "diplomatic_actions", "te_asat_strike_action.txt"))
-        for cond in ("has_technology_researched = guided_missiles", "sr_has_space_program = yes"):
+        for cond in ("has_technology_researched = guided_missiles", "te_sat_has_program = yes"):
             self.assertIn(cond, ready)
             self.assertIn(cond, action)
         self.assertIn("te_asat_has_orbital_assets = yes", ready)

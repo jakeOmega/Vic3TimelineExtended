@@ -11,7 +11,7 @@ level, and owned and unowned wonders disagree (seen in game, 2026-10-02):
 An owned wonder is therefore rebuilt at its level + 1 (remove, then build at
 that level) instead of being asked for a level, and an unowned one keeps the
 current-level-plus-one chain. Each wonder's call of
-generic_wonder_construction_base, from its on_action in extra_on_actions.txt,
+generic_wonder_construction_base, from wonder_events.40,
 says which form it needs, and that flag must agree with the building's
 `ownership_type`.
 """
@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent
 EFFECTS = ROOT / "common" / "scripted_effects" / "extra_effects.txt"
 BUILDINGS = ROOT / "common" / "buildings" / "extra_buildings.txt"
 ON_ACTIONS = ROOT / "common" / "on_actions" / "extra_on_actions.txt"
+EVENTS = ROOT / "events" / "wonder_events.txt"
 
 WONDERS = [
     "space_elevator",
@@ -80,11 +81,11 @@ def _ownership_type(wonder):
 
 
 def _rebuild_flag(wonder):
-    """The REBUILD its on_action passes (one call per wonder: no wrapper effect, which
+    """The REBUILD its weekly call passes (one call per wonder: no wrapper effect, which
     would count against the engine's scripted-effect ceiling)."""
     calls = re.findall(
         rf"\bgeneric_wonder_construction_base\s*=\s*\{{([^}}]*\bWONDER\s*=\s*{wonder}\s[^}}]*)\}}",
-        _read(ON_ACTIONS),
+        _read(EVENTS),
     )
     assert len(calls) == 1, f"{wonder}: {len(calls)} construction calls"
     flag = re.search(r"REBUILD\s*=\s*(\w+)", calls[0])

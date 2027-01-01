@@ -1,0 +1,466 @@
+﻿# ============================================================================
+# WAR AID - values (docs/systems/mod_systems/war_aid.md)
+# Every money figure is pounds a week. test_war_aid.py works
+# Ukraine's 2026 figures through them.
+# ============================================================================
+
+# ---- the defender ----
+# Aid begins under this many weeks of credit left, and covers the whole weekly shortfall at the second figure.
+te_wa_weeks_from = 104
+te_wa_weeks_full = 26
+# All foreign money together, as a share of its military spending.
+te_wa_cap_share = 0.667
+# War Aid doesn't begin under this share of it.
+te_wa_start_share = 0.05
+# A friend is worth a treaty from this share of it.
+te_wa_worth_share = 0.0025
+# Part of the country in enemy hands: aid is whole up to the first, gone at the second.
+te_wa_lost_from = 0.25
+te_wa_lost_gone = 0.5
+
+# ---- the givers ----
+# money_transfer's least
+te_wa_least = 100
+# Of a giver's own weekly income, at 100 points of closeness
+te_wa_income_share = 0.04
+# An alliance or the like; a border with the attacker, whole from these relations with it
+te_wa_tie_points = 30
+te_wa_border_cold = -30
+# Ties that count for nothing, and the least that count whole
+te_wa_ties_none = 10
+te_wa_ties_full = 20
+# Its own credit left, in years: gives nothing at the first, all it would at the second
+te_wa_own_years_none = 2
+te_wa_own_years_full = 5
+# Months of paying to lose all its will, and what is always left of it
+te_wa_tired_months = 120
+te_wa_tired_floor = 0.5
+# A payment is replaced when the right sum is this far from it
+te_wa_grow = 1.25
+te_wa_shrink = 0.8
+# Relations with the attacker, a month: this much for a small part of the whole, and more for all of it
+te_wa_foe_least = -1
+te_wa_foe_more = -5
+te_wa_foe_floor = -40
+# An obligation takes this share of all the War Aid and this many months
+te_wa_debt_share = 0.1
+te_wa_debt_months = 6
+# A player friend is asked under this many weeks
+te_wa_ask_weeks = 52
+# Attackers ruled by players are told again once the sum has grown by half
+te_wa_tell_again = 1.5
+
+# ---- reading the defender. SCOPE: scope:te_wa_c ----
+# War Aid it gets now.
+te_wa_paid_now = {
+	value = 0
+	every_scope_treaty = {
+		limit = { te_wa_is_payment = yes }
+		every_scope_article = {
+			limit = { has_type = money_transfer }
+			add = input_quantity
+		}
+	}
+}
+# Every Money Transfer to it, War Aid included.
+te_wa_transfers_now = {
+	value = 0
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = money_transfer
+				target_country = scope:te_wa_c
+			}
+			add = input_quantity
+		}
+	}
+}
+# What script pays it by the month, which its budget doesn't show: Send Arms, and its organizations' funds (te_io_fund_pay).
+te_wa_by_script_now = {
+	value = 0
+	every_country = {
+		limit = {
+			has_variable = te_px_pay
+			var:te_px_client ?= scope:te_wa_c
+		}
+		add = var:te_px_pay
+	}
+	if = {
+		limit = {
+			has_variable = te_io_pa
+			has_variable_list = te_io_in
+		}
+		every_in_list = {
+			variable = te_io_in
+			limit = { var:te_io_fu ?= { this > 0 } }
+			save_temporary_scope_as = te_io_o
+			scope:te_wa_c = { add = te_io_relief_now }
+		}
+	}
+	divide = te_sh_weeks
+}
+# What it borrows a week without War Aid. net_fixed_income counts the transfers and leaves construction out, so nobody's
+# friends pay for its buildings.
+te_wa_gap_now = {
+	value = te_wa_paid_now
+	subtract = net_fixed_income
+	subtract = te_wa_by_script_now
+	min = 0
+}
+# Weeks until its credit is gone, at most 1,000. SCOPE: as above, with var:te_wa_gap set.
+te_wa_weeks_now = {
+	value = 1000
+	if = {
+		limit = { var:te_wa_gap > 0 }
+		value = te_credit_limit
+		subtract = principal
+		add = gold_reserves
+		min = 0
+		divide = var:te_wa_gap
+		max = 1000
+	}
+}
+# 0 to 1: nobody pays for a war that is lost. The odds are te_mw_weigh_sides' (five to ten times its side's strength).
+te_wa_hope = {
+	value = te_wa_lost_gone
+	subtract = enemy_occupation
+	divide = {
+		value = te_wa_lost_gone
+		subtract = te_wa_lost_from
+	}
+	min = 0
+	max = 1
+	multiply = {
+		value = 1
+		subtract = te_mw_overwhelmed
+	}
+}
+# What War Aid should bring it. Needs te_wa_gap, te_wa_weeks and te_wa_other.
+te_wa_need_now = {
+	value = te_wa_weeks_from
+	subtract = var:te_wa_weeks
+	divide = {
+		value = te_wa_weeks_from
+		subtract = te_wa_weeks_full
+	}
+	min = 0
+	max = 1
+	multiply = var:te_wa_gap
+	max = {
+		value = military_expenses
+		multiply = te_wa_cap_share
+		subtract = var:te_wa_other
+		min = 0
+	}
+	multiply = te_wa_hope
+}
+te_wa_start_line = {
+	value = military_expenses
+	multiply = te_wa_start_share
+}
+# The least a friend is listed for; a player's pledge counts whatever its size. SCOPE: the giver; scope:te_wa_c.
+te_wa_worth = {
+	value = te_wa_least
+	if = {
+		limit = { is_player = no }
+		value = scope:te_wa_c.military_expenses
+		multiply = te_wa_worth_share
+		min = te_wa_least
+	}
+}
+
+# ---- reading a giver. SCOPE: the giver; scope:te_wa_c, and scope:te_wa_e where there is an attacker ----
+# How much the attacker threatens it, 0 to 30: a border with a country it is on bad terms with (is_adjacent_to_country counts
+# sea coasts, so a neighbor alone means little), or its defense organization fears the attacker (te_io_danger_now).
+te_wa_threat = {
+	value = 0
+	if = {
+		limit = {
+			exists = scope:te_wa_e
+			is_adjacent_to_country = scope:te_wa_e
+		}
+		value = "relations(scope:te_wa_e)"
+		divide = te_wa_border_cold
+		min = 0
+		max = 1
+		multiply = te_wa_tie_points
+	}
+	if = {
+		limit = {
+			exists = scope:te_wa_e
+			var:te_io_o_def ?= { var:te_io_tn ?= scope:te_wa_e }
+		}
+		min = 15
+	}
+}
+# What ties it to the defender in this war, 0 to 100.
+te_wa_ties = {
+	value = "relations(scope:te_wa_c)"
+	divide = 2
+	max = 40
+	if = {
+		limit = {
+			OR = {
+				is_in_same_power_bloc = scope:te_wa_c
+				has_treaty_alliance_with = { TARGET = scope:te_wa_c }
+				has_treaty_defensive_pact_with = { TARGET = scope:te_wa_c }
+				any_scope_treaty = {
+					binds = scope:te_wa_c
+					any_scope_article = { te_md_is_guarantee = yes }
+				}
+			}
+		}
+		add = te_wa_tie_points
+	}
+	else = {
+		add = te_wa_threat
+	}
+	if = {
+		limit = { exists = scope:te_wa_e }
+		subtract = {
+			value = "relations(scope:te_wa_e)"
+			min = 0
+			divide = 2
+		}
+		add = {
+			value = "relations(scope:te_wa_e)"
+			max = 0
+			divide = -5
+			max = 20
+		}
+	}
+	if = {
+		limit = {
+			has_variable_list = te_io_in
+			any_in_list = {
+				variable = te_io_in
+				has_variable_list = te_io_m
+				is_target_in_variable_list = { name = te_io_m target = scope:te_wa_c }
+			}
+		}
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+# Nobody pays for a country it hardly knows: the ties count for nothing up to 10, and whole from 20. In the first 2026 test game
+# 17 great and small powers sent a little each to one side of Sudan's war.
+te_wa_points = {
+	value = te_wa_ties
+	subtract = te_wa_ties_none
+	divide = {
+		value = te_wa_ties_full
+		subtract = te_wa_ties_none
+	}
+	min = 0
+	max = 1
+	multiply = te_wa_ties
+}
+# The War Aid it pays, to anyone.
+te_wa_pays_now = {
+	value = 0
+	save_temporary_scope_as = te_wa_t_giver
+	every_scope_treaty = {
+		limit = {
+			any_scope_article = {
+				has_type = te_war_aid_payment
+				source_country = scope:te_wa_t_giver
+			}
+		}
+		every_scope_article = {
+			limit = { has_type = money_transfer }
+			add = input_quantity
+		}
+	}
+}
+# What goes to others by War Aid, and to this defender by any other road: both count toward its limit.
+te_wa_elsewhere_now = {
+	value = te_wa_pays_now
+	save_temporary_scope_as = te_wa_t_giver
+	every_scope_treaty = {
+		limit = { binds = scope:te_wa_c }
+		if = {
+			limit = {
+				any_scope_article = {
+					has_type = te_war_aid_payment
+					source_country = scope:te_wa_t_giver
+				}
+			}
+			every_scope_article = {
+				limit = { has_type = money_transfer }
+				subtract = input_quantity
+			}
+		}
+		else = {
+			every_scope_article = {
+				limit = {
+					has_type = money_transfer
+					source_country = scope:te_wa_t_giver
+				}
+				add = input_quantity
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_variable = te_px_pay
+			var:te_px_client ?= scope:te_wa_c
+		}
+		add = {
+			value = var:te_px_pay
+			divide = te_sh_weeks
+		}
+	}
+	min = 0
+}
+# Its budget before War Aid, which would otherwise argue against itself.
+te_wa_own_net = {
+	value = net_fixed_income
+	add = te_wa_pays_now
+}
+# 0 to 1, by the years of credit it has left itself.
+te_wa_means = {
+	value = 1
+	if = {
+		limit = { te_wa_own_net < 0 }
+		value = te_credit_limit
+		subtract = principal
+		add = gold_reserves
+		divide = {
+			value = te_wa_own_net
+			multiply = -52
+			min = 1
+		}
+		subtract = te_wa_own_years_none
+		divide = {
+			value = te_wa_own_years_full
+			subtract = te_wa_own_years_none
+		}
+	}
+	min = 0
+	max = 1
+}
+te_wa_will = {
+	value = 1
+	if = {
+		limit = {
+			has_variable = te_wa_months
+			var:te_wa_for ?= scope:te_wa_c
+		}
+		subtract = {
+			value = var:te_wa_months
+			divide = te_wa_tired_months
+		}
+	}
+	min = te_wa_tired_floor
+}
+# The most an AI would send it, and what a player is asked for.
+te_wa_would_give = {
+	value = te_wa_points
+	divide = 100
+	multiply = te_wa_income_share
+	multiply = fixed_income
+	multiply = te_wa_means
+	subtract = te_wa_elsewhere_now
+	min = 0
+}
+# A player's pledge to it.
+te_wa_pledge_now = {
+	value = 0
+	save_temporary_scope_as = te_wa_t_giver
+	every_scope_treaty = {
+		every_scope_article = {
+			limit = {
+				has_type = te_war_aid
+				source_country = scope:te_wa_t_giver
+				target_country = scope:te_wa_c
+			}
+			add = input_quantity
+		}
+	}
+}
+# This month's most.
+te_wa_room_now = {
+	value = 0
+	if = {
+		limit = { is_player = yes }
+		add = te_wa_pledge_now
+	}
+	else_if = {
+		limit = { te_wa_friend_by_itself = yes }
+		add = te_wa_would_give
+		multiply = te_wa_will
+	}
+}
+
+# ---- this month's sums ----
+# SCOPE: a giver on the list, with te_wa_room; scope:te_wa_c with te_wa_need and te_wa_rooms.
+te_wa_order_now = {
+	value = var:te_wa_room
+	multiply = {
+		value = scope:te_wa_c.var:te_wa_need
+		divide = {
+			value = scope:te_wa_c.var:te_wa_rooms
+			min = 1
+		}
+		max = 1
+	}
+	round = yes
+}
+te_wa_sent_by = {
+	value = 0
+	every_scope_treaty = {
+		limit = { te_wa_is_payment_from = yes }
+		every_scope_article = {
+			limit = { has_type = money_transfer }
+			add = input_quantity
+		}
+	}
+}
+te_wa_grow_line = {
+	value = var:te_wa_sends
+	multiply = te_wa_grow
+}
+te_wa_shrink_line = {
+	value = var:te_wa_sends
+	multiply = te_wa_shrink
+}
+te_wa_foe_change = {
+	value = var:te_wa_sends
+	divide = {
+		value = scope:te_wa_c.var:te_wa_sum
+		min = 1
+	}
+	max = 1
+	multiply = te_wa_foe_more
+	add = te_wa_foe_least
+	round = yes
+}
+te_wa_thanks = {
+	value = var:te_wa_months
+	add = 10
+	max = 40
+}
+te_wa_debt_line = {
+	value = scope:te_wa_c.var:te_wa_total
+	multiply = te_wa_debt_share
+}
+te_wa_told_line = {
+	value = var:te_wa_told
+	multiply = te_wa_tell_again
+}
+# For te_wa.2: this pass's sum, or the last one's while it is being asked
+te_wa_ui_sum = {
+	value = 0
+	if = {
+		limit = { has_variable = te_wa_sum }
+		value = var:te_wa_sum
+	}
+}
+# For the log
+te_wa_log_income = { value = income }
+te_wa_log_spending = { value = total_expenses }
+te_wa_log_military = { value = military_expenses }
+te_wa_log_debt = { value = principal }
+te_wa_log_cash = { value = gold_reserves }
+te_wa_log_occupied = { value = enemy_occupation }

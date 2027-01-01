@@ -347,7 +347,7 @@ types te_pa_widget_types
 
 	### A line with an arrow at its end: the text 456, 4, the arrow 20 (the
 	### instance puts it in "linked_goto"). In a card, "linked_width" makes it
-	### 440 of the card's 464.
+	### 440 of the card's 464; for two arrows, 432 (the Abroad section).
 	type te_pa_linked_line = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
@@ -365,21 +365,6 @@ types te_pa_widget_types
 			block "linked_text" {}
 		}
 		block "linked_goto" {}
-	}
-
-	### A row of arrows under a list's row, at its right: its state, its
-	### firm (the Abroad section's rows).
-	type te_pa_links_row = widget {
-		size = { 480 22 }
-
-		flowcontainer = {
-			parentanchor = right|vcenter
-			direction = horizontal
-			ignoreinvisible = yes
-			spacing = 6
-
-			block "links" {}
-		}
 	}
 
 	### The held goal's mark (the instance gives its visible).
@@ -532,9 +517,9 @@ types te_pa_widget_types
 	### A level of pressure on the court, three to a row in the cartel's card
 	### while a suit of ours runs: 150 + 7 + 150 + 7 + 150 = 464, the label
 	### 142 ("Heavy Pressure", the longest, 14 x 8.5 x 1.1 = 131). The one in
-	### force is grayed, as the mod's other mode choices are
-	### (te_pa_view_button). The instance gives its datacontext, enabled,
-	### onclick, tooltip and text.
+	### force hides for its pressed stand-in (te_pa_current_mark, 150 x 28).
+	### The instance gives its visible, datacontext, enabled, onclick, tooltip
+	### and text.
 	type te_pa_press_button = button {
 		using = default_button_action
 		size = { 150 28 }

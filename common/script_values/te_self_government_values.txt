@@ -9,6 +9,50 @@ te_sg_ministers_months = 60
 te_sg_break_bar = -10
 te_sg_put_off_bar = -5
 
+# What the bar has been spared on this promise since its ministers sat: each month, the
+# low-acceptance term of the states they govern (te_sg_spare). Breaking the promise pays it
+# back, up to te_sg_relief_most, or a five-year promise made to be broken would gain up to
+# 48 points for 10. Scope: the seat.
+te_sg_relief_most = 50
+te_sg_relief_owed = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sg_relief }
+		add = var:te_sg_relief
+	}
+	max = te_sg_relief_most
+}
+# One state's part this month: what colonial_territory_acceptance_part would be for its
+# unaccepted people without its ministers. Scope: state.
+te_sg_relief_month = {
+	value = 0
+	if = {
+		limit = {
+			te_sg_state_has_ministers = yes
+			is_overseas_colonial_state = yes
+			owner ?= { has_variable = colonial_empire_overseas_people }
+		}
+		add = colonial_acceptance_weighted_people
+		multiply = colonial_low_acceptance_full
+		multiply = -1
+		divide = {
+			value = owner.var:colonial_empire_overseas_people
+			min = 1
+		}
+	}
+}
+# Scope: any; scope:te_sg_place, or scope:te_sg_land for a subject, which spares nothing.
+te_sg_break_total = {
+	value = te_sg_break_bar
+	if = {
+		limit = {
+			NOT = { exists = scope:te_sg_land }
+			exists = scope:te_sg_place
+		}
+		subtract = scope:te_sg_place.te_sg_relief_owed
+	}
+}
+
 # The people's movement on a kept promise: activism, in the engine's 0 to 1. Private Actors'
 # Mobilization leaves it out of what it reads, as it does a rebellion's part. Scope: movement.
 te_sg_calm_step = -0.1

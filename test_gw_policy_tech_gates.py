@@ -108,7 +108,7 @@ class EmissionsTreatyTechGate(unittest.TestCase):
 
     def test_possible_and_can_ratify_both_check_the_source(self):
         gate = {"text": "gw_treaty_source_has_technologies_tt", "gw_has_emissions_treaty_technologies": "yes"}
-        self.assertEqual(self.article["possible"]["custom_tooltip"], gate)
+        self.assertIn(gate, self.article["possible"]["custom_tooltip"])
         self.assertIn(
             {"text": "gw_treaty_source_has_technologies_tt", "scope:source_country": {"gw_has_emissions_treaty_technologies": "yes"}},
             self.article["can_ratify"]["custom_tooltip"],

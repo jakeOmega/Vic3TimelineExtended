@@ -516,8 +516,8 @@
   "ko": "항공전 활성화"
  },
  "setting_te_air_war_enabled_desc": {
-  "en": "Air Bases form air wings, which bomb an enemy's industry, railways or cities, or intercept its bombers. The raids damage states, kill people and change how long a country is willing to fight.",
-  "ko": "공군 기지가 비행단을 편성하며, 비행단은 적의 공업, 철도, 도시를 폭격하거나 적의 폭격기를 요격합니다. 공습은 주에 피해를 주고, 사람을 죽이며, 국가가 싸우려는 의지가 지속되는 기간을 바꿉니다."
+  "en": "Air Bases form air wings, which bomb an enemy's industry, infrastructure or cities, or intercept its bombers. The raids damage states, kill people and change how long a country is willing to fight.",
+  "ko": "공군 기지가 비행단을 편성하며, 비행단은 적의 공업, 기반 시설, 도시를 폭격하거나 적의 폭격기를 요격합니다. 공습은 주에 피해를 주고, 사람을 죽이며, 국가가 싸우려는 의지가 지속되는 기간을 바꿉니다."
  },
  "setting_te_batch_investment_disabled": {
   "en": "Batched Investment Disabled",

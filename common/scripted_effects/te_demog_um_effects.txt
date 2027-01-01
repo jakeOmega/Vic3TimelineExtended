@@ -462,7 +462,7 @@ te_demog_um_clear = {
 # ---- The Nexus (call 6) ----------------------------------------------------------------------------------------------
 
 # THIS = ROOT = a state, once a month (te_demog_um_monthly_on_action) and when a construction site adds a level
-# (mind_upload_nexus_on_action: each level is a new building): the Nexus's goods modifiers' one refresh effect, whatever
+# (wonder_events.40: each level is a new building): the Nexus's goods modifiers' one refresh effect, whatever
 # the rule. Under Full each good of the Nexus's method takes its own modifier, te_demog_um_nexus_<out|in>_<good> (its axis
 # at 1), at a multiplier (1 + the building's other bonuses for that good) x (the owner's utilisation x the good's factor
 # - 1), so the good comes to the method's line x the utilisation x the factor x (1 + those bonuses): an empty Nexus makes

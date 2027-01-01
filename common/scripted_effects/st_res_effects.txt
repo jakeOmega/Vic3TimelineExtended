@@ -389,8 +389,12 @@ st_res_rebuild_hub_flow_modifiers_effect = {
 # Precedence note: st_res_clamp_stockpiles_effect drives the configured rate to
 # 0 once a stockpile hits a bound, so the "full" branch deliberately accepts
 # `rate >= 0` — otherwise a full reserve would report Idle the tick after the
-# auto-clamp fires. The "empty" branch keeps `rate < 0` on purpose: an empty,
-# unconfigured reserve is genuinely idle, and the row tooltip says it is empty.
+# auto-clamp fires. The clamp runs before this, so an empty stockpile's release
+# already reads 0 here: the "empty" branch therefore also takes a good whose last
+# tick moved stock out (`last_delta < 0`), the week it ran dry. After that an
+# empty, unconfigured reserve is genuinely idle, and the row tooltip says it is
+# empty. Code 4 needs a release setting above the flow cap, which the clamp no
+# longer lets through; it stays for a caller that refreshes without clamping.
 # --------------------------------------------------------------------------
 st_res_set_good_status_effect = {
 	set_local_variable = { name = st_res_status_capacity value = st_res_$GOOD$_capacity }
@@ -414,7 +418,11 @@ st_res_set_good_status_effect = {
 	else_if = {
 		limit = {
 			var:st_res_$GOOD$_stored <= 0
-			var:st_res_$GOOD$_rate < 0
+			var:st_res_$GOOD$_rate <= 0
+			OR = {
+				var:st_res_$GOOD$_rate < 0
+				var:st_res_$GOOD$_last_delta < 0
+			}
 		}
 		set_variable = { name = st_res_$GOOD$_last_status value = 6 }
 	}
@@ -448,6 +456,12 @@ st_res_set_good_status_effect = {
 # --------------------------------------------------------------------------
 # st_res_refresh_hub_flow_effect — Refresh hub cache, then rebuild the transient
 # building modifiers that express the current country-owned reserve settings.
+#
+# Run st_res_clamp_stockpiles_effect BEFORE this, never after: the sales income
+# and the hub's market orders are worked out here from the rates, and only the
+# clamp holds a release to the stock there is. Refreshed first, one stored unit
+# and a 1,000 step sold as 1,000 (fixed 2027-01-01). The clamp needs nothing
+# from here: its bounds are the stock and the country's own modifiers.
 # --------------------------------------------------------------------------
 st_res_refresh_hub_flow_effect = {
 	st_res_init_effect = yes
@@ -672,7 +686,7 @@ st_res_weekly_update_effect = {
 
 		# Advance every good's running price average by one week, then
 		# re-decide every automated lane — AFTER last week's movement has been
-		# booked and BEFORE the shared refresh/clamp tail, so the rate the hub
+		# booked and BEFORE the shared clamp/refresh tail, so the rate the hub
 		# trades on next week is the one the policy just chose. The evaluator
 		# rewrites the configured rate unconditionally, which is what makes it
 		# immune to st_res_clamp_stockpiles_effect having zeroed that rate at a
@@ -690,9 +704,8 @@ st_res_weekly_update_effect = {
 		st_res_policy_tick_good_effect = { GOOD = copper }
 		st_res_policy_tick_good_effect = { GOOD = antimatter }
 
-		st_res_refresh_hub_flow_effect = yes
 		st_res_clamp_stockpiles_effect = yes
-		st_res_apply_sell_profit_effect = yes
+		st_res_refresh_hub_flow_effect = yes
 	}
 	else = {
 		st_res_mark_good_no_hub_effect = { GOOD = grain }
@@ -739,8 +752,8 @@ st_res_weekly_update_effect = {
 st_res_je_immediate_effect = {
 	st_res_init_effect = yes
 	st_res_ai_seed_policies_effect = yes
-	st_res_refresh_hub_flow_effect = yes # REVIEWED 2026-09-26: rate caches, sell profit and status labels, recomputed from the stockpiles and rates, which it leaves alone
 	st_res_clamp_stockpiles_effect = yes
+	st_res_refresh_hub_flow_effect = yes # REVIEWED 2026-09-26: rate caches, sell profit and status labels, recomputed from the stockpiles and rates, which it leaves alone
 }
 
 # --------------------------------------------------------------------------
@@ -784,8 +797,8 @@ st_res_reset_rates_effect = {
 	set_variable = { name = st_res_fertilizer_rate value = 0 }
 	set_variable = { name = st_res_copper_rate value = 0 }
 	set_variable = { name = st_res_antimatter_rate value = 0 }
-	st_res_refresh_hub_flow_effect = yes
 	st_res_clamp_stockpiles_effect = yes
+	st_res_refresh_hub_flow_effect = yes
 }
 
 # ---------------- POLICIES FOR ALL GOODS ----------------
@@ -812,8 +825,8 @@ st_res_all_goods_stabilize_effect = {
 	st_res_bulk_policy_good_base = { GOOD = fertilizer  POLICY = 3 PRESET = standard }
 	st_res_bulk_policy_good_base = { GOOD = copper  POLICY = 3 PRESET = standard }
 	st_res_bulk_policy_good_base = { GOOD = antimatter  POLICY = 3 PRESET = standard }
-	st_res_refresh_hub_flow_effect = yes
 	st_res_clamp_stockpiles_effect = yes
+	st_res_refresh_hub_flow_effect = yes
 }
 
 st_res_military_goods_stockpile_effect = {
@@ -825,8 +838,8 @@ st_res_military_goods_stockpile_effect = {
 	st_res_bulk_policy_good_base = { GOOD = artillery   POLICY = 4 PRESET = stockpile }
 	st_res_bulk_policy_good_base = { GOOD = aeroplanes  POLICY = 4 PRESET = stockpile }
 	st_res_bulk_policy_good_base = { GOOD = tanks       POLICY = 4 PRESET = stockpile }
-	st_res_refresh_hub_flow_effect = yes
 	st_res_clamp_stockpiles_effect = yes
+	st_res_refresh_hub_flow_effect = yes
 }
 
 # Manual leaves every setting and each good's current rate as they are, like
@@ -845,8 +858,8 @@ st_res_all_goods_manual_effect = {
 	st_res_bulk_manual_good_base = { GOOD = fertilizer }
 	st_res_bulk_manual_good_base = { GOOD = copper }
 	st_res_bulk_manual_good_base = { GOOD = antimatter }
-	st_res_refresh_hub_flow_effect = yes
 	st_res_clamp_stockpiles_effect = yes
+	st_res_refresh_hub_flow_effect = yes
 }
 
 # Parameters: GOOD; POLICY (1-4); PRESET, the preset effect's middle word
@@ -902,8 +915,8 @@ st_res_increase_rate_base = {
 		st_res_init_effect = yes
 		st_res_switch_to_manual_base = { GOOD = $GOOD$ }
 		change_variable = { name = st_res_$GOOD$_rate add = st_res_adjust_step_value }
-		st_res_refresh_hub_flow_effect = yes
 		st_res_clamp_stockpiles_effect = yes
+		st_res_refresh_hub_flow_effect = yes
 	}
 }
 
@@ -913,8 +926,8 @@ st_res_decrease_rate_base = {
 		st_res_init_effect = yes
 		st_res_switch_to_manual_base = { GOOD = $GOOD$ }
 		change_variable = { name = st_res_$GOOD$_rate subtract = st_res_adjust_step_value }
-		st_res_refresh_hub_flow_effect = yes
 		st_res_clamp_stockpiles_effect = yes
+		st_res_refresh_hub_flow_effect = yes
 	}
 }
 
@@ -927,8 +940,8 @@ st_res_stop_rate_base = {
 		st_res_init_effect = yes
 		st_res_switch_to_manual_base = { GOOD = $GOOD$ }
 		set_variable = { name = st_res_$GOOD$_rate value = 0 }
-		st_res_refresh_hub_flow_effect = yes
 		st_res_clamp_stockpiles_effect = yes
+		st_res_refresh_hub_flow_effect = yes
 	}
 }
 
@@ -1729,8 +1742,8 @@ st_res_policy_apply_good_effect = {
 	st_res_init_effect = yes
 	st_res_refresh_hub_cache_effect = yes
 	st_res_policy_evaluate_good_effect = { GOOD = $GOOD$ }
-	st_res_refresh_hub_flow_effect = yes
 	st_res_clamp_stockpiles_effect = yes
+	st_res_refresh_hub_flow_effect = yes
 }
 
 # --------------------------------------------------------------------------
@@ -1845,7 +1858,7 @@ st_res_ai_seed_policies_effect = {
 # week. Country scope; weekly pulse only, after st_res_ai_seed_policies_effect.
 #
 # While the AI can afford to (st_res_ai_wants_stockpile: no default, no loans,
-# and a quarter of its gold reserves' limit in hand to start), its six military
+# and a tenth of its gold reserves' limit in hand and a surplus to start), its six military
 # goods run the Stockpile policy on the Stockpile preset: buy at or near base
 # price in peace, release into a war's price spike. When it cannot, they go
 # back to Stabilize Prices on Conservative, where seeding put them. Grain and
