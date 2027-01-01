@@ -262,6 +262,18 @@ sr_sites_global_monthly = {
 		}
 		set_global_variable = { name = sr_econ_begun value = yes }
 	}
+	# Switched off: when it comes back, a colony founded meanwhile starts as one from
+	# before the economy does, not with nothing.
+	else_if = {
+		limit = {
+			has_global_variable = sr_econ_begun
+			OR = {
+				NOT = { te_solar_expansion_on = yes }
+				NOT = { sr_colonies_contested_enabled = yes }
+			}
+		}
+		remove_global_variable = sr_econ_begun
+	}
 	# Free colony confederations and the colony sets' events (#2061; generated).
 	sr_world_groups_monthly = yes
 	if = {
