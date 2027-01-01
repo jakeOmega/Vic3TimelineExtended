@@ -1148,7 +1148,7 @@ needs one of those to be possible: none is at Recessed, and at Routine only a
 cut-off commander under delegation or launch on warning is.
 
 Most false warnings and cut-off commanders are caught low in the chain, and
-nobody hears of them. What gets through is believable: 12% of them at peace, 7%
+nobody hears of them. What gets through is believable: 12% of them at peace, 6%
 in a crisis and 2% in a war outside one. A false warning that your government
 had to decide on in such a war is followed by ten weeks without another.
 

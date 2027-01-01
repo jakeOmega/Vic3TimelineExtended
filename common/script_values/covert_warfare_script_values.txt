@@ -736,7 +736,7 @@ covert_bur_per_level = {
 covert_ai_funding_staffed = {
 	value = bureaucracy
 	divide = covert_bur_per_level
-	add = covert_funding_charged_level
+	add = covert_ai_funding_paid_level
 	floor = yes
 	min = 0
 	if = {
@@ -749,6 +749,24 @@ covert_ai_funding_staffed = {
 		min = 1
 	}
 }
+# The level its bureaucracy is charged for as the pulse opens: the one before this month's branch
+# (covert_funding_stage_raise), or a held raise when higher. Not covert_funding_charged_level: by then
+# iw_funding_level is the level the AI wants, which would count as paid for, and a raise would never ask whether
+# the bureaucracy is there (as it did until 2027-01-01).
+covert_ai_funding_paid_level = {
+	value = 0
+	if = {
+		limit = { has_variable = iw_funding_level_before }
+		add = var:iw_funding_level_before
+	}
+	else_if = {
+		limit = { has_variable = iw_funding_level }
+		add = var:iw_funding_level
+	}
+	min = covert_funding_held_level
+}
+# For the log line of a cut (TE_COVERT_FUNDING, the entry's pulse).
+covert_log_spare_bureaucracy = { value = bureaucracy }
 # What an operation more costs an AI at its level, or at 1 (covert_ai_can_spare_influence).
 covert_ai_launch_bureaucracy = {
 	value = covert_funding_charged_level
