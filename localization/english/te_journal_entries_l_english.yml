@@ -367,7 +367,7 @@
  je_colonial_empire_drift_acceptance:0 "Colonial [concept_acceptance]"
  je_colonial_empire_drift_acceptance_tt:0 "[SelectLocalization( Country.IsLocalPlayer, 'je_colonial_empire_drift_acceptance_tt_ours', 'je_colonial_empire_drift_acceptance_tt_theirs' )]"
  je_colonial_empire_drift_acceptance_tt_ours:0 "$je_colonial_empire_drift_acceptance_tt_theirs$ $je_colonial_empire_acceptance_header$, under this table, lists them."
- je_colonial_empire_drift_acceptance_tt_theirs:0 "This is an average over everyone in our overseas states, however many states there are. Unaccepted people in the colonies drain stability by how unaccepted they are. Overseas states where everyone is well accepted add to it."
+ je_colonial_empire_drift_acceptance_tt_theirs:0 "This is an average over everyone in the overseas states, however many states there are. Unaccepted people in the colonies drain stability by how unaccepted they are. Overseas states where everyone is well accepted add to it."
  je_colonial_empire_drift_actors:0 "Private actors"
  je_colonial_empire_drift_actors_tt:0 "#header Private actors#!\nUnder the Private Actors rule, read each quarter. National organizations whose people's homeland takes in a colony drain stability by their stage and strength, at most #v 1#! a month together. Organizations whose cause backs the empire, and firms based in a colony, add to it by strength and Market Power, at most #v 0.5#! together. Each one's page under Private Actors shows its part."
  je_colonial_empire_drift_campaigns:0 "World campaigns"
