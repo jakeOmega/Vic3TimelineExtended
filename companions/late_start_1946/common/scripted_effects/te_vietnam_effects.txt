@@ -78,6 +78,14 @@ te_vietnam_add_war_entry = {
 # Any scope: the question is closed. The journal entries read te_vietnam_end and end themselves
 te_vietnam_close = {
 	set_global_variable = { name = te_vietnam_end value = $REASON$ }
+	# 6 is a war that something else overtook, with one of the two gone
+	if = {
+		limit = {
+			global_var:te_vietnam_stage ?= 3
+			NOT = { global_var:te_vietnam_end ?= 6 }
+		}
+		te_ls_world_tell = { EVENT = te_ls_world.6 KNOWS = te_ls_knows_of_indochina }
+	}
 	set_global_variable = { name = te_vietnam_stage value = 0 }
 	set_global_variable = { name = te_vietnam_count value = 0 }
 	if = {
@@ -491,6 +499,7 @@ te_vietnam_war_begins = {
 	te_vietnam_tell = { NEWS = 20 }
 	te_vietnam_add_war_entry = yes
 	c:VNM = { trigger_event = { id = te_vietnam.11 popup = yes } }
+	te_ls_world_tell = { EVENT = te_ls_world.5 KNOWS = te_ls_knows_of_indochina }
 	debug_log = "TE_SELF_CHECK OK late_start_vietnam_war [TimeKeeper.GetCurrentDate.GetString]"
 }
 

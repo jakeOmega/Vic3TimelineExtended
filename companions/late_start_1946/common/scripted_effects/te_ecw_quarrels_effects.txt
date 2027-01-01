@@ -52,6 +52,7 @@ te_ecw_prague_turns = {
 		te_ecw_add_score = { BY = -5 }
 		c:USA ?= { trigger_event = { id = te_ecw.34 days = 5 popup = yes } }
 	}
+	te_ls_world_note = { NOTE = prague KNOWS = te_ls_knows_of_prague }
 }
 
 # Any scope, April 1948: who wins is decided now and told on the 18th. The real campaign gives the Popular Front about
