@@ -1,0 +1,128 @@
+﻿# 1956 to 1963 (events/te_thaw46_*.txt). All are timed
+
+te_thaw46_speech_read = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.08
+	country_legitimacy_base_add = -5
+	state_turmoil_effects_mult = -0.05
+}
+
+te_thaw46_mistakes_were_made = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = 3
+	country_influence_mult = -0.03
+}
+
+te_thaw46_portraits_stay = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = -0.08
+	country_weekly_innovation_mult = -0.03
+}
+
+te_thaw46_between_two_fires = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_thaw46_council_men_sent_home = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = -10
+	state_turmoil_effects_mult = -0.1
+}
+
+te_thaw46_after_budapest = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.05
+	country_influence_mult = -0.1
+	country_military_goods_cost_mult = 0.03
+}
+
+te_thaw46_let_hungary_go = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.1
+	country_prestige_mult = -0.05
+	country_military_goods_cost_mult = -0.02
+}
+
+te_thaw46_room_for_refugees = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_thaw46_promised_on_the_radio = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.05
+	country_legitimacy_base_add = -3
+}
+
+te_thaw46_said_nothing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.05
+}
+
+te_thaw46_open_border = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.1
+	country_legitimacy_base_add = 5
+	state_trade_capacity_mult = -0.02
+}
+
+te_thaw46_closed_border = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.1
+	country_legitimacy_base_add = -5
+}
+
+te_thaw46_under_kadar = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = -15
+	state_construction_mult = -0.05
+	country_leverage_resistance_add = -100
+}
+
+te_thaw46_trials_in_budapest = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_turmoil_effects_mult = -0.2
+	country_influence_mult = -0.05
+	country_weekly_innovation_mult = -0.03
+}
+
+te_thaw46_goods_and_silence = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_legitimacy_base_add = 8
+	state_standard_of_living_add = 1
+	state_construction_mult = -0.03
+}
+
+te_thaw46_councils_stay = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	building_group_bg_manufacturing_throughput_add = -0.03
+}
+
+te_thaw46_councils_run_it = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 10
+	building_group_bg_manufacturing_throughput_add = -0.03
+}
+
+te_thaw46_elections_in_spring = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 8
+	state_turmoil_effects_mult = 0.1
+}
+
+te_thaw46_quiet_neighbor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.05
+	country_legitimacy_base_add = -3
+	country_influence_mult = -0.03
+}
+
+te_thaw46_neutral_hungary = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_cannot_join_power_bloc_bool = yes
+	country_leverage_resistance_add = 1000
+}

@@ -1,0 +1,44 @@
+﻿# 1956 to 1965, each near its date (events/te_thaw46_*.txt)
+
+on_monthly_pulse = {
+	on_actions = {
+		te_thaw46_hungary_month
+	}
+}
+
+te_thaw46_hungary_month = {
+	trigger = {
+		game_date >= 1956.2.1
+		game_date < 1960.1.1
+	}
+	effect = {
+		# February 25, 1956
+		if = {
+			limit = {
+				game_date < 1956.3.1
+				NOT = { has_global_variable = te_thaw46_sent_1 }
+				c:RUS ?= { te_thaw46_can_speak = yes }
+			}
+			set_global_variable = te_thaw46_sent_1
+			c:RUS = { trigger_event = { id = te_thaw46.1 days = 24 popup = yes } }
+		}
+		# October 23, 1956, if the speech was read. Otherwise about one chance in two by the end of 1959
+		if = {
+			limit = {
+				game_date >= 1956.10.1
+				NOT = { has_global_variable = te_thaw46_sent_2 }
+				c:HUN ?= { te_thaw46_hungary_can_rise = yes }
+			}
+			if = {
+				limit = { global_var:te_thaw46_speech ?= 1 }
+				te_thaw46_send_hungary = yes
+			}
+			else = {
+				random = {
+					chance = 2
+					te_thaw46_send_hungary = yes
+				}
+			}
+		}
+	}
+}

@@ -18,6 +18,12 @@ APART = {
 # The answer that had no price, or no reason to give it, before the review of December 27, 2026, and what it brings now.
 # docs/*_method.md say why
 WEIGHED = {
+    "te_thaw46.1": {"a": ["te_thaw46_speech_read", "ig_trade_unions", "add_cohesion_number = -5"], "c": ["ig_intelligentsia", "add_radicals"]},
+    "te_thaw46.3": {"a": ["te_thaw46_ask_moscow", "TAG = RUS VALUE = -40"], "c": ["add_radicals", "te_thaw46_council_men_sent_home"]},
+    "te_thaw46.4": {"a": ["change_infamy = 8", "te_thaw46_after_budapest"], "b": ["add_cohesion_number = -12", "ig_armed_forces"], "c": ["add_cohesion_number = -4", "ig_armed_forces"]},
+    "te_thaw46.6": {"a": ["add_treasury", "TAG = RUS VALUE = -20"], "b": ["ig_devout"], "c": ["te_thaw46_closed_border", "add_radicals"]},
+    "te_thaw46.7": {"a": ["ig_intelligentsia", "add_radicals"], "b": ["add_treasury", "ig_trade_unions"], "c": ["ig_armed_forces"]},
+    "te_thaw46.8": {"a": ["ig_industrialists"], "b": ["ig_trade_unions"], "c": ["ig_intelligentsia"]},
     "te_ecw.3": {"a": ["te_ecw_londons_client"]},
     "te_ecw.12": {"a": ["te_ecw_dollars_well_spent"], "b": ["te_ecw_dollars_well_spent"]},
     "te_ecw.14": {"a": ["te_ecw_americans_at_the_accounts"]},
@@ -99,7 +105,7 @@ class EventSetsTest(unittest.TestCase):
         """A second add_modifier of the same name counts double. Each site drops the old copy first."""
         sites = defaultdict(lambda: defaultdict(list))
         for name, event in self.events.items():
-            if not re.match(r"te_(asia|meaf|amer|pact)46", name):
+            if not re.match(r"te_(asia|meaf|amer|pact|thaw)46", name):
                 continue
             trigger = re.search(r"\n\ttrigger = \{ *\n(.*?)\n\t\}", event, re.S)
             countries = re.findall(r"^\t\tc:(\w+) \?= this", trigger[1] if trigger else "", re.M)

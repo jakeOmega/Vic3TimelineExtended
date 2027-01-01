@@ -1,0 +1,45 @@
+﻿# 1956 to 1963 (docs/after_1955_method.md)
+
+# Country scope: the Soviet Union, once Stalin is dead
+te_thaw46_can_speak = {
+	c:RUS ?= this
+	is_revolutionary = no
+	te_ecw_is_communist = yes
+	has_global_variable = te_ecw_stalin_gone
+	NOT = { has_global_variable = te_thaw46_speech }
+}
+
+# Country scope: Hungary in Moscow's bloc, whoever governs it
+te_thaw46_hungary_can_rise = {
+	c:HUN ?= this
+	is_revolutionary = no
+	is_at_war = no
+	te_ecw_in_moscows_camp = yes
+	c:RUS ?= {
+		te_ecw_is_communist = yes
+		is_revolutionary = no
+	}
+	te_ecw_powers_at_war = no
+	NOT = { has_global_variable = te_thaw46_hungary }
+}
+
+# Country scope: the Soviet Union, asked about Hungary
+te_thaw46_moscow_can_answer = {
+	c:RUS ?= this
+	is_revolutionary = no
+	te_ecw_is_communist = yes
+	exists = c:HUN
+	OR = {
+		global_var:te_thaw46_hungary ?= 2
+		global_var:te_thaw46_hungary ?= 3
+		global_var:te_thaw46_hungary ?= 4
+	}
+}
+
+# Country scope
+te_thaw46_has_a_crown = {
+	OR = {
+		has_law_or_variant = law_type:law_monarchy
+		has_law_or_variant = law_type:law_theocracy
+	}
+}
