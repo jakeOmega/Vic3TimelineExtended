@@ -128,6 +128,17 @@ class ModernStartParties(unittest.TestCase):
         self.assertRegex(read("common/on_actions/zz_te_modern_start_on_actions.txt"),
                          r"te_modern_start_only_party = yes\s+te_modern_start_only_party_left = yes")
 
+    def test_the_us_elections_map_is_red_and_blue(self):
+        self.assertRegex(read("common/history/extra_history.txt"), r"c:USA \?= \{[^}]*set_variable = te_el_red_blue")
+        rows = {row["party"]: row["name"] for row in self.tool.table() if row["tag"] == "USA"}
+        self.assertEqual(("Republican Party", "Democratic Party"), (rows["conservative"], rows["liberal"]))
+        maps = (REPO / "common/journal_entries/te_journal_maps.txt").read_text(encoding="utf-8-sig")
+        for number, color in ((4, "red"), (7, "blue")):     # ahead of the type's own branch, which would take the state first
+            own = maps.index(f"te_jmap_selector = 120\n\t\t\t\tte_jmap_el_led_by = {{ C = {number} }}")
+            ours = maps.index(f"te_jmap_el_red_blue = yes\n\t\t\t\tte_jmap_el_led_by = {{ C = {number} }}")
+            self.assertLess(ours, own)
+            self.assertIn(f'max_color = "te_jmap_el_{color}"', maps[ours:ours + 250])
+
 
 if __name__ == "__main__":
     unittest.main()
