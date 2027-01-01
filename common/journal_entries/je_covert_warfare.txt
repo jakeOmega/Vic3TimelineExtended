@@ -270,6 +270,17 @@ je_covert_warfare = {
 				# for it to be spare already, so the two can't alternate.
 				if = {
 					limit = { var:iw_funding_level > covert_ai_funding_staffed }
+					# For a major power or above, or a level that falls: one line a
+					# month (docs/testing/covert-counterintel-playtest.md).
+					if = {
+						limit = {
+							OR = {
+								country_rank >= rank_value:major_power
+								covert_ai_funding_staffed < var:iw_funding_level_before
+							}
+						}
+						debug_log = "TE_COVERT_FUNDING short_of_bureaucracy country=[THIS.GetCountry.GetTagName] name=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString] before=[THIS.Var('iw_funding_level_before').GetValue|0] wanted=[THIS.Var('iw_funding_level').GetValue|0] staffed=[THIS.ScriptValue('covert_ai_funding_staffed')|0] spare_bureaucracy=[THIS.ScriptValue('covert_log_spare_bureaucracy')|0] per_level=[THIS.ScriptValue('covert_bur_per_level')|0] operations=[THIS.ScriptValue('covert_operations_active')|0]"
+					}
 					set_variable = { name = iw_funding_level value = covert_ai_funding_staffed }
 				}
 			}
