@@ -91,6 +91,24 @@ te_sx_sanctions = {
 	has_variable_list = te_sx_on
 	is_target_in_variable_list = { name = te_sx_on target = $ON$ }
 }
+# Country scope: it would sanction ON and doesn't (te_sx_wish_month).
+te_sx_wishes = {
+	has_variable_list = te_sx_uw
+	is_target_in_variable_list = { name = te_sx_uw target = $ON$ }
+}
+# Country scope: a member of a customs union another country leads, by its own choice. It can hold no embargo.
+te_sx_union_member = {
+	is_junior_in_customs_union = yes
+	is_subject = no
+	exists = market.owner
+}
+# Country scope: a member of the customs union scope:te_sx_l leads, that wants sanctions on scope:te_sx_t.
+te_sx_member_wants = {
+	has_variable_list = te_sx_uw
+	te_sx_union_member = yes
+	market.owner = scope:te_sx_l
+	te_sx_wishes = { ON = scope:te_sx_t }
+}
 # A treaty being signed: neither of the two countries sanctions the other. Asked by the articles that rule an embargo out.
 te_sx_may_deal = {
 	scope:source_country = { NOT = { te_sx_sanctions = { ON = scope:target_country } } }
@@ -259,9 +277,13 @@ te_sx_ai_cares_fully = {
 		}
 	}
 }
-# The same country can lay them and pay for them.
+# The same country can lay them and pay what they really cost it, once the refund is in.
 te_sx_ai_can = {
-	influence >= te_io_joint_cover
+	influence >= te_sx_net_one
+	te_sx_can_lay = yes
+}
+# The same country can lay them.
+te_sx_can_lay = {
 	NOT = { has_war_with = scope:te_sx_t }
 	NOT = { has_diplomatic_pact = { who = scope:te_sx_t type = embargo is_initiator = yes } }
 	can_create_diplomatic_pact = { target = scope:te_sx_t type = embargo }

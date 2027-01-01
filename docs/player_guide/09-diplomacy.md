@@ -344,6 +344,12 @@ While either country sanctions the other, they can't sign trade privileges or
 investment rights with each other. If you already have such a treaty with a
 country, end it before you lay sanctions.
 
+A member of a customs union can't keep an embargo of its own, so joining one ends
+your sanctions. The union's leader lays them for everyone once members with
+half of the union's economy want them, and those members pay part of the
+influence cost. You are asked when you lead the union, and when joining one ends
+your own.
+
 When the cause is gone, AI countries lift theirs, and you are asked. Once you
 have kept sanctions for five years, a petition may offer the Sanctions Act, an
 amendment to your trade law. Under it they cost no influence and outlast their
