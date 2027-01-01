@@ -904,8 +904,8 @@
   "zh": "每月"
  },
  "je_colonial_empire_acceptance_head_effect_tt": {
-  "en": "What the state adds to or takes from [concept_colonial_stability] each month, before the monthly limit. A colony takes away more the more of its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, counting up to #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full_people')|D]#! of them, and the further below that they are on average. What an overseas state adds is the same whatever its size.",
-  "zh": "该地区每月在每月上限之前为[concept_colonial_stability]增加或扣除的数值。殖民地中接纳度低于#v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!的人口越多（最多计#v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full_people')|D]#!人），且平均低出越多，扣除越多。海外地区增加的数值与其规模无关。"
+  "en": "What the state adds to or takes from [concept_colonial_stability] each month, before the monthly limit. Each state counts by its share of the people in our overseas states, so a large one moves it more than a small one. If all of them had an [concept_acceptance] of #v 0#!, they would move it by #v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full')|=+2]#! in all. If all of them were accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#! or more, they would move it by #v [GetPlayer.MakeScope.ScriptValue('colonial_high_acceptance_full')|=+2]#!.",
+  "zh": "该地区每月在每月上限之前为[concept_colonial_stability]增加或扣除的数值。每个地区按其在我国海外地区人口中所占的比例计算，因此大地区比小地区影响更大。如果所有海外地区的[concept_acceptance]都为#v 0#!，它们合计会使其变动#v [GetPlayer.MakeScope.ScriptValue('colonial_low_acceptance_full')|=+2]#!。如果它们的接纳度都达到#v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#!或以上，合计会使其变动#v [GetPlayer.MakeScope.ScriptValue('colonial_high_acceptance_full')|=+2]#!。"
  },
  "je_colonial_empire_acceptance_head_name": {
   "en": "State",
@@ -928,16 +928,16 @@
   "zh": "各地区接纳度"
  },
  "je_colonial_empire_acceptance_header_tt": {
-  "en": "#header Acceptance by State#!\\nEvery state behind the Colonial [concept_acceptance] row. A colony lowers stability by how many of its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, and how far below. A colony where this comes to almost nothing is not listed. A colony whose own ministers govern it on a promised date does not count. An overseas state raises stability while all of its people are accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more. A state between the two does neither and is not listed. Updated monthly.",
-  "zh": "#header 各地区接纳度#!\\n“殖民地[concept_acceptance]”一行背后的每个地区。殖民地按其接纳度低于#v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!的人口数量以及低出多少而降低稳定度。扣除几乎为零的殖民地不列出。已承诺日期由本地大臣自治的殖民地不计入。当海外地区全体人口的接纳度都在#v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!或以上时，它会提高稳定度。介于两者之间的地区两者皆无，不予列出。每月更新。"
+  "en": "#header Acceptance by State#!\\nEvery state behind the Colonial [concept_acceptance] row, by its share of the people overseas. A colony lowers stability by how far its people are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, unless its own ministers govern it on a promised date. An overseas state raises it while all its people are accepted above #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!, by how far above. A state that does neither, or next to nothing, is not listed. Updated monthly.",
+  "zh": "#header 各地区接纳度#!\\n“殖民地[concept_acceptance]”一行背后的每个地区，按其在海外人口中所占比例计算。殖民地按其人口接纳度低于#v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!的程度降低稳定度，已承诺日期由本地大臣自治的殖民地除外。当海外地区全体人口的接纳度都高于#v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!时，它按高出的程度提高稳定度。两者皆无或几乎为零的地区不予列出。每月更新。"
  },
  "je_colonial_empire_acceptance_row_lowering_tt": {
   "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\n#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_unaccepted')|D]#! people here are accepted below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This shrinks as their acceptance rises, and stops once nobody here is below that line.",
   "zh": "#header [State.GetName]#!\\n这里最不受接纳的人群是#v $je_colonial_empire_acceptance_people$#!，其[concept_acceptance]为#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!。\\n这里有#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_unaccepted')|D]#!人的接纳度低于#v [GetPlayer.MakeScope.ScriptValue('acceptance_status_3')|0]#!，因此该地区每月使[concept_colonial_stability]变动#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#!。随着他们的接纳度上升，该数值缩小；当这里无人低于该线时停止。"
  },
  "je_colonial_empire_acceptance_row_raising_tt": {
-  "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nEveryone here is accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This stops if anybody here falls below that line.",
-  "zh": "#header [State.GetName]#!\\n这里最不受接纳的人群是#v $je_colonial_empire_acceptance_people$#!，其[concept_acceptance]为#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!。\\n这里所有人的接纳度都在#v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!或以上，因此该地区每月使[concept_colonial_stability]变动#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#!。若有人低于该线，则停止。"
+  "en": "#header [State.GetName]#!\\nThe least accepted people here are #v $je_colonial_empire_acceptance_people$#!, with an [concept_acceptance] of #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!.\\nEveryone here is accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#! or more, so the state moves [concept_colonial_stability] by #v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#! a month. This grows until they are accepted at #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#!, and stops if anybody here falls below #v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!.",
+  "zh": "#header [State.GetName]#!\\n这里最不受接纳的人群是#v $je_colonial_empire_acceptance_people$#!，其[concept_acceptance]为#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_level')|0]#!。\\n这里所有人的接纳度都在#v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!或以上，因此该地区每月使[concept_colonial_stability]变动#v [State.MakeScope.ScriptValue('colonial_acceptance_disp_term')|=+2]#!。在他们的接纳度达到#v [GetPlayer.MakeScope.ScriptValue('acceptance_status_5')|0]#!之前，这一数值会不断增长；若有人低于#v [GetPlayer.MakeScope.ScriptValue('acceptance_status_4')|0]#!，则停止。"
  },
  "je_colonial_empire_act_civilizing_conclusion_desc": {
   "en": "The $concept_journal_entry$ concluded when we adopted the #b Civilizing Mission Compact#!",
@@ -1092,8 +1092,8 @@
   "zh": "$je_colonial_empire_drift_acceptance_tt_theirs$本表下方的$je_colonial_empire_acceptance_header$列出了它们。"
  },
  "je_colonial_empire_drift_acceptance_tt_theirs": {
-  "en": "Colonies drain stability by how many unaccepted people they have, and how unaccepted those are. Overseas states where everyone is well accepted add to it.",
-  "zh": "殖民地按其不被接纳的人口数量及其不被接纳的程度消耗稳定度。所有人都被良好接纳的海外地区则会增加稳定度。"
+  "en": "This is an average over everyone in the overseas states, however many states there are. Unaccepted people in the colonies drain stability by how unaccepted they are. Overseas states where everyone is well accepted add to it.",
+  "zh": "这是对海外地区全体人口取的平均值，无论地区有多少个。殖民地中不被接纳的人口按其不被接纳的程度消耗稳定度。所有人都被良好接纳的海外地区则会增加稳定度。"
  },
  "je_colonial_empire_drift_actors": {
   "en": "Private actors",
@@ -1156,8 +1156,8 @@
   "zh": "#header 法律、科技与事件#!\\n该国的法律、某些科技以及近期事件遗留的修正所增加或扣除的部分。"
  },
  "je_colonial_empire_drift_overreach_tt": {
-  "en": "Holding more colonies than the metropole can support.",
-  "zh": "持有的殖民地超出母国所能支撑的规模。"
+  "en": "Holding colonies with more people than live at home.",
+  "zh": "持有人口多于国内的殖民地。"
  },
  "je_colonial_empire_drift_policies": {
   "en": "Programs",
@@ -1336,8 +1336,8 @@
   "zh": "殖民帝国如何运作"
  },
  "je_colonial_empire_how_moves": {
-  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by how many unaccepted people they have and how unaccepted those are, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
-  "zh": "我国与头号强国相比的[concept_prestige]会充实或消耗进度条。法律、某些科技、近期事件和强大的利益集团也会增加或扣除。战争、革命、[concept_turmoil]和[concept_colonial_overreach]会消耗进度条。殖民地按其不被接纳的人口数量及其不被接纳的程度消耗它，所有人都被良好接纳的海外地区则会增加它。每月评估会统计过度扩张、列强压力和接纳度。其他各组会在其成因改变时立即变化。“稳定度为何变动”下每一行的进度条覆盖该项的常见范围，旁边的数字则是精确值。"
+  "en": "Our [concept_prestige] against the leading country's adds to the bar or drains it. Laws, some technologies, recent events and powerful interest groups add or take away as well. War, revolution, [concept_turmoil] and [concept_colonial_overreach] drain the bar. Colonies drain it by the share of our overseas people who are unaccepted and by how unaccepted those are, and overseas states where everyone is well accepted add to it. The monthly assessment counts overreach, great-power pressure and acceptance. The other groups change as soon as their cause does. Each row's bar under Why Stability Is Moving spans that term's usual range, and the figure beside it is exact.",
+  "zh": "我国与头号强国相比的[concept_prestige]会充实或消耗进度条。法律、某些科技、近期事件和强大的利益集团也会增加或扣除。战争、革命、[concept_turmoil]和[concept_colonial_overreach]会消耗进度条。殖民地按我国海外人口中不被接纳者所占比例及其不被接纳的程度消耗它，所有人都被良好接纳的海外地区则会增加它。每月评估会统计过度扩张、列强压力和接纳度。其他各组会在其成因改变时立即变化。“稳定度为何变动”下每一行的进度条覆盖该项的常见范围，旁边的数字则是精确值。"
  },
  "je_colonial_empire_how_pressure": {
   "en": "Each [concept_great_power] may condemn colonialism, back the colonial powers or stay out. Each power counts in proportion to its [concept_prestige] against ours, from 25% of a peer's weight up to double. When the condemning powers hold 33% of the prestige of all great powers and ourselves, we face diplomatic isolation. At 67%, an international consensus forms against us. Each is a further monthly loss, and they stack. Support adds to stability every month but does not count against these thresholds.",
@@ -2048,20 +2048,20 @@
   "zh": "#header [State.GetCountry.GetNameNoFormatting]#!\\n首都：[State.GetName]\\n[State.GetCountry.GetCustom('colonial_subject_reason_custom')]"
  },
  "je_colonial_empire_subject_reason_colony": {
-  "en": "A colony. Release frees it. Dominion makes it a dominion, a looser tie that no longer counts as colonial.",
-  "zh": "殖民地。“释放”使其获得自由。“自治领”将其变为自治领，这是一种更宽松的关系，不再算作殖民地。"
+  "en": "A colony. Release frees it. Dominion makes it a dominion, a looser tie that no longer counts as colonial. #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! of its people count toward its overlord's [concept_colonial_overreach].",
+  "zh": "殖民地。“释放”使其获得自由。“自治领”将其变为自治领，这是一种更宽松的关系，不再算作殖民地。其人口的#v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#!计入其宗主国的[concept_colonial_overreach]。"
  },
  "je_colonial_empire_subject_reason_company": {
-  "en": "A chartered company. A company has no looser kind of subject to become, so its way out is independence.",
-  "zh": "特许公司。公司没有更宽松的附属国类型可以转变，因此它的出路是独立。"
+  "en": "A chartered company. A company has no looser kind of subject to become, so its way out is independence. #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#! of its people count toward its overlord's [concept_colonial_overreach].",
+  "zh": "特许公司。公司没有更宽松的附属国类型可以转变，因此它的出路是独立。其人口的#v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!计入其宗主国的[concept_colonial_overreach]。"
  },
  "je_colonial_empire_subject_reason_other": {
   "en": "A colonial subject.",
   "zh": "殖民附属国。"
  },
  "je_colonial_empire_subject_reason_protectorate": {
-  "en": "A protectorate separated from our capital by sea, whose people share no [concept_heritage_trait] with ours. A protectorate has no looser kind of subject to become, so its way out is independence.",
-  "zh": "与我们的首都隔海相望的保护国，其人民与我们的人民没有共同的[concept_heritage_trait]。保护国没有更宽松的附属国类型可以转变，因此它的出路是独立。"
+  "en": "A protectorate separated from our capital by sea, whose people share no [concept_heritage_trait] with ours. A protectorate has no looser kind of subject to become, so its way out is independence. #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#! of its people count toward its overlord's [concept_colonial_overreach].",
+  "zh": "与我们的首都隔海相望的保护国，其人民与我们的人民没有共同的[concept_heritage_trait]。保护国没有更宽松的附属国类型可以转变，因此它的出路是独立。其人口的#v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!计入其宗主国的[concept_colonial_overreach]。"
  },
  "je_colonial_empire_subjects_none_ours": {
   "en": "#lore We hold no colonial subject.#!",

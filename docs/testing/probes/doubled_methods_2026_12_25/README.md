@@ -15,7 +15,7 @@ Both `rebuilt` lines said NO. Lowlands did not double, so its rebuilt workshop d
 of the country's workshops ran it. The rebuild question was answered the same
 day by the 1946 start's own game: a trigger right after `create_building` saw the new building with its method 12 times
 out of 12 (its `TE_LATE_START new_building` log line), so the guard covers rebuilds and nothing more is to do. The commands below are as run, except that the save is read with
-`save_world_report.py`, since `save_country_probe.py --buildings` can't read a plain-text save.
+`save_world_report.py`, since `save_country_probe.py --buildings` couldn't read a plain-text save then (it can since #3341).
 
 One launch on the laptop, about 15 minutes. Nothing is deployed. It answers:
 

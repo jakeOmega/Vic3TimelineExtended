@@ -803,6 +803,22 @@
   "en": "The Guns Stop in Korea",
   "ja": "朝鮮の銃声がやむ"
  },
+ "te_ecw.95.a": {
+  "en": "The works are the state's.",
+  "ja": "工場は国家のものだ。"
+ },
+ "te_ecw.95.d": {
+  "en": "Most of the big works in North Korea were built by Japanese companies, and their owners went home last year. Soviet officers have been running them with whoever knew the machines. A law read out today makes the state the owner of these mines, mills and power stations, and of the railroads and the banks too. From now on a plan will say how much each of them makes. Small shops and workshops stay with the people who have them.",
+  "ja": "北朝鮮の大工場の大半は日本の会社が建てたもので、持ち主は昨年引き揚げました。以来、ソ連の将校が、機械の分かる者を誰彼となく使って動かしてきました。今日読み上げられた法律により、これらの鉱山、工場、発電所、さらに鉄道と銀行も国家の所有となります。今後、各事業の生産量は計画が定めます。小さな商店や作業場は、今の持ち主の手に残ります。"
+ },
+ "te_ecw.95.f": {
+  "en": "\\\"I am to count everything, so I am counting. Eleven lathes, of which nine turn. One crane. Four hundred and six tins of grease, and I have opened every one, because last time some of them were sand. The foreman follows me with the lamp. He worked here for the Japanese for fourteen years and was never let into the drawing office, so we went in there first, and he sat down in the chief engineer's chair and got up again. The drawings are all in Japanese. He can read them. He had never told anybody.\\\"",
+  "ja": "「全部数えろと言われたので、数えています。旋盤11台、うち回るのは9台。クレーン1基。グリースの缶406個、全部開けました。前回は中身が砂のものがあったからです。職長がランプを持ってついて来ます。ここで日本人のために14年働きながら、製図室には一度も入れてもらえなかった男です。だから最初にそこへ入りました。彼は技師長の椅子に座り、また立ちました。図面は全部日本語です。彼には読めます。今まで誰にも言わなかったそうです」"
+ },
+ "te_ecw.95.t": {
+  "en": "What the Japanese Left",
+  "ja": "日本人が残したもの"
+ },
  "te_ecw_advisers_gone": {
   "en": "The Advisers Have Gone Home",
   "ja": "顧問団の引き揚げ"
@@ -1336,8 +1352,8 @@
   "ja": "今年は攻撃しません。"
  },
  "te_ecw_tt_north_founded": {
-  "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one.",
-  "ja": "北朝鮮は共産党の下で独立国となり、我々が勢力ブロックを率いている場合はそれに加盟します。"
+  "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one. It leaves our market, and sells us its spare raw goods by treaty.",
+  "ja": "北朝鮮は共産党の下で独立国となり、我々が勢力ブロックを率いている場合はそれに加盟します。我々の市場を離れ、余った原料を条約によって我々に売ります。"
  },
  "te_ecw_tt_north_holds": {
   "en": "There is no attack this year.",
