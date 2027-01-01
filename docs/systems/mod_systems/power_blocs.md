@@ -109,8 +109,10 @@ and the newcomer are told of an entry.
 
 **The AI.** An AI member asks itself each time whether to stay by the *invitation's* score, and leaves below
 `LEAVE_POWER_BLOC_SCORE_THRESHOLD` (−100). For a union the score leaves out leverage, judges cohesion around 25 instead of 50, and adds
-relations with all the members, a neighbor among them, the shared threat, and for a sitting member 60 plus its years. Another
-bloc's invitation to a member loses 20 plus its years. An AI
+relations with all the members, a neighbor among them, the shared threat, and for a sitting member 60 plus its years. Relations
+with the leader count by half (`te_df_ai_relations_weight`) and on one line, since the attitude and the members' relations follow them;
+vanilla's own 15 or 30 for good relations is left out. What a member of another bloc would give up is § "Leaving One Bloc for
+Another". An AI
 leader expels by one threshold for every bloc, which low cohesion alone reached (5 a point under 40), so
 `POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD` is 250 in every game now, as both later starts already had it.
 
@@ -142,6 +144,30 @@ by at most a point a week. No migration is needed.
 - Cohesion moves a point a week at most. The identity's modifier blocks take no condition.
 - Nothing fires when a country joins or leaves, so the monthly pulse finds a former member by the variables it carries.
 - Other blocs may still draw a member away by leverage.
+
+### Leaving One Bloc for Another
+
+Vanilla weighs a country's present bloc by its cohesion alone, and in return the inviting bloc needs 200 Leverage Advantage, which is
+counted less the present leader's leverage. A Diplomatic Framework asks for no leverage, so in the 2026 start Estonia would leave the EU for the U.S.
+at once (owner, 2026-12-31). `te_tie_score` (`te_bloc_ties_values.txt`) goes into the invitation and the join article of
+**every** bloc in every start. An AI that asks to join goes by the invitation's score, so it is covered too.
+
+| What it would leave | Weight |
+|---|---|
+| The market it shares with the leader | −20 |
+| The bloc's common currency, if it uses it | −20 |
+| Its years there | −1 a year, to 30 |
+| Members on its border | −10 each, to 20 |
+| Relations with the members (half the average, half the leader's, then halved) | −40 to +60: a hostile bloc pushes it out |
+| The present leader's Leverage Advantage over it, when a union asks | −0.5 a point, as vanilla pays the inviter for its own |
+
+The first four are multiplied by `te_tie_hold`: the bloc's cohesion over 50 (25 for a union), at most 1. Vanilla's cohesion line
+stays beside them and turns into a bonus when cohesion is low, so a failing bloc still loses members. For a present bloc that is a
+union the line is judged around 25.
+
+**The bar.** At 200 Leverage Advantage or more for its present leader (`te_tie_leverage_bar`), a union can neither invite the country nor take
+its request or its article. Members of a union are exempt, since a union holds nobody by leverage. "We may leave whenever we
+like" is not counted for a member of another union, which has that already.
 
 ### The shared threat
 

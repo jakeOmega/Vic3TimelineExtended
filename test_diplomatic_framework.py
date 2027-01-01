@@ -153,6 +153,70 @@ class CohesionTest(unittest.TestCase):
         self.assertAlmostEqual(1 / -self.c["te_df_entry_fade"], 36, delta=1)
 
 
+class LeavingABlocTest(unittest.TestCase):
+    """What a country gives up in its present bloc, whichever bloc asks (power_blocs.md, "Leaving One Bloc for Another")."""
+
+    TIES = COMMON / "script_values" / "te_bloc_ties_values.txt"
+
+    def setUp(self):
+        self.c = constants()
+        self.t = {k: float(v) for k, v in re.findall(r"(?m)^(te_tie_\w+) = (-?[\d.]+)", text(self.TIES))}
+
+    def score(self, rest, relations, bloc=None):
+        """A union's invitation. ``rest``: every line this model leaves alone. ``bloc``: the present one."""
+        c, t = self.c, self.t
+        total = rest + 10 + relations * c["te_df_ai_relations_weight"]
+        if not (bloc and bloc["union"]):
+            total += c["te_df_ai_open_door"]
+        if bloc:
+            fair = c["te_df_ai_fair_cohesion"] if bloc["union"] else t["te_tie_fair_cohesion"]
+            low = bloc["cohesion"] - fair
+            if bloc["union"]:
+                low = max(-25, min(50, low))
+            else:
+                low *= 2 if bloc["cohesion"] < 20 else 1.5 if bloc["cohesion"] < 40 else 1
+            ties = (t["te_tie_market"] * bloc["market"] + t["te_tie_currency"] * bloc["currency"]
+                    + min(bloc["years"], c["te_df_years_full"])
+                    + min(t["te_tie_neighbors_max"], t["te_tie_per_neighbor"] * bloc["neighbors"]))
+            regard = max(t["te_tie_regard_min"], min(t["te_tie_regard_max"], (bloc["members"] + bloc["leader"]) / 2))
+            total -= low + ties * max(0, min(1, bloc["cohesion"] / fair)) + regard
+            total -= 0 if bloc["union"] else bloc["leverage"] * t["te_tie_per_leverage"]
+        return total
+
+    # Jake's case: reluctance, both blocs' other lines, ideology, rank, GDP and attitude. Without the relations.
+    REST = -100 + 9 + 2 - 20 + 25 + 30 - 8 + 50
+
+    def test_the_cases(self):
+        def bloc(**k):
+            return dict({"union": False, "cohesion": 50, "market": 1, "currency": 0, "years": 10, "neighbors": 1,
+                         "members": 0, "leader": 0, "leverage": 0}, **k)
+        cases = {
+            "estonia in the EU": (bloc(union=True, cohesion=100, currency=1, years=33, members=30, leader=30), -137),
+            "in no bloc": (None, 53),
+            "a failing bloc": (bloc(cohesion=20, years=3, leverage=50), 60),
+            "at odds with its leader": (bloc(leader=-60, leverage=50), 18),
+            "a sound bloc": (bloc(members=30, leader=30, leverage=150), -92),
+        }
+        for name, (present, expected) in cases.items():
+            with self.subTest(case=name):
+                got = self.score(self.REST, 50, present)
+                self.assertAlmostEqual(got, expected, delta=1)
+
+    def test_every_way_in_weighs_it_and_has_the_bar(self):
+        for name, path in GatesTest.COPIES.items():
+            with self.subTest(entry=name):
+                body = bare(block(text(path), "join_power_bloc" if name == "article" else name))
+                self.assertIn("te_tie_not_held = yes", body[:body.index("trigger_else = {")])
+                if name != "join_power_bloc":   # there the AI asked is the leader
+                    self.assertEqual(len(re.findall(r"add = te_tie_score\b", body)), 1)
+
+    def test_the_bar_in_the_texts(self):
+        loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        for way in ("invite", "join", "article"):
+            line = re.search(rf"(?m)^ te_tie_{way}_leverage_tt:.*$", loc).group(0)
+            self.assertIn(f"less than #v {self.t['te_tie_leverage_bar']:.0f}#!", line)
+
+
 class SharedThreatTest(unittest.TestCase):
     def test_it_knows_nothing_of_the_union(self):
         """Any bloc or organization may use it."""
@@ -172,7 +236,7 @@ class SharedThreatTest(unittest.TestCase):
 
 class ParseTest(unittest.TestCase):
     def test_the_files_parse_balanced(self):
-        for path in sorted(COMMON.rglob("te_diplomatic_framework_*.txt")) + sorted(COMMON.rglob("te_shared_threat_*.txt")):
+        for path in sorted(COMMON.rglob("te_diplomatic_framework_*.txt")) + sorted(COMMON.rglob("te_shared_threat_*.txt")) + sorted(COMMON.rglob("te_bloc_ties_*.txt")):
             with self.subTest(file=path.name):
                 code = bare(text(path))
                 self.assertEqual(code.count("{"), code.count("}"))

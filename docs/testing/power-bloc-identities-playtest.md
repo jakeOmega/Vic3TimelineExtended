@@ -13,6 +13,7 @@ System: `docs/systems/mod_systems/power_blocs.md` § "Diplomatic Framework". A l
 | # | Check | How | Expected |
 |---|---|---|---|
 | DF1 | AI members stay and AI leaders keep them | The census lines of a long run | Members don't fall away year after year at a cohesion of 20 to 40. If they do, raise `te_df_ai_belongs` |
+| DF3 | AI countries change blocs, but seldom | Who sits in which bloc at the start and end of a long run | A few leave failing or hostile blocs and hardly any leave a strong one. If nobody ever moves, lower the `te_tie_*` weights |
 | DF2 | AI unions grow, but not without end | The same lines | A few entries a decade among neighbors. If none, lower `te_df_consent_share` or raise `te_df_opinion_base`; if a union takes in a continent in ten years, raise the weight of `te_df_pace` |
 | DF3 | The threat rises and fades | `threat=` in the lines around a great power's war | Up within a month of a war on a member's border, gone about five years after it |
 

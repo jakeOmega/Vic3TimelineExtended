@@ -511,7 +511,9 @@ Members get +10% influence; the leader gets +50% pact leverage generation and
 A country joins with the consent of two thirds of the members, whatever the
 leader's leverage over it, and no war can force it in. A member votes by its
 relations with the candidate, and grows more reluctant with each country let in
-over the last three years. As a member you can settle your own vote beforehand with
+over the last three years. A country already in an ordinary bloc can't come over
+while that bloc's leader has a Leverage Advantage of 200 or more over it, and below
+that is still reluctant. As a member you can settle your own vote beforehand with
 Oppose Its Entry or Back Its Entry.
 
 Cohesion starts low, near 25 for a new union of six, and grows slowly: with the
