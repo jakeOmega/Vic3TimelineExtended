@@ -54,6 +54,13 @@ REPLACE:invite_to_power_bloc = {
 				text = te_df_invite_may_enter_tt
 				scope:target_country = { te_df_may_enter = yes }
 			}
+			trigger_if = {
+				limit = { scope:target_country = { te_tie_by_leverage = yes } }
+				custom_tooltip = {
+					text = te_tie_invite_leverage_tt
+					scope:target_country = { te_tie_not_held = yes }
+				}
+			}
 			custom_tooltip = {
 				text = te_df_invite_consent_tt
 				te_df_has_consent = { L = root C = scope:target_country }
@@ -160,19 +167,31 @@ REPLACE:invite_to_power_bloc = {
 				}
 
 				### Cohesion of current Bloc
-				subtract = {
-					desc = "DIPLOMATIC_ACCEPTANCE_COHESION_OF_TARGET"
-					value = "scope:target_country.power_bloc.current_cohesion_number"
-					subtract = 50
-
-					### Low cohesion is more impactful than high cohesion
-					if = {
-						limit = { scope:target_country.power_bloc = { current_cohesion_number < 20 } }
-						multiply = 2
+				if = {	# TE: a union's cohesion is low by design
+					limit = { te_df_in_union = yes }
+					subtract = {
+						desc = "DIPLOMATIC_ACCEPTANCE_COHESION_OF_TARGET"
+						value = "scope:target_country.power_bloc.current_cohesion_number"
+						subtract = te_df_ai_fair_cohesion
+						min = -25
+						max = 50
 					}
-					else_if = {
-						limit = { scope:target_country.power_bloc = { current_cohesion_number < 40 } }
-						multiply = 1.5
+				}
+				else = {
+					subtract = {
+						desc = "DIPLOMATIC_ACCEPTANCE_COHESION_OF_TARGET"
+						value = "scope:target_country.power_bloc.current_cohesion_number"
+						subtract = 50
+
+						### Low cohesion is more impactful than high cohesion
+						if = {
+							limit = { scope:target_country.power_bloc = { current_cohesion_number < 20 } }
+							multiply = 2
+						}
+						else_if = {
+							limit = { scope:target_country.power_bloc = { current_cohesion_number < 40 } }
+							multiply = 1.5
+						}
 					}
 				}
 			}
@@ -209,15 +228,8 @@ REPLACE:invite_to_power_bloc = {
 				add = te_df_ai_seat_score
 				add = te_df_ai_invited_score
 			}
-			# TE: a union's cohesion is low by design, so its members would be too easily drawn into another bloc
-			else_if = {
-				limit = { te_df_in_union = yes }
-				subtract = {
-					desc = "TE_DIPLOMATIC_ACCEPTANCE_DF_BELONGS"
-					value = te_df_ai_leaving_for_another
-					add = te_df_member_years
-				}
-			}
+			# TE: what it would leave behind in its present bloc, whichever bloc asks
+			add = te_tie_score
 
 			if = {
 				limit = {
@@ -400,26 +412,29 @@ REPLACE:invite_to_power_bloc = {
 				}
 			}
 
-			add = {
-				desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
-				if = {
-					limit = {
-						"relations(scope:actor)" < relations_threshold:friendly
+			if = {	# TE: to a union, DIPLOMATIC_ACCEPTANCE_DIPLOMATIC_RELATIONS already is this
+				limit = { NOT = { scope:actor = { te_df_leads_union = yes } } }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_RELATIONS"
+					if = {
+						limit = {
+							"relations(scope:actor)" < relations_threshold:friendly
+						}
+						value = 0
 					}
-					value = 0
-				}
-				if = {
-					limit = {
-						"relations(scope:actor)" >= relations_threshold:amicable
-						"relations(scope:actor)" < relations_threshold:friendly
+					if = {
+						limit = {
+							"relations(scope:actor)" >= relations_threshold:amicable
+							"relations(scope:actor)" < relations_threshold:friendly
+						}
+						value = 15
 					}
-					value = 15
-				}
-				if = {
-					limit = {
-						"relations(scope:actor)" >= relations_threshold:friendly
+					if = {
+						limit = {
+							"relations(scope:actor)" >= relations_threshold:friendly
+						}
+						value = 30
 					}
-					value = 30
 				}
 			}
 
@@ -580,6 +595,13 @@ REPLACE:join_power_bloc = {
 			custom_tooltip = {
 				text = te_df_join_may_enter_tt
 				root = { te_df_may_enter = yes }
+			}
+			trigger_if = {
+				limit = { root = { te_tie_by_leverage = yes } }
+				custom_tooltip = {
+					text = te_tie_join_leverage_tt
+					root = { te_tie_not_held = yes }
+				}
 			}
 			custom_tooltip = {
 				text = te_df_join_consent_tt
