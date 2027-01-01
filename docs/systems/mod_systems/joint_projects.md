@@ -52,12 +52,15 @@ peace, can pay its full share and has half the host's economy or more. It votes 
 
 **What a start has to set** for one under way, after `te_io_draft` with `te_io_pk` = 8, `te_io_pb` = 5 and the founder's `te_io_jp_k`: `te_io_jps`, the state (its owner,
 a member, is the host; it stays as set while that one sits); `te_io_jpb` and `te_io_jpd`, the bill and what is paid of it, in pounds; `te_io_y0`; and on each
-member `te_io_jpy_<p>`, its payments, all adding up to `te_io_jpd`. The research of the quarters already paid counts as given. The building mustn't stand.
+member `te_io_jpy_<p>`, its payments, all adding up to `te_io_jpd`. The research of the quarters already paid counts as given (`te_io_jpe_<p>` on each member, its steps so far, keeps the 15% limit right). The building mustn't stand.
+The 2026 start's ITER is one.
+
+**Embargoes** between members of these two, or with one that applies, count for nothing (`te_io_heeds_embargoes`).
 
 ## The Bill
 
 - `te_io_jp_bill`: the points at the host's `te_construction_market_price`, fixed the month the first host sits down.
-- **A share** (`te_io_jp_rate`) is in thousandths of GDP a year: the bill over four years, divided among the payers' economies, at most 5.
+- **A share** (`te_io_jp_rate`) is in thousandths of GDP a year: the bill over four years (`te_io_jp_span`; a start may give a work under way more, `te_io_jpn`, as the 2026 start gives ITER 20), divided among the payers' economies, at most 5.
   So a few small members take longer, and when one stops the rest pay more, up to that cap.
 - **What a member pays** (`te_io_jpl_<p>`): nothing, its share, or double. An AI pays its share (a research host, double) while it is in
   surplus or owes less than half its credit limit, then less by degrees, and nothing at the limit or in default. The rule is the space

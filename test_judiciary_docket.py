@@ -22,7 +22,7 @@ KEYS = ("strike", "dossier", "trust", "gold", "seizure", "schools", "archive", "
 STATE = {2, 4, 5, 6, 7, 8, 9, 10, 11, 14, 17}
 RIGHTS = {6, 7, 8, 10}
 # Always there: nothing to repeal, so the case is never moot by its subject.
-NO_SUBJECT = {2, 5, 8, 13, 16}
+NO_SUBJECT = {2, 8, 13, 16}
 CASES = range(1, len(KEYS) + 1)
 NS = "te_jud_docket_events"
 
@@ -105,7 +105,7 @@ class CasesTest(unittest.TestCase):
             self.assertEqual(cases_in(block(text, name)), every, name)
         self.assertEqual(set(cases_in(block(TRIGGERS, "te_jud_lc_state_case"))), STATE)
         self.assertEqual(set(cases_in(block(TRIGGERS, "te_jud_lc_rights_case"))), RIGHTS)
-        self.assertEqual(set(cases_in(block(TRIGGERS, "te_jud_lc_moot"))), set(every) - NO_SUBJECT)
+        self.assertEqual(set(cases_in(block(TRIGGERS, "te_jud_lc_subject_gone"))), set(every) - NO_SUBJECT)
         monthly = re.findall(r"te_jud_lc_refresh_key = \{ KEY = (\w+) \}", block(EFFECTS, "te_jud_lc_monthly"))
         self.assertEqual(monthly, list(KEYS))
         for n, key in enumerate(KEYS, 1):
@@ -137,6 +137,39 @@ class CasesTest(unittest.TestCase):
             for piece in (f"te_np_lc_row_{key}\"", f"te_np_lc_past_row_{key}\"", f"te_np_lc_code_{key}'",
                           f"te_np_lc_past_{key}'"):
                 self.assertIn(piece, CARD)
+
+
+class GoneTest(unittest.TestCase):
+    """A case whose subject or court went away: no ruling on it, no bill for it, and a notice."""
+
+    def option(self, name):
+        start = EVENTS.index(f"name = {NS}.{name}\n")
+        return EVENTS[start:EVENTS.index("\n\t}\n", start)]
+
+    def test_what_a_case_needs_to_be_filed_it_needs_to_go_on(self):
+        for key, laws in (("seizure", ("law_command_economy", "law_cooperative_ownership")),
+                          ("schools", ("law_public_schools",))):
+            for law in laws:
+                self.assertIn(law, block(TRIGGERS, f"te_jud_lc_subject_{key}"))
+
+    def test_a_dropped_case_is_told(self):
+        monthly = block(EFFECTS, "te_jud_lc_monthly")
+        self.assertEqual(monthly.count("te_jud_lc_moot = yes"), 2, "before a ruling, and before one is put again")
+        drops = re.findall(r"te_jud_lc_moot = yes \}\s+post_notification = te_jud_lc_case_dropped\s+te_jud_lc_clear = yes",
+                           monthly)
+        self.assertEqual(len(drops), 2)
+        self.assertIn("te_jud_lc_subject_gone = yes", block(TRIGGERS, "te_jud_lc_moot"))
+
+    def test_an_answer_that_would_do_nothing_is_not_offered(self):
+        for name in ("20.b", "20.c", "21.b"):
+            self.assertIn("NOT = { te_jud_lc_subject_gone = yes }", self.option(name), name)
+        for name in ("20.a", "21.a"):
+            self.assertNotIn("\t\ttrigger = {\n\t\t\t", self.option(name).split("custom_tooltip")[0], name)
+
+    def test_the_ai_keeps_a_ruling_it_argued_for(self):
+        for name in ("20.b", "20.c", "20.e"):
+            self.assertRegex(self.option(name), r"trigger = \{ var:te_jud_lc_brief \?= 2 \}\s+factor = 0", name)
+        self.assertRegex(self.option("21.b"), r"brief \?= 1\s+var:te_jud_lc_brief \?= 3\s+\}\s+\}\s+factor = 0")
 
 
 class LeanTest(unittest.TestCase):

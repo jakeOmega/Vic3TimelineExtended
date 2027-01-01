@@ -9,6 +9,7 @@
 #   te_io_jp    the work (te_io_is_joint lists them)
 #   te_io_jps   the state it stands in, whose owner is the host
 #   te_io_jpb, te_io_jpd   the bill and what is paid of it, in pounds; te_io_jpr, one share this month (te_io_jp_rate)
+#   te_io_jpn   the years its whole bill is spread over, where a start gives it more than te_io_jp_years (te_io_jp_span)
 #   te_io_jpm   months to go at this pace (te_io_jp_time)
 #   te_io_jpw   months it has waited for a host
 #   te_io_jpg   the quarters of the bill whose research is given (te_io_jp_teach)
