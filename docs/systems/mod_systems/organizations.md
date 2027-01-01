@@ -458,7 +458,7 @@ game opened with four (2026-12-28).
 | `te_io_rd` | Adds this many points to the chance that an AI member answers a call, before the limits of 2 and 95 | Level 3 gives 70% to two countries at 0 with each other and with the attacker, and 45% to a small one far away |
 | `te_io_hy` | Until January 1 of this year its founding members, all who sit in it as it is activated, are held (`te_io_held`): the AI doesn't review them, doesn't move to expel them, and counts no other seat for the purpose against this one | A country in three councils always wants to leave one |
 | `te_io_b` = 6 and the list `te_io_l` | It is for the countries on the list. Others may still apply and are much less welcome | A European NATO holds America an outsider |
-| `te_io_nm` = 901 to 908 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States, Comecon. 306 is the Arab League. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`, or any part's `te_io_rg_<n>` (`te_io_rg` may be a part too). Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
+| `te_io_nm` = 901 to 908, 911, 912 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States, Comecon, UKUSA Agreement, GATT. 306 is the Arab League, 701 the International Red Cross. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`, or any part's `te_io_rg_<n>` (`te_io_rg` may be a part too). Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
 
 In the start's effect, with `te_start_runs_organizations` answered yes in its copy of `te_start_date_triggers.txt`:
 
@@ -499,7 +499,8 @@ te_io_seat_since = { WHO = c:GBR YEAR = 1973 }	# then the true year of whoever c
 - **The announcement** goes to players outside it, and not on the campaign's first day. A member is never asked to join.
 - **Regional unions:** `te_io_union_ripe` reads the founding year too, and says no while `te_ai_may_count_bloc_years` does.
 - The AI founds no more of a purpose once the world has four (`te_io_max`), those of the start among them.
-- The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this. Its Comecon does, in January 1949: a
+- The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this. Its Comecon does, in January 1949, and so
+  do its Arab League and Red Cross (day one), UKUSA Agreement (March 1946) and GATT (January 1948; `companions/late_start_1946/docs/organizations_method.md`). A
   draft made in play by an AI draws a ready-made set of rules, so the start sets every rule it cares about after the draft.
 
 ## The Window
