@@ -4304,7 +4304,6 @@
  te_lum_kind:0 "[Character.GetCustom('te_lum_kind_line')]"
  te_lum_name:0 "[Character.GetFullName]"
  te_lum_none:0 "No luminary lives here yet."
- te_lum_note:0 "They answer within six months, and we pay only if they accept. An offer adds #P +[Country.MakeScope.ScriptValue('te_lum_offer_bonus')|0]#! to our appeal, counted below."
  te_lum_open:0 "Offers Open: #v [Country.MakeScope.ScriptValue('te_lum_offers_open')|0]#! of #v [Country.MakeScope.ScriptValue('te_lum_offers_max')|0]#!"
  te_lum_ours:0 "Living Here"
  te_lum_pioneers:0 "Resident Pioneers"

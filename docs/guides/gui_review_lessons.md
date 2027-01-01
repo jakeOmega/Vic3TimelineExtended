@@ -109,7 +109,6 @@ Other checks that a GUI change trips:
 Not implemented, with the reason, so the next pass does not start from nothing:
 
 - Cultural Hegemony shows our share as 83.4% in the dial and 83.1% in the table and pie. The dial is live and the table is the last monthly count. One source needs the stored figure for our own row.
-- Power Grids' Grids list would be shorter behind "Show All" after five, as the Stations table is.
 - Section header styles still differ between tabs (banner, arrow header, and Power Grids' grey title with a figure at the right), and Space Race shows two headers with a "?" each in full screen.
 - Private Actors: the larger proposals of its brainstorm were not started. The grant popup shrinks to its content and has no grant name in its title bar, and long tile names break mid-word ("Reapportionm / ent").
 - Units are written several ways ("a week", "/week", "/wk"), and some lists mix signed and unsigned figures.
