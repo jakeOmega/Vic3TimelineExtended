@@ -112,6 +112,12 @@ class StandingTest(unittest.TestCase):
         for name in kept:
             self.assertIn(f"N = {name} }}", forget)
 
+    def test_the_census_marks_catholic_countries_too(self):
+        """One that gives up the faith keeps its Standing and pays for its concordat; and every flock is counted."""
+        census = flat(block(CH_EFFECTS, "te_io_ch_census"))
+        self.assertIn("if = { limit = { te_io_ch_minority = yes } set_variable = { name = te_io_ch_mn value = 1 } }", census)
+        self.assertIn("OR = { te_io_ch_faithful = yes has_variable = te_io_ch_mn } } set_variable = { name = te_io_ch_n", census)
+
     def test_it_is_sized_where_root_is_the_country(self):
         """add_modifier reads its multiplier against ROOT."""
         callers = {m.group(1) for m in re.finditer(r"^(\w+) = \{(?:(?!^\}).)*?te_io_ch_refresh = yes", CH_EFFECTS, re.M | re.S)}
