@@ -86,8 +86,7 @@ te_pa_gen_is_consumer_good = { var:te_pa_g_f_consumer_good ?= 1 }
 # private infrastructure and arts.
 te_pa_gen_is_collectivizable = { var:te_pa_g_f_collectivizable ?= 1 }
 
-# subsidized: A building type Interventionism makes require subsidies
-# (country_building_<x>_require_subsidies_bool).
+# subsidized: A building type Interventionism makes require subsidies (country_law_subsidizes_<x>_bool).
 te_pa_gen_is_subsidized = { var:te_pa_g_f_subsidized ?= 1 }
 
 # rm_industry_banned: A building type Industry Banned's on_activate removes from every state.
