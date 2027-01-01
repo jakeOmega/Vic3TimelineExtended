@@ -799,7 +799,7 @@ nuclear_incident.7 = {
 	type = country_event
 	hidden = yes
 
-	trigger = {
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): cancels: nd_launch_on_warning saves the scope and tests nd_sees_incoming (no cause set) just before; cancels if a false warning reached us in the day between
 		exists = scope:nd_incoming_launcher
 		NOT = { has_variable = nd_warning_cause }
 	}
@@ -818,7 +818,7 @@ nuclear_incident.8 = {
 	type = country_event
 	hidden = yes
 
-	trigger = {
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): nd_launch_on_warning saves the scope just before; a filter [2 calls]
 		exists = scope:nd_incoming_victim
 	}
 

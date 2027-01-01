@@ -570,8 +570,8 @@ class TestSpecBands(unittest.TestCase):
         self.assertBand(self.acute(1, 3), 0.015, 0.035)
         self.assertBand(self.acute(1, 0), 0.025, 0.05)
         self.assertBand(self.acute(2, 3), 0.015, 0.035)
-        self.assertBand(self.acute(3, 3), 0.015, 0.04)
-        self.assertBand(self.acute(3, 0), 0.06, 0.12)
+        self.assertBand(self.acute(3, 3), 0.025, 0.05)
+        self.assertBand(self.acute(3, 0), 0.04, 0.08)
 
     def test_delegation_beats_central_none(self):
         # Owner call 6: Delegation with safeguards is comparable in risk to

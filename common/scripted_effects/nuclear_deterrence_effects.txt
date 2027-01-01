@@ -2484,7 +2484,7 @@ nd_start_unconfirmed_warning = {
 	}
 	else_if = {
 		limit = {
-			var:nd_warning_believable = 1
+			var:nd_warning_believable ?= 1
 			scope:nd_warning_suspect ?= { nd_has_only_bombers = yes }
 		}
 		set_variable = { name = nd_warning_believable value = 0 }
@@ -2496,7 +2496,7 @@ nd_start_unconfirmed_warning = {
 	if = {
 		limit = {
 			exists = scope:nd_warning_suspect
-			var:nd_warning_believable = 1
+			var:nd_warning_believable ?= 1
 		}
 		nd_log_context = yes
 		debug_log = "TE_NUCLEAR: type=incident; family=unconfirmed_warning; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
