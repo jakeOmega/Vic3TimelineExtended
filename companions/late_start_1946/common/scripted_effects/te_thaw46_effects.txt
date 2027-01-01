@@ -2,6 +2,8 @@
 #   te_thaw46_speech	what was said about Stalin in February 1956: 1 read out, 2 half said, 3 burned
 #   te_thaw46_hungary	1 a new government, 2 it asked for Soviet tanks, 3 it left the bloc, 4 reform inside the bloc, 5 put down,
 #						6 let be, 7 the crowds went home
+#   te_thaw46_berlin	1 six months' notice, 2 talks, 3 a bigger garrison, 4 a free city, 5 the wall, 6 full shops, 7 arrests, 8 left alone
+#   te_thaw46_wall		the wall stands
 
 # Scope: Hungary. Where the Communists govern, the reformer takes office. Elsewhere the cabinet is new and its head isn't
 te_thaw46_new_government = {
@@ -173,4 +175,49 @@ te_thaw46_refugees = {
 te_thaw46_send_hungary = {
 	set_global_variable = te_thaw46_sent_2
 	c:HUN ?= { trigger_event = { id = te_thaw46.2 days = 22 popup = yes } }
+}
+
+# Scope: East Germany, or in an option of its own
+te_thaw46_fill_the_shops = {
+	te_ecw_drop_modifier = { NAME = te_thaw46_goods_in_the_shops }
+	add_modifier = { name = te_thaw46_goods_in_the_shops months = 36 }
+}
+
+# Scope: the Soviet Union
+te_thaw46_wall_goes_up = {
+	set_global_variable = { name = te_thaw46_berlin value = 5 }
+	set_global_variable = te_thaw46_wall
+	c:GSV ?= {
+		te_ecw_drop_modifier = { NAME = te_thaw46_behind_the_wall }
+		add_modifier = { name = te_thaw46_behind_the_wall }
+		add_radicals = { value = 0.05 }
+	}
+	hidden_effect = {
+		every_country = {
+			limit = { te_ecw_is_west_german = yes }
+			trigger_event = { id = te_thaw46.24 days = 2 popup = yes }
+		}
+		c:USA ?= { trigger_event = { id = te_thaw46.25 days = 5 popup = yes } }
+		debug_log = "TE_LATE_START Berlin: the wall [TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Any scope
+te_thaw46_wall_comes_down = {
+	te_ecw_forget = { NAME = te_thaw46_wall }
+	c:GSV ?= { te_ecw_drop_modifier = { NAME = te_thaw46_behind_the_wall } }
+	hidden_effect = { debug_log = "TE_LATE_START Berlin: the wall is open [TimeKeeper.GetCurrentDate.GetString]" }
+}
+
+# Scope: the United States
+te_thaw46_bulldozers = {
+	random_list = {
+		25 = {
+			set_global_variable = { name = te_thaw46_berlin value = 6 }
+			te_thaw46_wall_comes_down = yes
+		}
+		75 = {
+			add_modifier = { name = te_thaw46_protest_note months = 24 }
+		}
+	}
 }

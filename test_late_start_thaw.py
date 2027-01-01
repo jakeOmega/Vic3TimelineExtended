@@ -70,6 +70,17 @@ class ThawTest(unittest.TestCase):
         self.assertIn("NOT = { global_var:te_thaw46_hungary ?= 4 }", self.option("te_thaw46.4.b"))
         self.assertIn("\t\t\tglobal_var:te_thaw46_hungary ?= 4", self.option("te_thaw46.4.c"))
 
+    def test_the_wall_stands_on_its_conditions_and_not_on_a_date(self):
+        self.assertIn("\t\tadd_modifier = { name = te_thaw46_behind_the_wall }\n", self.body("te_thaw46_wall_goes_up"))
+        month = re.search(r"^te_thaw46_berlin_month = \{\n(.*?)^\}", self.pulse, re.M | re.S)[1]
+        self.assertRegex(month.split("effect = {")[0], r"OR = \{\s+game_date < 1962\.1\.1\s+has_global_variable = te_thaw46_wall\s+\}")
+        for line in ("NOT = { exists = c:GSV }", "te_ecw_is_communist = no", "te_ecw_in_moscows_camp = no"):
+            self.assertIn(line, month)
+
+    def test_no_wall_around_a_city_the_west_has_left(self):
+        self.assertIn("te_ecw_berlin_result value = 2", self.option("te_thaw46.21.c"))
+        self.assertIn("global_var:te_ecw_berlin_result ?= 2", self.body("te_thaw46_berlin_is_open"))
+
 
 if __name__ == "__main__":
     unittest.main()

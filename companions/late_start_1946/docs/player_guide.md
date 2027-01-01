@@ -675,6 +675,11 @@ then chooses between leaving the bloc and a government of its own inside it, and
 
 As Hungary you have the better chance if you stay in the bloc: the AI then sends its army about one time in three, and nine times in ten if you leave.
 
+**Berlin, 1958 to 1961.** If Germany is still two camps and the western powers are still in Berlin, Moscow may give them six months to leave. In
+August 1961 East Germany chooses between closing the city, filling its shops for 2% of GDP, and arrests. Only Moscow can allow
+the wall. Behind it nobody can leave East Germany, which builds 5% faster with 5 less legitimacy and 15% less influence. The wall stands until East Germany
+is no longer Communist or leaves Moscow's camp, and then East Germany is asked about the gate.
+
 ### The Two Protectorates
 
 Morocco and Tunisia ask France for independence. France decides about both in March
@@ -769,6 +774,9 @@ a recovery program, an airlift, a NATO and a West Germany.
 | Summer 1953 | Tanks in the Leipziger Strasse | How to answer the rising in East Germany |
 | October 1954 | Twelve Divisions | A sovereign West Germany, in NATO or outside it |
 | November 1956 | The Pound on Monday | Whether to stop a British landing in Egypt |
+| November 1956, if Moscow's army put Hungary down | Budapest Is Calling | Visas for refugees, a promise of help, or silence |
+| December 1958 | The Note About Berlin | Talks at Camp David, a bigger garrison, or leave the city |
+| August 1961, if the wall goes up | The Sector Line | The vice president and a battle group, a note, or bulldozers |
 
 Questions at home come up beside these. These are the ones with the longest reach.
 
@@ -828,6 +836,8 @@ are few and your towns still damaged.
 | February 1956, if Stalin is dead | The Closed Session | Read out what Stalin did, say half of it, or burn the files |
 | November 1956, if Hungary rose | The Hungarian Question | Send the army, let Hungary go, or let it vote if it stays in your bloc |
 | November 1956 | A Letter to London | Whether to threaten Britain with rockets over Egypt |
+| November 1958 | Six Months for Berlin | An ultimatum, letters to Bonn, or goods for East Germany |
+| August 1961, if East Germany asks | Wire First | Let it close the city, refuse and pay, or sign its peace too |
 
 First Lightning follows your nuclear program, not the calendar. Fund the design, and order a Plutonium Works as soon as
 you can: the bomb needs both. With the funding you start with and an early Works it comes about the middle of 1949.
@@ -1028,6 +1038,9 @@ from the east.
 | Soviet Zone | October 1946 | A Room in Every House | The same |
 | West Germany | Late May 1950 | A Letter from Paris | Whether to pool coal and steel with France |
 | West Germany | June 1952 | The Equalization of Burdens * | Take half of what owners kept, over thirty years, for those who lost everything, set up a small fund, or do nothing |
+| East Germany | August 1961 | One Fare to the West | Ask Moscow for a wall, fill the shops, or arrest people on the trains |
+| West Germany | August 1961, if the wall goes up | Sunday at the Wire | Stand at the wire, stop the trade with the East, or carry on |
+| East Germany | When you are no longer Communist or no longer in Moscow's camp | The Gate | Open it, let people through for a day, or keep it shut |
 
 In May 1949 the United States usually joins the three western zones into West
 Germany, which grows out of the American Zone, and the Soviet Zone becomes East

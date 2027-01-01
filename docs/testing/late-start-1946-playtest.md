@@ -702,3 +702,4 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   `event te_annals46.19`: do only the Indian peoples gain radicals? As Switzerland, `event te_annals46.25`, second option, a few times: does a win make women's suffrage law?
 - **Hungary, 1956** (`TE_LATE_START Hungary:` lines, November 1956). Does the rising come, and does the AI's Moscow answer it? As the Soviet Union, `event te_thaw46.4` needs
   `set_global_variable = { name = te_thaw46_hungary value = 3 }` first. If tanks: do about 150,000 Hungarians turn up in Austria, and is a king of Hungary gone?
+- **Berlin, 1961** (`TE_LATE_START Berlin: the wall`, August 1961). Does East Germany then lose no more people by migration, and does the modifier go when it leaves Moscow's camp?

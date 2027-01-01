@@ -43,3 +43,24 @@ te_thaw46_has_a_crown = {
 		has_law_or_variant = law_type:law_theocracy
 	}
 }
+
+# Any scope: two camps in Germany, the western powers still in Berlin, and no wall
+te_thaw46_berlin_is_open = {
+	exists = c:USA
+	c:RUS ?= {
+		te_ecw_is_communist = yes
+		is_revolutionary = no
+	}
+	te_ecw_powers_at_war = no
+	NOR = {
+		has_global_variable = te_ecw_neutral_germany
+		has_global_variable = te_thaw46_wall
+		global_var:te_ecw_berlin_result ?= 2
+	}
+	c:GSV ?= {
+		te_ecw_in_moscows_camp = yes
+		te_ecw_is_communist = yes
+		is_revolutionary = no
+	}
+	any_country = { te_ecw_is_west_german = yes }
+}

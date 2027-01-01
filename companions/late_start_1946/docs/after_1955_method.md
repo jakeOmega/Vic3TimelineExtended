@@ -36,3 +36,30 @@ Vienna's if the bridge stays open. The later move to other countries is left to 
 Sources, read on January 1, 2027: [Hungarian Revolution of 1956](https://en.wikipedia.org/wiki/Hungarian_Revolution_of_1956) (the sixteen points,
 five Soviet divisions in the country and seventeen in the end, about 200,000 refugees, 229 executed). From general knowledge, not looked up again:
 the closed session of February 25, the bridge at Andau, Kádár's words of 1961 about those who aren't against us.
+
+## Berlin, 1958 to 1961
+
+`te_thaw46.20` to `.26`, `events/te_thaw46_berlin_events.txt`. All of it waits for two camps in Germany: a Communist East in Moscow's camp, a West Germany
+outside it, no neutral Germany by agreement, and the western powers still in Berlin after the blockade.
+
+| Event | To | When | The AI's weights |
+|---|---|---|---|
+| Six Months for Berlin | Soviet Union | November 27, 1958 | the ultimatum 16, letters to Bonn 4, goods for East Germany 3 |
+| The Note About Berlin | United States | twelve days later | talks at Camp David 16, a bigger garrison 7, a free city 1 |
+| One Fare to the West | East Germany | August 8, 1961 | ask to close the city 18, full shops 3, arrests 2 |
+| Wire First | Soviet Union | three days later | close it 18, send goods 4, close it and sign a peace 1 |
+| Sunday at the Wire | West Germany | two days later | stand at the wire 14, stop the trade 4, go on with the campaign 3 |
+| The Sector Line | United States | five days after the wire | the vice president and a battle group 16, a note 5, bulldozers 1 |
+| The Gate | East Germany | when it is no longer Communist, or no longer Moscow's | open 14, passes 6, shut 2. Shut is asked again after five years |
+
+By these weights the wall goes up in about two games of three in which the question comes. It stands for as long as what it rested on: `te_thaw46_behind_the_wall`
+has no end date, and `te_thaw46_berlin_month` looks each month, past 1965 too. An East Germany that is gone takes its wall with it.
+
+**What the wall does.** 101 migration restrictiveness, as much as Closed Borders, because nobody gets out. It gives 5% construction for the workers who stay,
+against 5 legitimacy and 15% influence. The sizes are guesses. So is one chance in four for the bulldozers: the American garrison did plan to
+pull the wire down with them, and its commander was overruled. There was a stand-off of tanks that October, which the event leaves out.
+
+Sources, read on January 1, 2027: [Berlin Crisis of 1961](https://en.wikipedia.org/wiki/Berlin_Crisis_of_1961) and
+[Berlin Wall](https://en.wikipedia.org/wiki/Berlin_Wall) (the six months, August 13, 3.5 million gone or 20% of the people, Ulbricht on June 15, the vice president and General Clay
+on August 19, the battle group of 1,500, the bulldozers). From general knowledge, not looked up: the numbers of posts and tons of wire, the visit of 1959,
+and how many people crossed to work.

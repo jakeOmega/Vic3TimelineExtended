@@ -1,0 +1,453 @@
+﻿# Berlin, 1958 to 1961, and the day that the gate opens (docs/after_1955_method.md). Sent by common/on_actions/zz_te_thaw46_on_actions.txt and by
+# each other. The first answer is what happened
+
+namespace = te_thaw46
+
+# The Soviet Union, November 27, 1958
+te_thaw46.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.20.t
+	desc = te_thaw46.20.d
+	flavor = te_thaw46.20.f
+
+	event_image = { texture = "gfx/event_pictures/detente_summit_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:RUS ?= this
+		te_thaw46_berlin_is_open = yes
+	}
+
+	option = {
+		name = te_thaw46.20.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_ultimatum
+			set_global_variable = { name = te_thaw46_berlin value = 1 }
+			hidden_effect = { c:USA ?= { trigger_event = { id = te_thaw46.21 days = 12 popup = yes } } }
+		}
+		add_modifier = { name = te_thaw46_six_months months = 12 }
+		te_meaf46_relations = { TAG = USA VALUE = -20 }
+		te_meaf46_relations = { TAG = GBR VALUE = -10 }
+		te_meaf46_relations = { TAG = FRA VALUE = -10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_thaw46.20.b
+		custom_tooltip = {
+			text = te_thaw46_tt_berlin_later
+			set_global_variable = { name = te_thaw46_berlin value = 8 }
+		}
+		te_meaf46_relations = { TAG = GUS VALUE = 20 }
+		te_meaf46_relations = { TAG = GER VALUE = 20 }
+		te_meaf46_relations = { TAG = GSV VALUE = -20 }
+		add_modifier = { name = te_thaw46_letters_to_bonn months = 36 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_thaw46.20.c
+		custom_tooltip = {
+			text = te_thaw46_tt_shops_from_moscow
+			set_global_variable = { name = te_thaw46_berlin value = 8 }
+			c:GSV ?= { te_thaw46_fill_the_shops = yes }
+		}
+		add_treasury = { value = gdp multiply = -0.004 }
+		te_meaf46_relations = { TAG = GSV VALUE = 20 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = GSV NOTE = soviet_goods }
+		ai_chance = { base = 3 }
+	}
+}
+
+# The United States, December 1958
+te_thaw46.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.21.t
+	desc = te_thaw46.21.d
+	flavor = te_thaw46.21.f
+
+	event_image = { texture = "gfx/event_pictures/ministry_policy_debate.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		te_thaw46_berlin_is_open = yes
+		global_var:te_thaw46_berlin ?= 1
+	}
+
+	option = {
+		name = te_thaw46.21.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_talks
+			set_global_variable = { name = te_thaw46_berlin value = 2 }
+		}
+		te_meaf46_relations = { TAG = RUS VALUE = 25 }
+		te_meaf46_relations = { TAG = GUS VALUE = -10 }
+		te_meaf46_relations = { TAG = GER VALUE = -10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_thaw46_visitor_in_iowa months = 24 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_thaw46.21.b
+		custom_tooltip = {
+			text = te_thaw46_tt_garrison
+			set_global_variable = { name = te_thaw46_berlin value = 3 }
+		}
+		te_meaf46_relations = { TAG = RUS VALUE = -25 }
+		te_meaf46_relations = { TAG = GUS VALUE = 20 }
+		te_meaf46_relations = { TAG = GER VALUE = 20 }
+		te_meaf46_relations = { TAG = GBR VALUE = -10 }
+		add_modifier = { name = te_thaw46_bigger_garrison months = 48 }
+		ai_chance = { base = 7 }
+	}
+
+	option = {
+		name = te_thaw46.21.c
+		custom_tooltip = {
+			text = te_thaw46_tt_free_city
+			set_global_variable = { name = te_thaw46_berlin value = 4 }
+			set_global_variable = { name = te_ecw_berlin_result value = 2 }
+		}
+		add_modifier = { name = te_thaw46_left_berlin months = 60 }
+		te_meaf46_relations = { TAG = RUS VALUE = 35 }
+		te_meaf46_relations = { TAG = GUS VALUE = -40 }
+		te_meaf46_relations = { TAG = GER VALUE = -40 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = GUS NOTE = free_city }
+		te_ls_notice = { TAG = GER NOTE = free_city }
+		te_ls_notice = { TAG = GSV NOTE = free_city }
+		te_ls_notice = { TAG = GBR NOTE = free_city }
+		te_ls_notice = { TAG = FRA NOTE = free_city }
+		ai_chance = { base = 1 }
+	}
+}
+
+# East Germany, August 1961
+te_thaw46.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.22.t
+	desc = te_thaw46.22.d
+	flavor = te_thaw46.22.f
+
+	event_image = { texture = "gfx/event_pictures/immigration_checkpoint.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GSV ?= this
+		te_thaw46_berlin_is_open = yes
+		NOT = { global_var:te_thaw46_berlin ?= 4 }
+	}
+
+	option = {
+		name = te_thaw46.22.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_asks_moscow
+			hidden_effect = { c:RUS ?= { trigger_event = { id = te_thaw46.23 days = 3 popup = yes } } }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_thaw46.22.b
+		custom_tooltip = {
+			text = te_thaw46_tt_shops_ours
+			set_global_variable = { name = te_thaw46_berlin value = 6 }
+			te_thaw46_fill_the_shops = yes
+		}
+		add_treasury = { value = gdp multiply = -0.02 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_thaw46.22.c
+		custom_tooltip = {
+			text = te_thaw46_tt_berlin_arrests
+			set_global_variable = { name = te_thaw46_berlin value = 7 }
+		}
+		add_modifier = { name = te_thaw46_arrests_on_the_trains months = 48 }
+		add_radicals = { value = 0.06 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# The Soviet Union, a few days later
+te_thaw46.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.23.t
+	desc = te_thaw46.23.d
+	flavor = te_thaw46.23.f
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:RUS ?= this
+		te_thaw46_berlin_is_open = yes
+		NOT = { global_var:te_thaw46_berlin ?= 4 }
+	}
+
+	option = {
+		name = te_thaw46.23.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_wall
+			te_thaw46_wall_goes_up = yes
+		}
+		add_modifier = { name = te_thaw46_wall_in_berlin months = 60 }
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		te_meaf46_relations = { TAG = GUS VALUE = -20 }
+		te_meaf46_relations = { TAG = GER VALUE = -20 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_thaw46.23.b
+		custom_tooltip = {
+			text = te_thaw46_tt_shops_from_moscow_2
+			set_global_variable = { name = te_thaw46_berlin value = 6 }
+			c:GSV ?= { te_thaw46_fill_the_shops = yes }
+		}
+		add_treasury = { value = gdp multiply = -0.006 }
+		te_meaf46_relations = { TAG = GUS VALUE = 15 }
+		te_meaf46_relations = { TAG = GER VALUE = 15 }
+		te_meaf46_relations = { TAG = GSV VALUE = -15 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = -3 }
+		}
+		te_ls_notice = { TAG = GSV NOTE = soviet_goods }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_thaw46.23.c
+		custom_tooltip = {
+			text = te_thaw46_tt_wall_and_peace
+			te_thaw46_wall_goes_up = yes
+		}
+		add_modifier = { name = te_thaw46_wall_in_berlin months = 60 }
+		change_infamy = 6
+		te_meaf46_relations = { TAG = USA VALUE = -40 }
+		te_meaf46_relations = { TAG = GBR VALUE = -25 }
+		te_meaf46_relations = { TAG = FRA VALUE = -25 }
+		te_meaf46_relations = { TAG = GSV VALUE = 30 }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = 5 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# West Germany, August 13, 1961
+te_thaw46.24 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.24.t
+	desc = te_thaw46.24.d
+	flavor = te_thaw46.24.f
+
+	event_image = { texture = "gfx/event_pictures/immigration_checkpoint.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		te_ecw_is_west_german = yes
+		is_revolutionary = no
+		global_var:te_thaw46_berlin ?= 5
+	}
+
+	option = {
+		name = te_thaw46.24.a
+		default_option = yes
+		add_modifier = { name = te_thaw46_mayor_at_the_wire months = 24 }
+		te_meaf46_relations = { TAG = GSV VALUE = -25 }
+		te_meaf46_relations = { TAG = USA VALUE = -10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_thaw46.24.b
+		custom_tooltip = {
+			text = te_thaw46_tt_trade_cut
+			c:GSV ?= { add_modifier = { name = te_thaw46_western_goods_stopped months = 24 } }
+		}
+		add_modifier = { name = te_thaw46_no_trade_with_the_east months = 24 }
+		te_meaf46_relations = { TAG = GSV VALUE = -45 }
+		te_meaf46_relations = { TAG = RUS VALUE = -25 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = GSV NOTE = trade_cut }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_thaw46.24.c
+		add_radicals = { value = 0.04 }
+		add_modifier = { name = te_thaw46_campaign_goes_on months = 24 }
+		te_meaf46_relations = { TAG = RUS VALUE = 15 }
+		ai_chance = { base = 3 }
+	}
+}
+
+# The United States, a few days later
+te_thaw46.25 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.25.t
+	desc = te_thaw46.25.d
+	flavor = te_thaw46.25.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_revolutionary = no
+		global_var:te_thaw46_berlin ?= 5
+		exists = c:GSV
+		te_ecw_powers_at_war = no
+	}
+
+	option = {
+		name = te_thaw46.25.a
+		default_option = yes
+		add_modifier = { name = te_thaw46_vice_president_in_berlin months = 36 }
+		add_treasury = { value = gdp multiply = -0.0005 }
+		te_meaf46_relations = { TAG = RUS VALUE = -15 }
+		te_meaf46_relations = { TAG = GUS VALUE = 20 }
+		te_meaf46_relations = { TAG = GER VALUE = 20 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_thaw46.25.b
+		add_modifier = { name = te_thaw46_protest_note months = 24 }
+		te_meaf46_relations = { TAG = RUS VALUE = 15 }
+		te_meaf46_relations = { TAG = GUS VALUE = -25 }
+		te_meaf46_relations = { TAG = GER VALUE = -25 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_thaw46.25.c
+		custom_tooltip = {
+			text = te_thaw46_tt_bulldozers
+			te_thaw46_bulldozers = yes
+		}
+		change_infamy = 4
+		te_meaf46_relations = { TAG = RUS VALUE = -50 }
+		te_meaf46_relations = { TAG = GSV VALUE = -40 }
+		te_meaf46_relations = { TAG = GUS VALUE = 25 }
+		te_meaf46_relations = { TAG = GER VALUE = 25 }
+		te_meaf46_relations = { TAG = GBR VALUE = -20 }
+		te_meaf46_relations = { TAG = FRA VALUE = -10 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# East Germany, whenever it is no longer Communist or no longer Moscow's
+te_thaw46.26 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.26.t
+	desc = te_thaw46.26.d
+	flavor = te_thaw46.26.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:GSV ?= this
+		is_revolutionary = no
+		has_global_variable = te_thaw46_wall
+	}
+
+	option = {
+		name = te_thaw46.26.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_gate
+			te_thaw46_wall_comes_down = yes
+		}
+		add_loyalists = { value = 0.08 }
+		add_modifier = { name = te_thaw46_gate_is_open months = 36 }
+		te_meaf46_relations = { TAG = GUS VALUE = 40 }
+		te_meaf46_relations = { TAG = GER VALUE = 40 }
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_thaw46.26.b
+		custom_tooltip = {
+			text = te_thaw46_tt_gate
+			te_thaw46_wall_comes_down = yes
+		}
+		add_modifier = { name = te_thaw46_passes_at_the_gate months = 60 }
+		add_radicals = { value = 0.02 }
+		te_meaf46_relations = { TAG = GUS VALUE = 15 }
+		te_meaf46_relations = { TAG = GER VALUE = 15 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_thaw46.26.c
+		custom_tooltip = {
+			text = te_thaw46_tt_gate_stays
+			set_variable = { name = te_thaw46_gate_waits value = yes days = 1825 }
+		}
+		add_radicals = { value = 0.08 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = GUS VALUE = -20 }
+		te_meaf46_relations = { TAG = GER VALUE = -20 }
+		ai_chance = { base = 2 }
+	}
+}
