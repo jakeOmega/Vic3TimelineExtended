@@ -888,6 +888,16 @@ te_io_heeds_embargoes = {
 	te_io_is_relief = no
 	te_io_jp_research = no
 }
+# It sits with $C$ in an organization that embargoes matter to. Scope: country.
+te_io_fellow = {
+	te_io_on = yes
+	has_variable_list = te_io_in
+	any_in_list = {
+		variable = te_io_in
+		te_io_heeds_embargoes = yes
+		is_target_in_variable_list = { name = te_io_m target = $C$ }
+	}
+}
 # A member of scope:te_io_o has an embargo on the country in scope. Scope: country.
 te_io_embargo_on = {
 	scope:te_io_o = { te_io_heeds_embargoes = yes }

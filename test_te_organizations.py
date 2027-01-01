@@ -1094,6 +1094,22 @@ class EmbargoTest(unittest.TestCase):
                       "add = -200", against)
         self.assertLess(100 * 0.5 + 20 + 40 - 200, number(VALUES, "te_io_join_at"))
 
+    def test_a_member_weighs_it_by_who_laid_it(self):
+        """Japan's embargo alone drove China out of the RCEP (the 2026 start's long game, 2027-01-01)."""
+        against = " ".join(block(VALUES, "te_io_why_embargo").split())
+        self.assertIn("limit = { te_io_is_member = yes scope:te_io_o = { NOT = { te_io_does = { K = 1 } } } te_io_embargo_on = yes } "
+                      "add = te_io_embargo_weight } else_if", against)
+        weight = " ".join(block(VALUES, "te_io_embargo_weight").split())
+        self.assertIn("who = scope:te_io_c type = embargo is_initiator = yes } } add = gdp", weight)
+        self.assertIn("min = 1 } multiply = te_io_embargo_most multiply = -1", weight)
+        most = number(VALUES, "te_io_embargo_most")
+        fits, market = 20, 25
+        self.assertGreater(fits + market - 905 / 3807 * most, 0)  # Japan's part of the others' economy
+        self.assertLess(fits + market - 0.9 * most, 0)  # most of the group
+
+    def test_what_takes_no_notice_of_embargoes_shields_nobody(self):
+        self.assertIn("te_io_heeds_embargoes = yes", block(TRIGGERS, "te_io_fellow"))
+
 
 class JointEmbargoTest(unittest.TestCase):
     """Motions 7 and 8: the members embargo a country together, and lift it (the owner, 2026-12-28)."""
@@ -1589,6 +1605,32 @@ class SetsTest(unittest.TestCase):
         self.assertIn("te_io_var_forget = { N = te_io_ps }", block(EFFECTS, "te_io_rule_picks_forget"))
         self.assertEqual({int(n) for n in re.findall(r"has_variable = te_io_p_(\d+)", block(TRIGGERS, "te_io_picks_none"))}, set(RULES))
         self.assertEqual({int(n) for n in re.findall(r"te_io_pick_forget = \{ N = (\d+) \}", block(EFFECTS, "te_io_rule_picks_forget"))}, set(RULES))
+
+
+class MotionBarTest(unittest.TestCase):
+    """The motion's box: right under the name, its bar's layers and its marks (owner's mock-up, 2027-01-01)."""
+
+    LAYERS = ("against", "lean_against", "open", "lean_for", "for")
+
+    def test_the_motion_follows_the_name(self):
+        page = GUI[GUI.index("type te_io_org_page ="):GUI.index("type te_io_found_page =")]
+        order = ("te_io_page_name", "te_io_page_motion", "te_io_sec_facts", "te_io_sec_gives", "te_io_sec_members")
+        places = [page.index(f'"{key}"') for key in order]
+        self.assertEqual(places, sorted(places))
+
+    def test_the_largest_layer_is_drawn_first(self):
+        bar = GUI[GUI.index("type te_io_vote_bar ="):GUI.index("type te_io_org_page =")]
+        self.assertEqual(tuple(re.findall(r"ScriptValue\('te_io_bar_(\w+)'\)", bar)), self.LAYERS)
+        for layer in self.LAYERS:
+            self.assertIn("te_io_bar_all > 0", block(VALUES, f"te_io_bar_{layer}"))
+
+    def test_a_mark_stands_where_the_motion_carries(self):
+        """Votes for must pass te_io_mx for each against: mx / (mx + 1) of the votes cast, or all of them."""
+        bar = GUI[GUI.index("type te_io_vote_bar ="):GUI.index("type te_io_org_page =")]
+        marks = re.findall(r"'te_io_mx'\), '\(CFixedPoint\)(\d+)'.*?position = \{ (\d+) 0 \}", bar, re.S)
+        self.assertEqual([int(mx) for mx, _ in marks], [1, 2, 1000])
+        for mx, x in marks:
+            self.assertAlmostEqual(int(x) + 1.5, 900 * int(mx) / (int(mx) + 1), delta=2)
 
 
 if __name__ == "__main__":

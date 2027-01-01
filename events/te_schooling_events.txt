@@ -74,6 +74,11 @@ te_schooling_events.1 = {
 				trigger = { bureaucracy < 0 }
 				factor = 0
 			}
+			# a government mostly against the act would repeal it again
+			modifier = {
+				trigger = { te_ai_government_is_against = { LAW = law_public_schools } }
+				factor = 0
+			}
 		}
 	}
 
@@ -158,6 +163,11 @@ te_schooling_events.2 = {
 				trigger = { bureaucracy < 0 }
 				factor = 0
 			}
+			# a government mostly against the act would repeal it again
+			modifier = {
+				trigger = { te_ai_government_is_against = { LAW = law_compulsory_secondary_education } }
+				factor = 0
+			}
 		}
 	}
 
@@ -240,6 +250,11 @@ te_schooling_events.3 = {
 			# the schools' bill is in bureaucracy
 			modifier = {
 				trigger = { bureaucracy < 0 }
+				factor = 0
+			}
+			# a government mostly against the act would repeal it again
+			modifier = {
+				trigger = { te_ai_government_is_against = { LAW = law_public_schools } }
 				factor = 0
 			}
 		}

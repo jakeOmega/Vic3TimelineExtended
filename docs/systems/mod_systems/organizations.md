@@ -423,7 +423,7 @@ What holds an organization together and brings its members to each other's defen
   founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`), and so does one whose stance
   beside the others is below 0; for trade it is the members' share of world GDP, up to 25, for standards the same and 5, up to 20.
   Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat (a player waits three days after a seat that takes influence, since the figure lags),
-  60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member, 200 for an embargo.
+  60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member, 200 for an embargo (a member outside a common defense: up to 100, by degree).
 - **Whom it would have to defend** (`te_io_why_worst`, the owner, 2026-12-29: his game had two defense organizations of 55 and 53). Relations
   with the member it likes least, below 30 (`te_io_worst_at`), count against a common defense point for point, to 80: a stranger at 0 takes
   30. A sitting member weighs half, or every pact would come apart with its members' moods. Trade and consultation don't ask.
@@ -435,7 +435,10 @@ What holds an organization together and brings its members to each other's defen
   `te_io_st_need`, `te_io_st_against` or `te_io_st_terms`, in the row, and in `te_io_why_all` with its words; the test holds them together.
 - **An embargo keeps two countries apart** (`te_io_embargoed`), for every purpose: no AI country asks in or is asked, a player's
   Apply button is shut, and a motion to admit lapses if one has begun. If it comes between two members, the one it was laid
-  on wants to leave and the one that laid it doesn't, so sanctions don't empty a council. A player stays until voted out,
+  on wants to leave and the one that laid it doesn't, so sanctions don't empty a council. In a common defense it loses the full 200.
+  Elsewhere it loses 100 times the part of the others' economy that embargoes it (`te_io_embargo_weight`), so one member's quarrel
+  rarely drives another out and most of the group's does: Japan's alone cost the RCEP China in a 2026 game (2027-01-01). Nor does the
+  AI embargo a fellow member for its laws alone (`te_io_fellow`, [sanctions.md](sanctions.md)). A player stays until voted out,
   and a start's founding members are held. The UN's arms embargo is no such pact and doesn't count. The Red Cross and a joint
   project that is research (the collider, the reactor) take no notice of embargoes (`te_io_heeds_embargoes`), as ITER kept Russia.
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
@@ -532,6 +535,12 @@ te_io_seat_since = { WHO = c:GBR YEAR = 1973 }	# then the true year of whoever c
 
 The Diplomacy tab of every country's panel lists the organizations it sits in (`te_io_country_list`; the owner, 2026-12-28), from the
 country's own list `te_io_in`, which `te_io_refresh` rebuilds with its seats. A press opens the window on that page.
+
+The motion stands right under the name, and nothing is drawn there when there is none (the owner approved the mock-up, 2027-01-01). Its bar
+(`te_io_vote_bar`, `te_io_bar_*`) is every vote from the left: cast for, leaning for, undecided, leaning against, cast against. The
+mark is fixed by what the motion needs, for only votes cast count: half, two thirds or all (`te_io_mx` 1, 2, 1000). Leave, Apply
+and Lift Embargo are in the head. The facts and the gifts are a box each. The Church's page has our Standing beside the pope
+instead. A league has a bar with a mark at 90% where it can win, and a joint project one of its bill.
 
 The rules are a row of buttons each, on the founding page and, folded under Show Rules, on an organization's. A player who can't move a change now, as one who isn't a member or while a motion stands, reads a list of the rules in force instead (`te_io_rules_read`): disabled buttons don't show which one is pressed. While a motion on a rule stands, that rule's row says what is proposed, and the motion box names the rule, the choice in force and what the change does to the strength (`te_io_prop`, `te_io_show_gain`).
 
