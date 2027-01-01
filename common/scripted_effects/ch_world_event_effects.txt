@@ -127,15 +127,24 @@ ch_we_tick = {
 					scaled_debt < 0.5
 				}
 				if = {
-					limit = { var:ch_soft_power >= 600 }
+					limit = {
+						var:ch_soft_power >= 600
+						ch_we_cost_3 <= ch_we_ai_bill_max
+					}
 					ch_we_place_bid = { E = $E$ TIER = 3 }
 				}
 				else_if = {
-					limit = { var:ch_soft_power >= 350 }
+					limit = {
+						var:ch_soft_power >= 350
+						ch_we_cost_2 <= ch_we_ai_bill_max
+					}
 					ch_we_place_bid = { E = $E$ TIER = 2 }
 				}
 				else_if = {
-					limit = { var:ch_soft_power >= 200 }
+					limit = {
+						var:ch_soft_power >= 200
+						ch_we_cost_1 <= ch_we_ai_bill_max
+					}
 					ch_we_place_bid = { E = $E$ TIER = 1 }
 				}
 			}
@@ -229,23 +238,11 @@ ch_we_tick = {
 				scope:ch_we_winner = {
 					set_global_variable = { name = ch_we_$E$_host value = this }
 					set_variable = { name = ch_we_$E$_spike value = ch_we_spike_base }
-					if = {
-						limit = { var:ch_we_$E$_bid = 1 }
-						add_treasury = { value = ch_we_lump_1 multiply = -1 }
-					}
-					else_if = {
-						limit = { var:ch_we_$E$_bid = 2 }
-						add_treasury = { value = ch_we_lump_2 multiply = -1 }
-					}
-					else_if = {
-						limit = { var:ch_we_$E$_bid = 3 }
-						add_treasury = { value = ch_we_lump_3 multiply = -1 }
-					}
-					# a host drawn without a bid (0) builds for nothing
+					# Its Seat of Government buys the bid's goods from the next month
+					# (ch_we_sets_now). A host drawn without a bid (0) builds for nothing.
 					if = {
 						limit = { var:ch_we_$E$_bid >= 1 }
-						set_variable = ch_we_$E$_bill
-						trigger_event = { id = ch_world_events.30 }
+						set_variable = { name = ch_we_$E$_tier value = var:ch_we_$E$_bid }
 					}
 				}
 				# A player who bid hears of it in an event, any other in the
@@ -309,13 +306,21 @@ ch_we_tick = {
 				exists = global_var:ch_we_$E$_host
 			}
 			global_var:ch_we_$E$_host = { save_scope_as = ch_we_host }
+			# A save from before 2026-12-31: the host paid money by a modifier.
+			scope:ch_we_host = {
+				if = {
+					limit = { has_modifier = ch_we_$E$_building }
+					remove_modifier = ch_we_$E$_building
+					set_variable = { name = ch_we_$E$_tier value = 2 }
+				}
+			}
 			# halfway: about half of builds pass without incident. The rest
 			# draw one of five, never the one this host saw last. A host that
 			# pays nothing for its building has no bill to argue over.
 			if = {
 				limit = {
 					global_var:ch_we_$E$_timer = 22
-					scope:ch_we_host = { has_modifier = ch_we_$E$_building }
+					scope:ch_we_host = { has_variable = ch_we_$E$_tier }
 				}
 				scope:ch_we_host = {
 					set_variable = { name = ch_we_event_code value = $CODE$ }
@@ -416,8 +421,8 @@ ch_we_tick = {
 					}
 					change_variable = { name = ch_we_$E$_times add = 1 }
 					if = {
-						limit = { has_modifier = ch_we_$E$_building }
-						remove_modifier = ch_we_$E$_building
+						limit = { has_variable = ch_we_$E$_tier }
+						remove_variable = ch_we_$E$_tier
 					}
 					if = {
 						limit = { has_modifier = ch_we_hosting }
@@ -491,24 +496,6 @@ ch_we_tick = {
 			}
 			set_global_variable = { name = ch_we_$E$_stage value = 0 }
 			set_global_variable = { name = ch_we_$E$_timer value = 1 }
-		}
-	}
-}
-
-# Country scope, ROOT the same (ch_world_events.30). A new host's weekly bill
-# for the event $E$, if ch_we_tick has just asked for it (var:ch_we_$E$_bill).
-ch_we_start_bill = {
-	if = {
-		limit = { has_variable = ch_we_$E$_bill }
-		remove_variable = ch_we_$E$_bill
-		if = {
-			limit = { has_modifier = ch_we_$E$_building }
-			remove_modifier = ch_we_$E$_building
-		}
-		add_modifier = {
-			name = ch_we_$E$_building
-			months = 45
-			multiplier = ch_we_weekly_cost
 		}
 	}
 }

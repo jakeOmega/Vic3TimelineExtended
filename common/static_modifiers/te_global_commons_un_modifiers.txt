@@ -47,10 +47,9 @@ te_antarctic_station_whalers = {
 	building_whaling_station_throughput_add = 0.1
 }
 
-# The station's weekly upkeep. Applied with multiplier =
-# var:te_antarctic_station_upkeep_cached (te_antarctic_station_upkeep_value)
-# by te_antarctic_station_refresh, the single refresh site, and by the
-# decision that opens the station. Counted in the Budget Breakdown under
+# PENDING REMOVAL: the station's weekly upkeep in saves from before 2026-12-31,
+# which te_antarctic_station_refresh takes off. Nothing adds it: the station
+# takes goods now (te_antarctic_station_sets). Counted in the Budget Breakdown under
 # Space Race (scripts/generators/gen_budget_breakdown.py).
 te_antarctic_station_upkeep = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds

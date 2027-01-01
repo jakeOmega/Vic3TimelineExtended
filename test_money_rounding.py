@@ -8,7 +8,7 @@ import re
 import unittest
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-MONEY = re.compile(r"\b(gdp|income|investment_pool|gold_reserves\w*|covert_operations_cost_scale|covert_operation_cost_mult"
+MONEY = re.compile(r"\b(gdp|income|investment_pool|gold_reserves\w*"
                    r"|covert_disp_cost_per_level|ch_program_funding_(?:total_)?cost_mult)\b")
 
 

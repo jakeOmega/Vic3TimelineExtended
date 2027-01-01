@@ -599,6 +599,11 @@ types te_aw_widget_types
 				}
 			}
 		}
+		te_ct_line = {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_sat_use_now'), '(CFixedPoint)0' )]"
+			tooltip = "te_aw_sat_tt"
+			text = "te_aw_sat_line"
+		}
 	}
 
 	### The orders: whom we bomb, the missions of our wings, and the doctrine.
@@ -921,6 +926,14 @@ types te_aw_widget_types
 					blockoverride "mission_cost" {
 						text = "te_aw_order_cities_infamy"
 					}
+				}
+				### War in the News (common/script_values/te_war_news_values.txt): what our people make of the raids.
+				te_ct_line = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_tv_row_on'), '(CFixedPoint)0' )]"
+					minimumsize = { 480 -1 }
+					maximumsize = { 480 -1 }
+					tooltip = "te_tv_row_tt"
+					text = "te_tv_row"
 				}
 				te_aw_share_row = {
 					tooltip = "te_aw_share_tt"

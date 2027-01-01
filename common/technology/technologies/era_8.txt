@@ -429,6 +429,8 @@ precision_guided_munitions = {
 	}
 
 	modifier = {
+		# The Satellite Network's ceiling (docs/systems/mod_systems/satellites.md)
+		country_te_satellite_ceiling_add = 5
 		country_weekly_innovation_max_add = 50
 		state_building_barrack_max_level_add = 50
 		state_building_military_base_max_level_add = 1

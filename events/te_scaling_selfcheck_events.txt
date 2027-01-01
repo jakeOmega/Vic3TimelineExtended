@@ -15,12 +15,14 @@ te_scaling_selfcheck.1 = {
 				has_journal_entry = je_covert_warfare
 				covert_operation_cost_mult > 1
 				NOT = { has_variable = te_sc_cw_rebel_entry }
+				NOT = { has_modifier = te_pa_pv_bur }
+				NOT = { has_modifier = outreach_bureaucracy_cost }
 			}
 			set_global_variable = te_sc_scaling_inherited_done
 			set_global_variable = { name = te_sc_inherited_value value = covert_operation_cost_mult }
-			set_global_variable = { name = te_sc_inherited_modifier value = modifier:country_te_budget_expense_covert_add }
+			set_global_variable = { name = te_sc_inherited_modifier value = modifier:country_bureaucracy_cost_add }
 			if = {
-				limit = { modifier:country_te_budget_expense_covert_add > 0 }
+				limit = { modifier:country_bureaucracy_cost_add >= { value = covert_operation_cost_mult multiply = 0.9 } }
 				debug_log = "TE_SELF_CHECK OK scaling_inherited (a revolution's winner holds Covert Warfare's declared funding cost again: modifier=[GetGlobalVariable('te_sc_inherited_modifier').GetValue|2] value=[GetGlobalVariable('te_sc_inherited_value').GetValue|2])"
 			}
 			else = {

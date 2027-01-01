@@ -35,7 +35,7 @@ A country running Aerosol Injection flies to hold a chosen warming: **0.5, 1.0, 
 **Who flies.** A country flies only while the world is warmer than its goal. The country with the lowest goal and the
 capacity to reach it sets the world's temperature; those content with a warmer world fly nothing (the "free driver").
 
-**The target.** Capacity is unchanged: share of world GDP × 5 °C. With `K_i` the summed capacity of countries whose
+**The target.** Capacity is unchanged: share of world GDP × 5 °C (since 2026-12-31 a fleet's goods, not its share: `global_warming.md`). With `K_i` the summed capacity of countries whose
 goal is class i or lower, `g_i` the class's goal and `T` the warming beneath the haze less any nuclear dust in it:
 
     target = min(2.0, max over i of min(K_i, T − g_i)), at least 0

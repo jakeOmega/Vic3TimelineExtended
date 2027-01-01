@@ -109,6 +109,8 @@ SECTIONS = {
         # The Legislature: the division on the bill under debate and the whip's price while it runs
         # (te_legislature_effects.txt)
         "te_leg_division", "te_leg_whip_cost",
+        # War in the News: the order for the cameras while a war lasts (te_tv_apply, te_war_news_effects.txt)
+        "te_tv_reporters_modifier", "te_tv_away_modifier",
     ),
     "society": (
         # Inheritance: a dynasty's continuity (event outcome)
@@ -171,6 +173,8 @@ SECTIONS = {
         "sr_commercial_space_dividend",
         # Orbital debris and its clearance
         "te_orbital_debris", "te_debris_*",
+        # The Satellite Network
+        "te_sat_network",
         # The Antarctic research station and the Antarctic regime
         "te_antarctic_station_modifier", "te_antarctic_station_heroic", "te_antarctic_station_whalers",
         "un_antarctic_policy_modifier",
@@ -358,8 +362,7 @@ KEEP_IN_LIST = {
     "te_pa_osa_em_legit": "Private Actors' organizations: Emergency Measures' legitimacy under the freer speech laws "
                           "while in force; an organization's page shows them in force, and All Modifiers the modifier",
     "sr_orbital_superiority": "a wartime edge from holding Earth orbit, refreshed monthly with the fleets there: it "
-                              "belongs beside the anti-satellite strike's timed te_orbital_network_disrupted in "
-                              "All Modifiers",
+                              "belongs in All Modifiers",
 }
 
 # Where the rest land. Listing them would cost a section's filter a comparison each and
@@ -505,6 +508,13 @@ NOT_ON_COUNTRY = {
     "te_seat_nuclear_purchase": "the Seat of Government's building",
     "te_seat_program_purchase": "the Seat of Government's building",
     "te_seat_program_steel_purchase": "the Seat of Government's building",
+    "te_seat_launch_purchase": "the Seat of Government's building",
+    "te_seat_haze_purchase": "the Seat of Government's building",
+    "te_seat_haze_fuel_purchase": "the Seat of Government's building",
+    "te_seat_event_purchase": "the Seat of Government's building",
+    "te_seat_event_art_purchase": "the Seat of Government's building",
+    "te_seat_station_purchase": "the Seat of Government's building",
+    "te_seat_shelter_purchase": "the Seat of Government's building",
     "te_plutonium_works_idle": "the Plutonium Works' building",
     "modifier_grid_station_*": "the grid transfer station's building",
     "te_demog_um_nexus_*": "the Mind Upload Nexus's building",
@@ -539,7 +549,8 @@ SOURCE_GROUPS = {
     # Barracks doctrine, heir education, Liquid Democracy, the Legislature
     "governance": ("te_officer_academies_standing", "te_political_commissars_indoctrination",
                    "te_regimental_chaplains_ministry", "heir_ed_*",
-                   "te_continuous_vote", "te_leg_division", "te_leg_whip_cost"),
+                   "te_continuous_vote", "te_leg_division", "te_leg_whip_cost",
+                   "te_tv_reporters_modifier", "te_tv_away_modifier"),
     # Private Actors: the firms' patronage of the interest groups
     "private_actors": ("te_pa_patronage_*",),
     # A public broadly skilled in each of the census's six skills
@@ -586,7 +597,7 @@ SOURCE_GROUPS = {
     "colonial": ("colonial_empire_solidified_modifier", "*_path_modifier", "imperial_federation_modifier",
                  "mandate_system_modifier"),
     # Space race milestones, the probe's data, the dividend, Extraplanetary Base room, orbital debris
-    "space": ("sr_*", "te_orbital_debris", "te_debris_*"),
+    "space": ("sr_*", "te_orbital_debris", "te_debris_*", "te_sat_network"),
     # The Antarctic station and regime, seabed policy
     "commons": ("te_antarctic_*", "un_antarctic_policy_modifier", "te_seabed_*"),
     # Intelligence sharing, the overlord's Cultural Institute
@@ -620,6 +631,8 @@ TYPE_ROWS = {
             "country_authority_add", "country_authority_mult", "country_authority_cost_add",
             "country_bureaucracy_mult", "country_institution_cost_institution_health_system_mult",
             "country_institution_cost_institution_schools_mult", "country_institution_cost_institution_police_mult",
+            # the order for the cameras at the front
+            "country_te_war_reporting_mult",
         ),
         "legitimacy": (
             "country_legitimacy_base_add", "country_legitimacy_ideological_incoherence_mult",
@@ -690,6 +703,8 @@ TYPE_ROWS = {
             "building_space_resort_throughput_add",
             "building_solar_receiver_throughput_add", "building_space_elevator_throughput_add",
             "building_orbital_battlestation_throughput_add",
+            # the Satellite Network
+            "unit_army_offense_mult", "unit_army_defense_mult", "building_electrics_industry_throughput_add",
         ),
     },
     "international": {

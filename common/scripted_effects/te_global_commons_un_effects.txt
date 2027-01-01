@@ -23,9 +23,9 @@
 #                                           te_seabed_royalty_modifier at it
 #   te_antarctic_station (country)          te_antarctic_station_open / _close:
 #                                           the month it opened
-#   te_antarctic_station_modifier,          te_antarctic_station_refresh (and
-#   te_antarctic_station_upkeep (+ the      the opening decision, so its
-#   cached figure)                          tooltip shows them)
+#   te_antarctic_station_modifier           te_antarctic_station_refresh (and
+#                                           the opening decision, so its
+#                                           tooltip shows it)
 #   un_antarctic_policy_modifier            te_antarctic_policy_refresh
 #   te_antarctic_denounced (country)        te_antarctic_treaty_denounce;
 #                                           cleared by a new treaty
@@ -221,22 +221,19 @@ te_antarctic_station_refresh = {
 				add_modifier = { name = te_antarctic_station_modifier }
 			}
 		}
-		set_variable = { name = te_antarctic_station_upkeep_cached value = te_antarctic_station_upkeep_value }
-		if = {
-			limit = { has_modifier = te_antarctic_station_upkeep }
-			remove_modifier = te_antarctic_station_upkeep
-		}
-		add_modifier = {
-			name = te_antarctic_station_upkeep
-			multiplier = var:te_antarctic_station_upkeep_cached
-		}
 	}
 	else = {
 		te_antarctic_station_research_off = yes
-		if = {
-			limit = { has_modifier = te_antarctic_station_upkeep }
-			remove_modifier = te_antarctic_station_upkeep
-		}
+	}
+	# A save from before 2026-12-31 paid money; the Seat of Government buys the
+	# station's goods now (te_seat_civil_sets_wanted).
+	if = {
+		limit = { has_modifier = te_antarctic_station_upkeep }
+		remove_modifier = te_antarctic_station_upkeep
+	}
+	if = {
+		limit = { has_variable = te_antarctic_station_upkeep_cached }
+		remove_variable = te_antarctic_station_upkeep_cached
 	}
 }
 

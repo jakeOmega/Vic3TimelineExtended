@@ -21,13 +21,12 @@ from test_tax_code_rule import load
 ROOT = Path(__file__).resolve().parent
 GOAL = "common/script_values/gw_aerosol_goal_values.txt"
 AEROSOL = "common/script_values/global_warming_aerosol_values.txt"
-COST = "common/script_values/global_warming_cost_values.txt"
 EFFECTS = "common/scripted_effects/global_warming_effects.txt"
 TRIGGERS = "common/scripted_triggers/global_warming_triggers.txt"
 SWITCH = "te_geoengineering_politics_on"
 GOALS = (0.5, 1.0, 1.5, 2.0, 2.5, 3.0)
 CAP = 2.0
-WORLD = 1000.0
+PER_DEGREE = 2.6e9      # the GDP whose fleet hides a degree
 
 
 def _text(path):
@@ -52,7 +51,7 @@ class World:
 
     COMPARE = {"<": lambda a, b: a < b, ">": lambda a, b: a > b, "<=": lambda a, b: a <= b,
                ">=": lambda a, b: a >= b, "=": lambda a, b: a == b}
-    VALUES = {**_bodies(AEROSOL), **_bodies(GOAL), **_bodies(COST)}
+    VALUES = {**_bodies(AEROSOL), **_bodies(GOAL)}
 
     def __init__(self, warming, globals_=None, variables=None, dust=0.0, switch=True, given=None):
         self.globals = dict(globals_ or {})
@@ -60,7 +59,8 @@ class World:
             self.globals["gw_g_reflector_nuclear"] = dust
         self.vars = dict(variables or {})
         self.switch = switch
-        self.given = {"gw_unmasked_temperature": warming, **(given or {})}
+        self.given = {"gw_unmasked_temperature": warming, "gw_aerosol_goods_factor": 1.0,
+                      "gw_aerosol_set_price": 1000.0, **(given or {})}
 
     def number(self, token):
         if isinstance(token, list):
@@ -85,6 +85,8 @@ class World:
                 ok = value in self.globals
             elif key == SWITCH:
                 ok = self.switch == (value == "yes")
+            elif key == "gw_policy_aerosol_injection_active":
+                ok = ("gw_aerosol_injection_policy" in self.vars) == (value == "yes")
             elif key == "gw_country_in_monsoon_region":
                 ok = self.given.get(key, False) == (value == "yes")
             elif key == "capital":
@@ -139,10 +141,9 @@ class World:
         return x
 
 
-def _gdps(capacities):
-    """The counts' globals for six capacities in degrees (5 °C a whole world GDP)."""
-    counts = {f"gw_g_aerosol_gdp_{i}": c / 5 * WORLD for i, c in enumerate(capacities, 1)}
-    return {"gw_g_gdp_sum": WORLD, **counts}
+def _fleets(capacities):
+    """The counts' globals for six capacities in degrees."""
+    return {f"gw_g_aerosol_capacity_{i}": c for i, c in enumerate(capacities, 1)}
 
 
 def _efforts(world):
@@ -161,7 +162,7 @@ def _efforts(world):
 
 def _step(warming, capacities, dust=0.0):
     """One monthly step: the target, the settled temperature and the efforts."""
-    world = World(warming, _gdps(capacities), dust=dust)
+    world = World(warming, _fleets(capacities), dust=dust)
     world.globals["gw_g_aerosol_target"] = world.number("gw_aerosol_target_value")
     world.globals["gw_g_aerosol_settled"] = world.number("gw_aerosol_settled_value")
     efforts = _efforts(world)
@@ -216,14 +217,28 @@ class TargetTest(unittest.TestCase):
 
 
 class CountryTest(unittest.TestCase):
-    def test_the_bill_follows_the_effort_and_the_switch(self):
+    def test_the_goods_follow_the_effort(self):
         world, *_ = _step(2.0, (0, 0, 2.0, 0, 0, 0))
         world.vars["gw_aerosol_goal"] = 3
-        world.given["gdp"] = 5200.0
+        world.given["gdp"] = 2 * PER_DEGREE
+        self.assertEqual(world.number("gw_aerosol_cost_now_value"), 0)       # no policy, no goods
+        world.vars["gw_aerosol_injection_policy"] = 1
         self.assertAlmostEqual(world.number("gw_aerosol_own_effort"), 0.25)
-        self.assertAlmostEqual(world.number("gw_aerosol_cost_now_value"), 0.25)
-        world.switch = False
-        self.assertAlmostEqual(world.number("gw_aerosol_cost_now_value"), 1.0)
+        self.assertAlmostEqual(world.number("gw_aerosol_sets_wanted"), 250)  # half a degree
+        self.assertAlmostEqual(world.number("gw_aerosol_cost_now_value"), 250000)
+
+    def test_with_the_switch_off_the_fleets_share_the_haze_and_its_bill(self):
+        world = World(3.0, {"gw_g_aerosol_capacity": 4.0}, switch=False)
+        world.globals["gw_g_aerosol_target"] = world.number("gw_aerosol_target_value")
+        self.assertEqual(world.globals["gw_g_aerosol_target"], CAP)
+        world.vars["gw_aerosol_injection_policy"] = 1
+        world.given["gdp"] = 3 * PER_DEGREE
+        self.assertAlmostEqual(world.number("gw_aerosol_sets_wanted"), 750)  # three quarters of two degrees
+        # Two degrees' warming for one country alone, and the hover of one that would join.
+        alone = World(1.5, {"gw_g_aerosol_capacity": 0.0}, switch=False, given={"gdp": 3 * PER_DEGREE})
+        self.assertEqual(alone.number("gw_aerosol_own_effort"), 0)
+        self.assertAlmostEqual(alone.number("gw_aerosol_join_degrees"), 1.5)
+        self.assertAlmostEqual(alone.number("gw_aerosol_join_cost"), 750000)
 
     def test_the_hover_is_what_happens(self):
         """gw_aerosol_settled_if_<k> against a step run with the country there."""
@@ -234,8 +249,8 @@ class CountryTest(unittest.TestCase):
                 caps = list(others)
                 caps[now - 1] += own
                 world, *_ = _step(warming, caps)
-                world.vars.update(gw_aerosol_counted_class=now, gw_aerosol_counted_gdp=own / 5 * WORLD)
-                world.given["gdp"] = own / 5 * WORLD
+                world.vars.update(gw_aerosol_counted_class=now, gw_aerosol_counted=own)
+                world.given["gdp"] = own * PER_DEGREE
                 moved = list(others)
                 moved[then - 1] += own
                 self.assertAlmostEqual(world.number(f"gw_aerosol_settled_if_{then}"), _step(warming, moved)[2],
@@ -280,7 +295,7 @@ class ObjectionTest(unittest.TestCase):
         values = load(GOAL)
         self.assertIn(f"#v {values['gw_aerosol_objection_min_gap']} °C#!", _loc("gw_aerosol_state_tt"))
         self.assertIn(f"#R {-int(values['gw_aerosol_objection_per_degree'])}#!", _loc("gw_aerosol_state_tt"))
-        self.assertIn("At full effort the haze costs 1% of GDP", _loc("gw_aerosol_state_tt"))
+        self.assertIn("The goods it flies on cost about", _loc("gw_aerosol_state_tt"))
 
     def test_one_charge_a_year_never_at_a_click(self):
         text = _text(EFFECTS)
@@ -296,7 +311,7 @@ class WiringTest(unittest.TestCase):
         self.assertIn(load(TRIGGERS)[SWITCH], ({"always": "no"}, {"always": "yes"}))
 
     def test_off_the_target_and_the_objections_are_the_old_ones(self):
-        world = World(3.0, {**_gdps((0,) * 6), "gw_g_aerosol_gdp": 200.0}, switch=False)
+        world = World(3.0, {**_fleets((0,) * 6), "gw_g_aerosol_capacity": 1.0}, switch=False)
         self.assertEqual(world.number("gw_aerosol_target_value"), 1.0)
         text = _text(EFFECTS)
         update = text[text.index("gw_aerosol_update_mask_effect = {"):]

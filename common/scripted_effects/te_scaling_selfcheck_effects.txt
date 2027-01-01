@@ -25,11 +25,12 @@
 # rebels ran no Covert Warfare entry of their own during the war (theirs would
 # still declare and prove nothing; te_sc_cw_rebel_entry marks one, and the
 # winner keeps its own variables over the loser's).
-# modifier:country_te_budget_expense_covert_add (a field only
-# covert_operation_funding_cost carries) against covert_operation_cost_mult:
-#   OK      over 0 (the inherited entry declares it again; an inherited entry
-#           arrives with no added modifiers, so a missing declaration reads 0)
-#   BROKEN  0. Every inherited entry has lost its declarations: already
+# modifier:country_bureaucracy_cost_add against covert_operation_cost_mult,
+# in a country without the two other modifiers that charge bureaucracy by the
+# hundred (a few buildings add 5 to 15 a level, which can't pass for it):
+#   OK      at least nine tenths of it (the inherited entry declares it again;
+#           an inherited entry arrives with no added modifiers)
+#   BROKEN  less. Every inherited entry has lost its declarations: already
 #           Covert Warfare's five and Global Warming's fourteen (their monthly
 #           pulses used to re-add some; Carbon Removal's and Aerosol
 #           Injection's restore effects were deleted, and the nine other

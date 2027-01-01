@@ -237,14 +237,20 @@ class HandTypedFiguresTest(unittest.TestCase):
         self.assertIn("two or more", terms)
 
     def test_the_station(self):
-        share = _value("te_antarctic_station_upkeep_share")
-        floor = _value("te_antarctic_station_upkeep_floor")
-        self.assertEqual(share, 0.001)
-        for key in ("te_antarctic_station_upkeep_desc", "te_decision_open_antarctic_station_desc",
-                    "te_antarctic_station_upkeep_tt"):
-            with self.subTest(key=key):
-                self.assertIn("0.1%", LOC[key])
-                self.assertRegex(LOC[key], rf"{floor:,.0f} a week")
+        # Goods, the same for every country (owner, 2026-12-31): 1,000 a set at base price.
+        method = _read("common", "production_methods", "te_seat_of_government_pms.txt")
+        purchase = _block(_strip(_read("common", "static_modifiers", "extra_modifiers.txt")), "te_seat_station_purchase")
+        total = 0
+        for good, name, base in (("oil", "oil", 40), ("engines", "engines", 60), ("tools", "tools", 40),
+                                 ("electronic_components", "electronics", 80)):
+            line = float(re.search(rf"goods_input_{good}_add = ([\d.]+)", method).group(1))
+            units = line * float(re.search(rf"goods_input_{good}_mult = ([\d.]+)", purchase).group(1))
+            values = _strip(_read("common", "script_values", "te_global_commons_un_values.txt"))
+            self.assertRegex(values, rf"te_antarctic_station_{name} = \{{ value = te_antarctic_station_sets multiply = {units:g} \}}")
+            self.assertIn(f"ScriptValue('te_antarctic_station_{name}')", LOC["te_antarctic_station_upkeep_tt"])
+            total += units * base
+        self.assertEqual(total, 1000)
+        self.assertNotRegex(_block(values, "te_antarctic_station_upkeep_value"), r"\bgdp\b")
         mods = _strip(_read("common", "static_modifiers", "te_global_commons_un_modifiers.txt"))
         regime = _block(mods, "un_regime_antarctic_station_modifier")
         research = float(re.search(r"country_tech_research_speed_mult\s*=\s*([\d.]+)", regime).group(1))
@@ -267,7 +273,7 @@ class DerivedStateTest(unittest.TestCase):
     royalty is declared on je_united_nations (test_un_scaling_modifiers.py):
     only its cache is written, here."""
 
-    DERIVED = ("te_antarctic_station_modifier", "te_antarctic_station_upkeep", "un_antarctic_policy_modifier")
+    DERIVED = ("te_antarctic_station_modifier", "un_antarctic_policy_modifier")
 
     def test_the_royalty_cache_has_one_writer(self):
         writers = set()

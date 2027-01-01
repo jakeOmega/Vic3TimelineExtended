@@ -711,8 +711,8 @@ gw_remove_fossil_fuel_tariffs_button = {
 }
 
 # Stratospheric Aerosol Injection (Geoengineering). No authority cost; its
-# price is 1% of GDP a year, so the AI neither starts it in default nor keeps it
-# there. It also leaves a haze already at its ceiling alone (gw_aerosol_has_room):
+# price is goods, so the AI neither starts it in default nor keeps it there, nor
+# starts it with a fleet too small to matter. It also leaves a haze already at its ceiling alone (gw_aerosol_has_room):
 # one more country's aircraft would hide nothing more.
 gw_aerosol_injection_button = {
 	name = "GW_AEROSOL_INJECTION"
@@ -732,6 +732,7 @@ gw_aerosol_injection_button = {
 				gw_ai_adopt_margin_aerosol_injection >= 0
 				in_default = no
 				gw_aerosol_has_room = yes
+				gw_aerosol_own_capacity >= gw_aerosol_ai_min_capacity
 			}
 			add = gw_ai_adopt_base_weight
 			add = gw_ai_adopt_margin_aerosol_injection
