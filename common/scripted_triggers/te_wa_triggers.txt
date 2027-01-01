@@ -1,0 +1,89 @@
+﻿# ============================================================================
+# WAR AID - triggers (docs/systems/mod_systems/war_aid.md)
+# ============================================================================
+
+# Scope: country. Attacked for its own incorporated land (te_mw_defends_home leaves out civil wars and wars of
+# independence), so its friends may pay. Two governments that each mean to annex the other fight a civil war under another name
+# (Sudan's in the 2026 start): whoever claims its enemy's capital is out too. An annexation is marked on the capital.
+te_wa_can_receive = {
+	is_country_alive = yes
+	is_at_war = yes
+	NOT = { is_country_type = decentralized }
+	save_temporary_scope_as = te_mw_self
+	any_scope_war = { te_mw_defends_home = yes }
+	NOT = {
+		any_enemy_in_war = {
+			capital ?= { is_target_of_wargoal = scope:te_mw_self }
+		}
+	}
+}
+
+# Scope: country, the giver. A player may pledge to $CLIENT$. A line for each condition.
+te_wa_may_pledge = {
+	custom_tooltip = {
+		text = te_wa_client_defends_tt
+		$CLIENT$ = { te_wa_can_receive = yes }
+	}
+	custom_tooltip = {
+		text = te_px_need_solvent_tt
+		in_default = no
+	}
+	custom_tooltip = {
+		text = te_px_need_no_war_tt
+		NOT = { has_war_with = $CLIENT$ }
+	}
+}
+
+# Scope: country; scope:te_wa_c, the defender. Nothing bars it from paying, whatever it would pay.
+te_wa_not_barred = {
+	is_country_alive = yes
+	NOT = { this = scope:te_wa_c }
+	NOT = { is_country_type = decentralized }
+	is_revolutionary = no
+	in_default = no
+	has_technology_researched = central_banking
+	NOT = { has_war_with = scope:te_wa_c }
+	NOT = { has_diplomatic_pact = { who = scope:te_wa_c type = rivalry } }
+}
+
+# Scope: country; scope:te_wa_c and, where there is one, scope:te_wa_e, the attacker. On no account the attacker's own
+# friend, and a subject follows its overlord's war, not its own mind.
+te_wa_friend_by_itself = {
+	trigger_if = {
+		limit = { is_subject = yes }
+		is_subject_of = scope:te_wa_c
+	}
+	trigger_if = {
+		limit = { exists = scope:te_wa_e }
+		save_temporary_scope_as = te_wa_t_us
+		scope:te_wa_e = {
+			NOT = { te_px_stands_with = { US = scope:te_wa_t_us } }
+		}
+	}
+}
+
+# Scope: treaty; scope:te_wa_c. One of War Aid's own payments to it.
+te_wa_is_payment = {
+	any_scope_article = {
+		has_type = te_war_aid_payment
+		target_country = scope:te_wa_c
+	}
+}
+
+# Scope: treaty; scope:te_wa_c and scope:te_wa_g. Its payment from that giver.
+te_wa_is_payment_from = {
+	any_scope_article = {
+		has_type = te_war_aid_payment
+		source_country = scope:te_wa_g
+		target_country = scope:te_wa_c
+	}
+}
+
+# Scope: country; scope:te_wa_c. A player whose aid would count, and who hasn't pledged any.
+te_wa_should_be_asked = {
+	is_player = yes
+	te_wa_not_barred = yes
+	te_wa_friend_by_itself = yes
+	te_wa_pledge_now = 0
+	te_wa_would_give >= scope:te_wa_c.te_wa_start_line
+}
