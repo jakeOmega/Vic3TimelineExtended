@@ -67,7 +67,7 @@ types te_aw_widget_types
 	}
 
 	### A mission: its icon, its name and what it does, and its share of our wings on a bar. The instance adds the
-	### buttons and what it costs. 40 + 126 + 30 + 104 + 30 + 42 + 60 and six gaps of 8 = 480.
+	### buttons and what it costs. 40 + 126 + 30 + 74 + 30 + 42 + 90 and six gaps of 8 = 480.
 	type te_aw_mission_row = flowcontainer {
 		direction = horizontal
 		spacing = 8
@@ -99,7 +99,7 @@ types te_aw_widget_types
 			block "mission_less" {}
 		}
 		te_aw_bar = {
-			size = { 104 16 }
+			size = { 74 16 }
 			blockoverride "layers" {
 				block "mission_bar" {}
 			}
@@ -116,8 +116,8 @@ types te_aw_widget_types
 			block "mission_share" {}
 		}
 		te_ct_text = {
-			minimumsize = { 60 -1 }
-			maximumsize = { 60 -1 }
+			minimumsize = { 90 -1 }
+			maximumsize = { 90 -1 }
 			align = right|nobaseline
 			fontsize = 14
 			block "mission_cost" {}
@@ -281,7 +281,7 @@ types te_aw_widget_types
 	}
 
 	### A state of a mission's next raids. The hosting item sets its State, and every key here reads State alone
-	### (gui_modding_guide.md gotcha #53). 24 + 118 + 44 + 158 + 104 and four gaps of 8 = 480.
+	### (gui_modding_guide.md gotcha #53). 24 + 166 + 44 + 110 + 104 and four gaps of 8 = 480.
 	type te_aw_raid_row = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
@@ -294,15 +294,15 @@ types te_aw_widget_types
 		}
 		te_ct_text = {
 			visible = "[Not( GreaterThan_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_second'), '(CFixedPoint)0' ) )]"
-			minimumsize = { 118 -1 }
-			maximumsize = { 118 -1 }
+			minimumsize = { 166 -1 }
+			maximumsize = { 166 -1 }
 			text = "te_aw_row_state"
 		}
 		### One the spare wings go on to, under its country's flag.
 		te_ct_text = {
 			visible = "[GreaterThan_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_second'), '(CFixedPoint)0' )]"
-			minimumsize = { 118 -1 }
-			maximumsize = { 118 -1 }
+			minimumsize = { 166 -1 }
+			maximumsize = { 166 -1 }
 			text = "te_aw_row_state_second"
 		}
 		te_ct_text = {
@@ -312,7 +312,7 @@ types te_aw_widget_types
 			block "raid_wings" {}
 		}
 		te_aw_bar = {
-			size = { 158 14 }
+			size = { 110 14 }
 			blockoverride "layers" {
 				block "raid_layers" {}
 				te_pa_page_mark = {
@@ -331,7 +331,7 @@ types te_aw_widget_types
 	}
 
 	### A state of ours that has been bombed: the kind of its worst damage, how much, and
-	### what that costs. 26 + 156 + 144 + 130 and three gaps of 8 = 480.
+	### what that costs. 26 + 156 + 100 + 174 and three gaps of 8 = 480.
 	type te_aw_hurt_row = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
@@ -364,7 +364,7 @@ types te_aw_widget_types
 			text = "te_aw_row_state"
 		}
 		te_aw_bar = {
-			size = { 144 14 }
+			size = { 100 14 }
 			blockoverride "layers" {
 				te_aw_bar_layer = {
 					color = { 0.73 0.29 0.29 1 }
@@ -374,22 +374,22 @@ types te_aw_widget_types
 		}
 		te_ct_text = {
 			visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_kind'), '(CFixedPoint)1' )]"
-			minimumsize = { 130 -1 }
-			maximumsize = { 130 -1 }
+			minimumsize = { 174 -1 }
+			maximumsize = { 174 -1 }
 			align = right|nobaseline
 			text = "te_aw_row_output_line"
 		}
 		te_ct_text = {
 			visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_kind'), '(CFixedPoint)2' )]"
-			minimumsize = { 130 -1 }
-			maximumsize = { 130 -1 }
+			minimumsize = { 174 -1 }
+			maximumsize = { 174 -1 }
 			align = right|nobaseline
 			text = "te_aw_row_infra_line"
 		}
 		te_ct_text = {
 			visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_aw_row_kind'), '(CFixedPoint)3' )]"
-			minimumsize = { 130 -1 }
-			maximumsize = { 130 -1 }
+			minimumsize = { 174 -1 }
+			maximumsize = { 174 -1 }
 			align = right|nobaseline
 			text = "te_aw_row_taxes_line"
 		}
@@ -509,9 +509,36 @@ types te_aw_widget_types
 					}
 				}
 				blockoverride "third_line" {
+					### One short name for each step of te_aw_tech_target; the technology's own, too long here, is on the hover.
 					te_banking_ov_word = {
 						position = { 78 46 }
-						text = "te_aw_ov_effect_tech"
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_tech_target'), '(CFixedPoint)0' )]"
+						text = "te_aw_ov_type_propeller"
+					}
+					te_banking_ov_word = {
+						position = { 78 46 }
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_tech_target'), '(CFixedPoint)0.5' )]"
+						text = "te_aw_ov_type_jet"
+					}
+					te_banking_ov_word = {
+						position = { 78 46 }
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_tech_target'), '(CFixedPoint)0.75' )]"
+						text = "te_aw_ov_type_supersonic"
+					}
+					te_banking_ov_word = {
+						position = { 78 46 }
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_tech_target'), '(CFixedPoint)1.5' )]"
+						text = "te_aw_ov_type_stealth"
+					}
+					te_banking_ov_word = {
+						position = { 78 46 }
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_tech_target'), '(CFixedPoint)2.5' )]"
+						text = "te_aw_ov_type_aerospace"
+					}
+					te_banking_ov_word = {
+						position = { 78 46 }
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_tech_target'), '(CFixedPoint)4' )]"
+						text = "te_aw_ov_type_orbital"
 					}
 				}
 			}
@@ -924,7 +951,7 @@ types te_aw_widget_types
 						text = "te_aw_mission_share_cities"
 					}
 					blockoverride "mission_cost" {
-						text = "te_aw_order_cities_infamy"
+						text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_cities_infamy'), '(CFixedPoint)0' ), 'te_aw_order_cities_infamy_now', 'te_aw_order_cities_infamy' )]"
 					}
 				}
 				### War in the News (common/script_values/te_war_news_values.txt): what our people make of the raids.
@@ -1015,7 +1042,7 @@ types te_aw_widget_types
 						}
 						blockoverride "choice_in_force" {
 							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_multirole'), '(CFixedPoint)0' )]"
-							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							tooltip = "te_aw_doctrine_specialized_now_tt"
 						}
 						blockoverride "choice_name" {
 							text = "te_aw_doctrine_specialized"
@@ -1035,7 +1062,7 @@ types te_aw_widget_types
 						}
 						blockoverride "choice_in_force" {
 							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_aw_p_multirole'), '(CFixedPoint)1' )]"
-							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							tooltip = "te_aw_doctrine_multirole_now_tt"
 						}
 						blockoverride "choice_name" {
 							text = "te_aw_doctrine_multirole"
@@ -1087,34 +1114,6 @@ types te_aw_widget_types
 		te_aw_panel = {
 			visible = "[Not( GetVariableSystem.Exists('te_aw_next_closed') )]"
 
-			flowcontainer = {
-				direction = horizontal
-				ignoreinvisible = yes
-				spacing = 8
-
-				te_ct_text = {
-					minimumsize = { 150 -1 }
-					maximumsize = { 150 -1 }
-					text = "te_aw_col_state"
-				}
-				te_ct_text = {
-					minimumsize = { 44 -1 }
-					maximumsize = { 44 -1 }
-					align = center|nobaseline
-					text = "te_aw_col_wings"
-				}
-				te_ct_text = {
-					minimumsize = { 158 -1 }
-					maximumsize = { 158 -1 }
-					text = "te_aw_col_damage"
-				}
-				te_ct_text = {
-					minimumsize = { 104 -1 }
-					maximumsize = { 104 -1 }
-					align = right|nobaseline
-					text = "te_aw_col_after"
-				}
-			}
 			te_aw_enemy_line = {
 				blockoverride "line_text" {
 					text = "te_aw_next_enemy_line"
@@ -1132,6 +1131,35 @@ types te_aw_widget_types
 				blockoverride "line_figure" {
 					tooltip = "te_aw_second_tt"
 					text = "te_aw_second_wings"
+				}
+			}
+			### Over the rows they head, below the enemies. 198 + 44 + 110 + 104 and three gaps of 8 = 480.
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_ct_text = {
+					minimumsize = { 198 -1 }
+					maximumsize = { 198 -1 }
+					text = "te_aw_col_state"
+				}
+				te_ct_text = {
+					minimumsize = { 44 -1 }
+					maximumsize = { 44 -1 }
+					align = center|nobaseline
+					text = "te_aw_col_wings"
+				}
+				te_ct_text = {
+					minimumsize = { 110 -1 }
+					maximumsize = { 110 -1 }
+					text = "te_aw_col_damage"
+				}
+				te_ct_text = {
+					minimumsize = { 104 -1 }
+					maximumsize = { 104 -1 }
+					align = right|nobaseline
+					text = "te_aw_col_after"
 				}
 			}
 			flowcontainer = {

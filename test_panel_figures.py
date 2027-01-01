@@ -225,7 +225,7 @@ class SingularTest(unittest.TestCase):
             self.assertIn(f"'{key}_one', '{key}_many'", loc[key])
             self.assertIn("#v 1#!", loc[f"{key}_one"])
         self.assertTrue(loc["gm_tr_row_value_one"].startswith("#v 1#! level carried off"))
-        self.assertTrue(loc["gm_row_frozen_one"].startswith("Finished: #v 1#! level ·"))
+        self.assertTrue(loc["gm_row_frozen_one"].startswith("Finished: #v 1#! level\\n"))
         self.assertIn("trophy counts", loc["gm_je_tr_summary_one"])
         self.assertIn("stands abroad", loc["gm_je_abroad_summary_one"])
         for key in ("gm_tr_take_occupation_tt", "gm_tr_take_own_tt"):
