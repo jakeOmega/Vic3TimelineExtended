@@ -3061,7 +3061,7 @@
  religious_mission_rights_desc:0 "An agreement granting a foreign power the right to send missionaries to a designated state, gradually converting the local population toward the missionary power's religion."
  religious_mission_rights_effects_desc:0 "• Gradually converts population in the target state toward the protector's religion.\n• Attracts migration to the target state.\n• Source country loses [concept_legitimacy].\n• Target country gains [concept_prestige]."
  religious_mission_state_modifier_desc:0 "Foreign missionaries are active in this state, attracting settlers and gradually influencing the religious composition of the population."
- renewable_investment_cost_modifier_desc:0 "What Renewable Investment costs each week: a tenth of the value of the electricity our $building_renewable_energy_plant$s sell, and home heating grants of @money!#v 50#! for each million people."
+ renewable_investment_cost_modifier_desc:0 "What Renewable Investment costs each week: 10% of the value of the electricity our $building_renewable_energy_plant$s sell, and home heating grants of @money!#v 50#! for each million people."
  renewable_investment_modifier:0 "Renewable Energy Investment"
  renewable_investment_modifier_desc:0 "State investment in renewable energy: boosts renewable plant output while reducing conventional power plant [concept_throughput], speeds the construction of clean power plants, and helps households replace fossil heating. Paid for by a subsidy on the plants' electricity and by home heating grants."
  reproductive_rights_progressive_modifier_desc:0 "Progressive reproductive rights legislation has improved women's health outcomes and earned international [concept_prestige]."

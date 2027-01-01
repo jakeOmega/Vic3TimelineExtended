@@ -1904,7 +1904,7 @@
  state_te_plutonium_add:0 "Plutonium Made a Year"
  state_te_plutonium_add_desc:0 "How many first-generation warheads this state's $building_te_plutonium_works$ can make plutonium for in a year"
  state_te_renewable_power_add:0 "Renewable Electricity Made"
- state_te_renewable_power_add_desc:0 "How much @electricity! $electricity$ this state's $building_renewable_energy_plant$s make each week. Renewable Investment pays them a tenth of its value."
+ state_te_renewable_power_add_desc:0 "How much @electricity! $electricity$ this state's $building_renewable_energy_plant$s make each week. Renewable Investment pays them 10% of its value."
  state_te_resistance_add:0 "[concept_te_resistance] under Occupation"
  state_te_resistance_add_desc:0 "Points added to where a state's Resistance is heading while an enemy holds it."
  state_urban_fertility_relief_add:0 "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
