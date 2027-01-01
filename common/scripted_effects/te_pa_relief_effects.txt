@@ -138,13 +138,7 @@ te_pa_retrench_step = {
 		}
 		te_pa_retrench_cut = { STAGE = te_pa_retrench_dat VERB = 291 }
 	}
-	else_if = {
-		limit = {
-			var:te_pa_retrench < te_pa_retrench_off
-			te_pa_v_off > 0
-		}
-		te_pa_off_retrench_cut = yes
-	}
+	# Not the Offshore Subsidiary: what it shelters is what a failing firm holds it for.
 	else_if = {
 		limit = {
 			var:te_pa_retrench < te_pa_retrench_press
