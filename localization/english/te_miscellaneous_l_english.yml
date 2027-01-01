@@ -14050,7 +14050,7 @@
  te_io_past_line:0 "#v [ScriptContainer.GetVariableValue('te_io_y0')|0]#!  [ScriptContainer.GetCustom('te_io_motion_t')][ScriptContainer.GetCustom('te_io_rule_t')]"
  te_io_past_line_tt:0 "$te_io_past_line$[ScriptContainer.GetCustom('te_io_vetoed_t')]\n\n$te_io_past_tt$"
  te_io_past_result:0 "[ScriptContainer.GetCustom('te_io_past_t')], [ScriptContainer.GetVariableValue('te_io_y')|0] to [ScriptContainer.GetVariableValue('te_io_x')|0]"
- te_io_past_tt:0 "#header Past Motions#!\nThe last five the members settled, and the flags of those who voted against. A country remembers a vote about itself: its relations improve by #positive_value 5#! with each member that voted its way, and fall by #negative_value 5#! with each that didn't, or #negative_value 10#! with each that voted to expel it. Whoever moved to expel it lost #negative_value 25#! at the start instead."
+ te_io_past_tt:0 "#header Past Motions#!\nThe last five the members settled, and the flags of those who voted against. A country remembers a vote about itself: its relations improve by #positive_value 5#! with each member that voted its way, and fall by #negative_value 5#! with each that didn't. A vote to expel it costs #negative_value 10#! instead, and whoever moved that lost #negative_value 25#! at the start."
  te_io_past_vetoed:0 "#negative_value Vetoed#!"
  te_io_pe_cards:0 "#v [GetPlayer.MakeScope.Var('te_io_ca_n').GetValue|0]#! of the cardinals are ours, and they are waiting to hear from us."
  te_io_pe_cards_none:0 "None of the cardinals is ours, so we can only wait."
