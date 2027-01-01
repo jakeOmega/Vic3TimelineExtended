@@ -1192,6 +1192,8 @@
  notification_te_df_msg_threat_desc:0 "The members of our union have come to fear [SCOPE.sCountry('te_df_foe').GetName]. The [concept_te_shared_threat] holds us closer together while it lasts."
  notification_te_df_msg_threat_name:0 "A Danger We Share"
  notification_te_df_msg_threat_tooltip:0 "#header $notification_te_df_msg_threat_name$#!\n$notification_te_df_msg_threat_desc$"
+ notification_te_fai_race_closed_notice_desc:0 "An $te_fai_safety_accord$ counts for us, so our laboratories have gone from $te_fai_race_button$ to $te_fai_balanced_button$."
+ notification_te_fai_race_closed_notice_name:0 "Race Is Closed to Us"
  notification_te_gar_taken_notice_desc:0 "People in [SCOPE.sState('te_gar_taken').GetName], which we took in the war, do not want us there. Without a [concept_te_reb_garrison], they may rebel."
  notification_te_gar_taken_notice_name:0 "Conquered Land Needs a Garrison"
  notification_te_gar_taken_notice_tooltip:0 "#header $notification_te_gar_taken_notice_name$#!\n$notification_te_gar_taken_notice_desc$"

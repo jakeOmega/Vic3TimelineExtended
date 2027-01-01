@@ -198,6 +198,8 @@ class ScriptTest(unittest.TestCase):
         month = block(effects, "te_fai_risk_month")
         self.assertLess(month.index("te_fai_lose_control = yes"), month.index("te_fai_warnings = yes"))
         self.assertRegex(block(effects, "te_fai_warnings"), r"te_fai_grace value = 6 ")
+        # The warning's own month counts one off, so the entry adds it back: six months, then five.
+        self.assertRegex(block(code(VALUES), "te_fai_grace_left"), r"value = var:te_fai_grace\s+add = 1")
 
     def test_events_go_to_players_only(self):
         """Every send outside the button and the cover-up's follow-up sits behind is_player."""
@@ -297,6 +299,15 @@ class AbroadTest(unittest.TestCase):
         self.assertIn("multiply = te_fai_accord_min_share", block(triggers, "te_fai_accord_counts_for"))
         self.assertIn("te_fai_accord_min_share = 0.5", code(VALUES))
         self.assertIn("at least half as much", loc_line("te_fai_safety_accord_effects_desc"))
+
+    def test_the_entry_says_whether_an_accord_counts(self):
+        for status in ("danger", "grace", "follower", "leader", "ready"):
+            self.assertIn("GetCustom('te_fai_accord_line')", loc_line("je_frontier_ai_status_" + status))
+        line = block(code(ROOT / "common/customizable_localization/te_fai_custom_loc.txt"), "te_fai_accord_line")
+        self.assertLess(line.index("te_fai_has_accord"), line.index("te_fai_holds_accord"))
+        self.assertRegex(block(code(EFFECTS), "te_fai_monthly"),
+                         r"te_fai_posture value = 1 \}\s*if = \{\s*limit = \{ is_player = yes \}\s*"
+                         r"post_notification = te_fai_race_closed_notice")
 
     def test_the_article_is_behind_the_switch(self):
         article = block(code(self.ARTICLE), "te_fai_safety_accord")

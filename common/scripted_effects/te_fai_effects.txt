@@ -159,6 +159,11 @@ te_fai_monthly = {
 				has_variable = te_fai_accord_months
 			}
 			set_variable = { name = te_fai_posture value = 1 }
+			# An accord can begin to count with nobody signing: a partner catches up.
+			if = {
+				limit = { is_player = yes }
+				post_notification = te_fai_race_closed_notice
+			}
 		}
 		te_fai_risk_month = yes
 		te_fai_tick = { V = te_fai_first_months }

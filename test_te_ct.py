@@ -279,6 +279,16 @@ class EventTest(unittest.TestCase):
         self.assertEqual(value("te_ct_credit_now", grants=["home", "credit"], effort=0), 5)
         self.assertEqual(value("te_ct_credit_now", grants=["home"], effort=1), 0)
         self.assertRegex(code(EFFECTS), r"has_variable = te_ct_home_until\s+te_ct_v_effort > 0\s+\}\s+remove_variable = te_ct_home_until")
+        # It goes the moment Effort rises, not at the month's count, so lowering it again saves nothing.
+        rises = []
+        for path in (EFFECTS, "common/scripted_guis/te_ct_sguis.txt", "events/te_ct_events.txt"):
+            rises += re.findall(r"(?:set_variable = \{ name = te_ct_effort value = 2 \}|"
+                                r"change_variable = \{ name = te_ct_effort add = 1 \})\s*(\S+)", code(path))
+        self.assertEqual(rises, ["te_ct_end_home"] * 3)
+        events = code("events/te_ct_events.txt")
+        for option in ("1.b", "6.a", "6.b"):
+            self.assertRegex(events, r"te_ct_raise_ends_home = yes \}\s*custom_tooltip = te_ct_effort_raise_home_tt\s*\}\s*"
+                                     r"custom_tooltip = \{\s*text = te_ct\." + option.replace(".", r"\.") + "_tt")
         self.assertAlmostEqual(value("te_ct_firm_fear", fear=50, legitimacy=60), -12)
 
     def test_a_grant_never_cuts_a_longer_one_short(self):

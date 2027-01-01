@@ -503,7 +503,9 @@ te_fai_grace_left = {
 	value = 0
 	if = {
 		limit = { has_variable = te_fai_grace }
+		# Its last month is the one in which it reads 0, and the roll comes the month after.
 		value = var:te_fai_grace
+		add = 1
 	}
 }
 

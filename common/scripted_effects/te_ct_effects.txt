@@ -479,8 +479,18 @@ te_ct_declare_powers = {
 	if = {
 		limit = { te_ct_v_effort < 2 }
 		set_variable = { name = te_ct_effort value = 2 }
+		te_ct_end_home = yes
 	}
 	te_ct_move = { M = resent BY = 10 }
+}
+
+# Country scope: Effort rises within the year of te_ct.7.a, which ends its Legitimacy for good (owner, 2027-01-01). At
+# every rise, so that lowering it again before the month's count saves nothing; the count (te_ct_monthly) is the net.
+te_ct_end_home = {
+	if = {
+		limit = { has_variable = te_ct_home_until }
+		remove_variable = te_ct_home_until
+	}
 }
 
 # The entry ends (the switch off): nothing of the system is left. Struck states' marks run out by themselves.

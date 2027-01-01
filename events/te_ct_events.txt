@@ -59,6 +59,10 @@ te_ct.1 = {
 	option = {
 		name = te_ct.1.b
 		trigger = { te_ct_is_powers = no }
+		if = {
+			limit = { te_ct_raise_ends_home = yes }
+			custom_tooltip = te_ct_effort_raise_home_tt
+		}
 		custom_tooltip = {
 			text = te_ct.1.b_tt
 			te_ct_declare_powers = yes
@@ -281,12 +285,17 @@ te_ct.6 = {
 
 	option = {
 		name = te_ct.6.a
+		if = {
+			limit = { te_ct_raise_ends_home = yes }
+			custom_tooltip = te_ct_effort_raise_home_tt
+		}
 		custom_tooltip = {
 			text = te_ct.6.a_tt
 			# the event may wait for months, and Effort may have gone to 3 meanwhile
 			if = {
 				limit = { te_ct_v_effort < 2 }
 				set_variable = { name = te_ct_effort value = 2 }
+				te_ct_end_home = yes
 			}
 			te_ct_move = { M = fear BY = -5 }
 		}
@@ -296,6 +305,10 @@ te_ct.6 = {
 	option = {
 		name = te_ct.6.b
 		trigger = { te_ct_is_powers = no }
+		if = {
+			limit = { te_ct_raise_ends_home = yes }
+			custom_tooltip = te_ct_effort_raise_home_tt
+		}
 		custom_tooltip = {
 			text = te_ct.6.b_tt
 			te_ct_declare_powers = yes

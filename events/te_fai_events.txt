@@ -705,8 +705,15 @@ te_fai_events.32 = {
 			limit = { scope:te_fai_holder ?= { var:te_fai_use ?= 1 } }
 			custom_tooltip = te_fai_shared_received_peer_tt
 		}
-		else = {
+		else_if = {
+			limit = {
+				scope:te_fai_holder ?= { var:te_fai_use ?= 2 }
+				country_rank >= rank_value:great_power
+			}
 			custom_tooltip = te_fai_advantage_relations_tt
+		}
+		else = {
+			custom_tooltip = te_fai_activate_service_tt
 		}
 		ai_chance = { base = 1 }
 	}
