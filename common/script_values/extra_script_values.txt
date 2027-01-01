@@ -4152,7 +4152,11 @@ end_aerosol_injection_ai_demand_weight = {
 	value = 0
 	if = {
 		limit = {
-			scope:source_country = { gw_aerosol_own_effort > 0 }
+			scope:source_country = {
+				gw_aerosol_own_effort > 0
+				# Bound already, by its own treaty or an overlord's: nothing to ask.
+				gw_aerosol_bound_to_end = no
+			}
 			scope:target_country = { gw_aerosol_objects_to_haze = yes }
 		}
 		value = 1
