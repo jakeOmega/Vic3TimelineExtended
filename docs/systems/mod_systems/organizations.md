@@ -225,13 +225,16 @@ proposal, not yet seen in game.
 
 ### Dues and the common fund
 
-- **Money moves between treasuries** each month (`te_io_dues_month`) by `add_treasury` and is never rounded, so what members pay is what members get. Only dues that pay for strength are spent.
+- **Money is in the weekly budget** (owner, 2027-01-01; `add_treasury` once a month before, which no budget showed). `te_io_dues_month` adds up on each country what all its organizations ask and pay
+  (`te_io_wd`, `te_io_wg`), and `te_io_dues_bill` has `te_io_events.16` put 84/365 of each on as a week's `te_io_mod_dud` (expense) and `te_io_mod_dug` (income) until next month: the Breakdown's
+  International Organizations rows, where missions, campaigns, Red Cross gifts and joint projects are too. Nothing is rounded, so what members pay is what members get, unless one is annexed
+  within the month. A member that leaves pays and gets until the month is out. Only dues that pay for strength are spent.
   A member in default pays nothing, and neither does a subject that came in with its overlord.
 - **Poorer members:** shared by people times how far GDP per person falls short of the members' together (`te_io_lag`), at most 2% of a member's own GDP a year. If
   they can't take it all, everyone's dues fall (`te_io_dq`).
   An unrecognized member gets a tenth of its share (`te_io_unrec_part`), and the recognized ones divide the rest; if there are none, the dues fall to what the unrecognized get.
   Otherwise China took more than half the pot in 1836 (owner, 2026-12-31). It still pays its dues in full.
-- **Members under attack:** a fund (`te_io_fu`) of at most five years of dues pays one that is attacked (`te_io_pa`) 5% of its GDP a year. It goes back by
+- **Members under attack:** a fund (`te_io_fu`) of at most five years of dues pays one that is attacked (`te_io_pa`) 5% of its GDP a year, on the same line. It goes back, in one payment to the treasury, by
   the size of the members' economies when the dues or their use change, or the organization ends.
 - **Strength** was the owner's idea (2026-12-30).
 - **The AI** weighs what it gets against what it pays (`te_io_dues_view`), both in its stance (`te_io_why_dues`) and, doubled, in its vote.
