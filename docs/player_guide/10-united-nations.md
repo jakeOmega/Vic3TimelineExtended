@@ -1352,8 +1352,9 @@ the docket, so a qualifying human is offered convention business first. They
 refer a dispute to the World Court only on odds of 60% or better, and petition
 to lift sanctions on themselves only once their case is below 50 and the
 sanctions have stood two years.
-- They pledge grain to the World Food Reserve when they hold 2,000 units or
-more, and withdraw the pledge when famine strikes at home.
+- They pledge grain to the World Food Reserve when they hold 500 units or more
+and grain isn't expensive at home, and withdraw the pledge when it becomes very
+expensive or famine strikes.
 - They join or leave by what a seat is worth to them: their laws and rank, the
   dues against the grant the World Development Fund would pay them (both as a
   share of their GDP, so a poor country that would draw a large grant wants in
