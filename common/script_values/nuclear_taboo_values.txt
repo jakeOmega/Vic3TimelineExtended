@@ -153,6 +153,12 @@ nd_taboo_arms_ai_taboo_weight = 0.5
 nd_taboo_arms_ai_militarist = -50
 nd_taboo_arms_ai_growth_weight = 40	# times the share of our desired arsenal the ceiling forbids (2027-01-01; per warhead before, which no large arsenal could ever sign)
 nd_taboo_arms_ai_parity_weight = 60	# times the share of our arsenal we would retire beyond what the other party retires
+nd_taboo_arms_ai_peer_share = 0.5	# a cut is worth making with a party that holds at least this share of our arsenal ...
+nd_taboo_arms_ai_rival_factor = 2	# ... a rival's warheads counting this many times over
+nd_taboo_arms_ai_lopsided_weight = -100	# times the shortfall: a party with no warheads brings all of it
+nd_taboo_arms_ai_between_ais = 10	# ... times this where the other party is an AI too, so no bundled article outweighs it
+nd_taboo_arms_ai_unfinished = -50	# a lower ceiling before the last treaty's cuts are done
+nd_taboo_arms_ai_again = -1000	# a lower ceiling between two AIs while a treaty ceiling stands
 nd_taboo_un_npt_weight = 8
 nd_taboo_un_cppnm_weight = 4
 nd_taboo_un_tpnw_weight = 6	# the Treaty on the Prohibition of Nuclear Weapons (redesign phase 7, §0.12 item 8)
@@ -1310,6 +1316,79 @@ nd_taboo_ai_arms_parity_value = {
 		multiply = nd_taboo_arms_ai_parity_weight
 		multiply = -1
 		round = yes
+	}
+}
+
+# The other party's arsenal as a reason to cut ours: a rival's warheads count double. Scope: the evaluating country.
+nd_taboo_arms_other_arsenal_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = scope:first_country
+			exists = scope:second_country
+		}
+		if = {
+			limit = { scope:first_country = { this = root } }
+			value = scope:second_country.nd_stockpile
+			if = {
+				limit = { has_diplomatic_pact = { who = scope:second_country type = rivalry } }
+				multiply = nd_taboo_arms_ai_rival_factor
+			}
+		}
+		else = {
+			value = scope:first_country.nd_stockpile
+			if = {
+				limit = { has_diplomatic_pact = { who = scope:first_country type = rivalry } }
+				multiply = nd_taboo_arms_ai_rival_factor
+			}
+		}
+	}
+}
+
+# A cut of our arsenal for a party whose own is too small to be worth it: in the Modern Day start's 2026 the
+# United States, with 123 warheads, signed a ceiling of 93 with Britain, which had 8 (2027-01-01). By degree: nothing
+# from half our arsenal up, all of it for a party with none. Scope: the evaluating country.
+nd_taboo_ai_arms_lopsided_value = {
+	value = 0
+	if = {
+		limit = { nd_taboo_arms_cut_value > 0 }
+		value = nd_taboo_arms_other_arsenal_value
+		divide = {
+			value = nd_stockpile
+			multiply = nd_taboo_arms_ai_peer_share
+			min = 0.5
+		}
+		multiply = -1
+		add = 1
+		min = 0
+		multiply = nd_taboo_arms_ai_lopsided_weight
+		if = {
+			limit = { nd_taboo_arms_other_party_is_ai = yes }
+			multiply = nd_taboo_arms_ai_between_ais
+		}
+		round = yes
+	}
+}
+
+# A lower ceiling while a treaty ceiling stands. Two AIs never agree one: in that 2026 game a second treaty, the sides
+# swapped and four other articles beside it, took the ceiling to 77 with the first still in force. With a player the AI
+# only wants its last cuts done first. Scope: the evaluating country.
+nd_taboo_ai_arms_again_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = nd_treaty_ceiling
+			exists = scope:article.input_quantity
+			scope:article.input_quantity < var:nd_treaty_ceiling
+		}
+		if = {
+			limit = { nd_taboo_arms_other_party_is_ai = yes }
+			value = nd_taboo_arms_ai_again
+		}
+		else_if = {
+			limit = { nd_stockpile > var:nd_treaty_ceiling }
+			value = nd_taboo_arms_ai_unfinished
+		}
 	}
 }
 

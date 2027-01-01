@@ -282,3 +282,16 @@ nd_taboo_friendly_armed_power = {
 	nd_is_armed = yes
 	relations:root >= relations_threshold:amicable
 }
+
+# nuclear_arms_limitation's AI: the other party is an AI too. Scope: the evaluating country, in a treaty's accept score.
+nd_taboo_arms_other_party_is_ai = {
+	exists = scope:first_country
+	exists = scope:second_country
+	trigger_if = {
+		limit = { scope:first_country = { this = root } }
+		scope:second_country = { is_ai = yes }
+	}
+	trigger_else = {
+		scope:first_country = { is_ai = yes }
+	}
+}
