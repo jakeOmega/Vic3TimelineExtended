@@ -1,0 +1,60 @@
+﻿# Little-known laws and acts (docs/annals_method.md)
+
+# Scope: the United States or Denmark. te_annals46_greenland says what is asked: 1 the island, 2 bases
+te_annals46_ask_denmark = {
+	hidden_effect = {
+		c:DEN ?= { trigger_event = { id = te_annals46.6 days = 12 popup = yes } }
+	}
+}
+
+# Scope: Denmark. The Americans may keep their fields and weather stations: troops through Denmark's land, for the treaty has no
+# article for one island. Without either pack there is no such treaty, and the money and the modifier stand for it
+te_annals46_lease_greenland = {
+	if = {
+		limit = {
+			exists = c:USA
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_annals46_treaty_greenland
+			first_country = c:USA
+			second_country = ROOT
+			is_draft = no
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = military_access source_country = ROOT target_country = c:USA }
+			}
+		}
+	}
+}
+
+# Scope: Denmark. The Faroe Islands, which are its part of the state of Iceland, as a country
+te_annals46_found_the_faroes = {
+	create_country = {
+		tag = FAR
+		origin = c:DEN
+		state = s:STATE_ICELAND.region_state:DEN
+		on_created = { set_country_type = recognized }
+	}
+	hidden_effect = {
+		c:FAR ?= {
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+			random_scope_state = { set_state_type = incorporated }
+			te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
+			change_relations = { country = c:DEN value = 30 }
+		}
+		if = {
+			limit = { exists = c:FAR }
+			debug_log = "TE_SELF_CHECK OK late_start_faroes [TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_faroes (create_country made no FAR)"
+		}
+	}
+}
