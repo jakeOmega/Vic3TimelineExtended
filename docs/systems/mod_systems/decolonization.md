@@ -350,7 +350,7 @@ To retune a term, change only its leaf (or the named constant it multiplies by).
 | `_ig_armed_forces` | igs | Armed Forces powerful | **+0.2** | `colonial_ig_armed_forces_strong_tt` |
 | `_ig_intelligentsia` | igs | Intelligentsia powerful | **-0.4** | `colonial_ig_intelligentsia_strong_tt` |
 | `_ig_unions` | igs | Trade Unions powerful | **-0.3** | `colonial_ig_unions_strong_tt` |
-| `_overreach` | overreach | `colonial_overreach_ratio > 0` (colonies ÷ other states − `colonial_overreach_free_ratio`, **1**) | ratio × `colonial_overreach_per_ratio` (**-0.6**; -0.4 past 1.5 until 2027-01-01) | `colonial_overreach_tt` |
+| `_overreach` | overreach | more people in the colonies than at home (`colonial_overreach_degree > 0`) | (1 − people at home ÷ people in the colonies) × `colonial_overreach_full` (**-1.5**) | `colonial_overreach_tt` |
 | `_prestige` | prestige | — | `colonial_prestige_loss` (**-2**) + (`colonial_prestige_gain` (**+2**) − loss) × `colonial_prestige_share` (our prestige ÷ the first country's, 0 to 1) | `colonial_prestige_tt` |
 | `_gp_condemnation` | gp | — (0 with no condemners) | `colonial_gp_condemnation_weight` × **-0.45** (-0.6 until 2026-11-03) | `colonial_gp_condemnation_tt` |
 | `_gp_high_pressure` | gp | condemners' prestige share ≥ 1/3 | **-0.75** (-1.0 until 2026-11-03) | `colonial_gp_high_pressure_tt` |
@@ -384,7 +384,7 @@ The numbers were set against 1946, with the model (`decol_pacing_sim.py --share`
 | The same, condemned | 44 | 44 / 44 / 44 / 44 |
 | 60% of the first's prestige, 17 at 0.45 | 28 | 28 / 28 / 28 / 28 |
 | The same, condemned | 28 | 28 / 28 / 27 / 25 |
-| 60%, 40 at 0.6, beside 20 states at home | 44 | 27 / 10 / 10 / 9 |
+| 60%, 40 at 0.6, as many people at home as in 26 of them | 44 | 30 / 10 / 10 / 9 |
 | The same without overextension | 44 | 44 / 44 / 43 / 42 |
 | 35%, 40 at 0.6 | 44 | 24 / 5 / 3 / 1 |
 | 35%, 9 at 0.45 | 15 | 8 / 3 / 1 / 1 |
@@ -393,7 +393,7 @@ The numbers were set against 1946, with the model (`decol_pacing_sim.py --share`
 | 5%, seven territories, everyone accepted at 80 | 7 | 7 / 7 / 1 / 1 |
 | 12%, fifteen territories, everyone accepted at 80 | 15 | 15 / 15 / 15 / 15 |
 
-Run again on 2027-01-01 for the average below. Overextension is left out except where the row names the states at home.
+Run again on 2027-01-01 for the average below. Overextension is left out except where the row names the people at home.
 
 The model leaves out the AI's Planned Full Decolonization, which three condemning great powers or three badly unaccepted colonies can still bring.
 
@@ -401,7 +401,21 @@ The model leaves out the AI's Planned Full Decolonization, which three condemnin
 
 What it did to January 1946, by that save's people: Britain (43 colonies, its people 0.38 of the way down) from -1.15 to **-0.8**, France from -0.15 to **-0.1**, and to -0.9 with the penalty its colonial peoples open with in the 1946 start. `colonial_low_acceptance_full` was set at the same scale as the prestige term's two ends.
 
-**Overreach took over the size of an empire (2027-01-01).** At -0.4 past 1.5 colonies for each other state, Britain's 44 beside 22 lost 0.2 a month, and the average above would have let its bar fall 0.4 a month slower. At -0.6 past 1 it loses **0.6**, so acceptance and overreach together take what they took before (-1.4). France (32 beside 27) loses 0.1, the Netherlands (2 beside 3) and America (3 beside 56) nothing. In the model an empire at 60% of the first country's prestige, with 20 states at home, still holds 28 of 30 badly accepted territories after 40 years at the old figures and 5 at the new; at 15 territories nothing changes.
+**Overreach took over the size of an empire, by people (2027-01-01).** It was -0.4 for each step past 1.5 colonies for every other state, which cost Britain's 44 colonies of 1946 0.2 a month, and the average above would have let Britain's bar fall 0.4 a month slower. The owner doubted states as the measure: "In the US, both Texas and Rhode Island are one state." Now it is **-1.5 × (1 − home ÷ colonies)**, people living in each: nothing until the colonies' people outnumber the rest, -0.75 at twice as many, -1 at three times. Measures compared, a month:
+
+| Empire | States, as it was | This | -1 × the colonies' share of all people |
+|---|---|---|---|
+| Britain, 1946 (82.3 million beside 49.6) | -0.2 | **-0.6** | -0.6 |
+| The same owning India (493 million) | -0.6 | **-1.4** | -0.9 |
+| France, 1946 (42.6 beside 40.3) | 0 | **-0.1** | -0.5 |
+| Belgium, 1946 (16.1 beside 8.4) | -0.2 | **-0.7** | -0.7 |
+| Portugal, 1946 (12.1 beside 8.1) | 0 | **-0.5** | -0.6 |
+| Netherlands, America, 1946 | 0 | **0** | 0 |
+| Britain, France, 1836 | 0 | **0** | 0 |
+| Portugal, 1836 (2.2 beside 4.1) | 0 | **0** | -0.4 |
+| Britain owning India, 1836 (111.6 beside 24.8) | 0 | **-1.2** | -0.8 |
+
+The third weighs on middling empires as much as on large ones: in the model a country at 60% of the first's prestige then loses ten badly accepted colonies as surely as forty. Subjects (India, the East Indies) don't count. Everybody outside the colonies is home, so a territory that stops being a colony (`is_overseas_colonial_state`: incorporated, accepted and about as well off) moves from one side to the other, while annexing it as a full state alone doesn't.
 
 **Before that, by degree (2026-12-28).** Until that day a colony took -0.4 for a single severely unaccepted pop, so a few thousand people in Ryukyu cost the United States what millions in India cost Britain. It then took the whole -0.4 from a million people below 20 and in proportion below. The 1946 start's test game to 1961 showed what the line at 20 did: Britain replaced Cultural Exclusion with Cultural Citizenship in 1952, which took 20 acceptance from nearly everybody, 39 of its 40 colonies crossed the line together, and its term went from 0 to -11.06 for the rest of the game. The owner chose anger by degree. A colony's weight was from then how far below 40 its unaccepted people are on average, as a share of 40, times their number over a million, at most 1. The number is capped and not the product, so a law still counts in a colony of nine million.
 
@@ -416,7 +430,7 @@ Its weight a colony went from -0.4 to -0.1 with it, since far more people count.
 
 With the game's other terms unchanged, Britain's bar would have fallen from 45 in 1946 to 24 in 1948 and 19 in 1950, where the 1946 start holds it until 1956, and to 0 in 1957; France's the same year; America's would have stayed at 100. `colonial_low_acceptance_count`, the plain count of colonies with anybody below 20, still feeds the AI weights and events, and `decol_iw_can_declare` still asks for somebody below 20.
 
-**Per-territory weight.** The four named constants in the rows above (the acceptance term's two ends, the overreach scale and its free ratio) are also read by the Colonial Holdings list's hover, `colonial_territory_disp_weight`: each of the two terms now less the same term without the territory (acceptance from `colonial_empire_d_acceptance`, `colonial_empire_overseas_people` and the territory's part, `colonial_territory_acceptance_part`, which is also its figure in Acceptance by State; overreach from the monthly `colonial_empire_colony_count` / `_metropole_count`), so the hover says what releasing it would take off the bar. Retune the constant, not the leaf.
+**Per-territory weight.** The three named constants in the rows above (the acceptance term's two ends and the overreach term's) are also read by the Colonial Holdings list's hover, `colonial_territory_disp_weight`: each of the two terms now less the same term without the territory (acceptance from `colonial_empire_d_acceptance`, `colonial_empire_overseas_people` and the territory's part, `colonial_territory_acceptance_part`, which is also its figure in Acceptance by State; overreach from the monthly `colonial_empire_d_overreach`, `_colony_people` and `_home_people`), so the hover says what releasing it would take off the bar. Retune the constant, not the leaf.
 
 **Great-power terms scale with relative prestige.** Each condemning or supporting great power is weighted by its prestige divided by the empire's (floored at 1), clamped to **[0.25, 2.0]** — `colonial_gp_condemnation_weight` / `colonial_gp_support_weight` sum those weights. A peer great power therefore contributes the table's figure (-0.45 / +0.3), one with double the empire's prestige or more contributes twice that, and one with a quarter or less contributes a quarter. Net effect: the most prestigious empires shrug off condemnation from lesser powers, while small colonial holders (Portugal, Belgium, the Netherlands) feel superpower condemnation at up to -0.9/month each.
 

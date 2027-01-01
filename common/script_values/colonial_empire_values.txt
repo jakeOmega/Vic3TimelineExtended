@@ -31,9 +31,8 @@ colonial_state_indigenous_min_share = 0.1
 # colonial_territory_primary_share_value; the panel's hovers print it.
 colonial_settler_majority_share = 0.5
 
-# The acceptance term's two ends and the overreach term's scale and free ratio
-# (colonial_stability_term_low_acceptance / _high_acceptance / _overreach and
-# colonial_overreach_ratio). Named so the panel's per-territory figures read the
+# The acceptance term's two ends and the overreach term's
+# (colonial_stability_term_low_acceptance / _high_acceptance / _overreach). Named so the panel's per-territory figures read the
 # same numbers as the bar.
 #
 # The acceptance term is an average over the people of our overseas territories
@@ -52,11 +51,12 @@ colonial_low_acceptance_full = -2
 # And at the high end: what it gains if every person overseas stands at
 # acceptance_status_5, vanilla's 80, or more. Nothing at acceptance_status_4, 60.
 colonial_high_acceptance_full = 1
-# Overreach is where an empire's size counts (the owner, 2027-01-01). -0.4 past
-# 1.5 until then; with acceptance an average it gives the 1946 start's Britain
-# (44 colonies, 22 other states) back what its many colonies took through that.
-colonial_overreach_per_ratio = -0.6
-colonial_overreach_free_ratio = 1
+# Overreach is where an empire's size counts (the owner, 2027-01-01), by people:
+# how far those living in its colonies outnumber everybody else in the country.
+# Nothing while they don't, half of this at twice as many, and at most all of it
+# (colonial_overreach_degree). -0.4 a month for each step past 1.5 colonies for
+# every other state until then, though Texas and Rhode Island are one state each.
+colonial_overreach_full = -1.5
 
 # Count of colonies (is_overseas_colonial_state: non-homeland, 100k+ pop,
 # separated, distinct, subordinated, not settled land)
@@ -77,6 +77,15 @@ te_jmap_ce_colony_count = {
 	every_scope_state = {
 		limit = { has_variable = te_jmap_ce_colony }
 		add = 1
+	}
+}
+
+# Their people, read from the same marks: the overreach term's colonial side for the panel. Country scope.
+te_jmap_ce_colony_people = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_jmap_ce_colony }
+		add = state_population
 	}
 }
 
@@ -319,27 +328,33 @@ colonial_maintenance_bureaucracy_cost = {
 	min = -0.25
 }
 
-# Metropole state count: total states minus overseas colonial states.
-# Floored at 1 to avoid divide-by-zero when an empire is wholly colonial.
-metropole_state_count = {
+# The people of our colonies (is_overseas_colonial_state). Subjects aren't in it:
+# they govern themselves.
+colonial_people = {
 	value = 0
 	every_scope_state = {
-		limit = {
-			NOT = { is_overseas_colonial_state = yes }
-		}
-		add = 1
+		limit = { is_overseas_colonial_state = yes }
+		add = state_population
 	}
-	min = 1
 }
 
-# Overreach ratio: how much your colonial holdings exceed ~1.5x your metropole.
-# 0 (or below) means no penalty; positive values feed the bar's overreach drain.
-# A larger metropole tolerates a larger empire proportionally — France can hold
-# more before overreach than Belgium, Belgium can hold its small empire freely.
-colonial_overreach_ratio = {
-	value = colonial_state_count
-	divide = metropole_state_count
-	subtract = colonial_overreach_free_ratio
+# How far an empire is overextended, 0 to 1: 1 less the people at home over the
+# people in the colonies. 0 while the colonies' people don't outnumber the rest,
+# 0.5 at twice as many, and never quite 1, so nine times as many (Britain with
+# India) is bad and not hopeless. Everybody outside the colonies counts as home,
+# a territory whose people are accepted, incorporated and as well off as the
+# rest among them: it is no colony by the same test.
+colonial_overreach_degree = {
+	value = 1
+	subtract = {
+		value = total_population
+		subtract = colonial_people
+		min = 0
+		divide = {
+			value = colonial_people
+			min = 1
+		}
+	}
 	min = 0
 }
 
@@ -754,7 +769,7 @@ colonial_state_sol_qualifying_floor = {
 #
 # SCOPE: country. The bar's monthly_progress runs in journal_entry scope and
 # reaches these as `owner.colonial_stability_term_X` -- the same idiom the bar
-# already used for colonial_overreach_ratio and the acceptance counts.
+# already used for the acceptance counts.
 #
 # EDITING RULE: to retune a term, change ONLY the leaf here. Do not add a
 # number to the bar, the widget, the charts or any loc string. To add a term:
@@ -807,13 +822,10 @@ colonial_stability_term_ig_unions = {
 	}
 }
 
-# --- Imperial overreach (colonies vs metropole size) ---
+# --- Imperial overreach (people in the colonies vs people at home) ---
 colonial_stability_term_overreach = {
-	# The ratio once (it walks the states twice), scaled, then capped at 0:
-	# the same as the former `if ratio > 0` (2026-10-03 script profile).
-	value = colonial_overreach_ratio
-	multiply = colonial_overreach_per_ratio
-	max = 0
+	value = colonial_overreach_degree
+	multiply = colonial_overreach_full
 }
 
 # --- Prestige against the first country's (owner, 2026-12-28) ---
@@ -1082,7 +1094,7 @@ colonial_stability_drift_igs = {
 	add = colonial_stability_term_ig_unions
 }
 
-# Iterates states (via colonial_state_count / metropole_state_count) -- snapshotted.
+# Iterates states (via colonial_people) -- snapshotted.
 colonial_stability_drift_overreach = {
 	value = colonial_stability_term_overreach
 }
@@ -1627,10 +1639,9 @@ colonial_pillar_policies_max = 6
 colonial_pillar_domestic_min = -3.5
 colonial_pillar_domestic_max = 0
 
-# colonial_stability_term_overreach: (colonial states / other states - 1)
-# x -0.6, unbounded below. -2 is a little over four colonial states per
-# metropole state; a larger drain fills the bar. Never positive.
-colonial_pillar_overreach_min = -2
+# colonial_stability_term_overreach: colonial_overreach_full at worst. Never
+# positive.
+colonial_pillar_overreach_min = -1.5
 colonial_pillar_overreach_max = 0
 
 # colonial_stability_term_gp_*: each condemning great power -0.45 x its
@@ -2158,9 +2169,8 @@ colonial_territory_sol_population = {
 # The territory's weight on the bar's monthly change, before the monthly
 # limit: what holding it adds (positive) or takes away (negative), and so what
 # releasing it would remove. Two terms, each now less the same term without it:
-# acceptance, an average over the people overseas, and overreach (a colony
-# leaves the colonies, any other territory the metropole: metropole_state_count
-# counts every state that is not a colony). Both read the monthly figures the
+# acceptance, an average over the people overseas, and overreach (a colony's
+# people leave the colonies, any other territory's the people at home). Both read the monthly figures the
 # refresh stores on the owner, so a hover walks no states; 0 until they exist.
 colonial_territory_disp_weight = {
 	value = colonial_territory_disp_weight_acceptance
@@ -2344,58 +2354,43 @@ colonial_territory_disp_weight_overreach = {
 	if = {
 		limit = {
 			owner ?= {
-				has_variable = colonial_empire_colony_count
-				has_variable = colonial_empire_metropole_count
+				has_variable = colonial_empire_d_overreach
+				has_variable = colonial_empire_colony_people
+				has_variable = colonial_empire_home_people
 			}
 		}
-		value = owner.var:colonial_empire_colony_count
-		divide = {
-			value = owner.var:colonial_empire_metropole_count
-			min = 1
-		}
-		subtract = colonial_overreach_free_ratio
-		min = 0
-		multiply = colonial_overreach_per_ratio
+		value = owner.var:colonial_empire_d_overreach
 		subtract = colonial_territory_overreach_without
 	}
 }
 
-# The overreach term without this territory (see above). Read only behind
+# The overreach term without this territory (see above), colonial_overreach_degree
+# from the stored figures. Read only behind
 # colonial_territory_disp_weight_overreach's guard.
 colonial_territory_overreach_without = {
+	value = 1
+	subtract = {
+		value = owner.var:colonial_empire_home_people
+		subtract = state_population
+		add = colonial_territory_colony_people
+		min = 0
+		divide = {
+			value = owner.var:colonial_empire_colony_people
+			subtract = colonial_territory_colony_people
+			min = 1
+		}
+	}
+	min = 0
+	multiply = colonial_overreach_full
+}
+
+# Its people if it is a colony, else 0.
+colonial_territory_colony_people = {
 	value = 0
 	if = {
-		limit = {
-			is_overseas_colonial_state = yes
-			owner ?= {
-				has_variable = colonial_empire_colony_count
-				has_variable = colonial_empire_metropole_count
-			}
-		}
-		value = owner.var:colonial_empire_colony_count
-		subtract = 1
-		divide = {
-			value = owner.var:colonial_empire_metropole_count
-			min = 1
-		}
+		limit = { is_overseas_colonial_state = yes }
+		value = state_population
 	}
-	else_if = {
-		limit = {
-			owner ?= {
-				has_variable = colonial_empire_colony_count
-				has_variable = colonial_empire_metropole_count
-			}
-		}
-		value = owner.var:colonial_empire_colony_count
-		divide = {
-			value = owner.var:colonial_empire_metropole_count
-			subtract = 1
-			min = 1
-		}
-	}
-	subtract = colonial_overreach_free_ratio
-	min = 0
-	multiply = colonial_overreach_per_ratio
 }
 
 # 1 when the signal or the test holds, else 0.
@@ -2591,7 +2586,7 @@ colonial_bloc_disp_colony = {
 # The bloc's weight on the bar's monthly change, as
 # colonial_territory_disp_weight is one territory's: the acceptance and the
 # overreach term now, less each without the bloc (its
-# colonies leave the colonies, its other states the metropole). Exact, not a
+# colonies' people leave the colonies, its other people home). Exact, not a
 # sum of each state's own overreach change, which would miscount a bloc of
 # several colonies.
 colonial_bloc_disp_weight = {
@@ -2632,21 +2627,15 @@ colonial_bloc_disp_weight_overreach = {
 	value = colonial_territory_disp_weight_overreach
 	if = {
 		limit = {
-			has_variable = colonial_bloc_colonies
-			has_variable = colonial_bloc_others
+			has_variable = colonial_bloc_colony_people
+			has_variable = colonial_bloc_population
 			owner ?= {
-				has_variable = colonial_empire_colony_count
-				has_variable = colonial_empire_metropole_count
+				has_variable = colonial_empire_d_overreach
+				has_variable = colonial_empire_colony_people
+				has_variable = colonial_empire_home_people
 			}
 		}
-		value = owner.var:colonial_empire_colony_count
-		divide = {
-			value = owner.var:colonial_empire_metropole_count
-			min = 1
-		}
-		subtract = colonial_overreach_free_ratio
-		min = 0
-		multiply = colonial_overreach_per_ratio
+		value = owner.var:colonial_empire_d_overreach
 		subtract = colonial_bloc_overreach_without
 	}
 }
@@ -2654,17 +2643,20 @@ colonial_bloc_disp_weight_overreach = {
 # The overreach term without the bloc. Read only behind
 # colonial_bloc_disp_weight_overreach's guard.
 colonial_bloc_overreach_without = {
-	value = owner.var:colonial_empire_colony_count
-	subtract = var:colonial_bloc_colonies
-	min = 0
-	divide = {
-		value = owner.var:colonial_empire_metropole_count
-		subtract = var:colonial_bloc_others
-		min = 1
+	value = 1
+	subtract = {
+		value = owner.var:colonial_empire_home_people
+		subtract = var:colonial_bloc_population
+		add = var:colonial_bloc_colony_people
+		min = 0
+		divide = {
+			value = owner.var:colonial_empire_colony_people
+			subtract = var:colonial_bloc_colony_people
+			min = 1
+		}
 	}
-	subtract = colonial_overreach_free_ratio
 	min = 0
-	multiply = colonial_overreach_per_ratio
+	multiply = colonial_overreach_full
 }
 
 # SCOPE: country. Whether the list holds a row yet (colonial_empire_blocs,

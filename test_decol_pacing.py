@@ -76,9 +76,9 @@ class TestPacingModel(unittest.TestCase):
         """Owner, 2026-12-28. The programmes and the rest at +0.65 a month in every case."""
         self.assertEqual(self._kept(28, 17, 1.0, other=0.65)[40], 28)
         self.assertLessEqual(self._kept(7, 4, 0.05, other=0.65)[30], 1)
-        # An empire as large and as unaccepted as Britain's of 1952: 44 territories beside 20 states at
-        # home, 40 of them 0.6 of the way down to 0
-        first, second, third = (self._kept(44, 40, share, other=0.65, people=0.6, metropole=20)
+        # An empire as large and as unaccepted as Britain's of 1952: 44 territories, the people at home as
+        # many as 26 of them, 40 of them 0.6 of the way down to 0
+        first, second, third = (self._kept(44, 40, share, other=0.65, people=0.6, home=26)
                                 for share in (1.0, 0.6, 0.35))
         self.assertGreaterEqual(first[40], 40)
         self.assertGreater(first[40], second[40] + 10)
@@ -95,13 +95,13 @@ class TestPacingModel(unittest.TestCase):
     def test_acceptance_does_not_count_colonies(self):
         """Owner, 2027-01-01: an empire's size counts through overextension alone. France's 27 well accepted colonies gave
         +13.5 a month."""
-        def change(held, accepted, metropole=None):
-            p = self.sim.Params.from_script(share=0.5, people=0.5, accepted=accepted, metropole=metropole)
+        def change(held, accepted, home=None):
+            p = self.sim.Params.from_script(share=0.5, people=0.5, accepted=accepted, home=home)
             return p.uncapped(held, 0 if accepted else held)
         for accepted in (0.0, 0.5, 1.0):
             self.assertAlmostEqual(change(5, accepted), change(50, accepted))
         self.assertAlmostEqual(change(27, 1.0), 1)
-        self.assertLess(change(50, 1.0, metropole=20), change(20, 1.0, metropole=20))
+        self.assertLess(change(50, 1.0, home=20), change(20, 1.0, home=20))
 
     def test_the_prestige_line_reads_the_script(self):
         values = _read("common/script_values/colonial_empire_values.txt")

@@ -390,7 +390,7 @@
  je_colonial_empire_drift_laws_tt_ours:0 "#header Laws, technologies and events#!\nWhat our laws, some technologies and the modifiers recent events left behind add or take away. Hover the stability bar for each source."
  je_colonial_empire_drift_laws_tt_theirs:0 "#header Laws, technologies and events#!\nWhat the country's laws, some technologies and the modifiers recent events left behind add or take away."
  je_colonial_empire_drift_overreach:0 "[concept_colonial_overreach]"
- je_colonial_empire_drift_overreach_tt:0 "Holding more colonies than the metropole can support."
+ je_colonial_empire_drift_overreach_tt:0 "Holding colonies with more people than live at home."
  je_colonial_empire_drift_policies:0 "Programs"
  je_colonial_empire_drift_policies_tt:0 "[SelectLocalization( Country.IsLocalPlayer, 'je_colonial_empire_drift_policies_tt_ours', 'je_colonial_empire_drift_policies_tt_theirs' )]"
  je_colonial_empire_drift_policies_tt_ours:0 "What our running programs add, each shown on its row under Colonial Programs."

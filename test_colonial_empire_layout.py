@@ -1395,6 +1395,20 @@ class AcceptanceByStateTest(unittest.TestCase):
         self.assertIn("colonial_state_overseas_territory = yes", _block(triggers, "colonial_state_high_acceptance"))
         self.assertIn("limit = { colonial_state_overseas_territory = yes }", _block(self.values, "colonial_overseas_people"))
 
+    def test_overreach_weighs_people_not_states(self):
+        """Owner, 2027-01-01: Texas and Rhode Island are one state each. Nothing until the colonies' people outnumber the
+        people at home; a territory's own weight takes its people out of the same quotient."""
+        term = " ".join(_block(self.values, "colonial_overreach_degree").split())
+        self.assertIn("value = 1 subtract = { value = total_population subtract = colonial_people min = 0 divide = { value = "
+                      "colonial_people min = 1 } } min = 0", term)
+        for value, people in (("colonial_territory_overreach_without", "colonial_territory_colony_people"),
+                              ("colonial_bloc_overreach_without", "var:colonial_bloc_colony_people")):
+            with self.subTest(value=value):
+                body = " ".join(_block(self.values, value).split())
+                self.assertIn(f"divide = {{ value = owner.var:colonial_empire_colony_people subtract = {people} min = 1 }}", body)
+                self.assertIn(f"add = {people} min = 0", body)
+                self.assertIn("min = 0 multiply = colonial_overreach_full", body)
+
     def test_the_people_overseas_are_stored_before_the_rows_read_them(self):
         refresh = _block(_read(DISPLAY), "colonial_empire_refresh_display")
         stored = refresh.index("name = colonial_empire_overseas_people value = colonial_overseas_people")

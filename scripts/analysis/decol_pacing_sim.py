@@ -26,8 +26,8 @@ territory; Fight is a war that the rebels win half the time. The limit of three 
 With --share the bar isn't pressed all the way down but moves by its own terms (owner, 2026-12-28): the prestige term
 at that share of the first country's prestige, the acceptance term averaged over the territories held (since
 2027-01-01, each of the same size: a severely unaccepted one at --people, how far below 40 its people are as a share
-of 40; any other at --accepted, how far from 60 to 80 they are), overextension against --metropole states that are no
-colonies, and --other for the rest (programmes, laws, interest groups, condemnation), clamped to the monthly cap. Sixty
+of 40; any other at --accepted, how far from 60 to 80 they are), overextension against the people of --home such
+territories at home, and --other for the rest (programmes, laws, interest groups, condemnation), clamped to the monthly cap. Sixty
 months at 100 end the entry. This is the model the prestige term was set with: an empire at 1 mostly stays, one at
 0.05 mostly goes. It leaves out the AI's Planned Full Decolonization unless --planned-at is given.
 
@@ -83,13 +83,12 @@ class Params:
     programmes: float = 0.0  # the part of `other` the programmes give, gone once the entry has ended
     people: float = 0.45  # how unaccepted a severely unaccepted territory's people are: 1 at 0, nothing at 40
     accepted: float = 0.0  # how accepted every other territory's people are: nothing at 60, 1 at 80
-    metropole: int | None = None  # metropole_state_count; None leaves overextension out
+    home: float | None = None  # the people at home, in territories' worth; None leaves overextension out
     prestige_gain: float = 2.0  # colonial_prestige_gain
     prestige_loss: float = -2.0  # colonial_prestige_loss
     low_acceptance: float = -2.0  # colonial_low_acceptance_full
     high_acceptance: float = 1.0  # colonial_high_acceptance_full
-    overreach: float = -0.6  # colonial_overreach_per_ratio
-    overreach_free: float = 1.0  # colonial_overreach_free_ratio
+    overreach: float = -1.5  # colonial_overreach_full
     secured_months: int = 60  # months at 100 that end the entry
 
     def uncapped(self, held: int, held_pressured: int) -> float:
@@ -99,8 +98,8 @@ class Params:
         if held:
             total += self.low_acceptance * self.people * held_pressured / held
             total += self.high_acceptance * self.accepted * (held - held_pressured) / held
-        if self.metropole is not None:
-            total += self.overreach * max(0.0, held / max(self.metropole, 1) - self.overreach_free)
+        if self.home is not None and held:
+            total += self.overreach * max(0.0, 1 - self.home / held)
         return total
 
     def drift(self, held: int, held_pressured: int) -> float:
@@ -120,8 +119,7 @@ class Params:
         p.prestige_loss = _script_value(bar, "colonial_prestige_loss")
         p.low_acceptance = _script_value(bar, "colonial_low_acceptance_full")
         p.high_acceptance = _script_value(bar, "colonial_high_acceptance_full")
-        p.overreach = _script_value(bar, "colonial_overreach_per_ratio")
-        p.overreach_free = _script_value(bar, "colonial_overreach_free_ratio")
+        p.overreach = _script_value(bar, "colonial_overreach_full")
         pace = "common/script_values/decol_pacing_values.txt"
         p.wave_size = int(_script_value(pace, "decol_wave_size"))
         p.wave_more_days = int(_script_value(pace, "decol_wave_more_days"))
@@ -271,11 +269,11 @@ def main() -> None:
                                                                "unaccepted territory are, at most 1")
     ap.add_argument("--accepted", type=float, default=0.0, help="with --share: how accepted every other territory's "
                                                                 "people are, from 0 at 60 to 1 at 80")
-    ap.add_argument("--metropole", type=int, default=None, help="with --share: the states that are no colonies, for "
-                                                                "overextension (left out without it)")
+    ap.add_argument("--home", type=float, default=None, help="with --share: the people at home, as so many territories' "
+                                                             "worth, for overextension (left out without it)")
     a = ap.parse_args()
     p = Params.from_script(before=a.before, share=a.share, other=a.other, people=a.people,
-                           programmes=a.programmes, accepted=a.accepted, metropole=a.metropole)
+                           programmes=a.programmes, accepted=a.accepted, home=a.home)
     s = summarize(p, a.territories, a.pressured, a.runs, planned_at_year=a.planned_at)
     print(f"{'before' if a.before else 'after'}: {a.territories} territories, {a.pressured} severely unaccepted, "
           f"{s['runs']} runs")

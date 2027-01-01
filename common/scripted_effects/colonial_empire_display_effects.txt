@@ -233,9 +233,11 @@ colonial_empire_refresh_display = {
 			}
 		}
 		set_variable = { name = colonial_empire_colony_count value = te_jmap_ce_colony_count }
-		# And every other state of ours, the overreach ratio's denominator: the
-		# territory list's per-territory weight reads the two counts.
-		set_variable = { name = colonial_empire_metropole_count value = metropole_state_count }
+		# The people in those colonies and everybody else, what overreach is worked
+		# out from: the territory list's per-territory weight reads the two.
+		set_variable = { name = colonial_empire_colony_people value = te_jmap_ce_colony_people }
+		set_variable = { name = colonial_empire_home_people value = total_population }
+		change_variable = { name = colonial_empire_home_people subtract = var:colonial_empire_colony_people }
 		set_variable = { name = colonial_empire_subject_count value = colonial_subject_count }
 		set_variable = { name = colonial_empire_eligible_count value = colonial_eligible_state_count }
 
@@ -421,7 +423,7 @@ colonial_bloc_clear_state = {
 	remove_variable = colonial_bloc_primary
 	remove_variable = colonial_bloc_sol
 	remove_variable = colonial_bloc_colonies
-	remove_variable = colonial_bloc_others
+	remove_variable = colonial_bloc_colony_people
 	remove_variable = colonial_bloc_indigenous
 	remove_variable = colonial_bloc_disparity
 	remove_variable = colonial_bloc_unincorporated
@@ -453,7 +455,7 @@ colonial_bloc_seed_here = {
 	set_variable = { name = colonial_bloc_primary value = 0 }
 	set_variable = { name = colonial_bloc_sol value = 0 }
 	set_variable = { name = colonial_bloc_colonies value = 0 }
-	set_variable = { name = colonial_bloc_others value = 0 }
+	set_variable = { name = colonial_bloc_colony_people value = 0 }
 	set_variable = { name = colonial_bloc_indigenous value = 0 }
 	set_variable = { name = colonial_bloc_disparity value = 0 }
 	set_variable = { name = colonial_bloc_unincorporated value = 0 }
@@ -498,9 +500,7 @@ colonial_bloc_add_member = {
 		if = {
 			limit = { local_var:colonial_bloc_m_colony > 0 }
 			change_variable = { name = colonial_bloc_colonies add = 1 }
-		}
-		else = {
-			change_variable = { name = colonial_bloc_others add = 1 }
+			change_variable = { name = colonial_bloc_colony_people add = local_var:colonial_bloc_m_pop }
 		}
 		if = {
 			limit = { local_var:colonial_bloc_m_indigenous > 0 }
