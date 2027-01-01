@@ -6,8 +6,8 @@ Where the main mod's systems stand on January 1, 2026. The script is
 
 Records are set while history loads, before a country's journal entries open. What needs the finished world (buildings,
 modifiers, which land is overseas) waits for the campaign to open, and expected living standards for February's figures.
-`TE_SELF_CHECK` lines named `modern_start_un`, `_climate`, `_space` and `_empires` are written in March 2026,
-`_emissions` in April and `_expectations` in October. Each system stays off when its game rule is off.
+`TE_SELF_CHECK` lines named `modern_start_un`, `_food_reserve`, `_climate`, `_space` and `_empires` are written in March 2026,
+`_emissions` in April, `_expectations` in October and `_development_fund` in January 2027. Each system stays off when its game rule is off.
 
 ## United Nations
 
@@ -23,9 +23,47 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
 - **Conventions:** the fourteen of the main mod's that are in force, each binding who had joined by January 1, 2026
   (`un_conventions.csv` has the lists and sources). A country that had given notice and was out within weeks counts as out:
   the United States from the Paris Agreement and the WHO, and Argentina from the WHO.
-- **Left out:** the ban on anti-satellite tests, the space settlement and seabed conservation conventions, the standing force
-  and the World Food Reserve don't exist. The declaration against colonialism of 1960 does, but in the main mod it stirs up
+- **World Food Reserve:** in force. In the main mod it holds no grain: members pledge some of theirs, and a new aid mission draws on the
+  pledges. That is the World Food Programme, founded in 1961 on voluntary contributions [17], with its International Emergency Food
+  Reserve, which one speaker at the WFP's committee said "is not like a bank" [18]. A shared world reserve, as the FAO proposed in the 1940s, was never
+  set up. While it stands, hunger counts for the UN's delivery: +3 while under 0.5% of the members' people live in
+  famine, down to -10 at 5%. In the thirty-seventh test game it was 0.006% in December 2026. Hardly anyone could pledge: one member held 500 units of grain.
+- **World Development Fund:** in force, on voluntary gifts alone, as the charter is unreformed. See below.
+- **Left out:** the ban on anti-satellite tests, the space settlement and seabed conservation conventions and the standing force
+  don't exist. The declaration against colonialism of 1960 does, but in the main mod it stirs up
   colonies and weakens their owners.
+
+### The World Development Fund
+
+Under the unreformed charter the main mod's Fund pays out what members choose to give, to members below a tenth of the average GDP per
+head. That is the UN Development Programme with its Capital Development Fund [19], and the World Bank's fund for 78 poor countries, whose donors pledged 23.7
+billion dollars in its last round [20]. Without the Fund nobody can give UN development aid, as the main mod opens that only once it stands.
+
+**The gifts may be too large. Not played yet.** From the save of December 1, 2026 of the thirty-seventh test game, and the main mod's rules for
+what the AI gives:
+
+| | |
+|---|---|
+| Members below the line of £0.41 a head | 32, with 393 million people |
+| Their output a year | 88M, 0.26% of the members' |
+| Members whose AI would give | 60 |
+| If each gives Token (0.0625% of GDP) | 296,000 a week, 17% of the receivers' output |
+| At the size each would settle at, before debt holds any back | 446,000 a week, 26% (Congo 30%, North Korea 46%, Sudan 15%) |
+
+The cause is the main mod's rule, not this start's figures. A gift is a share of the *giver's* GDP, nothing compares the sum with what the
+receivers make, and the line is a fixed tenth of the average. In a world as unequal as today's that line leaves so little output under it
+that even Token gifts are large. So no limit is set here. **Suggested to the main mod:** while a year's grants would be over about 5% of the
+receivers' GDP, raise the line until they aren't. No money is lost, and it reaches more of the poor, as the real fund does:
+
+| Line, of the average | Members | People | Settled gifts, of their GDP |
+|---|---|---|---|
+| a tenth (now) | 32 | 393M | 26% |
+| 15% | 44 | 574M | 12% |
+| a fifth | 54 | 886M | 5.6% |
+| a quarter | 61 | 981M | 4.6% |
+
+`TE_MODERN_START development fund` lines give a week's grants and their share of the receivers' GDP every three months, and in January 2027 each
+receiver's own. The self-check calls more than 10% broken; that limit is a judgment, not a sourced figure.
 
 ## Climate
 
@@ -172,3 +210,7 @@ each route.
 14. Wikipedia: https://en.wikipedia.org/wiki/Treaty_of_Guarantee_(1960)
 15. Defense One: https://www.defenseone.com/ideas/2017/02/mapped-americas-collective-defense-agreements/135114/
 16. Prime Minister of Australia: https://www.pm.gov.au/media/alliance-papua-new-guinea-enters-force
+17. FAO: https://www.fao.org/4/p4228e/P4228E14.htm
+18. FAO: https://www.fao.org/4/AK662E/ak662E28.htm
+19. UNCDF: https://www.uncdf.org/history
+20. World Bank: https://www.worldbank.org/en/news/press-release/2024/12/05/donors-and-world-bank-group-boost-IDA-development
