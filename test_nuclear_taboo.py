@@ -1265,7 +1265,8 @@ class TestArmsControl(unittest.TestCase):
                     "nuclear_arms_limitation_effects_desc", "nuclear_arms_limitation_article_short_desc",
                     "nd_taboo_arms_party_tt", "nd_taboo_arms_quantity_tt", "nd_taboo_ai_arms_base",
                     "nd_taboo_ai_arms_militarist", "nd_taboo_arms_other_party_tt", "nd_taboo_ai_arms_growth",
-                    "nd_taboo_ai_arms_parity", "nd_taboo_arsenal_treaty"):
+                    "nd_taboo_ai_arms_parity", "nd_taboo_ai_arms_lopsided", "nd_taboo_ai_arms_unfinished",
+                    "nd_taboo_arsenal_treaty"):
             self.assertIn(key, keys, key)
 
 

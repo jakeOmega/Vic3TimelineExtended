@@ -29,6 +29,29 @@ class RarelyUsedSystems(unittest.TestCase):
         article = flat("common/treaty_articles/117_nuclear_arms_limitation.txt")
         self.assertIn("NOT = { has_variable = nd_treaty_ceiling }", block(article, "evaluation_chance"))
 
+    def test_a_large_arsenal_is_not_cut_for_a_small_one(self):
+        values = flat("common/script_values/nuclear_taboo_values.txt")
+        number = {k: float(v) for k, v in re.findall(r"(nd_taboo_arms_ai_\w+) = (-?[\d.]+)", values)}
+
+        def score(ours, theirs, rival=False):
+            weighed = theirs * (number["nd_taboo_arms_ai_rival_factor"] if rival else 1)
+            share = weighed / (ours * number["nd_taboo_arms_ai_peer_share"])
+            return max(0, 1 - share) * number["nd_taboo_arms_ai_lopsided_weight"]
+
+        most = (number["nd_taboo_arms_ai_base"] + number["nd_taboo_arms_ai_burden_weight"]
+                + 50 * number["nd_taboo_arms_ai_taboo_weight"])
+        self.assertLess(most + score(123, 8), 0)  # the United States and Britain, 2026
+        self.assertEqual(score(123, 62), 0)
+        self.assertEqual(score(123, 31, rival=True), 0)
+        article = block(flat("common/treaty_articles/117_nuclear_arms_limitation.txt"), "inherent_accept_score")
+        self.assertIn("value = nd_taboo_ai_arms_lopsided_value", article)
+        self.assertIn("nd_stockpile > var:nd_treaty_ceiling", article)
+        whole = flat("common/treaty_articles/117_nuclear_arms_limitation.txt")
+        self.assertIn("limit = { has_variable = nd_treaty_ceiling } min = var:nd_treaty_ceiling",
+                      block(whole, "quantity_input_value"))
+        lopsided = block(values, "nd_taboo_ai_arms_lopsided_value")
+        self.assertIn("limit = { nd_taboo_arms_cut_value > 0 }", lopsided)
+
     def test_a_mandated_ai_turns_to_its_war(self):
         create = block(flat("common/scripted_effects/un_mandate_effects.txt"), "un_mandate_create")
         self.assertLess(create.index("name = un_mandate_current"), create.index("set_strategy = ai_strategy_un_mandate"))

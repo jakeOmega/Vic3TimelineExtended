@@ -97,6 +97,12 @@ nuclear_arms_limitation = {  # REVIEWED 2026-11-03 (involvement): a shared ceili
 			value = nd_taboo_arms_larger_arsenal_value
 			multiply = nd_taboo_arms_ai_share
 			ceiling = yes
+			# Under a ceiling already, the AI asks for no lower one: each pick is three quarters of what is left, so
+			# treaty after treaty would run an arsenal down (the United States, 2026: 93, then 77).
+			if = {
+				limit = { has_variable = nd_treaty_ceiling }
+				min = var:nd_treaty_ceiling
+			}
 			min = 1
 			max = nd_taboo_arms_quantity_cap_value
 		}
@@ -140,6 +146,28 @@ nuclear_arms_limitation = {  # REVIEWED 2026-11-03 (involvement): a shared ceili
 				add = {
 					desc = "nd_taboo_ai_arms_parity"
 					value = nd_taboo_ai_arms_parity_value
+				}
+			}
+			# Both sides of every offer are scored here, the proposer's too.
+			if = {
+				limit = { nd_taboo_ai_arms_lopsided_value < 0 }
+				add = {
+					desc = "nd_taboo_ai_arms_lopsided"
+					value = nd_taboo_ai_arms_lopsided_value
+				}
+			}
+			# evaluation_chance does not hold every second treaty: two countries under a ceiling signed a lower one in a
+			# 2026 game (perhaps a renegotiation), so a second cut is held here as well.
+			if = {
+				limit = {
+					has_variable = nd_treaty_ceiling
+					nd_stockpile > var:nd_treaty_ceiling
+					exists = scope:article.input_quantity
+					scope:article.input_quantity < var:nd_treaty_ceiling
+				}
+				add = {
+					desc = "nd_taboo_ai_arms_unfinished"
+					value = nd_taboo_arms_ai_unfinished
 				}
 			}
 		}
