@@ -40,11 +40,16 @@ te_ecw_found_south_korea = {
 te_ecw_found_north_korea = {
 	if = {
 		limit = { is_subject_of = c:RUS }
+		set_variable = { name = te_ls_north_output value = gdp }
 		make_independent = yes
 		te_enact_law_checked = { LAW = law_type:law_single_party_state AS = te_enact_law }
 		te_enact_law_checked = { LAW = law_type:law_command_economy AS = te_enact_law_2 }
 		te_ecw_seat_ruler = { WHO = te_late_start_NKO_il_sung_kim }
 		trigger_event = { id = te_ecw.62 days = 1 }
+		# It has left Moscow's market, and sells there by treaty (te_ls_north_trade.txt)
+		trigger_event = { id = te_ls_north.1 days = 7 }
+		trigger_event = { id = te_ls_north.2 days = 60 }
+		trigger_event = { id = te_ls_north.3 days = 365 }
 		te_ls_hear = { EVENT = te_ls_told.14 WHAT = news }
 	}
 }

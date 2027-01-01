@@ -97,6 +97,8 @@ at 47.5 two months later, but that was in 1946, before it had built an industry 
 fertilizer, copper, sulfur and iron that Canada can't use, within what the two markets let a treaty move. The sizes are looked at
 again every two weeks at first, then every three months, for ten years.
 
+- **North Korea sells to the Soviet Union in the same way** (`cold_war_method.md`, "Trade in the bloc"). The treaties are written by
+  `te_ls_contract` in `te_ls_contracts.txt`, which takes the good, the buyer, the treaty's name and the smallest order.
 - **Why America and not Britain:** a goods treaty overseas takes ships, about 0.3 for each unit of oil in the saves of 1965. 20,000
   oil a week would need some 6,000, and Canada makes 180. Across a land border it takes none.
 - **History:** in early 1950 the United States took three fifths of Canada's exports and Britain about a fifth. The pipeline from Alberta to

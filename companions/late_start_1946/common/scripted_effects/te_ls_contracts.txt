@@ -1,0 +1,120 @@
+﻿# What a country can't use goes to a neighbor by treaty: Canada's to the United States (te_ls_canada.txt), North Korea's to the Soviet
+# Union (te_ls_north_trade.txt). A country that leaves its overlord's market loses its buyers there in a day, and no pact keeps it in
+# (docs/independence_method.md). Across a land border such a treaty takes no ships. goods_transfer is a sale: the seller's
+# treasury buys at home and is paid the buyer's price.
+
+# Country scope, the seller. WITH: the buyer's tag. NAME: the treaty's. LEAST: the smallest order, and the smallest change, worth a treaty.
+# The order grows by nine tenths of what is still left over and shrinks if the seller runs short, within nine tenths of what both
+# markets let a treaty move: create_treaty signs more than that, and the game then freezes it
+te_ls_contract = {
+	save_scope_as = te_ls_seller
+	set_variable = {
+		name = te_ls_contract_now
+		value = {
+			value = 0
+			every_scope_treaty = {
+				limit = { te_ls_is_contract_for = { GOOD = $GOOD$ WITH = $WITH$ } }
+				every_scope_article = {
+					limit = { has_type = goods_transfer }
+					add = input_quantity
+				}
+			}
+		}
+	}
+	set_variable = {
+		name = te_ls_contract_want
+		value = {
+			value = 0
+			market ?= {
+				mg:$GOOD$ ?= {
+					add = market_goods_sell_orders
+					subtract = market_goods_buy_orders
+				}
+			}
+			multiply = 0.9
+			add = var:te_ls_contract_now
+			max = {
+				value = 0
+				market ?= {
+					mg:$GOOD$ ?= {
+						add = market_export_cap
+						subtract = treaty_exports
+					}
+				}
+				add = var:te_ls_contract_now
+				multiply = 0.9
+			}
+			max = {
+				value = 0
+				c:$WITH$.market ?= {
+					mg:$GOOD$ ?= {
+						add = market_import_cap
+						subtract = treaty_imports
+					}
+				}
+				add = var:te_ls_contract_now
+				multiply = 0.9
+			}
+			min = 0
+			round = yes
+		}
+	}
+	# A new treaty only for a change worth it: a fifth of the order, and LEAST at least
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					var:te_ls_contract_want >= { value = var:te_ls_contract_now add = $LEAST$ }
+					var:te_ls_contract_want >= { value = var:te_ls_contract_now multiply = 1.2 }
+				}
+				AND = {
+					var:te_ls_contract_want <= { value = var:te_ls_contract_now subtract = $LEAST$ }
+					var:te_ls_contract_want <= { value = var:te_ls_contract_now multiply = 0.8 }
+				}
+			}
+		}
+		random_scope_treaty = {
+			limit = { te_ls_is_contract_for = { GOOD = $GOOD$ WITH = $WITH$ } }
+			withdraw = { country = scope:te_ls_seller }
+		}
+		if = {
+			limit = { var:te_ls_contract_want >= $LEAST$ }
+			create_treaty = {
+				name = $NAME$
+				first_country = scope:te_ls_seller
+				second_country = c:$WITH$
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{
+						article = goods_transfer
+						source_country = scope:te_ls_seller
+						target_country = c:$WITH$
+						inputs = {
+							{ goods = g:$GOOD$ }
+							{ quantity = var:te_ls_contract_want }
+						}
+					}
+				}
+			}
+		}
+		debug_log = "TE_LATE_START [THIS.GetCountry.GetTagName] sells $WITH$ $GOOD$ [THIS.Var('te_ls_contract_want').GetValue|0] a week (was [THIS.Var('te_ls_contract_now').GetValue|0]) date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	remove_variable = te_ls_contract_now
+	remove_variable = te_ls_contract_want
+}
+
+# Country scope, the seller: how many such treaties it has WITH the buyer, in te_ls_contracts, which the caller removes
+te_ls_count_contracts = {
+	save_scope_as = te_ls_seller
+	set_variable = {
+		name = te_ls_contracts
+		value = {
+			value = 0
+			every_scope_treaty = {
+				limit = { te_ls_is_contract = { WITH = $WITH$ } }
+				add = 1
+			}
+		}
+	}
+}
