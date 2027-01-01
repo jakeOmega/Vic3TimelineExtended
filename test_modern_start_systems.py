@@ -115,6 +115,11 @@ class ModernStartSystemsTest(unittest.TestCase):
         treaties = read(MOD / "common/history/treaties/te_modern_start_treaties_transit.txt")
         self.assertEqual(sum(map(len, rows.values())), treaties.count("article = transit_rights"))
 
+    def test_players_see_the_security_council_from_the_first_day(self):
+        self.assertIn("set_variable = un_permanent_member_modifier_on", self.effects)
+        self.assertRegex(block(self.effects, "te_modern_start_systems_opening"),
+                         r"limit = \{ te_united_nations_on = yes \}\s+un_p5_display_refresh = yes")
+
     def test_the_three_canals_are_open(self):
         """An artificial strait opens only with its building, and only its owner may hold the land on both sides."""
         canals = read(MOD / "common/history/buildings/te_modern_start_canals.txt")
