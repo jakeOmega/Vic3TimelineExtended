@@ -43,7 +43,9 @@ What is in it:
   `data/industry.csv` ([docs/industry_method.md](docs/industry_method.md)), for placing them
   ([docs/economy_method.md](docs/economy_method.md)). Why China makes half its real part of the world's electricity:
   [docs/china_electricity.md](docs/china_electricity.md).
-- Why many countries' GDP falls while the world's grows: [docs/growth_by_country.md](docs/growth_by_country.md).
+- Why many countries' GDP falls while the world's grows: [docs/growth_by_country.md](docs/growth_by_country.md),
+  and why output jumps in December 2027: [docs/company_prosperity.md](docs/company_prosperity.md).
+- What drives growth from 2027 to 2031, and why so many people are out of work by then: [docs/long_run_growth.md](docs/long_run_growth.md).
 - **Landmarks:** the 74 monuments and wonders that stood that day, from the Eiffel Tower to CERN, with the main mod's Grand Monuments
   and what museums abroad hold (`data/landmarks/`, written by `tools/build_landmarks.py`, which runs at any time
   without game files; [docs/landmarks_method.md](docs/landmarks_method.md)).
