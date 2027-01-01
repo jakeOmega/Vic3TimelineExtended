@@ -57,6 +57,14 @@ te_io_msg_expelled = {
 	color = bad
 }
 
+# A fellow member has moved to expel us.
+te_io_msg_expel_moved = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
 # We laid an embargo on a fellow member, whose organization expels for it.
 te_io_msg_turned = {
 	type = country
