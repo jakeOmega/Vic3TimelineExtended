@@ -593,7 +593,7 @@ te_io_pick_sgui = {
 					}
 				}
 			}
-			# A cause, the Red Cross, a joint project and shared intelligence stand alone: any other purpose puts them away.
+			# A cause, the Red Cross, a joint project, shared intelligence and a space agency stand alone: any other purpose puts them away.
 			if = {
 				limit = {
 					scope:op > 10
@@ -603,6 +603,7 @@ te_io_pick_sgui = {
 				te_io_rc_unpick = yes
 				te_io_jp_unpick = yes
 				te_io_var_forget = { N = te_io_pk_9 }
+				te_io_var_forget = { N = te_io_pk_10 }
 			}
 			if = {
 				limit = { scope:op = 11 }
@@ -635,6 +636,18 @@ te_io_pick_sgui = {
 			else_if = {
 				limit = { scope:op = 19 }
 				te_io_si_pick = yes
+			}
+			else_if = {
+				limit = { scope:op = 20 }
+				te_io_sa_pick = yes
+			}
+			else_if = {
+				limit = { scope:op = 81 }
+				te_io_var_forget = { N = te_io_sa_k }
+			}
+			else_if = {
+				limit = { scope:op = 82 }
+				set_variable = { name = te_io_sa_k value = 2 }
 			}
 			else_if = {
 				limit = { scope:op = 71 }
@@ -1001,6 +1014,7 @@ te_io_found_sgui = {
 		te_io_btn_relief = yes
 		te_io_btn_joint = yes
 		te_io_btn_intel = yes
+		te_io_btn_agency = yes
 		custom_tooltip = {
 			text = te_io_need_may_sit
 			te_io_may_sit = yes

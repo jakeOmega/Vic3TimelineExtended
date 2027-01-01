@@ -289,7 +289,9 @@ class AiAndPanelTest(unittest.TestCase):
         for mission in ("earth_orbit", "moon", "mars", "solar", "deep_space", "interstellar", "current", "now"):
             with self.subTest(mission=mission):
                 bill = _flat(_block(values, f"sr_ai_mission_bill_{mission}"))
-                self.assertRegex(bill, r"^value = \w+ multiply = sr_ai_program_throughput_(un)?funded "
+                # A shared space agency's host pays its part of the missions', and all of its colonies'.
+                part = "multiply = te_io_sa_own_part " if mission in ("earth_orbit", "current", "now") else ""
+                self.assertRegex(bill, rf"^value = \w+ multiply = sr_ai_program_throughput_(un)?funded {part}"
                                        r"add = sr_ccost_lc_now multiply = sr_launch_capacity_unit_price$")
 
     def test_the_panel_shows_the_upkeep_in_launch_capacity(self):

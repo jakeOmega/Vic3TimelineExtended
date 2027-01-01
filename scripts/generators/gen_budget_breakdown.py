@@ -1,4 +1,4 @@
-"""Generate the Budget breakdown's category values, charts and legend.
+﻿"""Generate the Budget breakdown's category values, charts and legend.
 
 Run explicitly after changing this catalogue or adding an institution. No save
 state or refresh effect: the panel evaluates current country data on demand.
@@ -87,7 +87,7 @@ SOURCES = {
         # is listed with the space programmes rather than in a category of
         # its own (a new category adds a row to every Breakdown and
         # regenerates the charts).
-        "space": ("Space Race", ("we_se_debris_clearance", "te_antarctic_station_upkeep", "ste_space_colony_national_cost",
+        "space": ("Space Race", ("we_se_debris_clearance", "te_antarctic_station_upkeep", "ste_space_colony_national_cost", "te_io_mod_sam",
                             "re_orbit_laser_sweep_cost")),
         "drugs": ("Drug Shortage Response", ("drugs_shortage_spending",)),
         "family": ("Family Policy", (
@@ -120,6 +120,7 @@ SOURCES = {
         "reserve": ("Strategic Reserve Sales", ("st_res_sell_profit_modifier",)),
         "war_tax": ("War Profit Tax", ("war_profit_tax_modifier",)),
         "tax_code": ("Spectrum Auctions", ("te_tax_spectrum_auction_proceeds",)),
+        "space_agency": ("Space Agency Repayments", ("te_io_mod_sah",)),
         "colony_exports": ("Colony Exports", ("sr_offworld_exports",)),
         "pension_reform": ("Pension Reform", ("te_demog_wave_pension_cut_income", "te_demog_wave_contributions_income")),
     },
