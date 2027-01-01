@@ -3273,6 +3273,49 @@ te_party_split_notice = {
 	color = neutral
 }
 
+# War Aid (te_wa_effects.txt)
+te_wa_stopping_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_wa_over_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_wa_enemy_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_wa_thanks_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_wa_owed_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_wa_debt_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}
+
 # Grand Monuments: Build Missing Levels queued more on the opportunity's site, and the
 # same site stopped short with nothing queued (gm_com_monthly; scope:gm_com_auto_site).
 gm_com_topped_up_notice = {

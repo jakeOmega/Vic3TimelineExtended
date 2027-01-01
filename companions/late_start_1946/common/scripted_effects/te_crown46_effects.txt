@@ -68,6 +68,8 @@ te_crown46_goes_abroad = {
 te_crown46_king_comes_home = {
 	custom_tooltip = te_crown46_tt_king_comes_home
 	hidden_effect = {
+		# Ends the title of regent
+		set_variable = te_late_start_stand_in_gone
 		if = {
 			limit = { any_scope_character = { has_template = te_late_start_GRE_king_george_ii } }
 			te_ecw_seat_ruler = { WHO = te_late_start_GRE_king_george_ii }
@@ -85,6 +87,17 @@ te_crown46_king_comes_home = {
 				}
 			}
 		}
+		trigger_event = { id = te_crown46.33 days = 30 }
+	}
+}
+
+# Scope: Greece. Paul follows as his heir
+te_crown46_george_dies = {
+	custom_tooltip = {
+		text = te_crown46_tt_george_dies
+		te_amer46_dies = { WHO = te_late_start_GRE_king_george_ii }
+	}
+	hidden_effect = {
 		trigger_event = { id = te_crown46.33 days = 30 }
 	}
 }
@@ -309,6 +322,7 @@ te_crown46_check = {
 				AND = {
 					c:GRE ?= this
 					has_law = law_type:law_monarchy
+					NOT = { has_government_type = gov_te_late_start_regency_greece }
 					OR = {
 						ruler ?= { has_template = te_crown46_GRE_paul }
 						AND = {

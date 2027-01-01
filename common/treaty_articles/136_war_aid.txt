@@ -1,0 +1,201 @@
+﻿# ============================================================================
+# TREATY ARTICLES: War Aid (docs/systems/mod_systems/war_aid.md)
+#
+# te_war_aid          a player's pledge: the most it lets go to one country
+#                     defending its own soil. SOURCE = the giver, TARGET = the
+#                     defender. Signed here or in te_wa.2. AI friends need none.
+# te_war_aid_payment  the mark beside each Money Transfer that script signs, so
+#                     that te_wa_month can tell its own from the players'.
+# ============================================================================
+te_war_aid = {  # REVIEWED 2027-01-01 (involvement): a pledge moves nothing; the payment beside it carries the involvement
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/bankroll_treaties.dds"
+	kind = directed
+	# The money is the cost
+	cost = 0
+
+	flags = {
+		can_be_renegotiated
+		giftable
+		friendly
+	}
+
+	maintenance_paid_by = source_country
+	usage_limit = once_per_side
+
+	required_inputs = {
+		quantity
+	}
+
+	unlocked_by_technologies = {
+		central_banking
+	}
+
+	# Root is the source.
+	visible = {
+		scope:other_country = { te_wa_can_receive = yes }
+	}
+
+	possible = {
+		te_wa_may_pledge = { CLIENT = scope:other_country }
+	}
+
+	# money_transfer's own bounds
+	quantity_min_value = {
+		value = te_wa_least
+	}
+	quantity_max_value = {
+		value = fixed_income
+		divide = 4
+		floor = yes
+		min = te_wa_least
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_wa_client_defends_tt
+				scope:target_country ?= { te_wa_can_receive = yes }
+			}
+		}
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = DUPLICATE_ARTICLE_SAME_INPUTS
+			no_duplicate_treaty_article = { ARTICLE_TYPE = te_war_aid }
+		}
+	}
+
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_war_aid_effects_desc
+	}
+
+	on_withdrawal = {}
+
+	ai = {
+		treaty_categories = { military_assistance }
+		article_ai_usage = { offer }
+
+		quantity_input_value = {
+			value = te_wa_least
+		}
+
+		# AI countries pay by themselves (te_wa_month) and propose none
+		evaluation_chance = {
+			value = 0
+		}
+
+		inherent_accept_score = {
+			value = 0
+			# An AI giver has nothing to sign: it pays what it will without a pledge
+			if = {
+				limit = { scope:source_country ?= this }
+				add = {
+					desc = "te_wa_ai_gives_already"
+					value = -1000
+				}
+			}
+			else = {
+				add = {
+					desc = "te_wa_ai_money"
+					value = 40
+				}
+				if = {
+					limit = { has_diplomatic_pact = { who = scope:source_country type = rivalry } }
+					add = {
+						desc = "te_ai_arrangement_rivalry"
+						value = -1000
+					}
+				}
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the giver (source) commits its money.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
+	}
+}
+
+te_war_aid_payment = {
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/bankroll_treaties.dds"
+	kind = directed
+	cost = 0
+
+	# No relations_progress_per_day: better relations make a giver give more (te_wa_ties), so paying would feed itself. The
+	# thanks come at the peace (te_wa_settle).
+	max_target_involvement = 500
+	target_involvement_applies_to = target_country
+
+	flags = {
+		friendly
+	}
+
+	maintenance_paid_by = source_country
+	usage_limit = once_per_side
+
+	# The influence money_transfer costs its target comes back, however many friends pay. The leverage is generated
+	# against the country whose block carries it (110_currency_peg.txt): the defender.
+	target_modifier = {
+		country_influence_add = 25
+		country_treaty_leverage_generation_add = 150
+	}
+
+	# Never draftable: only while te_wa_sign is making one, toward that country (te_arms_shipment's pattern)
+	visible = {
+		has_variable = te_wa_sending
+		var:te_wa_sending ?= scope:other_country
+	}
+
+	possible = {
+		has_variable = te_wa_sending
+		var:te_wa_sending ?= scope:other_country
+	}
+
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_war_aid_payment_effects_desc
+	}
+
+	# A player's country that gets the money and cancels it wants none (the script ends payments as their giver)
+	on_withdrawal = {
+		scope:withdrawing_country ?= {
+			if = {
+				limit = {
+					has_variable = te_wa_accepted
+					this = scope:article_options.target_country
+				}
+				te_wa_turn_down = yes
+			}
+		}
+	}
+	on_break = {}
+
+	# Only script makes it, and te_wa_month ends it. To its source money_transfer scores minus a 25th of the sum, times
+	# up to three, and the sum is a small part of its income: a tenth of a week's income covers it many times over.
+	# Not in a renegotiation, where the score could buy something else.
+	ai = {
+		treaty_categories = { other }
+		article_ai_usage = { offer }
+		evaluation_chance = { value = 0 }
+		inherent_accept_score = {
+			value = 0
+			if = {
+				limit = {
+					exists = scope:is_treaty_active
+					NOT = { exists = scope:is_renegotiation }
+				}
+				add = {
+					desc = "te_wa_ai_payment"
+					value = fixed_income
+					divide = 10
+					min = 0
+					add = 1000
+				}
+			}
+		}
+	}
+}

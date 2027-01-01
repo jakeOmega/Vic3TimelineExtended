@@ -93,6 +93,30 @@ te_crown46_month = {
 			set_global_variable = te_crown46_sent_20
 			c:GRE = { trigger_event = { id = te_crown46.20 days = 9 popup = yes } }
 		}
+		# George II died on April 1, 1947, in Athens or in London
+		if = {
+			limit = {
+				game_date >= 1947.4.1
+				c:GRE ?= { any_scope_character = { has_template = te_late_start_GRE_king_george_ii } }
+			}
+			if = {
+				limit = {
+					game_date < 1947.5.1
+					NOT = { has_global_variable = te_crown46_sent_23 }
+					c:GRE ?= { te_crown46_george_reigns = yes }
+				}
+				set_global_variable = te_crown46_sent_23
+				c:GRE = { trigger_event = { id = te_crown46.23 popup = yes } }
+			}
+			else_if = {
+				limit = {
+					c:GRE ?= {
+						NOT = { ruler ?= { has_template = te_late_start_GRE_king_george_ii } }
+					}
+				}
+				c:GRE = { te_amer46_dies = { WHO = te_late_start_GRE_king_george_ii } }
+			}
+		}
 		# The date agreed with London in November 1945
 		if = {
 			limit = {

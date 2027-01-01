@@ -496,6 +496,47 @@ te_crown46.22 = {
 	}
 }
 
+# April 1947, if George II reigns with Paul as his heir
+te_crown46.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.23.t
+	desc = te_crown46.23.d
+	flavor = te_crown46.23.f
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		te_crown46_george_reigns = yes
+	}
+
+	option = {
+		name = te_crown46.23.a
+		default_option = yes
+		te_crown46_george_dies = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.0006
+		}
+		add_loyalists = { value = 0.01 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_crown46.23.b
+		te_crown46_george_dies = yes
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
 # Three days after a country became a republic: the game has picked a head of government of its own by then. The king goes last, when he
 # no longer rules
 te_crown46.30 = {

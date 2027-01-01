@@ -39,7 +39,26 @@ te_late_start_governors_general = {
 	}
 }
 
-# No scope, a month in. One country for each way a title is given
+# No scope, each month but not as the campaign opens, when history's rulers are only being put back
+te_late_start_stand_ins_leave = {
+	every_country = {
+		limit = {
+			OR = {
+				c:GRE ?= this
+				c:BEL ?= this
+				c:ITA ?= this
+				c:SKO ?= this
+				c:NKO ?= this
+				c:GSV ?= this
+			}
+			te_late_start_stand_in_rules = yes
+			te_late_start_has_stand_in = no
+		}
+		set_variable = te_late_start_stand_in_gone
+	}
+}
+
+# No scope, a month in. One country for each way a title is given, and every stand-in's
 te_late_start_check_titles = {
 	if = {
 		limit = {
@@ -47,6 +66,7 @@ te_late_start_check_titles = {
 			c:RHS ?= { has_government_type = gov_te_late_start_self_governing_colony }
 			c:HUN ?= { has_government_type = gov_te_late_start_premiership }
 			c:GRE ?= { has_government_type = gov_te_late_start_regency_greece }
+			c:BEL ?= { has_government_type = gov_te_late_start_regency_belgium }
 			c:ITA ?= { has_government_type = gov_te_late_start_lieutenancy }
 			c:EOT ?= { has_government_type = gov_te_late_start_emirate }
 			c:EGY ?= { has_government_type = gov_te_late_start_kingdom }
@@ -54,12 +74,14 @@ te_late_start_check_titles = {
 			c:CEY ?= { has_government_type = gov_te_late_start_governorship }
 			c:FIN ?= { has_government_type = gov_te_late_start_presidency }
 			c:SKO ?= { has_government_type = gov_te_late_start_occupation }
+			c:NKO ?= { has_government_type = gov_te_late_start_occupation }
+			c:GSV ?= { has_government_type = gov_te_late_start_occupation }
 			c:FRA ?= { has_government_type = gov_parliamentary_democracy }
 			c:CAN ?= { heir ?= { is_adult = yes } }
 		}
 		debug_log = "TE_SELF_CHECK OK late_start_titles date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 	else = {
-		debug_log = "TE_SELF_CHECK BROKEN late_start_titles (Canada, Southern Rhodesia, Hungary, Greece, Italy, Transjordan, Egypt, Kuwait, Ceylon, Finland, South Korea or France has another government type than its ruler's title needs, or Canada's next governor general is a child)"
+		debug_log = "TE_SELF_CHECK BROKEN late_start_titles (Canada, Southern Rhodesia, Hungary, Greece, Belgium, Italy, Transjordan, Egypt, Kuwait, Ceylon, Finland, either Korea, East Germany or France has another government type than its ruler's title needs, or Canada's next governor general is a child)"
 	}
 }
