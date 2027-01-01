@@ -662,6 +662,10 @@ States and the Soviet Union answer within two weeks, and then Britain stops or g
 | Britain lets Egypt keep the canal | 8% of its prestige, but better relations with Egypt |
 | Britain founds an association of users | 5% of its prestige, and 10% less influence for two years |
 
+Britain can't escape the crisis by leaving Egypt in 1946. Egypt is still likely to take the canal, and
+a landing without a base there costs Britain twice as much and brings 15 infamy instead of 10.
+Going on then costs 1% of its GDP more. The AI then lands about one time in two instead of six in seven.
+
 One percentage point of prestige comes back each year. Egypt gains prestige for ten years by
 keeping the canal, and more if the British withdraw. If you play Britain, look at what the
 Americans have done before you decide to go on.

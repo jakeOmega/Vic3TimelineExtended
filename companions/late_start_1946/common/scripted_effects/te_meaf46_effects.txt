@@ -7,7 +7,7 @@
 #   palestine_runs          the war or its first year after: refugees go on moving
 #   flight                  how many Arabs of Israel's part leave: 1 as they did, 2 more, 3 fewer
 #   airlift                 months of flights from Iraq left
-#   british_left, abrogated, ismailia, command, base_ends       the British army in Egypt
+#   british_left, left_in_1946, abrogated, ismailia, command, base_ends    the British army in Egypt; left_in_1946 makes Suez harder for it
 #   officers                1 the king has gone, 2 a republic, 3 they were caught, 4 a bargain, 5 they left office
 #   suez                    1 Egypt has taken the canal, 2 the British are landing, 3 closed
 #   suez_result             1 Britain withdrew, 2 no nationalization, 3 Britain holds the canal, 4 Britain let Egypt keep it
