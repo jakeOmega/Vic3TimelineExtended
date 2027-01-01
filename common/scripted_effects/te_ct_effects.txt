@@ -449,13 +449,15 @@ te_ct_move = {
 		}
 	}
 }
-# Grant G for MONTHS (te_ct_granted). A later grant of the same kind runs from its own month.
+# Grant G for MONTHS (te_ct_granted). A grant never cuts short a longer one of its kind: a year of te_ct.1's vow inside
+# te_ct.2's two leaves the two.
 te_ct_grant = {
 	set_variable = {
 		name = te_ct_$G$_until
 		value = {
 			value = te_history_month_index
 			add = $MONTHS$
+			if = { limit = { has_variable = te_ct_$G$_until } min = var:te_ct_$G$_until }
 		}
 	}
 }

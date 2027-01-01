@@ -283,7 +283,11 @@ te_ct.6 = {
 		name = te_ct.6.a
 		custom_tooltip = {
 			text = te_ct.6.a_tt
-			set_variable = { name = te_ct_effort value = 2 }
+			# the event may wait for months, and Effort may have gone to 3 meanwhile
+			if = {
+				limit = { te_ct_v_effort < 2 }
+				set_variable = { name = te_ct_effort value = 2 }
+			}
 			te_ct_move = { M = fear BY = -5 }
 		}
 		ai_chance = { base = 1 }

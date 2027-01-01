@@ -58,7 +58,7 @@ One of four (`te_ct_doctrine`) and an Effort of 0 to 3. **Readiness** (0 to 100)
 - A government that answers a [rebellion](rebellions.md) with Columns or Guarded Villages adds 0.4 or 0.3 Resentment a month, half again overseas (`te_reb_resent`, behind that system's switch).
 - The bill is bureaucracy since 2026-12-31 (`te_ct_bur_now`; it was 0.10% and 0.15% of GDP a year a level). An institution level is 1 for each 100,000 people in incorporated states, at least 10 (`te_institution_level_bur_value`), so a level of Protection takes 167 in a country of 67 million, about 760 officials (a late administration level makes 220 bureaucracy with 1,000 staff).
 - Private Actors' Emergency Measures and Sweeps add Resentment too.
-- **The AI** looks twice a year and changes doctrine at most every two years (`te_ct_ai_doctrine`, `te_ct_ai_effort`).
+- **The AI** looks twice a year and changes doctrine at most every two years (`te_ct_ai_doctrine`, `te_ct_ai_effort`). Effort follows Threat, one less in debt or while it is short of the authority or bureaucracy its doctrine takes, and none in default.
 
 ## The Events
 
@@ -75,7 +75,7 @@ One of four (`te_ct_doctrine`) and an Effort of 0 to 3. **Readiness** (0 to 100)
 | `te_ct.7` The quiet year | Threat under 15 and Fear under 10 after Threat passed 40 (`te_ct_peak`) | wind down, or keep the measures |
 
 - The last five are drawn by `te_ct_draw_event`: 25% a month once one is due, at most one a year, and none twice in ten years.
-- **What an answer gives for a time is a month stamp** on the country (`te_ct_grant = { G MONTHS }`, read by `te_ct_granted`), not a timed modifier, so a revolution's winner goes on under it. The figures that read one: Foil Chance (`hunt`, `quiet`), the bill (`hunt`), an attack's Fear (`vow`), approval (`soft`), Legitimacy (`credit`).
+- **What an answer gives for a time is a month stamp** on the country (`te_ct_grant = { G MONTHS }`, read by `te_ct_granted`), not a timed modifier, so a revolution's winner goes on under it. A grant never cuts short a longer one of its kind. The figures that read one: Foil Chance (`hunt`, `quiet`), the bill (`hunt`), an attack's Fear (`vow`), approval (`soft`), Legitimacy (`credit`).
 - Nothing an option does prints by itself, since it moves variables only. Each has a tooltip, and the test holds its figures to the script's.
 
 ## The Panel

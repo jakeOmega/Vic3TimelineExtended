@@ -6259,7 +6259,7 @@
  te_ct.5.f:0 "Remarks heard outside the hall this week.\n\n\"My brother was in one of those groups for three years. I want to hear how anybody gets out.\"\n\n\"They get a hall and a minister. What did my neighbor's widow get?\"\n\n\"I was asked to put out sixty chairs. I put out ninety.\"\n\n\"If they tell the young ones what it is really like in there, let them have the hall every week.\"\n\n\"I will go, and I will stand at the back, and I will not shake anyone's hand.\""
  te_ct.5.t:0 "Those Who Left"
  te_ct.6.a:0 "Double the effort, under the policy we have."
- te_ct.6.a_tt:0 "Our [concept_te_ct_effort] becomes #v 2#!\n[concept_te_ct_fear] falls by #G 5#!"
+ te_ct.6.a_tt:0 "Our [concept_te_ct_effort] rises to at least #v 2#!\n[concept_te_ct_fear] falls by #G 5#!"
  te_ct.6.b:0 "They want to see measures. Show them."
  te_ct.6.b_tt:0 "Extraordinary Powers become our [concept_te_ct_doctrine], with at least #v 35#! [concept_te_ct_readiness] and an [concept_te_ct_effort] of at least #v 2#!\n[concept_te_ct_resentment] rises by #R 10#!\n[concept_te_ct_fear] falls by #G 10#!"
  te_ct.6.c:0 "Fear is a poor adviser. We change nothing."
