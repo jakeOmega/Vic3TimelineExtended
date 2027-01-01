@@ -953,6 +953,13 @@ te_pa_funds_starting = {
 	multiply = te_pa_funds_start_years
 }
 
+# What a firm recorded before the country's first full weekly budget is short of its starting Funds (te_first_days_funds).
+te_pa_funds_starting_short = {
+	value = te_pa_funds_starting
+	subtract = te_pa_v_funds
+	min = 0
+}
+
 # ---------------------------------------------------------------------------
 # Connections and Standing (company scope)
 # ---------------------------------------------------------------------------

@@ -188,7 +188,8 @@ class StarTest(unittest.TestCase):
         month = block(EFFECTS, "te_lum_world_month")
         self.assertIn("NOT = { te_lum_career_over = yes }", month)
         self.assertLess(month.index("add_to_global_variable_list"), month.index("te_lum_retire = yes"))
-        self.assertLess(month.index("te_lum_retire = yes"), month.index("te_lum_rows_write = yes"))
+        self.assertLess(month.index("te_lum_retire = yes"), month.index("te_lum_world_figures = yes"))
+        self.assertIn("te_lum_rows_write = yes", block(EFFECTS, "te_lum_world_figures"))
 
     def test_the_wars_modifiers_end_with_it(self):
         country = block(EFFECTS, "te_lum_country_month")
@@ -356,12 +357,13 @@ class PulseTest(unittest.TestCase):
         adds = [n for n in names if "add_modifier = {" in block(EFFECTS, n)]
         self.assertEqual(adds, ["te_lum_bonus", "te_lum_field_bonus"])
         self.assertEqual([n for n in names if re.search(r"te_lum_bonus = \{ K", block(EFFECTS, n))],
-                         ["te_lum_country_month"])
+                         ["te_lum_country_figures"])
         # The teardown calls it with nothing counted, so it only takes the old ones off.
         self.assertEqual([n for n in names if "te_lum_field_bonuses = yes" in block(EFFECTS, n)],
-                         ["te_lum_country_month", "te_lum_country_teardown"])
+                         ["te_lum_country_figures", "te_lum_country_teardown"])
         teardown = block(EFFECTS, "te_lum_country_teardown")
         self.assertLess(teardown.index("te_lum_field_forget = yes"), teardown.index("te_lum_field_bonuses = yes"))
+        self.assertIn("te_lum_country_figures = yes", block(EFFECTS, "te_lum_country_month"))
         self.assertEqual(ON_ACTIONS.count("te_lum_country_month = yes"), 1)
         self.assertIn("te_lum_country_month = yes", block(ON_ACTIONS, "te_lum_country_month_on_action"))
 
@@ -369,11 +371,11 @@ class PulseTest(unittest.TestCase):
         """The countries' pulse can run before the world's, and found no list in a game's first month."""
         self.assertNotIn("te_lum_rows_write", block(EFFECTS, "te_lum_country_month"))
         month = block(EFFECTS, "te_lum_world_month")
-        self.assertLess(month.index("te_lum_one_month = yes"), month.index("te_lum_rows_write = yes"))
+        self.assertLess(month.index("te_lum_one_month = yes"), month.index("te_lum_world_figures = yes"))
 
     def test_the_ranking_counts_each_country_once(self):
         """The rank compares every pair of countries, so each total is stored before the comparison and gone after it."""
-        rank = block(EFFECTS, "te_lum_world_month").split("te_lum_ranking value = te_lum_all_kinds", 1)[1]
+        rank = block(EFFECTS, "te_lum_world_figures").split("te_lum_ranking value = te_lum_all_kinds", 1)[1]
         self.assertNotIn("te_lum_all_kinds", rank)
         self.assertIn("var:te_lum_ranking > scope:te_lum_ranked.var:te_lum_ranking", rank)
         self.assertLess(rank.index("te_lum_rank add = 1"), rank.index("remove_variable = te_lum_ranking"))

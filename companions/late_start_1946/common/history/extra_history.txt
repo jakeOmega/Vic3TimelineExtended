@@ -249,6 +249,8 @@ GLOBAL = {
 		te_cmg_monthly_country = yes
 		te_cmg_strip_untouched_results = yes
 	}
+	# Whoever the landmarks and trophies of te_late_start_culture will belong to: Grand Monuments opens on the first day
+	te_late_start_mark_monument_owners = yes
 	# What each language reform was about, or the yearly events would ask it as a new question (extra_law_events.25). Turkey's
 	# and the Soviet Union's were settled, academy and minorities included; the other four were under way, so their
 	# academies and minorities are still to be decided (extra_law_events.26 and .27).
