@@ -88,7 +88,7 @@ From a taboo of 30 the AI strikes an enemy able to answer first only to disarm i
 ## Plutonium Works (2026-12-31)
 
 148. **What the AI's Works do.** Over an observer run from 1946: `type=works_ordered` lines for the Soviet Union and Britain within a year or two, their Works staffed and rarely short of goods, first bombs around 1949 and 1952, and no `type=warhead_decayed` for a country at peace. If Works stand empty or short, raise the staff's pull or the goods' supply before touching the plutonium figures.
-149. **An arms race stops.** In the same run, two hostile nuclear great powers build past 50 (`type=arsenal_milestone`) and then level off, at 300, at 1% of GDP or with the taboo, without debt.
+149. **An arms race stops.** In the same run, two hostile nuclear great powers build past 50 (`type=arsenal_milestone`) and then level off, somewhere around 325 to 400 (less under a strong taboo) or at 1% of GDP, without debt and without scrapping warheads every few years.
 150. **A full store buys less.** With the store at five, a Works' goods purchase falls toward what the arsenal uses up (`te_plutonium_works_idle` on the building), and rises again when a warhead is built.
 
 ## Self-checks
