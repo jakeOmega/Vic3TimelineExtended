@@ -480,7 +480,7 @@ game opened with four (2026-12-28).
 | `te_io_rd` | Adds this many points to the chance that an AI member answers a call, before the limits of 2 and 95 | Level 3 gives 70% to two countries at 0 with each other and with the attacker, and 45% to a small one far away |
 | `te_io_hy` | Until January 1 of this year its founding members, all who sit in it as it is activated, are held (`te_io_held`): the AI doesn't review them, doesn't move to expel them, and counts no other seat for the purpose against this one | A country in three councils always wants to leave one |
 | `te_io_b` = 6 and the list `te_io_l` | It is for the countries on the list. Others may still apply and are much less welcome | A European NATO holds America an outsider |
-| `te_io_nm` = 901 to 914 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States, Comecon, ANZUS, Five Eyes, UKUSA Agreement, GATT, Mercosur, RCEP. 306 is the Arab League, 701 the International Red Cross. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`, or any part's `te_io_rg_<n>` (`te_io_rg` may be a part too). Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
+| `te_io_nm` = 901 to 917 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States, Comecon, ANZUS, Five Eyes, UKUSA Agreement, GATT, Mercosur, RCEP, ITER Organization, Organization of American States, Council of Europe. 306 is the Arab League, 701 the International Red Cross, 409 the International Standards Union. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`, or any part's `te_io_rg_<n>` (`te_io_rg` may be a part too). Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
 
 In the start's effect, with `te_start_runs_organizations` answered yes in its copy of `te_start_date_triggers.txt`:
 
@@ -515,6 +515,9 @@ te_io_seat_since = { WHO = c:GBR YEAR = 1973 }	# then the true year of whoever c
   member's hover on the page says so. A seat holds one such member. For ANZUS, where the United States has done so since 1986.
 - **The Red Cross at a start:** draft it with `te_io_pk` 7 and `te_io_pb` 6, so that it sounds nobody out, then set `te_io_b` = 5 (for anyone), `te_io_rv_1` to
   `te_io_rv_3`, the years of the conventions in force, and `te_io_u_6` = 1, and seat everyone with `te_io_join`. Leave out `te_io_sp`: with it the free seat takes influence.
+- **A standards union at a start:** draft it with `te_io_pk` 4, leave out `te_io_sp` (the seat is free only without it), and set `te_io_sd_<S>`, the year, for each
+  standard already in use, with `te_io_so_<S>` if it was some country's own. Don't call `te_io_standard_adopt`, which pays the owner and charges the rest. `te_io_sq_<S>` = 1
+  marks a standard older than the campaign: a country that joins later doesn't change over to it. `te_io_hb_<S>` on the owner keeps another union from giving it the honor again.
 - **Several purposes:** set `te_io_pk_<k>` on the founder beside `te_io_pk` before the draft and remove it after. The first names it and counts toward `te_io_max`.
 - **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_14` on it beside the rest, for example
   `te_io_u_1` = 4 and `te_io_u_4` = 3 for NATO.
@@ -528,7 +531,8 @@ te_io_seat_since = { WHO = c:GBR YEAR = 1973 }	# then the true year of whoever c
 - **Regional unions:** `te_io_union_ripe` reads the founding year too, and says no while `te_ai_may_count_bloc_years` does.
 - The AI founds no more of a purpose once the world has four (`te_io_max`), those of the start among them.
 - The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this. Its Comecon does, in January 1949, and so
-  do its Arab League and Red Cross (day one), UKUSA Agreement (March 1946) and GATT (January 1948; `companions/late_start_1946/docs/organizations_method.md`). A
+  do its Arab League, Red Cross and International Standards Union (day one), UKUSA Agreement (March 1946), GATT (January 1948), Organization of
+  American States (April 1948) and Council of Europe (May 1949; `companions/late_start_1946/docs/organizations_method.md`). A
   draft made in play by an AI draws a ready-made set of rules, so the start sets every rule it cares about after the draft.
 
 ## The Window

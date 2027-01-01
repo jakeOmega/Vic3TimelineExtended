@@ -89,13 +89,15 @@
 #   te_io_tq   list: members whose embargo on another has been answered under rule 14
 #   te_io_w, te_io_wn    while a draft: the countries willing to join; te_io_wx, those of them the
 #              player leaves out
-# Only a companion mod sets the next four, on a draft, for an organization its start
+# Only a companion mod sets the next five, on a draft, for an organization its start
 # date has; none has them in this mod's own start, and what reads them tests first.
 #   te_io_l    list: the countries it is for, when te_io_b is 6
 #   te_io_sp   a seat's influence, the same for every member (te_io_price)
 #   te_io_rd   points more that a member answers a call to defend another (te_io_call_chance)
 #   te_io_hy   the year until which its founding members are held to it (te_io_held)
 #   te_io_fm   list: those founding members, written by te_io_activate
+#   te_io_sq_1 to te_io_sq_5   that standard is older than the campaign: who joins uses it already, and
+#              doesn't change over to it (te_io_catch_up_one)
 # ON A COUNTRY: te_io_v_<x>, what its seats give now, and te_io_a_<x>, what its
 # modifiers te_io_mod_<x> were last set to; te_io_o_<x>, the organization whose
 # bonus it has, which the rest of the mod asks after (te_io_triggers.txt); the list te_io_in, the
@@ -2619,6 +2621,7 @@ te_io_catch_up_one = {
 		limit = {
 			scope:te_io_o = {
 				has_variable = te_io_sd_$S$
+				NOT = { has_variable = te_io_sq_$S$ }
 				NOT = { var:te_io_so_$S$ ?= scope:te_io_c }
 			}
 		}

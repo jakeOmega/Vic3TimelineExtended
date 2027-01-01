@@ -1,7 +1,8 @@
-# The Arab League, the Red Cross, UKUSA and GATT: the method
+# The seven real organizations: the method
 
-Four real bodies as the main mod's International Organizations (`docs/systems/mod_systems/organizations.md`). Everything starts with
-`te_ls_orgs`. Comecon came first and is in `cold_war_method.md`, "Trade in the bloc". Built January 1, 2027, not played yet.
+Seven real bodies as the main mod's International Organizations (`docs/systems/mod_systems/organizations.md`). Everything starts with
+`te_ls_orgs`. Comecon came first and is in `cold_war_method.md`, "Trade in the bloc". The Arab League, the Red Cross,
+UKUSA and GATT were built on January 1, 2027, and the other three later that day on the owner's choice ("Standards, Americas and Europe"). None is played yet.
 
 With the International Organizations rule off none of this happens. UKUSA also needs Covert Warfare.
 
@@ -9,17 +10,21 @@ With the International Organizations rule off none of this happens. UKUSA also n
 |---|---|---|
 | Arab League | Day one. Egypt is the founder, with Syria, Transjordan, Iraq, Saudi Arabia, Lebanon and Yemen | Pact of March 22, 1945; Yemen signed on May 5 |
 | Red Cross | Day one. Switzerland is the host, with 55 more | Committee of February 17, 1863; conventions of August 22, 1864 and July 27, 1929 |
+| Standards union | Day one. Switzerland is the host, with 79 more. Gauge, telegraph code and meridian are settled, broadcasting isn't | Telegraph Union of May 17, 1865; the railways' technical unity, Bern, October 21, 1882; the Washington meridian conference of October 1884 |
 | UKUSA | Asked of Washington, then London, on March 5, 1946; Canada in January 1949; Australia and New Zealand in January 1956 | The same dates by GCHQ's account. Wikipedia gives 1948 for Canada |
 | GATT | Asked of Washington on January 2, 1948. The other 22 of Geneva may sit | In force between the first countries on January 1, 1948, for all 23 by 1949 |
+| Organization of American States | Asked of Washington on April 30, 1948. The other 20 republics may sit | Charter signed at Bogotá that day, in force December 13, 1951 |
+| Council of Europe | Asked of London on May 5, 1949, then of Paris if London declines. Nine more may sit | Statute signed in London that day by the same ten |
 
 ## Choices
 
-- **A seat costs 25 influence** in the three that charge (`te_io_sp`), as in Comecon. At the main mod's price a great power would pay several
+- **A seat costs 25 influence** in those that charge (`te_io_sp`), all but the Red Cross and the standards union, as in Comecon. At the main mod's price a great power would pay several
   times that. The United States had about 243 to spare at the end of 1947 and 138 in 1950 (game S).
-- **Held until 1966** (`te_io_hy`): the Arab League and UKUSA. Nobody left either before then. Yemen has Isolationism, which alone takes 60 off
+- **Held until 1966** (`te_io_hy`): the Arab League, UKUSA, the standards union, the OAS and the Council of Europe. Nobody left them before then (Cuba was shut out of the
+  OAS by a vote in January 1962, which the AI won't move). Yemen has Isolationism, which alone takes 60 off
   what it thinks of a seat, so it would walk out at once. UKUSA has two members for three years, and the AI would otherwise found others beside it.
   The Red Cross and GATT are open to leave: China, Lebanon, Syria and Liberia left GATT in fact.
-- **Players:** the seats of day one are theirs without a question, like the 2026 start's. Later seats are asked for, by an event, those of GATT's later rounds too (`te_ls_orgs_open_to`).
+- **Players:** the seats of day one are theirs without a question, like the 2026 start's. Later seats are asked for, by an event, those of GATT's and the Council's later rounds too (`te_ls_orgs_open_to`).
 
 **Arab League.** One vote each, big decisions by all (articles 6 and 7), infamy for attacking a member (article 5), leaving costs relations
 (article 18: a year's notice). It is for Egypt's heritage, so Arab states that become free may ask. Seven members give about 70% of the full
@@ -51,6 +56,40 @@ Uruguay from December 1953 and Japan from September 1955.
 - **Without it:** the wool growers. Truman vetoed a bill for higher wool tariffs on June 26, 1947 because it would have ended the talks.
   The rural folk approve, the industrialists don't, and relations with all 22 fall by 10.
 
+**Standards union.** One body for what were several: the Telegraph Union (since 1932 the ITU), the Technical Unity of the railways and the
+meridian conference, with the main mod's name for a world's standards (409). The main mod gives its bonus once, so several unions would gain nothing and would fight over
+members.
+
+- **What is settled.** The gauge and the meridian are Britain's. The telegraph code is nobody's own: Morse's, as Gerke changed it. Broadcasting stays
+  open: the television conferences after the war agreed on no single system.
+- **No prize and no price.** Britain gets no prestige for standards that are sixty years old, and nobody changes over, a country born later included (`te_io_sq_<S>`,
+  added to the main mod for this). Pakistan and Israel use them from their first day. A broadcasting standard adopted in play pays and costs as usual.
+- **Members.** Those of the telegraph convention of 1932 and of the Postal Union in the 1940s that are on the map, colonies with a seat of their own included (India, the Dutch
+  East Indies, Indochina, Morocco, Tunisia, Southern Rhodesia). Rule 9 admits any subject for that reason.
+- **Simplified:** occupied Germany, Japan and Korea sit, though the conference of 1947 kept Germany and Japan out, because their railways and wires kept the standards. Franco's Spain
+  sits too. The Soviet Union, Spain and India ran on wider gauges than the one they share here.
+- **Size of it.** Three standards among nearly the whole world's economy give about 2.7 times 2%: 5% more infrastructure and trade capacity for every member, so for
+  nearly everyone alike.
+
+**Organization of American States.** One vote each, big decisions by two thirds, open to every republic (article 2), infamy for attacking a member (article 24), leaving
+costs relations (article 112: two years' notice). Founding NATO dissolves Washington's bloc, the Pan-American Union, and then this is what holds the Americas
+together.
+
+- **Signing and lending:** the delegates wanted a plan like Europe's. Marshall said that there wasn't the money, and Truman asked for 500 million dollars
+  more for the Export-Import Bank. Each republic gets 1% of its own yearly output, as in the fund after Rio, and likes America 10 better.
+- **Without it:** article 15 is the one that hurt, since it forbade landings like those of 1915 in Haiti. Who won't sign gains 10% less infamy for five years and saves the
+  seat's influence, but loses 10 relations with each republic.
+
+**Council of Europe.** One vote each. Important questions need every minister (article 20), a new member two votes for each against (by invitation, article 4), and
+one that attacks another loses its seat (articles 3 and 8). Leaving costs relations (article 7 allows it with notice).
+
+- **London is asked first**, since the statute was signed there and its doubts shaped it: Britain wanted ministers, France and Belgium an assembly. Who stays out keeps the influence
+  and pleases the old Dominions (+10 with each), at 10 relations with each of the nine.
+- **Then Paris.** It can go ahead without Britain, which isn't asked again, or wait: 10 relations gained with Britain, 5 lost with each of the eight. No source
+  says what France would have done. This is a guess from how its parties argued afterwards.
+- **Later members:** Greece and Turkey from August 1949 (Bevin counted twelve members that November; some tables give Turkey April 13, 1950), Iceland from March 1950, West Germany
+  from July 1950, as an associate at first, Austria from April 1956. Spain and Portugal were kept out as dictatorships. The Saar isn't on the map.
+
 ## Sources
 
 Read on December 31, 2026 and January 1, 2027:
@@ -62,5 +101,12 @@ Read on December 31, 2026 and January 1, 2027:
   [General Agreement on Tariffs and Trade](https://en.wikipedia.org/wiki/General_Agreement_on_Tariffs_and_Trade)
 - [The veto of the wool bill](https://history.state.gov/historicaldocuments/frus1947v01/d484)
 - [The Federation's table of recognized societies](https://ifrc.soutron.net/public/catalogue/en-GB/DownloadImageFile.ashx?objectId=32175&ownerType=0&ownerId=14775)
+- [Charter of the OAS](https://avalon.law.yale.edu/20th_century/decad062.asp), its [dates](https://www.trumanlibrary.gov/library/public-papers/9/special-message-senate-transmitting-charter-organization-american-states),
+  [Truman's message on the Export-Import Bank](https://www.trumanlibrary.gov/library/public-papers/69/special-message-congress-economic-aid-latin-america) and
+  [what Marshall answered](https://www.ebsco.com/research-starters/history/organization-american-states-founded)
+- [Statute of the Council of Europe](https://hrlibrary.umn.edu/euro/ets1.html), [how it was settled](https://70.coe.int/1949-statute-of-the-council-of-europe-is-signed-in-london-en.html),
+  [its members](https://en.wikipedia.org/wiki/Member_states_of_the_Council_of_Europe) and
+  [Bevin in the Commons, November 17, 1949](https://api.parliament.uk/historic-hansard/commons/1949/nov/17/foreign-affairs)
+- The standards bodies and every kind of organization that was weighed: [Organizations for the 1946 start](https://claude.ai/artifact/AV9NZPUVTTam9EDUFcPgFb), with its links
 
-From memory: Nunn May's arrest and the old date of each society before 1916, which changes nothing in the game. The people in the flavor texts are invented.
+From memory: that the assembly met in Strasbourg's university and sat by the alphabet, Nunn May's arrest and the old date of each society before 1916, which changes nothing in the game. The people in the flavor texts are invented.
