@@ -462,7 +462,7 @@ te_late_start_MGL_tsedenbal_yumjaagiin = {
 }
 te_late_start_JAP_hirohito_emperor = {
 	first_name = te_late_start_hirohito
-	last_name = te_late_start_emperor
+	last_name = te_late_start_yamato
 	historical = yes
 	birth_date = 1901.4.29
 	noble = yes
@@ -476,7 +476,7 @@ te_late_start_JAP_hirohito_emperor = {
 }
 te_late_start_JAP_akihito_crown_prince = {
 	first_name = te_late_start_akihito
-	last_name = te_late_start_crown_prince
+	last_name = te_late_start_yamato
 	historical = yes
 	birth_date = 1933.12.23
 	noble = yes
@@ -891,7 +891,7 @@ te_late_start_INC_sihanouk_norodom = {
 	traits = { charismatic ambitious }
 }
 te_late_start_SIA_king_ananda_mahidol = {
-	first_name = te_late_start_king_ananda
+	first_name = te_late_start_ananda
 	last_name = te_late_start_mahidol
 	historical = yes
 	birth_date = 1925.9.20
@@ -904,7 +904,7 @@ te_late_start_SIA_king_ananda_mahidol = {
 	traits = { reserved inexperienced }
 }
 te_late_start_SIA_prince_bhumibol_adulyadej = {
-	first_name = te_late_start_prince_bhumibol
+	first_name = te_late_start_bhumibol
 	last_name = te_late_start_adulyadej
 	historical = yes
 	birth_date = 1927.12.5

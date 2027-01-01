@@ -57,7 +57,8 @@ stops the day the Papal States fall; it stays for a country without a Standing.
 - **Missions** (`te_io_ch_gf`): a thousandth of GDP a year, until stopped. In the budget's Breakdown
   it is part of Cultural Hegemony's spending.
 - **The AI** signs where its Standing is below 45 or it holds Rome, with 100 authority free (2% a month), and gives to the missions with two years'
-  cost in reserve (1% a month), stopping when its reserves run out.
+  cost in reserve (1% a month), stopping when its reserves run out. A gift out of
+  savings, so it asks for gold, where a member's share of a bill goes by debt (`te_io_sa_means`).
 - **Modifiers are sized in `te_io_events.7`**, a hidden event of the country's own, because `add_modifier` reads its multiplier
   against ROOT. The page's buttons fire `te_io_events.8`, the same without the month's step.
 
