@@ -923,6 +923,12 @@ Until you choose otherwise, an organization works as described below.
 | Dues | None, 0.1% of GDP a year, or 0.25% |
 | What dues pay for | Poorer members, members under attack (usual for a defense organization), or strength |
 
+When another country founds an organization you fit, and your relations with it
+aren't negative, you are invited. The Invitation to Join alert opens the
+organization's page with its rules shown, and you Accept or Decline there.
+Accepting takes no vote. An invitation lapses after three months, and you can
+still apply later.
+
 Show Rules on an organization's page lists the rules it has, whether or not you
 are in it. Hover one to see what it does. A motion to change a rule names it,
 with the setting it has, the one proposed and the change in strength.

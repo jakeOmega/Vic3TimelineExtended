@@ -420,6 +420,21 @@ te_io_vote_open = {
 	color = yellow
 }
 
+# An organization invites us in. te_io_invites_due ends the variable with the last invitation.
+te_io_invitation = {
+	script_context = player_country
+	texture = "gfx/interface/icons/luminaries_icons/world.dds"
+
+	valid = {
+		te_io_on = yes
+		has_variable = te_io_ivd
+	}
+
+	open_panel = politics|default
+	type = alert
+	color = yellow
+}
+
 # ---- The Berlin Conference (congresses.md) -----------------------------------
 # It is bargaining and we have a claim left and a region in reach to stake. te_bc_rows
 # keeps the variable, so nothing here walks a list.

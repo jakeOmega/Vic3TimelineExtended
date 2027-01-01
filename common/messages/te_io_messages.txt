@@ -4,6 +4,14 @@
 # ============================================================================
 # Each reads the player's te_io_ev_* (te_io_ev_set).
 
+# One invites us in. The alert te_io_invitation leads to its page.
+te_io_msg_invited = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = toast
+	color = neutral
+}
+
 # Another country has founded one we were not asked to join.
 te_io_msg_founded = {
 	type = country
