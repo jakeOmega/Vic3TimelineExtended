@@ -1000,8 +1000,8 @@ button, on its card in the state view and under Awaiting Dedication, holds the
 dedication ceremony. The button is grayed while any of its levels are under
 construction: let them finish or cancel them first. The dedication finishes the
 monument at the levels built: a Grand Monument stands in its place at level 1,
-and the state card and its row under Our Monuments show "Finished: 15 levels ·
-Age: +3.2". Damage to its building never shrinks it.
+and the state card and its row under Our Monuments show "Finished: 15
+levels" and "Grandeur from Age: +3.2". Damage to its building never shrinks it.
 
 A finished monument grows grander with the years: by 2% of the grandeur it was
 dedicated with a year, so it doubles its grandeur in fifty years and triples it
@@ -1274,7 +1274,7 @@ it pass loses it for good.
 
 The AI gets the same offers. It seizes one unless it is below a major power, at
 war, in hard times, has more than a year of government construction queued or
-is in debt, and then queues the levels itself, at most 100 at a time; once those
+owes more than a quarter of its credit limit, and then queues the levels itself, at most 100 at a time; once those
 are dedicated it queues what is still missing.
 
 #### Historical opportunities

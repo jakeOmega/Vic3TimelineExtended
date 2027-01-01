@@ -555,8 +555,7 @@ list](19-appendix-events.md#cultural-hegemony-event-list).
 AI countries use the same programs. Those with a share of 10% or more begin
 outreach and launch media campaigns, each only with 200 influence to spare
 beyond its cost, and they end either when their influence runs into deficit. An
-AI raises funding at a share of 10% or more, or from 2% to 5%, but only while it
-is out of default, its weekly surplus covers one more step and it has 200
+AI raises funding at a share of 2% or more, but only while it is out of default, its weekly surplus covers one more step and it has 200
 influence to spare beyond the step's; below 2%, or in an influence deficit, it
 tends to cut funding.
 

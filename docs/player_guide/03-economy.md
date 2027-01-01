@@ -3016,7 +3016,8 @@ An AI reserve runs grain, chemicals and conductive metals on Stabilize Prices
 with the Conservative preset: it buys below −20% and releases above +30%. Its
 ammunition, oil, small arms, artillery, aeroplanes and tanks go on Stockpile
 with the Stockpile preset while its treasury allows: it must not be borrowing or
-in default, and it needs a quarter of its gold reserve limit in hand to start.
+in default, and to start it needs a weekly surplus and a tenth of its gold
+reserve limit in hand.
 It then buys them at about base price in peacetime and sells into a war's price
 spike. Once it borrows, those goods go back to Stabilize Prices on Conservative.
 The AI reviews this every week. It follows the same rules, limits and costs as
