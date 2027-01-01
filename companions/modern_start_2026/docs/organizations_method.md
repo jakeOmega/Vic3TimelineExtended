@@ -182,7 +182,7 @@ All of these are lines in `debug.log`.
 
 | When | Line | Right | Otherwise |
 |---|---|---|---|
-| February 1, 2026 | `TE_SELF_CHECK modern_start_nato_open`, `_csto_open`, `_asean_open`, `_african_union_open`, `_anzus_open`, `_five_eyes_open`, `_gulf_cooperation_council_open`, `_mercosur_open`, `_rcep_open`, `_red_cross_open` | OK | `TE_MODERN_START organization <code> lost` names who has no seat. 901 is NATO, 902 the CSTO, 903 ASEAN, 904 the African Union, 909 ANZUS, 910 Five Eyes, 906 the Gulf Cooperation Council, 911 Mercosur, 912 RCEP, 701 the Red Cross |
+| February 1, 2026 | `TE_SELF_CHECK modern_start_nato_open`, `_csto_open`, `_asean_open`, `_african_union_open`, `_anzus_open`, `_five_eyes_open`, `_gulf_cooperation_council_open`, `_mercosur_open`, `_rcep_open`, `_red_cross_open` | OK | `TE_MODERN_START organization <code> lost` names who has no seat. 901 is NATO, 902 the CSTO, 903 ASEAN, 904 the African Union, 909 ANZUS, 910 Five Eyes, 906 the Gulf Cooperation Council, 913 Mercosur, 914 RCEP, 701 the Red Cross |
 | February 1, 2026 | `TE_SELF_CHECK modern_start_anzus` | OK: the United States owes New Zealand nothing | `te_io_duty_suspend` found no seat to mark |
 | April 1, 2026 | `TE_SELF_CHECK modern_start_five_eyes` | OK, with five `TE_MODERN_START five_eyes` lines: influence left above 0, and capacity above 0 | The line with capacity 0 names who has no bonus. Influence near 0: such a member may leave, so lower `SEAT_INFLUENCE` for it |
 | April 1, 2026 | `TE_SELF_CHECK modern_start_newer_organizations` | OK, with five `TE_MODERN_START seat_influence` lines well above 0 | A bonus is missing in Kuwait or Brazil: the second purpose was lost in the draft, or `te_io_refresh` didn't run. No host: Switzerland is at war |

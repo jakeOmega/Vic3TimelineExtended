@@ -3044,7 +3044,7 @@ Script values (`common/script_values/`) evaluate mathematical expressions with t
 - `sr_has_space_program`, `sr_has_running_milestone`
 
 **`wonder_triggers.txt`** — Wonder building checks:
-- `state_is_in_recognized_continent`, `continent_has_no_building_of_type`, `building_unique_per_owner_potential`
+- `state_is_in_recognized_continent`, `continent_has_no_building_of_type`, `building_unique_per_owner_potential`, `te_wonder_not_elsewhere`
 
 **`combined_arms_triggers.txt`** — Combat unit classification:
 - `combat_unit_is_infantry_group`, `combat_unit_is_artillery_group`, `combat_unit_is_cavalry_group`, etc.
@@ -3611,7 +3611,7 @@ Since vanilla 1.15 a system's standing modifiers are declared on its entry with 
 | System | JE Name | Modifiers |
 |---|---|---|
 | Nuclear Weapons | `je_nuclear_program` | none added since #1404 (all declared) |
-| Banking Cycle | `je_banking_cycle` | All intervention tools (13 market, 8 command, 8 cooperative). Declared since #1404: the 18 phase modifiers, the six bubble inertia tiers, fiscal policy, `planning_treasury_pool_balance`, the two external charges and `banking_stance_band_1..5` |
+| Banking Cycle | `je_banking_cycle` | All intervention tools (13 market, 8 command, 8 cooperative). Declared since #1404: the 18 phase modifiers, the seven `financial_cycle_econ_*`, the six bubble inertia tiers, fiscal policy, `planning_treasury_pool_balance`, the two external charges and `banking_stance_band_1..5` |
 | Global Warming | `je_global_warming` | none added since #1466 (all declared) |
 | Covert Warfare | `je_covert_warfare` | none added since #1404 (all declared) |
 | World War | `je_world_war` | 10 modifiers: `ww_rising_tensions`, `ww_rearmament`, `ww_appeasement`, `ww_lend_lease`, `ww_total_war_economy`, `ww_war_propaganda`, `ww_wartime_rationing`, `ww_home_front_strain`, `ww_prolonged_war_exhaustion`, and `ww_air_raid_relief` (decaying, from `world_war_events.11.a`; a copy of the strain modifier until #1617, which kept the pulse from adding the standing one). NOT: `ww_fresh_forces`, `ww_arsenal_of_democracy` (event-applied one-time bonuses) |

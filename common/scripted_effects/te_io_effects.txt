@@ -98,7 +98,7 @@
 # modifiers te_io_mod_<x> were last set to; te_io_o_<x>, the organization whose
 # bonus it has, which the rest of the mod asks after (te_io_triggers.txt); the list te_io_in, the
 # organizations it sits in, for its panel (te_io_country_list); te_io_jn
-# for the month after it takes a seat. Those with te_io_v_seat are looked at each
+# for the month after it takes a seat (a player: three days, and only if the seat takes influence). Those with te_io_v_seat are looked at each
 # month. On a player's: te_io_due (a vote waits), te_io_vo and the list te_io_view (the
 # organization shown), te_io_mine (ours), te_io_rm, te_io_rc and te_io_rh (the page's rows,
 # containers tagged te_io_row), te_io_xm, te_io_xc and te_io_xh (each shown whole), te_io_nc and
@@ -1348,12 +1348,14 @@ te_io_join = {
 # Has the country looked at each month (te_io_month), and keeps it from a second
 # seat before the first is paid for.
 te_io_seat_mark = {
-	# An AI looks at seats once a month; a player waits only for the figure.
+	# An AI looks at seats once a month; a player waits only for the figure, and not at all after
+	# a seat that takes no influence.
 	if = {
 		limit = { is_ai = yes }
 		set_variable = { name = te_io_jn value = 1 days = 32 }
 	}
-	else = {
+	else_if = {
+		limit = { scope:te_io_o = { te_io_seat_free = no } }
 		set_variable = { name = te_io_jn value = 1 days = 3 }
 	}
 	if = {

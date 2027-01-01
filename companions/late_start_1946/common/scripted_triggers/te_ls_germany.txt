@@ -39,3 +39,20 @@ te_ls_is_guaranteed_by = {
 		any_scope_article = { has_type = guarantee_independence }
 	}
 }
+
+# Country scope (West Germany): the British zone had one of its own firms when it joined (te_ls_british_zone_firms_before)
+te_ls_should_have_a_firm = {
+	OR = {
+		has_variable = te_ls_had_volkswagen
+		has_variable = te_ls_had_bayer
+		has_variable = te_ls_had_thyssen
+	}
+}
+
+# Country scope (West Germany): it has company_FIRM, or the British zone had none to give
+te_ls_has_kept_firm = {
+	trigger_if = {
+		limit = { has_variable = te_ls_had_$FIRM$ }
+		has_company = company_type:company_$FIRM$
+	}
+}

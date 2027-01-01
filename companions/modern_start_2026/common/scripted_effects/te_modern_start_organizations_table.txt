@@ -320,9 +320,9 @@ te_modern_start_found_organizations = {
 		te_io_draft = yes
 		remove_variable = te_io_pk
 		remove_variable = te_io_pb
-		set_variable = te_modern_start_sat_in_911
+		set_variable = te_modern_start_sat_in_913
 		scope:te_io_o = {
-			set_variable = { name = te_io_nm value = 911 }
+			set_variable = { name = te_io_nm value = 913 }
 			set_variable = { name = te_io_sp value = 50 }
 			add_to_variable_list = { name = te_io_l target = c:BRZ }
 			set_variable = { name = te_io_y0 value = 1991 }
@@ -331,10 +331,10 @@ te_modern_start_found_organizations = {
 			set_variable = { name = te_io_u_6 value = 1 }
 			set_variable = { name = te_io_u_11 value = 1 }
 		}
-		c:ARG ?= { te_modern_start_take_seat = { CODE = 911 } }
-		c:BOL ?= { te_modern_start_take_seat = { CODE = 911 } }
-		c:PRG ?= { te_modern_start_take_seat = { CODE = 911 } }
-		c:URU ?= { te_modern_start_take_seat = { CODE = 911 } }
+		c:ARG ?= { te_modern_start_take_seat = { CODE = 913 } }
+		c:BOL ?= { te_modern_start_take_seat = { CODE = 913 } }
+		c:PRG ?= { te_modern_start_take_seat = { CODE = 913 } }
+		c:URU ?= { te_modern_start_take_seat = { CODE = 913 } }
 		c:VNZ ?= { te_modern_start_may_take_seat = yes }
 		te_io_activate = yes
 		c:BOL ?= { te_io_seat_since = { WHO = c:BOL YEAR = 2024 } }
@@ -346,9 +346,9 @@ te_modern_start_found_organizations = {
 		te_io_draft = yes
 		remove_variable = te_io_pk
 		remove_variable = te_io_pb
-		set_variable = te_modern_start_sat_in_912
+		set_variable = te_modern_start_sat_in_914
 		scope:te_io_o = {
-			set_variable = { name = te_io_nm value = 912 }
+			set_variable = { name = te_io_nm value = 914 }
 			set_variable = { name = te_io_sp value = 50 }
 			add_to_variable_list = { name = te_io_l target = c:IDN }
 			set_variable = { name = te_io_y0 value = 2020 }
@@ -357,19 +357,19 @@ te_modern_start_found_organizations = {
 			set_variable = { name = te_io_u_6 value = 1 }
 			set_variable = { name = te_io_u_11 value = 1 }
 		}
-		c:AST ?= { te_modern_start_take_seat = { CODE = 912 } }
-		c:BRU ?= { te_modern_start_take_seat = { CODE = 912 } }
-		c:CAM ?= { te_modern_start_take_seat = { CODE = 912 } }
-		c:CHI ?= { te_modern_start_take_seat = { CODE = 912 } }
-		c:JAP ?= { te_modern_start_take_seat = { CODE = 912 } }
-		c:LAO ?= { te_modern_start_take_seat = { CODE = 912 } }
-		c:MLY ?= { te_modern_start_take_seat = { CODE = 912 } }
-		c:NZL ?= { te_modern_start_take_seat = { CODE = 912 } }
-		c:PHI ?= { te_modern_start_take_seat = { CODE = 912 } }
-		c:SGP ?= { te_modern_start_take_seat = { CODE = 912 } }
-		c:SIA ?= { te_modern_start_take_seat = { CODE = 912 } }
-		c:SKO ?= { te_modern_start_take_seat = { CODE = 912 } }
-		c:VNM ?= { te_modern_start_take_seat = { CODE = 912 } }
+		c:AST ?= { te_modern_start_take_seat = { CODE = 914 } }
+		c:BRU ?= { te_modern_start_take_seat = { CODE = 914 } }
+		c:CAM ?= { te_modern_start_take_seat = { CODE = 914 } }
+		c:CHI ?= { te_modern_start_take_seat = { CODE = 914 } }
+		c:JAP ?= { te_modern_start_take_seat = { CODE = 914 } }
+		c:LAO ?= { te_modern_start_take_seat = { CODE = 914 } }
+		c:MLY ?= { te_modern_start_take_seat = { CODE = 914 } }
+		c:NZL ?= { te_modern_start_take_seat = { CODE = 914 } }
+		c:PHI ?= { te_modern_start_take_seat = { CODE = 914 } }
+		c:SGP ?= { te_modern_start_take_seat = { CODE = 914 } }
+		c:SIA ?= { te_modern_start_take_seat = { CODE = 914 } }
+		c:SKO ?= { te_modern_start_take_seat = { CODE = 914 } }
+		c:VNM ?= { te_modern_start_take_seat = { CODE = 914 } }
 		c:BGD ?= { te_modern_start_may_take_seat = yes }
 		c:BUR ?= { te_modern_start_may_take_seat = yes }
 		c:CEY ?= { te_modern_start_may_take_seat = yes }
@@ -411,8 +411,8 @@ te_modern_start_check_organizations_open = {
 		te_modern_start_check_organization = { KEY = five_eyes_open CODE = 910 SEATS = 5 }
 	}
 	te_modern_start_check_organization = { KEY = gulf_cooperation_council_open CODE = 906 SEATS = 6 }
-	te_modern_start_check_organization = { KEY = mercosur_open CODE = 911 SEATS = 5 }
-	te_modern_start_check_organization = { KEY = rcep_open CODE = 912 SEATS = 14 }
+	te_modern_start_check_organization = { KEY = mercosur_open CODE = 913 SEATS = 5 }
+	te_modern_start_check_organization = { KEY = rcep_open CODE = 914 SEATS = 14 }
 	te_modern_start_check_organization = { KEY = red_cross_open CODE = 701 SEATS = 190 }
 }
 
@@ -428,7 +428,7 @@ te_modern_start_check_organizations_hold = {
 		te_modern_start_check_organization = { KEY = five_eyes_hold CODE = 910 SEATS = 5 }
 	}
 	te_modern_start_check_organization = { KEY = gulf_cooperation_council_hold CODE = 906 SEATS = 6 }
-	te_modern_start_check_organization = { KEY = mercosur_hold CODE = 911 SEATS = 5 }
-	te_modern_start_check_organization = { KEY = rcep_hold CODE = 912 SEATS = 14 }
+	te_modern_start_check_organization = { KEY = mercosur_hold CODE = 913 SEATS = 5 }
+	te_modern_start_check_organization = { KEY = rcep_hold CODE = 914 SEATS = 14 }
 	te_modern_start_check_organization = { KEY = red_cross_hold CODE = 701 SEATS = 190 }
 }

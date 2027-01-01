@@ -327,7 +327,8 @@
 		}
 	}
 
-	# The phase: one modifier for each phase but Stable, in each economy's own
+	# The phase's push on the cycle itself (bubble pressure, momentum, cycle
+	# value): one modifier for each phase but Stable, in each economy's own
 	# variant, at 1 while the cycle value is in its band (banking_cycle_is_*: under
 	# 10 panic, 25 downturn, 40 stagnation, 60 stable, 75 expansion, 88 boom, then
 	# frenzy), the edges the panel and the map read too.
@@ -580,6 +581,81 @@
 					banking_cycle_is_frenzy = yes
 				}
 				add = 1
+			}
+		}
+	}
+
+	# What the cycle does to the economy: one modifier per figure, in percentage
+	# points, sliding with the cycle value between the phases' midpoints
+	# (te_banking_phase_values.txt) rather than jumping at their edges. A figure an
+	# economy does not have reads 0.
+	scaling_modifiers_while_active = {
+		modifier = financial_cycle_econ_services
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = finance_cycle_value }
+				add = banking_phase_services_pct
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = financial_cycle_econ_factories
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = finance_cycle_value }
+				add = banking_phase_factories_pct
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = financial_cycle_econ_contribution
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = finance_cycle_value }
+				add = banking_phase_contribution_pct
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = financial_cycle_econ_risk
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = finance_cycle_value }
+				add = banking_phase_risk_pct
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = financial_cycle_econ_construction
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = finance_cycle_value }
+				add = banking_phase_construction_pct
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = financial_cycle_econ_bureaucracy
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = finance_cycle_value }
+				add = banking_phase_bureaucracy_pct
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = financial_cycle_econ_coop_pool
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = finance_cycle_value }
+				add = banking_phase_coop_pool_pct
 			}
 		}
 	}

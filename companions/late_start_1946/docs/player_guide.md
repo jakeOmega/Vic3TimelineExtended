@@ -144,6 +144,22 @@ never for a revolt or where a pact, a guarantee or NATO already calls the partne
 From December 1950 NATO takes over the guarantees of Brussels for its members. Britain
 can also offer France an alliance against anyone, which is an ordinary defensive pact.
 
+#### Organizations of the time
+
+With the International Organizations rule on, five real ones appear in that window.
+
+| Organization | From | Members | What it is for |
+|---|---|---|---|
+| Arab League | The first day | Egypt, Syria, Transjordan, Iraq, Saudi Arabia, Lebanon and Yemen. Other Arab states may ask later | Consultation |
+| International Red Cross | The first day | 56 countries, with Switzerland as the host. The conventions on the wounded and on prisoners are in force, the one on civilians isn't. The Soviet Union is outside | Relief and limits to war |
+| UKUSA Agreement | March 1946 | The United States and Britain. Canada is asked in 1949, Australia and New Zealand in 1956 | Shared intelligence, with the Covert Warfare rule on |
+| GATT | January 1948 | The United States and those of 22 other countries that can pay for a seat. More may ask from 1950, 1951, 1953 and 1955 | Trade: about 7% more trade advantage and trade capacity |
+| Comecon | January 1949 | Moscow and its Communist friends | Trade |
+
+A seat costs 25 influence, except in the Red Cross, where it is free. If you play a member of
+the Arab League or the Red Cross you hold its seat from the first day, and may leave it. The
+other three ask you first.
+
 ### Standing in the world
 
 Three countries' prestige is adjusted for what economies, armies and fleets don't show.
@@ -246,7 +262,7 @@ Several of the main mod's systems open with a history behind them.
 | Culture merges | The American, German, Italian and French merges are complete. Yugoslavia's takes about 40 years under its starting laws: Memories of the War slow it by 60%, fading until 1976, and Federal System and Multilingual Federalism by 55% |
 | Air War | Thirteen countries have Air Bases with their wings already formed: 40 wings in the Soviet Union, 30 in the United States, 18 in Britain and six or fewer elsewhere. American and British wings take two years to change over to jets |
 | Rebellions | From February 1946 the Soviet Union faces one in Eastern Galicia and one in Lithuania, and Poland one in Lesser Poland. Until the wars that this start's own events tell are over, no others begin in Greece, Palestine, Luzon, Hyderabad, Tenasserim, Malaya, Kenya and Algeria |
-| Companies | More than eighty companies stand in about 40 countries, and each of those countries has a slot free. A company founded later than 1946 can only be founded at home until the year it really was: the country needs incorporated land in the region of its headquarters. Hyundai, for example, is for the Koreas alone until 1967, and Intel for the United States until 1968 |
+| Companies | About ninety companies stand in some 40 countries. The United States, Britain, France and Japan use every slot they have. Until 1966 a real company can only be founded at home, which takes incorporated land in the region of its headquarters, and one founded later than 1966 waits for its real year. Samsung, for example, is for the Koreas alone until 1966, and Intel for the United States until 1968. Afterwards anyone may found it |
 
 The base game's journal entries and events about the nineteenth century are
 closed. Its flu pandemic can't break out before 1957.
@@ -697,6 +713,7 @@ a recovery program, an airlift, a NATO and a West Germany.
 |---|---|---|
 | February 1946 | A Constitution for Japan | Your draft, Japan's own, or an end to the throne |
 | March 1946 | A Long Telegram | How firmly to meet Moscow |
+| March 1946 | What the Wartime Desks Do Now | Whether to go on sharing intelligence with Britain |
 | June 1946 | A Letter from China | Arms, truce teams, or bringing the envoy home |
 | July 1946 | The Fourth of July | Independence for the Philippines, and on what terms |
 | July 1946 | A Loan to Britain | Whether to lend 9% of Britain's GDP |
@@ -706,6 +723,7 @@ a recovery program, an airlift, a NATO and a West Germany.
 | June 1947 | Commencement Day | A recovery program for all of Europe, for the west, at half price, or none |
 | August 1947 | A Treaty at Petrópolis | A treaty of defense for the Americas, the same with your weapons, or another delay |
 | September 1947 | Copper, Tin and Rubber | A fund for Latin America, private companies, or talks next year, if the treaty is signed |
+| January 1948 | Forty-Five Thousand Tariffs | Whether to found GATT, or protect your wool growers |
 | February 1948 | The News from Prague | How to answer a Communist takeover in Czechoslovakia |
 | March 1948 | Letters to Calabria | Whether to meddle in the Italian vote |
 | March 1948 | What the Occupation Is For | Rebuild Japan, finish the reforms, or make peace soon |
@@ -838,6 +856,7 @@ Meanwhile the empire asks its questions one after another.
 | When | Event | What you decide |
 |---|---|---|
 | March 1946 | The Emir Asks Again | Independence for Transjordan |
+| March 1946 | One Signature for London | Whether to share intelligence with the United States, if it wants to |
 | May 1946 | White Armbands | A union or a federation in Malaya |
 | July 1946 | The American Loan | Borrow 9% of your GDP and repay 3.7% of it a year for 50 years from December 1951 |
 | October 1946 | The Citadel Above Cairo | Pull back to the canal, leave Egypt, or stay in Cairo |
@@ -933,6 +952,7 @@ These countries mostly answer for themselves in stories that others begin.
 | Italy | April 1948 | The Center Holds, or Garibaldi's List | What to do with the result |
 | Austria | 1955, or whenever Moscow leaves | Austria Is Free | Neutrality, NATO, or no promise |
 | Newfoundland | July 1948 | The Second Ballot | Join Canada, govern yourselves, or stay a colony |
+| Canada | January 1949 | A Place in the Exchange | Whether to join the agreement on intelligence. Taking the seat sets up the ministry it needs |
 | Canada | Spring 1949 | A Tenth Province | Whether to take Newfoundland |
 | Canada | December 1949 | The Judges in London | Ask for full independence with an alliance, ask for it without one, or stay a dominion |
 
@@ -1144,7 +1164,8 @@ the Americans from backing an invasion.
 You can play them, though Britain is above them. In February 1951 Australia is asked, in The
 Price of a Soft Peace, whether it wants a treaty with the United States, the president's
 word, or the Royal Navy as before. If it wants the treaty, New Zealand answers next, in
-Across the Tasman.
+Across the Tasman. In January 1956 A Place in the Exchange offers both a seat in the UKUSA
+Agreement, and taking it sets up the intelligence ministry it needs.
 
 ### Events many countries share
 
@@ -1199,7 +1220,7 @@ there before the 1970s, so no AI stops the Soviet or the British bomb that way. 
 Until January 1, 1966, the AI may not form these countries, although some
 already have the technology for them:
 
-- India, Indonesia and China, as unions of their regions
+- China, for the side of the civil war that isn't China already
 - the Balkan Federation
 - Germany, Italy and Yugoslavia
 
@@ -1248,8 +1269,21 @@ mod's rules while their own events are still to come.
 
 ### Never
 
-The AI never forms Scandinavia, or the India that the base game lets a country form
-before Decolonization is researched. You still can.
+The AI never forms Scandinavia. You still can.
+
+### Nations nobody can form
+
+These limits apply to you too. The Nation Formation tab leaves out what made no sense in
+1946:
+
+- **The nation you already are.** India, Indonesia and China have no nation of their own
+  name to form. The Communists can form China until they win the civil war, and the
+  Nationalists once only Formosa is left to them.
+- **Somebody else's nation.** New Zealand can't form Australia, for example, or
+  Afghanistan Pakistan.
+- **States of the distant past.** The Roman and Frankish empires, Byzantium, the
+  Confederation of the Rhine, the North and South German Federations, Central Europe
+  and the Celtic Union are gone.
 
 ### What this means for your plans
 

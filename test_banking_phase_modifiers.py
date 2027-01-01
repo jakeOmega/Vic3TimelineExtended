@@ -10,6 +10,11 @@ old gate. These tests run each declaration over a grid of cycle values, bubble
 pressures and economies and compare it with that refresh (OLD_PHASE,
 OLD_INERTIA, transcribed from it), edge by edge.
 
+Since 2027-01-01 those 18 carry only the phase's push on the cycle itself. What
+the cycle does to the economy slides with the cycle value (financial_cycle_econ_*,
+te_banking_phase_values.txt): EconomyCurves holds it to the phases' figures at
+their midpoints, to straight lines between them and to no jump anywhere.
+
 The cooperative phases' `country_weekly_investment_pool_mult` is a share of
 the pool's weekly gross income. Until 2026-10-05 it multiplied the pool's
 balance, which compounded (docs/audits/banking_cycle_simulation.md §21); the
@@ -20,7 +25,7 @@ import re
 import unittest
 from pathlib import Path
 
-from test_banking_scaling_modifiers import ECONOMIES, INERTIA, PHASE_KEYS, PHASES, Country
+from test_banking_scaling_modifiers import ECON, ECONOMIES, INERTIA, PHASE_KEYS, PHASES, Country
 
 ROOT = Path(__file__).resolve().parent
 MODIFIERS = ROOT / "common/static_modifiers/extra_modifiers.txt"
@@ -96,6 +101,69 @@ class PhaseDeclarations(unittest.TestCase):
         reached = {OLD_PHASE(c, e) for e in ECONOMIES for c in _around(CYCLE_EDGES, 100)} - {None}
         self.assertEqual(reached, set(PHASE_KEYS))
         self.assertEqual(len(PHASE_KEYS), 3 * len(PHASES))
+
+
+# Each figure at the midpoints of Panic, Downturn, Stagnation, Stable, Expansion, Boom and Frenzy, in points.
+MIDPOINTS = (5, 17.5, 32.5, 50, 67.5, 81.5, 94)
+NONE = (0,) * 7
+FACTORIES = (-20, -10, -5, 0, 5, 10, 15)
+FIGURES = {
+    "market": {"services": (-50, -25, -10, 0, 25, 35, 50), "factories": FACTORIES,
+               "contribution": (-25, -10, 0, 0, 5, 10, 15), "risk": (2, 1, 0.4, 0, 0, 0, 0)},
+    "command": {"factories": FACTORIES, "construction": (10, 5, 2, 0, -3, -5, -8),
+                "bureaucracy": (-15, -8, -4, 0, 4, 8, 12)},
+    "coop": {"services": (-35, -20, -10, 0, 15, 25, 35), "factories": FACTORIES,
+             "coop_pool": (-36, -18, -7.2, 0, 7.2, 14.4, 24)},
+}
+
+
+def LINE(figures, cycle):
+    """Straight lines through the midpoints, flat past the first and the last."""
+    if cycle <= MIDPOINTS[0]:
+        return figures[0]
+    for i in range(6):
+        low, high = MIDPOINTS[i], MIDPOINTS[i + 1]
+        if cycle <= high:
+            return figures[i] + (figures[i + 1] - figures[i]) * (cycle - low) / (high - low)
+    return figures[-1]
+
+
+class EconomyCurves(unittest.TestCase):
+    def test_each_midpoint_is_in_the_middle_of_its_phase(self):
+        edges = (0,) + CYCLE_EDGES + (100,)
+        self.assertEqual(MIDPOINTS, tuple((a + b) / 2 for a, b in zip(edges, edges[1:])))
+
+    def test_each_figure_slides_between_the_midpoints(self):
+        for economy in ECONOMIES:
+            for cycle in _around(MIDPOINTS + CYCLE_EDGES, 100):
+                country = Country(law=economy, finance_cycle_value=cycle)
+                for modifier in ECON:
+                    figures = FIGURES[economy].get(modifier.removeprefix("financial_cycle_econ_"), NONE)
+                    with self.subTest(economy=economy, cycle=cycle, modifier=modifier):
+                        self.assertAlmostEqual(country.declared(modifier), LINE(figures, cycle), places=9)
+
+    def test_a_unit_is_one_point_of_one_field(self):
+        fields = []
+        for modifier in ECON:
+            body = _strip_comments(_top_level_block(_text(MODIFIERS), modifier))
+            fields += re.findall(r"(?m)^\t(?!icon)(\w+) = 0\.01$", body)
+            self.assertEqual(len(re.findall(r"(?m)^\t(?!icon)\w+ = ", body)), 1, modifier)
+        self.assertEqual(len(set(fields)), len(ECON))
+        # and no phase modifier carries one of them beside it, at full strength from its edge
+        for modifier in PHASE_KEYS:
+            body = _top_level_block(_text(MODIFIERS), modifier)
+            with self.subTest(modifier=modifier):
+                self.assertEqual([f for f in fields if f in body], [])
+
+    def test_the_simulator_reads_the_same_figures(self):
+        from scripts.analysis import banking_cycle_sim as sim
+        for economy, figures in FIGURES.items():
+            for name, points in figures.items():
+                body = _top_level_block(_text(MODIFIERS), "financial_cycle_econ_" + name)
+                key = re.search(r"(\w+) = 0\.01", body).group(1)
+                for cycle in _around(MIDPOINTS + CYCLE_EDGES, 100):
+                    with self.subTest(economy=economy, figure=name, cycle=cycle):
+                        self.assertAlmostEqual(sim.phase_economy(economy, cycle, key), LINE(points, cycle) / 100)
 
 
 class InertiaDeclarations(unittest.TestCase):

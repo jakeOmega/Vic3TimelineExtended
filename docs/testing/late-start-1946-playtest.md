@@ -413,6 +413,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_ports` | In January 1948 at most three countries with a market of their own and three ports have less than a quarter of them staffed while ships cost a quarter over base. Idle ports with cheap ships are no fault: every coastal state gets one. BROKEN in the twenty-fifth game, before the price was asked. The `TE_LATE_START ports` lines beside each census give levels, staff, ports short of an input and the prices of steamers and merchant marine; `read_census.py` lists the idle ones | The shipyards stopped too (no steel or engines), or oil is what's missing. Then start ports there on a method that needs no steamers |
 | `late_start_builders` | In January 1950 at least two thirds of Nationalist China's construction sectors have staff. Silent if it has under 20 or a player | See the `TE_LATE_START builders` lines. Mostly on steel frames: the AI still doesn't go by profit, or the main mod's `13_construction.txt` won over the companion's. Then give the methods an `ai_value`, or keep steel frames from poor countries. On iron frames and empty: another cause |
 | `late_start_israel` | Two months after it is founded Israel still has nine of its twelve barracks; `army_size` on the line counts the battalions with men in them | The AI closed them: see whether `te_ai_army_floor` is set and read by the main mod's `wanted_army_size_script_value`. Twelve gone at once: `create_military_formation` in `te_late_start_partition_palestine` was refused |
+| `late_start_german_firms` | In January 1950 West Germany still has Volkswagen, Bayer and the steel trust, each if the British zone had it when it joined | No free company slot, or `add_company` right after `annex` does nothing. See "Volkswagen and Bayer in 1949" below |
 | `late_start_west_germany` | In January 1950 West Germany is its own country under the Occupation Statute, guaranteed by America, Britain and France | The three `West Germany guaranteed by` lines before it say whose treaty is missing. A guarantee ends if its giver ranks below West Germany, and may be refused where relations are poor |
 | `late_start_austria` | In January 1947 Austria is occupied, in no bloc or alliance, and paid the Soviet Union last month; `pays=` is the sum | An alliance: `country_disallow_aggressive_plays_bool` came too late to stop it. A bloc: 1,000 leverage resistance wasn't enough. Neither: `te_ecw_austria_month` |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
@@ -430,6 +431,10 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_north_sells` | Two months after North Korea is founded it has at least three contracts with the Soviet Union, and iron leaves by treaty; the line gives both | The `TE_LATE_START NKO sells RUS` lines give each order. None: `create_treaty` was refused, or the markets don't touch. Contracts but no iron: the treaty is over a market's cap and frozen, so lower the 0.9 in `te_ls_contract` (Canada uses it too) |
 | `late_start_north_output` | A year after independence North Korea's GDP is at least 0.8 of what it was under Moscow; the line gives both. It halved in games Q and T | With `late_start_north_sells` OK, see what else lost its buyers. Tools and steel that no longer come: a contract the other way |
 | `late_start_comecon` | In March or April 1949 Comecon has at least three members, one Trade Privileges deal stands, and the Soviet Union has the trade bonus (about 0.9); the line gives all three and the Soviet influence left | `members` low: see `te_ls_comecon_is_founder`. `deals=0`: `te_favored_nation` was refused; use the ordinary `trade_privilege` in `te_ls_comecon_sign`. `TE_LATE_START Comecon member short of influence` names a member to give a free seat (`te_io_sp`). BROKEN also if a player founder joined alone |
+| `late_start_arab_league` | In February 1946 the Arab League has at least six of its seven members and Egypt has the bonus (about 0.7) | `members` low: the `member` lines name who is there; see `te_ls_orgs_seat`. Gone: the first draft failed, so look for `Arab League opened` |
+| `late_start_red_cross` | In February 1946 the Red Cross has at least 45 members and Switzerland is its host | The same. Many members leaving in the first year: read their laws on war |
+| `late_start_ukusa` | In April or May 1946 both members sit in the UKUSA Agreement and the United States has the bonus; the line gives it. No line if either declined, or with Covert Warfare off | `bonus=0`: the agencies aren't measured yet (`te_ta_world_totals_refresh`). Gone: a member lost its ministry |
+| `late_start_gatt` | In February or March 1948 GATT has at least 15 members and the United States has the trade bonus (about 0.7) | `members` low: too few could pay 25 influence, so lower `te_io_sp`. `member short of influence` lines name who can't keep its seat |
 | `late_start_koreas` | In 1949 South Korea is nobody's subject | `te_ecw.47` didn't reach South Korea, or `make_independent` failed |
 | `late_start_korea_war` | The north's play became a war | BROKEN: the engine refused `dp_te_ecw_korean_war`. See `te_ecw_korea_open_play`, and China's `late_start_china_war`, which works the same way |
 | `late_start_korea_peace` | The day after an armistice or a victory the two are at peace | `end_play` didn't stop the war: use Vietnam's way, dropping both goals and the war support |
@@ -452,6 +457,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 
 ## Look for
 
+- **Volkswagen and Bayer in 1949** (from January 1, 2027, unplayed). The line `founded again in West Germany` should come for each, and
+  for the steel trust, as the zones join, and all three should still stand a year later with at least five levels. With neither that line nor the company, `add_company`
+  doesn't work in the same effect as `annex`: move `te_ls_british_zone_firms_after` to the next monthly pulse.
 - **Party rule in the Communist states** (from December 28, unplayed). `TE_LATE_START single-party rule ended in` and
   `Cooperative Ownership in` date the change in the Soviet Union, Yugoslavia, Communist China, Mongolia and Albania. In an AI game
   neither should come for the Soviet Union before 1956 in most games. `party appoints` lines name the new leaders: none at all by 1950
@@ -468,10 +476,14 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Ways to the sea** (from December 31, unplayed). Each January `TE_LATE_START ways to the sea` counts the ten transit treaties and
   Switzerland's ships, 11 in all, and 10 once the western zones are one country and the American one no longer needs Britain's ports, after a `tie gone` line for each that is missing. `FRA SWI` should stand past October 1959 and `ITA AUS` and
   `POL CZH` past December 1965, and Swiss GDP shouldn't drop. A war or a revolution may still end one: does the AI sign it again?
-- **Companies of the future** (from January 1, 2027, unplayed). In a save from a long game,
+- **Companies at home** (from January 1, 2027, unplayed). In a save from a long game,
   `scripts/analysis/pa_save_scan.py SAVE --csv OUT` lists every company and its owner. Before 1967 only a Korea may have Hyundai, and
   before 1982 only India JSW Steel: France had the first from January 1946 in two games, and the Soviet Union or America the second.
-  A stranger with either means that the test in `attainable` doesn't hold the AI back. What did France found in Hyundai's place?
+  A stranger with either means that the test in `attainable` doesn't hold the AI back. The same goes for Samsung and Ferrari, which
+  Britain had in 1965, before 1966. What did France found in Hyundai's place?
+- **The seven more that start** (from January 1, 2027, unplayed): Toyota, Ajinomoto, Pfizer, Dassault, Jardine Matheson, IKEA and the
+  steel trust. Do they still stand in 1950? America and Japan are at a limit that counts their trust-busting law: does either repeal
+  it and then sit over the limit, where all its companies lose their bonuses?
 - **Yugoslavia's merge** (from December 28, unplayed). It is worked out at about 38 to 44 years, with "Memories of the War" on
   Yugoslavia from the start. After a Yugoslav civil war, does the winner still have the modifier, at about the strength the
   loser's had reached?
