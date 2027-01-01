@@ -46,17 +46,12 @@ class ModernStartOldEvents(unittest.TestCase):
                                   self.countries[tag])
         self.assertGreater(len(self.having("law_presidential_republic")), 90)
 
-    def test_council_republics_keep_state_and_revolution(self):
-        """Only the event held back would have brought it, and only it leads to the Five-Year Plans. In the long test game it drove
-        Vietnam and Laos into civil war, so the three that settled with the market long ago open without it."""
-        settled = set(re.findall(r"te_modern_start_settled_revolution = \{ TAG = (\w+) \}", self.effects))
+    def test_council_republics_open_with_their_revolutions_over(self):
+        """State and Revolution is for a revolution that has just won. In the long test game it drove Vietnam and Laos into civil war."""
         over = set(re.findall(r"te_modern_start_concluded_revolution = \{ TAG = (\w+) \}", self.effects))
-        self.assertEqual(over, {"CHI", "LAO", "VNM"})
-        self.assertFalse(over & settled)
-        self.assertEqual(self.having("law_council_republic"), settled | over)
-        self.assertNotIn("add_journal_entry", block(self.effects, "te_modern_start_concluded_revolution"))
-        checked = set(re.findall(r"te_modern_start_revolution_over = \{ TAG = (\w+) \}", self.effects))
-        self.assertEqual(checked, over)
+        self.assertEqual(self.having("law_council_republic"), over)
+        self.assertEqual(set(re.findall(r"te_modern_start_revolution_over = \{ TAG = (\w+) \}", self.effects)), over)
+        self.assertNotIn("type = je_state_and_revolution", self.effects)
 
     def test_the_opening_runs_them(self):
         opening = block(self.effects, "te_modern_start_old_events_opening")
