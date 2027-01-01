@@ -239,6 +239,38 @@
   "en": "#header $notification_te_ls_note_brigade_name$#!\\n$notification_te_ls_note_brigade_desc$",
   "zh": "#header $notification_te_ls_note_brigade_name$#!\\n$notification_te_ls_note_brigade_desc$"
  },
+ "notification_te_ls_note_canadian_oil_desc": {
+  "en": "Canada is becoming independent and leaves Britain's market. It will sell us the oil, grain and metals that it can't use itself.",
+  "zh": "加拿大即将独立，并退出英国的市场。它会把自己用不了的石油、谷物和金属卖给我们。"
+ },
+ "notification_te_ls_note_canadian_oil_name": {
+  "en": "Oil from Over the Border",
+  "zh": "来自边境另一边的石油"
+ },
+ "notification_te_ls_note_canal_board_desc": {
+  "en": "An international board runs the Suez Canal now. We have a seat on it.",
+  "zh": "苏伊士运河现在由一个国际委员会管理。我们在其中有一个席位。"
+ },
+ "notification_te_ls_note_canal_board_name": {
+  "en": "A Board for the Canal",
+  "zh": "运河委员会"
+ },
+ "notification_te_ls_note_canal_taken_desc": {
+  "en": "Egypt has taken over the Suez Canal Company and says that it will pay the shareholders. We decide later this year what to do about it.",
+  "zh": "埃及接管了苏伊士运河公司，并表示会向股东付款。我们将在今年晚些时候决定如何应对。"
+ },
+ "notification_te_ls_note_canal_taken_name": {
+  "en": "Egypt Takes the Canal",
+  "zh": "埃及收走运河"
+ },
+ "notification_te_ls_note_canal_tolls_desc": {
+  "en": "Egypt now gets half of the Suez Canal's tolls. The company keeps the canal until 1968.",
+  "zh": "埃及现在可得苏伊士运河通行费的一半。公司继续持有运河至1968年。"
+ },
+ "notification_te_ls_note_canal_tolls_name": {
+  "en": "Half the Tolls for Egypt",
+  "zh": "通行费一半归埃及"
+ },
  "notification_te_ls_note_china_guns_desc": {
   "en": "China is sending us guns for two years. It isn't sending any soldiers.",
   "zh": "中国将在两年内向我们运送武器，但不派士兵。"
@@ -250,6 +282,14 @@
  "notification_te_ls_note_china_guns_tooltip": {
   "en": "#header $notification_te_ls_note_china_guns_name$#!\\n$notification_te_ls_note_china_guns_desc$",
   "zh": "#header $notification_te_ls_note_china_guns_name$#!\\n$notification_te_ls_note_china_guns_desc$"
+ },
+ "notification_te_ls_note_colony_lost_desc": {
+  "en": "London no longer rules [SCOPE.sStateRegion('te_ls_lost_land').GetName] or the country around it. Our prestige falls, and a little of it comes back in each year in which we lose no other large colony.",
+  "zh": "伦敦不再统治[SCOPE.sStateRegion('te_ls_lost_land').GetName]及其周边地区。我们的威望下降，在没有再失去其他大殖民地的年份里每年恢复一点。"
+ },
+ "notification_te_ls_note_colony_lost_name": {
+  "en": "A Colony Lost",
+  "zh": "丧失殖民地"
  },
  "notification_te_ls_note_council_desc": {
   "en": "France brings back neither of the two sultans. A council is to sit in the palace, and people here are angry about it.",
@@ -322,6 +362,14 @@
  "notification_te_ls_note_depots_tooltip": {
   "en": "#header $notification_te_ls_note_depots_name$#!\\n$notification_te_ls_note_depots_desc$",
   "zh": "#header $notification_te_ls_note_depots_name$#!\\n$notification_te_ls_note_depots_desc$"
+ },
+ "notification_te_ls_note_dollars_stop_desc": {
+  "en": "The United States will block every loan to Britain until it ceases fire in Egypt.",
+  "zh": "在英国于埃及停火之前，美国将阻止给它的一切贷款。"
+ },
+ "notification_te_ls_note_dollars_stop_name": {
+  "en": "No Dollars for Britain",
+  "zh": "英国拿不到美元"
  },
  "notification_te_ls_note_dunkirk_desc": {
   "en": "France has signed the treaty of fifty years. If Germany attacks one of us again, the other comes to its aid.",
@@ -430,6 +478,14 @@
  "notification_te_ls_note_guns_only_tooltip": {
   "en": "#header $notification_te_ls_note_guns_only_name$#!\\n$notification_te_ls_note_guns_only_desc$",
   "zh": "#header $notification_te_ls_note_guns_only_name$#!\\n$notification_te_ls_note_guns_only_desc$"
+ },
+ "notification_te_ls_note_habsburg_desc": {
+  "en": "Hungary has asked Otto von Habsburg to be its king. His family ruled part of our country until 1918.",
+  "zh": "匈牙利已请奥托·冯·哈布斯堡出任国王。他的家族直到1918年还统治着我国的一部分。"
+ },
+ "notification_te_ls_note_habsburg_name": {
+  "en": "Hungary Sends for a Habsburg",
+  "zh": "匈牙利迎请哈布斯堡"
  },
  "notification_te_ls_note_heavy_guns_desc": {
   "en": "The American troops are leaving our country. They are leaving us weapons that work.",
@@ -598,6 +654,14 @@
  "notification_te_ls_note_no_state_tooltip": {
   "en": "#header $notification_te_ls_note_no_state_name$#!\\n$notification_te_ls_note_no_state_desc$",
   "zh": "#header $notification_te_ls_note_no_state_name$#!\\n$notification_te_ls_note_no_state_desc$"
+ },
+ "notification_te_ls_note_north_plan_desc": {
+  "en": "The mines, mills, railroads and banks of North Korea belong to the state now, and a plan will set what they make.",
+  "zh": "朝鲜的矿山、工厂、铁路和银行现在归国家所有，生产多少将由计划决定。"
+ },
+ "notification_te_ls_note_north_plan_name": {
+  "en": "The Works of North Korea",
+  "zh": "朝鲜的工厂"
  },
  "notification_te_ls_note_old_mark_desc": {
   "en": "The Americans have put off the new mark. Our zone has to go on with money that nobody wants.",
@@ -779,6 +843,14 @@
   "en": "#header $notification_te_ls_note_rhine_name$#!\\n$notification_te_ls_note_rhine_desc$",
   "zh": "#header $notification_te_ls_note_rhine_name$#!\\n$notification_te_ls_note_rhine_desc$"
  },
+ "notification_te_ls_note_rocket_letter_desc": {
+  "en": "The Soviet Union has asked in a letter what we would do if rockets fell on us. It wants the landing in Egypt stopped.",
+  "zh": "苏联来信问道，如果火箭落到我们头上，我们会怎么办。它要求停止在埃及的登陆。"
+ },
+ "notification_te_ls_note_rocket_letter_name": {
+  "en": "Moscow Writes About Rockets",
+  "zh": "莫斯科来信谈火箭"
+ },
  "notification_te_ls_note_stockholders_desc": {
   "en": "The United States wouldn't send a sack of wheat before the owners of the mines were paid. We have paid them from the treasury.",
   "zh": "在矿主拿到钱之前，美国一袋小麦也不肯运。我们已从国库付款给他们。"
@@ -886,6 +958,46 @@
  "notification_te_ls_note_sudan_waits_tooltip": {
   "en": "#header $notification_te_ls_note_sudan_waits_name$#!\\n$notification_te_ls_note_sudan_waits_desc$",
   "zh": "#header $notification_te_ls_note_sudan_waits_name$#!\\n$notification_te_ls_note_sudan_waits_desc$"
+ },
+ "notification_te_ls_note_suez_held_desc": {
+  "en": "Britain didn't stop at Port Said. It holds the whole Suez Canal and takes the tolls.",
+  "zh": "英国没有止步于塞得港。它控制了整条苏伊士运河，收取通行费。"
+ },
+ "notification_te_ls_note_suez_held_name": {
+  "en": "The Canal Changes Hands",
+  "zh": "运河易手"
+ },
+ "notification_te_ls_note_suez_landing_desc": {
+  "en": "Britain is sending an army to Port Said to take the Suez Canal back.",
+  "zh": "英国正派一支军队前往塞得港，要夺回苏伊士运河。"
+ },
+ "notification_te_ls_note_suez_landing_name": {
+  "en": "The Fleet Sails for Port Said",
+  "zh": "舰队驶向塞得港"
+ },
+ "notification_te_ls_note_suez_left_alone_desc": {
+  "en": "Britain has ceased fire at Suez and told us afterward. We can't go on alone, and our troops are leaving Egypt too.",
+  "zh": "英国已在苏伊士停火，事后才告诉我们。我们无法独自打下去，我国军队也在撤离埃及。"
+ },
+ "notification_te_ls_note_suez_left_alone_name": {
+  "en": "A Cease-Fire Without Us",
+  "zh": "撇下我们的停火"
+ },
+ "notification_te_ls_note_suez_no_landing_desc": {
+  "en": "Britain won't use force over the Suez Canal. Egypt keeps it.",
+  "zh": "英国不会为苏伊士运河动武。运河归埃及保有。"
+ },
+ "notification_te_ls_note_suez_no_landing_name": {
+  "en": "No Landing at Suez",
+  "zh": "苏伊士不登陆"
+ },
+ "notification_te_ls_note_suez_straits_desc": {
+  "en": "The British are leaving Egypt, and we are giving Sinai back. United Nations soldiers will keep the Gulf of Aqaba open to our ships.",
+  "zh": "英国人正在撤离埃及，我们也在交还西奈。联合国士兵将保证亚喀巴湾对我国船只开放。"
+ },
+ "notification_te_ls_note_suez_straits_name": {
+  "en": "Ships for Eilat",
+  "zh": "通往埃拉特的船只"
  },
  "notification_te_ls_note_tin_desc": {
   "en": "The United States is going to buy its tin from Malaya and not from us. It was our best customer.",

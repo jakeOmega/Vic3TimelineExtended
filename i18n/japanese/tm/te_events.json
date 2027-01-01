@@ -23611,6 +23611,362 @@
   "en": "Inside Our Networks",
   "ja": "我々のネットワークの内側"
  },
+ "te_annals.1.a": {
+  "en": "Those without children will pay a little more.",
+  "ja": "子のない者には、少し多く払ってもらう。"
+ },
+ "te_annals.1.b": {
+  "en": "If we want children, we can help to feed them.",
+  "ja": "子供が欲しいなら、養う手助けをすればいい。"
+ },
+ "te_annals.1.c": {
+  "en": "Leave their bedrooms alone.",
+  "ja": "人の寝室には口を出すな。"
+ },
+ "te_annals.1.d": {
+  "en": "The country is short of people, and the newspapers have found someone to blame: the bachelor, and the couple who never got around to it. A bill before us would take a share of the wages of every grown man and married woman without a child, and stop taking it on the day one is born. The Treasury likes it. We could also pay families to have more children, which costs money, or decide that this is nobody's business.",
+  "ja": "国は人手が足りず、新聞は責める相手を見つけました。独身者と、ついに子を持たなかった夫婦です。提出された法案は、子供のいない成人男性と既婚女性全員の賃金から一部を徴収し、子供が生まれた日にそれをやめるというものです。財務当局は乗り気です。費用はかかりますが、子供を増やす家族に手当を出すこともできます。あるいは、これは誰の口出しすることでもないと決めることもできます。"
+ },
+ "te_annals.1.f": {
+  "en": "Letters received at the ministry since the bill was printed:\\n- A man of 44 asks if a long engagement counts. His has lasted nineteen years.\\n- A woman of 45 asks whether the tax ends on her birthday or the day after.\\n- Two brothers keep their widowed mother, and want her entered as a dependent.\\n- A couple whose son died in the spring ask which line of the form is theirs.\\n- A schoolteacher has thirty-one children from eight until three, and encloses their names.\\n- A landlord would like to see the list of those who apply.",
+  "ja": "法案が印刷されて以来、省に届いた手紙：\\n・44歳の男性。長い婚約は数に入るかと尋ねている。彼の婚約は十九年続いている。\\n・45歳の女性。税は誕生日で終わるのか、翌日なのかと尋ねている。\\n・未亡人の母を養う兄弟二人。母を扶養家族として記入してほしい。\\n・春に息子を亡くした夫婦。書式のどの行が自分たちのものかと尋ねている。\\n・ある女性教師。八時から三時までは子供が三十一人いるとして、名簿を同封している。\\n・ある家主。申請者の一覧を見せてほしいとのこと。"
+ },
+ "te_annals.1.t": {
+  "en": "A Tax on the Childless",
+  "ja": "無子税"
+ },
+ "te_annals.10.a": {
+  "en": "Everyone picks from our list, in our language.",
+  "ja": "全員、我々の一覧から、我々の言葉で選ぶ。"
+ },
+ "te_annals.10.b": {
+  "en": "Any name they like, in any language they speak.",
+  "ja": "好きな名前を、話す言葉のままに。"
+ },
+ "te_annals.10.c": {
+  "en": "They have always known who they are.",
+  "ja": "人々は昔から、自分が誰か分かっている。"
+ },
+ "te_annals.10.d": {
+  "en": "Most of our people have a name of their own and no other. In a large town there may be four hundred men whom the tax office can tell apart only by their fathers, their trades or their limps. The registrars want a law that gives every family two years to choose a surname and hand it down. They would also like to say what a proper name sounds like. Those who speak another language at home have noticed that part.",
+  "ja": "我が国の人々の大半は自分の名を持つだけで、ほかに名がありません。大きな町では、税務署が父親の名や商売や足の引きずり方でしか見分けられない男が400人もいることがあります。戸籍係は、すべての家族に2年の猶予を与えて姓を選ばせ、子孫に伝えさせる法律を望んでいます。まっとうな名前とはどんな響きかも決めたいとのことです。家で別の言葉を話す人々は、そこに気づいています。"
+ },
+ "te_annals.10.f": {
+  "en": "A registrar writes to the district office.\\n\\\"I have done eleven villages and send you the lists. In the first the headman chose for everybody, and there are now sixty families called Headman. In the third they asked me for ideas, and I regret to say that I was hungry. You will find Bread, Plum, Goat and two kinds of Onion. One old man wished to be called what his wife calls him. I have left the space empty and would be glad of advice.\\\"",
+  "ja": "ある戸籍係が郡役所に書き送る。\\n「十一の村を終えましたので、一覧を送ります。一つ目の村では村長が全員の分を選び、『村長』という家が六十軒できました。三つ目の村では何か案はないかと聞かれ、遺憾ながら私は腹が減っておりました。パン、スモモ、ヤギ、それに二種類のタマネギがあります。ある老人は、妻が自分を呼ぶ名にしてほしいと言いました。欄は空けてあります。ご助言をいただければ幸いです」"
+ },
+ "te_annals.10.t": {
+  "en": "Everyone Needs a Surname",
+  "ja": "全員に姓が必要だ"
+ },
+ "te_annals.11.a": {
+  "en": "Raise our flag on it, birds and all.",
+  "ja": "旗を立てろ。鳥ごと丸ごとだ。"
+ },
+ "te_annals.11.b": {
+  "en": "Pay [SCOPE.sCountry('te_annals_rival').GetName] for the right to dig.",
+  "ja": "[SCOPE.sCountry('te_annals_rival').GetName]に金を払って、掘る権利を得る。"
+ },
+ "te_annals.11.c": {
+  "en": "It is theirs. Let them have it.",
+  "ja": "あちらのものだ。持たせておこう。"
+ },
+ "te_annals.11.d": {
+  "en": "A captain has come home with a sack of gray powder from an island where nobody lives except birds. It is their droppings, many meters deep, and there is hardly a better fertilizer to be had. He asks us to declare the island ours, so that no one can chase his men off it. [SCOPE.sCountry('te_annals_rival').GetName] says that the island is its own. We could take it, or buy the digging rights, or tell the captain to look for other birds.",
+  "ja": "ある船長が、鳥のほかには誰も住まない島から、灰色の粉を一袋持ち帰りました。何メートルも積もった鳥の糞で、これ以上の肥料はまずありません。船長は、部下が追い払われないよう、島を我が国のものと宣言してほしいと言っています。[SCOPE.sCountry('te_annals_rival').GetName]は、島は自国のものだと主張しています。島を奪うことも、採掘権を買うことも、船長に別の鳥を探せと言うこともできます。"
+ },
+ "te_annals.11.f": {
+  "en": "Report of the ship's surgeon on the island.\\n1. It can be smelled before it can be seen.\\n2. It is about a mile long. I walked around it in an hour with a cloth over my face.\\n3. Nothing grows. There is no water. The men who dig would have to be brought everything, including the wish to stay.\\n4. The birds do not move aside.\\n5. I brought some of it home and put it on my wife's roses. She says I may go again.",
+  "ja": "島についての船医の報告。\\n1．見えるより先に臭う。\\n2．長さは約一マイル。顔に布を当てて、一時間で一周した。\\n3．何も生えない。水はない。掘る者には、何もかも運んでやらねばならない。とどまる気持ちも含めて。\\n4．鳥は道を譲らない。\\n5．少し持ち帰って妻の薔薇にやった。妻は、また行ってよいと言っている。"
+ },
+ "te_annals.11.t": {
+  "en": "An Island of Droppings",
+  "ja": "糞の島"
+ },
+ "te_annals.12.a": {
+  "en": "Leave it alone. It has never done any harm.",
+  "ja": "そっとしておこう。何の害もなしたことはない。"
+ },
+ "te_annals.12.b": {
+  "en": "All of it is ours, and always was.",
+  "ja": "全部我々のものだ。昔からそうだ。"
+ },
+ "te_annals.12.c": {
+  "en": "Draw the line through the middle, and pay for the mine.",
+  "ja": "真ん中で線を引き、鉱山の代金を払う。"
+ },
+ "te_annals.12.d": {
+  "en": "Between us and Belgium lies a village that belongs to neither. When the border was drawn nobody would give up its zinc mine, so it was left out, with a mayor, one policeman and a few hundred families who pay hardly any tax. It was meant to last for a year or two. The mine has less in it every year, and young men who don't care to be soldiers have been moving in. Officials on both sides ask whether it is time to settle the matter.",
+  "ja": "我が国とベルギーの間に、どちらにも属さない村があります。国境を引いた時、どちらも亜鉛鉱山を譲らなかったため除外され、村長一人、警官一人、ほとんど税を払わない数百の家族が残りました。一、二年だけのはずでした。鉱山の鉱石は年々減り、兵隊になりたくない若者が移り住んでいます。両国の役人は、そろそろ決着をつける時ではないかと言っています。"
+ },
+ "te_annals.12.f": {
+  "en": "\\\"How do you arrest a man there?\\\"\\n\\\"You ask the policeman.\\\"\\n\\\"And if he won't?\\\"\\n\\\"Then you wait until the man goes to the shop. The shop is ours.\\\"\\n\\\"Whose law do they have?\\\"\\n\\\"The French Emperor's. Nobody has given them a newer one.\\\"\\n\\\"And what do they want to be?\\\"\\n\\\"The doctor wants them to have a country of their own, with a language that he learned from a book. The others would like to be left as they are.\\\"",
+  "ja": "「あそこではどうやって人を逮捕するんだ？」\\n「警官に頼むんです」\\n「警官が断ったら？」\\n「その男が店に行くまで待ちます。店はこちら側なので」\\n「どこの法律を使っている？」\\n「フランス皇帝のです。誰も新しいのをくれないので」\\n「で、彼らは何になりたいんだ？」\\n「医者は、本で覚えた言葉を使う自分たちの国を持たせたがっています。ほかの者は、今のままにしておいてほしいそうです」"
+ },
+ "te_annals.12.t": {
+  "en": "The Village Nobody Owned",
+  "ja": "誰のものでもない村"
+ },
+ "te_annals.13.a": {
+  "en": "Every car goes behind a man with a red flag.",
+  "ja": "どの車も、赤旗を持つ人の後ろを走らせる。"
+ },
+ "te_annals.13.b": {
+  "en": "Let them drive. The horses will get used to it.",
+  "ja": "走らせよう。馬もそのうち慣れる。"
+ },
+ "te_annals.13.c": {
+  "en": "Number plates, a license, and a limit on their speed.",
+  "ja": "ナンバープレートと免許、それに速度の制限を。"
+ },
+ "te_annals.13.d": {
+  "en": "There are motorcars on the roads now, a few hundred of them, and there have been complaints. Horses bolt. Hens die. The railway companies and the coachmen ask us for a law they have admired elsewhere. Each car would keep to a walking pace, and a man on foot would go ahead of it with a red flag. The car makers say that nobody will buy a machine that has to follow a man. Some officials suggest number plates and a speed limit.",
+  "ja": "道路に自動車が現れ、数百台になり、苦情が出ています。馬は暴れ、鶏は死にます。鉄道会社と御者たちは、よその国で感心したという法律を求めています。どの車も歩く速さで走り、赤旗を持った人が前を歩くというものです。自動車メーカーは、人の後ろをついて行かねばならない機械など誰も買わないと言っています。役人の中には、ナンバープレートと速度制限を提案する者もいます。"
+ },
+ "te_annals.13.f": {
+  "en": "Statement of Constable 41.\\nAt ten past four I saw a motorcar come down the hill at what I took to be fifteen miles an hour. I raised my hand. The driver raised his. I pursued on foot as far as the bridge, and then borrowed the baker's bicycle. I found the car stopped at the ford with two hens on the seat. The driver said that they had got in by themselves. He asked me to push. I did push, and it went.",
+  "ja": "第41号巡査の供述。\\n四時十分、時速十五マイルと思われる速さで坂を下る自動車を目撃。手を挙げたところ、運転者も手を挙げた。橋まで徒歩で追跡し、その後パン屋の自転車を借用。車は浅瀬で停まっており、座席に鶏が二羽いた。運転者は、鶏は勝手に乗ったと述べた。押してくれと頼まれた。押したところ、車は走り去った。"
+ },
+ "te_annals.13.t": {
+  "en": "A Man With a Red Flag",
+  "ja": "赤旗を持つ男"
+ },
+ "te_annals.14.a": {
+  "en": "All of us, on one night, at five in the morning.",
+  "ja": "全員一斉に、ある夜の午前五時に切り替える。"
+ },
+ "te_annals.14.b": {
+  "en": "Ask the voters first, and do as they say.",
+  "ja": "まず有権者に聞き、その答えに従う。"
+ },
+ "te_annals.14.c": {
+  "en": "The left will do. Paint arrows at the border.",
+  "ja": "左でいい。国境に矢印を描こう。"
+ },
+ "te_annals.14.d": {
+  "en": "We drive on the left. Our neighbors drive on the right, and where the roads meet, everyone has to change over and some forget. Most of the cars sold here have the wheel on the wrong side for our roads, so nobody can see around a truck. The road engineers want us to change in a single night. Every sign, bus door and tram stop would have to be moved. Most voters, if asked, would say that the left has always been good enough.",
+  "ja": "我が国は左側通行です。隣国は右側通行で、道がつながる所では全員が切り替えねばならず、忘れる者もいます。国内で売られる車の大半は、ハンドルが我が国の道に合わない側にあり、トラックの先が誰にも見えません。道路技師は一夜で切り替えることを望んでいます。標識も、バスの扉も、路面電車の停留所もすべて移さねばなりません。有権者の大半は、聞かれれば、左でずっと十分だったと言うでしょう。"
+ },
+ "te_annals.14.f": {
+  "en": "Notice to everyone who uses the roads.\\nAt one o'clock all cars leave the roads, except ambulances and the trucks with the signs. At ten to five everything stops where it is. It then crosses slowly to the other side and waits. At five it may go on. Drivers are asked not to be clever. Cows that are walked to milking along a public road should be walked on the other side too, and may take some days to agree.",
+  "ja": "道路を利用する皆様へ。\\n一時には、救急車と標識を運ぶトラックを除き、すべての車は道路から出てください。四時五十分には、すべてがその場で停止します。それからゆっくり反対側へ移り、待ちます。五時になれば進んで構いません。運転者は小賢しいまねをしないでください。公道を歩いて搾乳に連れて行く牛も、反対側を歩かせてください。牛が納得するまで数日かかることがあります。"
+ },
+ "te_annals.14.t": {
+  "en": "Everyone to the Right",
+  "ja": "全員右へ"
+ },
+ "te_annals.15.a": {
+  "en": "Let their advisers in, and open the files.",
+  "ja": "顧問を受け入れ、書類を開示する。"
+ },
+ "te_annals.15.b": {
+  "en": "The officials they name will go. We will do the rest ourselves.",
+  "ja": "名指しされた役人は辞めさせる。あとは自分たちでやる。"
+ },
+ "te_annals.15.c": {
+  "en": "No foreigner will tell us how our people work.",
+  "ja": "我が国の民の働き方に、外国人の指図は受けない。"
+ },
+ "te_annals.15.d": {
+  "en": "Three strangers spent four months in our country for the United Nations, and their report has been printed. It says that people here are held to labor they can't leave, and that officials take money for handing them over. It names the officials. It gives the price of a man. Newspapers abroad have copied out the worst pages. The commission wants foreign advisers in our ministries, and some governments hint that they would stop knowing us if we refuse.",
+  "ja": "三人のよそ者が国際連合の依頼で我が国に四か月滞在し、その報告書が印刷されました。我が国の人々が辞められない労働に縛られ、役人が彼らを引き渡して金を受け取っていると書かれています。役人の名も挙げ、人間一人の値段も記しています。外国の新聞は最もひどいページを書き写しました。委員会は省庁に外国人顧問を置くことを望んでおり、拒めば我が国との付き合いをやめると匂わせる政府もあります。"
+ },
+ "te_annals.15.f": {
+  "en": "From the evidence, witness 31.\\n\\\"The soldiers came to the village and told the chief they wanted twelve. We hid in the swamp for two days. Then they took the chief, and his brother asked us to come out. We walked for six days. I was told it was for a road. I worked on a farm for a man I never saw. It was fourteen months. When I came home they asked me for the tax for the year I was away.\\\"",
+  "ja": "証言録より、証人31番。\\n「兵隊が村に来て、村長に十二人欲しいと言いました。私たちは二日間、沼に隠れました。すると村長が連れて行かれ、村長の弟が出てきてくれと頼みました。六日歩きました。道路のためだと聞かされました。私は一度も会ったことのない人の農場で働きました。十四か月でした。家に帰ると、留守にしていた年の税を払えと言われました」"
+ },
+ "te_annals.15.t": {
+  "en": "The Commission's Report",
+  "ja": "委員会の報告書"
+ },
+ "te_annals.2.a": {
+  "en": "Those who still have a house will help those who don't.",
+  "ja": "家が残った者が、失った者を助ける。"
+ },
+ "te_annals.2.b": {
+  "en": "A fund for the worst cases, and nothing more.",
+  "ja": "ひどい場合のための基金だけにする。"
+ },
+ "te_annals.2.c": {
+  "en": "Everyone bears what the war did to them.",
+  "ja": "戦争で受けた損は、各自が背負う。"
+ },
+ "te_annals.2.d": {
+  "en": "The war flattened some streets and missed others. One family still has its house and its workshop, and the family across the road has a receipt for furniture that burned. A bill would put a value on everything that came through the war, take half of it from the owners in small installments over many years, and give it to those who lost theirs. The owners say that they fired on nobody's house. A fund for the worst cases would cost us money and them nothing.",
+  "ja": "戦争はある通りを瓦礫にし、別の通りは素通りしました。ある家族は今も家と仕事場を持ち、向かいの家族は焼けた家具の領収書を持っています。法案は、戦争を生き延びた財産をすべて評価し、その半分を所有者から何年にもわたる少額の分割払いで徴収して、財産を失った人々に渡すというものです。所有者は、自分は誰の家も撃っていないと言います。ひどい場合のための基金なら、我々に費用がかかり、彼らには何もかかりません。"
+ },
+ "te_annals.2.f": {
+  "en": "Heard in the line outside a valuation office.\\n\\\"We lost the shop and the stock. I have the ledger, if they will take a ledger.\\\"\\n\\\"My roof is whole because I was up on it with buckets of sand for eleven nights.\\\"\\n\\\"He said half. I asked him which half, and he wrote that down.\\\"\\n\\\"My sister's husband sold his place the week before. Ask him how he knew.\\\"\\n\\\"I only want the price of a stove.\\\"",
+  "ja": "評価事務所の外の行列で聞かれた話。\\n「店も在庫も失った。帳簿はある。帳簿でいいならな」\\n「うちの屋根が無事なのは、十一晩、砂のバケツを持って上にいたからだ」\\n「半分だと言うから、どっちの半分だと聞いたら、書き留められた」\\n「妹の亭主は、その一週間前に家を売った。どうして分かったのか聞いてみな」\\n「ストーブ一台分の金が欲しいだけなんだ」"
+ },
+ "te_annals.2.t": {
+  "en": "Half of Everything",
+  "ja": "すべての半分"
+ },
+ "te_annals.3.a": {
+  "en": "The bill goes forward as it is written.",
+  "ja": "法案は原案どおり進める。"
+ },
+ "te_annals.3.b": {
+  "en": "Add a test of means, and keep the peace.",
+  "ja": "資力調査を加え、事を荒立てない。"
+ },
+ "te_annals.3.c": {
+  "en": "Withdraw it. We can't fight the clergy over this.",
+  "ja": "撤回する。この件で聖職者とは争えない。"
+ },
+ "te_annals.3.d": {
+  "en": "The health bill now going through would let anybody walk into a hospital and be treated, without paying and without proving that they are poor. Many of those hospitals belong to the clergy, who run them on gifts. Their leaders have written to us. They ask who will decide what a public doctor tells a young mother, and they say the state should leave families who can pay to look after themselves. Doctors with private patients agree. A test of means would satisfy all of them.",
+  "ja": "審議中の医療法案は、誰でも病院に行けば、金を払わず、貧しいと証明することもなく治療を受けられるようにするものです。病院の多くは聖職者のもので、寄付で運営されています。その指導者たちが書簡を寄こしました。公費の医師が若い母親に何を言うかを誰が決めるのかと問い、払える家族は国が放っておくべきだと述べています。個人の患者を持つ医師も同意見です。資力調査を設ければ、全員が満足するでしょう。"
+ },
+ "te_annals.3.f": {
+  "en": "\\\"I have the admissions desk. My first question is what hurts, and my second is what they earn. Under a certain wage they go up the left-hand stairs and pay nothing. Over it they go up the right-hand stairs and are sent a bill. People lie about it in both directions. A man told me in the autumn that he was doing well, because his wife was standing next to him, and she sold the clock to pay us.\\\"",
+  "ja": "「私は入院受付をしております。最初の質問はどこが痛むか、二つ目はいくら稼いでいるかです。ある賃金より下なら左の階段を上がって、支払いはなし。上なら右の階段を上がって、請求書が届きます。皆さん、どちらの方向にも嘘をつきます。秋には、ある男性が暮らし向きはいいと言いました。奥さんが隣に立っていたからです。奥さんは時計を売って支払いました」"
+ },
+ "te_annals.3.t": {
+  "en": "The Clergy and the Minister",
+  "ja": "聖職者と大臣"
+ },
+ "te_annals.4.a": {
+  "en": "Order the tractors. We can test the soil as we go.",
+  "ja": "トラクターを発注する。土は進めながら調べればいい。"
+ },
+ "te_annals.4.b": {
+  "en": "One trial plot first.",
+  "ja": "まず試験区画を一つ。"
+ },
+ "te_annals.4.c": {
+  "en": "Pay the farmers who are already there.",
+  "ja": "すでにそこにいる農民に金を出す。"
+ },
+ "te_annals.4.d": {
+  "en": "Cooking oil costs more than people like to pay, and a company director back from [SCOPE.sState('te_annals_state').GetName] has an answer. There is empty land there, he says. With enough tractors we could clear the bush, plant peanuts by the million acres and have oil for every kitchen in two years. The soil has not been tested. Our own agricultural officers would rather begin with a trial plot, or pay the farmers already there to grow more.",
+  "ja": "食用油は人々が払いたい値段より高くなっています。[SCOPE.sState('te_annals_state').GetName]から戻ったある会社の重役には、答えがあります。あそこには空いた土地がある、と彼は言います。十分なトラクターがあれば、藪を切り開き、何百万エーカーも落花生を植えて、二年で全ての台所に油を届けられると。土は調べられていません。我が国の農業官は、試験区画から始めるか、すでにそこにいる農民に金を出して増産させたいと考えています。"
+ },
+ "te_annals.4.f": {
+  "en": "From the report of the survey party.\\nWe were in the country for nine weeks and saw most of it from the road. The soil is red, and it was soft when we came, after the rains. We are told that it sets hard in the dry months, but we could not stay for them. Water was brought to us in drums. The local farmers grow peanuts on small plots and move the plots every few years. We did not learn why. We recommend eighty farms of thirty thousand acres each, and that the tractors be ordered now, as there is a long wait for them.",
+  "ja": "調査隊の報告より。\\n現地に九週間滞在し、その大部分を道路から視察した。土は赤く、雨季の後の到着時には軟らかかった。乾季には固く締まるとのことだが、それまで滞在することはできなかった。水はドラム缶で運ばれた。地元の農民は小さな畑で落花生を育て、数年ごとに畑を移す。理由は分からなかった。各三万エーカーの農場八十か所を勧告する。トラクターは納期が長いので、直ちに発注されたい。"
+ },
+ "te_annals.4.t": {
+  "en": "Peanuts by the Million Acres",
+  "ja": "落花生を何百万エーカーも"
+ },
+ "te_annals.5.a": {
+  "en": "Write it off, and say so before the newspapers do.",
+  "ja": "損切りし、新聞より先に公表する。"
+ },
+ "te_annals.5.b": {
+  "en": "One more season, and the same money again.",
+  "ja": "もう一季、同じ額をもう一度。"
+ },
+ "te_annals.5.c": {
+  "en": "Leave the cleared land to the farmers next door.",
+  "ja": "開墾地は隣の農民に任せる。"
+ },
+ "te_annals.5.d": {
+  "en": "The first harvest from [SCOPE.sState('te_annals_state').GetName] is in, and it weighs less than the seed we planted. Roots broke the plows. The ground set hard as soon as the rains stopped, and there are more tractors in the repair yard than in the fields. The director asks for one more season and the same sum again. The Treasury asks us to stop. We could also leave the cleared land to the farmers who live beside it, with a little money for wells.",
+  "ja": "[SCOPE.sState('te_annals_state').GetName]の最初の収穫が届きましたが、その重さは蒔いた種に及びません。根が犂を壊しました。雨がやむとすぐに地面は固まり、畑よりも修理場のほうにトラクターが多くあります。重役はもう一季と同じ額をもう一度求めています。財務当局は中止を求めています。あるいは、井戸の資金を少し付けて、開墾地を隣で暮らす農民に任せることもできます。"
+ },
+ "te_annals.5.f": {
+  "en": "\\\"How many are running?\\\"\\n\\\"Out of how many?\\\"\\n\\\"Out of all of them.\\\"\\n\\\"Six. Seven, if you count the one that tows the others.\\\"\\n\\\"The minister's office wants a figure for acres cleared.\\\"\\n\\\"Cleared, or cleared and still clear? It grows back.\\\"\\n\\\"There is only one box on the form.\\\"\\n\\\"Then put down the first one, and the date.\\\"",
+  "ja": "「何台動いている？」\\n「何台のうちです？」\\n「全部のうちだ」\\n「六台です。ほかを牽引するのを入れれば七台」\\n「大臣室は開墾面積の数字を欲しがっている」\\n「開墾した分ですか、開墾してまだそのままの分ですか？　また生えてくるので」\\n「書式の欄は一つしかない」\\n「では最初のほうを、日付を添えて」"
+ },
+ "te_annals.5.t": {
+  "en": "Less Than the Seed",
+  "ja": "種にも満たず"
+ },
+ "te_annals.6.a": {
+  "en": "Keep the farms public, and keep clearing.",
+  "ja": "農場は公有のまま、開墾を続ける。"
+ },
+ "te_annals.6.b": {
+  "en": "Sell while the price is good.",
+  "ja": "値の良いうちに売る。"
+ },
+ "te_annals.6.d": {
+  "en": "The peanuts came up. The rains in [SCOPE.sState('te_annals_state').GetName] arrived on time, the plows held, and the first ships are loading more than the planners had promised us. The managers want to keep the farms in public hands and go on clearing. Private companies would buy the land from us now, at a good price. They mean to move off the people who graze their cattle along its edge.",
+  "ja": "落花生は実りました。[SCOPE.sState('te_annals_state').GetName]では雨が時期どおりに降り、犂は持ちこたえ、最初の船は計画官の約束を上回る量を積み込んでいます。経営陣は農場を公有のままにして開墾を続けたいと考えています。民間企業は今なら良い値で土地を買うと言っています。その端で牛を放牧している人々を立ち退かせるつもりです。"
+ },
+ "te_annals.6.f": {
+  "en": "The mill at the port runs all night. Men white with dust to the elbows tip sacks into the hopper, and the sacks still to come are stacked four deep along the quay. Boys go around them with brooms, because the clerk pays by weight for whatever is swept up. Somebody has kept the tally in chalk on the wall of the shed. The first columns are neat. Farther along the figures are larger and the writing is worse, and at the corner they have started on the door.",
+  "ja": "港の搾油所は夜通し動いている。肘まで粉で白くなった男たちが袋の中身を投入口にあけ、順番待ちの袋は岸壁に沿って四列に積まれている。少年たちが箒を持ってその周りを歩く。こぼれて掃き集めた分にも、係が目方で金を払うからだ。誰かが倉庫の壁に白墨で数をつけてきた。初めのほうの列はきちんとしている。先へ行くほど数字は大きく、字は下手になり、角まで来て扉に書き始めている。"
+ },
+ "te_annals.6.t": {
+  "en": "Oil for Every Kitchen",
+  "ja": "全ての台所に油を"
+ },
+ "te_annals.7.a": {
+  "en": "A booklet for each of them, and a stamp for each bottle.",
+  "ja": "一人に一冊の手帳、一瓶に一つの判。"
+ },
+ "te_annals.7.b": {
+  "en": "Ban it. A little poison is still poison.",
+  "ja": "禁止する。毒は少しでも毒だ。"
+ },
+ "te_annals.7.c": {
+  "en": "What a man drinks is not our business.",
+  "ja": "人が何を飲もうと、我々には関係ない。"
+ },
+ "te_annals.7.d": {
+  "en": "The temperance societies want spirits banned. The distillers, and most of the men who drink, want to be left alone. A doctor has proposed something in between. Everyone allowed to buy spirits would get a booklet, a clerk would stamp it at each purchase, and after so much in a month the shop would serve them no more. A committee in each town would decide who gets a booklet and how large a ration. We would need a good many clerks.",
+  "ja": "禁酒団体は蒸留酒の禁止を望んでいます。蒸留業者と、飲む男たちの大半は、放っておいてほしいと思っています。ある医師が中間の案を出しました。蒸留酒を買える人には手帳を渡し、購入のたびに係員が判を押し、月に一定量を超えたら店はもう売らないというものです。各町の委員会が、誰に手帳を渡し、割り当てをどれだけにするかを決めます。係員がかなり必要になります。"
+ },
+ "te_annals.7.f": {
+  "en": "Decisions of a town committee, first week.\\nMr. A., carpenter, two liters. Mr. B., director of the savings bank, four liters, since he entertains. Mr. C., widower, two liters, to be looked at again if the neighbors write again. Mrs. D., refused, as her husband has a booklet. Mr. D., her husband, one liter. He was asked who had drunk the rest. Miss E., teacher, half a liter for cherries. She brought the cherries.",
+  "ja": "ある町の委員会の決定、第一週。\\nA氏、大工、二リットル。B氏、貯蓄銀行の頭取、四リットル（接客があるため）。C氏、男やもめ、二リットル（隣人からまた投書があれば再検討）。D夫人、夫が手帳を持つため却下。その夫D氏、一リットル。残りは誰が飲んだのかを問われた。E嬢、教師、さくらんぼ漬け用に半リットル。さくらんぼを持参した。"
+ },
+ "te_annals.7.t": {
+  "en": "The Drinker's Booklet",
+  "ja": "酒飲みの手帳"
+ },
+ "te_annals.8.a": {
+  "en": "No more white phosphorus, whatever a match costs.",
+  "ja": "黄リンは禁止だ。マッチがいくらになろうと。"
+ },
+ "te_annals.8.b": {
+  "en": "Washrooms, a dentist, and an inspector twice a year.",
+  "ja": "洗面所と歯科医、それに年二回の検査官を。"
+ },
+ "te_annals.8.c": {
+  "en": "People need matches, and people need work.",
+  "ja": "人にはマッチが要り、仕事も要る。"
+ },
+ "te_annals.8.d": {
+  "en": "Most of our matches are tipped with white phosphorus, which lights on any wall and costs next to nothing. The people who dip them breathe its fumes, and after some years of that their teeth loosen and the jawbone rots. Doctors have asked us to forbid it. There is a safer kind of phosphorus, but matches made with it cost more and strike only on the box. The owners offer washrooms and a dentist instead.",
+  "ja": "我が国のマッチの大半は、頭に黄リンが使われています。どんな壁でも火がつき、費用はただ同然です。それを浸す人々は煙を吸い込み、何年か経つと歯がぐらつき、顎の骨が腐ります。医師たちは禁止を求めています。もっと安全な種類のリンもありますが、それで作ったマッチは値が高く、箱でこすらないと火がつきません。経営者は代わりに洗面所と歯科医を用意すると申し出ています。"
+ },
+ "te_annals.8.f": {
+  "en": "\\\"They look at our teeth on the first Monday. If you have a bad one you're sent home until it is out, without pay, so we don't say. My sister had a toothache in March. By summer she kept a scarf round her face, and nobody would sit by her at table because of the smell. At night, when she took it off, her chin shone a little. I thought it was the lamp.\\\"",
+  "ja": "「毎月第一月曜日に歯を調べられます。悪い歯があると、抜くまで家に帰されて、給料は出ません。だから黙っています。姉は三月に歯が痛みました。夏には顔に布を巻いていて、臭いのせいで食事の席では誰も隣に座ろうとしませんでした。夜、布を取ると、顎が少し光っていました。ランプのせいだと思っていました」"
+ },
+ "te_annals.8.t": {
+  "en": "The Match Factory",
+  "ja": "マッチ工場"
+ },
+ "te_annals.9.a": {
+  "en": "Five colors, and the machines never stop.",
+  "ja": "五色に分け、機械は決して止めない。"
+ },
+ "te_annals.9.b": {
+  "en": "One day of rest in six, the same for everybody.",
+  "ja": "六日に一日、全員同じ日に休む。"
+ },
+ "te_annals.9.c": {
+  "en": "They keep their Sunday, and the machines rest too.",
+  "ja": "日曜日はそのまま、機械も休む。"
+ },
+ "te_annals.9.d": {
+  "en": "Once a week every machine in the country stands still, and the planners hate to see it. They propose to do away with the common day of rest. The workers would be divided into five groups, each with a color of its own. Every day one group would rest and the other four would work, so that no factory ever stopped. Husbands and wives in different factories would not often rest on the same day. The machines would have no rest at all.",
+  "ja": "週に一度、国じゅうの機械が止まり、計画官はそれを見るのが耐えられません。彼らは共通の休日を廃止することを提案しています。労働者をそれぞれの色を持つ五つの組に分けます。毎日一組が休み、残る四組が働くので、どの工場も止まりません。別々の工場で働く夫婦は、同じ日に休めることは多くないでしょう。機械には全く休みがありません。"
+ },
+ "te_annals.9.f": {
+  "en": "A notice on a factory gate.\\nYellow rests today. Pink rests tomorrow. Anyone who doesn't know their color should ask the timekeeper.\\nRequests to change color so as to match a wife or husband go to Window 3. Window 3 is closed today, as the clerk is Yellow.\\nThe choir will meet when a day can be found on which it has both tenors and basses.\\nWhoever uses Lathe 14 on Green's day is to stop adjusting it. Its own operator can't get it back.",
+  "ja": "工場の門の掲示。\\n本日の休みは黄組。明日の休みは桃組。自分の色が分からない者は時間係に聞くこと。\\n妻や夫と合わせるための色の変更願は3番窓口へ。3番窓口は本日休み（担当者が黄組のため）。\\n合唱団は、テノールとバスの両方がそろう日が見つかり次第、集まります。\\n緑組の休みの日に14番旋盤を使う者は、調整をいじらないこと。本来の担当者が元に戻せずにいます。"
+ },
+ "te_annals.9.t": {
+  "en": "The Week Without Sunday",
+  "ja": "日曜のない週"
+ },
  "te_aw.1.a": {
   "en": "Dig shelters in every city.",
   "ja": "すべての都市に防空壕を掘る。"
