@@ -332,7 +332,7 @@
  notification_gm_com_missed_notice_name:0 "An Opportunity Passes"
  notification_gm_com_reminder_notice_desc:0 "The monument we were asked for has a year left to be raised. Raise It on the Grand Monuments tab queues the missing levels, which count once their monument is dedicated."
  notification_gm_com_reminder_notice_name:0 "A Year Left on the Opportunity"
- notification_gm_com_short_notice_desc:0 "Building has stopped on the monument in [SCOPE.sState('gm_com_auto_site').GetName] before it has the [concept_grandeur] the opportunity asks for. Levels still needed at today's rate: #v [SCOPE.sState('gm_com_auto_site').MakeScope.ScriptValue('gm_state_com_site_levels_short')|0]#!. Expand its construction site, or turn on #b $gm_je_com_auto_build$#! on the Grand Monuments tab."
+ notification_gm_com_short_notice_desc:0 "Building has stopped on the monument in [SCOPE.sState('gm_com_auto_site').GetName] before it has the [concept_grandeur] the opportunity asks for. Levels still needed at today's rate: #v [SCOPE.sState('gm_com_auto_site').MakeScope.ScriptValue('gm_state_com_site_levels_short')|0]#!. Raise It on the Grand Monuments tab queues them."
  notification_gm_com_short_notice_name:0 "The Monument Falls Short"
  notification_gm_com_topped_up_notice_desc:0 "The monument in [SCOPE.sState('gm_com_auto_site').GetName] stopped short of the [concept_grandeur] the opportunity asks for. The missing levels have been queued as government construction."
  notification_gm_com_topped_up_notice_name:0 "More Levels for the Opportunity"

@@ -1197,7 +1197,8 @@ counts, the grandeur added, the months left and what completing it gives. Raise
 It queues the levels still missing on a Grand Monument under construction in the
 state its tooltip names, at 1,000 construction each, which count once it is
 dedicated; it is grayed while any of your Grand Monuments is under construction,
-so a second press can't queue them twice.
+so a second press can't queue them twice. Levels already finished on a site
+waiting to be dedicated are not queued again.
 
 Levels count only once they are finished, and the section says so while any are
 being built.

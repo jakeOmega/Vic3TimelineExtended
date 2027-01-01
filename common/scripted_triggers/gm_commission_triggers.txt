@@ -340,6 +340,10 @@ gm_com_can_raise = {
 		text = gm_com_raise_nowhere_tt
 		has_variable = gm_com_build_where
 	}
+	custom_tooltip = {
+		text = gm_com_raise_enough_tt
+		gm_com_levels_to_go > 0
+	}
 }
 
 # ---- Historical opportunities' holders (signatures spec §6.1) ---------------------

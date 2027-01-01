@@ -153,11 +153,27 @@ gm_com_grandeur_to_go = {
 	}
 }
 
-# The levels the grandeur still missing takes at today's world-wealth rate
-# (sites spec 2026-10-18 §3.2, Plan B), rounded up, at most 100 a press: one
-# `while` should queue no more.
+# What the levels already finished on construction sites will add once they are
+# dedicated as the opportunity asks. Only dedicated monuments are progress, so
+# without this Raise It queued a site's finished levels a second time.
+gm_com_sites_grandeur = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			gm_state_has_site = yes
+			gm_state_ceremony_offers_opportunity = yes
+		}
+		add = gm_state_site_grandeur_now
+	}
+}
+
+# The levels still to build: the grandeur missing, less what the sites' finished
+# levels will add, at today's world-wealth rate (sites spec 2026-10-18 §3.2,
+# Plan B), rounded up, at most 100 a press: one `while` should queue no more.
 gm_com_levels_to_go = {
 	value = gm_com_grandeur_to_go
+	subtract = gm_com_sites_grandeur
+	min = 0
 	divide = gm_world_rate_value
 	ceiling = yes
 	max = 100

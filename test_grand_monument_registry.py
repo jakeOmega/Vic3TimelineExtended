@@ -7421,7 +7421,14 @@ class OpportunityGrandeurTests(unittest.TestCase):
                          "value = 0 if = { limit = { has_variable = gm_com_open has_variable = gm_com_target } "
                          "value = var:gm_com_target subtract = gm_com_progress min = 0 }")
         self.assertEqual(self.body("gm_com_levels_to_go"),
-                         "value = gm_com_grandeur_to_go divide = gm_world_rate_value ceiling = yes max = 100")
+                         "value = gm_com_grandeur_to_go subtract = gm_com_sites_grandeur min = 0 "
+                         "divide = gm_world_rate_value ceiling = yes max = 100")
+        # A standing site's finished levels are not queued a second time (2027-01-01).
+        self.assertEqual(self.body("gm_com_sites_grandeur"),
+                         "value = 0 every_scope_state = { limit = { gm_state_has_site = yes "
+                         "gm_state_ceremony_offers_opportunity = yes } add = gm_state_site_grandeur_now }")
+        self.assertIn("text = gm_com_raise_enough_tt gm_com_levels_to_go > 0",
+                      squash(block(read(COM_TRIGGERS), "gm_com_can_raise")))
         self.assertEqual(self.body("gm_com_target_levels"),
                          "value = 0 if = { limit = { has_variable = gm_com_target } value = var:gm_com_target "
                          "divide = gm_world_rate_value ceiling = yes max = 100 }")
