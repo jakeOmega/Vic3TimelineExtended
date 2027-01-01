@@ -31,6 +31,19 @@ and 32 to July, 35 and 36 to December, and 37 to January 2027. `tools/read_diplo
 - **Revolutions under way**, one each: Laos (game 33), Vietnam (36), Tanzania (37). None had broken out by the last save. Two of the three followed
   the enactment of a harsh law.
 
+## How Ukraine's war ended in the long game
+
+The long test game (c8f51a6fc) went on past January 2027. Russia proposed peace on March 25, 2027, and on March 27 took the rest of Taurida, its only goal;
+what it held of Kharkiv, Kherson and Chernihiv went back to Ukraine, with a truce to 2032. Ukraine most likely accepted the deal. Giving up would
+leave the same save. The goal didn't enforce itself: it stood at 1 of 100 on January 1.
+
+- **Likely cause:** Russia was 5.3 times as strong on March 1, and Ukraine's war support was 69 on January 1. The AI's wish for peace counts both.
+- **The start's holds don't cover a peace deal.** The monthly help with war support lowers the odds of one at most, and no trigger or
+  effect was found that forbids one.
+- **In the log from now on,** not played yet: `TE_MODERN_START war_support` gives each country at war its war support every month, rounded down to a
+  multiple of 5, and `TE_MODERN_START war_ending` says `peace deal signed`, `capitulation`, `goal enforced` and `over`. A number of -1 at the
+  ending means that the war was already gone when the line was written.
+
 ## How to read it in a save
 
 - `diplomatic_plays` keeps a play as long as its war lasts. An ended one leaves no trace, so wars between two saves can be missed.

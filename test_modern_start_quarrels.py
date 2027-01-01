@@ -129,5 +129,21 @@ class ModernStartQuarrelsTest(unittest.TestCase):
         self.assertEqual([("rivalry", "MOS", "NER", "2026.1.9")], state["pacts"])
 
 
+class ModernStartWarEndingsTest(unittest.TestCase):
+    """The log lines on war support and on how a war ends (zz_te_modern_start_endings_on_actions.txt)."""
+
+    def test_war_support_counts_every_step_to_100(self):
+        values = read("common/script_values/te_modern_start_war_endings_values.txt")
+        levels = [int(n) for n in re.findall(r"LEVEL = (\d+)", values)]
+        self.assertEqual(list(range(5, 101, 5)), levels)
+        self.assertEqual(len(levels), values.count("add = 5"))
+
+    def test_the_hooks_only_log(self):
+        actions = read("common/on_actions/zz_te_modern_start_endings_on_actions.txt")
+        for hook in ("on_peace_agreement_signed_war_leader", "on_capitulation", "on_wargoal_enforced", "on_war_end"):
+            self.assertIn(f"\n{hook} = {{", actions)
+        self.assertNotRegex(actions, r"\b(set_|add_|remove_|change_|trigger_event)")
+
+
 if __name__ == "__main__":
     unittest.main()
