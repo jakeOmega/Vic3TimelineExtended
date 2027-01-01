@@ -198,6 +198,7 @@ te_io_chair_call = {
 			is_player = yes
 			te_io_brought = no
 		}
+		te_io_ev_carry = yes
 		trigger_event = { id = te_io_events.11 }
 	}
 }
