@@ -208,6 +208,9 @@ SECTIONS = {
         "te_io_mod_int",
         "te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap",
         "te_io_mod_sagx", "te_io_mod_sapx",
+        # A monetary fund's seat, and a rescue's terms (te_io_rf_seat, te_io_rf_sync)
+        "te_io_mod_rfm", "te_io_mod_rfl", "te_io_mod_rf1", "te_io_mod_rf2", "te_io_mod_rf3", "te_io_mod_rf4", "te_io_mod_rf5",
+        "te_io_mod_rf6",
         # Sanctions with a cause (te_sx_target_month, te_sx_refund, te_sx_wish_month)
         "te_sx_bite", "te_sx_upkeep", "te_sx_dues",
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions

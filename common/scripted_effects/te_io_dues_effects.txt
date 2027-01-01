@@ -213,6 +213,7 @@ te_io_dues_show = {
 			limit = {
 				is_target_in_variable_list = { name = te_io_m target = scope:te_io_pl }
 				scope:te_io_pl = { te_io_brought = no }
+				te_io_is_fund = no
 				var:te_io_u_16 = 1  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
 			}
 			set_variable = {

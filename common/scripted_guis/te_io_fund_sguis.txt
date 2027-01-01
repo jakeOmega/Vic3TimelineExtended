@@ -1,0 +1,135 @@
+﻿# ============================================================================
+# MONETARY FUND: buttons
+# (docs/systems/mod_systems/monetary_fund.md)
+# ============================================================================
+# te_io_rfo: 1 to 7 pick or drop that term, 8 ask for a rescue, 9 break off the program.
+# scope = the player's country, scope:te_io_o the fund, scope:te_io_c the player.
+te_io_rf_sgui = {
+	scope = country
+	saved_scopes = { te_io_rfo te_io_o te_io_c }
+
+	is_shown = {
+		exists = scope:te_io_rfo
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		scope:te_io_o = { te_io_is_fund = yes }
+		te_io_is_member = yes
+		te_io_brought = no
+		trigger_if = {
+			limit = { scope:te_io_rfo = 9 }
+			te_io_rf_runs = yes
+			var:te_io_rf_o ?= scope:te_io_o
+		}
+		trigger_else = { te_io_rf_runs = no }
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_rfo
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		trigger_if = {
+			limit = { scope:te_io_rfo = 1 }
+			custom_tooltip = {
+				text = te_io_rf_need_1
+				has_variable = te_io_rf_q1
+			}
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_rfo = 2 }
+			custom_tooltip = {
+				text = te_io_rf_need_2
+				has_variable = te_io_rf_q2
+			}
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_rfo = 3 }
+			custom_tooltip = {
+				text = te_io_rf_need_3
+				has_variable = te_io_rf_q3
+			}
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_rfo = 4 }
+			custom_tooltip = {
+				text = te_io_rf_need_4
+				has_variable = te_io_rf_q4
+			}
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_rfo = 5 }
+			custom_tooltip = {
+				text = te_io_rf_need_5
+				has_variable = te_io_rf_q5
+			}
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_rfo = 7 }
+			custom_tooltip = {
+				text = te_io_rf_need_7
+				has_variable = te_io_rf_q7
+			}
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_rfo = 8 }
+			te_io_rf_may_ask = yes
+			custom_tooltip = {
+				text = te_io_rf_need_terms
+				scope:te_io_o = { var:te_io_rf_ss ?= 1 }
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:te_io_rfo
+				exists = scope:te_io_o
+				exists = scope:te_io_c
+			}
+			if = {
+				limit = { scope:te_io_rfo = 1 }
+				te_io_rf_toggle = { N = 1 }
+			}
+			else_if = {
+				limit = { scope:te_io_rfo = 2 }
+				te_io_rf_toggle = { N = 2 }
+			}
+			else_if = {
+				limit = { scope:te_io_rfo = 3 }
+				te_io_rf_toggle = { N = 3 }
+			}
+			else_if = {
+				limit = { scope:te_io_rfo = 4 }
+				te_io_rf_toggle = { N = 4 }
+			}
+			else_if = {
+				limit = { scope:te_io_rfo = 5 }
+				te_io_rf_toggle = { N = 5 }
+			}
+			else_if = {
+				limit = { scope:te_io_rfo = 6 }
+				te_io_rf_toggle = { N = 6 }
+			}
+			else_if = {
+				limit = { scope:te_io_rfo = 7 }
+				te_io_rf_toggle = { N = 7 }
+			}
+			else_if = {
+				limit = {
+					scope:te_io_rfo = 8
+					te_io_rf_terms_ok = yes
+				}
+				te_io_rf_start = yes
+			}
+			else_if = {
+				limit = { scope:te_io_rfo = 9 }
+				save_scope_as = te_io_rf_b
+				te_io_rf_fail = yes
+				te_io_rf_log = { WHAT = fund_broken_off }
+			}
+			root = { te_io_window = yes }
+		}
+	}
+}

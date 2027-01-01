@@ -1,0 +1,398 @@
+﻿# ============================================================================
+# MONETARY FUND: values
+# (docs/systems/mod_systems/monetary_fund.md)
+# ============================================================================
+
+# ---- figures -----------------------------------------------------------------
+# A rescue is a first part and te_io_rf_parts more, each 1% of the borrower's GDP, half a year apart.
+te_io_rf_parts = 6
+te_io_rf_part_months = 6
+# Of those months, the most in which it may borrow. Asked from the third of the later parts on.
+te_io_rf_borrow_most = 3
+# The debt at which a member may ask, as a part of its credit limit.
+te_io_rf_debt_line = 0.75
+# Months to repay in once the program is over, and a month's interest (3% a year).
+te_io_rf_repay_months = 120
+te_io_rf_interest = 0.0025
+# A debt in default grows to this much of what was lent, and no further.
+te_io_rf_debt_most = 1.5
+
+# ---- the fund ----------------------------------------------------------------
+# What it has: its cash and what it is owed. Scope: organization.
+te_io_rf_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_rf_k }
+		value = var:te_io_rf_k
+	}
+	if = {
+		limit = { has_variable = te_io_rf_ln }
+		add = var:te_io_rf_ln
+	}
+}
+te_io_rf_loans = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_io_rf_dl }
+		every_in_list = {
+			variable = te_io_rf_dl
+			limit = { has_variable = te_io_rf_d }
+			add = var:te_io_rf_d
+		}
+	}
+}
+te_io_rf_debtors = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_io_rf_dl }
+		every_in_list = {
+			variable = te_io_rf_dl
+			add = 1
+		}
+	}
+}
+# The most it holds: five years of every member's dues, paid or not. Scope: organization, saved as te_io_o.
+te_io_rf_most = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		limit = { te_io_brought = no }
+		add = te_io_due_full
+	}
+	multiply = 60
+}
+# The part of a month's dues it asks for, 0 to 1 (te_io_dues_asked).
+te_io_rf_asked = {
+	value = te_io_rf_most
+	subtract = te_io_rf_value
+	divide = {
+		value = var:te_io_dp
+		min = 1
+	}
+	min = 0
+	max = 1
+}
+# The accounts added up, and what each is multiplied by for them to come to what the fund has: interest and losses fall on all alike.
+te_io_rf_paid_sum = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		limit = { has_variable = te_io_rf_c }
+		add = var:te_io_rf_c
+	}
+}
+te_io_rf_scale = {
+	value = te_io_rf_value
+	divide = {
+		value = te_io_rf_paid_sum
+		min = 1
+	}
+}
+# What it holds beyond that, by more than a fiftieth: paid back.
+te_io_rf_over = {
+	value = te_io_rf_value
+	subtract = te_io_rf_most
+	if = {
+		limit = {
+			te_io_rf_value < {
+				value = te_io_rf_most
+				multiply = 1.02
+			}
+		}
+		value = 0
+	}
+	min = 0
+	max = var:te_io_rf_k
+}
+
+# ---- a member ----------------------------------------------------------------
+# Scope: country, with scope:te_io_o.
+te_io_rf_account = {
+	value = 0
+	if = {
+		limit = {
+			te_io_outsider = no
+			has_variable = te_io_rf_c
+		}
+		value = var:te_io_rf_c
+	}
+}
+# What its vote is weighed by where votes go by economy (te_io_raw): what it has paid in, and a year of its dues, in thousands. So they
+# go by GDP as a fund opens, and by contribution as it fills.
+te_io_rf_raw = {
+	value = te_io_due_full
+	multiply = 12
+	if = {
+		# A draft, before its rule on dues is set.
+		limit = { te_io_due_full <= 0 }
+		value = gdp
+		divide = 1000
+	}
+	add = te_io_rf_account
+	divide = 1000
+	min = 1
+}
+# Its part of what the fund has.
+te_io_rf_part = {
+	value = te_io_rf_account
+	divide = {
+		value = scope:te_io_o.te_io_rf_value
+		min = 1
+	}
+	min = 0
+	max = 1
+}
+# What it takes with it as it leaves: its account, as far as the fund has cash. The rest is out on loan, and stays with the others.
+te_io_rf_refund = {
+	value = te_io_rf_part
+	multiply = scope:te_io_o.var:te_io_rf_k
+}
+# Its part of what is paid back.
+te_io_rf_back = {
+	value = te_io_rf_part
+	multiply = scope:te_io_rf_sum
+}
+
+# ---- a borrower --------------------------------------------------------------
+# A whole part, and what the fund can pay of it. Scope: country, with scope:te_io_o.
+te_io_rf_whole_part = {
+	value = gdp
+	divide = 100
+}
+te_io_rf_part_now = {
+	value = te_io_rf_whole_part
+	max = scope:te_io_o.var:te_io_rf_k
+	min = 0
+}
+te_io_rf_part_least = {
+	value = te_io_rf_whole_part
+	divide = 4
+}
+# Rescues in the last ten years.
+te_io_rf_lately = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_rf_y1
+			te_io_rf_since_1 < 10
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			has_variable = te_io_rf_y2
+			te_io_rf_since_2 < 10
+		}
+		add = 1
+	}
+}
+te_io_rf_since_1 = {
+	value = year
+	subtract = var:te_io_rf_y1
+}
+te_io_rf_since_2 = {
+	value = year
+	subtract = var:te_io_rf_y2
+}
+# The terms it has to accept: two, three within ten years of a rescue, or as many as it could meet.
+te_io_rf_terms_due = {
+	value = 2
+	if = {
+		limit = { te_io_rf_lately >= 1 }
+		value = 3
+	}
+	max = te_io_rf_terms_open
+}
+te_io_rf_terms_open = {
+	value = te_io_rf_savings_open
+	if = { limit = { te_io_rf_can_6 = yes } add = 1 }
+	if = { limit = { te_io_rf_can_7 = yes } add = 1 }
+}
+# Of those, the ones that save money.
+te_io_rf_savings_open = {
+	value = 0
+	if = { limit = { te_io_rf_can_1 = yes } add = 1 }
+	if = { limit = { te_io_rf_can_2 = yes } add = 1 }
+	if = { limit = { te_io_rf_can_3 = yes } add = 1 }
+	if = { limit = { te_io_rf_can_4 = yes } add = 1 }
+	if = { limit = { te_io_rf_can_5 = yes } add = 1 }
+}
+te_io_rf_savings_picked = {
+	value = te_io_rf_on_1
+	add = te_io_rf_on_2
+	add = te_io_rf_on_3
+	add = te_io_rf_on_4
+	add = te_io_rf_on_5
+}
+te_io_rf_terms_picked = {
+	value = te_io_rf_savings_picked
+	add = te_io_rf_on_6
+	add = te_io_rf_on_7
+}
+te_io_rf_on_1 = {
+	value = 0
+	if = { limit = { has_variable = te_io_rf_x1 } add = 1 }
+}
+te_io_rf_on_2 = {
+	value = 0
+	if = { limit = { has_variable = te_io_rf_x2 } add = 1 }
+}
+te_io_rf_on_3 = {
+	value = 0
+	if = { limit = { has_variable = te_io_rf_x3 } add = 1 }
+}
+te_io_rf_on_4 = {
+	value = 0
+	if = { limit = { has_variable = te_io_rf_x4 } add = 1 }
+}
+te_io_rf_on_5 = {
+	value = 0
+	if = { limit = { has_variable = te_io_rf_x5 } add = 1 }
+}
+te_io_rf_on_6 = {
+	value = 0
+	if = { limit = { has_variable = te_io_rf_x6 } add = 1 }
+}
+te_io_rf_on_7 = {
+	value = 0
+	if = { limit = { has_variable = te_io_rf_x7 } add = 1 }
+}
+# A month's repayment: what is left, over the months left.
+te_io_rf_installment = {
+	value = var:te_io_rf_d
+	divide = {
+		value = var:te_io_rf_m
+		min = 1
+	}
+}
+# The most its debt grows to.
+te_io_rf_debt_cap = {
+	value = var:te_io_rf_d0
+	multiply = te_io_rf_debt_most
+}
+
+# ---- votes and the AI --------------------------------------------------------
+# What a member thinks of lending scope:te_io_subj the rest of its rescue (te_io_op_need). Scope: country, with scope:te_io_o.
+te_io_rf_view = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_io_o = { te_io_is_fund = yes }
+			scope:te_io_o.var:te_io_ms ?= 18
+		}
+		add = 15
+		# A default next door is everyone's trouble.
+		if = {
+			limit = {
+				scope:te_io_subj = { in_default = yes }
+			}
+			add = 10
+		}
+		# It has been here before.
+		if = {
+			limit = { scope:te_io_subj.te_io_rf_lately >= 2 }
+			add = -20
+		}
+		# The fund could not pay for all of it.
+		if = {
+			limit = {
+				scope:te_io_o.var:te_io_rf_k < {
+					value = scope:te_io_subj.te_io_rf_whole_part
+					multiply = te_io_rf_parts
+				}
+			}
+			add = -15
+		}
+		# It would get rights to invest there.
+		if = {
+			limit = {
+				var:te_io_rf_r ?= { this <= 3 }
+				scope:te_io_subj = { has_variable = te_io_rf_t7 }
+			}
+			add = 10
+		}
+		# It may need one itself.
+		if = {
+			limit = { scaled_debt >= 0.5 }
+			add = 15
+		}
+	}
+}
+# What the members think of an applicant that owes much already.
+te_io_rf_risk = {
+	value = scope:te_io_subj.scaled_debt
+	multiply = -60
+	add = 15
+	min = -45
+	round = yes
+}
+# What a country gains by a seat: somewhere to turn once it is in debt, and a say over others' debts and cheaper credit before that.
+te_io_why_fund = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_is_fund = yes } }
+		add = 15
+		add = {
+			value = scaled_debt
+			multiply = 40
+			min = 0
+			max = 40
+			round = yes
+		}
+		# Nobody walks out on a rescue.
+		if = {
+			limit = { te_io_rf_owes = yes }
+			add = 40
+		}
+	}
+}
+
+te_io_rf_ai_chance = {
+	value = 30
+	if = {
+		limit = { in_default = yes }
+		value = 100
+	}
+}
+
+# ---- what a seat gives ---------------------------------------------------------
+te_io_rf_gain = { value = scope:te_io_o.te_io_strength }
+te_io_mult_rfm = { value = var:te_io_v_rfm }
+te_io_mult_rfl = { value = var:te_io_v_rfl }
+
+# ---- the page ------------------------------------------------------------------
+# Scope: organization.
+te_io_is_lender = {
+	value = 0
+	if = {
+		limit = { te_io_is_fund = yes }
+		value = 1
+	}
+}
+# It has dues and a rule on what they pay for: a fund's are its capital.
+te_io_has_uses = {
+	value = te_io_has_dues
+	if = {
+		limit = { te_io_is_fund = yes }
+		value = 0
+	}
+}
+# The cheaper credit on the page, in percentage points (te_io_mod_rfm).
+te_io_rf_show_credit = {
+	value = te_io_strength
+	multiply = 0.25
+}
+te_io_rf_show_most = {
+	value = te_io_rf_most
+}
+# Our debt and its program have a line.
+te_io_rf_has_state = {
+	value = 0
+	if = {
+		limit = {
+			te_io_is_fund = yes
+			var:te_io_rf_st ?= { this >= 1 }
+		}
+		value = 1
+	}
+}

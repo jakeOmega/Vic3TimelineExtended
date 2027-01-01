@@ -292,6 +292,10 @@ te_io_dues_asked = {
 	if = {
 		limit = { var:te_io_dp >= 1 }
 		if = {
+			limit = { te_io_is_fund = yes }
+			value = te_io_rf_asked
+		}
+		else_if = {
 			limit = { var:te_io_u_16 ?= 1 }
 			every_in_list = {
 				variable = te_io_m
@@ -422,7 +426,12 @@ te_io_dues_view = {
 	value = 0
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_15 ?= { this >= 2 } }
+		# A fund gives most of it back: te_io_why_fund has what it is for.
 		if = {
+			limit = { scope:te_io_o = { te_io_is_fund = yes } }
+			value = 8
+		}
+		else_if = {
 			limit = { scope:te_io_o.var:te_io_u_16 ?= 1 }
 			value = te_io_dues_good_1
 		}
@@ -450,6 +459,10 @@ te_io_dues_view_new = {
 	if = {
 		limit = { scope:te_io_o.te_io_dues_next >= 2 }
 		if = {
+			limit = { scope:te_io_o = { te_io_is_fund = yes } }
+			value = 8
+		}
+		else_if = {
 			limit = { scope:te_io_o.te_io_use_next = 1 }
 			value = te_io_dues_good_1
 		}

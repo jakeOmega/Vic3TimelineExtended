@@ -392,19 +392,19 @@ te_io_ai_order = {
 			te_io_ai_order_pick = { R = 15 C = 3 }
 		}
 		2 = {
-			trigger = { scope:te_io_o = { var:te_io_u_15 ?= { this >= 2 } } }
+			trigger = { scope:te_io_o = { te_io_has_dues = 1 te_io_is_fund = no } }
 			te_io_ai_order_pick = { R = 15 C = 1 }
 		}
 		1 = {
-			trigger = { scope:te_io_o = { var:te_io_u_15 ?= { this >= 2 } } }
+			trigger = { scope:te_io_o = { te_io_has_uses = 1 } }
 			te_io_ai_order_pick = { R = 16 C = 1 }
 		}
 		1 = {
-			trigger = { scope:te_io_o = { var:te_io_u_15 ?= { this >= 2 } } }
+			trigger = { scope:te_io_o = { te_io_has_uses = 1 } }
 			te_io_ai_order_pick = { R = 16 C = 2 }
 		}
 		1 = {
-			trigger = { scope:te_io_o = { var:te_io_u_15 ?= { this >= 2 } } }
+			trigger = { scope:te_io_o = { te_io_has_uses = 1 } }
 			te_io_ai_order_pick = { R = 16 C = 3 }
 		}
 	}
