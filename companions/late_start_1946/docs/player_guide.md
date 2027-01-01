@@ -262,7 +262,7 @@ Several of the main mod's systems open with a history behind them.
 | Culture merges | The American, German, Italian and French merges are complete. Yugoslavia's takes about 40 years under its starting laws: Memories of the War slow it by 60%, fading until 1976, and Federal System and Multilingual Federalism by 55% |
 | Air War | Thirteen countries have Air Bases with their wings already formed: 40 wings in the Soviet Union, 30 in the United States, 18 in Britain and six or fewer elsewhere. American and British wings take two years to change over to jets |
 | Rebellions | From February 1946 the Soviet Union faces one in Eastern Galicia and one in Lithuania, and Poland one in Lesser Poland. Until the wars that this start's own events tell are over, no others begin in Greece, Palestine, Luzon, Hyderabad, Tenasserim, Malaya, Kenya and Algeria |
-| Companies | About a hundred companies stand in 45 countries. The United States, Britain, France and Japan use every slot they have. Until 1966 a real company can only be founded at home, which takes incorporated land in the region of its headquarters, and one founded later than 1966 waits for its real year. Samsung, for example, is for the Koreas alone until 1966, and Intel for the United States until 1968. Afterwards anyone may found it |
+| Companies | About a hundred companies stand in 45 countries. The United States, Britain, France and Japan use every slot they have. Until 1966 a real company can only be founded at home, which takes incorporated land in the region of its headquarters, and one founded later than 1966 waits for its real year. Samsung, for example, is for the Koreas alone until 1966, and Intel for the United States until 1968. Afterwards anyone may found it. IG Farben, seized by the Allies, is closed to everyone until 1966. If you play the American zone and take in the British one, Volkswagen, Bayer and the steel trust come with it even if you have no slot left: being over the limit cuts all your companies' bonuses, so close some of your own |
 
 The base game's journal entries and events about the nineteenth century are
 closed. Its flu pandemic can't break out before 1957.
@@ -689,6 +689,24 @@ August 1961 East Germany chooses between closing the city, filling its shops for
 the wall. Behind it nobody can leave East Germany, which builds 5% faster with 5 less legitimacy and 15% less influence. The wall stands until East Germany
 is no longer Communist or leaves Moscow's camp, and then East Germany is asked about the gate.
 
+**Cuba, 1956 to 1962.** If Batista took power in 1952 and is still there, Castro lands in December 1956. What Cuba and the United States do about
+the rebels decides how strong they are on New Year's Eve of 1958, when Batista leaves, hands over to his generals or fights on. He survives one
+time in five if the rebels hold the middle of the island, and three times in four if they are still in the mountains.
+
+With Castro in office, Cuba chooses in June 1960 between Moscow's oil and a place on neither side. If it turns to Moscow, it becomes a one-party state
+with a planned economy, and the United States may land the exiles in April 1961: one chance in ten, or four in five with the marines and 20 infamy.
+A Cuba on neither side is left alone by both.
+
+In June 1962 Moscow may offer rockets, if both powers have nuclear weapons, and Cuba has to agree. The rockets are a real treaty of nuclear basing with
+a defensive pact. In October the United States finds them:
+
+| America's answer | What follows |
+|---|---|
+| A quarantine | Moscow answers in six days. It usually takes the rockets home, and may run the line or keep them there |
+| Turkey's rockets for Cuba's, in private | Only if Turkey is in your bloc. Moscow usually agrees, and Turkey hears of it |
+| An ultimatum | A nuclear crisis, as in the main guide |
+| Live with it | The rockets stay. You have 8% less prestige until they leave, for ten years at most |
+
 ### The Two Protectorates
 
 Morocco and Tunisia ask France for independence. France decides about both in March
@@ -784,6 +802,9 @@ a recovery program, an airlift, a NATO and a West Germany.
 | November 1956, if Moscow's army put Hungary down | Budapest Is Calling | Visas for refugees, a promise of help, or silence |
 | December 1958 | The Note About Berlin | Talks at Camp David, a bigger garrison, or leave the city |
 | August 1961, if the wall goes up | The Sector Line | The vice president and a battle group, a note, or bulldozers |
+| March 1958, if Batista is fighting rebels | Rifles for Havana | Stop the arms, send them, or ask Batista to leave |
+| April 1961, if Cuba has turned to Moscow | The Brigade at Puerto Cabezas | Land the exiles, land the marines too, or send them home |
+| October 1962, if there are rockets on Cuba | Two Photographs of a Field | A quarantine, a private offer over Turkey, an ultimatum, or live with it |
 
 Questions at home come up beside these. These are the ones with the longest reach.
 
@@ -845,6 +866,8 @@ are few and your towns still damaged.
 | November 1956 | A Letter to London | Whether to threaten Britain with rockets over Egypt |
 | November 1958 | Six Months for Berlin | An ultimatum, letters to Bonn, or goods for East Germany |
 | August 1961, if East Germany asks | Wire First | Let it close the city, refuse and pay, or sign its peace too |
+| June 1962, if Cuba is with you and both powers are armed | Agricultural Specialists | Offer Cuba rockets in secret or in the open, or send tractors |
+| October 1962, if America has found them | The Ships in Mid-Ocean | Take the rockets home, run the line, or keep what is there |
 
 First Lightning follows your nuclear program, not the calendar. Fund the design, and order a Plutonium Works as soon as
 you can: the bomb needs both. With the funding you start with and an early Works it comes about the middle of 1949.
@@ -1237,6 +1260,12 @@ wins.
 | Colombia | June 1953 | The General Is Sent For | A general, another officer, or both parties |
 | Costa Rica | March 1948 | A Fire in the Ballot Room | Honor the vote, repeat it, or annul it and face a war |
 | Cuba | March 1952 | Camp Columbia, 2:43 a.m. | Give way to Batista, arm the students, or bargain |
+| Cuba | December 1956, if Batista rules | Eighty-Two Men on a Boat for Twelve | Bomb the mountains, ring them with the army, or hold a vote |
+| Cuba | December 1958 | New Year's Eve at Camp Columbia | Whether Batista leaves, hands over to the generals, or fights on |
+| Cuba | June 1960, under Castro | Sugar for Oil | Take the refineries and turn to Moscow, or stand on neither side |
+| Cuba | April 1961, if exiles landed | Twelve Hundred Prisoners, or The Brigade in Havana | What to do with the prisoners, or with the land if the exiles won |
+| Cuba | June 1962, if Moscow offers | Forty Rockets for the Island | Take the rockets in secret or openly, or refuse |
+| Cuba | November 1962, if the rockets left | Nobody Asked Havana | Five demands, a better price for sugar, or a letter to Washington |
 | Guatemala | June 1952 | Decree 900 | A land reform, with or without a fair price for the company |
 | Guatemala | June 1954 | The Voice of Liberation | Resign, arm the unions, or give the land back |
 | Venezuela | November 1948 | The Officers' List | Refuse the officers, call a strike, or share power |

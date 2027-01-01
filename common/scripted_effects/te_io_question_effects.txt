@@ -11,9 +11,10 @@
 #                               number, and for the page te_io_qu_ra the answer, te_io_qu_ry the year, te_io_qu_rs it is
 #                               before a council; te_io_qu_rp the pope (te_io_po_id) whose council answered it
 #   te_io_qu_c                  the question before the council, te_io_qu_t the months it still sits,
-#   te_io_qu_v1, te_io_qu_v2    how many cardinals say yes and no, te_io_qu_pv what the pope says
+#   te_io_qu_v1, te_io_qu_v2    how many cardinals say yes and no, te_io_qu_pv what the pope says,
+#                               te_io_qu_sw he has changed it, and some of the others followed
 #   te_io_qu_z                  months until the next can be called
-# On a cardinal: te_io_ca_q what he says. On a country: te_io_qu_w what its cardinals are to say, te_io_qu_ct it has
+# On a cardinal: te_io_ca_q what he says. On a country: te_io_qu_w what its cardinals are to say, te_io_qu_wt it told them this month, te_io_qu_ct it has
 # courted the others this month, te_io_qe_* what an event's text names.
 # ============================================================================
 
@@ -40,8 +41,14 @@ te_io_qu_month = {
 			limit = { has_variable = te_io_qu_c }
 			change_variable = { name = te_io_qu_t add = -1 }
 			every_country = {
-				limit = { has_variable = te_io_qu_ct }
-				remove_variable = te_io_qu_ct
+				limit = {
+					OR = {
+						has_variable = te_io_qu_ct
+						has_variable = te_io_qu_wt
+					}
+				}
+				te_io_var_forget = { N = te_io_qu_ct }
+				te_io_var_forget = { N = te_io_qu_wt }
 			}
 			# A new cardinal makes up his mind, and now and then an old one thinks again.
 			every_in_list = {
@@ -334,6 +341,7 @@ te_io_qu_shut = {
 	te_io_var_forget = { N = te_io_qu_v1 }
 	te_io_var_forget = { N = te_io_qu_v2 }
 	te_io_var_forget = { N = te_io_qu_pv }
+	te_io_var_forget = { N = te_io_qu_sw }
 	every_country = {
 		limit = {
 			OR = {
@@ -343,12 +351,13 @@ te_io_qu_shut = {
 		}
 		te_io_var_forget = { N = te_io_qu_w }
 		te_io_var_forget = { N = te_io_qu_ct }
+		te_io_var_forget = { N = te_io_qu_wt }
 	}
 }
 
 # ---- what countries do about it -------------------------------------------------------
 # Its cardinals are to say $V$, and three in four do. The pope's own country speaks for him, and then some of the
-# others follow. An event's answer may come when the council is over: then it counts for nothing. Scope: country.
+# others follow, the first time he changes his answer. It tells them once a month (te_io_qu_can_back). An event's answer may come when the council is over: then it counts for nothing. Scope: country.
 te_io_qu_back = {
 	save_scope_as = te_io_c
 	global_var:te_io_church ?= {
@@ -358,7 +367,10 @@ te_io_qu_back = {
 				has_variable = te_io_qu_c
 				has_variable_list = te_io_cas
 			}
-			scope:te_io_c = { set_variable = { name = te_io_qu_w value = $V$ } }
+			scope:te_io_c = {
+				set_variable = { name = te_io_qu_w value = $V$ }
+				set_variable = { name = te_io_qu_wt value = 1 }
+			}
 			every_in_list = {
 				variable = te_io_cas
 				limit = { var:te_io_ca_c ?= scope:te_io_c }
@@ -373,11 +385,16 @@ te_io_qu_back = {
 					NOT = { var:te_io_qu_pv ?= $V$ }
 				}
 				set_variable = { name = te_io_qu_pv value = $V$ }
-				every_in_list = {
-					variable = te_io_cas
-					random = {
-						chance = 15
-						set_variable = { name = te_io_ca_q value = $V$ }
+				# Once a council, or going back and forth would win everyone over.
+				if = {
+					limit = { NOT = { has_variable = te_io_qu_sw } }
+					set_variable = { name = te_io_qu_sw value = 1 }
+					every_in_list = {
+						variable = te_io_cas
+						random = {
+							chance = 15
+							set_variable = { name = te_io_ca_q value = $V$ }
+						}
 					}
 				}
 			}

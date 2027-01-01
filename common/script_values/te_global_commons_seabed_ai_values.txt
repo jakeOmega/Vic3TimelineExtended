@@ -402,6 +402,22 @@ te_seabed_ai_score_unilateral = {
 te_seabed_ai_lease_pace_months = 12
 te_seabed_ai_lease_build_months = 6
 te_seabed_ai_lease_margin = 25
+# What the lessor wants for each claim asked, in points of acceptance.
+te_seabed_ai_lease_claim_price = 0.1
+# A lease of this many claims or more earns the lessee's flat terms in full.
+te_seabed_ai_lease_full_size = 25
+
+# The share of the lessee's flat terms this article's quantity earns (0 to 1);
+# full while no quantity is set. Read with scope:article.
+te_seabed_ai_lease_size_factor = {
+	value = 1
+	if = {
+		limit = { scope:article ?= { exists = input_quantity } }
+		value = scope:article.input_quantity
+		divide = te_seabed_ai_lease_full_size
+	}
+	max = 1
+}
 
 te_seabed_ai_lease_spare_pacific = {
 	value = te_seabed_own_claims_pacific

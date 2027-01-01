@@ -644,8 +644,8 @@
   "ko": "계획 예산"
  },
  "je_ch_widget_funding_value_tt": {
-  "en": "#title Funding Level#!\\nMaximum: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\nEach level of investment in the [GetInstitutionType('institution_ministry_of_culture').GetName] raises it by one, as do [GetTechnology('mass_media').GetName] and [GetTechnology('television').GetName].\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]",
-  "ko": "#title 자금 지원 수준#!\\n최대: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\n[GetInstitutionType('institution_ministry_of_culture').GetName]의 투자 단계마다 1씩 오르며, [GetTechnology('mass_media').GetName](와)과 [GetTechnology('television').GetName]도 마찬가지입니다.\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]"
+  "en": "#title Funding Level#!\\nMaximum: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\nEach level of investment in the [Country.GetCustom('te_institution_name_ministry_of_culture')] raises it by one, as do [GetTechnology('mass_media').GetName] and [GetTechnology('television').GetName].\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]",
+  "ko": "#title 자금 지원 수준#!\\n최대: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\n[Country.GetCustom('te_institution_name_ministry_of_culture')]의 투자 단계마다 1씩 오르며, [GetTechnology('mass_media').GetName](와)과 [GetTechnology('television').GetName]도 마찬가지입니다.\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]"
  },
  "je_ch_widget_models_header": {
   "en": "Political Models",

@@ -29,6 +29,12 @@ SANE = {
     "te_dg_tb_d": 0.40, "te_dg_os_b": 0.0, "te_dg_os_d": 0.31, "te_dg_q_b": -0.025, "te_dg_q_d": 0.0,
     "te_dg_rate_clamp_d": 0.0, "te_dg_stepped": 1.0,
 }
+# Sign 6 alone: crowding over 5 in a state whose births over deaths add a twentieth in the year (2027-01-01: growth too)
+def _packed(state, crowding=5.1, natural=0.05):
+    people = state["te_dg_walk_pop_prev"] * (1 + natural) + state["te_dg_net_migration"]
+    return {**state, "te_dg_in_crowd": crowding, "te_dg_walk_pop": people}
+
+
 # Sindh (F48) in the 1923-01-01 autosave: 1.19 billion people, still in range, with a collapsed life table.
 SINDH = {**SANE, "te_dg_walk_pop": 1_191_971_667.0, "te_dg_walk_pop_prev": 1_279_442_741.0, "te_dg_year": 1922.0,
          "te_dg_provinces": 32.0, "te_dg_e0_own": 0.5, "te_dg_cbr": 0.0, "te_dg_cdr": -473.61,
@@ -129,14 +135,30 @@ class TestTripwire(unittest.TestCase):
         self.assert_quiet({**mindanao, "te_dg_net_migration": 0.75 * rise})
         self.assert_trips({**mindanao, "te_dg_net_migration": 0.74 * rise}, 3)
         # the skip only stands sign 3 aside: the signs after it still read the state
-        self.assert_trips({**mindanao, "te_dg_in_crowd": 5.1}, 6)
+        self.assert_trips(_packed(mindanao), 6)
         self.assert_trips({**mindanao, "te_dg_e0_own": 4.9}, 4)
 
     def test_each_sign_on_its_own(self):
         for change, why in (({"te_dg_e0_own": 4.9}, 4), ({"te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 4.9}, 5),
-                            ({"te_dg_in_crowd": 5.1}, 6), ({"te_dg_mb": 10.5}, 7)):
+                            (_packed(SANE), 6), ({"te_dg_mb": 10.5}, 7)):
             with self.subTest(change=change):
                 self.assert_trips({**SANE, **change}, why)
+
+    def test_sign_6_needs_growth_of_the_states_own(self):
+        """2027-01-01: the Trucial Coast of a 2026 start tripped at 11.5 million people on five units of farmland, growing
+        1.25% a year. A city state is packed for good; a runaway also grows by its own births."""
+        trucial = {**SANE, "te_dg_walk_pop": 11_620_000.0, "te_dg_walk_pop_prev": 11_476_500.0,
+                   "te_dg_net_migration": 50_000.0, "te_dg_in_crowd": 9.7, "te_dg_provinces": 3.0}
+        self.assert_quiet(trucial)
+        # a boom of arrivals, or people who came with land, is not its own growth
+        boom = {**trucial, "te_dg_walk_pop": 13_000_000.0}
+        self.assert_quiet({**boom, "te_dg_net_migration": 1_300_000.0})
+        self.assert_quiet({**boom, "te_dg_land_net": 1_300_000.0})
+        self.assert_trips(boom, 6)
+        # 4% is the bound, and the crowding still counts
+        self.assert_trips(_packed(trucial, natural=0.041), 6)
+        self.assert_quiet(_packed(trucial, natural=0.039))
+        self.assert_quiet(_packed(trucial, crowding=4.9))
 
     def test_sign_4_stands_aside_in_a_famine_and_after_a_change_of_land(self):
         """2026-12-22: the AI run of 1836-1900 logged 21 states with a life expectancy under 5, none a runaway: small
@@ -158,7 +180,7 @@ class TestTripwire(unittest.TestCase):
         self.assert_trips(pegu, 4)
         self.assert_quiet({**pegu, "te_dg_chk_land": 1.0})
         # the exceptions are sign 4's and guard 2's only
-        self.assert_trips({**lahej, "te_dg_in_crowd": 5.1}, 6)
+        self.assert_trips({**_packed(lahej), "te_dg_e0_own": 30.0}, 6)
         self.assert_trips({**lahej, "te_dg_e0_own": 30.0, "te_dg_rate_guard": 3.0}, 8)
 
     def test_a_deadly_flu_is_no_sign(self):
@@ -196,7 +218,7 @@ class TestTripwire(unittest.TestCase):
         self.assert_trips({**floored, "te_dg_walk_pop": 900_000.0, "te_dg_walk_pop_prev": 1_000_000.0,
                            "te_dg_net_migration": -90_000.0}, 5)
         # the skip only stands sign 5 aside: the signs after it still read the state
-        self.assert_trips({**nauru, "te_dg_in_crowd": 5.1}, 6, prov_step=0.0)
+        self.assert_trips(_packed(nauru), 6, prov_step=0.0)
         # and it spends nothing: the next census, with the arrivals counted in, reads the state afresh
         eng = self.run_check(nauru, prov_step=0.0)
         eng.vars.update(te_dg_walk_pop=18_400.0, te_dg_walk_pop_prev=17_911.0, te_dg_net_migration=40.0)

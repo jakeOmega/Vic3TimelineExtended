@@ -36,7 +36,7 @@ TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_row_expanded", "te_pa
          "te_pa_ca_page_recent", "te_pa_ca_ledger_row", "te_pa_ca_page_rb_states",
          "te_pa_ca_page_rb_politics", "te_pa_ca_page_rb_cohesion",
          "te_pa_ca_page_rb_fx", "te_pa_ca_page_rb_money", "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings",
-         "te_pa_ca_page_rb_posture", "te_pa_ca_rb_state_row", "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_directive", "te_pa_ca_page_rb_grants", "te_pa_ca_page_crim_grants", "te_pa_ca_page_crim_why",
+         "te_pa_ca_page_rb_posture", "te_pa_ca_rb_state_row", "te_pa_ca_rb_tie_row", "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_directive", "te_pa_ca_page_rb_grants", "te_pa_ca_page_crim_grants", "te_pa_ca_page_crim_why",
          "te_pa_ca_page_crim_states", "te_pa_ca_page_crim_ring", "te_pa_ca_page_crim_holdings",
          "te_pa_ca_page_crim_actions"}
 CA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )"

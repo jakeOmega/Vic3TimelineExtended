@@ -75,7 +75,7 @@ One of four (`te_ct_doctrine`) and an Effort of 0 to 3. **Readiness** (0 to 100)
 | `te_ct.7` The quiet year | Threat under 15 and Fear under 10 after Threat passed 40 (`te_ct_peak`) | wind down (5 Legitimacy for a year, lost for good once Effort is raised again, owner 2027-01-01: `te_ct_home_until`), or keep the measures |
 
 - The last five are drawn by `te_ct_draw_event`: 25% a month once one is due, at most one a year, and none twice in ten years.
-- **What an answer gives for a time is a month stamp** on the country (`te_ct_grant = { G MONTHS }`, read by `te_ct_granted`), not a timed modifier, so a revolution's winner goes on under it. A grant never cuts short a longer one of its kind. The figures that read one: Foil Chance (`hunt`, `quiet`), the bill (`hunt`), an attack's Fear (`vow`), approval (`soft`), Legitimacy (`credit`).
+- **What an answer gives for a time is a month stamp** on the country (`te_ct_grant = { G MONTHS }`, read by `te_ct_granted`), not a timed modifier, so a revolution's winner goes on under it. A grant never cuts short a longer one of its kind. The figures that read one: Foil Chance (`hunt`, `quiet`), the bill (`hunt`), an attack's Fear (`vow`), approval (`soft`), Legitimacy (`credit`, and `home`, which ends for good when Effort rises: `te_ct_end_home`).
 - Nothing an option does prints by itself, since it moves variables only. Each has a tooltip, and the test holds its figures to the script's.
 
 ## The Panel

@@ -66,6 +66,26 @@ te_sx_play_aggression = {
 		}
 	}
 }
+# Scope: a play. A country that loses all its land in it was swallowed, rather than unified with its neighbors or beaten in a
+# civil war. The plays are those of vanilla's risings that open with an annexation, and the two that could add one.
+te_sx_play_swallows = {
+	NOR = {
+		te_io_play_no_attack = yes
+		is_diplomatic_play_type = dp_revolution
+		is_diplomatic_play_type = dp_secession
+		is_diplomatic_play_type = dp_independence
+		is_diplomatic_play_type = dp_taiping_rebellion
+		is_diplomatic_play_type = dp_native_uprising
+		is_diplomatic_play_type = dp_sepoy_mutiny
+		is_diplomatic_play_type = dp_hungarian_revolution
+		is_diplomatic_play_type = dp_polish_uprising
+	}
+}
+# Country scope: WHO was a friend or an ally of a country it took whole.
+te_sx_is_mourned_by = {
+	has_variable_list = te_sx_gw
+	is_target_in_variable_list = { name = te_sx_gw target = $WHO$ }
+}
 # Country scope: its embargo on ON is on record as sanctions.
 te_sx_sanctions = {
 	has_variable_list = te_sx_on
@@ -160,6 +180,39 @@ te_sx_ai_cares = {
 	OR = {
 		te_sx_ai_cares_fully = yes
 		te_sx_ai_cares_for_attacked = yes
+		te_sx_ai_cares_for_swallowed = yes
+	}
+}
+# Country scope: the United Nations stands, and it is a member that doesn't undermine the order.
+te_sx_upholds_order = {
+	un_member_represented = yes
+	un_undermines_the_order = no
+}
+# Same scopes as te_sx_ai_cares: that country took another whole, and this one minds. Where no such order stands, which is how
+# the world began, only a friend of what was taken does, and a neighbor that had a quarrel with the taker anyway.
+te_sx_ai_cares_for_swallowed = {
+	scope:te_sx_t = { has_variable = te_sx_gone }
+	OR = {
+		te_sx_upholds_order = yes
+		te_sx_ai_cares_fully_for_swallowed = yes
+		AND = {
+			is_adjacent_to_country = scope:te_sx_t
+			"relations(scope:te_sx_t)" <= relations_threshold:poor
+		}
+	}
+}
+# Same scopes: it was a friend of what was taken, or upholds the order and has a stake: it is next door, or champions it.
+te_sx_ai_cares_fully_for_swallowed = {
+	scope:te_sx_t = { has_variable = te_sx_gone }
+	OR = {
+		scope:te_sx_t = { te_sx_is_mourned_by = { WHO = scope:te_sx_s } }
+		AND = {
+			te_sx_upholds_order = yes
+			OR = {
+				has_variable = un_champion_order_cost_on
+				is_adjacent_to_country = scope:te_sx_t
+			}
+		}
 	}
 }
 # Same scopes: it, an ally or a friend was attacked.
@@ -172,9 +225,11 @@ te_sx_ai_cares_for_attacked = {
 		}
 	}
 }
-# Same scopes: some reason of its own other than a war its friend's attacker opened for land it claims.
+# Same scopes: some reason of its own other than a war its friend's attacker opened for land it claims, or a country taken whole
+# in which it had no stake.
 te_sx_ai_cares_fully = {
 	OR = {
+		te_sx_ai_cares_fully_for_swallowed = yes
 		scope:te_sx_t = {
 			has_variable_list = te_sx_from
 			any_in_list = {

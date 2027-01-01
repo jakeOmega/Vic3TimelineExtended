@@ -214,11 +214,7 @@ decolonization_events.1 = {
 			}
 		}
 		decol_record_chosen_release = yes
-		add_modifier = {
-			name = neocolonial_economic_extraction_modifier
-			days = long_modifier_time
-			is_decaying = yes
-		}
+		decol_renew_neocolonial_modifier = { DAYS = long_modifier_time }
 		change_relations = {
 			country = scope:restless_subject
 			value = -10
@@ -395,11 +391,7 @@ decolonization_events.2 = {
 		}
 		highlighted_option = yes
 		ai_chance = { base = 3 }
-		add_modifier = {
-			name = neocolonial_economic_extraction_modifier
-			days = normal_modifier_time
-			is_decaying = yes
-		}
+		decol_renew_neocolonial_modifier = { DAYS = normal_modifier_time }
 		change_relations = {
 			country = scope:pressuring_power
 			value = 5
@@ -656,11 +648,7 @@ decolonization_events.3 = {
 			SECOND = scope:rebellious_subject
 			YEARS = 25
 		}
-		add_modifier = {
-			name = neocolonial_economic_extraction_modifier
-			days = long_modifier_time
-			is_decaying = yes
-		}
+		decol_renew_neocolonial_modifier = { DAYS = long_modifier_time }
 		change_relations = {
 			country = scope:rebellious_subject
 			value = -15
@@ -1320,11 +1308,7 @@ decolonization_events.9 = {
 			form_decolonized_country = yes
 		}
 		decol_record_chosen_release = yes
-		add_modifier = {
-			name = neocolonial_economic_extraction_modifier
-			days = long_modifier_time
-			is_decaying = yes
-		}
+		decol_renew_neocolonial_modifier = { DAYS = long_modifier_time }
 		# Industrialists love the deal, intelligentsia see through it
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 		add_modifier = { name = colonial_stability_positive_event days = 150 }
@@ -1843,11 +1827,7 @@ decolonization_events.13 = {
 			form_decolonized_country = yes
 		}
 		decol_record_chosen_release = yes
-		add_modifier = {
-			name = neocolonial_economic_extraction_modifier
-			days = long_modifier_time
-			is_decaying = yes
-		}
+		decol_renew_neocolonial_modifier = { DAYS = long_modifier_time }
 		# Industrialists profit, armed forces accept the pragmatic retreat
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 		add_modifier = { name = colonial_stability_positive_event days = 90 }
@@ -5544,11 +5524,7 @@ decolonization_events.403 = {
 			}
 		}
 		decol_record_chosen_release = yes
-		add_modifier = {
-			name = neocolonial_economic_extraction_modifier
-			days = long_modifier_time
-			is_decaying = yes
-		}
+		decol_renew_neocolonial_modifier = { DAYS = long_modifier_time }
 		change_relations = {
 			country = scope:decol_offer_subject
 			value = -10
@@ -6018,7 +5994,16 @@ decolonization_events.70 = {
 	# Neocolonialism and as a great power that wants to keep its sphere.
 	option = {
 		name = decolonization_events.70.g
-		trigger = { is_subject = no }
+		trigger = {
+			is_subject = no
+			# nor with a promised neighbor that would leave with it, as .402.e
+			NOT = {
+				any_scope_state = {
+					te_sg_state_kept = yes
+					has_variable = decolonization_region_1_marker
+				}
+			}
+		}
 		ai_chance = {
 			base = 2
 			modifier = {
@@ -6626,11 +6611,7 @@ decolonization_events.76 = {
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = 365 }
 		if = {
 			limit = { has_law = law_type:law_neocolonialism }
-			add_modifier = {
-				name = neocolonial_economic_extraction_modifier
-				days = long_modifier_time
-				is_decaying = yes
-			}
+			decol_renew_neocolonial_modifier = { DAYS = long_modifier_time }
 		}
 		# The legacy of our longest programme, and the Round Table's +25
 		# (decol_path_legacy, apply_decolonization_path's legacy).

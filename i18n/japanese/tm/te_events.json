@@ -18984,8 +18984,8 @@
   "ja": "志願者を送り込む。"
  },
  "society_technology_events.23.c": {
-  "en": "Send in the emergency teams of the $institution_ministry_of_consumer_protection$.",
-  "ja": "$institution_ministry_of_consumer_protection$の緊急チームを送り込む。"
+  "en": "Send in the emergency teams of the [ROOT.GetCountry.GetCustom('te_institution_name_ministry_of_consumer_protection')].",
+  "ja": "[ROOT.GetCountry.GetCustom('te_institution_name_ministry_of_consumer_protection')]の緊急チームを送り込む。"
  },
  "society_technology_events.23.d": {
   "en": "A reactor at the nuclear plant in [SCOPE.sState('meltdown_state').GetName] has broken open, and a cloud of radioactive material is drifting from the site. The towns downwind must be evacuated. Inside the plant the breach is still open, and sealing it means sending workers into radiation that will kill some of them.",

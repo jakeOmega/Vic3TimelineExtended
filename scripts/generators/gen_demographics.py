@@ -1820,7 +1820,11 @@ def _factor_body(o, cause, factor):
     elif factor == "crowding":
         # at most P.CROWDING_INFECTION_PULL_MAX (#2172): the input stays as read, for the runaway tripwire's sign 6
         o(f"value = var:te_dg_in_crowd max = {lit(P.CROWDING_INFECTION_PULL_MAX)} "
-          f"multiply = {lit(P.CROWDING_INFECTION_PER_PULL)} add = 1")
+          f"multiply = {lit(P.CROWDING_INFECTION_PER_PULL)}")
+        # what medicine and public health prevent, crowding doesn't spread (2027-01-01)
+        o(f"multiply = te_demog_f_{cause}_medicine")
+        o(f"multiply = te_demog_f_{cause}_public")
+        o("add = 1")
     elif factor == "laws":
         o(f"value = 1 add = var:te_dg_in_{s} min = {lit(P.MORTALITY_MULT_FLOOR)}")
     elif factor == "turmoil":
@@ -2069,6 +2073,7 @@ def constants(o):
         "rate_guard_people": P.RATE_GUARD_PEOPLE_MAX, "rate_guard_e0": P.RATE_GUARD_E0_MIN,
         "rate_guard_kills_share": P.RATE_GUARD_KILLS_SHARE,
         "rate_births_ceiling": P.RATE_BIRTHS_CEILING, "crowding_runaway": P.RUNAWAY_CROWDING_PULL,
+        "natural_growth_runaway": P.RUNAWAY_NATURAL_GROWTH,
         "natural_fertility_floor": P.NATURAL_FERTILITY_FLOOR,
         "wealth_line_floor": P.WEALTH_LINE_FLOOR,
         "medicine_snap": P.MEDICINE_SNAP, "medicine_snap_neg": -P.MEDICINE_SNAP,

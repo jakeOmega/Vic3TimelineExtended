@@ -672,6 +672,14 @@ nd_cw_dismantle_as = {
 			remove_variable = nd_plutonium
 		}
 	}
+	# None is built until the war is over (nd_pu_stopped; owner, 2027-01-01).
+	if = {
+		limit = { nd_in_civil_war = yes }
+		custom_tooltip = {
+			text = nd_tt_cw_dismantle_hold
+			set_variable = { name = nd_cw_gave_up value = 1 }
+		}
+	}
 	if = {
 		limit = { has_modifier = nuclear_power }
 		remove_modifier = nuclear_power
@@ -877,6 +885,10 @@ nd_custody_new_regime = {
 	if = {
 		limit = { has_variable = nd_cw_withdrawn }
 		remove_variable = nd_cw_withdrawn
+	}
+	if = {
+		limit = { has_variable = nd_cw_gave_up }
+		remove_variable = nd_cw_gave_up
 	}
 	# For nuclear_custody.2: this arrival is a new regime's. It is sent a day
 	# from now, so the settlement that follows (which finds it pending and only

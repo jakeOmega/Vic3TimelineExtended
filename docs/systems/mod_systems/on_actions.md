@@ -43,11 +43,6 @@ The mod uses 70 on-action files under `common/on_actions/`; the index below list
 All pulse-based on_actions are routed through `extra_on_actions.txt`:
 
 **`on_monthly_pulse_state`** (Root = State):
-- `space_elevator_on_action` — wonder construction progress
-- `solar_collector_on_action` — wonder construction progress
-- `orbital_battlestation_on_action` — wonder construction progress
-- `mind_upload_nexus_on_action` — wonder construction progress
-- `antimatter_facility_on_action` — wonder construction progress
 - `pollution_on_action` — state pollution modifier update
 - `war_propaganda_on_action` — wartime propaganda effects
 - `state_yearly_cultural_acceptance_add_on_action` — cultural acceptance

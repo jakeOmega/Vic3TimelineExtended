@@ -23,7 +23,9 @@ something to the other. An enforceable article can also be demanded as a war
 goal. The draft shows each article's influence cost and who pays it. A demand
 is paid for by the country making it, so Seize Company, Disband Company, Return
 Cultural Property, Surrender a Monument and the Lease Seabed Claims articles
-cost the conceding country no influence.
+cost the conceding country no influence. The country that receives a company, a
+monument or its returned property pays 5 infamy and 5 relations for each year
+left if it breaks the treaty inside its binding period.
 
 Most articles that stay in force also build Involvement, as the base game's
 alliances, investment rights and embassies do.
@@ -103,14 +105,14 @@ economy.
 | Seize Company | Always available | Yes | The conceding country hands one of its companies to the other, unless the receiver already has a company of that type. |
 | Disband Company | Always available | Yes | The conceding country dissolves one of its companies. |
 | Privatization | Stock Exchange | Yes | The conceding country must privatize its government-owned buildings while the treaty stands. The demanding country needs Laissez-Faire or Interventionism, in a war goal too, and the conceding country Cooperative Ownership, Agrarianism or Traditionalism. The AI demands it only where the government owns at least 10 levels of enterprise, not counting the buildings it funds, and seldom of a country outside the world's 20 largest economies. |
-| Free Port Concession | International Trade | Yes | The chosen state drops its tariffs (within a year) and gets +50% trade capacity, +25% trade advantage and more migration pull, but collects half the tax and assimilates more slowly. Blocked by Isolationism on either side. |
+| Free Port Concession | International Trade | Yes | The chosen state drops its tariffs (within a year) and gets +50% trade capacity, +25% trade advantage and more migration pull, but collects half the tax and assimilates more slowly. The other side gains prestige. Blocked by Isolationism on either side. |
 
 The humanitarian and cultural articles move people, faiths and cultures.
 
 | Article | Unlocked by | Enforceable | What it does |
 |---|---|---|---|
 | Minority Protection | International Relations | Yes | Halves assimilation and conversion in the chosen state. The conceder loses legitimacy and pays authority; the other side gains prestige. The protecting side must be in a Cultural Commonwealth or Religious Convocation bloc. |
-| Religious Mission Rights | Colonization | Yes | Each year 5% of the chosen state's pops of other faiths convert to the other side's religion. The side sending the missionaries must be in a Religious Convocation bloc. Neither country can have State Atheism, and the treaty freezes if the conceding country adopts it later. |
+| Religious Mission Rights | Colonization | Yes | Each year 5% of the chosen state's pops of other faiths convert to the other side's religion. The side sending the missionaries must be in a Religious Convocation bloc. The two countries must have different religions, and neither can have State Atheism, and the treaty freezes if the conceding country adopts it later. |
 | Cultural Exchange Program | Pan-nationalism | No | Mutual: up to +3 yearly cultural acceptance, +10% prestige and +5 cultural pull, and up to −15 ideological covert defense, by [your partners' share](#articles-that-scale-with-your-partners) of world prestige; better relations. |
 | Visa Waiver | International Relations | No | Mutual: better relations (at most +40) and up to +20% [tourism throughput](08-states.md#tourism-throughput) in every state of both. No effect on migration. It ends if the two go to war or either enacts Closed Borders. |
 | Population Transfer | Pan-nationalism | Yes | Moves pops of the receiving country's primary cultures out of the conceding country, once. See [population transfers by treaty](#population-transfers-by-treaty). |
@@ -231,6 +233,11 @@ three quarters. One great power is worth many small partners. The Intelligence
 Sharing Pact measures each partner against the world's best intelligence
 capacity instead, and one partner as good as the best gives half.
 
+The provider of Swap Lines and Lender of Last Resort guarantees gains prestige
+the same way, up to +15%. Free ports, missions and protected minorities share
+one prestige bonus: about +3% for a first port or mission and +5% for a first
+protected minority, less for each further one, and never more than +12%.
+
 ### The Intelligence Sharing Pact's defense shield
 
 Once a year, each partner in an Intelligence Sharing Pact compares its own
@@ -263,7 +270,9 @@ below 60. The transfer then draws on every such pop, well-accepted communities
 included.
 
 The AI demands a Population Transfer, in a treaty or as a war goal, only when
-it would move at least 100,000 people. You can still demand smaller ones.
+it would move at least 100,000 people. You can still demand smaller ones. An AI
+asked to give up people grows less willing as the share of its own population
+that would leave rises, and all but refuses above 20%.
 
 ## Diplomatic play escalation
 
@@ -593,8 +602,8 @@ does each member. The leader can't abolish its Ministry of Science.
 A member can leave only when the bloc's leverage advantage over it is 10 or
 less (30 for the base game's identities), and a country that leaves keeps what
 it learned but carries Institutes Left Behind: −50% research speed, falling to
-nothing over ten years, and ending at the next monthly review if it joins a
-Research Commons again. The penalty falls only on a country that left a Commons
+nothing over ten years, and ending at the next monthly review if it joins
+another country's Research Commons (founding its own doesn't end it). The penalty falls only on a country that left a Commons
 that still stands: a bloc that dissolves, changes identity or loses its leader
 puts none on its former members.
 
@@ -859,7 +868,10 @@ the others enough may leave. An outsider to the circle can still apply, but the
 members are much less likely to have it.
 
 Two countries can't join the same organization while one has an embargo on the
-other. If the embargo comes later, an AI member under it soon leaves. The Red
+other. If the embargo comes later, an AI member under it soon leaves a defense
+organization. It leaves another kind only if the members embargoing it make up
+enough of the others' economy. The AI embargoes no fellow member for a Council
+Republic, Command Economy or Cooperative Ownership alone. The Red
 Cross, the collider and the fusion reactor are open to both all the same. An
 organization's page lists the members an embargo stands between you and.
 
@@ -1008,7 +1020,8 @@ the organization's page. The others weigh their relations with you and the size
 of your economy, and a member with a standard to offer and an economy near
 yours is harder to win over.
 
-If yours is adopted you have 5% more prestige for ten years. Every other member
+If yours is adopted you have 5% more prestige for ten years, once for each
+standard however many unions adopt it. Every other member
 has 5% less bureaucracy for two years while it changes over. An adopted
 standard stays, and a country that joins later changes over to all of them at
 once.
@@ -1307,7 +1320,8 @@ Standing. If the pope rules your country, you pick from three.
 
 **The conclave.** When a pope dies three candidates stand, and the cardinals vote
 once a week until one has two thirds. Back a candidate and most of your own
-cardinals follow you. For 100 Soft Power a month you can court the others. Most
+cardinals follow you; you can tell them once a month. For 100 Soft Power a month
+you can court the others. Most
 conclaves end within a month or two. Until then the Church condemns nobody.
 
 About one conclave in thirteen locks. Whoever holds Rome may then shut the doors
@@ -1337,10 +1351,10 @@ Devout want, what Rome holds against you, and a few interest groups' approval.
 
 Cardinals of an old temper tend to say no and those of a new one yes, except
 about nuclear war. Your laws sway your own cardinals. Argue for an answer on the
-Church's page and most of them follow you, and 100 Soft Power a month wins over
+Church's page, once a month at most, and most of them follow you; 100 Soft Power a month wins over
 some of the others. If the pope rules your country, you decide when to call a
-council and on what, at most once in about nine years, and his word sways the
-rest.
+council and on what, at most once in about nine years, and the first time
+he changes his answer some of the rest follow him.
 
 ## Formable countries
 

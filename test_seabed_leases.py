@@ -260,6 +260,48 @@ class LeaseAiTest(unittest.TestCase):
             self.assertIn("multiply = 0.2", spare[:spare.index("}")])
         self.assertRegex(loc, r'(?m)^ te_seabed_ai_lease_too_many:0 "')
 
+    def test_every_claim_asked_costs_the_lessor(self):
+        """2027-01-01: an AI with spare claims leased them for nothing, however
+        many were asked. Each claim asked now takes 0.1, so a whole spare never
+        scores above 0 and a payment has to buy it."""
+        price = self._constant("te_seabed_ai_lease_claim_price")
+        self.assertEqual(price, 0.1)
+        for b in m.BASINS:
+            giver, _ = self._sides(b)
+            asked = giver[giver.index('desc = "te_seabed_ai_lease_asked"'):]
+            asked = asked[:asked.index("}")]
+            self.assertIn("value = scope:article.input_quantity", asked)
+            self.assertIn("multiply = te_seabed_ai_lease_claim_price", asked)
+            self.assertRegex(giver, r'subtract = \{\s*desc = "te_seabed_ai_lease_asked"')
+        for spare in range(0, 1001, 25):
+            self.assertLess(-20 + min(0.2 * spare, 30) - price * spare, 0, spare)
+
+    def test_a_small_lease_earns_little_goodwill(self):
+        """2027-01-01: a one-claim lease earned the lessee's flat terms in full,
+        five to a treaty. Both scale with the quantity up to 25 claims."""
+        self.assertEqual(self._constant("te_seabed_ai_lease_full_size"), 25)
+        factor = block(read("common/script_values/te_global_commons_seabed_ai_values.txt"),
+                       "te_seabed_ai_lease_size_factor")
+        self.assertIn("limit = { scope:article ?= { exists = input_quantity } }", factor)
+        self.assertRegex(factor, r"value = scope:article\.input_quantity\s*divide = te_seabed_ai_lease_full_size")
+        self.assertRegex(factor, r"\n\tmax = 1")
+        for b in m.BASINS:
+            _, taker = self._sides(b)
+            for desc in ("te_seabed_ai_lease_take", "te_seabed_ai_lease_wanted"):
+                term = taker[taker.index(f'desc = "{desc}"'):]
+                self.assertIn("multiply = te_seabed_ai_lease_size_factor", term[:term.index("}")], (b, desc))
+
+    def _constant(self, name):
+        values = read("common/script_values/te_global_commons_seabed_ai_values.txt")
+        found = re.search(rf"(?m)^{name} = ([\d.]+)$", values)
+        self.assertIsNotNone(found, name)
+        return float(found.group(1))
+
+    def _sides(self, b):
+        score = strip_comments(block(block(article(b), "\tai"), "\t\tinherent_accept_score"))
+        at = score.index("scope:target_country ?= this")
+        return score[:at], score[at:]
+
     def test_offer_follows_the_spec(self):
         """Claims it is unlikely to use: none queued, or claims well above its
         construction pace (spec § 4)."""

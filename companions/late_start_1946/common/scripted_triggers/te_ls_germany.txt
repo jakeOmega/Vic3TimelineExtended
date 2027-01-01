@@ -56,3 +56,43 @@ te_ls_has_kept_firm = {
 		has_company = company_type:company_$FIRM$
 	}
 }
+
+# Company scope: one of no real firm, which any country can have. test_late_start_companies.py keeps the list whole
+te_ls_is_ordinary_company = {
+	OR = {
+		is_company_type = company_type:company_basic_advanced_materials
+		is_company_type = company_type:company_basic_aerospace
+		is_company_type = company_type:company_basic_agriculture_1
+		is_company_type = company_type:company_basic_agriculture_2
+		is_company_type = company_type:company_basic_autarky
+		is_company_type = company_type:company_basic_biotechnology
+		is_company_type = company_type:company_basic_chemicals
+		is_company_type = company_type:company_basic_colonial_plantations_1
+		is_company_type = company_type:company_basic_colonial_plantations_2
+		is_company_type = company_type:company_basic_electrics
+		is_company_type = company_type:company_basic_electronics
+		is_company_type = company_type:company_basic_entertainment
+		is_company_type = company_type:company_basic_fabrics
+		is_company_type = company_type:company_basic_fishing
+		is_company_type = company_type:company_basic_food
+		is_company_type = company_type:company_basic_forestry
+		is_company_type = company_type:company_basic_gold_mining
+		is_company_type = company_type:company_basic_home_goods
+		is_company_type = company_type:company_basic_metal_mining
+		is_company_type = company_type:company_basic_metalworks
+		is_company_type = company_type:company_basic_mineral_mining
+		is_company_type = company_type:company_basic_motors
+		is_company_type = company_type:company_basic_munitions
+		is_company_type = company_type:company_basic_oil
+		is_company_type = company_type:company_basic_paper
+		is_company_type = company_type:company_basic_power
+		is_company_type = company_type:company_basic_shipyards
+		is_company_type = company_type:company_basic_silk_and_dye
+		is_company_type = company_type:company_basic_software
+		is_company_type = company_type:company_basic_steel
+		is_company_type = company_type:company_basic_synthetics
+		is_company_type = company_type:company_basic_textiles
+		is_company_type = company_type:company_basic_weapons
+		is_company_type = company_type:company_basic_wine_and_fruit
+	}
+}

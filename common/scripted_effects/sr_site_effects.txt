@@ -324,7 +324,7 @@ sr_colonization_resumed_expire = {
 	if = {
 		limit = {
 			has_variable = sr_colonization_resumed
-			NOT = { sr_sites_late_open = yes }
+			NOT = { sr_sites_late_reach = yes }
 			NOT = { has_variable = sr_active_solar_colonization }
 		}
 		remove_variable = sr_colonization_resumed

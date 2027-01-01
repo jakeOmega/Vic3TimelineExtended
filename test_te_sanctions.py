@@ -62,6 +62,11 @@ class EmbargoTest(unittest.TestCase):
         propose = ours["ai"][1]["will_propose"][1]
         self.assertEqual(propose.pop("scope:target_country.relations:root"), ["<=", "relations_threshold:poor"])
         self.assertEqual(propose.pop("has_diplomatic_relevance"), ["=", "scope:target_country"])
+        # Nor is a fellow member of an organization embargoed for its laws alone.
+        reasons = propose["OR"][1]
+        for_laws = reasons.pop("AND")[1]
+        self.assertEqual(for_laws.pop("NOT"), ["=", {"te_io_fellow": ["=", {"C": ["=", "scope:target_country"]}]}])
+        reasons["scope:target_country"] = [reasons["scope:target_country"], for_laws["scope:target_country"]]
         need, need_vanilla = pact.pop("requirement_to_maintain"), theirs["requirement_to_maintain"]
         self.assertEqual(len(need), len(need_vanilla))
         changed = [json.dumps(b) for a, b in zip(need, need_vanilla) if a != b]
@@ -122,6 +127,26 @@ class CausesTest(unittest.TestCase):
         self.assertNotIn("te_sx_ac", block(TRIGGERS, "te_sx_any_cause") + block(TRIGGERS, "te_sx_cause_for"))
         for body in (block(EFFECTS, "te_sx_ai_year"), block(IO_EFFECTS, "te_io_ai_move")):
             self.assertRegex(body, r"te_sx_ai_cares_fully = yes[^¤]*chance = te_sx_ai_claim_share")
+
+    def test_a_country_taken_whole_is_minded_by_the_order_that_stands(self):
+        """Israel took Palestine and only Iran answered (2026 start, 2027-01-01). Without the UN only friends and quarreling
+        neighbors mind; the friends are noted while there is a country to be a friend of."""
+        minds, fully = block(TRIGGERS, "te_sx_ai_cares_for_swallowed"), block(TRIGGERS, "te_sx_ai_cares_fully_for_swallowed")
+        self.assertIn("te_sx_ai_cares_for_swallowed", block(TRIGGERS, "te_sx_ai_cares"))
+        self.assertIn("te_sx_ai_cares_fully_for_swallowed", block(TRIGGERS, "te_sx_ai_cares_fully"))
+        for body in (minds, fully):
+            self.assertIn("scope:te_sx_t = { has_variable = te_sx_gone }", body)
+        self.assertRegex(minds, r'AND = \{\s*is_adjacent_to_country = scope:te_sx_t\s*"relations\(scope:te_sx_t\)" <= relations_threshold:poor')
+        self.assertRegex(fully, r"AND = \{\s*te_sx_upholds_order = yes")
+        taken = block(EFFECTS, "te_sx_land_taken")
+        self.assertLess(taken.index("te_sx_play_swallows"), taken.index("te_sx_mourned_by"))
+        self.assertLess(taken.index("te_sx_mourned_by"), taken.index("te_sx_events.3"))
+
+    def test_a_won_civil_war_or_a_unification_swallows_nobody(self):
+        excused = block(TRIGGERS, "te_sx_play_swallows")
+        for name in ("te_io_play_no_attack", "dp_revolution", "dp_taiping_rebellion", "dp_sepoy_mutiny",
+                     "dp_hungarian_revolution", "dp_polish_uprising", "dp_native_uprising"):
+            self.assertIn(name, excused)
 
     def test_a_war_of_aggression_outlasts_the_war_by_a_set_time(self):
         """te_sx_c5 is only ever set for a time, and set anew only while the war is on."""

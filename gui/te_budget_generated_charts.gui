@@ -1323,7 +1323,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds" }
-			blockoverride "label" { text = "institution_health_system" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_health_system')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_health_system_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_health_system_share')|%1]" }
 		}
@@ -1351,7 +1351,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_absolutist.dds" }
-			blockoverride "label" { text = "institution_ministry_of_commerce" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_commerce')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce_share')|%1]" }
 		}
@@ -1365,7 +1365,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_technocratic.dds" }
-			blockoverride "label" { text = "institution_ministry_of_consumer_protection" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_consumer_protection')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection_share')|%1]" }
 		}
@@ -1379,7 +1379,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_religious.dds" }
-			blockoverride "label" { text = "institution_ministry_of_culture" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_culture')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture_share')|%1]" }
 		}
@@ -1393,7 +1393,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_socialist.dds" }
-			blockoverride "label" { text = "institution_ministry_of_foreign_affairs" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_foreign_affairs')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs_share')|%1]" }
 		}
@@ -1407,7 +1407,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_military_junta.dds" }
-			blockoverride "label" { text = "institution_ministry_of_intelligence_and_security" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_intelligence_and_security')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security_share')|%1]" }
 		}
@@ -1421,7 +1421,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_constitutional.dds" }
-			blockoverride "label" { text = "institution_ministry_of_international_aid" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_international_aid')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid_share')|%1]" }
 		}
@@ -1435,7 +1435,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_communist.dds" }
-			blockoverride "label" { text = "institution_ministry_of_labor" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_labor')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor_share')|%1]" }
 		}
@@ -1449,7 +1449,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_liberal.dds" }
-			blockoverride "label" { text = "institution_ministry_of_propaganda" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_propaganda')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda_share')|%1]" }
 		}
@@ -1463,7 +1463,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_reactionary.dds" }
-			blockoverride "label" { text = "institution_ministry_of_refugee_affairs" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_refugee_affairs')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs_share')|%1]" }
 		}
@@ -1477,7 +1477,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_developmentalist_junta.dds" }
-			blockoverride "label" { text = "institution_ministry_of_religion" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_religion')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion_share')|%1]" }
 		}
@@ -1491,7 +1491,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds" }
-			blockoverride "label" { text = "institution_ministry_of_science" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_science')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science_share')|%1]" }
 		}
@@ -1505,7 +1505,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds" }
-			blockoverride "label" { text = "institution_ministry_of_the_environment" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_the_environment')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment_share')|%1]" }
 		}
@@ -1519,7 +1519,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds" }
-			blockoverride "label" { text = "institution_ministry_of_thought_control" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_thought_control')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control_share')|%1]" }
 		}
@@ -1533,7 +1533,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds" }
-			blockoverride "label" { text = "institution_ministry_of_urban_planning" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_urban_planning')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning_share')|%1]" }
 		}
@@ -1547,7 +1547,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds" }
-			blockoverride "label" { text = "institution_ministry_of_war" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_ministry_of_war')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war_share')|%1]" }
 		}
@@ -1561,7 +1561,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_other.dds" }
-			blockoverride "label" { text = "institution_national_bank" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_national_bank')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_national_bank_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_national_bank_share')|%1]" }
 		}
@@ -1589,7 +1589,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_technocratic.dds" }
-			blockoverride "label" { text = "institution_schools" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_schools')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_schools_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_schools_share')|%1]" }
 		}
@@ -1617,7 +1617,7 @@ types te_budget_generated_charts {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
 			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_socialist.dds" }
-			blockoverride "label" { text = "institution_workplace_safety" }
+			blockoverride "label" { raw_text = "[GetPlayer.GetCustom('te_institution_name_workplace_safety')]" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_workplace_safety_share')|%1]" }
 		}

@@ -94,6 +94,30 @@ gm_arch_state_conceded_to = {
 	}
 }
 
+# State scope, for the two articles' AI worth to $WHO$, who would dig. The right
+# to dig here is held already: by another power under either article, or by $WHO$
+# under $OTHER$, the other of the two.
+gm_arch_dig_right_held = {
+	save_temporary_scope_as = gm_arch_rh_state
+	OR = {
+		gm_arch_state_conceded_to = { WHO = $WHO$ ARTICLE = $OTHER$ }
+		owner ?= {
+			save_temporary_scope_as = gm_arch_rh_host
+			any_scope_treaty = {
+				any_scope_article = {
+					OR = {
+						has_type = archaeological_concession
+						has_type = excavation_permit
+					}
+					source_country = scope:gm_arch_rh_host
+					input_state = scope:gm_arch_rh_state
+					NOT = { target_country = $WHO$ }
+				}
+			}
+		}
+	}
+}
+
 # State scope. $WHO$ may dig here by either article.
 gm_arch_state_open_abroad = {
 	OR = {

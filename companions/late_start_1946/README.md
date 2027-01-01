@@ -206,7 +206,7 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 - The `te_annals46` files: one-off events from little-known laws and acts, 1946 to 1959, for players alone. They share the main
   mod's limit of two a campaign (`docs/systems/mod_systems/annals.md`). `FAR`, the Faroe Islands, is a country of its own there.
   [docs/annals_method.md](docs/annals_method.md) has the dates, the AI's weights and the sources.
-- The `te_thaw46` files: the large questions after 1955, Hungary's rising of 1956 and the Berlin Wall.
+- The `te_thaw46` files: the large questions after 1955, Hungary's rising of 1956, the Berlin Wall, and Cuba from Castro's landing to the rockets.
   [docs/after_1955_method.md](docs/after_1955_method.md) has the checks, the AI's weights and the sources.
 - `events/00_te_late_start_retired_events.txt`, the closed pools at the end of the on_actions file and more flags do
   the same for 116 of vanilla's 2,407 events, from [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).

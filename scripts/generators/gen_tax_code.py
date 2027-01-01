@@ -1511,7 +1511,7 @@ def _obligation_custom_loc():
                  for arg, level in OBL_WAGE_LEVELS]
         what.append((f"{view}_kind = 4", "te_tax_obl_what_fiscal"))
         lines += _custom_loc(f"te_tax_obl_what_{n}", what, "te_tax_obl_what_none")
-        lines += _custom_loc(f"te_tax_obl_inst_{n}", [(f"{view}_arg = {arg}", institution)
+        lines += _custom_loc(f"te_tax_obl_inst_{n}", [(f"{view}_arg = {arg}", f"te_tax_obl_inst_name_{arg}" if arg < 3 else institution)
                                                       for arg, institution in OBL_INSTITUTIONS], "te_tax_obl_what_none")
         states = [(f"{view}_state = {OBL_PENDING}", "te_tax_obl_st_pending"),
                   (f"{view}_state = {OBL_BOUND}", "te_tax_obl_st_bound"),

@@ -417,7 +417,8 @@ class DisplayTest(unittest.TestCase):
     def test_the_organizations_hover_gives_the_laws_sum(self):
         hover = loc(LOC)["te_pa_osa_expose_tt"]
         self.assertIn("ScriptValue('te_pa_osa_expose_laws')|+0]", hover)
-        for name in (f"${ORG}$", "$institution_home_affairs$", "$institution_ministry_of_intelligence_and_security$",
+        for name in (f"${ORG}$", "$institution_home_affairs$",
+                     "GetCustom('te_institution_name_ministry_of_intelligence_and_security')",
                      *(f"${tech}$" for tech in ORG_TECHS)):
             self.assertIn(name, hover)
         # each value it reads exists

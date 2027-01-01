@@ -417,6 +417,8 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_titles_later` | Two months after Israel is founded it is a parliamentary republic, Italy's Umberto is no longer Lieutenant, and an independent Transjordan has a king | Israel: `enact_law` was refused, so read `TE_SELF_CHECK` lines of `te_enact_law`. Italy or Transjordan: the type they had still fits, or the game didn't notice that it doesn't. Then re-enact the country's own governance law when the date or the independence comes |
 | `late_start_crowns` | A month after Hungary or Italy becomes a republic, or a king comes home to Greece: Tildy rules Hungary, Umberto has left Italy, in Greece George II rules as king, no longer regent, with Paul as his heir, or Paul himself after April 1947, and a king of Hungary isn't titled Prime Minister and has Robert as heir if he is Otto. One line a country | The law: read the `TE_SELF_CHECK` lines of `te_enact_law`. The ruler: `te_crown46.30` ran before the game had picked its own, so send it later. Paul: `disinherit_character` left the place filled for more than a day. The title: the game didn't notice that the old type no longer fits, so re-enact the monarchy |
 | `late_start_hungary_1956` | A month after the Soviet army puts Hungary down: Kádár rules, Hungary is Communist and in Moscow's bloc | One of the two laws didn't pass, the ruler fell with them, or `join_power_bloc` was refused. Give `te_thaw46.9` more days |
+| `late_start_cuba_turns` | A month after Cuba turns to Moscow (summer 1960): Castro rules, Cuba is Communist | One of the two laws didn't pass, or Castro fell with them. Give `te_thaw46.51` more days |
+| `late_start_cuba_rockets` | Three days after Moscow calls the rockets home (October 1962): the treaty is gone | `withdraw` is refused while the treaty binds. Shorten `binding_period` in `te_thaw46_rockets_to_cuba` to a month |
 | `late_start_german_firms` | In January 1950 West Germany still has Volkswagen, Bayer and the steel trust, each if the British zone had it when it joined | No free company slot, or `add_company` right after `annex` does nothing. See "Volkswagen and Bayer in 1949" below |
 | `late_start_west_germany` | In January 1950 West Germany is its own country under the Occupation Statute, guaranteed by America, Britain and France | The three `West Germany guaranteed by` lines before it say whose treaty is missing. A guarantee ends if its giver ranks below West Germany, and may be refused where relations are poor |
 | `late_start_austria` | In January 1947 Austria is occupied, in no bloc or alliance, and paid the Soviet Union last month; `pays=` is the sum | An alliance: `country_disallow_aggressive_plays_bool` came too late to stop it. A bloc: 1,000 leverage resistance wasn't enough. Neither: `te_ecw_austria_month` |
@@ -471,9 +473,12 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   come down. Is oil in America or Britain's market dearer in 1947 than in those games?
 - **Electricity by state** (from January 1, 2027, unplayed). In a save from early 1946, Britain's railways should be a mix of diesel and
   electric trains as planned (`te_late_start_power_on`), not nearly all electric. Brazil, 1.2 to 1.5 times too rich in every game, should come down.
-- **Volkswagen and Bayer in 1949** (from January 1, 2027, unplayed). The line `founded again in West Germany` should come for each, and
-  for the steel trust, as the zones join, and all three should still stand a year later with at least five levels. With neither that line nor the company, `add_company`
-  doesn't work in the same effect as `annex`: move `te_ls_british_zone_firms_after` to the next monthly pulse.
+- **Volkswagen and Bayer in 1949** (game U, January 1, 2027: Volkswagen came back and stood in 1955, Bayer and the steel trust didn't,
+  because West Germany had six companies of seven; fixed the same day, unplayed). The line `founded again in West Germany` should come for
+  all three as the zones join, and all three should stand a year later with at least five levels. No line `West Germany has more companies
+  than its limit` should come in an AI game: one means that too few ordinary companies closed. No save before 1966 should have IG Farben.
+  If `late_start_german_firms` is BROKEN: a full company limit no longer keeps a firm out, so a `founded again` line for the missing one
+  means that it closed since, and none that `add_company` failed.
 - **Party rule in the Communist states** (from December 28, unplayed). `TE_LATE_START single-party rule ended in` and
   `Cooperative Ownership in` date the change in the Soviet Union, Yugoslavia, Communist China, Mongolia and Albania. In an AI game
   neither should come for the Soviet Union before 1956 in most games. `party appoints` lines name the new leaders: none at all by 1950
@@ -735,3 +740,5 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Hungary, 1956** (`TE_LATE_START Hungary:` lines, November 1956). Does the rising come, and does the AI's Moscow answer it? As the Soviet Union, `event te_thaw46.4` needs
   `set_global_variable = { name = te_thaw46_hungary value = 3 }` first. If tanks: do about 150,000 Hungarians turn up in Austria, and is a king of Hungary gone?
 - **Berlin, 1961** (`TE_LATE_START Berlin: the wall`, August 1961). Does East Germany then lose no more people by migration, and does the modifier go when it leaves Moscow's camp?
+- **Cuba, 1958 to 1962** (`TE_LATE_START Cuba:` lines). After `rockets sent` (June 1962), does `te_thaw46.48` come to the United States in October? If not, `create_treaty` was refused. Do the rockets
+  raise false alarms while America and the Soviet Union are at peace? Does `event te_thaw46.48`, third option, open a crisis that asks for the rockets to go (Cuba has to count as next to the United States)?

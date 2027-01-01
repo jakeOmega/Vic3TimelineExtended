@@ -29,6 +29,15 @@ te_debris_uses_orbit = {
 	}
 }
 
+# It can keep a Satellite Network, and strike one: it has a Space Program, or sits in a space agency that has one
+# (owner, 2027-01-01: joining closes its own). Scope: country
+te_sat_has_program = {
+	OR = {
+		sr_has_space_program = yes
+		te_io_sa_shares = yes
+	}
+}
+
 # The country has satellites a strike can hit: a Space Program and a network
 # (te_satellite_effects.txt). Scope: country
 te_asat_has_orbital_assets = {

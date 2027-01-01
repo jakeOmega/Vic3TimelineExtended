@@ -149,16 +149,20 @@ class TestTheModelsTwin(unittest.TestCase):
 class TestTheCrowdingCapScript(unittest.TestCase):
     def test_the_generated_factor(self):
         body = _block(_text(GENERATED_VALUES), "te_demog_f_infection_crowding")
-        self.assertRegex(body, r"value = var:te_dg_in_crowd max = 1 multiply = 1 add = 1")
+        self.assertRegex(" ".join(body.split()), r"value = var:te_dg_in_crowd max = 1 multiply = 1 multiply = "
+                         r"te_demog_f_infection_medicine multiply = te_demog_f_infection_public add = 1")
 
     def test_script_matches_the_model(self):
         for crowding in (0.0, 0.5, 1.64, 5.0, 91.343):
-            with self.subTest(crowding=crowding):
-                eng = _Engine({})
-                eng.vars["te_dg_in_crowd"] = crowding
-                got = eng.value(eng._tree(eng.values, "te_demog_f_infection_crowding"))
-                want = M.cause_factors(M.Inputs(crowding=crowding))["infection"]["crowding"]
-                self.assertAlmostEqual(got, want)
+            for access, treatment, public in ((0.4, 0.0, 0.0), (0.9, 0.94, 0.43)):
+                with self.subTest(crowding=crowding, treatment=treatment):
+                    eng = _Engine({})
+                    eng.vars.update(te_dg_in_crowd=crowding, te_dg_acc=access, te_dg_trt_inf=treatment, te_dg_ph=public)
+                    got = eng.value(eng._tree(eng.values, "te_demog_f_infection_crowding"))
+                    inp = M.Inputs(crowding=crowding, public_health=public,
+                                   medicine={"access": access, "infection": treatment, "maternal": 0.0, "chronic": 0.0})
+                    want = M.cause_factors(inp)["infection"]["crowding"]
+                    self.assertAlmostEqual(got, want)
 
     def test_the_input_stays_as_read(self):
         """The tripwire's sign 6 reads the input itself, so a capped state still shows its crowding."""

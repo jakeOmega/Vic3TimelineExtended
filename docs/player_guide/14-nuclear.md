@@ -1299,7 +1299,7 @@ chooses in "Who Holds the Button?", whose tooltips show the exact numbers:
 
 - Hold the line: the rebels seize a share matching their share of the population, half again more under delegated authority and 20% less per safeguards level, and some of those go missing.
 - Bring them in: readiness goes to Recessed and stays locked there until every civil war of yours is over, so you can't strike, answer a strike or raise readiness. Rebels take half their share under delegated authority, none under central control.
-- Take them apart: your stockpile goes to zero and you lose Nuclear Power, nothing is seized or lost, and every country's relations with you rise by 10.
+- Take them apart: your stockpile goes to zero and you lose Nuclear Power, nothing is seized or lost, and every country's relations with you rise by 10. Your stored plutonium goes too, and you can build no warheads until every civil war of yours is over.
 
 Striking your own civil war, from either side, brings Nuclear Weapons Used on
 Our Own People (−50 legitimacy, decaying over twenty years) and a wave of
@@ -1891,7 +1891,8 @@ the Nuclear Program only with the standing to run a program, below a taboo of
 toward it.
 
 An armed AI proposes Nuclear Arms Limitation when the taboo is 50 or more or
-its arsenal burdens it, at a ceiling of three quarters of the larger arsenal.
+its arsenal burdens it, and no such treaty holds it yet, at a ceiling of three
+quarters of the larger arsenal.
 
 The AI usually declines to answer for a protégé that struck first, never
 withdraws a nuclear umbrella, and demands disarmament or a program freeze from

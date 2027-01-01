@@ -44,6 +44,25 @@ class FreshTest(unittest.TestCase):
                 self.assertFalse(body[3:].startswith(b"\xef\xbb\xbf"))
 
 
+class MapNowTest(unittest.TestCase):
+    """The page's own line: the map on it by name, with the pick's description as the hover."""
+
+    def test_every_map_has_its_name_and_legend(self):
+        custom = read(str(gen.LOC_FILE))
+        names, legends = custom[custom.index("te_jmap_map_name = {"):].split("te_jmap_map_legend = {")
+        row = r"trigger = \{ te_jmap_selector = (\d+) \}\s*localization_key = te_jmap_pick_(\w+)"
+        want = [(str(m["sel"]), m["key"]) for m in gen.MAPS]
+        self.assertEqual(re.findall(row, names), want)
+        self.assertEqual(re.findall(row, legends), [(sel, key + "_desc") for sel, key in want])
+
+    def test_the_page_shows_the_line_once_a_map_is_picked(self):
+        page = read("gui/journal_entry_widgets/te_map_room_widget.gui")
+        box = page[:page.index('text = "te_jmap_room_map_now"')].rsplit("textbox = {", 1)[1]
+        self.assertIn("GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_selector'), '(CFixedPoint)0' )",
+                      box)
+        self.assertIn('tooltip = "te_jmap_room_map_now_tt"', page)
+
+
 class TableTest(unittest.TestCase):
     def setUp(self):
         self.maps, self.groups = copy.deepcopy(gen.MAPS), copy.deepcopy(gen.GROUPS)
