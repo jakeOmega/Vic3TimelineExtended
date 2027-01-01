@@ -1587,19 +1587,35 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "de": "Partielle CO2-Abscheidung (10 Öl)"
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "de": "Partielle CO2-Abscheidung (14 Öl)"
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil14_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "de": "Partielle CO2-Abscheidung (5 Öl)"
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "de": "Partielle CO2-Abscheidung (21 Öl)"
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil21_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "de": "Partielle CO2-Abscheidung (45 Öl)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil45_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "de": "Partielle CO2-Abscheidung (55 Öl)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil55_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
@@ -1635,35 +1651,67 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "de": "Partielle CO2-Abscheidung (10 Öl)"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "de": "Partielle CO2-Abscheidung (14 Öl)"
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil14_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "de": "Partielle CO2-Abscheidung (5 Öl)"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "de": "Partielle CO2-Abscheidung (21 Öl)"
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil21_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "de": "Partielle CO2-Abscheidung (10 Öl)"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "de": "Partielle CO2-Abscheidung (45 Öl)"
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil45_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "de": "Partielle CO2-Abscheidung (5 Öl)"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "de": "Partielle CO2-Abscheidung (55 Öl)"
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil55_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "de": "Partielle CO2-Abscheidung (14 Öl)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil14_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "de": "Partielle CO2-Abscheidung (21 Öl)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "de": "Partielle CO2-Abscheidung (45 Öl)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "de": "Partielle CO2-Abscheidung (55 Öl)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil55_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
@@ -1699,19 +1747,35 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "de": "Partielle CO2-Abscheidung (10 Öl)"
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "de": "Partielle CO2-Abscheidung (14 Öl)"
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil14_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "de": "Partielle CO2-Abscheidung (5 Öl)"
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "de": "Partielle CO2-Abscheidung (21 Öl)"
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "de": "Partielle CO2-Abscheidung (45 Öl)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "de": "Partielle CO2-Abscheidung (55 Öl)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil55_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 25,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
@@ -2883,19 +2947,35 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "de": "CO2-Abscheidung und -Speicherung (10 Öl)"
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (14 Öl)"
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil14_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "de": "CO2-Abscheidung und -Speicherung (5 Öl)"
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (21 Öl)"
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil21_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (45 Öl)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil45_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (55 Öl)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil55_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
@@ -2931,35 +3011,67 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "de": "CO2-Abscheidung und -Speicherung (10 Öl)"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (14 Öl)"
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil14_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "de": "CO2-Abscheidung und -Speicherung (5 Öl)"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (21 Öl)"
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil21_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "de": "CO2-Abscheidung und -Speicherung (10 Öl)"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (45 Öl)"
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil45_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "de": "CO2-Abscheidung und -Speicherung (5 Öl)"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (55 Öl)"
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil55_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (14 Öl)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil14_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (21 Öl)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (45 Öl)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (55 Öl)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil55_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
@@ -2995,19 +3107,35 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "de": "CO2-Abscheidung und -Speicherung (10 Öl)"
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (14 Öl)"
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil14_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "de": "CO2-Abscheidung und -Speicherung (5 Öl)"
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (21 Öl)"
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (45 Öl)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "de": "CO2-Abscheidung und -Speicherung (55 Öl)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil55_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 50,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
@@ -4179,19 +4307,35 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "de": "Fortgeschrittene CO2-Abscheidung (10 Öl)"
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (14 Öl)"
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil14_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "de": "Fortgeschrittene CO2-Abscheidung (5 Öl)"
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (21 Öl)"
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil21_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (45 Öl)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil45_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (55 Öl)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil55_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
@@ -4227,35 +4371,67 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "de": "Fortgeschrittene CO2-Abscheidung (10 Öl)"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (14 Öl)"
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil14_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "de": "Fortgeschrittene CO2-Abscheidung (5 Öl)"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (21 Öl)"
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil21_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "de": "Fortgeschrittene CO2-Abscheidung (10 Öl)"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (45 Öl)"
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil45_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "de": "Fortgeschrittene CO2-Abscheidung (5 Öl)"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (55 Öl)"
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil55_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (14 Öl)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil14_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (21 Öl)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (45 Öl)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (55 Öl)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil55_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
@@ -4291,19 +4467,35 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "de": "Fortgeschrittene CO2-Abscheidung (10 Öl)"
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (14 Öl)"
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil14_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "de": "Fortgeschrittene CO2-Abscheidung (5 Öl)"
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (21 Öl)"
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (45 Öl)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "de": "Fortgeschrittene CO2-Abscheidung (55 Öl)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil55_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "de": "Scheidet 75,00% der Brennstoffemissionen dieser Produktionsgruppe ab. Personalstärke und Durchsatz skalieren die Abscheidungs- und Betriebskosten."
  },
@@ -5402,6 +5594,54 @@
  "pm_continuous_processing": {
   "en": "Continuous Processing",
   "de": "Kontinuierliche Verarbeitung"
+ },
+ "pm_contracted_services_building_automotive_industry": {
+  "en": "Contracted Services",
+  "de": "Vertragsdienstleistungen"
+ },
+ "pm_contracted_services_building_electrics_industry": {
+  "en": "Contracted Services",
+  "de": "Vertragsdienstleistungen"
+ },
+ "pm_contracted_services_building_electrics_industry_appliances": {
+  "en": "Contracted Services",
+  "de": "Vertragsdienstleistungen"
+ },
+ "pm_contracted_services_building_electrics_industry_radio": {
+  "en": "Contracted Services",
+  "de": "Vertragsdienstleistungen"
+ },
+ "pm_contracted_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Contracted Services",
+  "de": "Vertragsdienstleistungen"
+ },
+ "pm_contracted_services_building_food_industry": {
+  "en": "Contracted Services",
+  "de": "Vertragsdienstleistungen"
+ },
+ "pm_contracted_services_building_motor_industry": {
+  "en": "Contracted Services",
+  "de": "Vertragsdienstleistungen"
+ },
+ "pm_contracted_services_building_robotics_industry": {
+  "en": "Contracted Services",
+  "de": "Vertragsdienstleistungen"
+ },
+ "pm_contracted_services_building_software_industry": {
+  "en": "Contracted Services",
+  "de": "Vertragsdienstleistungen"
+ },
+ "pm_contracted_services_building_steel_mill": {
+  "en": "Contracted Services",
+  "de": "Vertragsdienstleistungen"
+ },
+ "pm_contracted_services_building_synthetics_plant_opium": {
+  "en": "Contracted Services",
+  "de": "Vertragsdienstleistungen"
+ },
+ "pm_contracted_services_building_tooling_workshop": {
+  "en": "Contracted Services",
+  "de": "Vertragsdienstleistungen"
  },
  "pm_cordoba_railway_alta_gracia_works": {
   "en": "Córdoba Railway Alta Gracia Works",
@@ -6699,6 +6939,54 @@
   "en": "Integrated Optical Chip Networks",
   "de": "Integrierte optische Chip-Netzwerke"
  },
+ "pm_integrated_services_building_automotive_industry": {
+  "en": "Integrated Services",
+  "de": "Integrierte Dienstleistungen"
+ },
+ "pm_integrated_services_building_electrics_industry": {
+  "en": "Integrated Services",
+  "de": "Integrierte Dienstleistungen"
+ },
+ "pm_integrated_services_building_electrics_industry_appliances": {
+  "en": "Integrated Services",
+  "de": "Integrierte Dienstleistungen"
+ },
+ "pm_integrated_services_building_electrics_industry_radio": {
+  "en": "Integrated Services",
+  "de": "Integrierte Dienstleistungen"
+ },
+ "pm_integrated_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Integrated Services",
+  "de": "Integrierte Dienstleistungen"
+ },
+ "pm_integrated_services_building_food_industry": {
+  "en": "Integrated Services",
+  "de": "Integrierte Dienstleistungen"
+ },
+ "pm_integrated_services_building_motor_industry": {
+  "en": "Integrated Services",
+  "de": "Integrierte Dienstleistungen"
+ },
+ "pm_integrated_services_building_robotics_industry": {
+  "en": "Integrated Services",
+  "de": "Integrierte Dienstleistungen"
+ },
+ "pm_integrated_services_building_software_industry": {
+  "en": "Integrated Services",
+  "de": "Integrierte Dienstleistungen"
+ },
+ "pm_integrated_services_building_steel_mill": {
+  "en": "Integrated Services",
+  "de": "Integrierte Dienstleistungen"
+ },
+ "pm_integrated_services_building_synthetics_plant_opium": {
+  "en": "Integrated Services",
+  "de": "Integrierte Dienstleistungen"
+ },
+ "pm_integrated_services_building_tooling_workshop": {
+  "en": "Integrated Services",
+  "de": "Integrierte Dienstleistungen"
+ },
  "pm_intel_ronler_acres": {
   "en": "Intel Ronler Acres Campus",
   "de": "Intel-Campus Ronler Acres"
@@ -7779,6 +8067,10 @@
   "en": "Local Recognition",
   "de": "Lokale Bekanntheit"
  },
+ "pm_no_business_services": {
+  "en": "In-House Services",
+  "de": "Eigene Dienstleistungen"
+ },
  "pm_no_carbon_capture_aeroplanes": {
   "en": "No Carbon Capture",
   "de": "Keine CO2-Abscheidung"
@@ -8378,6 +8670,54 @@
  "pm_oriental_dev_kunsan_granary": {
   "en": "Oriental Development Kunsan Granary",
   "de": "Oriental-Development-Kornspeicher Kunsan"
+ },
+ "pm_outsourced_services_building_automotive_industry": {
+  "en": "Outsourced Services",
+  "de": "Ausgelagerte Dienstleistungen"
+ },
+ "pm_outsourced_services_building_electrics_industry": {
+  "en": "Outsourced Services",
+  "de": "Ausgelagerte Dienstleistungen"
+ },
+ "pm_outsourced_services_building_electrics_industry_appliances": {
+  "en": "Outsourced Services",
+  "de": "Ausgelagerte Dienstleistungen"
+ },
+ "pm_outsourced_services_building_electrics_industry_radio": {
+  "en": "Outsourced Services",
+  "de": "Ausgelagerte Dienstleistungen"
+ },
+ "pm_outsourced_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Outsourced Services",
+  "de": "Ausgelagerte Dienstleistungen"
+ },
+ "pm_outsourced_services_building_food_industry": {
+  "en": "Outsourced Services",
+  "de": "Ausgelagerte Dienstleistungen"
+ },
+ "pm_outsourced_services_building_motor_industry": {
+  "en": "Outsourced Services",
+  "de": "Ausgelagerte Dienstleistungen"
+ },
+ "pm_outsourced_services_building_robotics_industry": {
+  "en": "Outsourced Services",
+  "de": "Ausgelagerte Dienstleistungen"
+ },
+ "pm_outsourced_services_building_software_industry": {
+  "en": "Outsourced Services",
+  "de": "Ausgelagerte Dienstleistungen"
+ },
+ "pm_outsourced_services_building_steel_mill": {
+  "en": "Outsourced Services",
+  "de": "Ausgelagerte Dienstleistungen"
+ },
+ "pm_outsourced_services_building_synthetics_plant_opium": {
+  "en": "Outsourced Services",
+  "de": "Ausgelagerte Dienstleistungen"
+ },
+ "pm_outsourced_services_building_tooling_workshop": {
+  "en": "Outsourced Services",
+  "de": "Ausgelagerte Dienstleistungen"
  },
  "pm_panama_company_culebra_cut": {
   "en": "Panama Company Culebra Cut",
@@ -9579,6 +9919,10 @@
   "en": "Tata Jamshedpur Works",
   "de": "Tata-Werke Jamshedpur"
  },
+ "pm_te_automated_reprocessing": {
+  "en": "Automated Reprocessing",
+  "de": "Automatisierte Wiederaufarbeitung"
+ },
  "pm_te_construction_market_base": {
   "en": "Basic Construction Market",
   "de": "Grundlegender Baumarkt"
@@ -9590,6 +9934,18 @@
  "pm_te_pa_works_none": {
   "en": "No Works Purchasing",
   "de": "Kein Einkauf für Bauvorhaben"
+ },
+ "pm_te_production_piles": {
+  "en": "Production Piles",
+  "de": "Produktionsmeiler"
+ },
+ "pm_te_production_reactors": {
+  "en": "Production Reactors",
+  "de": "Produktionsreaktoren"
+ },
+ "pm_te_seat_of_government": {
+  "en": "Government Offices",
+  "de": "Regierungsämter"
  },
  "pm_teletype_communications": {
   "en": "Teletype Communications",
@@ -10350,6 +10706,54 @@
  "pmg_bunge_born_buenos_aires_grain_silo": {
   "en": "Bunge & Born Buenos Aires Grain Silo",
   "de": "Bunge-&-Born-Getreidesilo Buenos Aires"
+ },
+ "pmg_business_services_building_automotive_industry": {
+  "en": "Business Services",
+  "de": "Unternehmensdienstleistungen"
+ },
+ "pmg_business_services_building_electrics_industry": {
+  "en": "Business Services",
+  "de": "Unternehmensdienstleistungen"
+ },
+ "pmg_business_services_building_electrics_industry_appliances": {
+  "en": "Business Services",
+  "de": "Unternehmensdienstleistungen"
+ },
+ "pmg_business_services_building_electrics_industry_radio": {
+  "en": "Business Services",
+  "de": "Unternehmensdienstleistungen"
+ },
+ "pmg_business_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Business Services",
+  "de": "Unternehmensdienstleistungen"
+ },
+ "pmg_business_services_building_food_industry": {
+  "en": "Business Services",
+  "de": "Unternehmensdienstleistungen"
+ },
+ "pmg_business_services_building_motor_industry": {
+  "en": "Business Services",
+  "de": "Unternehmensdienstleistungen"
+ },
+ "pmg_business_services_building_robotics_industry": {
+  "en": "Business Services",
+  "de": "Unternehmensdienstleistungen"
+ },
+ "pmg_business_services_building_software_industry": {
+  "en": "Business Services",
+  "de": "Unternehmensdienstleistungen"
+ },
+ "pmg_business_services_building_steel_mill": {
+  "en": "Business Services",
+  "de": "Unternehmensdienstleistungen"
+ },
+ "pmg_business_services_building_synthetics_plant_opium": {
+  "en": "Business Services",
+  "de": "Unternehmensdienstleistungen"
+ },
+ "pmg_business_services_building_tooling_workshop": {
+  "en": "Business Services",
+  "de": "Unternehmensdienstleistungen"
  },
  "pmg_bytedance_data_fortress": {
   "en": "TikTok Data Fortress",
@@ -12130,6 +12534,14 @@
  "pmg_te_pa_works": {
   "en": "Build Works",
   "de": "Bauvorhaben"
+ },
+ "pmg_te_plutonium_works": {
+  "en": "Plutonium Production",
+  "de": "Plutoniumproduktion"
+ },
+ "pmg_te_seat_of_government": {
+  "en": "State Purchases",
+  "de": "Staatliche Beschaffung"
  },
  "pmg_tencent_seafront_towers": {
   "en": "Tencent Seafront Towers",

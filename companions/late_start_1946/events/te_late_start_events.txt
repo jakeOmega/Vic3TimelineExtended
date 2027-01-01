@@ -926,7 +926,15 @@ te_late_start.10 = {
 	placement = ROOT
 
 	title = te_late_start.10.t
-	desc = te_late_start.10.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_late_start.10.d_again
+				trigger = { has_global_variable = te_late_start_refused_nato }
+			}
+			desc = te_late_start.10.d
+		}
+	}
 	flavor = te_late_start.10.f
 
 	event_image = { texture = "gfx/event_pictures/detente_summit_meeting.dds" }
@@ -983,6 +991,7 @@ te_late_start.10 = {
 		name = te_late_start.10.c
 		hidden_effect = { debug_log = "TE_LATE_START NATO: the United States stays out date=[TimeKeeper.GetCurrentDate.GetString]" }
 		custom_tooltip = te_late_start_nato_none
+		te_late_start_ask_once_more = { WHAT = nato SENT = te_late_start_sent_10 }
 		if = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = 20 }

@@ -10,7 +10,7 @@ that day.
 
 The setup is historical and the play is free. For the first ten years, dated
 events bring up the questions the real governments faced, and each has more than
-one answer. After that the main mod's own systems carry the game, as they do in
+one answer. A few [large ones](#after-1955) follow until the early 1960s. Otherwise the main mod's own systems carry the game, as they do in
 any campaign. This guide covers what the 1946 start changes. For everything else,
 read the [main guide](../../../docs/player_guide/README.md).
 
@@ -412,7 +412,8 @@ Person for 10. Each has a price at home.
 The War in Indochina begins the day after Vietnam chooses to fight, and
 occupation doesn't decide it. One side has to give up or the two have to agree.
 Vietnam wins back war support every month while less than a quarter of its land is
-occupied, or three fifths if it fights from the hills.
+occupied, or three fifths if it fights from the hills. France's doesn't stay below
+40 for long in the first four years, or six if the Americans pay, while it holds the south.
 
 After a year of war, either can Propose a Conference, once a year. After a year
 and a half France may set up a State of Vietnam under the former emperor, after
@@ -622,7 +623,8 @@ are asked again once it's over. A free Malaya takes over a fight that is still g
 If Britain gave up the mandate and Israel exists, Egypt decides in May 1948 whether to
 invade. Then Syria, Lebanon, Iraq, Saudi Arabia and Transjordan each decide whether to
 join. Until it is settled, the Arab armies have 15% less offense and Israel has 35%
-more defense and half as many conscripts again.
+more defense and half as many conscripts again. Israel wins back 20 war support every
+month while less than a quarter of its land is occupied.
 
 From the fourth month Egypt or Israel can Offer an Armistice. Each side then keeps
 what its army holds in the state of Palestine, and Gaza goes to Egypt. If the
@@ -663,6 +665,25 @@ States and the Soviet Union answer within two weeks, and then Britain stops or g
 One percentage point of prestige comes back each year. Egypt gains prestige for ten years by
 keeping the canal, and more if the British withdraw. If you play Britain, look at what the
 Americans have done before you decide to go on.
+
+### After 1955
+
+**Hungary, 1956.** If the Soviet Union's leaders hear the truth about Stalin in February, Hungary rises in October, whoever
+governs it, as long as it is in the Eastern Bloc and at peace. If they don't, it may still rise by the end of 1959. Hungary
+then chooses between leaving the bloc and a government of its own inside it, and Moscow answers within days:
+
+| Moscow's answer | What follows |
+|---|---|
+| Tanks | Hungary becomes a one-party state with a planned economy under János Kádár, and refugees cross into Austria. Moscow pays 8 infamy and influence for five years, but its bloc holds together better |
+| Let Hungary go | Hungary is neutral for ten years and has a truce with Moscow for five. The bloc loses 12 cohesion |
+| Let Hungary vote | Only if Hungary stayed in the bloc. It keeps its government, and the bloc loses 4 cohesion |
+
+As Hungary you have the better chance if you stay in the bloc: the AI then sends its army about one time in three, and nine times in ten if you leave.
+
+**Berlin, 1958 to 1961.** If Germany is still two camps and the western powers are still in Berlin, Moscow may give them six months to leave. In
+August 1961 East Germany chooses between closing the city, filling its shops for 2% of GDP, and arrests. Only Moscow can allow
+the wall. Behind it nobody can leave East Germany, which builds 5% faster with 5 less legitimacy and 15% less influence. The wall stands until East Germany
+is no longer Communist or leaves Moscow's camp, and then East Germany is asked about the gate.
 
 ### The Two Protectorates
 
@@ -756,6 +777,9 @@ a recovery program, an airlift, a NATO and a West Germany.
 | Summer 1953 | Tanks in the Leipziger Strasse | How to answer the rising in East Germany |
 | October 1954 | Twelve Divisions | A sovereign West Germany, in NATO or outside it |
 | November 1956 | The Pound on Monday | Whether to stop a British landing in Egypt |
+| November 1956, if Moscow's army put Hungary down | Budapest Is Calling | Visas for refugees, a promise of help, or silence |
+| December 1958 | The Note About Berlin | Talks at Camp David, a bigger garrison, or leave the city |
+| August 1961, if the wall goes up | The Sector Line | The vice president and a battle group, a note, or bulldozers |
 
 Questions at home come up beside these. These are the ones with the longest reach.
 
@@ -769,8 +793,9 @@ Questions at home come up beside these. These are the ones with the longest reac
 
 The ruling on schools doesn't change your segregation law unless you enforce it.
 
-If you leave the German zones, South Korea or West Germany as they are, you're asked
-once more two years later, and a second refusal is final.
+If you leave the German zones, South Korea or West Germany as they are, or found no
+alliance and make no pacts in An Attack on One, you're asked once more two years later,
+and a second refusal is final.
 
 Founding NATO dissolves the Pan-American Union. NATO is a military bloc whose members
 can call each other to war when they are attacked, and it opens with two free
@@ -811,7 +836,11 @@ are few and your towns still damaged.
 | A hundred days later | The Stalinallee Walks Out | How to meet the rising in East Germany |
 | April 1955, and every two years while you stay | A Chancellor in Moscow | Whether to leave Austria, and at what price |
 | May 1955 | The Treaty in Warsaw | How to answer West Germany's sovereignty |
+| February 1956, if Stalin is dead | The Closed Session | Read out what Stalin did, say half of it, or burn the files |
+| November 1956, if Hungary rose | The Hungarian Question | Send the army, let Hungary go, or let it vote if it stays in your bloc |
 | November 1956 | A Letter to London | Whether to threaten Britain with rockets over Egypt |
+| November 1958 | Six Months for Berlin | An ultimatum, letters to Bonn, or goods for East Germany |
+| August 1961, if East Germany asks | Wire First | Let it close the city, refuse and pay, or sign its peace too |
 
 First Lightning follows your nuclear program, not the calendar. Fund the design, and order a Plutonium Works as soon as
 you can: the bomb needs both. With the funding you start with and an early Works it comes about the middle of 1949.
@@ -836,6 +865,9 @@ at first. A seat costs 25 influence. You and each independent member also
 grant each other Trade Privileges for ten years, at no cost in influence. Albania may join from
 February 1949 and East Germany from September 1950. Without it you name your own prices: 5%
 more trade advantage for three years, and 10 relations lost with each friend.
+
+If you keep your officers in North Korea, you're asked once more two years later. Until it has a state of its own it
+can't start a war.
 
 A North Korea that you make independent leaves your market. It then sells you its spare ore, coal,
 timber, fish and other raw goods by treaty, for ten years.
@@ -963,6 +995,7 @@ These countries mostly answer for themselves in stories that others begin.
 | Italy | March 1948 | The Eighteenth of April | How to fight the election |
 | Italy | April 1948 | The Center Holds, or Garibaldi's List | What to do with the result |
 | Austria | 1955, or whenever Moscow leaves | Austria Is Free | Neutrality, NATO, or no promise |
+| Austria | November 1956, if Moscow's army put Hungary down | The Bridge at Andau | Let about 150,000 Hungarians in, take some, or close the border |
 | Newfoundland | July 1948 | The Second Ballot | Join Canada, govern yourselves, or stay a colony |
 | Canada | January 1949 | A Place in the Exchange | Whether to join the agreement on intelligence. Taking the seat sets up the ministry it needs |
 | Canada | Spring 1949 | A Tenth Province | Whether to take Newfoundland |
@@ -998,6 +1031,9 @@ from the east.
 | Soviet Zone | October 1946 | A Room in Every House | The same |
 | West Germany | November 1949 | On the Petersberg | Accept foreign controls over the Ruhr for a vote in them and an end to dismantling, or refuse, if your industry is under either |
 | West Germany | Late May 1950 | A Letter from Paris | Whether to pool coal and steel with France |
+| East Germany | August 1961 | One Fare to the West | Ask Moscow for a wall, fill the shops, or arrest people on the trains |
+| West Germany | August 1961, if the wall goes up | Sunday at the Wire | Stand at the wire, stop the trade with the East, or carry on |
+| East Germany | When you are no longer Communist or no longer in Moscow's camp | The Gate | Open it, let people through for a day, or keep it shut |
 
 In April 1949 Britain and France say what they want for their zones. If one keeps its zone,
 West Germany is founded without it, nobody can agree on one neutral Germany, and the
@@ -1042,6 +1078,9 @@ Czechoslovakia and Hungary also decide the fate of the Germans who still live th
 | Turkey, Greece | February 1953 | A Communist at the Table, Old Neighbors | Whether to sign it |
 | Yugoslavia, then Greece and Turkey | Summer 1954 | From Friends to Allies, The Treaty of Bled | Whether to turn it into a defensive pact |
 | Yugoslavia | May 1955 | Visitors from Moscow | Whether to let the treaty sleep, if you signed it |
+| Hungary | October 1956, if you are in the Eastern Bloc | Sixteen Points | A new government, a call for Soviet tanks, or nothing |
+| Hungary | November 1956 | A Small Neutral Country | Leave the bloc, stay in it with a government of your own, or send the councils home |
+| Hungary | Two weeks after Moscow's answer | Whoever Isn't Against Us, or The Last Train East | How to rule after the tanks, or what to do with your freedom |
 
 Expelling everyone empties farms and workshops, and other people move in over time.
 Stopping the trains keeps your workers. If you stay in the recovery program against

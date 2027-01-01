@@ -304,8 +304,8 @@
   "de": "Diplomatischer Rahmen"
  },
  "identity_diplomatic_desc": {
-  "en": "This Identity is founded on [Concept('concept_power_bloc_principle', 'principles')] of collective security, shared prosperity, and respect for international law.",
-  "de": "Diese Identität gründet auf [Concept('concept_power_bloc_principle', 'Prinzipien')] kollektiver Sicherheit, gemeinsamen Wohlstands und der Achtung des internationalen Rechts."
+  "en": "A union by treaty. Countries join by the [concept_te_union_consent], and may leave. [concept_power_bloc_cohesion] starts low and grows with the years the members spend together, a common currency and the [concept_legitimacy] of every member's government. A [concept_te_shared_threat] raises it further. The bloc stands for as long as the combined [concept_prestige] of its members is that of a major power, even if its [concept_power_bloc_leader] is weaker.",
+  "de": "Eine Union durch Vertrag. Länder treten mit der [concept_te_union_consent] bei und dürfen austreten. Der [concept_power_bloc_cohesion] beginnt niedrig und wächst mit den Jahren, die die Mitglieder gemeinsam verbringen, einer gemeinsamen Währung und der [concept_legitimacy] der Regierung jedes Mitglieds. Eine [concept_te_shared_threat] erhöht ihn weiter. Der Block besteht, solange das gemeinsame [concept_prestige] seiner Mitglieder das einer Mittelmacht ist, auch wenn sein [concept_power_bloc_leader] schwächer ist."
  },
  "intelligence_sharing_pact": {
   "en": "Intelligence Sharing Pact",
@@ -631,6 +631,22 @@
   "en": "Asked for Our Vote",
   "de": "Um unsere Stimme gebeten"
  },
+ "te_io_ch_pact": {
+  "en": "We have had a concordat since [GetPlayer.MakeScope.Var('te_io_ch_co').GetValue|0].",
+  "de": "Wir haben seit [GetPlayer.MakeScope.Var('te_io_ch_co').GetValue|0] ein Konkordat."
+ },
+ "te_io_ch_pact_none": {
+  "en": "We have no concordat.",
+  "de": "Wir haben kein Konkordat."
+ },
+ "te_io_mod_pact": {
+  "en": "Concordat with Rome",
+  "de": "Konkordat mit Rom"
+ },
+ "te_io_si_pact_closed": {
+  "en": "Agencies share intelligence through an international organization now. A pact in force lasts until its treaty ends.",
+  "de": "Die Dienste tauschen Erkenntnisse jetzt über eine internationale Organisation aus. Ein bestehender Pakt gilt, bis sein Abkommen endet."
+ },
  "te_jmap_tt_reach_bombers_subject_next": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
   "de": "#b [THIS.GetState.GetName]#!\\nIn der Reichweite Ihrer Bomber: Er liegt neben Ihrem Klientelland #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!."
@@ -688,8 +704,8 @@
   "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] bietet uns Waffen und Geld für unseren Krieg an."
  },
  "te_px_offer_action_proposal_notification_effects_desc": {
-  "en": "If we accept, our army fights with Foreign Arms and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [INITIATOR_COUNTRY.GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
-  "de": "Nehmen wir an, kämpft unsere Armee mit Ausländischen Waffen, und unsere [concept_treasury] erhält jeden Monat Geld. Waffen und Geld fließen, solange unser Krieg dauert, und wir können die Waffen jederzeit zurückschicken. Sind wir bei Kriegsende noch unabhängig vom Feind, verbessern sich unsere Beziehungen zu [INITIATOR_COUNTRY.GetAltName('DAT')], und nach [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] Monaten Waffenlieferungen schulden wir dem Lieferanten eine [concept_obligation]."
+  "en": "If we accept, our army fights with Foreign Arms and our [concept_treasury] receives money each month. Weapons are shipped to our [concept_market] where goods can reach it. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [INITIATOR_COUNTRY.GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
+  "de": "Nehmen wir an, kämpft unsere Armee mit Ausländischen Waffen, und unsere [concept_treasury] erhält jeden Monat Geld. Waffen werden in unseren [concept_market] geliefert, wo die Waren ihn erreichen können. Waffen und Geld fließen, solange unser Krieg dauert, und wir können die Waffen jederzeit zurückschicken. Sind wir bei Kriegsende noch unabhängig vom Feind, verbessern sich unsere Beziehungen zu [INITIATOR_COUNTRY.GetAltName('DAT')], und nach [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] Monaten Waffenlieferungen schulden wir dem Lieferanten eine [concept_obligation]."
  },
  "te_px_offer_action_proposal_notification_name": {
   "en": "Arms Offered",

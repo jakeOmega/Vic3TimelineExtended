@@ -242,7 +242,7 @@ class RiskModel:
             if posture is not None:
                 answers.append(posture)
                 continue
-            if key == "custom_tooltip":
+            if key in ("custom_tooltip", "hidden_trigger"):
                 answers.append(self.condition([c for c in value if c[0] != "text"], p, crisis)
                                if isinstance(value, list) else True)
                 continue

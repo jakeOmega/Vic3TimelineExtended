@@ -252,13 +252,14 @@ te_io_show_7_3 = {
 	value = te_io_power_7
 	multiply = 3
 }
-# What we would pay a week: a share and double, 0 without an appeal. Scope: country, with scope:te_io_o its page's organization.
+# What we would pay a week: a share and double, 0 without an appeal, for the country it is for, and for a subject that came with its overlord. Scope: country, with scope:te_io_o its page's organization.
 te_io_rc_share_now = {
 	value = 0
 	if = {
 		limit = {
 			has_variable = te_io_vo
 			var:te_io_vo = { has_variable = te_io_rcw }
+			te_io_rc_asked_now = yes
 		}
 		value = gdp
 		divide = 52000

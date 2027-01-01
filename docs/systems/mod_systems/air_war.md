@@ -202,7 +202,7 @@ is hit, with any part of it that another country owns.
   `te_aw_meltdown_modifier`. The attacker gains 5 infamy and is told.
 - **Shutting down.** The order (`te_aw_rx_shut`, a checkbox in the tab's Orders) stops every plant in a marked state with
   `te_aw_reactors_shut_modifier`, and a stopped plant can't melt down. The grid feels it at its next balancing. Nothing takes the modifier
-  off: it runs out within two months, so the order can't be flipped around the day of a raid. The order outlasts the war. The AI
+  off: it runs out within two months, so the order can't be flipped around the day of a raid. The order outlasts the war, with or without an Air Base. The AI
   gives it while somebody bombs it.
 - **The nuclear program.** Raids on industry slow it: `te_aw_slowed_program_modifier` is 50% × the share of manufacturing lost
   (`te_aw_program_loss`, This War's own measure), refreshed each month. `nuclear_program_display_aid_bonus` leaves it out of the foreign part.

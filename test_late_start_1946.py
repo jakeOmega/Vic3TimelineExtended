@@ -56,6 +56,8 @@ BY_HAND = (
     "localization/english/te_annals46_l_english.yml",
     "common/character_templates/zz_te_crown46_people.txt",
     "localization/english/te_crown46_l_english.yml",
+    "common/character_templates/zz_te_thaw46_people.txt",
+    "localization/english/te_thaw46_l_english.yml",
     "localization/english/te_meaf46_l_english.yml",
     "common/character_templates/te_asia46_characters.txt",
     "common/country_definitions/te_asia46_countries.txt",
@@ -1774,7 +1776,7 @@ class ScriptTest(unittest.TestCase):
         """Each caller of te_late_start_ask_once_more names a flag and a wait that the question's own pulse reads."""
         script = "\n".join(self.text.values())
         calls = re.findall(r"te_late_start_ask_once_more = \{ WHAT = (\w+) SENT = (\w+) \}", script)
-        self.assertEqual(["bonn", "canal_base", "gold", "korea", "palestine", "zones"], sorted(what for what, _ in calls))
+        self.assertEqual(["bonn", "canal_base", "gold", "korea", "nato", "north", "palestine", "zones"], sorted(what for what, _ in calls))
         # A button may bring a question back sooner (te_meaf46_raid_button)
         pulses = "\n".join(text for name, text in self.text.items() if "_buttons" not in str(name))
         for what, sent in calls:
@@ -1786,6 +1788,20 @@ class ScriptTest(unittest.TestCase):
                 self.assertIn(f"NOT = {{ has_global_variable = te_late_start_later_{what} }}", before)
                 # The event has a second text
                 self.assertIn(f"trigger = {{ has_global_variable = te_late_start_refused_{what} }}", script)
+
+    def test_a_still_front_ends_no_war(self):
+        """War support drains by itself, so each of these sides wins some back in its war's own month."""
+        effects = MOD / "common" / "scripted_effects"
+        for name, month, hold in (
+            ("te_vietnam_effects.txt", "te_vietnam_war_month", "te_vietnam_hills_hold"),
+            ("te_vietnam_effects.txt", "te_vietnam_war_month", "te_vietnam_paris_holds"),
+            ("te_meaf46_effects.txt", "te_meaf46_war_month", "te_meaf46_israel_holds"),
+        ):
+            with self.subTest(hold):
+                text = (effects / name).read_text(encoding="utf-8-sig")
+                body = text.split(f"\n{month} = {{")[1].split("\n}")[0]
+                self.assertIn(f"{hold} = yes", body)
+                self.assertIn("add_war_war_support", text.split(f"\n{hold} = {{")[1].split("\n}")[0])
 
     def test_relations_are_not_read_through_a_tag(self):
         for name, text in self.text.items():

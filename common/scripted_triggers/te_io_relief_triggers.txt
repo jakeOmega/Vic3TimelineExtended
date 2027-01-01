@@ -113,6 +113,22 @@ te_io_rc_gives = {
 		NOT = { var:te_io_rca ?= scope:te_io_tg }
 	}
 }
+# On its page, which has no scope:te_io_o: the country has a seat of its own there, not one its overlord brought it. Scope: country.
+te_io_rc_own_seat_now = {
+	has_variable = te_io_vo
+	save_temporary_scope_as = te_io_tg
+	var:te_io_vo = {
+		NOT = { te_io_sits_under = { C = te_io_tg } }
+	}
+}
+# And the appeal in hand isn't for it.
+te_io_rc_asked_now = {
+	te_io_rc_own_seat_now = yes
+	save_temporary_scope_as = te_io_tg
+	var:te_io_vo = {
+		NOT = { var:te_io_rca ?= scope:te_io_tg }
+	}
+}
 
 # ---- conventions ----------------------------------------------------------------
 # The country could move the next one: it keeps to it already. Scope: country, with scope:te_io_o.

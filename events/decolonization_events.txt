@@ -3326,6 +3326,8 @@ decolonization_events.21 = {
 		has_variable = recently_decolonized
 		# Once per independence (owner, 2026-11-10): see decol_young_state_seen.
 		NOT = { has_variable = decol_young_state_seen_21 }
+		# It has answered this already (superpower_rivalry.md)
+		NOT = { has_variable = te_spr_na }
 		is_subject = no
 		# The event is about great powers courting a young nation. A former
 		# colony that is a great power itself is one of the powers doing the

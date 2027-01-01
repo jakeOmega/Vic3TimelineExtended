@@ -5,10 +5,11 @@
 # An organization like the others (te_io_effects.txt), with purpose 9 and no other beside it. It replaces the treaty article
 # intelligence_sharing_pact. A seat asks for the Ministry of Intelligence and Security, and the Covert Warfare rule.
 #
-# On an organization: te_io_si_lk, the member a hostile network was found in, for two years.
+# On an organization: te_io_si_lk, the member a hostile network was found in, for two years; te_io_si_al, list: the countries its
+#   members watch for, each for two years.
 #   For the length of te_io_si_hunt alone: te_io_si_b, te_io_si_bn, te_io_si_bt, te_io_si_bc, the strongest hostile network,
 #   itself, the member it is in and whose it is.
-# On a country: te_io_si_guard, it shares half; te_io_si_al, the organization whose members watch for it, for two years;
+# On a country: te_io_si_guard, it shares half;
 #   te_io_v_int with te_io_a_int (te_io_apply), its bonus; te_io_si_ic, the capacity in that;
 #   te_io_si_wt and te_io_si_s, for the length of a covert_op_refresh_detection alone.
 # ============================================================================
@@ -173,10 +174,45 @@ te_io_si_found = {
 		}
 	}
 }
-# scope:te_io_o's members watch for scope:te_io_si_a.
+# scope:te_io_o's members watch for scope:te_io_si_a, for two years from now.
 te_io_si_watch = {
-	scope:te_io_si_a = {
-		set_variable = { name = te_io_si_al value = scope:te_io_o days = te_io_si_alert_days }
+	scope:te_io_o = {
+		te_io_si_unwatch = { C = scope:te_io_si_a }
+		add_to_variable_list = { name = te_io_si_al target = scope:te_io_si_a days = 730 }
+	}
+}
+# Scope: organization.
+te_io_si_unwatch = {
+	if = {
+		limit = {
+			has_variable_list = te_io_si_al
+			is_target_in_variable_list = { name = te_io_si_al target = $C$ }
+		}
+		remove_list_variable = { name = te_io_si_al target = $C$ }
+	}
+}
+# A revolution's winner is watched as the old government was, for two years afresh. From te_civil_war_on_won. Scope: country.
+te_io_si_repair_after_civil_war = {
+	if = {
+		limit = {
+			te_io_on = yes
+			var:te_cw_rebels_won ?= 1
+			exists = scope:te_cw_loser
+			global_var:te_io_store ?= { has_variable_list = te_io_all }
+		}
+		save_scope_as = te_io_si_a
+		global_var:te_io_store = {
+			every_in_list = {
+				variable = te_io_all
+				limit = {
+					has_variable_list = te_io_si_al
+					is_target_in_variable_list = { name = te_io_si_al target = scope:te_cw_loser }
+				}
+				save_scope_as = te_io_o
+				te_io_si_unwatch = { C = scope:te_cw_loser }
+				te_io_si_watch = yes
+			}
+		}
 	}
 }
 # A notice about scope:te_io_si_a, whose work it was, and scope:te_io_si_t, the member. Scope: country, a player.
@@ -289,8 +325,8 @@ te_io_si_count = {
 		}
 	}
 }
-# From covert_op_burn: $T$ caught an operation of the country in scope. $T$'s fellow members watch for it, and one of their
-# own loses its seat. Scope: country, the operator.
+# From covert_op_burn: $T$ caught an operation of the country in scope. $T$'s fellow members in each of its pools watch for it,
+# and one of their own loses its seat. Scope: country, the operator.
 te_io_si_burned = {
 	if = {
 		limit = {
@@ -300,10 +336,15 @@ te_io_si_burned = {
 		save_scope_as = te_io_c
 		$T$ = {
 			save_scope_as = te_io_si_t
-			random_in_list = {
+			every_in_list = {
 				variable = te_io_in
 				limit = { te_io_is_intel = yes }
 				save_scope_as = te_io_o
+				te_io_si_watch = yes
+				if = {
+					limit = { te_io_is_member = no }
+					te_io_si_tell_all = { MSG = te_io_msg_alarm }
+				}
 			}
 			# Theirs, if they share one.
 			random_in_list = {
@@ -315,15 +356,11 @@ te_io_si_burned = {
 				save_scope_as = te_io_o
 			}
 		}
-		te_io_si_watch = yes
 		if = {
 			limit = { te_io_is_member = yes }
 			te_io_si_note = { WHAT = spy_expelled }
 			te_io_part = yes
 			te_io_si_tell_all = { MSG = te_io_msg_spy }
-		}
-		else = {
-			te_io_si_tell_all = { MSG = te_io_msg_alarm }
 		}
 	}
 }
@@ -377,7 +414,6 @@ te_io_si_ai_cut = {
 te_io_si_teardown = {
 	every_country = {
 		te_io_var_forget = { N = te_io_si_guard }
-		te_io_var_forget = { N = te_io_si_al }
 		te_io_var_forget = { N = te_io_si_ic }
 	}
 }

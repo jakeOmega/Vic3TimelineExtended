@@ -140,6 +140,10 @@ te_io_events.2 = {
 		name = te_io_events.2.b
 		default_option = yes
 		if = {
+			limit = { te_io_unsworn = yes }
+			custom_tooltip = te_io_refuse_unsworn_tt
+		}
+		else_if = {
 			limit = { scope:te_io_o ?= { te_io_duty >= 4 } }
 			custom_tooltip = te_io_refuse_vote_tt
 		}
