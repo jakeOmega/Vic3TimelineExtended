@@ -199,6 +199,11 @@ class MoneyTest(unittest.TestCase):
         a_year = sum(gdp / 52000 * rate * level * 52 for gdp, level in payers)
         self.assertAlmostEqual(a_year * number("te_io_jp_years"), bill, delta=1)
 
+    def test_a_start_may_give_a_work_more_years(self):
+        self.assertIn("divide = te_io_jp_span", block(VALUES, "te_io_jp_rate"))
+        self.assertIn("value = var:te_io_jpn", block(VALUES, "te_io_jp_span"))
+        self.assertIn("min = te_io_jp_years", block(VALUES, "te_io_jp_span"))
+
     def test_no_share_passes_the_cap(self):
         rate = self.rate(4e6, [(10e6, 1)])
         self.assertEqual(rate, number("te_io_jp_most"))

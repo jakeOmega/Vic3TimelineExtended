@@ -1,0 +1,604 @@
+﻿# 1956: the speech about Stalin, and Hungary (docs/after_1955_method.md). Sent by common/on_actions/zz_te_thaw46_on_actions.txt. The first answer is
+# what happened. Hungary is often no Communist state by then, so what rises is a capital tired of Moscow's bloc, whoever governs
+
+namespace = te_thaw46
+
+# The Soviet Union, February 1956: the last day of the congress
+te_thaw46.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.1.t
+	desc = te_thaw46.1.d
+	flavor = te_thaw46.1.f
+
+	event_image = { texture = "gfx/event_pictures/ministry_policy_debate.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		te_thaw46_can_speak = yes
+	}
+
+	option = {
+		name = te_thaw46.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_speech_1
+			set_global_variable = { name = te_thaw46_speech value = 1 }
+		}
+		add_modifier = { name = te_thaw46_speech_read months = 48 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = -5 }
+		}
+		ai_chance = {
+			base = 18
+			modifier = {
+				trigger = { global_var:te_ecw_heir ?= 1 }
+				add = -6
+			}
+		}
+	}
+
+	option = {
+		name = te_thaw46.1.b
+		custom_tooltip = {
+			text = te_thaw46_tt_speech_2
+			set_global_variable = { name = te_thaw46_speech value = 2 }
+		}
+		add_modifier = { name = te_thaw46_mistakes_were_made months = 24 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_thaw46.1.c
+		custom_tooltip = {
+			text = te_thaw46_tt_speech_3
+			set_global_variable = { name = te_thaw46_speech value = 3 }
+		}
+		add_modifier = { name = te_thaw46_portraits_stay months = 48 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.03 }
+		te_meaf46_relations = { TAG = YUG VALUE = -20 }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = 3 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+# Hungary, October 23, 1956: the students have a list
+te_thaw46.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_thaw46.2.d
+				trigger = { te_ecw_is_communist = yes }
+			}
+			desc = te_thaw46.2.d_parties
+		}
+	}
+	flavor = te_thaw46.2.f
+
+	event_image = { texture = "gfx/event_pictures/student_protest_campus.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		te_thaw46_hungary_can_rise = yes
+	}
+
+	option = {
+		name = te_thaw46.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_new_government
+			te_thaw46_new_government = yes
+		}
+		add_loyalists = { value = 0.05 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = -20 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_thaw46.2.b
+		custom_tooltip = {
+			text = te_thaw46_tt_hungary_calls
+			set_global_variable = { name = te_thaw46_hungary value = 2 }
+			te_thaw46_ask_moscow = { DAYS = 2 }
+		}
+		add_radicals = { value = 0.12 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = 20 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_thaw46.2.c
+		custom_tooltip = {
+			text = te_thaw46_tt_hungary_stalls
+			te_thaw46_hungary_stalls = yes
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Hungary, November 1, 1956: nine days later
+te_thaw46.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.3.t
+	desc = te_thaw46.3.d
+	flavor = te_thaw46.3.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:HUN ?= this
+		is_revolutionary = no
+		global_var:te_thaw46_hungary ?= 1
+		te_ecw_in_moscows_camp = yes
+		NOT = { has_war_with = c:RUS }
+	}
+
+	option = {
+		name = te_thaw46.3.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_declares_neutral
+			set_global_variable = { name = te_thaw46_hungary value = 3 }
+			te_thaw46_hungary_leaves = yes
+			te_thaw46_ask_moscow = { DAYS = 3 }
+		}
+		add_loyalists = { value = 0.08 }
+		te_meaf46_relations = { TAG = RUS VALUE = -40 }
+		te_meaf46_relations = { TAG = AUS VALUE = 15 }
+		te_meaf46_relations = { TAG = YUG VALUE = -10 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_thaw46.3.b
+		custom_tooltip = {
+			text = te_thaw46_tt_stays_in_pact
+			set_global_variable = { name = te_thaw46_hungary value = 4 }
+			te_thaw46_ask_moscow = { DAYS = 3 }
+		}
+		add_radicals = { value = 0.03 }
+		add_modifier = { name = te_thaw46_between_two_fires months = 12 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_thaw46.3.c
+		custom_tooltip = {
+			text = te_thaw46_tt_hungary_goes_home
+			set_global_variable = { name = te_thaw46_hungary value = 7 }
+		}
+		add_radicals = { value = 0.1 }
+		add_modifier = { name = te_thaw46_council_men_sent_home months = 36 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = 25 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# The Soviet Union, November 1956
+te_thaw46.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_thaw46.4.d_called
+				trigger = { global_var:te_thaw46_hungary ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_thaw46.4.d_reform
+				trigger = { global_var:te_thaw46_hungary ?= 4 }
+			}
+			desc = te_thaw46.4.d
+		}
+	}
+	flavor = te_thaw46.4.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		te_thaw46_moscow_can_answer = yes
+	}
+
+	option = {
+		name = te_thaw46.4.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_tanks
+			te_thaw46_tanks_in_budapest = yes
+		}
+		change_infamy = 8
+		add_modifier = { name = te_thaw46_after_budapest months = 60 }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = 8 }
+		}
+		te_meaf46_relations = { TAG = USA VALUE = -20 }
+		te_meaf46_relations = { TAG = GBR VALUE = -15 }
+		te_meaf46_relations = { TAG = FRA VALUE = -15 }
+		te_meaf46_relations = { TAG = AUS VALUE = -20 }
+		te_meaf46_relations = { TAG = YUG VALUE = -20 }
+		te_ls_notice = { TAG = POL NOTE = hungary_tanks }
+		te_ls_notice = { TAG = CZH NOTE = hungary_tanks }
+		te_ls_notice = { TAG = ROM NOTE = hungary_tanks }
+		te_ls_notice = { TAG = YUG NOTE = hungary_tanks }
+		ai_chance = {
+			base = 18
+			modifier = {
+				trigger = { global_var:te_thaw46_hungary ?= 4 }
+				add = -11
+			}
+			modifier = {
+				trigger = { global_var:te_ecw_heir ?= 3 }
+				add = -9
+			}
+		}
+	}
+
+	option = {
+		name = te_thaw46.4.b
+		trigger = {
+			NOT = { global_var:te_thaw46_hungary ?= 4 }
+		}
+		custom_tooltip = {
+			text = te_thaw46_tt_lets_go
+			te_thaw46_hungary_is_let_go = yes
+		}
+		add_modifier = { name = te_thaw46_let_hungary_go months = 60 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = -12 }
+		}
+		te_meaf46_relations = { TAG = USA VALUE = 15 }
+		te_meaf46_relations = { TAG = YUG VALUE = 25 }
+		te_meaf46_relations = { TAG = AUS VALUE = 20 }
+		te_ls_notice = { TAG = POL NOTE = hungary_free }
+		te_ls_notice = { TAG = CZH NOTE = hungary_free }
+		te_ls_notice = { TAG = ROM NOTE = hungary_free }
+		te_ls_notice = { TAG = YUG NOTE = hungary_free }
+		te_ls_notice = { TAG = AUS NOTE = hungary_free }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { global_var:te_ecw_heir ?= 3 }
+				add = 7
+			}
+		}
+	}
+
+	option = {
+		name = te_thaw46.4.c
+		trigger = {
+			global_var:te_thaw46_hungary ?= 4
+		}
+		custom_tooltip = {
+			text = te_thaw46_tt_lets_vote
+			te_thaw46_hungary_may_vote = yes
+		}
+		add_modifier = { name = te_thaw46_let_hungary_go months = 36 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = -4 }
+		}
+		te_meaf46_relations = { TAG = HUN VALUE = 25 }
+		te_meaf46_relations = { TAG = YUG VALUE = 15 }
+		te_ls_notice = { TAG = POL NOTE = hungary_votes }
+		te_ls_notice = { TAG = CZH NOTE = hungary_votes }
+		te_ls_notice = { TAG = ROM NOTE = hungary_votes }
+		ai_chance = { base = 13 }
+	}
+}
+
+# The United States, days later
+te_thaw46.5 = {
+	# REVIEWED 2027-01-01 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.5.t
+	desc = te_thaw46.5.d
+	flavor = te_thaw46.5.f
+
+	event_image = { texture = "gfx/event_pictures/media_broadcast_global.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:USA ?= this
+		is_revolutionary = no
+		global_var:te_thaw46_hungary ?= 5
+		exists = c:HUN
+		te_ecw_powers_at_war = no
+	}
+
+	option = {
+		name = te_thaw46.5.a
+		default_option = yes
+		add_treasury = { value = gdp multiply = -0.00005 }
+		add_modifier = { name = te_thaw46_room_for_refugees months = 36 }
+		te_meaf46_relations = { TAG = RUS VALUE = -15 }
+		te_meaf46_relations = { TAG = AUS VALUE = 15 }
+		te_ls_notice = { TAG = AUS NOTE = visas }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_thaw46.5.b
+		custom_tooltip = {
+			text = te_thaw46_tt_radio_promises
+			c:HUN ?= { add_radicals = { value = 0.08 } }
+		}
+		add_modifier = { name = te_thaw46_promised_on_the_radio months = 36 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = -35 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_thaw46.5.c
+		add_modifier = { name = te_thaw46_said_nothing months = 24 }
+		te_meaf46_relations = { TAG = RUS VALUE = 15 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+}
+
+# Austria, November 1956: the footbridge
+te_thaw46.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.6.t
+	desc = te_thaw46.6.d
+	flavor = te_thaw46.6.f
+
+	event_image = { texture = "gfx/event_pictures/population_transfer_displacement.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:AUS ?= this
+		is_subject = no
+		is_revolutionary = no
+		te_ecw_in_moscows_camp = no
+		global_var:te_thaw46_hungary ?= 5
+		exists = c:HUN
+	}
+
+	option = {
+		name = te_thaw46.6.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_refugees_all
+			te_thaw46_refugees = { PEOPLE = 150000 }
+		}
+		add_treasury = { value = gdp multiply = -0.003 }
+		add_modifier = { name = te_thaw46_open_border months = 48 }
+		add_loyalists = { value = 0.03 }
+		te_meaf46_relations = { TAG = RUS VALUE = -20 }
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		ai_chance = { base = 18 }
+	}
+
+	option = {
+		name = te_thaw46.6.b
+		custom_tooltip = {
+			text = te_thaw46_tt_refugees_some
+			te_thaw46_refugees = { PEOPLE = 50000 }
+		}
+		add_treasury = { value = gdp multiply = -0.001 }
+		te_meaf46_relations = { TAG = RUS VALUE = -5 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_thaw46.6.c
+		custom_tooltip = te_thaw46_tt_refugees_none
+		add_modifier = { name = te_thaw46_closed_border months = 36 }
+		add_radicals = { value = 0.03 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = 25 }
+		te_meaf46_relations = { TAG = HUN VALUE = 10 }
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Hungary, after the tanks
+te_thaw46.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.7.t
+	desc = te_thaw46.7.d
+	flavor = te_thaw46.7.f
+
+	event_image = { texture = "gfx/event_pictures/movement_crushed_aftermath.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since
+		c:HUN ?= this
+		is_revolutionary = no
+		global_var:te_thaw46_hungary ?= 5
+	}
+
+	option = {
+		name = te_thaw46.7.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_nagy_dies
+			te_amer46_dies = { WHO = te_thaw46_HUN_imre_nagy }
+		}
+		add_modifier = { name = te_thaw46_trials_in_budapest months = 60 }
+		add_radicals = { value = 0.05 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = 20 }
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		te_meaf46_relations = { TAG = YUG VALUE = -20 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_thaw46.7.b
+		custom_tooltip = {
+			text = te_thaw46_tt_nagy_lives
+			te_crown46_goes_abroad = { WHO = te_thaw46_HUN_imre_nagy }
+		}
+		add_modifier = { name = te_thaw46_goods_and_silence months = 60 }
+		add_treasury = { value = gdp multiply = -0.015 }
+		add_loyalists = { value = 0.04 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = -15 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_thaw46.7.c
+		custom_tooltip = {
+			text = te_thaw46_tt_nagy_lives
+			te_crown46_goes_abroad = { WHO = te_thaw46_HUN_imre_nagy }
+		}
+		add_modifier = { name = te_thaw46_councils_stay months = 36 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = -30 }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Hungary, if Moscow lets it be
+te_thaw46.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.8.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_thaw46.8.d
+				trigger = { te_ecw_in_moscows_camp = no }
+			}
+			desc = te_thaw46.8.d_pact
+		}
+	}
+	flavor = te_thaw46.8.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests the same a few days before; cancels if it changed since [2 calls]
+		c:HUN ?= this
+		is_revolutionary = no
+		global_var:te_thaw46_hungary ?= 6
+	}
+
+	option = {
+		name = te_thaw46.8.a
+		default_option = yes
+		add_modifier = { name = te_thaw46_councils_run_it months = 60 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = YUG VALUE = 15 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_thaw46.8.b
+		trigger = {
+			te_ecw_is_communist = yes
+		}
+		custom_tooltip = {
+			text = te_thaw46_tt_many_parties
+			te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		}
+		add_modifier = { name = te_thaw46_elections_in_spring months = 36 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = -25 }
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		ai_chance = { base = 8 }
+	}
+
+	option = {
+		name = te_thaw46.8.c
+		add_modifier = { name = te_thaw46_quiet_neighbor months = 60 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = 25 }
+		te_meaf46_relations = { TAG = AUS VALUE = 10 }
+		ai_chance = { base = 5 }
+	}
+}
+
+# Hungary, three days after the party came back: its man is put in office once the laws have settled
+te_thaw46.9 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_thaw46_seat_kadar = yes
+		trigger_event = { id = te_thaw46.10 days = 30 }
+	}
+}
+
+# Hungary, a month after that
+te_thaw46.10 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_thaw46_check_hungary = yes
+	}
+}

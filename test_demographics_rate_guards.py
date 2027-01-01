@@ -78,8 +78,9 @@ class TestTheModelsTwin(unittest.TestCase):
         # below the first sum that wraps at the script's fixed-point limit: a seed's people x 100,000
         self.assertLess(P.RATE_GUARD_PEOPLE_MAX * 100_000, 9.2e13)
         self.assertEqual(P.RATE_GUARD_E0_MIN, 5.0)
-        self.assertEqual(P.CROWDING_INFECTION_PULL_MAX, 5.0)
-        self.assertGreater(P.CROWDING_INFECTION_PULL_MAX, 1.64 * 3)
+        self.assertEqual(P.CROWDING_INFECTION_PULL_MAX, 1.0)   # infection at most doubles (owner, 2027-01-01, #2172)
+        self.assertEqual(P.RUNAWAY_CROWDING_PULL, 5.0)
+        self.assertGreater(P.RUNAWAY_CROWDING_PULL, 1.64 * 3)
         self.assertEqual(P.RATE_BIRTHS_CEILING, 10.0)
         self.assertGreater(P.RATE_BIRTHS_CEILING, 4.05 * 2)
         # the fourth guard (owner, 2026-11-19): a third of the people killed in one step's window
@@ -122,18 +123,23 @@ class TestTheModelsTwin(unittest.TestCase):
     def test_crowding_stops_at_its_cap(self):
         def factor(crowding):
             return M.cause_factors(M.Inputs(crowding=crowding))["infection"]["crowding"]
-        self.assertAlmostEqual(factor(1.64), 2.64)
-        self.assertAlmostEqual(factor(5.0), 6.0)
-        self.assertAlmostEqual(factor(91.343), 6.0)
+        self.assertAlmostEqual(factor(0.9), 1.9)
+        self.assertAlmostEqual(factor(1.64), 2.0)
+        self.assertAlmostEqual(factor(91.343), 2.0)
+
+    def test_a_crowded_poor_state_keeps_the_census(self):
+        """#2172: a pull of 1.589 on a poor state took life expectancy to 4.63, under guard 1's 5, and the engine's rates
+        set a shrinking state growing again. At the cap it stays above."""
+        qf, _, _ = M.group_rates(M.Inputs(sol=5.3, literacy=0.3, crowding=1.589))
+        self.assertGreater(M.life_table(qf)["e0"], P.RATE_GUARD_E0_MIN)
 
     def test_the_cap_keeps_the_rings_adults_alive(self):
-        """Sindh's 91 killed every age group at 55-100% a year, so the ring emptied; at the cap a poor state's infants
-        all die but its adults die at 4-5% a year, so the ring keeps people to model, and guard 1 hands the state to
-        the engine (life expectancy 0.5)."""
+        """Sindh's 91 killed every age group at 55-100% a year, so the ring emptied; at the cap the ring
+        keeps people to model. Sindh itself is past guard 1's 500 million people."""
         qf, _, _ = M.group_rates(M.Inputs(sol=8.0, literacy=0.3, crowding=91.343))
         adults = [q for (start, _), q in zip(P.GROUPS, qf) if 20 <= start < 45]
         self.assertTrue(all(q < 10_000 for q in adults), adults)
-        self.assertLess(M.life_table(qf)["e0"], P.RATE_GUARD_E0_MIN)
+        self.assertGreater(M.life_table(qf)["e0"], P.RATE_GUARD_E0_MIN)
 
     def test_the_harness_takes_the_ceiling(self):
         text = _text(ROOT / "scripts" / "analysis" / "demographics_harness.py")
@@ -143,7 +149,7 @@ class TestTheModelsTwin(unittest.TestCase):
 class TestTheCrowdingCapScript(unittest.TestCase):
     def test_the_generated_factor(self):
         body = _block(_text(GENERATED_VALUES), "te_demog_f_infection_crowding")
-        self.assertRegex(body, r"value = var:te_dg_in_crowd max = 5 multiply = 1 add = 1")
+        self.assertRegex(body, r"value = var:te_dg_in_crowd max = 1 multiply = 1 add = 1")
 
     def test_script_matches_the_model(self):
         for crowding in (0.0, 0.5, 1.64, 5.0, 91.343):
@@ -158,7 +164,7 @@ class TestTheCrowdingCapScript(unittest.TestCase):
         """The tripwire's sign 6 reads the input itself, so a capped state still shows its crowding."""
         walk = _text(ROOT / "common" / "scripted_effects" / "te_demog_generated_effects.txt")
         self.assertNotRegex(walk, r"name = te_dg_in_crowd value = \{[^}]*max")
-        self.assertIn("te_demog_k_crowding_pull_max", _block(_text(CONSOLE_EFFECTS), CHECK))
+        self.assertIn("te_demog_k_crowding_runaway", _block(_text(CONSOLE_EFFECTS), CHECK))
 
 
 class TestTheGuardInTheRefresh(unittest.TestCase):
@@ -312,7 +318,7 @@ class TestTheGuardInTheRefresh(unittest.TestCase):
         self.assertIn(f"te_demog_k_rate_guard_people = {{ value = {P.RATE_GUARD_PEOPLE_MAX} }}", values)
         self.assertIn("te_demog_k_rate_guard_e0 = { value = 5 }", values)
         self.assertIn("te_demog_k_rate_births_ceiling = { value = 10 }", values)
-        self.assertIn("te_demog_k_crowding_pull_max = { value = 5 }", values)
+        self.assertIn("te_demog_k_crowding_runaway = { value = 5 }", values)
 
 
 class TestTheBirthsCeiling(unittest.TestCase):
@@ -420,7 +426,7 @@ class TestTheTripwireSeesAGuardedState(unittest.TestCase):
 
     def test_the_guards_and_the_tripwire_share_their_bounds(self):
         body = _block(_text(CONSOLE_EFFECTS), CHECK)
-        for name in ("te_demog_k_rate_guard_people", "te_demog_k_rate_guard_e0", "te_demog_k_crowding_pull_max",
+        for name in ("te_demog_k_rate_guard_people", "te_demog_k_rate_guard_e0", "te_demog_k_crowding_runaway",
                      "te_demog_k_rate_births_ceiling"):
             self.assertIn(name, body)
         self.assertNotIn("500000000", body)

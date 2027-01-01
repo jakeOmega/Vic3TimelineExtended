@@ -69,7 +69,8 @@ Spec § 14. Built before phase 1's play-test, so read phase 1's items first: the
 
 21. **A revolution's winner keeps the docket.** With a case before the court and a precedent in force, let a revolution win:
     the National Politics tab still shows both, the precedent's modifier is back within a month, and the case is ruled on
-    when it falls due.
+    when it falls due. If the winner has Autocracy or Executive Tribunals instead, a notice says the case was dropped, also when
+    the ruling was already given and waiting for its answer.
 22. **Switching off.** Load a save with a precedent in force after setting the switch back to `always = no`: within a month
     no `te_jud_lc_p_*` modifier is left and no case is pending.
 23. **The AI's answers.** Over 50 years, count rulings defied and courts packed: an AI that defies most rulings is a red flag.

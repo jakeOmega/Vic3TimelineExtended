@@ -106,6 +106,10 @@ te_ln_repudiate_button = {
 			text = te_ln_not_twice_tt
 			NOT = { has_variable = te_ln_broke_word }
 		}
+		custom_tooltip = {
+			text = te_ln_too_soon_tt
+			te_ln_may_repudiate = yes
+		}
 	}
 
 	# Only a debt to a rival, and only one already past paying.
@@ -122,5 +126,32 @@ te_ln_repudiate_button = {
 
 	effect = {
 		te_ln_repudiate = yes
+	}
+}
+
+# A lender's: a debt whose debtor has stopped paying.
+te_ln_forgive_button = {
+	name = "TE_LN_FORGIVE_BUTTON"
+	desc = "TE_LN_FORGIVE_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_ln_lent
+		te_ln_has_bad_debtor = yes
+	}
+
+	possible = {
+		always = yes
+	}
+
+	ai_chance = {
+		value = 0
+		# The AI writes debts off when it is asked to (te_ln.1).
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_ln_forgive_tt
+			trigger_event = { id = te_ln.2 popup = yes }
+		}
 	}
 }

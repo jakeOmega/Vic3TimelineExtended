@@ -213,11 +213,20 @@ class WorthLocTests(unittest.TestCase):
                 continue
             if key.endswith("UN_SUPPORT"):  # the draft waits for a state; a signed one has it
                 continue
+            if key.endswith("GOVERNMENT_LOAN"):  # paid once, at signing: see the next test
+                continue
             twin = (text.replace("ArticleDraft.GetFirstOrSource", "Article.GetFirstOrSourceCountry")
                     .replace("ArticleDraft.GetSecondOrTarget", "Article.GetSecondOrTargetCountry")
                     .replace("ArticleDraft.", "Article."))
             with self.subTest(key=key):
                 self.assertEqual(self.loc[f"{key}_SIGNED"], twin)
+
+    def test_a_signed_loan_is_not_priced_again(self):
+        """The sum and the rate are fixed at signing. Worked out from today's GDP and rate, a
+        signed loan would show figures nobody agreed to, so its text points at the entry."""
+        text = self.loc["TE_ARTICLE_QUANTITY_WORTH_GOVERNMENT_LOAN_SIGNED"]
+        self.assertNotIn("ScriptValue", text)
+        self.assertIn("$je_te_government_loans$", text)
 
     def test_no_formula_is_left_in_the_articles_text(self):
         concepts = read("localization/english/te_concepts_l_english.yml")
