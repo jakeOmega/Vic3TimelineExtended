@@ -13817,7 +13817,7 @@
  te_io_need_proposer:0 "We may propose: any member can, or only the one with the most [concept_prestige], or only the chair. An AI chair also proposes for a member if its relations with that member are 20 or better and the member owes it no [concept_obligation]. The member then owes it one"
  te_io_need_relief:0 "The world has no Red Cross yet"
  te_io_need_service:0 "We have the [GetLawType('law_ministry_of_intelligence_and_security').GetName]"
- te_io_need_settled:0 "The [concept_influence] for a seat we took in the last three days has been counted"
+ te_io_need_settled:0 "At least three days have passed since we last founded or joined an organization that takes [concept_influence]"
  te_io_need_share_more_tech:0 "We have [GetTechnology('intergovernmental_organizations').GetName]"
  te_io_need_share_tech:0 "We have [GetTechnology('multilateral_alliances').GetName] or [GetTechnology('international_exchange_standards').GetName]"
  te_io_need_sovereign:0 "We conduct our own foreign policy"
