@@ -644,8 +644,8 @@
   "es": "Financiación del programa"
  },
  "je_ch_widget_funding_value_tt": {
-  "en": "#title Funding Level#!\\nMaximum: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\nEach level of investment in the [GetInstitutionType('institution_ministry_of_culture').GetName] raises it by one, as do [GetTechnology('mass_media').GetName] and [GetTechnology('television').GetName].\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]",
-  "es": "#title Nivel de financiación#!\\nMáximo: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\nCada nivel de inversión en el [GetInstitutionType('institution_ministry_of_culture').GetName] lo eleva en uno, igual que [GetTechnology('mass_media').GetName] y [GetTechnology('television').GetName].\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]"
+  "en": "#title Funding Level#!\\nMaximum: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\nEach level of investment in the [Country.GetCustom('te_institution_name_ministry_of_culture')] raises it by one, as do [GetTechnology('mass_media').GetName] and [GetTechnology('television').GetName].\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]",
+  "es": "#title Nivel de financiación#!\\nMáximo: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\\nCada nivel de inversión en el [Country.GetCustom('te_institution_name_ministry_of_culture')] lo eleva en uno, igual que [GetTechnology('mass_media').GetName] y [GetTechnology('television').GetName].\\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]"
  },
  "je_ch_widget_models_header": {
   "en": "Political Models",

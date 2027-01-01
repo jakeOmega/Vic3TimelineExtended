@@ -1084,20 +1084,20 @@
   "es": "Prometer mantener los ingresos fijos por encima de los gastos fijos."
  },
  "te_tax_offer_prom_health": {
-  "en": "Promise $institution_health_system$ one level higher than it stands.",
-  "es": "Prometer subir un nivel el $institution_health_system$."
+  "en": "Promise [GetPlayer.GetCustom('te_institution_name_health_system')] one level higher than it stands.",
+  "es": "Prometer subir un nivel el [GetPlayer.GetCustom('te_institution_name_health_system')]."
  },
  "te_tax_offer_prom_health_maint": {
-  "en": "Promise to keep $institution_health_system$ at the level it has reached.",
-  "es": "Prometer mantener el $institution_health_system$ en el nivel que ha alcanzado."
+  "en": "Promise to keep [GetPlayer.GetCustom('te_institution_name_health_system')] at the level it has reached.",
+  "es": "Prometer mantener el [GetPlayer.GetCustom('te_institution_name_health_system')] en el nivel que ha alcanzado."
  },
  "te_tax_offer_prom_schools": {
-  "en": "Promise $institution_schools$ one level higher than it stands.",
-  "es": "Prometer subir un nivel el $institution_schools$."
+  "en": "Promise [GetPlayer.GetCustom('te_institution_name_schools')] one level higher than it stands.",
+  "es": "Prometer subir un nivel el [GetPlayer.GetCustom('te_institution_name_schools')]."
  },
  "te_tax_offer_prom_schools_maint": {
-  "en": "Promise to keep $institution_schools$ at the level it has reached.",
-  "es": "Prometer mantener el $institution_schools$ en el nivel que ha alcanzado."
+  "en": "Promise to keep [GetPlayer.GetCustom('te_institution_name_schools')] at the level it has reached.",
+  "es": "Prometer mantener el [GetPlayer.GetCustom('te_institution_name_schools')] en el nivel que ha alcanzado."
  },
  "te_tax_open_budget": {
   "en": "Open Budget",

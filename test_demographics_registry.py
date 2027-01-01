@@ -7670,8 +7670,8 @@ class TestCausesSection(unittest.TestCase):
         """The review of #916 (panel I1): laws, institutions and techs by their loc keys, never typed (the game says
         "Workers' Protections"; the mod renames the Health System "Ministry of Health")."""
         for key, names in (("te_demog_st_dc_work_tt", ("$law_regulatory_bodies$", "$law_worker_protections$")),
-                           ("te_demog_st_acc_tt", ("$institution_health_system$",)),
-                           ("te_demog_st_dc_ext_tt", ("$institution_ministry_of_consumer_protection$", "$combustion_engine$",
+                           ("te_demog_st_acc_tt", ("te_institution_name_health_system",)),
+                           ("te_demog_st_dc_ext_tt", ("te_institution_name_ministry_of_consumer_protection", "$combustion_engine$",
                                                    "$institution_police$", "$autonomous_vehicles$"))):
             for name in names:
                 self.assertIn(name, self.loc[key], key)
