@@ -6,7 +6,7 @@ import json
 import re
 import sys
 import unittest
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import conftest  # noqa: F401  (stands in for the game's paths)
@@ -92,7 +92,9 @@ class ResourcesTest(EconomyTest):
             self.assertLess(float(r["million_barrels"]), 1000, r)
             self.assertIn(r["sources"], known, r)
         text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
-        states = {m[1]: m[2] for m in re.finditer(r"^\ts:STATE_(\w+) = \{\n(.*?)^\t\}", text, re.M | re.S)}
+        states = defaultdict(str)       # one may stand in several files: flagships have their own
+        for m in re.finditer(r"^\ts:STATE_(\w+) = \{\n(.*?)^\t\}", text, re.M | re.S):
+            states[m[1]] += m[2]
         drained = {s for s, block in states.items() if "change_resource_potential = { type = building_oil_rig" in block}
         # Of those that opened with rigs: a field nobody has found is left as the map has it
         pumping = {s for s, block in states.items() if "building_oil_rig" in block}
@@ -482,6 +484,44 @@ class ModernEconomyTest(EconomyTest):
             with self.subTest(building):
                 groups = economy.plain(economy.game()["Buildings"][building], "production_method_groups")
                 self.assertTrue(any(len(self.may_use(usa, g)) > 1 for g in groups) or "headquarter" in building)
+
+    def test_barracks_and_districts_get_their_methods_by_script(self):
+        """While history loads, and again as the campaign opens for any that were not there yet."""
+        for name in ("history/production_methods/te_modern_start_barracks.txt", "scripted_effects/te_modern_start_forces.txt"):
+            text = script(name)
+            for building, method in (("building_barrack", "pm_officer_academies"),
+                                     ("building_financial_district", "pm_financial_district_publicly_traded")):
+                with self.subTest(name, building=building):
+                    self.assertIn(f"te_modern_start_switch_on = {{ BUILDING = {building} PM = {method} }}", text)
+                    self.assertNotIn(building, self.tools["build_economy"].UNCHOSEN)
+
+    def test_rich_countries_pack_food_and_cut_wood_the_new_way(self):
+        model = self.tools["build_economy"]
+        nation = next(z for z in model.zones() if z.owner == "USA")
+        for building, new in (("building_food_industry", "pm_flexible_packaging"), ("building_logging_camp", "pm_debarkers_and_chippers")):
+            for gdp, all_new in ((model.MODERN, True), (model.MODERN - 1, False)):
+                with self.subTest(building, gdp=gdp):
+                    found = model.recipes(building, nation.techs, nation.laws, gdp)
+                    self.assertTrue(found)
+                    self.assertEqual(all(new in r.methods for r in found), all_new)
+
+    def test_the_plan_counts_what_flagships_add(self):
+        model, chips = self.tools["build_economy"], "building_electronic_components_and_semiconductor_industry"
+        self.assertEqual(model.flagship("TWN", "FORMOSA", chips), 0.5)
+        self.assertEqual(model.flagship("AST", "WESTERN_AUSTRALIA", "building_iron_mine"), 0.5, "for a whole group of buildings")
+        self.assertEqual(model.flagship("CHI", "FORMOSA", chips), 0)
+
+    def test_wood_is_cut_where_it_really_is(self):
+        """Canada, the eighth of the world, opened without a logging camp."""
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
+        camps = Counter()
+        for part in re.split(r"(?=region_state:)", text):
+            for block in re.findall(r'building = "building_logging_camp"(.*?)\n\t\t\t\}', part, re.S):
+                camps[part[13:16]] += sum(map(int, re.findall(r"levels = (\d+)", block)))
+        real = Counter({r["tag"]: float(r["amount"]) for r in table("industry.csv") if r["product"] == "roundwood"})
+        for tag, _ in real.most_common(12):
+            with self.subTest(tag):
+                self.assertGreater(camps[tag], 20)
 
     def test_universities_teach_as_laws_allow(self):
         """Military research makes nothing more for its soldiers and officers, and was there only as the last in the list."""
