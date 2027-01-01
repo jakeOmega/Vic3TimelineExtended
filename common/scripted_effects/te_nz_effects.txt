@@ -227,11 +227,12 @@ te_nz_step = {
 			remove_variable = te_nz_distrust
 		}
 	}
-	# A government in default pays nobody: the debt stays, and the payments go on afterward.
+	# A government in default pays nobody, and none pays an enemy: the debt stays, and the payments go on afterward.
 	if = {
 		limit = {
 			te_nz_owes = yes
 			in_default = no
+			te_nz_payee_is_enemy = no
 		}
 		te_nz_pay_month = yes
 	}
@@ -580,6 +581,7 @@ te_nz_execute = {
 				limit = { te_nz_agreed = no }
 				set_variable = { name = te_nz_broke value = 1 }
 			}
+			# Inside its binding period, what its articles ask for breaking it is charged too, unless the owner agreed.
 			random_scope_treaty = {
 				limit = {
 					binds = scope:te_nz_who
@@ -588,7 +590,18 @@ te_nz_execute = {
 						source_country = scope:te_nz_host
 					}
 				}
-				withdraw = { country = scope:te_nz_host }
+				if = {
+					limit = {
+						scope:te_nz_host = { has_variable = te_nz_broke }
+					}
+					withdraw = {
+						country = scope:te_nz_host
+						apply_break_penalties = yes
+					}
+				}
+				else = {
+					withdraw = { country = scope:te_nz_host }
+				}
 			}
 			trigger_event = { id = te_nationalization.90 days = 1 }
 		}
@@ -844,7 +857,8 @@ te_nz_end_concession = {
 # our law lets property be taken unpaid, owner N lost at least five levels here since last month, with no war between us,
 # and relations fell by at least 2.5 times as many (at −100, by more than twice as many). That is property taken without
 # pay, and its government claims it as it would after a decree; the button's own penalties stand (te_nz_quiet). A notice or
-# a signed decree under way gives way to the claim.
+# a signed decree under way gives way to the claim. While an older claim is open or a bill unpaid there is no room for a
+# second one, so it costs infamy and lenders' trust instead (te_nz_seized_more).
 # What it compares with is forgotten whenever something of ours moves relations: a takeover, a claim's end, the Question.
 te_nz_forget_watch = {
 	te_pa_drop = { VAR = te_nz_w1 }
@@ -878,10 +892,15 @@ te_nz_watch = {
 		var:te_nz_o$N$ ?= { save_scope_as = te_nz_who }
 		if = {
 			limit = {
-				te_nz_disputed = no
-				te_nz_owes = no
 				te_nz_may_seize = yes
 				has_variable = te_nz_w$N$
+				# Its ultimatum moves relations by itself.
+				NOT = {
+					AND = {
+						has_variable = te_nz_threat
+						var:te_nz_claimant ?= scope:te_nz_who
+					}
+				}
 				scope:te_nz_who ?= {
 					is_country_alive = yes
 					is_subject = no
@@ -901,21 +920,43 @@ te_nz_watch = {
 						}
 					}
 				}
-				set_variable = { name = te_nz_who value = scope:te_nz_who }
-				set_variable = { name = te_nz_terms value = 3 }
-				set_variable = { name = te_nz_quiet value = 1 }
-				set_variable = { name = te_nz_lv0 value = te_nz_seen_lost }
-				set_variable = {
-					name = te_nz_cost
-					value = {
-						value = var:te_nz_wc$N$
-						subtract = te_nz_vanilla_cost
-						multiply = te_nz_price_rate
-						min = 0
+				if = {
+					limit = {
+						te_nz_disputed = no
+						te_nz_owes = no
 					}
+					set_variable = { name = te_nz_who value = scope:te_nz_who }
+					set_variable = { name = te_nz_terms value = 3 }
+					set_variable = { name = te_nz_quiet value = 1 }
+					set_variable = { name = te_nz_lv0 value = te_nz_seen_lost }
+					set_variable = {
+						name = te_nz_cost
+						value = {
+							value = var:te_nz_wc$N$
+							subtract = te_nz_vanilla_cost
+							multiply = te_nz_price_rate
+							min = 0
+						}
+					}
+					te_nz_consequences = yes
+					te_nz_clear_matter = yes
 				}
-				te_nz_consequences = yes
-				te_nz_clear_matter = yes
+				else = {
+					# The part of our economy taken, by the last survey's share (te_nz_inf_none)
+					set_variable = { name = te_nz_sh0 value = 0 }
+					if = {
+						limit = { has_variable = te_nz_g$N$ }
+						set_variable = {
+							name = te_nz_sh0
+							value = {
+								value = var:te_nz_g$N$
+								multiply = te_nz_seen_lost
+								divide = { value = var:te_nz_wl min = 1 }
+							}
+						}
+					}
+					te_nz_seized_more = yes
+				}
 			}
 			remove_variable = te_nz_wl
 		}
@@ -926,6 +967,14 @@ te_nz_watch = {
 			set_variable = { name = te_nz_wc$N$ value = te_nz_vanilla_cost }
 		}
 	}
+}
+
+# Country scope, scope:te_nz_who the owner, te_nz_sh0 the share taken: property taken unpaid on top of an open quarrel.
+te_nz_seized_more = {
+	change_infamy = te_nz_inf_none
+	remove_variable = te_nz_sh0
+	te_nz_distrust_at_least = { AMOUNT = 1 }
+	post_notification = te_nz_seized_again
 }
 
 # ---- The Nationalization Question (decolonization_events.15) ------------------------------------------------------
