@@ -62,6 +62,7 @@ te_modern_start_old_firms_open = {
 	te_modern_start_old_firm_opens = { C = philips }
 	te_modern_start_old_firm_opens = { C = rolls_royce }
 	te_modern_start_old_firm_opens = { C = san_miguel }
+	te_modern_start_old_firm_opens = { C = bae_systems }
 }
 
 # Scope: a country with the variable te_modern_start_old_firms, each month
@@ -127,4 +128,5 @@ te_modern_start_old_firms_month = {
 	te_modern_start_old_firm_month = { C = philips }
 	te_modern_start_old_firm_month = { C = rolls_royce }
 	te_modern_start_old_firm_month = { C = san_miguel }
+	te_modern_start_old_firm_month = { C = bae_systems }
 }

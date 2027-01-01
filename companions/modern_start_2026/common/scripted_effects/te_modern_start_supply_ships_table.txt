@@ -17,6 +17,7 @@ te_modern_start_supply_ships = {
 	te_modern_start_supply = { TAG = TWN SHIPS = 120 }
 	te_modern_start_supply = { TAG = IDN SHIPS = 120 }
 	te_modern_start_supply = { TAG = EGY SHIPS = 120 }
+	te_modern_start_navy_yard = { TAG = PER STATE = FARS PM = pm_robotic_ship_assembly }
 	te_modern_start_supply = { TAG = PER SHIPS = 110 }
 	te_modern_start_navy_yard = { TAG = AST STATE = NEW_SOUTH_WALES PM = pm_robotic_ship_assembly }
 	te_modern_start_supply = { TAG = AST SHIPS = 300 }
@@ -64,7 +65,6 @@ te_modern_start_supply_ships = {
 	te_modern_start_navy_yard = { TAG = POR STATE = ESTREMADURA PM = pm_robotic_ship_assembly }
 	te_modern_start_supply = { TAG = POR SHIPS = 30 }
 	te_modern_start_supply = { TAG = MLY SHIPS = 30 }
-	te_modern_start_navy_yard = { TAG = MEX STATE = VERACRUZ PM = pm_robotic_ship_assembly }
 	te_modern_start_supply = { TAG = MEX SHIPS = 20 }
 	te_modern_start_supply = { TAG = POL SHIPS = 20 }
 	te_modern_start_navy_yard = { TAG = QTR STATE = ABU_DHABI PM = pm_robotic_ship_assembly }

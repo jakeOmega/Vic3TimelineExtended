@@ -451,6 +451,21 @@ class ModernEconomyTest(EconomyTest):
                     cls.places[state, m[1]] += n
                     cls.sites[tag, state, m[1]] += n
 
+    def test_no_state_has_more_rigs_than_its_field(self):
+        """The map's fields are those of 1836, so a state with more rigs than that needs a bigger field"""
+        text = "".join(f.read_text(encoding="utf-8-sig") for f in sorted((MOD / "common" / "history" / "buildings").glob("te_modern_start_*.txt")))
+        rigs, more, state = {}, {}, ""
+        for part in re.split(r"(?=\ts:STATE_\w+ = \{|change_resource_potential = \{|create_building = \{)", text):
+            if found := re.match(r"\ts:STATE_(\w+)", part):
+                state = found[1]
+            elif found := re.match(r"change_resource_potential = \{ type = building_oil_rig amount = (-?\d+)", part):
+                more[state] = more.get(state, 0) + int(found[1])
+            elif 'building = "building_oil_rig"' in part:
+                rigs[state] = rigs.get(state, 0) + sum(map(int, re.findall(r"levels = (\d+)", part)))
+        self.assertGreater(len(rigs), 100)
+        for name, n in rigs.items():
+            self.assertLessEqual(n, self.tools["build_economy"].regions()[name]["caps"]["building_oil_rig"] + more.get(name, 0), name)
+
     def may_use(self, zone, group):
         """The methods of a group that a country may use."""
         economy = self.tools["build_economy"]

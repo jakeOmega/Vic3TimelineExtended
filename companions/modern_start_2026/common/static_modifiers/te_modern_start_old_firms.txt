@@ -434,3 +434,10 @@ te_modern_start_old_firm_san_miguel = {
 	state_radicals_from_political_movements_mult = -0.1
 	state_building_san_miguel_manila_brewery_max_level_add = 1
 }
+
+te_modern_start_old_firm_bae_systems = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	unit_army_defense_mult = 0.1
+	country_admiral_rank_impact_mult = 0.1
+	state_building_bae_samlesbury_aerodrome_max_level_add = 1
+}

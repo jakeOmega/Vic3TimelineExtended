@@ -52,7 +52,7 @@ What is in it:
 - **Companies:** 85 in `data/companies.csv`, handed their buildings by `build_economy.py` ([docs/companies_method.md](docs/companies_method.md)).
 - **Company flagships:** the 60 that stand, such as Apple Park and TSMC's Fab 18 (`data/flagships.csv`, written by
   `tools/build_flagships.py`; run it after `build_economy.py`; [docs/flagships_method.md](docs/flagships_method.md)).
-- **Old companies:** 61 large ones, such as Google and Toyota, give their country the bonus of a prosperous company from the first day, until
+- **Old companies:** 62 large ones, such as Google and Toyota, give their country the bonus of a prosperous company from the first day, until
   their own prosperity reaches 100 (`data/old_firms.csv`, written by `tools/build_old_firms.py`, counted by `build_economy.py`;
   [docs/old_firms_method.md](docs/old_firms_method.md)).
 - **Armies and navies:** `data/forces/`, 168 countries with an army and 54 with a navy, from published counts

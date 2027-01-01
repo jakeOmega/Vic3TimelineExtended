@@ -123,3 +123,5 @@
  te_modern_start_old_firm_rolls_royce_desc: "$te_modern_start_old_firm_desc$"
  te_modern_start_old_firm_san_miguel: "A Firm of Long Standing: $company_san_miguel$"
  te_modern_start_old_firm_san_miguel_desc: "$te_modern_start_old_firm_desc$"
+ te_modern_start_old_firm_bae_systems: "A Firm of Long Standing: $company_bae_systems$"
+ te_modern_start_old_firm_bae_systems_desc: "$te_modern_start_old_firm_desc$"

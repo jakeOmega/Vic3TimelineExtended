@@ -14,10 +14,10 @@ couldn't be turned off after the first weeks. Companies founded later would pros
 
 ## Which companies
 
-`data/old_firms.csv` has every company that opens with 10 levels or more: 66 of the 83. There is a gap below them: the smallest has 13, and
+`data/old_firms.csv` has every company that opens with 10 levels or more: 67 of the 83. There was a gap below them: the smallest had 13 (BAE Systems came in at 10 with the plan for oil), and
 the next 9. A line at 17 or 18 would change with each new plan, because several companies stand close to it.
 
-**61 get their bonus.** The other five don't, because they hardly earn anything in this start, whatever the real firm is like:
+**62 get their bonus.** The other five don't, because they hardly earn anything in this start, whatever the real firm is like:
 
 | Company | What the long test game showed |
 |---|---|
@@ -28,11 +28,11 @@ the next 9. A line at 17 or 18 would change with each new plan, because several 
 | SOCAR | Earned 2 to 26. Its prosperity stopped at 15 |
 
 Prosperity climbs toward a target: a point for each fully staffed level, up to 75, and up to 100 for what its workers earn next to the
-world's average. Twenty-one of the 61 had not got their real bonus by January 2028:
+world's average. Twenty-two of the 62 had not got their real bonus by January 2028:
 
 - **Short of 100 for good, by what they earn:** the National Iranian Oil Company (85), Rosatom and Petrobras (84), the Turkish Petroleum Company, which stands
   for Iraq's oil (83), El Águila, which stands for Pemex (76), and Pirelli (74). They have many wells or plants, and little income from each.
-- **Further short:** the Nederlandse Petroleum company, which stands for Pertamina (68), Airbus (67, still rising), Infosys (62), Ericsson (61),
+- **Further short:** the Nederlandse Petroleum company, which stands for Pertamina (68), Airbus (67, still rising), Infosys (62), Ericsson (61), BAE Systems (46),
   Philips (55), San Miguel (50) and Norinco (42).
 - **Only slower:** Rolls-Royce and Bayer (74), Klabin (90), Reliance and ASML (92), SAP (96), Eni (97) and LKAB (99).
 

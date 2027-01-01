@@ -250,8 +250,12 @@ MANY = 30e6                 # the people from which a country has mills whatever
 MILLS = 0.06                # with this part of its industrial workers: cotton was the first industry of China and India. At 0.03
                             # the software of the twenty-second game's plan left China half the mills it had
 BULLION = 10                # the tonnes of gold a year for which a country gets a mine, so that the Rand's have room
-BARREL = 19                 # the oil that stands for a thousand barrels a day, so that the world's wells about cover its use
+BARREL = 21                 # the oil that stands for a thousand barrels a day, so that the world's wells about cover its use. At 19 they made 1.3M
+                            # of 1.8M a week, and in the long test game Russia filled the gap, from 14% to 43% of the world's oil
+PUMPED, OIL_INCOME = 0.9, 0.35           # a country pumps at least this part of its real oil, up to this part of its income. Left to the balance,
+                            # Saudi Arabia pumped under half of its own, since other work earned more
 OLD_FIELD = 1.5             # the room a nearly empty oil field has, for each rig in it
+FRESH_FIELD = 1.2           # the same for a field that the map has too small for what is really pumped there
 
 
 def body(entry):
@@ -722,11 +726,14 @@ class Territory:
                 for b, n in regions()[state]["caps"].items() if b in MINES and n}
         if building not in caps:
             return 0
+        whole = regions()[state]["caps"][building]
+        if building == "building_oil_rig":
+            whole = caps[building] = whole * wider_fields()[self.owner]
         # With the newest machines it may run, which is how zones() has them dig where hands are few
         jobs = sum(n * share * min(r.jobs for r in known) for b, n in sorted(caps.items())
                    if (known := recipes(b, self.techs, self.laws, self.income)))
         most = MINERS * WORKING * self.people[state] / max(1.0, jobs)
-        return round(share * min(regions()[state]["caps"][building], caps[building] * most))
+        return round(share * min(whole, caps[building] * most))
 
 
 @cache
@@ -1059,7 +1066,7 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
     # What a country has at least: its companies' own works, and in the big ones the mills that dressed the poor
     floors: list[tuple[list[int], float]] = []
     worth: dict[int, np.ndarray] = {}       # {a floor: what a level of each of its recipes counts for, where they differ}
-    paved = []
+    paved, pumped = [], []
     for tag in {t.owner for t in members}:
         ours = [j for j, t in enumerate(members) if t.owner == tag]
         everyone = sum(members[j].population for j in ours)
@@ -1077,6 +1084,13 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
             if building == "building_construction_sector" and own:
                 worth[len(floors)] = np.array([net[at["construction"], i] for i in own])
                 floors.append((own, LEAST_BUILDERS * sum(new_building(members[j]) for j in ours)))
+            if building == "building_oil_rig" and own:
+                worth[len(floors)] = np.array([rigs[0, i] for i in own])
+                best = [(members[j].cap(building) * max(rigs[0, i] for i in lists[j]), max(rigs[0, i] / added[j, i] for i in lists[j]))
+                        for j in ours if lists[j]]
+                pumped.append(len(floors))
+                floors.append((own, min(PUMPED * wells()[tag], 0.95 * sum(most for most, _ in best),
+                                        OIL_INCOME * sum(members[j].output for j in ours) * max(each for _, each in best))))
     mined, dug = dict(members[0].mined), lil_matrix((len(members[0].mined), n))
     for k, (building, levels) in enumerate(mined.items()):
         # Of what it can make, the thing its real share is of: shipyards count motor ships, not steamers
@@ -1163,6 +1177,14 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
             ceilings[[len(ceilings) - len(mined) - len(floors) + k for k in paved]] = 0
             answer = linprog(cost, below.tocsr(), ceilings, equal.tocsr(), -imports, bounds, method="highs")
             print(f"{members[0].owner}: no least number of highways", file=sys.stderr)
+        for part in (0.8, 0.6, 0.3, 0.0):
+            if not answer.success and pumped:
+                eased = ceilings.copy()
+                eased[[len(ceilings) - len(mined) - len(floors) + k for k in pumped]] *= part
+                answer = linprog(cost, below.tocsr(), eased, equal.tocsr(), -imports, bounds, method="highs")
+                print(f"{members[0].owner}: {part:.0%} of its least oil", file=sys.stderr)
+        if not answer.success:
+            ceilings[[len(ceilings) - len(mined) - len(floors) + k for k in pumped]] = 0
         for part in (0.6, 0.3, 0.0):        # a country that can't hold all its real industries holds part of each
             if not answer.success and mined:
                 eased = ceilings.copy()
@@ -1204,6 +1226,28 @@ def wells() -> dict[str, float]:
 def nearly_empty() -> set[str]:
     """The countries with under a billion barrels still in the ground, from data/old_fields.csv."""
     return {r["tag"] for r in build_map.read_table(DATA / "old_fields.csv")}
+
+
+@cache
+def wider_fields() -> dict[str, float]:
+    """{country: how many times the map's oil fields it needs for what it pumps}. The map has the fields of 1836: Saudi Arabia's hold 60 rigs
+    and Kuwait's 11, for a ninth and a thirtieth of the world's oil."""
+    nations = {r["tag"]: r for g in GROUPS for r in build_nations.read_rows("nations", g)}
+    room, each = defaultdict(float), defaultdict(float)
+    for t in territories():
+        room[t.owner] += sum(regions()[s]["caps"].get("building_oil_rig", 0) * share for s, share in t.share.items())
+        known = recipes("building_oil_rig", frozenset(build_nations.nation_techs(nations[t.owner])),
+                        frozenset(build_nations.nation_laws(nations[t.owner]).values()), t.income)
+        each[t.owner] = max([each[t.owner], *(r.goods["oil"] for r in known if "oil" in r.goods)])
+    return defaultdict(lambda: 1.0, {tag: max(1.0, wells()[tag] / each[tag] / n) for tag, n in room.items() if n and each[tag]})
+
+
+def widen(zone: Territory, state: str, sites: list[Site]) -> list[str]:
+    """What an oil field needs on top of the map's, for the rigs that stand there and a few more"""
+    building = "building_oil_rig"
+    rigs = sum(b.levels for b in sites if b.building == building)
+    more = math.ceil(rigs * FRESH_FIELD - zone.share[state] * regions()[state]["caps"].get(building, 0)) if rigs else 0
+    return [f"\t\t\tchange_resource_potential = {{ type = {building} amount = {more} }}"] if more > 0 else []
 
 
 def use_up(zone: Territory, state: str, sites: list[Site]) -> list[str]:
@@ -2209,7 +2253,7 @@ def outputs() -> dict[Path, str]:
                 # The game digs up gold fields before mines: find them all, then use up two or more at a time
                 lines += ["\t\t\tforce_resource_discovery = building_gold_field"] * 4
                 lines += ["\t\t\tforce_resource_depletion = building_gold_field"] * math.ceil(mines / 2)
-            lines += use_up(zone, s, sites[s])
+            lines += use_up(zone, s, sites[s]) or widen(zone, s, sites[s])
             for b in sites[s]:
                 lines += ["\t\t\tcreate_building = {", f'\t\t\t\tbuilding = "{b.building}"', "\t\t\t\tadd_ownership = {"]
                 lines += [f"\t\t\t\t\t{line}" for line in owner_lines(b, tag, s, zone.laws)]
