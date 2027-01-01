@@ -278,7 +278,7 @@ class VoteTest(unittest.TestCase):
         for text in (block(EFFECTS, "te_io_sa_adopt"), block(VALUES, "te_io_sa_view")):
             self.assertEqual({int(n) for n in re.findall(r"te_io_ms \?= (\d+)", text)}, self.CODES)
         for kind, ms in (("te_io_mt", "te_io_ms"), ("te_io_ev_mt", "te_io_ev_ms"), ("te_io_aqm", "te_io_aqn")):
-            self.assertEqual({int(n) for n in re.findall(rf"var:{kind} \?= 11 var:{ms} \?= (\d+)", CUSTOM)}, self.CODES, kind)
+            self.assertEqual({int(n) for n in re.findall(rf"var:{kind} \?= 11 var:{ms} \?= (\d+)", CUSTOM)}, self.CODES | {17}, kind)  # 17: a joint project's host (test_te_io_joint.py)
 
 
 class PageTest(unittest.TestCase):
