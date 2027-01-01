@@ -80,7 +80,9 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **Oil that covers its use.** The long test game opened with wells for 1.1M oil a week, where buildings alone wanted 1.6M. Russia filled the gap: from 163 levels to 597,
   and from 14% to 43% of the world's oil. There were three causes, and all are in the plan now. A barrel was worth too little (`BARREL`, 19 and now 21, for
   every country alike). The map has the fields of 1836, too small for what Saudi Arabia, Kuwait, the Emirates, Nigeria and nine others pump,
-  so those get bigger ones as this start opens (`wider_fields`, `change_resource_potential`), which touches no other start. And producers stopped at
+  so those get bigger ones as this start opens (`wider_fields`, `change_resource_potential`), which touches no other start. The game shares an addition out
+  between a divided state's owners, so Kuwait's is counted for all of Basra, and Iraq gets more room there too. Brunei and Equatorial Guinea hold so little of
+  their states that they keep one rig each (`SMALL_PART`). And producers stopped at
   under half of their real oil, since other work earned more, so each now pumps at least 90% of it, up to 35% of its income (`PUMPED`, `OIL_INCOME`). Nine countries
   lost 20% or more of their output that way by the estimate, Iran a third of it: their trade centers were full, or had little else to sell, and the oil went
   cheap at home. They were too small already, so they are asked for half (`least` in `data/oil.csv`). By the estimate the wells make 1.70M of the 2.06M

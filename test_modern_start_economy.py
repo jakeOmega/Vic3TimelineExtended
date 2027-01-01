@@ -453,19 +453,28 @@ class ModernEconomyTest(EconomyTest):
                     cls.sites[tag, state, m[1]] += n
 
     def test_no_state_has_more_rigs_than_its_field(self):
-        """The map's fields are those of 1836, so a state with more rigs than that needs a bigger field"""
+        """The map's fields are those of 1836, so a state with more rigs than that needs a bigger field. The game gives each owner of a
+        divided state its share of the whole field: Kuwait opened the thirty-ninth test game with 15 of its 28 rigs"""
         text = "".join(f.read_text(encoding="utf-8-sig") for f in sorted((MOD / "common" / "history" / "buildings").glob("te_modern_start_*.txt")))
-        rigs, more, state = {}, {}, ""
-        for part in re.split(r"(?=\ts:STATE_\w+ = \{|change_resource_potential = \{|create_building = \{)", text):
+        rigs, more, state, owner = {}, {}, "", ""
+        for part in re.split(r"(?=\ts:STATE_\w+ = \{|region_state:\w+ = \{|change_resource_potential = \{|create_building = \{)", text):
             if found := re.match(r"\ts:STATE_(\w+)", part):
                 state = found[1]
+            elif found := re.match(r"region_state:(\w+)", part):
+                owner = found[1]
             elif found := re.match(r"change_resource_potential = \{ type = building_oil_rig amount = (-?\d+)", part):
                 more[state] = more.get(state, 0) + int(found[1])
             elif 'building = "building_oil_rig"' in part:
-                rigs[state] = rigs.get(state, 0) + sum(map(int, re.findall(r"levels = (\d+)", part)))
+                rigs[state, owner] = rigs.get((state, owner), 0) + sum(map(int, re.findall(r"levels = (\d+)", part)))
         self.assertGreater(len(rigs), 100)
-        for name, n in rigs.items():
-            self.assertLessEqual(n, self.tools["build_economy"].regions()[name]["caps"]["building_oil_rig"] + more.get(name, 0), name)
+        economy, shares = self.tools["build_economy"], {}
+        for zone in economy.territories():
+            for name, share in zone.share.items():
+                shares[name, zone.owner] = shares.get((name, zone.owner), 0) + share
+        for (name, tag), n in rigs.items():
+            field = economy.regions()[name]["caps"]["building_oil_rig"] + more.get(name, 0)
+            room = field * (shares[name, tag] if shares[name, tag] >= economy.SMALL_PART else 1)
+            self.assertLessEqual(n, int(room + 0.5), (name, tag))
 
     def may_use(self, zone, group):
         """The methods of a group that a country may use."""
