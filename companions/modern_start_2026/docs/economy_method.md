@@ -11,7 +11,7 @@ What differs in 2026 is below.
 | Mines of coal, iron, copper, lead, sulfur, bauxite, manganese, graphite and the three of tech metals | each country's part of what the world digs | `data/minerals.csv` |
 | Steel, cars, chips, ships, fertilizer, aircraft, software, robots, tourism | each country's part of what the world makes, mixed with its own use (`MADE`) | `data/industry.csv` |
 | Nuclear, hydro and renewable plants | each country's own mix of power. The rest is burnt, in oil plants where oil leads | `data/industry.csv` |
-| Oil | wells for at least 90% of what a country really pumps, or 35% of its income | `data/oil.csv` |
+| Oil | wells for at least 90% of what a country really pumps (half in nine countries), or 35% of its income | `data/oil.csv` |
 | Dams | states with a river on the map | `data/rivers.csv`, by `build_map.py rivers` |
 | Everything else | the balance of what the country itself uses | |
 
@@ -81,10 +81,11 @@ countries, since the Congo is too poor in the plan to run more mines.
   and from 14% to 43% of the world's oil. There were three causes, and all are in the plan now. A barrel was worth too little (`BARREL`, 19 and now 21, for
   every country alike). The map has the fields of 1836, too small for what Saudi Arabia, Kuwait, the Emirates, Nigeria and nine others pump,
   so those get bigger ones as this start opens (`wider_fields`, `change_resource_potential`), which touches no other start. And producers stopped at
-  under half of their real oil, since other work earned more, so each now pumps at least 90% of it, up to 35% of its income (`PUMPED`, `OIL_INCOME`). By the
-  estimate the wells make 1.79M of the 2.11M used, against 1.29M of 1.79M before. Iran pays for it: its GDP falls from 300M to 205M, because its trade
-  centers are full and its oil sells at home at three quarters of the price. Held to all of their oil at 23 to a barrel, Iran and Saudi Arabia lost a
-  third or more.
+  under half of their real oil, since other work earned more, so each now pumps at least 90% of it, up to 35% of its income (`PUMPED`, `OIL_INCOME`). Nine countries
+  lost 20% or more of their output that way by the estimate, Iran a third of it: their trade centers were full, or had little else to sell, and the oil went
+  cheap at home. They were too small already, so they are asked for half (`least` in `data/oil.csv`). By the estimate the wells make 1.70M of the 2.06M
+  used, against 1.29M of 1.79M before. Iran keeps its size and Saudi Arabia loses 6%. Small differences between countries in the estimate say little:
+  South Africa's GDP comes out at 82M and 105M from the same files, as its iron sells or doesn't.
 - **Medicines** come from drug works, not poppy fields, in every country that knows how to build them. Left to choose, the plan grew nearly all of China's in the
   field once its land went to small farms.
 - **South Sudan's ministries** bring more town centers than its income has room for. Where that happens, a plan may pass the country's income by the least that

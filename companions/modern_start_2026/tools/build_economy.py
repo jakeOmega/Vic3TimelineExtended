@@ -1089,7 +1089,7 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
                 best = [(members[j].cap(building) * max(rigs[0, i] for i in lists[j]), max(rigs[0, i] / added[j, i] for i in lists[j]))
                         for j in ours if lists[j]]
                 pumped.append(len(floors))
-                floors.append((own, min(PUMPED * wells()[tag], 0.95 * sum(most for most, _ in best),
+                floors.append((own, min(least_oil()[tag] * wells()[tag], 0.95 * sum(most for most, _ in best),
                                         OIL_INCOME * sum(members[j].output for j in ours) * max(each for _, each in best))))
     mined, dug = dict(members[0].mined), lil_matrix((len(members[0].mined), n))
     for k, (building, levels) in enumerate(mined.items()):
@@ -1220,6 +1220,13 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
 def wells() -> dict[str, float]:
     """{country: the oil it pumps}, from data/oil.csv. One not in it pumped none."""
     return defaultdict(float, {r["tag"]: BARREL * float(r["kbd"]) for r in build_map.read_table(DATA / "oil.csv")})
+
+
+@cache
+def least_oil() -> dict[str, float]:
+    """{country: the least part of its real oil that it pumps}. Nine are asked for half: held to PUMPED, they lost 20 to 78% of their output by
+    estimate_economy.py, and were below their real size before. Iran's trade centers were full, and its oil sold at home for three quarters."""
+    return defaultdict(lambda: PUMPED, {r["tag"]: float(r["least"]) for r in build_map.read_table(DATA / "oil.csv") if r["least"]})
 
 
 @cache
