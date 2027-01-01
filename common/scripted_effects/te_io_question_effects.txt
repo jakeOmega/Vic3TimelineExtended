@@ -1,0 +1,503 @@
+﻿# ============================================================================
+# THE CHURCH'S QUESTIONS OF THE AGE: effects
+# (docs/systems/mod_systems/catholic_church.md, "Questions of the age": also how to add one)
+# ============================================================================
+# A council settles one question, yes or no, and the answer holds for every Catholic country until a later pope's
+# council gives another.
+#   global_var:te_io_qu_a_<q>   the answer: 1 yes, 2 no; te_io_qu_y_<q> the year. Globals, so that a start can set them
+#                               before there is a Church
+# On the Church:
+#   te_io_qus                   the questions that have come up, a container each (tag te_io_question): te_io_qu_id the
+#                               number, and for the page te_io_qu_ra the answer, te_io_qu_ry the year, te_io_qu_rs it is
+#                               before a council
+#   te_io_qu_c                  the question before the council, te_io_qu_t the months it still sits,
+#   te_io_qu_v1, te_io_qu_v2    how many cardinals say yes and no, te_io_qu_pv what the pope says
+#   te_io_qu_z                  months until the next can be called
+# On a cardinal: te_io_ca_q what he says. On a country: te_io_qu_w what its cardinals are to say, te_io_qu_ct it has
+# courted the others this month, te_io_qe_* what an event's text names.
+# ============================================================================
+
+# Before the rest of the Church's month, while it has a pope. Scope: the Church, saved as te_io_o.
+te_io_qu_month = {
+	if = {
+		limit = { NOT = { has_variable = te_io_qu_seen } }
+		# The first council is two years away at least.
+		set_variable = { name = te_io_qu_seen value = 1 }
+		set_variable = { name = te_io_qu_z value = 24 }
+	}
+	te_io_qu_watch = { Q = 1 }
+	te_io_qu_watch = { Q = 2 }
+	te_io_qu_watch = { Q = 3 }
+	te_io_qu_watch = { Q = 4 }
+	te_io_qu_watch = { Q = 5 }
+	te_io_qu_watch = { Q = 6 }
+	if = {
+		limit = {
+			te_io_po_vacant = no
+			has_variable_list = te_io_cas
+		}
+		if = {
+			limit = { has_variable = te_io_qu_c }
+			change_variable = { name = te_io_qu_t add = -1 }
+			every_country = {
+				limit = { has_variable = te_io_qu_ct }
+				remove_variable = te_io_qu_ct
+			}
+			# A new cardinal makes up his mind, and now and then an old one thinks again.
+			every_in_list = {
+				variable = te_io_cas
+				if = {
+					limit = { NOT = { has_variable = te_io_ca_q } }
+					te_io_qu_think = yes
+				}
+				else = {
+					random = {
+						chance = 4
+						te_io_qu_think = yes
+					}
+				}
+			}
+			te_io_qu_tally = yes
+			if = {
+				limit = { var:te_io_qu_t <= 0 }
+				te_io_qu_close = yes
+			}
+		}
+		else_if = {
+			limit = { has_variable = te_io_qu_z }
+			change_variable = { name = te_io_qu_z add = -1 }
+			if = {
+				limit = { var:te_io_qu_z <= 0 }
+				remove_variable = te_io_qu_z
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable_list = te_io_qus
+				# A player whose country the pope rules calls it himself.
+				NOT = { global_var:te_io_ch_lead ?= { is_player = yes } }
+			}
+			random = {
+				chance = te_io_qu_chance
+				te_io_qu_pick = yes
+			}
+		}
+	}
+}
+# Question $Q$ comes up, and its line on the page is put right. Scope: the Church, saved as te_io_o.
+te_io_qu_watch = {
+	if = {
+		limit = {
+			has_variable_list = te_io_m
+			NOT = { has_variable = te_io_qu_up_$Q$ }
+			te_io_qu_opens_$Q$ = yes
+		}
+		create_container = {
+			tags = { te_io_question }
+			save_scope_as = te_io_qn
+		}
+		if = {
+			limit = { exists = scope:te_io_qn }
+			scope:te_io_qn = { set_variable = { name = te_io_qu_id value = $Q$ } }
+			set_variable = { name = te_io_qu_up_$Q$ value = scope:te_io_qn }
+			add_to_variable_list = { name = te_io_qus target = scope:te_io_qn }
+			every_country = {
+				limit = {
+					is_player = yes
+					te_io_ch_faithful = yes
+					NOT = { has_global_variable = te_io_qu_a_$Q$ }
+				}
+				set_variable = { name = te_io_qe_q value = $Q$ }
+				post_notification = te_io_msg_question
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_variable = te_io_qu_up_$Q$
+			has_global_variable = te_io_qu_a_$Q$
+		}
+		var:te_io_qu_up_$Q$ = {
+			set_variable = { name = te_io_qu_ra value = global_var:te_io_qu_a_$Q$ }
+			if = {
+				limit = { has_global_variable = te_io_qu_y_$Q$ }
+				set_variable = { name = te_io_qu_ry value = global_var:te_io_qu_y_$Q$ }
+			}
+		}
+	}
+}
+# The pope takes up a question, more often than not one of his own if it is open. He calls nobody to hear the answer
+# there is. Scope: the Church, saved as te_io_o.
+te_io_qu_pick = {
+	random = {
+		chance = 60
+		random_in_list = {
+			variable = te_io_qus
+			limit = {
+				te_io_qu_row_free = yes
+				te_io_qu_row_dear = yes
+			}
+			save_scope_as = te_io_qr
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:te_io_qr } }
+		random_in_list = {
+			variable = te_io_qus
+			limit = { te_io_qu_row_free = yes }
+			save_scope_as = te_io_qr
+		}
+	}
+	if = {
+		limit = { exists = scope:te_io_qr }
+		te_io_qu_mind = yes
+		if = {
+			limit = {
+				scope:te_io_qr = {
+					has_variable = te_io_qu_ra
+					var:te_io_qu_ra = scope:te_io_o.var:te_io_qu_pv
+				}
+			}
+			remove_variable = te_io_qu_c
+			remove_variable = te_io_qu_pv
+			set_variable = { name = te_io_qu_z value = 12 }
+		}
+		else = { te_io_qu_open = yes }
+	}
+}
+# What the pope thinks of scope:te_io_qr. Scope: the Church, saved as te_io_o.
+te_io_qu_mind = {
+	set_variable = { name = te_io_qu_c value = scope:te_io_qr.var:te_io_qu_id }
+	set_variable = { name = te_io_qu_pv value = 2 }
+	random = {
+		chance = te_io_qu_lean_temper
+		set_variable = { name = te_io_qu_pv value = 1 }
+	}
+}
+# The council meets on scope:te_io_qr, and sits for a year. Scope: the Church, saved as te_io_o, after te_io_qu_mind.
+te_io_qu_open = {
+	set_variable = { name = te_io_qu_t value = 12 }
+	scope:te_io_qr = { set_variable = { name = te_io_qu_rs value = 1 } }
+	every_in_list = {
+		variable = te_io_cas
+		te_io_qu_think = yes
+	}
+	te_io_qu_tally = yes
+	every_country = {
+		limit = {
+			te_io_ch_faithful = yes
+			OR = {
+				is_player = yes
+				has_variable = te_io_ca_n
+			}
+		}
+		if = {
+			limit = { is_player = yes }
+			te_io_qu_brief = yes
+			trigger_event = { id = te_io_pope_events.11 }
+		}
+		else_if = {
+			limit = { te_io_qu_home > 0 }
+			te_io_qu_back = { V = 1 }
+		}
+		else_if = {
+			limit = { te_io_qu_home < 0 }
+			te_io_qu_back = { V = 2 }
+		}
+	}
+	debug_log = "TE_ORGANIZATIONS council_open question=[THIS.Var('te_io_qu_c').GetValue|0] pope=[THIS.Var('te_io_qu_pv').GetValue|0] yes=[THIS.Var('te_io_qu_v1').GetValue|0] no=[THIS.Var('te_io_qu_v2').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+# Scope: cardinal, in scope:te_io_o.
+te_io_qu_think = {
+	set_variable = { name = te_io_ca_q value = 2 }
+	random = {
+		chance = te_io_qu_lean
+		set_variable = { name = te_io_ca_q value = 1 }
+	}
+}
+# The count, for the page too. Scope: the Church.
+te_io_qu_tally = {
+	set_variable = { name = te_io_qu_v1 value = te_io_qu_count_1 }
+	set_variable = { name = te_io_qu_v2 value = te_io_qu_count_2 }
+}
+# The cardinals have spoken; where they are split evenly, the pope. Scope: the Church, saved as te_io_o.
+te_io_qu_close = {
+	set_variable = { name = te_io_qu_r value = 2 }
+	if = {
+		limit = {
+			OR = {
+				var:te_io_qu_v1 > var:te_io_qu_v2
+				AND = {
+					var:te_io_qu_v1 = var:te_io_qu_v2
+					var:te_io_qu_pv = 1
+				}
+			}
+		}
+		set_variable = { name = te_io_qu_r value = 1 }
+	}
+	debug_log = "TE_ORGANIZATIONS council_closed question=[THIS.Var('te_io_qu_c').GetValue|0] answer=[THIS.Var('te_io_qu_r').GetValue|0] yes=[THIS.Var('te_io_qu_v1').GetValue|0] no=[THIS.Var('te_io_qu_v2').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	te_io_qu_write = { Q = 1 }
+	te_io_qu_write = { Q = 2 }
+	te_io_qu_write = { Q = 3 }
+	te_io_qu_write = { Q = 4 }
+	te_io_qu_write = { Q = 5 }
+	te_io_qu_write = { Q = 6 }
+	# A state apart from the Church: what a concordat asks of one goes by it (te_io_ch_keeps).
+	if = {
+		limit = { var:te_io_qu_c = 2 }
+		if = {
+			limit = { var:te_io_qu_r = 1 }
+			te_io_ch_hold_council = yes
+		}
+		else_if = {
+			limit = { has_global_variable = te_io_ch_council }
+			remove_global_variable = te_io_ch_council
+			# Those signed under the other answer end with it, and nobody is blamed.
+			every_country = {
+				limit = {
+					has_variable = te_io_ch_co
+					te_io_ch_keeps = no
+				}
+				te_io_ch_unsign = yes
+			}
+		}
+	}
+	every_country = {
+		limit = { te_io_ch_faithful = yes }
+		trigger_event = { id = te_io_events.8 }
+		if = {
+			limit = { is_player = yes }
+			te_io_qu_brief = yes
+			trigger_event = { id = te_io_pope_events.12 }
+		}
+	}
+	# The others hear of it where it reaches them too: the nuclear taboo is the whole world's.
+	if = {
+		limit = { var:te_io_qu_c = 5 }
+		every_country = {
+			limit = {
+				is_player = yes
+				te_io_ch_faithful = no
+			}
+			te_io_qu_brief = yes
+			post_notification = te_io_msg_council
+		}
+	}
+	te_io_qu_shut = yes
+	set_variable = { name = te_io_qu_z value = 96 }
+}
+# The answer is written down, if $Q$ was the question. Scope: the Church.
+te_io_qu_write = {
+	if = {
+		limit = { var:te_io_qu_c = $Q$ }
+		set_global_variable = { name = te_io_qu_a_$Q$ value = var:te_io_qu_r }
+		set_global_variable = { name = te_io_qu_y_$Q$ value = year }
+		te_io_qu_watch = { Q = $Q$ }
+	}
+}
+# Nothing is left of the council. Scope: the Church.
+te_io_qu_shut = {
+	if = {
+		limit = { has_variable_list = te_io_qus }
+		every_in_list = {
+			variable = te_io_qus
+			limit = { has_variable = te_io_qu_rs }
+			remove_variable = te_io_qu_rs
+		}
+	}
+	if = {
+		limit = { has_variable_list = te_io_cas }
+		every_in_list = {
+			variable = te_io_cas
+			limit = { has_variable = te_io_ca_q }
+			remove_variable = te_io_ca_q
+		}
+	}
+	te_io_var_forget = { N = te_io_qu_c }
+	te_io_var_forget = { N = te_io_qu_t }
+	te_io_var_forget = { N = te_io_qu_r }
+	te_io_var_forget = { N = te_io_qu_v1 }
+	te_io_var_forget = { N = te_io_qu_v2 }
+	te_io_var_forget = { N = te_io_qu_pv }
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = te_io_qu_w
+				has_variable = te_io_qu_ct
+			}
+		}
+		te_io_var_forget = { N = te_io_qu_w }
+		te_io_var_forget = { N = te_io_qu_ct }
+	}
+}
+
+# ---- what countries do about it -------------------------------------------------------
+# Its cardinals are to say $V$, and three in four do. The pope's own country speaks for him, and then some of the
+# others follow. An event's answer may come when the council is over: then it counts for nothing. Scope: country.
+te_io_qu_back = {
+	save_scope_as = te_io_c
+	global_var:te_io_church ?= {
+		save_scope_as = te_io_o
+		if = {
+			limit = {
+				has_variable = te_io_qu_c
+				has_variable_list = te_io_cas
+			}
+			scope:te_io_c = { set_variable = { name = te_io_qu_w value = $V$ } }
+			every_in_list = {
+				variable = te_io_cas
+				limit = { var:te_io_ca_c ?= scope:te_io_c }
+				random = {
+					chance = 75
+					set_variable = { name = te_io_ca_q value = $V$ }
+				}
+			}
+			if = {
+				limit = {
+					scope:te_io_c = { te_io_ch_leads = yes }
+					NOT = { var:te_io_qu_pv ?= $V$ }
+				}
+				set_variable = { name = te_io_qu_pv value = $V$ }
+				every_in_list = {
+					variable = te_io_cas
+					random = {
+						chance = 15
+						set_variable = { name = te_io_ca_q value = $V$ }
+					}
+				}
+			}
+			te_io_qu_tally = yes
+		}
+	}
+}
+# Soft Power on the other countries' cardinals. Scope: country.
+te_io_qu_court = {
+	save_scope_as = te_io_c
+	change_variable = { name = ch_soft_power add = te_io_po_court_owed }
+	set_variable = { name = te_io_qu_ct value = 1 }
+	global_var:te_io_church ?= {
+		if = {
+			limit = {
+				has_variable = te_io_qu_c
+				has_variable_list = te_io_cas
+				scope:te_io_c = { has_variable = te_io_qu_w }
+			}
+			every_in_list = {
+				variable = te_io_cas
+				limit = { NOT = { var:te_io_ca_c ?= scope:te_io_c } }
+				random = {
+					chance = 15
+					set_variable = { name = te_io_ca_q value = scope:te_io_c.var:te_io_qu_w }
+				}
+			}
+			te_io_qu_tally = yes
+		}
+	}
+}
+# What an event names, on its reader. Scope: country, in scope:te_io_o while a council sits.
+te_io_qu_brief = {
+	te_io_po_brief = yes
+	set_variable = { name = te_io_qe_q value = scope:te_io_o.var:te_io_qu_c }  # REVIEWED 2027-01-01 (tooltip_walk_new): the button shows its conditions and not its effect
+	set_variable = { name = te_io_qe_1 value = scope:te_io_o.var:te_io_qu_v1 }  # REVIEWED 2027-01-01 (tooltip_walk_new): the button shows its conditions and not its effect
+	set_variable = { name = te_io_qe_2 value = scope:te_io_o.var:te_io_qu_v2 }  # REVIEWED 2027-01-01 (tooltip_walk_new): the button shows its conditions and not its effect
+	set_variable = { name = te_io_qe_a value = scope:te_io_o.var:te_io_qu_pv }  # REVIEWED 2027-01-01 (tooltip_walk_new): the button shows its conditions and not its effect
+	if = {
+		limit = { scope:te_io_o = { has_variable = te_io_qu_r } }
+		set_variable = { name = te_io_qe_a value = scope:te_io_o.var:te_io_qu_r }
+	}
+}
+
+# ---- what the answers do in a Catholic country -------------------------------------------
+# Beside Standing (te_io_why_chcouncil): the Devout's mind (common/ideologies/te_io_question_ideologies.txt) and a
+# modifier. From te_io_ch_refresh, whose ROOT is the country, and where a country leaves the faith. Scope: country.
+te_io_qu_feel = {
+	te_io_qu_hold = { Q = 1 A = yes V = 1 }
+	te_io_qu_hold = { Q = 1 A = no V = 2 }
+	te_io_qu_hold = { Q = 2 A = yes V = 1 }
+	te_io_qu_hold = { Q = 2 A = no V = 2 }
+	te_io_qu_hold = { Q = 3 A = yes V = 1 }
+	te_io_qu_hold = { Q = 3 A = no V = 2 }
+	te_io_qu_hold = { Q = 4 A = yes V = 1 }
+	te_io_qu_hold = { Q = 4 A = no V = 2 }
+	te_io_qu_hold = { Q = 5 A = yes V = 1 }
+	te_io_qu_hold = { Q = 5 A = no V = 2 }
+	te_io_qu_hold = { Q = 6 A = yes V = 1 }
+	te_io_qu_hold = { Q = 6 A = no V = 2 }
+}
+te_io_qu_hold = {
+	if = {
+		limit = {
+			te_io_ch_faithful = yes
+			te_io_qu_says = { Q = $Q$ V = $V$ }
+		}
+		if = {
+			limit = { NOT = { has_modifier = te_io_mod_qu_$Q$_$A$ } }
+			add_modifier = { name = te_io_mod_qu_$Q$_$A$ }
+		}
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { has_ideology = ideology:ideology_te_qu_$Q$_$A$ } }
+				add_ideology = ideology_te_qu_$Q$_$A$
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { has_modifier = te_io_mod_qu_$Q$_$A$ }
+			remove_modifier = te_io_mod_qu_$Q$_$A$
+		}
+		ig:ig_devout ?= {
+			if = {
+				limit = { has_ideology = ideology:ideology_te_qu_$Q$_$A$ }
+				remove_ideology = ideology_te_qu_$Q$_$A$
+			}
+		}
+	}
+}
+
+# ---- the rule switched off -------------------------------------------------------------------
+# From te_io_teardown, while the Church still stands and before its members lose their Standing. Scope: none.
+te_io_qu_teardown = {
+	global_var:te_io_church ?= {
+		te_io_qu_shut = yes
+		if = {
+			limit = { has_variable_list = te_io_qus }
+			every_in_list = {
+				variable = te_io_qus
+				add_to_temporary_list = te_io_qu_dead
+			}
+			clear_variable_list = te_io_qus
+			every_in_list = {
+				list = te_io_qu_dead
+				destroy_container = yes
+			}
+		}
+	}
+	te_io_qu_unsay = { Q = 1 }
+	te_io_qu_unsay = { Q = 2 }
+	te_io_qu_unsay = { Q = 3 }
+	te_io_qu_unsay = { Q = 4 }
+	te_io_qu_unsay = { Q = 5 }
+	te_io_qu_unsay = { Q = 6 }
+	if = {
+		limit = { has_global_variable = te_io_ch_council }
+		remove_global_variable = te_io_ch_council
+	}
+	every_country = {
+		limit = { has_variable = te_io_qe_q }
+		te_io_var_forget = { N = te_io_qe_q }
+		te_io_var_forget = { N = te_io_qe_1 }
+		te_io_var_forget = { N = te_io_qe_2 }
+		te_io_var_forget = { N = te_io_qe_a }
+	}
+}
+te_io_qu_unsay = {
+	if = {
+		limit = { has_global_variable = te_io_qu_a_$Q$ }
+		remove_global_variable = te_io_qu_a_$Q$
+	}
+	if = {
+		limit = { has_global_variable = te_io_qu_y_$Q$ }
+		remove_global_variable = te_io_qu_y_$Q$
+	}
+}
