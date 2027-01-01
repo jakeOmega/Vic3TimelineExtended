@@ -384,5 +384,62 @@ class PageTest(unittest.TestCase):
         self.assertIn("name = te_io_sa_won ", flat(block(EFFECTS, "te_io_sa_award")))
 
 
+class SavedOrganizationTest(unittest.TestCase):
+    """What a country's own list of seats is asked has to know which organization it is about.
+
+    te_io_sa_shares didn't save it, so te_io_outsider read an unset scope:te_io_o, the host counted as no member, and the
+    22 members beside it had no Satellite Network (2026 start, test game of 2027-01-01)."""
+
+    SAVES = ("save_scope_as", "save_temporary_scope_as")
+
+    @classmethod
+    def setUpClass(cls):
+        texts = {path: code(path.relative_to(ROOT)) for folder in ("scripted_triggers", "scripted_effects", "script_values")
+                 for path in (ROOT / "common" / folder).glob("*.txt")}
+        cls.defs = {name: parse(body) for path, text in texts.items() if path.name.startswith("te_io_") for name, body in blocks(text).items()}
+        cls.walkers = {name: parse(body) for text in texts.values() if "= te_io_in" in text
+                       for name, body in blocks(text).items() if "= te_io_in" in body}
+        cls.needs, before = set(), None
+        while before != len(cls.needs):
+            before = len(cls.needs)
+            cls.needs |= {name for name, body in cls.defs.items() if name not in cls.needs and cls.unsaved(body)}
+
+    @classmethod
+    def unsaved(cls, body, saved=False):
+        """The first thing in the body that reads scope:te_io_o before it is saved."""
+        for key, op, value in body:
+            if key in cls.SAVES and value == "te_io_o":
+                saved = True
+            if saved:
+                return None
+            for word in (key, value):
+                if isinstance(word, str) and (word.startswith("scope:te_io_o") and op != "?=" or word.split(".")[-1] in cls.needs):
+                    return word
+            if isinstance(value, list):
+                found = cls.unsaved(value)
+                if found:
+                    return found
+                saved = str(value).count("'te_io_o'") > 0
+        return None
+
+    def walks(self, body):
+        for _, _, value in body:
+            if isinstance(value, list):
+                if ("variable", "=", "te_io_in") in value:
+                    yield value
+                yield from self.walks(value)
+
+    def test_every_walk_over_a_country_s_seats_saves_the_organization(self):
+        self.assertIn("te_io_outsider", self.needs)
+        self.assertIn("te_io_sa_hosted", self.needs)
+        self.assertFalse("te_io_sa_shares" in self.needs, "te_io_sa_shares asks about scope:te_io_o without saving it")
+        seen = 0
+        for name, body in self.walkers.items():
+            for walk in self.walks(body):
+                seen += 1
+                self.assertIsNone(self.unsaved(walk), name)
+        self.assertGreater(seen, 10)
+
+
 if __name__ == "__main__":
     unittest.main()
