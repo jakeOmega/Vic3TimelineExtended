@@ -120,6 +120,7 @@ class SwitchTest(unittest.TestCase):
                           ("te_members_deals_triggers.txt", "te_io_on"),
                           ("te_neutrality_effects.txt", "te_io_seat_empty"),
                           ("te_civil_war_on_actions.txt", "te_io_repair_after_civil_war"),
+                          ("te_civil_war_on_actions.txt", "te_io_si_repair_after_civil_war"),
                           ("08_zz_te_wonders.txt", "te_io_jp_alone"),
                           ("extra_decisions.txt", "te_io_sa_may_run"),  # a member has no program of its own (test_te_io_agency.py)
                           ("sr_ai_mission_budget_triggers.txt", "te_io_sa_may_run"),

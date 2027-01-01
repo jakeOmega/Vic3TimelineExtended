@@ -1402,6 +1402,7 @@ te_io_part = {
 }
 # It gives its seat up, at the price rule 7 puts on it.
 te_io_leave = {
+	te_io_jp_walk_out = yes
 	te_io_seat_empty = yes
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_7 >= 2 }
