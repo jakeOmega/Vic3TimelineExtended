@@ -20,7 +20,7 @@ Files: `common/on_actions/te_first_days_on_actions.txt`, `events/te_first_days_e
 | 2 | The world | The nuclear taboo and the United Nations' figures, in a start that opens with either; the cultural census, if living standards read |
 | 2 | Players | Day 0 again, and Cultural Hegemony's figures once the census exists |
 | 10 | The world | The census, if it still waited; the luminaries of 1836, and everyone's place |
-| 10 | Every country | Starting Funds for firms recorded before the first weekly budget |
+| 10 | Every country | What firms recorded before the first weekly budget are short of their starting Funds |
 | 10 | Players | As on day 2, then their luminaries' bonuses and every market's trade partners |
 
 The days are two and ten because figures settle at different times: the laws' modifier sums can read 0 on the first day,

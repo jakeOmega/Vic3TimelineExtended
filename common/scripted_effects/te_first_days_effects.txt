@@ -176,8 +176,8 @@ te_first_days_country = {
 	}
 }
 
-# ROOT and scope: country, ten days in. A firm recorded before the first weekly budget was given Funds of 0, for a
-# year's retained earnings read 0 then.
+# ROOT and scope: country, ten days in. A firm recorded before the first weekly budget was given too little, or nothing,
+# for a year's retained earnings read low or 0 then. It gets the difference; no firm has earned or spent anything yet.
 te_first_days_funds = {
 	if = {
 		limit = {
@@ -190,10 +190,9 @@ te_first_days_funds = {
 			limit = {
 				has_variable = te_pa_init
 				var:te_pa_turns ?= 0
-				var:te_pa_funds ?= 0
 			}
 			set_variable = { name = te_pa_levels value = te_pa_owned_levels_ladder }
-			te_pa_income = { AMOUNT = te_pa_funds_starting SRC = other }
+			te_pa_income = { AMOUNT = te_pa_funds_starting_short SRC = other }
 			te_pa_row_sync = yes
 		}
 	}

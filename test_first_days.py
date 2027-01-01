@@ -89,6 +89,13 @@ class TestSameAsTheMonth(unittest.TestCase):
         loop = re.search(r"every_company = \{ limit = \{ NOT = \{ has_variable = te_pa_init \}.*?te_pa_make_record = yes \}", month)
         self.assertIn(loop.group(0), squash(block(FIRST, "te_first_days_player")))
 
+    def test_starting_funds_are_topped_up_not_paid_twice(self):
+        funds = block(FIRST, "te_first_days_funds")
+        self.assertIn("var:te_pa_turns ?= 0", funds)
+        self.assertLess(funds.index("name = te_pa_levels"), funds.index("AMOUNT = te_pa_funds_starting_short"))
+        short = squash(block(read("common/script_values/te_pa_core_values.txt"), "te_pa_funds_starting_short"))
+        self.assertEqual(short, "value = te_pa_funds_starting subtract = te_pa_v_funds min = 0")
+
     def test_air_orders(self):
         month = block(read("common/scripted_effects/te_air_war_effects.txt"), "te_aw_month")
         call = re.search(r"te_aw_set_split = \{ ALL = 1 IND = \d+[^}]*\}", month).group(0)
