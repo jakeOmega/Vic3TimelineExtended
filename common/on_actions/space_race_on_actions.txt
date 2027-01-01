@@ -59,6 +59,16 @@ space_race_on_action = {
 		# depot. It is also the canary for the INJECT that declares the colonies'
 		# modifiers (common/journal_entries/sr_sites_generated.txt; #1404).
 		sr_depots_self_check = yes
+		# An AI country's Space Command and Space Forces Bases, placed by script:
+		# before the fleets' month, which a first one starts.
+		if = {
+			limit = {
+				is_ai = yes
+				sr_colonies_full_enabled = yes
+				has_technology_researched = cislunar_infrastructure
+			}
+			sr_ai_order_space_forces = yes
+		}
 		# Fleets (solar colonization slice 6, sr_fleet_effects.txt): a fleet
 		# power's month under Full Colonies, Space Command's construction first.
 		if = {
