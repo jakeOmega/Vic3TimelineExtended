@@ -148,6 +148,7 @@ class ModifierTest(unittest.TestCase):
                 self.assertIn(f"te_io_mod_{part}", LOC)
         self.assertEqual(set(re.findall(r"^te_io_mod_(\w+) =", MODIFIERS, re.M)), set(self.PARTS) | {"grace", "gall", "pact", "gift", "lgc", "mystic", "poor"}
                          | {f"{part}{cause}" for part in ("lg", "xlg", "t") for cause in range(1, 5)}  # test_te_io_league.py
+                         | {"lg5", "xlg5", "pmb", "pmh"}  # test_te_io_peace.py
                          | {f"rc{part}" for part in ("w", "p", "h", "d", "g", "s", "t", "e1", "e2", "e3")}  # test_te_io_relief.py
                          | {"jpd", *(f"jp{work}" for work in range(1, 7))}  # test_te_io_joint.py
                          | {"int"}  # test_te_io_intel.py
@@ -238,7 +239,7 @@ class WordsTest(unittest.TestCase):
         world's standards, 10 in general. From 901
         on, the names of real organizations, which only a companion mod's start gives."""
         want = {100 * k + rg for k in PURPOSES for rg in PLACES} | {100 * k + 10 for k in PURPOSES}
-        want |= {306, 307, 308, 409, 501, *range(601, 606), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110, *range(1201, 1206), 1209, 1210} | set(range(901, 916)) | {1000}
+        want |= {306, 307, 308, 409, 501, *range(601, 607), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110, *range(1201, 1206), 1209, 1210} | set(range(901, 916)) | {1000}
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
 
@@ -263,6 +264,8 @@ class WordsTest(unittest.TestCase):
         sent |= {"te_io_msg_appeal", "te_io_msg_host"}  # te_io_relief_effects.txt
         sent |= {f"te_io_msg_work_{name}" for name in ("done", "lost", "over", "gone")}  # te_io_joint_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("spy", "alarm", "leak", "leak_ours")}  # te_io_intel_effects.txt
+        sent |= {"te_io_msg_question", "te_io_msg_council"}  # te_io_question_effects.txt
+        sent |= {f"te_io_msg_{name}" for name in ("war_over", "great_war", "long_peace", "congress", "congress_kept", "congress_failed")}  # te_io_peace_effects.txt
         self.assertEqual(sent, set(re.findall(r"^(te_io_msg_\w+) =", MESSAGES, re.M)))
         for name in sent:
             for part in ("name", "desc", "tooltip"):
@@ -293,7 +296,7 @@ class ButtonsTest(unittest.TestCase):
         self.assertEqual(self.ops("te_io_rule_sgui"), {n * 10 + i for n, count in RULES.items() for i in range(1, count + 1)})
 
     def test_the_founding_pages_choices(self):
-        want = {1, 16, 17, 18, 19, 20, 61, 62, 63, 64, *range(71, 77), 81, 82} | {10 + k for k in PURPOSES} | set(range(21, 26)) | set(range(31, 36)) | {100 + n for n in PARTS}
+        want = {1, 16, 17, 18, 19, 20, *range(61, 66), *range(71, 77), 81, 82} | {10 + k for k in PURPOSES} | set(range(21, 26)) | set(range(31, 36)) | {100 + n for n in PARTS}
         self.assertEqual(self.ops("te_io_pick_sgui"), want)
 
     def test_the_window_never_previews_an_effect(self):

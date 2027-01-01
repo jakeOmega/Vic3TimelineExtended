@@ -8,7 +8,7 @@ Every company in every country is a **firm**: an actor with a goal derived from 
 
 ## The Firm Record
 
-A firm's record is company variables on the company itself (companies hold variables; `te_company_months_failing` and the prestige goods already use them). `te_pa_make_record` writes it the first monthly pulse a company is seen with the rule on, skipping `te_pa_gen_excluded_type` (the Grand Monument naming placeholder). The plan's Storage table is the full list; the chassis writes:
+A firm's record is company variables on the company itself (companies hold variables; `te_company_months_failing` and the prestige goods already use them). `te_pa_make_record` writes it the first monthly pulse a company is seen with the rule on (a player's firms on [the game's first day](first_days.md)), skipping `te_pa_gen_excluded_type` (the Grand Monument naming placeholder). The plan's Storage table is the full list; the chassis writes:
 
 | Variable | Meaning |
 |---|---|

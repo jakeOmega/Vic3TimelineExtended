@@ -54,7 +54,7 @@ class TitlesTest(unittest.TestCase):
                  "has_gov_regency": "no", "is_domain_alliance_gov": "no", "is_subject": "yes" if tag in SUBJECTS else "no"}
         if key in known:
             return known[key] == value
-        if key in ("is_subject_type", "has_journal_entry", "var:former_overlord"):
+        if key in ("has_variable", "is_subject_type", "has_journal_entry", "var:former_overlord"):
             return False
         if key == "game_date":
             return True

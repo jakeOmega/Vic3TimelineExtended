@@ -150,6 +150,7 @@ te_io_ch_sync = {
 # In place of te_io_org_month. Scope: the Church, saved as te_io_o.
 te_io_ch_month = {
 	te_io_po_month = yes
+	te_io_qu_month = yes
 	if = {
 		limit = { var:te_io_am > 0 }
 		change_variable = { name = te_io_am add = -1 }
@@ -326,6 +327,7 @@ te_io_ch_refresh = {
 	te_io_apply = { N = gift }
 	te_io_ch_temper = { N = mystic T = 8 }
 	te_io_ch_temper = { N = poor T = 10 }
+	te_io_qu_feel = yes
 }
 # What a pope of that temper does in every Catholic country, besides its Standing. ROOT = this country.
 te_io_ch_temper = {
@@ -347,6 +349,7 @@ te_io_ch_forget = {
 	te_io_ch_drop = { N = gift }
 	te_io_ch_drop = { N = mystic }
 	te_io_ch_drop = { N = poor }
+	te_io_qu_feel = yes
 	te_io_var_forget = { N = te_io_ch_st }
 	te_io_var_forget = { N = te_io_ch_sn }
 	te_io_var_forget = { N = te_io_ch_co }
@@ -365,11 +368,13 @@ te_io_ch_drop = {
 }
 
 # ---- the concordat and the missions ----------------------------------------------
-# The Church has met in council, as at the Vatican from 1962 to 1965: from now on a concordat stands under any law but
-# State Atheism (te_io_ch_keeps), and costs and earns less (te_io_ch_pact_cost), for good. Nothing in the mod calls it yet. A later start does, in its set-up, before it
-# signs any concordat; the Church need not exist. Any scope.
+# A council has said that a state can be separate from the Church (te_io_qu_close), as the one at the Vatican did in the
+# 1960s: a concordat stands under any law but State Atheism (te_io_ch_keeps), and costs and earns less
+# (te_io_ch_pact_cost), until a council says otherwise. A later start calls it too, in its set-up, before it signs any
+# concordat; the Church need not exist. Any scope.
 te_io_ch_hold_council = {
 	set_global_variable = { name = te_io_ch_council value = 1 }
+	set_global_variable = { name = te_io_qu_a_2 value = 1 }
 }
 te_io_ch_sign = {
 	set_variable = { name = te_io_ch_co value = year }

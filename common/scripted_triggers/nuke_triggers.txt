@@ -58,8 +58,14 @@ nuclear_program_entry_applies = {
 		# without the bomb as much as to those with it. Every pulse effect is a
 		# cheap no-op for a country that is neither armed, building nor in a
 		# crisis (nuclear_deterrence_effects.txt's header).
+		# world_first_nuclear_weapon: a start after 1945 sets it in history, and
+		# the taboo is founded only once its world is built, two days in
+		# (te_first_days_events.txt). In any other game the two come together.
 		AND = {
-			has_global_variable = nd_taboo
+			OR = {
+				has_global_variable = nd_taboo
+				has_global_variable = world_first_nuclear_weapon
+			}
 			NOT = { is_country_type = decentralized }
 		}
 	}
