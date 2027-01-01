@@ -76,7 +76,7 @@ What is in it:
 - **Country selection screen:** a paragraph about each of the 202 countries as it stood that day. A country new to the map needs one
   ([docs/country_intros_method.md](docs/country_intros_method.md)).
 - **Relations and embargoes:** who was on good or bad terms, and who kept sanctions on whom ([docs/ties_method.md](docs/ties_method.md)).
-- **AI limits:** the AI founds no unions such as Bharat or a Balkan Federation before 2046, and no regional ones such as the Atlantic
+- **AI limits:** the AI founds no unions such as a Balkan Federation before 2046, and no regional ones such as the Atlantic
   Union before 2036 (`te_start_date_triggers.txt`). `common/country_formation/` does the same for Scandinavia, Yugoslavia and
   Turkestan. The AI founds no power blocs before 2036 either, and `common/defines/` keeps members from leaving one over trifles.
   Players may found a bloc or a unified market at any time.
@@ -85,6 +85,7 @@ What is in it:
   Regional unions then ask for the main mod's ten years of partnership as well; the EU's years since 1993 count
   (`common/scripted_triggers/00_a_te_modern_start_union_triggers.txt`). India, Indonesia, China, the Balkans, Scandinavia and
   Yugoslavia wait for the year alone, and only for supporters: whoever holds enough of the land may form the country at once.
+  India, Indonesia and China themselves never see the main mod's formation of the same name: it would only swap the tag (BHT, IDN, CHI).
   The year is a choice, the one of the AI's other limits.
 - **Country selection screen:** `gui/multiplayer_lobby_types.gui` is vanilla's file without the Unique Journal Entries it lists under
   a country's description, which are the 1800s' (Russia's Emperor and Autocrat, for one). After a game patch, copy vanilla's

@@ -79,9 +79,9 @@ te_start_runs_organizations = {
 	always = no
 }
 
-# Any scope. Is a company that was founded after the campaign's start kept for its home country until the year it was really
-# founded (te_company_home_first, te_company_triggers.txt)? A start close to that year says yes, since history has had no time
-# to diverge. Here anyone who meets a company's conditions may found it.
+# Any scope. Is a real company kept for its home country until 1966, or until the year it was really founded if that is later
+# (te_company_home_first, te_company_triggers.txt)? A start close to those years says yes, since history has had no time to
+# diverge. Here anyone who meets a company's conditions may found it.
 te_start_keeps_companies_home = {
 	always = no
 }

@@ -1540,7 +1540,9 @@ te_mon_ro_fx_state = {
 # je_banking_cycle declares it (by the same banking_cycle_is_* triggers and
 # economic law), with the phase's crash risk.
 # Stable carries no modifier in any economy. The effect list is
-# [GetStaticModifier(...).GetDesc], so no figure is retyped here.
+# [GetStaticModifier(...).GetDesc], so no figure is retyped here. It is the
+# phase's push on the cycle; the cycle's effects on the economy slide with the
+# cycle value and are in banking_dash_phase_economy, under it in the hover.
 banking_dash_phase_effects = {
 	type = country
 	random_valid = no
@@ -1660,6 +1662,30 @@ banking_dash_phase_effects = {
 	text = {
 		trigger = { banking_cycle_is_frenzy = yes }
 		localization_key = banking_dash_phase_fx_frenzy
+	}
+}
+
+# What the cycle does to the economy now, in each economy's own figures
+# (te_banking_phase_values.txt, which je_banking_cycle declares).
+banking_dash_phase_economy = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { NOT = { has_variable = finance_cycle_value } }
+		localization_key = banking_dash_band_unknown
+	}
+	text = {
+		trigger = { has_law = law_type:law_command_economy }
+		localization_key = banking_dash_phase_econ_cmd
+	}
+	text = {
+		trigger = { has_law = law_type:law_cooperative_ownership }
+		localization_key = banking_dash_phase_econ_coop
+	}
+	text = {
+		trigger = { has_variable = finance_cycle_value }
+		localization_key = banking_dash_phase_econ_market
 	}
 }
 

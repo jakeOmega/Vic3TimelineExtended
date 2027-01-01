@@ -303,6 +303,7 @@ te_late_start_selfcheck_start = {
 		te_late_start_log_builders = yes
 		te_late_start_log_idle = yes
 		te_late_start_people_again = yes
+		te_late_start_colonial_peoples = yes
 		te_late_start_skills_again = yes
 		te_late_start_treasuries = yes
 		te_late_start_all_controls = yes
@@ -446,6 +447,7 @@ te_late_start_selfcheck_month = {
 			te_late_start_log_laws = yes
 			te_late_start_log_barracks = { WHEN = month }
 			te_late_start_check_ties = yes
+			te_late_start_check_colonial_peoples = yes
 			te_ls_check_zone_market = { WHEN = first_month }
 			te_late_start_check_war_damage_fades = yes
 			if = {
