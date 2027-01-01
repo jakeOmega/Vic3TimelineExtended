@@ -53,6 +53,12 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    Oil is known by country: `data/oil.csv` has what each pumped in 1946, no country pumps more, and those with more than
    they use sell up to six tenths of it (`OIL`: with more, the calculator has Venezuela's oil fall a third under base). Half of
    what exported oil earns doesn't count against the seller's own income, since foreign companies took it (`ABROAD`). `BARREL` is set so that America, two thirds of the world's oil, about covers its own use.
+   For America, Canada and Britain it is also known by field: `data/oil_fields.csv` has the barrels of each state (the Bureau of Mines'
+   Minerals Yearbook for 1947), a level for each 14,700 barrels a day (`RIG`). They have rigs nowhere else at the start, and only these
+   deposits are found. Left to the size of vanilla's deposits, California had no wells and the Dakotas had 24, half of Canada's stood in
+   Ontario, and Britain's stood in East Anglia and Lancashire instead of Trinidad and Brunei. A state with a rig has its whole deposit
+   found on the first day, so in test games S and T (to 1951) Ontario grew to 36 to 46 rigs and pumped 6 to 8.5% of the world's oil. The other countries still go by the
+   deposits; the Soviet Union's are as far off (Siberia has 20 levels, where nothing was pumped before the 1960s, and Baku 7).
    Rubber is known by state: `data/rubber.csv` has what each producer grew in 1946 (the International Rubber Study Group's
    figures), a level for each 10,250 tons (`KILOTONNES`), so that Malaya's 410,000 fill the 40 levels its state has room for.
    Nowhere else has any at the start, and growers sell all they don't use. Producers under 5,000 tons are left out, and
@@ -124,6 +130,10 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 8. **Power.** As a new game opens no power plant has run, so the game puts every building whose method needs electricity
    back on the first method of its group: in the fifth test game wood stood at 99% over its base price, small arms at 87%
    and explosives at 51% for want of it. `te_late_start_power_on` puts the methods back ten days in.
+   It goes by country only where every building of a kind there runs on electricity, and by state elsewhere. Until January 1, 2027 each
+   country's most used electric method went to all of them: 987 levels in 17 countries, planned for diesel, steam or hand work, among them 201 of Britain's
+   railways and 156 of America's motor works. In the save of April 1946 from game S 711 of them had switched. By the calculator
+   it cost America 1.5% and Britain 1.3% of what their buildings add, and gave Brazil 18% and France and Portugal 2%.
    A method given to a building that already runs it is listed twice, and the building then works, sells and employs twice over. In a
    save of the 2026 start, whose files began as copies of these, 738 of 743 town centers had one so, with about 8,100 workers a level
    instead of 4,000. So no history file sets a method any more, and every switch by script asks first (`te_late_start_run_on`). The town
