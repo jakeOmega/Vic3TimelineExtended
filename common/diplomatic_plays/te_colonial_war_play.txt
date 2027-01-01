@@ -5,12 +5,12 @@
 # chose to fight them (decolonization_events.70's Fight, or Blood in the
 # Colonies'), the day after they form (.71, decol_iw_open_war in
 # decolonization_war_effects.txt). Script-only, as vanilla dp_sepoy_mutiny is:
-# never in the lens, created at escalation 80 as that one is, so the war breaks
-# out in three weeks or so. The rebels' goal is te_colonial_independence; the
+# never in the lens. It is created as a war already (war = yes): with three
+# weeks to run, rebels who expected to lose backed down and the metropole won
+# unfought (North Borneo, 2027-01-01's 1946 game). The rebels' goal is te_colonial_independence; the
 # metropole's, added at the creation as its primary demand (vanilla's Ezo
-# republic shape), is te_colonial_reconquest. A side that backs down should
-# concede the other's primary demand (unverified in this mod; the self-check
-# reads it): the rebels, to be annexed back; the metropole, to let them go.
+# republic shape), is te_colonial_reconquest. A side that backs down (an older
+# build's play) concedes the other's primary demand.
 #
 # dp_te_colonial_war: the first build's shape (2026-10-24), the metropole's
 # play against the rebels with `war = yes` and escalation 100. In the owner's
