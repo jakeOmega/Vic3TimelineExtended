@@ -192,7 +192,7 @@ what they do in the game's systems. No event puts words in their mouths.
 - **China burns too little coal**, so its share of the world's emissions is too low, about a fifth instead of nearly a third.
 - **Natural gas isn't a good.** Gas plants burn coal in a cleaner way of their own.
 - **Most of the main mod's pages are ready on the first day**, among them your air war, your companies under Private Actors, Grand Monuments
-  and Nuclear Program. Cultural Hegemony's figures come on January 3, and companies choose their aims over the first year.
+  and Nuclear Program. Cultural Hegemony's figures come within ten days, and companies choose their aims over the first year.
 - **The first weeks are busy.** Governments, markets and prices need a month or two to settle. Give the world until March before you
   judge it.
 - **Hardly anyone has played it past April 2027**, the end of our longest test game. Expect surprises.

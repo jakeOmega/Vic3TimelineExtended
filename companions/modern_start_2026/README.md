@@ -71,7 +71,7 @@ What is in it:
 - **Disputes in motion** as events: Venezuela's claim on Guyana, the Nile dam, the treaty of Armenia and Azerbaijan,
   southern Yemen, the return to the Moon, and Bougainville
   ([docs/disputes_method.md](docs/disputes_method.md)).
-- **Ready on the first day:** pages that the main mod fills over the first weeks, such as the air war, Private Actors and Grand Monuments
+- **Ready on the first day:** the main mod fills its pages in the first ten days of any start; this one adds who owns monuments
   ([docs/day_one_method.md](docs/day_one_method.md)).
 - **Opening briefings:** a window on the first day that says where the player's country stands, for 15 countries and a general one
   ([docs/briefings_method.md](docs/briefings_method.md)).

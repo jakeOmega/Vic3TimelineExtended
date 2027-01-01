@@ -258,10 +258,11 @@ def monument_lines() -> list[str]:
                      f"SITE = STATE_{row['site']} SITE_TAG = {row['site_tag']} DEDICATION = {facts['dedication']} FORM = {facts['form']} "
                      f"SHARE = {'whole' if facts['form'] in WHOLE else 'piece'} LEVELS = {row['levels']} YEAR = {row['year']} "
                      f"BUILT = {facts['built']} }}")
-    lines += ["}", "", "# No scope, while history loads (te_modern_start_day_one.txt). Everyone who will own a monument, a dig or a trophy, or have one abroad.",
+    lines += ["}", "", "# No scope, while history loads. Everyone who will own a monument, a dig or a trophy, or have one abroad, so that Grand Monuments opens on",
+              "# the first day (je_grand_monuments.txt in the main mod, which takes the mark off two days in).",
               "te_modern_start_mark_monument_owners = {"]
     for tag in monument_owners():
-        lines.append(f"\tc:{tag} ?= {{ set_variable = te_modern_start_monument_mark set_variable = gm_com_offered }}")
+        lines.append(f"\tc:{tag} ?= {{ set_variable = gm_opens_with_monuments }}")
     return [*lines, "}", ""]
 
 

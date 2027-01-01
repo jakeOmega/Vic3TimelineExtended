@@ -65,8 +65,6 @@ KEEP: frozenset[str] = frozenset({
     # Sanctions that stand from the first day, and the clergy its towns hire after the opening census.
     "te_sx_lay",
     "te_ig_attraction_refresh",
-    # A company's Private Actors record, for a start that lists a player's companies on the first day.
-    "te_pa_make_record",
     # What a start date gives the members of a common currency (docs/systems/mod_systems/monetary_policy.md, "What a
     # start sets for a common currency").
     "te_mon_union_give_opt_out",
