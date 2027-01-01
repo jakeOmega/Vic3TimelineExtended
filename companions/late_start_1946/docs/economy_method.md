@@ -242,6 +242,28 @@ for each year they go on. That is a good deal beside £378M in January 1955 (gam
 (Maddison Project, [Our World in Data](https://ourworldindata.org/grapher/gdp-maddison-project-database)), and game T's grew about 106% and 150% at base prices. Before 1949 it does next to nothing,
 since the Soviet budget has no surplus then. The self-check `late_start_plan` and the monthly lines `TE_LATE_START plan:` say what it ordered.
 
+## British building licenses
+
+Until November 1954 nobody in Britain could put up more than a small building without a license under
+Defence Regulation 56A. From January 1954 a factory needed none for work of up to £25,000, where the limit had been £2,000
+([Hansard, November 30, 1953](https://api.parliament.uk/historic-hansard/commons/1953/nov/30/building-licensing-arrangements)), and the
+regulation was to be revoked on November 10 ([Hansard, November 2, 1954](https://api.parliament.uk/historic-hansard/commons/1954/nov/02/building-licensing-termination)).
+The game's Britain had nothing of the kind. Its government ordered no buildings at all in games S, T and U (the purchase it sets is 0 in every save read),
+and its investors bought 180 points of construction a week in April 1946, 1,170 in April 1949 (S), 1,640 in October 1950 and
+2,050 in April 1957 (T).
+
+`te_late_start_building_licenses` takes half of what goes into Britain's investment pool to the end of 1950, then fades to nothing in
+November 1954 (`te_ls_licenses.txt`). Investors spend a 24th of the pool a week, so they build half as much from about half a year
+on. The owner chose this (January 1, 2027) over dearer building in every start and over waiting for a test game.
+
+- **What it should do, an estimate, unplayed:** a quarter to a third less British building from 1946 to 1954, and about 10% less GDP in 1955.
+  That brings game U's £680M to about £610M, still well above the Soviet Union's £378M there; the plan and the reserves are the other part.
+- **The shape is a choice.** The real limits went up and down between 1945 and 1953, and the game's half to 1950 is a round figure.
+- **It covers the colonies too**, since a country has one pool.
+- **A way out:** it ends when Britain takes Laissez-Faire. The AI kept Interventionism to 1957 in game T.
+- It works through the main mod's `country_weekly_investment_pool_mult`, as the American one does, so it does nothing with the banking rule off.
+- The self-check `late_start_licenses` reads in January 1948 whether the pool holds less than it would without it.
+
 ## Tuning after a test
 
 Rich small countries come out poor in money, though their people live nearly as well as Americans do. At base prices

@@ -1464,6 +1464,19 @@ class SystemsTest(unittest.TestCase):
         self.assertLess(effects.index("remove_modifier = te_late_start_took_berlin"),
                         effects.index("add_modifier = { name = te_late_start_took_berlin months = 120 is_decaying = yes }"))
 
+    def test_british_building_licenses_end_in_november_1954(self):
+        """Whole to 1951, then fading over what is left of their months (docs/economy_method.md, "British building licenses")."""
+        history = (MOD / "common/history/countries/zz_te_late_start_licenses.txt").read_text(encoding="utf-8-sig")
+        effects = (MOD / "common/scripted_effects/te_ls_licenses.txt").read_text(encoding="utf-8-sig")
+        whole = int(re.search(r"te_late_start_building_licenses months = (\d+) \}", history)[1])
+        fading = int(re.search(r"te_late_start_building_licenses months = (\d+) is_decaying = yes", effects)[1])
+        november_1954 = (1954 - 1946) * 12 + 10
+        self.assertEqual(whole, november_1954)
+        self.assertIn("game_date >= 1951.1.1\n", effects)
+        self.assertEqual((1951 - 1946) * 12 + fading, november_1954)
+        self.assertLess(effects.rindex("remove_modifier = te_late_start_building_licenses"),
+                        effects.index("add_modifier = { name = te_late_start_building_licenses"))
+
     def test_rebellions_under_way_have_their_movement_and_land(self):
         """Each rebel movement is made on day one and seated in February, on land the country holds."""
         begun = re.findall(r"te_late_start_rebellion_of = \{ TAG = (\w+) CULTURE = (\w+) STATE = STATE_(\w+)", self.effects)
