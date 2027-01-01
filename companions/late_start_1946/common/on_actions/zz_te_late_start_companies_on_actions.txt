@@ -106,6 +106,10 @@ te_late_start_selfcheck_companies = {
 			debug_log = "TE_LATE_START company gone: FIN company_fiskars"
 		}
 		if = {
+			limit = { NOT = { c:FRA ?= { has_company = company_type:company_dassault_aviation } } }
+			debug_log = "TE_LATE_START company gone: FRA company_dassault_aviation"
+		}
+		if = {
 			limit = { NOT = { c:FRA ?= { has_company = company_type:company_michelin } } }
 			debug_log = "TE_LATE_START company gone: FRA company_michelin"
 		}
@@ -142,12 +146,20 @@ te_late_start_selfcheck_companies = {
 			debug_log = "TE_LATE_START company gone: GBR company_j_p_coats"
 		}
 		if = {
+			limit = { NOT = { c:GBR ?= { has_company = company_type:company_jardine_matheson } } }
+			debug_log = "TE_LATE_START company gone: GBR company_jardine_matheson"
+		}
+		if = {
 			limit = { NOT = { c:GBR ?= { has_company = company_type:company_rolls_royce } } }
 			debug_log = "TE_LATE_START company gone: GBR company_rolls_royce"
 		}
 		if = {
 			limit = { NOT = { c:GUK ?= { has_company = company_type:company_bayer } } }
 			debug_log = "TE_LATE_START company gone: GUK company_bayer"
+		}
+		if = {
+			limit = { NOT = { c:GUK ?= { has_company = company_type:company_thyssen } } }
+			debug_log = "TE_LATE_START company gone: GUK company_thyssen"
 		}
 		if = {
 			limit = { NOT = { c:GUK ?= { has_company = company_type:company_volkswagen } } }
@@ -194,6 +206,10 @@ te_late_start_selfcheck_companies = {
 			debug_log = "TE_LATE_START company gone: ITA company_pirelli"
 		}
 		if = {
+			limit = { NOT = { c:JAP ?= { has_company = company_type:company_ajinomoto } } }
+			debug_log = "TE_LATE_START company gone: JAP company_ajinomoto"
+		}
+		if = {
 			limit = { NOT = { c:JAP ?= { has_company = company_type:company_mitsubishi } } }
 			debug_log = "TE_LATE_START company gone: JAP company_mitsubishi"
 		}
@@ -204,6 +220,10 @@ te_late_start_selfcheck_companies = {
 		if = {
 			limit = { NOT = { c:JAP ?= { has_company = company_type:company_sumitomo } } }
 			debug_log = "TE_LATE_START company gone: JAP company_sumitomo"
+		}
+		if = {
+			limit = { NOT = { c:JAP ?= { has_company = company_type:company_toyota } } }
+			debug_log = "TE_LATE_START company gone: JAP company_toyota"
 		}
 		if = {
 			limit = { NOT = { c:JAP ?= { has_company = company_type:company_yasuda } } }
@@ -302,6 +322,10 @@ te_late_start_selfcheck_companies = {
 			debug_log = "TE_LATE_START company gone: SWE company_gotaverken"
 		}
 		if = {
+			limit = { NOT = { c:SWE ?= { has_company = company_type:company_ikea } } }
+			debug_log = "TE_LATE_START company gone: SWE company_ikea"
+		}
+		if = {
 			limit = { NOT = { c:SWE ?= { has_company = company_type:company_lkab } } }
 			debug_log = "TE_LATE_START company gone: SWE company_lkab"
 		}
@@ -332,6 +356,10 @@ te_late_start_selfcheck_companies = {
 		if = {
 			limit = { NOT = { c:USA ?= { has_company = company_type:company_general_electric } } }
 			debug_log = "TE_LATE_START company gone: USA company_general_electric"
+		}
+		if = {
+			limit = { NOT = { c:USA ?= { has_company = company_type:company_pfizer } } }
+			debug_log = "TE_LATE_START company gone: USA company_pfizer"
 		}
 		if = {
 			limit = { NOT = { c:USA ?= { has_company = company_type:company_standard_oil } } }
@@ -366,15 +394,15 @@ te_late_start_selfcheck_companies = {
 				c:DEN ?= { has_company = company_type:company_ap_moller }
 				c:EGY ?= { has_company = company_type:company_misr has_company = company_type:company_suez_company }
 				c:FIN ?= { has_company = company_type:company_fiskars }
-				c:FRA ?= { has_company = company_type:company_michelin has_company = company_type:company_mines_anzin has_company = company_type:company_renault has_company = company_type:company_saint_etienne has_company = company_type:company_schneider_creusot }
-				c:GBR ?= { has_company = company_type:company_armstrong_whitworth has_company = company_type:company_bolckow_vaughan has_company = company_type:company_bp has_company = company_type:company_j_p_coats has_company = company_type:company_rolls_royce }
-				c:GUK ?= { has_company = company_type:company_bayer has_company = company_type:company_volkswagen }
+				c:FRA ?= { has_company = company_type:company_dassault_aviation has_company = company_type:company_michelin has_company = company_type:company_mines_anzin has_company = company_type:company_renault has_company = company_type:company_saint_etienne has_company = company_type:company_schneider_creusot }
+				c:GBR ?= { has_company = company_type:company_armstrong_whitworth has_company = company_type:company_bolckow_vaughan has_company = company_type:company_bp has_company = company_type:company_j_p_coats has_company = company_type:company_jardine_matheson has_company = company_type:company_rolls_royce }
+				c:GUK ?= { has_company = company_type:company_bayer has_company = company_type:company_thyssen has_company = company_type:company_volkswagen }
 				c:GUS ?= { has_company = company_type:company_siemens_and_halske }
 				c:HND ?= { has_company = company_type:company_bengal_coal_company has_company = company_type:company_madura_mills has_company = company_type:company_tata }
 				c:HUN ?= { has_company = company_type:company_mav }
 				c:IRE ?= { has_company = company_type:company_guinness }
 				c:ITA ?= { has_company = company_type:company_ansaldo has_company = company_type:company_fiat has_company = company_type:company_ilva has_company = company_type:company_pirelli }
-				c:JAP ?= { has_company = company_type:company_mitsubishi has_company = company_type:company_mitsui has_company = company_type:company_sumitomo has_company = company_type:company_yasuda }
+				c:JAP ?= { has_company = company_type:company_ajinomoto has_company = company_type:company_mitsubishi has_company = company_type:company_mitsui has_company = company_type:company_sumitomo has_company = company_type:company_toyota has_company = company_type:company_yasuda }
 				c:MEX ?= { has_company = company_type:company_el_aguila has_company = company_type:company_fundidora_monterrey }
 				c:NET ?= { has_company = company_type:company_philips has_company = company_type:company_shell has_company = company_type:company_van_vlissingen_en_dudok_van_heel }
 				c:NOR ?= { has_company = company_type:company_norsk_hydro }
@@ -386,10 +414,10 @@ te_late_start_selfcheck_companies = {
 				c:RUS ?= { has_company = company_type:company_branobel has_company = company_type:company_izhevsk_arms_plant has_company = company_type:company_john_hughes has_company = company_type:company_putilov_company }
 				c:SAF ?= { has_company = company_type:company_de_beers }
 				c:SPA ?= { has_company = company_type:company_altos_hornos_de_vizcaya has_company = company_type:company_duro_y_compania has_company = company_type:company_secn }
-				c:SWE ?= { has_company = company_type:company_ericsson has_company = company_type:company_gotaverken has_company = company_type:company_lkab }
+				c:SWE ?= { has_company = company_type:company_ericsson has_company = company_type:company_gotaverken has_company = company_type:company_ikea has_company = company_type:company_lkab }
 				c:SWI ?= { has_company = company_type:company_maschinenfabrik_oerlikon has_company = company_type:company_roche }
 				c:TUR ?= { has_company = company_type:company_ottoman_tobacco_regie }
-				c:USA ?= { has_company = company_type:company_boeing has_company = company_type:company_dupont has_company = company_type:company_ford_motor has_company = company_type:company_general_electric has_company = company_type:company_standard_oil has_company = company_type:company_us_steel }
+				c:USA ?= { has_company = company_type:company_boeing has_company = company_type:company_dupont has_company = company_type:company_ford_motor has_company = company_type:company_general_electric has_company = company_type:company_pfizer has_company = company_type:company_standard_oil has_company = company_type:company_us_steel }
 				c:VNZ ?= { has_company = company_type:company_electricidad_de_caracas }
 				c:YUG ?= { has_company = company_type:company_zastava }
 			}

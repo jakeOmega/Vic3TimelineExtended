@@ -24,6 +24,7 @@ company_volkswagen = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_HANNOVER UNTIL = 1966.1.1 }
 		has_technology_researched = modern_automotive_technology
 	}
 	possible = {
@@ -96,6 +97,7 @@ company_toyota = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_TOKAI UNTIL = 1966.1.1 }
 		has_technology_researched = modern_automotive_technology
 	}
 	possible = {
@@ -173,6 +175,7 @@ company_samsung = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_SEOUL UNTIL = 1966.1.1 }
 		has_technology_researched = transistors
 	}
 	possible = {
@@ -245,6 +248,7 @@ company_hp = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_CALIFORNIA UNTIL = 1966.1.1 }
 		has_technology_researched = transistors
 	}
 	possible = {
@@ -317,6 +321,7 @@ company_sony = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_KANTO UNTIL = 1966.1.1 }
 		has_technology_researched = transistors
 	}
 	possible = {
@@ -387,6 +392,7 @@ company_ikea = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_GOTALAND UNTIL = 1966.1.1 }
 		has_technology_researched = marketing_research
 	}
 	possible = {
@@ -1903,6 +1909,7 @@ company_dassault_aviation = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_ILE_DE_FRANCE UNTIL = 1966.1.1 }
 		has_technology_researched = jet_engine_technology
 	}
 	possible = {
@@ -2268,6 +2275,7 @@ company_nintendo = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_KANSAI UNTIL = 1966.1.1 }
 		has_technology_researched = video_games
 	}
 	possible = {
@@ -2413,6 +2421,7 @@ company_saudi_aramco = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_NEJD UNTIL = 1966.1.1 }
 		has_technology_researched = transistors
 	}
 	possible = {
@@ -2480,7 +2489,7 @@ company_petrobras = {
 		always = yes
 	}
 	attainable = {
-		te_company_home_first = { HOME = STATE_RIO_DE_JANEIRO UNTIL = 1953.1.1 }
+		te_company_home_first = { HOME = STATE_RIO_DE_JANEIRO UNTIL = 1966.1.1 }
 		has_technology_researched = transistors
 	}
 	possible = {
@@ -2762,6 +2771,7 @@ company_roche = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_EAST_SWITZERLAND UNTIL = 1966.1.1 }
 		has_technology_researched = modern_pharmaceuticals
 	}
 	possible = {
@@ -2834,6 +2844,7 @@ company_pfizer = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_NEW_YORK UNTIL = 1966.1.1 }
 		has_technology_researched = modern_pharmaceuticals
 	}
 	possible = {
@@ -2916,6 +2927,7 @@ company_vale = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_MINAS_GERAIS UNTIL = 1966.1.1 }
 		has_technology_researched = modern_tools
 	}
 	possible = {
@@ -2998,6 +3010,7 @@ company_disney = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_CALIFORNIA UNTIL = 1966.1.1 }
 		has_technology_researched = mass_media
 	}
 	possible = {
@@ -3074,6 +3087,7 @@ company_universal = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_CALIFORNIA UNTIL = 1966.1.1 }
 		has_technology_researched = mass_media
 	}
 	possible = {
@@ -3299,7 +3313,7 @@ company_fanuc = {
 		always = yes
 	}
 	attainable = {
-		te_company_home_first = { HOME = STATE_HOKUSHINETSU UNTIL = 1956.1.1 }
+		te_company_home_first = { HOME = STATE_HOKUSHINETSU UNTIL = 1966.1.1 }
 		has_technology_researched = robotics
 	}
 	possible = {
@@ -3378,7 +3392,7 @@ company_eni = {
 		always = yes
 	}
 	attainable = {
-		te_company_home_first = { HOME = STATE_LAZIO UNTIL = 1953.1.1 }
+		te_company_home_first = { HOME = STATE_LAZIO UNTIL = 1966.1.1 }
 		has_technology_researched = modern_chemical_processes
 	}
 	possible = {
@@ -3452,7 +3466,7 @@ company_ferrari = {
 		always = yes
 	}
 	attainable = {
-		te_company_home_first = { HOME = STATE_EMILIA UNTIL = 1947.1.1 }
+		te_company_home_first = { HOME = STATE_EMILIA UNTIL = 1966.1.1 }
 		has_technology_researched = modern_automotive_technology
 	}
 	possible = {
@@ -3690,6 +3704,7 @@ company_bhp_group = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_VICTORIA UNTIL = 1966.1.1 }
 		has_technology_researched = modern_tools
 	}
 	possible = {
@@ -4594,6 +4609,7 @@ company_dupont = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_DELAWARE UNTIL = 1966.1.1 }
 		has_technology_researched = isoprene
 	}
 	possible = {
@@ -4666,6 +4682,7 @@ company_ig_farben = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_HESSE UNTIL = 1966.1.1 }
 		has_technology_researched = isoprene
 	}
 	possible = {
@@ -4739,6 +4756,7 @@ company_shell = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_HOLLAND UNTIL = 1966.1.1 }
 		has_technology_researched = isoprene
 	}
 	possible = {
@@ -4811,7 +4829,7 @@ company_jsr = {
 		always = yes
 	}
 	attainable = {
-		te_company_home_first = { HOME = STATE_KANTO UNTIL = 1957.1.1 }
+		te_company_home_first = { HOME = STATE_KANTO UNTIL = 1966.1.1 }
 		has_technology_researched = plastic_mass_production
 	}
 	possible = {
@@ -4959,6 +4977,7 @@ company_rolls_royce = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_MIDLANDS UNTIL = 1966.1.1 }
 		has_technology_researched = combustion_engine
 	}
 	possible = {
@@ -5025,6 +5044,7 @@ company_bp = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_HOME_COUNTIES UNTIL = 1966.1.1 }
 		has_technology_researched = fractional_distillation
 	}
 	possible = {
@@ -5091,6 +5111,7 @@ company_bayer = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_NORTH_RHINE UNTIL = 1966.1.1 }
 		has_technology_researched = aniline
 	}
 	possible = {
@@ -5156,6 +5177,7 @@ company_thyssen = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_RUHR UNTIL = 1966.1.1 }
 		has_technology_researched = steelworking
 	}
 	possible = {
@@ -5220,6 +5242,7 @@ company_boeing = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_WASHINGTON UNTIL = 1966.1.1 }
 		has_technology_researched = military_aviation
 	}
 	possible = {
@@ -5284,6 +5307,7 @@ company_renault = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_ILE_DE_FRANCE UNTIL = 1966.1.1 }
 		has_technology_researched = combustion_engine
 	}
 	possible = {
@@ -5347,6 +5371,7 @@ company_michelin = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_RHONE UNTIL = 1966.1.1 }
 		has_technology_researched = vulcanization
 	}
 	possible = {
@@ -5402,6 +5427,7 @@ company_pirelli = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_LOMBARDY UNTIL = 1966.1.1 }
 		has_technology_researched = vulcanization
 	}
 	possible = {
@@ -5466,6 +5492,7 @@ company_jardine_matheson = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_HOME_COUNTIES UNTIL = 1966.1.1 }
 		has_technology_researched = international_trade
 	}
 	possible = {
@@ -5622,6 +5649,7 @@ company_monsanto = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_MISSOURI UNTIL = 1966.1.1 }
 		has_technology_researched = biotechnology
 	}
 	possible = {
@@ -5694,6 +5722,7 @@ company_novo_nordisk = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_ZEALAND UNTIL = 1966.1.1 }
 		has_technology_researched = biotechnology
 	}
 	possible = {
@@ -5768,6 +5797,7 @@ company_ajinomoto = {
 		always = yes
 	}
 	attainable = {
+		te_company_home_first = { HOME = STATE_KANTO UNTIL = 1966.1.1 }
 		has_technology_researched = biotechnology
 	}
 	possible = {
