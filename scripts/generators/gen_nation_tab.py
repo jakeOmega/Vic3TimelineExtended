@@ -202,7 +202,7 @@ SECTIONS = {
         "te_io_mod_qu_*",
         *(f"te_io_mod_{part}{cause}" for cause in (1, 2, 3, 4, 6, 7, 8, 9, 10) for part in ("lg", "xlg", "t")),
         "te_io_mod_lgl", "te_io_mod_lg5", "te_io_mod_xlg5", "te_io_mod_pmb", "te_io_mod_pmh",
-        "te_io_mod_rcw", "te_io_mod_rcp", "te_io_mod_rch", "te_io_mod_rcg", "te_io_mod_rcs", "te_io_mod_rct",
+        "te_io_mod_rcw", "te_io_mod_rcp", "te_io_mod_rch", "te_io_mod_rcf", "te_io_mod_rcg", "te_io_mod_rcs", "te_io_mod_rct",
         "te_io_mod_rce1", "te_io_mod_rce2", "te_io_mod_rce3",
         *(f"te_io_mod_jp{work}" for work in range(1, 7)),
         "te_io_mod_int",

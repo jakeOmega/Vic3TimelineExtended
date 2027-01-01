@@ -823,6 +823,7 @@ te_ecw.12 = {
 			change_relations = { country = c:FRA value = 10 }
 		}
 		add_modifier = { name = te_ecw_dollars_well_spent months = 56 }
+		te_ls_world_note = { NOTE = plan KNOWS = te_ls_knows_of_plan }
 		ai_chance = {
 			base = 20
 			modifier = {
@@ -854,6 +855,7 @@ te_ecw.12 = {
 			change_relations = { country = c:FRA value = 10 }
 		}
 		add_modifier = { name = te_ecw_dollars_well_spent months = 56 }
+		te_ls_world_note = { NOTE = plan KNOWS = te_ls_knows_of_plan }
 		ai_chance = {
 			base = 4
 			modifier = {
@@ -880,6 +882,7 @@ te_ecw.12 = {
 			change_relations = { country = c:FRA value = 5 }
 		}
 		add_modifier = { name = te_ecw_taxpayers_spared months = 24 }
+		te_ls_world_note = { NOTE = plan KNOWS = te_ls_knows_of_plan }
 		ai_chance = { base = 2 }
 	}
 

@@ -187,10 +187,10 @@ class InstitutionLawTests(unittest.TestCase):
 
     def test_the_sizes(self):
         values = parse(VALUES)
-        # Level 1 of an institution: 1 for each 100,000 people in incorporated states, at least 10 (engine costs),
+        # Level 1 of an institution: 1 for each 100,000 people in incorporated states, at least 1 (the mod's define),
         # read from the figure vanilla's own AI strategy reads for an AI country.
         self.assertEqual(plain(field(values, "te_ai_new_institution_bureaucracy")),
-                         [["value", "cached_ai_incorporated_population"], ["divide", "100000"], ["min", "10"]])
+                         [["value", "cached_ai_incorporated_population"], ["divide", "100000"], ["min", "1"]])
         # The size is the owner's to tune; the rule is that it weighs against.
         self.assertLess(float(field(values, WEIGHT)), 0)
 

@@ -26,6 +26,7 @@ te_ecw_found_south_korea = {
 		te_ecw_seat_ruler = { WHO = te_late_start_SKO_syngman_rhee }
 		set_global_variable = { name = te_ecw_korea value = 2 }
 		te_ls_hear = { EVENT = te_ls_told.13 WHAT = news }
+		te_ls_world_note = { NOTE = south_korea KNOWS = te_ls_knows_of_south_korea }
 		trigger_event = { id = te_ecw.48 days = 220 popup = yes }
 		c:USA ?= { trigger_event = { id = te_ecw.50 days = 300 popup = yes } }
 	}
@@ -50,6 +51,7 @@ te_ecw_found_north_korea = {
 		trigger_event = { id = te_ls_north.2 days = 60 }
 		trigger_event = { id = te_ls_north.3 days = 365 }
 		te_ls_hear = { EVENT = te_ls_told.14 WHAT = news }
+		te_ls_world_note = { NOTE = north_korea KNOWS = te_ls_knows_of_north_korea }
 	}
 }
 
@@ -159,7 +161,11 @@ te_ecw_join_korean_war = {
 			}
 		}
 	}
-	root = { te_ecw_korea_take_side = { SIDE = $N$ } }
+	root = {
+		te_ecw_korea_take_side = { SIDE = $N$ }
+		save_scope_as = te_ls_joined
+	}
+	te_ls_world_note = { NOTE = joins_$SIDE$ KNOWS = te_ls_knows_of_joining }
 }
 
 # Any scope; called by the play as its war begins and by the monthly pulse
@@ -183,6 +189,7 @@ te_ecw_korea_war_begins = {
 		c:JAP ?= { te_ls_hear = { EVENT = te_ls_told.30 WHAT = japan } }
 		te_ecw_korea_tell_china = { TAG = CHI }
 		te_ecw_korea_tell_china = { TAG = PCN }
+		te_ls_world_tell = { EVENT = te_ls_told.30 KNOWS = te_ls_knows_of_korea }
 		debug_log = "TE_SELF_CHECK OK late_start_korea_war date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
@@ -298,6 +305,23 @@ te_ecw_korea_war_month = {
 				trigger_event = { id = te_ecw.57 days = 5 popup = yes }
 			}
 		}
+		# Any other China is asked whether or not the Americans came, since the war may reach the river from either side
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_ecw_sent_96 }
+				any_country = { te_ecw_other_china_can_join = yes }
+				OR = {
+					te_ecw_korea_months_now >= 3
+					c:NKO ?= { enemy_occupation >= 0.3 }
+					c:SKO ?= { enemy_occupation >= 0.5 }
+				}
+			}
+			set_global_variable = te_ecw_sent_96
+			random_country = {
+				limit = { te_ecw_other_china_can_join = yes }
+				trigger_event = { id = te_ecw.96 days = 5 popup = yes }
+			}
+		}
 		else_if = {
 			limit = {
 				NOT = { has_global_variable = te_ecw_korea_asked }
@@ -312,14 +336,7 @@ te_ecw_korea_war_month = {
 					}
 				}
 			}
-			set_global_variable = { name = te_ecw_korea_asked value = 1 days = 200 }
-			if = {
-				limit = { c:SKO ?= { enemy_occupation > c:NKO.enemy_occupation } }
-				c:SKO = { trigger_event = { id = te_ecw.58 days = 5 popup = yes } }
-			}
-			else = {
-				c:NKO ?= { trigger_event = { id = te_ecw.58 days = 5 popup = yes } }
-			}
+			te_ecw_korea_ask_the_loser = yes
 		}
 	}
 	# The two made peace, or one of them is gone, and none of our settlements did it
@@ -329,6 +346,18 @@ te_ecw_korea_war_month = {
 	}
 	else = {
 		set_global_variable = { name = te_ecw_korea value = 5 }
+	}
+}
+
+# Any scope, during the war: the Korea that has lost more of its land is asked whether it wants an armistice, and te_ecw.59 asks the other side
+te_ecw_korea_ask_the_loser = {
+	set_global_variable = { name = te_ecw_korea_asked value = 1 days = 200 }
+	if = {
+		limit = { c:SKO ?= { enemy_occupation > c:NKO.enemy_occupation } }
+		c:SKO = { trigger_event = { id = te_ecw.58 days = 5 popup = yes } }
+	}
+	else = {
+		c:NKO ?= { trigger_event = { id = te_ecw.58 days = 5 popup = yes } }
 	}
 }
 
@@ -494,5 +523,6 @@ te_ecw_korea_close = {
 		c:FRA ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
 		c:TUR ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
 	}
+	te_ls_world_tell = { EVENT = te_ls_world.7 KNOWS = te_ls_knows_of_korea_end }
 	debug_log = "TE_LATE_START Korea closed result=$RESULT$ months=[GetGlobalVariable('te_ecw_korea_months').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 }

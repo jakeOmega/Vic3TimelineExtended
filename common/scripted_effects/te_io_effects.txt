@@ -90,13 +90,15 @@
 #   te_io_tq   list: members whose embargo on another has been answered under rule 14
 #   te_io_w, te_io_wn    while a draft: the countries willing to join; te_io_wx, those of them the
 #              player leaves out
-# Only a companion mod sets the next four, on a draft, for an organization its start
+# Only a companion mod sets the next five, on a draft, for an organization its start
 # date has; none has them in this mod's own start, and what reads them tests first.
 #   te_io_l    list: the countries it is for, when te_io_b is 6
 #   te_io_sp   a seat's influence, the same for every member (te_io_price)
 #   te_io_rd   points more that a member answers a call to defend another (te_io_call_chance)
 #   te_io_hy   the year until which its founding members are held to it (te_io_held)
 #   te_io_fm   list: those founding members, written by te_io_activate
+#   te_io_sq_1 to te_io_sq_5   that standard is older than the campaign: who joins uses it already, and
+#              doesn't change over to it (te_io_catch_up_one)
 # ON A COUNTRY: te_io_v_<x>, what its seats give now, and te_io_a_<x>, what its
 # modifiers te_io_mod_<x> were last set to; te_io_o_<x>, the organization whose
 # bonus it has, which the rest of the mod asks after (te_io_triggers.txt); the list te_io_in, the
@@ -113,7 +115,9 @@
 # te_io_ec their number and te_io_ef the first.
 # On a member while a vote is open: te_io_aq, the organization whose motion it can ask others to
 # vote on, with te_io_aqm and te_io_aqs, the motion's kind and whom it is about, and te_io_aqr and te_io_aqv,
-# the rule it would change and to what, and te_io_aqn, the standard it would adopt, for texts. te_io_pg
+# the rule it would change and to what, and te_io_aqn, the standard it would adopt, for texts.
+# te_io_told, te_io_told_f, te_io_told_ns, te_io_told_nu and te_io_told_lg_f are its name (te_io_told_name), which a country
+# no player rules also carries for an open event, 120 days (te_io_ev_carry). te_io_pg
 # on whoever has ever promised a vote by treaty (te_io_pledged).
 # On whoever is attacked: te_io_pa (by whom), te_io_pc (list: the organizations that have
 # called their members), te_io_pn (list: those it sat in when the attack opened, which alone may) and, while it is asked about again, te_io_late.
@@ -2166,6 +2170,7 @@ te_io_ask_about = {
 	set_variable = { name = te_io_aqm value = scope:te_io_o.var:te_io_mt }  # REVIEWED 2026-12-28 (tooltip_walk_new): only while a motion stands
 	set_variable = { name = te_io_aqs value = scope:te_io_o.var:te_io_mw }  # REVIEWED 2026-12-28 (tooltip_walk_new): only while a motion stands
 	te_io_ask_rule = { O = te_io_o }
+	te_io_ask_named = { O = te_io_o }
 }
 # Which rule that motion would change, and to what, or which standard it would adopt. Scope: country.
 te_io_ask_rule = {
@@ -2179,6 +2184,20 @@ te_io_ask_rule = {
 		set_variable = { name = te_io_aqn value = scope:$O$.var:te_io_ms }
 	}
 }
+# What te_io_told_name reads for that organization's name. Scope: country.
+te_io_ask_named = {
+	set_variable = { name = te_io_told value = scope:$O$ }
+	set_variable = { name = te_io_told_f value = scope:$O$.var:te_io_f }
+	te_io_ask_name_part = { O = $O$ N = ns }
+	te_io_ask_name_part = { O = $O$ N = nu }
+	te_io_ask_name_part = { O = $O$ N = lg_f }
+}
+te_io_ask_name_part = {
+	if = {
+		limit = { scope:$O$ = { has_variable = te_io_$N$ } }
+		set_variable = { name = te_io_told_$N$ value = scope:$O$.var:te_io_$N$ }
+	}
+}
 te_io_ask_forget = {
 	remove_variable = te_io_aq
 	remove_variable = te_io_aqm
@@ -2186,6 +2205,11 @@ te_io_ask_forget = {
 	te_io_var_forget = { N = te_io_aqr }
 	te_io_var_forget = { N = te_io_aqv }
 	te_io_var_forget = { N = te_io_aqn }
+	te_io_var_forget = { N = te_io_told }
+	te_io_var_forget = { N = te_io_told_f }
+	te_io_var_forget = { N = te_io_told_ns }
+	te_io_var_forget = { N = te_io_told_nu }
+	te_io_var_forget = { N = te_io_told_lg_f }
 }
 # The vote it could ask about is over: another that is open, or none. Scope: organization,
 # saved as te_io_o, whose motion is gone.
@@ -2210,6 +2234,7 @@ te_io_ask_over = {
 					set_variable = { name = te_io_aqm value = scope:te_io_an.var:te_io_mt }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit asks for an open motion
 					set_variable = { name = te_io_aqs value = scope:te_io_an.var:te_io_mw }  # REVIEWED 2026-12-28 (tooltip_walk_new): the limit asks for an open motion
 					te_io_ask_rule = { O = te_io_an }
+					te_io_ask_named = { O = te_io_an }
 				}
 			}
 		}
@@ -2228,16 +2253,27 @@ te_io_ask_struck = {
 		}
 		te_io_vote = { L = $L$ N = $N$ }
 		scope:te_io_ab = {
+			te_io_ask_answered = yes
 			set_owes_obligation_to = { country = scope:te_io_c setting = yes }
 		}
 		scope:te_io_o = { te_io_motion_check = yes }
+	}
+}
+# The answer's notice names the organization as any other does, since the vote may end with it.
+# Scope: the asker.
+te_io_ask_answered = {
+	if = {
+		limit = { is_player = yes }
+		te_io_ev_set = yes
 	}
 }
 # It refused: nobody asks it again in this vote. Scope: the asker.
 te_io_ask_refused = {
 	if = {
 		limit = { te_io_ask_open = { C = target_country } }
-		var:te_io_aq = {
+		var:te_io_aq = { save_scope_as = te_io_o }
+		te_io_ask_answered = yes
+		scope:te_io_o = {
 			add_to_variable_list = { name = te_io_kd target = scope:target_country }
 		}
 	}
@@ -2704,6 +2740,7 @@ te_io_catch_up_one = {
 		limit = {
 			scope:te_io_o = {
 				has_variable = te_io_sd_$S$
+				NOT = { has_variable = te_io_sq_$S$ }  # REVIEWED 2027-01-01: only a start date sets it, as the 1946 one does
 				NOT = { var:te_io_so_$S$ ?= scope:te_io_c }
 			}
 		}
@@ -3603,6 +3640,7 @@ te_io_call_members = {
 		save_scope_as = te_io_c
 		if = {
 			limit = { is_player = yes }
+			te_io_ev_carry = yes
 			trigger_event = { id = te_io_events.2 }
 		}
 		else = {
@@ -4125,8 +4163,8 @@ te_io_teardown = {
 
 # ---- notices ----------------------------------------------------------------
 # What a notice says: its text reads the player's own variables, since no text
-# reaches a container by name. An event stays open while other notices come, so
-# event .2 names no organization. Scope: country, a player.
+# reaches a container by name. An event stays open while other notices come, so its
+# name is carried elsewhere (te_io_ev_carry). Scope: country, a player.
 te_io_ev_set = {
 	set_variable = { name = te_io_ev_nm value = scope:te_io_o.var:te_io_nm }
 	set_variable = { name = te_io_ev_f value = scope:te_io_o.var:te_io_f }
@@ -4151,6 +4189,30 @@ te_io_ev_set = {
 	te_io_ev_copy = { N = ch }
 	te_io_var_forget = { N = te_io_ev_vt }
 	te_io_ev_copy = { N = vt }
+}
+# The name of scope:te_io_o for an event's text, on a country no player rules, saved as
+# te_io_carrier: a notice, or another organization's event, would write over the player's own.
+te_io_ev_carry = {
+	random_country = {
+		limit = {
+			is_player = no
+			NOT = { has_variable = te_io_told }
+		}
+		save_scope_as = te_io_carrier
+		set_variable = { name = te_io_told value = scope:te_io_o days = 120 }
+		set_variable = { name = te_io_told_f value = scope:te_io_o.var:te_io_f days = 120 }
+		te_io_ev_carry_part = { N = ns }
+		te_io_ev_carry_part = { N = nu }
+		te_io_ev_carry_part = { N = lg_f }
+	}
+}
+te_io_ev_carry_part = {
+	if = {
+		limit = {
+			scope:te_io_o = { has_variable = te_io_$N$ }
+		}
+		set_variable = { name = te_io_told_$N$ value = scope:te_io_o.var:te_io_$N$ days = 120 }
+	}
 }
 te_io_ev_copy = {
 	if = {

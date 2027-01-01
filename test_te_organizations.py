@@ -152,7 +152,7 @@ class ModifierTest(unittest.TestCase):
         self.assertEqual(set(re.findall(r"^te_io_mod_(\w+) =", MODIFIERS, re.M)), set(self.PARTS) | {"grace", "gall", "pact", "gift", "lgc", "mystic", "poor"}
                          | {f"{part}{cause}" for part in ("lg", "xlg", "t") for cause in (1, 2, 3, 4, 6, 7, 8, 9, 10)} | {"lgl"}  # test_te_io_league.py
                          | {"lg5", "xlg5", "pmb", "pmh"}  # test_te_io_peace.py
-                         | {f"rc{part}" for part in ("w", "p", "h", "d", "g", "s", "t", "e1", "e2", "e3")}  # test_te_io_relief.py
+                         | {f"rc{part}" for part in ("w", "p", "h", "d", "g", "f", "s", "t", "e1", "e2", "e3")}  # test_te_io_relief.py
                          | {"jpd", *(f"jp{work}" for work in range(1, 7))}  # test_te_io_joint.py
                          | {"int"}  # test_te_io_intel.py
                          | {"sam", "sah", "sai", "saj", "sag", "sap", "sagx", "sapx", "sr_moon_landing", "sr_probe", "sr_mars_landing"})  # test_te_io_agency.py
@@ -240,9 +240,10 @@ class WordsTest(unittest.TestCase):
         world's standards, 10 in general. From 901
         on, the names of real organizations, which only a companion mod's start gives."""
         want = {100 * k + rg for k in PURPOSES for rg in PLACES} | {100 * k + 10 for k in PURPOSES}
-        want |= {306, 307, 308, 409, 501, *range(601, 613), 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110, *range(1201, 1206), 1209, 1210} | set(range(901, 916)) | {1000}
+        want |= {306, 307, 308, 409, 501, *range(601, 613), 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110, *range(1201, 1206), 1209, 1210} | set(range(901, 918)) | {1000}
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
+        self.assertEqual(self.codes("te_io_told_name", "te_io_nm"), want)
 
     def test_every_motion_has_words(self):
         self.assertEqual(set(re.findall(r"te_io_motion = \{ M = (\d) \}", EFFECTS + SGUIS)), set("1456789"))
@@ -256,7 +257,7 @@ class WordsTest(unittest.TestCase):
             self.assertIn(key, LOC)
 
     def test_a_notices_words_read_the_player_and_not_a_container(self):
-        for name in ("te_io_ev_name", "te_io_ev_what"):
+        for name in ("te_io_ev_name", "te_io_ev_what", "te_io_told_name"):
             for key in re.findall(r"localization_key = (\w+)", block(CUSTOM, name)):
                 self.assertNotIn("ScriptContainer", LOC[key], key)
 
@@ -442,6 +443,12 @@ class StandardsTest(unittest.TestCase):
         callers = re.findall(r"^(\w+) = \{(?:(?!^\}).)*?te_io_catch_up = yes", EFFECTS, re.M | re.S)
         self.assertEqual(set(callers), {"te_io_ask_in", "te_io_invite_accept", "te_io_motion_close"})
 
+    def test_a_standard_older_than_the_campaign_costs_a_newcomer_nothing(self):
+        """Only a companion mod's start marks one so. This mod never sets it."""
+        one = block(EFFECTS, "te_io_catch_up_one")
+        self.assertLess(one.index("NOT = { has_variable = te_io_sq_$S$ }"), one.index("te_io_change_over = yes"))
+        self.assertNotIn("name = te_io_sq_", EFFECTS)
+
     def test_the_teardown_takes_every_copy_off(self):
         body = block(EFFECTS, "te_io_teardown")
         for name in ("te_io_changing_over", "te_io_standard_bearer"):
@@ -560,6 +567,27 @@ class NamesTest(unittest.TestCase):
     def test_a_notice_is_told_every_part(self):
         told = set(re.findall(r"te_io_ev_copy = \{ N = (\w+) \}", block(EFFECTS, "te_io_ev_set")))
         self.assertEqual(told, {"np", "nb", "nl", "ns", "nu", "mr", "mv", "ms", "lg", "lg_f", "rck", "ch", "vt"})
+
+    def test_a_text_that_stays_open_reads_the_same_names(self):
+        """te_io_told_*: te_io_ev_*'s rows, read from the organization in the country's te_io_told."""
+        rows = lambda name: re.findall(r"trigger = \{ (.*?) \}\s+localization_key = (\w+)", block(CUSTOM, name))
+        for part in ("name", "body_t", "word_t", "adj_t", "of_t", "states_t"):
+            want = [(f"var:te_io_told ?= {{ {t.replace('te_io_ev_', 'te_io_')} }}", key.replace("te_io_ev_", "te_io_told_"))
+                    for t, key in rows(f"te_io_ev_{part}")]
+            self.assertEqual([r for r in rows(f"te_io_told_{part}") if r[0] != "always = yes"], want)
+        for key in [k for k in LOC if k.startswith("te_io_told_") and k != "te_io_told_nm_none"]:
+            want = LOC[key.replace("told", "ev")].replace("te_io_ev_", "te_io_told_").replace("GetPlayer", "ROOT.GetCountry")
+            self.assertEqual(LOC[key], want)
+            for var in re.findall(r"Var\('(\w+)'\)", LOC[key]):
+                self.assertIn(f"te_io_var_forget = {{ N = {var} }}", block(EFFECTS, "te_io_ask_forget"))
+
+    def test_every_text_about_one_organization_names_it(self):
+        for key in LOC:
+            if re.fullmatch(r"te_io_ask_vote_\w+_proposal_(notification|accepted|declined)_desc|te_io_events\.\d+\.d|te_io_ask_struck_\w+_tt", key):
+                self.assertRegex(LOC[key], r"GetCustom\('te_io_(told|ev)_name'\)", key)
+        sent = "\n".join(p.read_text(encoding="utf-8-sig") for p in sorted((ROOT / "common/scripted_effects").glob("te_io*.txt")))
+        for n in (2, 11, 15):
+            self.assertRegex(sent, rf"te_io_ev_carry = yes\s+trigger_event = \{{ id = te_io_events\.{n} \}}")
 
     def test_the_buttons_match_their_codes(self):
         """Every form, body, place and emblem the window offers, and an art file for each emblem."""

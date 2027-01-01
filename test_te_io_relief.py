@@ -14,7 +14,7 @@ IO_VALUES = code("common/script_values/te_io_values.txt")
 AIR_VALUES = code("common/script_values/te_air_war_values.txt")
 AIR_EFFECTS = code("common/scripted_effects/te_air_war_effects.txt")
 
-PARTS = ("rcw", "rcp", "rch", "rcd", "rcg", "rcs", "rct", "rce1", "rce2", "rce3")
+PARTS = ("rcw", "rcp", "rch", "rcd", "rcg", "rcf", "rcs", "rct", "rce1", "rce2", "rce3")
 KEPT = {"traditional_rules_of_war": 1, "war_crimes_forbidden": 2, "humanitarian_regulations": 3, "limited_war": 3}
 
 
@@ -56,6 +56,35 @@ class SeatTest(unittest.TestCase):
         # A vote on a seat asks how a member fights before it asks whom.
         ties = block(IO_VALUES, "te_io_op_ties")
         self.assertLess(ties.index("te_io_is_relief = yes"), ties.index("any_in_list = { variable = te_io_m has_war_with"))
+
+
+class ForgivenessTest(unittest.TestCase):
+    def test_it_needs_no_open_appeal(self):
+        seat = flat(block(EFFECTS, "te_io_rc_seat"))
+        self.assertIn("if = { limit = { te_io_brought = no } set_variable = { name = te_io_v_rcf value = te_io_rc_mercy } }", seat)
+
+    def test_double_between_appeals_and_nothing_during_them_earns_nothing(self):
+        mercy = flat(block(VALUES, "te_io_rc_mercy"))
+        self.assertTrue(mercy.startswith("value = te_io_rc_giving "))    # an AI's cut for debt is in it
+        self.assertIn("limit = { has_variable = te_io_rcj te_io_rc_gives = no } max = te_io_rc_record", mercy)
+        # Each month of an appeal is noted once the AI has chosen, a month of nothing too.
+        send = flat(block(EFFECTS, "te_io_rc_send"))
+        self.assertLess(send.index("te_io_rc_ai_gives = yes"), send.index("te_io_rc_note = yes"))
+        self.assertIn("limit = { te_io_brought = no NOT = { this = scope:te_io_rc_to } } te_io_rc_note = yes", send)
+        # A new appeal starts a new record, before its first month is noted.
+        appeal, gone = flat(block(EFFECTS, "te_io_rc_appeal")), block(EFFECTS, "te_io_rc_teardown")
+        for part in ("rcq", "rcj"):
+            self.assertLess(appeal.index(f"te_io_var_forget = {{ N = te_io_{part} }}"), appeal.index("te_io_rc_send = yes"))
+            self.assertIn(f"te_io_var_forget = {{ N = te_io_{part} }}", gone)
+
+    def test_the_words_give_the_real_figures(self):
+        unit = figure("te_io_mod_rcf", "country_infamy_decay_mult") * 100
+        self.assertIn("limit = { te_io_rc_level <= 0 } multiply = 0.5", flat(block(VALUES, "te_io_rc_mercy")))
+        self.assertIn(f"multiply = {unit:g}", block(VALUES, "te_io_rc_show_mercy"))
+        for button, times in (("share", 1), ("double", 2)):
+            full = unit * times
+            self.assertIn(f"decays #positive_value {full:g}%#! faster, or #positive_value {full / 2:g}%#! under", LOC[f"te_io_rc_btn_{button}_tt"])
+            self.assertIn(f"{full:g}%#!", LOC["te_io_gives_7"])
 
 
 class ConventionTest(unittest.TestCase):

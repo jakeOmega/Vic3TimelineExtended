@@ -399,6 +399,7 @@ te_late_start.4 = {
 		}
 		add_modifier = { name = te_late_start_order_in_india months = 36 }
 		te_ls_tell = { TAG = HND EVENT = te_ls_told.7 WHAT = dominion }
+		te_ls_world_note = { NOTE = india_whole KNOWS = te_ls_knows_of_partition }
 		ai_chance = {
 			base = 2
 			modifier = {
@@ -422,6 +423,7 @@ te_late_start.4 = {
 		}
 		add_modifier = { name = te_late_start_order_in_india months = 18 }
 		te_ls_tell = { TAG = HND EVENT = te_ls_told.7 WHAT = groups }
+		te_ls_world_note = { NOTE = india_whole KNOWS = te_ls_knows_of_partition }
 		ai_chance = { base = 30 }
 	}
 
@@ -963,6 +965,7 @@ te_late_start.9 = {
 		}
 		te_ls_tell = { TAG = IDN EVENT = te_ls_told.9 WHAT = handed }
 		te_ls_tell = { TAG = DEI EVENT = te_ls_told.10 WHAT = news }
+		te_ls_world_note = { NOTE = indies KNOWS = te_ls_knows_of_indies }
 		ai_chance = {
 			base = 20
 			modifier = {
@@ -1004,6 +1007,7 @@ te_late_start.9 = {
 			te_ls_hand_over_the_debt = yes
 		}
 		te_ls_tell = { TAG = IDN EVENT = te_ls_told.9 WHAT = whole }
+		te_ls_world_note = { NOTE = indies KNOWS = te_ls_knows_of_indies }
 		ai_chance = {
 			base = 3
 			modifier = {
@@ -1286,6 +1290,7 @@ te_late_start.13 = {
 				identity = identity_military_treaty_organization
 				principle = principle_defensive_cooperation_3 # the first tier that lets a member call the others in
 			}
+			te_ls_world_note = { NOTE = nato KNOWS = te_ls_knows_of_nato }
 		}
 		trigger_event = { id = te_late_start.14 days = 1 }
 	}

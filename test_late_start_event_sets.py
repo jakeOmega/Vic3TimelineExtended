@@ -18,6 +18,9 @@ APART = {
 # The answer that had no price, or no reason to give it, before the review of December 27, 2026, and what it brings now.
 # docs/*_method.md say why
 WEIGHED = {
+    "te_ecw.96": {"a": ["te_ecw_divisions_in_korea", "ig_trade_unions", "c:NKO value = -60"], "b": ["c:SKO value = -20", "c:USA value = -15"],
+                  "c": ["ig_armed_forces", "add_treasury"], "e": ["add_treasury", "c:SKO value = -40"],
+                  "g": ["te_ecw_divisions_in_korea", "ig_landowners", "c:USA value = -60"]},
     "te_thaw46.1": {"a": ["te_thaw46_speech_read", "ig_trade_unions", "add_cohesion_number = -5"], "c": ["ig_intelligentsia", "add_radicals"]},
     "te_thaw46.3": {"a": ["te_thaw46_ask_moscow", "TAG = RUS VALUE = -40"], "c": ["add_radicals", "te_thaw46_council_men_sent_home"]},
     "te_thaw46.4": {"a": ["change_infamy = 8", "te_thaw46_after_budapest"], "b": ["add_cohesion_number = -12", "ig_armed_forces"], "c": ["add_cohesion_number = -4", "ig_armed_forces"]},
@@ -57,6 +60,9 @@ WEIGHED = {
     "te_ls_orgs.2": {"b": ["change_relations"]},
     "te_ls_orgs.5": {"b": ["change_relations"]},
     "te_ls_orgs.7": {"b": ["ig_industrialists", "change_relations"]},
+    "te_ls_orgs.9": {"b": ["te_ls_orgs_lend_south = yes"], "c": ["te_ls_orgs_free_hand", "change_relations = { country = ROOT value = -10 }"]},
+    "te_ls_orgs.11": {"b": ["change_relations = { country = ROOT value = -10 }", "te_ls_orgs_old_dominion"]},
+    "te_ls_orgs.13": {"b": ["change_relations = { country = ROOT value = -5 }"]},
     "te_ls_india.1": {"a": ["ig_petty_bourgeoisie", "ig_rural_folk"], "b": ["ig_intelligentsia", "ig_petty_bourgeoisie"], "c": ["ig_devout", "te_ls_india_league_marches"]},
     "te_ls_india.2": {"a": ["ig_intelligentsia"], "b": ["te_ls_india_refuses", "add_radicals"]},
     "te_ls_indonesia.1": {"a": ["ig_petty_bourgeoisie", "ig_devout"], "b": ["ig_intelligentsia", "ig_trade_unions", "change_relations"], "c": ["ig_intelligentsia"]},
@@ -315,13 +321,15 @@ class EventSetsTest(unittest.TestCase):
         self.assertLess(keep.index("id = te_ls_indonesia.3 "), keep.index("te_late_start_ask_once_more = { WHAT = indies SENT = te_late_start_sent_9 }"))
 
     def test_a_country_changed_by_another_ones_choice_is_told(self):
-        """te_ls_told.1 to .30: each is sent, each text can be reached, and none of them does anything or can be dropped."""
+        """te_ls_told.1 to .32: each is sent, each text can be reached, and none of them does anything or can be dropped."""
         script = "\n".join(read(p) for folder in ("events", "common/scripted_effects") for p in sorted((MOD / folder).glob("*.txt")))
         told = {name: body for name, body in self.events.items() if name.startswith("te_ls_told.")}
-        self.assertEqual({f"te_ls_told.{n}" for n in range(1, 31)}, set(told))
+        self.assertEqual({f"te_ls_told.{n}" for n in range(1, 33)}, set(told))
         sent = {}
         for event, what in re.findall(r"te_ls_(?:tell|hear|tell_the_protected) = \{(?: TAG = \w+)? EVENT = (te_ls_told\.\d+) WHAT = (\w+) \}", script):
             sent.setdefault(event, set()).add(what)
+        for event in re.findall(r"te_ls_world_tell = \{ EVENT = (te_ls_told\.\d+) KNOWS", script):
+            sent.setdefault(event, set()).add("world")
         for event in re.findall(r"te_ls_play_on_as_told = \{ TAG = \w+ EVENT = (te_ls_told\.\d+) \}", script):
             sent.setdefault(event, set())
         self.assertEqual(set(told), set(sent))
@@ -353,6 +361,57 @@ class EventSetsTest(unittest.TestCase):
         sent |= set(re.findall(r"te_ls_notice = \{ TAG = \w+ NOTE = (\w+) \}", read(MOD / "common/scripted_effects/te_thaw46_effects.txt")))
         sent |= set(re.findall(r"post_notification = te_ls_note_(\w+)", read(MOD / "common/scripted_effects/te_ls_standing.txt")))
         self.assertEqual(notes, sent)
+
+    def test_the_world_hears_of_the_largest_events(self):
+        """te_ls_world: every event and notice has its text and is sent, and nobody hears of one and the same thing twice."""
+        script = {p.name: read(p) for folder in ("events", "common/scripted_effects") for p in sorted((MOD / folder).glob("*.txt"))}
+        every = "\n".join(script.values())
+        text = read(MOD / "localization/english/te_ls_world_l_english.yml")
+        helpers = {name: body for name, body in re.findall(r"^(te_ls_world_\w+) = \{\n(.*?)^\}", script["te_ls_world.txt"], re.M | re.S)}
+        for name in ("te_ls_world_tell", "te_ls_world_note"):
+            self.assertIn("is_player = yes\n\t\t\t\tNOT = { $KNOWS$ = yes }", helpers[name])
+        knows = {}
+        for name, body in re.findall(r"^(te_ls_knows_of_\w+) = \{\n(.*?)^\}", read(MOD / "common/scripted_triggers/te_ls_world.txt"), re.M | re.S):
+            knows[name] = set(re.findall(r"c:(\w+) \?= this", body))
+        calls = re.findall(r"te_ls_world_\w+ = \{[^}]*KNOWS = (te_ls_\w+) \}", every)
+        self.assertEqual(set(knows) - {"te_ls_knows_of_the_sudan"}, set(calls))
+
+        notes = set(re.findall(r"^te_ls_note_world_(\w+) = \{", read(MOD / "common/messages/te_ls_world_messages.txt"), re.M))
+        sent = {note for call in re.findall(r"te_ls_world_note = \{ NOTE = (\S+) ", every)
+                for note in ([call.replace("$SIDE$", side) for side in ("NKO", "SKO")] if "$" in call else [call])}
+        self.assertEqual(notes, sent | {"new_country"})
+        for note in sorted(notes):
+            for part in ("name", "desc", "tooltip"):
+                self.assertIn(f"\n notification_te_ls_note_world_{note}_{part}:0 ", text)
+
+        events = {name: body for name, body in self.events.items() if name.startswith("te_ls_world.")}
+        self.assertEqual(set(events), set(re.findall(r"te_ls_world_tell = \{ EVENT = (te_ls_world\.\d+) ", every)))
+        for event, body in events.items():
+            with self.subTest(event):
+                self.assertNotIn("\n\ttrigger = {", body, "false on the day it is sent, it would be dropped")
+                self.assertEqual(1, body.count("default_option = yes"))
+                self.assertNotRegex(body, r"\n\t\t(?:change_|add_|set_|remove_)", "it only tells")
+
+        # Whoever gets a notice or an event from the same block isn't told a second time
+        blocks = [b for s in script.values() for b in re.findall(r"^(?:\toption|\w+) = \{\n.*?^\t?\}", s, re.M | re.S)]
+        checked = 0
+        for block in blocks:
+            for call in re.findall(r"te_ls_world_\w+ = \{[^}]*KNOWS = (te_ls_knows_of_\w+) \}", block):
+                told = set(re.findall(r"te_ls_(?:tell|notice) = \{ TAG = (\w+) ", block))
+                told |= set(re.findall(r"c:(\w+) \??= \{ (?:te_ls_hear|trigger_event = \{ id = \S+ days = \d+ popup)", block))
+                # te_thaw46_brigade_lands draws one of two, and Moscow is told of one of them
+                self.assertLessEqual(told - ({"RUS"} if call.endswith("the_landing_lost") else set()), knows[call], f"{call}: {block[:60]}")
+                checked += bool(told)
+        self.assertGreater(checked, 15)
+
+    def test_every_war_that_the_world_hears_of_ends(self):
+        """A player who was told that a war began is told how it ended."""
+        every = "\n".join(read(p) for p in sorted((MOD / "common/scripted_effects").glob("*.txt")))
+        for begins, ends in (("te_ls_told.30", "te_ls_world.7"), ("te_ls_told.31", "te_ls_world.8"), ("te_ls_told.32", "te_ls_world.9"),
+                             ("te_ls_world.1", "te_ls_world.2"), ("te_ls_world.3", "te_ls_world.4"), ("te_ls_world.5", "te_ls_world.6"),
+                             ("te_ls_world.10", "te_ls_world.11")):
+            self.assertIn(f"te_ls_world_tell = {{ EVENT = {begins} ", every)
+            self.assertIn(f"te_ls_world_tell = {{ EVENT = {ends} ", every)
 
     def test_whoever_plays_a_country_that_is_annexed_plays_on(self):
         """An option that annexes a country by event first moves its player to the country that takes it in."""

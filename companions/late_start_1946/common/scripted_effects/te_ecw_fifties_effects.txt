@@ -211,6 +211,7 @@ te_ecw_take_the_oil = {
 		}
 		else = { debug_log = "TE_LATE_START Khuzestan has over 24 levels of wells, so its owners keep them" }
 	}
+	te_ls_world_note = { NOTE = abadan KNOWS = te_ls_knows_of_abadan }
 }
 
 # Any scope: no tanker will load at Abadan, and the entry opens for both
@@ -254,6 +255,14 @@ te_ecw_settle_oil = {
 		c:PER ?= { add_modifier = { name = te_ecw_consortium months = 120 } }
 		c:GBR ?= { add_modifier = { name = te_ecw_consortium_share months = 120 } }
 		c:USA ?= { add_modifier = { name = te_ecw_consortium_share months = 120 } }
+	}
+	# The third way is the coup, which has a notice of its own (te_ecw.76)
+	if = {
+		limit = {
+			has_global_variable = te_ecw_oil_taken
+			NOT = { global_var:te_ecw_oil_result ?= 3 }
+		}
+		te_ls_world_note = { NOTE = abadan_settled KNOWS = te_ls_knows_of_abadan_settled }
 	}
 	debug_log = "TE_LATE_START Iran's oil settled result=$RESULT$ date=[TimeKeeper.GetCurrentDate.GetString]"
 }
@@ -436,6 +445,7 @@ te_ecw_heirs_news = {
 		# March 5 to June 17, 1953
 		trigger_event = { id = te_ecw.81 days = 100 popup = yes }
 	}
+	te_ls_world_note = { NOTE = stalin KNOWS = te_ls_knows_of_stalin }
 }
 
 # Any scope, each month
