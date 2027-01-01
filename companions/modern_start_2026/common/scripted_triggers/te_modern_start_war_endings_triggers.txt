@@ -1,0 +1,13 @@
+﻿# Scope: a country. Is its war support at least $LEVEL$ in every war it fights? No script value holds the number, so
+# te_modern_start_war_support counts these
+te_modern_start_war_support_from = {
+	save_temporary_scope_as = te_modern_start_war_support_of
+	NOT = {
+		any_scope_war = {
+			has_war_support = {
+				target = scope:te_modern_start_war_support_of
+				value < $LEVEL$
+			}
+		}
+	}
+}

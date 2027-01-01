@@ -1,0 +1,11 @@
+﻿# The 2026 start: the AI's plans against countries it has no quarrel with, dropped in the first days. Hidden
+namespace = te_modern_start_quarrels
+
+te_modern_start_quarrels.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_drop_unfounded_plans = yes
+	}
+}
