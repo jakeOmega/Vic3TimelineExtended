@@ -1865,7 +1865,8 @@ class WindowWidthTest(unittest.TestCase):
         self.assertEqual(2 * 140 + 4, 284)
         for key in ("te_pa_ord_follow_btn", "te_pa_ord_exempt_btn"):
             self.fits(key, 132)
-        for key in ("te_pa_page_ord_follow", "te_pa_page_ord_exempt"):
+        # all three: with the posture set by hand neither button is pressed, so the label alone says what is in force
+        for key in ("te_pa_page_ord_follow", "te_pa_page_ord_exempt", "te_pa_page_ord_hand"):
             with self.subTest(key=key):
                 shown = self.budget.shown(key)
                 # at its smallest, 15 of the row's 17
