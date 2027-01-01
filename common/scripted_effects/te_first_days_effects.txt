@@ -1,0 +1,267 @@
+﻿# A game's first days (docs/systems/mod_systems/first_days.md; the calls are events/te_first_days_events.txt).
+# What a monthly pulse would show a month late, without the month's own steps: nothing here moves a clock, raids, earns
+# or takes a turn. Every step asks whether it is still wanted, so a pulse that came first leaves it nothing to do.
+
+# ROOT and scope: a player's country, on the first day and again two and ten days in, as its figures settle.
+te_first_days_player = {
+	# Private Actors: a record for each firm, as te_pa_monthly makes them (test_first_days.py keeps the two alike).
+	# The version is set with them, or the first month would take their lists for an older mod's.
+	if = {
+		limit = {
+			te_pa_on = yes
+			is_country_alive = yes
+			exists = market
+		}
+		save_scope_as = te_pa_home
+		if = {
+			limit = { NOT = { has_variable = te_pa_gen_ver } }
+			set_variable = { name = te_pa_gen_ver value = te_pa_gen_version }
+		}
+		every_company = {
+			limit = {
+				NOT = { has_variable = te_pa_init }
+				te_pa_gen_excluded_type = no
+			}
+			te_pa_make_record = yes
+		}
+	}
+	# Strategic Air War: the default orders (te_aw_month's) and the page. No raid, no wing formed.
+	if = {
+		limit = {
+			te_air_war_on = yes
+			te_aw_has_bases = yes
+		}
+		save_scope_as = te_aw_a
+		if = {
+			limit = { NOT = { has_variable = te_aw_share_1 } }
+			te_aw_set_split = { ALL = 1 IND = 25 RAIL = 10 CITY = 0 }
+		}
+		set_variable = te_aw_in
+		if = {
+			limit = { is_at_war = yes }
+			te_aw_war_changed = yes
+		}
+		else = {
+			te_aw_note_panel = yes
+		}
+	}
+	# Cultural Hegemony: our figures once the first census is taken, without the month's Soft Power. The first
+	# day's share of 0 is no earlier month to compare with.
+	if = {
+		limit = {
+			te_cultural_hegemony_on = yes
+			has_global_variable = ch_census_own_raw
+		}
+		if = {
+			limit = { has_variable = ch_total }
+			remove_variable = ch_total
+		}
+		set_variable = ch_first_figures
+		ch_monthly_country_update = yes
+		remove_variable = ch_first_figures
+	}
+	# The journal maps' viewer, after the air war's entry, whose map it draws (te_jmap_monthly_viewer's condition).
+	if = {
+		limit = {
+			OR = {
+				NOT = { global_var:te_jmap_viewer ?= { is_player = yes } }
+				global_var:te_jmap_viewer ?= this
+			}
+		}
+		te_jmap_note_viewer = yes
+	}
+}
+
+# Scope: a country, every one's call; the first of the day does the work for the world. Two and ten days in.
+te_first_days_world = {
+	if = {
+		limit = { NOT = { has_global_variable = te_first_days_ran } }
+		set_global_variable = { name = te_first_days_ran value = yes days = 4 }
+		# The nuclear taboo of a start after the first bomb.
+		if = {
+			limit = {
+				has_game_rule = nuclear_weapons_enabled
+				has_global_variable = world_first_nuclear_weapon
+				NOT = { has_global_variable = nd_taboo }
+			}
+			nd_taboo_monthly_update = yes
+		}
+		# The United Nations of a start that opens with one: its figures, without the month's step.
+		if = {
+			limit = {
+				te_united_nations_on = yes
+				has_global_variable = un_founded
+				has_global_variable = un_authority
+				NOT = { has_global_variable = un_authority_target }
+			}
+			set_global_variable = un_first_figures
+			un_authority_monthly_update = yes
+			remove_global_variable = un_first_figures
+		}
+		# The cultural census, which waits for living standards to read.
+		if = {
+			limit = {
+				te_cultural_hegemony_on = yes
+				NOT = { has_global_variable = ch_ldr_lock }
+			}
+			ch_yearly_global_update = yes
+		}
+		te_first_days_opening_checks = yes
+	}
+}
+
+# Scope: a country, ten days in: as above, the first does it for the world.
+te_first_days_late_world = {
+	if = {
+		limit = { NOT = { has_global_variable = te_first_days_late_ran } }
+		set_global_variable = { name = te_first_days_late_ran value = yes days = 4 }
+		# The luminaries of a start that placed none of its own, then everyone's place.
+		if = {
+			limit = { te_lum_on = yes }
+			if = {
+				limit = { NOT = { has_global_variable = te_lum_started } }
+				te_lum_world_start = yes
+			}
+			te_lum_world_figures = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_selfcheck_first_days_census }
+				te_cultural_hegemony_on = yes
+			}
+			set_global_variable = { name = te_selfcheck_first_days_census value = yes }
+			if = {
+				limit = {
+					NOT = {
+						AND = {
+							has_global_variable = ch_census_own_raw
+							has_global_variable = ch_cached_sol_avg
+							global_var:ch_cached_sol_avg > 0
+						}
+					}
+				}
+				debug_log = "TE_SELF_CHECK BROKEN first_days_census (ten days in there is no census, or it took living standards as 0) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK OK first_days_census (the first census counted living standards) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}
+
+# ROOT and scope: country. Two and ten days in.
+te_first_days_country = {
+	# The judiciary's first score and its effects.
+	if = {
+		limit = { NOT = { has_variable = te_jud_seeded } }
+		te_jud_seed = yes
+		if = {
+			limit = { has_variable = te_jud_seeded }
+			te_jud_refresh = yes
+		}
+	}
+	# A founding member's standing in the United Nations.
+	if = {
+		limit = {
+			te_united_nations_on = yes
+			has_global_variable = un_founded
+			je:je_united_nations ?= { has_modifier = un_member_modifier }
+		}
+		un_standing_seed = yes
+	}
+	# History's mark has opened Grand Monuments; what we own keeps it open from here.
+	if = {
+		limit = { has_variable = gm_opens_with_monuments }
+		remove_variable = gm_opens_with_monuments
+	}
+}
+
+# ROOT and scope: country, ten days in. A firm recorded before the first weekly budget was given Funds of 0, for a
+# year's retained earnings read 0 then.
+te_first_days_funds = {
+	if = {
+		limit = {
+			te_pa_on = yes
+			is_country_alive = yes
+			exists = market
+		}
+		save_scope_as = te_pa_home
+		every_company = {
+			limit = {
+				has_variable = te_pa_init
+				var:te_pa_turns ?= 0
+				var:te_pa_funds ?= 0
+			}
+			set_variable = { name = te_pa_levels value = te_pa_owned_levels_ladder }
+			te_pa_income = { AMOUNT = te_pa_funds_starting SRC = other }
+			te_pa_row_sync = yes
+		}
+	}
+}
+
+# ROOT and scope: a player's country, ten days in, once the markets have traded a week.
+te_first_days_late_player = {
+	if = {
+		limit = {
+			te_lum_on = yes
+			has_global_variable_list = te_lum_all
+			NOT = { is_country_type = decentralized }
+			any_in_global_list = {
+				variable = te_lum_all
+				owner ?= root
+			}
+		}
+		te_lum_country_figures = yes
+	}
+	every_market = {
+		update_market_trade_partners = yes
+	}
+}
+
+# Self-checks, once a game, two days in and before the marks come off (docs/testing/first-days-playtest.md).
+te_first_days_opening_checks = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_selfcheck_first_days_monuments }
+			gm_system_enabled = yes
+			any_country = {
+				NOT = { is_country_type = decentralized }
+				any_scope_state = { has_building = building_grand_monument }
+			}
+		}
+		set_global_variable = { name = te_selfcheck_first_days_monuments value = yes }
+		if = {
+			limit = {
+				any_country = {
+					NOT = { is_country_type = decentralized }
+					any_scope_state = { has_building = building_grand_monument }
+					NOT = { has_journal_entry = je_grand_monuments }
+				}
+			}
+			debug_log = "TE_SELF_CHECK BROKEN first_days_monuments (a monument's owner has no Grand Monuments two days in: gm_opens_with_monuments missed it, or the engine looks at journal entries before history's mark) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK OK first_days_monuments (every monument's owner has Grand Monuments two days in) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_selfcheck_first_days_nuclear }
+			has_game_rule = nuclear_weapons_enabled
+			has_global_variable = world_first_nuclear_weapon
+		}
+		set_global_variable = { name = te_selfcheck_first_days_nuclear value = yes }
+		if = {
+			limit = {
+				any_country = {
+					NOT = { is_country_type = decentralized }
+					NOT = { has_journal_entry = je_nuclear_program }
+				}
+			}
+			debug_log = "TE_SELF_CHECK BROKEN first_days_nuclear (a start after the first bomb lacks Nuclear Program in some country two days in) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK OK first_days_nuclear (a start after the first bomb has Nuclear Program everywhere two days in) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
