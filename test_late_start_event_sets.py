@@ -315,10 +315,10 @@ class EventSetsTest(unittest.TestCase):
         self.assertLess(keep.index("id = te_ls_indonesia.3 "), keep.index("te_late_start_ask_once_more = { WHAT = indies SENT = te_late_start_sent_9 }"))
 
     def test_a_country_changed_by_another_ones_choice_is_told(self):
-        """te_ls_told.1 to .29: each is sent, each text can be reached, and none of them does anything or can be dropped."""
+        """te_ls_told.1 to .30: each is sent, each text can be reached, and none of them does anything or can be dropped."""
         script = "\n".join(read(p) for folder in ("events", "common/scripted_effects") for p in sorted((MOD / folder).glob("*.txt")))
         told = {name: body for name, body in self.events.items() if name.startswith("te_ls_told.")}
-        self.assertEqual({f"te_ls_told.{n}" for n in range(1, 30)}, set(told))
+        self.assertEqual({f"te_ls_told.{n}" for n in range(1, 31)}, set(told))
         sent = {}
         for event, what in re.findall(r"te_ls_(?:tell|hear|tell_the_protected) = \{(?: TAG = \w+)? EVENT = (te_ls_told\.\d+) WHAT = (\w+) \}", script):
             sent.setdefault(event, set()).add(what)

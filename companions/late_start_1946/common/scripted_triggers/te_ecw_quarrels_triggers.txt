@@ -110,6 +110,21 @@ te_ecw_communist_china_on_yalu = {
 	}
 }
 
+# Any scope, after the north is gone: a Communist China next to the one Korea, where its government could go
+te_ecw_communist_china_by_korea = {
+	any_country = {
+		OR = {
+			c:PCN ?= this
+			AND = {
+				c:CHI ?= this
+				te_ecw_is_communist = yes
+			}
+		}
+		exists = c:KOR
+		is_adjacent_to_country = c:KOR
+	}
+}
+
 # Any scope: the truce of 1946 in China broke, and there was a war
 te_ecw_china_has_fought = {
 	has_global_variable = te_china_1946_war_months
