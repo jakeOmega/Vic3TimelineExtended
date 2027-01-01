@@ -8,6 +8,7 @@ import base64
 import ctypes
 import io
 import json
+import os
 import struct
 import subprocess
 import sys
@@ -1361,6 +1362,57 @@ class ServeTest(unittest.TestCase):
         out = type("Out", (), {"buffer": stdout})()
         win_helper.main(stdin=stdin, stdout=out, backend=fakes.FakeBackend())
         self.assertEqual(json.loads(stdout.getvalue())["id"], 9)
+
+
+class SentInputTest(unittest.TestCase):
+    """What a guard in another process reads to tell the helper's input from a person's (person_guard.ps1)."""
+
+    def serve(self, requests, note, backend=None):
+        backend = backend or fakes.FakeBackend()
+        backend.foreground = 999        # so that a focus taps ALT
+        lines = b"".join(json.dumps(r).encode("ascii") + b"\n" for r in requests)
+        out = io.BytesIO()
+        state = win_helper.State()
+        state.ours[7] = backend.creation_time(7)
+        win_helper.serve(io.BytesIO(lines), out, backend, state, note)
+        return [json.loads(line) for line in out.getvalue().splitlines()], state
+
+    def test_only_requests_that_sent_input_are_noted(self):
+        noted = []
+        replies, state = self.serve([{"id": 1, "op": "window", "pid": 7}, {"id": 2, "op": "focus", "pid": 7},
+                                     {"id": 3, "op": "window", "pid": 7}], lambda sent: noted.append(list(sent)))
+        self.assertTrue(all(r["ok"] for r in replies), replies)
+        self.assertEqual(len(noted), 1)
+        [[began, ended]] = noted[0]
+        self.assertEqual(ended, state.last_sent_tick)
+        self.assertLessEqual(began, ended)
+
+    def test_a_failed_note_is_written_at_the_next_request(self):
+        calls = []
+
+        def note(sent):
+            calls.append(list(sent))
+            if len(calls) == 1:
+                raise PermissionError("the guard has it open")
+
+        replies, _ = self.serve([{"id": 1, "op": "focus", "pid": 7}, {"id": 2, "op": "window", "pid": 7}], note)
+        self.assertTrue(all(r["ok"] for r in replies), replies)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0], calls[1])
+
+    def test_the_file_is_written_whole(self):
+        with tempfile.TemporaryDirectory() as folder:
+            win_helper.note_sent([[1, 2]], folder)
+            win_helper.note_sent([[1, 2], [5, 9]], folder)
+            self.assertEqual(os.listdir(folder), [win_helper.SENT_FILE])
+            with open(os.path.join(folder, win_helper.SENT_FILE), encoding="ascii") as f:
+                self.assertEqual(json.load(f), {"sent": [[1, 2], [5, 9]]})
+
+    def test_the_guard_reads_what_the_helper_writes(self):
+        guard = (Path(win_helper.__file__).parent / "person_guard.ps1").read_text(encoding="utf-8")
+        self.assertIn(win_helper.SENT_FILE, guard)
+        self.assertIn(f"$allowanceMs = {win_helper.ALLOWANCE_MS} ", guard)
+        self.assertIn("$file.sent", guard)
 
 
 class RealPipeTest(unittest.TestCase):

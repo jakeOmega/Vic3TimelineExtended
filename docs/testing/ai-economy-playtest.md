@@ -607,3 +607,14 @@ The AI's enactment weight for the two laws never reads the welfare bill: welfare
 |---|---|---|
 | **The defines bite.** AI industry and mines on No Automation, and plantations and mines on Road Carts, within a year of loading. | Rising at once: in the 1925 run half the automation-capable levels of 16 large AI economies were off after five years, against 22%. | Unchanged: the two lines aren't read (another mod's NAI block, a typo). |
 | **The labor-short late game.** The same from era 6 on; AI states with no unemployed or peasants; AI use of the mod's own automation methods and Consumer Robotics. | Automation back wherever wages are high, since profit counts them. | Rich AI economies short of workers with automation off: restore part of the employment factor. |
+
+## AI governments keep acts most of them don't oppose (2027-01-01)
+
+An AI repeals an amendment only when most of its government, by clout, dislikes the parent law (`docs/systems/mod_systems/amendments.md`,
+"When the AI Repeals an Amendment"). In the long 2026 game before it, 60 of 203 acts on central banks and schools went in one month. Nothing in
+the log or the panels shows a rule that never lets go, or one that still lets go too easily.
+
+| Measure | What to look for |
+|---|---|
+| Amendments of one kind in two AI-only saves ten years apart | most still there, and some gone: none gone at all means the clout sums read 0 (`te_ai_gov_against_<law>`) |
+| A government that dropped one | its groups against the parent law hold over half of the government's clout |

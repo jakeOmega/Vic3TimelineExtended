@@ -43,13 +43,7 @@ amendment_tuition_free_higher_education = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_public_schools
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_public_schools }
 	}
 
 	can_repeal = {
@@ -97,13 +91,7 @@ amendment_guaranteed_places = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_compulsory_secondary_education
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_compulsory_secondary_education }
 	}
 
 	can_repeal = {
@@ -143,13 +131,7 @@ amendment_adult_education = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_public_schools
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_public_schools }
 	}
 
 	can_repeal = {

@@ -68,7 +68,7 @@ Every mod path that ends a country or moves its land into another without a war,
 | Integrate Decentralized Power (`voluntary_union_decentralized`) and the AI's yearly absorption (`te_ai_decentralized_absorption_effect`) | A decentralized country | Never a subject |
 | Colonial collapse (`colonial_collapse_effect`) | A tiny, poor AI country, absorbed by an AI neighbor of its heritage | Excluded: `is_subject = no` |
 | Operation Polo (`formation_te.10`) | The Muslim-ruled holdout in India's core | Excluded: `te_operation_polo_target` has `is_subject = no` |
-| Peaceful annexation (`annex_subject_peaceful`) | The actor's own puppet or colony | Only its own |
+| Peaceful annexation (`annex_subject_peaceful`) | The actor's own puppet or colony. The AI takes one in five years, at peace, and never a player's country | Only its own |
 | A UN court ruling (`un_court_comply`) | A non-capital state of a member the court ruled against | The subject answers the ruling itself (`un_court.2`); a cession it agrees to needs its direct overlord's consent (`un_court.4`, #2357), and an overlord that forbids it pays for the defiance in the subject's place. A ruling never takes a capital, so never a whole country. Pinned by `test_un_court_overlord_say.py` |
 | Reunify the Nation (`te_reunify_country`) and vanilla's annexation and unification plays (`dp_annex_war`, `dp_unify_*`) | A whole country, by a play it backs down from or a war it loses | The overlord of a subject with its own foreign policy is asked by `.15` when the initiator is an irredentist (a feed notice if it is in another play), and otherwise sees vanilla's feed item; whether the engine puts the overlord of a puppet or colony in the play is unverified |
 

@@ -12,7 +12,7 @@ An embargo in the base game is a mood. The AI ends it once relations aren't host
 
 | Variable | Cause | Stands until |
 |---|---|---|
-| `te_sx_c1` | It took land by war from a recognized country (`te_sx_from`): a war goal enforced in a play about conquest, annexation, a treaty port or a strait | It holds no state that country claims, or that country is gone. One taken whole counts for ten years (`te_sx_gone`) |
+| `te_sx_c1` | It took land by war from a recognized country (`te_sx_from`): a war goal enforced in a play about conquest, annexation, a treaty port or a strait | It holds no state that country claims, or that country is gone. One taken whole counts for ten years (`te_sx_gone`), unless a unification or a civil war took it (`te_sx_play_swallows`) |
 | `te_sx_c2` | Its nuclear program runs (`nuclear_program_is_proliferating`), or it holds a bomb in breach of the Non-Proliferation Treaty (`te_sx_bomb_breach`). Never an armed party to the treaty that broke nothing (`te_sx_bomb_lawful`) | A freeze or a disarmament, at once, or a year without funding. A breach: a year after it gives the bomb up or, if it built it outside, joins |
 | `te_sx_c3` | It owes a claimant for property it seized ([Nationalization](nationalization.md)). For the claimant alone | The claim is settled or lapses |
 | `te_sx_c4` | Its infamy reached Pariah | Infamy falls below Infamous |
@@ -40,7 +40,18 @@ Any embargo does, however it was laid: the diplomatic action, an organization's 
 
 ## The AI
 
-Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it has cause against **and cares about** (`te_sx_ai_cares`): land taken from itself, an ally or a friend; the bomb of a rival or an enemy; its own unpaid claim; a pariah it is on poor terms with; a war of aggression on itself, an ally or a friend. A war on an ally or a friend opened to take land the attacker claims (a return play, `te_sx_ac`) moves it a third as often (`te_sx_ai_claim_share`), unless something else does too (`te_sx_ai_cares_fully`; the owner, 2026-12-31: a cause still, but with a lower chance). Never on a friend, and only with half an embargo's influence to spare. An AI deep in influence deficit still drops pacts by a rule script can't reach; the log says so (`TE_SANCTIONS lost`), and it may lay them again a year later.
+Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it has cause against **and cares about** (`te_sx_ai_cares`): land taken from itself, an ally or a friend; the bomb of a rival or an enemy; its own unpaid claim; a pariah it is on poor terms with; a war of aggression on itself, an ally or a friend. A war on an ally or a friend opened to take land the attacker claims (a return play, `te_sx_ac`) moves it a third as often (`te_sx_ai_claim_share`), unless something else does too (`te_sx_ai_cares_fully`; the owner, 2026-12-31: a cause still, but with a lower chance). Never on a friend, and only with half an embargo's influence to spare. **A country taken whole** (`te_sx_gone`, 2027-01-01) has nobody left to be a friend of, so Israel took all of Palestine in a 2026 test game and only Iran answered. Who minds depends on the order that stands, with no dates:
+
+| Who | Minds | How often it acts |
+|---|---|---|
+| A friend, ally or bloc partner of what was taken, noted as the goal is enforced (`te_sx_gw`) | Always | In full, 30% a year |
+| A UN member that champions the order, or borders the taker | While the UN stands | In full |
+| Any other UN member that doesn't undermine the order (`te_sx_upholds_order`) | While the UN stands | A third as often |
+| A neighbor of the taker outside such an order | On Poor terms with it or worse | A third as often |
+
+Before the UN that leaves an annexation in 1836 to friends and to neighbors with a quarrel. Only recognized countries' land is a cause in any era, and a friend of the taker never acts. A claim on the country makes no difference here: it excuses a border war in part, not the end of a country.
+
+An AI deep in influence deficit still drops pacts by a rule script can't reach; the log says so (`TE_SANCTIONS lost`), and it may lay them again a year later.
 
 ## Organizations
 
@@ -81,8 +92,8 @@ c:DDD = {						# DDD's sanctions stand in law, cause or no cause
 
 ## Civil Wars
 
-A revolution's winner inherits no lists, so `te_sx_repair_after_civil_war` writes the land the nation took, and the land taken from it, on the winner, and makes the winner whom the nation's attacker attacked. The nation's own attack is in variables, which are inherited. Its embargoes are found again by the monthly pass. The Act goes with the trade law if the winner's lacks it.
+A revolution's winner inherits no lists, so `te_sx_repair_after_civil_war` writes the land the nation took, the land taken from it, and who mourns or is mourned (`te_sx_gw`), on the winner, and makes the winner whom the nation's attacker attacked. The nation's own attack is in variables, which are inherited. Its embargoes are found again by the monthly pass. The Act goes with the trade law if the winner's lacks it.
 
 ## Reading the Log
 
-`TE_SANCTIONS laid | cause_gone | lost | land_taken | attacked` with the countries and the date. Play-test: `docs/testing/organizations-playtest.md`, items 60 to 63 and 66.
+`TE_SANCTIONS laid | cause_gone | lost | land_taken | swallowed | attacked` with the countries and the date. Play-test: `docs/testing/organizations-playtest.md`, items 60 to 63, 66 and 71.

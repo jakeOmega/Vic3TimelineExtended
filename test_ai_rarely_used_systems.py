@@ -61,6 +61,15 @@ class RarelyUsedSystems(unittest.TestCase):
         self.assertTrue(carry.startswith("OR = { net_fixed_income > $PAY$"))
         self.assertIn("scaled_gold_reserves >=", carry)
 
+    def test_the_ai_integrates_subjects_slowly_and_never_a_player(self):
+        action = block(flat("common/diplomatic_actions/extra_diplo_actions.txt"), "annex_subject_peaceful")
+        will = block(action, "will_propose")
+        self.assertIn("scope:target_country = { is_player = no", will)
+        self.assertIn("NOT = { has_variable = te_ai_integrated_lately }", will)
+        effect = block(action, "accept_effect")
+        self.assertIn("limit = { is_ai = yes } hidden_effect = { set_variable = { name = te_ai_integrated_lately", effect)
+        self.assertLess(effect.index("te_ai_integrated_lately"), effect.index("annex = scope:target_country"))
+
 
 if __name__ == "__main__":
     unittest.main()
