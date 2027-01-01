@@ -189,7 +189,7 @@ SMALL = 5e5                 # the people below which a state has no power grid o
 SCARCE = {"motor_ships": 1.4, "coal": 1.1, "lead": 1.0, "copper": 1.2, "tech_metals": 1.45, "sulfur": 1.1, "iron": 1.0,
           "tourism": 0.8, "electronic_components": 0.9, "digital_assets": 2.8, "fertilizer": 1.2}
 # Tech metals opened the thirty-third test game with 2% fewer than were used, and by September the AI had opened enough rare earth mines for 21% more, nearly
-# all of them in America. With 19% more to begin with, as in the games before, it opened none. Mines open at nine tenths of what they are asked for
+# all of them in America. With 25% more in the thirty-fourth it opened as many, for their profit. Mines open at nine tenths of what they are asked for
 BUILDERS = 1.1              # construction a week for a million people with an income of 1,000 dollars, beyond repairs. At 1.45 the sites of the
                             # twenty-first test game asked for 93,000 in February and got 82,000. At 1.75, in the twenty-second, builders kept
                             # three quarters of their crews and sold at 0.73 of the base price. At 1.5, in the twenty-third, with investors who
