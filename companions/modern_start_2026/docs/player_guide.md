@@ -210,19 +210,20 @@ what they do in the game's systems. No event puts words in their mouths.
 
 ## What is still rough
 
-- **The economy grows too fast.** In our latest test game the world's output rose about 10% from April 2026 to April 2027, where 3 to
-  6% is the aim. The United States, China and Germany make most of the difference: without them it was about 5%.
+- **The economy grows a little too fast.** In our latest test game the world's output rose about 7% from February 2026 to January 2027, where
+  3 to 6% is the aim.
+- **Some countries are the wrong size.** Japan and Iraq open too small and Taiwan too large. The smallest countries, such as
+  Barbados and Samoa, are much too poor, and some go bankrupt in the first year.
 - **Ukraine can't pay for its war for long.** Fifteen partners send it money by treaty, sized from real aid, but the AI spends far more
-  than it takes in, most of it on the army. In our latest test game its loans ran out in March 2027. By April it had closed all its
-  Military Bases, its air defense, and over a third of its barracks.
-- **Some goods are short**, above all rare earths and other tech metals, lead and sulfur, so their prices open high.
+  than it takes in, most of it on the army. In our latest test game its debt had grown by half by January 2027, to a third of what it can borrow.
+  In the longest one, which ran to 2031, Russia ended the war in March 2027 with a peace that gave it the rest of Taurida.
 - **China burns too little coal**, so its share of the world's emissions is too low, about a fifth instead of nearly a third.
 - **Natural gas isn't a good.** Gas plants burn coal in a cleaner way of their own.
 - **Most of the main mod's pages are ready on the first day**, among them your air war, your companies under Private Actors, Grand Monuments
   and Nuclear Program. Cultural Hegemony's figures come within ten days, and companies choose their aims over the first year.
 - **The first weeks are busy.** Governments, markets and prices need a month or two to settle. Give the world until March before you
   judge it.
-- **Hardly anyone has played it past April 2027**, the end of our longest test game. Expect surprises.
+- **Hardly anyone has played it.** One test game without a player ran to February 2031, and the others ended within the first 16 months. Expect surprises.
 - **English only**, and most countries outside the fifteen have no events of their own.
 
 If something looks wrong, say which country and which month, and whether you had other mods on. That is usually enough for us to find it.
