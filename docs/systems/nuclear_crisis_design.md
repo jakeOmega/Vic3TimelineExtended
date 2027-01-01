@@ -938,7 +938,7 @@ true, so that waiting isn't always right.
 
 - **The filter.** The weekly roll and its weights are unchanged. A false warning
   or an isolated commander drawn from it reaches anyone only
-  `nd_alarm_credible_percent` of the time: 12 in calm, 7 in a crisis, 2 in a war
+  `nd_alarm_credible_percent` of the time: 12 in calm, 6 in a crisis, 2 in a war
   outside one, times `nd_alarm_credible_bombers_percent` (20) when the suspect has
   only bombers. That last replaces §0.24's fifth on the order's weight. An alarm
   filtered out does nothing and logs nothing.
