@@ -1,0 +1,127 @@
+﻿# An AI country fighting on its own soil keeps the barracks it went to war with, until peace or bankruptcy (owner, 2026-12-31).
+# docs/systems/mod_systems/ai.md, "An Invaded AI's Army". Variables on the country:
+#   te_ai_army_before        barracks on the day a war began, for two months
+#   te_ai_army_hold          barracks it keeps; wanted_army_size_script_value reads it through te_ai_army_hold_wish
+#   te_ai_army_hold_states   states it had when last counted: barracks lost with a state aren't asked for again
+#   te_ai_army_hold_tight    months held while in debt and short of money, for the self-check
+#   te_ai_army_hold_lapsed   it defaulted in this war: no more holding before peace
+
+# ROOT = the play.
+on_diplo_play_war_start = {
+	on_actions = { te_ai_army_count_at_war }
+}
+te_ai_army_count_at_war = {
+	effect = {
+		every_scope_play_involved = {
+			limit = { is_ai = yes }
+			set_variable = { name = te_ai_army_before value = te_ai_army_barracks days = 60 }
+		}
+	}
+}
+
+on_country_default = {
+	on_actions = { te_ai_army_hold_default }
+}
+te_ai_army_hold_default = {
+	trigger = {
+		has_variable = te_ai_army_hold
+	}
+	effect = {
+		debug_log = "TE_INFO ai_army_hold bankrupt country=[THIS.GetCountry.GetNameNoFormatting] held=[THIS.Var('te_ai_army_hold').GetValue|0] barracks=[SCOPE.ScriptValue('te_ai_army_barracks')|0]"
+		remove_variable = te_ai_army_hold
+		remove_variable = te_ai_army_hold_states
+		remove_variable = te_ai_army_hold_tight
+		set_variable = te_ai_army_hold_lapsed
+	}
+}
+
+on_monthly_pulse_country = {
+	on_actions = { te_ai_army_hold_monthly }
+}
+te_ai_army_hold_monthly = {
+	trigger = {
+		OR = {
+			has_variable = te_ai_army_hold
+			has_variable = te_ai_army_hold_lapsed
+			AND = {
+				is_ai = yes
+				is_at_war = yes
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				has_variable = te_ai_army_hold_lapsed
+				is_at_war = no
+			}
+			remove_variable = te_ai_army_hold_lapsed
+		}
+		if = {
+			limit = {
+				has_variable = te_ai_army_hold
+				OR = {
+					is_ai = no
+					te_ai_army_on_soil = no
+				}
+			}
+			debug_log = "TE_INFO ai_army_hold over country=[THIS.GetCountry.GetNameNoFormatting] held=[THIS.Var('te_ai_army_hold').GetValue|0] barracks=[SCOPE.ScriptValue('te_ai_army_barracks')|0]"
+			remove_variable = te_ai_army_hold
+			remove_variable = te_ai_army_hold_states
+			remove_variable = te_ai_army_hold_tight
+		}
+		else_if = {
+			limit = { has_variable = te_ai_army_hold }
+			if = {
+				limit = {
+					has_variable = te_ai_army_hold_states
+					num_states < var:te_ai_army_hold_states
+				}
+				set_variable = { name = te_ai_army_hold value = te_ai_army_hold_left }
+			}
+			set_variable = { name = te_ai_army_hold_states value = num_states }
+			if = {
+				limit = {
+					net_fixed_income < te_ai_army_tight_line
+					scaled_debt > 0
+					has_variable = te_ai_army_hold_tight
+				}
+				change_variable = { name = te_ai_army_hold_tight add = 1 }
+			}
+			# TE_SELF_CHECK ai_army_hold, once a game: half a year in debt and short of money, and the barracks still stand.
+			# The global holds the army it wants, for the line
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_ai_army_hold_checked }
+					has_variable = te_ai_army_hold_tight
+					var:te_ai_army_hold_tight >= 6
+					var:te_ai_army_hold >= 10
+					NOT = { has_variable = te_ai_army_ceiling }
+					NOT = { has_variable = te_ta_army_limit }
+				}
+				set_global_variable = { name = te_ai_army_hold_checked value = wanted_army_size_script_value }
+				if = {
+					limit = { te_ai_army_barracks >= te_ai_army_hold_ok }
+					debug_log = "TE_SELF_CHECK OK ai_army_hold country=[THIS.GetCountry.GetNameNoFormatting] held=[THIS.Var('te_ai_army_hold').GetValue|0] barracks=[SCOPE.ScriptValue('te_ai_army_barracks')|0] wish=[GetGlobalVariable('te_ai_army_hold_checked').GetValue|0]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN ai_army_hold country=[THIS.GetCountry.GetNameNoFormatting] held=[THIS.Var('te_ai_army_hold').GetValue|0] barracks=[SCOPE.ScriptValue('te_ai_army_barracks')|0] wish=[GetGlobalVariable('te_ai_army_hold_checked').GetValue|0]: short of money on its own soil, it cut them anyway"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_ai = yes
+				in_default = no
+				NOT = { has_modifier = declared_bankruptcy }
+				NOT = { has_variable = te_ai_army_hold_lapsed }
+				te_ai_army_hold_start > 0
+				te_ai_army_on_soil = yes
+			}
+			set_variable = { name = te_ai_army_hold value = te_ai_army_hold_start }
+			set_variable = { name = te_ai_army_hold_states value = num_states }
+			set_variable = { name = te_ai_army_hold_tight value = 0 }
+			debug_log = "TE_INFO ai_army_hold begins country=[THIS.GetCountry.GetNameNoFormatting] held=[THIS.Var('te_ai_army_hold').GetValue|0] barracks=[SCOPE.ScriptValue('te_ai_army_barracks')|0]"
+		}
+	}
+}
