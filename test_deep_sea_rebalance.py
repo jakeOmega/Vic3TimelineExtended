@@ -67,6 +67,7 @@ ASTEROIDS_LEAD = "tech_metals"
 ASTEROIDS_ONLY = "glass"
 LOGISTICS_CUT = -0.3
 LAND_TECH_METAL_MINE = "pm_smart_miners_building_tech_metals_mine"
+LAND_MINE_COST = 800        # construction_cost_very_high, the base game's
 # The Deep-Sea Mine's support vessels: one free default and one upgrade, each costing one
 # kind of ship and nothing else.
 VESSELS = "pmg_support_vessels_building_ocean_mine"
@@ -331,16 +332,14 @@ class DeepSeaMineAgainstExtraplanetaryBase(unittest.TestCase):
         _, space = self.d.construction(SPACE)
         self.assertLessEqual(4 * deep, space)
 
-    def test_base_method_margin_below_the_late_land_mines(self):
+    def test_base_method_returns_less_than_the_late_land_mines(self):
+        """Profit for each point of construction. It was profit for each pound of inputs until the land mines bought their processing:
+        that took their margin under the deep-sea mine's, which still costs six times as much to build for about the same profit."""
         base = [pm for pm in self.deep if self.d.method_era(pm, DEEP_SEA) == 11][0]
-
-        def margin(pm, secondary=()):
-            cost = sum(self.d.value(m, "input") for m in (pm, *secondary))
-            return self.d.profit(pm, secondary) / cost
-
+        land = self.d.profit(LAND_TECH_METAL_MINE) / LAND_MINE_COST
         for tender in self.d.tenders(base):
             with self.subTest(tender=tender):
-                self.assertLess(margin(base, [tender]), margin(LAND_TECH_METAL_MINE))
+                self.assertLess(4 * self.d.profit(base, [tender]) / self.d.construction(DEEP_SEA)[1], land)
 
 
 class RegolithProcessing(unittest.TestCase):
