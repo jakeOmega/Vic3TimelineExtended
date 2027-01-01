@@ -106,6 +106,7 @@ te_sx_union_member = {
 te_sx_member_wants = {
 	has_variable_list = te_sx_uw
 	te_sx_union_member = yes
+	exists = market.owner
 	market.owner = scope:te_sx_l
 	te_sx_wishes = { ON = scope:te_sx_t }
 }

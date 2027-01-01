@@ -66,6 +66,7 @@ te_sx_union_half = {
 	every_country = {
 		limit = {
 			te_sx_union_member = yes
+			exists = market.owner
 			market.owner = scope:te_sx_l
 		}
 		add = gdp
