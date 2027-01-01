@@ -34,10 +34,11 @@ NAMES = ROOT / "localization" / "english" / "replace" / "te_late_start_companies
 FILES = (COUNTRIES, CHECKS, NAMES)
 
 WEIGHTS = {"size": 8, "strategy": 5, "fit": 4, "politics": 3}      # scores run from 0 to 5, so the total from 0 to 100
-FLOOR = 50                  # the least a company scores to be picked
+FLOOR = 50                  # the least a company scores to be picked, unless the owner asked for it
 LEAST = 5                   # COMPANY_MINIMUM_LEVELS_PER_HQ: with fewer levels the game closes a company
 ABROAD = True               # False if a test game shows that a company can't own land in a country that isn't its subject
-STATUSES = {"pick", "no", "blocked", "abroad"}
+STARTS = {"pick", "asked"}   # asked: the owner wants it there from the start, whatever its score
+STATUSES = STARTS | {"no", "blocked", "abroad"}
 # What the start leaves to the state in every country, so that no company gets it
 PUBLIC = {"government_administration", "university", "railway", "port", "construction_sector", "grid_transfer_station"}
 # country_max_companies_add of the technologies and laws a country of 1946 can have
@@ -85,7 +86,7 @@ def companies() -> list[Company]:
 
 def picks() -> list[Company]:
     """Fresh ones, that own nothing yet."""
-    return [c for c in companies() if c.status == "pick"]
+    return [c for c in companies() if c.status in STARTS]
 
 
 @cache
@@ -149,13 +150,13 @@ def problems() -> list[str]:
         found += [f"{where}: unknown source {s}" for s in c.sources if s not in known]
         if not c.basis:
             found.append(f"{where}: no basis")
-        if c.status != "pick":
+        if c.status not in STARTS:
             continue
         if c.country not in held.get(c.state, ()):
             found.append(f"{where}: {c.country} does not hold {c.state}")
         if not re.fullmatch(r"\d{4}\.\d{1,2}\.\d{1,2}", c.founded) or int(c.founded[:4]) > 1945:
             found.append(f"{where}: founded {c.founded or 'never'}")
-        if c.score < FLOOR:
+        if c.status == "pick" and c.score < FLOOR:
             found.append(f"{where}: scores {c.score}, under {FLOOR}")
         if not c.holdings:
             found.append(f"{where}: owns nothing")
@@ -170,9 +171,9 @@ def problems() -> list[str]:
     found += [f"companies.csv: {name} is there {n} times" for name, n in seen.items() if n > 1]
     found += [f"companies.csv: {n}% of {tag}'s {building} is given away" for (tag, building), n in shares.items() if n > 100]
     for tag, listed in by_country.items():
-        picked = sum(c.status == "pick" for c in listed)
-        if picked > slots().get(tag, 0) - 1:
-            found.append(f"companies.csv: {tag} has {picked} companies and room for {slots().get(tag, 0)}, one of them to stay free")
+        picked = sum(c.status in STARTS for c in listed)
+        if picked > slots().get(tag, 0):
+            found.append(f"companies.csv: {tag} has {picked} companies and room for {slots().get(tag, 0)}")
     return found
 
 
@@ -411,7 +412,7 @@ def report() -> None:
     for p in places:
         totals[p.tag, p.building] += p.left + sum(n for _, n in p.sold)
     for c in companies():
-        if c.status == "pick":
+        if c.status in STARTS:
             owns = seated[c.type].levels if c.type in seated else {}
             what = ("" if owns else f"FEWER THAN {LEAST} LEVELS: ") + ", ".join(
                 f"{tag + ' ' if tag != c.country else ''}{b} {owns.get((tag, b), 0)} of {totals[tag, b]}" for tag, b, _ in c.holdings)
@@ -429,10 +430,10 @@ def wanted() -> None:
         totals[p.tag, p.building] += p.left
     seated = share_out(places)
     for c in companies():
-        if c.status == "pick" and c.type not in seated:
+        if c.status in STARTS and c.type not in seated:
             print(f"{c.country} {c.label}: " + ", ".join(
                 f"{tag} {b} {totals[tag, b]}" for tag, b, _ in c.holdings) + f" (needs {LEAST} in all)")
-        elif c.status == "pick" and (gone := [f"{tag} {b}" for tag, b, _ in c.holdings if not totals[tag, b]]):
+        elif c.status in STARTS and (gone := [f"{tag} {b}" for tag, b, _ in c.holdings if not totals[tag, b]]):
             print(f"{c.country} {c.label} gets {sum(seated[c.type].levels.values())} levels, but there is no {', '.join(gone)}")
 
 
