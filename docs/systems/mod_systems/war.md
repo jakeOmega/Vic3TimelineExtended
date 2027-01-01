@@ -163,7 +163,7 @@ weeks reaches it in the eighth, where vanilla's take ten. An even war's attacker
 
 **From Guided Missiles on, drafted men serve as infantry only** (owner, 2027-01-01), under every army law and in every start. The technology carries `country_can_only_conscript_peasants_bool`, the base game's rule for Peasant Levies and the Warrior Caste. It is the technology of Main Battle Tanks and Guided Artillery, the first equipment too specialized for a drafted crew. Earlier years are unchanged; to widen the rule, move the line to the army laws. Barracks are untouched.
 
-**Why.** Conscripts took the AI's full mix of arms. In the 2026 start's second test game they were 89% of Ukraine's base supply and 87% of Russia's in December, and army supply came to cost 211% of Ukraine's GDP. A railgun tank battalion needs 508 base supply a week, Armored Infantry 15.
+**Why.** Conscripts took the AI's full mix of arms. In the 2026 start's test game 37 they were 89% of Ukraine's base supply and 87% of Russia's in December, and army supply came to cost 211% of Ukraine's GDP. A railgun tank battalion needs 508 base supply a week, Armored Infantry 15.
 
 **What they get.** The engine limits such conscripts to types marked `conscript_peasant_levies`: in the base game the infantry from Irregular to Squad and the three marine types, here Combined Arms Marines and, since this rule, Armored Infantry. Without that mark a draft of 2026 would be Squad Infantry of the 1930s. The robots and nanomachines of era 11 on stay unmarked, as does vanilla's Mechanized Infantry.
 
