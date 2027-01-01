@@ -2215,7 +2215,6 @@ types te_berlin_conference_types
 						using = te_nation_fontsize_row
 						fontsize_min = 13
 						elide = right
-						default_format = "#tooltippable"
 						tooltip = "te_bc_how_tt"
 						text = "te_bc_how"
 					}
