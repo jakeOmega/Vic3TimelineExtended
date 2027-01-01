@@ -6,30 +6,39 @@
 
 types te_ins_widget_types
 {
-	### One state. 170 + 130 + 156 and two gaps of 8 = 472.
+	### One state, or the head row with its own words and hover. 200 + 136 + 120 and two gaps of 8 = 472: a state's
+	### name runs to 21 characters.
 	type te_ins_row = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
 		spacing = 8
 		margin = { 4 2 }
-		tooltip = "te_ins_row_tt"
+		block "ins_tooltip" {
+			tooltip = "te_ins_row_tt"
+		}
 
 		te_ct_text = {
-			minimumsize = { 170 -1 }
-			maximumsize = { 170 -1 }
-			text = "te_ins_row_state"
+			minimumsize = { 200 -1 }
+			maximumsize = { 200 -1 }
+			block "ins_state" {
+				text = "te_ins_row_state"
+			}
 		}
 		te_ct_text = {
-			minimumsize = { 130 -1 }
-			maximumsize = { 130 -1 }
+			minimumsize = { 136 -1 }
+			maximumsize = { 136 -1 }
 			align = right|nobaseline
-			text = "te_ins_row_level"
+			block "ins_level" {
+				text = "te_ins_row_level"
+			}
 		}
 		te_ct_text = {
-			minimumsize = { 156 -1 }
-			maximumsize = { 156 -1 }
+			minimumsize = { 120 -1 }
+			maximumsize = { 120 -1 }
 			align = right|nobaseline
-			text = "te_ins_row_act"
+			block "ins_act" {
+				text = "te_ins_row_act"
+			}
 		}
 	}
 
@@ -47,6 +56,20 @@ types te_ins_widget_types
 		te_ct_heading = {
 			blockoverride "heading_text" {
 				text = "te_ins_states_heading"
+			}
+		}
+		te_ins_row = {
+			blockoverride "ins_tooltip" {
+				tooltip = "te_ins_head_tt"
+			}
+			blockoverride "ins_state" {
+				text = "te_ins_head_state"
+			}
+			blockoverride "ins_level" {
+				text = "te_ins_head_level"
+			}
+			blockoverride "ins_act" {
+				text = "te_ins_head_act"
 			}
 		}
 		flowcontainer = {
