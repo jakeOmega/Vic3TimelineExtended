@@ -44,7 +44,7 @@ te_civil_war_on_start = {
 			te_civil_war_record_start = yes
 			# ROOT = the original country, scope:target = the uprising country
 			# (on_revolution_start / on_secession_start, through te_civil_war_on_start).
-			# Both sides get a stockpile variable and a record of their own before anything
+			# Both sides get a stockpile variable, a plutonium store and a record of their own before anything
 			# else (the invariant above); the rebel remembers the original's record, which
 			# its new regime will read if it wins. Then the original decides.
 			if = {
@@ -61,6 +61,10 @@ te_civil_war_on_start = {
 					if = {
 						limit = { NOT = { has_variable = nuclear_weapon_stockpile } }
 						set_variable = { name = nuclear_weapon_stockpile value = 0 }
+					}
+					if = {
+						limit = { NOT = { has_variable = nd_plutonium } }
+						set_variable = { name = nd_plutonium value = 0 }
 					}
 					nd_ledger_refresh = yes
 					set_variable = { name = nd_cw_origin_record value = ROOT.var:nd_arsenal_record }
