@@ -52,8 +52,11 @@ colonial_low_acceptance_full = -2
 # And at the high end: what it gains if every person overseas stands at
 # acceptance_status_5, vanilla's 80, or more. Nothing at acceptance_status_4, 60.
 colonial_high_acceptance_full = 1
-colonial_overreach_per_ratio = -0.4
-colonial_overreach_free_ratio = 1.5
+# Overreach is where an empire's size counts (the owner, 2027-01-01). -0.4 past
+# 1.5 until then; with acceptance an average it gives the 1946 start's Britain
+# (44 colonies, 22 other states) back what its many colonies took through that.
+colonial_overreach_per_ratio = -0.6
+colonial_overreach_free_ratio = 1
 
 # Count of colonies (is_overseas_colonial_state: non-homeland, 100k+ pop,
 # separated, distinct, subordinated, not settled land)
@@ -1624,9 +1627,9 @@ colonial_pillar_policies_max = 6
 colonial_pillar_domestic_min = -3.5
 colonial_pillar_domestic_max = 0
 
-# colonial_stability_term_overreach: (colonial states / other states - 1.5)
-# x -0.4, unbounded below. -2 is five colonial states per metropole state
-# beyond the 1.5 allowance; a larger drain fills the bar. Never positive.
+# colonial_stability_term_overreach: (colonial states / other states - 1)
+# x -0.6, unbounded below. -2 is a little over four colonial states per
+# metropole state; a larger drain fills the bar. Never positive.
 colonial_pillar_overreach_min = -2
 colonial_pillar_overreach_max = 0
 

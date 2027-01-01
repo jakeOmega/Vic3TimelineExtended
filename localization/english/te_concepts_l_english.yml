@@ -903,7 +903,7 @@
  concept_colonial_band:0 "Stability Band"
  concept_colonial_band_desc:0 "A colonial empire's [concept_colonial_stability] places it in one of five bands: Solidified, Stable, Strained, Crumbling or Collapsing. Each band puts its own modifier on the Colonial Empire [concept_journal_entry].\n\nIn the lower three bands, our colonial subjects gain [concept_liberty_desire]. In the lowest two bands, our own civil rights movement grows more radical."
  concept_colonial_overreach:0 "Imperial Overreach"
- concept_colonial_overreach_desc:0 "The strain of holding more overseas colonies than the metropole can support. Once our colonial states outnumber our other states by too wide a margin, the excess drains [concept_colonial_stability] every month. A larger metropole can hold a larger empire."
+ concept_colonial_overreach_desc:0 "The strain of holding more overseas colonies than the metropole can support. Once our colonial states outnumber our other states, the excess drains [concept_colonial_stability] every month. A larger metropole can hold a larger empire."
  concept_colonial_stability:0 "Colonial Stability"
  concept_colonial_stability_desc:0 "Colonial Stability measures how effectively a colonial power maintains control over its colonies, on a scale from 0 to 100. High stability indicates firm control. Low stability risks colonial collapse.\n\nThree things affect stability:\n• The colonial power's policy choices.\n• Global trends toward self-determination.\n• The relative military and economic power of the colonizer."
  concept_colonial_subject:0 "Colonial Subject"

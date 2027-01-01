@@ -88,8 +88,8 @@ class Params:
     prestige_loss: float = -2.0  # colonial_prestige_loss
     low_acceptance: float = -2.0  # colonial_low_acceptance_full
     high_acceptance: float = 1.0  # colonial_high_acceptance_full
-    overreach: float = -0.4  # colonial_overreach_per_ratio
-    overreach_free: float = 1.5  # colonial_overreach_free_ratio
+    overreach: float = -0.6  # colonial_overreach_per_ratio
+    overreach_free: float = 1.0  # colonial_overreach_free_ratio
     secured_months: int = 60  # months at 100 that end the entry
 
     def uncapped(self, held: int, held_pressured: int) -> float:
