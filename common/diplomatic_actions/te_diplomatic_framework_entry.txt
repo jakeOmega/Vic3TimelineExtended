@@ -51,7 +51,7 @@ REPLACE:invite_to_power_bloc = {
 				te_df_is_open = yes
 			}
 			custom_tooltip = {
-				text = te_df_may_enter_tt
+				text = te_df_invite_may_enter_tt
 				scope:target_country = { te_df_may_enter = yes }
 			}
 			custom_tooltip = {
@@ -578,7 +578,7 @@ REPLACE:join_power_bloc = {
 				scope:target_country = { te_df_is_open = yes }
 			}
 			custom_tooltip = {
-				text = te_df_may_enter_tt
+				text = te_df_join_may_enter_tt
 				root = { te_df_may_enter = yes }
 			}
 			custom_tooltip = {
