@@ -180,6 +180,22 @@ class ShareTest(unittest.TestCase):
         monthly = entry(ON_ACTIONS, "te_rc_monthly_country")
         self.assertRegex(monthly, r"NOT = \{ has_variable = te_rc_ilb_new \}\s*\}\s*te_rc_ilb_refresh = yes")
 
+    def test_founding_a_commons_does_not_end_the_penalty(self):
+        """Only joining another's Commons ends Institutes Left Behind; a founder's keeps fading (2027-01-01)."""
+        pulse = entry(EFFECTS, "te_rc_leader_pulse")
+        member = pulse.index("every_power_bloc_member = {")
+        end = "te_rc_end_institutes_left_behind = yes"
+        self.assertNotIn(end, pulse[:member])
+        self.assertEqual(pulse[member:].count(end), 1)
+        # leaving and founding between two pulses: the leaver check runs before the member's mark goes
+        self.assertLess(pulse.index("te_rc_detect_leaver = yes"), pulse.index("remove_variable = te_rc_member"))
+        self.assertRegex(entry(TRIGGERS, "te_rc_has_left_commons"),
+                         r"OR = \{\s*te_rc_in_commons = no\s*te_rc_leads_commons = yes\s*\}")
+        # the monthly step stands apart from the leader's branch, so it runs for a leader too, down to the end
+        monthly = entry(ON_ACTIONS, "te_rc_monthly_country")
+        self.assertRegex(monthly, r"\}\s*if = \{\s*limit = \{\s*has_variable = te_rc_ilb_months\b")
+        self.assertIn(end, entry(EFFECTS, "te_rc_ilb_refresh"))
+
     def test_only_a_standing_commons_penalizes(self):
         """Institutes Left Behind falls only on a leaver from a Commons whose leader still exists and still
         leads one (coordinator's ruling, 2026-11-16): not after a dissolution, a lost leader or an identity change."""

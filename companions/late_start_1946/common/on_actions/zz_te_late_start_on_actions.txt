@@ -966,10 +966,19 @@ te_late_start_settlements = {
 			set_global_variable = te_late_start_sent_1
 			c:RUS = { trigger_event = { id = te_late_start.1 popup = yes } }
 		}
+		# The truce was signed on October 14, 1946, and the talks at Linggadjati began on November 11
+		if = {
+			limit = {
+				game_date >= 1946.9.20
+				te_ls_indonesia_to_be_asked = yes
+			}
+			te_ls_ask_indonesia = { WHICH = indonesia EVENT = te_ls_indonesia.1 DAYS = 13 }
+		}
 		if = {
 			limit = {
 				game_date >= 1946.10.20
 				NOT = { has_global_variable = te_late_start_sent_8 }
+				NOT = { has_global_variable = te_ls_indonesia_answering }
 				exists = c:NET
 				NOT = { c:IDN ?= { has_war_with = c:NET } }
 				NOT = { c:DEI ?= { has_war_with = c:NET } }
@@ -1061,10 +1070,20 @@ te_late_start_settlements = {
 			set_global_variable = te_late_start_sent_6
 			c:USA = { trigger_event = { id = te_late_start.6 popup = yes } }
 		}
+		# The conference at The Hague sat from August 23 to November 2, 1949
+		if = {
+			limit = {
+				game_date >= 1949.7.20
+				te_ls_the_hague_to_be_asked = yes
+			}
+			te_ls_ask_indonesia = { WHICH = the_hague EVENT = te_ls_indonesia.2 DAYS = 22 }
+		}
 		if = {
 			limit = {
 				game_date >= 1949.10.20
 				NOT = { has_global_variable = te_late_start_sent_9 }
+				NOT = { has_global_variable = te_late_start_later_indies }
+				NOT = { has_global_variable = te_ls_indonesia_answering }
 				exists = c:NET
 				NOT = { c:IDN ?= { has_war_with = c:NET } }
 				NOT = { c:DEI ?= { has_war_with = c:NET } }

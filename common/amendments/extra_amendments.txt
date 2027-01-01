@@ -1735,7 +1735,7 @@ amendment_langreform_constructed = {
 		country_bureaucracy_investment_cost_factor_mult = -0.1
 		state_homeland_creation_threshold_add = 0.1
 		country_primary_culture_fervor_from_laws_add = -5
-		country_institution_cost_institution_schools_mult = -0.2
+		country_institution_cost_institution_schools_mult = -0.1
 	}
 	possible = { always = yes }
 	would_sponsor = { always = no }
@@ -1768,7 +1768,7 @@ amendment_langreform_national_script = {
 	parent = law_state_led_language_reform
 	allowed_laws = { law_state_led_language_reform }
 	modifier = {
-		country_institution_cost_institution_schools_mult = -0.2
+		country_institution_cost_institution_schools_mult = -0.1
 		state_education_access_add = 0.05
 		state_assimilation_mult = 0.05
 		country_primary_culture_fervor_from_laws_add = 10

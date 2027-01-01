@@ -62,6 +62,35 @@ Wikipedia on the [Cabinet Mission](https://en.wikipedia.org/wiki/1946_Cabinet_Mi
 [Indian Independence Act](https://en.wikipedia.org/wiki/Indian_Independence_Act_1947). From memory: the meeting at Simla in May 1947. The weights and the
 size of every modifier are guesses.
 
+## Indonesia's two answers
+
+The Republic can be played from the first day. It is asked first on both dates, and the
+Dutch wait for the answer up to 120 days.
+
+- **October 1946 (`te_ls_indonesia.1`)**: what the Republic would sign. Java and Sumatra and a union under the Dutch crown (AI weight 40, and what
+  was initialed at Linggadjati on November 15), all of the Indies or nothing (2, the line of the Nationalists and Masyumi), or the truce of October 14 and no treaty (1).
+- **November 1946 (`te_late_start.8`)**: the Dutch decide. The old treaty is on the table only if the Republic will sign it: 20 against 4 for refusing. Otherwise they can
+  keep the truce for a year (14), refuse (10, or 6 if it only wanted the truce), or, if it asked for everything, give it everything (1).
+- **Without a treaty the Java Sea is closed** (`te_ls_java_sea_closed`, 25% less trade capacity, one year with the truce and two without). By March 17, 1947 the Dutch navy
+  had stopped British ships there eleven times. With one, the union costs Indonesia legitimacy and prestige for the two years of the truce.
+- **August 1949 (`te_ls_indonesia.2`)**: the conference at The Hague. Carry the debt of the colonial government and leave New Guinea for later (40, what happened), carry it
+  only for New Guinea (2), or pay nothing (2).
+- **November 1949 (`te_late_start.9`)**: the Dutch keep New Guinea (20), give up everything (3) or stay (2). If Indonesia pays only for New Guinea that is 14, 10 and 4, and they lose the
+  debt if they keep it. If it pays nothing, 10, 1 and 8. The debt was 4.5 billion guilders, some 3.9 of them paid by 1956, so it
+  lasts six years: 7% of Indonesia's taxes, and 2% more for the Dutch.
+- **If they stay (`te_ls_indonesia.3`)**: Indonesia waits two years (3), or sends envoys round the world (7), which brings the question back in six months and adds 15
+  to the Dutch weight for leaving. Indonesia names its terms again first. A second refusal is final.
+- With the AI on both sides the treaty of 1946 is signed in 78 games of 100 (83 before), and at the first asking in 1949 the Dutch leave in 90 (92 before) and keep New Guinea in 77 (80 before).
+
+Not in it: the two Dutch offensives of July 1947 and December 1948, the federal states that the Dutch founded, and the end of the payments in 1956.
+
+Sources, read on January 1, 2027: Wikipedia on the [Linggadjati Agreement](https://en.wikipedia.org/wiki/Linggadjati_Agreement), the
+[Round Table Conference](https://en.wikipedia.org/wiki/Dutch–Indonesian_Round_Table_Conference) and the
+[Indonesian National Revolution](https://en.wikipedia.org/wiki/Indonesian_National_Revolution); the House of Commons on the
+[ships stopped](https://api.parliament.uk/historic-hansard/commons/1947/mar/17/british-ships-dutch-action); the American telegrams of October 1949 on
+[New Guinea](https://history.state.gov/historicaldocuments/frus1949v07p1/d370) and the [debt](https://history.state.gov/historicaldocuments/frus1949v07p1/d378).
+The weights and the size of every modifier are guesses.
+
 ## Kashmir and Hyderabad
 
 India and Pakistan must both exist, govern themselves and be at peace. The first event waits 80 days after the partition.

@@ -197,6 +197,21 @@ archaeological_concession = {
 					desc = "GM_ARCH_DIG_WANTED"
 					value = 30
 				}
+				# Nothing new to us where the right to dig is held already: by another
+				# power, or by us under a permit. Else a host could sell one
+				# site to every power (2027-01-01). A standing treaty keeps its worth.
+				if = {
+					limit = {
+						NOT = { exists = scope:is_treaty_active }
+						scope:article.input_state ?= {
+							gm_arch_dig_right_held = { WHO = root OTHER = excavation_permit }
+						}
+					}
+					add = {
+						desc = "GM_ARCH_RIGHT_HELD"
+						value = -30
+					}
+				}
 			}
 		}
 	}

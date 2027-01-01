@@ -84,7 +84,7 @@ REFRESHED = ("te_ta_innovation_given", "te_ta_tech_spread_received",
              "te_ta_security_aid_given", "te_ta_security_aid_received",
              "te_ta_nuclear_aid_given", "te_ta_nuclear_aid_received", "te_ta_army_over_limit",
              "te_ta_cultural_exchange", "te_ta_intelligence_sharing", "te_ta_joint_exercises",
-             "te_ta_reserve_currency")
+             "te_ta_reserve_currency", "te_ta_backstop", "te_ta_concessions")
 
 # What an article gave as fixed modifiers before it took a level, and the steps
 # level 1 counts for: unit x steps must still be that (the unit modifier's
@@ -204,6 +204,7 @@ SCALED = {
         "unit_army_experience_gain_mult": 0.25, "country_admiral_rank_impact_mult": 0.25,
         "country_military_goods_cost_mult": 0.05}),
     "te_ta_reserve_currency": ("currency_peg", "anchor", {"country_prestige_mult": 0.02}),
+    "te_ta_backstop": ("lender_of_last_resort", "backstop", {"country_prestige_mult": 0.02}),
 }
 
 
@@ -211,7 +212,8 @@ class PartnerScaledTests(unittest.TestCase):
     """Cultural Exchange, Intelligence Sharing, Joint Military Exercises and the peg's anchor."""
 
     TEXT = (ARTICLES + "\n" + read("common/treaty_articles/108_cultural_exchange.txt")
-            + "\n" + read("common/treaty_articles/110_currency_peg.txt"))
+            + "\n" + read("common/treaty_articles/110_currency_peg.txt")
+            + "\n" + SWAP + "\n" + read("common/treaty_articles/112_lender_of_last_resort.txt"))
 
     def test_the_article_keeps_no_scaled_line(self):
         for name, (art, _, old) in SCALED.items():
@@ -252,7 +254,8 @@ class PartnerScaledTests(unittest.TestCase):
 
     def test_entry_queues_the_refresh(self):
         for art, count in (("cultural_exchange_program", 2), ("intelligence_sharing_pact", 2),
-                           ("joint_military_exercises", 2), ("currency_peg", 1)):
+                           ("joint_military_exercises", 2), ("currency_peg", 1), ("swap_line", 1),
+                           ("lender_of_last_resort", 1)):
             with self.subTest(article=art):
                 entry = block(article(art, self.TEXT), "on_entry_into_force = {")
                 self.assertEqual(entry.count("trigger_event = { id = te_treaty_amounts.1 days = 1 }"), count)
@@ -415,6 +418,96 @@ class PopulationTransferShareTests(unittest.TestCase):
     def test_the_limit_stays_on_top(self):
         number = block(self.EXTRA, "population_transfer_number = {")
         self.assertLess(number.index("multiply = te_ta_pop_transfer_pct"), number.index("max = scope:target_country"))
+
+    def test_the_source_weighs_what_it_loses(self):
+        # It priced a million people like a thousand (2027-01-01).
+        loss = " ".join(block(self.EXTRA, "population_transfer_source_loss_score = {").split())
+        self.assertEqual(loss, "value = population_transfer_number divide = { value = "
+                         "scope:source_country.te_demog_total_population min = 1 } "
+                         "multiply = 100 subtract = 1 multiply = -10 max = 0")
+        score = block(TRANSFER, "inherent_accept_score = {")
+        target = score[:score.index("value = -50")]
+        self.assertNotIn("population_transfer_source_loss_score", target, "the receiver loses nobody")
+        self.assertRegex(score, r"limit = \{ NOT = \{ exists = scope:is_treaty_active \} \}\s*add = \{\s*"
+                         r'desc = "te_ta_ai_pop_transfer_loss"\s*value = population_transfer_source_loss_score')
+        # At 20% it outweighs every other term of the source's, all at once.
+        source = score[score.index("value = -50"):]
+        gains = {k: max(int(v) for d, v in re.findall(r'desc = "(\w+)"\s*value = (\d+)', source) if d == k)
+                 for k in ("AI_CULTURAL_UNREST", "AI_DISCRIMINATORY_LAWS", "AI_GOOD_RELATIONS",
+                           "AI_COOPERATIVE_ATTITUDE", "AI_SAME_POWER_BLOC")}
+        self.assertLess(-50 + sum(gains.values()) - 10 * (20 - 1), -75)
+
+
+class BackstopPrestigeTests(unittest.TestCase):
+    """A dozen microstates backed were worth +3% prestige each (2027-01-01)."""
+
+    def test_no_flat_prestige_is_left(self):
+        for text in (article("swap_line", SWAP), LOLR):
+            self.assertNotIn("country_prestige", text)
+
+    def test_a_sizable_ward_is_worth_the_old_figure_and_a_tiny_one_nothing(self):
+        cap = float(re.search(r"country_prestige_mult = ([\d.]+)", block(MODIFIERS, "te_ta_backstop = {")).group(1))
+        half = float(value_of("te_ta_partner_half", VALUES))
+        self.assertEqual(cap, 0.15)
+        worth = lambda share: cap * share / (share + half)
+        self.assertAlmostEqual(worth(0.015), 0.02, delta=0.001)
+        self.assertLess(worth(0.001), 0.002)
+        self.assertLess(worth(20 * 0.001), 0.03)  # twenty of them: +60% before
+
+    def test_a_line_counts_half_a_guarantee(self):
+        share = " ".join(block(VALUES, "te_ta_backstop_partner_share = {").split())
+        self.assertIn("has_type = lender_of_last_resort source_country ?= root } "
+                      "target_country = { add = te_ta_gdp_share }", share)
+        self.assertIn("has_type = swap_line source_country ?= root } "
+                      "target_country = { add = { value = te_ta_gdp_share multiply = 0.5 } }", share)
+
+
+class ConcessionPrestigeTests(unittest.TestCase):
+    """Missions, free ports and protected minorities gave flat prestige a state, without limit (2027-01-01)."""
+
+    OLD = {"free_port_concession": ("103_free_port_concession", 1, 0.03),
+           "religious_mission_rights": ("106_religious_mission_rights", 1, 0.03),
+           "minority_protection": ("102_minority_protection", 2, 0.05)}
+
+    def test_the_articles_keep_no_prestige_and_queue_the_refresh(self):
+        for name, (stem, _, _) in self.OLD.items():
+            body = article(name, read(f"common/treaty_articles/{stem}.txt"))
+            with self.subTest(article=name):
+                self.assertNotIn("country_prestige", body)
+                entry = block(body, "on_entry_into_force = {")
+                self.assertIn("custom_tooltip_no_bullet = te_ta_concessions_tt", entry)
+                self.assertRegex(entry, r"target_country = \{ trigger_event = \{ id = te_treaty_amounts\.1 days = 1 \}")
+                self.assertIn(f"has_type = {name}", block(EVENT, "trigger = {"))
+
+    def test_one_or_two_are_worth_the_old_figure_and_ten_are_capped(self):
+        cap = float(re.search(r"country_prestige_mult = ([\d.]+)", block(MODIFIERS, "te_ta_concessions = {")).group(1))
+        half = float(value_of("te_ta_concessions_half", VALUES))
+        held = " ".join(block(VALUES, "te_ta_concessions_held = {").split())
+        self.assertIn("target_country ?= root } add = 1 if = { limit = { has_type = minority_protection } add = 1 }", held)
+        for name, (_, points, old) in self.OLD.items():
+            with self.subTest(article=name):
+                worth = lambda n: cap * n * points / (n * points + half)
+                self.assertAlmostEqual(worth(1), old, delta=0.003)
+                self.assertGreater(worth(2), 1.4 * worth(1))
+                self.assertLess(worth(10), 0.105)
+
+    def test_missions_need_another_faith(self):
+        possible = block(article("religious_mission_rights",
+                                 read("common/treaty_articles/106_religious_mission_rights.txt")), "possible = {")
+        self.assertRegex(possible, r"text = religious_mission_rights_other_faith_tt\s*"
+                                   r"NOT = \{ religion = scope:other_country\.religion \}")
+
+
+class AidDonorCapTests(unittest.TestCase):
+    def test_the_donors_score_stops_at_twenty(self):
+        for name in ("education_aid", "healthcare_aid", "development_assistance", "science_aid", "science_aid_2"):
+            with self.subTest(article=name):
+                score = " ".join(block(article(name), "inherent_accept_score = {").split())
+                # Last, so that it caps the sum; the donor's alone, so that the recipient still asks.
+                self.assertTrue(score.endswith("if = { limit = { scope:source_country ?= this } max = { "
+                                               'desc = "te_ta_ai_aid_donor_cap" value = 20 } }'), score[-160:])
+                self.assertEqual(score.count("te_ta_ai_aid_donor_cap"), 1)
+                self.assertNotIn("combined_acceptance_cap", article(name))
 
 
 if __name__ == "__main__":

@@ -447,7 +447,8 @@ Each new country also shakes every other empire: all other countries running
 the Colonial Empire entry take a year of Colonial Crisis, −1 stability a month.
 An empire carries one such year at a time: new countries formed before it runs
 out add nothing to it. A new country formed from one of your own subjects gives
-you no such year.
+you no such year, and neither does a territory given home rule anywhere, since it
+stays in its empire.
 
 Your own people living in a territory don't all stay when it goes. A quarter of
 them come home to your capital, half after a war of independence you lose, and
@@ -467,7 +468,7 @@ enemy in a diplomatic play.
 
 | Button | Needs | What happens |
 |---|---|---|
-| Release | nothing more | The subject becomes independent, a former colony of yours. Relations rise by 30, the Landowners strongly disapprove, and you gain +1 stability a month for 8 months and ten years of Peaceful Decolonization (+15% prestige, +50 influence and 200 authority used, all fading). Only one Peaceful Decolonization is held at a time, and each release renews it. With the Neocolonialism law you can instead free it on your terms: it takes Neocolonial Dependency, you take Neocolonial Economic Concessions, and relations fall by 10. |
+| Release | nothing more | The subject becomes independent, a former colony of yours. Relations rise by 30, the Landowners strongly disapprove, and you gain +1 stability a month for 8 months and ten years of Peaceful Decolonization (+15% prestige, +50 influence and 200 authority used, all fading). Only one Peaceful Decolonization is held at a time, and each release renews it. With the Neocolonialism law you can instead free it on your terms: it takes Neocolonial Dependency, you take Neocolonial Economic Concessions, and relations fall by 10. Only one Concessions is held at a time too, and each release on your terms renews it. |
 | Dominion | a Colony that can become a dominion, and no change of its autonomy by you lately | It becomes a Dominion, as with the base game's Increase Autonomy: its liberty desire falls by 30 and you take a five-year truce with it. A dominion isn't a colonial subject, so it stops keeping the entry running and your band no longer raises its liberty desire. It still joins your wars, and it may start diplomatic plays of its own. |
 
 A chartered company or a protectorate has no looser kind of subject to become,

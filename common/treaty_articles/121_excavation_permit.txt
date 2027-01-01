@@ -61,6 +61,24 @@ excavation_permit = {
 			text = DUPLICATE_ARTICLE_SAME_INPUTS
 			no_duplicate_treaty_article = { ARTICLE_TYPE = excavation_permit }
 		}
+		# A concession for the same state in the same draft already gives the right.
+		custom_tooltip = {
+			text = gm_arch_article_permit_no_concession_tt
+			trigger_if = {
+				limit = {
+					exists = root.input_state
+					exists = scope:treaty
+				}
+				scope:treaty = {
+					NOT = {
+						any_scope_article_option = {
+							has_type = archaeological_concession
+							input_state = root.input_state
+						}
+					}
+				}
+			}
+		}
 		custom_tooltip = {
 			text = gm_arch_article_sponsor_tech_permit_tt
 			scope:target_country ?= {
@@ -155,6 +173,21 @@ excavation_permit = {
 				add = {
 					desc = "GM_ARCH_DIG_WANTED"
 					value = 15
+				}
+				# Nothing new to us where the right to dig is held already: by another
+				# power, or by us under a concession. Else a host could sell one
+				# site to every power (2027-01-01). A standing treaty keeps its worth.
+				if = {
+					limit = {
+						NOT = { exists = scope:is_treaty_active }
+						scope:article.input_state ?= {
+							gm_arch_dig_right_held = { WHO = root OTHER = archaeological_concession }
+						}
+					}
+					add = {
+						desc = "GM_ARCH_RIGHT_HELD"
+						value = -15
+					}
 				}
 			}
 		}

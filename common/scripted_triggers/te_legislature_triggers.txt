@@ -26,10 +26,13 @@ te_leg_sits = {
 }
 
 # Scope: country. Under half the chamber's seats are held by anyone: the size
-# came without the groups' seats.
+# came without the groups' seats. Or the count found no seats at all.
 te_leg_record_is_broken = {
 	has_variable = te_leg_size
-	te_leg_seats_missing > 0
+	OR = {
+		te_leg_seats_missing > 0
+		var:te_leg_size < 1
+	}
 }
 
 # Scope: country. A bill is before the chamber.
@@ -110,6 +113,13 @@ te_leg_open_to_deal = {
 	}
 }
 
+# Scope: interest group. A bench the AI would pay: its votes would change the
+# bill's chance by 2 points or more, as for a whip or a stake.
+te_leg_ai_wants_deal = {
+	te_leg_open_to_deal = yes
+	te_leg_deal_gain >= 2
+}
+
 # Scope: country. The AI works a bill only where its success chance is neither
 # hopeless nor safe.
 te_leg_ai_bill_in_doubt = {
@@ -120,20 +130,23 @@ te_leg_ai_bill_in_doubt = {
 
 # Scope: country. The chamber can move no confidence: the government holds under
 # 40% of the seats, six months or more after the count, with no early election
-# already called.
+# already called and no civil war, when vanilla lets nobody change the government.
 te_leg_motion_due = {
 	te_leg_sits = yes
 	te_leg_gov_share < 40
 	te_leg_age >= 6
 	in_election_campaign = no
 	NOT = { has_variable = te_leg_called }
+	colonial_in_own_civil_war = no
 }
 
-# Scope: party. It could take over the government: it has seats, and none of its
-# groups governs now.
+# Scope: party, with the country as ROOT. It could take over the government: it
+# has more seats than the government, and none of its groups governs now or backs
+# a revolution.
 te_leg_can_succeed = {
 	NOT = { is_party_type = revolutionary_party }
-	te_leg_party_seats > 0
+	te_leg_party_seats > root.te_leg_gov_seats
+	NOT = { any_member = { is_insurrectionary = yes } }
 	NOT = { any_member = { is_in_government = yes } }
 }
 
