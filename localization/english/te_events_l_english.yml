@@ -2407,7 +2407,7 @@
  irredentism.1.f:0 "A teacher from the [SCOPE.sCulture('irr_shared_culture').GetName] community in [SCOPE.sCountry('target_country').GetName], speaking to the envoy we had sent to hear them: \"We have kept the language in our houses and in two schools that we pay for ourselves. The government here allows the schools and does nothing else for them. Our children learn the history of this country in the day, and then they come home and learn ours. Some of the young men want more than you can give, and I cannot speak for them. What the rest of us ask of you is books, and teachers, and that you say in public that we are your people.\""
  irredentism.1.t:0 "The Diaspora Calls"
  irredentism.10.a:0 "The way is open"
- irredentism.10.a.tt:0 "For #v 5 years#!, our [concept_power_bloc] will not stand in the way of a war to reunify [SCOPE.sCountry('target_country').GetName] with us. Every other requirement of the reunification [concept_war_goal] still applies, above all enough [Concept('concept_claim', 'claims')] on their [concept_homeland] states and a government that champions the cause"
+ irredentism.10.a.tt:0 "For #v 5 years#!, our [concept_power_bloc] will not stand in the way of a war to reunify [SCOPE.sCountry('target_country').GetName] with us, or of a Voluntary Union. Every other requirement of the reunification [concept_war_goal] still applies, above all enough [Concept('concept_claim', 'claims')] on their [concept_homeland] states and a government that champions the cause"
  irredentism.10.d:0 "[SCOPE.sCountry('irr_bloc_leader').GetName] has blessed our claim against [SCOPE.sCountry('target_country').GetName]. For the next five years our [Concept('concept_power_bloc_leader', 'bloc leader')] will not stand in the way of a war to bring our people home. Whether we fight it, and when, is now our decision alone."
  irredentism.10.f:0 "Our envoy to [SCOPE.sCountry('irr_bloc_leader').GetName] came back with the reply in a sealed case and read it to the government standing. It was short. [SCOPE.sCountry('irr_bloc_leader').GetName] had considered our request and would not oppose a war to reunify our people with those under the government of [SCOPE.sCountry('target_country').GetName], for five years from the date of the letter. \"Did they say anything else?\" someone asked. \"They asked to be told before we act, not after,\" the envoy said, \"and nothing about joining us.\" Then he handed the letter to a clerk to be copied for the record."
  irredentism.10.t:0 "[SCOPE.sCountry('irr_bloc_leader').GetName] Blesses Our Claim"
@@ -2479,7 +2479,7 @@
  irredentism.6.t:0 "[SCOPE.sCountry('irr_annexed_country').GetName] Absorbed by [SCOPE.sCountry('irr_unifier').GetName]"
  irredentism.7.a:0 "Give them our blessing."
  irredentism.7.b:0 "Withhold our blessing. The timing is wrong."
- irredentism.7.d:0 "[SCOPE.sCountry('irr_requester').GetName], a [Concept('concept_power_bloc_member', 'member')] of our bloc, asks for our blessing to go to war with [SCOPE.sCountry('target_country').GetName] and reunify a people the two countries share. If we give it, for five years our bloc will not stand in the way of that war. If we refuse, [SCOPE.sCountry('irr_requester').GetName] cannot ask again for five years, and its relations with us will suffer."
+ irredentism.7.d:0 "[SCOPE.sCountry('irr_requester').GetName], a [Concept('concept_power_bloc_member', 'member')] of our bloc, asks for our blessing to go to war with [SCOPE.sCountry('target_country').GetName] and reunify a people the two countries share. If we give it, for five years our bloc will not stand in the way of that war, or of a Voluntary Union between the two. If we refuse, [SCOPE.sCountry('irr_requester').GetName] cannot ask again for five years, and its relations with us will suffer."
  irredentism.7.f:0 "To the government of [ROOT.GetCountry.GetName], from the government of [SCOPE.sCountry('irr_requester').GetName]. As a member of the bloc you lead, we ask your consent before we act. A part of our nation lives under the government of [SCOPE.sCountry('target_country').GetName], on land that we hold to be ours. We intend to bring them home, by force if it must be done, and we will not do it against your wishes. We do not ask you to fight beside us. We ask only that the bloc not stand in our way, and we ask for your answer."
  irredentism.7.t:0 "[SCOPE.sCountry('irr_requester').GetName] Asks Us to Bless a War"
  irredentism.8.a:0 "Bless the union. It is theirs to make."
@@ -8647,6 +8647,28 @@
  te_union.4.f_granted:0 "To the central bank, from the treasury. The next issue of our currency, held back until the talks were over, may now go ahead. The name, the units and the approved designs stay as they are. The staff lent to the committee on conversion can return to their departments. Please close the committee's file and send it to the archive."
  te_union.4.f_refused:0 "\"They asked us in for our goods and our customers, and now they want the money out of our pockets as well. I have been paid in this money since my first week of work. If the government signs it away after this, it can explain itself to me at my own door.\"\n— from a letter to the treasury, one of several hundred received since the reply was published"
  te_union.4.t:0 "The Answer on Our Currency"
+
+#
+# TE_WA
+#
+ te_wa.1.a:0 "Tell them yes, and thank them."
+ te_wa.1.a_after_tt:0 "The sums are reviewed each month and grow as our [concept_credit] runs out. Foreign money never pays more than 67% of our military spending.\nWhile they pay, these countries gain [concept_power_bloc_leverage] over us. At peace our [concept_relations] with them improve. We owe an [concept_obligation] to each one that paid at least 10% of the aid for six months or more."
+ te_wa.1.a_tt:0 "We accept $te_war_aid$ for as long as our land is under attack. To begin with we would get:"
+ te_wa.1.b:0 "We will pay for our own war."
+ te_wa.1.b_tt:0 "No friend sends money or asks us again for a year."
+ te_wa.1.d:0 "We are borrowing @money!#v [ROOT.GetCountry.MakeScope.Var('te_wa_gap').GetValue|K]#! a week to hold the enemy off, and at that rate our [concept_credit] lasts another #v [ROOT.GetCountry.MakeScope.Var('te_wa_weeks').GetValue|0]#! weeks. [SCOPE.sCountry('te_wa_first').GetName] has asked what we need. It and the other governments that want us to hold would together send about @money!#v [ROOT.GetCountry.MakeScope.Var('te_wa_offer').GetValue|K]#! a week."
+ te_wa.1.f:0 "\"I have sat across from lenders all my working life, so I will tell you what is strange about this paper. There is no rate in it. There is no date on which it falls due. I turned it over to see if they had put those on the back.\n\nI asked their envoy where the rest of it was. The envoy said that was all of it, and that if we lost there would be nobody to send a bill to. I said, and if we win? The envoy thought about that for some time and said that their government hoped we would remember them kindly.\n\nI have not signed it. I wanted you to read it first.\""
+ te_wa.1.t:0 "Friends Offer to Pay"
+ te_wa.2.a:0 "Send it. Better their front than ours."
+ te_wa.2.a_after_tt:0 "While we pay, we gain [concept_power_bloc_leverage] over [SCOPE.sCountry('te_wa_c').GetName], and our [concept_relations] with the attacker fall by 1 to 6 a month, down to -40.\nAt peace our relations with [SCOPE.sCountry('te_wa_c').GetName] improve. If we paid at least 10% of all its $te_war_aid$ for six months or more, it owes us an [concept_obligation]."
+ te_wa.2.a_tt:0 "We sign a treaty with $te_war_aid$. We pay [SCOPE.sCountry('te_wa_c').GetName] up to @money!#v [ROOT.GetCountry.MakeScope.Var('te_wa_offer').GetValue|K]#! a week, and less when it needs less. We can change the sum or end the pledge in the treaty."
+ te_wa.2.b:0 "We have bills of our own."
+ te_wa.2.b_tt:0 "We pay nothing and are not asked again for a year. We can still pledge $te_war_aid$ in a treaty."
+ te_wa.2.d:0 "[SCOPE.sCountry('te_wa_c').GetName] is fighting for its own land, and the war costs it @money!#v [SCOPE.sCountry('te_wa_c').MakeScope.Var('te_wa_gap').GetValue|K]#! a week more than it takes in. Its [concept_credit] will be gone in about #v [SCOPE.sCountry('te_wa_c').MakeScope.Var('te_wa_weeks').GetValue|0]#! weeks. Its envoy has asked whether we will help to pay. "
+ te_wa.2.d_alone:0 "So far nobody else does."
+ te_wa.2.d_others:0 "Others already send @money!#v [SCOPE.sCountry('te_wa_c').MakeScope.ScriptValue('te_wa_ui_sum')|K]#! a week."
+ te_wa.2.f:0 "Notes of the treasury's officials, for the government.\n\nWhat was asked: money, weekly, until the war is over.\n\nWhat was asked about it: whether it would be repaid. The envoy said no, and did not soften it.\n\nWhat we could find: the sum on the attached sheet. It is less than they want. It can be paid without a new tax this year. We have not looked further ahead than that, because nobody can tell us how long it will be needed.\n\nWhat we were not asked, and mention for completeness: the other side also has an embassy here, and it reads the newspapers."
+ te_wa.2.t:0 "A Friend Runs Short"
 
 #
 # TE_WORLD_PRIZE_EVENTS

@@ -803,6 +803,22 @@
   "en": "The Guns Stop in Korea",
   "ko": "한국에서 총성이 멎다"
  },
+ "te_ecw.95.a": {
+  "en": "The works are the state's.",
+  "ko": "공장은 국가의 것이다."
+ },
+ "te_ecw.95.d": {
+  "en": "Most of the big works in North Korea were built by Japanese companies, and their owners went home last year. Soviet officers have been running them with whoever knew the machines. A law read out today makes the state the owner of these mines, mills and power stations, and of the railroads and the banks too. From now on a plan will say how much each of them makes. Small shops and workshops stay with the people who have them.",
+  "ko": "북한의 큰 공장과 설비는 대부분 일본 기업이 세운 것이고, 그 주인들은 지난해 돌아갔다. 소련 장교들이 기계를 아는 사람이면 누구든 써서 이를 돌려 왔다. 오늘 공포된 법령은 이 광산, 제련소, 발전소와 함께 철도와 은행까지 국가의 소유로 한다. 이제부터는 계획이 각각의 생산량을 정한다. 작은 상점과 작업장은 지금 가진 사람들에게 남는다."
+ },
+ "te_ecw.95.f": {
+  "en": "\\\"I am to count everything, so I am counting. Eleven lathes, of which nine turn. One crane. Four hundred and six tins of grease, and I have opened every one, because last time some of them were sand. The foreman follows me with the lamp. He worked here for the Japanese for fourteen years and was never let into the drawing office, so we went in there first, and he sat down in the chief engineer's chair and got up again. The drawings are all in Japanese. He can read them. He had never told anybody.\\\"",
+  "ko": "\\\"모조리 세라고 해서 세고 있습니다. 선반 11대, 그중 9대가 돌아갑니다. 기중기 1대. 그리스 406통, 하나도 빠짐없이 열어 봤습니다. 지난번에 몇 통이 모래였으니까요. 작업반장이 등불을 들고 따라다닙니다. 그는 여기서 일본인 밑에서 14년을 일했는데 설계실에는 한 번도 못 들어갔답니다. 그래서 거기부터 들어갔더니, 그는 수석 기술자의 의자에 앉았다가 도로 일어섰습니다. 도면은 전부 일본어입니다. 그는 읽을 줄 압니다. 누구한테도 말한 적이 없었답니다.\\\""
+ },
+ "te_ecw.95.t": {
+  "en": "What the Japanese Left",
+  "ko": "일본인이 남긴 것"
+ },
  "te_ecw_advisers_gone": {
   "en": "The Advisers Have Gone Home",
   "ko": "떠나간 고문단"
@@ -1336,8 +1352,8 @@
   "ko": "올해에는 공격이 없습니다."
  },
  "te_ecw_tt_north_founded": {
-  "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one.",
-  "ko": "북한이 공산당이 통치하는 독립국이 되며, 우리가 세력 블록을 이끌고 있으면 가입합니다."
+  "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one. It leaves our market, and sells us its spare raw goods by treaty.",
+  "ko": "북한이 공산당이 통치하는 독립국이 되며, 우리가 세력 블록을 이끌고 있으면 가입합니다. 우리 시장을 떠나며, 남는 원자재를 조약에 따라 우리에게 판매합니다."
  },
  "te_ecw_tt_north_holds": {
   "en": "There is no attack this year.",

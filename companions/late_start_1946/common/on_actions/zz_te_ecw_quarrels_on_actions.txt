@@ -155,6 +155,18 @@ te_ecw_quarrels_month = {
 			set_global_variable = te_ecw_sent_45
 			c:USA = { trigger_event = { id = te_ecw.45 popup = yes } }
 		}
+		# The north had its republic on September 9, 1948, three weeks after the south. A north that stays under Moscow's army can't go
+		# to war, so Moscow is asked once more after two years
+		if = {
+			limit = {
+				global_var:te_ecw_korea ?= 2
+				NOT = { has_global_variable = te_ecw_sent_49 }
+				NOT = { has_global_variable = te_late_start_later_north }
+				c:NKO ?= { is_subject_of = c:RUS }
+			}
+			set_global_variable = te_ecw_sent_49
+			c:RUS = { trigger_event = { id = te_ecw.49 days = 8 popup = yes } }
+		}
 		te_ecw_korea_month = yes
 		if = {
 			limit = {

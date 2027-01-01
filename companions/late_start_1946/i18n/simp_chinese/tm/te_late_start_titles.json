@@ -1,0 +1,70 @@
+{
+ "RULER_TITLE_TE_LATE_START_ADMINISTRATOR": {
+  "en": "Administrator",
+  "zh": "行政长官"
+ },
+ "RULER_TITLE_TE_LATE_START_CROWN_PRINCESS": {
+  "en": "Crown Princess",
+  "zh": "女王储"
+ },
+ "RULER_TITLE_TE_LATE_START_DEPUTY": {
+  "en": "Deputy Prime Minister",
+  "zh": "副首相"
+ },
+ "RULER_TITLE_TE_LATE_START_DESIGNATE": {
+  "en": "Governor-General Designate",
+  "zh": "候任总督"
+ },
+ "RULER_TITLE_TE_LATE_START_GOVERNOR_DESIGNATE": {
+  "en": "Governor Designate",
+  "zh": "候任总督"
+ },
+ "RULER_TITLE_TE_LATE_START_HIGH_COMMISSIONER": {
+  "en": "High Commissioner",
+  "zh": "高级专员"
+ },
+ "RULER_TITLE_TE_LATE_START_LIEUTENANT": {
+  "en": "Lieutenant of the Realm",
+  "zh": "王国摄政官"
+ },
+ "gov_te_late_start_emirate_desc": {
+  "en": "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_EMIR|q$')], under the protection of a greater power.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "zh": "这种[concept_government_type]下，权力主要掌握在[Concept('concept_ruler','$RULER_TITLE_EMIR|q$')]手中，并受一个更强大国家的保护。\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_international_zone": {
+  "en": "International Zone",
+  "zh": "国际共管区"
+ },
+ "gov_te_late_start_international_zone_desc": {
+  "en": "This is a [concept_government_type] set up by treaty. An [Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_ADMINISTRATOR|q$')] runs it for the powers that signed.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "zh": "这是一种依条约设立的[concept_government_type]。由[Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_ADMINISTRATOR|q$')]代签约各国管理。\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_lieutenancy": {
+  "en": "Lieutenancy",
+  "zh": "王国摄政"
+ },
+ "gov_te_late_start_lieutenancy_desc": {
+  "en": "This is a [concept_government_type] where a [Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_LIEUTENANT|q$')] holds the powers of a king who has withdrawn, while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "zh": "这种[concept_government_type]下，[Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_LIEUTENANT|q$')]代行已退位离场的国王的权力，而[Concept('concept_votes','$concept_voting|q$')]和宪法决定了[Concept('concept_law','$concept_laws|q$')]。\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_premiership_desc": {
+  "en": "This is a [concept_government_type] with a monarch in name, or a throne left empty. The [concept_country] is led by its [Concept('concept_ruler','$RULER_TITLE_PRIME_MINISTER|q$')], while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "zh": "这种[concept_government_type]下，君主徒有其名，或王位空悬。[concept_country]由[Concept('concept_ruler','$RULER_TITLE_PRIME_MINISTER|q$')]领导，而[Concept('concept_votes','$concept_voting|q$')]和宪法决定了[Concept('concept_law','$concept_laws|q$')]。\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_realm": {
+  "en": "Commonwealth Realm",
+  "zh": "英联邦王国"
+ },
+ "gov_te_late_start_realm_desc": {
+  "en": "This is a [concept_government_type] that shares its monarch with Great Britain. A [Concept('concept_ruler','$RULER_TITLE_GOVERNOR_GENERAL|q$')] stands in for the monarch as [concept_head_of_state], while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "zh": "这种[concept_government_type]与大不列颠共戴一位君主。[Concept('concept_ruler','$RULER_TITLE_GOVERNOR_GENERAL|q$')]代表君主行使[concept_head_of_state]职责，而[Concept('concept_votes','$concept_voting|q$')]和宪法决定了[Concept('concept_law','$concept_laws|q$')]。\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_self_governing_colony": {
+  "en": "Self-Governing Colony",
+  "zh": "自治殖民地"
+ },
+ "gov_te_late_start_self_governing_colony_desc": {
+  "en": "This is a [concept_government_type] that runs its own affairs under the British Crown. A [Concept('concept_ruler','$RULER_TITLE_GOVERNOR|q$')] sent from London is the [concept_head_of_state], while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "zh": "这种[concept_government_type]在英国王室之下自理内部事务。伦敦派来的[Concept('concept_ruler','$RULER_TITLE_GOVERNOR|q$')]是[concept_head_of_state]，而[Concept('concept_votes','$concept_voting|q$')]和宪法决定了[Concept('concept_law','$concept_laws|q$')]。\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ }
+}
