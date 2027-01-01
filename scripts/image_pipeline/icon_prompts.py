@@ -626,6 +626,20 @@ CATEGORIES = {
     **{sys_: dict(folder=folder, size=150, mode="cutout", fill=0.92, grade_strength=0.5,
                   grade_folder="alert_icons", neighbours="alert_icons", gui=_GUI_FILES[sys_], style=UN_STYLE)
        for sys_, folder in _GUI_SYSTEMS.items()},
+    # International organizations' emblems (docs/systems/organizations_gui_icons.md), 40 and 48 px in
+    # gui/te_organizations.gui. One category per purpose: the disc's colour says what the body is for,
+    # the symbol which body it is. Bigger symbols and a thinner rim than the UN's discs.
+    **{f"org_{purpose}": dict(
+        folder="organization_icons", size=150, mode="backed", fill=0.70, grade_strength=0.5,
+        grade_folder="alert_icons", neighbours="alert_icons", gui=("gui/te_organizations.gui",),
+        backdrop=dict(drawn=dict(centre=centre, edge=edge, rim_light=(246, 214, 138), rim_dark=(150, 104, 42), rim=0.055)),
+        style=UN_STYLE)
+       for purpose, centre, edge in (
+           ("defense", (176, 62, 52), (92, 24, 24)), ("trade", (62, 140, 84), (20, 68, 44)),
+           ("council", (132, 84, 160), (66, 34, 92)), ("standards", (42, 142, 142), (14, 72, 76)),
+           ("region", (190, 108, 52), (104, 50, 18)), ("league", (150, 62, 104), (78, 24, 52)),
+           ("relief", (214, 206, 188), (150, 138, 116)), ("joint", (106, 114, 128), (48, 54, 66)),
+           ("intel", (70, 72, 78), (24, 26, 32)), ("space", (52, 66, 124), (14, 20, 52)))},
     # Space Fleets' banner (space_race_gui_icons.md, "Space Fleets: the banner"): the picture that
     # heads the section, one per drive level, in te_sr_fleet_banner (480 x 110). Written at twice
     # that, 960 x 220: the widget's own shape, so the game crops nothing, and both sides multiples of
@@ -979,6 +993,14 @@ ICONS: dict[str, dict[str, dict]] = {
         "telepathic_communities": {"subject": "two glowing translucent human heads facing each other, linked by a ribbon of light", "seed": 1},
     },
     "treaty_article": {
+        # Borrowed icons found 2027-01-01, for the next render (docs/systems/organizations_gui_icons.md).
+        "te_lend_lease": {"subject": "a green army truck loaded high with wooden crates, seen at an angle", "seed": None},
+        "te_arms_shipment": {"subject": "an open long wooden crate packed with straw and three brown rifles", "seed": None},
+        "te_government_loan": {"subject": "an open hand holding a tall stack of plain gold coins each stamped with a small star", "seed": None},
+        "te_economic_aid": {"subject": "a wooden crate full of tools, a green seedling in a pot and a sack of grain", "seed": None},
+        "te_war_aid": {"subject": "an empty green steel helmet turned upside down and filled with plain gold coins", "seed": None},
+        "te_war_aid_payment": {"use": f"{_GI}/diplomatic_treaties_articles_icons/te_war_aid.dds"},
+        "te_fai_safety_accord": {"subject": "a dark steel robot head locked inside a round brass cage", "seed": None},
         # Mod-added treaty articles on a borrowed icon (18 on offer_embassy).
         "nuclear_security_assistance": {"subject": "a nuclear warhead locked inside a steel cage with a big padlock", "seed": 1},
         "nuclear_arms_limitation": {"subject": "a brass balance scale with one short grey missile standing on each pan", "seed": 1},
@@ -1053,6 +1075,9 @@ ICONS: dict[str, dict[str, dict]] = {
         "te_favored_nation": {"subject": "a wooden cargo crate tied with a broad blue ribbon, a big gold star-shaped medal pinned to its front", "seed": 2},
     },
     "diplomatic_action": {
+        # Borrowed icons found 2027-01-01, for the next render (docs/systems/organizations_gui_icons.md).
+        "te_cfl_armistice_action": {"subject": "two rifles stuck muzzle down in the ground, a white cloth tied between them", "seed": None},
+        "te_rec_ask_action": {"subject": "a hand holding out a gold medal on a blue ribbon", "seed": None},
         # Mod-added diplomatic actions on a borrowed icon. Three have a better
         # vanilla match than the one they borrowed.
         "voluntary_union": {"subject": "two bronze hands clasped in a handshake above a small white classical government building", "seed": 1},
@@ -1121,7 +1146,7 @@ ICONS: dict[str, dict[str, dict]] = {
         "te_px_arms_action": {"use": "gfx/interface/icons/diplomatic_action_icons/te_px_offer_action.dds"},
         "te_px_rebels_action": {"subject": "a raised clenched fist gripping a brown rifle, a red cloth band tied around the wrist", "seed": 0},
         "te_io_ask_vote_for_action": {"subject": "an open hand held out palm up beneath a round green voting token", "seed": 0},
-        "te_io_ask_vote_against_action": {"subject": "an open hand held out palm up beneath a square red voting tile", "seed": None},
+        "te_io_ask_vote_against_action": {"subject": "an open hand held out palm up beneath a square red tile with a thick white diagonal cross", "seed": None},
     },
     "building": {
         # The production buildings moved to `production_building` (2026-11-27), in vanilla's two-layer look.
@@ -1887,6 +1912,16 @@ ICONS: dict[str, dict[str, dict]] = {
     # Not the Nuclear Weapons entry, which has its own mushroom cloud, nor
     # je_unite_the_nations, a vanilla entry the mod replaces.
     "journal_entry": {
+        # Borrowed icons found 2027-01-01, for the next render (docs/systems/organizations_gui_icons.md).
+        "je_te_superpowers": {"subject": "a blue globe of the Earth gripped between two big facing bronze eagles", "seed": None},
+        "je_te_one_party": {"subject": "a big red star standing on top of a stepped grey stone podium", "seed": None},
+        "je_te_government_loans": {"subject": "a fat brown leather money bag tied with a rope, beside two stacks of plain gold coins each stamped with a small star", "seed": None},
+        "je_te_foreign_property": {"subject": "a small red brick factory with a big iron padlock hanging in front of it", "seed": None},
+        "je_te_cease_fire_line": {"subject": "a red and white striped wooden barrier pole between two sandbag walls", "seed": None},
+        "je_te_occ_land": {"subject": "an empty green steel helmet hanging on a wooden fence post stuck in a mound of brown earth", "seed": None},
+        "je_te_occ_power": {"subject": "a pair of black leather army boots standing on a folded red cloth", "seed": None},
+        "je_te_map_room": {"subject": "a brass magnifying glass lying on a rolled-out sepia map with a red pin in it", "seed": None},
+        "je_frontier_ai": {"subject": "a dark steel robot head with two glowing orange eyes, seen at an angle", "seed": None},
         "je_banking_cycle": {"subject": "a bronze bull statuette and a bronze bear statuette facing each other, side by side", "seed": 1},
         "je_civil_rights": {"subject": "a level brass balance scale with two identical pans, one holding a dark brown wooden block and the other a pale tan wooden block of the same size", "seed": 0},
         "je_colonial_empire": {"subject": "an empty tan pith helmet resting on a rolled sepia-brown map tied with red cord", "seed": 0},
@@ -1947,6 +1982,12 @@ ICONS: dict[str, dict[str, dict]] = {
     # Mod principle groups on one of four vanilla icons (spec, mod placeholders
     # audit). One picture per group, as vanilla gives; tiers 2-5 use tier 1's.
     "principle": {
+        # Borrowed icons found 2027-01-01, for the next render (docs/systems/organizations_gui_icons.md).
+        "principle_regime_corpocratic_1": {"subject": "a tall bronze office tower standing on a pile of plain gold coins", "seed": None},
+        "principle_regime_corpocratic_2": {"use": f"{_GI}/principles_icons/principle_regime_corpocratic_1.dds"},
+        "principle_regime_corpocratic_3": {"use": f"{_GI}/principles_icons/principle_regime_corpocratic_1.dds"},
+        "principle_regime_corpocratic_4": {"use": f"{_GI}/principles_icons/principle_regime_corpocratic_1.dds"},
+        "principle_regime_corpocratic_5": {"use": f"{_GI}/principles_icons/principle_regime_corpocratic_1.dds"},
         "principle_artistic_expression_1": {"subject": "a wooden painter's easel holding a small colourful landscape canvas, a palette and brushes at its foot", "seed": 1},
         "principle_artistic_expression_2": {"use": f"{_GI}/principles_icons/principle_artistic_expression_1.dds"},
         "principle_artistic_expression_3": {"use": f"{_GI}/principles_icons/principle_artistic_expression_1.dds"},
@@ -2230,6 +2271,104 @@ ICONS: dict[str, dict[str, dict]] = {
     "sidebar_button": {
         "te_systems_window_btn": {"subject": "a small brass hourglass, its upper glass bulb holding a blue globe of the Earth with green continents, its lower bulb a small silver rocket pointing up", "seed": 1,
                                   "now": "gfx/interface/main_hud/journal_btn.dds"},
+    },
+    # The organizations' emblems, by purpose (docs/systems/organizations_gui_icons.md). Every subject is light or warm
+    # against its disc, and none is a real body's emblem: the Red Cross's own is protected by law.
+    "org_defense": {
+        "defense_swords": {"subject": "two crossed broad polished silver swords with gold hilts", "seed": None, "now": f"{_GI}/un_icons/topic_mandate.dds"},
+        "defense_shield": {"subject": "a round polished silver shield with a big gold boss in its middle", "seed": None, "now": f"{_GI}/un_icons/topic_mandate.dds"},
+        "defense_tower": {"subject": "a squat pale grey stone castle tower with battlements and a wooden gate", "seed": None, "now": f"{_GI}/un_icons/topic_mandate.dds"},
+        "defense_helmet": {"subject": "an empty ancient Greek bronze helmet with a tall cream horsehair crest, seen from the side", "seed": None, "now": f"{_GI}/un_icons/topic_mandate.dds"},
+        "defense_lion": {"subject": "a golden lion head statue with a thick mane, seen from the side", "seed": None, "now": f"{_GI}/un_icons/topic_mandate.dds"},
+        "defense_eagle": {"subject": "a golden eagle statue with its wings half raised", "seed": None, "now": f"{_GI}/un_icons/topic_mandate.dds"},
+        "defense_knight": {"subject": "a thick ivory-coloured wooden chess knight piece", "seed": None, "now": f"{_GI}/un_icons/topic_mandate.dds"},
+        "defense_cannon": {"subject": "a short fat bronze cannon on a pale wooden carriage, seen at an angle", "seed": None, "now": f"{_GI}/un_icons/topic_mandate.dds"},
+        "defense_bugle": {"subject": "a shiny brass bugle with a white cord", "seed": None, "now": f"{_GI}/un_icons/topic_mandate.dds"},
+        "defense_drum": {"subject": "a white and gold military drum with two drumsticks crossed on top", "seed": None, "now": f"{_GI}/un_icons/topic_mandate.dds"},
+        "defense_hedgehog": {"subject": "a plump brown hedgehog with pale cream spines raised", "seed": None, "now": f"{_GI}/un_icons/topic_mandate.dds"},
+        "defense_bear": {"subject": "a standing pale brown bear statuette", "seed": None, "now": f"{_GI}/un_icons/topic_mandate.dds"},
+    },
+    "org_trade": {
+        "trade_scales": {"subject": "a thick brass merchant's balance scale with two deep round pans", "seed": None, "now": f"{_GI}/un_icons/agency_icj.dds"},
+        "trade_beehive": {"subject": "a fat golden straw beehive with two big bees on it", "seed": None, "now": f"{_GI}/un_icons/agency_icj.dds"},
+        "trade_ship": {"subject": "a fat wooden merchant sailing ship with full cream sails, seen from the front at an angle", "seed": None, "now": f"{_GI}/un_icons/agency_icj.dds"},
+        "trade_coins": {"subject": "three tall stacks of plain gold coins each stamped with a small star", "seed": None, "now": f"{_GI}/un_icons/agency_icj.dds"},
+        "trade_sheaf": {"subject": "a thick golden sheaf of wheat tied with a red ribbon", "seed": None, "now": f"{_GI}/un_icons/agency_icj.dds"},
+        "trade_anchor": {"subject": "a heavy golden ship's anchor wound with thick pale rope", "seed": None, "now": f"{_GI}/un_icons/agency_icj.dds"},
+        "trade_cornucopia": {"subject": "a woven horn of plenty spilling red apples, grapes and golden wheat", "seed": None, "now": f"{_GI}/un_icons/agency_icj.dds"},
+        "trade_bridge": {"subject": "a short pale stone arch bridge with one big round arch", "seed": None, "now": f"{_GI}/un_icons/agency_icj.dds"},
+        "trade_camel": {"subject": "a tan camel carrying two big red bundles, seen from the side", "seed": None, "now": f"{_GI}/un_icons/agency_icj.dds"},
+        "trade_chest": {"subject": "an open wooden treasure chest full of plain gold coins", "seed": None, "now": f"{_GI}/un_icons/agency_icj.dds"},
+        "trade_barrel": {"subject": "two fat oak barrels with bright brass hoops, one lying in front of the other", "seed": None, "now": f"{_GI}/un_icons/agency_icj.dds"},
+        "trade_crane": {"subject": "a yellow harbour crane lifting one big orange wooden crate", "seed": None, "now": f"{_GI}/un_icons/agency_icj.dds"},
+    },
+    "org_council": {
+        "council_temple": {"subject": "a small white marble Greek temple with four thick columns and a gold roof", "seed": None, "now": f"{_GI}/un_icons/agency_unhrc.dds"},
+        "council_table": {"subject": "a round polished golden oak table with six small red chairs around it, seen from above", "seed": None, "now": f"{_GI}/un_icons/agency_unhrc.dds"},
+        "council_handshake": {"subject": "two hands clasped in a handshake seen from the side, one with a cream cuff and one with a gold cuff", "seed": None, "now": f"{_GI}/un_icons/agency_unhrc.dds"},
+        "council_dove": {"subject": "a cream dove with its wings spread wide holding a green olive branch", "seed": None, "now": f"{_GI}/un_icons/agency_unhrc.dds"},
+        "council_torch": {"subject": "a thick golden torch with a big orange flame", "seed": None, "now": f"{_GI}/un_icons/agency_unhrc.dds"},
+        "council_bell": {"subject": "a big shiny golden bell hanging from a short wooden yoke", "seed": None, "now": f"{_GI}/un_icons/agency_unhrc.dds"},
+        "council_laurel": {"subject": "a thick golden laurel wreath", "seed": None, "now": f"{_GI}/un_icons/agency_unhrc.dds"},
+        "council_lamp": {"subject": "an antique golden oil lamp with a small orange flame", "seed": None, "now": f"{_GI}/un_icons/agency_unhrc.dds"},
+        "council_owl": {"subject": "a plump tawny owl with big yellow eyes seen from the front", "seed": None, "now": f"{_GI}/un_icons/agency_unhrc.dds"},
+        "council_rings": {"subject": "three thick interlocked rings, one gold, one silver and one copper", "seed": None, "now": f"{_GI}/un_icons/agency_unhrc.dds"},
+        "council_elephant": {"subject": "a pale grey elephant statuette with a gold blanket, its trunk raised", "seed": None, "now": f"{_GI}/un_icons/agency_unhrc.dds"},
+        "council_hearth": {"subject": "a round stone hearth with a bright orange campfire burning in it", "seed": None, "now": f"{_GI}/un_icons/agency_unhrc.dds"},
+    },
+    "org_standards": {
+        "standards_sextant": {"subject": "a brass navigator's sextant with a thick curved arm", "seed": None, "now": f"{_GI}/un_icons/agency_itlos.dds"},
+        "standards_watch": {"subject": "a fat golden pocket watch with its lid open and no numerals", "seed": None, "now": f"{_GI}/un_icons/agency_itlos.dds"},
+        "standards_compasses": {"subject": "a large golden drafting compass standing open beside a small wooden set square", "seed": None, "now": f"{_GI}/un_icons/agency_itlos.dds"},
+        "standards_weights": {"subject": "a row of three brass cylinder weights with knobs, large, medium and small", "seed": None, "now": f"{_GI}/un_icons/agency_itlos.dds"},
+        "standards_fork": {"subject": "a thick silver tuning fork standing on a wooden box", "seed": None, "now": f"{_GI}/un_icons/agency_itlos.dds"},
+        "standards_wheel": {"subject": "a big red railway wheel standing on a short piece of silver rail", "seed": None, "now": f"{_GI}/un_icons/agency_itlos.dds"},
+        "standards_telegraph": {"subject": "a brass telegraph key with a black knob on a polished wooden base", "seed": None, "now": f"{_GI}/un_icons/agency_itlos.dds"},
+        "standards_caliper": {"subject": "a thick golden caliper gripping a red ball", "seed": None, "now": f"{_GI}/un_icons/agency_itlos.dds"},
+    },
+    "org_region": {
+        "region_globe": {"subject": "a blue and green globe of the Earth showing its continents and oceans on a short gold stand", "seed": None, "now": f"{_GI}/un_icons/topic_decolonization.dds"},
+        "region_rose": {"subject": "a golden eight-pointed compass rose star with a blue centre", "seed": None, "now": f"{_GI}/un_icons/topic_decolonization.dds"},
+        "region_mountain": {"subject": "a tall blue-grey mountain with a thick white snow cap", "seed": None, "now": f"{_GI}/un_icons/topic_decolonization.dds"},
+        "region_baobab": {"subject": "a fat-trunked baobab tree with a round green crown", "seed": None, "now": f"{_GI}/un_icons/topic_decolonization.dds"},
+        "region_palm": {"subject": "a leaning coconut palm on a small yellow sand island with a turquoise wave", "seed": None, "now": f"{_GI}/un_icons/topic_decolonization.dds"},
+        "region_lotus": {"subject": "an open pale pink lotus flower on a green lily pad", "seed": None, "now": f"{_GI}/un_icons/topic_decolonization.dds"},
+        "region_llama": {"subject": "a cream llama with a colourful woven blanket, seen from the side", "seed": None, "now": f"{_GI}/un_icons/topic_decolonization.dds"},
+        "region_bull": {"subject": "a white bull statuette with golden horns, seen from the side", "seed": None, "now": f"{_GI}/un_icons/topic_decolonization.dds"},
+        "region_canoe": {"subject": "a wooden outrigger canoe with one big cream triangular sail", "seed": None, "now": f"{_GI}/un_icons/topic_decolonization.dds"},
+        "region_sun": {"subject": "a round golden sun with thick triangular rays", "seed": None, "now": f"{_GI}/un_icons/topic_decolonization.dds"},
+    },
+    "org_league": {
+        "league_crown": {"subject": "a golden royal crown with a blue velvet cap and pearls", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
+        "league_urn": {"subject": "a cream marble ballot urn with a slot in its gold lid", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
+        "league_candle": {"subject": "a fat cream candle with a bright flame on a brass candlestick", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
+        "league_book": {"subject": "a thick open book with blue covers and a green ribbon, its pages blank", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
+        "league_three_crowns": {"subject": "three small golden crowns stacked in a triangle on a blue cushion", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
+        "league_plow": {"subject": "an old iron plow with a polished silver blade and pale wooden handles", "seed": None, "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
+    },
+    "org_relief": {
+        "relief_nurse_lamp": {"subject": "a round brass lantern with a warm orange glow behind dark blue glass", "seed": None, "now": f"{_GI}/un_icons/agency_who.dds"},
+        "relief_satchel": {"subject": "a brown leather doctor's bag with brass clasps, a thick roll of blue bandage on top", "seed": None, "now": f"{_GI}/un_icons/agency_who.dds"},
+    },
+    "org_joint": {
+        "joint_canal": {"subject": "a red and black steamship passing between two sandy canal banks, seen from above", "seed": None, "now": f"{_GI}/un_icons/agency_copuos.dds"},
+        "joint_lock": {"subject": "two big green wooden canal lock gates holding back bright blue water between stone walls", "seed": None, "now": f"{_GI}/un_icons/agency_copuos.dds"},
+        "joint_tunnel": {"subject": "a yellow train coming out of a round stone tunnel mouth", "seed": None, "now": f"{_GI}/un_icons/agency_copuos.dds"},
+        "joint_station": {"subject": "a compact golden space station with two short wide blue solar panels, seen at an angle", "seed": None, "now": f"{_GI}/un_icons/agency_copuos.dds"},
+        "joint_collider": {"subject": "a round cross-section of a particle collider, orange and blue segments around a copper centre", "seed": None, "now": f"{_GI}/un_icons/agency_copuos.dds"},
+        "joint_fusion": {"subject": "a copper tokamak ring with a bright pink glowing tube inside", "seed": None, "now": f"{_GI}/un_icons/agency_copuos.dds"},
+        "joint_works": {"subject": "a yellow construction helmet resting on two crossed steel hammers", "seed": None, "now": f"{_GI}/un_icons/agency_copuos.dds"},
+    },
+    "org_intel": {
+        "intel_eye_key": {"subject": "a thick golden key whose round bow holds a blue glass eye", "seed": None, "now": f"{_GI}/un_icons/topic_reform.dds"},
+        "intel_spyglass": {"subject": "a short fat brass spyglass extended, seen at an angle", "seed": None, "now": f"{_GI}/un_icons/topic_reform.dds"},
+        "intel_envelope": {"subject": "a cream paper envelope closed with a big red wax seal, a small brass key lying on it", "seed": None, "now": f"{_GI}/un_icons/topic_reform.dds"},
+    },
+    "org_space": {
+        "space_rocket": {"subject": "a fat orange and silver rocket with three big fins, tilted to the right", "seed": None, "now": f"{_GI}/un_icons/agency_unoosa.dds"},
+        "space_dish": {"subject": "a large silver satellite dish on a short orange stand, seen at an angle", "seed": None, "now": f"{_GI}/un_icons/agency_unoosa.dds"},
+        "space_planet": {"subject": "a tan and cream banded ringed planet like Saturn, its wide ring tilted", "seed": None, "now": f"{_GI}/un_icons/agency_unoosa.dds"},
+        "space_observatory": {"subject": "a silver observatory dome on a round brick base, a golden telescope poking out", "seed": None, "now": f"{_GI}/un_icons/agency_unoosa.dds"},
     },
     # The UN's GUI icons (docs/systems/un_gui_icons.md). Keys are the file
     # names. `now` is the vanilla placeholder the .gui drew before them. Symbols on the blue disc are warm or light, for contrast.
