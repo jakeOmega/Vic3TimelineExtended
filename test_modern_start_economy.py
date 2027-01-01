@@ -8,6 +8,7 @@ import sys
 import unittest
 from collections import Counter, defaultdict
 from pathlib import Path
+from unittest import mock
 
 import conftest  # noqa: F401  (stands in for the game's paths)
 from load_order_audit import load_state
@@ -620,6 +621,20 @@ class ModernEconomyTest(EconomyTest):
             self.assertEqual(left, sum(b.levels for b in sites), (bought, spare))
             self.assertAlmostEqual((bought - left) * each, local["transportation"])
             self.assertEqual(left == 4, lost == 0)
+
+    def test_a_small_countrys_factories_are_whole(self):
+        """A third of a factory of every kind was rounded to none at all, and Barbados lost three fifths of its output."""
+        economy = self.tools["build_economy"]
+        kinds = [b for b in sorted(economy.FACTORIES)][:6]
+        zone = mock.Mock(recipes=[economy.Recipe(b, ("pm_x",), {"steel": 20.0}, 5000.0, 1.0) for b in kinds], levels=[0.4 - i / 100 for i in range(6)])
+        zone.output = sum(zone.levels) * 20 * economy.price("steel")
+        levels, sold = economy.whole_works(zone)
+        self.assertEqual([1.0, 1.0], levels[:2])
+        self.assertAlmostEqual(zone.output, sum(round(x) for x in levels) * 20 * economy.price("steel"), delta=10 * economy.price("steel"))
+        self.assertGreater(sold, 0)
+        zone.levels = [3.1] * 6
+        zone.output = 18.6 * 20 * economy.price("steel")
+        self.assertEqual(([3.1] * 6, 0.0), economy.whole_works(zone))
 
     def test_poor_countries_have_few_airports(self):
         economy = self.tools["build_economy"]

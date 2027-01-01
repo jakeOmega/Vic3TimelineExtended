@@ -156,6 +156,9 @@ countries, since the Congo is too poor in the plan to run more mines.
   game 284 of 2,192 levels, in 63 countries, sold theirs for nothing and took half of all highway subsidies.
 - **Airports** in countries with incomes under 10,000 are a part of what technology allows, in proportion (`FLIES`). None pays for itself: in the long test game all 543 levels
   bought more than they sold, and North Korea's 12 cost a tenth of what it spent.
+- **Small countries** get whole factories. A plan of Barbados's size has a third of a factory of nearly every kind, and rounding left it without three fifths of its
+  output. Where rounding would take more than a tenth (`ROUNDED`), `whole_works` opens one each of the kinds the plan has most of, as far as workers go, and a trade center or two to
+  sell what they make. Nauru and Tuvalu, too small for a trade center, stay as they were.
   Two games on one economy have differed by up to 4 points for the large countries and 11 for France, Italy and Taiwan, so one game's dip says
   little. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
   are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since

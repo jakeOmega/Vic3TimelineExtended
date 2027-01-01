@@ -244,6 +244,7 @@ ART = 5.0                   # how much more art to make than people buy at its b
                             # test game the AI made nearly four times as much by December, at 1.06 of the base price in February and 0.80 then.
                             # At 2, with 6 academies for ten million people, it made 2.3 times as much in the twenty-sixth, at 0.94 and 0.70.
                             # At 4, with 12 academies, half as much again in the thirty-seventh, at 0.79 and 0.67
+ROUNDED = 0.1               # the part of its output that a country may lose as its levels are rounded to whole ones
 TOGETHER = 10                # the levels of a factory a country puts in a state before it opens one in another
 TRADING = 3e4               # and those a country needs to run a trade center: Nauru and Tuvalu can't
 MINERS = 0.7                # the part of a state's own workers its mines may take, however much lies in the ground
@@ -1887,13 +1888,45 @@ def spare_hands(zone: Territory, busy: dict[str, float], farms: dict[str, float]
     return {s: max(0.1 * n * WORKING, n * WORKING * (1 - IDLE) - busy[s] - min(room[s], part * n * WORKING)) for s, n in zone.people.items()}
 
 
+def whole_works(zone: Territory) -> tuple[list[float], float]:
+    """A zone's levels, and the goods it has to trade for them a week. A small country's plan has a third of a factory of nearly every kind, and
+    nearly all of those would be rounded to none: Barbados lost three fifths of its output. So it gets whole ones of the kinds
+    it has most of, until they make what rounding takes away, and sells what it can't use itself."""
+    levels = [float(x) for x in zone.levels]
+    kinds: dict[str, list[int]] = defaultdict(list)
+    for i, r in enumerate(zone.recipes):
+        if levels[i] > 0.01 and r.building != "building_urban_center":      # the game sizes these itself
+            kinds[r.building].append(i)
+    total = {b: sum(levels[i] for i in own) for b, own in kinds.items()}
+    lead = {b: max(own, key=lambda i: levels[i]) for b, own in kinds.items()}
+    worth = {b: sum(amount * price(good) for good, amount in zone.recipes[i].goods.items()) for b, i in lead.items()}
+    lost = sum((total[b] - round(total[b])) * worth[b] for b in kinds)
+    hands = sum((total[b] - round(total[b])) * zone.recipes[i].jobs for b, i in lead.items())
+    carried_goods = 0.0
+    if lost < ROUNDED * zone.output:
+        return levels, carried_goods
+    for b in sorted((b for b in kinds if b in FACTORIES and round(total[b]) == 0), key=lambda b: (-total[b], b)):
+        r = zone.recipes[lead[b]]
+        if worth[b] <= 0 or lost < worth[b] / 2 or hands < r.jobs / 2:
+            continue
+        for i in kinds[b]:
+            levels[i] = float(i == lead[b])
+        lost -= worth[b]
+        hands -= r.jobs
+        carried_goods += (1 - total[b]) * sum(abs(amount) * price(good) for good, amount in r.goods.items() if good not in LOCAL)
+    return levels, carried_goods
+
+
 def settle(zone: Territory, trading: int = 0) -> dict[str, list[Site]]:
     """{state: its buildings}, from a balanced zone's levels, with its part of the country's trade centers."""
     land, states = regions(), zone.people
     part_of = {s: t for t in zone.parts for s in t.people}
     found: dict[str, list[Site]] = {s: [] for s in states}
     wanted: dict[str, list[tuple[Recipe, float]]] = defaultdict(list)
-    for r, x in zip(zone.recipes, zone.levels):
+    whole_levels, sold = whole_works(zone)
+    if trading and sold:
+        trading += math.ceil(sold / carried(trade_methods()[zone.owner]))
+    for r, x in zip(zone.recipes, whole_levels):
         if x > 0.01:
             mix = furnaces(zone.owner, zone.techs, zone.laws, zone.income).get(r.methods) if r.building == MILL else None
             wanted[r.building] += [(kind, x * part) for kind, part in mix or [(r, 1.0)]]
