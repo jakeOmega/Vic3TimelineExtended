@@ -111,6 +111,7 @@ te_ls_standing_country = {
 te_ls_germany_monthly = {
 	effect = {
 		te_ls_germany_month = yes
+		te_ls_terms_month = yes
 	}
 }
 
@@ -974,11 +975,20 @@ te_late_start_settlements = {
 			set_global_variable = te_late_start_sent_3
 			c:GBR = { trigger_event = { id = te_late_start.3 popup = yes } }
 		}
+		# India's leaders met the viceroy at Simla in the second week of May 1947
+		if = {
+			limit = {
+				game_date >= 1947.4.20
+				te_ls_india_to_be_asked = yes
+			}
+			te_ls_ask_india = yes
+		}
 		if = {
 			limit = {
 				game_date >= 1947.5.20
 				NOT = { has_global_variable = te_late_start_sent_4 }
 				NOT = { has_global_variable = te_late_start_india_put_off }
+				NOT = { has_global_variable = te_ls_india_answering }
 				exists = c:GBR
 				NOT = { c:HND ?= { has_war_with = c:GBR } }
 			}
@@ -1009,6 +1019,7 @@ te_late_start_settlements = {
 				NOT = { has_global_variable = te_late_start_sent_6 }
 				NOT = { has_global_variable = te_late_start_later_zones }
 				NOT = { c:RUS ?= { has_war_with = c:USA } }
+				te_ls_allies_have_answered = yes
 				te_late_start_zones_can_join = yes
 			}
 			set_global_variable = te_late_start_sent_6
