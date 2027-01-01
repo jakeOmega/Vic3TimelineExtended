@@ -687,6 +687,14 @@
   "en": "The Last Flag in the Indies",
   "ja": "東インド最後の旗"
  },
+ "te_late_start_after_suez": {
+  "en": "After Suez",
+  "ja": "スエズの後"
+ },
+ "te_late_start_after_suez_desc": {
+  "en": "Egypt took the Suez Canal and kept it. A point comes back each year.",
+  "ja": "エジプトはスエズ運河を手に入れ、手放しませんでした。毎年1ポイントが回復します。"
+ },
  "te_late_start_american_reach": {
   "en": "American Commitments",
   "ja": "アメリカの約束"
@@ -806,6 +814,14 @@
  "te_late_start_east_turkestan_adj": {
   "en": "East Turkestani",
   "ja": "東トルキスタン"
+ },
+ "te_late_start_empire_lost": {
+  "en": "The End of Empire",
+  "ja": "帝国の終焉"
+ },
+ "te_late_start_empire_lost_desc": {
+  "en": "London has lost large colonies. In each year in which it loses no other, half a point comes back.",
+  "ja": "ロンドンは大きな植民地を失いました。ほかに失うものがない年ごとに、0.5ポイントが回復します。"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",
@@ -1251,6 +1267,10 @@
   "en": "An Understanding with Washington",
   "ja": "アメリカ政府との了解"
  },
+ "te_late_start_treaty_american_zone_transit": {
+  "en": "The Bremen Enclave Agreement",
+  "ja": "ブレーメン飛び地協定"
+ },
  "te_late_start_treaty_anglo_egyptian": {
   "en": "The Anglo-Egyptian Treaty",
   "ja": "イギリス・エジプト条約"
@@ -1274,10 +1294,6 @@
  "te_late_start_treaty_austrian_control": {
   "en": "The Control Agreement for Austria",
   "ja": "オーストリア管理協定"
- },
- "te_late_start_treaty_american_zone_transit": {
-  "en": "The Bremen Enclave Agreement",
-  "ja": "ブレーメン飛び地協定"
  },
  "te_late_start_treaty_austrian_transit": {
   "en": "The Trieste Transit Agreement",
