@@ -204,5 +204,36 @@ class UpkeepTest(unittest.TestCase):
         self.assertIn("te_io_jc", block(IO_EFFECTS, "te_io_joint_end"))
 
 
+class CustomsUnionTest(unittest.TestCase):
+    """A junior in a customs union can hold no embargo. Britain's ended as it joined the EU in the long 2026 game."""
+
+    def test_what_is_lost_with_its_cause_standing_is_wished_for(self):
+        body = block(EFFECTS, "te_sx_maker_month")
+        self.assertRegex(body, r"WHAT = lost \}[^¤]*lost_why[^¤]*te_sx_wish = yes")
+        self.assertLess(body.index("te_sx_wish_month = yes"), body.index("te_sx_refund = yes"))
+
+    def test_a_lifting_by_others_is_not_read_as_lost(self):
+        for text, name in ((IO_EFFECTS, "te_io_joint_unlay"),
+                           (code("common/scripted_effects/un_teeth_effects.txt"), "un_teeth_lift_embargoes")):
+            body = block(text, name)
+            self.assertLess(body.index("te_sx_release"), body.index("remove_diplomatic_pact"), name)
+
+    def test_the_leader_acts_for_half_the_union(self):
+        self.assertIn("te_sx_wanted_by_members >= te_sx_union_half", block(EFFECTS, "te_sx_wish_month"))
+        self.assertRegex(block(VALUES, "te_sx_union_half"), r"^\s*value = gdp[^¤]*multiply = 0\.5\s*$")
+
+    def test_leader_and_members_split_one_price(self):
+        """The leader's extra refund and the members' dues are parts of the same sum over the same payers."""
+        pay, due = block(VALUES, "te_sx_members_pay"), block(VALUES, "te_sx_due_one")
+        for body in (pay, due):
+            self.assertRegex(body, r"divide = (scope:te_sx_l\.)?te_sx_payers_gdp\s*multiply = (scope:te_sx_l\.)?te_sx_net_one")
+        self.assertIn("add = te_sx_members_pay", block(EFFECTS, "te_sx_refund"))
+        self.assertIn("add = te_sx_due_one", block(EFFECTS, "te_sx_wish_month"))
+
+    def test_the_ai_pays_the_real_price(self):
+        self.assertIn("influence >= te_sx_net_one", block(TRIGGERS, "te_sx_ai_can"))
+        self.assertRegex(block(VALUES, "te_sx_net_one"), r"value = te_io_joint_cover\s*multiply = 0\.5")
+
+
 if __name__ == "__main__":
     unittest.main()

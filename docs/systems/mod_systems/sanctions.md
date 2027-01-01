@@ -36,11 +36,20 @@ Any embargo does, however it was laid: the diplomatic action, an organization's 
 - **It bites by degree**: `te_sx_bite` on the target, times the share of the world's economy, its own left out, that keeps the sanctions (`te_sx_share`; a customs union's leader counts for its juniors, who can lay none). At 50%: -30% trade advantage, -15% trade capacity, +20% interest. This is beside what the engine's embargo does.
 - **When the cause is gone** (`te_sx_end`) the AI lifts it, unless relations are hostile, and a player is asked (`te_sx_events.2`). Nothing ends within two months of being recorded (`te_sx_fresh`).
 
+## In a Customs Union
+
+An embargo ends when the country holding it becomes the junior of a customs union, which is vanilla's rule and the market's: juniors trade in the leader's. Britain lost three as it joined the EU in the long 2026 game, with 5,500 influence to spare, and North Macedonia, Albania, Montenegro and Switzerland lost theirs the same way (2027-01-01). So the leader lays them for the members (the owner, 2027-01-01):
+
+- **A wish** (`te_sx_uw`) is a country it would sanction and doesn't. A member gets one when its sanctions end by joining (a player is asked, `te_sx_events.7`), when its AI would lay some (`te_sx_ai_year`), or from a start's `te_sx_lay`. It lasts as long as the cause, and no longer than it stays unfriendly, at peace with that country and no subject.
+- **The leader lays them** (`te_sx_wish_month`) once members with half the union's economy, its own counted in the whole, wish for the same country. One a month, and never on its own friend. A player who leads is asked (`te_sx_events.6`) at most every five years for each country; refusing costs 10 relations with each member that asked. The leader's are then sanctions like any other: they stay while the cause does, also if the members lose interest.
+- **The members pay.** What the sanctions cost the leader after its refund (`te_sx_net_one`) is split between it and the members that wish for them, by GDP: `te_sx_members_pay` joins the leader's refund, and `te_sx_dues` is each member's part.
+- **Subjects** in their overlord's market are left out of all of it.
+
 **The target is told** by `te_sx_events.1`, once a year at most: how many keep them, why, and that they last as long as the reason. It defies them (legitimacy, relations -10 with each) or asks for terms (prestige, relations +15). A notification says when the last is gone.
 
 ## The AI
 
-Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it has cause against **and cares about** (`te_sx_ai_cares`): land taken from itself, an ally or a friend; the bomb of a rival or an enemy; its own unpaid claim; a pariah it is on poor terms with; a war of aggression on itself, an ally or a friend. A war on an ally or a friend opened to take land the attacker claims (a return play, `te_sx_ac`) moves it a third as often (`te_sx_ai_claim_share`), unless something else does too (`te_sx_ai_cares_fully`; the owner, 2026-12-31: a cause still, but with a lower chance). Never on a friend, and only with half an embargo's influence to spare. **A country taken whole** (`te_sx_gone`, 2027-01-01) has nobody left to be a friend of, so Israel took all of Palestine in a 2026 test game and only Iran answered. Who minds depends on the order that stands, with no dates:
+Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it has cause against **and cares about** (`te_sx_ai_cares`): land taken from itself, an ally or a friend; the bomb of a rival or an enemy; its own unpaid claim; a pariah it is on poor terms with; a war of aggression on itself, an ally or a friend. A war on an ally or a friend opened to take land the attacker claims (a return play, `te_sx_ac`) moves it a third as often (`te_sx_ai_claim_share`), unless something else does too (`te_sx_ai_cares_fully`; the owner, 2026-12-31: a cause still, but with a lower chance). Never on a friend, and only with the influence to pay for them (`te_sx_net_one`), laid in its next month. **A country taken whole** (`te_sx_gone`, 2027-01-01) has nobody left to be a friend of, so Israel took all of Palestine in a 2026 test game and only Iran answered. Who minds depends on the order that stands, with no dates:
 
 | Who | Minds | How often it acts |
 |---|---|---|
@@ -51,7 +60,7 @@ Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it ha
 
 Before the UN that leaves an annexation in 1836 to friends and to neighbors with a quarrel. Only recognized countries' land is a cause in any era, and a friend of the taker never acts. A claim on the country makes no difference here: it excuses a border war in part, not the end of a country.
 
-An AI deep in influence deficit still drops pacts by a rule script can't reach; the log says so (`TE_SANCTIONS lost`), and it may lay them again a year later.
+An AI deep in influence deficit still drops pacts by a rule script can't reach. Sanctions lost that way become a wish (`te_sx_uw`), and it lays them again in the first month it can pay what they really cost, a quarter of an embargo (`te_sx_ai_can`). Lost for good, they left the whole EU without sanctions on Russia (Germany, August 2028).
 
 ## Organizations
 
@@ -96,4 +105,4 @@ A revolution's winner inherits no lists, so `te_sx_repair_after_civil_war` write
 
 ## Reading the Log
 
-`TE_SANCTIONS laid | cause_gone | lost | land_taken | swallowed | attacked` with the countries and the date. Play-test: `docs/testing/organizations-playtest.md`, items 60 to 63, 66 and 71.
+`TE_SANCTIONS laid | cause_gone | lost | lost_why | for_members | land_taken | swallowed | attacked` with the countries and the date. `lost_why` follows each `lost`: `union=1` where it had joined a customs union, and the influence it has left, the lost embargo's price included. Play-test: `docs/testing/organizations-playtest.md`, items 60 to 63, 66 and 71.

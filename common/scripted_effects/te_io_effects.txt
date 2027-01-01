@@ -2791,6 +2791,7 @@ te_io_joint_unlay = {
 			has_diplomatic_pact = { who = scope:te_io_jw type = embargo is_initiator = yes }
 			NOT = { te_sx_act_holds = { ON = scope:te_io_jw } }
 		}
+		te_sx_release = { ON = scope:te_io_jw }
 		remove_diplomatic_pact = { country = scope:te_io_jw type = embargo }
 	}
 	trigger_event = { id = te_io_events.4 days = 1 }

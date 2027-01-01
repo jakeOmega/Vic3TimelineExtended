@@ -8648,6 +8648,20 @@
  te_sx_events.2.d:0 "We put sanctions on [SCOPE.sCountry('te_sx_t').GetName] for a stated reason, and that reason no longer holds. Our merchants have asked when they may trade there again. The embargo can be lifted, or kept as an ordinary one, which would cost us its full price in influence."
  te_sx_events.2.f:0 "The list of forbidden goods runs to forty pages. I am told it will be withdrawn, and I would like to know on what day, because we have customers there who have waited for spare parts since it was printed. If it is to stay, then please say so plainly, and we will write to them and close their accounts."
  te_sx_events.2.t:0 "A Reason Gone"
+ te_sx_events.6.a:0 "Lay the sanctions for all of us."
+ te_sx_events.6.a.tt:0 "We lay [concept_te_sanctions] on [SCOPE.sCountry('te_sx_t').GetName]. The members that asked pay part of their cost, by the size of their economies."
+ te_sx_events.6.b:0 "We will not do this for them."
+ te_sx_events.6.b.tt:0 "Each member that asked loses 10 [concept_relations] with us. They won't ask about this country again for five years."
+ te_sx_events.6.d:0 "Members of our customs union with at least half of its economy want sanctions on [SCOPE.sCountry('te_sx_t').GetName]. A member can't keep an embargo of its own, because we all trade as one market, so they have asked us to lay one for the whole union. Their reason is that the country [SCOPE.sCountry('te_sx_t').GetCustom('te_sx_cause_t')]. They have offered to pay part of the cost."
+ te_sx_events.6.f:0 "The letter has gone round every capital in the union and come back with a signature from each that asked for it. They want one list of goods, the same at every border, because anything stopped at one crossing would otherwise come in at the next. Our customs office says it can have the list printed within the week if the government tells it which goods to put on it."
+ te_sx_events.6.t:0 "Asked by the Members"
+ te_sx_events.7.a:0 "Send the leader our list."
+ te_sx_events.7.a.tt:0 "We ask the union's leader for [concept_te_sanctions] on [SCOPE.sCountry('te_sx_t').GetName]. While it keeps them, we pay part of their [concept_influence] cost."
+ te_sx_events.7.b:0 "Let our traders go back."
+ te_sx_events.7.b.tt:0 "We ask for nothing. The leader decides without us."
+ te_sx_events.7.d:0 "Our sanctions on [SCOPE.sCountry('te_sx_t').GetName] ended when we joined a customs union, because its members trade as one market and only its leader can close it. The reason for the sanctions still stands. We can ask the leader to lay them for the whole union, which it does once members with half of the union's economy want it."
+ te_sx_events.7.f:0 "Our inspectors at the old border have been sent home, and the barrier is up. I still have the register of firms we had barred from trading there, with their addresses and the dates. If the union is going to have a list of its own then somebody should send ours to whoever keeps it. Otherwise I will put it in the archive with the rest of the post's papers."
+ te_sx_events.7.t:0 "One Market, One Embargo"
 
 #
 # TE_TREATY_AI

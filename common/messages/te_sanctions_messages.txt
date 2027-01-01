@@ -5,3 +5,10 @@ te_sx_msg_lifted = {
 	notification_type = feed
 	color = good
 }
+# The leader of our customs union has laid sanctions we and other members wanted (te_sx_wish_month).
+te_sx_msg_union = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
