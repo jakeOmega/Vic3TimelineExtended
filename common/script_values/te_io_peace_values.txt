@@ -3,10 +3,11 @@
 # (docs/systems/mod_systems/leagues.md, "The League for Peace")
 # ============================================================================
 
-# What the game at large makes of a seat that forbids wars: the strong have more to give up, the weak more to gain.
+# What the game at large makes of a seat that forbids wars: the strong have more to give up.
+# At +10 for the weak, 102 countries sat in it within three months (seen in game, 2027-01-01).
 # Scope: country.
 te_io_pm_view = {
-	value = 10
+	value = 0
 	if = {
 		limit = { country_rank >= rank_value:great_power }
 		value = -20

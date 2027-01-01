@@ -1829,6 +1829,11 @@ te_io_op_need = {
 			}
 			add = 15
 		}
+		# The league for peace campaigns only in a country at war by its own doing.
+		else_if = {
+			limit = { scope:te_io_o = { te_io_is_peace = yes } }
+			add = 15
+		}
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 10 }

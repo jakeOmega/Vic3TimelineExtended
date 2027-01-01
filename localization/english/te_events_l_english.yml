@@ -7306,7 +7306,7 @@
  te_io_peace_events.1.t:0 "A Crisis the League Could Settle"
  te_io_peace_events.2.a:0 "We will take our seat at the table."
  te_io_peace_events.2.b:0 "We have nothing to discuss."
- te_io_peace_events.2.d:0 "[SCOPE.sCountry('te_io_pm_host').GetName] invites us and [SCOPE.sCountry('te_io_pm_other').GetName] to a congress of the league for peace. If both sides come, all demands are dropped and there is no war. If either stays away, the congress is over before it begins."
+ te_io_peace_events.2.d:0 "[SCOPE.sCountry('te_io_pm_host').GetName] invites us and [SCOPE.sCountry('te_io_pm_other').GetName] to a congress of the League for Peace. If both sides come, all demands are dropped and there is no war. If either stays away, the congress is over before it begins."
  te_io_peace_events.2.f:0 "Arrangements agreed for the hall: a round table, so that nobody sits at its head. Two doors, opened at the same moment. No flags. The interpreters to be paid by the host, and to be searched by both sides."
  te_io_peace_events.2.t:0 "An Invitation to the Congress"
  te_io_peace_events.3.a:0 "So that is settled."

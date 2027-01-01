@@ -63,14 +63,15 @@ Cause 5 (`te_io_is_peace`), asked for by the owner on 2026-12-30. `te_io_peace_e
 - **The promise** is the mark of Renunciation of War (`te_io_mod_pmb` carries `country_te_renounced_plays_bool`), so the two scripted rules on plays and the mod's own plays already obey it. To attack, a
   member leaves first. A war some event opens for it costs the seat within the month.
 - **At home** (`te_io_mod_lg5`, times `te_io_power_6`): +3 legitimacy, the anti-war movement +25% support, Intelligentsia +1, Armed Forces -2, and losses cost 10% more war support.
-- **The AI** wants in with a pacifist or humanitarian in power (+15) and not with the Armed Forces or a jingoist in it (-30); great powers -20, major powers -10, others +10 (`te_io_pm_view`).
+- **The AI** wants in with a pacifist or humanitarian in power (+15) and not with the Armed Forces or a jingoist in it (-30); great powers -20, major powers -10 (`te_io_pm_view`; at +10 for the others, 102 countries sat in it within three months, seen in game 2027-01-01).
 
 **A congress.** When a play opens that is such an attack, one league with 3 members or more may call both sides together, once a year. A player with a seat is asked to host (three days in), else the
 leader, else any member. Each side answers two weeks later, in `te_io_peace_events.2`. If both come, `end_play` ends the crisis with nothing won, and a five-year truce follows; an AI comes with 50% between equal armies, less when
 stronger, 20 more when attacked (`te_io_pm_yes`). Who stays away pays for two years (`te_io_pm_refused`), and the host gains or loses prestige by how it went. An answer after war has begun changes nothing (`te_io_pm_sits`).
 
 **A campaign** is motion 5 as for every league, but only in a country fighting a war it opened, and it ends with that war. Beside `te_io_mod_xlg5` it takes 0.5 war support, times `te_io_lg_push`, at each step in that war
-(`te_io_pm_tire`), which works before there is an anti-war movement.
+(`te_io_pm_tire`), which works before there is an anti-war movement. An AI member leans 15 more toward one than in
+another league (`te_io_op_need`).
 
 **The long peace.** `te_io_pm_q` counts the months without a war between two great powers, from the founding. From ten years each member has 1% prestige, and 1% more a year up to 15% (`te_io_pm_honor`). Such a
 war sets the count to 0. The league never closes, and has no tide.
