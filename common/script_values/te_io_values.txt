@@ -22,6 +22,8 @@ te_io_lean_against = -10
 # point short takes one off how much it wants in (te_io_why_worst), down to the second.
 te_io_worst_at = 30
 te_io_worst_most = -80
+# With every other member embargoing it, outside a common defense (te_io_embargo_weight).
+te_io_embargo_most = 100
 # Relations a consultation's members grow toward.
 te_io_calm_to = 50
 
@@ -279,6 +281,33 @@ te_io_show_3_10 = {
 te_io_show_4_2 = {
 	value = te_io_power_4
 	multiply = 2
+}
+# The vote we cast on the motion of the organization on the page: 1 for, 2 against, 0 none yet. Only
+# the page reads it. Scope: country.
+te_io_cast_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_vo
+			save_temporary_scope_as = te_io_cst
+			var:te_io_vo = {
+				has_variable_list = te_io_vy
+				is_target_in_variable_list = { name = te_io_vy target = scope:te_io_cst }
+			}
+		}
+		value = 1
+	}
+	else_if = {
+		limit = {
+			has_variable = te_io_vo
+			save_temporary_scope_as = te_io_cst
+			var:te_io_vo = {
+				has_variable_list = te_io_vn
+				is_target_in_variable_list = { name = te_io_vn target = scope:te_io_cst }
+			}
+		}
+		value = 2
+	}
 }
 te_io_show_share = {
 	value = var:te_io_sh
@@ -862,7 +891,7 @@ te_io_why_agency = {
 			}
 		}
 		else_if = {
-			limit = { te_io_sa_next_room < 0 }
+			limit = { te_io_sa_next_room_with < 0 }
 			add = 20
 		}
 		else_if = {
@@ -994,11 +1023,47 @@ te_io_why_war = {
 		add = -200
 	}
 }
+# What embargoes by fellow members take off its wish to stay, outside a common defense: the part of the others' economy that
+# those who laid them make up, of te_io_embargo_most. Scope: country, saved as te_io_c, with scope:te_io_o.
+te_io_embargo_weight = {
+	value = 0
+	scope:te_io_o = {
+		every_in_list = {
+			variable = te_io_m
+			limit = { has_diplomatic_pact = { who = scope:te_io_c type = embargo is_initiator = yes } }
+			add = gdp
+		}
+	}
+	divide = {
+		value = 0
+		scope:te_io_o = {
+			every_in_list = {
+				variable = te_io_m
+				limit = { NOT = { this = scope:te_io_c } }
+				add = gdp
+			}
+		}
+		min = 1
+	}
+	multiply = te_io_embargo_most
+	multiply = -1
+	round = yes
+}
 # An embargo keeps an outsider out whichever side laid it. Of two members, the one
-# it was laid on wants to leave, not the one that laid it.
+# it was laid on wants to leave, not the one that laid it: surely where they defend each
+# other, and elsewhere by how much of the group it has against it. Japan's alone drove
+# China out of the RCEP (the 2026 start's long game, 2027-01-01).
 te_io_why_embargo = {
 	value = 0
 	if = {
+		limit = {
+			te_io_is_member = yes
+			scope:te_io_o = { NOT = { te_io_does = { K = 1 } } }
+			te_io_embargo_on = yes
+		}
+		add = te_io_embargo_weight
+	}
+	else_if = {
 		limit = {
 			OR = {
 				te_io_embargo_on = yes
@@ -1575,7 +1640,12 @@ te_io_duty = {
 # What it adds to the chance of an answer. Scope: country, with scope:te_io_o.
 te_io_duty_chance = {
 	value = 0
+	# No rule moves one that has suspended its duty: what it thinks of the two decides.
 	if = {
+		limit = { te_io_unsworn = yes }
+		value = 0
+	}
+	else_if = {
 		limit = { scope:te_io_o.var:te_io_u_5 = 1 }
 		value = -10
 	}

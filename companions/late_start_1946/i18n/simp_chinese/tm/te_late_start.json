@@ -687,6 +687,14 @@
   "en": "The Last Flag in the Indies",
   "zh": "东印度的最后一面旗"
  },
+ "te_late_start_after_suez": {
+  "en": "After Suez",
+  "zh": "苏伊士之后"
+ },
+ "te_late_start_after_suez_desc": {
+  "en": "Egypt took the Suez Canal and kept it. A point comes back each year.",
+  "zh": "埃及拿走了苏伊士运河并保住了它。每年恢复一点。"
+ },
  "te_late_start_american_reach": {
   "en": "American Commitments",
   "zh": "美国的承诺"
@@ -806,6 +814,14 @@
  "te_late_start_east_turkestan_adj": {
   "en": "East Turkestani",
   "zh": "东突厥斯坦"
+ },
+ "te_late_start_empire_lost": {
+  "en": "The End of Empire",
+  "zh": "帝国的终结"
+ },
+ "te_late_start_empire_lost_desc": {
+  "en": "London has lost large colonies. In each year in which it loses no other, half a point comes back.",
+  "zh": "伦敦失去了大片殖民地。在没有再失去其他大殖民地的年份里，每年恢复半点。"
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",
@@ -1251,6 +1267,10 @@
   "en": "An Understanding with Washington",
   "zh": "与华盛顿的谅解"
  },
+ "te_late_start_treaty_american_zone_transit": {
+  "en": "The Bremen Enclave Agreement",
+  "zh": "不来梅飞地协定"
+ },
  "te_late_start_treaty_anglo_egyptian": {
   "en": "The Anglo-Egyptian Treaty",
   "zh": "英埃条约"
@@ -1274,10 +1294,6 @@
  "te_late_start_treaty_austrian_control": {
   "en": "The Control Agreement for Austria",
   "zh": "对奥管制协定"
- },
- "te_late_start_treaty_american_zone_transit": {
-  "en": "The Bremen Enclave Agreement",
-  "zh": "不来梅飞地协定"
  },
  "te_late_start_treaty_austrian_transit": {
   "en": "The Trieste Transit Agreement",

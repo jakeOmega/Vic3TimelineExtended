@@ -106,6 +106,17 @@ class OrderTest(unittest.TestCase):
 		for event in delayed:
 			self.assertNotRegex(body(events, event), r"(?m)^\ttrigger = \{")
 
+	def test_a_decree_is_queued_once_a_day(self):
+		"""A pulse on the day of signing queued a second .90, which opened the play on the day the treaty ended."""
+		effects = code(EFFECTS)
+		self.assertIn("name = te_nz_queued value = 1 days = 3", body(effects, "te_nz_order"))
+		month = body(effects, "te_nz_matter_month")
+		self.assertLess(month.index("has_variable = te_nz_queued"), month.index("te_nationalization.90"))
+
+	def test_no_price_without_a_matter(self):
+		price = body(code(EFFECTS), "te_nz_price_up")
+		self.assertLess(price.index("has_variable = te_nz_who"), price.index("name = te_nz_rate"))
+
 	def test_an_answer_gives_the_host_its_own_time(self):
 		"""The notice outlives the owner's three months, and has to outlive the host's three after them."""
 		reply = body(code(EFFECTS), "te_nz_reply_with")
@@ -197,12 +208,34 @@ class WatchTest(unittest.TestCase):
 		step = body(effects, "te_nz_step")
 		self.assertLess(step.index("te_nz_watch_all = yes"), step.index("te_nz_claim_month = yes"))
 
+	def test_an_open_quarrel_hides_no_seizure(self):
+		"""One small claim or an unpaid bill hid everything taken after it (2027-01-01)."""
+		self.assertNotIn("te_nz_disputed", body(code(TRIGGERS), "te_nz_watched"))
+		claimed, more = body(code(EFFECTS), "te_nz_watch").split("te_nz_consequences = yes")
+		self.assertRegex(claimed, r"te_nz_disputed = no\s*te_nz_owes = no\s*\}\s*set_variable = \{ name = te_nz_who")
+		self.assertIn("te_nz_seized_more = yes", more)
+		costs = body(code(EFFECTS), "te_nz_seized_more")
+		self.assertIn("change_infamy = te_nz_inf_none", costs)
+		self.assertIn("te_nz_distrust_at_least = { AMOUNT = 1 }", costs)
+		# a claimant's own answers move relations while the watch runs
+		claimant = body(code(EVENTS), "te_nationalization.10") + body(code(EVENTS), "te_nationalization.12")
+		for fall in re.findall(r"change_relations = \{ country = scope:te_nz_host value = -\d+ \}\s*(\S+ = \{[^\n]*)", claimant):
+			self.assertIn("te_nz_forget_watch = yes", fall)
+
 	def test_what_else_moves_relations_is_not_the_button(self):
 		effects = code(EFFECTS)
 		self.assertIn("change_relations = { country = scope:te_nz_host value = -10 }", body(effects, "te_nz_give_notice"))
 		self.assertIn("name = te_nz_wr$N$ subtract = 10", body(effects, "te_nz_watch_allow"))
 		self.assertTrue(body(effects, "te_nz_question_seize").strip().startswith("te_nz_forget_watch = yes"))
 		self.assertEqual(body(effects, "te_nz_question_notice").count("te_nz_forget_watch = yes"), 2)
+
+	def test_a_refusal_is_not_the_button_either(self):
+		"""Refused, and five levels paid for in the same month: relations fell by 15, and that looked unpaid (2027-01-01)."""
+		self.assertTrue(self.claims(5, 5 + 10))  # why it has to be taken out
+		refusal = body(code(EVENTS), "te_nationalization.2").split("name = te_nationalization.2.c")[1]
+		self.assertIn("change_relations = { country = scope:te_nz_host value = -10 }", refusal)
+		for n in (1, 2, 3):
+			self.assertIn(f"te_nz_watch_allow = {{ N = {n} }}", refusal)
 
 	def test_property_paid_for_never_brings_a_claim(self):
 		for levels in range(5, 200):
@@ -237,6 +270,12 @@ class ClaimTest(unittest.TestCase):
 		self.assertRegex(month, r"var:te_nz_claimant \?= scope:te_nz_caller\s*has_variable = te_nz_boycott_str")
 		self.assertIn("remove_modifier = te_nz_boycott_kept", month)
 
+	def test_a_claim_pressed_again_is_still_a_boycott(self):
+		effects = code(EFFECTS)
+		self.assertRegex(body(effects, "te_nz_note_answer"), r"has_variable = te_nz_boycott_str\s*\}\s*set_variable = \{ name = te_nz_answer value = 3 \}")
+		for name in ("te_nz_answer_with", "te_nz_threat_month"):
+			self.assertIn("te_nz_note_answer", body(effects, name))
+
 	def test_a_boycott_never_turns_into_a_bonus(self):
 		now = body(code("common/script_values/te_nz_values.txt"), "te_nz_boycott_now")
 		self.assertRegex(now, r"\n\tmin = 0\n")
@@ -270,6 +309,18 @@ class OneQuarrelTest(unittest.TestCase):
 		month = body(effects, "te_pa_gp_avenge_month")
 		self.assertLess(month.index("te_nz_squared"), month.index("te_pa_gp_break"))
 		self.assertLess(month.index("te_nz_claimant"), month.index("te_pa_gp_break"))  # the clock waits too
+
+
+class BrokenWordTest(unittest.TestCase):
+	def test_a_treaty_broken_early_costs_its_penalties_unless_agreed(self):
+		execute = body(code(EFFECTS), "te_nz_execute")
+		self.assertRegex(execute, r"has_variable = te_nz_broke \}\s*\}\s*withdraw = \{\s*country = scope:te_nz_host\s*apply_break_penalties = yes")
+		self.assertEqual(execute.count("apply_break_penalties"), 1)
+
+	def test_an_enemy_is_paid_nothing(self):
+		step = body(code(EFFECTS), "te_nz_step")
+		self.assertRegex(step, r"te_nz_payee_is_enemy = no\s*\}\s*te_nz_pay_month = yes")
+		self.assertIn("has_war_with = prev", body(code(TRIGGERS), "te_nz_payee_is_enemy"))
 
 
 class SeatsTest(unittest.TestCase):

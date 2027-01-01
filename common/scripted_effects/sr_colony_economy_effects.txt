@@ -5,7 +5,8 @@
 # numbers: common/script_values/sr_colony_economy_values.txt; the per-world values
 # are generated (sr_sites_generated.txt). A world's economy is four globals:
 # sr_site_ind_<key> its local industry, sr_site_native_<key> its native-born,
-# sr_site_econ_pop_<key> its people at the end of the last step, and
+# sr_site_econ_pop_<key> its people at the end of the last step (before those past
+# its room left), and
 # sr_site_focus_<key> its focus (1 Self-Sufficiency, 3 Export; absent, Balanced).
 # ============================================================================
 
@@ -14,18 +15,34 @@
 # industry. Called only while te_solar_expansion_on.
 sr_site_econ_step = {
 	# The first step of a colony: one that had people before the economy ever ran
-	# has a Balanced colony's industry; one founded since has none.
+	# has a Balanced colony's industry; one founded since has none. An economy
+	# switched off and on again begins anew: a colony that grew meanwhile has at
+	# least as much, and keeps more if it had it.
 	if = {
-		limit = { NOT = { has_global_variable = sr_site_ind_$KEY$ } }
+		limit = {
+			OR = {
+				NOT = { has_global_variable = sr_site_ind_$KEY$ }
+				NOT = { has_global_variable = sr_econ_begun }
+			}
+		}
 		if = {
 			limit = { NOT = { has_global_variable = sr_econ_begun } }
 			set_global_variable = {
 				name = sr_site_ind_$KEY$
-				value = { value = global_var:sr_site_pop_$KEY$ multiply = sr_econ_target_balanced }
+				value = {
+					value = global_var:sr_site_pop_$KEY$
+					multiply = sr_econ_target_balanced
+					min = sr_site_ind_value_$KEY$
+				}
 			}
 			set_global_variable = {
 				name = sr_site_native_$KEY$
-				value = { value = global_var:sr_site_pop_$KEY$ multiply = sr_econ_first_native }
+				value = {
+					value = global_var:sr_site_pop_$KEY$
+					multiply = sr_econ_first_native
+					min = sr_site_native_value_$KEY$
+					max = global_var:sr_site_pop_$KEY$
+				}
 			}
 		}
 		else = {
@@ -101,6 +118,17 @@ sr_site_econ_step = {
 			min = 0
 		}
 	}
+	# Recorded before the room is held to: people a Habitat's dismantling turns out
+	# are next month's losses, the native-born's in proportion.
+	set_global_variable = {
+		name = sr_site_econ_pop_$KEY$
+		value = {
+			value = global_var:sr_site_pop_$KEY$
+			add = local_var:sr_econ_births
+			subtract = local_var:sr_econ_deaths
+			min = 0
+		}
+	}
 	set_global_variable = {
 		name = sr_site_pop_$KEY$
 		value = {
@@ -111,7 +139,6 @@ sr_site_econ_step = {
 			max = sr_site_room_held_$KEY$
 		}
 	}
-	set_global_variable = { name = sr_site_econ_pop_$KEY$ value = global_var:sr_site_pop_$KEY$ }
 	# Local industry closes part of the gap to its target.
 	set_global_variable = {
 		name = sr_site_ind_$KEY$
@@ -131,6 +158,8 @@ sr_site_econ_step = {
 # (var:sr_econ_exports, pounds a week, which the entry declares as income) and the
 # thousands of their people it feeds (var:sr_econ_imports, billed with the
 # colonies' costs). Stored, so the budget, the bill and the panel say the same.
+# Nothing until the worlds' first step (sr_econ_begun): before it no colony has an
+# industry, and every one would be billed as if it made nothing.
 sr_econ_refresh = {
 	set_local_variable = { name = sr_econ_out value = 0 }
 	set_local_variable = { name = sr_econ_in value = 0 }
@@ -138,6 +167,7 @@ sr_econ_refresh = {
 		limit = {
 			te_solar_expansion_on = yes
 			sr_colonies_contested_enabled = yes
+			has_global_variable = sr_econ_begun
 		}
 		if = {
 			limit = {
@@ -154,6 +184,10 @@ sr_econ_refresh = {
 		}
 		set_local_variable = { name = sr_econ_out value = sr_econ_exports_value }
 		set_local_variable = { name = sr_econ_in value = sr_econ_imports_value }
+	}
+	else_if = {
+		limit = { has_variable = sr_econ_shipping_stopped }
+		remove_variable = sr_econ_shipping_stopped
 	}
 	if = {
 		limit = { local_var:sr_econ_out > 0 }

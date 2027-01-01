@@ -29,14 +29,18 @@ te_rc_is_contributor = {
 
 # Country scope: a former non-leader member (te_rc_member, set by the leader's
 # pulse) that left a Commons that still stands: it is in no Research Commons
-# now, and the leader it served (te_rc_leader) still exists and still leads one
+# now, or leads one (its own: where it took its old one's lead, the leader it
+# served leads none), and the leader it served (te_rc_leader) still exists and still leads one
 # (coordinator's ruling, 2026-11-16). A dissolved bloc, a leader that is gone,
 # and a bloc that changed identity put no penalty on their former members. The
 # leader read is guarded apart (scripting_best_practices.md, the has_variable
 # bullet).
 te_rc_has_left_commons = {
 	has_variable = te_rc_member
-	te_rc_in_commons = no
+	OR = {
+		te_rc_in_commons = no
+		te_rc_leads_commons = yes
+	}
 	has_variable = te_rc_leader
 	trigger_if = {
 		limit = { exists = var:te_rc_leader }

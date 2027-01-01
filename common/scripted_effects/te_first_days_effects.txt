@@ -98,6 +98,22 @@ te_first_days_world = {
 			un_authority_monthly_update = yes
 			remove_global_variable = un_first_figures
 		}
+		# Its other pages, on both days, since many countries' GDP reads 0 as a campaign opens: what the members pay, their
+		# share of the world's GDP, the Development Fund's line and grants (after the budget it reads), the Food Reserve's
+		# grain, and where the headquarters and the permanent members are. Each sets its figure, so a second count adds nothing.
+		if = {
+			limit = {
+				te_united_nations_on = yes
+				has_global_variable = un_founded
+				has_global_variable = un_authority_target
+			}
+			set_global_variable = { name = un_budget_weekly value = un_budget_weekly_value }
+			set_global_variable = { name = un_member_gdp_share value = un_member_gdp_share_value }
+			un_dev_fund_monthly_update = yes
+			un_food_reserve_figures = yes
+			un_hq_refresh_state = yes
+			un_p5_display_refresh = yes
+		}
 		# The cultural census, which waits for living standards to read.
 		if = {
 			limit = {
@@ -177,7 +193,8 @@ te_first_days_country = {
 }
 
 # ROOT and scope: country, ten days in. A firm recorded before the first weekly budget was given too little, or nothing,
-# for a year's retained earnings read low or 0 then. It gets the difference; no firm has earned or spent anything yet.
+# for a year's retained earnings read low or 0 then. It gets the difference, also where its
+# first turn has already come: it had next to nothing to spend.
 te_first_days_funds = {
 	if = {
 		limit = {
@@ -187,10 +204,7 @@ te_first_days_funds = {
 		}
 		save_scope_as = te_pa_home
 		every_company = {
-			limit = {
-				has_variable = te_pa_init
-				var:te_pa_turns ?= 0
-			}
+			limit = { has_variable = te_pa_init }
 			set_variable = { name = te_pa_levels value = te_pa_owned_levels_ladder }
 			te_pa_income = { AMOUNT = te_pa_funds_starting_short SRC = other }
 			te_pa_row_sync = yes

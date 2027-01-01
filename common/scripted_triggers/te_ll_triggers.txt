@@ -67,6 +67,13 @@ te_ll_suitable = {
 	te_ll_has_stake_with = { CLIENT = $CLIENT$ }
 	te_ll_on_terms_with = { CLIENT = $CLIENT$ }
 	NOT = { te_ll_lends_to = { CLIENT = $CLIENT$ } }
+	# A player that refused an offer (te_ll.2) hears none from an AI for a year.
+	OR = {
+		is_ai = no
+		$CLIENT$ = {
+			NOT = { has_variable = te_ll_declined }
+		}
+	}
 }
 
 # Scope: country, ROOT, the donor.

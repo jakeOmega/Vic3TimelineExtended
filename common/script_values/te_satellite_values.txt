@@ -9,6 +9,7 @@
 #   te_sat_campaign_units  the Launch Capacity our campaigns take a week
 #   te_sat_lost, te_sat_lost_shown, te_sat_gained   the month's losses so far, last month's, its gain
 #   te_sat_debris_year, te_sat_debris_prev          debris our strikes left, this year and last
+#   te_sat_debris_of       the year that te_sat_debris_year is for
 #   te_sat_foe             the enemy whose network the Orbit section shows
 #   te_sat_campaigns, te_sat_struck (lists)         whom we strike each month; whom we opened on in this war
 # ============================================================================

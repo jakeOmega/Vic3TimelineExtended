@@ -13,6 +13,8 @@ The system is off (`te_sg_on`, `common/scripted_triggers/te_self_government_trig
 | `TE_SG broken` | rare | the AI's weights in `te_self_government.2` |
 | Rebellions, with `te_reb_on` too | fewer in promised lands, not none | `te_sg_calm_step` and `te_sg_promised_modifier`, one figure in two places |
 
+**To stage** (2027-01-01's fixes, none seen in a game): give away the state that holds a promise over several states, and the rest keep their date; free a promised subject early, take it back, and no old date returns.
+
 **Played twice** from 1946 to January 1956 (2026-12-25), no crash. The first game showed Britain promising nothing for six years and France freeing twelve colonies by 1955; both rules were changed. In the second, with the changes, 62 promises (Britain 36, France 16), no gap over eight months until May 1953, and no colony free before 1956. By September 1955 Britain had 10 of 49 colonies left without a date and France 7 of 34. Outposts got dates too (the Canal Zone, Gibraltar, Hong Kong, a base in Tokyo), which the AI no longer gives: unplayed. No game has yet reached the days the promises fall due on ten-year roads.
 
 **At the screen, as Britain, fifteen minutes:** promise one territory and one subject, look at the row's hover, put one day off, refuse another, and load the save with the switch off.

@@ -216,7 +216,11 @@ te_annals46.4 = {
 		add_modifier = { name = te_annals46_dissolved months = 18 }
 		s:STATE_ICELAND.region_state:DEN ?= {
 			add_radicals_in_state = { value = 0.15 }
-			add_modifier = { name = te_annals46_home_rule months = 120 }
+		}
+		# te_annals46_month gives it
+		custom_tooltip = {
+			text = te_annals46_tt_home_rule_later
+			set_variable = te_annals46_home_rule_promised
 		}
 		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
@@ -447,7 +451,18 @@ te_annals46.8 = {
 	type = country_event
 	placement = ROOT
 
-	title = te_annals46.8.t
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_annals46.8.t_poland
+				trigger = { c:POL ?= this }
+			}
+			triggered_desc = {
+				desc = te_annals46.8.t
+				trigger = { always = yes }
+			}
+		}
+	}
 	desc = {
 		first_valid = {
 			triggered_desc = {
@@ -908,7 +923,7 @@ te_annals46.15 = {
 	}
 }
 
-# The Netherlands, March 1951: 12,500 Moluccan soldiers and their families land at Rotterdam
+# The Netherlands, March 1951: Moluccan soldiers and their families, 12,500 people, land at Rotterdam
 te_annals46.16 = {
 	type = country_event
 	placement = ROOT
@@ -1405,6 +1420,7 @@ te_annals46.24 = {
 			limit = { exists = c:HND }
 			change_relations = { country = c:HND value = -40 }
 		}
+		custom_tooltip = te_annals46_tt_still_king
 		add_modifier = { name = te_annals46_infant_king months = 24 }
 		add_radicals = { value = medium_radicals }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }

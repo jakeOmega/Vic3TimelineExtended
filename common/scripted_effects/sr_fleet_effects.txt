@@ -1527,10 +1527,73 @@ sr_site_transfer_marines = {
 	}
 }
 
+# ---- The AI's Space Command and Space Forces Bases (2027-01-01) -------------------------------------
+# Country scope, an AI's month under Full Colonies. A level at once, its
+# construction paid from the treasury, as Air Bases are (te_aw_ai_order_base):
+# the engine's own builder passes over most government buildings, so AI
+# countries had no yards and no fleets. Space Command: a level every
+# 180 days, the first in the Space Program's state. A base each month
+# the forces want one (sr_pers_ai_wanted).
+sr_ai_order_space_forces = {
+	if = {
+		limit = {
+			NOT = { has_variable = sr_sc_ai_built_lately }
+			has_technology_researched = space_militarization
+			sr_has_space_program = yes
+			sr_sc_may_build_government = yes
+			sr_ai_can_afford_level = { WEEK = sr_sc_ai_level_week BUILD = sr_sc_ai_level_build }
+			any_scope_state = { sr_sc_ai_site = yes }
+		}
+		random_scope_state = {
+			limit = { sr_sc_ai_site = yes }
+			sr_ai_place_level = { BUILDING = building_space_command }
+		}
+		add_treasury = {
+			value = sr_sc_ai_level_build
+			multiply = -1
+		}
+		set_variable = { name = sr_sc_ai_built_lately value = 1 days = 180 }
+	}
+	if = {
+		limit = {
+			sr_pers_may_build_government = yes
+			sr_ai_can_afford_level = { WEEK = sr_pers_ai_level_week BUILD = sr_pers_ai_level_build }
+			any_scope_state = { sr_pers_ai_site = yes }
+		}
+		ordered_scope_state = {
+			limit = { sr_pers_ai_site = yes }
+			order_by = sr_pers_ai_site_rank
+			position = 0
+			check_range_bounds = no
+			sr_ai_place_level = { BUILDING = building_space_forces_base }
+		}
+		add_treasury = {
+			value = sr_pers_ai_level_build
+			multiply = -1
+		}
+	}
+}
+
+# State scope. One more level of BUILDING here, its owner's: the helper sets a
+# building's levels, so what stands here is counted in.
+sr_ai_place_level = {
+	set_variable = { name = sr_ai_new_lv value = 1 }
+	if = {
+		limit = { exists = b:$BUILDING$ }
+		change_variable = { name = sr_ai_new_lv add = b:$BUILDING$.level }
+	}
+	extended_timeline_build_specified_building_level = {
+		SPEC_TYPE = $BUILDING$
+		SPEC_LEVEL = var:sr_ai_new_lv
+		SPEC_OWNER = owner
+	}
+	remove_variable = sr_ai_new_lv
+}
+
 # ---- The AI (design § 14, 6a) -------------------------------------------------------------------------
-# Country scope, an AI fleet power's month. Space Command it builds through the
-# building's own AI, held to its cap by can_build_government
-# (sr_sc_may_build_government); the mix stays at its start. The home fleet
+# Country scope, an AI fleet power's month. Space Command it builds by
+# sr_ai_order_space_forces, and through the building's own AI, both held to its
+# cap (sr_sc_may_build_government); the mix stays at its start. The home fleet
 # stays at Earth except to land a garrison that is due (sr_fl_ai_send_garrisons;
 # its marines land on arrival, sr_fl_arrive_at), and a fleet with nothing left
 # to do away from Earth comes home. Every order passes the same

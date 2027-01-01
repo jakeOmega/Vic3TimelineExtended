@@ -362,6 +362,8 @@ te_ls_orgs_take_ukusa_seat = {
 				te_io_outsider = yes
 			}
 			save_scope_as = te_io_c
+			# A player in Washington or London hears of it
+			scope:te_io_o = { te_io_rc_tell = { MSG = te_io_msg_joined } }
 			te_io_join = yes
 			scope:te_io_o = {
 				add_to_variable_list = { name = te_io_fm target = scope:te_io_c }
@@ -442,6 +444,22 @@ te_ls_orgs_found_gatt = {
 	}
 }
 
+# Any scope, with scope:te_io_o: it is for this country from now on, and a player is asked, since only the AI looks for a seat by itself
+te_ls_orgs_open_to = {
+	te_ls_orgs_list = { TAG = $TAG$ }
+	c:$TAG$ ?= {
+		if = {
+			limit = {
+				is_player = yes
+				te_io_may_sit = yes
+				te_io_outsider = yes
+			}
+			scope:te_io_o.var:te_io_f ?= { save_scope_as = te_io_fo }
+			trigger_event = { id = te_io_events.1 popup = yes }
+		}
+	}
+}
+
 # Any scope, with scope:te_io_o: those who came in with the rounds of Annecy and Torquay and after. From its date on each may ask for a
 # seat like the first ones, which the AI does in its own time
 te_ls_orgs_rounds = {
@@ -451,15 +469,15 @@ te_ls_orgs_rounds = {
 			NOT = { has_global_variable = te_ls_orgs_round_1950 }
 		}
 		set_global_variable = te_ls_orgs_round_1950
-		te_ls_orgs_list = { TAG = DEN }
-		te_ls_orgs_list = { TAG = DOM }
-		te_ls_orgs_list = { TAG = FIN }
-		te_ls_orgs_list = { TAG = GRE }
-		te_ls_orgs_list = { TAG = HAI }
-		te_ls_orgs_list = { TAG = ITA }
-		te_ls_orgs_list = { TAG = LIB }
-		te_ls_orgs_list = { TAG = NIC }
-		te_ls_orgs_list = { TAG = SWE }
+		te_ls_orgs_open_to = { TAG = DEN }
+		te_ls_orgs_open_to = { TAG = DOM }
+		te_ls_orgs_open_to = { TAG = FIN }
+		te_ls_orgs_open_to = { TAG = GRE }
+		te_ls_orgs_open_to = { TAG = HAI }
+		te_ls_orgs_open_to = { TAG = ITA }
+		te_ls_orgs_open_to = { TAG = LIB }
+		te_ls_orgs_open_to = { TAG = NIC }
+		te_ls_orgs_open_to = { TAG = SWE }
 	}
 	if = {
 		limit = {
@@ -467,10 +485,10 @@ te_ls_orgs_rounds = {
 			NOT = { has_global_variable = te_ls_orgs_round_1951 }
 		}
 		set_global_variable = te_ls_orgs_round_1951
-		te_ls_orgs_list = { TAG = AUS }
-		te_ls_orgs_list = { TAG = GUS }
-		te_ls_orgs_list = { TAG = PEU }
-		te_ls_orgs_list = { TAG = TUR }
+		te_ls_orgs_open_to = { TAG = AUS }
+		te_ls_orgs_open_to = { TAG = GUS }
+		te_ls_orgs_open_to = { TAG = PEU }
+		te_ls_orgs_open_to = { TAG = TUR }
 	}
 	if = {
 		limit = {
@@ -478,7 +496,7 @@ te_ls_orgs_rounds = {
 			NOT = { has_global_variable = te_ls_orgs_round_1953 }
 		}
 		set_global_variable = te_ls_orgs_round_1953
-		te_ls_orgs_list = { TAG = URU }
+		te_ls_orgs_open_to = { TAG = URU }
 	}
 	if = {
 		limit = {
@@ -486,7 +504,7 @@ te_ls_orgs_rounds = {
 			NOT = { has_global_variable = te_ls_orgs_round_1955 }
 		}
 		set_global_variable = te_ls_orgs_round_1955
-		te_ls_orgs_list = { TAG = JAP }
+		te_ls_orgs_open_to = { TAG = JAP }
 	}
 }
 

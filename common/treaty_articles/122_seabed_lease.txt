@@ -137,18 +137,28 @@ te_seabed_lease_pacific = {  # REVIEWED 2026-11-03 (involvement): the leased cla
 						subtract = te_seabed_ai_lease_spare_pacific
 						min = 0
 					}
+					# And a little for each claim asked, so a large lease wants a payment
+					# however many it can spare (2027-01-01).
+					subtract = {
+						desc = "te_seabed_ai_lease_asked"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_claim_price
+					}
 				}
 			}
 			# The lessee gains claims, more so short of them and with metals dear.
+			# A lease of few claims counts for less, so one claim buys no goodwill.
 			else_if = {
 				limit = { scope:target_country ?= this }
 				add = {
 					desc = "te_seabed_ai_lease_take"
 					value = 10
+					multiply = te_seabed_ai_lease_size_factor
 				}
 				add = {
 					desc = "te_seabed_ai_lease_wanted"
 					value = te_seabed_ai_lease_request_value_pacific
+					multiply = te_seabed_ai_lease_size_factor
 				}
 			}
 		}
@@ -384,18 +394,28 @@ te_seabed_lease_atlantic = {  # REVIEWED 2026-11-03 (involvement): the leased cl
 						subtract = te_seabed_ai_lease_spare_atlantic
 						min = 0
 					}
+					# And a little for each claim asked, so a large lease wants a payment
+					# however many it can spare (2027-01-01).
+					subtract = {
+						desc = "te_seabed_ai_lease_asked"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_claim_price
+					}
 				}
 			}
 			# The lessee gains claims, more so short of them and with metals dear.
+			# A lease of few claims counts for less, so one claim buys no goodwill.
 			else_if = {
 				limit = { scope:target_country ?= this }
 				add = {
 					desc = "te_seabed_ai_lease_take"
 					value = 10
+					multiply = te_seabed_ai_lease_size_factor
 				}
 				add = {
 					desc = "te_seabed_ai_lease_wanted"
 					value = te_seabed_ai_lease_request_value_atlantic
+					multiply = te_seabed_ai_lease_size_factor
 				}
 			}
 		}
@@ -631,18 +651,28 @@ te_seabed_lease_indian = {  # REVIEWED 2026-11-03 (involvement): the leased clai
 						subtract = te_seabed_ai_lease_spare_indian
 						min = 0
 					}
+					# And a little for each claim asked, so a large lease wants a payment
+					# however many it can spare (2027-01-01).
+					subtract = {
+						desc = "te_seabed_ai_lease_asked"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_claim_price
+					}
 				}
 			}
 			# The lessee gains claims, more so short of them and with metals dear.
+			# A lease of few claims counts for less, so one claim buys no goodwill.
 			else_if = {
 				limit = { scope:target_country ?= this }
 				add = {
 					desc = "te_seabed_ai_lease_take"
 					value = 10
+					multiply = te_seabed_ai_lease_size_factor
 				}
 				add = {
 					desc = "te_seabed_ai_lease_wanted"
 					value = te_seabed_ai_lease_request_value_indian
+					multiply = te_seabed_ai_lease_size_factor
 				}
 			}
 		}
@@ -878,18 +908,28 @@ te_seabed_lease_arctic = {  # REVIEWED 2026-11-03 (involvement): the leased clai
 						subtract = te_seabed_ai_lease_spare_arctic
 						min = 0
 					}
+					# And a little for each claim asked, so a large lease wants a payment
+					# however many it can spare (2027-01-01).
+					subtract = {
+						desc = "te_seabed_ai_lease_asked"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_claim_price
+					}
 				}
 			}
 			# The lessee gains claims, more so short of them and with metals dear.
+			# A lease of few claims counts for less, so one claim buys no goodwill.
 			else_if = {
 				limit = { scope:target_country ?= this }
 				add = {
 					desc = "te_seabed_ai_lease_take"
 					value = 10
+					multiply = te_seabed_ai_lease_size_factor
 				}
 				add = {
 					desc = "te_seabed_ai_lease_wanted"
 					value = te_seabed_ai_lease_request_value_arctic
+					multiply = te_seabed_ai_lease_size_factor
 				}
 			}
 		}
@@ -1125,18 +1165,28 @@ te_seabed_lease_southern = {  # REVIEWED 2026-11-03 (involvement): the leased cl
 						subtract = te_seabed_ai_lease_spare_southern
 						min = 0
 					}
+					# And a little for each claim asked, so a large lease wants a payment
+					# however many it can spare (2027-01-01).
+					subtract = {
+						desc = "te_seabed_ai_lease_asked"
+						value = scope:article.input_quantity
+						multiply = te_seabed_ai_lease_claim_price
+					}
 				}
 			}
 			# The lessee gains claims, more so short of them and with metals dear.
+			# A lease of few claims counts for less, so one claim buys no goodwill.
 			else_if = {
 				limit = { scope:target_country ?= this }
 				add = {
 					desc = "te_seabed_ai_lease_take"
 					value = 10
+					multiply = te_seabed_ai_lease_size_factor
 				}
 				add = {
 					desc = "te_seabed_ai_lease_wanted"
 					value = te_seabed_ai_lease_request_value_southern
+					multiply = te_seabed_ai_lease_size_factor
 				}
 			}
 		}

@@ -121,7 +121,7 @@ te_ls_told_zone_given = {
 	if = {
 		limit = {
 			exists = c:GUS
-			te_late_start_zone_is_held = { TAG = $TAG$ BY = $BY$ }
+			te_ls_zone_will_join = { TAG = $TAG$ BY = $BY$ }
 		}
 		c:$BY$ = { set_variable = { name = te_ls_gave_zone value = yes days = 30 } }
 		c:$TAG$ = { te_ls_play_on_as = { TAG = GUS } }

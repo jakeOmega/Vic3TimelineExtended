@@ -1,8 +1,8 @@
 ﻿namespace = te_self_government
 
 # The road to self-government (docs/systems/mod_systems/decolonization.md, "The Road to
-# Self-Government"). .1 opens from the Release decision on a territory (.402.f) or a
-# subject (.403.d); .2 from the monthly pulse on the promised day. scope:te_sg_land is set
+# Self-Government"). .1 opens from the Release decision on a territory (.402.g) or a
+# subject (.403.e); .2 from the monthly pulse on the promised day. scope:te_sg_land is set
 # for a subject, scope:te_sg_place for a territory.
 
 te_self_government.1 = {
@@ -19,6 +19,13 @@ te_self_government.1 = {
 	title = te_self_government.1.t
 	desc = {
 		first_valid = {
+			triggered_desc = {
+				desc = te_self_government.1.d_trust
+				trigger = {
+					te_sg_target_kept = yes
+					te_sg_target_not_trust = no
+				}
+			}
 			triggered_desc = {
 				desc = te_self_government.1.d_kept
 				trigger = { te_sg_target_kept = yes }
@@ -96,6 +103,13 @@ te_self_government.1 = {
 		}
 		show_as_unavailable = { te_sg_target_kept = yes }
 		ai_chance = { base = 0 }
+		if = {
+			limit = {
+				NOT = { exists = scope:te_sg_land }
+				scope:te_sg_place ?= { te_sg_relief_owed >= 1 }
+			}
+			custom_tooltip = te_sg_break_relief_tt
+		}
 		custom_tooltip = {
 			text = te_sg_break_tt
 			te_sg_break = yes
@@ -183,6 +197,13 @@ te_self_government.2 = {
 				trigger = { decol_ai_illiberal = yes }
 				add = 10
 			}
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:te_sg_land }
+				scope:te_sg_place ?= { te_sg_relief_owed >= 1 }
+			}
+			custom_tooltip = te_sg_break_relief_tt
 		}
 		custom_tooltip = {
 			text = te_sg_break_tt

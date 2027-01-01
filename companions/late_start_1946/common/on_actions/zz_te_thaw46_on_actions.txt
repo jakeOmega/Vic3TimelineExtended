@@ -1,0 +1,207 @@
+﻿# 1956 to 1965, each near its date (events/te_thaw46_*.txt)
+
+on_monthly_pulse = {
+	on_actions = {
+		te_thaw46_hungary_month
+		te_thaw46_berlin_month
+		te_thaw46_cuba_month
+	}
+}
+
+te_thaw46_hungary_month = {
+	trigger = {
+		game_date >= 1956.2.1
+		game_date < 1960.1.1
+	}
+	effect = {
+		# February 25, 1956
+		if = {
+			limit = {
+				game_date < 1956.3.1
+				NOT = { has_global_variable = te_thaw46_sent_1 }
+				c:RUS ?= { te_thaw46_can_speak = yes }
+			}
+			set_global_variable = te_thaw46_sent_1
+			c:RUS = { trigger_event = { id = te_thaw46.1 days = 24 popup = yes } }
+		}
+		# October 23, 1956, if the speech was read. Otherwise about one chance in two by the end of 1959
+		if = {
+			limit = {
+				game_date >= 1956.10.1
+				NOT = { has_global_variable = te_thaw46_sent_2 }
+				c:HUN ?= { te_thaw46_hungary_can_rise = yes }
+			}
+			if = {
+				limit = { global_var:te_thaw46_speech ?= 1 }
+				te_thaw46_send_hungary = yes
+			}
+			else = {
+				random = {
+					chance = 2
+					te_thaw46_send_hungary = yes
+				}
+			}
+		}
+	}
+}
+
+te_thaw46_berlin_month = {
+	trigger = {
+		game_date >= 1958.11.1
+		OR = {
+			game_date < 1962.1.1
+			has_global_variable = te_thaw46_wall
+		}
+	}
+	effect = {
+		# November 27, 1958
+		if = {
+			limit = {
+				game_date < 1959.6.1
+				NOT = { has_global_variable = te_thaw46_sent_20 }
+				te_thaw46_berlin_is_open = yes
+			}
+			set_global_variable = te_thaw46_sent_20
+			c:RUS = { trigger_event = { id = te_thaw46.20 days = 26 popup = yes } }
+		}
+		# The wire went up on August 13, 1961
+		if = {
+			limit = {
+				game_date >= 1961.8.1
+				game_date < 1962.1.1
+				NOT = { has_global_variable = te_thaw46_sent_22 }
+				te_thaw46_berlin_is_open = yes
+			}
+			set_global_variable = te_thaw46_sent_22
+			c:GSV = { trigger_event = { id = te_thaw46.22 days = 7 popup = yes } }
+		}
+		# Whenever what the wall stood on is gone
+		if = {
+			limit = { has_global_variable = te_thaw46_wall }
+			if = {
+				limit = { NOT = { exists = c:GSV } }
+				te_thaw46_wall_comes_down = yes
+			}
+			else_if = {
+				limit = {
+					c:GSV = {
+						is_revolutionary = no
+						NOT = { has_variable = te_thaw46_gate_waits }
+						OR = {
+							te_ecw_is_communist = no
+							te_ecw_in_moscows_camp = no
+						}
+					}
+				}
+				c:GSV = {
+					set_variable = { name = te_thaw46_gate_waits value = yes days = 365 }
+					trigger_event = { id = te_thaw46.26 days = 9 popup = yes }
+				}
+			}
+		}
+	}
+}
+
+te_thaw46_cuba_month = {
+	trigger = {
+		game_date >= 1956.12.1
+		OR = {
+			game_date < 1963.1.1
+			c:USA ?= { has_modifier = te_thaw46_rockets_next_door }
+		}
+	}
+	effect = {
+		# December 2, 1956
+		if = {
+			limit = {
+				game_date < 1957.6.1
+				NOT = { has_global_variable = te_thaw46_sent_40 }
+				NOT = { has_global_variable = te_thaw46_cuba }
+				c:CUB ?= { te_thaw46_batista_holds = yes }
+			}
+			set_global_variable = te_thaw46_sent_40
+			c:CUB = { trigger_event = { id = te_thaw46.40 days = 4 popup = yes } }
+		}
+		# March 14, 1958
+		if = {
+			limit = {
+				game_date >= 1958.3.1
+				game_date < 1958.12.1
+				NOT = { has_global_variable = te_thaw46_sent_41 }
+				global_var:te_thaw46_cuba ?= 1
+				exists = c:USA
+				c:CUB ?= { te_thaw46_batista_holds = yes }
+			}
+			set_global_variable = te_thaw46_sent_41
+			c:USA = { trigger_event = { id = te_thaw46.41 days = 13 popup = yes } }
+		}
+		# The night of December 31, 1958
+		if = {
+			limit = {
+				game_date >= 1958.12.1
+				NOT = { has_global_variable = te_thaw46_sent_42 }
+				global_var:te_thaw46_cuba ?= 1
+				c:CUB ?= { te_thaw46_batista_holds = yes }
+			}
+			set_global_variable = te_thaw46_sent_42
+			c:CUB = { trigger_event = { id = te_thaw46.42 days = 30 popup = yes } }
+		}
+		# June 1960
+		if = {
+			limit = {
+				game_date >= 1960.6.1
+				game_date < 1961.1.1
+				NOT = { has_global_variable = te_thaw46_sent_44 }
+				global_var:te_thaw46_cuba ?= 2
+				c:CUB ?= { te_thaw46_castro_rules = yes }
+			}
+			set_global_variable = te_thaw46_sent_44
+			c:CUB = { trigger_event = { id = te_thaw46.44 days = 27 popup = yes } }
+		}
+		# April 1961
+		if = {
+			limit = {
+				game_date >= 1961.4.1
+				game_date < 1962.1.1
+				NOT = { has_global_variable = te_thaw46_sent_45 }
+				global_var:te_thaw46_cuba ?= 3
+				c:USA ?= { is_revolutionary = no }
+				c:CUB ?= {
+					te_thaw46_castro_rules = yes
+					NOT = { is_in_same_power_bloc = c:USA }
+				}
+			}
+			set_global_variable = te_thaw46_sent_45
+			c:USA = { trigger_event = { id = te_thaw46.45 days = 3 popup = yes } }
+		}
+		# The decision was taken in late May and June 1962
+		if = {
+			limit = {
+				game_date >= 1962.6.1
+				game_date < 1962.10.1
+				NOT = { has_global_variable = te_thaw46_sent_47 }
+				c:RUS ?= { te_thaw46_can_send_rockets = yes }
+			}
+			set_global_variable = te_thaw46_sent_47
+			c:RUS = { trigger_event = { id = te_thaw46.47 days = 9 popup = yes } }
+		}
+		# October 16, 1962
+		if = {
+			limit = {
+				game_date >= 1962.10.1
+				game_date < 1963.1.1
+				NOT = { has_global_variable = te_thaw46_sent_48 }
+				te_thaw46_rockets_stand = yes
+				te_ecw_powers_at_war = no
+				c:USA ?= { is_revolutionary = no }
+			}
+			set_global_variable = te_thaw46_sent_48
+			c:USA = { trigger_event = { id = te_thaw46.48 days = 15 popup = yes } }
+		}
+		# A crisis of the main mod, or a war, may end the treaty years later
+		if = {
+			limit = { te_thaw46_rockets_stand = no }
+			c:USA ?= { te_ecw_drop_modifier = { NAME = te_thaw46_rockets_next_door } }
+		}
+	}
+}

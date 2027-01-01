@@ -176,7 +176,8 @@ te_late_start_both_among = {
 	}
 }
 
-# Any scope: the three western zones are still held by the three western powers, and those are at peace with each other
+# Any scope: the three western zones are still held by the three western powers, those are at peace with each other, and at least
+# one of America's allies lets its zone go (te_ls_terms.1 and .2)
 te_late_start_zones_can_join = {
 	c:USA ?= {
 		NOT = { c:GBR ?= { has_war_with = c:USA } }
@@ -184,8 +185,8 @@ te_late_start_zones_can_join = {
 	}
 	c:GUS ?= { is_subject_of = c:USA }
 	OR = {
-		te_late_start_zone_is_held = { TAG = GUK BY = GBR }
-		te_late_start_zone_is_held = { TAG = GFR BY = FRA }
+		te_ls_zone_will_join = { TAG = GUK BY = GBR }
+		te_ls_zone_will_join = { TAG = GFR BY = FRA }
 	}
 }
 
@@ -195,10 +196,11 @@ te_late_start_zone_is_held = {
 	c:$TAG$ ?= { is_subject_of = c:$BY$ }
 }
 
-# Any scope: none of the four zones has changed hands, besides the American one that te_late_start_zones_can_join tests
+# Any scope: none of the four zones has changed hands, besides the American one that te_late_start_zones_can_join tests, and
+# neither ally keeps its own
 te_late_start_zones_are_whole = {
-	te_late_start_zone_is_held = { TAG = GUK BY = GBR }
-	te_late_start_zone_is_held = { TAG = GFR BY = FRA }
+	te_ls_zone_will_join = { TAG = GUK BY = GBR }
+	te_ls_zone_will_join = { TAG = GFR BY = FRA }
 	te_late_start_zone_is_held = { TAG = GSV BY = RUS }
 }
 

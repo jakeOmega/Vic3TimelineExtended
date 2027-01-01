@@ -29,9 +29,9 @@ after a coup, no election pending, no coup open).
 
 | Reason | Read from |
 |---|---|
-| A lost war, for five years, unless a new government has followed | the base game's `recently_lost_war`, set only on a country that lost a war goal |
+| A lost war, for five years, unless a new government has followed. A war that the new government loses itself counts | the base game's `recently_lost_war`, set only on a country that lost a war goal; `te_coup_war_old` marks one that was an earlier government's |
 | A revolution halfway to breaking out, not of the commander's own group | `any_civil_war`, `civil_war_progress` |
-| Two years of campaigning against a rebellion | Rebellions' `te_reb_campaign_months` |
+| Two years of campaigning by force against a rebellion that still goes on, not counting an earlier government's | Rebellions' `te_reb_campaign_months`, `te_reb_uses_force`; `te_coup_campaign_old` |
 | Default | `in_default` |
 | Foreign money | `te_coup_paid`, renewed monthly by a fully operational Regime Change (`covert_warfare_effects.txt`) |
 
@@ -39,6 +39,12 @@ after a coup, no election pending, no coup open).
 and `te_coup.1` stands for the base game's opening event: it names the reason and gives the same two answers. Everything after that
 is the base game's.
 
+- **A government isn't blamed for what it inherits.** `te_rec_open` marks the last lost war as an earlier government's until the next
+  one (`te_coup_lost_war`, on `on_lost_war`), and rests the campaign for two years. A Regime Change calls it for the government it
+  brings in (`te_occ_note_regime_change`): the war that installed it isn't its own.
+- **A revolution's winner starts afresh** (`te_civil_war_on_won`): the old government's coup variables go, the base game's five-year
+  wait included, since nothing shows that an inherited timed variable runs out. `recently_lost_war` stays, because the base game's
+  journal entries read it.
 - **Low legitimacy and low pay are not reasons.** Legitimacy is already most of Coup Resistance, so it would count twice. A wage
   slider would let a player order a coup, which gives a free law and 50 legitimacy.
 - **The entry may give another reason.** `je_ip4_coup` says "personal ambitions", or names a law being enacted that the commander
@@ -51,17 +57,22 @@ is the base game's.
 **Silence accepts.** Nobody has to do anything when a government falls somewhere.
 
 - **Refuse the New Government** (`te_rec_refuse_action`): a one-sided pact, 25 influence before the rank's factor. Open against a government in question (`te_rec_in_question`): new within five years (`te_rec_new`), or one half of a people
-  divided by a cease-fire line. A subject can't refuse, nor an overlord its own subject.
+  divided by a cease-fire line. A subject can't refuse, nor an overlord its own subject, and a refusal ends when
+  either comes about. Nor can a country that the target already owes an obligation. Refusing wears relations down to -19 and no further:
+  poor relations (-20) are a cause of their own, for the AI's refusal and for its answer.
 - **What makes a government new** (`te_rec_open`): the base game's coup (known by its modifier, so events that stage one count), a
-  won revolution, a won secession. A coup that leaves a monarch reigning counts only if it ended the vote; one that deposes the
-  monarch (Spain's, the dynastic ones) counts, by the ruler before and after (`te_rec_ruler_before`).
+  won revolution, a won secession, a Regime Change won in war (owner, 2027-01-01; whoever installed it can't refuse it, nobody else is
+  bound). A coup that leaves the same ruler in office counts only if it ended the vote, whatever
+  the laws: the base game seats a new one only in some republics, a corporate state, a colonial administration or a regency. The ruler
+  before and after tells (`te_rec_ruler_before`); for a coup over within a month, those laws do. A second coup while the first one's
+  modifier still runs counts too, except within a year of the first.
 - **What it costs the refused government**: legitimacy, once a month from one place (`te_rec_refresh`, `te_rec_points`). 3 for a
   great power, 2 for a major power, 1 for anyone else and 3 for all of those together, 10 at most. A half whose government isn't
   new loses 5 at most, since a division can last for decades. Coup Resistance follows legitimacy by itself, 1 for every 10.
 - **Ask to Be Accepted** (`te_rec_ask_action`): after a year the refused government can ask, once a year for each country, and owes
   an obligation if it is accepted. That is what refusing pays. Washington accepted Obregón in 1923 on such terms.
-- **It ends** when the refuser lifts it, when the government is five years old, when the line goes, or when the refused country owes
-  the refuser an obligation by any road. Every ending is final for that government or that cease-fire line (`te_rec_settled`, cleared once neither is in question), so nobody collects twice and
+- **It ends** when the refuser lifts it, when the government is five years old, when the line goes, when the refused country owes
+  the refuser an obligation by any road, or when the refuser becomes a subject or the refused its subject. Every ending is final for that government or that cease-fire line (`te_rec_settled`, cleared once neither is in question), so nobody collects twice and
   nobody toggles. The pact has no forced first year, because a forced pact ignores its requirements. Whoever paid for the coup, by
   Regime Change or Orchestrate Coup, can't refuse its government either (`te_rec_sponsors`, noted while the coup runs).
 - **An election ends nothing by itself.** The base game calls one three months after a coup wherever people still vote. What counts

@@ -27,7 +27,7 @@ gw_aerosol_wind_years = 20
 # The same under a treaty to end the haze (end_aerosol_injection).
 gw_aerosol_ban_years = 5
 
-# How much colder than it prefers the felt climate must be before a country
+# How much colder than it prefers the haze must make the climate before a country
 # objects, in degrees, and the relations it loses a year per degree with a
 # country flying at full effort all year.
 gw_aerosol_objection_min_gap = 0.5
@@ -256,7 +256,11 @@ gw_aerosol_weight = {
 }
 
 # The share of its whole capacity it flies, 0 while it stands by. With the switch
-# off every deployer flies the same share, whatever the target takes.
+# off every deployer flies the same share, whatever the target takes. With it on,
+# the share of the last monthly step (gw_aerosol_effort), whatever goal has been
+# picked since: the haze was flown on the 1st, and the goods are bought on the
+# country's own pulse, another day, so a live figure let a goal raised between
+# the two fly for nothing.
 gw_aerosol_own_effort = {
 	value = 0
 	if = {
@@ -269,8 +273,21 @@ gw_aerosol_own_effort = {
 		max = 1
 	}
 	else_if = {
+		limit = {
+			te_geoengineering_politics_on = yes
+			has_variable = gw_aerosol_effort
+		}
+		add = var:gw_aerosol_effort
+	}
+}
+
+# This month's share, for the step to store: its class's effort, or what a
+# wind-down has left of it. With the switch off, the share every deployer flies.
+gw_aerosol_effort_value = {
+	value = 0
+	if = {
 		limit = { te_geoengineering_politics_on = no }
-		value = 0
+		add = gw_aerosol_own_effort
 	}
 	else_if = {
 		limit = { gw_aerosol_goal_now = 1 has_global_variable = gw_g_aerosol_effort_1 }
@@ -428,10 +445,17 @@ gw_aerosol_cold_gap = {
 	min = 0
 }
 
-# The year's relations loss with one flier, scope:gw_aerosol_deployer: the gap,
-# times its average effort over the year. A whole number.
-gw_aerosol_objection_loss = {
+# The part of that gap the haze made, which is all it can object to: a world no
+# warmer than 1 °C is too cold for Moscow with or without a haze.
+gw_aerosol_haze_gap = {
 	value = gw_aerosol_cold_gap
+	max = gw_aerosol_haze
+}
+
+# The year's relations loss with one flier, scope:gw_aerosol_deployer: the gap
+# the haze made, times its average effort over the year. A whole number.
+gw_aerosol_objection_loss = {
+	value = gw_aerosol_haze_gap
 	multiply = gw_aerosol_objection_per_degree
 	if = {
 		limit = { scope:gw_aerosol_deployer ?= { has_variable = gw_aerosol_flown } }

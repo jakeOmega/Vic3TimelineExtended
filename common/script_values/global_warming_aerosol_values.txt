@@ -329,6 +329,16 @@ gw_aerosol_sets_wanted = {
 		add = gw_aerosol_own_sets
 		multiply = gw_aerosol_own_effort
 	}
+	# Ended since the last monthly step, which flew it: that month's goods are
+	# still owed (gw_aerosol_effort), or ending and restarting it would fly free.
+	else_if = {
+		limit = {
+			has_journal_entry = je_global_warming
+			has_variable = gw_aerosol_effort
+		}
+		add = gw_aerosol_own_sets
+		multiply = var:gw_aerosol_effort
+	}
 	min = 0
 }
 

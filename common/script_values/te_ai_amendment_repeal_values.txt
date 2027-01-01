@@ -1,0 +1,445 @@
+﻿# When an AI government undoes an act (an amendment's ai_will_revoke, through te_ai_government_is_against in
+# te_ai_amendment_repeal_triggers.txt). docs/systems/mod_systems/amendments.md § When the AI Repeals an Amendment.
+#
+# One value a law: the clout of the groups in government that dislike it, country scope. The laws are the parents of the
+# mod's amendments, whose stance is the stance on the act. test_ai_amendment_repeal.py holds the list to them.
+
+# Half of the government's clout: more than this against an act, and most of the government is.
+te_ai_gov_half_clout = {
+	value = te_mon_union_government_clout
+	multiply = 0.5
+}
+
+te_ai_gov_against_law_active_persecution = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_active_persecution
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_civic_monolingualism = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_civic_monolingualism
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_command_cooperative_economy = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_command_cooperative_economy
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_compulsory_secondary_education = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_compulsory_secondary_education
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_cultural_exclusion = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_cultural_exclusion
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_directed_credit_development_banks = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_directed_credit_development_banks
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_free_trade = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_free_trade
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_freedom_of_contract = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_freedom_of_contract
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_gold_standard = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_gold_standard
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_graduated_taxation = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_graduated_taxation
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_guaranteed_liberties = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_guaranteed_liberties
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_laissez_faire = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_laissez_faire
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_minimal_privacy_protection = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_minimal_privacy_protection
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_multilingual_federalism = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_multilingual_federalism
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_no_ministry_of_the_environment = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_no_ministry_of_the_environment
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_old_age_pension = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_old_age_pension
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_outlawed_dissent = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_outlawed_dissent
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_peasant_proprietorship = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_peasant_proprietorship
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_private_policing = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_private_policing
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_proprietary_citizenship = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_proprietary_citizenship
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_public_schools = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_public_schools
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_publicly_funded_elections = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_publicly_funded_elections
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_punishment_focused_criminal_justice = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_punishment_focused_criminal_justice
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_restorative_justice = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_restorative_justice
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_secret_police = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_secret_police
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_sectoral_bargaining = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_sectoral_bargaining
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_service_citizenship = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_service_citizenship
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_single_party_state = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_single_party_state
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_strong_privacy_rights = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_strong_privacy_rights
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_total_war = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_total_war
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_universal_suffrage = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_universal_suffrage
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}

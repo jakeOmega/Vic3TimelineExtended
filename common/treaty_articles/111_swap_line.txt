@@ -73,9 +73,10 @@ swap_line = {
 		macroeconomics
 	}
 
-	source_modifier = {
-		country_prestige_mult = 0.01
-	}
+	# The provider's prestige is te_ta_backstop, up to +15%, from
+	# te_treaty_amounts.1, by the share of world GDP its lines and guarantees
+	# stand behind (a line counts half a guarantee). It was a flat +1% a ward until 2027-01-01, so a
+	# dozen microstates were worth a great power's prestige.
 
 	# [6b] A standing line is the lightest dependence of the three (§15C.2,
 	# ruling L1), sized against joint_military_exercises. The engine generates
@@ -233,7 +234,11 @@ swap_line = {
 		custom_tooltip_no_bullet = swap_line_effects_desc
 		hidden_effect = {
 			scope:article_options = {
-				source_country = { trigger_event = { id = te_monetary_internal.2 days = 1 } }
+				source_country = {
+					trigger_event = { id = te_monetary_internal.2 days = 1 }
+					# Its prestige (te_ta_backstop).
+					trigger_event = { id = te_treaty_amounts.1 days = 1 }
+				}
 				target_country = { trigger_event = { id = te_monetary_internal.2 days = 1 } }
 			}
 		}

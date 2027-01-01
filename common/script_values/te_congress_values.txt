@@ -1,0 +1,229 @@
+﻿# ============================================================================
+# CONGRESSES AND THE BERLIN CONFERENCE: every figure
+# (docs/systems/mod_systems/congresses.md)
+# ============================================================================
+
+# ---- the meeting --------------------------------------------------------------
+
+# Scope: country. Rank and navy together, 0.5 to 6.
+te_cong_rank_points = {
+	value = 0.5
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		value = 3
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:major_power }
+		value = 2
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:minor_power }
+		value = 1
+	}
+}
+# 0 to 3: the navy against the strongest at the table
+te_cong_navy_points = {
+	value = naval_power_projection
+	divide = {
+		value = global_var:te_cong_navy_top
+		min = 1
+	}
+	multiply = 3
+	max = 3
+}
+te_cong_standing_calc = {
+	value = te_cong_rank_points
+	add = te_cong_navy_points
+}
+# A case this strong wins outright. Below it the host rules.
+te_cong_clear_case = 66.66
+# A host follows the stronger side from this lead up, and else looks for a neutral
+te_cong_clear_lead = 10
+
+# ---- the agenda for Africa ----------------------------------------------------
+
+# Scope: country. Colonial Affairs counts in full for a great power and a quarter for
+# the smallest; the navy adds up to 3.
+te_bc_rank_factor = {
+	value = 0.25
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		value = 1
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:major_power }
+		value = 0.75
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:minor_power }
+		value = 0.5
+	}
+}
+te_bc_claims_calc = {
+	value = 0
+	if = {
+		limit = { te_bc_colonizes = yes }
+		value = "institution_investment_level(institution_colonial_affairs)"
+		multiply = te_bc_rank_factor
+		add = te_cong_navy_points
+		round = yes
+	}
+}
+# The share of a region from which its holder needs no stake, and the share held by
+# peoples without a state from which a region is open
+te_bc_held_share = 0.25
+te_bc_open_share = 0.5
+# Below this many matters there is nothing to meet about
+te_bc_matters_min = 5
+
+# Scope: country, scope:te_bc_r the region, scope:te_bc_c this same country.
+te_bc_land_calc = {
+	value = 0
+	scope:te_bc_r = {
+		every_scope_state = {
+			limit = {
+				te_bc_colonial_land = yes
+				te_bc_of = { POWER = scope:te_bc_c }
+			}
+			add = num_provinces
+		}
+	}
+}
+te_bc_people_calc = {
+	value = 0
+	scope:te_bc_r = {
+		every_scope_state = {
+			limit = {
+				te_bc_colonial_land = yes
+				te_bc_of = { POWER = scope:te_bc_c }
+			}
+			add = state_population
+		}
+	}
+}
+te_bc_works_calc = {
+	value = 0
+	scope:te_bc_r = {
+		every_scope_state = {
+			limit = {
+				te_bc_colonial_land = yes
+				te_bc_of = { POWER = scope:te_bc_c }
+			}
+			every_scope_building = { add = level }
+		}
+	}
+}
+# Its protected kingdoms and other subjects included
+te_bc_sphere_calc = {
+	value = 0
+	scope:te_bc_r = {
+		every_scope_state = {
+			limit = { te_bc_of = { POWER = scope:te_bc_c } }
+			add = num_provinces
+		}
+	}
+}
+# Regions it holds land in
+te_bc_regions_calc = {
+	value = 0
+	every_state_region_in_subsaharan_africa = {
+		limit = {
+			any_scope_state = { te_bc_of = { POWER = scope:te_bc_c } }
+		}
+		add = 1
+	}
+}
+# 0 to 100: the average of its shares of land, people, buildings and standing
+te_bc_hold_calc = {
+	value = 0
+	add = {
+		value = var:te_bc_land
+		divide = {
+			value = global_var:te_bc_t_land
+			min = 1
+		}
+	}
+	add = {
+		value = var:te_bc_people
+		divide = {
+			value = global_var:te_bc_t_people
+			min = 1
+		}
+	}
+	add = {
+		value = var:te_bc_works
+		divide = {
+			value = global_var:te_bc_t_works
+			min = 1
+		}
+	}
+	add = {
+		value = var:te_cong_standing
+		divide = {
+			value = global_var:te_bc_t_standing
+			min = 0.1
+		}
+	}
+	multiply = 25
+}
+
+# Scope: state region.
+te_bc_stateless_land = {
+	value = 0
+	every_scope_state = {
+		limit = { te_bc_stateless = yes }
+		add = num_provinces
+	}
+}
+# scope:te_bc_c: 3 for a foothold, 1 for each neighboring region it holds or has staked
+te_bc_near = {
+	value = 0
+	if = {
+		limit = { var:te_bc_foot ?= scope:te_bc_c }
+		add = 3
+	}
+	every_in_list = {
+		variable = te_bc_neighbors
+		limit = { var:te_bc_holder ?= scope:te_bc_c }
+		add = 1
+	}
+}
+# Scope: country that bid for scope:te_bc_r: half nearness, half standing
+te_bc_case_calc = {
+	value = 0
+	add = {
+		value = var:te_bc_bid_near
+		divide = {
+			value = global_var:te_bc_t_near
+			min = 1
+		}
+	}
+	add = {
+		value = var:te_cong_standing
+		divide = {
+			value = global_var:te_bc_t_standing
+			min = 0.1
+		}
+	}
+	multiply = 50
+}
+
+# ---- for the log --------------------------------------------------------------
+# A line of debug_log can't read a variable, only a script value
+te_bc_log_standing = { value = var:te_cong_standing }
+te_bc_log_claims = { value = var:te_cong_claims }
+te_bc_log_stake = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cong_stake }
+		value = var:te_cong_stake
+	}
+}
+te_bc_log_case = { value = var:te_cong_case }
+te_bc_log_liked = { value = var:te_cong_liked }
+te_bc_log_provinces = { value = num_provinces }
+te_bc_log_people = { value = state_population }
+te_bc_log_g_regions = { value = global_var:te_bc_n_regions }
+te_bc_log_g_links = { value = global_var:te_bc_n_links }
+te_bc_log_g_matters = { value = global_var:te_bc_n_matters }
+te_bc_log_g_navy = { value = global_var:te_cong_navy_top }

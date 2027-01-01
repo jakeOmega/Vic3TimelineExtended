@@ -206,6 +206,15 @@ class EconomyTest(unittest.TestCase):
         self.assertGreater(w.people, 99_900)
         self.assertLessEqual(w.g["sr_site_native_ceres"], w.people)
 
+    def test_people_past_the_room_leave_the_native_born_in_proportion(self):
+        w = World(100_000)
+        w.g.update(sr_site_ind_ceres=70_000.0, sr_site_native_ceres=60_000.0, sr_site_econ_pop_ceres=100_000.0)
+        w.given["sr_site_room_held_ceres"] = 50_000   # a Habitat comes down
+        w.month()
+        self.assertEqual(w.people, 50_000)
+        w.month()
+        self.assertAlmostEqual(w.g["sr_site_native_ceres"], 30_000, delta=300)
+
     def test_a_blockade_starves_a_colony_that_lives_off_earth(self):
         fed, alone = World(50_000), World(50_000)
         for w, share in ((fed, 0.1), (alone, 1.0)):
@@ -307,9 +316,37 @@ class SwitchTest(unittest.TestCase):
 
     def test_the_stored_trade_is_zero_while_off(self):
         refresh = flat(blocks(read(ECON_EFFECTS))["sr_econ_refresh"])
-        gate = refresh.index(f"if = {{ limit = {{ {SWITCH} = yes sr_colonies_contested_enabled = yes }}")
+        gate = refresh.index(f"if = {{ limit = {{ {SWITCH} = yes sr_colonies_contested_enabled = yes "
+                             "has_global_variable = sr_econ_begun }")
         self.assertLess(gate, refresh.index("sr_econ_exports_value"))
         self.assertLess(gate, refresh.index("sr_econ_shipping_stopped"))
+
+        # A record of stopped shipping goes with it, or the next start would read it.
+        self.assertIn("else_if = { limit = { has_variable = sr_econ_shipping_stopped } remove_variable = "
+                      "sr_econ_shipping_stopped } if = { limit = { local_var:sr_econ_out > 0 }", refresh)
+
+    def test_the_economy_begins_again_after_a_time_off(self):
+        """A colony founded while it was off starts as one from before, not with nothing."""
+        monthly = flat(blocks(read(ROOT / "common/scripted_effects/sr_site_effects.txt"))["sr_sites_global_monthly"])
+        end = ("else_if = { limit = { has_global_variable = sr_econ_begun OR = { "
+               f"NOT = {{ {SWITCH} = yes }} NOT = {{ sr_colonies_contested_enabled = yes }} }} }} "
+               "remove_global_variable = sr_econ_begun }")
+        self.assertIn(end, monthly)
+        self.assertLess(monthly.index("sr_sites_monthly = yes"), monthly.index(end))
+
+    def test_a_colony_that_grew_while_it_was_off_has_a_balanced_share(self):
+        """The larger of what it had and the share, and no more native-born than people."""
+        grown, kept, shrunk = (World(p, begun=False) for p in (1000, 1000, 100))
+        for colony, had in ((grown, 10.0), (kept, 900.0), (shrunk, 900.0)):
+            for stem in ("sr_site_ind", "sr_site_native"):
+                colony.g[f"{stem}_{colony.key}"] = had
+            colony.month()
+        fresh = World(1000, begun=False)
+        fresh.month()
+        for stem in ("sr_site_ind", "sr_site_native"):
+            self.assertAlmostEqual(grown.g[f"{stem}_{grown.key}"], fresh.g[f"{stem}_{fresh.key}"])
+            self.assertGreater(kept.g[f"{stem}_{kept.key}"], 850)
+        self.assertLessEqual(shrunk.g[f"sr_site_native_{shrunk.key}"], shrunk.people)
 
     def test_the_panel_hides_whole_boxes(self):
         gui = read(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")

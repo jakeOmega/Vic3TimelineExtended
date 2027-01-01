@@ -28,7 +28,8 @@ so that a game begun before the rule runs the system, and put `disable_evaluatio
   out so that their fresh zeros don't beat the nation's figures if they win.
 - **The world's figures** (`te_fai_world_update`, global pulse): the most Software Industry levels, the best capability,
   the best control, the best capability among major powers and greater, and the leader. Country pulses fall on different
-  days, so a maximum raised inside them would never fall.
+  days, so a maximum raised inside them would never fall. The crisis's compute (`te_fai_w_spill`) takes a second pass, since
+  it is measured against the finished Software Industry maximum.
 - **Capability** (`te_fai_cap`) rises by 0.6 × compute × the posture's effort × the law × catch-up. The ceiling is 40
   until Artificial General Intelligence and 100 after.
 - **Control** (`te_fai_ctl`) rises by the same with its own effort, law and catch-up, times 0.5 + capability ÷ 100. It
@@ -56,12 +57,12 @@ answer in the same effect without one.
 
 - **Incidents** (`te_fai_events.1` to `.4`, one drawn at even odds): gap × capability ÷ 1,000 percent a month from
   capability 20 and a gap of 10, half as much again under Open Weights. Study it (capability −6, control +2, two years of
-  Release Halted), repair it (money, alarm +20) or say nothing (a 40% chance of `.5` within the year, alarm +30 or +45).
+  Release Halted, for a computer country too; a new one replaces the last), repair it (money, alarm +20) or say nothing (a 40% chance of `.5` within the year, alarm +30 or +45).
   No answer pays, so an incident is never worth having.
 - **Warnings:** `.6` when the gap reaches 30, `.7` at 45, each once until the gap has been under 25. `te_fai_warned`
   holds 1 or 2. `.7` also sets `te_fai_grace`, six months in which control can't be lost.
 - **Loss of control** without an activation needs capability 70, a gap over 45, `te_fai_warned` at 2 and the grace
-  over: (gap − 45) ÷ 30 percent a month. The status line quotes the chance.
+  over: (gap − 45) ÷ 30 percent a month. The status line quotes the chance, or the months of grace left.
 - `random` may cut a fraction off a chance, so each roll is 10% outside and ten times the chance inside.
 - `society_technology_events.26` (The Alignment Problem) also moves control or alarm in a country with a program.
 
@@ -74,10 +75,15 @@ at a gap of 10. If it fails, control is lost.
 `te_fai_use` keeps the purpose (1 Shared with the World, 2 A National Advantage, 3 Public Service) and control goes to
 100, which ends every risk. Shared gives each other program 20 control and ten years of A Shared Superintelligence.
 National Advantage costs 25 infamy and 30 relations with each great power, and holds Falling Behind at full for fifteen
-years in major powers without a superintelligence. The first country gets twenty years of prestige. Timed effects are
-kept as months left (`te_fai_tick`), because a revolution's winner inherits variables and no timed modifiers.
+years in major powers without a superintelligence, or until no living country keeps one that way. The first country gets twenty years of prestige. Timed effects are
+kept as months left (`te_fai_tick`), because a revolution's winner inherits variables and no timed modifiers. So are the
+waits (`te_fai_grace`, `te_fai_ai_wait`, `te_fai_help_asked`): whether a variable's own `days` still run out there is unread.
 
-A computer country waits for certainty, and takes 70% only while nobody has activated and another stands ready.
+A computer country waits for certainty, and takes 70% only while nobody has activated and another stands ready. A rival in a
+crisis isn't ready, though its capability still reads 100.
+
+An event whose question is gone closes itself (`cancellation_trigger`): the activation once capability is under 100 or
+the system is on, an incident or warning once there is a crisis or a superintelligence, a call for help once it ends.
 
 ## Loss of Control
 
@@ -95,7 +101,9 @@ stops and all effort goes to control. The buttons and the status line show the p
 
 - **AI Safety Accord** (`te_fai_safety_accord`, `common/treaty_articles/127_ai_safety_accord.txt`): mutual, no modifier.
   `te_fai_accord_month` marks a country bound by any accord (`te_fai_accord`), and the count reads the mark: capability
-  × 0.9, control × 1.25, the added part of the control catch-up doubled, alarm fading by 4. Several accords count as one.
+  × 0.9, control × 1.25, the added part of the control catch-up doubled, alarm fading by 4. Several accords count as one,
+  and one counts only while the partner is at least half as capable (`te_fai_accord_counts_for`; owner, 2027-01-01), so a
+  leader gains nothing by signing with a country far behind, while that country still does.
   `te_fai_accord_months` is 6 while it holds and counts down after it, and closes Race (`te_fai_race_is_closed`). The
   article ends in war and with the switch. Its icon is borrowed.
 - **A loss of control abroad** gives every other program up to 10 control and 20 alarm at once (`te_fai_events.30` tells a
@@ -104,6 +112,7 @@ stops and all effort goes to control. The buttons and the status line show the p
 - **Help** (`te_fai_ask_for_help`): under Call for Help, countries with control 40 or more are asked once a year.
   A player answers `te_fai_events.31`, and a computer country helps from neutral relations up. Each helper (at most 6) takes 0.5 more off
   spread, and gains 3 control and 15 relations for a small sum.
-- **Another country's superintelligence** is told by `te_fai_events.32`, to players still in the race.
+- **Another country's superintelligence** is told by `te_fai_events.32`, to players still in the race, to every program
+  when it is Shared, and to every great power when it is an Advantage, for the relations it costs them.
 - **Industrial Espionage** (`te_fai_spy_month`): while an established operation is funded and its target is ahead of us,
   our distance from that target counts a second time in the capability catch-up. It never gives control.

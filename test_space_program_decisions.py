@@ -447,8 +447,9 @@ class DecisionOpensTheEntryTest(unittest.TestCase):
         cls.expand = {name: _tree(block(triggers, name)) for name in (
             "sr_colonization_by_choice", "sr_race_over_moon_free", "sr_solar_colonization_running",
             "sr_solar_colonization_qualified")}
-        cls.expand["sr_sites_late_open"] = _tree(block(strip_comments(read(
-            ROOT / "common/scripted_triggers/sr_site_triggers.txt")), "sr_sites_late_open"))
+        sites = strip_comments(read(ROOT / "common/scripted_triggers/sr_site_triggers.txt"))
+        for name in ("sr_sites_late_open", "sr_sites_late_reach"):
+            cls.expand[name] = _tree(block(sites, name))
         cls.resume = strip_comments(read(ROOT / "common/scripted_effects/sr_site_effects.txt"))
         cls.resume = block(cls.resume, "sr_resume_solar_colonization")
 
@@ -533,7 +534,12 @@ class DecisionOpensTheEntryTest(unittest.TestCase):
             {self.SOLAR: True}, **(self.resumed(s) if s.get(self.OVER) and (s.get(self.LUNAR) or s.get(self.LATE)) else {})))
 
     def test_begin_deep_space_exploration(self):
-        self.check("te_decision_space_mission_deep_space", lambda s: {self.DEEP: True, self.SOLAR: True})
+        when = block(self.decisions["te_decision_space_mission_deep_space"], "when_taken")
+        self.assertRegex(when, r"if = \{\s*limit = \{ sr_race_over_moon_free = yes \}\s*"
+                               r"sr_resume_solar_colonization = yes")
+        self.check("te_decision_space_mission_deep_space", lambda s: dict(
+            {self.DEEP: True, self.SOLAR: True},
+            **(self.resumed(s) if s.get(self.OVER) and (s.get(self.LUNAR) or s.get(self.LATE)) else {})))
 
     def test_resume_solar_colonization(self):
         self.assertIn("sr_resume_solar_colonization = yes",

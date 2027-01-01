@@ -63,7 +63,8 @@ class PiecesTest(unittest.TestCase):
                 with self.subTest(holding=h, value=name):
                     block(values, name)
             self.assertIn("te_pa_price_factor_value", block(values, f"te_pa_{h}_price_value"))
-            self.assertIn(f"STAGE = te_pa_retrench_{h}", block(values, f"te_pa_{h}_upkeep_value"))
+            # the Offshore Subsidiary is Survival's: retrenchment never cuts it
+            self.assertEqual(f"STAGE = te_pa_retrench_{h}" in block(values, f"te_pa_{h}_upkeep_value"), h != "off")
             self.assertRegex(values, rf"(?m)^te_pa_{h}_in_conn = 0$")
             self.assertIn(f"te_pa_ct_terms_{h} = {{", read(STRENGTH))
 
@@ -130,11 +131,21 @@ class RetrenchmentTest(unittest.TestCase):
         press = number(read(RELIEF_VALUES), "te_pa_retrench_press")
         step = block(read(RELIEF), "te_pa_retrench_step")
         for h in LATE:
+            if h == "off":
+                continue
             stage = number(read(VALUES), f"te_pa_retrench_{h}")
             with self.subTest(holding=h):
                 self.assertGreater(stage, 0)
                 self.assertLess(stage, press)
                 self.assertLess(step.index(f"te_pa_retrench_{h}"), step.index("te_pa_retrench_press"))
+        # the Offshore Subsidiary, Survival's holding, is founded, kept and strengthened while the firm retrenches
+        self.assertNotIn("te_pa_v_off", step)
+        self.assertNotIn("te_pa_retrenching", block(read(TRIGGERS), "te_pa_can_found_off_but_money"))
+        buy = block(read(STRENGTH), "te_pa_strength_buy_quarter")
+        retrenching = buy[buy.index("te_pa_retrenching = yes"):buy.index("te_pa_strength_trend = { H = cartel }")]
+        self.assertIn("te_pa_st_reserve value = te_pa_st_reserve_value", retrenching)
+        self.assertEqual(retrenching.count("te_pa_strength_buy = {"), 1)
+        self.assertIn("te_pa_strength_buy = { H = off N = te_pa_buy_points_quarter }", retrenching)
         # the row's line for a late stage, shown between 1 and 2
         custom = block(read(CUSTOM_LOC), "te_pa_row_retrench")
         self.assertLess(custom.index("te_pa_retrench_line_late"), custom.index("te_pa_retrench_line_2"))
@@ -146,7 +157,9 @@ class LedgerTest(unittest.TestCase):
         verbs = {int(v) for v in re.findall(r"VERB = (\d+)", effects + block(relief, "te_pa_retrench_step"))
                  if 280 <= int(v) <= 296}
         verbs |= {int(v) for v in re.findall(r"END = (\d+)", effects)}
-        self.assertEqual(verbs, set(range(280, 297)))
+        # 294, the Offshore Subsidiary's retrenchment, is only in old saves' ledgers since 2027-01-01
+        self.assertEqual(verbs, set(range(280, 297)) - {294})
+        verbs.add(294)
         for v in verbs:
             self.assertIn(f"trigger = {{ var:te_pa_l_verb ?= {v} }}", custom)
 

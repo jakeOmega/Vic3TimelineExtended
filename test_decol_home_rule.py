@@ -78,6 +78,17 @@ class TestHomeRule(unittest.TestCase):
         guard = legacy.rindex("decolonization_path_home_rule", 0, exodus)
         self.assertLess(guard, exodus)
 
+    def test_no_contagion_in_rival_empires(self):
+        # 2027-01-01: the territory stays in its empire. In the walk's limit, so the yearly slot
+        # (decol_liberation_contagion, set in its body) isn't used up either.
+        path = _block(self.decol, r"^apply_decolonization_path\s*=\s*\{")
+        walk = _block(path, r"every_country\s*=\s*\{(?=\s*limit = \{\s*has_journal_entry = je_colonial_empire)")
+        limit = _block(walk, r"limit\s*=\s*\{")
+        self.assertIn("NOT = { scope:decolonizing_parent ?= { has_variable = decolonization_path_home_rule } }", limit)
+        self.assertNotIn("set_variable = { name = decol_liberation_contagion", limit)
+        self.assertEqual(path.count("set_variable = { name = decol_liberation_contagion"), 1)
+        self.assertIn("set_variable = { name = decol_liberation_contagion", walk)
+
 
 if __name__ == "__main__":
     unittest.main()

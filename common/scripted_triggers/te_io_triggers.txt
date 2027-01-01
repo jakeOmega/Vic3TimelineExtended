@@ -882,9 +882,25 @@ te_io_outsider = {
 	}
 }
 
-# A member of scope:te_io_o has an embargo on the country in scope. The Red Cross takes no notice of them. Scope: country.
+# Embargoes keep two countries apart in it. Not in the Red Cross, nor in a joint project that is research: science goes on through
+# sanctions, as ITER has with Russia in it since 2022. Scope: organization.
+te_io_heeds_embargoes = {
+	te_io_is_relief = no
+	te_io_jp_research = no
+}
+# It sits with $C$ in an organization that embargoes matter to. Scope: country.
+te_io_fellow = {
+	te_io_on = yes
+	has_variable_list = te_io_in
+	any_in_list = {
+		variable = te_io_in
+		te_io_heeds_embargoes = yes
+		is_target_in_variable_list = { name = te_io_m target = $C$ }
+	}
+}
+# A member of scope:te_io_o has an embargo on the country in scope. Scope: country.
 te_io_embargo_on = {
-	scope:te_io_o = { te_io_is_relief = no }
+	scope:te_io_o = { te_io_heeds_embargoes = yes }
 	save_temporary_scope_as = te_io_tc
 	scope:te_io_o = {
 		any_in_list = {
@@ -896,7 +912,7 @@ te_io_embargo_on = {
 # An embargo stands between the country in scope and a member, whichever laid it.
 # Scope: country.
 te_io_embargoed = {
-	scope:te_io_o = { te_io_is_relief = no }
+	scope:te_io_o = { te_io_heeds_embargoes = yes }
 	save_temporary_scope_as = te_io_tc
 	OR = {
 		te_io_embargo_on = yes
@@ -1514,6 +1530,45 @@ te_io_joint_stands = {
 		scope:te_io_c = { te_sx_cause_for = { S = scope:te_io_js } }
 	}
 	can_create_diplomatic_pact = { target = scope:te_io_c type = embargo }
+}
+
+# The motion has lost its object: whom it is about has left or joined meanwhile, or the reason is
+# gone. Scope: organization, with scope:te_io_c whom it is about.
+te_io_lapses = {
+	OR = {
+		AND = {
+			OR = {
+				var:te_io_mt = 4  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
+				var:te_io_mt = 9  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
+				var:te_io_mt = 10  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
+				var:te_io_mt = 11  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
+			}
+			NOT = { te_io_is_member = yes }
+		}
+		AND = {
+			OR = {
+				var:te_io_mt = 1  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
+				var:te_io_mt = 5  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
+				var:te_io_mt = 7  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
+			}
+			te_io_is_member = yes
+			te_io_is_church = no
+		}
+		AND = {
+			var:te_io_mt = 1  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
+			scope:te_io_c = {
+				OR = {
+					te_io_embargoed = yes
+					te_io_unbound = no
+				}
+			}
+		}
+		AND = {
+			var:te_io_mt = 5  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
+			te_io_is_league = yes
+			scope:te_io_c = { te_io_lg_target = no }
+		}
+	}
 }
 
 # Scope: organization.

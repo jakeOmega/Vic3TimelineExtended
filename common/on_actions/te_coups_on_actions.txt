@@ -20,6 +20,30 @@ te_coup_monthly = {
 	}
 }
 
+# ROOT = a country on the losing side; scope:victim_of_wargoal is there if it lost a war
+# goal, as for the base game's recently_lost_war. This war is its own government's,
+# unless a Regime Change in it brought that government in.
+on_lost_war = {
+	on_actions = { te_coup_lost_war }
+}
+
+te_coup_lost_war = {
+	trigger = {
+		te_coup_on = yes
+		exists = scope:victim_of_wargoal
+	}
+	effect = {
+		if = {
+			limit = { has_variable = te_coup_war_ending }
+			remove_variable = te_coup_war_ending
+		}
+		else_if = {
+			limit = { has_variable = te_coup_war_old }
+			remove_variable = te_coup_war_old
+		}
+	}
+}
+
 te_rec_monthly = {
 	trigger = {
 		te_coup_on = yes

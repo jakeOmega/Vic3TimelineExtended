@@ -147,12 +147,12 @@ nd_taboo_ledger_walkout = -1
 nd_taboo_arms_quantity_headroom = 1.25	# a ceiling may sit at most this far above the larger arsenal
 nd_taboo_arms_quantity_floor = 5	# ... and may always reach this, for two small or budding arsenals
 nd_taboo_arms_ai_share = 0.75
-nd_taboo_arms_ai_base = -25
+nd_taboo_arms_ai_base = -10
 nd_taboo_arms_ai_burden_weight = 50
 nd_taboo_arms_ai_taboo_weight = 0.5
 nd_taboo_arms_ai_militarist = -50
-nd_taboo_arms_ai_growth_weight = 0.5	# per warhead of our desired arsenal the ceiling forbids
-nd_taboo_arms_ai_parity_weight = 2	# per warhead we would retire beyond what the other party retires
+nd_taboo_arms_ai_growth_weight = 40	# times the share of our desired arsenal the ceiling forbids (2027-01-01; per warhead before, which no large arsenal could ever sign)
+nd_taboo_arms_ai_parity_weight = 60	# times the share of our arsenal we would retire beyond what the other party retires
 nd_taboo_un_npt_weight = 8
 nd_taboo_un_cppnm_weight = 4
 nd_taboo_un_tpnw_weight = 6	# the Treaty on the Prohibition of Nuclear Weapons (redesign phase 7, §0.12 item 8)
@@ -1265,7 +1265,7 @@ nd_taboo_arms_cut_value = {
 	}
 }
 
-# What the ceiling forbids us to build: our desired arsenal above it. Scope: the evaluating country.
+# What the ceiling forbids us to build, as a share of our desired arsenal. Scope: the evaluating country.
 nd_taboo_ai_arms_growth_value = {
 	value = 0
 	if = {
@@ -1275,12 +1275,17 @@ nd_taboo_ai_arms_growth_value = {
 		}
 		value = nuclear_ai_desired_stockpile
 		subtract = scope:article.input_quantity
+		divide = {
+			value = nuclear_ai_desired_stockpile
+			min = 1
+		}
 		multiply = nd_taboo_arms_ai_growth_weight
 		multiply = -1
+		round = yes
 	}
 }
 
-# Parity: the warheads we would retire beyond what the other party retires. Scope: the evaluating country.
+# Parity: the warheads we would retire beyond what the other party retires, as a share of ours. Scope: the evaluating country.
 nd_taboo_ai_arms_parity_value = {
 	value = 0
 	if = {
@@ -1298,8 +1303,13 @@ nd_taboo_ai_arms_parity_value = {
 			subtract = scope:first_country.nd_taboo_arms_cut_value
 		}
 		min = 0
+		divide = {
+			value = nd_stockpile
+			min = 1
+		}
 		multiply = nd_taboo_arms_ai_parity_weight
 		multiply = -1
+		round = yes
 	}
 }
 

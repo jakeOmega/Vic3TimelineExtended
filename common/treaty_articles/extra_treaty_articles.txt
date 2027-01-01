@@ -544,6 +544,15 @@ education_aid = {
 					value = 15
 				}
 			}
+			# The recipient's need makes the donor willing to give, and no more: past
+			# +20 its need would pay for other concessions in the same treaty.
+			if = {
+				limit = { scope:source_country ?= this }
+				max = {
+					desc = "te_ta_ai_aid_donor_cap"
+					value = 20
+				}
+			}
 		}
 
 		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the donor (source) commits its aid.
@@ -738,6 +747,15 @@ healthcare_aid = {
 				add = {
 					desc = "AI_LOW_HEALTH_INVESTMENT"
 					value = 15
+				}
+			}
+			# The recipient's need makes the donor willing to give, and no more: past
+			# +20 its need would pay for other concessions in the same treaty.
+			if = {
+				limit = { scope:source_country ?= this }
+				max = {
+					desc = "te_ta_ai_aid_donor_cap"
+					value = 20
 				}
 			}
 		}
@@ -1131,6 +1149,15 @@ development_assistance = {
 					value = 15
 				}
 			}
+			# The recipient's need makes the donor willing to give, and no more: past
+			# +20 its need would pay for other concessions in the same treaty.
+			if = {
+				limit = { scope:source_country ?= this }
+				max = {
+					desc = "te_ta_ai_aid_donor_cap"
+					value = 20
+				}
+			}
 		}
 
 		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the donor (source) commits its aid.
@@ -1301,6 +1328,15 @@ science_aid = {
 				add = {
 					desc = "AI_LOW_TECH_SPREAD"
 					value = 15
+				}
+			}
+			# The recipient's need makes the donor willing to give, and no more: past
+			# +20 its need would pay for other concessions in the same treaty.
+			if = {
+				limit = { scope:source_country ?= this }
+				max = {
+					desc = "te_ta_ai_aid_donor_cap"
+					value = 20
 				}
 			}
 		}
@@ -1509,6 +1545,15 @@ science_aid_2 = {
 				add = {
 					desc = "AI_LOW_TECH_SPREAD"
 					value = 25
+				}
+			}
+			# The recipient's need makes the donor willing to give, and no more: past
+			# +20 its need would pay for other concessions in the same treaty.
+			if = {
+				limit = { scope:source_country ?= this }
+				max = {
+					desc = "te_ta_ai_aid_donor_cap"
+					value = 20
 				}
 			}
 		}
@@ -3408,6 +3453,15 @@ population_transfer = {  # REVIEWED 2026-11-03 (involvement): a one-off concessi
 							subtract = te_ta_pop_transfer_pct
 							multiply = 0.2
 						}
+					}
+				}
+				# ...and what it is to this country: unrest or harsh laws make it
+				# glad to see a minority go, not to empty itself.
+				if = {
+					limit = { NOT = { exists = scope:is_treaty_active } }
+					add = {
+						desc = "te_ta_ai_pop_transfer_loss"
+						value = population_transfer_source_loss_score
 					}
 				}
 				# Great powers resist losing population

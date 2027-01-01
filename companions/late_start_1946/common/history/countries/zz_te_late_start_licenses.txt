@@ -1,0 +1,4 @@
+﻿# British building licenses to November 1954 (docs/economy_method.md, "British building licenses"). te_ls_licenses.txt fades them from 1951
+COUNTRIES = {
+	c:GBR ?= { add_modifier = { name = te_late_start_building_licenses months = 106 } }
+}

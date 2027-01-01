@@ -143,6 +143,19 @@ te_ins_bound_by_law = {
 	}
 }
 
+# Scope: an AI occupier. It can go on paying $PAY$ a week: from its surplus, or
+# from reserves, since hardly any country at war runs a surplus.
+te_ins_ai_can_carry = {
+	OR = {
+		net_fixed_income > $PAY$
+		AND = {
+			in_default = no
+			taking_loans = no
+			scaled_gold_reserves >= 0.1
+		}
+	}
+}
+
 # Scope: an AI occupier. It answers with reprisals: Total War, or an
 # authoritarian government that is losing.
 te_ins_ai_cruel = {

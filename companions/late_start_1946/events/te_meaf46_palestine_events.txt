@@ -31,10 +31,10 @@ te_meaf46.1 = {
 		}
 		te_meaf46_relations = { TAG = GBR VALUE = -5 }
 		ai_chance = {
-			base = 14
+			base = 20
 			modifier = {
 				trigger = { army_size < 5 }
-				add = -8
+				add = -14
 			}
 			modifier = {
 				trigger = { ig:ig_armed_forces ?= { is_in_government = yes } }

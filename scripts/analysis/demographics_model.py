@@ -217,7 +217,9 @@ def cause_factors(inp):
         if factor == "literacy":
             return 1 - P.LITERACY_INFECTION_WEIGHT * inp.literacy
         if factor == "crowding":
-            return 1 + P.CROWDING_INFECTION_PER_PULL * min(inp.crowding, P.CROWDING_INFECTION_PULL_MAX)
+            # what medicine and public health prevent, crowding doesn't spread (2027-01-01)
+            return 1 + (P.CROWDING_INFECTION_PER_PULL * min(inp.crowding, P.CROWDING_INFECTION_PULL_MAX)
+                        * one("medicine", cause) * one("public", cause))
         if factor == "laws":
             return plain_multiplier(inp, cause)
         if factor == "turmoil":

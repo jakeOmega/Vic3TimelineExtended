@@ -787,6 +787,27 @@ class HoldingsTest(unittest.TestCase):
         self.assertEqual(len(re.findall(adds, self.effects)), 2)
         self.assertNotRegex(self.events, adds)
 
+    def test_the_neocolonial_reward_does_not_stack(self):
+        """Neocolonial Economic Concessions: one at a time, and a five-year grant never shortens a ten-year one."""
+        renew = _block(self.effects, "decol_renew_neocolonial_modifier")
+        adds = r"add_modifier = \{\s*name = neocolonial_economic_extraction_modifier"
+        calls = r"decol_renew_neocolonial_modifier = \{ DAYS = (\w+) \}"
+        common = os.path.join(REPO, "common")
+        script = self.events + "".join(
+            _read(os.path.join(folder, name)) for folder, _, names in os.walk(common) for name in names
+            if name.endswith(".txt") and "decol" in name)
+        self.assertEqual(len(re.findall(adds, renew)), 2)
+        self.assertEqual(len(re.findall(adds, script)), 2)
+        self.assertEqual(sorted(re.findall(calls, script)), ["long_modifier_time"] * 7 + ["normal_modifier_time"])
+        kept, fresh = renew.split("else = {", 1)
+        self.assertIn("has_variable = decol_neocolonial_long", kept)
+        self.assertIn("has_modifier = neocolonial_economic_extraction_modifier", kept)
+        self.assertIn("days = long_modifier_time", kept)
+        self.assertIn("days = $DAYS$", fresh)
+        for branch in (kept, fresh):
+            self.assertLess(branch.index("remove_modifier = neocolonial_economic_extraction_modifier"),
+                            branch.index("add_modifier"))
+
     def test_the_ai_review(self):
         review = _block(self.effects, "decol_ai_review_subjects")
         self.assertLess(review.index("decol_free_offered_subject = yes"), review.index("decol_raise_offered_subject = yes"))

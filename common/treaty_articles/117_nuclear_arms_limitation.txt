@@ -75,12 +75,13 @@ nuclear_arms_limitation = {  # REVIEWED 2026-11-03 (involvement): a shared ceili
 		article_ai_usage = { offer request }
 
 		# Armed, in a world that fears the bomb or where our arsenal weighs on
-		# us; `possible` checks the partner.
+		# us, and not under a ceiling yet; `possible` checks the partner.
 		evaluation_chance = {
 			value = 0
 			if = {
 				limit = {
 					nd_is_armed = yes
+					NOT = { has_variable = nd_treaty_ceiling }
 					OR = {
 						nd_taboo_value >= nd_taboo_line_established
 						nd_taboo_burden_value > 0

@@ -97,6 +97,21 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
   In all but the African Union, one vote against stops an admission or a big decision. Ukraine, Georgia and Bosnia and Herzegovina are welcome in NATO
   if every member agrees. Attacking a fellow member costs your seat in NATO or the CSTO, and 10 infamy in the other two.
   NATO calls its members for an attack on home soil in Europe, North America or Turkey. An attack on the Falklands calls nobody.
+- **ANZUS** is a second defense organization, of Australia, New Zealand and the United States. It calls them for an attack on home soil in
+  Oceania, Hawaii or North America. The United States suspended its duty to New Zealand in 1986, so it is asked when New Zealand is attacked, and may
+  stay out at no cost. As either of the two you can restore the duty by bringing your relations to 80; they open at 50.
+- **Five Eyes** is [shared intelligence](../../../docs/player_guide/09-diplomacy.md#shared-intelligence) between the United States, Britain, Canada, Australia and New Zealand. A member caught
+  spying on another loses its seat. It isn't there with Covert Warfare off.
+- **The Gulf Cooperation Council** is for trade and defense: Saudi Arabia, the Emirates, Bahrain, Kuwait, Oman and Qatar. A member that stays out of
+  a call loses 5 relations.
+- **Mercosur** (Brazil, Argentina, Bolivia, Paraguay, Uruguay) and **RCEP** (China, Japan, South Korea, nine countries of Southeast Asia, Australia and New Zealand) are for trade.
+- **The Red Cross** seats the whole world for free, with Switzerland as [host](../../../docs/player_guide/09-diplomacy.md#the-red-cross). All three conventions are in force, and no country's law keeps the third yet:
+  each convention you fall short of costs 2% prestige.
+- **The European Space Agency** is a [shared space agency](../../../docs/player_guide/09-diplomacy.md#space-agencies) of 23 countries, with France as host. Its Space Program flies in Earth orbit, and
+  each member has a part, by the size of its economy, of the reward for the deep-space probes it has sent. Going on to the Moon takes a vote. An AI member deep in debt
+  pays less of the bill, and France covers most of what is missing. It isn't there with the Space Race off.
+- **ITER** is a [joint project](../../../docs/player_guide/09-diplomacy.md#joint-projects) under way in Provence: the European Union's 27 countries, the United States, China, Russia, Japan, South Korea, India and Switzerland,
+  with France as host. Three fifths are paid, and its members have some of the research for Fusion Power. Sanctions don't keep Russia out. It opens once it is paid for and France has the technology.
 - **The Catholic Church** has Leo XIV as its pope, a Reformer. Thirty-eight countries, Italy, Germany and Brazil among them, open with a concordat.
 - **The United States** also has a defense treaty with each NATO ally, and with Japan, South Korea, Australia, the Philippines
   and Thailand.
@@ -116,7 +131,7 @@ and no other AI country builds a bomb. None of that binds a player. An AI may st
 
 ### Research under way
 
-Eleven countries open partway through technologies they lead in. The United States has 40% of AI Agents and of Autonomous Vehicles
+Twelve countries open partway through technologies, most of them ones they lead in. The United States has 40% of AI Agents and of Autonomous Vehicles
 and a start on six more, and China has begun six. The rest have one to three each: Russia, for example, has 40% of Advanced
 Fission, Estonia 40% of Universal Digital Identity and Singapore 30% of Lab-Grown Food. The progress waits until you research the technology.
 The game shows a smaller share while you lack earlier technologies in the same category, because they make it cost more: Russia sees about 27%.
