@@ -97,6 +97,8 @@ Added January 1, 2027, at Jake's word, and not played yet.
 - **ANZUS calls for home soil** in Oceania (with Hawaii and Micronesia) and the United States. Articles IV and V name an attack in the Pacific on a member's
   own territory, its islands there or its forces there [10]. Ships and bases can't be told apart from other targets here, and the American East Coast counts, as it did in 2001.
 - **Staying out costs 25 relations**, between NATO's price and the CSTO's: each acts "in accordance with its constitutional processes".
+- **How surely they answer**, against China at the start's relations and before any shared danger: the United States for Australia 95%, Australia and New Zealand for each
+  other 91%, Australia for the United States 58% and New Zealand 50%, both being smaller countries an ocean away. Worked out from `te_io_call_chance`.
 - **Nobody shares authority**, since ANZUS has no common command, and the United States, Canada and Australia were short of it at times in the test games.
 - **Other memberships are allowed** in ANZUS, as the United States sits in NATO. NATO keeps the main mod's default, which bars a second defense
   organization to whoever comes in and not to whoever sits there. So the United States' two seats stand, but the page says otherwise of NATO. Allowing them would cost NATO 25% strength.
