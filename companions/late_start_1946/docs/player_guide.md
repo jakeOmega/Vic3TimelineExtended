@@ -411,7 +411,8 @@ Person for 10. Each has a price at home.
 The War in Indochina begins the day after Vietnam chooses to fight, and
 occupation doesn't decide it. One side has to give up or the two have to agree.
 Vietnam wins back war support every month while less than a quarter of its land is
-occupied, or three fifths if it fights from the hills.
+occupied, or three fifths if it fights from the hills. France's doesn't stay below
+40 for long in the first four years, or six if the Americans pay, while it holds the south.
 
 After a year of war, either can Propose a Conference, once a year. After a year
 and a half France may set up a State of Vietnam under the former emperor, after
@@ -619,7 +620,8 @@ are asked again once it's over. A free Malaya takes over a fight that is still g
 If Britain gave up the mandate and Israel exists, Egypt decides in May 1948 whether to
 invade. Then Syria, Lebanon, Iraq, Saudi Arabia and Transjordan each decide whether to
 join. Until it is settled, the Arab armies have 15% less offense and Israel has 35%
-more defense and half as many conscripts again.
+more defense and half as many conscripts again. Israel wins back 20 war support every
+month while less than a quarter of its land is occupied.
 
 From the fourth month Egypt or Israel can Offer an Armistice. Each side then keeps
 what its army holds in the state of Palestine, and Gaza goes to Egypt. If the
@@ -768,8 +770,9 @@ Questions at home come up beside these. These are the ones with the longest reac
 
 The ruling on schools doesn't change your segregation law unless you enforce it.
 
-If you leave the German zones, South Korea or West Germany as they are, you're asked
-once more two years later, and a second refusal is final.
+If you leave the German zones, South Korea or West Germany as they are, or found no
+alliance and make no pacts in An Attack on One, you're asked once more two years later,
+and a second refusal is final.
 
 Founding NATO dissolves the Pan-American Union. NATO is a military bloc whose members
 can call each other to war when they are attacked, and it opens with two free
@@ -836,6 +839,9 @@ at first. A seat costs 25 influence. You and each independent member also
 grant each other Trade Privileges for ten years, at no cost in influence. Albania may join from
 February 1949 and East Germany from September 1950. Without it you name your own prices: 5%
 more trade advantage for three years, and 10 relations lost with each friend.
+
+If you keep your officers in North Korea, you're asked once more two years later. Until it has a state of its own it
+can't start a war.
 
 A North Korea that you make independent leaves your market. It then sells you its spare ore, coal,
 timber, fish and other raw goods by treaty, for ten years.

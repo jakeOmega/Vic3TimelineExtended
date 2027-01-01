@@ -49,11 +49,13 @@ option reads `te_has_renounced_plays`. China's and Vietnam's wars don't, being o
 | West Germany's army (`.84` to `.86`, `.91`) | October 1954 to 1957, West Germany still under the Occupation Statute. Without NATO the choice is an American pact or an unarmed Germany | The statute has ended, or there is one Germany |
 | Austria (`.87`, `.88`, `.94`) | April 1955 or later, or any time from June 1947 while tension is below 25; Austria occupied, and the powers at peace | the treaty; or, without one, Austria is a subject, gone or Communist, is at war with either power, or either power is a subject or gone |
 
-**Asked once more.** Four refusals come back once, two years on, if the same checks still hold: Palestine
-(`te_late_start.5`), the German zones (`.6`), a South Korean state (`te_ecw.45`) and West Germany's sovereignty (`.84`). The second refusal is final, and the option says which of the two it is. `te_late_start_ask_once_more` in
+**Asked once more.** Six refusals come back once, two years on, if the same checks still hold: Palestine
+(`te_late_start.5`), the German zones (`.6`), a South Korean state (`te_ecw.45`), a North Korean one (`te_ecw.49`), NATO
+(`te_late_start.10`) and West Germany's sovereignty (`.84`). The second refusal is final, and the option says which of the two it is. `te_late_start_ask_once_more` in
 `te_late_start_settlements.txt` does it, and the second question ignores the last date in the table above. Two years is a
 choice, as is asking only twice. Austria (`.87`) comes back every two years for as long as Moscow stays, since a final no
-would leave an occupation that nothing could end.
+would leave an occupation that nothing could end. The north and NATO were added on January 1, 2027: in three of twelve test games North
+Korea stayed Moscow's puppet, so no Korean War could come, and America kept out of NATO in four of thirteen.
 
 A country is never told it did something it didn't choose: Britain, Yugoslavia, Albania, Bulgaria, Turkey, Czechoslovakia
 and each member of the program all answer for themselves. A neighbor arms the partisans only while it stays in Moscow's

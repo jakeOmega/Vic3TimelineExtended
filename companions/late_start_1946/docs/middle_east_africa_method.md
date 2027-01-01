@@ -33,7 +33,9 @@ day it arrives. The figures after an answer are the AI's weights; "+" is what th
 **The war.** Egypt opens the play, so Britain isn't called in by its pact of 1936 with Egypt; the others join the war, not the
 play. `te_meaf46.100` makes it a war the next day, because `war = yes` isn't honored in a running game. Until it is settled the
 Arab armies have 15% less offense ("No Common Command"), and Israel 35% more defense, half as many conscripts again and faster
-recovery. Israel starts it with about 3 battalions, or 12 if it was founded that month. **How it ends:**
+recovery. Israel starts it with about 3 battalions, or 12 if it was founded that month. It regains 20 war support a month while less
+than a quarter of it is occupied, as the Communists do in China (unplayed): of the five wars whose end is known it had lost four, one after seven months
+in which nobody held any of its land. **How it ends:**
 
 - **An armistice** (`.9`, or the button from the fourth month): each side keeps what it holds in the state of Palestine, Gaza
   goes to Egypt, and a part of the west bank that Israel's army holds goes to Israel. If everything Israel has is occupied when
