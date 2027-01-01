@@ -46,6 +46,7 @@
 #   te_io_hl, te_io_hq   list: the last motions settled, containers tagged te_io_past
 #              (te_io_record), and the number of the newest
 #   te_io_pq   what a seat takes, or would, from the player looking at its page
+#   te_io_fc   on a draft: what founding it takes from the player (te_io_found_cost)
 #   te_io_fy, te_io_fn, te_io_fz   while its page is drawn: how many lean for, against, neither
 #   te_io_mx   votes for that each vote against takes, by the motion (te_io_mul_for)
 #   te_io_mr, te_io_mv, te_io_mg   a motion to change a rule: which, to what, and what that does to
@@ -1455,6 +1456,24 @@ te_io_seat_mark = {
 	if = {
 		limit = { NOT = { has_variable = te_io_v_seat } }
 		set_variable = { name = te_io_v_seat value = 0 }
+	}
+}
+
+# The founder pays for the diplomacy of it, once (te_io_found_cost). Whoever founds one in play calls it after
+# te_io_activate; an organization a start date has, or a companion mod's history opens, costs nothing. Scope: the founder,
+# with scope:te_io_o.
+te_io_found_charge = {
+	if = {
+		limit = { scope:te_io_o = { te_io_founds_dear = yes } }
+		add_modifier = { name = te_io_founding days = normal_modifier_time is_decaying = yes }
+	}
+	else = {
+		add_modifier = { name = te_io_founding_small days = normal_modifier_time is_decaying = yes }
+	}
+	# The figure lags: a player waits before the next, though the seat itself be free (te_io_seat_mark).
+	if = {
+		limit = { is_player = yes }
+		set_variable = { name = te_io_jn value = 1 days = 3 }
 	}
 }
 
@@ -3403,6 +3422,7 @@ te_io_ai_found = {
 				limit = { var:te_io_pk = 1 }
 				any_rival_country = { is_country_alive = yes }
 			}
+			te_io_ai_can_found = yes
 		}
 		# Some markets and pacts are a council too.
 		if = {
@@ -3432,23 +3452,33 @@ te_io_ai_found = {
 		if = {
 			limit = {
 				exists = scope:te_io_o
-				te_io_can_pay = yes
+				te_io_can_found = yes
 				scope:te_io_o.var:te_io_wn >= te_io_found_min
 			}
 			te_io_activate = yes
+			te_io_found_charge = yes
 		}
 		else_if = {
 			limit = { exists = scope:te_io_o }
 			# Several lines a year: whether the willing or the influence were wanting (docs/testing/organizations-playtest.md).
 			set_variable = { name = te_io_lw value = scope:te_io_o.var:te_io_wn }
 			set_variable = { name = te_io_li value = influence }
-			set_variable = { name = te_io_lp value = te_io_price }
+			set_variable = { name = te_io_lp value = te_io_found_price }
 			debug_log = "TE_ORGANIZATIONS not_founded country=[THIS.GetCountry.GetNameNoFormatting] purpose=[THIS.Var('te_io_pk').GetValue|0] basis=[THIS.Var('te_io_pb').GetValue|0] willing=[THIS.Var('te_io_lw').GetValue|0] influence=[THIS.Var('te_io_li').GetValue|0] price=[THIS.Var('te_io_lp').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 			remove_variable = te_io_lw
 			remove_variable = te_io_li
 			remove_variable = te_io_lp
 			scope:te_io_o = { destroy_container = yes }
 		}
+	}
+	else_if = {
+		limit = {
+			te_io_ai_can_found = no
+			te_io_kind_open = yes
+			te_io_pick_open = yes
+			te_io_room = yes
+		}
+		debug_log = "TE_ORGANIZATIONS cant_afford country=[THIS.GetCountry.GetNameNoFormatting] purpose=[THIS.Var('te_io_pk').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 	remove_variable = te_io_pk
 	remove_variable = te_io_pb
@@ -4014,12 +4044,14 @@ te_io_teardown = {
 		te_io_var_forget = { N = te_io_hb_4 }
 		te_io_var_forget = { N = te_io_hb_5 }
 	}
-	# A country can hold several of each, one for every standard.
+	# A country can hold several of each, one for every standard or founding.
 	every_country = {
 		limit = {
 			OR = {
 				has_modifier = te_io_changing_over
 				has_modifier = te_io_standard_bearer
+				has_modifier = te_io_founding
+				has_modifier = te_io_founding_small
 			}
 		}
 		while = {
@@ -4031,6 +4063,16 @@ te_io_teardown = {
 			count = 20
 			limit = { has_modifier = te_io_standard_bearer }
 			remove_modifier = te_io_standard_bearer
+		}
+		while = {
+			count = 20
+			limit = { has_modifier = te_io_founding }
+			remove_modifier = te_io_founding
+		}
+		while = {
+			count = 20
+			limit = { has_modifier = te_io_founding_small }
+			remove_modifier = te_io_founding_small
 		}
 	}
 	every_country = {
@@ -4740,6 +4782,7 @@ te_io_draft_show = {
 		limit = { exists = scope:te_io_o }
 		te_io_draft_choose = yes
 		scope:te_io_o = { set_variable = { name = te_io_pq value = scope:te_io_pl.te_io_price } }
+		scope:te_io_o = { set_variable = { name = te_io_fc value = scope:te_io_pl.te_io_found_cost } }
 		# The page's buttons read scope:te_io_o, which is this one's.
 		set_variable = { name = te_io_dr value = scope:te_io_o }
 		add_to_variable_list = { name = te_io_dl target = scope:te_io_o }

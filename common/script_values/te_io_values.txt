@@ -570,6 +570,20 @@ te_io_price = {
 	}
 }
 
+# What founding scope:te_io_o takes, by its dearest purpose: te_io_founding or te_io_founding_small, which fade over
+# five years. The seat comes on top. Scope: country.
+te_io_found_cost = {
+	value = 250
+	if = {
+		limit = { scope:te_io_o = { te_io_founds_dear = yes } }
+		value = 500
+	}
+}
+te_io_found_price = {
+	value = te_io_found_cost
+	add = te_io_price
+}
+
 # What the seat takes in the end: a member that keeps up the organization's embargo has half
 # the pact's influence taken off (te_io_joint_start). Scope: country, with scope:te_io_o.
 te_io_price_due = {
