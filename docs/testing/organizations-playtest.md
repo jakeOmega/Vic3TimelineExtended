@@ -167,6 +167,6 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     (no `lost` line). If it is gone, the engine ends embargoes by a rule script can't waive: end the treaty in the start instead.
 68. Motions to expel (2027-01-01), an AI game of 20 years or more: `debug.log` has some `TE_ORGANIZATIONS expel_moved`, never the same member of the same organization twice within five years of a refusal.
     None at all means the AI weighs the cost too heavily: raise the 0 in `te_io_ai_move`'s `te_io_ai_expel`.
-68. Questions of the age (2027-01-01), a new 1836 game run by the AI for 40 years: `debug.log` has a `council_open` and, twelve months later, a `council_closed` every ten to fifteen years, with both
+69. Questions of the age (2027-01-01), a new 1836 game run by the AI for 40 years: `debug.log` has a `council_open` and, twelve months later, a `council_closed` every ten to fifteen years, with both
     answers among them. After one, a Catholic country's Devout show the answer among their ideologies once, and its modifier is in the list once.
-69. The organizations rule switched off after an answer: within a month no `te_io_mod_qu_*` modifier, no `ideology_te_qu_*` on a Devout and no `te_io_qu_*` global is left.
+70. The organizations rule switched off after an answer: within a month no `te_io_mod_qu_*` modifier, no `ideology_te_qu_*` on a Devout and no `te_io_qu_*` global is left.

@@ -7228,6 +7228,11 @@ by a launch without `-debug_mode` (the part-1 launch above) before it merges, si
 `start` all pass a build that hangs here. When the owner's load hangs, revert the last merge first, then bisect by
 overlaying its files on the commit before it.
 
+**A third case, 2026-12-31: only under `-scripted_tests`.** #3447 and #3449 hung at the same line in every launch with
+that flag and in none without it. The QA harness passes it to make a fresh save; a player's game never has it. The
+facts, and the launch to use instead, are in `.claude/skills/game-qa/SKILL.md`, "A load that hangs only when `start`
+makes a fresh save".
+
 ## Comparing Two Scopes of Different Types Logs a Script Error Each Time; Test the Kind First (Read in Game, 2026-12-01)
 
 `=` and `?=` between two scopes of different types (a political movement and a company, a country and a lobby) are not
