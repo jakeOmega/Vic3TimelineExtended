@@ -22,7 +22,7 @@ voted between Whigs and Tories, and America's Democrats were its conservative pa
 4. **A party governs whole**, so check `build_parties.py cabinets` against the government of the day.
 5. **In a one-party state, one row holds the groups that govern** in `data/nations/`, the ruler's among them: only the ruler's
    party is legal. The other rows are names for the day the law changes.
-   Turkey's Democrats, founded that month, have groups too, which count from then on.
+   Turkey's Democrats, founded that month, have groups too, and count from the start.
 
 Two rows of a country may share a name, such as the Kuomintang as `military` and as `fascist`, because the ruler's group may
 end up in either. The row with groups has the name; the other has it only while the first party has no members, and shows the
@@ -55,8 +55,13 @@ are not in the table, such as Spain and Portugal, keep the main mod's names, whi
   took the law in play, were right. Jake's China had two Kuomintangs and the Democratic League. So `te_late_start_end_second_parties`
   looks every month for a one-party state with a second party, names the ruler's once, and tells a player
   (`te_ls_note_one_party`). Groups of the dissolved parties keep their ministries.
-- **The ruling party stays in government.** `te_late_start_hold_parties` keeps the lock `te_late_start_party_governs`
-  (`country_block_government_reform_bool`, as in the 2026 start) on the AI's one-party states of 1946 while the law stands, and
+- **Turkey is left out** (`te_late_start_bans_other_parties`). Its law is Single-Party State, but it had let other parties in since
+  [September 1945](https://en.wikipedia.org/wiki/National_Development_Party_(Turkey)), and the Democrats ran in July 1946. Its AI took
+  Universal Suffrage in September 1951 (game Q) and November 1950 (S), and kept the law to 1957 in T. China's small parties were allowed
+  too until the League was [banned in October 1947](https://en.wikipedia.org/wiki/China_Democratic_League), but they had no vote before the
+  constitution, so China has one party here.
+- **The Communist ruling parties stay in government.** `te_late_start_hold_parties` keeps the lock `te_late_start_party_governs`
+  (`country_block_government_reform_bool`, as in the 2026 start) on the AI's Communist one-party states of 1946 until 1966 while the law stands, and
   puts the ruler's party back within a month if it goes some other way. An AI without elections looks at its government every 30 months and
   drops groups its strategy is against, the ruler's too: the confrontation agenda that State and Revolution gives the Soviet AI is for the trade
   unions and against the intelligentsia. A player is never held.

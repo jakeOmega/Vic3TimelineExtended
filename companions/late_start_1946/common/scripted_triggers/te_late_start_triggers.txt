@@ -280,10 +280,17 @@ te_late_start_keeps_the_plan = {
 	}
 }
 
+# Country scope: does a one-party state of 1946 really keep other parties out? Turkey had let them in since September 1945, when the
+# National Development Party was approved. The Democrats followed on January 7, 1946 and ran in July
+te_late_start_bans_other_parties = {
+	NOT = { c:TUR ?= this }
+}
+
 # Country scope: a one-party state has a party beside its ruler's, so the law never named the only legal one. Rebels have a party of
 # their own, and that one doesn't count
 te_late_start_has_second_party = {
 	has_law_or_variant = law_type:law_single_party_state
+	te_late_start_bans_other_parties = yes
 	is_revolutionary = no
 	ruler ?= {
 		interest_group ?= {

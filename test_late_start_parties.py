@@ -126,6 +126,7 @@ class PartiesTest(unittest.TestCase):
         effects = (MOD / "common" / "scripted_effects" / "te_late_start_cabinets.txt").read_text(encoding="utf-8-sig")
         hold = effects.split("te_late_start_hold_party = {")[1].split("\n}\n")[0]
         self.assertIn("is_player = no", hold.split("add_ruling_interest_group")[0])
+        self.assertIn("te_late_start_party_state = yes", hold.split("add_ruling_interest_group")[0])
         self.assertRegex(hold, r"else_if = \{\s+limit = \{ has_modifier = te_late_start_party_governs \}\s+remove_modifier")
         actions = (MOD / "common" / "on_actions" / "zz_te_late_start_on_actions.txt").read_text(encoding="utf-8-sig")
         self.assertIn("te_late_start_party_holds\n", actions.split("on_monthly_pulse = {")[1].split("\n}\n")[0])

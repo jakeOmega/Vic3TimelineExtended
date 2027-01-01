@@ -186,7 +186,7 @@ te_late_start_party_appoints = {
 	}
 }
 
-# A one-party state has one party, and that of each one-party state of 1946 stays in government while the AI plays it
+# A one-party state has one party, and that of each Communist one stays in government while the AI plays it
 # (te_late_start_cabinets.txt)
 te_late_start_party_holds = {
 	effect = {

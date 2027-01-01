@@ -700,15 +700,15 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Cabinets that events change.** An event moves one interest group (`te_amer46_joins`, `te_amer46_leaves`), but a party governs
   whole. After a French government falls (`TE_LATE_START France, a new government`), is the cabinet the one that the answer
   named, or did the group's party come and go with it?
-- **One legal party** (from December 31). `TE_LATE_START only party taken from` should come for nine countries on January 11, all but
-  Iranian Azerbaijan, whose ruler is in no party. In the first game with it that held, and by January 28 the Soviet rural folk had joined
+- **One legal party** (from December 31). `TE_LATE_START only party taken from` should come for eight countries on January 11, all but
+  Turkey, left out on purpose, and Iranian Azerbaijan, whose ruler is in no party. In the first game with it that held (Turkey was in then), and by January 28 the Soviet rural folk had joined
   the Communist Party and its government. Legitimacy on April 1, 1946 was 178, against 176 in the game before. The rural folk's approval was
   -4, against 3, and their farm bonus was off: the AI had begun the Ministry of Urban Planning on February 23, which they strongly
   oppose and the trade unions (16, against 5) strongly want. The game before began the same law between April and July. Whether
   the new government brings it forward takes more than one pair of games to tell. In July 1949
   the petty bourgeoisie governed alone, so the AI's ruling party is now held in office (unplayed). `TE_LATE_START ruling party put back`
-  should be rare: a line each month for one country means that the effect does nothing under the lock. Still open: the bloc's cohesion later on. Does the
-  law still end in Turkey, and do the Democrats come back when it does? In a campaign begun before January 2, 2027,
+  should be rare: a line each month for one country means that the effect does nothing under the lock. Still open: the bloc's cohesion later on. Do
+  Turkey's Democrats stand beside the Republicans? In a campaign begun before January 2, 2027,
   `only party taken from` lines come on the first of the next month instead, for each one-party state with a second party.
 - **Kashmir** (a game to January 1949). `TE_LATE_START Kashmir, India's hold` lines give the course: expect it to stay between 35
   and 75 and to end as `result=3` about the turn of 1949. On the map Pakistan then has the north and west of the state, and India the

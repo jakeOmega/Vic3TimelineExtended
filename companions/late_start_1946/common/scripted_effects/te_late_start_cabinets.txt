@@ -79,6 +79,7 @@ te_late_start_only_party = {
 		limit = {
 			has_law_or_variant = law_type:law_single_party_state
 			NOT = { has_variable = te_late_start_party_named }
+			te_late_start_bans_other_parties = yes
 			ruler ?= { interest_group ?= { has_party = yes } }
 		}
 		te_late_start_name_only_party = yes
@@ -108,13 +109,14 @@ te_late_start_end_second_parties = {
 	}
 }
 
-# Country scope: may the AI's ruling party be held in office? Not a player's, and not once the law, the party or the country goes
+# Country scope: the AI's ruling party is held in office in the Communist one-party states until 1966. Not a player's, and not once the
+# law, the party or the country goes. China and the Dominican Republic stay free to open up: their parties held on in game S without this,
+# and China's AI gave up the law in 1948, 1952 and 1954 in games U, T and Q
 te_late_start_hold_party = {
 	if = {
 		limit = {
 			is_player = no
-			is_revolutionary = no
-			has_law_or_variant = law_type:law_single_party_state
+			te_late_start_party_state = yes
 			ruler ?= {
 				interest_group ?= {
 					has_party = yes
