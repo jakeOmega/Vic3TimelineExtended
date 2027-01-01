@@ -48,7 +48,7 @@ other four are construction and may not. `te_io_jp_research` asks for one of the
 
 **The host is voted on** until a quarter of the bill is paid (`te_io_jp_site_open`): motion 11 with the code 17, about the member that asks, once for each
 (`te_io_jpv`). The founder hosts until then. The host pays double its share and can't choose otherwise, a player too. An AI asks if it is at
-peace, has money and has half the host's economy or more. It votes by half its relations with the one that asks, less 10 (`te_io_jp_view`).
+peace, can pay its full share and has half the host's economy or more. It votes by half its relations with the one that asks, less 10 (`te_io_jp_view`).
 
 **What a start has to set** for one under way, after `te_io_draft` with `te_io_pk` = 8, `te_io_pb` = 5 and the founder's `te_io_jp_k`: `te_io_jps`, the state (its owner,
 a member, is the host; it stays as set while that one sits); `te_io_jpb` and `te_io_jpd`, the bill and what is paid of it, in pounds; `te_io_y0`; and on each
@@ -59,8 +59,9 @@ member `te_io_jpy_<p>`, its payments, all adding up to `te_io_jpd`. The research
 - `te_io_jp_bill`: the points at the host's `te_construction_market_price`, fixed the month the first host sits down.
 - **A share** (`te_io_jp_rate`) is in thousandths of GDP a year: the bill over four years, divided among the payers' economies, at most 5.
   So a few small members take longer, and when one stops the rest pay more, up to that cap.
-- **What a member pays** (`te_io_jpl_<p>`): nothing, its share, or double. An AI pays its share while it has gold reserves. A subject its
-  overlord brought pays nothing. The charge is `te_io_mod_jpd`, one for all its works, in the budget's Cultural Hegemony row.
+- **What a member pays** (`te_io_jpl_<p>`): nothing, its share, or double. An AI pays its share (a research host, double) while it is in
+  surplus or owes less than half its credit limit, then less by degrees, and nothing at the limit or in default. The rule is the space
+  agencies' (`te_io_sa_means`), and gold doesn't count: most members of a 2026 project have none. A subject its overlord brought pays nothing. The charge is `te_io_mod_jpd`, one for all its works, in the budget's Cultural Hegemony row.
 - The month's money is counted a month later at the rate that was asked (`te_io_jp_collect`), before the new rate is set.
 
 ## The Host
@@ -81,8 +82,8 @@ An AI country that holds the site asks for a seat by itself (`te_io_jp_welcome`)
 
 ## The AI
 
-A country at peace with money, which is a major power or holds all of Sinai or Panama, may start one it has the technology for
-(`te_io_jp_ai_any`). The stance (`te_io_why_joint`) is +25, +40 more for whoever holds the site, -40 with no gold reserves, and far below
+A country at peace that could pay its full share (`te_io_sa_means` at 1), and is a major power or holds all of Sinai or Panama, may start one it has the technology for
+(`te_io_jp_ai_any`). The stance (`te_io_why_joint`) is +25, +40 more for whoever holds the site, down to -40 as its debt grows, and far below
 zero for an outsider once the work is finished.
 
 ## Tuning

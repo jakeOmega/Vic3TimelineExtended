@@ -797,9 +797,13 @@ te_io_why_joint = {
 		if = {
 			limit = {
 				scope:te_io_o = { te_io_jp_done = no }
-				gold_reserves <= 0
 			}
-			add = -40
+			# By degree as its debt grows, as for a space agency.
+			add = {
+				value = te_io_sa_means
+				subtract = 1
+				multiply = 40
+			}
 		}
 		# A canal is for those with ships to send through it.
 		if = {
@@ -838,9 +842,11 @@ te_io_why_agency = {
 			limit = { sr_may_race = no }
 			add = -100
 		}
-		if = {
-			limit = { gold_reserves <= 0 }
-			add = -40
+		# By degree as its debt grows (te_io_sa_means).
+		add = {
+			value = te_io_sa_means
+			subtract = 1
+			multiply = 40
 		}
 		if = {
 			limit = { has_variable = sr_completed_mars_landing }

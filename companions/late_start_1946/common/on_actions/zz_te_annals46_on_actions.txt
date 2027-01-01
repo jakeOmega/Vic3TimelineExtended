@@ -9,8 +9,8 @@ on_monthly_pulse = {
 
 te_annals46_month = {
 	trigger = {
-		game_date >= 1946.5.1
-		game_date < 1956.1.1
+		game_date >= 1946.4.1
+		game_date < 1961.1.1
 	}
 	effect = {
 		# The Lamine Gueye law passed on May 7, 1946
@@ -193,6 +193,261 @@ te_annals46_month = {
 			c:GBR = {
 				te_annals_take = { IDEA = groundnuts }
 				trigger_event = { id = te_annals46.11 days = 15 popup = yes }
+			}
+		}
+
+		# The law passed on June 16, 1950
+		if = {
+			limit = {
+				game_date >= 1950.6.1
+				game_date < 1954.1.1
+				c:TUR ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_ezan }
+					te_annals46_can_ezan = yes
+				}
+			}
+			c:TUR = {
+				te_annals_take = { IDEA = ezan }
+				trigger_event = { id = te_annals46.13 days = 10 popup = yes }
+			}
+		}
+
+		# The voters were asked on December 16, 1951
+		if = {
+			limit = {
+				game_date >= 1951.12.1
+				game_date < 1955.1.1
+				c:URU ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_council }
+					te_annals46_can_council = yes
+				}
+			}
+			c:URU = {
+				te_annals_take = { IDEA = council }
+				trigger_event = { id = te_annals46.14 days = 12 popup = yes }
+			}
+		}
+
+		# The Land Acquisition Act of May 1945 was being carried out
+		if = {
+			limit = {
+				game_date >= 1946.5.1
+				game_date < 1948.1.1
+				c:FIN ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_karelians }
+					te_annals46_can_karelians = yes
+				}
+			}
+			c:FIN = {
+				te_annals_take = { IDEA = karelians }
+				trigger_event = { id = te_annals46.15 days = 12 popup = yes }
+			}
+		}
+
+		# The first ship, the Kota Inten, docked at Rotterdam on March 21, 1951
+		if = {
+			limit = {
+				game_date >= 1951.3.1
+				game_date < 1954.1.1
+				c:NET ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_moluccans }
+					te_annals46_can_moluccans = yes
+				}
+			}
+			c:NET = {
+				te_annals_take = { IDEA = moluccans }
+				trigger_event = { id = te_annals46.16 days = 18 popup = yes }
+			}
+		}
+
+		# The law is of June 11, 1951
+		if = {
+			limit = {
+				game_date >= 1951.6.1
+				game_date < 1955.1.1
+				c:POR ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_provinces }
+					te_annals46_can_provinces = yes
+				}
+			}
+			c:POR = {
+				te_annals_take = { IDEA = provinces }
+				trigger_event = { id = te_annals46.17 days = 9 popup = yes }
+			}
+		}
+
+		# The act was repealed in August 1949
+		if = {
+			limit = {
+				game_date >= 1949.8.1
+				game_date < 1954.1.1
+				c:HND ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_tribes }
+					te_annals46_can_tribes = yes
+				}
+			}
+			c:HND = {
+				te_annals_take = { IDEA = tribes }
+				trigger_event = { id = te_annals46.18 days = 15 popup = yes }
+			}
+		}
+
+		# The resolution is of August 1, 1953
+		if = {
+			limit = {
+				game_date >= 1953.8.1
+				game_date < 1956.1.1
+				c:USA ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_termination }
+					te_annals46_can_termination = yes
+				}
+			}
+			c:USA = {
+				te_annals_take = { IDEA = termination }
+				trigger_event = { id = te_annals46.19 days = 5 popup = yes }
+			}
+		}
+
+		# The ship sailed from Inukjuak in late July 1953
+		if = {
+			limit = {
+				game_date >= 1953.6.1
+				game_date < 1956.1.1
+				c:CAN ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_inuit }
+					te_annals46_can_inuit = yes
+				}
+			}
+			c:CAN = {
+				te_annals_take = { IDEA = inuit }
+				trigger_event = { id = te_annals46.20 days = 12 popup = yes }
+			}
+		}
+
+		# Chile claimed it on June 23, 1947 and Peru on August 1
+		if = {
+			limit = {
+				game_date >= 1947.6.1
+				game_date < 1949.1.1
+				c:CHL ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_two_hundred }
+					te_annals46_can_two_hundred = yes
+				}
+			}
+			c:CHL = {
+				te_annals_take = { IDEA = two_hundred }
+				trigger_event = { id = te_annals46.21 days = 15 popup = yes }
+			}
+		}
+
+		# The same for the other
+		if = {
+			limit = {
+				game_date >= 1947.6.1
+				game_date < 1949.1.1
+				c:PEU ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_two_hundred }
+					te_annals46_can_two_hundred = yes
+				}
+			}
+			c:PEU = {
+				te_annals_take = { IDEA = two_hundred }
+				trigger_event = { id = te_annals46.21 days = 15 popup = yes }
+			}
+		}
+
+		# The decree is of April 30, 1946
+		if = {
+			limit = {
+				game_date >= 1946.4.1
+				game_date < 1947.6.1
+				c:BRZ ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_casinos }
+					te_annals46_can_casinos = yes
+				}
+			}
+			c:BRZ = {
+				te_annals_take = { IDEA = casinos }
+				trigger_event = { id = te_annals46.22 days = 29 popup = yes }
+			}
+		}
+
+		# The vote was on July 6, 1947
+		if = {
+			limit = {
+				game_date >= 1947.6.1
+				game_date < 1950.1.1
+				c:SPA ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_kingdom }
+					te_annals46_can_kingdom = yes
+				}
+			}
+			c:SPA = {
+				te_annals_take = { IDEA = kingdom }
+				trigger_event = { id = te_annals46.23 days = 15 popup = yes }
+			}
+		}
+
+		# The king went to the embassy on November 6, 1950
+		if = {
+			limit = {
+				game_date >= 1950.11.1
+				game_date < 1953.1.1
+				c:NEP ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_embassy }
+					te_annals46_can_embassy = yes
+				}
+			}
+			c:NEP = {
+				te_annals_take = { IDEA = embassy }
+				trigger_event = { id = te_annals46.24 days = 7 popup = yes }
+			}
+		}
+
+		# The vote was on February 1, 1959
+		if = {
+			limit = {
+				game_date >= 1959.1.1
+				game_date < 1961.1.1
+				c:SWI ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_men_vote }
+					te_annals46_can_men_vote = yes
+				}
+			}
+			c:SWI = {
+				te_annals_take = { IDEA = men_vote }
+				trigger_event = { id = te_annals46.25 days = 20 popup = yes }
+			}
+		}
+
+		# They took it in the night before Christmas Day 1950
+		if = {
+			limit = {
+				game_date >= 1950.12.1
+				game_date < 1952.1.1
+				c:GBR ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_stone }
+					te_annals46_can_stone = yes
+				}
+			}
+			c:GBR = {
+				te_annals_take = { IDEA = stone }
+				trigger_event = { id = te_annals46.26 days = 25 popup = yes }
 			}
 		}
 	}
