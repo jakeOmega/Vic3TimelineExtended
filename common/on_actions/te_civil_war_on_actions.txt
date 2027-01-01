@@ -315,9 +315,28 @@ te_civil_war_on_won = {
 		gm_repair_after_civil_war = yes			# Grand Monuments: adopt the loser's monuments
 		te_tax_repair_after_civil_war = yes		# Legislated tax code: the winner's code applies
 		te_nz_repair_after_civil_war = yes		# Nationalization: claims, debts and agreements that name the loser
-		# Coups and recognition: a revolution's government may be refused abroad.
+		# Coups and recognition: a revolution's government may be refused abroad. The coups
+		# tried against the old one are over: their entry and modifiers aren't inherited, and
+		# nothing shows that an inherited timed variable still runs out, so none is left to hold
+		# off every coup for good. recently_lost_war stays, for the base game's entries:
+		# te_rec_open marks that war as the old government's.
 		if = {
-			limit = { var:te_cw_rebels_won ?= 1 }
+			limit = {
+				te_coup_on = yes
+				var:te_cw_rebels_won ?= 1
+			}
+			remove_variable = te_coup_paid
+			remove_variable = te_coup_reason
+			remove_variable = te_coup_war_ending
+			remove_variable = te_rec_vote_gone
+			remove_variable = te_rec_coup_seen
+			remove_variable = te_rec_ruler_before
+			remove_variable = coup_event_active
+			remove_variable = coup_cooldown_var
+			remove_variable = coup_sponsor
+			remove_variable = coup_reason_var
+			remove_variable = coup_aftermath_var
+			remove_variable = coup_ended_democracy_var
 			te_rec_open = yes
 		}
 		te_ln_repair_after_civil_war = yes		# Loans between governments: what is owed to the loser
