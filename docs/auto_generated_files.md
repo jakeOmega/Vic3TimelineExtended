@@ -157,6 +157,7 @@ institution and modifier-type snapshots and mod definitions, and writes:
 | `common/script_values/te_budget_generated_values.txt` | `scripts/generators/gen_budget_breakdown.py` | Institution roster and budget catalogue |
 | `gui/te_budget_generated_charts.gui` | `scripts/generators/gen_budget_breakdown.py` | Same roster/catalogue and Cultural Hegemony palette |
 | `common/modifier_type_definitions/te_budget_generated_types.txt` | `scripts/generators/gen_budget_breakdown.py` | Accounting mirrors for each system's recurring monetary modifiers; each copies its native type's `decimals` and prefix from `vanilla_parsed/common/modifier_types.json` |
+| `common/customizable_localization/te_institution_names_generated_custom_loc.txt` | `scripts/generators/gen_budget_breakdown.py` | Each institution's `dynamic_name` in `common/institutions/extra_institutions.txt`: rerun after changing one |
 | `localization/english/te_budget_l_english.yml` | `scripts/generators/gen_budget_breakdown.py` | Generator's labels, the mirrors' tooltip names ("Counted in the Budget Breakdown under …") and institution allocation tooltips |
 
 This generator runs explicitly; it is not a post-load regenerator. The localization

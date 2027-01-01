@@ -1459,10 +1459,11 @@ class HoverTest(unittest.TestCase):
                       "'te_pa_aw_case_ministry_idle', 'te_pa_empty'", terms)
         self.assertLess(terms.index("te_pa_page_case_strength"), terms.index("te_pa_page_case_ministry"))
         self.assertLess(terms.index("te_pa_page_case_ministry"), terms.index("te_pa_page_case_influence"))
-        for key in ("te_pa_aw_case_ministry", "te_pa_aw_case_ministry_idle", "te_pa_mv_case_ministry_line",
-                    "te_pa_det_case_ministry"):
+        # Our own ministry goes by its national name; a firm's own government's, by the neutral one.
+        for key in ("te_pa_aw_case_ministry", "te_pa_aw_case_ministry_idle", "te_pa_mv_case_ministry_line"):
             with self.subTest(key=key):
-                self.assertIn("$institution_ministry_of_consumer_protection$", self.value(key))
+                self.assertIn("[GetPlayer.GetCustom('te_institution_name_ministry_of_consumer_protection')]", self.value(key))
+        self.assertIn("$institution_ministry_of_consumer_protection$", self.value("te_pa_det_case_ministry"))
         self.assertIn("allows this cartel", self.value("te_pa_aw_case_ministry_idle"))
         grant = self.value("te_pa_answer_suit_grant_tt")
         self.assertIn("ScriptValue('te_pa_mv_case_ministry'), '(CFixedPoint)0' ), 'te_pa_mv_case_ministry_line'", grant)

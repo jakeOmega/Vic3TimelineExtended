@@ -4759,7 +4759,7 @@
  society_technology_events.22.t:0 "The Clicking Counter"
  society_technology_events.23.a:0 "Evacuate the region."
  society_technology_events.23.b:0 "Send in the volunteers."
- society_technology_events.23.c:0 "Send in the emergency teams of the $institution_ministry_of_consumer_protection$."
+ society_technology_events.23.c:0 "Send in the emergency teams of the [ROOT.GetCountry.GetCustom('te_institution_name_ministry_of_consumer_protection')]."
  society_technology_events.23.d:0 "A reactor at the nuclear plant in [SCOPE.sState('meltdown_state').GetName] has broken open, and a cloud of radioactive material is drifting from the site. The towns downwind must be evacuated. Inside the plant the breach is still open, and sealing it means sending workers into radiation that will kill some of them."
  society_technology_events.23.f:0 "The bus driver had been told to take everyone on the list from the school yard and not to stop until the checkpoint. He had made the run once already that morning. A soldier in a mask read names from a clipboard, and the families came forward with what they had been allowed to bring, one bag each, and climbed aboard. An old man asked to go back to his house for his papers and was refused, and his daughter took his arm and helped him up the step. When the bus was full the soldier struck its side twice with his palm. The driver closed the doors and pulled out onto the road away from the plant, behind a line of buses that was already moving."
  society_technology_events.23.t:0 "The Atom's Reckoning"

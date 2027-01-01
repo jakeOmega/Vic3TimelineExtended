@@ -217,7 +217,7 @@
  je_ch_widget_breakdown_header_theirs:0 "Where Its Pull Comes From"
  je_ch_widget_funding_label:0 "Program Funding"
  je_ch_widget_funding_value:0 "#v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! / [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]"
- je_ch_widget_funding_value_tt:0 "#title Funding Level#!\nMaximum: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\nEach level of investment in the [GetInstitutionType('institution_ministry_of_culture').GetName] raises it by one, as do [GetTechnology('mass_media').GetName] and [GetTechnology('television').GetName].\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]"
+ je_ch_widget_funding_value_tt:0 "#title Funding Level#!\nMaximum: #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!\nEach level of investment in the [Country.GetCustom('te_institution_name_ministry_of_culture')] raises it by one, as do [GetTechnology('mass_media').GetName] and [GetTechnology('television').GetName].\n[Country.GetModifier.GetValueWithBreakdownFor('country_cultural_program_max_funding_add')]"
  je_ch_widget_models_header:0 "Political Models"
  je_ch_widget_models_legend:0 "Every country's political model, weighted by its cultural pull. Slices run clockwise from the top in the order listed. Models with under 0.5% are left off the list."
  je_ch_widget_models_pending:0 "The first census of the world's political models is taken at the next leaderboard recount."
