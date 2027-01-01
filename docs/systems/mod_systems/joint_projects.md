@@ -60,7 +60,7 @@ The 2026 start's ITER is one.
 ## The Bill
 
 - `te_io_jp_bill`: the points at the host's `te_construction_market_price`, fixed the month the first host sits down.
-- **A share** (`te_io_jp_rate`) is in thousandths of GDP a year: the bill over four years, divided among the payers' economies, at most 5.
+- **A share** (`te_io_jp_rate`) is in thousandths of GDP a year: the bill over four years (`te_io_jp_span`; a start may give a work under way more, `te_io_jpn`, as the 2026 start gives ITER 20), divided among the payers' economies, at most 5.
   So a few small members take longer, and when one stops the rest pay more, up to that cap.
 - **What a member pays** (`te_io_jpl_<p>`): nothing, its share, or double. An AI pays its share (a research host, double) while it is in
   surplus or owes less than half its credit limit, then less by degrees, and nothing at the limit or in default. The rule is the space

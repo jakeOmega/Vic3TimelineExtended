@@ -506,6 +506,7 @@ te_modern_start_found_organizations = {
 			set_variable = { name = te_io_u_11 value = 1 }
 			set_variable = { name = te_io_jps value = s:STATE_PROVENCE.region_state:FRA }
 			set_variable = { name = te_io_jpb value = 10000000 }
+			set_variable = { name = te_io_jpn value = 20 }
 			set_variable = { name = te_io_jpd value = 5999999 }
 		}
 		c:GER ?= { te_modern_start_take_seat = { CODE = 915 } }
