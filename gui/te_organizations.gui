@@ -2879,6 +2879,29 @@ types te_organizations_types
 				tooltip = "te_io_page_lean_tt"
 				text = "te_io_page_lean"
 			}
+			### What our standing choice will do with our vote, until we cast it (te_io_auto_now).
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_auto_now'), '(CFixedPoint)1' )]"
+				position = { 920 102 }
+				size = { 462 24 }
+				align = right|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_page_auto_tt"
+				text = "te_io_page_auto_for"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_auto_now'), '(CFixedPoint)2' )]"
+				position = { 920 102 }
+				size = { 462 24 }
+				align = right|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_page_auto_tt"
+				text = "te_io_page_auto_against"
+			}
 			flowcontainer = {
 				position = { -14 52 }
 				parentanchor = top|right
@@ -4303,6 +4326,87 @@ types te_organizations_types
 			using = te_nation_fontsize_row
 			tooltip = "te_io_page_joint_tt"
 			text = "te_io_page_joint"
+		}
+
+		### How we vote on newcomers here, where not as elsewhere (te_io_auto_sgui).
+		flowcontainer = {
+			visible = "[GetScriptedGui('te_io_auto_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+			direction = horizontal
+			spacing = 6
+
+			textbox = {
+				size = { 230 30 }
+				align = left|nobaseline
+				fontsize_min = 13
+				elide = right
+				using = te_nation_fontsize_row
+				tooltip = "te_io_auto_here_tt"
+				text = "te_io_auto_here"
+			}
+			te_lum_view_button = {
+				blockoverride "view_size" {
+					size = { 190 30 }
+				}
+				blockoverride "view_datacontext" {
+					datacontext = "[GetScriptedGui('te_io_auto_sgui')]"
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)20' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_auto_here'), '(CFixedPoint)0' )]"
+					tooltip = "te_io_auto_same_tt"
+				}
+				blockoverride "view_text" {
+					text = "te_io_auto_same"
+				}
+			}
+			te_lum_view_button = {
+				blockoverride "view_size" {
+					size = { 190 30 }
+				}
+				blockoverride "view_datacontext" {
+					datacontext = "[GetScriptedGui('te_io_auto_sgui')]"
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)21' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_auto_here'), '(CFixedPoint)1' )]"
+					tooltip = "te_io_auto_0_tt"
+				}
+				blockoverride "view_text" {
+					text = "te_io_auto_0"
+				}
+			}
+			te_lum_view_button = {
+				blockoverride "view_size" {
+					size = { 190 30 }
+				}
+				blockoverride "view_datacontext" {
+					datacontext = "[GetScriptedGui('te_io_auto_sgui')]"
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_auto_here'), '(CFixedPoint)2' )]"
+					tooltip = "te_io_auto_1_tt"
+				}
+				blockoverride "view_text" {
+					text = "te_io_auto_1"
+				}
+			}
+			te_lum_view_button = {
+				blockoverride "view_size" {
+					size = { 190 30 }
+				}
+				blockoverride "view_datacontext" {
+					datacontext = "[GetScriptedGui('te_io_auto_sgui')]"
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)23' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_auto_here'), '(CFixedPoint)3' )]"
+					tooltip = "te_io_auto_2_tt"
+				}
+				blockoverride "view_text" {
+					text = "te_io_auto_2"
+				}
+			}
 		}
 
 		### Its rules, folded until asked for.
@@ -6141,6 +6245,140 @@ types te_organizations_types
 									}
 									blockoverride "view_text" {
 										text = "te_io_btn_new"
+									}
+								}
+								### How we vote on newcomers, in every organization of ours, folded (te_io_auto_sgui).
+								te_lum_view_button = {
+									visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_io_mine') ) )]"
+									blockoverride "view_size" {
+										size = { 316 32 }
+									}
+									blockoverride "view_click" {
+										onclick = "[GetVariableSystem.Toggle('te_io_auto_open')]"
+										tooltip = "te_io_auto_button_tt"
+									}
+									blockoverride "view_text" {
+										text = "te_io_auto_button"
+									}
+								}
+								flowcontainer = {
+									visible = "[And( GetVariableSystem.Exists('te_io_auto_open'), Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_io_mine') ) ) )]"
+									direction = vertical
+									spacing = 4
+
+									textbox = {
+										size = { 316 26 }
+										align = left|nobaseline
+										fontsize_min = 13
+										elide = right
+										using = te_nation_fontsize_row
+										tooltip = "te_io_auto_how_tt"
+										text = "te_io_auto_how"
+									}
+									te_lum_view_button = {
+										blockoverride "view_size" {
+											size = { 316 30 }
+										}
+										blockoverride "view_datacontext" {
+											datacontext = "[GetScriptedGui('te_io_auto_sgui')]"
+										}
+										blockoverride "view_click" {
+											onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
+											down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_auto_all'), '(CFixedPoint)0' )]"
+											tooltip = "te_io_auto_0_tt"
+										}
+										blockoverride "view_text" {
+											text = "te_io_auto_0"
+										}
+									}
+									te_lum_view_button = {
+										blockoverride "view_size" {
+											size = { 316 30 }
+										}
+										blockoverride "view_datacontext" {
+											datacontext = "[GetScriptedGui('te_io_auto_sgui')]"
+										}
+										blockoverride "view_click" {
+											onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+											down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_auto_all'), '(CFixedPoint)1' )]"
+											tooltip = "te_io_auto_1_tt"
+										}
+										blockoverride "view_text" {
+											text = "te_io_auto_1"
+										}
+									}
+									te_lum_view_button = {
+										blockoverride "view_size" {
+											size = { 316 30 }
+										}
+										blockoverride "view_datacontext" {
+											datacontext = "[GetScriptedGui('te_io_auto_sgui')]"
+										}
+										blockoverride "view_click" {
+											onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+											down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_auto_all'), '(CFixedPoint)2' )]"
+											tooltip = "te_io_auto_2_tt"
+										}
+										blockoverride "view_text" {
+											text = "te_io_auto_2"
+										}
+									}
+									textbox = {
+										size = { 316 26 }
+										align = left|nobaseline
+										fontsize_min = 13
+										elide = right
+										using = te_nation_fontsize_row
+										tooltip = "te_io_auto_who_tt"
+										text = "te_io_auto_who"
+									}
+									te_lum_view_button = {
+										blockoverride "view_size" {
+											size = { 316 30 }
+										}
+										blockoverride "view_datacontext" {
+											datacontext = "[GetScriptedGui('te_io_auto_sgui')]"
+										}
+										blockoverride "view_click" {
+											onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+											down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_auto_asks'), '(CFixedPoint)0' )]"
+											tooltip = "te_io_auto_who_0_tt"
+										}
+										blockoverride "view_text" {
+											text = "te_io_auto_who_0"
+										}
+									}
+									te_lum_view_button = {
+										blockoverride "view_size" {
+											size = { 316 30 }
+										}
+										blockoverride "view_datacontext" {
+											datacontext = "[GetScriptedGui('te_io_auto_sgui')]"
+										}
+										blockoverride "view_click" {
+											onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+											down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_auto_asks'), '(CFixedPoint)1' )]"
+											tooltip = "te_io_auto_who_1_tt"
+										}
+										blockoverride "view_text" {
+											text = "te_io_auto_who_1"
+										}
+									}
+									te_lum_view_button = {
+										blockoverride "view_size" {
+											size = { 316 30 }
+										}
+										blockoverride "view_datacontext" {
+											datacontext = "[GetScriptedGui('te_io_auto_sgui')]"
+										}
+										blockoverride "view_click" {
+											onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+											down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_auto_asks'), '(CFixedPoint)2' )]"
+											tooltip = "te_io_auto_who_2_tt"
+										}
+										blockoverride "view_text" {
+											text = "te_io_auto_who_2"
+										}
 									}
 								}
 								### Those that invite us: a click shows the rules too, which are what we decide by.
