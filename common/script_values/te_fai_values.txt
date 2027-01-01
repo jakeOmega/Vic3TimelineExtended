@@ -227,6 +227,7 @@ te_fai_catch_up_ctl = {
 }
 
 # The AI Safety Accord. te_fai_safety_accord_effects_desc quotes these.
+te_fai_accord_min_share = 0.5
 te_fai_accord_cap = {
 	value = 1
 	if = {

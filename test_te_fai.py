@@ -291,6 +291,13 @@ class AbroadTest(unittest.TestCase):
         self.assertIn("NOT = { te_fai_race_is_closed = yes }", block(code(TRIGGERS), "te_fai_ai_wants_race"))
         self.assertRegex(block(code(EFFECTS), "te_fai_accord_month"), r"te_fai_accord_months value = 6")
 
+    def test_an_accord_counts_only_with_a_partner_half_as_capable(self):
+        triggers = code(TRIGGERS)
+        self.assertEqual(block(triggers, "te_fai_has_accord").count("te_fai_accord_counts_for = { SELF = scope:te_fai_accord_self }"), 2)
+        self.assertIn("multiply = te_fai_accord_min_share", block(triggers, "te_fai_accord_counts_for"))
+        self.assertIn("te_fai_accord_min_share = 0.5", code(VALUES))
+        self.assertIn("at least half as much", loc_line("te_fai_safety_accord_effects_desc"))
+
     def test_the_article_is_behind_the_switch(self):
         article = block(code(self.ARTICLE), "te_fai_safety_accord")
         self.assertRegex(article, r"visible = \{\s*te_fai_on = yes")

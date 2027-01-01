@@ -101,7 +101,9 @@ stops and all effort goes to control. The buttons and the status line show the p
 
 - **AI Safety Accord** (`te_fai_safety_accord`, `common/treaty_articles/127_ai_safety_accord.txt`): mutual, no modifier.
   `te_fai_accord_month` marks a country bound by any accord (`te_fai_accord`), and the count reads the mark: capability
-  × 0.9, control × 1.25, the added part of the control catch-up doubled, alarm fading by 4. Several accords count as one.
+  × 0.9, control × 1.25, the added part of the control catch-up doubled, alarm fading by 4. Several accords count as one,
+  and one counts only while the partner is at least half as capable (`te_fai_accord_counts_for`; owner, 2027-01-01), so a
+  leader gains nothing by signing with a country far behind, while that country still does.
   `te_fai_accord_months` is 6 while it holds and counts down after it, and closes Race (`te_fai_race_is_closed`). The
   article ends in war and with the switch. Its icon is borrowed.
 - **A loss of control abroad** gives every other program up to 10 control and 20 alarm at once (`te_fai_events.30` tells a

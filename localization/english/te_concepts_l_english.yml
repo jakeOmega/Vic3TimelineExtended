@@ -4046,7 +4046,7 @@
  te_fai_safety_accord:0 "AI Safety Accord"
  te_fai_safety_accord_article_short_desc:0 "Both countries slow their AI race and share their safety research"
  te_fai_safety_accord_desc:0 "Two countries agree to build their AI systems more slowly and to tell each other how they keep them under control."
- te_fai_safety_accord_effects_desc:0 "• AI [concept_te_fai_capability] grows 10% slower and [concept_te_fai_control] 25% faster in both countries, however many of these accords they hold.\n• Both learn twice as much from the country with the best control.\n• [concept_te_fai_alarm] falls by 4 a month.\n• Neither can choose $te_fai_race_button$, nor for six months after its last accord ends.\n• Improves relations over time (at most +20).\n• Ends if the two countries go to war."
+ te_fai_safety_accord_effects_desc:0 "• Counts for a country only while its partner has at least half as much AI [concept_te_fai_capability].\n• AI [concept_te_fai_capability] grows 10% slower and [concept_te_fai_control] 25% faster, however many of these accords a country holds.\n• It learns twice as much from the country with the best control.\n• [concept_te_fai_alarm] falls by 4 a month.\n• It can't choose $te_fai_race_button$, nor for six months after its last accord that counts ends.\n• Improves relations over time (at most +20).\n• Ends if the two countries go to war."
  te_fai_safety_button_desc:0 "Release nothing our own evaluators have not passed. Capability rises more slowly."
  te_fai_shared_with_us_desc:0 "Another country lets our researchers put questions to its superintelligence."
  te_fai_shut_down_button_desc:0 "Cut power to every data center in the country and restart from clean machines."

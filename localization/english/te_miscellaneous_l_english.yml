@@ -12918,7 +12918,7 @@
  te_fai_posture_already_tt:0 "We now have a different posture"
  te_fai_public_alarm:0 "Alarm over AI"
  te_fai_quiet_button:0 "Contain Quietly"
- te_fai_race_accord_tt:0 "No $te_fai_safety_accord$ binds us, and none has in the last six months"
+ te_fai_race_accord_tt:0 "No $te_fai_safety_accord$ that counts for us is in force, and none has been in the last six months"
  te_fai_race_button:0 "Race"
  te_fai_release_halted:0 "Release Halted"
  te_fai_research_paused:0 "AI Research Paused"
