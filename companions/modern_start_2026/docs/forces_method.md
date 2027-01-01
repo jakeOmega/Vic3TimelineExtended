@@ -29,8 +29,9 @@
 - **Which front.** Sudan's war has two: the long one through Kordofan, and a pocket of one province that the army holds in Darfur.
   Until test game 36 each army went to a random one, and the AI may leave it there. In games 34 and 35 Sudan's stood on the long front and the
   war froze; in 36 all of it stood at the pocket, Kordofan was empty, and the RSF held 96% of Sudan on May 1. Each now goes to the longest front.
-  In game 37 that was tried from the history files, by states: every front still had none, so the choice stayed random. Not played since. Read
-  `TE_SELF_CHECK modern_start_main_front SUD length=N` on January 6.
+  Sudan's two are sent on January 2. In a one-month check (2027-01-01) both main armies stood on the long front on February 1 and the self-check
+  said OK, but games 34, 35 and 37 opened so by chance, and that check's log printed every length as 0: `SCOPE.ScriptValue` reads root, not the front.
+  Read `TE_SELF_CHECK modern_start_main_front SUD length=N` on January 6, and the two lengths above it: N is the larger.
 
 - **Conscripts:** a battalion of these armies stands for 5,000 men, but the game drafts a thousand at a time. In the fifth test
   game Russia had 1,602 battalions of conscripts by September 2026 beside 253 of regulars, and Ukraine 459 beside 179. The armies

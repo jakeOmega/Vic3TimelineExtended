@@ -260,8 +260,9 @@ te_modern_start_supply_ships_check = {
 
 # No scope. Mobilizes TAG's army of the war (data/forces, column front) and puts it on that war's longest front, unless it stands there.
 # HOW is teleport_to_front or deploy_to_front. Sudan's war has two fronts, and the AI may leave an army where it opens: in test game 36 a
-# random one sent all of Sudan's to the pocket in Darfur, and the RSF walked to Port Sudan unopposed. In the history files every front
-# still has length 0, so there it takes any: enough for Russia and Ukraine, whose war has one
+# random one sent all of Sudan's to the pocket in Darfur, and the RSF walked to Port Sudan unopposed. The history files
+# send only Russia's and Ukraine's, whose war has one. A log line can't read a front's script value itself (SCOPE.ScriptValue reads root, which
+# printed 0 in two games), so the length goes through a global variable
 te_modern_start_to_front = {
 	c:$TAG$ ?= {
 		var:te_modern_start_front_army ?= { save_temporary_scope_as = te_modern_start_army_$TAG$ }
@@ -275,7 +276,8 @@ te_modern_start_to_front = {
 						exists = scope:te_modern_start_army_$TAG$
 						NOT = { any_scope_army = { this = scope:te_modern_start_army_$TAG$ } }
 					}
-					debug_log = "TE_MODERN_START $HOW$ $TAG$ length=[SCOPE.ScriptValue('te_modern_start_front_length')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+					set_global_variable = { name = te_modern_start_front_length_shown value = te_modern_start_front_length }
+					debug_log = "TE_MODERN_START $HOW$ $TAG$ length=[GetGlobalVariable('te_modern_start_front_length_shown').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 					scope:te_modern_start_army_$TAG$ = {
 						fully_mobilize_army = yes
 						$HOW$ = scope:te_modern_start_front
@@ -286,31 +288,36 @@ te_modern_start_to_front = {
 	}
 }
 
-# No scope, on January 6: does TAG's army stand on its war's longest front? Lists every front of the war first
+# No scope, on January 6, after which nothing needs the length shown: does TAG's army stand on its war's longest front? Lists every front of
+# the war first
 te_modern_start_main_front_check = {
 	c:$TAG$ ?= {
 		var:te_modern_start_front_army ?= { save_temporary_scope_as = te_modern_start_army_$TAG$ }
 		random_scope_war = {
 			every_scope_front = {
-				debug_log = "TE_MODERN_START front of $TAG$'s war length=[SCOPE.ScriptValue('te_modern_start_front_length')|0]"
+				set_global_variable = { name = te_modern_start_front_length_shown value = te_modern_start_front_length }
+				debug_log = "TE_MODERN_START front of $TAG$'s war length=[GetGlobalVariable('te_modern_start_front_length_shown').GetValue|0]"
 			}
 			ordered_scope_front = {
 				order_by = te_modern_start_front_length
 				position = 0
+				set_global_variable = { name = te_modern_start_front_length_shown value = te_modern_start_front_length }
 				if = {
 					limit = {
 						te_modern_start_front_length > 0
+						NOT = { te_modern_start_front_length <= 0 }	# the game takes a question it can't answer as true, so ask both ways
 						exists = scope:te_modern_start_army_$TAG$
 						any_scope_army = { this = scope:te_modern_start_army_$TAG$ }
 					}
-					debug_log = "TE_SELF_CHECK OK modern_start_main_front $TAG$ length=[SCOPE.ScriptValue('te_modern_start_front_length')|0]"
+					debug_log = "TE_SELF_CHECK OK modern_start_main_front $TAG$ length=[GetGlobalVariable('te_modern_start_front_length_shown').GetValue|0]"
 				}
 				else = {
-					debug_log = "TE_SELF_CHECK BROKEN modern_start_main_front $TAG$ length=[SCOPE.ScriptValue('te_modern_start_front_length')|0] (its army is not on its war's longest front, so the enemy may walk in there: te_modern_start_to_front)"
+					debug_log = "TE_SELF_CHECK BROKEN modern_start_main_front $TAG$ length=[GetGlobalVariable('te_modern_start_front_length_shown').GetValue|0] (its army is not on its war's longest front, so the enemy may walk in there: te_modern_start_to_front)"
 				}
 			}
 		}
 	}
+	remove_global_variable = te_modern_start_front_length_shown
 }
 
 # Country scope and root, by te_modern_start_forces.3, each month until 2036 for each AI with a start arsenal at war: the chance, in

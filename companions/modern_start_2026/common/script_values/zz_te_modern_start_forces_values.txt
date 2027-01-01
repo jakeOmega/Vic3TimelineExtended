@@ -179,7 +179,7 @@ te_modern_start_strength_rsf = {
 	}
 }
 
-# Front scope: how many provinces it runs through, 0 until the game has started
+# Front scope: how many provinces it runs through
 te_modern_start_front_length = {
 	value = front_length
 }
