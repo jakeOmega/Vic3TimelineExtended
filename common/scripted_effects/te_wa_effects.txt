@@ -182,6 +182,7 @@ te_wa_pay = {
 			save_scope_as = te_wa_g
 			set_variable = { name = te_wa_sends value = te_wa_sent_by }
 			set_variable = { name = te_wa_order value = te_wa_order_now }
+			set_variable = { name = te_wa_log_ties value = te_wa_ties }
 			if = {
 				limit = {
 					OR = {
@@ -260,7 +261,7 @@ te_wa_sign = {
 		}
 		set_variable = { name = te_wa_sends value = var:te_wa_order }
 		scope:te_wa_c = { set_variable = te_wa_signed }
-		debug_log = "TE_WAR_AID signed giver=[THIS.GetCountry.GetTagName] to=[THIS.Var('te_wa_sending').GetCountry.GetTagName] sum=[THIS.Var('te_wa_order').GetValue|0] most=[THIS.Var('te_wa_room').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_WAR_AID signed giver=[THIS.GetCountry.GetTagName] to=[THIS.Var('te_wa_sending').GetCountry.GetTagName] sum=[THIS.Var('te_wa_order').GetValue|0] most=[THIS.Var('te_wa_room').GetValue|0] ties=[THIS.Var('te_wa_log_ties').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 	else = {
 		debug_log = "TE_WAR_AID refused by the engine giver=[THIS.GetCountry.GetTagName] to=[THIS.Var('te_wa_sending').GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
@@ -368,14 +369,9 @@ te_wa_after = {
 		}
 		post_notification = te_wa_over_notice
 	}
-	# Every month, for an AI that lives within its means too: does the aid stay in the treasury, or does the gap grow by it?
+	# Every month, aid or not: is it short, does the aid stay in the treasury, or does the gap grow by it?
 	if = {
-		limit = {
-			OR = {
-				has_variable = te_wa_active
-				var:te_wa_weeks < 156
-			}
-		}
+		limit = { has_variable = te_wa_weeks }
 		debug_log = "TE_WAR_AID month country=[THIS.GetCountry.GetTagName] weeks_left=[THIS.Var('te_wa_weeks').GetValue|0] borrows_without_it=[THIS.Var('te_wa_gap').GetValue|0] needs=[THIS.Var('te_wa_need').GetValue|0] friends_could=[THIS.Var('te_wa_rooms').GetValue|0] gets=[THIS.Var('te_wa_sum').GetValue|0] other_foreign=[THIS.Var('te_wa_other').GetValue|0] income=[THIS.GetCountry.MakeScope.ScriptValue('te_wa_log_income')|0] spending=[THIS.GetCountry.MakeScope.ScriptValue('te_wa_log_spending')|0] military=[THIS.GetCountry.MakeScope.ScriptValue('te_wa_log_military')|0] debt=[THIS.GetCountry.MakeScope.ScriptValue('te_wa_log_debt')|0] cash=[THIS.GetCountry.MakeScope.ScriptValue('te_wa_log_cash')|0] occupied=[THIS.GetCountry.MakeScope.ScriptValue('te_wa_log_occupied')|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 	if = {
@@ -385,6 +381,7 @@ te_wa_after = {
 			remove_variable = te_wa_room
 			remove_variable = te_wa_sends
 			remove_variable = te_wa_order
+			remove_variable = te_wa_log_ties
 		}
 		clear_variable_list = te_wa_givers
 	}

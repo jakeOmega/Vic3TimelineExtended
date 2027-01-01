@@ -3,13 +3,19 @@
 # ============================================================================
 
 # Scope: country. Attacked for its own incorporated land (te_mw_defends_home leaves out civil wars and wars of
-# independence), so its friends may pay.
+# independence), so its friends may pay. Two governments that each mean to annex the other fight a civil war under another name
+# (Sudan's in the 2026 start): whoever claims its enemy's capital is out too. An annexation is marked on the capital.
 te_wa_can_receive = {
 	is_country_alive = yes
 	is_at_war = yes
 	NOT = { is_country_type = decentralized }
 	save_temporary_scope_as = te_mw_self
 	any_scope_war = { te_mw_defends_home = yes }
+	NOT = {
+		any_enemy_in_war = {
+			capital ?= { is_target_of_wargoal = scope:te_mw_self }
+		}
+	}
 }
 
 # Scope: country, the giver. A player may pledge to $CLIENT$. A line for each condition.

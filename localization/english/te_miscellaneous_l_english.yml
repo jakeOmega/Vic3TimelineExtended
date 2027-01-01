@@ -23233,7 +23233,7 @@
  te_wa_ai_gives_already:0 "It Pays War Aid Without a Pledge"
  te_wa_ai_money:0 "Money for the War"
  te_wa_ai_payment:0 "War Aid Already Agreed"
- te_wa_client_defends_tt:0 "The target country is defending its own [concept_incorporated_state] against an enemy that claims it, in a war it did not start"
+ te_wa_client_defends_tt:0 "The target country is defending its own [concept_incorporated_state] in a war it did not start, and does not claim the capital of an enemy"
  te_wa_offer_line_tt:0 "[THIS.GetCountry.GetName]: about @money!#v [THIS.GetCountry.MakeScope.Var('te_wa_offer').GetValue|K]#! a week"
  te_we_alert_cup:0 "Bids are open for the $ch_we_cup_name$. Months left: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_timer')|0]#!.\nA modest bid costs #v 100#! [concept_ch_soft_power], and we have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#!."
  te_we_alert_fair:0 "Bids are open for the $ch_we_fair_name$. Months left: #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_timer')|0]#!.\nA modest bid costs #v 100#! [concept_ch_soft_power], and we have #v [GetPlayer.MakeScope.ScriptValue('ch_soft_power_value')|0]#!."

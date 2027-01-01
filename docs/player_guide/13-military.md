@@ -528,14 +528,14 @@ the credit runs down. AI countries do this by themselves.
 - At half a year of credit, the aid covers everything the country would borrow.
   All foreign money together pays at most two thirds of its military spending.
 - A friend gives up to 4% of its income. How much depends on its relations with the
-  defender, on an alliance, a shared power bloc or a border with the attacker, and on
-  how it gets on with the attacker. Money it already sends counts toward the limit,
+  defender, on an alliance, a shared power bloc or a border with a hostile attacker, and on
+  how it gets on with the attacker. Countries with weak ties to it give nothing. Money it already sends counts toward the limit,
   and a country short of credit itself gives less or nothing.
 - The money fades when the war looks lost: against five to ten times the army
   strength, or with 25% to 50% of the country occupied. Friends also tire, by 10% a
   year, down to half.
-- Civil wars and wars of independence get none, and neither does whoever started
-  the war.
+- Civil wars and wars of independence get none. Neither does whoever started the
+  war, nor a country that claims its enemy's capital.
 
 If you are attacked, your friends ask once whether you want it. Saying yes gives
 them leverage over you, and after the war you owe an obligation to any that paid a

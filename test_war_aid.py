@@ -56,7 +56,7 @@ class Payments(unittest.TestCase):
 class Ends(unittest.TestCase):
     def test_settling_clears_the_defender(self):
         settle = _block(EFFECTS, "te_wa_settle")
-        on_giver = {"te_wa_room", "te_wa_sends", "te_wa_order", "te_wa_sending"}
+        on_giver = {"te_wa_room", "te_wa_sends", "te_wa_order", "te_wa_sending", "te_wa_log_ties"}
         names = set(re.findall(r"set_variable = (?:\{ )?(?:name = )?(te_wa_\w+)", EFFECTS + EVENTS))
         names |= set(re.findall(r"set_variable = \{\s*name = (te_wa_\w+)", EFFECTS))
         for name in sorted(names - on_giver):
@@ -67,6 +67,22 @@ class Ends(unittest.TestCase):
     def test_a_player_pays_only_a_pledge(self):
         room = _block(VALUES, "te_wa_room_now")
         self.assertRegex(room, r"limit = \{ is_player = yes \}\s*add = te_wa_pledge_now")
+
+
+class Ties(unittest.TestCase):
+    def test_weak_ties_give_nothing(self):
+        none, full = num("te_wa_ties_none"), num("te_wa_ties_full")
+        self.assertGreaterEqual(none, 10, "one shared organization alone is not a reason to pay")
+        self.assertGreater(full, none)
+        self.assertIn("subtract = te_wa_ties_none", _block(VALUES, "te_wa_points"))
+
+    def test_a_neighbor_gives_only_if_it_fears_the_attacker(self):
+        self.assertNotIn("is_adjacent_to_country", _block(VALUES, "te_wa_ties"))
+        self.assertLess(num("te_wa_border_cold"), 0)
+
+    def test_two_governments_of_one_country_get_none(self):
+        receive = _block(_read("common/scripted_triggers/te_wa_triggers.txt"), "te_wa_can_receive")
+        self.assertRegex(receive, r"capital \?= \{ is_target_of_wargoal = scope:te_mw_self \}")
 
 
 class Ukraine2026(unittest.TestCase):

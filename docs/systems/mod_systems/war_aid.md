@@ -16,7 +16,8 @@ the aid its treaties brought. Every number is a first proposal; they are in `com
 ## How much
 
 The defender is a country that `te_mw_defends_home` holds for: an enemy claims an incorporated state of it in a war neither it nor its side
-started. Civil wars and wars of independence are out.
+started. Civil wars and wars of independence are out, and so is a country that claims its enemy's
+capital: two governments that each mean to annex the other, as in Sudan in the 2026 start, fight a civil war as an ordinary play.
 
 - **The gap** is what it would borrow a week without War Aid: `net_fixed_income` with the payments taken out, less what script pays it by the
   month (Send Arms, an organization's fund). Construction isn't in it, so friends don't pay for buildings.
@@ -36,12 +37,15 @@ An AI giver's limit is 4% of its `fixed_income`, times three factors:
 
 | Tie | Points |
 |---|---|
-| Relations with the defender | 1 for every 2, up to 40 |
-| Alliance, defensive pact, guarantee or stationed forces, one power bloc, or a border with the attacker | 30, once |
-| None of those, and its defense organization fears the attacker | 15 |
+| Relations with the defender | 1 for every 2, up to 40, and -1 for every 2 below 0 |
+| Alliance, defensive pact, guarantee or stationed forces, or one power bloc | 30, once |
+| None of those, and a border or a shared sea coast with the attacker | up to 30, whole at relations of -40 with it and none at 0 |
+| None of the first, and its defense organization fears the attacker | 15 at least |
 | Relations with the attacker below 0 | 1 for every 5, up to 20 |
 | It sits in an organization with the defender | 10 |
 | Relations with the attacker above 0 | -1 for every 2 |
+
+Up to 10 points (`te_wa_ties`) count for nothing and 20 or more count whole, so that slightly warm relations in many rich countries don't add up to aid.
 
 - **Its own means**: all with a surplus or five years of credit left, nothing at two.
 - **Its will**: down 10% for each year it has paid, and never under half.
@@ -76,7 +80,7 @@ defenders at once earns gratitude from the first only.
 
 ## Reading it in the log
 
-`TE_WAR_AID month` prints once a month for each defender with aid or under three years of credit: weeks left, what it borrows without the aid, what
+`TE_WAR_AID month` prints once a month for each defender, aid or not: weeks left, what it borrows without the aid, what
 it gets, income, spending, military spending, debt and cash. **Saved or spent:** if `borrows_without_it` stays level as `gets` grows, the AI saves the
 aid. If it grows by as much, the AI spends it. `signed`, `ended`, `stopped`, `refused`, `pledged` and `over` lines name the giver or the country.
 Self-check `war_aid`. Not seen in game yet: `docs/testing/war-aid-playtest.md`.
