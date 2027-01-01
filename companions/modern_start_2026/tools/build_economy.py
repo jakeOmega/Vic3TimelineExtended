@@ -197,6 +197,8 @@ MILL = "building_steel_mill"
 COAL_FURNACES = tuple(f"pm_{m}" for m in "blister_steel_process bessemer_process open_hearth_process basic_oxygen_steelmaking".split())
 # Those of MADE counted by what they make, and not by levels. A country on older methods fell short of its part by as much
 BY_OUTPUT = ("automobiles", "glass", "fertilizer", "wood")
+HARDWOOD = 2                # the wood a camp gives up for each hardwood. Counted by wood alone, nearly no camp cut any, and furniture makers had a third of what
+                            # they use; counted by levels, the poorer countries on older methods cut too little of both
 # A country's mines make no more than it uses, or this many times its real part of the world's if that is more. Once China's were held back,
 # the United States was given 43% of the world's lead to dig for its real 7%, and its people bought 8% less for it
 AT_MOST = 2.0
@@ -210,7 +212,8 @@ SMALL = 5e5                 # the people below which a state has no power grid o
 # Software opened the twenty-first at 1.15 and fertilizer at 1.12, and the AI built both all year. At 1.6 software opened the
 # twenty-third at 1.02, and the AI made 74% more by December and brought it to 0.81. At 2.1, in the twenty-sixth, 0.91, 38% and 0.80. More chips than this cost Taiwan a quarter of its output in the estimate
 SCARCE = {"motor_ships": 1.4, "coal": 1.1, "lead": 1.0, "copper": 1.2, "tech_metals": 1.45, "sulfur": 1.1, "iron": 1.0,
-          "tourism": 0.8, "electronic_components": 0.9, "digital_assets": 2.8, "fertilizer": 1.2}
+          "tourism": 0.8, "electronic_components": 0.9, "digital_assets": 2.8, "fertilizer": 1.2,
+          "wood": 0.9}
 # Tech metals opened the thirty-third test game with 2% fewer than were used, and by September the AI had opened enough rare earth mines for 21% more, nearly
 # all of them in America. With 25% more in the thirty-fourth it opened as many, for their profit. Mines open at nine tenths of what they are asked for
 MODERN = 16000              # the income from which food factories pack in film and not in jars, and loggers work with debarkers and chippers. The
@@ -1054,7 +1057,7 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
         ore = next((g for g, mines in DUG.items() if building in mines), None)
         own = [i for lists, start, t in zip(kinds[building], starts, members) for i in lists
                if not good or t.recipes[i - start].goods.get(good, 0) > 0]
-        made_by = [t.recipes[i - start].goods.get(good or ore, 0) for lists, start, t in zip(kinds[building], starts, members) for i in lists if i in own]
+        made_by = [output(t.recipes[i - start], good or ore) for lists, start, t in zip(kinds[building], starts, members) for i in lists if i in own]
         each = np.array(made_by) / max(made_by) if (ore or good in BY_OUTPUT) and own and max(made_by) > 0 else np.ones(len(own))
         # Mines keep their number and are also held to what they make: counted by that alone, China dug its part with 20 million
         # miners on old methods, and counted by number alone the world came a third to a half short of ores
@@ -1221,6 +1224,11 @@ def gold() -> dict[str, int]:
     return {r["tag"]: round(float(r["tonnes"]) / BULLION) for r in build_map.read_table(DATA / "gold.csv")}
 
 
+def output(recipe: Recipe, good: str | None) -> float:
+    """What a recipe makes of a good of MADE or DUG. Hardwood counts as the wood it takes the place of."""
+    return recipe.goods.get(good, 0) + (HARDWOOD * recipe.goods.get("hardwood", 0) if good == "wood" else 0)
+
+
 @cache
 def dug_shares() -> dict[str, dict[str, float]]:
     """{mine: {country: its part of what the world digs there}}, from data/minerals.csv. A mine of two minerals counts both alike."""
@@ -1286,7 +1294,8 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
             for good in DUG:
                 made[good][tag] *= most / worth
     for good, (factory, products, at_home) in MADE.items():
-        home = {tag: SCARCE.get(good, 1.0) * book[good][1] for tag, book in books.items() if good in book}
+        home = {tag: SCARCE.get(good, 1.0) * (book[good][1] + (HARDWOOD * book.get("hardwood", (0, 0))[1] if good == "wood" else 0))
+                for tag, book in books.items() if good in book}
         # Software sold abroad stands in for a country whose own sales are not known
         real = {tag: sum(industry()[tag][p] or industry()[tag][p.replace("_revenue", "_exports")] for p in products)
                 for tag in found if tag in industry()}
@@ -1296,13 +1305,18 @@ def dig(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[floa
                 continue
             r = max(known, key=lambda r: r.goods[good])
             worth = sum(a * price(g) for g, a in r.goods.items())
+            best = output(r, good)
             wish = at_home * home[tag] + (1 - at_home) * sum(home.values()) * real.get(tag, 0) / sum(real.values())
             workers, income = LIMITS[good]
-            levels = min(wish / r.goods[good], workers * sum(t.workforce for t in members) / r.jobs,
+            levels = min(wish / best, workers * sum(t.workforce for t in members) / r.jobs,
                          income * sum(t.output for t in members) / max(worth, 1.0),
                          sum(t.cap(factory) for t in members))
             members[0].mined[factory] = levels
-            made[good][tag] = levels * r.goods[good]
+            made[good][tag] = levels * best
+            if good == "wood":      # as much of it hardwood everywhere as the world uses
+                hard = HARDWOOD * sum(book.get("hardwood", (0, 0))[1] for book in books.values()) * SCARCE["wood"] / sum(home.values())
+                made["hardwood"][tag] = levels * best * hard / HARDWOOD
+                made[good][tag] *= 1 - hard
     return made
 
 
@@ -1322,7 +1336,7 @@ def trade(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[fl
             made, _ = books[tag].get(good, (0.0, 0.0))
             if good in dug:
                 made = dug[good][tag] + sum(r.goods.get(good, 0) * x for t in members for r, x in zip(t.recipes, t.levels)
-                                            if r.building not in DUG.get(good, MADE.get(good, ())) and r.goods.get(good, 0) > 0)
+                                            if r.building not in DUG.get(good, MADE.get("wood" if good == "hardwood" else good, ())) and r.goods.get(good, 0) > 0)
             wish = sum(wants(t, {}).get(good, 0) * t.living - t.garden.get(good, 0) for t in members)
             use = sum(-r.goods.get(good, 0) * x for t in members for r, x in zip(t.recipes, t.levels)
                       if r.goods.get(good, 0) < 0)

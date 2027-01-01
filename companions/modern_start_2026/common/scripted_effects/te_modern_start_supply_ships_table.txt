@@ -63,6 +63,7 @@ te_modern_start_supply_ships = {
 	te_modern_start_navy_yard = { TAG = POR STATE = ESTREMADURA PM = pm_robotic_ship_assembly }
 	te_modern_start_supply = { TAG = POR SHIPS = 30 }
 	te_modern_start_supply = { TAG = MLY SHIPS = 30 }
+	te_modern_start_navy_yard = { TAG = MEX STATE = VERACRUZ PM = pm_robotic_ship_assembly }
 	te_modern_start_supply = { TAG = MEX SHIPS = 20 }
 	te_modern_start_supply = { TAG = POL SHIPS = 20 }
 	te_modern_start_navy_yard = { TAG = QTR STATE = ABU_DHABI PM = pm_robotic_ship_assembly }

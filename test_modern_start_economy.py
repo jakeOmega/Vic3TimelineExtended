@@ -6,7 +6,7 @@ import json
 import re
 import sys
 import unittest
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import conftest  # noqa: F401  (stands in for the game's paths)
@@ -92,7 +92,9 @@ class ResourcesTest(EconomyTest):
             self.assertLess(float(r["million_barrels"]), 1000, r)
             self.assertIn(r["sources"], known, r)
         text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
-        states = {m[1]: m[2] for m in re.finditer(r"^\ts:STATE_(\w+) = \{\n(.*?)^\t\}", text, re.M | re.S)}
+        states = defaultdict(str)       # one may stand in several files: flagships have their own
+        for m in re.finditer(r"^\ts:STATE_(\w+) = \{\n(.*?)^\t\}", text, re.M | re.S):
+            states[m[1]] += m[2]
         drained = {s for s, block in states.items() if "change_resource_potential = { type = building_oil_rig" in block}
         # Of those that opened with rigs: a field nobody has found is left as the map has it
         pumping = {s for s, block in states.items() if "building_oil_rig" in block}
@@ -495,6 +497,18 @@ class ModernEconomyTest(EconomyTest):
         self.assertEqual(model.flagship("TWN", "FORMOSA", chips), 0.5)
         self.assertEqual(model.flagship("AST", "WESTERN_AUSTRALIA", "building_iron_mine"), 0.5, "for a whole group of buildings")
         self.assertEqual(model.flagship("CHI", "FORMOSA", chips), 0)
+
+    def test_wood_is_cut_where_it_really_is(self):
+        """Canada, the eighth of the world, opened without a logging camp."""
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
+        camps = Counter()
+        for part in re.split(r"(?=region_state:)", text):
+            for block in re.findall(r'building = "building_logging_camp"(.*?)\n\t\t\t\}', part, re.S):
+                camps[part[13:16]] += sum(map(int, re.findall(r"levels = (\d+)", block)))
+        real = Counter({r["tag"]: float(r["amount"]) for r in table("industry.csv") if r["product"] == "roundwood"})
+        for tag, _ in real.most_common(12):
+            with self.subTest(tag):
+                self.assertGreater(camps[tag], 20)
 
     def test_universities_teach_as_laws_allow(self):
         """Military research makes nothing more for its soldiers and officers, and was there only as the last in the list."""

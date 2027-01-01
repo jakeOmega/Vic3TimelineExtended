@@ -56,7 +56,9 @@ countries, since the Congo is too poor in the plan to run more mines.
   in the United States and 6% in the world, with 2% more groceries, and camps 27% in the world. Jobs moved by less than 1% in most countries, 1.4% in Spain and Poland for wood and
   2.4% for food.
 - **Wood** is cut where it really is, like chips and cars (`MADE`): `data/industry.csv` has the FAO's roundwood removals of 2025, for fuel and for industry, and 40% of
-  what a country uses is its own in any case. Left to choose, Canada bought all its wood abroad and opened without a logging camp.
+  what a country uses is its own in any case. Hardwood counts as the two of wood it takes the place of. Left to choose, Canada bought all its wood abroad and opened without a
+  logging camp; it now has 53, and the United States 241 in place of 795. By `estimate_economy.py` wood opens cheap where much is cut (-20% in America, -42% in Brazil) and hardwood
+  dear in America and western Europe (+48 to +81%), which a camp can change by its second method.
 - **Town centers keep theirs.** The same trial gave them covered markets or arcades, and then arcades or malls. Each level sells more for the same staff, people don't
   buy enough more, and nobody else hires the rest: America's plan put 5 million on rice farms. They would have to want more services first, which is the main mod's
   `pop_needs`. National output is fixed in the plan, so the table can't show a gain in it:
@@ -89,7 +91,7 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **Small workplaces.** The game hires badly for a building type that has few jobs in a state, whatever it pays: in June of the eighteenth test game
   China's stood at 66% staff under 1,000 jobs, 80% under 10,000 and 97% above. So the types that are few in a state don't start on
   their most automated method: railways (`NEWEST_TRAIN`), reactors, wind farms and data networks, and builders (`TOWER_CRANES`).
-- **Grains.** `data/crops.csv` holds the rice, wheat and maize harvests of China and India, and each crop keeps at least 0.6 of its real part of the
+- **Grains.** `data/crops.csv` holds the rice, wheat and maize harvests of China, India and the United States, and each crop keeps at least 0.6 of its real part of the
   grain farms (`GRAIN_SHARE`). Without that the plan changed between all rice and mostly wheat with every small edit.
 - **The opening day.** While the game works out January 1 no power plant has run, so it takes every method that requires electricity or
   digital access out of use: in the tenth test game world GDP read 11,603M on January 1 and 21,424M a day later, and the first prices and trade

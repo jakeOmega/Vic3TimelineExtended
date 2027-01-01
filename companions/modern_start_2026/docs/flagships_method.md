@@ -29,8 +29,8 @@ upper ends.
 **Together they add about 0.7% to the world's GDP, once.** The flagships' own output is 0.03%. Nearly all the rest is bonuses on
 industries that this start had already sized to real output: 21% of GDP in Taiwan (Fab 18 raises all its chip works by half), 10% in
 Saudi Arabia (Abqaiq does the same for its oil) and 1.8% in the United States. They take effect as the flagships hire, so
-most of it would show as growth in the first months of 2026. If that is too much, set those rows to `no` with an
-empty state; the two largest are nearly half of the total. Or size those industries down in `build_economy.py`.
+most of it would show as growth in the first months of 2026. So since
+`build_economy.py` counts these bonuses, it opens with fewer levels there: 131 chip works in Taiwan in place of 194. The table below is from before that.
 
 Minus signs are universities and offices that do more work at the state's expense.
 
