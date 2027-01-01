@@ -38,10 +38,10 @@ LOC_DIR = _path("localization", "english")
 
 # Marks of one bill, on the country and on an interest group.
 BILL_MARKS = {"te_leg_bill", "te_leg_debated", "te_leg_whip", "te_leg_stake", "te_leg_deals", "te_leg_reward", "te_leg_loss",
-              "te_leg_st", "te_leg_sd", "te_leg_ap", "te_leg_base", "te_leg_raw", "te_leg_deal", "te_leg_in_line"}
+              "te_leg_st", "te_leg_sd", "te_leg_ap", "te_leg_base", "te_leg_raw", "te_leg_deal", "te_leg_in_line", "te_leg_best"}
 CHAMBER_MARKS = {"te_leg_size", "te_leg_count_month", "te_leg_called", "te_leg_seats", "te_leg_clout"}
-# The last reward paid, kept for as long as it fades.
-REWARD_MARKS = {"te_leg_won_amount", "te_leg_won_month"}
+# The last reward and penalties, kept for as long as they fade.
+REWARD_MARKS = {f"te_leg_{name}_{part}" for name in ("won", "dissolved", "lost", "defied") for part in ("amount", "month")}
 # Scratch the count writes and removes itself.
 COUNT_MARKS = {"te_leg_root", "te_leg_target", "te_leg_weight", "te_leg_winner"}
 TIMED = {"te_leg_confidence_won", "te_leg_confidence_lost", "te_leg_dissolved", "te_leg_whipped", "te_leg_favor",
@@ -142,7 +142,9 @@ class WriterTest(unittest.TestCase):
         self.assertEqual(cleared("te_leg_clear_marks"), BILL_MARKS)
         self.assertEqual(cleared("te_leg_clear_chamber"), CHAMBER_MARKS)
         self.assertEqual(cleared("te_leg_count"), COUNT_MARKS)
-        self.assertEqual(cleared("te_leg_clear_timed"), REWARD_MARKS)
+        self.assertEqual(cleared("te_leg_clear_records"), REWARD_MARKS)
+        for name in ("te_leg_clear_timed", "te_leg_repair_after_civil_war"):
+            self.assertIn("te_leg_clear_records = yes", self.effects[name])
 
     def test_a_stake_is_settled_once(self):
         self.assertIn("remove_variable = te_leg_stake", self.effects["te_leg_bill_passed"])
@@ -159,6 +161,22 @@ class WriterTest(unittest.TestCase):
             text = _read(path)
             for law in re.findall(r"cancel_enactment = yes\s*\}\s*te_enact_law_checked = \{ LAW = law_type:(\w+)", text):
                 self.assertRegex(text, rf"te_leg_settle_by_event = \{{ LAW = {law} \}} \}}\s*cancel_enactment = yes", path)
+
+    def test_penalties_add_up(self):
+        # The modifier's total reads the old record, so the record is written after it.
+        for name, modifier, record in (("te_leg_charge_election", "te_leg_dissolved", "dissolved"),
+                                       ("te_leg_defy_motion", "te_leg_motion_defied", "defied"),
+                                       ("te_leg_bill_ended", "te_leg_confidence_lost", "lost")):
+            body = self.effects[name]
+            self.assertLess(body.index(f"name = {modifier}\n"), body.index(f"name = te_leg_{record}_amount"), name)
+            self.assertLess(body.index(f"te_leg_{record}_amount"), body.index(f"te_leg_{record}_month"), name)
+        for name, record in (("dissolve_total", "dissolved"), ("motion_election_total", "dissolved"),
+                             ("lost_total", "lost"), ("defied_total", "defied")):
+            self.assertIn(f"add = te_leg_{record}_left", self.values[f"te_leg_{name}"])
+
+    def test_the_reward_follows_the_best_chance(self):
+        self.assertIn("subtract = te_leg_best_chance", self.values["te_leg_stake_reward"])
+        self.assertIn("name = te_leg_best value = te_leg_best_chance", self.effects["te_leg_refresh"])
 
     def test_only_whipped_groups_lean(self):
         self.assertIn("has_variable = te_leg_in_line", self.values["te_leg_worked"])

@@ -45,10 +45,31 @@ te_prc_at_stage = {
 }
 
 # Scope: country. A condition with its line, for the buttons.
+# Controls lifted in peacetime can come back at once if a war with a great power
+# begins. Lifted during such a war they can't, or ending and restarting them through a
+# long war would beat holding them.
 te_prc_unlocked = {
 	custom_tooltip = {
 		text = te_prc_lock_tt
-		NOT = { has_variable = te_prc_lock }
+		OR = {
+			NOT = { has_variable = te_prc_lock }
+			AND = {
+				te_prc_controlled = no
+				has_variable = te_prc_lifted_in_peace
+				te_prc_great_war = yes
+			}
+		}
+	}
+}
+
+# Scope: country. The World War entry's rationing is this system's second stage here.
+# With inflation at te_prc_floor or less there is nothing to hold down, so a country
+# without controls gets the entry's own rationing, as where the system doesn't run.
+te_prc_sets_war_rationing = {
+	te_prc_runs = yes
+	OR = {
+		te_prc_controlled = yes
+		var:te_inflation > te_prc_floor
 	}
 }
 

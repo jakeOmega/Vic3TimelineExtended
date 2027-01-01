@@ -34,9 +34,9 @@ Held for good, controls stop working: Pent-up Prices grow until as much leaks ou
 
 **Each stage's cost** is in its modifier: bureaucracy, approval, and under Rationing the living standards of the middle and upper strata. Under either stage no real-wage dividend is paid (`te_monetary_apply_wage_dividend`): the comfortable band is not real then.
 
-**Who can use it** (`te_prc_runs`). Any country with its own money and inflation: not a command economy, not a dollarized one, and only under the full Banking System rule. No technology or date gates it. A stage lasts at least 90 days, and controls can't return for a year after they end, a currency reform's end included. They can be lifted before the financial cycle has started, when the block's other buttons are closed.
+**Who can use it** (`te_prc_runs`). Any country with its own money and inflation: not a command economy, not a dollarized one, and only under the full Banking System rule. No technology or date gates it. A stage lasts at least 90 days, and controls can't return for a year after they end, a currency reform's end included. The exception is a war with a great power that begins after they were lifted in peacetime (`te_prc_lifted_in_peace`; owner, 2027-01-01); lifted during such a war they stay locked, or ending and restarting them would beat holding them. They can be lifted before the financial cycle has started, when the block's other buttons are closed.
 
-**The World War entry's Impose Rationing** sets the second stage where this system runs, and End Rationing goes back to the first. Its own modifier is only for games without this system, and goes when a stage is chosen in a country that got it before the system ran there.
+**The World War entry's Impose Rationing** sets the second stage where this system runs (`te_prc_sets_war_rationing`; at 2% inflation or less, with no controls, it is the entry's own rationing), and End Rationing goes back to the first. Its own modifier is only for games without this system, and goes when a stage is chosen in a country that got it before the system ran there.
 
 **Organized crime.** Each stage adds 10 to the Opportunity a country has from banned goods (`te_prc_crime` in `te_crim_o_ban_now`, under that part's own limit of 40). There is no black market of this system's own.
 

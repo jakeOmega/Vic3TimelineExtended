@@ -103,6 +103,13 @@ te_self_government.1 = {
 		}
 		show_as_unavailable = { te_sg_target_kept = yes }
 		ai_chance = { base = 0 }
+		if = {
+			limit = {
+				NOT = { exists = scope:te_sg_land }
+				scope:te_sg_place ?= { te_sg_relief_owed >= 1 }
+			}
+			custom_tooltip = te_sg_break_relief_tt
+		}
 		custom_tooltip = {
 			text = te_sg_break_tt
 			te_sg_break = yes
@@ -190,6 +197,13 @@ te_self_government.2 = {
 				trigger = { decol_ai_illiberal = yes }
 				add = 10
 			}
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:te_sg_land }
+				scope:te_sg_place ?= { te_sg_relief_owed >= 1 }
+			}
+			custom_tooltip = te_sg_break_relief_tt
 		}
 		custom_tooltip = {
 			text = te_sg_break_tt

@@ -93,7 +93,7 @@ class Record(unittest.TestCase):
 
     def test_every_variable_of_the_record_is_cleared(self):
         cleared = _block(EFFECTS, "te_sg_clear_record") + _block(EFFECTS, "te_sg_clear_state")
-        for name in ("seat", "ministers", "left", "total", "by", "trust", "put_off", "asked"):
+        for name in ("seat", "ministers", "left", "total", "by", "trust", "put_off", "asked", "relief"):
             self.assertIn(f"remove_variable = te_sg_{name}\n", cleared, name)
 
     def test_the_ais_pick_never_reaches_the_days_event(self):
@@ -126,8 +126,17 @@ class Record(unittest.TestCase):
         promise = _block(EFFECTS, "te_sg_promise_subject")
         self.assertLess(promise.index("te_sg_clear_land = yes"), promise.index("name = te_sg_left"))
         takeover = _block(EFFECTS, "te_sg_take_over_seat")
-        for name in ("left", "total", "trust", "put_off"):
+        for name in ("left", "total", "trust", "put_off", "relief"):
             self.assertRegex(takeover, rf"set_variable = (\{{ name = )?te_sg_{name}\b")
+
+    def test_breaking_a_promise_repays_what_it_spared(self):
+        body = _block(EFFECTS, "te_sg_break")
+        self.assertEqual(body.count("te_sg_move_bar"), 1)
+        self.assertLess(body.index("VALUE = te_sg_break_total"), body.index("te_sg_clear_territory = yes"))
+        self.assertIn("te_sg_spare = yes", _block(EFFECTS, "te_sg_month"))
+
+    def test_promising_alone_holds_nothing_up(self):
+        self.assertIn("var:te_sg_count_waiting ?= 0", _block(CE_TRIGGERS, "colonial_empire_holds_no_territory"))
 
     def test_the_day_waits_for_wars_and_overlords(self):
         self.assertIn("has_war_with = root", _block(TRIGGERS, "te_sg_subject_is_due"))

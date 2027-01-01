@@ -11,12 +11,14 @@
 #     te_sg_by        the empire that promised
 #     te_sg_trust     under the UN's trusteeship: can't be put off or taken back
 #     te_sg_put_off   put off once already
+#     te_sg_relief    stability points its ministers have spared us so far
 #     te_sg_asked     the day's event is out (timed)
 #     te_sg_broken    a promise was broken here (ten years)
 #   on each state that leaves with the seat, and the seat
 #     te_sg_seat, te_sg_by, te_sg_ministers (its ministers govern)
 #   on the empire
-#     te_sg_open, te_sg_count_* (monthly), te_sg_distrust (five years), te_sg_ai_wait,
+#     te_sg_open, te_sg_count_*
+#     (monthly), te_sg_distrust (five years), te_sg_ai_wait,
 #     te_sg_opinion (the interest groups have reacted, timed)
 #   on a movement
 #     te_sg_calmed (its people hold a promise), te_sg_betrayed (five years)
@@ -134,6 +136,10 @@ te_sg_month = {
 		limit = { te_sg_is_seat = yes }
 		te_sg_count_down = yes
 	}
+	every_scope_state = {
+		limit = { te_sg_state_has_ministers = yes }
+		te_sg_spare = yes
+	}
 	every_direct_subject = {
 		limit = { te_sg_subject_kept = yes }
 		te_sg_count_down = yes
@@ -170,6 +176,10 @@ te_sg_take_over_seat = {
 			limit = { scope:te_sg_lost_seat = { has_variable = te_sg_put_off } }
 			set_variable = te_sg_put_off
 		}
+		if = {
+			limit = { scope:te_sg_lost_seat = { has_variable = te_sg_relief } }
+			set_variable = { name = te_sg_relief value = scope:te_sg_lost_seat.var:te_sg_relief }
+		}
 		scope:te_sg_empire = {
 			every_scope_state = {
 				limit = { var:te_sg_seat ?= scope:te_sg_lost_seat }
@@ -198,6 +208,18 @@ te_sg_drop_lost = {
 			NOT = { is_direct_subject_of = scope:te_sg_empire }
 		}
 		te_sg_clear_land = yes
+	}
+}
+
+# Scope: a state its own ministers govern.
+te_sg_spare = {
+	save_scope_as = te_sg_spared
+	var:te_sg_seat ?= {
+		if = {
+			limit = { NOT = { has_variable = te_sg_relief } }
+			set_variable = { name = te_sg_relief value = 0 }
+		}
+		change_variable = { name = te_sg_relief add = scope:te_sg_spared.te_sg_relief_month }
 	}
 }
 
@@ -231,6 +253,7 @@ te_sg_refresh = {
 		add_modifier = { name = te_sg_subject_promised_modifier days = 45 }
 	}
 	set_variable = { name = te_sg_count_states value = 0 }
+	set_variable = { name = te_sg_count_waiting value = 0 }
 	set_variable = { name = te_sg_count_free value = 0 }
 	set_variable = { name = te_sg_count_all value = 0 }
 	every_scope_state = {
@@ -242,6 +265,10 @@ te_sg_refresh = {
 				change_variable = { name = te_sg_count_free add = 1 }
 				change_variable = { name = te_sg_count_states add = 1 }
 			}
+		}
+		else_if = {
+			limit = { te_sg_state_has_ministers = no }
+			scope:te_sg_empire = { change_variable = { name = te_sg_count_waiting add = 1 } }
 		}
 	}
 	every_direct_subject = {
@@ -392,6 +419,8 @@ te_sg_two_more_years = {
 te_sg_break = {
 	save_scope_as = te_sg_empire
 	set_variable = { name = te_sg_distrust value = yes months = 60 }
+	# Before the record that holds what its ministers spared us is cleared
+	te_sg_move_bar = { VALUE = te_sg_break_total }
 	if = {
 		limit = { exists = scope:te_sg_land }
 		scope:te_sg_land = {
@@ -432,7 +461,6 @@ te_sg_break = {
 		}
 		te_sg_clear_territory = yes
 	}
-	te_sg_move_bar = { VALUE = te_sg_break_bar }
 	debug_log = "TE_SG broken empire=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 	te_sg_refresh = yes
 	te_sg_show = yes
@@ -478,6 +506,7 @@ te_sg_clear_record = {
 	remove_variable = te_sg_by
 	remove_variable = te_sg_trust
 	remove_variable = te_sg_put_off
+	remove_variable = te_sg_relief
 	remove_variable = te_sg_asked
 }
 
@@ -495,6 +524,7 @@ te_sg_close = {
 	}
 	remove_variable = te_sg_open
 	remove_variable = te_sg_count_states
+	remove_variable = te_sg_count_waiting
 	remove_variable = te_sg_count_free
 	remove_variable = te_sg_count_all
 }

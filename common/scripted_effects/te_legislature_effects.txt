@@ -7,10 +7,12 @@
 #    te_leg_count_month   te_history_month_index at the count
 #    te_leg_called        an early election was called (200 days)
 #    te_leg_bill          a bill is before the chamber
+#    te_leg_best          the best chance it has had
 #    te_leg_whip, te_leg_stake, te_leg_deals   what was done on this bill
 #    te_leg_debated       The Long Debate has come up on this bill
 #    te_leg_reward, te_leg_loss   the staked confidence's terms, set when staked
 #    te_leg_won_amount, te_leg_won_month   the last reward paid, and when
+#    te_leg_dissolved_*, te_leg_lost_*, te_leg_defied_*   the same for the penalties
 #  Interest-group variables:
 #    te_leg_seats, te_leg_clout   the count's
 #    te_leg_st, te_leg_base, te_leg_raw   the bill's stance and leans
@@ -131,6 +133,7 @@ te_leg_count = {
 # the stances are stored first.
 te_leg_refresh = {
 	set_variable = te_leg_bill
+	set_variable = { name = te_leg_best value = te_leg_best_chance }
 	every_interest_group = {
 		set_variable = { name = te_leg_st value = te_leg_stance }
 	}
@@ -160,6 +163,7 @@ te_leg_clear_bill = {
 # te_leg_refresh alone replaces where a new bill follows in the same effect.
 te_leg_clear_marks = {
 	remove_variable = te_leg_bill
+	remove_variable = te_leg_best
 	remove_variable = te_leg_whip
 	remove_variable = te_leg_stake
 	remove_variable = te_leg_deals
@@ -190,8 +194,7 @@ te_leg_clear_chamber = {
 
 te_leg_clear_timed = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_confidence_won }
-	remove_variable = te_leg_won_amount
-	remove_variable = te_leg_won_month
+	te_leg_clear_records = yes
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_confidence_lost }
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_dissolved }
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_motion_defied }
@@ -202,6 +205,18 @@ te_leg_clear_timed = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_leg_whipped }
 		remove_modifier_if_exists_effect = { MODIFIER = te_leg_favor }
 	}
+}
+
+# What is left of each reward and penalty.
+te_leg_clear_records = {
+	remove_variable = te_leg_won_amount
+	remove_variable = te_leg_won_month
+	remove_variable = te_leg_dissolved_amount
+	remove_variable = te_leg_dissolved_month
+	remove_variable = te_leg_lost_amount
+	remove_variable = te_leg_lost_month
+	remove_variable = te_leg_defied_amount
+	remove_variable = te_leg_defied_month
 }
 
 # ---- The moves ----
@@ -270,16 +285,43 @@ te_leg_stake_confidence = {
 }
 
 te_leg_dissolve = {
+	te_leg_charge_election = { TOTAL = dissolve_total }
+	te_leg_call_election = yes
+}
+
+# An early election's cost, on top of what is left of the last one's. The record is
+# written after the modifier, whose total reads the old one.
+te_leg_charge_election = {
 	hidden_effect = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_leg_dissolved }
 	}
 	add_modifier = {
 		name = te_leg_dissolved
-		multiplier = te_leg_dissolve_cost
+		multiplier = te_leg_$TOTAL$
 		years = 3
 		is_decaying = yes
 	}
-	te_leg_call_election = yes
+	hidden_effect = {
+		set_variable = { name = te_leg_dissolved_amount value = te_leg_$TOTAL$ }
+		set_variable = { name = te_leg_dissolved_month value = te_history_month_index }
+	}
+}
+
+# We stay on after a motion of no confidence.
+te_leg_defy_motion = {
+	hidden_effect = {
+		remove_modifier_if_exists_effect = { MODIFIER = te_leg_motion_defied }
+	}
+	add_modifier = {
+		name = te_leg_motion_defied
+		multiplier = te_leg_defied_total
+		years = 3
+		is_decaying = yes
+	}
+	hidden_effect = {
+		set_variable = { name = te_leg_defied_amount value = te_leg_defied_total }
+		set_variable = { name = te_leg_defied_month value = te_history_month_index }
+	}
 }
 
 # Country scope. The one way the feature calls an election. A campaign lasts six
@@ -338,9 +380,13 @@ te_leg_bill_ended = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_leg_confidence_lost }
 		add_modifier = {
 			name = te_leg_confidence_lost
-			multiplier = var:te_leg_loss
+			multiplier = te_leg_lost_total
 			years = 5
 			is_decaying = yes
+		}
+		hidden_effect = {
+			set_variable = { name = te_leg_lost_amount value = te_leg_lost_total }
+			set_variable = { name = te_leg_lost_month value = te_history_month_index }
 		}
 		te_leg_call_election = yes
 	}
@@ -367,6 +413,7 @@ te_leg_repair_after_civil_war = {
 	if = {
 		limit = { var:te_cw_rebels_won ?= 1 }
 		te_leg_clear_marks = yes
+		te_leg_clear_records = yes
 		remove_variable = te_leg_called
 	}
 }

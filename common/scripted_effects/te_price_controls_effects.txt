@@ -10,6 +10,7 @@
 #   te_prc_leak_event               added to Evasion, from an event
 # Timed, and left to run out after the record ends:
 #   te_prc_lock                     the stage can't change yet
+#   te_prc_lifted_in_peace          lifted without a great power war, which lets them return
 #   te_prc_ev_evade, te_prc_ev_goods   the event has been
 #
 # te_inflation is never written here. Everything that sets it, expects it or pays
@@ -25,7 +26,7 @@ te_prc_month = {
 		if = {
 			limit = {
 				is_player = no
-				NOT = { has_variable = te_prc_lock }
+				te_prc_unlocked = yes
 			}
 			te_prc_ai_choose = yes
 		}
@@ -117,9 +118,17 @@ te_prc_set_stage = {
 	if = {
 		limit = { te_prc_controlled = yes }
 		set_variable = { name = te_prc_lock days = te_prc_lock_days }
+		remove_variable = te_prc_lifted_in_peace
 	}
 	else = {
 		set_variable = { name = te_prc_lock days = te_prc_return_days }
+		if = {
+			limit = { te_prc_great_war = no }
+			set_variable = { name = te_prc_lifted_in_peace days = te_prc_return_days }
+		}
+		else = {
+			remove_variable = te_prc_lifted_in_peace
+		}
 	}
 }
 
@@ -244,6 +253,13 @@ te_prc_end = {
 		if = {
 			limit = { te_prc_controlled = yes }
 			set_variable = { name = te_prc_lock days = te_prc_return_days }
+			if = {
+				limit = { te_prc_great_war = no }
+				set_variable = { name = te_prc_lifted_in_peace days = te_prc_return_days }
+			}
+			else = {
+				remove_variable = te_prc_lifted_in_peace
+			}
 		}
 		te_prc_drop_modifiers = yes
 		te_prc_drop_release = yes
@@ -263,6 +279,7 @@ te_prc_repair_after_civil_war = {
 	if = {
 		limit = { var:te_cw_rebels_won ?= 1 }
 		remove_variable = te_prc_lock
+		remove_variable = te_prc_lifted_in_peace
 		remove_variable = te_prc_leak_event
 		remove_variable = te_prc_ev_evade
 		remove_variable = te_prc_ev_goods

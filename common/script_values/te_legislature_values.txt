@@ -547,11 +547,24 @@ te_leg_dissolve_cost = {
 	round = yes
 }
 
-# Country scope. The legitimacy a staked bill pays if it passes: 10 at a success
-# chance of 20% or less when staked, none at 60% or more.
+# Country scope. The best chance this bill has had, so that a backer dropped for a
+# day doesn't raise the reward (te_leg_best is te_leg_refresh's).
+te_leg_best_chance = {
+	value = enactment_chance
+	if = {
+		limit = {
+			has_variable = te_leg_best
+			var:te_leg_best > enactment_chance
+		}
+		value = var:te_leg_best
+	}
+}
+
+# Country scope. The legitimacy a staked bill pays if it passes: 10 where its chance
+# has never been over 20%, none where it has been 60% or more.
 te_leg_stake_reward = {
 	value = 0.6
-	subtract = enactment_chance
+	subtract = te_leg_best_chance
 	multiply = 25
 	min = 0
 	max = 10
@@ -590,6 +603,92 @@ te_leg_stake_reward_net = {
 te_leg_stake_loss = {
 	value = te_leg_dissolve_cost
 	min = 15
+}
+
+# ---- Penalties that add up ----
+# Country scope. A second dissolution, lost stake or defied motion adds to what is left
+# of the last, up to this much in all.
+te_leg_penalty_most = 50
+
+# What is left of the last early election's cost: it fades evenly over 3 years. The vars go with a
+# revolution (te_leg_repair_after_civil_war), since the modifier does.
+te_leg_dissolved_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_leg_dissolved_amount
+			has_variable = te_leg_dissolved_month
+		}
+		add = 36
+		subtract = te_history_month_index
+		add = var:te_leg_dissolved_month
+		min = 0
+		multiply = var:te_leg_dissolved_amount
+		divide = 36
+	}
+}
+
+# What is left of the last lost stake's cost: it fades evenly over 5 years. The vars go with a
+# revolution (te_leg_repair_after_civil_war), since the modifier does.
+te_leg_lost_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_leg_lost_amount
+			has_variable = te_leg_lost_month
+		}
+		add = 60
+		subtract = te_history_month_index
+		add = var:te_leg_lost_month
+		min = 0
+		multiply = var:te_leg_lost_amount
+		divide = 60
+	}
+}
+
+# What is left of the last motion we stayed on through: it fades evenly over 3 years. The vars go with a
+# revolution (te_leg_repair_after_civil_war), since the modifier does.
+te_leg_defied_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_leg_defied_amount
+			has_variable = te_leg_defied_month
+		}
+		add = 36
+		subtract = te_history_month_index
+		add = var:te_leg_defied_month
+		min = 0
+		multiply = var:te_leg_defied_amount
+		divide = 36
+	}
+}
+
+# The new amounts in all. An election the chamber itself asked for costs little.
+te_leg_motion_election_cost = 5
+te_leg_dissolve_total = {
+	value = te_leg_dissolve_cost
+	add = te_leg_dissolved_left
+	max = te_leg_penalty_most
+	round = yes
+}
+te_leg_motion_election_total = {
+	value = te_leg_motion_election_cost
+	add = te_leg_dissolved_left
+	max = te_leg_penalty_most
+	round = yes
+}
+te_leg_lost_total = {
+	value = var:te_leg_loss
+	add = te_leg_lost_left
+	max = te_leg_penalty_most
+	round = yes
+}
+te_leg_defied_total = {
+	value = te_leg_motion_cost
+	add = te_leg_defied_left
+	max = te_leg_penalty_most
+	round = yes
 }
 
 # ---- The chamber's own events ----

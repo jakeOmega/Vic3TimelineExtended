@@ -1299,11 +1299,13 @@ colonial_empire_holds_no_territory = {
 			var:colonial_empire_colony_count ?= 0
 			var:colonial_empire_eligible_count ?= 0
 		}
-		# Every territory left is promised its independence
+		# Every territory left is promised its independence, and has its own ministers
+		# already: promising alone doesn't hold the bar up
 		AND = {
 			te_sg_runs = yes
 			has_variable = te_sg_open
 			var:te_sg_count_states ?= 0
+			var:te_sg_count_waiting ?= 0
 		}
 	}
 }
