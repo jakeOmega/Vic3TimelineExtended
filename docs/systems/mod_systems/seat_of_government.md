@@ -34,7 +34,7 @@ A new system that buys through the building, with goods it already has or a new 
 
 1. A `te_seat_<purpose>_purchase` modifier for its set, a value for the sets wanted, and a refresh effect called from `te_seat_monthly`, like the haze's.
 2. In that effect, keep the order itself: `set_variable = { name = te_seat_buys_<purpose> value = <sets wanted> }`, removed when nothing is wanted.
-3. One line in `SEAT_PURCHASES` (`scripts/generators/gen_budget_breakdown.py`): the purpose, the row, the words for the row's hover, that variable and the goods in a set. For a row of its own, also add the system to `SOURCES["expense"]` and `GROUPS`. Then run the generator.
+3. One line in `SEAT_PURCHASES` (`scripts/generators/gen_budget_breakdown.py`): the purpose, the row, the words for the row's hover, that variable and the goods in a set. For a row of its own, also add the system to `SOURCES["expense"]`, which puts it under Program Costs. Then run the generator.
 4. Its modifiers in `test_budget_breakdown.SeatOfGovernmentTest.MODIFIERS`, which fails until all three agree.
 
 ## What Others Can See
