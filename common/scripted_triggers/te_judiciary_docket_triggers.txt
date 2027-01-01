@@ -60,11 +60,14 @@ te_jud_lc_subject_gold = {
 	has_law = law_type:law_fiat_currency
 }
 
+# The mills must have private owners to claim them back. The war's end changes nothing.
 te_jud_lc_subject_seizure = {
-	always = yes
+	NOT = { has_law = law_type:law_command_economy }
+	NOT = { has_law = law_type:law_cooperative_ownership }
 }
 
 te_jud_lc_subject_schools = {
+	has_law = law_type:law_public_schools
 	OR = {
 		has_law = law_type:law_racial_segregation
 		has_law = law_type:law_minority_rights_discrimination
@@ -130,10 +133,10 @@ te_jud_lc_subject_robot = {
 	has_law = law_type:law_robot_tax
 }
 
-# The case before the court is moot (te_jud_lc_monthly, until the court rules).
-te_jud_lc_moot = {
+# What the case before the court is about is gone. A ruling still to be answered has
+# nothing left to govern, so its answers that cost something are not offered.
+te_jud_lc_subject_gone = {
 	OR = {
-		NOT = { te_jud_lc_court_hears = yes }
 		AND = {
 			var:te_jud_lc_case ?= 1
 			NOT = { te_jud_lc_subject_strike = yes }
@@ -145,6 +148,10 @@ te_jud_lc_moot = {
 		AND = {
 			var:te_jud_lc_case ?= 4
 			NOT = { te_jud_lc_subject_gold = yes }
+		}
+		AND = {
+			var:te_jud_lc_case ?= 5
+			NOT = { te_jud_lc_subject_seizure = yes }
 		}
 		AND = {
 			var:te_jud_lc_case ?= 6
@@ -182,6 +189,15 @@ te_jud_lc_moot = {
 			var:te_jud_lc_case ?= 17
 			NOT = { te_jud_lc_subject_robot = yes }
 		}
+	}
+}
+
+# The case before the court is moot: read each month until the court rules, and again
+# before an unanswered ruling is put a second time (te_jud_lc_monthly).
+te_jud_lc_moot = {
+	OR = {
+		NOT = { te_jud_lc_court_hears = yes }
+		te_jud_lc_subject_gone = yes
 	}
 }
 
