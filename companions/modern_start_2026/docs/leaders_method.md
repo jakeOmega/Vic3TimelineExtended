@@ -13,6 +13,33 @@ Wikidata entry.
 office governs; the prime minister in parliamentary republics; and the supreme or party leader where that person stands above the state. The
 other office holder leads an interest group. Parties have no leaders yet.
 
+## Titles
+
+The game takes a ruler's title from the government type, which vanilla picks by law, culture and the size of the country: a monarchy as
+big as Canada has a king or queen, a smaller one a prince, and every parliamentary republic a chancellor.
+`common/government_types/` names the offices of 2026 where that is wrong:
+
+| Countries | Vanilla's title | Title here |
+|---|---|---|
+| The 14 other realms of the British monarch | Queen, Prince, or none | Governor-General |
+| Saudi Arabia, Jordan, Bahrain, Morocco, Eswatini, Lesotho, Tonga | Emperor, Emir, Hakim, Sultan, Prince | King |
+| Kuwait, Qatar | None: vanilla has no type for a city-state monarchy outside Europe | Emir |
+| Afghanistan; the Houthis | Imam; Ayatollah | Emir; Leader |
+| Syria, South Sudan, Madagascar | General | President |
+| China, Vietnam, Laos, North Korea; Cuba; Eritrea | Chairman | General Secretary; First Secretary; President |
+| Botswana, Guyana, Suriname, Nauru, Marshall Islands, Micronesia, Switzerland, Togo, South Africa | Chancellor, Prime Minister | President |
+| Other parliamentary republics, except Germany and Austria | Chancellor | Prime Minister |
+
+- **A title follows the law.** A realm that becomes a republic, or a kingdom that loses its king, takes vanilla's title for its new laws.
+- **Names leave the title out**, or the game would say King King Charles III. `data/royal_names.csv` has the name shown, with the house or
+  family name last, as vanilla gives its own monarchs. The leaders' tables keep the old form, because templates are named after it and
+  saved games look them up.
+- **A governor-general has no children in line.** The game gives every monarchy an heir of the ruler's family. Someone of 58 made up by the
+  game waits for the post instead (`te_modern_start_governors_general`).
+- **Left as they are:** Ibrahim Traoré is a captain and shown as General, as the leaders of Mali, Niger and Guinea-Bissau rightly are.
+  Muhammad Yunus, chief adviser, is shown as Prime Minister until Bangladesh votes. The heads of the M23, the Syrian Democratic Forces, the
+  RSF, the Arakan Army and the Wa are shown as President. Malaysia's king gets an heir, where its rulers really take turns.
+
 ## What they stand for
 
 Interest group and ideology follow the party's position on Wikidata, or on Wikipedia where Wikidata has none (`wp_party`).

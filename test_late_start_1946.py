@@ -51,6 +51,8 @@ BY_HAND = (
     "localization/english/te_ecw_fifties_l_english.yml",
     "common/character_templates/te_meaf46_characters.txt",
     "common/country_definitions/zz_te_meaf46_countries.txt",
+    "common/country_definitions/zz_te_annals46_countries.txt",
+    "localization/english/te_annals46_l_english.yml",
     "localization/english/te_meaf46_l_english.yml",
     "common/character_templates/te_asia46_characters.txt",
     "common/country_definitions/te_asia46_countries.txt",

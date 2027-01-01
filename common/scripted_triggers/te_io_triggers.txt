@@ -528,6 +528,21 @@ te_io_asked_lately = {
 	has_variable = te_io_rz
 	te_io_refused_for < te_io_ask_years
 }
+# Its members refused to expel scope:te_io_subj in the last te_io_ask_years, so the AI doesn't move it
+# again: each try costs relations, which would only bring on the next. Scope: organization.
+te_io_spared_lately = {
+	has_variable = te_io_ez
+	var:te_io_es ?= scope:te_io_subj
+	te_io_spared_for < te_io_ask_years
+}
+# The country moved the expulsion before scope:te_io_o. Scope: country.
+te_io_moved_expulsion = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = {
+		has_variable = te_io_mb
+		var:te_io_mb = scope:te_io_tc
+	}
+}
 # It would leave the organization weaker (te_io_mg, the change in te_io_strength_raw).
 te_io_loosens = {
 	var:te_io_mt = 6

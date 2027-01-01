@@ -3337,12 +3337,12 @@ class TestPostureFigures(unittest.TestCase):
         effect = effect[effect.index("effect = {"):]
         tail = effect[effect.index("scope:op = 79"):]
         squashed = " ".join(tail.split())
-        self.assertIn("if = { limit = { exists = scope:op scope:op >= 11 scope:op <= 64 } hidden_effect = { "
+        self.assertIn("if = { limit = { exists = scope:op scope:op >= 11 scope:op <= 66 } hidden_effect = { "
                       "set_variable = nd_posture_click if = { limit = { has_variable = nd_posture_click } "
                       "remove_variable = nd_posture_click nd_refresh_main_rival = yes } } }", squashed)
         posture_ops = [op for op in gui_ops(read(GUI), "nd_posture_sgui") if op < 70]
         self.assertTrue(posture_ops)
-        self.assertTrue(all(11 <= op <= 64 for op in posture_ops), posture_ops)
+        self.assertTrue(all(11 <= op <= 66 for op in posture_ops), posture_ops)
 
     # ---- D12: hardening ----------------------------------------------------------
 
@@ -3445,6 +3445,27 @@ class TestPostureFigures(unittest.TestCase):
             for name in (f"nd_disp_taboo_burden_pct_at_ceiling_{direction}", "nd_disp_taboo_burden_pct",
                          f"nd_upkeep_weekly_at_ceiling_{direction}", "nd_display_upkeep_weekly"):
                 self.assertIn(f"ScriptValue('{name}')", text, (key, name))
+
+    def test_the_ceiling_steps(self):
+        """A click moves the ceiling one warhead; a shift-click 10%, at least
+        five, and never below one (owner, 2026-12-31)."""
+        from scripts.analysis.nuclear_incident_rates import RiskModel, parse_script
+        model = RiskModel()
+        model.values.update({k: v for k, _, v in parse_script(TABOO_VALUES)})
+        p = self.Posture()
+        for now, down, up, far_down, far_up in ((1, 1, 2, 1, 6), (4, 3, 5, 1, 9), (30, 29, 31, 25, 35),
+                                                (100, 99, 101, 90, 110), (300, 299, 301, 270, 330)):
+            model.values["nd_taboo_ceiling_now_value"] = str(now)
+            got = tuple(model.number(f"nd_taboo_ceiling_{name}_value", p)
+                        for name in ("lowered", "raised", "shift_lowered", "shift_raised"))
+            self.assertEqual(got, (down, up, far_down, far_up), now)
+        gui = read(GUI)
+        for op, shift in ((60, 65), (61, 66)):
+            call = "= \"[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', " \
+                   "MakeScopeValue( '(CFixedPoint)%d' ) ).End )]\""
+            self.assertIn(f"click_modifiers = {{ ondefault {call % op} onshift {call % shift} }}", squash(gui))
+        for direction, key in (("lowered", "nd_taboo_tt_ceiling_lower"), ("raised", "nd_taboo_tt_ceiling_raise")):
+            self.assertIn(f"ScriptValue('nd_taboo_ceiling_shift_{direction}_value')", loc_value(key))
 
     # ---- in figures, not words ----------------------------------------------------
 
