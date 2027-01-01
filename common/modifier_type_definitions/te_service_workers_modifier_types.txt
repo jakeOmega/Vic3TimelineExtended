@@ -1,0 +1,26 @@
+﻿# The three modifiers every interest group has, for the Service Workers (common/interest_groups/zz_te_service_workers.txt).
+interest_group_ig_te_service_workers_approval_add = {
+	decimals = 0
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_te_service_workers_pol_str_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+interest_group_ig_te_service_workers_pop_attraction_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}

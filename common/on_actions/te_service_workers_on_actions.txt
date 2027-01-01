@@ -1,0 +1,82 @@
+﻿# Service Workers (docs/systems/mod_systems/service_workers.md): log lines only, nothing here changes a game.
+# The engine asks the group's `enable` once a month, so each check waits for the second pulse under a setting.
+
+on_monthly_pulse = {
+	on_actions = { te_service_workers_check }
+}
+
+te_service_workers_check = {
+	effect = {
+		if = {
+			limit = {
+				te_service_workers_on = no
+				NOT = { has_global_variable = te_sw_checked_off }
+			}
+			if = {
+				limit = { NOT = { has_global_variable = te_sw_seen_off } }
+				set_global_variable = te_sw_seen_off
+				remove_global_variable = te_sw_seen_on
+				remove_global_variable = te_sw_checked_on
+			}
+			else = {
+				set_global_variable = te_sw_checked_off
+				if = {
+					limit = {
+						any_country = {
+							any_interest_group = { is_interest_group_type = ig_te_service_workers }
+						}
+					}
+					debug_log = "TE_SELF_CHECK BROKEN service_workers_absent the rule is off, but a country has the Service Workers group"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK OK service_workers_absent the rule is off and no country has the group"
+				}
+			}
+		}
+		if = {
+			limit = { te_service_workers_on = yes }
+			if = {
+				limit = { NOT = { has_global_variable = te_sw_seen_on } }
+				set_global_variable = te_sw_seen_on
+				remove_global_variable = te_sw_seen_off
+				remove_global_variable = te_sw_checked_off
+			}
+			else_if = {
+				limit = { NOT = { has_global_variable = te_sw_checked_on } }
+				set_global_variable = te_sw_checked_on
+				if = {
+					limit = {
+						any_country = {
+							country_has_voting_franchise = yes
+							any_interest_group = {
+								is_interest_group_type = ig_te_service_workers
+								ig_clout >= 0.01
+								has_party = yes
+							}
+						}
+					}
+					debug_log = "TE_SELF_CHECK OK service_workers_present the group has clout and a party somewhere with a vote"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN service_workers_present no country with a vote has the group with 1% of the clout and a party: the lines TE_SERVICE_WORKERS say what it has"
+				}
+			}
+			# Every month while the rule is on. The party's votes have a line of their own: one the engine can't write is dropped.
+			every_country = {
+				limit = {
+					country_has_voting_franchise = yes
+					country_rank >= rank_value:major_power
+				}
+				random_interest_group = {
+					limit = { is_interest_group_type = ig_te_service_workers }
+					debug_log = "TE_SERVICE_WORKERS [THIS.GetInterestGroup.GetCountry.GetTagName] clout=[THIS.GetInterestGroup.GetClout|%1] people=[THIS.GetInterestGroup.GetPopulation|D]"
+					if = {
+						limit = { has_party = yes }
+						debug_log = "TE_SERVICE_WORKERS [THIS.GetInterestGroup.GetCountry.GetTagName] party=[THIS.GetInterestGroup.GetParty.GetNameNoFormatting]"
+						debug_log = "TE_SERVICE_WORKERS [THIS.GetInterestGroup.GetCountry.GetTagName] votes of its party=[THIS.GetInterestGroup.GetParty.GetCurrentPollVotingPowerShare|%1]"
+					}
+				}
+			}
+		}
+	}
+}

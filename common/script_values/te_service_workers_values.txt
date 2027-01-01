@@ -1,0 +1,16 @@
+﻿# What draws people to the Service Workers (common/interest_groups/zz_te_service_workers.txt). First guesses, none seen in a
+# game. For scale: the Trade Unions draw a laborer off the farms with 150 and a clerk with about 65, and the Petite
+# Bourgeoisie a clerk with about 115.
+
+# Laborers, machinists and clerks in shops, offices, tourism, the arts, trade centers and company offices.
+te_sw_attraction_service_jobs = 150
+
+# The same people anywhere else off the farms, out of work included: small firms, and those no union has reached.
+te_sw_attraction_small_firms = 40
+
+# What is left of the pull where unions are free to organize, where they are organized from above, where they bargain for a
+# whole industry, and where councils run the works.
+te_sw_attraction_free_unions = 0.9
+te_sw_attraction_state_unions = 0.7
+te_sw_attraction_sectoral_bargaining = 0.6
+te_sw_attraction_factory_councils = 0.5

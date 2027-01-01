@@ -1,0 +1,7 @@
+﻿# Service Workers, the ninth interest group (docs/systems/mod_systems/service_workers.md).
+
+# THE SWITCH for the group, the Service Workers game rule (te_service_workers_rule), off by default. Written against the
+# enabled setting, so that a game begun before the rule existed plays as it did. Nothing else reads the rule.
+te_service_workers_on = {
+	has_game_rule = te_service_workers_enabled
+}

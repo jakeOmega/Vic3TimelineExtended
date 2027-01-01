@@ -1,0 +1,17 @@
+# Every group of Germany, France and Poland: clout, people, party, and the votes its party is polling.
+debug_log = "QA ran: sw_list"
+every_country = {
+	limit = { OR = { this = c:GER this = c:FRA this = c:POL } }
+	if = {
+		limit = { in_election_campaign = yes }
+		debug_log = "QA SW [THIS.GetCountry.GetTagName] is in a campaign"
+	}
+	every_interest_group = {
+		debug_log = "QA SW [THIS.GetInterestGroup.GetCountry.GetTagName] [THIS.GetInterestGroup.GetNameNoFormatting] clout=[THIS.GetInterestGroup.GetClout|%1] people=[THIS.GetInterestGroup.GetPopulation|D]"
+		if = {
+			limit = { has_party = yes }
+			debug_log = "QA SW [THIS.GetInterestGroup.GetCountry.GetTagName] [THIS.GetInterestGroup.GetNameNoFormatting] is in [THIS.GetInterestGroup.GetParty.GetNameNoFormatting]"
+			debug_log = "QA SW [THIS.GetInterestGroup.GetCountry.GetTagName] [THIS.GetInterestGroup.GetNameNoFormatting] votes of its party=[THIS.GetInterestGroup.GetParty.GetCurrentPollVotingPowerShare|%1]"
+		}
+	}
+}

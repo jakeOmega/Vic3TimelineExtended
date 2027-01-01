@@ -1,0 +1,9 @@
+﻿### The Service Workers' text icon, borrowed (common/interest_groups/zz_te_service_workers.txt)
+texticon = {
+	icon = te_service_workers
+	iconsize = {
+		texture = "gfx/interface/icons/ig_icons/politically_unaligned_30.dds"
+		offset = { 0 7 }
+		fontsize = 22
+	}
+}

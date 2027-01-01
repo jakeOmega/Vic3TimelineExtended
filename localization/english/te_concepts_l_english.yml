@@ -2136,6 +2136,7 @@
  ig_approval_negative_modifier_desc:0 "This [concept_interest_group] disapproves of the government's recent policy decision."
  ig_approval_positive_modifier_desc:0 "This [concept_interest_group] approves of the government's recent policy decision."
  ig_approval_very_negative_modifier_desc:0 "This [concept_interest_group] is outraged by the government's recent policy decision."
+ ig_te_service_workers_desc:0 "People who work in shops, offices, kitchens and small firms, where the unions have few members. They want fair pay and decent hours, and have no one yet to bargain for them."
  immigration_integrate_modifier:0 "Integration Programs"
  immigration_integrate_modifier_desc:0 "Government-funded programs help new arrivals learn the language, find work, and assimilate into society."
  immigration_restrict_modifier:0 "Immigration Restricted"
