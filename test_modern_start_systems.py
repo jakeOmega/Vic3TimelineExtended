@@ -44,6 +44,10 @@ class ModernStartSystemsTest(unittest.TestCase):
         outside = block(self.records, "te_modern_start_un_records").split("set_variable = un_member_modifier_on")[0]
         self.assertFalse(five & set(re.findall(r"c:(\w+)", outside)))
 
+    def test_the_food_reserve_stands(self):
+        self.assertIn("set_global_variable = un_inst_food_reserve", block(self.effects, "te_modern_start_seed_un"))
+        self.assertIn("has_global_variable = un_inst_food_reserve", read(REPO / "common/scripted_triggers/un_economy_triggers.txt"))
+
     def test_outsiders_carry_the_main_mods_mark(self):
         mark = "un_unrecognized_government"
         self.assertIn(mark, block(read(REPO / "common/scripted_triggers/un_membership_triggers.txt"), "un_government_unrecognized"))
@@ -114,6 +118,11 @@ class ModernStartSystemsTest(unittest.TestCase):
                     self.assertIn(far, rows[near], f"{near} can't pass {tag}'s goods on to {far}")
         treaties = read(MOD / "common/history/treaties/te_modern_start_treaties_transit.txt")
         self.assertEqual(sum(map(len, rows.values())), treaties.count("article = transit_rights"))
+
+    def test_players_see_the_security_council_from_the_first_day(self):
+        self.assertIn("set_variable = un_permanent_member_modifier_on", self.effects)
+        self.assertRegex(block(self.effects, "te_modern_start_systems_opening"),
+                         r"limit = \{ te_united_nations_on = yes \}\s+un_p5_display_refresh = yes")
 
     def test_the_three_canals_are_open(self):
         """An artificial strait opens only with its building, and only its owner may hold the land on both sides."""

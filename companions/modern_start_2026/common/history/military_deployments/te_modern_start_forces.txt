@@ -1,7 +1,6 @@
-﻿# The armies of the wars under way start the campaign mobilized and at the front, as vanilla starts Mexico's in Texas
+﻿# The armies of Russia and Ukraine start the campaign mobilized and at the front, as vanilla starts Mexico's in Texas. Sudan's two follow
+# on January 2 (te_modern_start_forces.1): their war has two fronts, and the longer one can't be told yet here
 MILITARY_DEPLOYMENTS = {
-	te_modern_start_to_front = { TAG = RUS }
-	te_modern_start_to_front = { TAG = UKR }
-	te_modern_start_to_front = { TAG = SUD }
-	te_modern_start_to_front = { TAG = RSF }
+	te_modern_start_to_front = { TAG = RUS HOW = teleport_to_front }
+	te_modern_start_to_front = { TAG = UKR HOW = teleport_to_front }
 }

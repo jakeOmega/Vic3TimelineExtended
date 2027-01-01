@@ -29,6 +29,34 @@ class RarelyUsedSystems(unittest.TestCase):
         article = flat("common/treaty_articles/117_nuclear_arms_limitation.txt")
         self.assertIn("NOT = { has_variable = nd_treaty_ceiling }", block(article, "evaluation_chance"))
 
+    def test_a_large_arsenal_is_not_cut_for_a_small_one(self):
+        values = flat("common/script_values/nuclear_taboo_values.txt")
+        number = {k: float(v) for k, v in re.findall(r"(nd_taboo_arms_ai_\w+) = (-?[\d.]+)", values)}
+
+        def score(ours, theirs, rival=False):
+            weighed = theirs * (number["nd_taboo_arms_ai_rival_factor"] if rival else 1)
+            share = weighed / (ours * number["nd_taboo_arms_ai_peer_share"])
+            return max(0, 1 - share) * number["nd_taboo_arms_ai_lopsided_weight"]
+
+        most = (number["nd_taboo_arms_ai_base"] + number["nd_taboo_arms_ai_burden_weight"]
+                + 50 * number["nd_taboo_arms_ai_taboo_weight"])
+        self.assertLess(most + score(123, 8), 0)  # the United States and Britain, 2026
+        self.assertEqual(score(123, 62), 0)
+        self.assertEqual(score(123, 31, rival=True), 0)
+        article = block(flat("common/treaty_articles/117_nuclear_arms_limitation.txt"), "inherent_accept_score")
+        self.assertIn("value = nd_taboo_ai_arms_lopsided_value", article)
+        self.assertIn("value = nd_taboo_ai_arms_again_value", article)
+        again = block(values, "nd_taboo_ai_arms_again_value")
+        self.assertIn("scope:article.input_quantity < var:nd_treaty_ceiling", again)
+        self.assertIn("nd_taboo_arms_other_party_is_ai = yes } value = nd_taboo_arms_ai_again }", again)
+        self.assertLessEqual(number["nd_taboo_arms_ai_again"], -1000)
+        self.assertLess(score(123, 8) * number["nd_taboo_arms_ai_between_ais"], -800)
+        whole = flat("common/treaty_articles/117_nuclear_arms_limitation.txt")
+        self.assertIn("limit = { has_variable = nd_treaty_ceiling } min = var:nd_treaty_ceiling",
+                      block(whole, "quantity_input_value"))
+        lopsided = block(values, "nd_taboo_ai_arms_lopsided_value")
+        self.assertIn("limit = { nd_taboo_arms_cut_value > 0 }", lopsided)
+
     def test_a_mandated_ai_turns_to_its_war(self):
         create = block(flat("common/scripted_effects/un_mandate_effects.txt"), "un_mandate_create")
         self.assertLess(create.index("name = un_mandate_current"), create.index("set_strategy = ai_strategy_un_mandate"))
@@ -42,6 +70,16 @@ class RarelyUsedSystems(unittest.TestCase):
             self.assertIn("is_in_government = yes is_powerful = yes", will, law)
             group = will[will.index("any_interest_group"):]
             self.assertEqual(re.findall(r"ideology:ideology_(\w+)", group), ideologies, law)
+
+    def test_the_ai_pledges_any_grain_the_food_reserve_can_draw(self):
+        values = flat("common/script_values/un_economy_values.txt")
+        pledge = block(values, "un_food_reserve_pledge_ai_chance")
+        self.assertIn("limit = { un_food_reserve_holds_grain = yes } add = 25", pledge)
+        self.assertIn("un_fr_ai_needs_grain = { PRICE = 0.25 } } add = -50", pledge)
+        self.assertIn("un_fr_ai_needs_grain = { PRICE = 0.5 } } add = 40",
+                      block(values, "un_food_reserve_withdraw_ai_chance"))
+        needs = block(flat("common/scripted_triggers/un_economy_triggers.txt"), "un_fr_ai_needs_grain")
+        self.assertIn("any_scope_state = { has_famine = yes }", needs)
 
     def test_crackdowns_end_when_the_law_no_longer_discriminates(self):
         buttons = flat("common/scripted_buttons/civil_rights_buttons.txt")

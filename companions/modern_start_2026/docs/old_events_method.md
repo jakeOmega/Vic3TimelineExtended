@@ -14,12 +14,13 @@ stay.
 |---|---|---|
 | Set the flag vanilla sets once the story is over | `common/history/extra_history.txt`, `te_modern_start_old_business` | The first choice, where there is a flag |
 | Close a pool of dated events | `common/on_actions/zz_te_modern_start_on_actions.txt` | The whole pool is about the 19th century |
-| Replace a journal entry with one that never opens | `common/journal_entries/te_modern_start_retired_entries.txt` | It has no flag, or countries founded later would miss the flag |
+| Replace a journal entry with one that never opens | `common/journal_entries/te_modern_start_retired_entries.txt`, or `zz_te_modern_start_entries_read_last.txt` where the main mod replaces it too | It has no flag, or countries founded later would miss the flag |
 | Replace an event with one that never fires | `events/00_te_modern_start_retired_events.txt` | Nothing else closes it. Each logs a "Duplicated event ID" line |
 
 `add_journal_entry` ignores the conditions of a replaced entry, so an entry that an event adds is closed at the event.
 
-A country founded or freed during play has no flags from history. `te_modern_start_new_country` gives it them in its first month.
+A country founded or freed during play has no flags from history. `te_modern_start_new_country` gives it them in its first month, and investors as careful
+as everyone's by then (`te_modern_start_thrift`).
 
 ## Lines in the load log
 
@@ -40,6 +41,7 @@ As a new game loads, giving a country its laws runs what each law does when it p
 | Stamp Out Monarchism | 142 republics | A mark around the law. A republic that throws out a king in play still gets it |
 | Divided Monarchists (France), the search for a king (Spain) | 2 | Each country holds the law of monarchy for a moment as the game loads. The law now does this only after the first day (`common/laws/te_modern_start_monarchy.txt`) |
 | What kind of language reform? | China, Laos, Vietnam | History says which |
+| A ten-year campaign against religion | China, Vietnam, North Korea | State Atheism starts it. Taken away as the campaign opens |
 | The caudillos' views and +50% strength for the army | 17 in Latin America | Taken away as the campaign opens, with the Tsarist views of Russia's army |
 
 The marks are written by `tools/build_nations.py`. `modern_start_settled_revolutions` and `modern_start_no_old_kings` check them,

@@ -11,7 +11,9 @@ te_modern_start_leanings_fade = {
 			change_variable = { name = te_modern_start_leaning multiply = 0.93 }
 			change_variable = { name = te_modern_start_leaning add = 1 }
 		}
-		else = {
+		# The rebels of an American civil war are a country of their own until it ends
+		else_if = {
+			limit = { owner = { is_revolutionary = no } }
 			remove_variable = te_modern_start_leaning
 		}
 	}

@@ -130,11 +130,15 @@ te_modern_start_embargo_keep = {
 				aggressive_diplomatic_plays_permitted = yes
 				country_has_isolationism_or_sakoku = no
 				NOT = { is_in_same_power_bloc = c:$TARGET$ }
+				NOT = { has_war_with = c:$TARGET$ }
+				NOT = { is_subject_of = c:$TARGET$ }
 			}
 			c:$TARGET$ ?= {
 				is_junior_in_customs_union = no
 				aggressive_diplomatic_plays_permitted = yes
 				country_has_isolationism_or_sakoku = no
+				NOT = { has_treaty_port_in_market = c:$MAKER$.market }
+				NOT = { is_subject_of = c:$MAKER$ }
 				NOR = {
 					has_treaty_trade_privilege_with = { TARGET = c:$MAKER$ }
 					has_treaty_foreign_investment_rights_with = { TARGET = c:$MAKER$ }
@@ -143,6 +147,11 @@ te_modern_start_embargo_keep = {
 		}
 		c:$MAKER$ = {
 			create_diplomatic_pact = { country = c:$TARGET$ type = embargo }
+			# One for the one embargo each maker has here: a second copy would add to the first
+			if = {
+				limit = { has_modifier = te_modern_start_sanctions_upkeep }
+				remove_modifier = te_modern_start_sanctions_upkeep
+			}
 			add_modifier = { name = te_modern_start_sanctions_upkeep days = 730 }
 		}
 		debug_log = "TE_MODERN_START embargo put back: $MAKER$ on $TARGET$"

@@ -1,0 +1,88 @@
+﻿# Scope: a country. Its war support in steps of 5, rounded down, the lowest if it fights several wars; -1 at peace
+te_modern_start_war_support = {
+	value = -1
+	if = {
+		limit = { is_at_war = yes }
+		add = 1
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 5 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 10 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 15 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 20 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 25 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 30 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 35 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 40 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 45 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 50 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 55 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 60 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 65 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 70 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 75 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 80 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 85 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 90 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 95 } }
+			add = 5
+		}
+		if = {
+			limit = { te_modern_start_war_support_from = { LEVEL = 100 } }
+			add = 5
+		}
+	}
+}

@@ -11,11 +11,15 @@ on_monthly_pulse = {
 	}
 }
 
-# Expected living standards: set once the first figures exist, and again in July, as the opening months still swing
+# Expected living standards: set once the first figures exist, and again in July, as the opening months still swing. A country founded,
+# freed or risen in revolt later has its own set in its first month, or it would expect what people did in 1836
 te_modern_start_expectations = {
 	trigger = {
 		game_date >= 2026.2.1
-		game_date < 2026.9.1
+		OR = {
+			game_date < 2026.9.1
+			NOT = { has_variable = te_modern_start_expectations_set }
+		}
 		average_sol > 0
 	}
 	effect = {

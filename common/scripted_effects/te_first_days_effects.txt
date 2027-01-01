@@ -167,6 +167,8 @@ te_first_days_late_world = {
 
 # ROOT and scope: country. Two and ten days in.
 te_first_days_country = {
+	# The airport and highway subsidies Interventionism and Command Economy force.
+	te_law_subsidies_monthly = yes
 	# The judiciary's first score and its effects.
 	if = {
 		limit = { NOT = { has_variable = te_jud_seeded } }

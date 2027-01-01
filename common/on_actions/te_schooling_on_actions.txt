@@ -40,7 +40,8 @@ te_edu_law_activated = {
 # Root = Country. The second chance: an amendment offered under this law and
 # not on it, refused or since repealed, is asked for again at 2.5% a year. Each
 # waits on the petitions' shared window (te_ap_window_open), five years after
-# the last petition or offer.
+# the last petition or offer. A start set after these questions were settled can
+# hold back these three alone with te_edu_again_waits (the 2026 start's schools).
 on_yearly_pulse_country = {
 	on_actions = {
 		te_edu_again_tuition_free
@@ -53,6 +54,7 @@ te_edu_again_tuition_free = {
 	trigger = {
 		has_variable = te_edu_offered_tuition_free
 		te_ap_window_open = yes
+		NOT = { has_variable = te_edu_again_waits } # REVIEWED 2027-01-01: set by companions/modern_start_2026 (te_modern_start_schools.txt)
 	}
 	random_events = {
 		975 = 0
@@ -64,6 +66,7 @@ te_edu_again_guaranteed_places = {
 	trigger = {
 		has_variable = te_edu_offered_guaranteed_places
 		te_ap_window_open = yes
+		NOT = { has_variable = te_edu_again_waits } # REVIEWED 2027-01-01: set by companions/modern_start_2026 (te_modern_start_schools.txt)
 	}
 	random_events = {
 		975 = 0
@@ -75,6 +78,7 @@ te_edu_again_adult_education = {
 	trigger = {
 		has_variable = te_edu_offered_adult_education
 		te_ap_window_open = yes
+		NOT = { has_variable = te_edu_again_waits } # REVIEWED 2027-01-01: set by companions/modern_start_2026 (te_modern_start_schools.txt)
 	}
 	random_events = {
 		975 = 0

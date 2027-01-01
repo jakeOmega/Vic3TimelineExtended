@@ -215,11 +215,15 @@ def embargo_keep(pairs: list[tuple[str, str]]) -> list[str]:
         "\t\t\t\taggressive_diplomatic_plays_permitted = yes",
         "\t\t\t\tcountry_has_isolationism_or_sakoku = no",
         "\t\t\t\tNOT = { is_in_same_power_bloc = c:$TARGET$ }",
+        "\t\t\t\tNOT = { has_war_with = c:$TARGET$ }",
+        "\t\t\t\tNOT = { is_subject_of = c:$TARGET$ }",
         "\t\t\t}",
         "\t\t\tc:$TARGET$ ?= {",
         "\t\t\t\tis_junior_in_customs_union = no",
         "\t\t\t\taggressive_diplomatic_plays_permitted = yes",
         "\t\t\t\tcountry_has_isolationism_or_sakoku = no",
+        "\t\t\t\tNOT = { has_treaty_port_in_market = c:$MAKER$.market }",
+        "\t\t\t\tNOT = { is_subject_of = c:$MAKER$ }",
         "\t\t\t\tNOR = {",
         "\t\t\t\t\thas_treaty_trade_privilege_with = { TARGET = c:$MAKER$ }",
         "\t\t\t\t\thas_treaty_foreign_investment_rights_with = { TARGET = c:$MAKER$ }",
@@ -228,6 +232,11 @@ def embargo_keep(pairs: list[tuple[str, str]]) -> list[str]:
         "\t\t}",
         "\t\tc:$MAKER$ = {",
         "\t\t\tcreate_diplomatic_pact = { country = c:$TARGET$ type = embargo }",
+        "\t\t\t# One for the one embargo each maker has here: a second copy would add to the first",
+        "\t\t\tif = {",
+        "\t\t\t\tlimit = { has_modifier = te_modern_start_sanctions_upkeep }",
+        "\t\t\t\tremove_modifier = te_modern_start_sanctions_upkeep",
+        "\t\t\t}",
         "\t\t\tadd_modifier = { name = te_modern_start_sanctions_upkeep days = 730 }",
         "\t\t}",
         '\t\tdebug_log = "TE_MODERN_START embargo put back: $MAKER$ on $TARGET$"',
@@ -250,11 +259,25 @@ def embargo_trigger() -> str:
         lines += [f"\t\t\t\tc:{target} ?= scope:target_country" for target in targets]
         lines += ["\t\t\t}", "\t\t}"]
     ((_, main),) = re.findall(r"^(te_sx_stands = \{\n\tOR = \{\n)(.*?^\t\}\n\}\n)", MAIN_TRIGGERS.read_text(encoding="utf-8-sig"), re.M | re.S)
+    (may_deal,) = re.findall(r"^te_sx_may_deal = \{\n(.*?)^\}", MAIN_TRIGGERS.read_text(encoding="utf-8-sig"), re.M | re.S)
+    if len(re.findall(r"te_sx_sanctions", may_deal)) != 2 or may_deal.count("\n") != 2:
+        raise ValueError("the main mod's te_sx_may_deal has changed: copy the change into embargo_trigger")
     return "\n".join([
         *lines, "\t}", "}", "",
         "# The main mod's (te_sanctions_triggers.txt), with the first line of the OR added: such an embargo stands as sanctions do, without",
         "# relevance or bad relations, and the AI doesn't end it. It costs its full influence and is not on record as sanctions",
         "te_sx_stands = {", "\tOR = {", "\t\tte_modern_start_embargo_stands = yes", main,
+        "# The main mod's too, asked by its versions of investment rights and trade privileges (common/treaty_articles/134_ordinary_deals.txt):",
+        "# the embargoes without a cause keep both out as sanctions do. The game ends an embargo when its maker gets investment rights from",
+        "# the target, and in the twenty-third test game Germany and Russia signed such a treaty. A player ends the embargo first",
+        "te_sx_may_deal = {",
+        *(line for ours, other in re.findall(r"^\tscope:(\w+) = \{ NOT = \{ te_sx_sanctions = \{ ON = scope:(\w+) \} \} \}$", may_deal, re.M) for line in (
+            f"\tscope:{ours} = {{",
+            f"\t\tNOT = {{ te_sx_sanctions = {{ ON = scope:{other} }} }}",
+            f"\t\tNOT = {{ te_modern_start_sanctions_on = {{ OTHER = scope:{other} }} }}",
+            "\t}",
+        )),
+        "}", "",
     ])
 
 
