@@ -66,8 +66,8 @@ members.
   added to the main mod for this). Pakistan and Israel use them from their first day. A broadcasting standard adopted in play pays and costs as usual.
 - **Members.** Those of the telegraph convention of 1932 and of the Postal Union in the 1940s that are on the map, colonies with a seat of their own included (India, the Dutch
   East Indies, Indochina, Morocco, Tunisia, Southern Rhodesia). Rule 9 admits any subject for that reason.
-- **Simplified:** occupied Germany, Japan and Korea sit, though the conference of 1947 kept Germany and Japan out, because their railways and wires kept the standards. Franco's Spain
-  sits too. The Soviet Union, Spain and India ran on wider gauges than the one they share here.
+- **Simplified:** occupied Germany, Japan and Korea sit, though the Postal Union had suspended them by 1948, because their railways and wires kept the standards. Franco's Spain
+  sits too: it was in the convention in January 1946, and shut out only in 1947. The Soviet Union, Spain and India ran on wider gauges than the one they share here.
 - **Size of it.** Three standards among nearly the whole world's economy give about 2.7 times 2%: 5% more infrastructure and trade capacity for every member, so for
   nearly everyone alike.
 
@@ -107,6 +107,10 @@ Read on December 31, 2026 and January 1, 2027:
 - [Statute of the Council of Europe](https://hrlibrary.umn.edu/euro/ets1.html), [how it was settled](https://70.coe.int/1949-statute-of-the-council-of-europe-is-signed-in-london-en.html),
   [its members](https://en.wikipedia.org/wiki/Member_states_of_the_Council_of_Europe) and
   [Bevin in the Commons, November 17, 1949](https://api.parliament.uk/historic-hansard/commons/1949/nov/17/foreign-affairs)
-- The standards bodies and every kind of organization that was weighed: [Organizations for the 1946 start](https://claude.ai/artifact/AV9NZPUVTTam9EDUFcPgFb), with its links
+- [The Telegraph Union](https://en.wikipedia.org/wiki/International_Telecommunication_Union),
+  [the convention of 1932](https://jusmundi.com/en/document/pdf/treaty/en-international-telecommunication-convention-1932-international-telecommunication-convention-1932-friday-9th-december-1932) (who belonged),
+  [the Postal Union in the UN yearbook](https://cdn.un.org/unyearbook/yun/chapter_pdf/1947-48YUN/1947-48_P2_SEC7.pdf),
+  [the railways' technical unity](https://uic.org/timelines/announcement/1882-conference-for-the-technical-unity-of-railways/),
+  [the meridian conference](https://en.wikipedia.org/wiki/International_Meridian_Conference) and [the television systems of 1951](https://en.wikipedia.org/wiki/625_lines)
 
-From memory: that the assembly met in Strasbourg's university and sat by the alphabet, Nunn May's arrest and the old date of each society before 1916, which changes nothing in the game. The people in the flavor texts are invented.
+From memory: Gerke's part in the code, that the assembly met in Strasbourg's university and sat by the alphabet, Nunn May's arrest and the old date of each society before 1916, which changes nothing in the game. The people in the flavor texts are invented.
