@@ -275,6 +275,102 @@
   "en": "This movement wants its faith's place in the law: an established church, religious schools and, at its furthest, government by the faith. It speaks for the faithful across borders, abroad as well as at home.",
   "de": "Diese Bewegung will ihrem Glauben einen Platz im Recht sichern: eine Staatskirche, religiöse Schulen und, im äußersten Fall, die Herrschaft des Glaubens. Sie spricht für die Gläubigen über Grenzen hinweg, im Ausland ebenso wie im Inland."
  },
+ "ideology_te_qu_1_no": {
+  "en": "Master and Servant",
+  "de": "Herr und Knecht"
+ },
+ "ideology_te_qu_1_no_desc": {
+  "en": "The Church has said that slavery is no sin in itself, and asks only that masters be just.",
+  "de": "Die Kirche hat gesagt, dass die Sklaverei an sich keine Sünde ist, und verlangt nur, dass die Herren gerecht seien."
+ },
+ "ideology_te_qu_1_yes": {
+  "en": "Abolitionist Faith",
+  "de": "Abolitionistischer Glaube"
+ },
+ "ideology_te_qu_1_yes_desc": {
+  "en": "The Church has said that slavery is a sin, and the faithful want it ended.",
+  "de": "Die Kirche hat gesagt, dass die Sklaverei eine Sünde ist, und die Gläubigen wollen ihr Ende."
+ },
+ "ideology_te_qu_2_no": {
+  "en": "Throne and Altar",
+  "de": "Thron und Altar"
+ },
+ "ideology_te_qu_2_no_desc": {
+  "en": "The Church has said that no state can be separate from it, and the faithful hold governments to that.",
+  "de": "Die Kirche hat gesagt, dass kein Staat von ihr getrennt sein kann, und die Gläubigen nehmen die Regierungen darauf in die Pflicht."
+ },
+ "ideology_te_qu_2_yes": {
+  "en": "A Free Church",
+  "de": "Eine freie Kirche"
+ },
+ "ideology_te_qu_2_yes_desc": {
+  "en": "The Church has said that a state can be separate from it, and asks only to be left free.",
+  "de": "Die Kirche hat gesagt, dass ein Staat von ihr getrennt sein kann, und verlangt nur, frei gelassen zu werden."
+ },
+ "ideology_te_qu_3_no": {
+  "en": "Charity Alone",
+  "de": "Allein die Nächstenliebe"
+ },
+ "ideology_te_qu_3_no_desc": {
+  "en": "The Church has said that the poor are owed charity and not rights, and leaves wages to those who pay them.",
+  "de": "Die Kirche hat gesagt, dass den Armen Wohltätigkeit zusteht und keine Rechte, und überlässt die Löhne denen, die sie zahlen."
+ },
+ "ideology_te_qu_3_yes": {
+  "en": "Social Catholicism",
+  "de": "Sozialkatholizismus"
+ },
+ "ideology_te_qu_3_yes_desc": {
+  "en": "The Church has said that workers have rights it defends, and the faithful have taken up their cause.",
+  "de": "Die Kirche hat gesagt, dass Arbeiter Rechte haben, die sie verteidigt, und die Gläubigen haben sich ihrer Sache angenommen."
+ },
+ "ideology_te_qu_4_no": {
+  "en": "Be Fruitful",
+  "de": "Seid fruchtbar"
+ },
+ "ideology_te_qu_4_no_desc": {
+  "en": "The Church has said that no couple may plan its family, and the faithful fight whoever helps them to.",
+  "de": "Die Kirche hat gesagt, dass kein Paar seine Familie planen darf, und die Gläubigen bekämpfen jeden, der dabei hilft."
+ },
+ "ideology_te_qu_4_yes": {
+  "en": "Responsible Parenthood",
+  "de": "Verantwortete Elternschaft"
+ },
+ "ideology_te_qu_4_yes_desc": {
+  "en": "The Church has said that a couple may plan its family.",
+  "de": "Die Kirche hat gesagt, dass ein Paar seine Familie planen darf."
+ },
+ "ideology_te_qu_5_no": {
+  "en": "No Just Nuclear War",
+  "de": "Kein gerechter Nuklearkrieg"
+ },
+ "ideology_te_qu_5_no_desc": {
+  "en": "The Church has said that a nuclear war can never be just, and the faithful ask for humane rules in every other.",
+  "de": "Die Kirche hat gesagt, dass ein Nuklearkrieg niemals gerecht sein kann, und die Gläubigen verlangen in jedem anderen Krieg menschliche Regeln."
+ },
+ "ideology_te_qu_5_yes": {
+  "en": "Just Deterrence",
+  "de": "Gerechte Abschreckung"
+ },
+ "ideology_te_qu_5_yes_desc": {
+  "en": "The Church has said that even a nuclear war can be just, if it defends the innocent.",
+  "de": "Die Kirche hat gesagt, dass sogar ein Nuklearkrieg gerecht sein kann, wenn er die Unschuldigen verteidigt."
+ },
+ "ideology_te_qu_6_no": {
+  "en": "The Body as Given",
+  "de": "Der Leib, wie er gegeben ist"
+ },
+ "ideology_te_qu_6_no_desc": {
+  "en": "The Church has said that nobody may remake the body they were given, except to heal it.",
+  "de": "Die Kirche hat gesagt, dass niemand den Leib umgestalten darf, der ihm gegeben wurde, außer um ihn zu heilen."
+ },
+ "ideology_te_qu_6_yes": {
+  "en": "A Body to Tend",
+  "de": "Ein Leib, den man pflegt"
+ },
+ "ideology_te_qu_6_yes_desc": {
+  "en": "The Church has said that people may remake the body they were given.",
+  "de": "Die Kirche hat gesagt, dass die Menschen den Leib umgestalten dürfen, der ihnen gegeben wurde."
+ },
  "ideology_technocratic_movement_desc": {
   "en": "This movement wants the state run by experts: engineers, scientists and career officials chosen for what they know. It opposes rule by monarchs, by elites and by elections.",
   "de": "Diese Bewegung will, dass Experten den Staat führen: Ingenieure, Wissenschaftler und Berufsbeamte, ausgewählt nach ihrem Wissen. Sie lehnt die Herrschaft von Monarchen, von Eliten und von Wahlen ab."

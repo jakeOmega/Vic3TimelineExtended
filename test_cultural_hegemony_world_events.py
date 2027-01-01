@@ -358,6 +358,11 @@ class GreeceTests(unittest.TestCase):
         self.assertIn("set_variable = { name = ch_we_games_bid value = 0 }", enter)
         self.assertIn("ScriptValue('te_we_games_cost')", loc()["te_we_games_building"])
 
+    def test_the_host_buys_nothing_while_the_rule_is_off(self):
+        now = " ".join(block(read(VALUES), "ch_we_sets_now").split())
+        self.assertRegex(now, r"value = 0 if = \{ limit = \{ te_cultural_hegemony_on = yes \} add = ch_we_fair_sets")
+        self.assertEqual(now.count("add = ch_we_"), 3)
+
     def test_the_seat_of_government_buys_the_set_the_price_reads(self):
         """1,000 at base: what the method's lines times the purchases come to (owner, 2026-12-31: goods, not GDP)."""
         method = read(ROOT / "common/production_methods/te_seat_of_government_pms.txt")

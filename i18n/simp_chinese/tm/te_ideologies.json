@@ -275,6 +275,102 @@
   "en": "This movement wants its faith's place in the law: an established church, religious schools and, at its furthest, government by the faith. It speaks for the faithful across borders, abroad as well as at home.",
   "zh": "这场运动希望让其信仰在法律中占有一席之地：设立国教、开办教会学校，最极端时甚至由信仰来执掌政府。它代表跨越国界的信徒发声，无论国内还是海外。"
  },
+ "ideology_te_qu_1_no": {
+  "en": "Master and Servant",
+  "zh": "主与仆"
+ },
+ "ideology_te_qu_1_no_desc": {
+  "en": "The Church has said that slavery is no sin in itself, and asks only that masters be just.",
+  "zh": "教会曾说，奴隶制本身并非罪过，只要求主人公正。"
+ },
+ "ideology_te_qu_1_yes": {
+  "en": "Abolitionist Faith",
+  "zh": "废奴信仰"
+ },
+ "ideology_te_qu_1_yes_desc": {
+  "en": "The Church has said that slavery is a sin, and the faithful want it ended.",
+  "zh": "教会曾说奴隶制是罪，信众希望终结它。"
+ },
+ "ideology_te_qu_2_no": {
+  "en": "Throne and Altar",
+  "zh": "王权与祭坛"
+ },
+ "ideology_te_qu_2_no_desc": {
+  "en": "The Church has said that no state can be separate from it, and the faithful hold governments to that.",
+  "zh": "教会曾说任何国家都不能与它分离，信众也要求政府恪守这一点。"
+ },
+ "ideology_te_qu_2_yes": {
+  "en": "A Free Church",
+  "zh": "自由的教会"
+ },
+ "ideology_te_qu_2_yes_desc": {
+  "en": "The Church has said that a state can be separate from it, and asks only to be left free.",
+  "zh": "教会曾说国家可以与它分离，只要求保有自由。"
+ },
+ "ideology_te_qu_3_no": {
+  "en": "Charity Alone",
+  "zh": "唯有慈善"
+ },
+ "ideology_te_qu_3_no_desc": {
+  "en": "The Church has said that the poor are owed charity and not rights, and leaves wages to those who pay them.",
+  "zh": "教会曾说，穷人应得的是慈善而非权利，工资则由付钱的人决定。"
+ },
+ "ideology_te_qu_3_yes": {
+  "en": "Social Catholicism",
+  "zh": "社会天主教"
+ },
+ "ideology_te_qu_3_yes_desc": {
+  "en": "The Church has said that workers have rights it defends, and the faithful have taken up their cause.",
+  "zh": "教会曾说工人享有它所捍卫的权利，信众已经接过了工人的事业。"
+ },
+ "ideology_te_qu_4_no": {
+  "en": "Be Fruitful",
+  "zh": "生养众多"
+ },
+ "ideology_te_qu_4_no_desc": {
+  "en": "The Church has said that no couple may plan its family, and the faithful fight whoever helps them to.",
+  "zh": "教会曾说任何夫妇都不得计划生育，信众会与帮助他们这样做的人抗争。"
+ },
+ "ideology_te_qu_4_yes": {
+  "en": "Responsible Parenthood",
+  "zh": "负责任的生育"
+ },
+ "ideology_te_qu_4_yes_desc": {
+  "en": "The Church has said that a couple may plan its family.",
+  "zh": "教会曾说夫妇可以计划生育。"
+ },
+ "ideology_te_qu_5_no": {
+  "en": "No Just Nuclear War",
+  "zh": "无正义的核战争"
+ },
+ "ideology_te_qu_5_no_desc": {
+  "en": "The Church has said that a nuclear war can never be just, and the faithful ask for humane rules in every other.",
+  "zh": "教会曾说核战争永远不可能是正义的，信众要求在其他一切战争中遵守人道规则。"
+ },
+ "ideology_te_qu_5_yes": {
+  "en": "Just Deterrence",
+  "zh": "正义的威慑"
+ },
+ "ideology_te_qu_5_yes_desc": {
+  "en": "The Church has said that even a nuclear war can be just, if it defends the innocent.",
+  "zh": "教会曾说，只要是为保护无辜者，即使核战争也可能是正义的。"
+ },
+ "ideology_te_qu_6_no": {
+  "en": "The Body as Given",
+  "zh": "身体本是天赐"
+ },
+ "ideology_te_qu_6_no_desc": {
+  "en": "The Church has said that nobody may remake the body they were given, except to heal it.",
+  "zh": "教会曾说，除了为治病，任何人不得改造天赐的身体。"
+ },
+ "ideology_te_qu_6_yes": {
+  "en": "A Body to Tend",
+  "zh": "身体有待照护"
+ },
+ "ideology_te_qu_6_yes_desc": {
+  "en": "The Church has said that people may remake the body they were given.",
+  "zh": "教会曾说，人可以改造天赐的身体。"
+ },
  "ideology_technocratic_movement_desc": {
   "en": "This movement wants the state run by experts: engineers, scientists and career officials chosen for what they know. It opposes rule by monarchs, by elites and by elections.",
   "zh": "这场运动希望由专家来管理国家：工程师、科学家和凭专业知识遴选的职业官员。它反对君主统治、精英统治和选举统治。"

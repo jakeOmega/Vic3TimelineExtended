@@ -24,7 +24,7 @@ def codes(folder, *names):
 VALUES = codes("script_values", "values", "rules_values", "loyalty_values")
 EFFECTS = codes("scripted_effects", "effects", "chair_effects", "dues_effects", "sets_effects", "loyalty_effects")
 TRIGGERS = codes("scripted_triggers", "triggers", "rules_triggers", "loyalty_triggers")
-SGUIS = codes("scripted_guis", "sguis", "sets_sguis")
+SGUIS = codes("scripted_guis", "sguis", "sets_sguis", "agency_sguis", "joint_sguis", "relief_sguis")
 CUSTOM = code("common/customizable_localization/te_io_custom_loc.txt")
 MODIFIERS = code("common/static_modifiers/te_io_modifiers.txt")
 ON_ACTIONS = code("common/on_actions/te_io_on_actions.txt")
@@ -120,6 +120,7 @@ class SwitchTest(unittest.TestCase):
                           ("te_members_deals_triggers.txt", "te_io_on"),
                           ("te_neutrality_effects.txt", "te_io_seat_empty"),
                           ("te_civil_war_on_actions.txt", "te_io_repair_after_civil_war"),
+                          ("te_civil_war_on_actions.txt", "te_io_si_repair_after_civil_war"),
                           ("08_zz_te_wonders.txt", "te_io_jp_alone"),
                           ("extra_decisions.txt", "te_io_sa_may_run"),  # a member has no program of its own (test_te_io_agency.py)
                           ("sr_ai_mission_budget_triggers.txt", "te_io_sa_may_run"),
@@ -239,7 +240,7 @@ class WordsTest(unittest.TestCase):
         world's standards, 10 in general. From 901
         on, the names of real organizations, which only a companion mod's start gives."""
         want = {100 * k + rg for k in PURPOSES for rg in PLACES} | {100 * k + 10 for k in PURPOSES}
-        want |= {306, 307, 308, 409, 501, *range(601, 607), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110, *range(1201, 1206), 1209, 1210} | set(range(901, 909)) | {911, 912, 1000}
+        want |= {306, 307, 308, 409, 501, *range(601, 607), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110, *range(1201, 1206), 1209, 1210} | set(range(901, 915)) | {1000}
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
 
@@ -644,6 +645,11 @@ class HomeSoilTest(unittest.TestCase):
         self.assertLess(opened.index("te_io_attack_note = yes"), opened.index("te_io_call = yes"))
         self.assertIn("clear_variable_list = te_io_pn", block(EFFECTS, "te_io_attack_over"))
 
+    def test_an_earlier_war_outlasts_a_later_play(self):
+        again = block(EFFECTS, "te_io_call_again")
+        self.assertEqual(again.count("random_diplomatic_play = {"), 2)
+        self.assertLess(again.index("te_io_pa value = scope:te_io_att"), again.index("te_io_attack_over = yes"))
+
     def test_all_agree_when_all_lean_for_it(self):
         chance = " ".join(block(VALUES, "te_io_yes_chance").split())
         self.assertTrue(chance.endswith("limit = { scope:te_io_o.var:te_io_mx >= 1000 te_io_opinion >= te_io_lean_at } value = 100 }"), chance)
@@ -809,11 +815,29 @@ class LoyaltyTest(unittest.TestCase):
         body = block(EFFECTS, "te_io_repair_after_civil_war")
         self.assertLess(body.index("te_io_join = yes"), body.index("te_io_seat_heir = yes"))
 
+    def test_staying_out_costs_years_that_count(self):
+        """A seat older than the years that count would lose none it feels."""
+        body = block(EFFECTS, "te_io_seat_shaken")
+        self.assertLess(body.index("subtract = te_io_years_full"), body.index("add = te_io_years_lost"))
+
     def test_the_danger_is_measured_in_an_event_of_its_own(self):
         """te_shared_threat_measure fills a temporary list, which lasts for the whole effect."""
         self.assertEqual(EFFECTS.count("te_shared_threat_measure = yes"), 1)
         self.assertEqual(EFFECTS.count("te_io_danger_measure = "), 1)
         self.assertIn("trigger_event = { id = te_io_events.13 }", block(EFFECTS, "te_io_org_month"))
+
+    def test_a_suspended_duty_is_asked_and_told(self):
+        """Whoever suspended its duty is called like the rest, no rule moves it, and staying out is free."""
+        self.assertNotIn("te_io_unsworn", block(TRIGGERS, "te_io_callable"))
+        self.assertRegex(block(EFFECTS, "te_io_refuse"), r"scope:te_io_c = {\s+if = {\s+limit = { te_io_unsworn = no }")
+        self.assertRegex(block(VALUES, "te_io_duty_chance"), r"limit = { te_io_unsworn = yes }\s+value = 0")
+        self.assertRegex(EVENTS, r"limit = { te_io_unsworn = yes }\s+custom_tooltip = te_io_refuse_unsworn_tt")
+        self.assertIn("costs nothing", LOC["te_io_refuse_unsworn_tt"])
+        self.assertIn("te_io_seat_suspended = yes", block(EFFECTS, "te_io_row"))
+        self.assertIn("GetCustom('te_io_unsworn_t')", LOC["te_io_row_member_tt"])
+        back = re.search(r"(?m)^te_io_duty_back = (\d+)", read("common/script_values/te_io_loyalty_values.txt"))[1]
+        self.assertIn(f"#v {back}#!", LOC["te_io_unsworn_line"])
+        self.assertFalse("te_io_duty_suspend = { BY" in EFFECTS + EVENTS + SGUIS + ON_ACTIONS)  # a start's alone
 
     def test_a_player_is_told_what_staying_out_takes(self):
         for name in ("much", "bound", "vote"):
@@ -849,8 +873,9 @@ class SeveralOfOnePurposeTest(unittest.TestCase):
         self.assertIn("te_io_rules_late = yes", block(EFFECTS, "te_io_prune"))
 
     def test_every_way_in_asks_and_no_way_out_does(self):
-        for name in ("te_io_bring", "te_io_activate", "te_io_ask_in", "te_io_motion_close"):
+        for name in ("te_io_bring", "te_io_activate", "te_io_ask_in"):
             self.assertIn("te_io_unbound", block(EFFECTS, name), name)
+        self.assertIn("te_io_unbound = no", block(TRIGGERS, "te_io_lapses"))
         self.assertEqual(SGUIS.count("te_io_unbound = yes"), 2)
         self.assertIn("te_io_unbound = yes", EVENTS)
         # A start seats whom it likes, and a member that sits in both stays.
@@ -1044,7 +1069,7 @@ class EmbargoTest(unittest.TestCase):
         self.assertIn("te_io_embargoed = no", block(TRIGGERS, "te_io_seat_clear"))
         apply = block(block(SGUIS, "te_io_act_sgui"), "is_valid").split("limit = { scope:op = 3 }")[1].split("trigger_else")[0]
         self.assertIn("te_io_embargoed = no", apply)
-        lapse = block(EFFECTS, "te_io_motion_close").split("te_io_carried = yes")[0]
+        lapse = block(TRIGGERS, "te_io_lapses")
         self.assertIn("scope:te_io_c = { OR = { te_io_embargoed = yes te_io_unbound = no } }", " ".join(lapse.split()))
 
     def test_no_relations_outweigh_one(self):
@@ -1320,6 +1345,8 @@ class StartDateOrganizationsTest(unittest.TestCase):
         body = block(EFFECTS, "te_io_repair_after_civil_war")
         for name in ("te_io_fm", "te_io_l"):
             self.assertIn(f"te_io_heir = {{ L = {name} }}", body)
+        for name in ("te_io_f", "te_io_ch", "te_io_sah", "te_io_rca", "te_io_rch"):
+            self.assertIn(f"set_variable = {{ name = {name} value = scope:te_io_c }}", body)
 
     def test_who_leaves_is_no_founding_member_when_it_returns(self):
         self.assertIn("remove_list_variable = { name = te_io_fm target = scope:te_io_c }", block(EFFECTS, "te_io_seat_empty"))
@@ -1357,7 +1384,9 @@ class ChairTest(unittest.TestCase):
     def test_the_obligation_comes_before_the_motion(self):
         """A motion may close at once, and one that asks nobody costs nothing."""
         for name, moves in (("te_io_act_sgui", "te_io_motion = { M = 8 }"), ("te_io_row_sgui", "te_io_ask_in = yes"),
-                            ("te_io_standard_sgui", "te_io_standard_move = yes"), ("te_io_rule_sgui", "te_io_rule_move = yes")):
+                            ("te_io_standard_sgui", "te_io_standard_move = yes"), ("te_io_rule_sgui", "te_io_rule_move = yes"),
+                            ("te_io_sa_sgui", "te_io_sa_move_mission = yes"), ("te_io_jp_sgui", "te_io_jp_move_host = yes"),
+                            ("te_io_rc_sgui", "te_io_rc_move = yes")):
             body = block(SGUIS, name)
             self.assertLess(body.index("te_io_chair_debt = yes"), body.rindex(moves), name)
         self.assertRegex(block(EFFECTS, "te_io_chair_debt"), r"te_io_may_move = no\s+te_io_chair_lends = yes")
@@ -1382,6 +1411,12 @@ class VetoTest(unittest.TestCase):
         self.assertLess(closed.index("te_io_veto_settle = yes"), closed.index("te_io_carried"))
         self.assertIn("NOT = { has_variable = te_io_vt }", block(TRIGGERS, "te_io_carried"))
         self.assertIn("N = te_io_vt", block(EFFECTS, "te_io_votes_clear"))
+
+    def test_a_motion_that_lapses_costs_no_veto(self):
+        """And the veto's AI voters are saved as te_io_c, so whom the motion is about is saved again after it."""
+        closed = " ".join(block(EFFECTS, "te_io_motion_close").split())
+        self.assertRegex(closed, r"limit = \{ te_io_lapses = no \} te_io_veto_settle = yes \} .{0,80}var:te_io_mw = \{ save_scope_as = te_io_c \}")
+        self.assertIn("te_io_is_league = yes scope:te_io_c = { te_io_lg_target = no }", " ".join(block(TRIGGERS, "te_io_lapses").split()))
 
     def test_only_a_motion_that_would_carry_costs_relations(self):
         settle = block(EFFECTS, "te_io_veto_settle")

@@ -839,17 +839,13 @@
   "en": "Advanced Materials",
   "de": "Hochleistungswerkstoffe"
  },
- "aerosol_injection_cost_modifier_desc": {
-  "en": "What Stratospheric Aerosol Injection costs each week: one percent of GDP a year for the whole fleet, paid only for the share of it that flies.",
-  "de": "Was die Stratosphärische Aerosolinjektion jede Woche kostet: ein Prozent des BIP pro Jahr für die ganze Flotte, gezahlt nur für den Anteil, der fliegt."
- },
  "aerosol_injection_modifier": {
   "en": "Stratospheric Aerosol Injection",
   "de": "Stratosphärische Aerosolinjektion"
  },
  "aerosol_injection_modifier_desc": {
-  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. Paid for by a standing government expense of up to one percent of GDP a year.",
-  "de": "Flugzeuge bringen Sulfat-Aerosole in die Stratosphäre, wo sie etwas Sonnenlicht zurück ins All reflektieren. Was dies für das Klima bewirkt, zeigt sich in der [concept_temperature_anomaly] der Welt, die durch die Aerosolmaske gedämpft wird, nicht hier. Bezahlt durch eine ständige Staatsausgabe von bis zu einem Prozent des BIP pro Jahr."
+  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. The @sulfur! $sulfur$, @oil! $oil$, @aeroplanes! $aeroplanes$ and @engines! $engines$ for it are bought by our [GetBuildingType('building_te_seat_of_government').GetName].",
+  "de": "Flugzeuge bringen Sulfat-Aerosole in die Stratosphäre, wo sie etwas Sonnenlicht zurück ins All reflektieren. Was dies für das Klima bewirkt, zeigt sich in der [concept_temperature_anomaly] der Welt, die durch die Aerosolmaske gedämpft wird, nicht hier. @sulfur! $sulfur$, @oil! $oil$, @aeroplanes! $aeroplanes$ und @engines! $engines$ dafür kauft unser [GetBuildingType('building_te_seat_of_government').GetName]."
  },
  "agdiff_biotechnology": {
   "en": "Agricultural Biotechnology Diffusion",
@@ -1055,6 +1051,10 @@
   "en": "The merchant houses govern as peers and watch the head they elect closely. It stands while the capital is Venice, or a port with a Ministry of Commerce at level 5.",
   "de": "Die Handelshäuser regieren als Gleiche und überwachen das Oberhaupt, das sie wählen, genau. Sie besteht, solange die Hauptstadt Venedig ist oder ein Hafen mit einem Handelsministerium der Stufe 5."
  },
+ "amendment_common_currency_opt_out_desc": {
+  "en": "An [concept_amendment] that records our right to keep our own money while our [concept_power_bloc] uses a [concept_banking_common_currency]. The bloc's leader has agreed to it and cannot press us to adopt. The right ends if we leave the bloc or give it up in the Banking tab.",
+  "de": "Ein [concept_amendment], der unser Recht festhält, unser eigenes Geld zu behalten, während unser [concept_power_bloc] eine [concept_banking_common_currency] verwendet. Der Anführer des Blocks hat ihm zugestimmt und kann uns nicht zur Einführung drängen. Das Recht erlischt, wenn wir den Block verlassen oder es in der Tafel „Bankwesen“ aufgeben."
+ },
  "amendment_community_service": {
   "en": "Community Service Alternative",
   "de": "Alternative Gemeinnützige Arbeit"
@@ -1106,6 +1106,14 @@
  "amendment_first_past_the_post_desc": {
   "en": "An [concept_amendment] giving each seat to whoever tops the poll. A vote for a party that can't win is wasted, so interest groups crowd into the two largest parties, which become broad coalitions. Disagreement inside the government costs less [concept_legitimacy], but the voters left without a winning party cost it some.",
   "de": "Ein [concept_amendment], der jeden Sitz an den Kandidaten mit den meisten Stimmen vergibt. Eine Stimme für eine Partei ohne Siegchance ist verloren, sodass sich Interessengruppen in den beiden größten Parteien zusammendrängen, die zu breiten Koalitionen werden. Meinungsverschiedenheiten innerhalb der Regierung kosten weniger [concept_legitimacy], doch die Wähler, die keine siegreiche Partei haben, kosten etwas davon."
+ },
+ "amendment_general_mobilization": {
+  "en": "General Mobilization",
+  "de": "Generalmobilmachung"
+ },
+ "amendment_general_mobilization_desc": {
+  "en": "An [concept_amendment] that calls up civilians for the duration of a war. Many more can be drafted, but the people tire of the war faster: we lose 0.75 [concept_war_support] a week, or 0.25 where we defend our own soil.",
+  "de": "Ein [concept_amendment], der Zivilisten für die Dauer eines Krieges einberuft. Es können viel mehr eingezogen werden, doch die Menschen werden des Krieges schneller müde: Wir verlieren 0,75 [concept_war_support] pro Woche, oder 0,25, wo wir den eigenen Boden verteidigen."
  },
  "amendment_green_party_dominance_desc": {
   "en": "This country has a single-party political system, dominated by the $party_green$.",
@@ -1327,6 +1335,10 @@
   "en": "An [concept_amendment] establishing the most widely spoken minority language as a co-official language alongside the national tongue, with all government services available in both.",
   "de": "Ein [concept_amendment], der die am weitesten verbreitete Minderheitensprache neben der Nationalsprache zur Mitamtssprache erklärt, mit allen staatlichen Dienstleistungen in beiden Sprachen."
  },
+ "amendment_party_led_unions_desc": {
+  "en": "An [concept_amendment] letting the ruling party appoint the leaders of the unions. Each month, the Trade Unions' [concept_approval] moves to the average of the other groups in government, weighted by [concept_clout]. It can move by up to 10 points, up or down. When the ruling party is unhappy, its unions are too. Workers with no union to complain to turn to political movements. The amendment ends when the country is no longer a [GetLawType('law_single_party_state').GetName].",
+  "de": "Ein [concept_amendment], mit dem die Regierungspartei die Vorsitzenden der Gewerkschaften ernennen darf. Jeden Monat nähert sich die [concept_approval] der Gewerkschafter dem nach [concept_clout] gewichteten Durchschnitt der anderen Gruppen in der Regierung an. Sie kann sich um bis zu 10 Punkte nach oben oder unten bewegen. Ist die Regierungspartei unzufrieden, sind es auch ihre Gewerkschaften. Arbeiter, die keine Gewerkschaft haben, bei der sie sich beschweren können, wenden sich Protestbewegungen zu. Der Nachtrag endet, wenn das Land kein [GetLawType('law_single_party_state').GetName] mehr ist."
+ },
  "amendment_peoples_tribunals": {
   "en": "People’s Tribunals",
   "de": "Volkstribunale"
@@ -1362,6 +1374,14 @@
  "amendment_religious_exemption_desc": {
   "en": "An [concept_amendment] exempting religious institutions from LGBTQ protections, a compromise that gets the devout on board but limits the law's reach.",
   "de": "Ein [concept_amendment], der religiöse Institutionen von LGBTQ-Schutzbestimmungen ausnimmt, ein Kompromiss, der die Gläubigen ins Boot holt, aber die Reichweite des Gesetzes einschränkt."
+ },
+ "amendment_sanctions_act": {
+  "en": "Sanctions Act",
+  "de": "Sanktionsgesetz"
+ },
+ "amendment_sanctions_act_desc": {
+  "en": "An [concept_amendment] that writes [concept_te_sanctions] into law. They cost no [concept_influence], and stay in force when their cause is gone. Neither the government nor an organization can lift them while the amendment stands.",
+  "de": "Ein [concept_amendment], der [concept_te_sanctions] gesetzlich festschreibt. Sie kosten keinen [concept_influence] und bleiben in Kraft, wenn ihr Anlass entfallen ist. Weder die Regierung noch eine Organisation kann sie aufheben, solange der Nachtrag besteht."
  },
  "amendment_small_donor_matching_desc": {
   "en": "An [concept_amendment] requiring the government to match small individual campaign donations, boosting grassroots political participation.",
@@ -2139,10 +2159,6 @@
   "en": "Investment in cultural institutions is boosting our creative output and research capabilities.",
   "de": "Investitionen in Kultureinrichtungen steigern unsere kreative Produktion und unsere Forschungsfähigkeiten."
  },
- "ch_cultural_program_funding_cost_desc": {
-  "en": "State patronage for cultural programs carries a recurring financial cost for each funding level, scaled to the size of the economy.",
-  "de": "Staatliche Förderung von Kulturprogrammen verursacht für jede Förderstufe wiederkehrende Kosten, die sich an der Größe der Wirtschaft bemessen."
- },
  "ch_cultural_program_funding_desc": {
   "en": "The state is directly funding cultural production, creating a flat increase in [concept_cultural_pull] that scales with the chosen funding level.",
   "de": "Der Staat finanziert die kulturelle Produktion direkt und erzeugt so einen festen Anstieg der [concept_cultural_pull], der sich nach der gewählten Förderstufe richtet."
@@ -2539,10 +2555,6 @@
   "en": "Tourism",
   "de": "Tourismus"
  },
- "ch_sponsor_orgs_cost_desc": {
-  "en": "The running cost of funding kindred organizations abroad.",
-  "de": "Die laufenden Kosten für die Finanzierung verwandter Organisationen im Ausland."
- },
  "ch_spv_coffeehouse": {
   "en": "The Coffeehouse",
   "de": "Das Kaffeehaus"
@@ -2630,10 +2642,6 @@
  "ch_world_exposition": {
   "en": "International Cultural Outreach",
   "de": "Internationale Kulturarbeit"
- },
- "ch_world_exposition_cost_desc": {
-  "en": "Sustained spending on touring shows, foreign cultural centers, and sponsored translations.",
-  "de": "Dauerhafte Ausgaben für Wanderausstellungen, ausländische Kulturzentren und geförderte Übersetzungen."
  },
  "ch_world_exposition_desc": {
   "en": "Active state-sponsored projection of our culture abroad — touring exhibitions, foreign cultural centers, sponsored translations — drawing international attention, migration, and prestige while it runs.",
@@ -3000,8 +3008,8 @@
   "de": "Militärkräfte sind in den Kolonialgebieten stationiert, um die Ordnung aufrechtzuerhalten, was unsere verfügbare militärische Projektionskraft verringert."
  },
  "colonial_overreach_tt": {
-  "en": "Imperial overreach (colonies vs. metropole size)",
-  "de": "Imperiale Überdehnung (Kolonien im Verhältnis zur Größe des Mutterlands)"
+  "en": "Imperial overreach (people in colonies vs. people at home)",
+  "de": "Imperiale Überdehnung (Menschen in den Kolonien im Verhältnis zu den Menschen im Mutterland)"
  },
  "colonial_pressure_movement_radicalism_desc": {
   "en": "Colonial [concept_ch_instability] is radicalizing civil rights advocates, who see the empire's weakness as an opportunity for change.",
@@ -3064,8 +3072,8 @@
   "de": "Antisatellitenschlag"
  },
  "concept_asat_strike_desc": {
-  "en": "An anti-satellite strike is a hostile diplomatic action, taken from the Diplomacy panel, against a country at war with the striker. The striker needs Guided Missiles and a Space Program. The target needs a Space Program or an orbital megaproject, and must not have been struck by anyone in the last 12 months.\\n\\nA strike has these effects:\\n• The target's orbital network is disrupted for a year, or for six months from the Mars Mission on. An Orbital Battlestation makes the disruption half as bad.\\n• The strike adds [concept_orbital_debris] that every country in orbit flies through.\\n• The striker pays infamy, relations and case strength at the UN.\\n\\nA party to the Moratorium on Destructive Anti-Satellite Tests pays twice the infamy and twice the case strength.",
-  "de": "Ein Antisatellitenschlag ist eine feindselige Diplomatenaktion, die über die Diplomatietafel gegen ein Land ausgeführt wird, das sich mit dem Angreifer im Krieg befindet. Der Angreifer benötigt Lenkraketen und ein Raumfahrtprogramm. Das Ziel benötigt ein Raumfahrtprogramm oder ein orbitales Megaprojekt und darf in den letzten 12 Monaten von niemandem angegriffen worden sein.\\n\\nEin Schlag hat folgende Wirkungen:\\n• Das Orbitalnetz des Ziels wird ein Jahr lang gestört, ab der Mars-Mission sechs Monate lang. Eine Orbitale Kampfstation halbiert die Stärke der Störung.\\n• Der Schlag fügt [concept_orbital_debris] hinzu, den jedes Land im Orbit durchfliegt.\\n• Der Angreifer zahlt Verrufenheit, Beziehungen und Fallstärke bei den UN.\\n\\nEine Vertragspartei des Moratoriums für zerstörerische Antisatellitentests zahlt die doppelte Verrufenheit und die doppelte Fallstärke."
+  "en": "An anti-satellite strike opens a campaign against the [concept_te_satellite_network] of a country at war with the striker. It is a diplomatic action, and needs Guided Missiles and a Space Program.\\n\\nThe first strike destroys attack ÷ (attack + defense) of the network. Each month after, the campaign destroys 0.3 times that share of what is left, until it is halted or the war ends.\\n\\nAttack: Guided Missiles 1, Missile Defense Systems 2, Directed Energy Weapons 4, Orbital Weapon Platforms 8.\\nDefense: 1 without protection, Missile Defense Systems 2, Directed Energy Defenses 4, Orbital Weapon Platforms 8, and twice that with an Orbital Battlestation.\\n\\nEvery point destroyed leaves [concept_orbital_debris]. The striker pays infamy, relations and case strength at the UN.",
+  "de": "Ein Antisatellitenschlag eröffnet eine Kampagne gegen das [concept_te_satellite_network] eines Landes, das sich mit dem Angreifer im Krieg befindet. Er ist eine Diplomatenaktion und erfordert Lenkraketen und ein Raumfahrtprogramm.\\n\\nDer erste Schlag zerstört Angriff ÷ (Angriff + Verteidigung) des Netzes. In jedem folgenden Monat zerstört die Kampagne das 0,3-Fache dieses Anteils vom Rest, bis sie abgebrochen wird oder der Krieg endet.\\n\\nAngriff: Lenkraketen 1, Raketenabwehrsysteme 2, Gerichtete-Energie-Waffen 4, Orbitale Waffenplattformen 8.\\nVerteidigung: 1 ohne Schutz, Raketenabwehrsysteme 2, Gerichtete-Energie-Abwehr 4, Orbitale Waffenplattformen 8 und das Doppelte davon mit einer Orbitalen Kampfstation.\\n\\nJeder zerstörte Punkt hinterlässt [concept_orbital_debris]. Der Angreifer zahlt Verrufenheit, Beziehungen und Fallstärke bei den UN."
  },
  "concept_asset_relief_program_desc": {
   "en": "Government purchase of distressed financial assets from private banks during a [concept_banking_crash], intended to restore solvency and confidence. Politically toxic — taxpayers fund what is widely perceived as a bailout of the financial sector.",
@@ -3118,6 +3126,10 @@
  "concept_banking_currency_reach_desc": {
   "en": "Currency Reach measures how far a [concept_banking_common_currency] extends beyond the economy that issues it. It runs from 0 toward 1.\\n\\nReach is the GDP of the countries using the currency, divided by that GDP plus #v 15%#! of the leader's own GDP. Reach is 0.5 when those countries' GDP comes to 15% of the leader's GDP, and 0.75 at 45%. Reach never gets to 1. Therefore the first adopters count most.\\n\\nThe leader's seigniorage and cut in risk premium are the principle's figures times its reach. Under $principle_monetary_union_5$, once a member has adopted, every country anchored on the money counts, treaty peggers included. The Monetary Union row of the Banking tab shows the leader's reach.",
   "de": "Die Währungsreichweite misst, wie weit eine [concept_banking_common_currency] über die Wirtschaft hinausreicht, die sie ausgibt. Sie reicht von 0 gegen 1.\\n\\nDie Reichweite ist das BIP der Länder, die die Währung nutzen, geteilt durch dieses BIP plus #v 15%#! des BIP des Anführers selbst. Sie beträgt 0,5, wenn das BIP dieser Länder 15% des BIP des Anführers erreicht, und 0,75 bei 45%. Die Reichweite erreicht nie 1. Daher zählen die ersten Teilnehmerländer am meisten.\\n\\nSeigniorage und Senkung der Risikoprämie des Anführers sind die Werte des Prinzips mal seine Reichweite. Unter $principle_monetary_union_5$ zählt, sobald ein Mitglied die Währung eingeführt hat, jedes Land, das am Geld verankert ist, einschließlich der Länder mit Vertragsbindung. Die Zeile Währungsunion im Reiter Bankwesen zeigt die Reichweite des Anführers."
+ },
+ "concept_banking_currency_support_desc": {
+  "en": "Support for the Common Currency is the share of a country's people who would give up their own money for the money of their [concept_power_bloc_leader]. A country that has not adopted the [concept_banking_common_currency] sees it in the tooltip of its Monetary Union row.\\n\\nIt starts at 50%, and these things move it:\\n• [Concept('concept_interest_group', 'Interest groups')] that approve of $law_free_trade$ or $law_multicultural$ raise it by their [concept_clout], and those that disapprove lower it.\\n• A trusted central bank lowers it, and high [concept_banking_inflation] at home raises it.\\n• High inflation in the leader's country lowers it.\\n• Years in the bloc, members already using the currency and good relations with the leader raise it.\\n• Leaving the currency, refusing it under pressure and being refused an opt-out lower it. This fades by 2 points a year.\\n\\nBelow 50%, adopting turns people radical: 2% of them for every 10 points missing. A country below 50% can also ask the leader for an opt-out.",
+  "de": "Die Unterstützung für die Gemeinsame Währung ist der Anteil der Bevölkerung eines Landes, der sein eigenes Geld für das Geld ihres [Concept('concept_power_bloc_leader', 'Machtblockanführers')] aufgeben würde. Ein Land, das die [concept_banking_common_currency] nicht eingeführt hat, sieht sie im Tooltip seiner Zeile zur Währungsunion.\\n\\nSie beginnt bei 50%, und Folgendes bewegt sie:\\n• [Concept('concept_interest_group', 'Interessengruppen')], die $law_free_trade$ oder $law_multicultural$ befürworten, erhöhen sie um ihren [concept_clout], ablehnende Gruppen senken sie.\\n• Eine vertrauenswürdige Zentralbank senkt sie, und hohe [concept_banking_inflation] im Inland erhöht sie.\\n• Hohe Inflation im Land des Anführers senkt sie.\\n• Jahre im Block, Mitglieder, die die Währung bereits verwenden, und gute Beziehungen zum Anführer erhöhen sie.\\n• Die Währung aufzugeben, sie unter Druck abzulehnen und eine Ausnahme verweigert zu bekommen, senkt sie. Dies klingt um 2 Punkte pro Jahr ab.\\n\\nUnter 50% radikalisiert die Einführung die Menschen: 2% von ihnen je 10 fehlende Punkte. Ein Land unter 50% kann den Anführer auch um eine Ausnahme bitten."
  },
  "concept_banking_cycle": {
   "en": "Banking Cycle",
@@ -3204,8 +3216,8 @@
   "de": "Der Preis für kurzfristige Kredite in Ihrem Land und die Untergrenze, auf der jeder andere Kreditzins aufbaut. Wo eine Zentralbank ihn festlegt, nähert er sich jeden Monat ein Stück dem [concept_banking_rate_target] an, sodass ein Kurswechsel Monate statt Wochen dauert."
  },
  "concept_banking_policy_stance_desc": {
-  "en": "The Policy Stance says whether our [concept_banking_policy_rate] is loose or tight against what our economy can bear right now, as our central bank reads it. A loose stance adds to the [concept_banking_cycle]'s [concept_banking_momentum] and builds [concept_bubble_pressure]. A tight stance drains both. This is how the rate reaches the cycle at all.",
-  "de": "Der Geldpolitische Kurs gibt an, ob unser [concept_banking_policy_rate] gemessen an dem, was unsere Wirtschaft derzeit verkraften kann, locker oder straff ist, so wie unsere Zentralbank es einschätzt. Ein lockerer Kurs verstärkt die [concept_banking_momentum] des [concept_banking_cycle] und baut [concept_bubble_pressure] auf. Ein straffer Kurs baut beides ab. Nur so wirkt der Zins überhaupt auf den Zyklus."
+  "en": "The Policy Stance says whether our [concept_banking_policy_rate] is loose or tight against what our economy can bear right now, as our central bank reads it.\\n\\nFast growth lets us bear a higher rate, and an old population a lower one.\\n\\nA loose stance adds to the [concept_banking_cycle]'s [concept_banking_momentum] and builds [concept_bubble_pressure]. A tight stance drains both. This is how the rate reaches the cycle at all.",
+  "de": "Der Geldpolitische Kurs gibt an, ob unser [concept_banking_policy_rate] gemessen an dem, was unsere Wirtschaft derzeit verkraften kann, locker oder straff ist, so wie unsere Zentralbank es einschätzt.\\n\\nSchnelles Wachstum lässt uns einen höheren Zins verkraften, eine alte Bevölkerung einen niedrigeren.\\n\\nEin lockerer Kurs verstärkt die [concept_banking_momentum] des [concept_banking_cycle] und baut [concept_bubble_pressure] auf. Ein straffer Kurs baut beides ab. Nur so wirkt der Zins überhaupt auf den Zyklus."
  },
  "concept_banking_rate_paid_desc": {
   "en": "The Rate Paid is the yearly interest on our government's debt. The rate is the market yield, our [concept_banking_credit_standing] and our [concept_banking_risk_premium], less the inflation that actually happened. The rate never falls below 0.5%.",
@@ -3316,8 +3328,8 @@
   "de": "Kulturinstitut"
  },
  "concept_ch_institute_desc": {
-  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n• 0.05 less [concept_liberty_desire] a week, if the host is the opener's direct subject\\n\\nTwo have no upkeep, three at level 3 of the Ministry's institution, and four at level 5. Each institute beyond those makes every institute cost 0.5 more [concept_ch_soft_power] a month. Upkeep can take the stock into debt, which raises infamy gained and slows its decay. At a debt of a year's income, the newest institute closes.\\n\\nOnly a country with the [GetLawType('law_ministry_of_culture').GetName] can open or keep one. It closes if the two go to war, or if the host enacts Cultural Protectionism.",
-  "de": "Ein Institut, das ein Land über die Diplomatenaktionen dieses Landes in einem anderen Land eröffnet. Solange es besteht, bindet es 50 [concept_influence] und bewirkt:\\n• +0,4 [concept_ch_reach] im Gastland\\n• 3% auf den Multiplikator der Anziehungskraft des Eröffners\\n• Langsam verbesserte Beziehungen\\n• 25% Rabatt auf die übrigen [concept_ch_soft_power]-Aktionen des Eröffners dort\\n• 0,05 weniger [concept_liberty_desire] pro Woche, wenn das Gastland ein direktes Klientelland des Eröffners ist\\n\\nZwei sind unterhaltsfrei, drei auf Stufe 3 der Institution des Ministeriums und vier auf Stufe 5. Jedes Institut darüber hinaus lässt jedes Institut 0,5 mehr [concept_ch_soft_power] pro Monat kosten. Der Unterhalt kann den Vorrat in Schulden stürzen, was die erlittene Verrufenheit erhöht und ihren Abbau verlangsamt. Bei Schulden in Höhe eines Jahreseinkommens schließt das neueste Institut.\\n\\nNur ein Land mit dem Gesetz [GetLawType('law_ministry_of_culture').GetName] kann eines eröffnen oder behalten. Es schließt, wenn die beiden Länder Krieg führen oder wenn das Gastland Kulturellen Protektionismus beschließt."
+  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n• 0.05 less [concept_liberty_desire] a week, if the host is the opener's direct subject\\n\\nTwo have no upkeep, three at level 3 of the Ministry's institution, and four at level 5. Each institute beyond those makes every institute cost 0.5 more [concept_ch_soft_power] a month. Upkeep can take the stock into debt, which raises infamy gained and slows its decay. At a debt of a year's income, the newest institute closes.\\n\\nOnly a country with the [GetLawType('law_ministry_of_culture').GetName] can open or keep one. It closes if the two go to war, or if the host enacts Cultural Protectionism. If we then occupy the host, its people remember the institute, and their [concept_te_resistance] is lower.",
+  "de": "Ein Institut, das ein Land über die Diplomatenaktionen dieses Landes in einem anderen Land eröffnet. Solange es besteht, bindet es 50 [concept_influence] und bewirkt:\\n• +0,4 [concept_ch_reach] im Gastland\\n• 3% auf den Multiplikator der Anziehungskraft des Eröffners\\n• Langsam verbesserte Beziehungen\\n• 25% Rabatt auf die übrigen [concept_ch_soft_power]-Aktionen des Eröffners dort\\n• 0,05 weniger [concept_liberty_desire] pro Woche, wenn das Gastland ein direktes Klientelland des Eröffners ist\\n\\nZwei sind unterhaltsfrei, drei auf Stufe 3 der Institution des Ministeriums und vier auf Stufe 5. Jedes Institut darüber hinaus lässt jedes Institut 0,5 mehr [concept_ch_soft_power] pro Monat kosten. Der Unterhalt kann den Vorrat in Schulden stürzen, was die erlittene Verrufenheit erhöht und ihren Abbau verlangsamt. Bei Schulden in Höhe eines Jahreseinkommens schließt das neueste Institut.\\n\\nNur ein Land mit dem Gesetz [GetLawType('law_ministry_of_culture').GetName] kann eines eröffnen oder behalten. Es schließt, wenn die beiden Länder Krieg führen oder wenn das Gastland Kulturellen Protektionismus beschließt. Besetzen wir dann das Gastland, erinnert sich seine Bevölkerung an das Institut, und ihr [concept_te_resistance] ist geringer."
  },
  "concept_ch_lingua_franca_desc": {
   "en": "The Lingua Franca is the language the world has learned from its leading cultural power. It adds to the [concept_ch_reach] of every power that speaks it, in every country.\\n\\nIts strength rises by 1 point each year while the leading cultural power speaks it, up to 30 points. Each point adds 0.01 Reach. While a power of another language leads, the strength falls by 0.5 points each year. At zero, the new leader's language takes its place.\\n\\nThe [concept_ch_soft_power] act Spread the Language speeds the rise, holds off the fall, or hastens it for a leader whose language is still waiting.",
@@ -3548,8 +3560,8 @@
   "de": "Imperiale Überdehnung"
  },
  "concept_colonial_overreach_desc": {
-  "en": "The strain of holding more overseas colonies than the metropole can support. Once our colonial states outnumber our other states by too wide a margin, the excess drains [concept_colonial_stability] every month. A larger metropole can hold a larger empire.",
-  "de": "Die Belastung dadurch, mehr Überseekolonien zu halten, als das Mutterland tragen kann. Sobald unsere Kolonialstaaten unsere übrigen Staaten um einen zu großen Abstand übertreffen, zehrt der Überschuss jeden Monat an der [Concept('concept_colonial_stability', 'Kolonialen Stabilität')]. Ein größeres Mutterland kann ein größeres Reich halten."
+  "en": "The strain of holding larger colonies than the metropole can support. Once more people live in our colonies than in the rest of our country, it drains [concept_colonial_stability] every month. At twice as many it takes half of #v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!, and it never takes more than the full amount. The number and size of states do not matter.\\n\\nColonial [Concept('concept_subject','subjects')] add to the strain. We count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! of the people in a colony, or in a puppet or vassal overseas whose people are unlike ours. In a chartered company, or a protectorate of that kind, we count #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!. Dominions add nothing.",
+  "de": "Die Belastung dadurch, größere Kolonien zu halten, als das Mutterland tragen kann. Sobald in unseren Kolonien mehr Menschen leben als im übrigen Land, zehrt sie jeden Monat an der [Concept('concept_colonial_stability', 'Kolonialen Stabilität')]. Bei doppelt so vielen entzieht sie die Hälfte von #v [GetPlayer.MakeScope.ScriptValue('colonial_overreach_full')|=+2]#!, und nie mehr als den vollen Wert. Anzahl und Größe der Staaten spielen keine Rolle.\\n\\nKoloniale [Concept('concept_subject','Klientelländer')] erhöhen die Belastung. Wir zählen #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_governed_share')|%0]#! der Menschen in einer Kolonie oder in einem Marionettenstaat oder Vasallen in Übersee, dessen Bevölkerung unserer unähnlich ist. In einer Handelsgesellschaft oder einem Protektorat dieser Art zählen wir #v [GetPlayer.MakeScope.ScriptValue('colonial_subject_overseen_share')|%0]#!. Dominions fügen nichts hinzu."
  },
  "concept_colonial_stability": {
   "en": "Colonial Stability",
@@ -3584,8 +3596,8 @@
   "de": "Befehlsredundanz"
  },
  "concept_command_redundancy_desc": {
-  "en": "Command redundancy is how many warheads a country's chain of command can absorb before a strike has any chance of cutting it. The warheads count when they land on the country's command, which is its capital and the other states a Leadership salvo strikes. Only [Concept('concept_launch_authority','Central Authorization')] risks the chain being cut.\\n\\nRedundancy starts at 1 and is never below 1. These factors change it:\\n• Each ten warheads the country holds: #v +1#!\\n• [GetTechnology('satellite_communications').GetName]: #v +2#!\\n• [GetTechnology('mainframe_computers').GetName]: #v +1#!\\n• Each 20 survivability: #v +1#!\\n• Each staffed level of a $sr_mq_module_bunker$ on a colony: #v +2#!, at most #v +6#!\\n• Command reliability: #v +1#! for each 10 above 50, #v −1#! for each 10 below\\n\\nOnce more warheads land than the redundancy, divide the redundancy by the warheads, square the result and take it from 1. This gives the chance of cutting the chain. Twice the redundancy gives 75%, and 25 warheads against a redundancy of 6 give 94%.\\n\\nA command that has been cut off cannot order a launch for two to four weeks.",
-  "de": "Die Befehlsredundanz gibt an, wie viele Sprengköpfe die Befehlskette eines Landes verkraften kann, bevor ein Schlag überhaupt die Chance hat, sie zu durchtrennen. Die Sprengköpfe zählen, wenn sie auf das Kommando des Landes einschlagen, also auf seine Hauptstadt und die anderen Staaten, die eine Salve der Mission Führung trifft. Nur unter [Concept('concept_launch_authority','Zentraler Genehmigung')] droht die Durchtrennung der Kette.\\n\\nDie Redundanz beginnt bei 1 und liegt nie unter 1. Diese Faktoren verändern sie:\\n• Je zehn Sprengköpfe des Landes: #v +1#!\\n• [GetTechnology('satellite_communications').GetName]: #v +2#!\\n• [GetTechnology('mainframe_computers').GetName]: #v +1#!\\n• Je 20 Überlebensfähigkeit: #v +1#!\\n• Je besetzter Stufe einer $sr_mq_module_bunker$ auf einer Kolonie: #v +2#!, höchstens #v +6#!\\n• Befehlszuverlässigkeit: #v +1#! je 10 über 50, #v −1#! je 10 darunter\\n\\nSobald mehr Sprengköpfe einschlagen als die Redundanz beträgt, teilt man die Redundanz durch die Sprengköpfe, quadriert das Ergebnis und zieht es von 1 ab. Das ergibt die Chance, die Kette zu durchtrennen. Bei der doppelten Redundanz sind es 75%, und 25 Sprengköpfe gegen eine Redundanz von 6 ergeben 94%.\\n\\nEin abgeschnittenes Kommando kann zwei bis vier Wochen lang keinen Start befehlen."
+  "en": "Command redundancy is how many warheads a country's chain of command can absorb before a strike has any chance of cutting it. The warheads count when they land on the country's command, which is its capital and the other states a Leadership salvo strikes. Only [Concept('concept_launch_authority','Central Authorization')] risks the chain being cut.\\n\\nRedundancy starts at 1 and is never below 1. These factors change it:\\n• Each ten warheads the country holds: #v +1#!\\n• [GetTechnology('satellite_communications').GetName]: #v +2#!, less as the [concept_te_satellite_network] falls short of its ceiling\\n• [GetTechnology('mainframe_computers').GetName]: #v +1#!\\n• Each 20 survivability: #v +1#!\\n• Each staffed level of a $sr_mq_module_bunker$ on a colony: #v +2#!, at most #v +6#!\\n• Command reliability: #v +1#! for each 10 above 50, #v −1#! for each 10 below\\n\\nOnce more warheads land than the redundancy, divide the redundancy by the warheads, square the result and take it from 1. This gives the chance of cutting the chain. Twice the redundancy gives 75%, and 25 warheads against a redundancy of 6 give 94%.\\n\\nA command that has been cut off cannot order a launch for two to four weeks.",
+  "de": "Die Befehlsredundanz gibt an, wie viele Sprengköpfe die Befehlskette eines Landes verkraften kann, bevor ein Schlag überhaupt die Chance hat, sie zu durchtrennen. Die Sprengköpfe zählen, wenn sie auf das Kommando des Landes einschlagen, also auf seine Hauptstadt und die anderen Staaten, die eine Salve der Mission Führung trifft. Nur unter [Concept('concept_launch_authority','Zentraler Genehmigung')] droht die Durchtrennung der Kette.\\n\\nDie Redundanz beginnt bei 1 und liegt nie unter 1. Diese Faktoren verändern sie:\\n• Je zehn Sprengköpfe des Landes: #v +1#!\\n• [GetTechnology('satellite_communications').GetName]: #v +2#!, weniger, je weiter das [concept_te_satellite_network] unter seiner Obergrenze liegt\\n• [GetTechnology('mainframe_computers').GetName]: #v +1#!\\n• Je 20 Überlebensfähigkeit: #v +1#!\\n• Je besetzter Stufe einer $sr_mq_module_bunker$ auf einer Kolonie: #v +2#!, höchstens #v +6#!\\n• Befehlszuverlässigkeit: #v +1#! je 10 über 50, #v −1#! je 10 darunter\\n\\nSobald mehr Sprengköpfe einschlagen als die Redundanz beträgt, teilt man die Redundanz durch die Sprengköpfe, quadriert das Ergebnis und zieht es von 1 ab. Das ergibt die Chance, die Kette zu durchtrennen. Bei der doppelten Redundanz sind es 75%, und 25 Sprengköpfe gegen eine Redundanz von 6 ergeben 94%.\\n\\nEin abgeschnittenes Kommando kann zwei bis vier Wochen lang keinen Start befehlen."
  },
  "concept_consortium_guarantee": {
   "en": "Consortium Guarantee",
@@ -3628,8 +3640,8 @@
   "de": "Verdeckte Finanzierung"
  },
  "concept_covert_funding_desc": {
-  "en": "Covert funding is what your intelligence agency spends, from level 0 (Dormant) to 5 (Deep State). Every operation needs level 1 or more, so level 0 ends them all.\\n\\nEach level from 2 up has these effects:\\n• It adds [concept_funding_stealth], which cuts every operation's [concept_operation_detection].\\n• It adds [concept_intelligence_capacity].\\n• It raises the [concept_operation_detection] of every foreign operation against you.\\n\\nThe weekly cost grows with your [Concept('concept_gdp', 'GDP')], the level and the operations running.",
-  "de": "Verdeckte Finanzierung ist das, was Ihr Geheimdienst ausgibt, von Stufe 0 (Ruhend) bis 5 (Tiefer Staat). Jede Operation braucht mindestens Stufe 1, daher beendet Stufe 0 alle.\\n\\nJede Stufe ab 2 hat folgende Wirkungen:\\n• Sie bringt [concept_funding_stealth] mit, die das [concept_operation_detection] jeder Operation senkt.\\n• Sie bringt zusätzliche [concept_intelligence_capacity] mit.\\n• Sie erhöht das [concept_operation_detection] jeder ausländischen Operation gegen Sie.\\n\\nDie wöchentlichen Kosten wachsen mit Ihrem [Concept('concept_gdp', 'BIP')], der Stufe und den laufenden Operationen."
+  "en": "Covert funding is the size of your intelligence agency, from level 0 (Dormant) to 5 (Deep State). Every operation needs level 1 or more, so level 0 ends them all.\\n\\nEach level from 2 up has these effects:\\n• It adds [concept_funding_stealth], which cuts every operation's [concept_operation_detection].\\n• It adds [concept_intelligence_capacity].\\n• It raises the [concept_operation_detection] of every foreign operation against you.\\n\\nFunding is paid in [concept_bureaucracy]. The cost grows with the people in your incorporated states, the level and the operations running.",
+  "de": "Verdeckte Finanzierung ist die Größe Ihres Geheimdienstes, von Stufe 0 (Ruhend) bis 5 (Tiefer Staat). Jede Operation braucht mindestens Stufe 1, daher beendet Stufe 0 alle.\\n\\nJede Stufe ab 2 hat folgende Wirkungen:\\n• Sie bringt [concept_funding_stealth] mit, die das [concept_operation_detection] jeder Operation senkt.\\n• Sie bringt zusätzliche [concept_intelligence_capacity] mit.\\n• Sie erhöht das [concept_operation_detection] jeder ausländischen Operation gegen Sie.\\n\\nDie Finanzierung wird in [concept_bureaucracy] bezahlt. Die Kosten wachsen mit der Bevölkerung Ihrer inkorporierten Staaten, der Stufe und den laufenden Operationen."
  },
  "concept_covert_operations": {
   "en": "Covert Operations",
@@ -3968,8 +3980,8 @@
   "de": "Nuklearprogramm"
  },
  "concept_nuclear_program_desc": {
-  "en": "A country's nuclear weapons development effort, tracked by a [concept_journal_entry] with a progress bar. Research of the Nuclear Weapons technology and continued funding advances the program. A complete [concept_nuclear_program] enables the use of [Concept('concept_diplomatic_action', 'diplomatic actions')] for strategic and tactical [concept_nuclear_strike]s, and is a major factor in [concept_nuclear_stockpile] size and deterrence.",
-  "de": "Das Bestreben eines Landes, Kernwaffen zu entwickeln, verfolgt durch einen [concept_journal_entry] mit Fortschrittsbalken. Die Erforschung der Technologie Nuklearwaffen und fortlaufende Finanzierung treiben das Programm voran. Ein vollständiges [concept_nuclear_program] ermöglicht den Einsatz von [Concept('concept_diplomatic_action', 'Diplomatenaktionen')] für strategische und taktische [Concept('concept_nuclear_strike', 'Nuklearschläge')] und ist ein wesentlicher Faktor für die Größe des [concept_nuclear_stockpile] und die Abschreckung."
+  "en": "A country's nuclear weapons development effort, tracked by a [concept_journal_entry] with a progress bar. With $nuclear_weapons$ researched, funding designs the first bomb and $building_te_plutonium_works$ make the plutonium for it. After that, plutonium alone makes warheads, and funding develops the hydrogen bomb, ICBMs or missile submarines. A nuclear weapon enables the use of [Concept('concept_diplomatic_action', 'diplomatic actions')] for strategic and tactical [concept_nuclear_strike]s.",
+  "de": "Das Bestreben eines Landes, Kernwaffen zu entwickeln, verfolgt durch einen [concept_journal_entry] mit Fortschrittsbalken. Ist die Technologie $nuclear_weapons$ erforscht, entsteht durch die Finanzierung der Entwurf der ersten Bombe, und Gebäude vom Typ $building_te_plutonium_works$ erzeugen das Plutonium dafür. Danach genügt Plutonium allein für Sprengköpfe, und die Finanzierung entwickelt die Wasserstoffbombe, ICBMs oder Raketen-U-Boote. Eine Nuklearwaffe ermöglicht den Einsatz von [Concept('concept_diplomatic_action', 'Diplomatenaktionen')] für strategische und taktische [Concept('concept_nuclear_strike', 'Nuklearschläge')]."
  },
  "concept_nuclear_readiness": {
   "en": "Nuclear Readiness",
@@ -3984,8 +3996,8 @@
   "de": "Nukleararsenal"
  },
  "concept_nuclear_stockpile_desc": {
-  "en": "The quantity of nuclear weapons a country possesses. Only its [concept_nuclear_program] builds them: funding advances the program's progress, and each time the progress bar fills, one warhead is added. A strike spends one, and a disarmament treaty takes them all. A larger stockpile increases deterrence value but may provoke international concern.",
-  "de": "Die Anzahl der Nuklearwaffen, die ein Land besitzt. Nur sein [concept_nuclear_program] baut sie: Finanzierung treibt den Fortschritt des Programms voran, und jedes Mal, wenn der Fortschrittsbalken sich füllt, kommt ein Sprengkopf hinzu. Ein Schlag verbraucht einen, und ein Abrüstungsvertrag nimmt sie alle. Ein größeres Arsenal erhöht den Abschreckungswert, kann aber internationale Besorgnis hervorrufen."
+  "en": "The quantity of nuclear weapons a country possesses. After the first, each is made from the plutonium of its $building_te_plutonium_works$, and each uses up a little more every year. A strike spends one, and a disarmament treaty takes them all. A larger stockpile increases deterrence value but may provoke international concern.",
+  "de": "Die Anzahl der Nuklearwaffen, die ein Land besitzt. Nach der ersten wird jede aus dem Plutonium seiner Gebäude vom Typ $building_te_plutonium_works$ gefertigt, und jede verbraucht jedes Jahr ein wenig mehr davon. Ein Schlag verbraucht eine, und ein Abrüstungsvertrag nimmt sie alle. Ein größeres Arsenal erhöht den Abschreckungswert, kann aber internationale Besorgnis hervorrufen."
  },
  "concept_nuclear_strike": {
   "en": "Nuclear Strike",
@@ -4096,8 +4108,8 @@
   "de": "Stromnetz"
  },
  "concept_power_grid_desc": {
-  "en": "A power grid is a set of Grid Transfer Stations that share their $electricity$. A grid starts as one country's stations in one [concept_market_area]. It then joins another group of stations in one of these ways:\\n• Across the sea, where both ends have an undersea cable (an $building_grid_hvdc_interconnector$) and either end's $building_grid_undersea_cable_range_add$ reaches the other.\\n• Across a border, where another country's stations link under a $grid_interconnection_agreement$.\\n• Across a border, through a [concept_power_bloc] that holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V.\\n\\nThe joined stations can be in our [concept_market] or in another.\\n\\nOnce a month, the grid moves $electricity$ from where it is cheap to where it is expensive, until it sells at one price in the states that send it. Some power is lost on the way. Therefore, in the states that receive it, the power sells at that price divided by their owner's #b Grid Transmission Efficiency#!.\\n\\nStations settle in $grid_power$, whose price is fixed:\\n• A sending station is paid for its power at the grid's price.\\n• A receiving station pays what its power sells for.\\n\\nThis settlement covers each station's goods, unless the grid is so short that its receivers' price can rise no further. Power that crosses between markets is paid for at the grid's price too.",
-  "de": "Ein Stromnetz ist eine Gruppe von Netzübergabestationen, die $electricity$ untereinander teilen. Ein Netz beginnt als die Stationen eines Landes in einem [concept_market_area]. Es schließt sich dann auf eine dieser Arten mit einer anderen Gruppe von Stationen zusammen:\\n• Über das Meer, wo beide Enden ein Seekabel ($building_grid_hvdc_interconnector$) haben und die $building_grid_undersea_cable_range_add$ eines der beiden Enden das andere erreicht.\\n• Über eine Grenze hinweg, wo die Stationen eines anderen Landes unter einem $grid_interconnection_agreement$ verbunden sind.\\n• Über eine Grenze hinweg, durch einen [concept_power_bloc], der $principle_group_market_unification$ oder $principle_group_internal_trade$ IV oder V innehat.\\n\\nDie verbundenen Stationen können in unserem [concept_market] oder in einem anderen liegen.\\n\\nEinmal im Monat verschiebt das Netz $electricity$ von dort, wo sie billig ist, dorthin, wo sie teuer ist, bis sie in den sendenden Staaten zu einem Preis verkauft wird. Unterwegs geht etwas Strom verloren. Daher wird der Strom in den empfangenden Staaten zu diesem Preis geteilt durch die #b Netzübertragungseffizienz#! ihres Besitzers verkauft.\\n\\nDie Stationen rechnen in $grid_power$ ab, dessen Preis fest ist:\\n• Eine sendende Station erhält für ihren Strom den Preis des Netzes.\\n• Eine empfangende Station zahlt, wofür ihr Strom verkauft wird.\\n\\nDiese Abrechnung deckt die Waren jeder Station, es sei denn, das Netz ist so knapp, dass der Preis seiner Empfänger nicht weiter steigen kann. Strom, der zwischen Märkten fließt, wird ebenfalls zum Preis des Netzes bezahlt."
+  "en": "A power grid is a set of Grid Transfer Stations that share their $electricity$. A grid starts as one country's stations in one [concept_market_area]. It then joins another group of stations in one of these ways:\\n• Across the sea, where both ends have an undersea cable (an $building_grid_hvdc_interconnector$) and either end's $building_grid_undersea_cable_range_add$ reaches the other.\\n• Across a border, where another country's stations link under a $grid_interconnection_agreement$.\\n• Across a border, through a [concept_power_bloc] that holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V.\\n\\nThe joined stations can be in our [concept_market] or in another.\\n\\nOnce a month, the grid moves $electricity$ from where it is cheap to where it is expensive, until it sells at one price in the states that send it. Some power is lost on the way. Therefore, in the states that receive it, the power sells at that price divided by their owner's #b Grid Transmission Efficiency#!.\\n\\nStations settle in $grid_power$, whose price is fixed:\\n• A sending station is paid for its power at the grid's price.\\n• A receiving station pays what its power sells for.\\n\\nThis settlement covers each station's goods, unless the grid is so short that its receivers' price can rise no further. Power that crosses between markets is paid for at the grid's price too.\\n\\nRaids on infrastructure cut what a state's lines carry. Rebels, saboteurs, great heat and extreme winds can take a state off its grid for a while.",
+  "de": "Ein Stromnetz ist eine Gruppe von Netzübergabestationen, die $electricity$ untereinander teilen. Ein Netz beginnt als die Stationen eines Landes in einem [concept_market_area]. Es schließt sich dann auf eine dieser Arten mit einer anderen Gruppe von Stationen zusammen:\\n• Über das Meer, wo beide Enden ein Seekabel ($building_grid_hvdc_interconnector$) haben und die $building_grid_undersea_cable_range_add$ eines der beiden Enden das andere erreicht.\\n• Über eine Grenze hinweg, wo die Stationen eines anderen Landes unter einem $grid_interconnection_agreement$ verbunden sind.\\n• Über eine Grenze hinweg, durch einen [concept_power_bloc], der $principle_group_market_unification$ oder $principle_group_internal_trade$ IV oder V innehat.\\n\\nDie verbundenen Stationen können in unserem [concept_market] oder in einem anderen liegen.\\n\\nEinmal im Monat verschiebt das Netz $electricity$ von dort, wo sie billig ist, dorthin, wo sie teuer ist, bis sie in den sendenden Staaten zu einem Preis verkauft wird. Unterwegs geht etwas Strom verloren. Daher wird der Strom in den empfangenden Staaten zu diesem Preis geteilt durch die #b Netzübertragungseffizienz#! ihres Besitzers verkauft.\\n\\nDie Stationen rechnen in $grid_power$ ab, dessen Preis fest ist:\\n• Eine sendende Station erhält für ihren Strom den Preis des Netzes.\\n• Eine empfangende Station zahlt, wofür ihr Strom verkauft wird.\\n\\nDiese Abrechnung deckt die Waren jeder Station, es sei denn, das Netz ist so knapp, dass der Preis seiner Empfänger nicht weiter steigen kann. Strom, der zwischen Märkten fließt, wird ebenfalls zum Preis des Netzes bezahlt.\\n\\nAngriffe auf die Infrastruktur verringern, was die Leitungen eines Staates übertragen. Rebellen, Saboteure, große Hitze und Starkwind können einen Staat eine Zeit lang vom Netz trennen."
  },
  "concept_religious_revival": {
   "en": "Religious Revival",
@@ -4168,8 +4180,8 @@
   "de": "Fertigkeiten"
  },
  "concept_skills_desc": {
-  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. Accepted, literate, comfortable people in ordinary jobs reach about 1 in most of them.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession. Skills that most people share also give the country the bonuses of a [concept_skilled_public].",
-  "de": "Fertigkeiten messen, was die Menschen eines Staates können. Die Volkszählung erfasst sechs: Schriftkunde, Wissenschaft, Mechanik, Handwerk, Handel und Führung. Akzeptierte, lesekundige, gut gestellte Menschen in gewöhnlichen Berufen erreichen in den meisten davon etwa 1.\\n\\nLese- und Schreibkenntnis und Wohlstand legen fest, auf welches Niveau jede Fertigkeit zusteuert. Schulen und Ministerien heben es an. Eine Fertigkeit bewegt sich jedes Jahr nur wenig auf dieses Niveau zu, weil Menschen meist lernen, bevor sie zu arbeiten beginnen.\\n\\nAusgebildete Menschen ziehen auch um. Wer in einen anderen Staat oder ein anderes Land geht, nimmt seine Fertigkeiten mit.\\n\\nDie Fertigkeiten eines Staates bestimmen seine [concept_trained_workforce] für jeden Beruf. Fertigkeiten, die die meisten Menschen teilen, geben dem Land außerdem die Boni einer [Concept('concept_skilled_public', 'Fachkundigen Bevölkerung')]."
+  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. Accepted, literate, comfortable people in ordinary jobs reach about 1 in most of them.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it, and so do universities, by how many of the state's people they teach. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession. Skills that most people share also give the country the bonuses of a [concept_skilled_public].",
+  "de": "Fertigkeiten messen, was die Menschen eines Staates können. Die Volkszählung erfasst sechs: Schriftkunde, Wissenschaft, Mechanik, Handwerk, Handel und Führung. Akzeptierte, lesekundige, gut gestellte Menschen in gewöhnlichen Berufen erreichen in den meisten davon etwa 1.\\n\\nLese- und Schreibkenntnis und Wohlstand legen fest, auf welches Niveau jede Fertigkeit zusteuert. Schulen und Ministerien heben es an, ebenso Universitäten, je nachdem, wie viele Menschen des Staates sie lehren. Eine Fertigkeit bewegt sich jedes Jahr nur wenig auf dieses Niveau zu, weil Menschen meist lernen, bevor sie zu arbeiten beginnen.\\n\\nAusgebildete Menschen ziehen auch um. Wer in einen anderen Staat oder ein anderes Land geht, nimmt seine Fertigkeiten mit.\\n\\nDie Fertigkeiten eines Staates bestimmen seine [concept_trained_workforce] für jeden Beruf. Fertigkeiten, die die meisten Menschen teilen, geben dem Land außerdem die Boni einer [Concept('concept_skilled_public', 'Fachkundigen Bevölkerung')]."
  },
  "concept_sol_expectations": {
   "en": "Adaptive SoL Expectations",
@@ -4452,12 +4464,12 @@
   "de": "Ein Armeeputsch ist ein [concept_coup], den die Armee aus eigenem Antrieb beginnt. Die Regeln des Grundspiels bestimmen, wer ihn beginnen kann und wie er verläuft: Ein Befehlshaber braucht eine Loyalität unter 25 und genügend [Concept('concept_coup_strength','Putschstärke')] gegenüber dem [concept_coup_resistance] des Landes.\\n\\nDie Armee hat einen Grund, wenn:\\n• Das Land in den letzten 5 Jahren einen Krieg verloren hat, sofern es keine [Concept('concept_te_new_government','Neue Regierung')] hat\\n• Eine Revolution auf halbem Weg zum Ausbruch ist\\n• Die Armee seit 2 Jahren gegen einen Aufstand kämpft\\n• Das Land zahlungsunfähig ist\\n• Eine ausländische Regimewechsel-Operation im Land voll einsatzfähig ist\\n\\nJeder Grund gibt einem solchen Befehlshaber eine Chance von 5% pro Monat loszuschlagen, höchstens 15%. Nach dem Ende eines Putsches ist ein Land 5 Jahre lang sicher."
  },
  "concept_te_aw_campaign_desc": {
-  "en": "A Bombing Campaign sends a country's [concept_te_aw_wing] over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left.\\n\\nInterceptors, Military Bases and Radar stop bombers. A state's damage can't pass the share of bombers that gets through. A Missile Defense System halves the damage in its state.\\n\\nBombers fly from states with an $building_air_base$, ours and those of countries fighting on our side. They do full damage in the base's own [concept_strategic_region], in states next to the base's state, and across a sea from it. A raid does 70% of its damage in the other states of a region they reach that way. States farther away need $jet_engine_technology$, and take more damage from wings with later aircraft or fuels.\\n\\nBombing cities costs [concept_infamy]. Bombing industry and railways doesn't.",
-  "de": "Eine Bombenkampagne schickt die [concept_te_aw_wing] eines Landes über die Front, gegen die Staaten eines Feindes, mit dem es im Krieg ist.\\n\\nDie Angriffe werden einmal im Monat geflogen. Sie treffen zuerst die wertvollsten Staaten in Reichweite, mit einem Geschwader je Million Menschen dort, und gehen zum nächsten über, bis keine Geschwader mehr übrig sind.\\n\\nAbfangjäger, Militärbasen und Radar halten Bomber auf. Der Schaden eines Staates kann den Anteil der durchkommenden Bomber nicht übersteigen. Ein Raketenabwehrsystem halbiert den Schaden in seinem Staat.\\n\\nBomber starten aus Staaten mit einem $building_air_base$, unseren und denen der Länder, die auf unserer Seite kämpfen. Vollen Schaden richten sie in der [concept_strategic_region] des Stützpunkts an, in Staaten neben dem Staat des Stützpunkts und jenseits eines Meeres davon. In den anderen Staaten einer so erreichten Region richtet ein Angriff 70% seines Schadens an. Für weiter entfernte Staaten ist die Technologie $jet_engine_technology$ nötig, und sie erleiden mehr Schaden durch Geschwader mit späteren Flugzeugen oder Treibstoffen.\\n\\nDas Bombardieren von Städten kostet [concept_infamy]. Das Bombardieren von Industrie und Eisenbahnen nicht."
+  "en": "A Bombing Campaign sends a country's [concept_te_aw_wing] over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left.\\n\\nInterceptors, Military Bases and Radar stop bombers. A state's damage can't pass the share of bombers that gets through. A missile battery on a Military Base doubles what that base adds to the defense, a directed energy battery triples it, and either halves the damage in its state.\\n\\nBombers fly from states with an $building_air_base$, ours and those of countries fighting on our side. They do full damage in the base's own [concept_strategic_region], in states next to the base's state, and across a sea from it. A raid does 70% of its damage in the other states of a region they reach that way. States farther away need $jet_engine_technology$, and take more damage from wings with later aircraft or fuels.\\n\\nBombing cities costs [concept_infamy]. Bombing industry and infrastructure doesn't.",
+  "de": "Eine Bombenkampagne schickt die [concept_te_aw_wing] eines Landes über die Front, gegen die Staaten eines Feindes, mit dem es im Krieg ist.\\n\\nDie Angriffe werden einmal im Monat geflogen. Sie treffen zuerst die wertvollsten Staaten in Reichweite, mit einem Geschwader je Million Menschen dort, und gehen zum nächsten über, bis keine Geschwader mehr übrig sind.\\n\\nAbfangjäger, Militärbasen und Radar halten Bomber auf. Der Schaden eines Staates kann den Anteil der durchkommenden Bomber nicht übersteigen. Eine Raketenbatterie auf einer Militärbasis verdoppelt, was diese Basis zur Verteidigung beiträgt, eine Batterie mit gerichteter Energie verdreifacht es, und beide halbieren den Schaden in ihrem Staat.\\n\\nBomber starten aus Staaten mit einem $building_air_base$, unseren und denen der Länder, die auf unserer Seite kämpfen. Vollen Schaden richten sie in der [concept_strategic_region] des Stützpunkts an, in Staaten neben dem Staat des Stützpunkts und jenseits eines Meeres davon. In den anderen Staaten einer so erreichten Region richtet ein Angriff 70% seines Schadens an. Für weiter entfernte Staaten ist die Technologie $jet_engine_technology$ nötig, und sie erleiden mehr Schaden durch Geschwader mit späteren Flugzeugen oder Treibstoffen.\\n\\nDas Bombardieren von Städten kostet [concept_infamy]. Das Bombardieren von Industrie und Infrastruktur nicht."
  },
  "concept_te_aw_effectiveness_desc": {
-  "en": "Wing Effectiveness measures what a country's [concept_te_aw_wing] are worth. At 200%, a wing bombs, intercepts and covers states as two would.\\n\\nThese technologies raise it, each replacing the one before: $jet_engine_technology$ by 50%, $supersonic_aircraft$ by 75%, $stealth_technology$ by 150%, $space_militarization$ by 250% and $orbital_weapon_platforms$ by 400%. The wings rearm over two years, and buy more aeroplanes, by half the bonus. Military Bases gain the same bonus in air defense.\\n\\nA change of air doctrine lowers it for a year.",
-  "de": "Die Geschwadereffektivität misst, was die [concept_te_aw_wing] eines Landes wert sind. Bei 200% bombardiert ein Geschwader, fängt ab und deckt Staaten wie zwei.\\n\\nDiese Technologien erhöhen sie, wobei jede die vorherige ersetzt: $jet_engine_technology$ um 50%, $supersonic_aircraft$ um 75%, $stealth_technology$ um 150%, $space_militarization$ um 250% und $orbital_weapon_platforms$ um 400%. Die Geschwader rüsten über zwei Jahre um und kaufen mehr Flugzeuge, um die Hälfte des Bonus. Militärbasen erhalten denselben Bonus in der Luftabwehr.\\n\\nEin Wechsel der Luftdoktrin senkt sie für ein Jahr."
+  "en": "Wing Effectiveness measures what a country's [concept_te_aw_wing] are worth. At 200%, a wing bombs, intercepts and covers states as two would.\\n\\nThese technologies raise it, each replacing the one before: $jet_engine_technology$ by 50%, $supersonic_aircraft$ by 75%, $stealth_technology$ by 150%, $space_militarization$ by 250% and $orbital_weapon_platforms$ by 400%. The wings rearm over two years, and buy more aeroplanes, by half the bonus. Military Bases gain the same bonus in air defense.\\n\\nA [concept_te_satellite_network] multiplies the total, by up to 1.5.\\n\\nA change of air doctrine lowers it for a year.",
+  "de": "Die Geschwadereffektivität misst, was die [concept_te_aw_wing] eines Landes wert sind. Bei 200% bombardiert ein Geschwader, fängt ab und deckt Staaten wie zwei.\\n\\nDiese Technologien erhöhen sie, wobei jede die vorherige ersetzt: $jet_engine_technology$ um 50%, $supersonic_aircraft$ um 75%, $stealth_technology$ um 150%, $space_militarization$ um 250% und $orbital_weapon_platforms$ um 400%. Die Geschwader rüsten über zwei Jahre um und kaufen mehr Flugzeuge, um die Hälfte des Bonus. Militärbasen erhalten denselben Bonus in der Luftabwehr.\\n\\nEin [concept_te_satellite_network] vervielfacht die Summe, um bis zu 1,5.\\n\\nEin Wechsel der Luftdoktrin senkt sie für ein Jahr."
  },
  "concept_te_aw_wing_desc": {
   "en": "An Air Wing is a force of aircraft and the people who fly and serve them. Each level of an $building_air_base$ forms one in three months and then keeps it. Aircraft in armies are not part of it.\\n\\nA wing is either a bomber or an interceptor wing. Bombers fly the raids of a [concept_te_aw_campaign], and interceptors meet the enemy's. A neighbor's interceptors help an ally in the same war at half strength.\\n\\nThe wings lost on raids grow with the defense they meet, from 2% to 50% a month. The 300 people who fly a lost wing die with it, and its base forms another.",
@@ -4474,6 +4486,14 @@
  "concept_te_backing_police_desc": {
   "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
   "de": "Der Rückhalt in der Polizei misst, wie weit der Sicherheitsdienst allein für den Anführer arbeitet und für niemanden sonst.\\n\\nEr bewegt sich um bis zu 2 pro Monat auf #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#! zu. Dieser Wert geht von 35 aus, und dazu kommen:\\n• Jede Stufe von $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Persönliche Herrschaft: +10\\n• Gemeinsame Führung: -10\\n• Ein stärkerer Sicherheitsdienst: +15\\n• Ein Schauprozess in den letzten 3 Jahren: +10\\n• Eine Säuberung des gesamten Apparats: +15\\n• Ein [concept_te_party_rival], der sich auf sie stützt: -10 bis -35\\n• Jedes Lebensjahr des Anführers über 70: -1,5"
+ },
+ "concept_te_conduct": {
+  "en": "Conduct",
+  "de": "Kriegsverhalten"
+ },
+ "concept_te_conduct_desc": {
+  "en": "Conduct is what a country has done in a war, from 0 to 100. Our people object to ours, less 67% of the worst enemy's.\\n\\nIt rises by up to 10 a month toward the sum of:\\n• 1 for each 500 civilians our raids kill in a month, up to 60\\n• 1 for each 250,000 people living under Reprisals, up to 40\\n• 20 for six months after a raid breaks open a reactor\\n\\nIt falls by 3 a month at home, but enemies forget only 1 a month. Against an enemy, we also count:\\n• 40 for each nuclear strike\\n• 15 if it started this war\\n• 1 for each percent of our country it occupies, up to 30\\n• 1 for each 5 [concept_infamy], up to 20\\n• 10 if the $united_nations$ condemned it",
+  "de": "Das Kriegsverhalten ist das, was ein Land in einem Krieg getan hat, von 0 bis 100. Unsere Bevölkerung lehnt unseres ab, abzüglich 67% desjenigen des schlimmsten Feindes.\\n\\nEs steigt um bis zu 10 pro Monat auf die Summe aus:\\n• 1 je 500 Zivilisten, die unsere Angriffe in einem Monat töten, bis zu 60\\n• 1 je 250.000 Menschen, die unter Vergeltung leben, bis zu 40\\n• 20 für sechs Monate, nachdem ein Angriff einen Reaktor aufgerissen hat\\n\\nIm eigenen Land fällt es um 3 pro Monat, Feinde vergessen jedoch nur 1 pro Monat. Gegenüber einem Feind zählen wir auch:\\n• 40 je Nuklearschlag\\n• 15, wenn er diesen Krieg begonnen hat\\n• 1 je Prozent unseres Landes, das er besetzt, bis zu 30\\n• 1 je 5 [concept_infamy], bis zu 20\\n• 10, wenn die $united_nations$ ihn verurteilt haben"
  },
  "concept_te_construction_market_desc": {
   "en": "In Timeline Extended, [concept_construction] is a tradeable good rather than a fixed national pool of points. Each $building_construction_sector$ buys wood, iron, steel and the like, and sells construction on the [concept_market].\\n\\nThe construction market works as follows:\\n• Every week the government buys some construction, paid from the [concept_treasury].\\n• Every week private investors buy some from the [concept_investment_pool].\\n• Construction Sites turn what is bought into construction points. The game places them automatically where construction is under way.\\n• Factories and infrastructure also use a little construction as upkeep.\\n• The price rises when buyers want more than is on sale.\\n\\nThe Help page, #b $TE_CM_HOW_IT_WORKS$#!, has the detail. The \\\"?\\\" at the right of the construction panel's $TE_CM_SECTION_HEADER$ header opens it.\\n\\nAt game setup, the Free Market Construction game rule can waive the retooling cost or all upkeep. It can instead turn all of this off for base-game construction. In that case the Construction Site becomes our construction sector, built and expanded like any government building.",
@@ -5228,8 +5248,8 @@
   "de": "Der Bonus, den ein Land erhält, wenn seine Regionale Vielfalt unter 50 liegt, seine Regionen also gleichartig genug sind, dass eine Verwaltung zu allen passt.\\n\\nBei einem Wert von 0, unter einem Gesetz, das alles davon nimmt:\\n- Bürokratie: #v +10%#!\\n- Radikalismus von Bewegungen: #v −10%#!\\n\\nDas Gesetz zur Staatsmacht nimmt seinen Anteil, alles davon unter Einheitsstaat und die Hälfte unter Föderales System, sodass gleichartige Regionen einen zentralisierten Staat belohnen."
  },
  "concept_te_reb_campaign_desc": {
-  "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
-  "de": "Ein Langer Feldzug ist das, was die Bekämpfung einer [concept_te_rebellion] eine Regierung im eigenen Land kostet, von 0 bis 18. Jeder Punkt senkt die [concept_legitimacy] um 1 und führt der Friedensbewegung 4% mehr Menschen zu.\\n\\nEr beginnt bei 3, wenn wir Kolonnen oder Wehrdörfer einsetzen, und steigt für jedes weitere Jahr um 2, bis höchstens 12. Er ist 50% höher, wenn eine von uns bekämpfte Rebellion in Übersee liegt. Hören wir auf, klingt er um 0,6 pro Monat ab."
+  "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement. Both are halved when people see nothing of the fighting, and 50% higher at 100% [concept_te_war_reporting].\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
+  "de": "Ein Langer Feldzug ist das, was die Bekämpfung einer [concept_te_rebellion] eine Regierung im eigenen Land kostet, von 0 bis 18. Jeder Punkt senkt die [concept_legitimacy] um 1 und führt der Friedensbewegung 4% mehr Menschen zu. Beides ist halbiert, wenn die Menschen nichts von den Kämpfen sehen, und bei 100% [concept_te_war_reporting] 50% höher.\\n\\nEr beginnt bei 3, wenn wir Kolonnen oder Wehrdörfer einsetzen, und steigt für jedes weitere Jahr um 2, bis höchstens 12. Er ist 50% höher, wenn eine von uns bekämpfte Rebellion in Übersee liegt. Hören wir auf, klingt er um 0,6 pro Monat ab."
  },
  "concept_te_reb_garrison_desc": {
   "en": "A garrison is soldiers quartered in a state to keep it from rebelling. It is a building, $building_garrison$, and we pay for its people and supplies.\\n\\nA state needs one after it has rebelled, or after we took it in a war. A full garrison is 10 soldiers for every 1,000 [concept_te_unwilling_people] there. The need falls over twenty years to 20% of what it was. The rest lasts until fewer than 10,000 are unwilling.\\n\\nGarrisons take up the newest infantry weapons we know by themselves. Better weapons cost more to supply, and each soldier holds more people: 1.5 times as many with Squad Infantry's, twice with Armored Infantry's and four times with Robotic Soldiers'. The people are harder to hold in the same way, by the weapons their country had when we took the state, or ours when it last rebelled. So equals always need 10 soldiers for every 1,000, a far more advanced country needs fewer, and a less advanced one needs more.\\n\\nWith a full garrison, a [concept_te_rebellion] is 70% less likely. With none, it is up to 60% more likely, it starts at lower [Concept('concept_activism','Activism')], and it holds more ground from the start. A garrison in any other state also makes a [concept_te_rebellion] less likely there.",
@@ -5256,16 +5276,40 @@
   "de": "Widerstand"
  },
  "concept_te_resistance_desc": {
-  "en": "Resistance is how strongly the people of a state fight an enemy who occupies it, from 0 to 100. A state is occupied once enemies hold half of it. A country's Resistance is the average of its occupied states.\\n\\nThe occupied nation's own people, mountains and forests, a stronger occupier, a legitimate government, $law_national_militia$, the $decree_te_arm_guerrillas$ [concept_decree] and arms sent by other countries raise it. Foreign arms land on coasts and at the senders' borders, and spread inland by up to 3 points a month. The occupier's own people living there, its posture and its military police lower it.\\n\\nIt helps the occupied country defend its land. It costs the occupier [concept_war_support], supplies and morale. A state taken in the peace needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years: it pays less tax, and [concept_turmoil] there does more harm. From 60 it may rebel within the year.",
-  "de": "Widerstand gibt an, wie heftig die Bevölkerung eines Staates gegen einen Feind kämpft, der ihn besetzt, von 0 bis 100. Ein Staat gilt als besetzt, sobald Feinde die Hälfte davon halten. Der Widerstand eines Landes ist der Durchschnitt seiner besetzten Staaten.\\n\\nDie eigene Bevölkerung der besetzten Nation, Berge und Wälder, eine stärkere Besatzungsmacht, eine legitime Regierung, $law_national_militia$, der [concept_decree] $decree_te_arm_guerrillas$ und von anderen Ländern geschickte Waffen erhöhen ihn. Ausländische Waffen landen an den Küsten und an den Grenzen der Absender und breiten sich um bis zu 3 Punkte pro Monat ins Landesinnere aus. Dort lebende Angehörige der Besatzungsmacht, ihre Haltung und ihre Militärpolizei senken ihn.\\n\\nEr hilft dem besetzten Land, sein Gebiet zu verteidigen. Die Besatzungsmacht kostet er [Concept('concept_war_support','Kriegswillen')], Nachschub und Moral. Ein im Frieden genommener Staat braucht eine umso größere [concept_te_reb_garrison], je mehr er Widerstand geleistet hat. Ab 40 bleibt er fünf Jahre lang verbittert: Er zahlt weniger Steuern, und [concept_turmoil] richtet dort mehr Schaden an. Ab 60 kann er innerhalb eines Jahres rebellieren."
+  "en": "Resistance is how strongly the people of a state fight an enemy who occupies it, from 0 to 100. A state is occupied once enemies hold half of it. A country's Resistance is the average of its occupied states.\\n\\nThe occupied nation's own people, mountains and forests, a stronger occupier, a legitimate government, $law_national_militia$, the $decree_te_arm_guerrillas$ [concept_decree] and arms sent by other countries raise it. Foreign arms land on coasts and at the senders' borders, and spread inland by up to 3 points a month. The occupier's own people living there, its culture, its posture and its military police lower it. Its culture takes off up to 15: its [concept_cultural_pull_share] times its [concept_ch_reach] into the country, and 5 more where it kept a [concept_ch_institute] until the war. Raids on cities and reprisals use that up.\\n\\nIt helps the occupied country defend its land. It costs the occupier [concept_war_support], supplies and morale. A state taken in the peace needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years: it pays less tax, and [concept_turmoil] there does more harm. From 60 it may rebel within the year.",
+  "de": "Widerstand gibt an, wie heftig die Bevölkerung eines Staates gegen einen Feind kämpft, der ihn besetzt, von 0 bis 100. Ein Staat gilt als besetzt, sobald Feinde die Hälfte davon halten. Der Widerstand eines Landes ist der Durchschnitt seiner besetzten Staaten.\\n\\nDie eigene Bevölkerung der besetzten Nation, Berge und Wälder, eine stärkere Besatzungsmacht, eine legitime Regierung, $law_national_militia$, der [concept_decree] $decree_te_arm_guerrillas$ und von anderen Ländern geschickte Waffen erhöhen ihn. Ausländische Waffen landen an den Küsten und an den Grenzen der Absender und breiten sich um bis zu 3 Punkte pro Monat ins Landesinnere aus. Dort lebende Angehörige der Besatzungsmacht, ihre Kultur, ihre Haltung und ihre Militärpolizei senken ihn. Ihre Kultur zieht bis zu 15 ab: ihr [concept_cultural_pull_share] mal ihre [concept_ch_reach] in das Land, und 5 mehr, wenn sie dort bis zum Krieg ein [concept_ch_institute] unterhielt. Angriffe auf Städte und Vergeltung zehren dies auf.\\n\\nEr hilft dem besetzten Land, sein Gebiet zu verteidigen. Die Besatzungsmacht kostet er [Concept('concept_war_support','Kriegswillen')], Nachschub und Moral. Ein im Frieden genommener Staat braucht eine umso größere [concept_te_reb_garrison], je mehr er Widerstand geleistet hat. Ab 40 bleibt er fünf Jahre lang verbittert: Er zahlt weniger Steuern, und [concept_turmoil] richtet dort mehr Schaden an. Ab 60 kann er innerhalb eines Jahres rebellieren."
+ },
+ "concept_te_sanctions": {
+  "en": "Sanctions",
+  "de": "Sanktionen"
+ },
+ "concept_te_sanctions_desc": {
+  "en": "An [concept_embargo] on a country that has given cause for one. A cause is one of these:\\n• It holds land it took by war from a recognized country that still claims it, or took such a country whole in the last ten years\\n• It ran a nuclear weapons program in the last year, with no freeze or disarmament\\n• It has not paid the embargoing country for property it seized\\n• Its [concept_infamy] reached Pariah and has not fallen below Infamous since\\n\\nSanctions cost 25% of an embargo's [concept_influence]. They need no diplomatic relevance and stay while the cause does, however relations change. The larger the share of the world's economy that keeps them, the worse the target's trade and the interest it pays.",
+  "de": "Ein [concept_embargo] gegen ein Land, das Anlass dazu gegeben hat. Anlass ist eines davon:\\n• Es hält Land, das es einem anerkannten Land im Krieg abgenommen hat, welches noch Anspruch darauf erhebt, oder hat in den letzten zehn Jahren ein solches Land ganz geschluckt\\n• Es hat im letzten Jahr ein Nuklearwaffenprogramm betrieben, ohne Einfrieren oder Abrüstung\\n• Es hat das verhängende Land nicht für beschlagnahmtes Eigentum entschädigt\\n• Seine [concept_infamy] hat die Stufe Paria erreicht und ist seither nicht unter Berüchtigt gefallen\\n\\nSanktionen kosten 25% des [concept_influence] eines Embargos. Sie erfordern keine diplomatische Relevanz und bleiben, solange der Anlass besteht, wie auch immer sich die Beziehungen ändern. Je größer der Anteil der Weltwirtschaft, der sie aufrechterhält, desto schlechter sind der Handel des Ziels und die Zinsen, die es zahlt."
+ },
+ "concept_te_satellite_network_desc": {
+  "en": "A country with a Space Program has a Satellite Network, with a strength from 0 to 100. Technologies raise its ceiling up to the last era, and [concept_orbital_debris] lowers it. The network regains 5% of the ceiling each month, and extra launches bring it back faster.\\n\\nIt makes air wings and armies stronger, guides raids away from homes, helps electronics industries, and serves nuclear command. A country without a better network of its own uses half of the best network among those who fight beside it.\\n\\nAn enemy can destroy it with an [concept_asat_strike].",
+  "de": "Ein Land mit Raumfahrtprogramm hat ein Satellitennetz mit einer Stärke von 0 bis 100. Technologien erhöhen seine Obergrenze bis zur letzten Ära, und [concept_orbital_debris] senkt sie. Das Netz stellt jeden Monat 5% der Obergrenze wieder her, zusätzliche Starts beschleunigen das.\\n\\nEs macht Luftgeschwader und Armeen stärker, lenkt Angriffe von Wohnhäusern weg, hilft der Elektronikindustrie und dient dem Nuklearkommando. Ein Land ohne besseres eigenes Netz nutzt die Hälfte des besten Netzes unter denen, die an seiner Seite kämpfen.\\n\\nEin Feind kann es mit einem [concept_asat_strike] zerstören."
+ },
+ "concept_te_shared_threat_desc": {
+  "en": "A Shared Threat measures how much the members of a [concept_power_bloc] fear one strong outsider together. It runs from #v 0#! to #v 100#!.\\n\\nA member fears the outsider in these cases:\\n• The two are at war.\\n• The outsider is on the attacking side of a war with a country on the member's border.\\n• The outsider is a [Concept('concept_rivalry', 'rival')] of the member, or their [concept_relations] are cold or worse. This counts half as much.\\n• The outsider is an infamous neighbor. This counts half as much too.\\n\\nThe threat grows with the share of the members, by [concept_prestige], that fear the outsider, and with its power projection beside theirs. An outsider with less than #v 15%#! of theirs is no threat. The threat rises at once and takes five years to fade from #v 100#! to #v 0#!.\\n\\nIn a $identity_diplomatic$, a threat of #v 100#! adds #v 20#! to [concept_power_bloc_cohesion].",
+  "de": "Eine Gemeinsame Bedrohung misst, wie sehr die Mitglieder eines [Concept('concept_power_bloc', 'Machtblocks')] gemeinsam einen starken Außenstehenden fürchten. Sie reicht von #v 0#! bis #v 100#!.\\n\\nEin Mitglied fürchtet den Außenstehenden in diesen Fällen:\\n• Die beiden befinden sich im Krieg.\\n• Der Außenstehende steht auf der angreifenden Seite eines Krieges mit einem Land an der Grenze des Mitglieds.\\n• Der Außenstehende ist ein [Concept('concept_rivalry', 'Rivale')] des Mitglieds, oder ihre [concept_relations] sind kalt oder schlechter. Dies zählt halb so viel.\\n• Der Außenstehende ist ein verrufener Nachbar. Auch dies zählt halb so viel.\\n\\nDie Bedrohung wächst mit dem nach [concept_prestige] gewichteten Anteil der Mitglieder, die den Außenstehenden fürchten, und mit seiner Machtprojektion im Vergleich zu ihrer. Ein Außenstehender mit weniger als #v 15%#! der ihren ist keine Bedrohung. Die Bedrohung steigt sofort und braucht fünf Jahre, um von #v 100#! auf #v 0#! zu sinken.\\n\\nBei $identity_diplomatic$ als Blockidentität erhöht eine Bedrohung von #v 100#! den [concept_power_bloc_cohesion] um #v 20#!."
  },
  "concept_te_spr_strain_desc": {
   "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
   "de": "Das Zerwürfnis misst von 0 bis 100, wie schlecht die beiden Supermächte miteinander auskommen. Die beiden sind die stärksten einander feindlichen Anführer von Machtblöcken.\\n\\nDas Zerwürfnis bewegt sich um 1 pro Monat auf einen Zielwert zu. Der Zielwert beginnt bei 25. Er sinkt um 1 je 3 Punkte Beziehungen zwischen den beiden und steigt um 1 je 3 Punkte unter 0. Gegensätzliche Ideologien bringen 15 hinzu. Ein Versprechen, keine Nuklearwaffen einzusetzen, zieht 5 ab, ein Vertrag zur Rüstungsbegrenzung 10.\\n\\nEin Krieg zwischen den beiden erhöht es um 2 pro Monat. Was sie einander sonst antun, erhöht das Zerwürfnis sofort:\\n  Eine nukleare Krise zwischen ihnen: 15\\n  Krieg mit einem Mitglied des Blocks der anderen: 10\\n  Waffen für einen Feind der Freunde der anderen: 8\\n  Eine aufgedeckte verdeckte Operation: 5\\n\\nEin hohes Zerwürfnis bringt den beiden mehr Einflusshebel, teurere Militärwaren und weniger Einfluss. Unter 40 gewinnen sie Legitimität und bauen Verrufenheit schneller ab. Bei 30 oder weniger herrscht zwischen ihnen Entspannung."
  },
+ "concept_te_union_consent_desc": {
+  "en": "The Members' Consent is how a $identity_diplomatic$ takes in a country: its members decide, and [concept_power_bloc_leverage] plays no part. At least #v 66%#! of them must be in favor. The [concept_power_bloc_leader] puts the question and counts as in favor, and a [concept_subject] has no vote.\\n\\nThese things decide how a member votes:\\n• Its [concept_relations] with the candidate count most.\\n• A rivalry with the candidate counts against it, as does the candidate's [concept_infamy] above #v 25#!.\\n• A candidate that fears the same outsider is more welcome, and the outsider itself is not.\\n• Each country let in during the last three years makes the members more reluctant.\\n\\nWe can also declare our vote on a country beforehand from its diplomacy menu.",
+  "de": "Die Zustimmung der Mitglieder ist, wie ein $identity_diplomatic$ ein Land aufnimmt: Seine Mitglieder entscheiden, und [concept_power_bloc_leverage] spielt keine Rolle. Mindestens #v 66%#! von ihnen müssen dafür sein. Der [concept_power_bloc_leader] stellt die Frage und zählt als dafür, und ein [concept_subject] hat keine Stimme.\\n\\nFolgendes entscheidet, wie ein Mitglied abstimmt:\\n• Seine [concept_relations] zum Bewerber zählen am meisten.\\n• Eine Rivalität mit dem Bewerber zählt gegen ihn, ebenso dessen [concept_infamy] über #v 25#!.\\n• Ein Bewerber, der denselben Außenstehenden fürchtet, ist willkommener, der Außenstehende selbst ist es nicht.\\n• Jedes in den letzten drei Jahren aufgenommene Land macht die Mitglieder zurückhaltender.\\n\\nWir können unser Votum zu einem Land auch vorab über dessen Diplomatiemenü erklären."
+ },
  "concept_te_unwilling_people_desc": {
   "en": "Unwilling people are those in a state who do not want us there. They decide how large a [concept_te_reb_garrison] it needs.\\n\\nEveryone we accept too little counts, in part: someone whose [concept_acceptance] is 0 counts whole, at 30 by half, and at 60 or more not at all. For twenty years after a state rebels, its [Concept('concept_radical', 'radicals')] count instead if there are more of them.\\n\\nThe number falls as people assimilate or convert, and when our laws accept more cultures and religions. Once fewer than 10,000 are left in a state, it no longer needs a garrison.",
   "de": "Unwillige sind jene in einem Staat, die uns dort nicht haben wollen. Sie bestimmen, wie groß die nötige [concept_te_reb_garrison] sein muss.\\n\\nJeder, den wir zu wenig akzeptieren, zählt anteilig: Wessen [concept_acceptance] 0 ist, zählt ganz, bei 30 zur Hälfte und ab 60 gar nicht. Zwanzig Jahre lang nach einer Rebellion zählen stattdessen die [Concept('concept_radical', 'Radikalen')] des Staates, wenn es davon mehr gibt.\\n\\nDie Zahl sinkt, wenn Menschen sich assimilieren oder konvertieren und wenn unsere Gesetze mehr Kulturen und Religionen akzeptieren. Sobald weniger als 10.000 in einem Staat übrig sind, braucht er keine Garnison mehr."
+ },
+ "concept_te_war_reporting_desc": {
+  "en": "War Reporting is how much of a war a country's people see at home. When they see their own side behave worse than its enemy, they tire of the war.\\n\\nThese technologies raise it: $mass_media$ by 20%, $television_broadcasting$ by 40%, $satellite_communications$ by 10% and $social_media$ by 30%. Laws on speech, information and the internet then raise or lower it, as does our order for the cameras in the Nation tab. It can't pass 125%, and no law hides more than 90% of what the technologies show.\\n\\nAt 100%, a people that objects fully costs us #R 0.5#! [concept_war_support] a week and draws #R 40%#! more people to the peace movement. How much it objects depends on our [concept_te_conduct] and the enemy's.",
+  "de": "Die Kriegsberichterstattung ist, wie viel die Bevölkerung eines Landes zu Hause von einem Krieg sieht. Sieht sie, dass sich die eigene Seite schlimmer verhält als der Feind, wird sie des Krieges müde.\\n\\nDiese Technologien erhöhen sie: $mass_media$ um 20%, $television_broadcasting$ um 40%, $satellite_communications$ um 10% und $social_media$ um 30%. Gesetze zu Meinungsfreiheit, Information und Internet erhöhen oder senken sie dann, ebenso unsere Anweisung für die Kameras in der Tafel „Nation“. Sie kann 125% nicht übersteigen, und kein Gesetz verbirgt mehr als 90% dessen, was die Technologien zeigen.\\n\\nBei 100% kostet uns eine Bevölkerung, die voll und ganz dagegen ist, #R 0,5#! [concept_war_support] pro Woche und führt der Friedensbewegung #R 40%#! mehr Menschen zu. Wie sehr sie dagegen ist, hängt von unserem [concept_te_conduct] und dem des Feindes ab."
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
@@ -5948,8 +5992,8 @@
   "de": "Das gilt bei jeder Einstellung der Spielregel $rule_assimilation_cultures_rule$, gleich welches Gesetz der Gesetzgruppe $lawgroup_bodily_autonomy$ in Kraft ist. Bei $setting_assimilation_cultures_hybrid$ übernehmen Pops weiterhin die Sprache der Mehrheit in einer Hybridkultur."
  },
  "country_gw_aerosol_injection_bool_desc": {
-  "en": "Unlocks the Stratospheric Aerosol Injection [Concept('concept_climate_policy','climate policy')] in the Global Warming journal entry, once there is #v 1.0 °C#! of warming beneath any haze already flying. The countries running it mask a degree of the world's warming for each fifth of world GDP among them, at most #v 2 °C#!, at a running cost of one percent of GDP a year.",
-  "de": "Schaltet die [Concept('concept_climate_policy', 'Klimapolitik')]-Maßnahme Stratosphärische Aerosolinjektion im Journaleintrag Globale Erwärmung frei, sobald #v 1,0 °C#! Erwärmung unter einem bereits fliegenden Dunstschleier liegt. Die Länder, die sie betreiben, maskieren für jedes Fünftel des Welt-BIP unter ihnen ein Grad der weltweiten Erwärmung, höchstens #v 2 °C#!, bei laufenden Kosten von einem Prozent des BIP pro Jahr."
+  "en": "Unlocks the Stratospheric Aerosol Injection [Concept('concept_climate_policy','climate policy')] in the Global Warming journal entry, once there is #v 1.0 °C#! of warming beneath any haze already flying. The countries running it buy goods for their aircraft and mask at most #v 2 °C#! among them. A degree takes the same goods whoever hides it, so a large economy can do it alone and a small one hardly at all.",
+  "de": "Schaltet die [Concept('concept_climate_policy', 'Klimapolitik')]-Maßnahme Stratosphärische Aerosolinjektion im Journaleintrag Globale Erwärmung frei, sobald #v 1,0 °C#! Erwärmung unter einem bereits fliegenden Dunstschleier liegt. Die Länder, die sie betreiben, kaufen Güter für ihre Flugzeuge und maskieren gemeinsam höchstens #v 2 °C#!. Ein Grad erfordert dieselben Güter, wer auch immer es verbirgt, sodass eine große Volkswirtschaft es allein schafft und eine kleine kaum etwas ausrichtet."
  },
  "country_homelands_can_change_bool_desc": {
   "en": "Allows [concept_homeland] assignments to shift over time based on which cultures predominantly inhabit a state.",
@@ -6460,20 +6504,20 @@
   "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] hat eine Operation zur Sabotage des Nuklearprogramms gestartet."
  },
  "covert_nuclear_sabotage_action_desc": {
-  "en": "Infiltrate a foreign nuclear weapons program and quietly sabotage it — faulty parts, failed centrifuges, scientists who stop coming to work — slowing its progress towards the bomb, or towards its next warhead. Requires the target to be running a funded program and an agency of at least #bold Seasoned#! Tradecraft.\\n$iw_exposure_tier_severe_note$",
-  "de": "Infiltriert ein ausländisches Nuklearwaffenprogramm und sabotiert es im Stillen — fehlerhafte Teile, ausgefallene Zentrifugen, Wissenschaftler, die nicht mehr zur Arbeit erscheinen — und verlangsamt so den Fortschritt zur Bombe oder zum nächsten Sprengkopf. Erfordert, dass das Ziel ein finanziertes Programm betreibt, sowie eine Behörde mit mindestens #bold erfahrenem#! Spionagehandwerk.\\n$iw_exposure_tier_severe_note$"
+  "en": "Infiltrate a foreign nuclear weapons program and quietly sabotage it — faulty parts, failed centrifuges, scientists who stop coming to work — slowing its progress toward the bomb, or toward its next warhead. Requires a target that is funding a program or adding to its arsenal, and an agency of at least #bold Seasoned#! Tradecraft.\\n$iw_exposure_tier_severe_note$",
+  "de": "Infiltriert ein ausländisches Nuklearwaffenprogramm und sabotiert es im Stillen — fehlerhafte Teile, ausgefallene Zentrifugen, Wissenschaftler, die nicht mehr zur Arbeit erscheinen — und verlangsamt so den Fortschritt zur Bombe oder zum nächsten Sprengkopf. Erfordert ein Ziel, das ein Programm finanziert oder sein Arsenal vergrößert, sowie eine Behörde mit mindestens #bold erfahrenem#! Spionagehandwerk.\\n$iw_exposure_tier_severe_note$"
  },
  "covert_nuclear_sabotage_desc": {
-  "en": "Centrifuges fail, parts arrive faulty and scientists disappear. Our nuclear weapons program progresses #R 20%#! more slowly at the operation's base strength, and up to [GetPlayer.MakeScope.ScriptValue('covert_op_mult_p3_pri3')|1] times that at its strongest.",
-  "de": "Zentrifugen fallen aus, Teile kommen fehlerhaft an, und Wissenschaftler verschwinden. Unser Nuklearwaffenprogramm schreitet bei der Grundstärke der Operation #R 20%#! langsamer voran, und bei ihrer stärksten Ausprägung bis zum [GetPlayer.MakeScope.ScriptValue('covert_op_mult_p3_pri3')|1]-Fachen davon."
+  "en": "Centrifuges fail, parts arrive faulty and scientists disappear. Our nuclear weapons program and our $building_te_plutonium_works$ work #R 20%#! more slowly at the operation's base strength, and up to [GetPlayer.MakeScope.ScriptValue('covert_op_mult_p3_pri3')|1] times that at its strongest.",
+  "de": "Zentrifugen fallen aus, Teile kommen fehlerhaft an, und Wissenschaftler verschwinden. Unser Nuklearwaffenprogramm und unsere Gebäude vom Typ $building_te_plutonium_works$ arbeiten bei der Grundstärke der Operation #R 20%#! langsamer, und bei ihrer stärksten Ausprägung bis zum [GetPlayer.MakeScope.ScriptValue('covert_op_mult_p3_pri3')|1]-Fachen davon."
  },
  "covert_op_heightened_vigilance_modifier_desc": {
   "en": "A detected espionage operation has prompted a comprehensive review of counterintelligence measures.",
   "de": "Eine aufgedeckte Spionageoperation hat eine umfassende Überprüfung der Spionageabwehrmaßnahmen ausgelöst."
  },
  "covert_operation_funding_cost_desc": {
-  "en": "The cost of maintaining active covert intelligence operations against foreign targets.",
-  "de": "Die Kosten für die Aufrechterhaltung aktiver verdeckter Geheimdienstoperationen gegen ausländische Ziele."
+  "en": "The staff of our intelligence agency, at home and on its operations abroad.",
+  "de": "Das Personal unseres Geheimdienstes, zu Hause und bei seinen Operationen im Ausland."
  },
  "covert_regime_change": {
   "en": "Foreign-Backed Regime Change",
@@ -7438,6 +7482,34 @@
  "financial_commission": {
   "en": "International Financial Commission",
   "de": "Internationale Finanzkommission"
+ },
+ "financial_cycle_econ_bureaucracy_desc": {
+  "en": "The planning offices fall behind while the planning cycle is low, and keep pace while it is high.",
+  "de": "Die Planungsbehörden geraten ins Hintertreffen, solange der Planungszyklus niedrig ist, und halten Schritt, solange er hoch ist."
+ },
+ "financial_cycle_econ_construction_desc": {
+  "en": "State construction wastes more goods while the planning cycle is low, and fewer while it is high.",
+  "de": "Der Staatsbau verschwendet mehr Waren, solange der Planungszyklus niedrig ist, und weniger, solange er hoch ist."
+ },
+ "financial_cycle_econ_contribution_desc": {
+  "en": "Capitalists put less of their income into the investment pool in a bust, and more in a boom.",
+  "de": "Kapitalisten legen in einer Flaute weniger ihres Einkommens in den Investitionsfonds und in einem Boom mehr."
+ },
+ "financial_cycle_econ_coop_pool_desc": {
+  "en": "The cooperative investment pool takes in less while the cooperative cycle is low, and more while it is high.",
+  "de": "Der genossenschaftliche Investitionsfonds nimmt weniger ein, solange der Genossenschaftszyklus niedrig ist, und mehr, solange er hoch ist."
+ },
+ "financial_cycle_econ_factories_desc": {
+  "en": "Manufacturing follows the financial cycle, slowing in a bust and speeding up in a boom.",
+  "de": "Die Fertigung folgt dem Finanzzyklus: In einer Flaute verlangsamt sie sich, in einem Boom beschleunigt sie sich."
+ },
+ "financial_cycle_econ_risk_desc": {
+  "en": "Lenders ask for a higher premium while the financial cycle is low.",
+  "de": "Kreditgeber verlangen einen höheren Aufschlag, solange der Finanzzyklus niedrig ist."
+ },
+ "financial_cycle_econ_services_desc": {
+  "en": "Services output follows the financial cycle, falling in a bust and rising in a boom.",
+  "de": "Der Dienstleistungsausstoß folgt dem Finanzzyklus: In einer Flaute sinkt er, in einem Boom steigt er."
  },
  "financial_cycle_government_fiscal_policy_effect_desc": {
   "en": "Represents the effect of current government fiscal policy on the financial cycle.",
@@ -8888,8 +8960,8 @@
   "de": "Bestechung, Erpressung und verdeckte Medienarbeit, gerichtet gegen die Unabhängigkeit einer Regierung. Solange sie läuft, trägt das Ziel bei Grundstärke:\\n[GetStaticModifier('covert_influence_campaign').GetDesc]"
  },
  "iw_op_exposed_desc_infrastructure_sabotage": {
-  "en": "Sabotage of industry and transport: each month it also strikes one of the target's states, costing it [concept_infrastructure] and [concept_throughput] for a time. While it runs, at base strength, its target carries:\\n[GetStaticModifier('covert_infra_sabotage_morale').GetDesc]",
-  "de": "Sabotage von Industrie und Verkehr: Jeden Monat trifft sie außerdem einen der Staaten des Ziels, was ihn für eine Weile [concept_infrastructure] und [concept_throughput] kostet. Solange sie läuft, trägt das Ziel bei Grundstärke:\\n[GetStaticModifier('covert_infra_sabotage_morale').GetDesc]"
+  "en": "Sabotage of industry and transport: each month it also strikes one of the target's states, costing it [concept_infrastructure] and [concept_throughput] for a time, and sometimes its place on a [concept_power_grid]. While it runs, at base strength, its target carries:\\n[GetStaticModifier('covert_infra_sabotage_morale').GetDesc]",
+  "de": "Sabotage von Industrie und Verkehr: Jeden Monat trifft sie außerdem einen der Staaten des Ziels, was ihn für eine Weile [concept_infrastructure] und [concept_throughput] kostet, und manchmal seinen Platz in einem [concept_power_grid]. Solange sie läuft, trägt das Ziel bei Grundstärke:\\n[GetStaticModifier('covert_infra_sabotage_morale').GetDesc]"
  },
  "iw_op_exposed_desc_military_espionage": {
   "en": "Intelligence-gathering on a country's armed forces: the country running it gains progress toward military technologies its target has researched. While it runs, at base strength, its target carries:\\n[GetStaticModifier('covert_military_espionage_detected').GetDesc]",
@@ -10140,8 +10212,8 @@
   "de": "Die Kosten für Übungen, Alarmstarts und Notreparaturen unserer Nuklearstreitkräfte."
  },
  "nd_fallout_tt": {
-  "en": "Fallout settles on every neighboring state, whoever owns it, killing 1% of its people and adding #b Nuclear Fallout#! for a year. A neighbor that is neither side loses #R 15#! relations with the striker. The smoke and dust darken the sky worldwide, cooling the climate for a year or two.",
-  "de": "Der Niederschlag legt sich auf jeden Nachbarstaat, gleich wem er gehört, tötet 1% seiner Bevölkerung und fügt für ein Jahr #b Nuklearer Niederschlag#! hinzu. Ein Nachbar, der keiner von beiden Seiten angehört, verliert #R 15#! Beziehungen zum Angreifer. Rauch und Staub verdunkeln weltweit den Himmel und kühlen das Klima ein bis zwei Jahre lang ab."
+  "en": "Fallout settles on every neighboring state, whoever owns it, killing 1% of its people and adding #b Nuclear Fallout#! for a year. A neighbor that is neither side loses #R 15#! relations with the striker. The smoke and dust darken the sky worldwide and cool the climate for years, cutting harvests in every country. The more warheads land, the worse the famine.",
+  "de": "Der Niederschlag legt sich auf jeden Nachbarstaat, gleich wem er gehört, tötet 1% seiner Bevölkerung und fügt für ein Jahr #b Nuklearer Niederschlag#! hinzu. Ein Nachbar, der keiner von beiden Seiten angehört, verliert #R 15#! Beziehungen zum Angreifer. Rauch und Staub verdunkeln weltweit den Himmel und kühlen das Klima jahrelang ab, was in jedem Land die Ernten schmälert. Je mehr Sprengköpfe einschlagen, desto schlimmer die Hungersnot."
  },
  "nd_focus_terms_icbms_desc": {
   "en": "What an intercontinental missile force gives once it is fielded.",
@@ -10344,12 +10416,16 @@
   "de": "Unterhalt der nuklearen Abschreckung"
  },
  "nd_upkeep_cost_desc": {
-  "en": "Custody, readiness, safeguards and hardening of our nuclear forces.",
-  "de": "Gewahrsam, Bereitschaft, Sicherungsmaßnahmen und Härtung unserer Nuklearstreitkräfte."
+  "en": "The staff and goods that keep our nuclear forces: custody, readiness, safeguards, hardening, missile fields and submarines.",
+  "de": "Das Personal und die Güter, die unsere Nuklearstreitkräfte erhalten: Gewahrsam, Bereitschaft, Sicherungsmaßnahmen, Härtung, Raketenfelder und U-Boote."
  },
  "nd_weapons_accident_contamination_desc": {
   "en": "An accident with nuclear weapons has contaminated this state.",
   "de": "Ein Unfall mit Nuklearwaffen hat diesen Staat kontaminiert."
+ },
+ "nd_wf_support_desc": {
+  "en": "Fears a nuclear war",
+  "de": "Fürchtet einen Atomkrieg"
  },
  "nd_withdraw_umbrella_action_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] counts us under its nuclear umbrella again.",
@@ -10476,8 +10552,8 @@
   "de": "Ein Abkommen, unter dem ein Land sein [concept_nuclear_program] abbaut und seine Nuklearwaffen aufgibt."
  },
  "nuclear_disarmament_effects_desc": {
-  "en": "• The disarming country's [concept_nuclear_stockpile] is destroyed over 12 to 36 months, longer for a larger one. None of it can be used meanwhile.\\n• It loses its missiles, its missile submarines and all [concept_nuclear_program] progress at once, and its program funding drops to zero.\\n• While the treaty stands inspectors stay in the country, which cannot run a nuclear program or launch a [concept_nuclear_strike].\\n• If the treaty ends early, the warheads not yet destroyed return to active service. If the disarming country breaks it within its binding period, that costs 5 to 20 [concept_infamy], more the longer the period had left, and adds #R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#! to its [Concept('concept_un_case', 'case strength')] at the United Nations.\\n• Can be enforced as a war goal.",
-  "de": "• Das [concept_nuclear_stockpile] des abrüstenden Landes wird über 12 bis 36 Monate vernichtet, bei einem größeren länger. In dieser Zeit kann nichts davon eingesetzt werden.\\n• Es verliert sofort seine Raketen, seine Raketen-U-Boote und den gesamten Fortschritt seines [concept_nuclear_program], und seine Programmfinanzierung sinkt auf null.\\n• Solange der Vertrag besteht, bleiben Inspektoren im Land, das weder ein Nuklearprogramm betreiben noch einen [concept_nuclear_strike] ausführen kann.\\n• Endet der Vertrag vorzeitig, kehren die noch nicht vernichteten Sprengköpfe in den aktiven Dienst zurück. Bricht das abrüstende Land ihn innerhalb der Bindungszeit, kostet das 5 bis 20 [concept_infamy], umso mehr, je länger die Frist noch lief, und erhöht seine [Concept('concept_un_case', 'Fallstärke')] bei den Vereinten Nationen um #R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#!.\\n• Kann als Kriegsziel durchgesetzt werden."
+  "en": "• The disarming country's [concept_nuclear_stockpile] is destroyed over 12 to 36 months, longer for a larger one. None of it can be used meanwhile.\\n• It loses its plutonium, its missiles, its missile submarines and all [concept_nuclear_program] progress at once, and its program funding drops to zero.\\n• While the treaty stands inspectors stay in the country, which cannot run a nuclear program or launch a [concept_nuclear_strike].\\n• If the treaty ends early, the warheads not yet destroyed return to active service. If the disarming country breaks it within its binding period, that costs 5 to 20 [concept_infamy], more the longer the period had left, and adds #R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#! to its [Concept('concept_un_case', 'case strength')] at the United Nations.\\n• Can be enforced as a war goal.",
+  "de": "• Das [concept_nuclear_stockpile] des abrüstenden Landes wird über 12 bis 36 Monate vernichtet, bei einem größeren länger. In dieser Zeit kann nichts davon eingesetzt werden.\\n• Es verliert sofort sein Plutonium, seine Raketen, seine Raketen-U-Boote und den gesamten Fortschritt seines [concept_nuclear_program], und seine Programmfinanzierung sinkt auf null.\\n• Solange der Vertrag besteht, bleiben Inspektoren im Land, das weder ein Nuklearprogramm betreiben noch einen [concept_nuclear_strike] ausführen kann.\\n• Endet der Vertrag vorzeitig, kehren die noch nicht vernichteten Sprengköpfe in den aktiven Dienst zurück. Bricht das abrüstende Land ihn innerhalb der Bindungszeit, kostet das 5 bis 20 [concept_infamy], umso mehr, je länger die Frist noch lief, und erhöht seine [Concept('concept_un_case', 'Fallstärke')] bei den Vereinten Nationen um #R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#!.\\n• Kann als Kriegsziel durchgesetzt werden."
  },
  "nuclear_fallout": {
   "en": "Nuclear Fallout",
@@ -10536,8 +10612,8 @@
   "de": "[concept_nuclear_program]-Hilfe erlaubt es einem Land, ein anderes Land bei der Entwicklung seines Nuklearprogramms zu unterstützen."
  },
  "nuclear_program_aid_effects_desc": {
-  "en": "• Provides [concept_nuclear_program] assistance to the target country, enabling them to develop nuclear weapons.\\n• The program makes #v 100%#! more progress at aid level 1. Each level above the first adds #v 25%#!, up to #v 200%#! at level 5.\\n• Each level above the first costs the donor #v 50#! weekly [concept_innovation].",
-  "de": "• Gewährt dem Zielland [concept_nuclear_program]-Hilfe und ermöglicht ihm damit die Entwicklung von Nuklearwaffen.\\n• Auf Hilfsstufe 1 macht das Programm #v 100%#! mehr Fortschritt. Jede Stufe darüber fügt #v 25%#! hinzu, bis zu #v 200%#! auf Stufe 5.\\n• Jede Stufe über der ersten kostet das Geberland #v 50#! [concept_innovation] pro Woche."
+  "en": "• Provides [concept_nuclear_program] assistance to the target country, enabling them to develop nuclear weapons.\\n• The program makes #v 100%#! more progress and plutonium at aid level 1. Each level above the first adds #v 25%#!, up to #v 200%#! at level 5.\\n• Each level above the first costs the donor #v 50#! weekly [concept_innovation].",
+  "de": "• Gewährt dem Zielland [concept_nuclear_program]-Hilfe und ermöglicht ihm damit die Entwicklung von Nuklearwaffen.\\n• Auf Hilfsstufe 1 macht das Programm #v 100%#! mehr Fortschritt und Plutonium. Jede Stufe darüber fügt #v 25%#! hinzu, bis zu #v 200%#! auf Stufe 5.\\n• Jede Stufe über der ersten kostet das Geberland #v 50#! [concept_innovation] pro Woche."
  },
  "nuclear_program_pause": {
   "en": "Nuclear Program Freeze",
@@ -10552,8 +10628,8 @@
   "de": "Ein Abkommen, unter dem ein Land aufhört, in sein [concept_nuclear_program] zu investieren. Bereits gebaute Waffen und bereits erzielter Fortschritt bleiben erhalten."
  },
  "nuclear_program_pause_effects_desc": {
-  "en": "• The frozen country's [concept_nuclear_program] funding is set to zero and cannot be raised, so the program makes no progress.\\n• Its existing [concept_nuclear_stockpile] and program progress are kept.\\n• The freeze lasts as long as the treaty.\\n• Can be enforced as a war goal.$te_pa_gen_ps_sys_nuclear_freeze$",
-  "de": "• Die Finanzierung des [concept_nuclear_program] des eingefrorenen Landes wird auf null gesetzt und kann nicht erhöht werden, sodass das Programm keinen Fortschritt macht.\\n• Sein bestehendes [concept_nuclear_stockpile] und der Programmfortschritt bleiben erhalten.\\n• Das Einfrieren dauert so lange wie der Vertrag.\\n• Kann als Kriegsziel durchgesetzt werden.$te_pa_gen_ps_sys_nuclear_freeze$"
+  "en": "• The frozen country's [concept_nuclear_program] funding is set to zero and cannot be raised, so the program makes no progress. Its $building_te_plutonium_works$ stop, so its warheads slowly decay once its plutonium store is empty.\\n• Its existing [concept_nuclear_stockpile] and program progress are kept.\\n• The freeze lasts as long as the treaty.\\n• Can be enforced as a war goal.$te_pa_gen_ps_sys_nuclear_freeze$",
+  "de": "• Die Finanzierung des [concept_nuclear_program] des eingefrorenen Landes wird auf null gesetzt und kann nicht erhöht werden, sodass das Programm keinen Fortschritt macht. Seine Gebäude vom Typ $building_te_plutonium_works$ stehen still, sodass seine Sprengköpfe langsam verfallen, sobald sein Plutoniumlager leer ist.\\n• Sein bestehendes [concept_nuclear_stockpile] und der Programmfortschritt bleiben erhalten.\\n• Das Einfrieren dauert so lange wie der Vertrag.\\n• Kann als Kriegsziel durchgesetzt werden.$te_pa_gen_ps_sys_nuclear_freeze$"
  },
  "nuclear_safety_review": {
   "en": "Nuclear Safety Review",
@@ -11592,16 +11668,16 @@
   "de": "Ausländische Missionare sind in diesem Staat aktiv, ziehen Siedler an und beeinflussen allmählich die religiöse Zusammensetzung der Bevölkerung."
  },
  "renewable_investment_cost_modifier_desc": {
-  "en": "What Renewable Investment costs each week: half a percent of GDP a year, paid for as long as the policy is in force.",
-  "de": "Was die Investitionen in erneuerbare Energien jede Woche kosten: ein halbes Prozent des BIP pro Jahr, gezahlt, solange die Maßnahme in Kraft ist."
+  "en": "What Renewable Investment costs each week: 10% of the value of the electricity our $building_renewable_energy_plant$s sell, and home heating grants of @money!#v 50#! for each million people.",
+  "de": "Was die Investitionen in erneuerbare Energien jede Woche kosten: 10% des Werts des Stroms, den unsere Gebäude vom Typ $building_renewable_energy_plant$ verkaufen, und Zuschüsse für die Hausheizung von @money!#v 50#! je Million Menschen."
  },
  "renewable_investment_modifier": {
   "en": "Renewable Energy Investment",
   "de": "Investition in erneuerbare Energien"
  },
  "renewable_investment_modifier_desc": {
-  "en": "State investment in renewable energy: boosts renewable plant output while reducing conventional power plant [concept_throughput], speeds the construction of clean power plants, and cuts greenhouse gas emissions by 15%. Paid for by a standing government expense of half a percent of GDP a year.",
-  "de": "Staatliche Investitionen in erneuerbare Energien: steigern den Ausstoß erneuerbarer Kraftwerke und verringern dabei den [concept_throughput] konventioneller Kraftwerke, beschleunigen den Bau sauberer Kraftwerke und senken die Treibhausgasemissionen um 15%. Bezahlt durch eine dauerhafte Staatsausgabe von einem halben Prozent des BIP pro Jahr."
+  "en": "State investment in renewable energy: boosts renewable plant output while reducing conventional power plant [concept_throughput], speeds the construction of clean power plants, and helps households replace fossil heating. Paid for by a subsidy on the plants' electricity and by home heating grants.",
+  "de": "Staatliche Investitionen in erneuerbare Energien: steigern den Ausstoß erneuerbarer Kraftwerke und verringern dabei den [concept_throughput] konventioneller Kraftwerke, beschleunigen den Bau sauberer Kraftwerke und helfen Haushalten, fossile Heizungen zu ersetzen. Bezahlt durch eine Subvention auf den Strom der Kraftwerke und durch Zuschüsse für die Hausheizung."
  },
  "reproductive_rights_progressive_modifier_desc": {
   "en": "Progressive reproductive rights legislation has improved women's health outcomes and earned international [concept_prestige].",
@@ -14479,6 +14555,170 @@
   "en": "The aftermath of a tactical [concept_nuclear_strike].",
   "de": "Die Nachwirkungen eines taktischen [concept_nuclear_strike]."
  },
+ "te_annals_advisers": {
+  "en": "Foreign Advisers",
+  "de": "Ausländische Berater"
+ },
+ "te_annals_advisers_desc": {
+  "en": "Foreign advisers sit in our ministries and read the files.",
+  "de": "Ausländische Berater sitzen in unseren Ministerien und lesen die Akten."
+ },
+ "te_annals_asked_and_no_desc": {
+  "en": "The voters were asked, and they will go on driving on the left.",
+  "de": "Die Wähler wurden gefragt, und sie werden weiter links fahren."
+ },
+ "te_annals_booklet": {
+  "en": "Spirits by Booklet",
+  "de": "Branntwein nach Büchlein"
+ },
+ "te_annals_booklet_desc": {
+  "en": "Every bottle of spirits is stamped into its buyer's booklet, and a clerk adds it up.",
+  "de": "Jede Flasche Branntwein wird in das Büchlein des Käufers gestempelt, und ein Schreiber zählt zusammen."
+ },
+ "te_annals_child_grants_desc": {
+  "en": "The state pays families a little for each child.",
+  "de": "Der Staat zahlt den Familien ein wenig für jedes Kind."
+ },
+ "te_annals_childless_tax_desc": {
+  "en": "People who have no children pay part of their wages for it.",
+  "de": "Wer keine Kinder hat, zahlt dafür einen Teil seines Lohns."
+ },
+ "te_annals_cleared_land_desc": {
+  "en": "Local farmers have taken over the land cleared for peanuts.",
+  "de": "Hiesige Bauern haben das für Erdnüsse gerodete Land übernommen."
+ },
+ "te_annals_clearing": {
+  "en": "Bush Being Cleared",
+  "de": "Der Busch wird gerodet"
+ },
+ "te_annals_clearing_desc": {
+  "en": "Tractors are clearing land here for peanuts, and the hands come from the farms nearby.",
+  "de": "Traktoren roden hier Land für Erdnüsse, und die Arbeiter kommen von den Höfen der Umgebung."
+ },
+ "te_annals_dry": {
+  "en": "A Dry Country",
+  "de": "Ein trockenes Land"
+ },
+ "te_annals_dry_desc": {
+  "en": "Spirits are banned. They are still to be had, at the back door and at a price.",
+  "de": "Branntwein ist verboten. Zu haben ist er noch immer, an der Hintertür und für einen Preis."
+ },
+ "te_annals_guano_bought_desc": {
+  "en": "Ships bring home fertilizer from an island that we pay to dig on.",
+  "de": "Schiffe bringen Dünger von einer Insel heim, auf der wir gegen Bezahlung graben."
+ },
+ "te_annals_guano_claimed_desc": {
+  "en": "Ships bring home fertilizer from an island of birds that we took.",
+  "de": "Schiffe bringen Dünger von einer Vogelinsel heim, die wir uns genommen haben."
+ },
+ "te_annals_hardship_fund_desc": {
+  "en": "A small fund helps the families whom the war left with least.",
+  "de": "Ein kleiner Fonds hilft den Familien, denen der Krieg am wenigsten gelassen hat."
+ },
+ "te_annals_licensed": {
+  "en": "Number Plates and Licenses",
+  "de": "Nummernschilder und Führerscheine"
+ },
+ "te_annals_licensed_desc": {
+  "en": "Every car has a number, and every driver has a paper to show.",
+  "de": "Jedes Automobil hat eine Nummer, und jeder Fahrer ein Papier zum Vorzeigen."
+ },
+ "te_annals_local_farmers_desc": {
+  "en": "The farmers here have been lent money for seed, tools and wells.",
+  "de": "Den Bauern hier wurde Geld für Saatgut, Werkzeug und Brunnen geliehen."
+ },
+ "te_annals_matches_banned_desc": {
+  "en": "Matches cost a little more, and the people who make them keep their jaws.",
+  "de": "Streichhölzer kosten ein wenig mehr, und wer sie herstellt, behält seinen Kiefer."
+ },
+ "te_annals_matches_inspected_desc": {
+  "en": "The match factories have washrooms, a dentist and an inspector who sends word before he comes.",
+  "de": "Die Zündholzfabriken haben Waschräume, einen Zahnarzt und einen Inspektor, der sich vorher anmeldet."
+ },
+ "te_annals_matches_left_desc": {
+  "en": "White phosphorus is still used in the match factories.",
+  "de": "In den Zündholzfabriken wird noch immer weißer Phosphor verwendet."
+ },
+ "te_annals_means_test_desc": {
+  "en": "Patients are asked what they earn before anyone asks what hurts.",
+  "de": "Die Kranken werden gefragt, was sie verdienen, bevor jemand fragt, was ihnen wehtut."
+ },
+ "te_annals_moresnet_divided_desc": {
+  "en": "The line runs through the village, and half of the mine is ours.",
+  "de": "Die Grenze läuft durch das Dorf, und das halbe Bergwerk gehört uns."
+ },
+ "te_annals_moresnet_taken_desc": {
+  "en": "The zinc mine that nobody owned has an owner now.",
+  "de": "Das Zinkbergwerk, das niemandem gehörte, hat nun einen Besitzer."
+ },
+ "te_annals_no_sunday_desc": {
+  "en": "The factories never stop, and families have no day of rest together.",
+  "de": "Die Fabriken stehen nie still, und die Familien haben keinen gemeinsamen Ruhetag."
+ },
+ "te_annals_officials_gone_desc": {
+  "en": "The officials whom the commission named have been dismissed.",
+  "de": "Die Beamten, die die Kommission genannt hat, sind entlassen worden."
+ },
+ "te_annals_oilseed_estates_desc": {
+  "en": "Companies bought the cleared land and run it as estates.",
+  "de": "Gesellschaften haben das gerodete Land gekauft und führen es als Plantagen."
+ },
+ "te_annals_oilseed_farms_desc": {
+  "en": "The state grows peanuts here on a great scale.",
+  "de": "Der Staat baut hier in großem Maßstab Erdnüsse an."
+ },
+ "te_annals_one_register_desc": {
+  "en": "Every family has a surname now, chosen from the state's own list.",
+  "de": "Jede Familie hat nun einen Nachnamen, ausgewählt aus der Liste des Staates."
+ },
+ "te_annals_open_road_desc": {
+  "en": "Cars may go as fast as they can, and some of them do.",
+  "de": "Automobile dürfen so schnell fahren, wie sie können, und manche tun es."
+ },
+ "te_annals_own_losses_desc": {
+  "en": "Those who lost their homes in the war were told to manage by themselves.",
+  "de": "Wer im Krieg sein Heim verlor, dem wurde gesagt, er solle selbst zurechtkommen."
+ },
+ "te_annals_own_names_desc": {
+  "en": "Every family has a surname now, in whatever language it speaks.",
+  "de": "Jede Familie hat nun einen Nachnamen, in welcher Sprache sie auch spricht."
+ },
+ "te_annals_red_flag_desc": {
+  "en": "Cars follow a man on foot, and the trains are faster.",
+  "de": "Automobile folgen einem Mann zu Fuß, und die Züge sind schneller."
+ },
+ "te_annals_scheme_agreed_desc": {
+  "en": "The clergy have stopped opposing the health bill.",
+  "de": "Die Geistlichkeit hat ihren Widerstand gegen das Gesundheitsgesetz aufgegeben."
+ },
+ "te_annals_scheme_unchanged_desc": {
+  "en": "The government stands by its health bill against the clergy.",
+  "de": "Die Regierung hält gegen die Geistlichkeit an ihrem Gesundheitsgesetz fest."
+ },
+ "te_annals_shared_burden_desc": {
+  "en": "Those who kept their property through the war pay half its value to those who lost theirs.",
+  "de": "Wer sein Eigentum durch den Krieg gebracht hat, zahlt die Hälfte seines Werts an jene, die ihres verloren haben."
+ },
+ "te_annals_sixth_day_desc": {
+  "en": "Everybody rests on the same day, once in six.",
+  "de": "Alle ruhen am selben Tag, einmal in sechs Tagen."
+ },
+ "te_annals_stood_alone_desc": {
+  "en": "The government threw out the commission's report, and it is being read abroad.",
+  "de": "Die Regierung hat den Bericht der Kommission verworfen, und im Ausland wird er gelesen."
+ },
+ "te_annals_to_the_right_desc": {
+  "en": "Cars and trucks cross the border without changing sides.",
+  "de": "Automobile und Lastwagen überqueren die Grenze, ohne die Seite zu wechseln."
+ },
+ "te_annals_trial_plot_desc": {
+  "en": "Our agricultural officers are finding out what grows here.",
+  "de": "Unsere Landwirtschaftsbeamten finden heraus, was hier wächst."
+ },
+ "te_annals_written_off_desc": {
+  "en": "The government spent a fortune on peanuts and has none to show.",
+  "de": "Die Regierung hat ein Vermögen für Erdnüsse ausgegeben und hat keine vorzuweisen."
+ },
  "te_antarctic_station_heroic_desc": {
   "en": "Our station on the Antarctic ice carries on the work of the first winterers, whose names the world still knows.",
   "de": "Unsere Station auf dem antarktischen Eis setzt das Werk der ersten Überwinterer fort, deren Namen die Welt noch kennt."
@@ -14488,32 +14728,48 @@
   "de": "Dieses Land unterhält eine Forschungsstation auf dem antarktischen Eis."
  },
  "te_antarctic_station_upkeep_desc": {
-  "en": "A research station on the Antarctic ice costs 0.1% of GDP a year to keep, billed each week. The cost is never less than 1,000 a week.",
-  "de": "Eine Forschungsstation auf dem antarktischen Eis kostet im Unterhalt 0,1% des BIP pro Jahr, wöchentlich abgerechnet. Die Kosten betragen nie weniger als 1.000 pro Woche."
+  "en": "What the research station on the Antarctic ice costs each week.",
+  "de": "Was die Forschungsstation auf dem antarktischen Eis jede Woche kostet."
  },
  "te_antarctic_station_whalers_desc": {
   "en": "Our station on the Antarctic ice grew out of a whaling harbor. The scientists travel south with the fleet and report where the whales are.",
   "de": "Unsere Station auf dem antarktischen Eis ging aus einem Walfanghafen hervor. Die Wissenschaftler reisen mit der Flotte nach Süden und melden, wo die Wale sind."
  },
+ "te_arms_shipment": {
+  "en": "Arms Shipment",
+  "de": "Waffenlieferung"
+ },
+ "te_arms_shipment_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] ships arms to [TARGET_COUNTRY.GetNameNoFormatting]",
+  "de": "[SOURCE_COUNTRY.GetAltNameNoFormatting('NOM')|U] liefert Waffen an [TARGET_COUNTRY.GetAltNameNoFormatting('AKK')]"
+ },
+ "te_arms_shipment_desc": {
+  "en": "Weapons sent under $te_lend_lease$ or $te_px_arms_action$.",
+  "de": "Waffen, die über $te_lend_lease$ oder „$te_px_arms_action$“ geschickt werden."
+ },
+ "te_arms_shipment_effects_desc": {
+  "en": "• The source country gets back 10 [concept_influence] of what the goods transfer costs.\\n• The shipment is made, changed and ended by $te_lend_lease$ or $te_px_arms_action$. A shipment canceled by itself is sent again a month later.",
+  "de": "• Das Herkunftsland erhält 10 [concept_influence] von den Kosten der Warenübereignung zurück.\\n• Die Lieferung wird durch $te_lend_lease$ oder „$te_px_arms_action$“ eingerichtet, geändert und beendet. Eine von selbst eingestellte Lieferung wird einen Monat später erneut geschickt."
+ },
  "te_asat_strike_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has destroyed our satellites with interceptor missiles. Our orbital network is disrupted until replacements are up.",
-  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] hat unsere Satelliten mit Abfangraketen zerstört. Unser Orbitalnetz ist gestört, bis Ersatz im Orbit ist."
+  "en": "[INITIATOR_COUNTRY.GetName] has begun to destroy our satellites with interceptor missiles.",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] hat begonnen, unsere Satelliten mit Abfangraketen zu zerstören."
  },
  "te_asat_strike_action_action_notification_third_party_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has destroyed the satellites of [TARGET_COUNTRY.GetName] with interceptor missiles. The debris is a hazard to every country in orbit.",
-  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] hat die Satelliten [TARGET_COUNTRY.GetAltName('GEN')] mit Abfangraketen zerstört. Der Schrott ist eine Gefahr für jedes Land im Orbit."
+  "en": "[INITIATOR_COUNTRY.GetName] has begun to destroy the satellites of [TARGET_COUNTRY.GetName]. The debris is a hazard to every country in orbit.",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] hat begonnen, die Satelliten [TARGET_COUNTRY.GetAltName('GEN')] zu zerstören. Der Schrott ist eine Gefahr für jedes Land im Orbit."
  },
  "te_asat_strike_action_desc": {
-  "en": "Destroy their satellites with interceptor missiles. Their forces and their space program lose their eyes and links in orbit for a year, but the debris stays up for everyone, us included, and the world will hold it against us.",
-  "de": "Zerstört ihre Satelliten mit Abfangraketen. Ihre Streitkräfte und ihr Raumfahrtprogramm verlieren ein Jahr lang ihre Augen und Verbindungen im Orbit, doch der Schrott bleibt für alle oben, uns eingeschlossen, und die Welt wird es uns anlasten."
+  "en": "Destroy their satellites, a large share at once and more each month until we halt. Their wings and armies lose their eyes and links in orbit, but the debris stays up for everyone, us included, and the world will hold it against us.",
+  "de": "Zerstört ihre Satelliten, einen großen Teil sofort und jeden Monat weitere, bis wir aufhören. Ihre Geschwader und Armeen verlieren ihre Augen und Verbindungen im Orbit, doch der Schrott bleibt für alle oben, uns eingeschlossen, und die Welt wird es uns anlasten."
  },
  "te_asat_strike_action_effect_desc_first": {
   "en": "[COUNTRY.GetAdjectiveNoFlag] interceptors destroy the satellites of [TARGET_COUNTRY.GetName]",
   "de": "[COUNTRY.GetAdjectiveNoFlag]e Abfangraketen zerstören die Satelliten [TARGET_COUNTRY.GetAltName('GEN')]"
  },
  "te_asat_strike_action_effect_desc_global": {
-  "en": "Destroys their satellites and leaves debris in orbit",
-  "de": "Zerstört ihre Satelliten und hinterlässt Schrott im Orbit"
+  "en": "Destroys their satellites month after month, and leaves debris in orbit",
+  "de": "Zerstört Monat für Monat ihre Satelliten und hinterlässt Schrott im Orbit"
  },
  "te_asat_strike_action_effect_desc_third": {
   "en": "[COUNTRY.GetName] has destroyed the satellites of [TARGET_COUNTRY.GetName]",
@@ -14575,6 +14831,10 @@
   "en": "Wings that are forming or flying raids need more electricity than wings standing by.",
   "de": "Geschwader, die aufgestellt werden oder Angriffe fliegen, brauchen mehr Strom als Geschwader in Bereitschaft."
  },
+ "te_aw_buys_electronic_components_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more electronic components than wings standing by.",
+  "de": "Geschwader, die aufgestellt werden oder Angriffe fliegen, benötigen mehr elektronische Bauteile als Geschwader auf Bereitschaft."
+ },
  "te_aw_buys_oil_modifier_desc": {
   "en": "Wings that are forming or flying raids need more fuel than wings standing by.",
   "de": "Geschwader, die aufgestellt werden oder Angriffe fliegen, brauchen mehr Treibstoff als Geschwader in Bereitschaft."
@@ -14591,13 +14851,25 @@
   "en": "Factories here work under broken roofs and stop whenever the sirens sound.",
   "de": "Die Fabriken hier arbeiten unter zerstörten Dächern und stehen still, sobald die Sirenen heulen."
  },
+ "te_aw_meltdown_modifier_desc": {
+  "en": "Bombs broke a reactor open here. Farmers plow the topsoil under, and the children are kept indoors.",
+  "de": "Bomben haben hier einen Reaktor aufgebrochen. Die Bauern pflügen den Oberboden unter, und die Kinder bleiben im Haus."
+ },
  "te_aw_rail_damage_modifier_desc": {
-  "en": "Bridges and rail yards here have been hit, and trains wait for the line to be mended.",
-  "de": "Brücken und Rangierbahnhöfe wurden hier getroffen, und die Züge warten darauf, dass die Strecke repariert wird."
+  "en": "Bridges, rail yards and power stations here have been hit. Trains wait for the line to be mended, and the lights go out at night.",
+  "de": "Brücken, Rangierbahnhöfe und Kraftwerke wurden hier getroffen. Die Züge warten darauf, dass die Strecke repariert wird, und nachts gehen die Lichter aus."
+ },
+ "te_aw_reactors_shut_modifier_desc": {
+  "en": "The rods are in and the turbines are still. The plant waits for the bombers to stop coming.",
+  "de": "Die Steuerstäbe sind eingefahren und die Turbinen stehen still. Das Werk wartet, bis die Bomber nicht mehr kommen."
  },
  "te_aw_retraining_modifier_desc": {
   "en": "Our crews are learning a new doctrine, and it will be a year before they fly as well as they did.",
   "de": "Unsere Besatzungen lernen eine neue Doktrin, und es wird ein Jahr dauern, bis sie wieder so gut fliegen wie zuvor."
+ },
+ "te_aw_slowed_program_modifier_desc": {
+  "en": "The works that supply our nuclear program are on the bombers' maps too.",
+  "de": "Auch die Werke, die unser Nuklearprogramm beliefern, stehen auf den Karten der Bomber."
  },
  "te_cede_colony": {
   "en": "Cede Colony",
@@ -15040,8 +15312,8 @@
   "de": "Die Autorität, die unsere Sicherheitsdoktrin beansprucht."
  },
  "te_ct_doctrine_cost_desc": {
-  "en": "The weekly cost of our security doctrine.",
-  "de": "Die wöchentlichen Kosten unserer Sicherheitsdoktrin."
+  "en": "The officials our security doctrine takes.",
+  "de": "Die Beamten, die unsere Sicherheitsdoktrin erfordert."
  },
  "te_ct_doctrine_intelligence_desc": {
   "en": "We put informants among the groups. Each level of [concept_te_ct_effort], once ready, adds #v 12%#! to the [concept_te_ct_foil], 4% to the chance that an organization is exposed, and #v 0.3#! [concept_te_ct_resentment] a month. The Resentment is doubled under $law_guaranteed_liberties$ or $law_strong_privacy_rights$, and halved under $law_intrusive_surveillance$.",
@@ -15126,6 +15398,22 @@
  "te_declare_non_alignment_desc": {
   "en": "[GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName] each lead a camp, and both would like us in theirs. We can declare [concept_te_non_alignment] and deal with both.",
   "de": "[GetGlobalVariable('te_spr_a').GetCountry.GetAltName('NOM')|U] und [GetGlobalVariable('te_spr_b').GetCountry.GetAltName('NOM')] führen je ein Lager, und beide hätten uns gern in ihrem. Wir können unsere [concept_te_non_alignment] erklären und mit beiden verkehren."
+ },
+ "te_df_back_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has declared that it will vote for us if we ask to join its union.",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] hat erklärt, für uns zu stimmen, wenn wir um den Beitritt zu seiner Union bitten."
+ },
+ "te_df_back_action_desc": {
+  "en": "Declare that we will vote for this country if it asks to join our union. It joins only with the [concept_te_union_consent].",
+  "de": "Erklären, dass wir für dieses Land stimmen werden, wenn es um den Beitritt zu unserer Union bittet. Es tritt nur mit der [concept_te_union_consent] bei."
+ },
+ "te_df_oppose_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has declared that it will vote against us if we ask to join its union.",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] hat erklärt, gegen uns zu stimmen, wenn wir um den Beitritt zu seiner Union bitten."
+ },
+ "te_df_oppose_action_desc": {
+  "en": "Declare that we will vote against this country if it asks to join our union. It joins only with the [concept_te_union_consent].",
+  "de": "Erklären, dass wir gegen dieses Land stimmen werden, wenn es um den Beitritt zu unserer Union bittet. Es tritt nur mit der [concept_te_union_consent] bei."
  },
  "te_direct_construction_base_modifier_desc": {
   "en": "With the Free Market Construction game rule off, every country gets this construction on top of what its Construction Sites provide, so a country without any can still build them.",
@@ -15363,6 +15651,18 @@
   "en": "• When the treaty enters into force, the whole sum moves from the source country's treasury to the target country's.\\n• The target country then pays back the sum in equal monthly parts over #v 20#! years, with interest. The interest rate is set at signing and never changes: the source country's own rate plus #v 1#! percentage point, between #v 2%#! and #v 9%#!. The treaty draft shows the rate and the first payment.\\n• The debt remains if the treaty ends.\\n• While the target country is in [concept_default], it pays nothing, and the interest is added to the debt.\\n• While the two countries are at war, nothing is paid and no interest is charged.",
   "de": "• Tritt der Vertrag in Kraft, fließt die gesamte Summe aus der Staatskasse des Geberlandes in die des Ziellandes.\\n• Das Zielland zahlt die Summe dann über #v 20#! Jahre in gleichen Monatsraten zurück, mit Zinsen. Der Zinssatz wird bei der Unterzeichnung festgelegt und ändert sich nie: der Zinssatz des Geberlandes plus #v 1#! Prozentpunkt, zwischen #v 2%#! und #v 9%#!. Der Vertragsentwurf zeigt den Zinssatz und die erste Rate.\\n• Die Schuld bleibt bestehen, wenn der Vertrag endet.\\n• Solange das Zielland [Concept('concept_default','zahlungsunfähig')] ist, zahlt es nichts, und die Zinsen werden der Schuld zugeschlagen.\\n• Solange die beiden Länder im Krieg sind, wird nichts gezahlt und kein Zins berechnet."
  },
+ "te_grid_cut_rebels_modifier_desc": {
+  "en": "Rebels have felled the pylons, and repair crews won't go out without an escort.",
+  "de": "Rebellen haben die Strommasten gefällt, und die Reparaturtrupps rücken nicht ohne Geleitschutz aus."
+ },
+ "te_grid_cut_sabotage_modifier_desc": {
+  "en": "Somebody knew which towers to bring down, and when nobody would be watching.",
+  "de": "Jemand wusste, welche Masten er umlegen musste und wann niemand hinsehen würde."
+ },
+ "te_grid_cut_weather_modifier_desc": {
+  "en": "Overloaded lines sagged and failed, and the crews are still finding the breaks.",
+  "de": "Überlastete Leitungen hingen durch und rissen, und die Trupps finden noch immer neue Bruchstellen."
+ },
  "te_hist_since": {
   "en": "#lore History available since [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!",
   "de": "#lore Geschichte verfügbar seit [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!"
@@ -15466,6 +15766,10 @@
  "te_io_title": {
   "en": "International Organizations",
   "de": "Internationale Organisationen"
+ },
+ "te_io_vetoed": {
+  "en": "\\nVetoed by [ScriptContainer.MakeScope.Var('te_io_vt').GetCountry.GetNameNoFlag].",
+  "de": "\\nVeto [ScriptContainer.MakeScope.Var('te_io_vt').GetCountry.GetAltNameNoFlag('VON')]."
  },
  "te_jmap_area": {
   "en": "Area",
@@ -15704,8 +16008,8 @@
   "de": "Eine Organisation einfärben. Ihre Mitglieder sind dunkelgrün, Klientelstaaten, die mit einem Mitglied hineinkamen, blassgrün, und das Land, gegen das sie handelt, rot. Bernsteinfarbene Streifen markieren ein Land, über dessen Aufnahme, Ausschluss oder Maßnahmen gegen es sie abstimmt. Die Kartenschaltfläche auf der Seite einer Organisation im Fenster „Organisationen“ wählt sie aus. Diese Schaltfläche ist nicht verfügbar, bis eine gewählt ist."
  },
  "te_jmap_pick_ownership_desc": {
-  "en": "Color each state by who holds most of its capital, the levels of the buildings that earn for an owner: private owners gold, their own workers green, the state red. The color is full where one holds them all and pale at 40%. Subsistence farms, government buildings and the ownership buildings (financial districts, manor houses, company headquarters) are left out. Counted once a year.",
-  "de": "Färbt jeden Staat danach, wer den größten Teil seines Kapitals hält, gemessen an den Stufen der Gebäude, die einem Besitzer etwas einbringen: private Besitzer gold, die eigenen Arbeiter grün, der Staat rot. Die Farbe ist voll, wo einer sie alle hält, und blass bei 40%. Subsistenzfarmen, Regierungsgebäude und die Eigentumsgebäude (Finanzviertel, Herrenhäuser, Unternehmenshauptsitze) bleiben unberücksichtigt. Wird einmal im Jahr gezählt."
+  "en": "Color each state by who holds most of its capital, the levels of the buildings that earn for an owner: private owners gold, their own workers green, the state red. The color is full where one holds them all and pale at 40%. Subsistence farms, government buildings, Urban Centers and the ownership buildings (financial districts, manor houses, company headquarters) are left out. Counted once a year.",
+  "de": "Färbt jeden Staat danach, wer den größten Teil seines Kapitals hält, gemessen an den Stufen der Gebäude, die einem Besitzer etwas einbringen: private Besitzer gold, die eigenen Arbeiter grün, der Staat rot. Die Farbe ist voll, wo einer sie alle hält, und blass bei 40%. Subsistenzfarmen, Regierungsgebäude, Stadtzentren und die Besitz-Gebäude (Bankenviertel, Herrenhäuser, Kompaniehauptquartiere) bleiben unberücksichtigt. Wird einmal im Jahr gezählt."
  },
  "te_jmap_pick_political_models_desc": {
   "en": "Color each country by its political model at the last census of models, in the colors of the Cultural Hegemony panel's model chart.",
@@ -15756,8 +16060,8 @@
   "de": "Färbt jeden Staat danach, was ihn unter $te_pa_system_name$ am stärksten vom Rest seines Landes unterscheidet: Landwirtschaft grün, Industrie blau, städtische Arbeit orange, Sklaven dunkelrot, andere Kulturen violett, andere Glaubensrichtungen gold. Die Farbe ist blass, wo der Staat seinem Land sehr ähnelt, und voll, wo seine Abweichung 1 erreicht, ab dem er die Bremse der Ausreißerregion trägt. Wird einmal im Jahr gezählt, für ein Land mit vier oder mehr inkorporierten Staaten."
  },
  "te_jmap_pick_resistance_desc": {
-  "en": "Color each occupied country by its Resistance, pale to deep violet, on a fixed scale from 0 to 100. From 20 it costs the occupier [concept_war_support], supplies and morale. States taken from a country at 40 or more stay bitter for years. A country that isn't resisting an occupier is pale.\\nAmber stripes mark a country at war that others are sending arms.",
-  "de": "Färbt jedes besetzte Land nach seinem Widerstand ein, von blassem bis tiefem Violett, auf einer festen Skala von 0 bis 100. Ab 20 kostet er die Besatzungsmacht [concept_war_support], Nachschub und Moral. Staaten, die einem Land bei 40 oder mehr genommen werden, bleiben jahrelang verbittert. Ein Land, das sich gegen keine Besatzungsmacht wehrt, ist blass.\\nBernsteinfarbene Streifen kennzeichnen ein Land im Krieg, dem andere Waffen schicken."
+  "en": "Color each occupied state by its own Resistance, pale to deep violet, on a fixed scale from 0 to 100. From 20 it costs the occupier [concept_war_support], supplies and morale. A state taken in the peace at 40 or more stays bitter for years. Every other state is pale.\\nAmber stripes mark an occupied state that foreign arms have reached.",
+  "de": "Färbt jeden besetzten Staat nach seinem eigenen Widerstand ein, von blassem bis tiefem Violett, auf einer festen Skala von 0 bis 100. Ab 20 kostet er die Besatzungsmacht [concept_war_support], Nachschub und Moral. Ein im Frieden genommener Staat bleibt ab 40 jahrelang verbittert. Jeder andere Staat ist blass.\\nBernsteinfarbene Streifen kennzeichnen einen besetzten Staat, den ausländische Waffen erreicht haben."
  },
  "te_jmap_pick_sex_balance_desc": {
   "en": "Color each state by its men per 100 women aged 20 to 59 in the last census. The midpoint is even, 100.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sex_lo')|0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sex_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sex_balance_colors', 'te_jmap_color_in_force_mid' )]",
@@ -16183,6 +16487,22 @@
   "en": "Public Confidence Shaken",
   "de": "Öffentliches Vertrauen erschüttert"
  },
+ "te_lend_lease": {
+  "en": "Lend-Lease",
+  "de": "Leih-und-Pacht"
+ },
+ "te_lend_lease_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] sends weapons to [TARGET_COUNTRY.GetNameNoFormatting] and asks no payment",
+  "de": "[SOURCE_COUNTRY.GetAltNameNoFormatting('NOM')|U] schickt Waffen an [TARGET_COUNTRY.GetAltNameNoFormatting('AKK')] und verlangt keine Bezahlung"
+ },
+ "te_lend_lease_desc": {
+  "en": "A country outside the world war supplies one that is fighting it with weapons, and leaves the bill unpaid.",
+  "de": "Ein Land außerhalb des Weltkriegs versorgt ein Land, das darin kämpft, mit Waffen und lässt die Rechnung offen."
+ },
+ "te_lend_lease_effects_desc": {
+  "en": "• The source country ships small arms, ammunition, artillery, tanks and aeroplanes to the target's [concept_market]. The target gets up to [GetPlayer.MakeScope.ScriptValue('te_sh_share')|%0] of what its market uses of each, and the source sends no more than [GetPlayer.MakeScope.ScriptValue('te_sh_made_share')|%0] of what its own market makes.\\n• The source buys the goods at home. What they sell for in the target's market goes back to the target's [concept_treasury] each month. A year of goods is worth at most [GetPlayer.MakeScope.ScriptValue('te_ll_budget_rate')|%0] of the source's [concept_gdp], shared by all the countries it lends to.\\n• The goods need a route: a port on each side or a common border, and two separate markets. The amounts are reviewed each month.\\n• The agreement ends when the target leaves the world war or the source joins it.",
+  "de": "• Das Herkunftsland liefert Handfeuerwaffen, Munition, Artillerie, Panzer und Flugzeuge an den [concept_market] des Ziels. Das Ziel erhält von jeder Ware bis zu [GetPlayer.MakeScope.ScriptValue('te_sh_share')|%0] dessen, was sein Markt verbraucht, und das Herkunftsland schickt höchstens [GetPlayer.MakeScope.ScriptValue('te_sh_made_share')|%0] dessen, was sein eigener Markt herstellt.\\n• Das Herkunftsland kauft die Waren im Inland. Ihr Verkaufserlös im Markt des Ziels fließt jeden Monat in die [concept_treasury] des Ziels zurück. Die Waren eines Jahres sind höchstens [GetPlayer.MakeScope.ScriptValue('te_ll_budget_rate')|%0] des [concept_gdp] des Herkunftslandes wert, geteilt durch alle Länder, die es so beliefert.\\n• Die Waren brauchen einen Weg: einen Hafen auf jeder Seite oder eine gemeinsame Grenze sowie zwei getrennte Märkte. Die Mengen werden jeden Monat überprüft.\\n• Das Abkommen endet, wenn das Ziel den Weltkrieg verlässt oder das Herkunftsland ihm beitritt."
+ },
  "te_lum_artists": {
   "en": "Resident Artists",
   "de": "Ansässige Künstler"
@@ -16367,9 +16687,25 @@
   "en": "While a singer of note lives in a country, it has #P +5%#! $state_loyalists_from_political_movements_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
   "de": "Solange ein bedeutender Sänger in einem Land lebt, hat dieses #P +5%#! $state_loyalists_from_political_movements_mult$. Dies kommt zu dem hinzu, was jede [concept_te_luminary] dieser Art gibt."
  },
+ "te_mob_call_decision_desc": {
+  "en": "Our army is built from trained soldiers and guided weapons, and few civilians are drafted. In a long war we can call up the rest.",
+  "de": "Unsere Armee stützt sich auf ausgebildete Soldaten und Lenkwaffen, und nur wenige Zivilisten werden eingezogen. In einem langen Krieg können wir die übrigen einberufen."
+ },
+ "te_mob_end_decision_desc": {
+  "en": "The men and women called up for this war can go home before it is over.",
+  "de": "Die für diesen Krieg einberufenen Männer und Frauen können heimkehren, noch bevor er vorbei ist."
+ },
  "te_month_may": {
   "en": "May",
   "de": "Mai"
+ },
+ "te_mw_breakthrough_modifier_desc": {
+  "en": "Our side's armies are far stronger than all our enemies' together, and with guided weapons we take more ground after each victory.",
+  "de": "Die Armeen unserer Seite sind weit stärker als die aller Feinde zusammen, und mit Lenkwaffen gewinnen wir nach jedem Sieg mehr Boden."
+ },
+ "te_nct_first_traders_desc": {
+  "en": "Merchants use the new Trade Centers before their offices are fully staffed.",
+  "de": "Kaufleute nutzen die neuen Handelszentren, noch bevor deren Büros voll besetzt sind."
  },
  "te_neutrality": {
   "en": "Neutrality",
@@ -16611,10 +16947,6 @@
   "en": "Debris in Earth orbit makes every launch riskier, every mission slower and every orbital building less productive. It scales with the [concept_orbital_debris] index and clears as the debris does.",
   "de": "Schrott im Erdorbit macht jeden Start riskanter, jede Mission langsamer und jedes orbitale Gebäude weniger produktiv. Er skaliert mit dem [concept_orbital_debris]-Index und klingt ab, sobald der Schrott verschwindet."
  },
- "te_orbital_network_disrupted_desc": {
-  "en": "An anti-satellite strike destroyed our satellites. Our forces have lost their reconnaissance and links, and our space program its tracking network, until replacements are launched.",
-  "de": "Ein Antisatellitenschlag hat unsere Satelliten zerstört. Unsere Streitkräfte haben ihre Aufklärung und Verbindungen verloren und unser Raumfahrtprogramm sein Verfolgungsnetz, bis Ersatz gestartet ist."
- },
  "te_party_apra": {
   "en": "APRA",
   "de": "APRA"
@@ -16663,6 +16995,10 @@
   "en": "Kuomintang",
   "de": "Kuomintang"
  },
+ "te_party_led_unions_shift_desc": {
+  "en": "The ruling party appoints the leaders of the unions, and they answer to it.",
+  "de": "Die Regierungspartei ernennt die Vorsitzenden der Gewerkschaften, und diese sind ihr verantwortlich."
+ },
  "te_party_left": {
   "en": "Left Party",
   "de": "Linkspartei"
@@ -16702,6 +17038,10 @@
  "te_party_united": {
   "en": "United Party",
   "de": "Vereinigte Partei"
+ },
+ "te_party_views": {
+  "en": "Views of its leader and members on the party's positions",
+  "de": "Ansichten ihres Anführers und ihrer Mitglieder zu den Positionen der Partei"
  },
  "te_party_vvd": {
   "en": "VVD",
@@ -16779,6 +17119,10 @@
   "en": "The bloc's scientific congress set its members' laboratories a common program of research.",
   "de": "Der Wissenschaftskongress des Blocks hat den Labors seiner Mitglieder ein gemeinsames Forschungsprogramm gegeben."
  },
+ "te_plutonium_works_idle_desc": {
+  "en": "The works make only the plutonium that is needed now, and buy fewer goods.",
+  "de": "Das Werk erzeugt nur das Plutonium, das gerade gebraucht wird, und kauft weniger Waren."
+ },
  "te_pm_retooling": {
   "en": "Production Method Retooling",
   "de": "Umrüstung der Produktionsmethode"
@@ -16852,8 +17196,8 @@
   "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] schickt Waffen und Geld an [TARGET_COUNTRY.GetAltName('AKK')] für dessen Krieg."
  },
  "te_px_arms_action_desc": {
-  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
-  "de": "Ein Land im Krieg bewaffnen, ohne in den Krieg einzutreten. Solange der Krieg dauert, kämpft die Armee des belieferten Landes mit Ausländischen Waffen, und seine [concept_treasury] erhält jeden Monat Geld aus unserer. Ist es besetzt, erhöhen die Waffen auch seinen [concept_te_resistance]. Jeder kann sehen, wer sie schickt. Ein Land kann jeweils nur ein anderes Land oder eine [concept_te_rebellion] bewaffnen."
+  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. Part of the help is weapons, shipped from our market where goods can reach it. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "de": "Ein Land im Krieg bewaffnen, ohne in den Krieg einzutreten. Solange der Krieg dauert, kämpft die Armee des belieferten Landes mit Ausländischen Waffen, und seine [concept_treasury] erhält jeden Monat Geld aus unserer. Ein Teil der Hilfe besteht aus Waffen, die aus unserem Markt geliefert werden, wo die Waren ihn erreichen können. Ist es besetzt, erhöhen die Waffen auch seinen [concept_te_resistance]. Jeder kann sehen, wer sie schickt. Ein Land kann jeweils nur ein anderes Land oder eine [concept_te_rebellion] bewaffnen."
  },
  "te_px_arms_action_effect_desc_first": {
   "en": "[COUNTRY.GetAdjectiveNoFlag] sends arms to [TARGET_COUNTRY.GetName]",
@@ -16876,8 +17220,8 @@
   "de": "Länder außerhalb unseres Krieges schicken uns Waffen, Munition und Ausbilder."
  },
  "te_px_offer_action_desc": {
-  "en": "Offer to arm a country that is at war, without joining the war. If it accepts, its army fights with Foreign Arms while the war lasts, and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
-  "de": "Einem Land im Krieg anbieten, es zu bewaffnen, ohne in den Krieg einzutreten. Nimmt es an, kämpft seine Armee mit Ausländischen Waffen, solange der Krieg dauert, und seine [concept_treasury] erhält jeden Monat Geld aus unserer. Ist es besetzt, erhöhen die Waffen auch seinen [concept_te_resistance]. Jeder kann sehen, wer sie schickt. Ein Land kann jeweils nur ein anderes Land oder eine [concept_te_rebellion] bewaffnen."
+  "en": "Offer to arm a country that is at war, without joining the war. If it accepts, its army fights with Foreign Arms while the war lasts, and its [concept_treasury] receives money from ours each month. Part of the help is weapons, shipped from our market where goods can reach it. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "de": "Einem Land im Krieg anbieten, es zu bewaffnen, ohne in den Krieg einzutreten. Nimmt es an, kämpft seine Armee mit Ausländischen Waffen, solange der Krieg dauert, und seine [concept_treasury] erhält jeden Monat Geld aus unserer. Ein Teil der Hilfe besteht aus Waffen, die aus unserem Markt geliefert werden, wo die Waren es erreichen können. Ist es besetzt, erhöhen die Waffen auch seinen [concept_te_resistance]. Jeder kann sehen, wer sie schickt. Ein Land kann jeweils nur ein anderes Land oder eine [concept_te_rebellion] bewaffnen."
  },
  "te_px_offer_action_effect_desc_first": {
   "en": "We offer arms to [TARGET_COUNTRY.GetName]",
@@ -17231,6 +17575,14 @@
   "en": "Debris cut into the elevator's tether. The climbers run on the undamaged strands at half their rate until the ribbon is re-laid.",
   "de": "Schrott hat das Seil des Aufzugs angeschnitten. Die Kletterkapseln laufen auf den unbeschädigten Strängen mit halber Geschwindigkeit, bis das Band neu verlegt ist."
  },
+ "te_sat_network": {
+  "en": "Satellite Network",
+  "de": "Satellitennetz"
+ },
+ "te_sat_network_desc": {
+  "en": "Satellites show the armies where the enemy is and carry their orders.",
+  "de": "Satelliten zeigen den Armeen, wo der Feind steht, und übermitteln ihre Befehle."
+ },
  "te_seabed_administer_claims_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] no longer administers our [concept_seabed_claim]s. We keep our own share again from the next sharing. Licenses it built on our claims still count against our share.",
   "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] verwaltet unsere [Concept('concept_seabed_claim', 'Meeresbodenansprüche')] nicht mehr. Ab der nächsten Aufteilung behalten wir unseren Anteil wieder selbst. Lizenzen, die dieses Land auf unseren Ansprüchen gebaut hat, werden weiterhin auf unseren Anteil angerechnet."
@@ -17398,6 +17750,38 @@
  "te_seabed_tender_inquiry_desc": {
   "en": "The mine's support fleet is in port while an inquiry looks into the loss of one of its vessels.",
   "de": "Die Versorgungsflotte der Mine liegt im Hafen, während eine Untersuchung den Verlust eines ihrer Schiffe klärt."
+ },
+ "te_seat_art_purchase_desc": {
+  "en": "What the state's cultural programs buy, set by how many of them run.",
+  "de": "Was die staatlichen Kulturprogramme kaufen, je nachdem, wie viele von ihnen laufen."
+ },
+ "te_seat_haze_fuel_purchase_desc": {
+  "en": "What our Aerosol Injection fleet buys, set by how much of it flies.",
+  "de": "Was unsere Flotte für die Aerosolinjektion kauft, je nachdem, wie viel davon fliegt."
+ },
+ "te_seat_haze_purchase_desc": {
+  "en": "What our Aerosol Injection fleet buys, set by how much of it flies.",
+  "de": "Was unsere Flotte für die Aerosolinjektion kauft, je nachdem, wie viel davon fliegt."
+ },
+ "te_seat_nuclear_purchase_desc": {
+  "en": "What the upkeep of our nuclear weapons buys, set by the arsenal and its posture.",
+  "de": "Was der Unterhalt unserer Nuklearwaffen kauft, je nach Arsenal und dessen Haltung."
+ },
+ "te_seat_program_purchase_desc": {
+  "en": "What our nuclear weapons program buys, set by its funding steps.",
+  "de": "Was unser Nuklearwaffenprogramm kauft, je nach seinen Finanzierungsstufen."
+ },
+ "te_seat_program_steel_purchase_desc": {
+  "en": "What our nuclear weapons program buys, set by its funding steps.",
+  "de": "Was unser Nuklearwaffenprogramm kauft, je nach seinen Finanzierungsstufen."
+ },
+ "te_seat_shelter_purchase_desc": {
+  "en": "What our civil defense buys to build and stock its shelters, set by our population.",
+  "de": "Was unser Zivilschutz kauft, um seine Schutzräume zu bauen und zu bestücken, je nach unserer Bevölkerung."
+ },
+ "te_seat_station_purchase_desc": {
+  "en": "What our Antarctic research station takes to keep running.",
+  "de": "Was unsere Antarktis-Forschungsstation zum laufenden Betrieb benötigt."
  },
  "te_security_cooperation": {
   "en": "Security Cooperation",
@@ -17575,6 +17959,34 @@
   "en": "• $te_support_for_entry_tt$\\n• Improves relations over time (at most +20).\\n• Ends once the target country sits in every organization where the source country could vote for it, or if the two go to war.",
   "de": "• $te_support_for_entry_tt$\\n• Verbessert die Beziehungen mit der Zeit (höchstens +20).\\n• Endet, sobald das Zielland in jeder Organisation ist, in der das Ursprungsland für es stimmen könnte, oder wenn die beiden in den Krieg ziehen."
  },
+ "te_sx_bite": {
+  "en": "Sanctioned",
+  "de": "Mit Sanktionen belegt"
+ },
+ "te_sx_bite_desc": {
+  "en": "Other countries keep [concept_te_sanctions] on this one. The larger their share of the world's economy, the stronger this is.",
+  "de": "Andere Länder halten [concept_te_sanctions] gegen dieses Land aufrecht. Je größer ihr Anteil an der Weltwirtschaft, desto stärker ist diese Wirkung."
+ },
+ "te_sx_defiant": {
+  "en": "Defying the Sanctions",
+  "de": "Den Sanktionen zum Trotz"
+ },
+ "te_sx_defiant_desc": {
+  "en": "The government has told the country that it will not be moved by sanctions.",
+  "de": "Die Regierung hat dem Land erklärt, dass sie sich von Sanktionen nicht beirren lässt."
+ },
+ "te_sx_seeks_terms_desc": {
+  "en": "The government has asked those who sanction us for their terms.",
+  "de": "Die Regierung hat diejenigen, die uns sanktionieren, um ihre Bedingungen gebeten."
+ },
+ "te_sx_upkeep": {
+  "en": "Sanctions with a Cause",
+  "de": "Begründete Sanktionen"
+ },
+ "te_sx_upkeep_desc": {
+  "en": "[concept_te_sanctions] cost 25% of what an [concept_embargo] does. This is the rest, given back.",
+  "de": "[concept_te_sanctions] kosten 25% dessen, was ein [concept_embargo] kostet. Dies ist der Rest, der zurückerstattet wird."
+ },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",
   "de": "Unser Heer ist größer als die Bataillonsgrenze, die wir in einem Vertrag „$forced_disarmament$“ akzeptiert haben. Jeder Friedensmonat über der Grenze bringt [concept_infamy]: #v 1#! für ein Heer von doppelter Grenze und höchstens #v 1,5#!, bis unsere Verrufenheit #v 50#! erreicht. Unsere Verrufenheit klingt zudem langsamer ab. Verkleinern Sie unsere Kasernen, um die Grenze einzuhalten."
@@ -17646,6 +18058,22 @@
  "te_ta_un_support_paid_desc": {
   "en": "We pay for United Nations missions abroad under our $te_un_mission_support$ treaties.",
   "de": "Wir bezahlen im Rahmen unserer Verträge „$te_un_mission_support$“ für UN-Missionen im Ausland."
+ },
+ "te_tv_away_modifier_desc": {
+  "en": "No camera goes to the front without the government's leave.",
+  "de": "Keine Kamera kommt ohne Erlaubnis der Regierung an die Front."
+ },
+ "te_tv_protest_modifier_desc": {
+  "en": "Our people see how we fight this war, and more of them join the peace movement.",
+  "de": "Unser Volk sieht, wie wir diesen Krieg führen, und immer mehr Menschen schließen sich der Friedensbewegung an."
+ },
+ "te_tv_reporters_modifier_desc": {
+  "en": "Reporters travel with our troops and see what the officers show them.",
+  "de": "Reporter reisen mit unseren Truppen und sehen, was die Offiziere ihnen zeigen."
+ },
+ "te_tv_row": {
+  "en": "War in the News: [Country.MakeScope.ScriptValue('te_tv_cost')|+=2] [concept_war_support] a week",
+  "de": "Der Krieg in den Nachrichten: [Country.MakeScope.ScriptValue('te_tv_cost')|+=2] [concept_war_support] pro Woche"
  },
  "te_ui_cancel": {
   "en": "Cancel",

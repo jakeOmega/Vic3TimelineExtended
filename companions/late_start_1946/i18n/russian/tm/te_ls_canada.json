@@ -1,0 +1,154 @@
+{
+ "te_ls_canada.1.a": {
+  "en": "Ask for all of it, and offer London an alliance.",
+  "ru": "Попросить всё и предложить Лондону союз."
+ },
+ "te_ls_canada.1.b": {
+  "en": "Ask for all of it, and promise to fight for nobody.",
+  "ru": "Попросить всё и обещать ни за кого не воевать."
+ },
+ "te_ls_canada.1.c": {
+  "en": "Leave it be. The old ties do us no harm.",
+  "ru": "Оставить как есть. Старые узы нам не мешают."
+ },
+ "te_ls_canada.1.d": {
+  "en": "Canada makes its own laws and sends its own ambassadors, but some of the old ties to London are left. A Canadian who loses a case can still appeal to the judges of the Privy Council there. Our constitution is an act of the British Parliament, and only that Parliament can change it. We could ask for the rest of our independence now. It would take us out of Britain's market, and our wells, farms and mines would sell to the United States instead.",
+  "ru": "Канада сама издаёт свои законы и направляет своих послов, но кое-какие старые узы с Лондоном остались. Канадец, проигравший дело, всё ещё может обжаловать решение перед тамошними судьями Тайного совета. Наша конституция — это акт британского парламента, и изменить её может только он. Мы могли бы теперь попросить остальную часть независимости. Тогда мы вышли бы из британского рынка, а наши скважины, фермы и рудники стали бы продавать свою продукцию Соединённым Штатам."
+ },
+ "te_ls_canada.1.f": {
+  "en": "\\\"I am a lawyer in Winnipeg, and I have argued before the judges in London eleven times. We take the ship in May, two of us and the boxes, and rent rooms near the Strand. The judges are courteous. None of them has seen the Saskatchewan River, so I spend the first hour explaining where it runs and why two provinces are quarreling about it. Then we go home, and it is four months before the letter comes. The last case was about a grain elevator. It took six years.\\\"",
+  "ru": "«Я адвокат из Виннипега и одиннадцать раз выступал перед судьями в Лондоне. В мае мы садимся на пароход, двое и коробки, и снимаем комнаты неподалёку от Стрэнда. Судьи любезны. Ни один из них не видел реку Саскачеван, так что первый час я объясняю, где она течёт и почему из-за неё ссорятся две провинции. Потом мы едем домой, и через четыре месяца приходит письмо. Последнее дело было о зерновом элеваторе. Оно тянулось шесть лет»."
+ },
+ "te_ls_canada.1.t": {
+  "en": "The Judges in London",
+  "ru": "Судьи в Лондоне"
+ },
+ "te_ls_canada.2.a": {
+  "en": "Canada has been a country for years. Say so.",
+  "ru": "Канада уже много лет страна. Так и скажем."
+ },
+ "te_ls_canada.2.again": {
+  "en": "Canada has written again, as we told it that it might. It asks for the last word on its own court cases and for the right to change its own constitution, and its terms are the ones of the first letter. It would leave our market, and its oil, wheat and metals would go to the Americans.",
+  "ru": "Канада написала снова, как мы и сказали ей, что она может. Она просит последнее слово по собственным судебным делам и право менять собственную конституцию, и условия у неё те же, что в первом письме. Она вышла бы из нашего рынка, а её нефть, пшеница и металлы достались бы американцам."
+ },
+ "te_ls_canada.2.b": {
+  "en": "Parliament has no time for this. In two years, perhaps.",
+  "ru": "Парламенту сейчас не до того. Может быть, года через два."
+ },
+ "te_ls_canada.2.c": {
+  "en": "Canada is British. The answer is no.",
+  "ru": "Канада — британская. Наш ответ — нет."
+ },
+ "te_ls_canada.2.d": {
+  "en": "Canada has asked us to give up what we still hold over it: our judges' last word on Canadian cases, and the acts of our Parliament that make up its constitution. It wants to be a country of its own in every respect, and it offers us a defensive pact. It would leave our market. The oil, wheat and metals that Canada sends us now would go to the Americans.",
+  "ru": "Канада просит нас отказаться от того, что мы всё ещё удерживаем над ней: от последнего слова наших судей по канадским делам и от актов нашего парламента, составляющих её конституцию. Она желает быть самостоятельной страной во всех отношениях и предлагает нам оборонительный пакт. Она вышла бы из нашего рынка. Нефть, пшеница и металлы, которые Канада сейчас присылает нам, достались бы американцам."
+ },
+ "te_ls_canada.2.f": {
+  "en": "To the Secretary of State, from the office that keeps the Canadian papers.\\n\\nThere is less to hand over than the House may expect. The acts fill one cupboard. We need them for our own records, so Ottawa would receive copies. Our judges hear a few Canadian appeals each year, and those already entered should be heard to the end. A bill of two or three clauses would do. The Canadian lawyers have sent us a draft, which we have read and corrected in two places. It is attached, with the list of pending cases.",
+  "ru": "Государственному секретарю, из отдела, ведающего канадскими бумагами.\\n\\nПередавать придётся меньше, чем может ожидать палата. Акты умещаются в один шкаф. Они нужны нам для собственного архива, так что Оттава получит копии. Наши судьи рассматривают по нескольку канадских апелляций в год, и уже принятые следует довести до конца. Хватило бы законопроекта из двух-трёх статей. Канадские юристы прислали нам проект, который мы прочли и поправили в двух местах. Он прилагается вместе с перечнем незаконченных дел."
+ },
+ "te_ls_canada.2.no_pact": {
+  "en": "Canada has asked us to give up what we still hold over it: our judges' last word on Canadian cases, and the acts of our Parliament that make up its constitution. It wants to be a country of its own in every respect. It would leave our market, and its oil, wheat and metals would go to the Americans. It offers no alliance, and says that it will decide about each war when it comes.",
+  "ru": "Канада просит нас отказаться от того, что мы всё ещё удерживаем над ней: от последнего слова наших судей по канадским делам и от актов нашего парламента, составляющих её конституцию. Она желает быть самостоятельной страной во всех отношениях. Она вышла бы из нашего рынка, а её нефть, пшеница и металлы достались бы американцам. Союза она не предлагает и говорит, что о каждой войне будет решать, когда та случится."
+ },
+ "te_ls_canada.2.t": {
+  "en": "A Letter from Ottawa",
+  "ru": "Письмо из Оттавы"
+ },
+ "te_ls_canada.3.a": {
+  "en": "Good. Tomorrow is a working day like any other.",
+  "ru": "Хорошо. Завтра обычный рабочий день."
+ },
+ "te_ls_canada.3.b": {
+  "en": "Then we should have a flag of our own, too.",
+  "ru": "Тогда нам нужен и собственный флаг."
+ },
+ "te_ls_canada.3.d": {
+  "en": "Britain has agreed. Our constitution is ours to change, and our own Supreme Court has the last word. We have left Britain's market, so part of our oil, wheat and metals has no buyer this week. Contracts with the United States for what we can't use ourselves are ready to sign. The agreement with Britain contains no promise to fight beside it.",
+  "ru": "Британия согласилась. Наша конституция теперь в наших руках, и последнее слово за нашим собственным Верховным судом. Мы вышли из британского рынка, так что часть нашей нефти, пшеницы и металлов на этой неделе осталась без покупателя. Контракты с Соединёнными Штатами на то, что мы не можем использовать сами, готовы к подписанию. В соглашении с Британией нет обещания воевать на её стороне."
+ },
+ "te_ls_canada.3.d_pact": {
+  "en": "Britain has agreed. Our constitution is ours to change, and our own Supreme Court has the last word. We have left Britain's market, so part of our oil, wheat and metals has no buyer this week. Contracts with the United States for what we can't use ourselves are ready to sign. So is the defensive pact with Britain.",
+  "ru": "Британия согласилась. Наша конституция теперь в наших руках, и последнее слово за нашим собственным Верховным судом. Мы вышли из британского рынка, так что часть нашей нефти, пшеницы и металлов на этой неделе осталась без покупателя. Контракты с Соединёнными Штатами на то, что мы не можем использовать сами, готовы к подписанию. Оборонительный пакт с Британией — тоже."
+ },
+ "te_ls_canada.3.f": {
+  "en": "The night cleaner found the lights still on in the committee room. There were eleven coffee cups on the table, and the letter from London lay among them with a brown ring on its second page. The cleaner moved it to the dry end, wiped the table and emptied the ashtrays. Somebody had written a list of names on the blotter and crossed out all but three. The cleaner left the blotter as it was, turned out the lights and went down to start on the stairs.",
+  "ru": "Ночной уборщик обнаружил, что в комнате комитета всё ещё горит свет. На столе стояло одиннадцать кофейных чашек, а среди них лежало письмо из Лондона с коричневым кружком на второй странице. Уборщик переложил его на сухой край, вытер стол и вытряхнул пепельницы. Кто-то написал на бюваре список фамилий и вычеркнул все, кроме трёх. Уборщик оставил бювар как есть, погасил свет и спустился мыть лестницу."
+ },
+ "te_ls_canada.3.t": {
+  "en": "Ours to Change",
+  "ru": "Теперь решаем мы"
+ },
+ "te_ls_canada.4.a": {
+  "en": "Let it rest. We have a country to run.",
+  "ru": "Оставим это. У нас есть страна, которой надо управлять."
+ },
+ "te_ls_canada.4.b": {
+  "en": "Call our High Commissioner home from London.",
+  "ru": "Отозвать нашего верховного комиссара из Лондона."
+ },
+ "te_ls_canada.4.d": {
+  "en": "London has said no. The letter says that Canada is a dominion and will stay one. The British Parliament keeps our constitution, and Canadian cases still go to the judges in London. The newspapers have printed the letter in full and ask what we mean to do about it.",
+  "ru": "Лондон ответил отказом. В письме говорится, что Канада — доминион и останется им. Наша конституция остаётся за британским парламентом, а канадские дела по-прежнему поступают к судьям в Лондоне. Газеты напечатали письмо полностью и спрашивают, что мы намерены делать."
+ },
+ "te_ls_canada.4.d_put_off": {
+  "en": "London has asked us to wait. The letter says that the British Parliament has no time for our constitution now, and that we may ask again in two years. Until then Canadian cases still go to the judges in London. The newspapers have printed the letter in full.",
+  "ru": "Лондон попросил нас подождать. В письме говорится, что у британского парламента сейчас нет времени на нашу конституцию и что мы можем обратиться снова через два года. До тех пор канадские дела по-прежнему поступают к судьям в Лондоне. Газеты напечатали письмо полностью."
+ },
+ "te_ls_canada.4.f": {
+  "en": "Remarks heard in Canada on the day the letter was printed:\\n\\n\\\"My brother is buried at Dieppe, and this is how they write to us.\\\"\\n\\n\\\"It makes no difference to the price of eggs.\\\"\\n\\n\\\"I came out from Glasgow in 1912, and I say they are right.\\\"\\n\\n\\\"We asked very politely. I typed it myself.\\\"",
+  "ru": "Реплики, услышанные в Канаде в тот день, когда напечатали письмо:\\n\\n«Мой брат лежит в Дьепе, а они нам вот так пишут».\\n\\n«На цене яиц это не скажется».\\n\\n«Я приехал из Глазго в 1912 году и говорю: они правы».\\n\\n«Мы попросили очень вежливо. Я сама это печатала»."
+ },
+ "te_ls_canada.4.t": {
+  "en": "London's Reply",
+  "ru": "Ответ Лондона"
+ },
+ "te_ls_canada_asks_with_pact_tt": {
+  "en": "Britain is asked to make us independent and answers in ten days. If it agrees, we get a [concept_market] of our own, open 24 levels of Trade Centers, sign a defensive pact with Britain for 20 years, and sell the United States the oil, grain, fertilizer and metals that we can't use.",
+  "ru": "Британию просят предоставить нам независимость, и она отвечает через десять дней. Если она согласится, мы получаем собственный [concept_market|l], открываем торговые центры (уровней: 24), подписываем с Британией оборонительный пакт на 20 лет и продаём Соединённым Штатам нефть, зерно, удобрения и металлы, которые не можем использовать."
+ },
+ "te_ls_canada_asks_without_pact_tt": {
+  "en": "Britain is asked to make us independent and answers in ten days. If it agrees, we get a [concept_market] of our own, open 24 levels of Trade Centers, and sell the United States the oil, grain, fertilizer and metals that we can't use. We sign no defensive pact.",
+  "ru": "Британию просят предоставить нам независимость, и она отвечает через десять дней. Если она согласится, мы получаем собственный [concept_market|l], открываем торговые центры (уровней: 24) и продаём Соединённым Штатам нефть, зерно, удобрения и металлы, которые не можем использовать. Оборонительный пакт мы не подписываем."
+ },
+ "te_ls_canada_contract": {
+  "en": "Canadian-American Supply Contract",
+  "ru": "Канадско-американский контракт на поставки"
+ },
+ "te_ls_canada_leaves_market_tt": {
+  "en": "Canada leaves our [concept_market] and gets one of its own. What we buy from it now becomes scarcer and dearer here.",
+  "ru": "Канада покидает наш [concept_market|l] и получает собственный. То, что мы у неё покупаем, теперь становится здесь дефицитнее и дороже."
+ },
+ "te_ls_canada_put_off_tt": {
+  "en": "Canada asks once more in two years.",
+  "ru": "Канада обратится ещё раз через два года."
+ },
+ "te_ls_canada_refused_tt": {
+  "en": "Canada stays our dominion, and the question doesn't come back.",
+  "ru": "Канада остаётся нашим доминионом, и этот вопрос больше не возникнет."
+ },
+ "te_ls_canada_sells_south": {
+  "en": "Contracts with the United States",
+  "ru": "Контракты с Соединёнными Штатами"
+ },
+ "te_ls_canada_sells_south_desc": {
+  "en": "We sell the United States what our wells, farms and mines make beyond our own needs.",
+  "ru": "Мы продаём Соединённым Штатам то, что наши скважины, фермы и рудники дают сверх наших собственных нужд."
+ },
+ "te_ls_canada_stays_tt": {
+  "en": "We stay a dominion of Britain, and the question doesn't come back.",
+  "ru": "Мы остаёмся британским доминионом, и этот вопрос больше не возникнет."
+ },
+ "te_ls_canada_trade_centers_tt": {
+  "en": "Canada's government opens 24 levels of Trade Centers in Ontario, Quebec and British Columbia.",
+  "ru": "Правительство Канады открывает торговые центры (уровней: 24) в Онтарио, Квебеке и Британской Колумбии."
+ },
+ "te_ls_canada_treaty_ottawa": {
+  "en": "Anglo-Canadian Defense Agreement",
+  "ru": "Англо-канадское соглашение об обороне"
+ },
+ "te_ls_canada_treaty_tt": {
+  "en": "Two days later we sign a defensive pact with Canada for 20 years.",
+  "ru": "Через два дня мы подписываем с Канадой оборонительный пакт на 20 лет."
+ }
+}
