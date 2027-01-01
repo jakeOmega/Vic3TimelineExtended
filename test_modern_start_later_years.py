@@ -58,5 +58,13 @@ class ModernStartLaterYearsTest(unittest.TestCase):
         self.assertEqual(*(set(re.findall(pair, self.pulse)) for pair in pairs))
 
 
+    def test_influence_for_aid_follows_the_treaties(self):
+        upkeep = read(MOD / "common" / "history" / "diplomacy" / "te_modern_start_aid_upkeep.txt")
+        self.assertNotIn("days", upkeep)
+        count = re.search(r"multiplier = (\d+)", upkeep)[1]
+        self.assertIn(f"name = te_modern_start_aid_counted value = {count} }}", self.effects)
+        self.assertIn(f"max = {count}\n", read(MOD / "common" / "script_values" / "te_modern_start_later_years_values.txt"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -139,3 +139,58 @@ te_modern_start_front_goes_on = {
 		}
 	}
 }
+
+# No scope, each month. The influence Ukraine gets back for its partners' treaties follows their number. And once its war with Russia is
+# over, an AI partner ends its treaty: from 2028, since none is bound any more then and leaving breaks no word
+te_modern_start_aid_follows_war = {
+	if = {
+		limit = { exists = c:UKR }
+		if = {
+			limit = {
+				game_date >= 2028.1.2
+				NOT = {
+					AND = {
+						exists = c:RUS
+						c:UKR = { has_war_with = c:RUS }
+					}
+				}
+			}
+			c:UKR = {
+				every_scope_treaty = {
+					limit = { te_modern_start_is_opening_aid = yes }
+					save_scope_as = te_modern_start_treaty
+					random_scope_article = {
+						limit = { has_type = money_transfer }
+						source_country = {
+							if = {
+								limit = { is_ai = yes }
+								save_scope_as = te_modern_start_donor
+								scope:te_modern_start_treaty = { withdraw = { country = scope:te_modern_start_donor } }
+								debug_log = "TE_MODERN_START aid ended with the war [THIS.GetCountry.GetTagName] [TimeKeeper.GetCurrentDate.GetString]"
+							}
+						}
+					}
+				}
+			}
+		}
+		c:UKR = {
+			if = {
+				limit = { NOT = { has_variable = te_modern_start_aid_counted } }
+				set_variable = { name = te_modern_start_aid_counted value = 15 }
+			}
+			if = {
+				limit = { NOT = { var:te_modern_start_aid_counted = te_modern_start_aid_standing } }
+				set_variable = { name = te_modern_start_aid_counted value = te_modern_start_aid_standing }
+				if = {
+					limit = { has_modifier = te_modern_start_aid_upkeep }
+					remove_modifier = te_modern_start_aid_upkeep
+				}
+				if = {
+					limit = { var:te_modern_start_aid_counted > 0 }
+					add_modifier = { name = te_modern_start_aid_upkeep multiplier = var:te_modern_start_aid_counted }
+				}
+				debug_log = "TE_MODERN_START aid treaties=[THIS.Var('te_modern_start_aid_counted').GetValue|0] [TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}

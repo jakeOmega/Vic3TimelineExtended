@@ -9,8 +9,8 @@ What this start holds in place for a time, and when each hold ends. Worked out o
 |---|---|---|---|
 | March 2026 to January 2028 | the AI's governments: +50 legitimacy and no change of coalition | `te_modern_start_settle_governments` | spread, each on its own day or at its election |
 | December 31, 2026 | the US treaty with Ukraine stops binding | `history/treaties/te_modern_start_treaties_aid.txt` | the AI may leave. In test game 29 it was still there in April 2027 |
-| December 31, 2027 | the other fourteen treaties with Ukraine, 475,500 a week | the same | together |
-| December 31, 2027 | Ukraine's 375 influence for them | `history/diplomacy/te_modern_start_aid_upkeep.txt` | at once, whether the treaties go or stay |
+| December 31, 2027 | the other fourteen treaties with Ukraine, 475,500 a week, stop binding | the same | the AI may leave. All end at the peace, or from January 2028 if it came before |
+| each treaty's end | Ukraine's 25 influence for it | `te_modern_start_aid_follows_war` | with the treaty |
 | December 31, 2027 | extra defense in Sudan | `te_modern_start_static_front` | at once, for both sides |
 | December 31, 2027 | vanilla's death of an old party leader in an election campaign may come again | `election_leader_death_cooldown` | everywhere, but each only at a campaign |
 | its cause | the AI's war support in the two opening wars, up to 20 a month | `te_modern_start_fronts_resolve`, from 2028 `te_modern_start_front_goes_on` | with peace, half the country lost, or from 2028 the attacker's bankruptcy |

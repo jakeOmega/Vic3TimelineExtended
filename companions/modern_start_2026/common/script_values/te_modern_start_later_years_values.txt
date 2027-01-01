@@ -1,0 +1,9 @@
+﻿# Scope: Ukraine. How many of the start's treaties still send it money, at 25 influence each
+te_modern_start_aid_standing = {
+	value = 0
+	every_scope_treaty = {
+		limit = { te_modern_start_is_opening_aid = yes }
+		add = 1
+	}
+	max = 15
+}

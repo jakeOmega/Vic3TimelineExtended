@@ -14,3 +14,17 @@ te_modern_start_fights_on = {
 		capital ?= { is_target_of_wargoal = $ENEMY$ }
 	}
 }
+
+# Scope: treaty. One that sends Ukraine money and does nothing else, as the start's do. The main mod's War Aid signs a second article with
+# each payment, which hands back the influence by itself
+te_modern_start_is_opening_aid = {
+	any_scope_article = {
+		has_type = money_transfer
+		target_country = c:UKR
+	}
+	NOT = {
+		any_scope_article = {
+			NOT = { has_type = money_transfer }
+		}
+	}
+}
