@@ -1,0 +1,50 @@
+﻿# ============================================================================
+# THE LEAGUE FOR PEACE: hooks
+# (docs/systems/mod_systems/leagues.md, "The League for Peace")
+# ============================================================================
+
+# Who opens wars is kept from the first month, league or none, so that one founded later knows.
+on_monthly_pulse = {
+	on_actions = { te_io_pm_month_on_action }
+}
+te_io_pm_month_on_action = {
+	trigger = { te_io_on = yes }
+	effect = { te_io_pm_wars_over = yes }
+}
+
+# Root = the play.
+on_diplo_play_war_start = {
+	on_actions = { te_io_pm_war_begun }
+}
+te_io_pm_war_begun = {
+	trigger = {
+		te_io_on = yes
+		te_io_pm_attack = yes
+	}
+	effect = { te_io_pm_war_note = yes }
+}
+
+# Root = the play.
+on_diplomatic_play_started = {
+	on_actions = { te_io_pm_play_opened }
+}
+te_io_pm_play_opened = {
+	trigger = {
+		te_io_on = yes
+		is_war = no
+		global_var:te_io_store ?= {
+			has_variable_list = te_io_all
+			any_in_list = {
+				variable = te_io_all
+				te_io_pm_ready = yes
+			}
+		}
+		te_io_pm_attack = yes
+	}
+	effect = {
+		save_scope_as = te_io_play
+		initiator = { save_scope_as = te_io_att }
+		target = { save_scope_as = te_io_target }
+		te_io_pm_crisis = yes
+	}
+}

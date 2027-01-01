@@ -838,6 +838,10 @@ bubble pressure every month, and the tight bands drain them. What the economy
 can bear is hidden even from your bank, and the band is the bank's estimate, so
 stepping the dial will not find the exact turning point.
 
+An old population lowers the rate your economy can bear, so the same rate is
+tighter in an old country than in a young one. The effect starts once a tenth of
+your people are 65 or over and reaches its full 2 points at about 27%.
+
 The push is capped unevenly. On the loose side it tops out at about +0.25
 momentum and +1.5 bubble pressure a month, so loosening much further adds
 nothing to the cycle. On the tight side it goes to about −0.5 momentum and −3

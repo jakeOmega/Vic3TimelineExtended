@@ -99,21 +99,29 @@ te_seat_event_mult = {
 
 # An Antarctic station's goods and the bomb shelters', each at its own sets a week.
 # They have no line of their own, so nothing to take off.
-te_seat_station_mult = {
+te_seat_station_sets = {
 	value = 0
 	if = {
 		limit = { te_antarctic_has_station = yes }
 		add = te_antarctic_station_sets
 	}
+}
+
+te_seat_station_mult = {
+	value = te_seat_station_sets
 	divide = te_seat_throughput_factor
 }
 
-te_seat_shelter_mult = {
+te_seat_shelter_sets = {
 	value = 0
 	if = {
 		limit = { has_modifier = nd_taboo_civil_defence }
 		add = nd_taboo_shelter_sets
 	}
+}
+
+te_seat_shelter_mult = {
+	value = te_seat_shelter_sets
 	divide = te_seat_throughput_factor
 }
 

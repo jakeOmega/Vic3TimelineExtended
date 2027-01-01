@@ -1,0 +1,27 @@
+debug_log = "QA ran: who"
+every_country = {
+	limit = { OR = { sr_has_space_program = yes this = c:GBR this = c:FRA this = c:ITA } }
+	set_variable = { name = te_qa_g value = gdp }
+	set_variable = { name = te_qa_b value = sr_mission_bill_earth_orbit }
+	debug_log = "QA who [THIS.GetCountry.GetNameNoFormatting] gdp=[THIS.Var('te_qa_g').GetValue|0] bill=[THIS.Var('te_qa_b').GetValue|0]"
+	remove_variable = te_qa_g
+	remove_variable = te_qa_b
+	if = { limit = { sr_has_space_program = yes } debug_log = "QA who   has a program" }
+	if = { limit = { has_technology_researched = guided_missiles } debug_log = "QA who   has guided missiles" }
+	if = { limit = { has_variable = te_io_sa_gone } debug_log = "QA who   program closed by joining" }
+	if = { limit = { has_variable = sr_completed_suborbital } debug_log = "QA who   completed suborbital" }
+	if = { limit = { has_variable = sr_progress_suborbital } debug_log = "QA who   progress suborbital=[THIS.Var('sr_progress_suborbital').GetValue|2]" }
+	if = { limit = { has_variable = sr_program_lost_suborbital } debug_log = "QA who   REPORTED LOST suborbital" }
+	if = { limit = { has_variable = sr_completed_orbital } debug_log = "QA who   completed orbital" }
+	if = { limit = { has_variable = sr_progress_orbital } debug_log = "QA who   progress orbital=[THIS.Var('sr_progress_orbital').GetValue|2]" }
+	if = { limit = { has_variable = sr_program_lost_orbital } debug_log = "QA who   REPORTED LOST orbital" }
+	if = { limit = { has_variable = sr_completed_moon_landing } debug_log = "QA who   completed moon_landing" }
+	if = { limit = { has_variable = sr_progress_moon_landing } debug_log = "QA who   progress moon_landing=[THIS.Var('sr_progress_moon_landing').GetValue|2]" }
+	if = { limit = { has_variable = sr_program_lost_moon_landing } debug_log = "QA who   REPORTED LOST moon_landing" }
+	if = { limit = { has_variable = sr_completed_probe } debug_log = "QA who   completed probe" }
+	if = { limit = { has_variable = sr_progress_probe } debug_log = "QA who   progress probe=[THIS.Var('sr_progress_probe').GetValue|2]" }
+	if = { limit = { has_variable = sr_program_lost_probe } debug_log = "QA who   REPORTED LOST probe" }
+	if = { limit = { has_variable = sr_completed_mars_landing } debug_log = "QA who   completed mars_landing" }
+	if = { limit = { has_variable = sr_progress_mars_landing } debug_log = "QA who   progress mars_landing=[THIS.Var('sr_progress_mars_landing').GetValue|2]" }
+	if = { limit = { has_variable = sr_program_lost_mars_landing } debug_log = "QA who   REPORTED LOST mars_landing" }
+}

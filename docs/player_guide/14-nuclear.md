@@ -1438,7 +1438,7 @@ The band is named beside the score and marks where the taboo's effects start.
 
 Each month the taboo moves toward its target by a small part of the gap, never
 more than one point, so it closes about half of a gap in two years. The
-target is the sum of seven parts, which the breakdown lists:
+target is the sum of eight parts, which the breakdown lists:
 
 | Part | Range | What sets it |
 |---|---|---|
@@ -1448,6 +1448,7 @@ target is the sum of seven parts, which the breakdown lists:
 | Restraint | 0 to +15 | Non-use pledges in force (up to +5); countries that gave up an arsenal and have not armed again (up to +10) and countries bound by a Nuclear Arms Limitation treaty, both weighted by rank |
 | United Nations | 0 to +18 | The Non-Proliferation Treaty (up to 8), the Physical Protection convention (up to 4) and the Treaty on the Prohibition of Nuclear Weapons (up to 6), in proportion to UN authority |
 | World campaigns | −10 to +10 | Countries that spend Soft Power on a World Campaign to ban the bomb, less those that campaign for deterrence, each by its share of world culture (see [Soft Power](11-influence.md#soft-power)) |
+| Catholic Church | −2.5 to +5 | What a council said of nuclear war (see [Questions of the age](09-diplomacy.md#questions-of-the-age)), by the rank of the Catholic countries |
 | Ledger | −30 to +10 | The record of what the world has done lately, which halves every four years |
 
 Base and a full tradition make 55. With no use and nothing else moving it, the
@@ -1530,11 +1531,11 @@ ceiling stepper, Lift the arsenal ceiling with its Lift button, Dismantle the
 arsenal with Begin, and Halt the dismantling with Halt.
 
 The **arsenal ceiling** is the most warheads you will hold. The minus button
-sets one below your stock, or lowers the one you have, by 1 warhead up to 10,
-by 5 up to 50 and by 25 above that, and the plus button raises it by the same
-steps. Each button's tooltip gives the burden of the bomb and the weekly upkeep
-at the new ceiling, against now. It goes no lower than 1; below that you
-dismantle.
+sets one below your stock, or lowers the one you have, by 1 warhead, and the
+plus button raises it by 1. Shift-click either to move it 10% at a time, and at
+least 5. Each button's tooltip gives the burden of the bomb and the weekly
+upkeep one warhead away, against now. The ceiling goes no lower than 1; below
+that you dismantle.
 
 Warheads above the ceiling are taken apart, a tenth of the excess a month and
 at least one, and each strengthens the taboo a little.
@@ -1761,6 +1762,32 @@ warheads would survive short of High Alert; otherwise to Heightened in any war
 or Confrontation, and to Recessed only at peace with nothing to deter and
 nobody to protect, and then only under a cautious ruler, No First Use or a
 default.
+
+### When the AI avoids a nuclear power's wars
+
+The AI fears fighting a country known to have nuclear weapons. In a diplomatic
+play the fear lowers its wish to join the side facing one, most of all when it
+has no bomb itself or no reason beyond friendship:
+
+| Whose side it would join | How often a friendly AI with its own bomb wants to join |
+|---|---|
+| A friend with no pact | 3% (91% if the enemy has no bomb) |
+| Such a friend next door, or in a region where its interest is Pervasive or higher | 13% |
+| A power bloc partner with no pact that is attacked | three-quarters of the time |
+| An ally that started it | 42% |
+| An ally or defensive pact partner that is attacked | nearly always |
+| Its subject or overlord, or its own land | as if there were no bomb |
+
+An enemy that is a pariah, or that has under a tenth of the AI's warheads,
+frightens it less. An obligation called in or an offer of land can still
+persuade it, and an AI that has joined may leave when a nuclear power joins the
+other side.
+
+The AI also seldom starts a play against a nuclear power or a country one is
+sworn to defend, short of a great national cause such as a unification. When it
+did start a play and faces a nuclear power in it, it is likelier to back down.
+Your own bomb, or a pact with a country that has one, therefore keeps most AI
+countries out of wars against you.
 
 ### When the AI strikes
 

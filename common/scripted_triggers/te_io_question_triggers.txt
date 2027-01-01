@@ -1,0 +1,133 @@
+﻿# ============================================================================
+# THE CHURCH'S QUESTIONS OF THE AGE: triggers
+# (docs/systems/mod_systems/catholic_church.md, "Questions of the age": also how to add one)
+# ============================================================================
+
+# ---- what brings each question up --------------------------------------------------
+# Once it has, the question is on the Church's page for good. Scope: the Church, with members.
+te_io_qu_opens_1 = {
+	any_in_list = {
+		variable = te_io_m
+		te_io_po_slavery = yes
+	}
+}
+te_io_qu_opens_2 = { te_io_qu_known = { T = nationalism } }
+te_io_qu_opens_3 = { te_io_qu_known = { T = socialism } }
+te_io_qu_opens_4 = { te_io_qu_known = { T = contraceptive_pill } }
+te_io_qu_opens_5 = { te_io_qu_known = { T = nuclear_weapons } }
+te_io_qu_opens_6 = { te_io_qu_known = { T = biohacking_and_human_augmentation } }
+te_io_qu_known = {
+	any_in_list = {
+		variable = te_io_m
+		has_technology_researched = $T$
+	}
+}
+# Those to which a man of tradition says yes, and a man of change no. Scope: the Church, with te_io_qu_c.
+te_io_qu_old_yes = { var:te_io_qu_c ?= 5 }
+
+# ---- councils ----------------------------------------------------------------------
+# A council sits. Scope: any.
+te_io_qu_sits = {
+	global_var:te_io_church ?= { has_variable = te_io_qu_c }
+}
+# No council ever answered it, or none under this pope. Scope: a question, in scope:te_io_o.
+te_io_qu_row_free = {
+	trigger_if = {
+		limit = {
+			has_variable = te_io_qu_ra
+			has_variable = te_io_qu_ry
+		}
+		var:te_io_qu_ry < scope:te_io_o.var:te_io_po_y
+	}
+	trigger_else = { always = yes }
+}
+# The pope in office would sooner settle this one. Scope: a question.
+te_io_qu_row_dear = {
+	OR = {
+		AND = {
+			var:te_io_qu_id = 1
+			te_io_po_is_a = { T = 7 }
+		}
+		AND = {
+			var:te_io_qu_id = 2
+			te_io_po_is_a = { T = 5 }
+		}
+		AND = {
+			var:te_io_qu_id = 3
+			OR = {
+				te_io_po_is_a = { T = 9 }
+				te_io_po_is_a = { T = 10 }
+			}
+		}
+		AND = {
+			var:te_io_qu_id = 4
+			te_io_po_is_a = { T = 2 }
+		}
+		AND = {
+			var:te_io_qu_id = 5
+			te_io_po_is_a = { T = 3 }
+		}
+		AND = {
+			var:te_io_qu_id = 6
+			te_io_po_is_a = { T = 6 }
+		}
+	}
+}
+
+# ---- buttons -------------------------------------------------------------------------
+# The pope's country calls a council on scope:te_io_qr. Scope: country.
+te_io_qu_can_call = {
+	custom_tooltip = {
+		text = te_io_qu_need_pope
+		global_var:te_io_church ?= { te_io_po_vacant = no }
+	}
+	custom_tooltip = {
+		text = te_io_qu_need_rest
+		global_var:te_io_church ?= {
+			NOT = { has_variable = te_io_qu_z }
+		}
+	}
+	custom_tooltip = {
+		text = te_io_qu_need_new
+		global_var:te_io_church ?= {
+			save_temporary_scope_as = te_io_o
+			scope:te_io_qr = { te_io_qu_row_free = yes }
+		}
+	}
+}
+# Its cardinals are to say $V$: 1 yes, 2 no. Scope: country.
+te_io_qu_can_back = {
+	custom_tooltip = {
+		text = te_io_po_need_cardinal
+		has_variable = te_io_ca_n
+	}
+	custom_tooltip = {
+		text = te_io_qu_need_other
+		NOT = { var:te_io_qu_w ?= $V$ }
+	}
+}
+te_io_qu_can_court = {
+	custom_tooltip = {
+		text = te_io_qu_need_side
+		has_variable = te_io_qu_w
+	}
+	custom_tooltip = {
+		text = te_io_po_need_month
+		NOT = { has_variable = te_io_qu_ct }
+	}
+	custom_tooltip = {
+		text = te_io_po_need_power
+		has_variable = ch_soft_power
+		var:ch_soft_power >= te_io_po_court_cost
+	}
+}
+# The Church has answered question $Q$ with $V$: 1 yes, 2 no. Scope: any.
+te_io_qu_says = { global_var:te_io_qu_a_$Q$ ?= $V$ }
+# Its laws let people be rebuilt beyond what heals them. Scope: country.
+te_io_qu_remakes = {
+	OR = {
+		has_law_or_variant = law_type:law_unrestricted_augmentation
+		has_law_or_variant = law_type:law_regulated_augmentation_market
+		has_law_or_variant = law_type:law_mandatory_augmentation
+	}
+}

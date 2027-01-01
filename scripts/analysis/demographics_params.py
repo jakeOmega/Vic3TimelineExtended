@@ -916,7 +916,7 @@ DEATH_CAUSE_TAGS = {
         "tropical_disease_research_modifier", "tropical_disease_public_health_modifier", "un_mission_aid_state_modifier",
         "un_humanitarian_aid_received_modifier", "un_aid_received_modifier", "un_food_reserve_relief_state_modifier",
         "reproductive_rights_progressive_modifier", "te_demog_wave_overspill_sprawl",
-        "te_lum_field_physician", "te_io_rc_relief",
+        "te_lum_field_physician", "te_io_rc_relief", "te_annals_hardship_fund", "te_annals_means_test",
         "company_pfizer", "company_biontech", "pm_pfizer_rd_campus", "pm_biontech_mainz_campus",
     ),
     # chronic illness and old age: pollution, the climate's heat, drugs and addiction, radiation, care of the old
@@ -930,6 +930,7 @@ DEATH_CAUSE_TAGS = {
         "drugs_shortage_rationing", "addiction_public_health_modifier", "institutional_reform_modifier",
         "gm_national_sig_olympic", "gm_boon_tech_athletic", "augment_health_panic", "nd_weapons_accident_contamination",
         "te_aw_meltdown_modifier",
+        "te_annals_booklet", "te_annals_dry", "te_annals_matches_banned", "te_annals_matches_inspected",
         "te_demog_wave_almshouses", "te_demog_wave_villages_alone",
         "company_roche", "company_cochlear", "company_novo_nordisk", "company_biocon", "company_rejoovenesense",
         "pm_roche_tower", "pm_cochlear_global_hq", "pm_novo_nordisk_kalundborg_plant", "pm_biocon_park",
@@ -945,7 +946,7 @@ DEATH_CAUSE_TAGS = {
         "earthquake", "tsunami",
         "mental_health_crisis_active_modifier", "mental_health_infrastructure_modifier", "mental_health_neglect_modifier",
         "mental_health_leave_modifier", "youth_mental_health_funding_modifier", "mental_health_crisis_ignored_modifier",
-        "veteran_mental_health_modifier",
+        "veteran_mental_health_modifier", "te_annals_open_road",
     ),
     # work: forced labour and extraction
     "work": (

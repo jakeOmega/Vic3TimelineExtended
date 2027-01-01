@@ -41,6 +41,7 @@ class Scenario:
     postures: float = 0.0
     restraint: float = 0.0
     campaigns: float = 0.0  # Cultural Hegemony's World Campaigns, net
+    church: float = 0.0  # the Catholic Church's answer on nuclear war, -2.5 to 5
     un_authority: float = 0.0  # 0 = no UN
     npt: bool = False
     cppnm: bool = False
@@ -72,7 +73,7 @@ def _un_part(c, s):
 
 def _target(c, quiet_years, ledger, s):
     tradition = min(c["nd_taboo_tradition_cap"], max(0.0, quiet_years * c["nd_taboo_tradition_per_year"]))
-    return max(0.0, min(100.0, c["nd_taboo_base"] + tradition + s.postures + s.restraint + _un_part(c, s) + s.campaigns + ledger))
+    return max(0.0, min(100.0, c["nd_taboo_base"] + tradition + s.postures + s.restraint + _un_part(c, s) + s.campaigns + s.church + ledger))
 
 
 def simulate(scenario, constants, years=100):

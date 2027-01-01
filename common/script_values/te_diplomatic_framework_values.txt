@@ -246,8 +246,8 @@ te_df_ai_fair_cohesion = 25			# what a young union has; vanilla judges a bloc by
 te_df_ai_neighbor = 20
 te_df_ai_threat_full = 40
 te_df_ai_open_door = 30
+te_df_ai_relations_weight = 0.5	# relations with the leader (modified.txt); the attitude and the members' relations count beside it
 te_df_ai_belongs = 60
-te_df_ai_leaving_for_another = 20	# and a point for each year: what another bloc's invitation is up against
 
 te_df_ai_regard = {
 	value = 0
@@ -322,7 +322,8 @@ te_df_ai_invited_score = {
 			add = te_df_member_years
 		}
 	}
-	else = {
+	else_if = {	# a member of another union has that freedom already
+		limit = { te_df_in_union = no }
 		add = {
 			desc = "TE_DIPLOMATIC_ACCEPTANCE_DF_OPEN_DOOR"
 			value = te_df_ai_open_door

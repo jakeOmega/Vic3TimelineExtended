@@ -12,6 +12,8 @@
 # .8  hidden: two days after somebody else took the pope's seat, he takes it back
 # .9  hidden: the self-check, a week after an election
 # .10 a player's envoy was found out
+# .11 a council is called on a question of the age: what our cardinals say. Catholic players (te_io_question_effects.txt)
+# .12 the council has answered. Catholic players
 # All fired from common/scripted_effects/te_io_pope_effects.txt. The AI answers .3 to .5 itself. The names in
 # the texts are te_io_pe_* on the reader (te_io_po_brief).
 # ============================================================================
@@ -318,5 +320,60 @@ te_io_pope_events.10 = {
 		name = te_io_pope_events.10.a
 		default_option = yes
 		custom_tooltip = te_io_po_caught_tt
+	}
+}
+
+te_io_pope_events.11 = {
+	type = country_event
+	placement = root
+
+	title = te_io_pope_events.11.t
+	desc = te_io_pope_events.11.d
+	flavor = te_io_pope_events.11.f
+
+	event_image = { video = "southamerica_christianity" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 1
+
+	option = {
+		name = te_io_pope_events.11.a
+		trigger = { has_variable = te_io_ca_n }
+		custom_tooltip = te_io_qu_back_1_tt
+		hidden_effect = { te_io_qu_back = { V = 1 } }
+	}
+
+	option = {
+		name = te_io_pope_events.11.b
+		trigger = { has_variable = te_io_ca_n }
+		custom_tooltip = te_io_qu_back_2_tt
+		hidden_effect = { te_io_qu_back = { V = 2 } }
+	}
+
+	option = {
+		# REVIEWED 2027-01-01 (no_effect_option): leaving it to them is the choice
+		name = te_io_pope_events.11.c
+		default_option = yes
+		custom_tooltip = te_io_qu_leave_tt
+	}
+}
+
+te_io_pope_events.12 = {
+	type = country_event
+	placement = root
+
+	title = te_io_pope_events.12.t
+	desc = te_io_pope_events.12.d
+	flavor = te_io_pope_events.12.f
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 1
+
+	option = {
+		name = te_io_pope_events.12.a
+		default_option = yes
+		custom_tooltip = te_io_qu_answer_tt
 	}
 }

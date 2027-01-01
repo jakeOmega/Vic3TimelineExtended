@@ -140,8 +140,8 @@ wrong or leave open. **Phase 2 has its own equivalent in [§0.4](#04-phase-2-as-
 
 Smaller known roughnesses, all judged acceptable for a first pass: the era proxy is
 non-monotonic if a great power holds `globalization` without `macroeconomics`;
-`te_mon_gdp_last_year` is seeded at game start, so the first year's growth term reads ≈ −0.3
-once; `banking_stance_band_3` is an empty modifier (it had no icon until the phase-3 playtest, when it and `te_inflation_band_comfort` — by then also listed on the journal entry — were found logging an empty-texture error on every panel open; both carry one now) (the offset that used to read
+`te_mon_gdp_last_year` was seeded at game start, so a country's first growth term set part of a
+year against a whole year's 2% and read low (fixed 2027-01-01: the first yearly pulse only takes the baseline); `banking_stance_band_3` is an empty modifier (it had no icon until the phase-3 playtest, when it and `te_inflation_band_comfort` — by then also listed on the journal entry — were found logging an empty-texture error on every panel open; both carry one now) (the offset that used to read
 "−20.0%" beside the rate it cancels is gone — the cancel moved into `INJECT:base_values`);
 `pm_shell_pernis_refinery`'s structural term is `workforce_scaled`, so §7.5's "−0.3" is only
 true at one building level; `cb_fx_support`'s `banking_stance_is_tight` easing weight may be
@@ -3226,13 +3226,19 @@ The hike's
 number; a per-era constant would be learnable in one campaign and make "hidden" hollow.
 
 ```
-neutral_rate = clamp( era_base + growth_term + walk , 1 , 6 )
+neutral_rate = clamp( era_base + growth_term + walk , 1 , 6 ) - ageing_term
   era_base    3.0 (eras 1–4) → 2.5 (5–8) → 2.0 (9–12)
   growth_term 0.25 × (trailing GDP growth % − 2), clamped ±1.5
               — yearly: store last year's gdp in a var, compare
   walk        mean-reverting random walk, ±0.1 per month, reusing the cycle's
               random_list nudge machinery (banking_cycle_effects.txt:1670-1723)
+  ageing_term 12 × (share aged 65 and over − 0.10), clamped 0..2 (2027-01-01, owner)
 ```
+
+**The ageing term** (`te_mon_ageing_term`) brings old countries to their central banks' own estimates: about
+0.1 for Germany's 24% and −0.3 for Japan's 30%, where the rule used to ask 1.7 to 1.8 of both. It is zero until a tenth of the
+people are 65 or over, so an 1836 game is unchanged until it has such a country, and it comes off after the 1–6 clamp, so
+the rate can reach −1. It needs Demographics: Full. Measured in `docs/audits/banking_cycle_simulation.md` §33.
 
 The stance **band** shown to the player, and the mandate formulas, use
 `neutral_rate + estimation_error`, never the true value.
@@ -5099,7 +5105,7 @@ arrangement modifiers.
 | `te_mon_mandate_statute` / `_pending` / `_pending_months` / `_last` / `_lock_months` / `_cred` | 0, 1 or 4 / 0, 1 or 4 / 0–12 / 1–4 / 0–12 / 0–0.1 | #799 |
 | `te_premium_structural` / `te_premium_cyclical` | floor–30 / −10–40 | 1 |
 | `te_rate_paid_pts` | 0.5–60 | 1 |
-| `te_neutral_rate` / `te_neutral_error` | 1–6 / ±1.5 (hidden) | 1 |
+| `te_neutral_rate` / `te_neutral_error` | −1–6 / ±1.5 (hidden) | 1 |
 | `te_mon_stance_gap` / `te_mon_stance_band` | −10–10 (hidden) / 1–5 (displayed) | 1 |
 | `te_inflation_core` / `te_inflation` (headline) / `te_inflation_expected` | −10–100 | 2 |
 | `te_basket_index` / `te_basket_avg` | −1–1 | 2 |
