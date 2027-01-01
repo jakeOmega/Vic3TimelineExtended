@@ -64,7 +64,7 @@ class ChurchTest(unittest.TestCase):
 
     def test_it_may_condemn_a_member_that_has_no_vote_on_it(self):
         self.assertIn("te_io_is_church = yes", block(EFFECTS, "te_io_refresh"))
-        self.assertIn("te_io_is_church = no", block(EFFECTS, "te_io_motion_close"))
+        self.assertIn("te_io_is_church = no", block(code("common/scripted_triggers/te_io_triggers.txt"), "te_io_lapses"))
         self.assertIn("te_io_ch_ag", block(TRIGGERS, "te_io_threat"))
         self.assertIn("K = 5", block(TRIGGERS, "te_io_opposes"))
 
@@ -111,6 +111,12 @@ class StandingTest(unittest.TestCase):
         forget = block(CH_EFFECTS, "te_io_ch_forget")
         for name in kept:
             self.assertIn(f"N = {name} }}", forget)
+
+    def test_the_census_marks_catholic_countries_too(self):
+        """One that gives up the faith keeps its Standing and pays for its concordat; and every flock is counted."""
+        census = flat(block(CH_EFFECTS, "te_io_ch_census"))
+        self.assertIn("if = { limit = { te_io_ch_minority = yes } set_variable = { name = te_io_ch_mn value = 1 } }", census)
+        self.assertIn("OR = { te_io_ch_faithful = yes has_variable = te_io_ch_mn } } set_variable = { name = te_io_ch_n", census)
 
     def test_it_is_sized_where_root_is_the_country(self):
         """add_modifier reads its multiplier against ROOT."""
