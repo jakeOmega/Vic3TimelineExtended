@@ -344,7 +344,10 @@ te_ln_announce = {
 	debug_log = "TE_LN program [THIS.GetCountry.GetTagName] pledges [THIS.Var('te_ln_pledged').GetValue|0] a year date=[TimeKeeper.GetCurrentDate.GetString]"
 	# Nobody could be asked: the ten years don't begin.
 	if = {
-		limit = { var:te_ln_pledged <= 0 }
+		limit = {
+			has_variable = te_ln_pledged
+			var:te_ln_pledged <= 0
+		}
 		set_variable = { name = te_ln_program years = 1 }
 		post_notification = te_ln_nobody_asked
 	}
