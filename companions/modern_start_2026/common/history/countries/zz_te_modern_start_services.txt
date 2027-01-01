@@ -1126,7 +1126,6 @@ COUNTRIES = {
 		set_institution_investment_level = { institution = institution_home_affairs level = 3 }
 		set_institution_investment_level = { institution = institution_social_security level = 2 }
 		set_institution_investment_level = { institution = institution_ministry_of_propaganda level = 2 }
-		set_institution_investment_level = { institution = institution_ministry_of_religion level = 2 }
 	}
 	c:TGO ?= {
 		set_institution_investment_level = { institution = institution_schools level = 5 }

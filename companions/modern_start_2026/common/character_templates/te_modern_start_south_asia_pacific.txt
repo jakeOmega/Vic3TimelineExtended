@@ -119,7 +119,7 @@ te_modern_start_BHT_droupadi_murmu = {
 	interest_group = ig_industrialists
 	ideology = ideology_traditionalist
 	home_region = STATE_ORISSA
-	traits = { experienced_political_operator }
+	traits = { expert_political_operator }
 }
 te_modern_start_BHT_anil_chauhan = {
 	first_name = te_modern_start_anil
@@ -211,7 +211,7 @@ te_modern_start_CEY_anura_kumara_dissanayake = {
 	interest_group = ig_trade_unions
 	ideology = ideology_reformer
 	home_region = STATE_CEYLON
-	traits = { experienced_political_operator }
+	traits = { expert_political_operator }
 }
 te_modern_start_CEY_harini_amarasuriya = {
 	first_name = te_modern_start_harini
@@ -264,7 +264,7 @@ te_modern_start_FJI_ratu_naiqama_lalabalavu = {
 	religion = rel:protestant
 	interest_group = ig_petty_bourgeoisie
 	ideology = ideology_traditionalist
-	traits = { basic_political_operator }
+	traits = { expert_political_operator }
 }
 te_modern_start_FJI_jone_kalouniwai = {
 	first_name = te_modern_start_jone
@@ -429,7 +429,7 @@ te_modern_start_MUS_dharam_gokhool = {
 	interest_group = ig_intelligentsia
 	ideology = ideology_reformer
 	home_region = STATE_INDIAN_OCEAN_TERRITORY
-	traits = { basic_political_operator master_bureaucrat }
+	traits = { expert_political_operator master_bureaucrat }
 }
 te_modern_start_NRU_david_adeang = {
 	first_name = te_modern_start_david
@@ -525,7 +525,7 @@ te_modern_start_PPU_sir_bob_dadae = {
 	interest_group = ig_landowners
 	ideology = ideology_moderate
 	home_region = STATE_EASTERN_NEW_GUINEA
-	traits = { basic_political_operator }
+	traits = { experienced_political_operator }
 }
 te_modern_start_PPU_james_marape = {
 	first_name = te_modern_start_james
@@ -632,7 +632,7 @@ te_modern_start_SYC_patrick_herminie = {
 	interest_group = ig_trade_unions
 	ideology = ideology_reformer
 	home_region = STATE_INDIAN_OCEAN_TERRITORY
-	traits = { basic_political_operator }
+	traits = { expert_political_operator }
 }
 te_modern_start_TLS_jose_ramos_horta = {
 	first_name = te_modern_start_jose

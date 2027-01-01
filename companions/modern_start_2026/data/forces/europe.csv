@@ -34,14 +34,14 @@ BOS,Armed Forces,army,BOSNIA,11,armor=4;artillery=5,,,,Knežević,wp_military_pe
 ALB,Armed Forces,army,ALBANIA,7.5,artillery=5,,,,Kingji,wp_military_personnel,
 MKD,Armed Forces,army,SKOPIA,8,artillery=5,,,,Lafčiski,wp_military_personnel,
 MOL,Armed Forces,army,BESSARABIA,5.2,artillery=5,,,,Micov,wp_military_personnel,
-SLO,Armed Forces,army,SLOVENIA,6.2,armor=6;artillery=5,,,,Glavaš,wp_military_personnel;gfp_2026_tanks,
+SLO,Armed Forces,army,SLOVENIA,6.2,armor=6;artillery=5,,,,Močnik,wp_military_personnel;gfp_2026_tanks,
 SLV,Armed Forces,army,SLOVAKIA,16,armor=3;artillery=5;aircraft=1,,,,Zmeko,wp_military_personnel;gfp_2026_tanks;gfp_2026_fighters,
 LIT,Armed Forces,army,LITHUANIA,16,artillery=5,,,,Vaikšnoras,wp_military_personnel,
 LAT,Armed Forces,army,RIGA,6.6,artillery=5,,,,Pudāns,wp_military_personnel,
 EST,Armed Forces,army,TALINN,7.1,artillery=5,,,,Merilo,wp_military_personnel,
 IRE,Armed Forces,army,LEINSTER,9.5,artillery=5,,,,Mulcahy,wp_military_personnel,
 KOS,Armed Forces,army,KOSOVO,3,artillery=5,,,,Jashari,wp_military_personnel,
-MON,Armed Forces,army,MONTENEGRO,2.9,artillery=5,,,,Lazarević,wp_military_personnel,
+MON,Armed Forces,army,MONTENEGRO,2.9,artillery=5,,,,Vuksanović,wp_military_personnel,
 RUS,Northern Fleet,fleet,KOLA,,,guided_missile_destroyer=6;escort=18;submarine=5;nuclear_submarine=23,,,,gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines;navalreview_russian_submarines_2026,"Submarines by fleet as the source has them. How the 13 destroyers and larger ships and the 91 frigates and corvettes divide is a guess. The carrier Admiral Kuznetsov, out of service since 2017, is left out"
 RUS,Pacific Fleet,fleet,OUTER_MANCHURIA,,,guided_missile_destroyer=5;escort=23;submarine=7;nuclear_submarine=13,,,,gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines;navalreview_russian_submarines_2026,Submarines by fleet as the source has them. How the 13 destroyers and larger ships and the 91 frigates and corvettes divide is a guess
 RUS,Baltic Fleet,fleet,EAST_PRUSSIA,,,guided_missile_destroyer=2;escort=22;submarine=2,,,,gfp_2026_destroyers;gfp_2026_frigates;gfp_2026_corvettes;gfp_2026_submarines;navalreview_russian_submarines_2026,Submarines by fleet as the source has them. How the 13 destroyers and larger ships and the 91 frigates and corvettes divide is a guess

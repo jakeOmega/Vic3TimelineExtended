@@ -23,7 +23,7 @@ an oligarchy.
 | Law | Rule |
 |---|---|
 | Republic or monarchy | As the constitution says. Parliamentary republics follow Wikipedia's list, plus those whose president is chosen by parliament (Botswana, Kiribati and South Africa among them). Semi-presidential states count as presidential |
-| Religion | Secular state: total separation. State atheism: China, Vietnam, North Korea. Official Islam under a monarchy that isn't Free: People of the Book. Theocracies: state religion. Otherwise freedom of conscience |
+| Religion | Secular state by its constitution and on Wikipedia's list: total separation, Russia, Turkey, Kazakhstan and Azerbaijan included. State atheism: China, Vietnam, North Korea. Official Islam under a monarchy that isn't Free: People of the Book. Theocracies: state religion. Otherwise freedom of conscience |
 | State religion | The largest faith among the country's people, those with none left out. `data/state_religions.csv` holds the exceptions: Bahrain and Oman go by their rulers' faith, and the Houthis' government by its movement's. State atheism sets its own. It is the game's label, so secular states have one too |
 | Regions | Federations are federal; Spain and the United Kingdom are devolved |
 | Army | Conscription in force: mass conscription. Otherwise a professional army |
@@ -34,6 +34,7 @@ an oligarchy.
 | Citizenship | See below |
 | Navy | The Todd and Lindberg ranks: 1 to 3, Capital Fleet; 4, Diplomatic Fleet; the rest, Littoral Defense. Landlocked countries hold the last, which the game doesn't show them |
 | Courts | Constitutional Review in a democracy, but Statutory Courts in the United Kingdom, New Zealand and the Netherlands, where no court can strike down an act of parliament |
+| Language | Several languages official by region or state: Multilingual Federalism. Done so far for Belgium, Switzerland, Canada, Ethiopia, India, South Africa, Spain and Iraq; the others weren't compared |
 | Internet | Net neutrality only where a rule is in force. The United States' was struck down on January 2, 2025 |
 | Hungary | EU law binds it, so it shares the other members' laws on trade, data, the internet and competition |
 | Next election | The next national vote that decides who governs, on its real date. A date known only by month is set to the 15th. Where Wikipedia's list has no date fixed yet it gives the latest one the law allows, and so do we. The law is that of January 1, 2026: Zimbabwe's vote is due in 2028, though an amendment of July 2026 moved it to 2030. Blank where no vote is due |
