@@ -261,6 +261,8 @@ OPEN_ROWS = ("judicial_independence",)
 # list moved to the tab's All Modifiers section (2026-11-03), which shows every
 # modifier, so All Modifiers alone shows these. Each with its reason.
 KEEP_IN_LIST = {
+    "te_law_transport_subsidies": "Interventionism's and Command Economy's airport and highway subsidies, held outside "
+                                  "default: the law's own lines say it",
     "te_nz_button_price": "Expanded Nationalization's price for the Nationalize button, whose own tooltip shows the sum",
     "te_aw_aircraft_modifier": "Strategic air war (off by default): the air war entry shows the wings' effectiveness",
     "nuclear_power": "spec § 6: moves to the Nuclear Program entry later; All Modifiers shows it until then",
