@@ -339,32 +339,6 @@ types te_organizations_types
 				}
 			}
 			te_io_name_button = {
-				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_defense'), '(CFixedPoint)1' )]"
-				blockoverride "view_size" {
-					size = { 95 30 }
-				}
-				blockoverride "view_click" {
-					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)28' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
-					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)8' )]"
-				}
-				blockoverride "view_text" {
-					text = "te_io_body_8"
-				}
-			}
-			te_io_name_button = {
-				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_defense'), '(CFixedPoint)1' )]"
-				blockoverride "view_size" {
-					size = { 70 30 }
-				}
-				blockoverride "view_click" {
-					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)29' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
-					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)9' )]"
-				}
-				blockoverride "view_text" {
-					text = "te_io_body_9"
-				}
-			}
-			te_io_name_button = {
 				blockoverride "view_size" {
 					size = { 115 30 }
 				}
@@ -400,8 +374,41 @@ types te_organizations_types
 					text = "te_io_body_12"
 				}
 			}
+		}
+		### The bodies only a defense organization has, under the rest: in one row they ran past the page.
+		flowcontainer = {
+			visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nm'), '(CFixedPoint)1000' ), EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_defense'), '(CFixedPoint)1' ) )]"
+			direction = horizontal
+			spacing = 6
+
+			widget = {
+				size = { 80 30 }
+			}
 			te_io_name_button = {
-				visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_io_is_defense'), '(CFixedPoint)1' )]"
+				blockoverride "view_size" {
+					size = { 95 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)28' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)8' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_8"
+				}
+			}
+			te_io_name_button = {
+				blockoverride "view_size" {
+					size = { 70 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)29' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nb'), '(CFixedPoint)9' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_body_9"
+				}
+			}
+			te_io_name_button = {
 				blockoverride "view_size" {
 					size = { 180 30 }
 				}
@@ -732,6 +739,8 @@ types te_organizations_types
 			size = { 316 50 }
 			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
 			onclick = "[GetVariableSystem.Clear('te_io_page')]"
+			down = "[And( GetScriptedGui('te_io_viewed_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End ), Not( GetVariableSystem.HasValue('te_io_page', 'found') ) )]"
+			tooltip = "te_io_country_item_tt"
 
 			te_io_emblem = {
 				position = { 7 5 }
@@ -1132,7 +1141,7 @@ types te_organizations_types
 			}
 			te_io_rule_button = {
 				blockoverride "view_size" {
-					size = { 150 30 }
+					size = { 200 30 }
 				}
 				blockoverride "view_click" {
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)51' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
@@ -1146,7 +1155,7 @@ types te_organizations_types
 			}
 			te_io_rule_button = {
 				blockoverride "view_size" {
-					size = { 150 30 }
+					size = { 200 30 }
 				}
 				blockoverride "view_click" {
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)55' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
@@ -1160,7 +1169,7 @@ types te_organizations_types
 			}
 			te_io_rule_button = {
 				blockoverride "view_size" {
-					size = { 150 30 }
+					size = { 200 30 }
 				}
 				blockoverride "view_click" {
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)52' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
@@ -1174,7 +1183,7 @@ types te_organizations_types
 			}
 			te_io_rule_button = {
 				blockoverride "view_size" {
-					size = { 150 30 }
+					size = { 200 30 }
 				}
 				blockoverride "view_click" {
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)53' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
@@ -1188,7 +1197,7 @@ types te_organizations_types
 			}
 			te_io_rule_button = {
 				blockoverride "view_size" {
-					size = { 150 30 }
+					size = { 200 30 }
 				}
 				blockoverride "view_click" {
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)54' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
@@ -1345,7 +1354,7 @@ types te_organizations_types
 			}
 			te_io_rule_button = {
 				blockoverride "view_size" {
-					size = { 170 30 }
+					size = { 200 30 }
 				}
 				blockoverride "view_click" {
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)71' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
@@ -1359,7 +1368,7 @@ types te_organizations_types
 			}
 			te_io_rule_button = {
 				blockoverride "view_size" {
-					size = { 170 30 }
+					size = { 200 30 }
 				}
 				blockoverride "view_click" {
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)72' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
@@ -1373,7 +1382,7 @@ types te_organizations_types
 			}
 			te_io_rule_button = {
 				blockoverride "view_size" {
-					size = { 170 30 }
+					size = { 200 30 }
 				}
 				blockoverride "view_click" {
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)73' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).AddScope( 'te_io_c', GetPlayer.MakeScope ).End )]"
@@ -4099,7 +4108,8 @@ types te_organizations_types
 		textbox = {
 			autoresize = yes
 			align = left|nobaseline
-			using = te_nation_fontsize_row
+			using = te_nation_fontsize_heading
+			default_format = "#title"
 			text = "te_io_found_purpose"
 		}
 		flowcontainer = {
@@ -4108,7 +4118,7 @@ types te_organizations_types
 
 			te_lum_view_button = {
 				blockoverride "view_size" {
-					size = { 165 34 }
+					size = { 148 34 }
 				}
 				blockoverride "view_datacontext" {
 					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
@@ -4124,7 +4134,7 @@ types te_organizations_types
 			}
 			te_lum_view_button = {
 				blockoverride "view_size" {
-					size = { 165 34 }
+					size = { 148 34 }
 				}
 				blockoverride "view_datacontext" {
 					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
@@ -4140,7 +4150,7 @@ types te_organizations_types
 			}
 			te_lum_view_button = {
 				blockoverride "view_size" {
-					size = { 165 34 }
+					size = { 148 34 }
 				}
 				blockoverride "view_datacontext" {
 					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
@@ -4156,7 +4166,7 @@ types te_organizations_types
 			}
 			te_lum_view_button = {
 				blockoverride "view_size" {
-					size = { 165 34 }
+					size = { 148 34 }
 				}
 				blockoverride "view_datacontext" {
 					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
@@ -4172,7 +4182,7 @@ types te_organizations_types
 			}
 			te_lum_view_button = {
 				blockoverride "view_size" {
-					size = { 165 34 }
+					size = { 148 34 }
 				}
 				blockoverride "view_datacontext" {
 					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
@@ -4188,7 +4198,7 @@ types te_organizations_types
 			}
 			te_lum_view_button = {
 				blockoverride "view_size" {
-					size = { 165 34 }
+					size = { 148 34 }
 				}
 				blockoverride "view_datacontext" {
 					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
@@ -4204,7 +4214,7 @@ types te_organizations_types
 			}
 			te_lum_view_button = {
 				blockoverride "view_size" {
-					size = { 165 34 }
+					size = { 148 34 }
 				}
 				blockoverride "view_datacontext" {
 					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
@@ -4220,7 +4230,7 @@ types te_organizations_types
 			}
 			te_lum_view_button = {
 				blockoverride "view_size" {
-					size = { 165 34 }
+					size = { 148 34 }
 				}
 				blockoverride "view_datacontext" {
 					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
@@ -4233,9 +4243,10 @@ types te_organizations_types
 				blockoverride "view_text" {
 					text = "te_io_kind_9"
 				}
-			}			te_lum_view_button = {
+			}
+			te_lum_view_button = {
 				blockoverride "view_size" {
-					size = { 165 34 }
+					size = { 148 34 }
 				}
 				blockoverride "view_datacontext" {
 					datacontext = "[GetScriptedGui('te_io_pick_sgui')]"
@@ -4254,7 +4265,8 @@ types te_organizations_types
 			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_pk_6_now'), '(CFixedPoint)1' )]"
 			autoresize = yes
 			align = left|nobaseline
-			using = te_nation_fontsize_row
+			using = te_nation_fontsize_heading
+			default_format = "#title"
 			text = "te_io_found_cause"
 		}
 		flowcontainer = {
@@ -4347,7 +4359,8 @@ types te_organizations_types
 			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_pk_8_now'), '(CFixedPoint)1' )]"
 			autoresize = yes
 			align = left|nobaseline
-			using = te_nation_fontsize_row
+			using = te_nation_fontsize_heading
+			default_format = "#title"
 			text = "te_io_found_work"
 		}
 		flowcontainer = {
@@ -4456,7 +4469,8 @@ types te_organizations_types
 			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_pk_10_now'), '(CFixedPoint)1' )]"
 			autoresize = yes
 			align = left|nobaseline
-			using = te_nation_fontsize_row
+			using = te_nation_fontsize_heading
+			default_format = "#title"
 			text = "te_io_found_missions"
 		}
 		flowcontainer = {
@@ -4501,7 +4515,8 @@ types te_organizations_types
 			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_pk_alone'), '(CFixedPoint)0' )]"
 			autoresize = yes
 			align = left|nobaseline
-			using = te_nation_fontsize_row
+			using = te_nation_fontsize_heading
+			default_format = "#title"
 			text = "te_io_found_for"
 		}
 		flowcontainer = {
@@ -4594,7 +4609,8 @@ types te_organizations_types
 			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_io_pb_now'), '(CFixedPoint)1' )]"
 			autoresize = yes
 			align = left|nobaseline
-			using = te_nation_fontsize_row
+			using = te_nation_fontsize_heading
+			default_format = "#title"
 			text = "te_io_found_regions"
 		}
 		flowcontainer = {
@@ -5068,6 +5084,7 @@ types te_organizations_types
 						maximumsize = { 1396 -1 }
 						align = left|nobaseline
 						using = te_nation_fontsize_row
+						tooltip = "te_io_draft_gives_tt"
 						text = "te_io_draft_gives"
 					}
 					textbox = {
@@ -5238,6 +5255,17 @@ types te_organizations_types
 						blockoverride "view_text" {
 							text = "te_io_btn_found"
 						}
+					}
+					textbox = {
+						visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_io_dc') ) )]"
+						size = { 1396 28 }
+						align = left|nobaseline
+						fontsize_min = 13
+						elide = right
+						using = te_nation_fontsize_heading
+						default_format = "#title"
+						tooltip = "te_io_sec_candidates_tt"
+						text = "te_io_sec_candidates"
 					}
 					### Whom it is for: the willing first, each asked unless left out, then those
 					### nearest to it, whose hover says what they lack (te_io_draft_choose).

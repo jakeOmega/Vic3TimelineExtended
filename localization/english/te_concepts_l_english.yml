@@ -4087,7 +4087,7 @@
  te_ins_resistance_bar_desc:0 "The average of our occupied states, by their people"
  te_ins_strain_modifier_desc:0 "Our supply trains are attacked and our soldiers get no rest in the land we occupy."
  te_ins_unrest_modifier_desc:0 "People here have rifles, and they no longer pay every tax."
- te_io_about:0 "Countries that share a purpose can bind themselves to it in a standing organization, whatever bloc each is in. Choose one on the left to read its page, or found a new one."
+ te_io_about:0 "Choose an organization on the left, or found a new one."
  te_io_ask_vote_against_action_desc:0 "Ask a fellow member of an international organization to vote against the motion before it. If it agrees, it votes at once and we owe it an [concept_obligation]."
  te_io_ask_vote_against_action_effect_desc_first:0 "We ask [TARGET_COUNTRY.GetName] to vote against the motion"
  te_io_ask_vote_against_action_effect_desc_global:0 "Asks a fellow member to vote against a motion"
