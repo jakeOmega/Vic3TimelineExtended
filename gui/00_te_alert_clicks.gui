@@ -274,6 +274,12 @@ types te_alert_clicks {
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'organizations' )]"
 	}
 
+	### Claims Unspent: the Berlin Conference window.
+	type te_alert_click_berlin_conference = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_te_bc_claims_unspent_name' ) ) )]"
+		onclick = "[GetVariableSystem.Set( 'te_popup', 'berlin_conference' )]"
+	}
+
 	### Unused Seabed Claims: the Seabed tab, whose Ocean Basins table gives
 	### each basin's unused claims (Free) and whose overview the room to build.
 	### The tab opens once the country has taken part in a sharing

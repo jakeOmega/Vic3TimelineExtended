@@ -65,6 +65,7 @@ CLICKS = {
     "te_alert_click_ch_picker": {"ch_slot_empty"},
     "te_alert_click_ch_softpower": {"ch_soft_power_full", "ch_soft_power_falling", "ch_soft_power_in_debt"},
     "te_alert_click_organizations": {"te_io_vote_open"},
+    "te_alert_click_berlin_conference": {"te_bc_claims_unspent"},
 }
 FIRM = "GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany"
 ORG = "GetPlayer.MakeScope.Var('te_pa_move_org').GetPoliticalMovement"
