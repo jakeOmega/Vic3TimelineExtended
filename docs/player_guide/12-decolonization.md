@@ -581,7 +581,7 @@ when your own people are a tenth or more of the territory, its settlers.
 | Let them go | The country forms now, as in Blood in the Colonies' release: Colonial War Weariness, the Armed Forces disapprove, the Intelligentsia approve, five months of +1 stability. |
 | Negotiate the handover | A Round Table release with the declared government as your partner, whatever its acceptance: +1 stability a month for 12 months and friendlier relations. It costs 100 authority, easing over a year. Under Neocolonialism it goes on your economic terms instead. |
 | Home rule | As the Home rule release above: the declared government rules the territory as your protectorate. Not open if you are yourself a subject. |
-| Send the army | The rebels form as a country with the territory and the neighboring states where its people are at home. The next day they open a diplomatic play against you, and about three weeks later you are at war. Until then you can still back down, which lets them go. You can fight three such wars at once; with three running the option is grayed until one ends. |
+| Send the army | The rebels form as a country with the territory and the neighboring states where its people are at home. They raise an army, and the next day you are at war. You can fight three such wars at once; with three running the option is grayed until one ends. |
 
 ### Fighting a war of independence
 

@@ -19,4 +19,34 @@ nw_prolif_progress_setback = {
 			set_variable = { name = nuclear_weapon_program_progress value = 0 }
 		}
 	}
+	# The first bomb needs a warhead's plutonium too, and late in a program that
+	# is what is missing, so the same share of it goes.
+	if = {
+		limit = {
+			has_variable = nd_plutonium
+			var:nuclear_weapons_program_first_nuke_done ?= 0
+		}
+		change_variable = { name = nd_plutonium subtract = { value = $AMOUNT$ divide = 100 } }
+		if = {
+			limit = { var:nd_plutonium < 0 }
+			set_variable = { name = nd_plutonium value = 0 }
+		}
+	}
+}
+
+# The other way: progress on the first bomb's design, and the same share of its
+# plutonium where we have a Works to make it (nuclear_weapon_events.18 options b
+# and c). The weekly step holds both to their most.
+# Scope: the country whose programme gains.
+# $AMOUNT$ — percent of each (a positive number).
+nw_program_progress_gain = {
+	change_variable = { name = nuclear_weapon_program_progress add = $AMOUNT$ }
+	if = {
+		limit = {
+			has_variable = nd_plutonium
+			var:nuclear_weapons_program_first_nuke_done ?= 0
+			nd_pu_levels >= 1
+		}
+		change_variable = { name = nd_plutonium add = { value = $AMOUNT$ divide = 100 } }
+	}
 }
