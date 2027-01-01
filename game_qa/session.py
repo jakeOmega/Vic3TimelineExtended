@@ -180,7 +180,7 @@ PANEL_CHANGED = 0.01                    # this share of its pixels differing is 
 # The helper's refusals of a click that come before the button goes down (win_helper._op_click: the window in
 # front and the process the recorded one, the point inside the client area, the cursor on it, the game's window
 # under it). Any other error may follow the press.
-CLICK_REFUSED_BEFORE_PRESS = ("not_foreground", "bad_point", "cursor_misplaced", "covered", "not_ours")
+CLICK_REFUSED_BEFORE_PRESS = ("not_foreground", "bad_point", "cursor_misplaced", "covered", "not_ours", "screen_away")
 # Where the console's input line is, as fractions of the client area: measured, not derived. Live on 2026-11-12, in
 # the owner's 3840x2160 window at his UI scale with the console open on the left, a click here gave the keyboard
 # back after a click into the script profiler had taken it (#1710). Another window size or UI scale moves it:
@@ -523,6 +523,7 @@ class Session:
         self._game_args: list[str] = []     # `start --game-arg`s, checked against GAME_ARGS
         self._unresponsive_s = UNRESPONSIVE_S   # `start --unresponsive-s` (#1905): the console's game_gone limit
         self._slow_load = 1.0                   # `start --slow-load`: the load's waits, times this
+        self._wake_screen = False               # `start --wake-screen`: a screen saver is ended when in the way
         self._pops_folders: list[str] = []                # the logs/ folders `profile pops` made the game write (#1758)
         self._gui_invalid: dict[str, str] = {}             # gui-show: "'X' is not a valid widget/type/property", by X
         self._gui_from: tuple[str, dict[str, bytes]] | None = None   # `start --gui-from`: the checkout and its files
@@ -548,7 +549,7 @@ class Session:
               switch_rules: Mapping[str, str] | None = None, game_args: Sequence[str] | None = None,
               add_mods: Sequence[str] | None = None, fixture_date: str | None = None,
               unresponsive_s: float | None = None, capture: bool = False, gui_from: str | None = None,
-              tick_settle_s: float | None = None, slow_load: float | None = None) -> dict:
+              tick_settle_s: float | None = None, slow_load: float | None = None, wake_screen: bool = False) -> dict:
         """Get a game up on the fixture (made first if missing) or on `save`, played as `as_tag`.
 
         `gui_from` (#1989) is a checkout whose branch's changed `.gui` files go into the overlay before the launch,
@@ -580,6 +581,10 @@ class Session:
         console's first answer. A 16 GB laptop short of memory was still loading 8.5 minutes in, and went 122 s
         without a log line, when the watch ended it `load_hung` (2026-12-23). `start`'s reply gives it when it is
         not 1.
+
+        `wake_screen` lets the PC's screen saver run during the session: the helper ends it, here and before each
+        request that needs the screen (win_helper.NEEDS_SCREEN), and keeps only the PC awake, not the display. One
+        that will not end is `screen_away`, nothing sent. Without it a screen saver refuses the start.
 
         `fixture_date` ("1900.1.1", or a year) loads the dated fixture of this build instead (#1602): it is never
         made here, since its run takes hours that need the owner's own grant (`make_fixture`). Missing, it is
@@ -642,6 +647,9 @@ class Session:
         self._unresponsive_s = _check_unresponsive(unresponsive_s)
         self._tick_settle_s = _check_tick_settle(tick_settle_s)
         self._slow_load = _check_slow_load(slow_load)
+        if wake_screen is not False and wake_screen is not True:
+            raise SessionError("bad_argument", "wake_screen is true or false, not %r" % (wake_screen,))
+        self._wake_screen = wake_screen
         self._add_mods = self._check_add_mods(add_mods, playset)
         date = self._check_fixture_date(fixture_date, save, playset)
         if capture is not False and capture is not True:
@@ -768,6 +776,8 @@ class Session:
             result["tick_settle_s"] = self._tick_settle_s
         if self._slow_load != 1.0:
             result["slow_load"] = self._slow_load
+        if self._wake_screen:
+            result["wake_screen"] = True
         if self._add_mods:
             result["add_mods"] = [asdict(mod) for mod in self._add_mods]
         if self._gui_from_reply is not None:
@@ -781,9 +791,10 @@ class Session:
     def _refuse_if_screen_away(self) -> None:
         """Refuse `screen_away` while a screen saver, the lock screen or a prompt has the screen: no window can come to
         the front there, so the start would fail at its first key. The display is kept on from here until the helper
-        ends. A look that fails is noted and refuses nothing."""
+        ends; with `wake_screen` a screen saver is ended instead, and only the PC kept awake. A look that fails is
+        noted and refuses nothing."""
         try:
-            desk = self._helper.desk(keep_awake=True)
+            desk = self._helper.desk(keep_awake=True, wake=self._wake_screen)
         except HelperError as e:
             self._notes.append("the screen could not be looked at before the launch (%s)" % e.code)
             return
@@ -1888,7 +1899,7 @@ class Session:
                     left_fronts += left_front
                     retried = ((e.code in ENTER_RETRIED and no_acks < LOAD_NO_ACK_TRIES)
                                or (left_front and left_fronts < LOAD_LEFT_FRONT_TRIES))
-                    wont_front = e.code == "not_foreground" and e.detail == WONT_FRONT
+                    wont_front = (e.code == "not_foreground" and e.detail == WONT_FRONT) or e.code == "screen_away"
                     if wont_front:
                         try:
                             out["in_the_way"] = str(self._helper.desk())
