@@ -272,7 +272,10 @@ player's other mods. CI cannot see the line, and a QA harness load past it prove
 `WARN_LINE` (5,250) it passes with a note, never a failure. `script-size` runs `scripts/analysis/expansion_cost.py
 --check`: the tokens the engine expands at load once every parameterized effect is copied where it is reached, on the
 deployed files, against a budget of 210 M (222.8 M is the largest seen to load, 229.7 M hung a launch; that a hang
-follows this figure is a working theory). `--top 20` lists what it is made of. `new-kept-vars`, in the audits group, runs
+follows this figure is a working theory). `--top 20` lists what it is made of. `template-reentry`
+runs `scripts/analysis/template_reentry.py --check` (about 15 s): no effect or trigger with parameters may lead back to
+itself, in the main mod or with either start over it, because the game can lock itself out while loading one. `--all`
+also lists loops that pass through an effect without parameters, which it doesn't fail. `new-kept-vars`, in the audits group, runs
 `tooltip_walk_variable_audit.py --base <--base> --strict`: the one audit that needs the branch's base, so it is not
 one of `run_audits.py`'s (#2404; the audit's paragraph above says what it flags). It skips with no merge base.
 
