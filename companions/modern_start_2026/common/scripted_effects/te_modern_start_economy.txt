@@ -362,3 +362,18 @@ te_modern_start_economy_selfcheck = {
 		debug_log = "TE_SELF_CHECK BROKEN modern_start_treasuries (the United States, Japan and Italy should be in debt, Norway and the United Arab Emirates not: te_modern_start_budget_treasuries did not take. The budget lines have the figures)"
 	}
 }
+
+# No scope, once, on March 1. The main mod compares a country's GDP with that of its last yearly day, for the rate its central bank takes
+# for normal. A yearly day before March noted a GDP that had not settled yet, so it is forgotten, and the country's next yearly day notes a
+# new one (docs/money_method.md). The census's own copy, for how far capital outgrows the economy, is noted again instead
+te_modern_start_measure_growth_from_here = {
+	every_country = {
+		limit = { has_variable = te_mon_gdp_last_year }
+		remove_variable = te_mon_gdp_last_year
+		set_variable = { name = te_mon_growth_term value = 0 }
+	}
+	every_country = {
+		limit = { has_variable = te_dg_wc_gdp }
+		set_variable = { name = te_dg_wc_gdp value = te_mon_gdp_current }
+	}
+}

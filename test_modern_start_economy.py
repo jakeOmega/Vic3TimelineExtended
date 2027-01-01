@@ -221,6 +221,19 @@ class MoneyTest(EconomyTest):
                    if "law_command_economy" in self.tools["build_nations"].nation_laws(row).values()}
         self.assertEqual(planned, self.tags - set(self.money.rows()))
 
+    def test_growth_is_measured_from_march_as_the_main_mod_reads_it(self):
+        """January's settling is no growth: a GDP noted before March is forgotten, or noted again, by the main mod's own names."""
+        effects = (MOD / "common/scripted_effects/te_modern_start_economy.txt").read_text(encoding="utf-8-sig")
+        again = effects[effects.index("\nte_modern_start_measure_growth_from_here = {"):].split("\n}")[0]
+        for line, var, home in (("remove_variable = te_mon_gdp_last_year", "te_mon_gdp_last_year", "te_monetary_effects.txt"),
+                                ("name = te_dg_wc_gdp value = te_mon_gdp_current", "te_dg_wc_gdp", "te_demog_wealth_effects.txt")):
+            self.assertIn(line, again)
+            self.assertIn(f"has_variable = {var}", (REPO / "common/scripted_effects" / home).read_text(encoding="utf-8-sig"))
+        self.assertIn("name = te_mon_growth_term value = 0", again)
+        month = (MOD / "common/on_actions/zz_te_modern_start_economy_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(month, r"game_date >= 2026\.2\.15\s*\}\s*set_global_variable = te_modern_start_growth_from_here\s*"
+                                r"te_modern_start_measure_growth_from_here = yes")
+
     def test_independent_central_banks_open_with_their_act(self):
         """Without one, the main mod asks a player what the bank is for as the campaign opens (te_mandate.1)."""
         acts = {t: row["act"] for t, row in self.money.mandates().items()}

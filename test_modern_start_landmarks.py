@@ -47,6 +47,15 @@ class ModernStartLandmarksTest(unittest.TestCase):
         for path, text in tool.outputs().items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), path.name)
 
+    def test_everyone_with_a_monument_or_trophy_opens_with_grand_monuments(self):
+        """The main mod's first days read the mark (docs/systems/mod_systems/first_days.md), which history has to set."""
+        owners = {tag for tag in re.findall(r"(?:ORIGIN_|SITE_|\b)TAG = (\w+)", self.table)}
+        marked = re.findall(r"c:(\w+) \?= \{ set_variable = gm_opens_with_monuments \}", self.table)
+        self.assertEqual(sorted(owners), marked)
+        self.assertIn("te_modern_start_mark_monument_owners = yes", read("common/history/extra_history.txt"))
+        entry = (REPO / "common" / "journal_entries" / "je_grand_monuments.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("has_variable = gm_opens_with_monuments", entry)
+
     def test_the_landmarks_jake_named_stand(self):
         for state, name in (("NEW_YORK", "wonder_empire_state_building"), ("CALIFORNIA", "wonder_golden_gate_bridge"),
                             ("NEVADA", "wonder_hoover_dam"), ("FLORIDA", "wonder_kennedy_space_center"), ("WASHINGTON", "wonder_ligo"),
