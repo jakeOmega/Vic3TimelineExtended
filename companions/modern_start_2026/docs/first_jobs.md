@@ -4,11 +4,14 @@ As a new game starts, the buildings of each state are staffed at once from peopl
 This says how the game picks them, what it does to minorities and elections, and how to see it in a save. It was found in the 2026 start, but the first
 hiring is the game's own, so any start whose pop files give no professions can have it. How people are hired, quit and move once the game runs is another study.
 
-**In short:** the largest groups are hired first, one group (a culture and a faith) after another, until the jobs run out. The last ones get nothing. People who open as peasants are
-hired before them, for up to half of a state's jobs, so `tools/first_jobs.py` opens a share of the smaller groups as peasants. That share follows from real employment figures by one rule for the world.
+**In short:** people who open with a profession (`pop_type = engineers` and so on) get that profession's jobs first, largest group first. People without one count as laborers, peasants come last, and
+a building takes only about six groups for each profession. So where groups are mixed, a pop file that names no professions leaves the small ones without work, or with one kind of it.
+`tools/first_jobs.py` therefore opens everyone who should have a job with a profession, in the state's own mix, and everyone else as a peasant. Who should have one follows from real
+employment figures by one rule for the world.
 
-Evidence: test game 33 (62e8582c; saves of February 1 and July 1, 2026) the test game `te_firstjobs` (same people, played December 31, 2026; saves of January 2 and
-February 1), and `te_firstjobs2` (January 1 to 9, played the same day; save of January 2).
+Evidence: test game 33 (62e8582c; saves of February 1 and July 1, 2026), the test game `te_firstjobs` (same people, played December 31, 2026; saves of January 2 and
+February 1), `te_firstjobs2` (January 1 to 9, played the same day; save of January 2), test game 35, and `te_firstjobs3` and `te_firstjobs4` (January 1 to 9, played
+January 1, 2027; saves of January 2 and 8).
 
 ## Shown
 
@@ -68,9 +71,6 @@ People with a job on February 1, in %:
   without a religion had a job, and only 35,000 American Catholics did.
 - **Sliced:** each group cut into equal parts written in turns. In Wales the largest group even got the fewest jobs. Why isn't known.
 
-A simple model of the hiring says who gets a job in all three games to within 0.8 to 1.4% of the people. Peasants are hired first, largest group first, for up to half of the state's jobs, or
-more if nobody else is left. Then the rest, largest group first. It is `hired()` in `tools/first_jobs.py`.
-
 ## The rule
 
 **Outside a state's largest culture, the odds of having no work are 1.5 times as high.** It is the same number for every country and state (`ODDS`). A state's own share without work decides the
@@ -91,58 +91,57 @@ Sources: Eurostat `lfsa_ergan`; the British government's [Ethnicity facts and fi
 the American [Current Population Survey, table 5](https://www.bls.gov/cps/cpsaat05.htm). **Judgment:** 1.5, the figure of the European Union and of Britain. The figures differ by country, in part
 because of who the migrants are, and no figure was found for most countries, so a number for each would be guesswork. Foreigners also aren't the same people as a smaller culture.
 
-**How the marks are chosen.** For each state, `marks()` takes the share without work from `data/jobless.csv`, works out how many of each group should have a job, and tries a few ways to mark: leave
-the largest culture's largest one, two or more faiths to the order of size and mark everyone else, or leave the largest groups of all. Marks stop at 45% of the state's jobs. The way that comes nearest by the model wins.
+## What four more tries showed
 
-**What it gives,** by the model on test game 34's February jobs, in % with a job:
-
-| | Game 34 | Aimed at | Expected |
+| Kind of start | Played in | Who has a job | Which jobs |
 |---|---|---|---|
-| United States: American / African American / Mexican | 95 / 74 / 79 | 87 / 83 / 89 | 88 / 83 / 89 |
-| Germany: German / Turkish | 92 / 45 | 86 / 84 | 86 / 83 |
-| Britain: British / Punjabi | 94 / 23 | 85 / 82 | 85 / 82 |
-| France: French / Maghrebi | 81 / 48 | 77 / 77 | 77 / 74 |
-| Canada: English / French Canadian / Punjabi | 85 / 47 / 0 | 68 / 48 / 66 | the same |
-| Brazil: Brazilian / Afro-Brazilian | 58 / 12 | 48 / 40 | 49 / 37 |
-| Russia: Russian / Tatar | 63 / 8 | 59 / 44 | 59 / 42 |
-| China: Han / Zhuang / Manchu | 45 / 0 / 1 | 42 / 31 / 51 | 42 / 29 / 49 |
+| The smaller groups' workers as peasants, the rest without a profession | test game 35 | as meant, to within 0.7% of all people, and it lasts to December | **unfair:** 49% of African Americans with work are engineers and 4% laborers, 10 and 56% of Americans |
+| Workers with a profession, the jobless without one | `te_firstjobs3` | **unfair:** American 95%, African American 78%; German 95, Turkish 51 | fair |
+| Workers with a profession, the jobless as peasants | `te_firstjobs4` | nearly as meant, see below | fair |
 
-The gaps that remain come from where people live: 54% of Quebec has no work in this start, 24% of Ontario. The next test game played it: see below.
-If a state has four points more or fewer jobs than expected, the marked keep their share and the largest culture takes the difference.
+- **The marked get the best jobs** in test game 35, because whoever has no profession yet is fitted in from the best paid down. It upsets the vote: African Americans backed the Democrats' groups at 28%
+  in February, 66% without the marks. Always read the professions, not only who has work: `read_first_jobs.py SAVE USA --professions`.
+- **People without a profession count as laborers,** so in `te_firstjobs3` the largest group's jobless took the laborers' jobs meant for the smaller groups.
+- **Peasants come last,** unless everyone else left has no profession at all.
 
-**The American vote,** worked out on game 34's saves by moving people of each culture and state between work and none: Democrats 49.7% in February instead of 47.6%, and 53.1% instead of 51.3% in July.
-African Americans' support goes from 66 to 73%, Mexican Americans' from 57 to 65%. The states' leanings were fitted without this, so with them the average state would be off by
-2.6 points instead of 2.9 in February, but by 4.5 instead of 3.0 in July. In game 33, which had no leanings, the rule alone brings it from 7.1 to 6.7 and from 6.2 to 6.0. **The leanings need a new fit**
-(`docs/leanings_method.md`) after a game with this in it.
+`te_firstjobs4` on January 8, in %:
 
-**When to run it again.** `build_economy.py` writes its pop files through `share_out()`. When the economy moves, measure the share without work from a plain-text save of a new game's first weeks
-(`first_jobs.py --measure SAVE`), then run `first_jobs.py`. The marks change a state's total in work very little, so a save with marks serves too.
+| | With a job | Aimed at | Engineers / laborers among them |
+|---|---|---|---|
+| American / African American / Mexican | 91 / 80 / 85 | 86 / 81 / 84 | 18, 19, 19 / 40, 39, 40 |
+| German / Turkish | 91 / 88 | 85 / 84 | 17, 17 / 42, 44 |
+| British / Punjabi | 88 / 76 | 82 / 77 | 17, 18 / 42, 43 |
+| French / Maghrebi | 83 / 74 | 79 / 74 | 17, 18 / 40, 43 |
+| English Canadian / French Canadian / Punjabi | 67 / 61 / 71 | 63 / 61 / 53 | 23, 22, 19 / 39, 38, 56 |
+| Russian / Tatar | 61 / 52 | 56 / 52 | 20, 20 / 38, 39 |
+| Brazilian / Afro-Brazilian | 49 / 38 | 47 / 37 | 10, 10 / 55, 55 |
 
-## Played: fair in number, not in kind
+## About six groups to a building
 
-Test game 35 (January 1 to December 2, 2026; cdc28445, which has this rule and a new plan of jobs) hired who was meant to be hired, to within 0.7% of all people, and it lasts: 88% of African
-Americans had work on January 2 and 84% on December 1, 89 and 84% of Germany's Turks, 79 and 77% of Britain's Punjabis.
+- **Shown by `te_firstjobs4`, January 2.** In New York the six largest groups of laborers and the next one were hired whole, parts of one more, and eight had no work, while a fifth of the town center's posts stood empty. Of 226 states with
+  more than six groups of laborers, 47 left over 3% of the laborers' jobs empty with laborers idle beside them. Hardly any building has more than seven groups in one profession. A week later the idle
+  are peasants, and the largest group's people have part of their jobs: 100% of New York's Americans had work and 69% of everyone else.
+- **It matters where one building has most of a profession's jobs.** That is the town center for laborers and clerks. Engineers, machinists and shopkeepers are spread over many buildings, and 11, 9 and 13 of about 220 states show it.
+- It may be a limit on groups or on hiring steps. The defines name nothing of the kind.
 
-**But the marked get the best jobs.** The game fills the professions from the best paid down, and whoever is hired first gets those. Workers by profession, in %:
+## How the tool shares them out
 
-| | Engineers | Shopkeepers | Machinists | Clerks | Laborers |
-|---|---|---|---|---|---|
-| African Americans, game 34 (no marks) | 1 | 0 | 1 | 15 | 75 |
-| African Americans, game 35 (marks) | 49 | 22 | 10 | 2 | 4 |
-| Americans, game 34 | 25 | 12 | 13 | 20 | 23 |
-| Americans, game 35 | 10 | 4 | 7 | 15 | 56 |
-| Punjabis in Britain, game 34 / game 35 | 0 / 78 | 0 / 22 | 0 / 0 | 0 / 0 | 100 / 0 |
+1. `data/jobs.csv` has the part of each state's people who live off each profession, measured on January 2 of test game 36 (`first_jobs.py --measure SAVE`). **Measure it again when the buildings
+   change much,** or the largest group gets what is missing.
+2. `targets()` works out how many of each group should have work, by the rule above.
+3. Each group gets the state's mix. A profession with under 1% of the jobs goes to the largest group alone, which keeps the files short.
+4. With more than six groups, laborers and clerks go to six: the largest faith of each of the largest cultures, on behalf of its whole culture. Then the numbers are evened out until every group has
+   its jobs and every profession its people.
 
-- **It isn't new, only turned round.** Without marks, each American state's largest group is 40% engineers and its third largest 2% (game 34). `te_firstjobs2` already had the marked as engineers; it was read for
-  who has a job only. Always read the professions too: `read_first_jobs.py SAVE USA --professions`.
-- **It upsets the vote.** African Americans back the Democrats' groups at 28% in February, where game 34 had 66%: engineers and shopkeepers back the industrialists. Don't fit the leanings on game 35.
-- **So the marks alone aren't good enough.** To be tried next (`test-mods/te_firstjobs3`): open everyone who should work with a profession of their own (`pop_type = engineers` and so on), in the same mix for
-  every group of a state. Whether the game gives such people the jobs of their profession isn't known.
+States with one culture, or without jobs in `jobs.csv`, name no professions, as before.
+
+**What it gives,** as opened (unplayed): American 89% with work, African American 85, Mexican 88; German 90, Turkish 85; British 84, Punjabi 80. Engineers are within eight points and laborers within
+fourteen between the groups of a country in the table above. **Judgment, and a weakness:** the smallest groups of mixed states have hardly any laborers. New York's Chinese are mostly clerks and engineers.
 
 ## Not known
 
-- Why people opened as peasants are hired first up to about half of the jobs and hardly beyond.
-- Why slices were hired out of order.
+- Why people opened as peasants are hired first when everyone else has no profession, and only up to about half of the jobs.
+- What exactly stops a building at about six groups.
 - Whether the first months' moves between states undo part of it.
 
 ## How to see it in a save

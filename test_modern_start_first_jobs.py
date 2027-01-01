@@ -69,6 +69,9 @@ cultures={
 }
 """
 
+GROUPS = [("german", "", 800_000), ("turkish", "", 120_000), ("polish", "", 80_000)] + [(f"small{i}", "", 20_000 - i) for i in range(6)]
+JOBS = {"laborers": 0.4, "clerks": 0.12, "engineers": 0.273, "officers": 0.007}
+
 
 class FirstJobs(unittest.TestCase):
     def test_people_by_culture_and_by_faith(self):
@@ -82,28 +85,39 @@ class FirstJobs(unittest.TestCase):
 
     def test_a_minority_has_work_nearly_as_often(self):
         tool = load_tool("first_jobs")
-        groups = [("german", "", 800_000), ("turkish", "", 120_000), ("polish", "", 80_000)]
-        self.assertEqual([800_000, 0, 0], [round(n) for n in tool.hired([n for *_, n in groups], [0, 0, 0], 800_000)])
-        want = tool.targets(groups, 0.2)
+        want = tool.targets(GROUPS[:3], 0.2)
         self.assertAlmostEqual(800_000, sum(want), delta=1)
         self.assertAlmostEqual(tool.ODDS, (120_000 / want[1] - 1) / (800_000 / want[0] - 1), places=3)
-        got = tool.hired([n for *_, n in groups], tool.marks(groups, 0.2), 800_000)
-        for a, b in zip(want, got):
-            self.assertAlmostEqual(a, b, delta=5_000)
 
-    def test_marks_leave_room_for_the_rest(self):
+    def test_every_group_gets_the_same_kinds_of_job(self):
         tool = load_tool("first_jobs")
-        groups = [("a", "", 300_000), ("b", "", 290_000), ("c", "", 280_000), ("d", "", 130_000)]
-        for jobless in (0.0, 0.3, 0.6, 0.9, 1.0):
-            marked = tool.marks(groups, jobless)
-            self.assertLessEqual(sum(marked), tool.HALF * (1 - jobless) * 1_000_000 + 2)
+        mixes = tool.professions(GROUPS[:3], JOBS)
+        for p in ("laborers", "clerks", "engineers"):
+            self.assertAlmostEqual(JOBS[p] * 1_000_000, sum(mix[p] for mix in mixes), delta=2_500)
+            self.assertAlmostEqual(mixes[1][p] / sum(mixes[1].values()), mixes[2][p] / sum(mixes[2].values()), places=3)
+        self.assertEqual([True, False, False], ["officers" in mix for mix in mixes], "a rare profession goes to the largest group")
+
+    def test_no_town_center_needs_more_than_six_groups(self):
+        tool = load_tool("first_jobs")
+        mixes, want = tool.professions(GROUPS, JOBS), tool.targets(GROUPS, 1 - sum(JOBS.values()))
+        for p in tool.TOWN:
+            self.assertLessEqual(sum(p in mix for mix in mixes), tool.MOST)
+        for mix, n in zip(mixes, want):
+            self.assertAlmostEqual(n, sum(mix.values()), delta=0.01 * n)
+
+    def test_nobody_is_lost(self):
+        tool = load_tool("first_jobs")
+        for jobs in (JOBS, {"laborers": 1.0}, {"laborers": 0.001}):
+            lines = tool.share_out(GROUPS, jobs)
+            self.assertEqual(sum(n for *_, n in GROUPS), sum(int(tool.LINE.match(line)[3]) for line in lines))
+        self.assertEqual(["\t\t\tcreate_pop = { culture = a religion = x size = 5 }"], tool.share_out([("a", "x", 5)], JOBS))
 
     def test_the_pop_files_are_shared_out(self):
         tool = load_tool("first_jobs")
-        jobless = tool.jobless_parts()
+        jobs = tool.jobs_by_state()
         for path in sorted(tool.POPS.glob("*.txt")):
             text = path.read_text(encoding="utf-8-sig")
-            self.assertEqual(text, tool.rewritten(text, jobless), f"{path.name}: run companions/modern_start_2026/tools/first_jobs.py")
+            self.assertEqual(text, tool.rewritten(text, jobs), f"{path.name}: run companions/modern_start_2026/tools/first_jobs.py")
 
 
 if __name__ == "__main__":

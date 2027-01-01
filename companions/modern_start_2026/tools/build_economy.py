@@ -2028,7 +2028,7 @@ def outputs() -> dict[Path, str]:
     built: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     towns = []
     everything: dict[tuple[str, str], list[Site]] = {}
-    mixes, jobless = cultures(), first_jobs.jobless_parts()
+    mixes, jobs = cultures(), first_jobs.jobs_by_state()
     for i, zone in enumerate(places):
         tag = zone.owner
         sites = settle(zone, trading.get(i, 0))
@@ -2038,7 +2038,7 @@ def outputs() -> dict[Path, str]:
             head = f"\t\tregion_state:{tag} = {{"
             people[area[s]][s] += [head]
             groups = [(culture, religion, size) for culture, religion, share in mixes[tag, s] if (size := round(n * share))]
-            people[area[s]][s] += first_jobs.share_out(groups, jobless.get((s, tag), 0.0))
+            people[area[s]][s] += first_jobs.share_out(groups, jobs.get((s, tag)))
             people[area[s]][s].append("\t\t}")
             read = part_of[s].literacy
             wealth[area[s]][s].append(f"{head} te_modern_start_people = {{ WEALTH = {part_of[s].wealth:.0f} LITERACY = {read:.2f} }} }}")
