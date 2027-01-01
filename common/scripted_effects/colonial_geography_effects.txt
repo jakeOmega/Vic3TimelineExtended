@@ -37,8 +37,9 @@
 #                  the pass; value: us (ce_fill_joined's owner test)
 #   ce_separated   on a state of ours that is not joined; value: us
 #   ce_subject_separated
-#                  on a protectorate of ours none of whose states borders a
-#                  state of ours joined to the capital; value: us
+#                  on a subject of ours (not a colony, chartered company or
+#                  dominion) none of whose states borders a state of ours
+#                  joined to the capital; value: us
 #   ce_sea_linked  working mark, set and cleared within the pass: a state of
 #                  ours joined only as a near island (ce_fill_near_island),
 #                  which only a close people's island may join through
@@ -250,12 +251,13 @@ ce_refresh_separation = {
 		}
 	}
 
-	# 4. Our protectorates: separated while none of their states borders a
-	#    state of ours joined to the capital (is_qualifying_colonial_subject).
+	# 4. Our subjects, but those that are colonial or not by their type alone:
+	#    separated while none of their states borders a state of ours joined to
+	#    the capital (colonial_subject_is_apart).
 	every_subject_or_below = {
 		limit = {
-			is_subject_type = subject_type_protectorate
 			is_direct_subject_of = scope:ce_fill_country
+			ce_subject_needs_mark = yes
 		}
 		if = {
 			limit = {

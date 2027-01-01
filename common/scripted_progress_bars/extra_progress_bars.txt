@@ -150,9 +150,8 @@ colonial_stability_bar = {
 			value = owner.colonial_stability_term_ig_unions
 		}
 
-		# Imperial overreach — penalty when colonial holdings exceed ~1.5x
-		# metropole size. Belgium with Congo: no penalty. UK with global
-		# empire: heavy penalty. Scaled by metropole size, not raw count.
+		# Imperial overreach — penalty when more people live in the colonies,
+		# a share of our colonial subjects' people included, than at home.
 		add = {
 			desc = "colonial_overreach_tt"
 			value = owner.colonial_stability_term_overreach
