@@ -269,7 +269,8 @@ te_modern_start_check_space_agency = {
 	}
 }
 
-# No scope, in April 2026 and January 2027: pounds a week. A member without gold reserves pays nothing, by the main mod's rule
+# No scope, in April 2026 and January 2027: pounds a week, how many pay with the host, and the host's part of the bill (1 is all of it). An AI
+# deep in debt pays less or nothing, by the main mod's te_io_sa_means
 te_modern_start_log_space_agency = {
 	global_var:te_io_store ?= {
 		every_in_list = {
@@ -277,8 +278,28 @@ te_modern_start_log_space_agency = {
 			limit = {
 				var:te_io_nm ?= 1201
 				has_variable = te_io_sab
+				has_variable = te_io_sah
 			}
-			debug_log = "TE_MODERN_START space_agency [TimeKeeper.GetCurrentDate.GetString] | bill=[THIS.Var('te_io_sab').GetValue|0] mission=[THIS.Var('te_io_sam').GetValue|0]"
+			save_scope_as = te_modern_start_agency
+			set_variable = { name = te_modern_start_paying value = 1 }
+			set_variable = { name = te_modern_start_host_part value = 0 }
+			every_in_list = {
+				variable = te_io_m
+				limit = {
+					has_variable = te_io_sau
+					var:te_io_sau > 0
+				}
+				scope:te_modern_start_agency = { change_variable = { name = te_modern_start_paying add = 1 } }
+			}
+			if = {
+				limit = {
+					var:te_io_sah ?= { has_variable = te_io_sas }
+				}
+				set_variable = { name = te_modern_start_host_part value = var:te_io_sah.var:te_io_sas }
+			}
+			debug_log = "TE_MODERN_START space_agency [TimeKeeper.GetCurrentDate.GetString] | host=[THIS.Var('te_io_sah').GetCountry.GetTagName] bill=[THIS.Var('te_io_sab').GetValue|0] mission=[THIS.Var('te_io_sam').GetValue|0] paying=[THIS.Var('te_modern_start_paying').GetValue|0] host_part=[THIS.Var('te_modern_start_host_part').GetValue|2]"
+			remove_variable = te_modern_start_paying
+			remove_variable = te_modern_start_host_part
 		}
 	}
 	every_country = {

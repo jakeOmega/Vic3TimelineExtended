@@ -107,8 +107,8 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
 - **The Red Cross** seats the whole world for free, with Switzerland as [host](../../../docs/player_guide/09-diplomacy.md#the-red-cross). All three conventions are in force, and no country's law keeps the third yet:
   each convention you fall short of costs 2% prestige.
 - **The European Space Agency** is a [shared space agency](../../../docs/player_guide/09-diplomacy.md#space-agencies) of 23 countries, with France as host. Its Space Program flies in Earth orbit, and
-  each member has a part, by the size of its economy, of the reward for the deep-space probes it has sent. Going on to the Moon takes a vote. An AI member in debt pays nothing toward
-  the bill, and France covers most of what is missing. It isn't there with the Space Race off.
+  each member has a part, by the size of its economy, of the reward for the deep-space probes it has sent. Going on to the Moon takes a vote. An AI member deep in debt
+  pays less of the bill, and France covers most of what is missing. It isn't there with the Space Race off.
 - **The Catholic Church** has Leo XIV as its pope, a Reformer. Thirty-eight countries, Italy, Germany and Brazil among them, open with a concordat.
 - **The United States** also has a defense treaty with each NATO ally, and with Japan, South Korea, Australia, the Philippines
   and Thailand.
