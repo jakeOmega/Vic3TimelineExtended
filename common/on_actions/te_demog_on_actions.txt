@@ -677,7 +677,7 @@ te_demog_sk_quarterly_on_action = {
 }
 
 # Uploaded minds (2026-10-19; te_demog_um_effects.txt): a Mind Upload Nexus's goods follow the owner's hosted minds under
-# Full, refreshed once a month with ROOT the state (and when a construction site adds a level, mind_upload_nexus_on_action),
+# Full, refreshed once a month with ROOT the state (and when a construction site adds a level, wonder_events.40),
 # so a new, rebuilt or conquered Nexus, or a change of rule, is scaled within the month. A state refreshed this month by
 # the construction's hook skips.
 te_demog_um_monthly_on_action = {

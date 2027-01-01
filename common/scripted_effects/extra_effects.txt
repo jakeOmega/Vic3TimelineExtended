@@ -8,10 +8,10 @@ remove_modifier_if_exists_effect = {
 }
 
 # State-scope wonder construction tick (ROOT is the state holding the
-# construction site). Called from each wonder's on_monthly_pulse_state
-# on-action through the wonder's named wrapper. Adds a twelfth of the
-# construction site's annual-progress modifier each month (none in a month the
-# site is short of an input). That modifier is workforce_scaled, so it already
+# construction site). Called for each wonder from wonder_events.40, which runs
+# once a week in every state with a site. Adds seven days of the construction
+# site's annual-progress modifier each week (none in a week the site is short of
+# an input). That modifier is workforce_scaled, so it already
 # scales with how fully the site is staffed: do not multiply by occupancy again,
 # which made progress go with the square of staffing (fixed 2026-10-01). On
 # completion, removes the site, posts the
@@ -34,16 +34,9 @@ remove_modifier_if_exists_effect = {
 # wonder's $REBUILD$ in step with its `ownership_type` in
 # common/buildings/extra_buildings.txt (test_megastructure_level_up.py checks it).
 #
-# The month's progress is credited at the slower of two speeds: the site's method
-# at the pulse, and its method on a day of the month past drawn at random
-# ($WONDER$_speed_seen, written by wonder_events.40). The goods are billed every
-# week but progress is added once a month, so a site on slow that stood on fast
-# for the pulse alone got a year's pace for a quarter of the goods (fixed
-# 2027-01-01). A sample taken at the pulse would read fast as well. What is
-# compared is the method, never the staffed rate, so a site that keeps its speed
-# gets exactly what it did, hiring or not. A month with no sample (a site's
-# first, a save from before this, an owner gone since) credits the method in
-# force.
+# The week's progress is credited at the method in force, and the week's inputs are
+# billed at it too. It ran once a month until 2027-01-01, so a site on slow that
+# stood on fast for that one day got a year's pace for a quarter of the goods.
 #
 # Parameters:
 #   $WONDER$    — wonder building base name (e.g. space_elevator). The
@@ -75,36 +68,13 @@ generic_wonder_construction_base = {
 			name = $WONDER$_progress_var
 			add = {
 				value = b:building_$WONDER$_construction_site.modifier:building_annual_$WONDER$_progress
-				if = {
-					limit = { has_variable = $WONDER$_speed_seen }
-					# fast is 1 a year, so the sample is the share to keep;
-					# medium is 0.5, so twice the sample is
-					if = {
-						limit = { b:building_$WONDER$_construction_site = { has_active_production_method = pm_$WONDER$_construction_fast } }
-						multiply = var:$WONDER$_speed_seen
-					}
-					else_if = {
-						limit = {
-							b:building_$WONDER$_construction_site = { has_active_production_method = pm_$WONDER$_construction_medium }
-							var:$WONDER$_speed_seen < 0.5
-						}
-						multiply = var:$WONDER$_speed_seen
-						multiply = 2
-					}
-					# never above the sampled speed fully staffed, should the
-					# modifier still read a method just switched away from
-					max = var:$WONDER$_speed_seen
-				}
-				divide = 12
-				multiply = 1000
+				multiply = 7
+				divide = 365
+				multiply = 10000
 				ceiling = yes
-				divide = 1000
+				divide = 10000
 			}
 		}
-	}
-	if = {
-		limit = { has_variable = $WONDER$_speed_seen }
-		remove_variable = $WONDER$_speed_seen
 	}
 	if = {
 		limit = { var:$WONDER$_progress_var >= 1 }
@@ -157,74 +127,14 @@ generic_wonder_construction_base = {
 			create_building = { building = building_$WONDER$ level = 1 }
 		}
 	}
-	# The next month's speed sample, on a day nobody can aim at: any day before
-	# the next pulse, February's included. Through the owner, because a delayed
-	# state event never runs.
-	else = {
-		save_scope_as = wonder_site_state
-		owner = {
-			random_list = {
-				1 = { trigger_event = { id = wonder_events.40 days = 1 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 2 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 3 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 4 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 5 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 6 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 7 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 8 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 9 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 10 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 11 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 12 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 13 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 14 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 15 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 16 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 17 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 18 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 19 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 20 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 21 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 22 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 23 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 24 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 25 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 26 } }
-				1 = { trigger_event = { id = wonder_events.40 days = 27 } }
-			}
-		}
-	}
-}
-
-# State scope, from wonder_events.40: the speed the site's method sets today, as
-# the annual progress the method gives fully staffed (extra_pms.txt; paused 0).
-# It lapses after 40 days, past the next pulse and short of the one after, so a
-# demolished or halted site's sample is never read later.
-generic_wonder_sample_speed = {
-	if = {
-		limit = { has_building = building_$WONDER$_construction_site }
-		set_variable = { name = $WONDER$_speed_seen value = 0 days = 40 }
-		if = {
-			limit = { b:building_$WONDER$_construction_site = { has_active_production_method = pm_$WONDER$_construction_slow } }
-			set_variable = { name = $WONDER$_speed_seen value = 0.25 days = 40 }
-		}
-		else_if = {
-			limit = { b:building_$WONDER$_construction_site = { has_active_production_method = pm_$WONDER$_construction_medium } }
-			set_variable = { name = $WONDER$_speed_seen value = 0.5 days = 40 }
-		}
-		else_if = {
-			limit = { b:building_$WONDER$_construction_site = { has_active_production_method = pm_$WONDER$_construction_fast } }
-			set_variable = { name = $WONDER$_speed_seen value = 1 days = 40 }
-		}
-	}
 }
 
 # The halt wonder_events.2.a orders (#1621): while the owner holds the timed
 # variable space_elevator_halt (180 days), each of its sites stands on Space
 # Elevator Construction (Paused), the method a player would otherwise switch
 # to by hand to stop paying for a site that is not building. The option runs
-# space_elevator_halt_site at once and space_elevator_on_action runs it again
-# every month of the halt, so a method picked in the building panel meanwhile
+# space_elevator_halt_site at once and wonder_events.40 runs it again
+# every week of the halt, so a method picked in the building panel meanwhile
 # is remembered as the speed to return to and the site is paused again (it
 # would pay full inputs for no progress: the pulse skips the tick). Once the
 # variable has run out, the same pulse runs space_elevator_resume_site, which
@@ -234,7 +144,7 @@ generic_wonder_sample_speed = {
 #
 # State scope: a state with building_space_elevator_construction_site. The
 # speed is remembered on the state (a flag, as gm_restore_pm) for 240 days,
-# the halt plus the month the pulse can take to see it over, with margin; it
+# the halt plus the time the pulse can take to see it over, with margin; it
 # runs out by itself where the site has gone meanwhile, so a later site in the
 # same state is not switched on by an old halt. Should the state lose the
 # variable (a state split by a revolution), the site stays paused until it is

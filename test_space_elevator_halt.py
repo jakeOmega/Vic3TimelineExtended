@@ -21,19 +21,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 EVENTS = ROOT / "events" / "wonder_events.txt"
-ON_ACTIONS = ROOT / "common" / "on_actions" / "extra_on_actions.txt"
 EFFECTS = ROOT / "common" / "scripted_effects" / "extra_effects.txt"
 PM_GROUPS = ROOT / "common" / "production_method_groups" / "extra_pm_groups.txt"
 PMS = ROOT / "common" / "production_methods" / "extra_pms.txt"
 LOC = ROOT / "localization" / "english" / "te_events_l_english.yml"
 
 SITE = "building_space_elevator_construction_site"
-# The month's construction tick: the shared wonder effect, called with the Space Elevator.
+# The week's construction tick: the shared wonder effect, called with the Space Elevator.
 TICK = r"\bgeneric_wonder_construction_base\s*=\s*\{\s*WONDER\s*=\s*space_elevator\s"
 PAUSED = "pm_space_elevator_construction_paused"
 HALT_DAYS = 180
-# The state pulse is monthly, so the halt can be seen over up to a month late.
-PULSE_DAYS = 31
+# The pulse is weekly, so the halt can be seen over up to a week late.
+PULSE_DAYS = 7
 
 
 def _read(path):
@@ -124,7 +123,7 @@ class TheOptionHalts(unittest.TestCase):
 
 class ThePulseKeepsTheSitePaused(unittest.TestCase):
     def setUp(self):
-        on_action = _block(_strip_comments(_read(ON_ACTIONS)), r"^space_elevator_on_action\s*=\s*\{")
+        on_action = _block(_strip_comments(_read(EVENTS)), r"^wonder_events\.40\s*=\s*\{")
         self.assertIsNotNone(on_action)
         self.site = _block(on_action, rf"limit\s*=\s*\{{\s*has_building\s*=\s*{SITE}\s*\}}\s*(?=if\b)")
         self.assertIsNotNone(self.site, "the site branch no longer opens with the halt test")

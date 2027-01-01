@@ -97,7 +97,7 @@ wonder_events.2 = {
 		ai_chance = { base = 5 }
 		# The halt is real (#1621; until then the site built on under
 		# "Elevator Construction Halted"). The timed variable is what the
-		# state pulse reads (space_elevator_on_action): a variable, not the
+		# weekly pulse reads (wonder_events.40): a variable, not the
 		# modifier, because a revolution's winner keeps variables only. Each
 		# site is switched to its paused method at once, so it stops costing
 		# without the player touching the building panel, and returns to its
@@ -1468,26 +1468,147 @@ wonder_events.35 = {
 }
 
 # ============================================================================
-# CONSTRUCTION SPEED SAMPLE (Event 40, hidden)
+# MEGAPROJECT CONSTRUCTION (Event 40, hidden)
 # ============================================================================
-# Queued by generic_wonder_construction_base on a random day of the month for
-# the state of each megaproject site: notes the speed the site runs at that day,
-# which the next pulse compares with the speed it finds (extra_effects.txt).
+# A week's work on each megaproject site in a state. Fired undelayed on every state
+# with a site by the country's seven-day pulse
+# (te_construction_market_pulse_events.3). A state event, so ROOT is the state:
+# add_modifier's multiplier reads ROOT.
 wonder_events.40 = {
-	type = country_event
+	type = state_event
 	hidden = yes
 
 	immediate = {
 		if = {
-			limit = { exists = scope:wonder_site_state }
-			scope:wonder_site_state = {
-				generic_wonder_sample_speed = { WONDER = space_elevator }
-				generic_wonder_sample_speed = { WONDER = solar_collector }
-				generic_wonder_sample_speed = { WONDER = orbital_battlestation }
-				generic_wonder_sample_speed = { WONDER = mind_upload_nexus }
-				generic_wonder_sample_speed = { WONDER = antimatter_facility }
-				generic_wonder_sample_speed = { WONDER = nanofabrication_center }
-				generic_wonder_sample_speed = { WONDER = consciousness_network }
+			limit = {
+				has_building = building_space_elevator_construction_site
+			}
+			# wonder_events.2.a's halt (#1621): while the owner holds the timed
+			# variable the site stands paused and gets no tick; the week
+			# after it runs out, the site goes back to the speed it had.
+			if = {
+				limit = { owner = { has_variable = space_elevator_halt } }
+				space_elevator_halt_site = yes
+			}
+			else = {
+				space_elevator_resume_site = yes
+				generic_wonder_construction_base = { WONDER = space_elevator MAX_LEVEL = 20 REBUILD = yes }
+			}
+			every_scope_building = {
+				limit = {
+					is_building_type = building_space_elevator_construction_site
+				}
+				remove_modifier = space_elevator_progress
+				add_modifier = {
+					name = space_elevator_progress
+					multiplier = root.var:space_elevator_progress_var
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_building = building_solar_collector_construction_site
+			}
+			generic_wonder_construction_base = { WONDER = solar_collector MAX_LEVEL = 10 REBUILD = no }
+			every_scope_building = {
+				limit = {
+					is_building_type = building_solar_collector_construction_site
+				}
+				remove_modifier = solar_collector_progress
+				add_modifier = {
+					name = solar_collector_progress
+					multiplier = root.var:solar_collector_progress_var
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_building = building_orbital_battlestation_construction_site
+			}
+			generic_wonder_construction_base = { WONDER = orbital_battlestation MAX_LEVEL = 5 REBUILD = no }
+			every_scope_building = {
+				limit = {
+					is_building_type = building_orbital_battlestation_construction_site
+				}
+				remove_modifier = orbital_battlestation_progress
+				add_modifier = {
+					name = orbital_battlestation_progress
+					multiplier = root.var:orbital_battlestation_progress_var
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_building = building_mind_upload_nexus_construction_site
+			}
+			generic_wonder_construction_base = { WONDER = mind_upload_nexus MAX_LEVEL = 5 REBUILD = yes }
+			# demographics' uploaded minds: a level the site just added is a new building with none of the Nexus's
+			# modifiers; under Full scale it at once rather than at the next monthly refresh (te_demog_um_effects.txt)
+			if = {
+				limit = {
+					te_demog_effects_run = yes
+					has_building = building_mind_upload_nexus
+					b:building_mind_upload_nexus = { NOT = { has_modifier = te_demog_um_nexus_out_digital_assets } }
+				}
+				te_demog_um_nexus_refresh = yes
+			}
+			every_scope_building = {
+				limit = {
+					is_building_type = building_mind_upload_nexus_construction_site
+				}
+				remove_modifier = mind_upload_nexus_progress
+				add_modifier = {
+					name = mind_upload_nexus_progress
+					multiplier = root.var:mind_upload_nexus_progress_var
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_building = building_antimatter_facility_construction_site
+			}
+			generic_wonder_construction_base = { WONDER = antimatter_facility MAX_LEVEL = 10 REBUILD = yes }
+			every_scope_building = {
+				limit = {
+					is_building_type = building_antimatter_facility_construction_site
+				}
+				remove_modifier = antimatter_facility_progress
+				add_modifier = {
+					name = antimatter_facility_progress
+					multiplier = root.var:antimatter_facility_progress_var
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_building = building_nanofabrication_center_construction_site
+			}
+			generic_wonder_construction_base = { WONDER = nanofabrication_center MAX_LEVEL = 10 REBUILD = yes }
+			every_scope_building = {
+				limit = {
+					is_building_type = building_nanofabrication_center_construction_site
+				}
+				remove_modifier = nanofabrication_center_progress
+				add_modifier = {
+					name = nanofabrication_center_progress
+					multiplier = root.var:nanofabrication_center_progress_var
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_building = building_consciousness_network_construction_site
+			}
+			generic_wonder_construction_base = { WONDER = consciousness_network MAX_LEVEL = 10 REBUILD = no }
+			every_scope_building = {
+				limit = {
+					is_building_type = building_consciousness_network_construction_site
+				}
+				remove_modifier = consciousness_network_progress
+				add_modifier = {
+					name = consciousness_network_progress
+					multiplier = root.var:consciousness_network_progress_var
+				}
 			}
 		}
 	}
