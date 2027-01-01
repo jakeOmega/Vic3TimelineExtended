@@ -15,7 +15,7 @@ CHARACTERS = {
 		create_character = { template = te_modern_start_BAH_floyd_moxey }
 	}
 	c:BLZ ?= {
-		create_character = { template = te_modern_start_BLZ_froyla_tzalam }
+		create_character = { template = te_modern_start_BLZ_dame_froyla_tzalam }
 		create_character = { template = te_modern_start_BLZ_johnny_briceno }
 		create_character = { template = te_modern_start_BLZ_azariel_loria }
 	}
@@ -89,7 +89,7 @@ CHARACTERS = {
 		create_character = { template = te_modern_start_KNA_terrance_drew }
 	}
 	c:LCA ?= {
-		create_character = { template = te_modern_start_LCA_errol_charles }
+		create_character = { template = te_modern_start_LCA_sir_errol_charles }
 		create_character = { template = te_modern_start_LCA_philip_j_pierre }
 	}
 	c:MEX ?= {

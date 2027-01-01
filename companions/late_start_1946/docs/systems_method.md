@@ -177,6 +177,14 @@ with these changes, **not played**: they take the figures of the game and change
 | Soviet Union | 8,196 | about 9,600 | 10,362 | about 12,000 | 15,031 | about 15,700 |
 | Britain | 9,181 | about 8,000 | 12,378 | about 11,000 | 13,564 | about 11,500 |
 
+**Reserves that never went home.** In game U the Soviet Union called up its reserves for Iran's revolution: 679 battalions on January 1, 1950
+and 1,485 by April. The war was over by July 1, yet in January 1955, in no war and no play, 1,404 were still serving. They took 1.4 million
+workers, the AI cut its regular army from 556 barracks to 382, builders' staff fell from 84 of 103 levels to 41 in 1953, and the economy
+grew 9% from 1950 to 1955. Prestige fell from 8,707 in January 1949 to 6,559 a year later, and Britain passed it. In game S it fell from about 13,900 to 4,900 in
+a war with the United States. In T nobody was called up and the Soviet Union led Britain all along. Why the engine's AI keeps them isn't known.
+So an AI country that has had reserves called up for six months of peace, with no army mobilized, sends them home (`te_ls_reserves.txt`).
+It does so by taking away the conscription centers, which the AI builds again within a month. **Not played.**
+
 **The list on the first day is out of order.** China stands sixth with a great power's medal. The likely cause is that the
 game ranks everyone before the start's history makes China a recognized country, which it isn't in 1836. By April 1 it was
 fourth or fifth in games I to K.

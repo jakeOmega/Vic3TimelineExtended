@@ -857,6 +857,9 @@ FIXED_CELLS = [
     ("je_iw_sec_ops_header", 440, "large"), ("je_iw_funding_header", 440, "large"),
     ("je_iw_net_header", 440, "large"), ("je_iw_defense_header", 440, "large"),
     ("je_iw_known_header", 440, "large"), ("je_iw_how_header", 440, "large"),
+    # The Domestic Investigations table's heads, and Choose Organization on a row of its own (200 wide).
+    ("je_iw_te_pa_di_col_target", 214, "row"), ("je_iw_te_pa_di_col_power", 76, "row"),
+    ("je_iw_te_pa_di_col_pri", 80, "row"), ("te_pa_fb_act_op_btn", 190, "row"),
     # The Known Foreign Operations button: 150 wide, less the margin.
     ("je_iw_known_expose_button", 140, "row"), ("je_iw_known_ordered", 460, "row"),
 ]

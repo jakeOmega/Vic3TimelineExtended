@@ -90,6 +90,10 @@ te_ct_effort_raise_sgui = {
 			text = te_ct_effort_raise_tt
 			change_variable = { name = te_ct_effort add = 1 }
 		}
+		if = {
+			limit = { te_ct_granted = { G = home } }
+			custom_tooltip = te_ct_effort_raise_home_tt
+		}
 	}
 }
 

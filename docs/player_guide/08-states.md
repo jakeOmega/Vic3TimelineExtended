@@ -682,9 +682,10 @@ keeps it.
 
 Rulers and generals of the old culture take the merged one when it goes. A
 ruler's title that belonged to all of the merged people stays: a German empire
-keeps its Kaiser, and the United States its own forms of government. A title or
-a party name that belonged to one of several nations, such as the French
-republics after a Latin merge, falls back to the general one. Companies the mod
+keeps its Kaiser, and the United States its own forms of government. A French,
+Japanese, Swedish or Brazilian title stays while the capital is in that nation's
+homeland. Party names, and the titles of nations that share their homelands,
+such as the Swahili sultans, fall back to the general ones. Companies the mod
 adds for a culture stay open to the culture it merged into; the base game's own
 companies for it do not.
 

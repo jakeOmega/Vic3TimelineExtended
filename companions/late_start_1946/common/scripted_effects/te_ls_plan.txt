@@ -1,0 +1,203 @@
+﻿# The plan: an AI with a command economy orders factories and builders with money it can't spend otherwise
+# (docs/economy_method.md, "The plan"). In a market economy the investors do this. A command economy has next to none, and the
+# engine's AI never orders a Construction Sector for a government and seldom a factory, so the treasury filled and industry stood still.
+# Country: te_ls_plan_idle (points a week the queue can't use, this month), te_ls_plan_ordered and te_ls_plan_sectors (levels
+#   ordered since 1946), te_ls_plan_sectors_before and te_ls_plan_wait (the self-check's)
+
+# Scope and ROOT: the country, each month, where te_ls_plan_has_money
+te_ls_plan_month = {
+	set_variable = { name = te_ls_plan_idle value = te_ls_plan_idle_points }
+	te_ls_plan_count_from_zero = { WHAT = ordered }
+	te_ls_plan_count_from_zero = { WHAT = sectors }
+
+	# Builders, while construction isn't cheap: a level costs 100 points. Never more than a tenth of them under way
+	capital = {
+		if = {
+			limit = {
+				market = { mg:construction = { market_goods_cheaper < 0.05 } }
+			}
+			owner = { te_ls_plan_order_builders = yes }
+		}
+	}
+
+	# Then the two to six best factories and mines, one level each
+	te_ls_plan_weigh_all = yes
+	if = {
+		limit = { var:te_ls_plan_idle >= 900 }
+		te_ls_plan_order_best = { LEVELS = 6 }
+	}
+	else_if = {
+		limit = { var:te_ls_plan_idle >= 400 }
+		te_ls_plan_order_best = { LEVELS = 4 }
+	}
+	else = {
+		te_ls_plan_order_best = { LEVELS = 2 }
+	}
+	if = {
+		limit = { c:RUS ?= this }
+		debug_log = "TE_LATE_START plan: Soviet Union idle_points=[THIS.Var('te_ls_plan_idle').GetValue|0] ordered=[THIS.Var('te_ls_plan_ordered').GetValue|0] sectors_ordered=[THIS.Var('te_ls_plan_sectors').GetValue|0] sectors=[THIS.ScriptValue('te_ls_plan_sector_levels')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+te_ls_plan_count_from_zero = {
+	if = {
+		limit = { NOT = { has_variable = te_ls_plan_$WHAT$ } }
+		set_variable = { name = te_ls_plan_$WHAT$ value = 0 }
+	}
+}
+
+te_ls_plan_order_builders = {
+	set_local_variable = {
+		name = te_ls_plan_room
+		value = {
+			value = 1
+			every_scope_building = {
+				limit = { is_building_type = building_construction_sector }
+				add = {
+					value = level
+					multiply = 0.1
+				}
+				subtract = te_construction_market_building_queued_levels
+			}
+		}
+	}
+	if = {
+		limit = { local_var:te_ls_plan_room >= 1 }
+		ordered_scope_building = {
+			limit = {
+				is_building_type = building_construction_sector
+				te_ls_plan_worth_more = yes
+			}
+			order_by = {
+				value = state.state_population
+			}
+			max = 3
+			check_range_bounds = no
+			state = { start_building_construction = building_construction_sector }
+			owner = {
+				change_variable = { name = te_ls_plan_sectors add = 1 }
+				if = {
+					limit = {
+						c:RUS ?= this
+						NOT = { has_variable = te_ls_plan_sectors_before }
+					}
+					set_variable = { name = te_ls_plan_sectors_before value = te_ls_plan_sector_levels }
+					set_variable = { name = te_ls_plan_wait days = 540 }
+				}
+			}
+		}
+	}
+}
+
+# The state whose $BUILDING$ earns most for what a level costs goes on the list, unless a twentieth of the country's are under way
+te_ls_plan_weigh = {
+	set_local_variable = {
+		name = te_ls_plan_room
+		value = {
+			value = 1
+			every_scope_building = {
+				limit = { is_building_type = $BUILDING$ }
+				add = {
+					value = level
+					multiply = 0.05
+				}
+				subtract = te_construction_market_building_queued_levels
+			}
+		}
+	}
+	if = {
+		limit = { local_var:te_ls_plan_room >= 1 }
+		ordered_scope_building = {
+			limit = {
+				is_building_type = $BUILDING$
+				te_ls_plan_worth_more = yes
+			}
+			order_by = te_ls_plan_return
+			max = 1
+			check_range_bounds = no
+			add_to_temporary_list = te_ls_plan_best
+		}
+	}
+}
+
+te_ls_plan_weigh_all = {
+	te_ls_plan_weigh = { BUILDING = building_steel_mill }
+	te_ls_plan_weigh = { BUILDING = building_tooling_workshop }
+	te_ls_plan_weigh = { BUILDING = building_coal_mine }
+	te_ls_plan_weigh = { BUILDING = building_iron_mine }
+	te_ls_plan_weigh = { BUILDING = building_sulfur_mine }
+	te_ls_plan_weigh = { BUILDING = building_lead_mine }
+	te_ls_plan_weigh = { BUILDING = building_copper_mine }
+	te_ls_plan_weigh = { BUILDING = building_oil_rig }
+	te_ls_plan_weigh = { BUILDING = building_chemical_plant }
+	te_ls_plan_weigh = { BUILDING = building_explosives_factory }
+	te_ls_plan_weigh = { BUILDING = building_motor_industry }
+	te_ls_plan_weigh = { BUILDING = building_electrics_industry }
+	te_ls_plan_weigh = { BUILDING = building_automotive_industry }
+	te_ls_plan_weigh = { BUILDING = building_synthetics_plant }
+	te_ls_plan_weigh = { BUILDING = building_glassworks }
+	te_ls_plan_weigh = { BUILDING = building_paper_mill }
+	te_ls_plan_weigh = { BUILDING = building_food_industry }
+	te_ls_plan_weigh = { BUILDING = building_textile_mill }
+	te_ls_plan_weigh = { BUILDING = building_furniture_manufactory }
+}
+
+te_ls_plan_order_best = {
+	ordered_in_list = {
+		list = te_ls_plan_best
+		order_by = te_ls_plan_return
+		max = $LEVELS$
+		check_range_bounds = no
+		te_ls_plan_order_here = yes
+		owner = { change_variable = { name = te_ls_plan_ordered add = 1 } }
+	}
+}
+
+# Building scope: one level more of whatever this is. start_building_construction takes a literal type
+te_ls_plan_order_here = {
+	te_ls_plan_order_level = { BUILDING = building_steel_mill }
+	te_ls_plan_order_level = { BUILDING = building_tooling_workshop }
+	te_ls_plan_order_level = { BUILDING = building_coal_mine }
+	te_ls_plan_order_level = { BUILDING = building_iron_mine }
+	te_ls_plan_order_level = { BUILDING = building_sulfur_mine }
+	te_ls_plan_order_level = { BUILDING = building_lead_mine }
+	te_ls_plan_order_level = { BUILDING = building_copper_mine }
+	te_ls_plan_order_level = { BUILDING = building_oil_rig }
+	te_ls_plan_order_level = { BUILDING = building_chemical_plant }
+	te_ls_plan_order_level = { BUILDING = building_explosives_factory }
+	te_ls_plan_order_level = { BUILDING = building_motor_industry }
+	te_ls_plan_order_level = { BUILDING = building_electrics_industry }
+	te_ls_plan_order_level = { BUILDING = building_automotive_industry }
+	te_ls_plan_order_level = { BUILDING = building_synthetics_plant }
+	te_ls_plan_order_level = { BUILDING = building_glassworks }
+	te_ls_plan_order_level = { BUILDING = building_paper_mill }
+	te_ls_plan_order_level = { BUILDING = building_food_industry }
+	te_ls_plan_order_level = { BUILDING = building_textile_mill }
+	te_ls_plan_order_level = { BUILDING = building_furniture_manufactory }
+}
+
+te_ls_plan_order_level = {
+	if = {
+		limit = { is_building_type = $BUILDING$ }
+		state = { start_building_construction = $BUILDING$ }
+	}
+}
+
+# Scope: the Soviet Union, each month until it is read: a year and a half after its first order, are there more builders?
+te_ls_plan_check = {
+	if = {
+		limit = {
+			has_variable = te_ls_plan_sectors_before
+			NOT = { has_variable = te_ls_plan_wait }
+			NOT = { has_variable = te_ls_plan_read }
+		}
+		set_variable = te_ls_plan_read
+		if = {
+			limit = { te_ls_plan_sector_levels > var:te_ls_plan_sectors_before }
+			debug_log = "TE_SELF_CHECK OK late_start_plan sectors=[THIS.ScriptValue('te_ls_plan_sector_levels')|0] before=[THIS.Var('te_ls_plan_sectors_before').GetValue|0] ordered=[THIS.Var('te_ls_plan_sectors').GetValue|0] [TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_plan (the builders ordered by script were never built) sectors=[THIS.ScriptValue('te_ls_plan_sector_levels')|0] before=[THIS.Var('te_ls_plan_sectors_before').GetValue|0] ordered=[THIS.Var('te_ls_plan_sectors').GetValue|0] [TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}

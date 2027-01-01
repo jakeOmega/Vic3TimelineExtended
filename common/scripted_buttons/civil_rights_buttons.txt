@@ -329,7 +329,10 @@ cr_suppression_crackdown = {
 			add = 30
 		}
 		if = {
-			limit = { ig:ig_landowners ?= { is_in_government = yes } }
+			limit = {
+				has_discriminatory_minority_law = yes
+				ig:ig_landowners ?= { is_in_government = yes }
+			}
 			add = 15
 		}
 	}
@@ -356,7 +359,14 @@ cr_remove_suppression_crackdown = {
 
 	visible = { has_modifier = cr_suppression_modifier }
 
-	ai_chance = { value = 0 }
+	# The AI calls off a crackdown once its law no longer discriminates.
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { has_discriminatory_minority_law = no }
+			add = 30
+		}
+	}
 
 	possible = { has_modifier = cr_suppression_modifier }
 
@@ -415,7 +425,14 @@ cr_remove_segregationist_consolidation = {
 
 	visible = { has_modifier = cr_segregationist_modifier }
 
-	ai_chance = { value = 0 }
+	# The AI calls off a crackdown once its law no longer discriminates.
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { has_discriminatory_minority_law = no }
+			add = 30
+		}
+	}
 
 	possible = { has_modifier = cr_segregationist_modifier }
 

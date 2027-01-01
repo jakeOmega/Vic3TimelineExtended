@@ -93,7 +93,10 @@ te_ai_build_pass_university_queued = {
 #      staff: Interventionism and Command Economy force a subsidy on airports and highways
 #      (construction_system_law_injections.txt), which keeps one hiring at the treasury's cost; under the other
 #      economic systems the AI keeps no subsidy on it, and one that loses money stops hiring.
-# What the order means for the last two: a highway or an airport is queued only where every entry above declines, so
+#   7. Public Housing, in the incorporated state furthest past its crowding threshold, under its level cap: 600
+#      points, from Urban Planning (2027-01-01; the engine passes over it, as over any building that sells nothing).
+#      Last: it eases a pull penalty, where the rest earn or serve the whole country.
+# What the order means for the last three: a highway or an airport is queued only where every entry above declines, so
 # where bureaucracy is above its margin, the country has power (or no site for a plant), no incorporated state is
 # short of infrastructure by more than INFRASTRUCTURE_MARGIN (or railways are backed off or too dear), and
 # innovation is at nine-tenths of its cap (or no university site is staffed). Their lines move up the order to come
@@ -183,6 +186,15 @@ te_ai_build_pass_wants_airport = {
 	any_scope_state = { te_ai_build_pass_airport_site = yes }
 }
 
+# Country scope. A crowded state with room under Public Housing's cap. The building's own ai_value starts at the same
+# ratio (07_zz_te_government.txt).
+te_ai_build_pass_wants_public_housing = {
+	has_technology_researched = urban_planning
+	NOT = { has_variable = te_ai_build_pass_backoff_public_housing }
+	te_ai_build_pass_public_housing_weeks <= TE_AI_BUILD_PASS_MAX_WEEKS
+	any_scope_state = { te_ai_build_pass_public_housing_site = yes }
+}
+
 # State scope. The administration goes where taxes come closest to (or most outrun) tax capacity, which its level
 # also raises (vanilla's pm_simple_organization: state_tax_capacity_add); the university to the most populous whose
 # universities are staffed (a university's innovation is workforce_scaled, so a level its state cannot staff, for
@@ -270,6 +282,23 @@ te_ai_build_pass_airport_site = {
 				any_scope_building = { is_building_type = building_airport }
 			}
 			te_ai_build_pass_airport_cap >= 1
+		}
+	}
+}
+
+te_ai_build_pass_public_housing_site = {
+	is_incorporated = yes
+	migration_crowding_ratio > 0.1
+	OR = {
+		any_scope_building = {
+			is_building_type = building_public_housing
+			can_queue_building_levels = 1
+		}
+		AND = {
+			NOT = {
+				any_scope_building = { is_building_type = building_public_housing }
+			}
+			te_ai_build_pass_public_housing_cap >= 1
 		}
 	}
 }

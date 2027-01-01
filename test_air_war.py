@@ -793,6 +793,14 @@ class PanelTests(unittest.TestCase):
         self.assertEqual(re.findall(r"has_technology_researched = (\w+)", CUSTOM_LOC),
                          re.findall(r"has_technology_researched = (\w+)", _block(VALUES, "te_aw_tech_target")))
 
+    def test_every_step_of_aircraft_has_its_short_name(self):
+        """The panel picks it by te_aw_tech_target's value, so a step that moves must move there too."""
+        steps = re.findall(r"value = ([\d.]+)", _block(VALUES, "te_aw_tech_target"))
+        shown = re.findall(r"ScriptValue\('te_aw_tech_target'\), '\(CFixedPoint\)([\d.]+)' \)\]\"\s+text = \"(\w+)\"", PANEL)
+        self.assertEqual(sorted(map(float, steps)), sorted(float(value) for value, _ in shown))
+        for _, key in shown:
+            self.assertTrue(_text(key))
+
     def test_lists_and_their_more_lines_agree(self):
         """Rows past te_aw_rows_max are counted in a line under the list."""
         for name in ("te_aw_p_next_1", "te_aw_p_next_2", "te_aw_p_next_3", "te_aw_p_hurt"):

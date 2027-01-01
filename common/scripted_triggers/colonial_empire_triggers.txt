@@ -584,8 +584,8 @@ colonial_subject_is_apart = {
 # Whose people weigh on the overlord's Imperial Overreach, and how much
 # (colonial_subject_counted_people). Governed: vanilla's closest ties. A puppet
 # counts as a colony does, or turning one into the other would dodge the strain.
-# Overseen: the looser ones, a dominion excepted. An occupied zone of Germany, or
-# Hungary under Austria, is no colonial subject and weighs nothing.
+# Overseen: the looser ones, a dominion excepted. Hungary under Austria, or the zone
+# of Germany that borders France, is no colonial subject and weighs nothing.
 colonial_subject_is_governed = {
 	OR = {
 		is_subject_type = subject_type_colony

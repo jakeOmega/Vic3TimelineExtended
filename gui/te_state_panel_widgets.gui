@@ -914,6 +914,7 @@ types te_state_panel_widget_types
 							maximumsize = { 380 -1 }
 							align = left|nobaseline
 							using = fontsize_medium
+							tooltip = "gm_site_row_building_tt"
 							text = "gm_site_row_building"
 						}
 						textbox = {
@@ -924,6 +925,7 @@ types te_state_panel_widget_types
 							maximumsize = { 380 -1 }
 							align = left|nobaseline
 							using = fontsize_medium
+							tooltip = "gm_site_row_ready_tt"
 							text = "gm_site_row_ready"
 						}
 

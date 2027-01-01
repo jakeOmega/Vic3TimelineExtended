@@ -279,6 +279,10 @@ te_ls_told.8 = {
 				desc = te_ls_told.8.d_signed
 				trigger = { has_variable = te_ls_told_signed }
 			}
+			triggered_desc = {
+				desc = te_ls_told.8.d_cease_fire
+				trigger = { has_variable = te_ls_told_cease_fire }
+			}
 			desc = te_ls_told.8.d_refused
 		}
 	}
@@ -295,6 +299,14 @@ te_ls_told.8 = {
 		default_option = yes
 		trigger = { has_variable = te_ls_told_signed }
 		custom_tooltip = te_ls_told_tt_indies_truce
+		custom_tooltip = te_ls_tt_we_join_the_union
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_told.8.c
+		trigger = { has_variable = te_ls_told_cease_fire }
+		custom_tooltip = te_ls_tt_we_have_cease_fire
 		ai_chance = { base = 10 }
 	}
 
@@ -302,6 +314,7 @@ te_ls_told.8 = {
 		name = te_ls_told.8.b
 		trigger = { has_variable = te_ls_told_refused }
 		custom_tooltip = te_ls_told_tt_indies_claims
+		custom_tooltip = te_ls_tt_we_are_closed_in
 		ai_chance = { base = 10 }
 	}
 }
@@ -344,6 +357,10 @@ te_ls_told.9 = {
 		if = {
 			limit = { has_variable = te_ls_told_whole }
 			custom_tooltip = te_ls_told_tt_indies_whole
+		}
+		if = {
+			limit = { has_modifier = te_ls_debt_of_the_indies }
+			custom_tooltip = te_ls_tt_we_carry_debt
 		}
 		ai_chance = { base = 10 }
 	}

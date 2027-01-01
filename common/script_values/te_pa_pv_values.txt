@@ -633,6 +633,66 @@ te_pa_pv_ai_again_value = {
 	multiply = 12
 	add = te_history_month_index
 }
+# An AI government grants a privilege (or imposes oversight) only where its free authority covers the upkeep and leaves
+# this much (te_pa_pv_ai_can_pay). Before 2027-01-01 nothing looked, and the quarterly grants ran countries into debt.
+te_pa_pv_ai_auth_reserve = 50
+# Country scope. Its free authority less the upkeep of what it granted since the last refresh (te_pa_pv_refresh_now),
+# which the engine's figure doesn't hold yet: a firm, a bloc and a network can each be granted something in one quarter.
+te_pa_pv_ai_auth_spare = {
+	value = authority
+	subtract = te_pa_pv_sum_auth
+	if = { limit = { has_variable = te_pa_pv_s_auth } add = var:te_pa_pv_s_auth }
+}
+# Country scope. What each needs: its upkeep by the country's laws (te_pa_gen_pv_upk_<id>_auth's figure, which reads the
+# actor) and the reserve.
+te_pa_pv_ai_need_champ = {
+	value = 1
+	add = modifier:country_pv_champ_cost_mult
+	min = te_pa_pv_law_floor
+	multiply = te_pa_gen_pv_champ_up_auth
+	add = te_pa_pv_ai_auth_reserve
+}
+te_pa_pv_ai_need_seat = {
+	value = 1
+	add = modifier:country_pv_seat_cost_mult
+	min = te_pa_pv_law_floor
+	multiply = te_pa_gen_pv_seat_up_auth
+	add = te_pa_pv_ai_auth_reserve
+}
+te_pa_pv_ai_need_proc = {
+	value = 1
+	add = modifier:country_pv_proc_cost_mult
+	min = te_pa_pv_law_floor
+	multiply = te_pa_gen_pv_proc_up_auth
+	add = te_pa_pv_ai_auth_reserve
+}
+te_pa_pv_ai_need_pat = {
+	value = 1
+	add = modifier:country_pv_pat_cost_mult
+	min = te_pa_pv_law_floor
+	multiply = te_pa_gen_pv_pat_up_auth
+	add = te_pa_pv_ai_auth_reserve
+}
+te_pa_pv_ai_need_ovs = { value = te_pa_gen_pv_ovs_up_auth add = te_pa_pv_ai_auth_reserve }
+te_pa_pv_ai_need_veto = { value = te_pa_gen_pv_veto_up_auth add = te_pa_pv_ai_auth_reserve }
+te_pa_pv_ai_need_fis = { value = te_pa_gen_pv_fis_up_auth add = te_pa_pv_ai_auth_reserve }
+te_pa_pv_ai_need_rco = { value = te_pa_gen_pv_rco_up_auth add = te_pa_pv_ai_auth_reserve }
+te_pa_pv_ai_need_inf = { value = te_pa_gen_pv_inf_up_auth add = te_pa_pv_ai_auth_reserve }
+# An Informal Truce is what a government short of authority buys (te_crim_ai_auth), so it keeps no reserve back.
+te_pa_pv_ai_need_trc = { value = te_pa_gen_pv_trc_up_auth }
+# Quarters running that an AI government's authority must read below 0 before it gives up a privilege
+# (te_pa_pv_ai_shed), so that a Sweep's six months alone don't cost one.
+te_pa_pv_ai_short_quarters = 3
+# Actor scope, a firm or an organization (te_pa_pv_ai_shed_fit): the month of the newest it holds of what an AI
+# government grants for authority.
+te_pa_pv_ai_newest = {
+	value = -100000
+	if = { limit = { has_variable = te_pa_pv_champ } min = var:te_pa_pv_champ }
+	if = { limit = { has_variable = te_pa_pv_seat } min = var:te_pa_pv_seat }
+	if = { limit = { has_variable = te_pa_pv_proc } min = var:te_pa_pv_proc }
+	if = { limit = { has_variable = te_pa_pv_ovs } min = var:te_pa_pv_ovs }
+	if = { limit = { has_variable = te_pa_pv_pat } min = var:te_pa_pv_pat }
+}
 # te_pa_pv_resented's ladder of whole points stops here (te_pa_pv_resent_ladder).
 te_pa_pv_resent_max = 8
 

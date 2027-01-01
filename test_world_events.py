@@ -137,7 +137,8 @@ class WindowTest(unittest.TestCase):
             self.assertEqual(modes, set("012345"))
             for mode in modes:
                 self.assertIn(f"te_we_{key}_l{mode}", LOC)
-                if mode != "2":
+                # 2 is bid or no bid; 0 has the line alone, the event's description being its name's hover
+                if mode not in "02":
                     self.assertIn(f"ScriptValue('te_we_{key}_mode'), '(CFixedPoint){mode}'", WINDOW)
 
     def test_the_calendar_compares_years_as_numbers(self):

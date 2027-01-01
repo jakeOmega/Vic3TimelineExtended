@@ -238,6 +238,7 @@ class MoneyTest(unittest.TestCase):
         share, double = (flat(block(VALUES, f"te_io_jp_{n}_now")) for n in ("share", "double"))
         self.assertIn("te_io_jp_idle = yes } } value = gdp divide = 52000 multiply = te_io_jp_most max = te_io_jp_alone_now", share)
         self.assertIn("max = te_io_jp_alone_now", double)
+        self.assertIn("divide = var:te_io_vo.te_io_jp_span", block(VALUES, "te_io_jp_alone_now"))
 
 
 class WordsTest(unittest.TestCase):

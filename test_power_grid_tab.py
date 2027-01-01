@@ -1101,6 +1101,9 @@ class NextStepsTest(_Budget, unittest.TestCase):
         self.assertLessEqual(len(STATE) * UNITS[line[1]] * MARGIN, line[0])
         self.fits("te_grid_suggest_build", self.box(self.suggest, '"te_grid_suggest_build"'))
         self.fits("te_grid_reach_draft", self.box(self.reach, '"te_grid_reach_draft"'))
+        # Private Stations: its line and Renationalize, which a 100 button cut off.
+        self.fits("te_grid_private_line", self.box(self.panel, '"te_grid_private_line"'))
+        self.fits("te_grid_private_button", self.box(self.panel, '"te_grid_private_button"'))
         for key, number in (("te_grid_suggest_header", NUMBER), ("te_grid_reach_header", NUMBER)):
             self.fits(key, self.type_box("te_grid_heading", "heading_text"), number)
         for key in ("te_grid_suggest_rank", "te_grid_reach_count"):

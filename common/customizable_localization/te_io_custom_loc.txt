@@ -2841,6 +2841,55 @@ te_io_gives_5_t = {
 		localization_key = te_io_motion_0
 	}
 }
+# How what it gives works, on the hover of those lines. Scope: organization.
+te_io_gives_more_1_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_does = { K = 1 } }
+		localization_key = te_io_gives_more_1
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_gives_more_3_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_does = { K = 3 } }
+		localization_key = te_io_gives_more_3
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_gives_more_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_io_is_peace = yes }
+		localization_key = te_io_gives_more_6_pm
+	}
+	text = {
+		trigger = { te_io_is_league = yes }
+		localization_key = te_io_gives_more_6
+	}
+	text = {
+		trigger = { te_io_is_relief = yes }
+		localization_key = te_io_gives_more_7
+	}
+	text = {
+		trigger = { te_io_is_joint = yes }
+		localization_key = te_io_gives_more_8
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
 
 te_io_offers_1_t = {
 	type = container
@@ -3054,6 +3103,72 @@ te_io_motion_t = {
 	text = {
 		trigger = { var:te_io_mt = 11 }
 		localization_key = te_io_motion_11
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+# The same in the list of past motions, whose heading says what they are. Scope: a settled motion.
+te_io_past_motion_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_mt = 1 }
+		localization_key = te_io_past_motion_1
+	}
+	text = {
+		trigger = { var:te_io_mt = 2 }
+		localization_key = te_io_past_motion_2
+	}
+	text = {
+		trigger = { var:te_io_mt = 3 }
+		localization_key = te_io_past_motion_3
+	}
+	text = {
+		trigger = { var:te_io_mt = 4 }
+		localization_key = te_io_past_motion_4
+	}
+	text = {
+		trigger = {
+			var:te_io_mt = 5
+			OR = {
+				has_variable = te_io_hg
+				AND = {
+					has_variable = te_io_k
+					te_io_is_league = yes
+				}
+			}
+		}
+		localization_key = te_io_past_motion_5_cause
+	}
+	text = {
+		trigger = { var:te_io_mt = 5 }
+		localization_key = te_io_past_motion_5
+	}
+	text = {
+		trigger = { var:te_io_mt = 6 }
+		localization_key = te_io_past_motion_6
+	}
+	text = {
+		trigger = { var:te_io_mt = 7 }
+		localization_key = te_io_past_motion_7
+	}
+	text = {
+		trigger = { var:te_io_mt = 8 }
+		localization_key = te_io_past_motion_8
+	}
+	text = {
+		trigger = { var:te_io_mt = 9 }
+		localization_key = te_io_past_motion_9
+	}
+	text = {
+		trigger = { var:te_io_mt = 10 }
+		localization_key = te_io_past_motion_10
+	}
+	text = {
+		trigger = { var:te_io_mt = 11 }
+		localization_key = te_io_past_motion_11
 	}
 	text = {
 		trigger = { always = yes }
@@ -7037,7 +7152,7 @@ te_io_lg_end_t = {
 	}
 	text = {
 		trigger = { te_io_is_peace = yes }
-		localization_key = te_io_pm_end
+		localization_key = te_io_motion_0
 	}
 	text = {
 		trigger = { te_io_lg_can_win = yes }
@@ -7201,32 +7316,7 @@ te_io_rc_host_t = {
 		localization_key = te_io_rc_host_none
 	}
 }
-# What we give, and how many conventions our law keeps. Scope: country.
-te_io_rc_ours_t = {
-	type = country
-	random_valid = no
-	text = {
-		trigger = { te_io_rc_member = no }
-		localization_key = te_io_rc_ours_out
-	}
-	text = {
-		trigger = {
-			OR = {
-				te_io_rc_giving <= 0
-				te_io_rc_own_seat_now = no
-			}
-		}
-		localization_key = te_io_rc_ours_none
-	}
-	text = {
-		trigger = { te_io_rc_giving = 1 }
-		localization_key = te_io_rc_ours_share
-	}
-	text = {
-		trigger = { always = yes }
-		localization_key = te_io_rc_ours_double
-	}
-}
+# How many conventions our law keeps. Scope: country.
 te_io_rc_law_t = {
 	type = country
 	random_valid = no
@@ -7899,7 +7989,7 @@ te_io_sa_ms_suborbital_t = {
 	random_valid = no
 	text = {
 		trigger = { has_variable = te_io_sad_suborbital }
-		localization_key = te_io_sa_ms_suborbital_done
+		localization_key = te_io_sa_ms_done
 	}
 	text = {
 		trigger = { always = yes }
@@ -7911,7 +8001,7 @@ te_io_sa_ms_orbital_t = {
 	random_valid = no
 	text = {
 		trigger = { has_variable = te_io_sad_orbital }
-		localization_key = te_io_sa_ms_orbital_done
+		localization_key = te_io_sa_ms_done
 	}
 	text = {
 		trigger = { always = yes }
@@ -7923,7 +8013,7 @@ te_io_sa_ms_moon_landing_t = {
 	random_valid = no
 	text = {
 		trigger = { has_variable = te_io_sad_moon_landing }
-		localization_key = te_io_sa_ms_moon_landing_done
+		localization_key = te_io_sa_ms_done
 	}
 	text = {
 		trigger = { always = yes }
@@ -7935,7 +8025,7 @@ te_io_sa_ms_probe_t = {
 	random_valid = no
 	text = {
 		trigger = { has_variable = te_io_sad_probe }
-		localization_key = te_io_sa_ms_probe_done
+		localization_key = te_io_sa_ms_done
 	}
 	text = {
 		trigger = { always = yes }
@@ -7947,7 +8037,7 @@ te_io_sa_ms_mars_landing_t = {
 	random_valid = no
 	text = {
 		trigger = { has_variable = te_io_sad_mars_landing }
-		localization_key = te_io_sa_ms_mars_landing_done
+		localization_key = te_io_sa_ms_done
 	}
 	text = {
 		trigger = { always = yes }

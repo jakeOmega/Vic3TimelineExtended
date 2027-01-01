@@ -223,6 +223,57 @@ By the owner's experience of games that began in 1836, oil, automobiles, tools, 
 stage, farms and food moderately, power little, and steel, engines, textiles, furniture, shipyards and most arms hardly
 at all. A big difference is a warning, not a mistake in itself.
 
+## The plan
+
+In a market economy investors order most new buildings, from the investment pool. A command economy has next to no pool, so
+its government has to, and the AI's hardly does. Read from the saves of games Q, S and T:
+
+- **No builders.** The Soviet Union had 102 Construction Sectors in April 1946 and still 102 in April 1957 (T) and April 1965 (Q),
+  99% staffed in 1957 and earning five times what its average building did. Yugoslavia stayed at 18, and Communist China at 132
+  from 1950 to 1957. Britain went from 105 to 275 and 406, America from 252 to 673 and 832. The main mod gives a sector a high `ai_value`, and
+  why the engine doesn't act on it for a government isn't known.
+- **Hardly any factories.** From October 1949 to April 1957 (T) Soviet tooling workshops stayed at 140, paper mills at 251, glassworks at 95,
+  explosives at 11 and automobile plants at 26, all staffed and making money. Universities went from 186 to 456.
+- **So the money lay idle.** In T the treasury grew from about £13M in 1952 to £185M in April 1957. The queue held 14 levels then,
+  which can take 840 points a week, and the government could have paid for about 2,400 (worked out from the save).
+
+`common/scripted_effects/te_ls_plan.txt` does what the planners did. Each month an AI with a command economy and money its queue
+can't use (`te_ls_plan_idle_points`, by the main mod's own sums) orders:
+
+1. up to three Construction Sectors, while the construction good costs at least 95% of its base price and under a tenth of the sectors are under way;
+2. two, four or six levels of the factories and mines that earn most for what they cost to build, each fully staffed and
+   profitable, never more than a level and a twentieth of a kind at once.
+
+It stops by itself: with no idle money nothing is ordered, and a good made in plenty stops earning. It gives no bonus and no
+free building, and it applies to every AI with a command economy. A player's country is left alone.
+
+**What it should do, an estimate, unplayed.** About 1,000 more points a week in the 1950s are worth some £15M to £25M of Soviet GDP
+for each year they go on. That is a good deal beside £378M in January 1955 (game U) and doesn't reach Britain's £680M. The rest is Britain: from 1946 to 1957 its real output grew 24% and the Soviet Union's 118%
+(Maddison Project, [Our World in Data](https://ourworldindata.org/grapher/gdp-maddison-project-database)), and game T's grew about 106% and 150% at base prices. Before 1949 it does next to nothing,
+since the Soviet budget has no surplus then. The self-check `late_start_plan` and the monthly lines `TE_LATE_START plan:` say what it ordered.
+
+## British building licenses
+
+Until November 1954 nobody in Britain could put up more than a small building without a license under
+Defence Regulation 56A. From January 1954 a factory needed none for work of up to £25,000, where the limit had been £2,000
+([Hansard, November 30, 1953](https://api.parliament.uk/historic-hansard/commons/1953/nov/30/building-licensing-arrangements)), and the
+regulation was to be revoked on November 10 ([Hansard, November 2, 1954](https://api.parliament.uk/historic-hansard/commons/1954/nov/02/building-licensing-termination)).
+The game's Britain had nothing of the kind. Its government ordered no buildings at all in games S, T and U (the purchase it sets is 0 in every save read),
+and its investors bought 180 points of construction a week in April 1946, 1,170 in April 1949 (S), 1,640 in October 1950 and
+2,050 in April 1957 (T).
+
+`te_late_start_building_licenses` takes half of what goes into Britain's investment pool to the end of 1950, then fades to nothing in
+November 1954 (`te_ls_licenses.txt`). Investors spend a 24th of the pool a week, so they build half as much from about half a year
+on. The owner chose this (January 1, 2027) over dearer building in every start and over waiting for a test game.
+
+- **What it should do, an estimate, unplayed:** a quarter to a third less British building from 1946 to 1954, and about 10% less GDP in 1955.
+  That brings game U's £680M to about £610M, still well above the Soviet Union's £378M there; the plan and the reserves are the other part.
+- **The shape is a choice.** The real limits went up and down between 1945 and 1953, and the game's half to 1950 is a round figure.
+- **It covers the colonies too**, since a country has one pool.
+- **A way out:** it ends when Britain takes Laissez-Faire. The AI kept Interventionism to 1957 in game T.
+- It works through the main mod's `country_weekly_investment_pool_mult`, as the American one does, so it does nothing with the banking rule off.
+- The self-check `late_start_licenses` reads in January 1948 whether the pool holds less than it would without it.
+
 ## Tuning after a test
 
 Rich small countries come out poor in money, though their people live nearly as well as Americans do. At base prices
