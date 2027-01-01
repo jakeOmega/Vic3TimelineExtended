@@ -264,8 +264,9 @@ types te_tax_review_widget_types
 		}
 	}
 
-	### A moved baseline: what changed, and Accept (te_tax_cmd_draft_rebase_sgui,
-	### whose op the instance's button names). 4 + 372 + 4 + 96 + 4 = 480.
+	### A moved baseline: the provision (what moved it, on the block's heading
+	### and here on hover), and Accept (te_tax_cmd_draft_rebase_sgui, whose op the
+	### instance's button names). 4 + 372 + 4 + 96 + 4 = 480.
 	type te_tax_rebase_row = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
@@ -280,6 +281,7 @@ types te_tax_review_widget_types
 			parentanchor = vcenter
 			align = left|nobaseline
 			using = te_tax_fontsize_row
+			tooltip = "te_tax_rv_rebase_tt"
 			block "rebase_text" {}
 		}
 		block "rebase_button" {}
@@ -579,9 +581,7 @@ types te_tax_review_widget_types
 						using = te_tax_fontsize_heading
 						default_format = "#title"
 						text = "te_tax_rv_customs_header"
-					}
-					te_tax_text = {
-						text = "te_tax_rv_customs_intro"
+						tooltip = "te_tax_rv_customs_tt"
 					}
 					te_tax_rv_customs_rows = {}
 				}
@@ -724,6 +724,7 @@ types te_tax_review_widget_types
 								# (plan Task 14), wrapped rather than cut off. One the draft
 								# keeps shows it in the bill's list.
 								text = "[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('te_tax_view_dr_relief_state'), '(CFixedPoint)0' ), 'te_tax_rv_regrel_state_est', 'te_tax_rv_regrel_state' )]"
+								tooltip = "te_tax_rv_regrel_state_tt"
 							}
 						}
 					}
@@ -754,6 +755,7 @@ types te_tax_review_widget_types
 								using = te_tax_fontsize_row
 								multiline = yes
 								text = "te_tax_rv_regrel_state_est"
+								tooltip = "te_tax_rv_regrel_state_tt"
 							}
 						}
 					}
@@ -877,21 +879,46 @@ types te_tax_review_widget_types
 							text = "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_est_consumption_nobase'), '(CFixedPoint)1' ), 'te_tax_est_dash', 'te_tax_est_consumption_delta' )]"
 						}
 					}
-					te_tax_text = {
+					# What the draft changes that has no estimate here, and why on hover.
+					te_tax_value_row = {
 						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_goods_changed'), '(CFixedPoint)0' )]"
-						text = "te_tax_est_goods"
+						tooltip = "te_tax_est_goods"
+						blockoverride "row_label" {
+							text = "te_tax_en_goods"
+						}
+						blockoverride "row_value" {
+							text = "te_tax_est_none_made"
+						}
 					}
-					te_tax_text = {
+					te_tax_value_row = {
 						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_customs_changed'), '(CFixedPoint)0' )]"
-						text = "te_tax_est_customs"
+						tooltip = "te_tax_est_customs"
+						blockoverride "row_label" {
+							text = "te_tax_wb_sub_customs"
+						}
+						blockoverride "row_value" {
+							text = "te_tax_est_none_made"
+						}
 					}
-					te_tax_text = {
+					te_tax_value_row = {
 						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_agrel_on'), '(CFixedPoint)0' )]"
-						text = "te_tax_est_agrel"
+						tooltip = "te_tax_est_agrel"
+						blockoverride "row_label" {
+							text = "te_tax_en_agrel"
+						}
+						blockoverride "row_value" {
+							text = "te_tax_est_none_made"
+						}
 					}
-					te_tax_text = {
+					te_tax_value_row = {
 						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_on'), '(CFixedPoint)0' )]"
-						text = "te_tax_est_regrel"
+						tooltip = "te_tax_est_regrel"
+						blockoverride "row_label" {
+							text = "te_tax_en_regrel"
+						}
+						blockoverride "row_value" {
+							text = "te_tax_est_by_state"
+						}
 					}
 				}
 			}

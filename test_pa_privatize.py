@@ -310,6 +310,13 @@ class AccountingTest(unittest.TestCase):
         # the grant picker's shell stays shut while the key holds the privatize popup
         self.assertIn("Not( GetVariableSystem.HasValue('te_pa_pv_pick', 'privatize') )", text("gui/te_pa_grants.gui"))
 
+    def test_the_term_in_force_is_pressed(self):
+        gui = text("gui/te_pa_window.gui")
+        popup = gui[gui.index("type te_pa_pz_popup"):gui.index("type te_pa_pz_site")]
+        for n in (1, 2, 3):
+            self.assertIn("down = \"[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), "
+                          f"'(CFixedPoint){n}' )]\"", popup)
+
     def test_gated(self):
         trig = block(text(TRIGGERS), "te_pa_pz_law_open")
         self.assertIn("te_pa_on = yes", trig)

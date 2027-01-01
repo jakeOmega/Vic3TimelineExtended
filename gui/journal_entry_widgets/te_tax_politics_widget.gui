@@ -315,6 +315,44 @@ types te_tax_politics_widget_types
 		}
 	}
 
+	### The cards' column heads, in the cells of te_tax_ig_card's first line.
+	type te_tax_ig_head = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		margin = { 4 1 }
+
+		widget = {
+			size = { 212 22 }
+		}
+		textbox = {
+			size = { 64 22 }
+			align = right|nobaseline
+			using = te_tax_fontsize_row
+			parentanchor = vcenter
+			elide = right
+			text = "te_tax_ig_col_clout"
+			tooltip = "te_tax_ig_clout_tt"
+		}
+		textbox = {
+			size = { 120 22 }
+			align = right|nobaseline
+			using = te_tax_fontsize_row
+			parentanchor = vcenter
+			elide = right
+			text = "te_tax_ig_col_stance"
+			tooltip = "te_tax_ig_stance_tt"
+		}
+		textbox = {
+			size = { 72 22 }
+			align = right|nobaseline
+			using = te_tax_fontsize_row
+			parentanchor = vcenter
+			elide = right
+			text = "te_tax_ig_col_score"
+			tooltip = "te_tax_ig_col_score_tt"
+		}
+	}
+
 	### One promise (plan Task 12): the group it was made to and what it
 	### promises ("Reach:" new provision, or "Maintain:" what already held when
 	### it was proposed), then where it stands and, once it is in force,
@@ -701,6 +739,7 @@ types te_tax_politics_widget_types
 						text = "[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_snap_month'), '(CFixedPoint)-1' ), 'te_tax_est_none', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_tax_view_snap_current'), '(CFixedPoint)1' ), 'te_tax_pol_est_note', 'te_tax_pol_est_note_stale' ) )]"
 						tooltip = "te_tax_pol_est_tt"
 					}
+					te_tax_ig_head = {}
 					flowcontainer = {
 						direction = vertical
 						ignoreinvisible = yes

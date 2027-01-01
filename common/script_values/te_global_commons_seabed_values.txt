@@ -2536,16 +2536,6 @@ te_seabed_fee_per_level = {
 	multiply = te_seabed_fee_rate
 }
 
-# Country scope: 1 while Sponsor Contractors protects our claims (Sponsor,
-# outside a Scramble, a claimant), else 0.
-te_seabed_protected_disp = {
-	value = 0
-	if = {
-		limit = { NOT = { te_seabed_floor_void = yes } }
-		value = 1
-	}
-}
-
 # Country scope: the navy the claim weight counts, and our incorporated coast.
 te_seabed_coast_all_disp = {
 	value = 0

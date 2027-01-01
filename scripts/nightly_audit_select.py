@@ -105,6 +105,7 @@ EXCLUDED_REGISTRY_GLOBS = [
     "common/scripted_effects/te_journal_map_ranges_generated.txt",
     "common/scripted_guis/te_journal_map_picks_generated.txt",
     "gui/journal_entry_widgets/te_map_room_picks_generated.gui",
+    "common/customizable_localization/te_journal_map_picks_generated.txt",
     "common/script_values/te_journal_map_classes_generated.txt",
     "common/scripted_effects/te_journal_map_classes_generated.txt",
     "common/named_colors/te_journal_map_classes_generated.txt",

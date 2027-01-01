@@ -91,7 +91,7 @@ class BriefTableTest(unittest.TestCase):
     def test_the_lead_and_unknown_clauses_have_keys(self):
         for key in re.findall(r"localization_key = (te_pa_brief_\w+)", CUSTOM):
             self.assertIn(key, LOC_KEYS)
-        for key in ("te_pa_brief_header", "te_pa_brief_intro", "te_pa_brief_intro_tt", "te_pa_brief_first",
+        for key in ("te_pa_brief_header", "te_pa_brief_months", "te_pa_brief_intro_tt", "te_pa_brief_first",
                     "te_pa_brief_none", "te_pa_brief_row", "te_pa_brief_who_firm", "te_pa_brief_who_firm_gone",
                     "te_pa_brief_who_ma", "te_pa_brief_who_ma_gone", "te_pa_brief_who_org", "te_pa_brief_who_ca"):
             self.assertIn(key, LOC_KEYS)
