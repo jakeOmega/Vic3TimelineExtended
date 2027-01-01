@@ -83,19 +83,72 @@ te_cfl_world_war_pair = {
 }
 
 # Scope: country. An armistice between $SIGNER$, which it fights beside, and $ENEMY$
-# needs its consent: it has a war goal of its own there, and is no lesser a power than the
-# one that signs for its side.
+# needs its consent: it rules $SIGNER$, or it has the larger army of the two, or it is no
+# lesser a power and has a war goal of its own there or holds land of $ENEMY$.
 te_cfl_must_agree = {
 	NOT = { this = $SIGNER$ }
 	has_war_with = $ENEMY$
 	NOT = { has_war_with = $SIGNER$ }
 	NOT = { is_subject_of = $SIGNER$ }
-	country_rank >= $SIGNER$.country_rank
 	save_temporary_scope_as = te_cfl_t_ally
 	any_scope_war = {
 		is_war_participant = $SIGNER$
 		is_war_participant = $ENEMY$
-		is_holder_of_wargoal_in_war = scope:te_cfl_t_ally
+		OR = {
+			$SIGNER$ = { is_subject_of = scope:te_cfl_t_ally }
+			scope:te_cfl_t_ally = { army_power_projection > $SIGNER$.army_power_projection }
+			AND = {
+				scope:te_cfl_t_ally = { country_rank >= $SIGNER$.country_rank }
+				OR = {
+					is_holder_of_wargoal_in_war = scope:te_cfl_t_ally
+					$ENEMY$ = {
+						any_scope_state = { controller ?= scope:te_cfl_t_ally }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Scope: country, an ally of a signer. It has a war goal of its own in a war with $ENEMY$.
+te_cfl_has_own_goal = {
+	save_temporary_scope_as = te_cfl_t_goal_holder
+	any_scope_war = {
+		is_war_participant = $ENEMY$
+		is_holder_of_wargoal_in_war = scope:te_cfl_t_goal_holder
+	}
+}
+
+# Any scope, for the offer's text. An ally of $A$ or $B$ has a say.
+te_cfl_some_ally_has_a_say = {
+	OR = {
+		$A$ = {
+			any_cobelligerent_in_war = { te_cfl_must_agree = { SIGNER = $A$ ENEMY = $B$ } }
+		}
+		$B$ = {
+			any_cobelligerent_in_war = { te_cfl_must_agree = { SIGNER = $B$ ENEMY = $A$ } }
+		}
+	}
+}
+
+# Any scope. $A$ and $B$ fight each other in two wars at once. An armistice ends one of them,
+# so they would still be at war and no land could change hands.
+te_cfl_two_wars = {
+	$A$ = {
+		any_scope_war = {
+			count >= 2
+			is_war_participant = $B$
+			OR = {
+				AND = {
+					is_on_defending_side = $A$
+					NOT = { is_on_defending_side = $B$ }
+				}
+				AND = {
+					is_on_defending_side = $B$
+					NOT = { is_on_defending_side = $A$ }
+				}
+			}
+		}
 	}
 }
 
@@ -211,6 +264,7 @@ te_cfl_began_war_with = {
 # country that holds it. What marks the land (te_cfl_mark_land), what the offer
 # lists and what the AI weighs all read this. In a region where each side holds the
 # other's part, both parts go back: the first to change hands would merge with the other.
+# Land that a country in another war has a goal on stays, or the goal would be void.
 te_cfl_state_would_go = {
 	is_capital = no
 	controller ?= {
@@ -226,14 +280,46 @@ te_cfl_state_would_go = {
 			}
 		}
 	}
+	NOT = {
+		te_cfl_wanted_by_third = { OWNER = $OWNER$ TAKER = scope:te_cfl_t_taker }
+	}
+}
+
+# Scope: state. A country that fights $OWNER$ in a war $TAKER$ has no part in has a war goal on it.
+te_cfl_wanted_by_third = {
+	save_temporary_scope_as = te_cfl_t_wanted
+	$OWNER$ = {
+		any_scope_war = {
+			NOT = { is_war_participant = $TAKER$ }
+			any_war_participant = {
+				has_war_with = $OWNER$
+				save_temporary_scope_as = te_cfl_t_wanter
+				scope:te_cfl_t_wanted = { is_target_of_wargoal = scope:te_cfl_t_wanter }
+			}
+		}
+	}
+}
+
+# Scope: state of $OWNER$. $TAKER$ has a war goal for it, or for the whole country, and paid that goal's
+# infamy when it was made.
+te_cfl_goal_paid_for = {
+	OR = {
+		is_target_of_wargoal = $TAKER$
+		$TAKER$ = { war_participant_has_war_goal_of_type_against = { type = annex_country target = $OWNER$ } }
+	}
 }
 
 # Scope: country. Where the armistice action weighs an offer, one of its two sides, so
 # that a second war of either isn't counted. Elsewhere (the offer's text), anyone.
+# te_cfl_v_foe: whom te_cfl_ai_wish is weighed against.
 te_cfl_on_the_table = {
 	OR = {
 		NOT = { exists = scope:target_country }
 		this = scope:target_country
+		AND = {
+			exists = scope:te_cfl_v_foe
+			this = scope:te_cfl_v_foe
+		}
 		AND = {
 			exists = scope:actor
 			this = scope:actor
@@ -268,6 +354,44 @@ te_cfl_war_weary = {
 			target = scope:te_cfl_t_side
 			value <= 25
 		}
+	}
+}
+
+# Scope: country, at war with $OTHER$. The enemy's war support is nearly gone and ours isn't: wait,
+# and it gives in.
+te_cfl_war_ahead = {
+	NOT = { te_cfl_war_weary = { OTHER = $OTHER$ } }
+	save_temporary_scope_as = te_cfl_t_ahead
+	$OTHER$ = { te_cfl_war_weary = { OTHER = scope:te_cfl_t_ahead } }
+}
+
+# Scope: country, at war with $OTHER$. Its side has twice the army: by the month's count of both sides
+# (te_mw_weigh_sides), or before War Propaganda by the two countries' own.
+te_cfl_far_stronger = {
+	trigger_if = {
+		limit = { has_variable = te_mw_odds_for }
+		var:te_mw_odds_for >= 2
+	}
+	trigger_else = {
+		army_power_projection >= {
+			value = $OTHER$.army_power_projection
+			multiply = 2
+		}
+	}
+}
+
+# Scope: an AI country thinking of offering scope:target_country an armistice. It wants one, and so would
+# the other if the AI plays that too: an offer it expects to be refused, the engine lets it make once in ten years
+# (DIPLO_PROPOSAL_LIKELY_NON_ACCEPTED_COOLDOWN_MONTHS).
+te_cfl_ai_would_offer = {
+	scope:target_country = { save_temporary_scope_as = te_cfl_v_foe }
+	te_cfl_ai_wish > 0
+	trigger_if = {
+		limit = {
+			scope:target_country = { is_ai = yes }
+		}
+		save_temporary_scope_as = te_cfl_v_foe
+		scope:target_country = { te_cfl_ai_wish > 0 }
 	}
 }
 
@@ -358,6 +482,27 @@ te_cfl_holds_land = {
 	any_scope_state = { te_cfl_state_is_held = yes }
 }
 
+# Scope: country with a line. A subject of it has land it took: given away, not given back.
+te_cfl_subject_holds_land = {
+	save_temporary_scope_as = te_cfl_t_patron
+	any_subject_or_below = {
+		any_scope_state = { var:te_cfl_held ?= scope:te_cfl_t_patron }
+	}
+}
+
+# Scope: country about to sign an armistice with $OTHER$. It has a line with somebody else, which would end.
+te_cfl_has_older_line = {
+	te_cfl_stands = yes
+	NOT = { var:te_cfl_other ?= $OTHER$ }
+}
+
+# The same, and that line divides a people while the new one wouldn't: it stays, and no new line is drawn.
+te_cfl_keeps_older_line = {
+	te_cfl_has_older_line = { OTHER = $OTHER$ }
+	te_cfl_divided = yes
+	NOT = { te_cfl_same_people = { OTHER = $OTHER$ } }
+}
+
 # Scope: country. The two share a primary culture, so the line divides a people.
 te_cfl_same_people = {
 	any_primary_culture = { is_primary_culture_of = $OTHER$ }
@@ -377,7 +522,13 @@ te_cfl_divided = {
 te_cfl_something_left = {
 	OR = {
 		te_cfl_holds_land = yes
-		var:te_cfl_other ?= { te_cfl_holds_land = yes }
+		te_cfl_subject_holds_land = yes
+		var:te_cfl_other ?= {
+			OR = {
+				te_cfl_holds_land = yes
+				te_cfl_subject_holds_land = yes
+			}
+		}
 		te_cfl_divided = yes
 	}
 }
@@ -394,6 +545,15 @@ te_cfl_has_peacekeepers = {
 
 te_cfl_is_fortified = {
 	has_variable = te_cfl_fortified
+}
+
+# Scope: country with a line. Somebody is there to dig in against: the other side's army, its protector's
+# with it, is a quarter of ours or more.
+te_cfl_worth_fortifying = {
+	te_cfl_army_across >= {
+		value = army_power_projection
+		multiply = 0.25
+	}
 }
 
 # Scope: country with a line. It claims a state the other side owns.
@@ -517,8 +677,29 @@ te_cfl_other_has_allies = {
 	var:te_cfl_other ?= { has_variable = te_io_o_def }
 }
 
-# Scope: country with a line. It would win: the other side's army is weaker by half,
-# its protector's included and half its organization's, and no truce binds us to that protector.
+# Scope: country. It has sworn to defend $VICTIM$ by treaty. Its overlord and the members of its organization
+# for defense are counted elsewhere (te_cfl_ai_army_needed).
+te_cfl_sworn_to = {
+	NOT = { this = $VICTIM$ }
+	OR = {
+		has_treaty_alliance_with = { TARGET = $VICTIM$ }
+		has_treaty_defensive_pact_with = { TARGET = $VICTIM$ }
+		AND = {
+			save_temporary_scope_as = te_cfl_t_guarantor
+			$VICTIM$ = {
+				has_treaty_guarantee_independence_with = { TARGET = scope:te_cfl_t_guarantor }
+			}
+		}
+	}
+	NOT = { te_io_defends_with = { TARGET = $VICTIM$ } }
+	save_temporary_scope_as = te_cfl_t_sworn
+	$VICTIM$ = {
+		NOT = { is_subject_of = scope:te_cfl_t_sworn }
+	}
+}
+
+# Scope: country with a line. It would win: the other side's army is weaker by half, its protector's
+# included and half of its organization's and its sworn defenders', and no truce binds us to that protector.
 te_cfl_stronger_across = {
 	army_power_projection > te_cfl_ai_army_needed
 	save_temporary_scope_as = te_cfl_t_strong
