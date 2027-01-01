@@ -7690,6 +7690,17 @@
  te_ln.11.d:0 "[SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] offers to pay for new industry in our country. The money would arrive every month for four years, and we would not have to repay it. While the treaty lasts, [SCOPE.sCountry('te_ln_donor').GetNameNoFormatting] gains influence over us."
  te_ln.11.f:0 "The letter was a page long, and most of the page was a table. A deputy read the figures aloud while another wrote them on the board.\n\n\"Is there a second page?\"\n\n\"No. I looked in the envelope.\"\n\n\"Then read me the last paragraph again.\"\n\n\"They ask for a reply. They say the first payment follows the signature.\""
  te_ln.11.t:0 "An Offer of Aid"
+ te_ln.2.a:0 "Forgive [SCOPE.sCountry('te_ln_d1').GetNameNoFormatting]."
+ te_ln.2.a_tt:0 "[SCOPE.sCountry('te_ln_d1').GetNameNoFormatting] no longer owes us #R @money![SCOPE.sCountry('te_ln_d1').MakeScope.Var('te_ln_left').GetValue|K]#!."
+ te_ln.2.b:0 "Forgive [SCOPE.sCountry('te_ln_d2').GetNameNoFormatting]."
+ te_ln.2.b_tt:0 "[SCOPE.sCountry('te_ln_d2').GetNameNoFormatting] no longer owes us #R @money![SCOPE.sCountry('te_ln_d2').MakeScope.Var('te_ln_left').GetValue|K]#!."
+ te_ln.2.c:0 "Forgive [SCOPE.sCountry('te_ln_d3').GetNameNoFormatting]."
+ te_ln.2.c_tt:0 "[SCOPE.sCountry('te_ln_d3').GetNameNoFormatting] no longer owes us #R @money![SCOPE.sCountry('te_ln_d3').MakeScope.Var('te_ln_left').GetValue|K]#!."
+ te_ln.2.d:0 "Governments that borrowed from us have stopped paying, because they are in [concept_default]. The interest joins what they owe until the debt reaches #v 150%#! of the sum we lent. We can forgive one of these debts, and lose the money."
+ te_ln.2.e:0 "Leave the debts on the books."
+ te_ln.2.e_tt:0 "The debts stand. The payments start again once the debtor is out of [concept_default]."
+ te_ln.2.f:0 "The treasury's clerk had brought the whole file. The first folder held the schedule of payments, and the entries in it stopped halfway down a page. The other folders held letters asking for the next one.\n\n\"Do we have a reply to any of these?\"\n\n\"To the first. They said they would write again soon.\""
+ te_ln.2.t:0 "Money We May Never See"
 
 #
 # TE_LOLR
@@ -8567,6 +8578,11 @@
  te_spr.5.d_won:0 "The other superpower can no longer match us. Our ambassadors notice it first: they are asked what we want, and seldom what the other side will say. We are still at the head of our own bloc."
  te_spr.5.f:0 "Inventory of the end rooms, on closing the section.\n\nOne map of the world, on boards, with holes. Four boxes of pins, sorted by color. Two filing cabinets, to go to the archive unopened. A photograph of a round table with nobody at it. A telephone without a dial, which rings at one other desk only. The engineers have asked whether to disconnect it, and nobody in the building has the authority to say. It has been left on the windowsill, plugged in."
  te_spr.5.t:0 "The End of the Rivalry"
+ te_spr.6.a:0 "Send both of them the letter, and keep it short."
+ te_spr.6.d_bloc:0 "We are in a power bloc now, and a country in a bloc can't call itself non-aligned. The foreign ministry has taken back the declaration we made to [SCOPE.sCountry('te_spr_a').GetName] and [SCOPE.sCountry('te_spr_b').GetName]. Both governments had it in writing, and both have asked for the withdrawal in writing too."
+ te_spr.6.d_pact:0 "We are bound to defend one of the two superpowers now, and a country with such a promise can't call itself non-aligned. The foreign ministry has taken back the declaration we made to [SCOPE.sCountry('te_spr_a').GetName] and [SCOPE.sCountry('te_spr_b').GetName]. Both governments had it in writing, and both have asked for the withdrawal in writing too."
+ te_spr.6.f:0 "Remarks heard in the capital on the day the declaration was withdrawn.\n\n\"We sell to both of them. I have written to our buyers on each side to say that the contracts stand, and that nothing else has been decided about trade.\"\n\n\"I never liked the speeches about standing apart. A country needs friends who have promised to come when it calls.\"\n\n\"My pupils learned last term that we would stay out of it. The textbook still says so, and I will have to explain that to them on Monday.\"\n\n\"I keep the list of embassies. We are to be moved from one page to another, and I have asked which page.\""
+ te_spr.6.t:0 "The Declaration Withdrawn"
 
 #
 # TE_SX_EVENTS

@@ -3,9 +3,11 @@
 te_modern_start_research_opening = {
 	c:SKO ?= {
 		add_technology_progress = { technology = generative_ai progress = 135000 }	# 30%
+		add_technology_progress = { technology = fusion_power progress = 60000 }	# 7.5%
 	}
 	c:FRA ?= {
 		add_technology_progress = { technology = generative_ai progress = 90000 }	# 20%
+		add_technology_progress = { technology = fusion_power progress = 60000 }	# 7.5%
 	}
 	c:GBR ?= {
 		add_technology_progress = { technology = generative_ai progress = 90000 }	# 20%
@@ -17,7 +19,7 @@ te_modern_start_research_opening = {
 		add_technology_progress = { technology = autonomous_vehicles progress = 320000 }	# 40%
 		add_technology_progress = { technology = quantum_computing progress = 160000 }	# 20%
 		add_technology_progress = { technology = advanced_fission progress = 80000 }	# 10%
-		add_technology_progress = { technology = fusion_power progress = 80000 }	# 10%
+		add_technology_progress = { technology = fusion_power progress = 96000 }	# 12%
 		add_technology_progress = { technology = genetic_engineering progress = 160000 }	# 20%
 		add_technology_progress = { technology = brain_computer_interfaces progress = 80000 }	# 10%
 		add_technology_progress = { technology = lab-grown_food progress = 120000 }	# 15%
@@ -27,17 +29,22 @@ te_modern_start_research_opening = {
 		add_technology_progress = { technology = quantum_computing progress = 120000 }	# 15%
 		add_technology_progress = { technology = quantum_communications progress = 320000 }	# 40%
 		add_technology_progress = { technology = advanced_fission progress = 320000 }	# 40%
-		add_technology_progress = { technology = fusion_power progress = 80000 }	# 10%
+		add_technology_progress = { technology = fusion_power progress = 92000 }	# 11.5%
 		add_technology_progress = { technology = brain_computer_interfaces progress = 80000 }	# 10%
 	}
 	c:JAP ?= {
 		add_technology_progress = { technology = quantum_computing progress = 120000 }	# 15%
+		add_technology_progress = { technology = fusion_power progress = 60000 }	# 7.5%
 	}
 	c:CAN ?= {
 		add_technology_progress = { technology = quantum_computing progress = 80000 }	# 10%
 	}
 	c:RUS ?= {
 		add_technology_progress = { technology = advanced_fission progress = 320000 }	# 40%
+		add_technology_progress = { technology = fusion_power progress = 60000 }	# 7.5%
+	}
+	c:GER ?= {
+		add_technology_progress = { technology = fusion_power progress = 60000 }	# 7.5%
 	}
 	c:SGP ?= {
 		add_technology_progress = { technology = lab-grown_food progress = 240000 }	# 30%
@@ -223,22 +230,77 @@ te_modern_start_research_check = {
 			exists = c:USA
 			c:USA = {
 				NOT = { has_technology_researched = fusion_power }
-				NOT = { has_technology_progress = { technology = fusion_power progress >= 0.090 } }
+				NOT = { has_technology_progress = { technology = fusion_power progress >= 0.110 } }
 			}
 		}
 		set_global_variable = te_modern_start_research_gone
-		debug_log = "TE_MODERN_START research missing | USA | fusion_power | 10%"
+		debug_log = "TE_MODERN_START research missing | USA | fusion_power | 12%"
 	}
 	if = {
 		limit = {
 			exists = c:CHI
 			c:CHI = {
 				NOT = { has_technology_researched = fusion_power }
-				NOT = { has_technology_progress = { technology = fusion_power progress >= 0.057 } }
+				NOT = { has_technology_progress = { technology = fusion_power progress >= 0.067 } }
 			}
 		}
 		set_global_variable = te_modern_start_research_gone
-		debug_log = "TE_MODERN_START research missing | CHI | fusion_power | 10%"
+		debug_log = "TE_MODERN_START research missing | CHI | fusion_power | 11.5%"
+	}
+	if = {
+		limit = {
+			exists = c:FRA
+			c:FRA = {
+				NOT = { has_technology_researched = fusion_power }
+				NOT = { has_technology_progress = { technology = fusion_power progress >= 0.033 } }
+			}
+		}
+		set_global_variable = te_modern_start_research_gone
+		debug_log = "TE_MODERN_START research missing | FRA | fusion_power | 7.5%"
+	}
+	if = {
+		limit = {
+			exists = c:GER
+			c:GER = {
+				NOT = { has_technology_researched = fusion_power }
+				NOT = { has_technology_progress = { technology = fusion_power progress >= 0.023 } }
+			}
+		}
+		set_global_variable = te_modern_start_research_gone
+		debug_log = "TE_MODERN_START research missing | GER | fusion_power | 7.5%"
+	}
+	if = {
+		limit = {
+			exists = c:JAP
+			c:JAP = {
+				NOT = { has_technology_researched = fusion_power }
+				NOT = { has_technology_progress = { technology = fusion_power progress >= 0.023 } }
+			}
+		}
+		set_global_variable = te_modern_start_research_gone
+		debug_log = "TE_MODERN_START research missing | JAP | fusion_power | 7.5%"
+	}
+	if = {
+		limit = {
+			exists = c:SKO
+			c:SKO = {
+				NOT = { has_technology_researched = fusion_power }
+				NOT = { has_technology_progress = { technology = fusion_power progress >= 0.033 } }
+			}
+		}
+		set_global_variable = te_modern_start_research_gone
+		debug_log = "TE_MODERN_START research missing | SKO | fusion_power | 7.5%"
+	}
+	if = {
+		limit = {
+			exists = c:RUS
+			c:RUS = {
+				NOT = { has_technology_researched = fusion_power }
+				NOT = { has_technology_progress = { technology = fusion_power progress >= 0.040 } }
+			}
+		}
+		set_global_variable = te_modern_start_research_gone
+		debug_log = "TE_MODERN_START research missing | RUS | fusion_power | 7.5%"
 	}
 	if = {
 		limit = {
@@ -333,6 +395,6 @@ te_modern_start_research_check = {
 		debug_log = "TE_SELF_CHECK BROKEN modern_start_research (countries lack research they should open with, named above) date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 	else = {
-		debug_log = "TE_SELF_CHECK OK modern_start_research 25 technologies date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SELF_CHECK OK modern_start_research 30 technologies date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }

@@ -3,6 +3,7 @@
 # Loans and aid between governments (docs/systems/mod_systems/loans_and_aid.md). Everything here is behind te_ln_on.
 #
 # te_ln.1   to the lender: a debtor asks for better terms
+# te_ln.2   to a lender, from its button: which debt in default it forgives
 # te_ln.10  to a donor: who the aid program is for
 # te_ln.11  to an invited country: accept the aid or not
 # te_ln.90  hidden: three days after, whether the treaty was made
@@ -26,7 +27,11 @@ te_ln.1 = {
 	option = {
 		name = te_ln.1.a
 		default_option = yes
-		change_relations = { country = scope:te_ln_debtor value = 10 }
+		# Nothing, where the debt was paid or refinanced while the letter lay on the desk
+		if = {
+			limit = { scope:te_ln_debtor = { te_ln_owes_root = yes } }
+			change_relations = { country = scope:te_ln_debtor value = 10 }
+		}
 		custom_tooltip = {
 			text = te_ln.1.a_tt
 			scope:te_ln_debtor = {
@@ -44,7 +49,10 @@ te_ln.1 = {
 	# A quarter less to pay
 	option = {
 		name = te_ln.1.b
-		change_relations = { country = scope:te_ln_debtor value = 25 }
+		if = {
+			limit = { scope:te_ln_debtor = { te_ln_owes_root = yes } }
+			change_relations = { country = scope:te_ln_debtor value = 25 }
+		}
 		custom_tooltip = {
 			text = te_ln.1.b_tt
 			scope:te_ln_debtor = {
@@ -81,6 +89,114 @@ te_ln.1 = {
 				add = 60
 			}
 		}
+	}
+}
+
+# ROOT = a lender, from its button: which of the debts that nobody pays it forgives, the largest first.
+te_ln.2 = {
+	type = country_event
+	placement = scope:te_ln_d1
+
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	title = te_ln.2.t
+	desc = te_ln.2.d
+	flavor = te_ln.2.f
+
+	duration = 3
+
+	immediate = {
+		save_scope_as = te_ln_forgiver
+		ordered_country = {
+			limit = {
+				te_ln_is_bad_debtor = yes
+			}
+			order_by = var:te_ln_left
+			max = 1
+			check_range_bounds = no
+			save_scope_as = te_ln_d1
+		}
+		if = {
+			limit = { exists = scope:te_ln_d1 }
+			ordered_country = {
+				limit = {
+					te_ln_is_bad_debtor = yes
+					NOT = { this = scope:te_ln_d1 }
+				}
+				order_by = var:te_ln_left
+				max = 1
+				check_range_bounds = no
+				save_scope_as = te_ln_d2
+			}
+		}
+		if = {
+			limit = { exists = scope:te_ln_d2 }
+			ordered_country = {
+				limit = {
+					te_ln_is_bad_debtor = yes
+					NOT = { this = scope:te_ln_d1 }
+					NOT = { this = scope:te_ln_d2 }
+				}
+				order_by = var:te_ln_left
+				max = 1
+				check_range_bounds = no
+				save_scope_as = te_ln_d3
+			}
+		}
+	}
+
+	option = {
+		name = te_ln.2.a
+		trigger = { exists = scope:te_ln_d1 }
+		if = {
+			limit = { scope:te_ln_d1 = { te_ln_owes_root = yes } }
+			change_relations = { country = scope:te_ln_d1 value = 40 }
+		}
+		custom_tooltip = {
+			text = te_ln.2.a_tt
+			scope:te_ln_d1 = { te_ln_forgive = yes }
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = {
+		name = te_ln.2.b
+		trigger = { exists = scope:te_ln_d2 }
+		if = {
+			limit = { scope:te_ln_d2 = { te_ln_owes_root = yes } }
+			change_relations = { country = scope:te_ln_d2 value = 40 }
+		}
+		custom_tooltip = {
+			text = te_ln.2.b_tt
+			scope:te_ln_d2 = { te_ln_forgive = yes }
+		}
+		ai_chance = { base = 0 }
+	}
+
+	option = {
+		name = te_ln.2.c
+		trigger = { exists = scope:te_ln_d3 }
+		if = {
+			limit = { scope:te_ln_d3 = { te_ln_owes_root = yes } }
+			change_relations = { country = scope:te_ln_d3 value = 40 }
+		}
+		custom_tooltip = {
+			text = te_ln.2.c_tt
+			scope:te_ln_d3 = { te_ln_forgive = yes }
+		}
+		ai_chance = { base = 0 }
+	}
+
+	# They stay on the books
+	option = {
+		# REVIEWED 2027-01-01 (no_effect_option): the way out of a question the player opened
+		name = te_ln.2.e
+		default_option = yes
+		custom_tooltip = te_ln.2.e_tt
+		ai_chance = { base = 1 }
 	}
 }
 

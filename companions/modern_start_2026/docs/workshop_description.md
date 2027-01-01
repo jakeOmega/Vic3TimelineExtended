@@ -39,7 +39,7 @@ This is a companion to Vic3TimelineExtended. Enable both and a new campaign open
 [*]202 countries, by who controlled the land that day, with claims for those who dispute it
 [*]Governments, laws, technology, leaders, armies, fleets and debts for the whole world, and today's parties in 25 countries
 [*]People, farms and industry sized from published figures: who makes the steel, digs the copper and assembles the phones
-[*]The European Union as a power bloc with the euro, and NATO, the CSTO, ASEAN and the African Union as organizations of their own
+[*]The European Union as a power bloc with the euro, and NATO, the CSTO, ASEAN, the African Union, ANZUS, Five Eyes, the Gulf Cooperation Council, Mercosur, RCEP, the Red Cross, the European Space Agency and ITER as organizations of their own
 [*]Russia and Ukraine, and the two sides in Sudan, at war as the campaign opens, with money for Ukraine from fifteen partners
 [*]Nine nuclear arsenals, 14 embargoes, the United Nations, and a world already 1.4 °C warmer
 [/list]

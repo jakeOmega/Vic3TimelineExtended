@@ -465,3 +465,5 @@ the panel nor the log would show failing:
    imports read 0 and "Cut off", and its people fall month by month. Lift it: both come back within a month.
 4. **Terraforming survives the new sites.** Load a save with Mercury, Venus or Titan part or fully terraformed, from
    before the switch went on. After a month the world reads the same percentage as before, and a finished one is still finished.
+5. **No first-month bill.** In the same save, the Space Program's Launch Capacity use in the first month is no higher than in
+   the second: no colony is billed before its industry is set.
