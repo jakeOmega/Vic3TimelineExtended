@@ -617,4 +617,4 @@ the log or the panels shows a rule that never lets go, or one that still lets go
 | Measure | What to look for |
 |---|---|
 | Amendments of one kind in two AI-only saves ten years apart | most still there, and some gone: none gone at all means the clout sums read 0 (`te_ai_gov_against_<law>`) |
-| A government that dropped one | its groups against the parent law hold over half of the government's clout |
+| A government that dropped one | its groups against the act's law hold over half of the government's clout |

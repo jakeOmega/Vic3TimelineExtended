@@ -2,7 +2,8 @@
 # te_ai_amendment_repeal_triggers.txt). docs/systems/mod_systems/amendments.md § When the AI Repeals an Amendment.
 #
 # One value a law: the clout of the groups in government that dislike it, country scope. The laws are the parents of the
-# mod's amendments, whose stance is the stance on the act. test_ai_amendment_repeal.py holds the list to them.
+# mod's amendments, whose stance is the stance on the act, or a nearer one where the parent is a poor
+# stand-in. test_ai_amendment_repeal.py holds the list to them.
 
 # Half of the government's clout: more than this against an act, and most of the government is.
 te_ai_gov_half_clout = {
@@ -38,13 +39,27 @@ te_ai_gov_against_law_civic_monolingualism = {
 	}
 }
 
-te_ai_gov_against_law_command_cooperative_economy = {
+te_ai_gov_against_law_central_bank_independence = {
 	value = 0
 	every_interest_group = {
 		limit = {
 			is_in_government = yes
 			law_stance = {
-				law = law_type:law_command_cooperative_economy
+				law = law_type:law_central_bank_independence
+				value < neutral
+			}
+		}
+		add = ig_clout
+	}
+}
+
+te_ai_gov_against_law_cooperative_ownership = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_cooperative_ownership
 				value < neutral
 			}
 		}
@@ -80,20 +95,6 @@ te_ai_gov_against_law_cultural_exclusion = {
 	}
 }
 
-te_ai_gov_against_law_directed_credit_development_banks = {
-	value = 0
-	every_interest_group = {
-		limit = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_directed_credit_development_banks
-				value < neutral
-			}
-		}
-		add = ig_clout
-	}
-}
-
 te_ai_gov_against_law_free_trade = {
 	value = 0
 	every_interest_group = {
@@ -115,20 +116,6 @@ te_ai_gov_against_law_freedom_of_contract = {
 			is_in_government = yes
 			law_stance = {
 				law = law_type:law_freedom_of_contract
-				value < neutral
-			}
-		}
-		add = ig_clout
-	}
-}
-
-te_ai_gov_against_law_gold_standard = {
-	value = 0
-	every_interest_group = {
-		limit = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_gold_standard
 				value < neutral
 			}
 		}

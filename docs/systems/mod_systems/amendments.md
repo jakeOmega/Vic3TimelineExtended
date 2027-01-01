@@ -67,14 +67,15 @@ Rare events in which an interest group asks for one of the mod's amendments on a
 
 ## When the AI Repeals an Amendment
 
-An AI government repeals one of the mod's amendments when **most of it, by clout, dislikes the amendment's parent law**: `ai_will_revoke = { te_ai_government_is_against = { LAW = <parent> } }` (`te_ai_amendment_repeal_triggers.txt`). The engine's own gate comes on top: its opponents in government must outweigh its supporters there, and the protection must have run out (`cooldown`, five years for most).
+An AI government repeals one of the mod's amendments when **most of it, by clout, dislikes the amendment's parent law** (three ask about another law, below): `ai_will_revoke = { te_ai_government_is_against = { LAW = <parent> } }` (`te_ai_amendment_repeal_triggers.txt`). The engine's own gate comes on top: its opponents in government must outweigh its supporters there, and the protection must have run out (`cooldown`, five years for most).
 
 - **Why** (2027-01-01). Until then any group in government that disliked the parent was enough, however small (vanilla's own pattern), and for the two central bank acts any powerful one. In a long AI-only game from 2026, 60 acts went in January 2031, the month their protection ended: 30 inflation targets (21 of the 28 countries had the Trade Unions in government) and 30 schools acts (the Devout in all 29 on free tuition and adult education).
 - **What still ends one.** A government led by a group that dislikes the act, or a coalition mostly against it. Clout is measured inside the government, so a small group that governs alone counts as all of it.
 - **Values.** One a parent law, `te_ai_gov_against_<law>` (`te_ai_amendment_repeal_values.txt`), against `te_ai_gov_half_clout`. An amendment with a new parent needs its value there; `test_ai_amendment_repeal.py` fails without it.
-- **No going round in circles.** An AI government mostly against an act doesn't pass it when asked (`te_mandate.1`, `te_schooling_events.1`–`.3`), so a central bank act repealed for this reason is followed by the other one.
+- **Three acts ask about another law than their parent**, because the parent, chosen for who sponsors and approves, is a poor stand-in for who would undo the act. Both central bank acts ask about Central Bank Independence, which only anarchist and communist leaders oppose: Inflation Targeting's parent is the gold standard, and on the first day of the 2026 start that put 39 of 114 governments, Britain's and Germany's among them, against their own bank's target. The law needs Keynesian Economics, so no earlier start is touched before then, and a union government still leans to the Dual Mandate when the bank first asks (`te_mandate.1`). Worker Cooperative Preference asks about Cooperative Ownership: nearly every group, the Trade Unions included, dislikes its parent, the command economy of cooperatives.
+- **No going round in circles.** An AI government mostly against a schools act doesn't pass it when asked (`te_schooling_events.1`–`.3`).
 - **Not under the rule**: the No-First-Strike Pledge (a militarist government repeals it), the Sanctions Act (goes when no sanction is left), the Spoils System (any AI that can), those the AI never repeals, and vanilla's own amendments, which keep vanilla's rule.
-- **The 2026 start** may `REPLACE` the bank and schools acts with reasons of its own; its copies then win there.
+- **The 2026 start** may `REPLACE` the bank acts with a reason of its own; its copies then win there.
 
 ## First Past the Post (`amendment_first_past_the_post`)
 

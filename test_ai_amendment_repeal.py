@@ -10,6 +10,10 @@ VALUES = REPO / "common/script_values/te_ai_amendment_repeal_values.txt"
 TRIGGERS = REPO / "common/scripted_triggers/te_ai_amendment_repeal_triggers.txt"
 # Reasons of their own, none of them a group's view of a law.
 OWN_REASON = {"amendment_no_first_strike", "amendment_sanctions_act", "amendment_spoils_system"}
+# Where the parent is a poor stand-in for who would undo the act.
+NEARER_LAW = {"amendment_cb_inflation_targeting": "law_central_bank_independence",
+              "amendment_cb_dual_mandate": "law_central_bank_independence",
+              "amendment_cooperative_preference": "law_cooperative_ownership"}
 CALL = re.compile(r"te_ai_government_is_against = \{ LAW = (\w+) \}")
 
 
@@ -37,7 +41,7 @@ class TestRepealRule(unittest.TestCase):
             if revoke in ("", "always = no") or name in OWN_REASON:
                 continue
             with self.subTest(name):
-                self.assertEqual(revoke, f"te_ai_government_is_against = {{ LAW = {parent} }}")
+                self.assertEqual(revoke, f"te_ai_government_is_against = {{ LAW = {NEARER_LAW.get(name, parent)} }}")
             ruled += 1
         self.assertGreaterEqual(ruled, 36)
 
@@ -62,13 +66,12 @@ class TestRepealRule(unittest.TestCase):
 class TestNoCircles(unittest.TestCase):
     """A government mostly against an act doesn't pass it when asked, or it would repeal it again in five years."""
 
-    ACTS = {"te_mandate.1.a": "law_gold_standard", "te_mandate.1.b": "law_directed_credit_development_banks",
-            "te_schooling_events.1.a": "law_public_schools",
+    ACTS = {"te_schooling_events.1.a": "law_public_schools",
             "te_schooling_events.2.a": "law_compulsory_secondary_education",
             "te_schooling_events.3.a": "law_public_schools"}
 
     def test_the_options_ask(self):
-        text = read(REPO / "events/te_mandate_events.txt") + read(REPO / "events/te_schooling_events.txt")
+        text = read(REPO / "events/te_schooling_events.txt")
         for option, law in self.ACTS.items():
             with self.subTest(option):
                 chance = text.split(f"name = {option}\n")[1].split("ai_chance = {")[1].split("\n\t\t}\n")[0]
