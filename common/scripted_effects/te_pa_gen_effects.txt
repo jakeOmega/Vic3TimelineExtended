@@ -2731,6 +2731,7 @@ te_pa_gen_assess = {
 		else_if = {
 			limit = { var:te_pa_g_in_main ?= 208 }  # building_lithium_mine
 			te_pa_gen_read_good = { SLOT = in1 GOOD = tools IDX = 63 }
+			te_pa_gen_read_good = { SLOT = in2 GOOD = sulfur IDX = 57 }
 		}
 		else_if = {
 			limit = { var:te_pa_g_in_main ?= 216 }  # building_manganese_mine
@@ -2739,6 +2740,7 @@ te_pa_gen_assess = {
 		else_if = {
 			limit = { var:te_pa_g_in_main ?= 248 }  # building_nickel_cobalt_mine
 			te_pa_gen_read_good = { SLOT = in1 GOOD = tools IDX = 63 }
+			te_pa_gen_read_good = { SLOT = in2 GOOD = fertilizer IDX = 21 }
 		}
 		else_if = {
 			limit = { var:te_pa_g_in_main ?= 288 }  # building_precious_minor_base_metal_mine
@@ -2945,10 +2947,12 @@ te_pa_gen_assess = {
 		else_if = {
 			limit = { var:te_pa_g_in_main ?= 283 }  # building_platinum_group_metals_mine
 			te_pa_gen_read_good = { SLOT = in1 GOOD = tools IDX = 63 }
+			te_pa_gen_read_good = { SLOT = in2 GOOD = sulfur IDX = 57 }
 		}
 		else_if = {
 			limit = { var:te_pa_g_in_main ?= 295 }  # building_rare_earth_metals_mine
 			te_pa_gen_read_good = { SLOT = in1 GOOD = tools IDX = 63 }
+			te_pa_gen_read_good = { SLOT = in2 GOOD = sulfur IDX = 57 }
 		}
 		else = {  # building_sulfur_mine
 			te_pa_gen_read_good = { SLOT = in1 GOOD = tools IDX = 63 }
@@ -4086,6 +4090,7 @@ te_pa_gen_assess = {
 		else_if = {
 			limit = { var:te_pa_g_in_main ?= 248 }  # building_nickel_cobalt_mine
 			te_pa_gen_read_good = { SLOT = in1 GOOD = tools IDX = 63 }
+			te_pa_gen_read_good = { SLOT = in2 GOOD = fertilizer IDX = 21 }
 		}
 		else_if = {
 			limit = { var:te_pa_g_in_main ?= 286 }  # building_potash_mine
@@ -20409,6 +20414,7 @@ te_pa_gen_assess = {
 		else_if = {
 			limit = { var:te_pa_g_in_main ?= 248 }  # building_nickel_cobalt_mine
 			te_pa_gen_read_good = { SLOT = in1 GOOD = tools IDX = 63 }
+			te_pa_gen_read_good = { SLOT = in2 GOOD = fertilizer IDX = 21 }
 		}
 		else_if = {
 			limit = { var:te_pa_g_in_main ?= 286 }  # building_potash_mine
