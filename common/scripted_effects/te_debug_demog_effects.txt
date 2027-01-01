@@ -887,7 +887,7 @@ te_debug_demog_cause_deaths_selfcheck = {
 #      a merge, 2,453,762 of 2,464,737; Nauru 1907, no province change, 17,437 of 17,910). A runaway's own rise is
 #      births and too few deaths, so it is skipped only where arrivals are three times its natural increase, and the
 #      skip spends nothing: the next census reads the state afresh
-#   6  crowding's input over te_demog_k_crowding_pull_max, 5, where its infection factor stops (sane states: 1.64 at
+#   6  crowding's input over te_demog_k_crowding_runaway, 5; its infection factor stops at 1 (sane states: 1.64 at
 #      most)
 #   7  the births term at its ceiling, te_demog_k_rate_births_ceiling, 10 (sane states: 4.05 at most)
 #   8  none of those, but the census's guards 1 to 3 cleared its terms this step (te_dg_rate_guard: a model rate below
@@ -1052,7 +1052,7 @@ te_debug_demog_runaway_selfcheck = {
 				set_local_variable = { name = te_dg_rw_why value = 5 }
 			}
 			else_if = {
-				limit = { var:te_dg_in_crowd > te_demog_k_crowding_pull_max }
+				limit = { var:te_dg_in_crowd > te_demog_k_crowding_runaway }
 				set_local_variable = { name = te_dg_rw_why value = 6 }
 			}
 			else_if = {
