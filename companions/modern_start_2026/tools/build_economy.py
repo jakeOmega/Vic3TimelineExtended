@@ -189,12 +189,14 @@ MADE = {"electronic_components": ("building_electronic_components_and_semiconduc
         "aeroplanes": ("building_aerospace_industry", ("aircraft_revenue",), 0.15),
         "digital_assets": ("building_software_industry", ("software_revenue",), 0.5),
         "robotics": ("building_robotics_industry", ("robots_made",), 0.6),
-        "tourism": ("building_tourism_industry", ("tourism_receipts",), 0.3)}
+        "tourism": ("building_tourism_industry", ("tourism_receipts",), 0.3),
+        # Left to choose, Canada bought all its wood abroad and opened without a logging camp
+        "wood": ("building_logging_camp", ("roundwood",), 0.4)}
 MILL = "building_steel_mill"
 # Its furnaces that burn coal, oldest first. The others melt with electricity
 COAL_FURNACES = tuple(f"pm_{m}" for m in "blister_steel_process bessemer_process open_hearth_process basic_oxygen_steelmaking".split())
 # Those of MADE counted by what they make, and not by levels. A country on older methods fell short of its part by as much
-BY_OUTPUT = ("automobiles", "glass", "fertilizer")
+BY_OUTPUT = ("automobiles", "glass", "fertilizer", "wood")
 # A country's mines make no more than it uses, or this many times its real part of the world's if that is more. Once China's were held back,
 # the United States was given 43% of the world's lead to dig for its real 7%, and its people bought 8% less for it
 AT_MOST = 2.0

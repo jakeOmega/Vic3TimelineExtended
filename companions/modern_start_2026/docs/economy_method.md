@@ -55,6 +55,8 @@ countries, since the Congo is too poor in the plan to run more mines.
   chippers. The balance can't see why they would, as the older methods have more jobs. In a trial in the plan alone on December 31, 2026, food factories fell from 482 to 283 levels
   in the United States and 6% in the world, with 2% more groceries, and camps 27% in the world. Jobs moved by less than 1% in most countries, 1.4% in Spain and Poland for wood and
   2.4% for food.
+- **Wood** is cut where it really is, like chips and cars (`MADE`): `data/industry.csv` has the FAO's roundwood removals of 2025, for fuel and for industry, and 40% of
+  what a country uses is its own in any case. Left to choose, Canada bought all its wood abroad and opened without a logging camp.
 - **Town centers keep theirs.** The same trial gave them covered markets or arcades, and then arcades or malls. Each level sells more for the same staff, people don't
   buy enough more, and nobody else hires the rest: America's plan put 5 million on rice farms. They would have to want more services first, which is the main mod's
   `pop_needs`. National output is fixed in the plan, so the table can't show a gain in it:
