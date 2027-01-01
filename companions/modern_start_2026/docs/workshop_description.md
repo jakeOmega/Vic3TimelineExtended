@@ -50,11 +50,12 @@ Fifteen countries open with a briefing on where they stand: the United States, C
 The setup is historical but afterward is dynamic. After those stories the main mod's systems carry the game: the United Nations, climate change, nuclear weapons, banking, the space race and the rest.
 
 [h1]What to expect from an alpha[/h1]
-The longest test games ran to April 2027 without a crash, but the game's AI played them. Later years are untested from this start. Known problems:
+The longest test game ran to February 2031 and the others up to 16 months, but the game's AI played them all. Known problems:
 [list]
-[*]The world economy grows too fast in the first years, above all in the United States, China and Germany
-[*]Ukraine spends more on the war than its income and its partners' aid cover. In the AI's hands it runs out of loans and closes its air defenses within about 15 months
-[*]Rare earths, lead, sulfur and some other goods are short at the start, so their prices open high
+[*]The world economy grows a little too fast, about 7% in the first year
+[*]Ukraine spends more on the war than its income and its partners' aid cover, so its debt keeps growing
+[*]The smallest countries are much too poor, and some go bankrupt in the first year
+[*]Japan and Iraq open too small, and Taiwan too large
 [*]China's share of the world's emissions is too low
 [*]Most countries have no events of their own
 [/list]
