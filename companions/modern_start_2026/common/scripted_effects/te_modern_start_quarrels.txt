@@ -1,0 +1,70 @@
+﻿# The AI picks whom it would conquer by culture, and whom it opposes by who is the strongest neighbor, whatever the two think of each
+# other. In test games 30 to 37 that gave the same plans every time: Burkina Faso would conquer Niger, its ally, Russia Belarus,
+# Eswatini South Africa, Kenya Ethiopia. Myanmar and Malaysia became rivals in eight games of eight, and so did Pakistan and Iran.
+# So until 2036 an AI country's plan against another needs a quarrel (te_modern_start_has_quarrel_with_planner). India and Pakistan,
+# Israel and the Palestinians, or Kosovo and Serbia have one. No country is named, and a plan may form again once a quarrel does.
+# docs/ties_method.md
+
+# Any scope, on January 2 and 11 and monthly
+te_modern_start_drop_unfounded_plans = {
+	set_global_variable = { name = te_modern_start_plans_conquest value = 0 }
+	set_global_variable = { name = te_modern_start_plans_oppose value = 0 }
+	every_country = {
+		limit = {
+			is_player = no
+			is_revolutionary = no
+			is_secessionist = no
+		}
+		save_scope_as = te_modern_start_planner
+		every_country = {
+			limit = {
+				NOT = { this = scope:te_modern_start_planner }
+				save_temporary_scope_as = te_modern_start_planned_against
+				scope:te_modern_start_planner = {
+					OR = {
+						te_modern_start_plans_conquest = yes
+						has_secret_goal = { who = scope:te_modern_start_planned_against secret_goal = antagonize }
+					}
+				}
+				# An overlord's hold on its subject is no plan of this kind
+				NOT = { is_subject_of = scope:te_modern_start_planner }
+				te_modern_start_has_quarrel_with_planner = no
+			}
+			save_scope_as = te_modern_start_planned_against
+			if = {
+				limit = { scope:te_modern_start_planner = { te_modern_start_plans_conquest = yes } }
+				change_global_variable = { name = te_modern_start_plans_conquest add = 1 }
+				# A debug_log can't print a scope saved in the same effect, so each country names itself
+				debug_log = "TE_MODERN_START plan dropped against=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+				scope:te_modern_start_planner = { debug_log = "TE_MODERN_START plan dropped by=[THIS.GetCountry.GetTagName]" }
+			}
+			else = {
+				change_global_variable = { name = te_modern_start_plans_oppose add = 1 }
+			}
+			if = {
+				limit = { "relations(scope:te_modern_start_planner)" >= relations_threshold:cordial }
+				scope:te_modern_start_planner = {
+					set_secret_goal = { country = scope:te_modern_start_planned_against secret_goal = befriend }
+				}
+			}
+			else = {
+				scope:te_modern_start_planner = {
+					set_secret_goal = { country = scope:te_modern_start_planned_against secret_goal = none }
+				}
+			}
+		}
+	}
+	debug_log = "TE_MODERN_START plans dropped conquest=[GetGlobalVariable('te_modern_start_plans_conquest').GetValue|0] oppose=[GetGlobalVariable('te_modern_start_plans_oppose').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope, once, after April's pass: its count is what came back within a month. Without the rule some 57 plans of conquest
+# without a quarrel stood in every save of the thirty-seventh game
+te_modern_start_plans_check = {
+	if = {
+		limit = { global_var:te_modern_start_plans_conquest <= 15 }
+		debug_log = "TE_SELF_CHECK OK modern_start_plans (plans of conquest back within a month=[GetGlobalVariable('te_modern_start_plans_conquest').GetValue|0])"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_plans (the AI makes its plans of conquest anew within a month: [GetGlobalVariable('te_modern_start_plans_conquest').GetValue|0] came back, so dropping them monthly isn't enough; see docs/ties_method.md)"
+	}
+}
