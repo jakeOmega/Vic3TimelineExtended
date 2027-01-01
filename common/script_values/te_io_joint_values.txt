@@ -44,19 +44,16 @@ te_io_jp_gdp_half = {
 	value = gdp
 	multiply = 0.5
 }
-# What a member chose: 0 nothing, 1 its share, 2 double. An AI pays its share while it has money. The host of the collider or the
-# reactor pays double, a player too. Scope: country, with scope:te_io_o.
+# What a member chose: 0 nothing, 1 its share, 2 double. An AI pays what its debt leaves of its share (te_io_sa_means, which a
+# shared space agency asks too). The host of the collider or the reactor pays double, a player too. Scope: country, with scope:te_io_o.
 te_io_jp_level = {
 	value = 1
 	if = {
 		limit = { is_player = no }
+		value = te_io_sa_means
 		if = {
-			limit = { gold_reserves <= 0 }
-			value = 0
-		}
-		else_if = {
 			limit = { te_io_jp_hosts = yes }
-			value = 2
+			multiply = 2
 		}
 	}
 	else_if = {
