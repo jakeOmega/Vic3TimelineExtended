@@ -93,8 +93,6 @@ combat_unit_type_armored_infantry = {
 	group = combat_unit_group_infantry
 	max_manpower = 1000
 	supply_capacity = 100
-	# What a draft raises from Combined Arms on: from Guided Missiles conscripts can only be types with this mark.
-	conscript_peasant_levies = yes
 
 	upkeep_modifier = {
 		goods_input_small_arms_add = 4                        # Price:   60, Total cost:   240.0 (21.82%)
