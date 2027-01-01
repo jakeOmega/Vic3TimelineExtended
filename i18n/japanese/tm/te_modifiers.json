@@ -351,6 +351,30 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
  },
+ "country_enactment_success_chance_law_freedom_of_conscience_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_freedom_of_conscience').GetName]",
+  "ja": "[GetLawType('law_freedom_of_conscience').GetName]の[concept_enactment_success]確率"
+ },
+ "country_enactment_success_chance_law_freedom_of_conscience_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
+ },
+ "country_enactment_success_chance_law_humanitarian_regulations_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_humanitarian_regulations').GetName]",
+  "ja": "[GetLawType('law_humanitarian_regulations').GetName]の[concept_enactment_success]確率"
+ },
+ "country_enactment_success_chance_law_humanitarian_regulations_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
+ },
+ "country_enactment_success_chance_law_limited_war_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_limited_war').GetName]",
+  "ja": "[GetLawType('law_limited_war').GetName]の[concept_enactment_success]確率"
+ },
+ "country_enactment_success_chance_law_limited_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
+ },
  "country_enactment_success_chance_law_ministry_of_commerce_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_ministry_of_commerce').GetName]",
   "ja": "[GetLawType('law_ministry_of_commerce').GetName]の[concept_enactment_success]確率"
@@ -423,6 +447,14 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
  },
+ "country_enactment_success_chance_law_monarchy_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_monarchy').GetName]",
+  "ja": "[GetLawType('law_monarchy').GetName]の[concept_enactment_success]確率"
+ },
+ "country_enactment_success_chance_law_monarchy_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
+ },
  "country_enactment_success_chance_law_national_bank_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_national_bank').GetName]",
   "ja": "[GetLawType('law_national_bank').GetName]の[concept_enactment_success]確率"
@@ -431,11 +463,75 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
  },
+ "country_enactment_success_chance_law_parliamentary_republic_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_parliamentary_republic').GetName]",
+  "ja": "[GetLawType('law_parliamentary_republic').GetName]の[concept_enactment_success]確率"
+ },
+ "country_enactment_success_chance_law_parliamentary_republic_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
+ },
+ "country_enactment_success_chance_law_presidential_republic_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_presidential_republic').GetName]",
+  "ja": "[GetLawType('law_presidential_republic').GetName]の[concept_enactment_success]確率"
+ },
+ "country_enactment_success_chance_law_presidential_republic_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
+ },
+ "country_enactment_success_chance_law_religious_schools_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_religious_schools').GetName]",
+  "ja": "[GetLawType('law_religious_schools').GetName]の[concept_enactment_success]確率"
+ },
+ "country_enactment_success_chance_law_religious_schools_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
+ },
  "country_enactment_success_chance_law_slavery_banned_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_slavery_banned').GetName]",
   "ja": "[GetLawType('law_slavery_banned').GetName]の[concept_enactment_success]確率"
  },
  "country_enactment_success_chance_law_slavery_banned_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
+ },
+ "country_enactment_success_chance_law_state_religion_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_state_religion').GetName]",
+  "ja": "[GetLawType('law_state_religion').GetName]の[concept_enactment_success]確率"
+ },
+ "country_enactment_success_chance_law_state_religion_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
+ },
+ "country_enactment_success_chance_law_theocracy_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_theocracy').GetName]",
+  "ja": "[GetLawType('law_theocracy').GetName]の[concept_enactment_success]確率"
+ },
+ "country_enactment_success_chance_law_theocracy_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
+ },
+ "country_enactment_success_chance_law_total_separation_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_total_separation').GetName]",
+  "ja": "[GetLawType('law_total_separation').GetName]の[concept_enactment_success]確率"
+ },
+ "country_enactment_success_chance_law_total_separation_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
+ },
+ "country_enactment_success_chance_law_traditional_rules_of_war_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_traditional_rules_of_war').GetName]",
+  "ja": "[GetLawType('law_traditional_rules_of_war').GetName]の[concept_enactment_success]確率"
+ },
+ "country_enactment_success_chance_law_traditional_rules_of_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
+ },
+ "country_enactment_success_chance_law_war_crimes_forbidden_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_war_crimes_forbidden').GetName]",
+  "ja": "[GetLawType('law_war_crimes_forbidden').GetName]の[concept_enactment_success]確率"
+ },
+ "country_enactment_success_chance_law_war_crimes_forbidden_add_desc": {
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
  },
@@ -2187,6 +2283,14 @@
   "en": "The share of what the members of this country's Research Commons send it that is added to its weekly [concept_innovation] cap, beside the tenth the Commons adds itself.",
   "ja": "この国の研究コモンズの加盟国が送る分のうち、コモンズ自身が加える10分の1に加えて、この国の週ごとの[concept_innovation]上限に加算される割合。"
  },
+ "country_te_satellite_ceiling_add": {
+  "en": "Satellite Network Ceiling",
+  "ja": "衛星網の上限"
+ },
+ "country_te_satellite_ceiling_add_desc": {
+  "en": "How strong a [concept_te_satellite_network] can grow",
+  "ja": "[concept_te_satellite_network]がどれほどの戦力まで成長できるか"
+ },
  "country_te_soldiers_caste_acceptance_max_add": {
   "en": "Maximum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
   "ja": "$te_soldiers_caste$の[concept_social_class]の最大[concept_acceptance]"
@@ -2282,6 +2386,22 @@
  "country_te_spacers_class_caste_acceptance_min_add_desc": {
   "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class_caste$ [concept_social_class] won't be able to fall below",
   "ja": "$te_spacers_class_caste$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が下回れない[concept_acceptance]の値を示す閾値"
+ },
+ "country_te_war_reporting_add": {
+  "en": "War Reporting",
+  "ja": "戦争報道"
+ },
+ "country_te_war_reporting_add_desc": {
+  "en": "How much of a war our people see at home. The more they see, the more [concept_war_support] our raids on cities and our reprisals cost us, unless the enemy behaves worse. See [concept_te_war_reporting].",
+  "ja": "国民が国内でどれだけ戦争を目にするかを示します。目にするほど、敵のほうがひどい行いをしていない限り、都市への空襲と報復が[concept_war_support]をより多く失わせます。[concept_te_war_reporting]を参照してください。"
+ },
+ "country_te_war_reporting_mult": {
+  "en": "War Reporting",
+  "ja": "戦争報道"
+ },
+ "country_te_war_reporting_mult_desc": {
+  "en": "How much of what the cameras show of a war reaches the people at home. See [concept_te_war_reporting].",
+  "ja": "カメラが映し出す戦争のうち、どれだけが国内の人々に届くかを示します。[concept_te_war_reporting]を参照してください。"
  },
  "country_un_authority_target_add": {
   "en": "UN Authority Target",
@@ -2531,6 +2651,22 @@
   "en": "The amount of @electronic_components! $electronic_components$ consumed by buildings",
   "ja": "施設が消費する@electronic_components! $electronic_components$の量"
  },
+ "goods_input_engines_mult": {
+  "en": "@engines! $engines$ Input",
+  "ja": "@engines! $engines$投入"
+ },
+ "goods_input_engines_mult_desc": {
+  "en": "The amount of @engines! $engines$ consumed by buildings",
+  "ja": "施設が消費する@engines! $engines$の量"
+ },
+ "goods_input_explosives_mult": {
+  "en": "@explosives! $explosives$ Input",
+  "ja": "@explosives! $explosives$投入"
+ },
+ "goods_input_explosives_mult_desc": {
+  "en": "The amount of @explosives! $explosives$ consumed by buildings",
+  "ja": "施設が消費する@explosives! $explosives$の量"
+ },
  "goods_input_fertilizer_mult": {
   "en": "@fertilizer! $fertilizer$ Input",
   "ja": "@fertilizer! $fertilizer$投入"
@@ -2546,6 +2682,22 @@
  "goods_input_fine_art_add_desc": {
   "en": "The amount of @fine_art! $fine_art$ consumed by buildings",
   "ja": "施設が消費する@fine_art! $fine_art$の量"
+ },
+ "goods_input_fine_art_mult": {
+  "en": "@fine_art! $fine_art$ Input",
+  "ja": "@fine_art! $fine_art$投入"
+ },
+ "goods_input_fine_art_mult_desc": {
+  "en": "The amount of @fine_art! $fine_art$ consumed by buildings",
+  "ja": "施設が消費する@fine_art! $fine_art$の量"
+ },
+ "goods_input_glass_mult": {
+  "en": "@glass! $glass$ Input",
+  "ja": "@glass! $glass$投入"
+ },
+ "goods_input_glass_mult_desc": {
+  "en": "The amount of @glass! $glass$ consumed by buildings",
+  "ja": "施設が消費する@glass! $glass$の量"
  },
  "goods_input_gold_add": {
   "en": "@gold! $gold$ Input",
@@ -2594,6 +2746,14 @@
  "goods_input_launch_capacity_mult_desc": {
   "en": "The amount of @launch_capacity! $launch_capacity$ consumed by buildings",
   "ja": "施設が消費する@launch_capacity! $launch_capacity$の量"
+ },
+ "goods_input_lead_mult": {
+  "en": "@lead! $lead$ Input",
+  "ja": "@lead! $lead$投入"
+ },
+ "goods_input_lead_mult_desc": {
+  "en": "The amount of @lead! $lead$ consumed by buildings",
+  "ja": "施設が消費する@lead! $lead$の量"
  },
  "goods_input_luxury_clothes_add": {
   "en": "@luxury_clothes! $luxury_clothes$ Input",
@@ -2659,6 +2819,30 @@
   "en": "The amount of @services! $services$ consumed by buildings",
   "ja": "施設が消費する@services! $services$の量"
  },
+ "goods_input_services_mult": {
+  "en": "@services! $services$ Input",
+  "ja": "@services! $services$投入"
+ },
+ "goods_input_services_mult_desc": {
+  "en": "The amount of @services! $services$ consumed by buildings",
+  "ja": "施設が消費する@services! $services$の量"
+ },
+ "goods_input_steel_mult": {
+  "en": "@steel! $steel$ Input",
+  "ja": "@steel! $steel$投入"
+ },
+ "goods_input_steel_mult_desc": {
+  "en": "The amount of @steel! $steel$ consumed by buildings",
+  "ja": "施設が消費する@steel! $steel$の量"
+ },
+ "goods_input_sulfur_mult": {
+  "en": "@sulfur! $sulfur$ Input",
+  "ja": "@sulfur! $sulfur$投入"
+ },
+ "goods_input_sulfur_mult_desc": {
+  "en": "The amount of @sulfur! $sulfur$ consumed by buildings",
+  "ja": "施設が消費する@sulfur! $sulfur$の量"
+ },
  "goods_input_tea_add": {
   "en": "@tea! $tea$ Input",
   "ja": "@tea! $tea$投入"
@@ -2682,6 +2866,14 @@
  "goods_input_telephones_mult_desc": {
   "en": "The amount of @telephones! $telephones$ consumed by buildings",
   "ja": "施設が消費する@telephones! $telephones$の量"
+ },
+ "goods_input_tools_mult": {
+  "en": "@tools! $tools$ Input",
+  "ja": "@tools! $tools$投入"
+ },
+ "goods_input_tools_mult_desc": {
+  "en": "The amount of @tools! $tools$ consumed by buildings",
+  "ja": "施設が消費する@tools! $tools$の量"
  },
  "goods_input_wood_mult": {
   "en": "@wood! $wood$ Input",
@@ -6639,6 +6831,14 @@
   "en": "Low-orbit debris this state's ground lasers clear each month, while its owner controls the state and is at war with no one",
   "ja": "この州の地上レーザーが毎月除去する低軌道のデブリ。所有国が州を支配しており、どの国とも交戦していない間"
  },
+ "state_people_taught_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]People Taught[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]教育を受けた人々[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_people_taught_add_desc": {
+  "en": "How many people this teaches to twice their skill. The census counts them against everyone in the state, so a [GetBuildingType('building_university').GetName] does far more for a small state than for a crowded one. Each further level adds a little less. This takes the place of the same building's Qualifications bonus when the census works out Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "この施設が技能を2倍にする形で教える人数です。国勢調査は州の全住民に対する割合で数えるため、[GetBuildingType('building_university').GetName]は人口の多い州より小さな州でずっと大きな効果があります。レベルを上げるごとの追加効果は少しずつ小さくなります。国勢調査が人口統計タブで技能を算出する場合、これは同じ施設の資格ボーナスに代わるものです。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "state_pollution_generation_mult": {
   "en": "Generated [concept_pollution_system]",
   "ja": "生成される[concept_pollution_system]"
@@ -7022,6 +7222,30 @@
  "state_te_aw_base_add_desc": {
   "en": "How many [concept_te_aw_wing] this state's $building_air_base$ can supply. The goods its methods list keep one wing standing by. Wings that form or raid buy more.",
   "ja": "この州の$building_air_base$が補給できる[concept_te_aw_wing]の数です。方式に記載された商品で、待機中の航空団1個を維持します。編成中または空襲中の航空団は、より多く購入します。"
+ },
+ "state_te_aw_ground_add": {
+  "en": "Ground Air Defense",
+  "ja": "地上防空"
+ },
+ "state_te_aw_ground_add_desc": {
+  "en": "What this state's missile batteries add to the country's defense against [concept_te_aw_campaign], beside the 0.4 each level of a $building_military_base$ gives. A country's batteries count for at most 24.",
+  "ja": "この州のミサイル砲台が、$building_military_base$の各階層がもたらす0.4に加えて、国の[concept_te_aw_campaign]に対する防衛に加える分です。国の砲台は合計で最大24まで数えられます。"
+ },
+ "state_te_plutonium_add": {
+  "en": "Plutonium Made a Year",
+  "ja": "プルトニウム年間生産量"
+ },
+ "state_te_plutonium_add_desc": {
+  "en": "How many first-generation warheads this state's $building_te_plutonium_works$ can make plutonium for in a year",
+  "ja": "この州の$building_te_plutonium_works$が1年に生産できる、第一世代の弾頭の数に相当するプルトニウムの量"
+ },
+ "state_te_renewable_power_add": {
+  "en": "Renewable Electricity Made",
+  "ja": "再生可能電力の発電量"
+ },
+ "state_te_renewable_power_add_desc": {
+  "en": "How much @electricity! $electricity$ this state's $building_renewable_energy_plant$s make each week. Renewable Investment pays them 10% of its value.",
+  "ja": "この州の$building_renewable_energy_plant$が毎週生み出す@electricity! $electricity$の量です。再生可能エネルギー投資は、その価値の10%を支払います。"
  },
  "state_te_resistance_add": {
   "en": "[concept_te_resistance] under Occupation",

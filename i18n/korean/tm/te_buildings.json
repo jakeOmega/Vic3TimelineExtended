@@ -2715,6 +2715,22 @@
   "en": "The Tata Iron and Steel Company works at Jamshedpur, India's first integrated steel plant and symbol of indigenous industrialization.",
   "ko": "잠셰드푸르에 있는 타타 제철 회사의 공장으로, 인도 최초의 일관 제철소이자 토착 산업화의 상징입니다."
  },
+ "building_te_plutonium_works": {
+  "en": "Plutonium Works",
+  "ko": "플루토늄 공장"
+ },
+ "building_te_plutonium_works_desc": {
+  "en": "Reactors that turn uranium into plutonium, and the plant that separates it out. Every nuclear warhead is made from this plutonium, and old warheads need a little of it each year. The works sell nothing, and buy less when the plutonium store is full.",
+  "ko": "우라늄을 플루토늄으로 바꾸는 원자로와 그 플루토늄을 분리하는 시설입니다. 모든 핵탄두는 이 플루토늄으로 만들며, 오래된 핵탄두에는 해마다 소량이 더 필요합니다. 공장은 아무것도 팔지 않으며, 플루토늄 저장고가 가득 차면 구매를 줄입니다."
+ },
+ "building_te_seat_of_government": {
+  "en": "Seat of Government",
+  "ko": "정부 청사"
+ },
+ "building_te_seat_of_government_desc": {
+  "en": "The offices of the national government, in the capital of every country. It buys the goods that the state's own programs use, such as the @fine_art! $fine_art$ for cultural programs and the @steel! $steel$, @oil! $oil$, @explosives! $explosives$ and @electronic_components! $electronic_components$ for a nuclear deterrent. A nuclear weapons program takes more @steel! $steel$, with @engines! $engines$, @tools! $tools$ and @electricity! $electricity$. Aerosol Injection takes @sulfur! $sulfur$, @oil! $oil$, @aeroplanes! $aeroplanes$ and @engines! $engines$. Building for a world event takes @steel! $steel$, @glass! $glass$, @services! $services$ and @fine_art! $fine_art$. It can't be built or demolished, and it follows the capital when that moves.",
+  "ko": "모든 국가의 수도에 있는 중앙 정부의 청사입니다. 문화 사업에 쓸 @fine_art! $fine_art$, 핵 억지력에 쓸 @steel! $steel$, @oil! $oil$, @explosives! $explosives$, @electronic_components! $electronic_components$처럼 국가가 직접 벌이는 사업에 필요한 상품을 구매합니다. 핵무기 계획에는 @steel! $steel$(이)가 더 많이 들고, @engines! $engines$, @tools! $tools$, @electricity! $electricity$도 듭니다. 에어로졸 주입에는 @sulfur! $sulfur$, @oil! $oil$, @aeroplanes! $aeroplanes$, @engines! $engines$(이)가 듭니다. 세계 행사를 위한 건설에는 @steel! $steel$, @glass! $glass$, @services! $services$, @fine_art! $fine_art$(이)가 듭니다. 건설하거나 철거할 수 없으며, 수도를 옮기면 함께 옮겨집니다."
+ },
  "building_tencent_seafront_towers": {
   "en": "Tencent Seafront Towers",
   "ko": "텐센트 시프런트 타워"

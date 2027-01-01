@@ -351,6 +351,30 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
  },
+ "country_enactment_success_chance_law_freedom_of_conscience_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_freedom_of_conscience').GetName]",
+  "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_freedom_of_conscience').GetName]"
+ },
+ "country_enactment_success_chance_law_freedom_of_conscience_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
+ },
+ "country_enactment_success_chance_law_humanitarian_regulations_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_humanitarian_regulations').GetName]",
+  "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_humanitarian_regulations').GetName]"
+ },
+ "country_enactment_success_chance_law_humanitarian_regulations_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
+ },
+ "country_enactment_success_chance_law_limited_war_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_limited_war').GetName]",
+  "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_limited_war').GetName]"
+ },
+ "country_enactment_success_chance_law_limited_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
+ },
  "country_enactment_success_chance_law_ministry_of_commerce_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_ministry_of_commerce').GetName]",
   "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_ministry_of_commerce').GetName]"
@@ -423,6 +447,14 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
  },
+ "country_enactment_success_chance_law_monarchy_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_monarchy').GetName]",
+  "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_monarchy').GetName]"
+ },
+ "country_enactment_success_chance_law_monarchy_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
+ },
  "country_enactment_success_chance_law_national_bank_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_national_bank').GetName]",
   "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_national_bank').GetName]"
@@ -431,11 +463,75 @@
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
  },
+ "country_enactment_success_chance_law_parliamentary_republic_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_parliamentary_republic').GetName]",
+  "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_parliamentary_republic').GetName]"
+ },
+ "country_enactment_success_chance_law_parliamentary_republic_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
+ },
+ "country_enactment_success_chance_law_presidential_republic_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_presidential_republic').GetName]",
+  "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_presidential_republic').GetName]"
+ },
+ "country_enactment_success_chance_law_presidential_republic_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
+ },
+ "country_enactment_success_chance_law_religious_schools_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_religious_schools').GetName]",
+  "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_religious_schools').GetName]"
+ },
+ "country_enactment_success_chance_law_religious_schools_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
+ },
  "country_enactment_success_chance_law_slavery_banned_add": {
   "en": "[concept_enactment_success] chance for [GetLawType('law_slavery_banned').GetName]",
   "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_slavery_banned').GetName]"
  },
  "country_enactment_success_chance_law_slavery_banned_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
+ },
+ "country_enactment_success_chance_law_state_religion_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_state_religion').GetName]",
+  "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_state_religion').GetName]"
+ },
+ "country_enactment_success_chance_law_state_religion_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
+ },
+ "country_enactment_success_chance_law_theocracy_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_theocracy').GetName]",
+  "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_theocracy').GetName]"
+ },
+ "country_enactment_success_chance_law_theocracy_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
+ },
+ "country_enactment_success_chance_law_total_separation_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_total_separation').GetName]",
+  "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_total_separation').GetName]"
+ },
+ "country_enactment_success_chance_law_total_separation_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
+ },
+ "country_enactment_success_chance_law_traditional_rules_of_war_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_traditional_rules_of_war').GetName]",
+  "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_traditional_rules_of_war').GetName]"
+ },
+ "country_enactment_success_chance_law_traditional_rules_of_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
+ },
+ "country_enactment_success_chance_law_war_crimes_forbidden_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_war_crimes_forbidden').GetName]",
+  "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_war_crimes_forbidden').GetName]"
+ },
+ "country_enactment_success_chance_law_war_crimes_forbidden_add_desc": {
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
  },
@@ -2187,6 +2283,14 @@
   "en": "The share of what the members of this country's Research Commons send it that is added to its weekly [concept_innovation] cap, beside the tenth the Commons adds itself.",
   "ru": "Доля того, что члены Научного содружества этой страны отправляют ей, которая добавляется к её пределу еженедельных [Concept('concept_innovation','инноваций')], помимо десятой части, которую добавляет само Содружество."
  },
+ "country_te_satellite_ceiling_add": {
+  "en": "Satellite Network Ceiling",
+  "ru": "Предел спутниковой сети"
+ },
+ "country_te_satellite_ceiling_add_desc": {
+  "en": "How strong a [concept_te_satellite_network] can grow",
+  "ru": "Насколько сильной может стать [concept_te_satellite_network|l]"
+ },
  "country_te_soldiers_caste_acceptance_max_add": {
   "en": "Maximum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
   "ru": "Максимальная [Concept('concept_acceptance','терпимость')] для [Concept('concept_social_class','социального слоя')] «$te_soldiers_caste$»"
@@ -2282,6 +2386,22 @@
  "country_te_spacers_class_caste_acceptance_min_add_desc": {
   "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class_caste$ [concept_social_class] won't be able to fall below",
   "ru": "Порог, описывающий значение [Concept('concept_acceptance','терпимости')], ниже которого [Concept('concept_pop', '$concept_pops|q$')|l] из [Concept('concept_social_class','социального слоя')] «$te_spacers_class_caste$» не смогут опуститься"
+ },
+ "country_te_war_reporting_add": {
+  "en": "War Reporting",
+  "ru": "Военные репортажи"
+ },
+ "country_te_war_reporting_add_desc": {
+  "en": "How much of a war our people see at home. The more they see, the more [concept_war_support] our raids on cities and our reprisals cost us, unless the enemy behaves worse. See [concept_te_war_reporting].",
+  "ru": "Сколько из происходящего на войне наш народ видит дома. Чем больше он видит, тем больше [Concept('concept_war_support','воинственности')] стоят нам налёты на города и репрессии, если только враг не ведёт себя хуже. См. [concept_te_war_reporting|l]."
+ },
+ "country_te_war_reporting_mult": {
+  "en": "War Reporting",
+  "ru": "Военные репортажи"
+ },
+ "country_te_war_reporting_mult_desc": {
+  "en": "How much of what the cameras show of a war reaches the people at home. See [concept_te_war_reporting].",
+  "ru": "Какая доля того, что камеры показывают о войне, доходит до людей дома. См. [concept_te_war_reporting|l]."
  },
  "country_un_authority_target_add": {
   "en": "UN Authority Target",
@@ -2531,6 +2651,22 @@
   "en": "The amount of @electronic_components! $electronic_components$ consumed by buildings",
   "ru": "Количество @electronic_components! $electronic_components$, потребляемое зданиями"
  },
+ "goods_input_engines_mult": {
+  "en": "@engines! $engines$ Input",
+  "ru": "@engines! $engines$: расход"
+ },
+ "goods_input_engines_mult_desc": {
+  "en": "The amount of @engines! $engines$ consumed by buildings",
+  "ru": "Количество @engines! $engines$, потребляемое зданиями"
+ },
+ "goods_input_explosives_mult": {
+  "en": "@explosives! $explosives$ Input",
+  "ru": "@explosives! $explosives$: расход"
+ },
+ "goods_input_explosives_mult_desc": {
+  "en": "The amount of @explosives! $explosives$ consumed by buildings",
+  "ru": "Количество @explosives! $explosives$, потребляемое зданиями"
+ },
  "goods_input_fertilizer_mult": {
   "en": "@fertilizer! $fertilizer$ Input",
   "ru": "@fertilizer! $fertilizer$: расход"
@@ -2546,6 +2682,22 @@
  "goods_input_fine_art_add_desc": {
   "en": "The amount of @fine_art! $fine_art$ consumed by buildings",
   "ru": "Количество @fine_art! $fine_art$, потребляемое зданиями"
+ },
+ "goods_input_fine_art_mult": {
+  "en": "@fine_art! $fine_art$ Input",
+  "ru": "@fine_art! $fine_art$: расход"
+ },
+ "goods_input_fine_art_mult_desc": {
+  "en": "The amount of @fine_art! $fine_art$ consumed by buildings",
+  "ru": "Количество @fine_art! $fine_art$, потребляемое зданиями"
+ },
+ "goods_input_glass_mult": {
+  "en": "@glass! $glass$ Input",
+  "ru": "@glass! $glass$: расход"
+ },
+ "goods_input_glass_mult_desc": {
+  "en": "The amount of @glass! $glass$ consumed by buildings",
+  "ru": "Количество, потребляемое зданиями: @glass! $glass$"
  },
  "goods_input_gold_add": {
   "en": "@gold! $gold$ Input",
@@ -2594,6 +2746,14 @@
  "goods_input_launch_capacity_mult_desc": {
   "en": "The amount of @launch_capacity! $launch_capacity$ consumed by buildings",
   "ru": "Количество @launch_capacity! $launch_capacity$, потребляемое зданиями"
+ },
+ "goods_input_lead_mult": {
+  "en": "@lead! $lead$ Input",
+  "ru": "@lead! $lead$: расход"
+ },
+ "goods_input_lead_mult_desc": {
+  "en": "The amount of @lead! $lead$ consumed by buildings",
+  "ru": "Количество, потребляемое зданиями: @lead! $lead$"
  },
  "goods_input_luxury_clothes_add": {
   "en": "@luxury_clothes! $luxury_clothes$ Input",
@@ -2659,6 +2819,30 @@
   "en": "The amount of @services! $services$ consumed by buildings",
   "ru": "Количество @services! $services$, потребляемое зданиями"
  },
+ "goods_input_services_mult": {
+  "en": "@services! $services$ Input",
+  "ru": "@services! $services$: расход"
+ },
+ "goods_input_services_mult_desc": {
+  "en": "The amount of @services! $services$ consumed by buildings",
+  "ru": "Количество @services! $services$, потребляемое зданиями"
+ },
+ "goods_input_steel_mult": {
+  "en": "@steel! $steel$ Input",
+  "ru": "@steel! $steel$: расход"
+ },
+ "goods_input_steel_mult_desc": {
+  "en": "The amount of @steel! $steel$ consumed by buildings",
+  "ru": "Количество @steel! $steel$, потребляемое зданиями"
+ },
+ "goods_input_sulfur_mult": {
+  "en": "@sulfur! $sulfur$ Input",
+  "ru": "@sulfur! $sulfur$: расход"
+ },
+ "goods_input_sulfur_mult_desc": {
+  "en": "The amount of @sulfur! $sulfur$ consumed by buildings",
+  "ru": "Количество, потребляемое зданиями: @sulfur! $sulfur$"
+ },
  "goods_input_tea_add": {
   "en": "@tea! $tea$ Input",
   "ru": "@tea! $tea$: расход"
@@ -2682,6 +2866,14 @@
  "goods_input_telephones_mult_desc": {
   "en": "The amount of @telephones! $telephones$ consumed by buildings",
   "ru": "Количество, потребляемое зданиями: @telephones! $telephones$"
+ },
+ "goods_input_tools_mult": {
+  "en": "@tools! $tools$ Input",
+  "ru": "@tools! $tools$: расход"
+ },
+ "goods_input_tools_mult_desc": {
+  "en": "The amount of @tools! $tools$ consumed by buildings",
+  "ru": "Количество @tools! $tools$, потребляемое зданиями"
  },
  "goods_input_wood_mult": {
   "en": "@wood! $wood$ Input",
@@ -6639,6 +6831,14 @@
   "en": "Low-orbit debris this state's ground lasers clear each month, while its owner controls the state and is at war with no one",
   "ru": "Мусор на низкой орбите, который наземные лазеры этой области убирают каждый месяц, пока владелец контролирует область и ни с кем не воюет"
  },
+ "state_people_taught_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]People Taught[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ru": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Обучено людей[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_people_taught_add_desc": {
+  "en": "How many people this teaches to twice their skill. The census counts them against everyone in the state, so a [GetBuildingType('building_university').GetName] does far more for a small state than for a crowded one. Each further level adds a little less. This takes the place of the same building's Qualifications bonus when the census works out Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Сколько людей это здание обучает до удвоенного навыка. Перепись соотносит их со всеми жителями области, поэтому [GetBuildingType('building_university').GetName] дают малой области гораздо больше, чем людной. Каждый следующий уровень добавляет чуть меньше. Это заменяет бонус квалификации того же здания, когда перепись рассчитывает «Навыки» на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "state_pollution_generation_mult": {
   "en": "Generated [concept_pollution_system]",
   "ru": "Порождаемое [concept_pollution_system|l]"
@@ -7022,6 +7222,30 @@
  "state_te_aw_base_add_desc": {
   "en": "How many [concept_te_aw_wing] this state's $building_air_base$ can supply. The goods its methods list keep one wing standing by. Wings that form or raid buy more.",
   "ru": "Сколько [Concept('concept_te_aw_wing','авиакрыльев')] может снабжать $building_air_base$ этой области. Товары из списка его методов содержат одно крыло в ожидании. Крылья, которые формируются или совершают налёты, закупают больше."
+ },
+ "state_te_aw_ground_add": {
+  "en": "Ground Air Defense",
+  "ru": "Наземная ПВО"
+ },
+ "state_te_aw_ground_add_desc": {
+  "en": "What this state's missile batteries add to the country's defense against [concept_te_aw_campaign], beside the 0.4 each level of a $building_military_base$ gives. A country's batteries count for at most 24.",
+  "ru": "Сколько ракетные батареи этой области добавляют к обороне страны против [Concept('concept_te_aw_campaign','кампаний бомбардировок')] сверх 0,4, которые даёт каждый уровень здания «$building_military_base$». Батареи страны учитываются не более чем на 24."
+ },
+ "state_te_plutonium_add": {
+  "en": "Plutonium Made a Year",
+  "ru": "Производство плутония в год"
+ },
+ "state_te_plutonium_add_desc": {
+  "en": "How many first-generation warheads this state's $building_te_plutonium_works$ can make plutonium for in a year",
+  "ru": "Для скольких боеголовок первого поколения здание «$building_te_plutonium_works$» в этой области может производить плутоний за год"
+ },
+ "state_te_renewable_power_add": {
+  "en": "Renewable Electricity Made",
+  "ru": "Выработка возобновляемой электроэнергии"
+ },
+ "state_te_renewable_power_add_desc": {
+  "en": "How much @electricity! $electricity$ this state's $building_renewable_energy_plant$s make each week. Renewable Investment pays them 10% of its value.",
+  "ru": "Сколько @electricity! $electricity$ вырабатывают еженедельно здания «$building_renewable_energy_plant$» этой области. Инвестиции в возобновляемую энергетику платят им 10% его стоимости."
  },
  "state_te_resistance_add": {
   "en": "[concept_te_resistance] under Occupation",
