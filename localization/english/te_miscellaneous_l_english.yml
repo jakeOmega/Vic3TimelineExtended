@@ -17012,7 +17012,7 @@
  te_occ_cooperates_modifier:0 "Working With the Occupier"
  te_occ_course_lock_tt:0 "The course has not changed in the last #v [GetPlayer.MakeScope.ScriptValue('te_occ_course_days')|0]#! days"
  te_occ_duty_modifier:0 "Occupation Government"
- te_occ_hold_button_tt:0 "We neither take from the country nor give to it. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, less as Consent rises and half as much again if the country obstructs us."
+ te_occ_hold_button_tt:0 "We neither take from the country nor give to it. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, less as Consent rises. If the country obstructs us, it costs #R 50%#! more."
  te_occ_land_bar_name:0 "Consent"
  te_occ_lapsed_tt:0 "Things have changed since the question was put to us, so nothing comes of this."
  te_occ_leave_button_tt:0 "The occupation ends today. What it leaves behind depends on how far the new government has taken root."
