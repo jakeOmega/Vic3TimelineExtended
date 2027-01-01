@@ -91,6 +91,7 @@ types te_alert_clicks {
 		te_alert_click_ch_picker = {}
 		te_alert_click_ch_softpower = {}
 		te_alert_click_organizations = {}
+		te_alert_click_berlin_conference = {}
 		### END MOD ###
 	}
 

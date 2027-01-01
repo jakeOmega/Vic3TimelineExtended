@@ -3878,6 +3878,7 @@
  te_bc_failed_modifier_desc:0 "We called the powers together and they left without signing."
  te_bc_gain:0 "We gain it"
  te_bc_host_modifier_desc:0 "The powers settled Africa at our table."
+ te_bc_how:0 "How It Works"
  te_bc_keep:0 "Keep: 1 Claim"
  te_bc_kept:0 "Kept"
  te_bc_leads:0 "$te_bc_case_a$"

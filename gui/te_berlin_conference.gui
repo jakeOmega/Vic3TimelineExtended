@@ -2199,7 +2199,7 @@ types te_berlin_conference_types
 					size = { 1576 34 }
 					textbox = {
 						position = { 0 5 }
-						size = { 1500 22 }
+						size = { 1380 22 }
 						align = left|nobaseline
 						using = te_nation_fontsize_row
 						fontsize_min = 13
@@ -2207,8 +2207,17 @@ types te_berlin_conference_types
 						text = "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_bc_v_phase'), '(CFixedPoint)3' ), 'te_bc_sub_after', SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_bc_v_phase'), '(CFixedPoint)2' ), 'te_bc_sub_bargain', 'te_bc_sub_none' ) )]"
 					}
 
-					te_help_button = {
+					### A hover, not a Help page: te_popup holds one popup, so a page would close this window.
+					textbox = {
+						position = { 1400 5 }
+						size = { 176 22 }
+						align = right|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						elide = right
+						default_format = "#tooltippable"
 						tooltip = "te_bc_how_tt"
+						text = "te_bc_how"
 					}
 				}
 				flowcontainer = {
