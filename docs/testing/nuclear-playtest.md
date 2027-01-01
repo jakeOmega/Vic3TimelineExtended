@@ -97,7 +97,7 @@ From a taboo of 30 the AI strikes an enemy able to answer first only to disarm i
 
 ## The AI's fear of nuclear war (2027-01-01)
 
-151. **Who still fights a nuclear power.** In a long observer run, each `TE_NUCLEAR: type=armed_war` line names a country believed armed entering a war with another on the far side. Most should be bound by a pact, a subject or their own land; a handful a century. Read also that nuclear powers still join for their allies, and that no play against one ends with both sides deserted. None of this shows in play: an AI that stays out leaves no trace.
+152. **Who still fights a nuclear power.** In a long observer run, each `TE_NUCLEAR: type=armed_war` line names a country believed armed entering a war with another on the far side. Most should be bound by a pact, a subject or their own land; a handful a century. Read also that nuclear powers still join for their allies, and that no play against one ends with both sides deserted. None of this shows in play: an AI that stays out leaves no trace.
 
 ## Self-checks
 
