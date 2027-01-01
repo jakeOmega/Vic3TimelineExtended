@@ -10,6 +10,29 @@ From 2027 the main mod's census steers each state toward the share really at wor
 test game (January 2026 to February 2031) workers grew by 51%, jobs by 6%. By 2031, 22% of the world's workers had no work, and America's peasants had gone from 12% to
 35% of its people. The 1946 start met the same thing, at 25 to 34, and opens at 30 instead.
 
+## Is it automation?
+
+No, not in the long test game (February 2026 to January 2031). Asked because machines taking over work could have been a good reason for the missing jobs.
+
+| Million | World | United States | China | India | Nigeria |
+|---|---|---|---|---|---|
+| More workers | +1,052 | +58 | +188 | +220 | +28 |
+| of them from a higher share of people counted as workers | +972 | +42 | +172 | +205 | +24 |
+| Jobs outside subsistence farms | +57 | +8.9 | +2.1 | +16.8 | +0.5 |
+| of them from methods that need more or fewer people | -5 | +0.9 | +1.8 | -0.6 | 0.0 |
+| Without work in 2031 | 681 | 3 | 113 | 157 | 20 |
+
+- **Methods cost about 5 million jobs**, most of them in medicines. Town centers and power plants took on more people per level.
+- **Robotic and AI-run methods hardly spread.** They ran in 3.5% of the levels that can have them (weighted by GDP) in 2026 and 4.6% in 2031. America went from 4.6% to 7.3%, mostly new aircraft
+  works. China stayed at 2.6%. India, Nigeria, Brazil and Indonesia don't have the technology, and a quarter to a third of India's, Brazil's and Indonesia's workers are idle.
+- **It is the laborers.** 596 of the 681 million are laborers, more than half of all laborers; engineers, machinists and clerks are at 12 to 15%. New workers start there when farms are full. That alone
+  wouldn't rule automation out; the methods and the countries do.
+- **Jobs never created** are harder to pin down. If output per job had stayed as in 2026, the same output would have needed about 280 million more. That counts companies' bonuses, booms and
+  larger sites as well as methods, so it is the most that productivity of any kind can explain, and under a third of the extra workers.
+
+**This change doesn't hide automation.** It touches only how many people look for work. A method that needs fewer people still cuts jobs, and those workers
+still go idle. The main mod's Displaced Workers also counts a switch by the unemployment around it, so with a fifth of the world idle from the start's own mismatch, every switch would look worse than it is.
+
 ## What it does
 
 `common/script_values/zz_te_modern_start_workforce.txt` gives this start its own `te_demog_wf_target`: the main mod's, times 0.61. That is 25 over 41, the
