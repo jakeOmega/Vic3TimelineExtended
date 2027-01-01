@@ -174,6 +174,12 @@ class ColdWarTest(unittest.TestCase):
         asked = set(re.findall(r"te_ecw_korea_ask_brigade = \{ TAG = (\w+)", self.body("te_ecw_korea_war_month")))
         self.assertEqual(asked - told, set(re.findall(heard, brigades)))
 
+    def test_whoever_hears_how_greece_and_berlin_ended_heard_them_begin(self):
+        """Except those who are asked what to do about it, `asked`."""
+        for begins, ends, event, start, asked in (("te_ecw_begin_greek_war", "te_ecw_greek_news", 11, 31, {"USA", "YUG"}), ("te_ecw_lay_blockade", "te_ecw_end_blockade", 27, 32, {"USA", "RUS"})):
+            told = set(re.findall(rf"te_ls_tell = \{{ TAG = (\w+) EVENT = te_ls_told\.{start} ", self.body(begins)))
+            self.assertEqual(told | asked, set(re.findall(rf"c:(\w+) \?= \{{ trigger_event = \{{ id = te_ecw\.{event} ", self.body(ends))))
+
     def test_the_soviet_zones_get_a_planned_economy(self):
         """A subject without one, under an overlord with one, gains 1 liberty desire a week: North Korea fought the Soviet Union over it."""
         zone = re.search(r"^te_ecw_zone_without_a_plan = \{(.*?)^\}", self.all, re.M | re.S)[1]

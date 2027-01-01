@@ -144,6 +144,9 @@ te_ecw_begin_greek_war = {
 	set_global_variable = { name = te_ecw_front value = $FRONT$ }
 	set_global_variable = { name = te_ecw_greek_months value = 0 }
 	te_ecw_add_entry = { JE = je_te_ecw_greek_war }
+	# They hear how it ends (te_ecw_greek_news). Belgrade is asked for arms (te_ecw.4) and Washington for money (te_ecw.6)
+	te_ls_tell = { TAG = RUS EVENT = te_ls_told.31 WHAT = moscow }
+	te_ls_tell = { TAG = GBR EVENT = te_ls_told.31 WHAT = news }
 }
 
 # Any scope. The result ends Greece's entry, so it is set before the news goes out. 0 leaves none
@@ -522,6 +525,9 @@ te_ecw_lay_blockade = {
 	set_global_variable = { name = te_ecw_berlin value = 45 }
 	set_global_variable = { name = te_ecw_answer_due days = 75 }
 	c:RUS ?= { te_ecw_add_entry = { JE = je_te_ecw_blockade } }
+	# They hear how it ends, and Britain is asked about the airlift (te_ecw.22) only if there is one
+	te_ls_tell = { TAG = GBR EVENT = te_ls_told.32 WHAT = news }
+	te_ls_tell = { TAG = FRA EVENT = te_ls_told.32 WHAT = news }
 }
 
 # Scope: the United States

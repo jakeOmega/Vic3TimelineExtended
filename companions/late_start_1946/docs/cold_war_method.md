@@ -67,6 +67,9 @@ them and have no event of their own.
 
 ## The figures
 
+**Who hears of it.** Moscow and London are told when the war in Greece begins (`te_ls_told.31`), London and Paris when Berlin is cut
+off (`te_ls_told.32`), since all of them hear how it ends (`.11`, `.27`).
+
 **Greece.** The government's hold starts at 50 and moves each month by -1, +1.5 for Britain, +4 for America (+6 after a
 year), +1 if Greece pays alone, -1.5 for Yugoslav arms and -0.5 each for Albanian and Bulgarian, and +2 when none of the
 three sends any, so that a cut-off war runs down. After
