@@ -705,6 +705,8 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   the points so far: India once, about June 1947, and none for a colony that is still Britain's or for one that Britain never held.
 - **Suez** (July 1956 to November 1956, `TE_LATE_START Suez:` lines). Do Egypt, France, Israel and Britain decide in that order, and do Britain and France
   carry `te_late_start_after_suez` a year later, at 19 and 9? As Britain, `event te_meaf46.46` needs `set_global_variable = { name = te_meaf46_suez value = 1 }` first.
+  Since January 1, 2027 each of Egypt's answers logs a line, also where Britain left in 1946 (`te_meaf46_left_in_1946`): the canal should still be
+  taken about 8 times in 10 then, and Britain land about every other time.
 - **Little-known laws** (`TE_ANNALS` lines, a player's country only). As Denmark, `event te_annals46.6` needs `set_global_variable = { name = te_annals46_greenland value = 1 }` first. Lease: does
   the treaty of 20 years stand, and is the Greenland money paid by both sides? Sell: does Greenland change hands with no war or claim left? If you let the Faroe Islands go, do they keep a market and food?
 - **Little-known laws, the cap and the long waits.** As Denmark from the start, no third one by 1956 (`te_annals_count` stays at 2). As Britain, clearing all of it in January 1947: does
