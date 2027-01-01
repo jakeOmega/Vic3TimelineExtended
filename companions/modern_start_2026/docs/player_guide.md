@@ -63,8 +63,9 @@ nobody disputes.
 ### The wars
 
 Two wars are being fought as the campaign opens: Russia against Ukraine, and Sudan's government against the Rapid Support Forces.
-Their armies start at the front. For the first two years both sides hold their ground better than usual and an AI at war there doesn't
-lose heart, so neither war should be over in months. Russia and Ukraine have called up their men already, and can't call a General Mobilization before 2031. In every war of this start, battles kill far fewer people than in 1836, and a war goal takes
+Their armies start at the front. Sudan's two sides hold their ground better than usual until peace or drones of their own. An AI in either war doesn't lose heart
+while it has a cause to fight: from 2028 that ends when half its country is lost, or when Russia can't pay. So neither war should be over in months. Russia and Ukraine have
+called up their men already, and can't call a General Mobilization until their war ends. In every war of this start, battles kill far fewer people than in 1836, and a war goal takes
 about two years of holding the land to be enforced instead of 20 weeks.
 
 Every navy opens with enough supply ships for its fleets to put to sea at once, the United States with 4,100. An army overseas needs far
@@ -141,6 +142,8 @@ The game shows a smaller share while you lack earlier technologies in the same c
 ### Money, climate and space
 
 - Inflation, interest rates, currency pegs and public debts are those of the day. Many rich countries open deep in debt.
+- The 23 currencies tied to the euro can leave it at any time without a penalty. An AI leaves for a reason, such as a currency crisis, a
+  quarrel with Germany, or a new government that wants its own money.
 - An independent central bank opens with the act it answers to in life. Most follow the Inflation Targeting Act, which leaves booms and slumps
   alone. The United States, Australia and Argentina are among the nine with the Dual Mandate Act. No act can be repealed before 2031.
 - Schools open with what they offer in life. 51 countries, among them Germany, Brazil and Iran, have Tuition-Free Higher Education, and 51,

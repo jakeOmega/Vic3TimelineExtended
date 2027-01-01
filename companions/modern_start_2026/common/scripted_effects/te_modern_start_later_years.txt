@@ -230,3 +230,61 @@ te_modern_start_static_front_follows = {
 		}
 	}
 }
+
+# No scope, each month. The ties to the euro aren't bound, so no date unties them. The main mod ends one in a crisis (te_peg.2) or a war, and the
+# game's AI when it has turned against Germany or the euro has grown much too dear for it. This adds the last cause: a new government that would close the
+# country and has held for a year takes its own money. One that governed on the first day has lived with the tie and keeps it
+te_modern_start_euro_ties = {
+	every_country = {
+		limit = {
+			is_ai = yes
+			exists = c:GER
+			te_modern_start_follows_euro = yes
+		}
+		if = {
+			limit = { NOT = { has_variable = te_modern_start_tie_seen } }
+			set_variable = te_modern_start_tie_seen
+			if = {
+				limit = { te_modern_start_government_openness <= -1 }
+				set_variable = te_modern_start_tie_accepted
+			}
+			debug_log = "TE_MODERN_START euro tie [THIS.GetCountry.GetTagName] openness=[THIS.ScriptValue('te_modern_start_government_openness')|2] [TimeKeeper.GetCurrentDate.GetString]"
+		}
+		if = {
+			limit = { te_modern_start_government_openness > -1 }
+			if = {
+				limit = { has_variable = te_modern_start_tie_accepted }
+				remove_variable = te_modern_start_tie_accepted
+			}
+			if = {
+				limit = { has_variable = te_modern_start_own_money_months }
+				remove_variable = te_modern_start_own_money_months
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_variable = te_modern_start_tie_accepted } }
+			if = {
+				limit = { NOT = { has_variable = te_modern_start_own_money_months } }
+				set_variable = { name = te_modern_start_own_money_months value = 0 }
+				debug_log = "TE_MODERN_START euro tie [THIS.GetCountry.GetTagName] has a government that wants its own money [TimeKeeper.GetCurrentDate.GetString]"
+			}
+			change_variable = { name = te_modern_start_own_money_months add = 1 }
+			if = {
+				limit = { var:te_modern_start_own_money_months >= te_modern_start_own_money_wait }
+				remove_variable = te_modern_start_own_money_months
+				save_scope_as = te_modern_start_leaver
+				every_scope_treaty = {
+					limit = {
+						any_scope_article = {
+							has_type = currency_peg
+							source_country = scope:te_modern_start_leaver
+							target_country = c:GER
+						}
+					}
+					withdraw = { country = scope:te_modern_start_leaver }
+				}
+				debug_log = "TE_MODERN_START euro tie [THIS.GetCountry.GetTagName] ended by its government [TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}
