@@ -803,6 +803,22 @@
   "en": "The Guns Stop in Korea",
   "es": "Callan los cañones en Corea"
  },
+ "te_ecw.95.a": {
+  "en": "The works are the state's.",
+  "es": "Las instalaciones son del Estado."
+ },
+ "te_ecw.95.d": {
+  "en": "Most of the big works in North Korea were built by Japanese companies, and their owners went home last year. Soviet officers have been running them with whoever knew the machines. A law read out today makes the state the owner of these mines, mills and power stations, and of the railroads and the banks too. From now on a plan will say how much each of them makes. Small shops and workshops stay with the people who have them.",
+  "es": "La mayoría de las grandes instalaciones de Corea del Norte las construyeron compañías japonesas, y sus dueños se marcharon a casa el año pasado. Oficiales soviéticos las han estado dirigiendo con quien conociera las máquinas. Una ley leída hoy hace al Estado propietario de estas minas, fábricas y centrales eléctricas, y también de los ferrocarriles y los bancos. A partir de ahora un plan dirá cuánto produce cada una. Los pequeños comercios y talleres siguen en manos de quienes los tienen."
+ },
+ "te_ecw.95.f": {
+  "en": "\\\"I am to count everything, so I am counting. Eleven lathes, of which nine turn. One crane. Four hundred and six tins of grease, and I have opened every one, because last time some of them were sand. The foreman follows me with the lamp. He worked here for the Japanese for fourteen years and was never let into the drawing office, so we went in there first, and he sat down in the chief engineer's chair and got up again. The drawings are all in Japanese. He can read them. He had never told anybody.\\\"",
+  "es": "«Tengo que contarlo todo, así que estoy contando. Once tornos, de los que giran nueve. Una grúa. Cuatrocientas seis latas de grasa, y las he abierto todas, porque la última vez algunas eran arena. El capataz me sigue con la lámpara. Trabajó aquí para los japoneses durante catorce años y nunca lo dejaron entrar en la oficina de dibujo, así que fuimos allí lo primero, y se sentó en la silla del ingeniero jefe y se volvió a levantar. Los planos están todos en japonés. Él sabe leerlos. No se lo había dicho nunca a nadie»."
+ },
+ "te_ecw.95.t": {
+  "en": "What the Japanese Left",
+  "es": "Lo que dejaron los japoneses"
+ },
  "te_ecw_advisers_gone": {
   "en": "The Advisers Have Gone Home",
   "es": "Los asesores se han marchado"
@@ -1336,8 +1352,8 @@
   "es": "Este año no hay ataque."
  },
  "te_ecw_tt_north_founded": {
-  "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one.",
-  "es": "Corea del Norte se convierte en un país independiente bajo su partido comunista, y entra en nuestro bloque de poder si lideramos uno."
+  "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one. It leaves our market, and sells us its spare raw goods by treaty.",
+  "es": "Corea del Norte se convierte en un país independiente bajo su partido comunista, y entra en nuestro bloque de poder si lideramos uno. Sale de nuestro mercado y nos vende por tratado las materias primas que le sobran."
  },
  "te_ecw_tt_north_holds": {
   "en": "There is no attack this year.",

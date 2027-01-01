@@ -1,0 +1,128 @@
+﻿namespace = te_ls_india
+
+# What British India will accept, before London sets a date (te_late_start.4), and what it does if London names none.
+# common/scripted_effects/te_ls_india.txt, docs/asia_method.md
+
+# May 1947: the viceroy has his leaders up to Simla
+te_ls_india.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_india.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_india.1.d_again
+				trigger = { has_global_variable = te_ls_india_answer }
+			}
+			desc = te_ls_india.1.d
+		}
+	}
+	flavor = te_ls_india.1.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): te_ls_india_to_be_asked tests it as it is sent; cancels if India has gone free in the days between
+		c:HND ?= this
+		exists = c:GBR
+		is_subject_of = c:GBR
+	}
+
+	option = {
+		name = te_ls_india.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_tt_say_two
+			te_ls_india_answers = { ANSWER = 1 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 10 }
+		}
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 40 }
+	}
+
+	option = {
+		name = te_ls_india.1.b
+		custom_tooltip = {
+			text = te_ls_tt_say_groups
+			te_ls_india_answers = { ANSWER = 2 }
+		}
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_ls_india.1.c
+		custom_tooltip = {
+			text = te_ls_tt_say_center
+			te_ls_india_answers = { ANSWER = 3 }
+			te_ls_india_league_marches = yes
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# London has put it off
+te_ls_india.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_india.2.t
+	desc = te_ls_india.2.d
+	flavor = te_ls_india.2.f
+
+	event_image = { texture = "gfx/event_pictures/ideological_confrontation_speech.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): London's answer leaves India its subject; cancels if it has gone free since
+		c:HND ?= this
+		exists = c:GBR
+		is_subject_of = c:GBR
+	}
+
+	option = {
+		name = te_ls_india.2.a
+		default_option = yes
+		custom_tooltip = te_ls_told_tt_india_wait
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 15 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ls_india.2.b
+		custom_tooltip = {
+			text = te_ls_tt_india_refuses
+			te_ls_india_hurries_london = yes
+		}
+		add_modifier = { name = te_ls_india_refuses months = 6 }
+		add_radicals = { value = 0.1 }
+		add_liberty_desire = 15
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -20 }
+		}
+		te_ls_notice = { TAG = GBR NOTE = india_refuses }
+		ai_chance = { base = 4 }
+	}
+}
