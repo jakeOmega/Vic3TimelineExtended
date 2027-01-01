@@ -28,3 +28,17 @@ te_sx_stands = {
 		scope:target_country = { te_sx_cause_for = { S = root } }
 	}
 }
+
+# The main mod's too, asked by its versions of investment rights and trade privileges (common/treaty_articles/134_ordinary_deals.txt):
+# the embargoes without a cause keep both out as sanctions do. The game ends an embargo when its maker gets investment rights from
+# the target, and in the twenty-third test game Germany and Russia signed such a treaty. A player ends the embargo first
+te_sx_may_deal = {
+	scope:source_country = {
+		NOT = { te_sx_sanctions = { ON = scope:target_country } }
+		NOT = { te_modern_start_sanctions_on = { OTHER = scope:target_country } }
+	}
+	scope:target_country = {
+		NOT = { te_sx_sanctions = { ON = scope:source_country } }
+		NOT = { te_modern_start_sanctions_on = { OTHER = scope:source_country } }
+	}
+}

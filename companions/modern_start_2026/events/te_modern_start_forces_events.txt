@@ -6,10 +6,10 @@ te_modern_start_forces.1 = {
 	hidden = yes
 
 	immediate = {
-		te_modern_start_to_front = { TAG = RUS }
-		te_modern_start_to_front = { TAG = UKR }
-		te_modern_start_to_front = { TAG = SUD }
-		te_modern_start_to_front = { TAG = RSF }
+		te_modern_start_to_front = { TAG = RUS HOW = teleport_to_front }
+		te_modern_start_to_front = { TAG = UKR HOW = teleport_to_front }
+		te_modern_start_to_front = { TAG = SUD HOW = teleport_to_front }
+		te_modern_start_to_front = { TAG = RSF HOW = teleport_to_front }
 	}
 }
 
@@ -30,6 +30,7 @@ te_modern_start_forces.2 = {
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN modern_start_front_armies (an army of Russia, Ukraine, Sudan or the RSF is not mobilized and on a front in the first week)"
 		}
+		te_modern_start_main_front_check = { TAG = SUD }
 	}
 }
 
@@ -39,5 +40,17 @@ te_modern_start_forces.3 = {
 
 	immediate = {
 		te_modern_start_nuclear_odds = yes
+	}
+}
+
+te_modern_start_forces.4 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_to_front = { TAG = RUS HOW = deploy_to_front }
+		te_modern_start_to_front = { TAG = UKR HOW = deploy_to_front }
+		te_modern_start_to_front = { TAG = SUD HOW = deploy_to_front }
+		te_modern_start_to_front = { TAG = RSF HOW = deploy_to_front }
 	}
 }

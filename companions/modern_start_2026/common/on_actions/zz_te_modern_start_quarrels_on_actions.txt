@@ -1,0 +1,38 @@
+﻿# The AI's plans against countries it has no quarrel with (common/scripted_effects/te_modern_start_quarrels.txt)
+on_game_started_after_lobby = {
+	on_actions = {
+		te_modern_start_quarrels_opening
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_quarrels_month
+	}
+}
+
+# The AI has its plans by January 2, its first rivalries came on January 6, and the first monthly pulse comes on February 1
+te_modern_start_quarrels_opening = {
+	effect = {
+		c:USA ?= {
+			trigger_event = { id = te_modern_start_quarrels.1 days = 1 }
+			trigger_event = { id = te_modern_start_quarrels.1 days = 10 }
+		}
+	}
+}
+
+# Until 2036, as the start's other holds on the AI. The date is a choice
+te_modern_start_quarrels_month = {
+	trigger = { game_date < 2036.1.1 }
+	effect = {
+		te_modern_start_drop_unfounded_plans = yes
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_plans_checked }
+				game_date >= 2026.4.1
+			}
+			set_global_variable = te_modern_start_plans_checked
+			te_modern_start_plans_check = yes
+		}
+	}
+}

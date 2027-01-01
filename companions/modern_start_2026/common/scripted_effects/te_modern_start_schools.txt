@@ -3,14 +3,16 @@
 # No scope, while history loads. The main mod asks every country about free tuition, guaranteed places and adult education in its
 # first months (te_schooling_events.1 to .3): in the twenty-fifth test game 150, 23 and 102 AI countries took them up in 2026. By
 # then each had settled these questions, so they count as asked: the main mod's own second chance (te_edu_again_tuition_free and
-# the two after it) can bring each back once five years have passed
+# the two after it) can bring each back once five years have passed. Petitions for other amendments wait three months, until the
+# first figures for debt, unrest and legitimacy have settled. Each country then rolls for them on a day of its own, once a year
 te_modern_start_schooling = {
 	te_modern_start_schooling_acts = yes
 	every_country = {
 		set_variable = te_edu_offered_tuition_free
 		set_variable = te_edu_offered_guaranteed_places
 		set_variable = te_edu_offered_adult_education
-		set_variable = { name = te_ap_recent_petition years = 5 }
+		set_variable = { name = te_edu_again_waits years = 5 }
+		set_variable = { name = te_ap_recent_petition days = 90 }
 	}
 }
 
