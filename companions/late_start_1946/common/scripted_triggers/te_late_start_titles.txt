@@ -104,8 +104,26 @@ te_late_start_led_by_president = {
 }
 
 te_late_start_led_by_occupier = {
+	OR = {
+		c:SKO ?= this
+		c:NKO ?= this
+		c:GSV ?= this
+	}
+	te_late_start_stand_in_rules = yes
+}
+
+# The ruler of January 1, 1946 is a regent, a lieutenant or an occupier's general, and still there. The types ask for a variable and not for
+# the person, because history gives a country its laws, and so its type, before it has a ruler
+te_late_start_stand_in_rules = {
+	NOT = { has_variable = te_late_start_stand_in_gone }
+}
+
+te_late_start_has_stand_in = {
 	ruler ?= {
 		OR = {
+			has_template = te_late_start_GRE_archbishop_damaskinos
+			has_template = te_late_start_BEL_prince_charles
+			has_template = te_late_start_ITA_prince_umberto
 			has_template = te_late_start_SKO_john_r_hodge
 			has_template = te_late_start_NKO_ivan_chistyakov
 			has_template = te_late_start_GSV_vasily_sokolovsky

@@ -455,6 +455,30 @@
   "en": "The South Joins Hanoi",
   "ko": "남부가 하노이로"
  },
+ "te_ls_told.29.a": {
+  "en": "Clear the wrecks and open it to everyone.",
+  "ko": "난파선을 치우고 모두에게 운하를 연다."
+ },
+ "te_ls_told.29.b": {
+  "en": "They've taken it once. They can lose it again.",
+  "ko": "그들은 한 번 가져갔다. 다시 잃을 수도 있다."
+ },
+ "te_ls_told.29.d_lost": {
+  "en": "The British didn't stop at Port Said. They hold both banks of the canal down to Suez, and an office of theirs collects the tolls. Our army is on the road to Cairo and hasn't been attacked there. London says that it will talk to a government that it can trust, and it hasn't said who should be in it.",
+  "ko": "영국은 포트사이드에서 멈추지 않았다. 수에즈에 이르는 운하의 양안을 장악했고, 그들의 사무소가 통행료를 거둔다. 우리 군대는 카이로로 가는 길 위에 있으며, 거기서는 공격받지 않았다. 런던은 믿을 수 있는 정부와는 대화하겠다고 하면서, 거기에 누가 있어야 하는지는 말하지 않았다."
+ },
+ "te_ls_told.29.d_won": {
+  "en": "The British have stopped firing and are going home. United Nations soldiers in blue helmets will stand between us until the last of them has sailed. A good part of Port Said's harbor quarter has burned down. The canal is still ours.",
+  "ko": "영국군이 사격을 멈추고 돌아가고 있다. 마지막 병사가 배를 타고 떠날 때까지 파란 헬멧의 국제 연합 병사들이 우리 사이에 설 것이다. 포트사이드 항구 지구의 상당 부분이 불에 탔다. 운하는 여전히 우리 것이다."
+ },
+ "te_ls_told.29.f": {
+  "en": "The diver from the salvage company had a list of wrecks and a school map to mark them on. The harbor master's clerk went through it with him. This one was a dredger. That one was a ferry, and her captain would like to have the bell. The third was no wreck at all, only a crane that had been in the water since before the war. \\\"Shall we leave that?\\\" asked the diver. The clerk said that if they were lifting things anyway, he had been writing to people about that crane for eleven years.",
+  "ko": "인양 회사에서 온 잠수부는 난파선 목록과 거기에 표시할 학교 지도를 가지고 있었다. 항만장의 서기가 그와 함께 하나씩 짚었다. 이건 준설선이었다. 저건 연락선인데, 선장이 종을 갖고 싶어 한다. 세 번째는 난파선이 아니라 전쟁 전부터 물속에 있던 기중기일 뿐이었다. \\\"그건 놔둘까요?\\\" 잠수부가 물었다. 서기는 어차피 건져 올리는 마당이라면, 자기가 11년째 그 기중기에 대해 편지를 써 왔다고 말했다."
+ },
+ "te_ls_told.29.t": {
+  "en": "The Landing Is Over",
+  "ko": "상륙은 끝났다"
+ },
  "te_ls_told.3.a": {
   "en": "They signed a date. We'll read it out in New York.",
   "ko": "날짜에 서명한 것은 그들이다. 뉴욕에서 읽어 주겠다."
@@ -710,6 +734,14 @@
  "te_ls_told_tt_still_occupied": {
   "en": "The four powers stay. We still can't join a power bloc or an alliance. The Soviet Union will be asked again in about two years.",
   "ko": "네 강대국이 남습니다. 우리는 여전히 세력 블록이나 동맹에 들어갈 수 없습니다. 약 2년 뒤에 소련에 다시 묻습니다."
+ },
+ "te_ls_told_tt_suez_lost": {
+  "en": "Britain holds the Suez Canal and takes its tolls.",
+  "ko": "영국이 수에즈 운하를 장악하고 통행료를 거둡니다."
+ },
+ "te_ls_told_tt_suez_won": {
+  "en": "The British leave Egypt. The Suez Canal and its tolls stay ours.",
+  "ko": "영국군이 이집트를 떠납니다. 수에즈 운하와 통행료는 계속 우리 것입니다."
  },
  "te_ls_told_tt_sultan_away": {
   "en": "Mohammed V stays in exile.",
