@@ -150,13 +150,15 @@ colonial_empire_refresh_display = {
 
 		# --- The three drift groups that iterate ---------------------------
 		# Snapshotted because the widget re-evaluates every frame:
-		#   overreach  -> walks every state twice (colonial + metropole counts)
+		#   overreach  -> walks every state and direct subject twice (people)
 		#   gp         -> walks every_country (prestige weights and share)
 		#   acceptance -> walks every state x every pop
 		# The other six groups are read live; see the header.
 		set_variable = { name = colonial_empire_d_overreach value = colonial_stability_drift_overreach }
 		set_variable = { name = colonial_empire_d_gp value = colonial_stability_drift_gp }
 		set_variable = { name = colonial_empire_d_acceptance value = colonial_stability_drift_acceptance }
+		# What that group is averaged over: each state's part of it is worked out from this
+		set_variable = { name = colonial_empire_overseas_people value = colonial_overseas_people }
 
 		# The states behind the acceptance group, for "Acceptance by State":
 		# each state whose own term is not 0 (the triggers the bar's two counts
@@ -231,9 +233,12 @@ colonial_empire_refresh_display = {
 			}
 		}
 		set_variable = { name = colonial_empire_colony_count value = te_jmap_ce_colony_count }
-		# And every other state of ours, the overreach ratio's denominator: the
-		# territory list's per-territory weight reads the two counts.
-		set_variable = { name = colonial_empire_metropole_count value = metropole_state_count }
+		# The people in those colonies, with the part of our colonial subjects' that
+		# counts, and everybody at home, what overreach is worked out from:
+		# the territory list's per-territory weight reads the two.
+		set_variable = { name = colonial_empire_colony_people value = { value = te_jmap_ce_colony_people add = colonial_subject_people } }
+		set_variable = { name = colonial_empire_home_people value = total_population }
+		change_variable = { name = colonial_empire_home_people subtract = te_jmap_ce_colony_people }
 		set_variable = { name = colonial_empire_subject_count value = colonial_subject_count }
 		set_variable = { name = colonial_empire_eligible_count value = colonial_eligible_state_count }
 
@@ -317,12 +322,12 @@ colonial_empire_refresh_display = {
 # loses last month's marks. Scope: state, from colonial_empire_refresh_display.
 colonial_acceptance_mark_state = {
 	colonial_acceptance_clear_state = yes
-	set_local_variable = { name = colonial_acceptance_now value = colonial_territory_disp_weight_acceptance }
+	set_local_variable = { name = colonial_acceptance_now value = colonial_territory_acceptance_part }
 	if = {
-		# A few unaccepted people in a colony weigh too little to print
+		# A small place weighs too little to print
 		limit = {
 			OR = {
-				local_var:colonial_acceptance_now > 0
+				local_var:colonial_acceptance_now >= 0.005
 				local_var:colonial_acceptance_now <= -0.005
 			}
 		}
@@ -419,11 +424,12 @@ colonial_bloc_clear_state = {
 	remove_variable = colonial_bloc_primary
 	remove_variable = colonial_bloc_sol
 	remove_variable = colonial_bloc_colonies
-	remove_variable = colonial_bloc_others
+	remove_variable = colonial_bloc_colony_people
 	remove_variable = colonial_bloc_indigenous
 	remove_variable = colonial_bloc_disparity
 	remove_variable = colonial_bloc_unincorporated
 	remove_variable = colonial_bloc_acceptance
+	remove_variable = colonial_bloc_overseas_people
 	clear_variable_list = colonial_bloc_members
 }
 
@@ -450,11 +456,12 @@ colonial_bloc_seed_here = {
 	set_variable = { name = colonial_bloc_primary value = 0 }
 	set_variable = { name = colonial_bloc_sol value = 0 }
 	set_variable = { name = colonial_bloc_colonies value = 0 }
-	set_variable = { name = colonial_bloc_others value = 0 }
+	set_variable = { name = colonial_bloc_colony_people value = 0 }
 	set_variable = { name = colonial_bloc_indigenous value = 0 }
 	set_variable = { name = colonial_bloc_disparity value = 0 }
 	set_variable = { name = colonial_bloc_unincorporated value = 0 }
 	set_variable = { name = colonial_bloc_acceptance value = 0 }
+	set_variable = { name = colonial_bloc_overseas_people value = 0 }
 	owner = {
 		every_scope_state = {
 			limit = { has_variable = colonial_bloc_region }
@@ -475,7 +482,8 @@ colonial_bloc_add_member = {
 	set_local_variable = { name = colonial_bloc_m_pop value = colonial_territory_disp_population }
 	set_local_variable = { name = colonial_bloc_m_primary value = colonial_territory_primary_population }
 	set_local_variable = { name = colonial_bloc_m_sol value = colonial_territory_sol_population }
-	set_local_variable = { name = colonial_bloc_m_acceptance value = colonial_territory_disp_weight_acceptance }
+	set_local_variable = { name = colonial_bloc_m_acceptance value = colonial_territory_acceptance_part }
+	set_local_variable = { name = colonial_bloc_m_overseas value = colonial_territory_overseas_people }
 	set_local_variable = { name = colonial_bloc_m_colony value = colonial_territory_disp_colony }
 	set_local_variable = { name = colonial_bloc_m_indigenous value = colonial_territory_disp_indigenous }
 	set_local_variable = { name = colonial_bloc_m_disparity value = colonial_territory_disp_disparity }
@@ -488,13 +496,12 @@ colonial_bloc_add_member = {
 		change_variable = { name = colonial_bloc_primary add = local_var:colonial_bloc_m_primary }
 		change_variable = { name = colonial_bloc_sol add = local_var:colonial_bloc_m_sol }
 		change_variable = { name = colonial_bloc_acceptance add = local_var:colonial_bloc_m_acceptance }
+		change_variable = { name = colonial_bloc_overseas_people add = local_var:colonial_bloc_m_overseas }
 		change_variable = { name = colonial_bloc_unincorporated add = local_var:colonial_bloc_m_unincorporated }
 		if = {
 			limit = { local_var:colonial_bloc_m_colony > 0 }
 			change_variable = { name = colonial_bloc_colonies add = 1 }
-		}
-		else = {
-			change_variable = { name = colonial_bloc_others add = 1 }
+			change_variable = { name = colonial_bloc_colony_people add = local_var:colonial_bloc_m_pop }
 		}
 		if = {
 			limit = { local_var:colonial_bloc_m_indigenous > 0 }

@@ -221,19 +221,20 @@ zero, a red Colonial Stability Falling alert shows at the top of the screen.
 | Overlord support | Up to +0.5 from your overlord's Support Colonial Empire, and −0.2 for each subject's empire you support (see [Freeing colonial subjects](#freeing-colonial-subjects)). |
 | Private actors | Under the Private Actors rule: National organizations whose people's homeland takes in one of your colonies drain it by stage (Militant 0.1, Underground 0.2, Armed 0.4 a month at full strength, half that when weak), at most 1 together; organizations whose cause backs the empire and firms based in a colony add to it, by strength and Market Power, at most 0.5 together. Each one's page shows its part (see [The National organization](07-social-movements.md#the-national-organization)). |
 | World campaigns | Countries that spend Soft Power on a World Campaign against colonialism drain every empire alike, and those that defend it add to it, at most 0.75 a month either way (see [Soft Power](11-influence.md#soft-power)). |
-| Imperial Overreach | A penalty once your colonial states outnumber your other states by more than 1.5 to 1. |
+| Imperial Overreach | A penalty once more people live in your colonies than at home: −0.75 at twice as many, −1 at three times, never more than −1.5. Colonial subjects count for less: a quarter of the people in a subject colony, or in an overseas puppet or vassal, a tenth in a protectorate or chartered company, none in a dominion. A colony counts as home once it is incorporated, accepted and about as well off as the rest. This is where an empire's size counts. |
 | Great Power pressure | Condemnation and support from great powers (see below). |
-| Colonial Acceptance | Up to −0.1 for each colony, by how many of its people are accepted below 40 (counting up to a million) and how far below: the full −0.1 at 0, half of it at 20. +0.5 for each overseas state where everyone is well accepted. |
+| Colonial Acceptance | An average over everyone in your overseas states, so a big one counts for more and the number of them doesn't matter. Up to −2 for the colonies' people accepted below 40, by how far below: −2 if everyone were at 0, −1 at 20. Up to +1 for the people of states where everyone is accepted above 60, by how far above: +1 if all were at 80 or more. |
 | Monthly limit | What the ±1 cap removed, if anything. The row reads Held steady while the bar would fall but can't: when no territory is left to free, or, in the first years of the 1946 and 2026 starts, for an AI empire whose stability is under 20. |
 
 Under the rows, Acceptance by State shows which states make up the Colonial
 Acceptance row: how many lower stability and how many raise it, then a row for
 each with its least accepted people, their acceptance and its effect a month.
 The least accepted come first, and Show More lists those past the first eight.
-A colony lowers stability by how many of its people are accepted below 40, and
-how far below; hover the row for the number. One where this comes to almost
-nothing isn't listed. An overseas state raises it once everyone there is
-accepted at 60 or more. States between the two aren't listed.
+A colony lowers stability by how far its people are accepted below 40; hover the
+row for their number. An overseas state raises it once everyone there is
+accepted above 60. States between the two, and those too small to matter, aren't
+listed. Another well-accepted colony helps only if its people are better accepted
+than the average of the rest.
 
 Colonial Exploitation and Colonial Resettlement raise the bar; No Colonial
 Affairs and Neocolonialism lower it. The harshest minority-rights laws drain it
