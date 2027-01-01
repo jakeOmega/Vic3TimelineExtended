@@ -852,6 +852,11 @@ of the state's people (the tenth pass).
   (`te_jmap_el_factor`). In a campaign, and before the first election the count sees, a forecast (`te_el_f_*`, timed);
   otherwise the last result (`te_el_r_*`), kept at `on_election_campaign_end` for a player's country alone. The pick counts
   the whole country at once; after that each state is counted again at its own monthly pulse, which spreads the pop walks.
+- **Red and blue.** A party type has one `color` in `common/parties`, the same in every country. A country with the variable
+  `te_el_red_blue` shows its conservatives red and its liberals blue on this map alone: the US in the 2026 start, whose
+  `extra_history.txt` sets it. `te_el_british_colors`, set there on Britain, shows conservatives blue, liberals amber, radicals (the
+  SNP) yellow and populists (Reform UK) turquoise. Leading Parties keeps the types' colors, since it compares countries, and so does the
+  politics panel, which draws the engine's `Party.GetColor`.
 - **Why it is an estimate.** Script reads no party's votes and no pop's interest group
   (`scripting_best_practices.md` § "Script Cannot Read Which Interest Group a Pop Supports"). A group's share of a state's
   political strength (`ig_state_pol_strength_share`) reads, but is wealth alone: votes go to the parties and from there to
