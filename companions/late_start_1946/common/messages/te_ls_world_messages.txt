@@ -307,3 +307,17 @@ te_ls_note_world_palestine = {
 	notification_type = feed
 	color = neutral
 }
+
+te_ls_note_world_joins_NKO = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_ls_note_world_joins_SKO = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}

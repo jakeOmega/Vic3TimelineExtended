@@ -18,6 +18,9 @@ APART = {
 # The answer that had no price, or no reason to give it, before the review of December 27, 2026, and what it brings now.
 # docs/*_method.md say why
 WEIGHED = {
+    "te_ecw.96": {"a": ["te_ecw_divisions_in_korea", "ig_trade_unions", "c:NKO value = -60"], "b": ["c:SKO value = -20", "c:USA value = -15"],
+                  "c": ["ig_armed_forces", "add_treasury"], "e": ["add_treasury", "c:SKO value = -40"],
+                  "g": ["te_ecw_divisions_in_korea", "ig_landowners", "c:USA value = -60"]},
     "te_thaw46.1": {"a": ["te_thaw46_speech_read", "ig_trade_unions", "add_cohesion_number = -5"], "c": ["ig_intelligentsia", "add_radicals"]},
     "te_thaw46.3": {"a": ["te_thaw46_ask_moscow", "TAG = RUS VALUE = -40"], "c": ["add_radicals", "te_thaw46_council_men_sent_home"]},
     "te_thaw46.4": {"a": ["change_infamy = 8", "te_thaw46_after_budapest"], "b": ["add_cohesion_number = -12", "ig_armed_forces"], "c": ["add_cohesion_number = -4", "ig_armed_forces"]},
@@ -371,7 +374,9 @@ class EventSetsTest(unittest.TestCase):
         self.assertEqual(set(knows) - {"te_ls_knows_of_the_sudan"}, set(calls))
 
         notes = set(re.findall(r"^te_ls_note_world_(\w+) = \{", read(MOD / "common/messages/te_ls_world_messages.txt"), re.M))
-        self.assertEqual(notes, set(re.findall(r"te_ls_world_note = \{ NOTE = (\w+) ", every)) | {"new_country"})
+        sent = {note for call in re.findall(r"te_ls_world_note = \{ NOTE = (\S+) ", every)
+                for note in ([call.replace("$SIDE$", side) for side in ("NKO", "SKO")] if "$" in call else [call])}
+        self.assertEqual(notes, sent | {"new_country"})
         for note in sorted(notes):
             for part in ("name", "desc", "tooltip"):
                 self.assertIn(f"\n notification_te_ls_note_world_{note}_{part}:0 ", text)

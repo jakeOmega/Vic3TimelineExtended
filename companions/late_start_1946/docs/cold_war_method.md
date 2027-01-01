@@ -166,6 +166,15 @@ Americans signed a pact with the south. So war comes in most games, and not alwa
   (`.60`), with France and Turkey if they were asked for a brigade.
 - The United States is asked three days in, Moscow, Britain, France and Turkey once the Americans fight, and a Communist
   China on the Yalu after four months or once the north has lost 30% of its land. Each may join, send help or stay out.
+- A China on the Yalu that isn't Communist is asked after three months, or once the north has lost 30% of its land or the south 50%,
+  with the Americans in or not (`.96`). Jake asked for this on January 1, 2027, and for a way to side with the north too: a China can
+  quarrel with Washington without being Communist, as Beijing did with Moscow. So the north's side opens on relations and ties, not laws
+  (`te_ecw_china_may_help_north`): relations below -20 with the United States or the south, a rivalry with either, relations of 50 or more
+  with the north or Moscow while those with Washington are below 50, Moscow's bloc, or a defensive pact with Moscow or Pyongyang.
+  The AI takes it only on the strongest of these (`te_ecw_china_is_against_the_south`): Moscow's bloc, such a pact, a rivalry with the
+  United States, or relations with it below -50. Then it arms the north 10, fights for it 6 (12 once half of it is lost) and stays out 12.
+  Otherwise it stays out 12, fights for the south 5 (10 once half of it is lost) or asks for an armistice 4. Chiang offered the Americans
+  [33,000 men for Korea](https://www.taipeitimes.com/News/editorials/archives/2010/06/30/2003476734) in June 1950, and they declined.
 - After a year, or six months if a side has lost 35% of its land, somebody is offered an armistice, and again every 200
   days. A player can offer one from the entry after six months. Each side keeps the states that it holds.
 - Whoever wins takes in the other and becomes Korea (`KOR`). A player of the loser carries on as Korea.
