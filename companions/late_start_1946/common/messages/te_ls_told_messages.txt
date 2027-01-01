@@ -203,6 +203,13 @@ te_ls_note_india_refuses = {
 	color = bad
 }
 
+te_ls_note_indies_envoys = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
 te_ls_note_one_germany = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"

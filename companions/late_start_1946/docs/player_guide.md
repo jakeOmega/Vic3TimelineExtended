@@ -285,9 +285,9 @@ the question yourself.
 
 When another country's answer changes yours a great deal, an event tells you the next
 day: India hears what London decided about partition, and Japan what Washington did
-with its constitution. These events ask nothing. On the two largest, partition and the
-founding of West Germany, India, Britain and France are asked what they want before the
-decision is made. If an answer joins your country to
+with its constitution. These events ask nothing. On the largest, India, Indonesia, Britain
+and France are asked what they want before partition, the Dutch withdrawal and the founding
+of West Germany are decided. If an answer joins your country to
 another one, as with Newfoundland and Canada, you go on as the country it joined.
 Smaller changes, such as American arms or a new mark, come as a notice in the feed.
 
@@ -994,7 +994,7 @@ These countries mostly answer for themselves in stories that others begin.
 
 | Country | When | Event | What you decide |
 |---|---|---|---|
-| Netherlands | November 1946 | Talks With the Republic | A truce with Indonesia, or preparing for war |
+| Netherlands | November 1946 | Talks With the Republic | A treaty and a truce with Indonesia, or preparing for war. If Indonesia won't sign, a shorter truce, or giving up all of the Indies if that is what it asked for |
 | Netherlands | November 1949 | The Last Flag in the Indies | Hand over the islands, with or without New Guinea, or stay |
 | Belgium | February 1948 | Not Another Dunkirk | Sign a treaty of five for the Low Countries, take Britain's promise alone, or stay neutral |
 | Italy | May 1946 | The May King | Keep the government out of the vote on the king, or speak for one side |
@@ -1148,6 +1148,9 @@ Pakistan have to live with theirs. The last two have [Kashmir](#kashmir) between
 | Burma | January 1949 | The Karen Want a State | Fight, share power, or let them go |
 | Ceylon | August 1948 | Who Is a Citizen | The status of the Tamils who work the estates |
 | Pakistan | September 1947 | Trucks on the Abbottabad Road | Let the tribesmen into Kashmir, ask for a vote, or send the army |
+| Indonesia | October 1946 | What Will We Sign? | Tell the Dutch: a union for Java and Sumatra, all of the Indies or nothing, or only a truce |
+| Indonesia | August 1949 | The Price of the Islands | Carry the colonial debt, carry it only for New Guinea, or pay nothing |
+| Indonesia | If the Dutch keep the Indies | The Dutch Stay | Wait two years, or send envoys and have them asked again in six months |
 | British India | May 1947 | What Will India Accept? | Tell London: two countries, one India in three groups of provinces, or one India with a strong center |
 | British India | If London puts it off | London Names No Date | Wait a year, or strike and be asked again in four months |
 | India | September 1947 | The Maharaja's Letter | Fly in troops, ask the people first, or attack Pakistan |
@@ -1159,6 +1162,11 @@ British India can be played, as Britain's colony. What you tell London in May 19
 binding, but the AI weighs it: three groups of provinces usually get you one free India,
 with less authority and 10% less in taxes for ten years. A strong center gets you one India
 about one time in three, as a dominion, and radicals at once.
+
+As Indonesia, you can't make the Dutch agree, but what you ask for changes what they can
+answer. Without a treaty in 1946 their navy stops your ships, for 25% less trade capacity,
+for one or two years. In 1949 the debt takes 7% of your taxes for six years. Refuse it and
+they are about as likely to stay as to go, and a second refusal to leave is final.
 
 If you do nothing about the stolen guns in Burma, nothing stops the men who come for
 the council. A guard stops them half the time, and arresting U Saw settles it.

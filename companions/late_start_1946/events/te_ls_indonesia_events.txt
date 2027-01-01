@@ -1,0 +1,213 @@
+﻿namespace = te_ls_indonesia
+
+# What the Republic of Indonesia asks of the Netherlands before the Dutch decide (te_late_start.8 in 1946, .9 in 1949), and what
+# it does if they won't leave. common/scripted_effects/te_ls_indonesia.txt, docs/asia_method.md
+
+# October 1946: the British have brought both sides to one table
+te_ls_indonesia.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indonesia.1.t
+	desc = te_ls_indonesia.1.d
+	flavor = te_ls_indonesia.1.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): te_ls_indonesia_to_be_asked tests it as it is sent; cancels if they have gone to war in the days between
+		c:IDN ?= this
+		te_ls_indies_are_two = yes
+	}
+
+	option = {
+		name = te_ls_indonesia.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_tt_say_union
+			te_ls_indonesia_answers = { WHICH = indonesia ANSWER = 1 }
+		}
+		if = {
+			limit = { exists = c:NET }
+			change_relations = { country = c:NET value = 10 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 40 }
+	}
+
+	option = {
+		name = te_ls_indonesia.1.b
+		custom_tooltip = {
+			text = te_ls_tt_say_all
+			te_ls_indonesia_answers = { WHICH = indonesia ANSWER = 2 }
+		}
+		add_modifier = { name = te_ls_all_or_nothing months = 12 }
+		if = {
+			limit = { exists = c:NET }
+			change_relations = { country = c:NET value = -20 }
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_ls_indonesia.1.c
+		custom_tooltip = {
+			text = te_ls_tt_say_cease_fire
+			te_ls_indonesia_answers = { WHICH = indonesia ANSWER = 3 }
+		}
+		if = {
+			limit = { exists = c:NET }
+			change_relations = { country = c:NET value = -5 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# August 1949: the conference at The Hague
+te_ls_indonesia.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indonesia.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_indonesia.2.d_again
+				trigger = { has_global_variable = te_late_start_refused_indies }
+			}
+			desc = te_ls_indonesia.2.d
+		}
+	}
+	flavor = te_ls_indonesia.2.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): te_ls_the_hague_to_be_asked tests it as it is sent; cancels if they have gone to war in the days between
+		c:IDN ?= this
+		te_ls_indies_are_two = yes
+	}
+
+	option = {
+		name = te_ls_indonesia.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_tt_say_debt
+			te_ls_indonesia_answers = { WHICH = the_hague ANSWER = 1 }
+		}
+		if = {
+			limit = { exists = c:NET }
+			change_relations = { country = c:NET value = 10 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 40 }
+	}
+
+	option = {
+		name = te_ls_indonesia.2.b
+		custom_tooltip = {
+			text = te_ls_tt_say_new_guinea
+			te_ls_indonesia_answers = { WHICH = the_hague ANSWER = 2 }
+		}
+		if = {
+			limit = { exists = c:NET }
+			change_relations = { country = c:NET value = -10 }
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_ls_indonesia.2.c
+		custom_tooltip = {
+			text = te_ls_tt_say_no_debt
+			te_ls_indonesia_answers = { WHICH = the_hague ANSWER = 3 }
+		}
+		if = {
+			limit = { exists = c:NET }
+			change_relations = { country = c:NET value = -25 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# The Dutch keep what they hold
+te_ls_indonesia.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_indonesia.3.t
+	desc = te_ls_indonesia.3.d
+	flavor = te_ls_indonesia.3.f
+
+	event_image = { texture = "gfx/event_pictures/ideological_confrontation_speech.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): the Dutch answer leaves the Indies as they are; cancels if they have gone to war since
+		c:IDN ?= this
+		te_ls_indies_are_two = yes
+	}
+
+	option = {
+		name = te_ls_indonesia.3.a
+		default_option = yes
+		custom_tooltip = te_ls_tt_indies_wait
+		if = {
+			limit = { exists = c:NET }
+			change_relations = { country = c:NET value = 10 }
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_ls_indonesia.3.b
+		custom_tooltip = {
+			text = te_ls_tt_indies_envoys
+			te_ls_send_envoys = yes
+		}
+		add_modifier = { name = te_ls_envoys_everywhere months = 6 }
+		if = {
+			limit = { exists = c:NET }
+			change_relations = { country = c:NET value = -20 }
+		}
+		if = {
+			limit = {
+				exists = c:USA
+				exists = c:NET
+			}
+			c:USA = { change_relations = { country = c:NET value = -10 } }
+		}
+		te_ls_notice = { TAG = NET NOTE = indies_envoys }
+		ai_chance = { base = 7 }
+	}
+}
