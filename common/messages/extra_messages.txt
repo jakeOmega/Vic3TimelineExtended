@@ -3258,3 +3258,19 @@ te_party_split_notice = {
 	notification_type = feed
 	color = neutral
 }
+
+# Grand Monuments: Build Missing Levels queued more on the opportunity's site, and the
+# same site stopped short with nothing queued (gm_com_monthly; scope:gm_com_auto_site).
+gm_com_topped_up_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = toast
+	color = neutral
+}
+
+gm_com_short_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = toast
+	color = bad
+}
