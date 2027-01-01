@@ -231,8 +231,11 @@ class ToolGateTest(unittest.TestCase):
     def test_the_monetary_controls_are_read_only_before_the_start(self):
         sgui = _top_block(_strip_comments(_read(MON_SGUIS)), "banking_mon_control_sgui")
         is_valid = _norm(_key_block(sgui, "is_valid"))
-        self.assertTrue(is_valid.startswith("{ custom_tooltip = { text = te_banking_cycle_started_tt "
-                                            "te_banking_controls_open = yes }"), is_valid[:160])
+        # Every op but 15, lifting price controls, which the World War entry or an
+        # AI may have brought in before the cycle started.
+        self.assertTrue(is_valid.startswith("{ trigger_if = { limit = { NOT = { AND = { exists = scope:op scope:op = 15 } } } "
+                                            "custom_tooltip = { text = te_banking_cycle_started_tt "
+                                            "te_banking_controls_open = yes } }"), is_valid[:220])
 
     def test_the_crisis_tools_guard_their_phase_test(self):
         # A dormant entry's greyed buttons evaluate these every frame.
