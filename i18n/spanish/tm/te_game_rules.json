@@ -516,8 +516,8 @@
   "es": "Guerra aérea activada"
  },
  "setting_te_air_war_enabled_desc": {
-  "en": "Air Bases form air wings, which bomb an enemy's industry, railways or cities, or intercept its bombers. The raids damage states, kill people and change how long a country is willing to fight.",
-  "es": "Las bases aéreas forman alas aéreas, que bombardean la industria, los ferrocarriles o las ciudades de un enemigo, o interceptan sus bombarderos. Las incursiones dañan estados, matan gente y cambian cuánto tiempo está dispuesto a luchar un país."
+  "en": "Air Bases form air wings, which bomb an enemy's industry, infrastructure or cities, or intercept its bombers. The raids damage states, kill people and change how long a country is willing to fight.",
+  "es": "Las bases aéreas forman alas aéreas, que bombardean la industria, las infraestructuras o las ciudades de un enemigo, o interceptan sus bombarderos. Las incursiones dañan estados, matan gente y cambian cuánto tiempo está dispuesto a luchar un país."
  },
  "setting_te_batch_investment_disabled": {
   "en": "Batched Investment Disabled",

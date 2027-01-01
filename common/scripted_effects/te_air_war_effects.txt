@@ -2551,7 +2551,16 @@ te_aw_end = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_aw_retraining_modifier }
 	remove_modifier_if_exists_effect = { MODIFIER = te_aw_slowed_program_modifier }
 	remove_variable = te_aw_program
-	remove_variable = te_aw_rx_shut
+	# A player's order stands until it is withdrawn, also for a country without bases.
+	if = {
+		limit = {
+			OR = {
+				is_ai = yes
+				te_air_war_on = no
+			}
+		}
+		remove_variable = te_aw_rx_shut
+	}
 	remove_variable = te_aw_in
 	remove_variable = te_aw_share_1
 	remove_variable = te_aw_share_2

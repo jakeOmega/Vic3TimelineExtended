@@ -446,6 +446,10 @@ class ReactorTests(unittest.TestCase):
         self.assertNotIn("remove_modifier", _block(SGUIS, "te_aw_reactors_sgui"))
         self.assertIn("name = te_aw_reactors_shut_modifier months = 2", _block(EFFECTS, "te_aw_rx_shut_down"))
 
+    def test_a_players_order_outlasts_a_war_without_bases(self):
+        end = " ".join(_block(EFFECTS, "te_aw_end").split())
+        self.assertIn("limit = { OR = { is_ai = yes te_air_war_on = no } } remove_variable = te_aw_rx_shut }", end)
+
     def test_the_program_panel_leaves_the_bombing_out_of_foreign_help(self):
         shown = _block(_read("common/script_values/extra_script_values.txt"), "nuclear_program_display_aid_bonus")
         cut = -_modifier("te_aw_slowed_program_modifier")["country_nuclear_program_progress_mult"]

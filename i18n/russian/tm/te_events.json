@@ -699,6 +699,46 @@
   "en": "No Box for the Mill",
   "ru": "Нет графы для фабрики"
  },
+ "amendment_petition_events.33.a": {
+  "en": "The party will appoint their leaders.",
+  "ru": "Партия будет назначать их руководителей."
+ },
+ "amendment_petition_events.33.b": {
+  "en": "The unions may keep the leaders they have.",
+  "ru": "Пусть профсоюзы сохранят тех руководителей, что у них есть."
+ },
+ "amendment_petition_events.33.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_unions_ig').GetName] are less content with the government than the party that runs it. The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] blame the unions' officials, who owe their posts to their members. They ask for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] under which the ruling party appoints the unions' leaders.",
+  "ru": "Группа интересов [SCOPE.gsInterestGroup('petition_unions_ig').GetName] менее довольна правительством, чем партия, которая им управляет. Группа интересов [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] винит в этом профсоюзных чиновников, обязанных своими постами рядовым членам. Она просит принять [Concept('concept_amendment','поправку')] к закону [SCOPE.sLaw('petition_law').GetName], по которой руководителей профсоюзов назначает правящая партия."
+ },
+ "amendment_petition_events.33.f": {
+  "en": "Instructions to newly appointed union officials:\\n\\n1. Hold a meeting in every workshop once a month. Attendance is to be recorded.\\n2. Explain the government's production targets before taking questions.\\n3. Complaints about housing, meals and safety are to be written down and passed to the works manager.\\n4. Complaints about wages are to be passed to the party committee, with the name of the person who raised them.\\n5. Keep the dues and the welfare fund in separate accounts. Both will be audited.",
+  "ru": "Наставление вновь назначенным профсоюзным работникам:\\n\\n1. Раз в месяц проводить собрание в каждом цехе. Явку записывать.\\n2. Разъяснять производственные задания правительства прежде, чем отвечать на вопросы.\\n3. Жалобы на жильё, питание и технику безопасности записывать и передавать директору завода.\\n4. Жалобы на зарплату передавать в партийный комитет вместе с фамилией того, кто их высказал.\\n5. Взносы и фонд взаимопомощи держать на разных счетах. Проверяться будут оба."
+ },
+ "amendment_petition_events.33.t": {
+  "en": "One Party, One Union",
+  "ru": "Одна партия — один профсоюз"
+ },
+ "amendment_petition_events.34.a": {
+  "en": "Write them into law.",
+  "ru": "Закрепить их в законе."
+ },
+ "amendment_petition_events.34.b": {
+  "en": "The government should be free to lift them.",
+  "ru": "Правительство должно иметь возможность снимать их."
+ },
+ "amendment_petition_events.34.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have petitioned for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] that would write our foreign sanctions into law. They have stood for more than five years as orders of the government, and the petitioners fear that a later one will trade them away. Once they are law, no government could lift them without repealing the amendment first. The manufacturers answer that we would be tied to them long after anybody remembers what they were for.",
+  "ru": "Группа интересов [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] подала петицию о принятии [Concept('concept_amendment','поправки')] к закону [SCOPE.sLaw('petition_law').GetName], которая закрепила бы в законе наши иностранные санкции. Уже более пяти лет они действуют на основании распоряжений правительства, и просители опасаются, что какое-нибудь следующее правительство выменяет их на что-то другое. Став законом, санкции не могли бы быть сняты ни одним правительством без предварительной отмены поправки. Промышленники отвечают, что мы останемся связаны ими ещё долго после того, как все забудут, зачем они нужны."
+ },
+ "amendment_petition_events.34.f": {
+  "en": "Question: If the other side does everything we asked, what happens then?\\n\\nAnswer: The act would still be in force.\\n\\nQuestion: So we would have to make another law.\\n\\nAnswer: To repeal it, yes. That is how it has been drafted.\\n\\nQuestion: And if nobody can be brought to repeal it?\\n\\nAnswer: Then the sanctions continue.",
+  "ru": "Вопрос: Если другая сторона выполнит всё, чего мы просили, что тогда?\\n\\nОтвет: Закон всё равно будет действовать.\\n\\nВопрос: Значит, пришлось бы принимать другой закон.\\n\\nОтвет: Чтобы отменить этот — да. Так он составлен.\\n\\nВопрос: А если никого не удастся уговорить его отменить?\\n\\nОтвет: Тогда санкции продолжаются."
+ },
+ "amendment_petition_events.34.t": {
+  "en": "So That It Stays",
+  "ru": "Чтобы так и осталось"
+ },
  "amendment_petition_events.4.a": {
   "en": "In hard times, the nation needs its champions whole.",
   "ru": "В трудные времена нации нужны её чемпионы целыми."
@@ -5756,8 +5796,8 @@
   "ru": "Мы ведём менее трёх войн за независимость — это предел одновременных войн для нас. Когда одна из них закончится, мы сможем сражаться за следующую объявившую независимость территорию"
  },
  "decolonization_events.70.c_tt": {
-  "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. The next day they open a [concept_diplomatic_play] against us, and some three weeks later we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
-  "ru": "#header Война за независимость#!\\nПовстанцы образуют государство вместе с территорией и каждой нашей соседней областью, где живёт их народ. На следующий день они начинают против нас [Concept('concept_diplomatic_play', 'дипломатическую игру')], а примерно три недели спустя мы оказываемся в состоянии войны за возвращение этих земель. Захват их земли не завершает войну: они должны капитулировать, иначе мир оставит их свободными. Каждый месяц она подрывает [Concept('concept_colonial_stability', 'колониальную стабильность')], наша [concept_legitimacy|l] падает тем сильнее, чем дольше длится война, а великие державы занимают чью-либо сторону. Победа вернёт нам территорию и принесёт десять лет спокойствия. Поражение — и она уходит на худших условиях."
+  "en": "#header A war of independence#!\\nThe rebels form as a nation, with the territory and every neighboring state of ours where their people are at home. They raise an army, and the next day we are at war to take it back. Holding their land does not end the war: they must capitulate, or a peace leaves them free. Each month it drains [concept_colonial_stability], our [concept_legitimacy] falls the longer it runs, and the great powers take sides. Win, and the territory is ours again and quiet for ten years. Lose, and it leaves on the worst terms.",
+  "ru": "#header Война за независимость#!\\nПовстанцы образуют государство вместе с территорией и каждой нашей соседней областью, где живёт их народ. Они собирают армию, и на следующий день мы уже воюем за возвращение этих земель. Захват их земли не завершает войну: они должны капитулировать, иначе мир оставит их свободными. Каждый месяц она подрывает [Concept('concept_colonial_stability', 'колониальную стабильность')], наша [concept_legitimacy|l] падает тем сильнее, чем дольше длится война, а великие державы занимают чью-либо сторону. Победа вернёт нам территорию и принесёт десять лет спокойствия. Поражение — и она уходит на худших условиях."
  },
  "decolonization_events.70.d": {
   "en": "A congress in [SCOPE.sState('decol_iw_territory').GetName] has declared independence and named a provisional government. [SCOPE.sCulture('decol_iw_culture').GetName] fighters hold the countryside outside our garrison towns, and the congress has sent word to our capital that it will discuss the date of our withdrawal and nothing else.\\n\\nWe can let it go, negotiate the handover with those who signed the declaration, or send the army to put it down.",
@@ -8850,6 +8890,26 @@
  "extra_law_events.96.t": {
   "en": "A Schedule of Qualifying Property",
   "ru": "Перечень имущества, дающего право"
+ },
+ "extra_law_events.97.a": {
+  "en": "The party will draw up the list.",
+  "ru": "Партия составит список."
+ },
+ "extra_law_events.97.b": {
+  "en": "Let the members choose their own delegates.",
+  "ru": "Пусть члены сами выбирают своих делегатов."
+ },
+ "extra_law_events.97.d": {
+  "en": "The new law places the unions under the state, but it doesn't say who will lead them. The [SCOPE.gsInterestGroup('party_ig').GetName] want an [concept_amendment] under which the ruling party appoints every union official, from the national board down to the workshop delegate. The [SCOPE.gsInterestGroup('unions_ig').GetName] want their members to go on choosing their own.",
+  "ru": "Новый закон подчиняет профсоюзы государству, но не говорит, кто будет ими руководить. Группа интересов [SCOPE.gsInterestGroup('party_ig').GetName] хочет [Concept('concept_amendment','поправку')], по которой правящая партия назначает каждого профсоюзного работника, от всенародного правления до цехового делегата. Группа интересов [SCOPE.gsInterestGroup('unions_ig').GetName] хочет, чтобы её члены и дальше выбирали своих."
+ },
+ "extra_law_events.97.f": {
+  "en": "The branch secretary read out the names of the new committee, and those present were asked to raise their hands. A woman at the back said that she did not know the third man.\\n\\n\\\"He comes from the district office,\\\" said the secretary.\\n\\n\\\"Which shop did he work in?\\\"\\n\\nThe secretary looked through the papers and could not find it. He wrote down the question and her name, and asked for the hands again.",
+  "ru": "Секретарь отделения зачитал фамилии нового комитета, и присутствующих попросили поднять руки. Женщина в дальнем ряду сказала, что третьего человека не знает.\\n\\n«Он из районной конторы», — сказал секретарь.\\n\\n«А в каком цехе он работал?»\\n\\nСекретарь перелистал бумаги и не нашёл. Он записал вопрос и её фамилию и снова попросил поднять руки."
+ },
+ "extra_law_events.97.t": {
+  "en": "The Names on the List",
+  "ru": "Фамилии в списке"
  },
  "forced_law_through_event": {
   "en": "Authority Spent Bypassing Procedure",
@@ -13243,6 +13303,10 @@
   "en": "Seize it and start building",
   "ru": "Воспользоваться и начать строить"
  },
+ "monument_events.21.d": {
+  "en": "Seize it, build it and dedicate it when ready",
+  "ru": "Захватить, достроить и посвятить, когда будет готово"
+ },
  "monument_events.21.d_centenary": {
   "en": "[ROOT.GetCountry.GetCustom('gm_com_centenary_years')] years have passed since [ROOT.GetCountry.GetName] was founded, and the [SCOPE.gsInterestGroup('gm_com_ig_scope').GetName] want the anniversary marked: [ROOT.GetCountry.GetCustom('gm_com_form_phrase')] To the Nation in [SCOPE.sState('gm_com_where').GetNameNoFormatting], raised within [ROOT.GetCountry.GetCustom('gm_com_time_words')].",
   "ru": "Со дня основания государства [ROOT.GetCountry.GetName] прошло [ROOT.GetCountry.GetCustom('gm_com_centenary_years')] лет, и [SCOPE.gsInterestGroup('gm_com_ig_scope').GetName] хотят отметить годовщину: [ROOT.GetCountry.GetCustom('gm_com_form_phrase')] «Нации» в области [SCOPE.sState('gm_com_where').GetNameNoFormatting]; срок возведения — [ROOT.GetCountry.GetCustom('gm_com_time_words')]."
@@ -15368,8 +15432,8 @@
   "ru": "Довериться дежурному офицеру. Ждём второго подтверждения."
  },
  "nuclear_incident.1.a.tt": {
-  "en": "Nothing is launched; the inquiry into the warning follows in a few days.",
-  "ru": "Ничего не запускается; расследование предупреждения последует через несколько дней."
+  "en": "Nothing is launched. In a few days we will know what the warning was. If it was true, their strike lands.",
+  "ru": "Ничего не запускается. Через несколько дней мы узнаем, чем было это предупреждение. Если оно было верным, их удар достигнет цели."
  },
  "nuclear_incident.1.b": {
   "en": "Put the forces on alert, and let them see that we are ready.",
@@ -16924,16 +16988,12 @@
   "ru": "Пусть наши планировщики выяснят, что это значит для нас."
  },
  "nuclear_weapon_events.35.d_own": {
-  "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program's focus returns to warheads. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
-  "ru": "Наши первые межконтинентальные ракеты стоят в шахтах. Боезаряд, запущенный с любой из них, способен достичь любой страны мира, а при боезарядах в шахтах наш арсенал труднее уничтожить первым ударом. Основное внимание программы снова переключается на боезаряды. Наши соперники, соседи и все страны, которые считаются обладающими ядерным оружием, узнают о ракетах в течение недели."
- },
- "nuclear_weapon_events.35.d_own_held": {
-  "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program's focus returns to warheads, but while our arsenal is at its ceiling the program builds none. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
-  "ru": "Наши первые межконтинентальные ракеты стоят в шахтах. Боезаряд, запущенный с любой из них, способен достичь любой страны мира, а при боезарядах в шахтах наш арсенал труднее уничтожить первым ударом. Основное внимание программы возвращается к боезарядам, но пока наш арсенал на потолке, программа их не строит. Наши соперники, соседи и все страны, которые считаются обладающими ядерным оружием, узнают о ракетах в течение недели."
+  "en": "Our first intercontinental missiles are in their silos. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike. The program is free for another project. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
+  "ru": "Наши первые межконтинентальные ракеты стоят в шахтах. Боезаряд, запущенный с любой из них, способен достичь любой страны мира, а при боезарядах в шахтах наш арсенал труднее уничтожить первым ударом. Программа свободна для другого проекта. Наши соперники, соседи и все страны, которые считаются обладающими ядерным оружием, узнают о ракетах в течение недели."
  },
  "nuclear_weapon_events.35.d_own_place": {
-  "en": "Our first intercontinental missiles are built, and the silos for them are ours to site. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike, but none can fly until a [concept_missile_field] stands. The program's focus returns to warheads. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
-  "ru": "Наши первые межконтинентальные ракеты построены, и шахты для них нам предстоит разместить самим. Боезаряд, пущенный с одной из них, может достичь любой страны мира, а при боезарядах в шахтах наш арсенал труднее уничтожить первым ударом, но ни одна ракета не полетит, пока не появится [Concept('concept_missile_field','ракетное поле')]. Внимание программы возвращается к боезарядам. Наши соперники, соседи и все страны, которые считаются обладателями ядерного оружия, узнают о ракетах в течение недели."
+  "en": "Our first intercontinental missiles are built, and the silos for them are ours to site. A warhead launched from one can reach any country in the world, and with warheads in silos our arsenal is harder to destroy in a first strike, but none can fly until a [concept_missile_field] stands. The program is free for another project. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the missiles within a week.",
+  "ru": "Наши первые межконтинентальные ракеты построены, и шахты для них нам предстоит разместить самим. Боезаряд, пущенный с одной из них, может достичь любой страны мира, а при боезарядах в шахтах наш арсенал труднее уничтожить первым ударом, но ни одна ракета не полетит, пока не появится [Concept('concept_missile_field','ракетное поле')]. Программа свободна для другого проекта. Наши соперники, соседи и все страны, которые считаются обладателями ядерного оружия, узнают о ракетах в течение недели."
  },
  "nuclear_weapon_events.35.d_world": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put intercontinental missiles in silos. A warhead launched from one can reach any country in the world, ours among them, and with warheads in silos its arsenal is harder to destroy in a first strike.",
@@ -16960,12 +17020,8 @@
   "ru": "Спросить наших планировщиков, что меняет для нас ракета с моря."
  },
  "nuclear_weapon_events.36.d_own": {
-  "en": "Our first missile submarines have left port. From the sea a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal to find and destroy. The boats add to our upkeep and need a coastal state of ours to sail from. The program's focus returns to warheads, and our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the submarines within a week.",
-  "ru": "Наши первые ракетные подлодки вышли из порта. С моря боезаряд может достичь любой прибрежной области мира, а подлодка на патрулировании — самая трудная для обнаружения и уничтожения часть арсенала. Лодки увеличивают наши расходы на содержание и требуют нашей прибрежной области, откуда они могли бы выходить. Основное внимание программы возвращается к боезарядам, а наши соперники, соседи и все страны, которые считаются обладающими ядерным оружием, узнают о подлодках в течение недели."
- },
- "nuclear_weapon_events.36.d_own_held": {
-  "en": "Our first missile submarines have left port. From the sea a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal to find and destroy. The boats add to our upkeep and need a coastal state of ours to sail from. The program's focus returns to warheads, but while our arsenal is at its ceiling the program builds none. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the submarines within a week.",
-  "ru": "Наши первые ракетные подлодки вышли из порта. С моря боезаряд может достичь любой прибрежной области мира, а подлодка на патрулировании — самая трудная для обнаружения и уничтожения часть арсенала. Лодки увеличивают наши расходы на содержание и требуют нашей прибрежной области, откуда они могли бы выходить. Основное внимание программы возвращается к боезарядам, но пока наш арсенал на потолке, программа их не строит. Наши соперники, соседи и все страны, которые считаются обладающими ядерным оружием, узнают о подлодках в течение недели."
+  "en": "Our first missile submarines have left port. From the sea a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal to find and destroy. The boats add to our upkeep and need a coastal state of ours to sail from. The program is free for another project. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the submarines within a week.",
+  "ru": "Наши первые ракетные подлодки вышли из порта. С моря боезаряд может достичь любой прибрежной области мира, а подлодка на патрулировании — самая трудная для обнаружения и уничтожения часть арсенала. Лодки увеличивают наши расходы на содержание и требуют нашей прибрежной области, откуда они могли бы выходить. Программа свободна для другого проекта, а наши соперники, соседи и все страны, которые считаются обладающими ядерным оружием, узнают о подлодках в течение недели."
  },
  "nuclear_weapon_events.36.d_world": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has sent its first missile submarines to sea. From there a warhead can reach any coastal state in the world, and a submarine on patrol is the hardest part of an arsenal for an enemy to find and destroy.",
@@ -16978,6 +17034,34 @@
  "nuclear_weapon_events.36.t": {
   "en": "Submarines at Sea",
   "ru": "Подлодки в море"
+ },
+ "nuclear_weapon_events.37.a": {
+  "en": "Refit the warheads we have.",
+  "ru": "Переоснастить имеющиеся боеголовки."
+ },
+ "nuclear_weapon_events.37.b": {
+  "en": "Ask our own scientists what it would take.",
+  "ru": "Спросить наших учёных, что для этого нужно."
+ },
+ "nuclear_weapon_events.37.d_own": {
+  "en": "Our [concept_nuclear_program] has set off its first hydrogen bomb. In the new design a small plutonium charge sets off a second stage of light elements, so a warhead takes 40% of the plutonium it took before. Our $building_te_plutonium_works$ can now build and keep more than twice as many. The warheads are also lighter, and an ICBM to carry one takes half the work. Our rivals, our neighbors and every country thought to hold nuclear weapons will hear of the test within a week.",
+  "ru": "В рамках нашей [Concept('concept_nuclear_program','ядерной программы')] взорвана первая водородная бомба. В новой конструкции небольшой плутониевый заряд запускает вторую ступень из лёгких элементов, так что боеголовке нужно 40% прежнего количества плутония. Наши здания «$building_te_plutonium_works$» теперь могут создавать и содержать более чем вдвое больше боеголовок. Боеголовки к тому же легче, и МБР для их доставки требует вдвое меньше работы. Наши соперники, соседи и все страны, которые считаются обладающими ядерным оружием, узнают об испытании в течение недели."
+ },
+ "nuclear_weapon_events.37.d_world": {
+  "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has set off a hydrogen bomb. A warhead of this kind takes less than half the plutonium of the older design, so its arsenal can now grow more than twice as fast. The warheads are also light enough to make missiles easier to build.",
+  "ru": "Страна [SCOPE.sCountry('nd_leg_fielder').GetName] взорвала водородную бомбу. Боеголовка такого типа требует менее половины плутония старой конструкции, так что арсенал этой страны теперь может расти более чем вдвое быстрее. Боеголовки к тому же достаточно легки, чтобы упростить создание ракет."
+ },
+ "nuclear_weapon_events.37.f_own": {
+  "en": "The countdown was read over loudspeakers to men lying face down with their backs to the site. When the light had passed they were told to stand and turn around. The cloud kept widening for the next hour, and the ships' cooks brought coffee up on deck. The instrument crews logged the readings from each station in turn, and two stations did not answer.",
+  "ru": "Обратный отсчёт читали по громкоговорителям людям, лежавшим ничком спиной к месту взрыва. Когда свет прошёл, им велели встать и обернуться. Ещё час облако продолжало расползаться, а корабельные коки разносили по палубе кофе. Расчёты приборов по очереди снимали показания с каждой станции, и две станции не ответили."
+ },
+ "nuclear_weapon_events.37.f_world": {
+  "en": "Seismographs in four countries recorded the shock within the same quarter hour. Aircraft with paper filters under their wings were sent downwind to collect dust, and the filters went to a laboratory in sealed tins. The chemists' report, two pages long, lists the elements they found and names the only process that makes all of them together.",
+  "ru": "Сейсмографы в четырёх странах зафиксировали толчок в одни и те же четверть часа. Самолёты с бумажными фильтрами под крыльями отправили по ветру собирать пыль, и фильтры доставили в лабораторию в запаянных жестянках. Отчёт химиков, на двух страницах, перечисляет найденные элементы и называет единственный процесс, при котором они образуются все вместе."
+ },
+ "nuclear_weapon_events.37.t": {
+  "en": "The Hydrogen Bomb",
+  "ru": "Водородная бомба"
  },
  "nuclear_weapon_events.4.a": {
   "en": "We must strengthen our resolve and prepare for what comes next.",
@@ -23936,8 +24020,8 @@
   "ru": "Головки большинства наших спичек покрыты белым фосфором: они зажигаются о любую стену и стоят сущие гроши. Те, кто их макает, дышат его парами, и через несколько лет у них начинают шататься зубы, а челюстная кость гниёт. Врачи просят нас его запретить. Есть более безопасный сорт фосфора, но спички с ним дороже и зажигаются только о коробку. Хозяева взамен предлагают умывальные и зубного врача."
  },
  "te_annals.8.f": {
-  "en": "\\\"They look at our teeth on the first Monday. If you have a bad one you're sent home until it is out, without pay, so we don't say. My sister had a toothache in March. By summer she kept a scarf round her face, and nobody would sit by her at table because of the smell. At night, when she took it off, her chin shone a little. I thought it was the lamp.\\\"",
-  "ru": "«В первый понедельник они смотрят нам зубы. Если есть плохой, отправляют домой, пока не вырвешь, без оплаты, так что мы не говорим. У сестры в марте болел зуб. К лету она повязывала лицо платком, и из-за запаха никто не садился с ней за стол. Ночью, когда она его снимала, подбородок у неё чуть светился. Я думала, это от лампы»."
+  "en": "\\\"They look at our teeth on the first Monday. If you have a bad one you're sent home until it is out, without pay, so we don't say. My sister had a toothache in March. By summer she kept a scarf around her face, and nobody would sit by her at table because of the smell. At night, when she took it off, her chin shone a little. I thought it was the lamp.\\\"",
+  "ru": "«Зубы нам смотрят в первый понедельник. Если есть больной, тебя отправляют домой, пока его не вырвут, без платы, так что мы молчим. В марте у сестры заболел зуб. К лету она ходила, обмотав лицо платком, и никто не хотел сидеть с ней за столом из-за запаха. Ночью, когда она его снимала, подбородок у неё чуть светился. Я думала, это от лампы»."
  },
  "te_annals.8.t": {
   "en": "The Match Factory",
@@ -24022,6 +24106,18 @@
  "te_aw.2.t": {
   "en": "What the Photographs Show",
   "ru": "Что видно на фотографиях"
+ },
+ "te_aw.6.d": {
+  "en": "Bombs from [SCOPE.sCountry('te_aw_a').GetName] have hit the reactors in [SCOPE.sState('te_aw_rx_state').GetName] and broken one of them open. The fire is carrying radioactive smoke over the towns downwind while the raids go on.\\n\\nOther reactors within reach of the enemy's bombers can be shut down from the Air War tab.",
+  "ru": "Бомбы, сброшенные страной [SCOPE.sCountry('te_aw_a').GetName], поразили реакторы в области [SCOPE.sState('te_aw_rx_state').GetName] и разворотили один из них. Пожар несёт радиоактивный дым над городами по ветру, а налёты продолжаются.\\n\\nДругие реакторы в зоне досягаемости бомбардировщиков противника можно остановить на вкладке «Воздушная война»."
+ },
+ "te_aw.6.f": {
+  "en": "The shift foreman wrote his report on the back of a delivery note, because the office was gone.\\n\\n\\\"Two bombs in the yard, one through the turbine hall. Pumps lost at 3:12. We ran hoses from the river until the river pump went too. I have sent the young ones home. Eleven of us are staying. Please tell the fire brigades from town that they must not come in their ordinary coats.\\\"",
+  "ru": "Начальник смены написал рапорт на обороте накладной, потому что конторы больше нет.\\n\\n«Две бомбы во дворе, одна пробила машинный зал. Насосы потеряны в 3:12. Тянули шланги от реки, пока не вышел из строя и речной насос. Молодых я отправил домой. Нас остаётся одиннадцать. Передайте, пожалуйста, пожарным из города, чтобы не приезжали в своих обычных куртках»."
+ },
+ "te_aw.6.t": {
+  "en": "The Roof of Unit Two",
+  "ru": "Крыша второго энергоблока"
  },
  "te_cc.1.a": {
   "en": "Pay its creditors.",
@@ -24236,16 +24332,16 @@
   "ru": "Война закончится, как только это одобрят все союзники, чьё согласие обязательно. Ни одна из наших целей войны не будет достигнута, занятые нами земли вернутся владельцам, как и наши, и со всеми странами, с которыми мы воевали, начнётся [concept_truce|l] сроком на [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] мес."
  },
  "te_cfl.13.b": {
-  "en": "No. We have war aims of our own.",
-  "ru": "Нет. У нас свои цели в этой войне."
+  "en": "No. We didn't fight this war to go home with nothing.",
+  "ru": "Нет. Мы воевали не для того, чтобы вернуться домой ни с чем."
  },
  "te_cfl.13.b_tt": {
   "en": "The war goes on, and [SCOPE.sCountry('te_cfl_us').GetName] and [SCOPE.sCountry('te_cfl_enemy').GetName] can't offer each other an armistice for six months.",
   "ru": "Война продолжается, и страна [SCOPE.sCountry('te_cfl_us').GetName] и страна [SCOPE.sCountry('te_cfl_enemy').GetName] не смогут предлагать друг другу перемирие шесть месяцев."
  },
  "te_cfl.13.d": {
-  "en": "[SCOPE.sCountry('te_cfl_us').GetName] has agreed with [SCOPE.sCountry('te_cfl_enemy').GetName] to stop the war where the armies stand. Each of the two would keep the land it held of the other when they agreed. They can't sign without us, because we fight beside [SCOPE.sCountry('te_cfl_us').GetName] for war aims of our own, and nothing in the paper mentions those. We have a month to answer.",
-  "ru": "Страна [SCOPE.sCountry('te_cfl_us').GetName] договорилась со страной [SCOPE.sCountry('te_cfl_enemy').GetName] остановить войну там, где стоят армии. Каждая из двух сохранит земли другой, которыми владела на момент соглашения. Без нас они подписать не могут: мы сражаемся на стороне страны [SCOPE.sCountry('te_cfl_us').GetName] ради собственных военных целей, а о них в бумаге нет ни слова. У нас есть месяц на ответ."
+  "en": "[SCOPE.sCountry('te_cfl_us').GetName] has agreed with [SCOPE.sCountry('te_cfl_enemy').GetName] to stop the war where the armies stand. Each of the two would keep the land it held of the other when they agreed. They can't sign without us, because much of the fighting on the side of [SCOPE.sCountry('te_cfl_us').GetName] is ours, and nothing in the paper says what we get for it. We have a month to answer.",
+  "ru": "Страна [SCOPE.sCountry('te_cfl_us').GetName] договорилась со страной [SCOPE.sCountry('te_cfl_enemy').GetName] остановить войну там, где стоят армии. Каждая из двух сохранит земли другой, которыми владела на момент соглашения. Без нас они подписать не могут, потому что значительная часть боёв на стороне страны [SCOPE.sCountry('te_cfl_us').GetName] ложится на нас, а в бумаге нет ни слова о том, что мы за это получим. У нас есть месяц на ответ."
  },
  "te_cfl.13.f": {
   "en": "The draft had one line at the bottom for our signature. The others had two each, one for the government and one for the army.\\n\\n\\\"Who wrote this?\\\" the general asked.\\n\\n\\\"They did, together. We were sent the fair copy.\\\"\\n\\n\\\"Is there a map with it?\\\"\\n\\nThe secretary unfolded the map and held down the corners. The general found the place where our own troops were and put a finger on it. The line on the map ran some way off, between the other two armies.\\n\\n\\\"There is a note about us on the back,\\\" the secretary said. \\\"It says that our troops go home by the road they came on.\\\"",
@@ -24268,8 +24364,8 @@
   "ru": "Дадим им учреждения, печать и нашу защиту."
  },
  "te_cfl.2.b_tt": {
-  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that taking those states cost us.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
-  "ru": "Занятые нами области, которые являются [Concept('concept_homeland','$concept_homelands|q$')] народа страны [SCOPE.sCountry('te_cfl_them').GetName], образуют отдельную страну — нашу [Concept('concept_puppet','марионетку')]. Прочие занятые земли остаются за нами. Мы возвращаем половину [Concept('concept_infamy','дурной славы')], которой нам стоил захват этих областей.\\nТогда линия прекращения огня проходит между новой страной и страной [SCOPE.sCountry('te_cfl_them').GetName], которая может потребовать, чтобы мы отказались от марионетки."
+  "en": "The states we took that are [Concept('concept_homeland','$concept_homelands|q$')] of the people of [SCOPE.sCountry('te_cfl_them').GetName] become a country of their own and our [concept_puppet]. We keep any other land we took. We get back half of the [concept_infamy] that the armistice cost us for those states.\\nThe cease-fire line then runs between the new country and [SCOPE.sCountry('te_cfl_them').GetName], which can ask us to give our puppet up.",
+  "ru": "Занятые нами области, которые являются [Concept('concept_homeland','$concept_homelands|q$')] народа страны [SCOPE.sCountry('te_cfl_them').GetName], образуют отдельную страну — нашу [Concept('concept_puppet','марионетку')]. Прочие занятые земли остаются за нами. Мы возвращаем половину [Concept('concept_infamy','дурной славы')], которой нам стоило перемирие из-за этих областей.\\nТогда линия прекращения огня проходит между новой страной и страной [SCOPE.sCountry('te_cfl_them').GetName], которая может потребовать, чтобы мы отказались от марионетки."
  },
  "te_cfl.2.d": {
   "en": "Our army governs the land that it took from [SCOPE.sCountry('te_cfl_them').GetName]. A group of politicians from that land has come to us. They offer to form a government of their own, which would claim to speak for their whole people and would look to us for protection. [SCOPE.sCountry('te_cfl_them').GetName] calls them traitors.",
@@ -24512,8 +24608,8 @@
   "ru": "Найти остальных. Больше ничего не меняется."
  },
  "te_ct.1.c_tt": {
-  "en": "For a year:\\n[concept_te_ct_foil]: #G +10%#!\\nAuthority held by our [concept_te_ct_doctrine]: #R +20#!\\nCost of our [concept_te_ct_doctrine]: #R +£[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_cost_level_week')|K]#! a week",
-  "ru": "В течение года:\\n[concept_te_ct_foil]: #G +10%#!\\nАвторитет, занимаемый нашей [Concept('concept_te_ct_doctrine','доктриной безопасности')]: #R +20#!\\nРасходы на нашу [Concept('concept_te_ct_doctrine','доктрину безопасности')]: #R +£[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_cost_level_week')|K]#! в неделю"
+  "en": "For a year:\\n[concept_te_ct_foil]: #G +10%#!\\nAuthority held by our [concept_te_ct_doctrine]: #R +20#!\\n[concept_bureaucracy] taken by our [concept_te_ct_doctrine]: #R +[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_bur_level')|0]#!",
+  "ru": "В течение года:\\n[concept_te_ct_foil]: #G +10%#!\\nАвторитет, занимаемый нашей [Concept('concept_te_ct_doctrine','доктриной безопасности')]: #R +20#!\\n[concept_bureaucracy], занимаемая нашей [Concept('concept_te_ct_doctrine','доктриной безопасности')]: #R +[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_bur_level')|0]#!"
  },
  "te_ct.1.d": {
   "en": "There has been an attack in [SCOPE.sState('te_ct_state').GetName]. People are dead and more are injured. The officers who reached the place first believe it was the work of [ROOT.GetCountry.GetCustom('te_ct_cause_cell')], acting without orders from any larger organization. The government is expected to speak before the day is out, and the ministers do not agree on what it should say.",
@@ -25404,8 +25500,8 @@
   "ru": "Финансирование 2 — Профессиональная"
  },
  "te_debug_covert.1.d": {
-  "en": "Console-only shortcuts for testing the covert-warfare command center. None of these can happen in normal play.\\n\\nEach option puts funding at an exact level and reapplies everything that depends on it, so the ladder row, the weekly cost, the counterintelligence bonus and the detection factors should all move in the same instant.\\n\\n#R Level 0 stands every running operation down#! - each pact's requirement to maintain fails at its next evaluation.",
-  "ru": "Только для консоли: быстрые пути для проверки командного центра тайной войны. В обычной игре ничего из этого произойти не может.\\n\\nКаждый вариант выставляет финансирование на точный уровень и заново применяет всё, что от него зависит, так что строка лестницы, недельные расходы, бонус контрразведки и факторы обнаружения должны измениться в один миг.\\n\\n#R Уровень 0 свёртывает каждую идущую операцию#! — требование каждого пакта поддерживать её не выполняется при следующей проверке."
+  "en": "Console-only shortcuts for testing the covert-warfare command center. None of these can happen in normal play.\\n\\nEach option puts funding at an exact level and reapplies everything that depends on it, so the ladder row, the bureaucracy it costs, the counterintelligence bonus and the detection factors should all move in the same instant.\\n\\n#R Level 0 stands every running operation down#! - each pact's requirement to maintain fails at its next evaluation.",
+  "ru": "Только для консоли: быстрые пути для проверки командного центра тайной войны. В обычной игре ничего из этого произойти не может.\\n\\nКаждый вариант выставляет финансирование на точный уровень и заново применяет всё, что от него зависит, так что строка лестницы, занимаемая им бюрократия, бонус контрразведки и факторы обнаружения должны измениться в один миг.\\n\\n#R Уровень 0 свёртывает каждую идущую операцию#! — требование каждого пакта поддерживать её не выполняется при следующей проверке."
  },
  "te_debug_covert.1.e": {
   "en": "Funding 3 - Covert Network",
@@ -28259,6 +28355,30 @@
   "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for common defense, and asks us to take a place in it.",
   "ru": "Страна [SCOPE.sCountry('te_io_fo').GetName] основала организацию для совместной обороны и предлагает нам занять в ней место."
  },
+ "te_io_events.1.d_jp": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] proposes to build a great work together with other countries and share what it gives by what each has paid. It asks us to take a seat and a part of the bill.",
+  "ru": "Страна [SCOPE.sCountry('te_io_fo').GetName] предлагает вместе с другими странами построить великое сооружение и делить то, что оно даёт, по внесённым долям. Нам предлагают место и часть расходов."
+ },
+ "te_io_events.1.d_lg": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that share one of our laws, to win it a place in the rest of the world, and asks us to take a seat in it.",
+  "ru": "Страна [SCOPE.sCountry('te_io_fo').GetName] основала лигу стран, у которых действует один из наших законов, чтобы добиться для него места в остальном мире, и предлагает нам в неё вступить."
+ },
+ "te_io_events.1.d_pm": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a league of countries that promise to open no wars and to help settle other people's, and asks us to make the same promise.",
+  "ru": "Страна [SCOPE.sCountry('te_io_fo').GetName] основала лигу стран, обещающих не начинать войн и помогать улаживать чужие, и предлагает нам дать такое же обещание."
+ },
+ "te_io_events.1.d_rc": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a society to nurse the wounded of every army and send help wherever disaster strikes. It asks us to take a seat beside friends and rivals alike.",
+  "ru": "Страна [SCOPE.sCountry('te_io_fo').GetName] основала общество, которое будет ухаживать за ранеными любой армии и посылать помощь туда, где случится беда. Нам предлагают занять место рядом и с друзьями, и с соперниками."
+ },
+ "te_io_events.1.d_sa": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] proposes one space program for several countries, with the bill and the glory shared by what each pays. It asks us to take a seat and close any program of our own.",
+  "ru": "Страна [SCOPE.sCountry('te_io_fo').GetName] предлагает общую космическую программу для нескольких стран: расходы и славу делят по внесённым долям. Нам предлагают вступить и закрыть собственную программу, если она есть."
+ },
+ "te_io_events.1.d_std": {
+  "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded a union whose members keep the same standards, and asks us to take a place in it.",
+  "ru": "Страна [SCOPE.sCountry('te_io_fo').GetName] основала союз, члены которого придерживаются общих стандартов, и предлагает нам занять в нём место."
+ },
  "te_io_events.1.d_trd": {
   "en": "[SCOPE.sCountry('te_io_fo').GetName] has founded an organization for trade among its members, and asks us to take a place in it.",
   "ru": "Страна [SCOPE.sCountry('te_io_fo').GetName] основала организацию для торговли между её членами и предлагает нам занять в ней место."
@@ -28270,6 +28390,54 @@
  "te_io_events.1.t": {
   "en": "An Invitation to Join",
   "ru": "Приглашение вступить"
+ },
+ "te_io_events.11.a": {
+  "en": "We back [SCOPE.sCountry('te_io_cv1').GetName].",
+  "ru": "Мы поддерживаем страну [SCOPE.sCountry('te_io_cv1').GetName]."
+ },
+ "te_io_events.11.b": {
+  "en": "We back [SCOPE.sCountry('te_io_cv2').GetName].",
+  "ru": "Мы поддерживаем страну [SCOPE.sCountry('te_io_cv2').GetName]."
+ },
+ "te_io_events.11.c": {
+  "en": "We back [SCOPE.sCountry('te_io_cv3').GetName].",
+  "ru": "Мы поддерживаем страну [SCOPE.sCountry('te_io_cv3').GetName]."
+ },
+ "te_io_events.11.d": {
+  "en": "An organization we belong to elects its chair next month. The three members with the most [concept_prestige] stand, and each member backs one of them. Whoever wins decides for three years which motions come to the vote.",
+  "ru": "Организация, в которой мы состоим, в следующем месяце избирает председателя. Выдвигаются три члена с наибольшим [Concept('concept_prestige','престижем')], и каждый член поддерживает одного из них. Победитель три года решает, какие предложения выносить на голосование."
+ },
+ "te_io_events.11.e": {
+  "en": "Let the others decide.",
+  "ru": "Пусть решают другие."
+ },
+ "te_io_events.11.f": {
+  "en": "\\\"Each delegation will write one name, fold the paper once and hand it to the clerk. Papers with two names will be returned. The clerk will read the count aloud before luncheon.\\\"",
+  "ru": "«Каждая делегация напишет одно имя, сложит бумагу один раз и передаст секретарю. Бумаги с двумя именами будут возвращены. Секретарь огласит подсчёт перед обедом»."
+ },
+ "te_io_events.11.t": {
+  "en": "An Election for the Chair",
+  "ru": "Выборы председателя"
+ },
+ "te_io_events.15.a": {
+  "en": "We helped put it there.",
+  "ru": "Мы помогли этому случиться."
+ },
+ "te_io_events.15.a_tt": {
+  "en": "We paid for and receive #v [GetPlayer.MakeScope.Var('te_io_sa_won').GetValue|0]%#! of the reward. [ROOT.GetCountry.GetCustom('te_io_sa_won_part_t')]",
+  "ru": "Мы платили и получаем #v [GetPlayer.MakeScope.Var('te_io_sa_won').GetValue|0]%#! награды. [ROOT.GetCountry.GetCustom('te_io_sa_won_part_t')]"
+ },
+ "te_io_events.15.d": {
+  "en": "The space agency we belong to has achieved [GetPlayer.GetCustom('te_io_sa_won_t')]. Each member shares in the honor by what it has paid.",
+  "ru": "Космическое агентство, в котором мы состоим, добилось успеха: [GetPlayer.GetCustom('te_io_sa_won_t')]. Каждый член разделяет славу в меру того, что заплатил."
+ },
+ "te_io_events.15.f": {
+  "en": "In the control room a technician set out a row of small flags along the top of the console, ours among them. Nobody had asked for them.",
+  "ru": "В центре управления техник расставил по верху пульта ряд маленьких флажков, и наш среди них. Никто его об этом не просил."
+ },
+ "te_io_events.15.t": {
+  "en": "A Shared Achievement",
+  "ru": "Общее достижение"
  },
  "te_io_events.2.a": {
   "en": "We stand with them.",
@@ -28290,6 +28458,254 @@
  "te_io_events.2.t": {
   "en": "An Ally Calls",
   "ru": "Зов союзника"
+ },
+ "te_io_peace_events.1.a": {
+  "en": "Send the invitations.",
+  "ru": "Разослать приглашения."
+ },
+ "te_io_peace_events.1.b": {
+  "en": "It is not our quarrel.",
+  "ru": "Это не наша ссора."
+ },
+ "te_io_peace_events.1.d": {
+  "en": "[SCOPE.sCountry('te_io_att').GetName] has made demands of [SCOPE.sCountry('te_io_target').GetName], and it could come to war. The members of our league for peace look to us to invite both to a congress.",
+  "ru": "Страна [SCOPE.sCountry('te_io_att').GetName] выдвинула требования стране [SCOPE.sCountry('te_io_target').GetName], и дело может дойти до войны. Члены нашей лиги за мир ждут, что мы пригласим обе стороны на конгресс."
+ },
+ "te_io_peace_events.1.f": {
+  "en": "\\\"The hall is ours from Tuesday, and the hotel will keep the two delegations on separate floors. I have written both invitations in the same words, on the same paper, so that neither can complain of the other's. They need your signature.\\\"",
+  "ru": "«Зал наш со вторника, а гостиница поселит обе делегации на разных этажах. Оба приглашения я написал одними и теми же словами, на одной и той же бумаге, чтобы никто не мог пожаловаться на чужое. Нужна только ваша подпись»."
+ },
+ "te_io_peace_events.1.t": {
+  "en": "A Crisis the League Could Settle",
+  "ru": "Кризис, который Лига могла бы уладить"
+ },
+ "te_io_peace_events.2.a": {
+  "en": "We will take our seat at the table.",
+  "ru": "Мы займём своё место за столом."
+ },
+ "te_io_peace_events.2.b": {
+  "en": "We have nothing to discuss.",
+  "ru": "Нам нечего обсуждать."
+ },
+ "te_io_peace_events.2.d": {
+  "en": "[SCOPE.sCountry('te_io_pm_host').GetName] invites us and [SCOPE.sCountry('te_io_pm_other').GetName] to a congress of the League for Peace. If both sides come, all demands are dropped and there is no war. If either stays away, the congress is over before it begins.",
+  "ru": "Страна [SCOPE.sCountry('te_io_pm_host').GetName] приглашает нас и государство [SCOPE.sCountry('te_io_pm_other').GetName] на конгресс Лиги за мир. Если явятся обе стороны, все требования будут сняты и войны не будет. Если кто-то останется в стороне, конгресс закончится, не начавшись."
+ },
+ "te_io_peace_events.2.f": {
+  "en": "Arrangements agreed for the hall: a round table, so that nobody sits at its head. Two doors, opened at the same moment. No flags. The interpreters to be paid by the host, and to be searched by both sides.",
+  "ru": "Согласованное устройство зала: круглый стол, чтобы никто не сидел во главе. Две двери, открываемые в одно и то же мгновение. Никаких флагов. Переводчиков оплачивает хозяин, а обыскивают обе стороны."
+ },
+ "te_io_peace_events.2.t": {
+  "en": "An Invitation to the Congress",
+  "ru": "Приглашение на конгресс"
+ },
+ "te_io_peace_events.3.a": {
+  "en": "So that is settled.",
+  "ru": "Значит, решено."
+ },
+ "te_io_peace_events.3.d_failed": {
+  "en": "[SCOPE.sCountry('te_io_pm_away').GetName] sent nobody to the congress, so there was nothing to settle and the crisis goes on.",
+  "ru": "Страна [SCOPE.sCountry('te_io_pm_away').GetName] никого не прислала на конгресс, так что улаживать было нечего, и кризис продолжается."
+ },
+ "te_io_peace_events.3.d_kept": {
+  "en": "Both [SCOPE.sCountry('te_io_att').GetName] and [SCOPE.sCountry('te_io_target').GetName] came to the congress. The demands are dropped, and the crisis is over.",
+  "ru": "Обе страны — [SCOPE.sCountry('te_io_att').GetName] и [SCOPE.sCountry('te_io_target').GetName] — явились на конгресс. Требования сняты, и кризис окончен."
+ },
+ "te_io_peace_events.3.f": {
+  "en": "The caretaker's report lists forty chairs returned to the school next door, two inkwells broken, and one pair of gloves, left on the table, which nobody has claimed.",
+  "ru": "В отчёте сторожа значится: сорок стульев возвращено в соседнюю школу, две чернильницы разбиты и одна пара перчаток, забытая на столе, за которой никто не пришёл."
+ },
+ "te_io_peace_events.3.t": {
+  "en": "How the Congress Ended",
+  "ru": "Чем кончился конгресс"
+ },
+ "te_io_pope_events.1.a": {
+  "en": "We back the cardinal from [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag].",
+  "ru": "Мы поддерживаем кардинала из страны [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]."
+ },
+ "te_io_pope_events.1.b": {
+  "en": "We back the cardinal from [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag].",
+  "ru": "Мы поддерживаем кардинала из страны [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]."
+ },
+ "te_io_pope_events.1.c": {
+  "en": "We back the cardinal from [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag].",
+  "ru": "Мы поддерживаем кардинала из страны [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]."
+ },
+ "te_io_pope_events.1.d": {
+  "en": "[GetPlayer.GetCustom('te_io_pe_name_t')] is dead, and the cardinals have gone in to elect the next pope. Three of them are talked of, from these countries:\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]\\n\\n[GetPlayer.GetCustom('te_io_pe_cards_t')]",
+  "ru": "[GetPlayer.GetCustom('te_io_pe_name_t')] скончался, и кардиналы удалились избирать нового папу. Говорят о троих из этих стран:\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, возраст: [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, возраст: [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, возраст: [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]\\n\\n[GetPlayer.GetCustom('te_io_pe_cards_t')]"
+ },
+ "te_io_pope_events.1.e": {
+  "en": "The cardinals will decide.",
+  "ru": "Решать будут кардиналы."
+ },
+ "te_io_pope_events.1.f": {
+  "en": "Carried in through the last open door before it was bricked up:\\n\\n• Beds, iron, with one blanket each\\n• Candles, tallow, enough for ten days\\n• Ink, and paper cut to the width of a ballot\\n• Oil for the lamps, and lemons for the oldest, who takes them against his cough\\n• A stove, for burning the ballots after each count, and a bale of damp straw to go in with them when nobody has won",
+  "ru": "Внесено в последнюю открытую дверь, прежде чем её замуровали:\\n\\n• Кровати железные, по одному одеялу на каждую\\n• Свечи сальные, на десять дней\\n• Чернила и бумага, нарезанная по ширине бюллетеня\\n• Масло для ламп и лимоны для самого старого, который принимает их от кашля\\n• Печь, чтобы сжигать бюллетени после каждого подсчёта, и тюк сырой соломы, чтобы класть с ними, когда победителя нет"
+ },
+ "te_io_pope_events.1.t": {
+  "en": "The Chair Is Empty",
+  "ru": "Престол пуст"
+ },
+ "te_io_pope_events.10.a": {
+  "en": "We deny everything.",
+  "ru": "Мы всё отрицаем."
+ },
+ "te_io_pope_events.10.d": {
+  "en": "The guards searched the laundry on its way into the conclave, and found our letter in a collar. The cardinals have read it aloud to each other.",
+  "ru": "Стража обыскала бельё, которое несли на конклав, и нашла в воротнике наше письмо. Кардиналы прочли его друг другу вслух."
+ },
+ "te_io_pope_events.10.f": {
+  "en": "Report of the captain of the guard.\\n\\nAt six in the morning the laundry was searched, as it is every day. In the collar of one shirt was a folded paper with a foreign seal. The laundress says that she starches as her mother taught her. The paper was carried to the cardinals unopened, and the eldest read it to the rest. He was asked to read the last line again. The guard on the laundry door has been doubled, and the basket is kept as evidence.",
+  "ru": "Донесение капитана стражи.\\n\\nВ шесть утра бельё обыскали, как делают каждый день. В воротнике одной рубашки лежала сложенная бумага с иностранной печатью. Прачка говорит, что крахмалит так, как учила мать. Бумагу отнесли кардиналам нераспечатанной, и старший прочёл её остальным. Его просили ещё раз прочесть последнюю строку. Стражу у двери прачечной удвоили, а корзину оставили как улику."
+ },
+ "te_io_pope_events.10.t": {
+  "en": "The Message Was Found",
+  "ru": "Письмо нашли"
+ },
+ "te_io_pope_events.11.a": {
+  "en": "We argue for yes.",
+  "ru": "Мы выступаем за «да»."
+ },
+ "te_io_pope_events.11.b": {
+  "en": "We argue for no.",
+  "ru": "Мы выступаем за «нет»."
+ },
+ "te_io_pope_events.11.c": {
+  "en": "The cardinals will answer.",
+  "ru": "Кардиналы ответят."
+ },
+ "te_io_pope_events.11.d": {
+  "en": "[GetPlayer.GetCustom('te_io_pe_name_t')] has called the bishops to Rome to settle one question: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! They will argue for a year. Then the cardinals vote, and the answer will hold in every Catholic country. The pope himself leans to #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. Today #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#! cardinals would say yes and #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#! no.\\n\\n[GetPlayer.GetCustom('te_io_qe_side_t')]\\n\\n[GetPlayer.GetCustom('te_io_qe_tt_t')]",
+  "ru": "[GetPlayer.GetCustom('te_io_pe_name_t')] созвал епископов в Рим, чтобы решить один вопрос: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! Спорить будут год. Затем кардиналы проголосуют, и ответ будет обязателен для каждой католической страны. Сам папа склоняется к ответу: #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. Сегодня за «да» высказались бы кардиналов: #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#!, за «нет»: #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#!.\\n\\n[GetPlayer.GetCustom('te_io_qe_side_t')]\\n\\n[GetPlayer.GetCustom('te_io_qe_tt_t')]"
+ },
+ "te_io_pope_events.11.t": {
+  "en": "A Council Is Called",
+  "ru": "Созван собор"
+ },
+ "te_io_pope_events.12.a": {
+  "en": "So it is taught.",
+  "ru": "Так тому и учат."
+ },
+ "te_io_pope_events.12.d": {
+  "en": "For a year the council argued over one question: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! Its answer is #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. The vote was #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#! for yes and #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#! for no. It will be read from every pulpit in our country on Sunday, and it holds until another pope's council says otherwise.",
+  "ru": "Год собор спорил об одном вопросе: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! Его ответ: #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!. Итоги голосования: за «да» — #v [GetPlayer.MakeScope.Var('te_io_qe_1').GetValue|0]#!, за «нет» — #v [GetPlayer.MakeScope.Var('te_io_qe_2').GetValue|0]#!. В воскресенье ответ огласят с каждой кафедры нашей страны, и он останется в силе, пока собор при другом папе не решит иначе."
+ },
+ "te_io_pope_events.12.f": {
+  "en": "The porter found forty-one umbrellas in the cloakroom when the bishops had gone, nine pairs of spectacles and a set of teeth. He also found the papers. They were under the seats, folded small, in eleven languages that he could tell apart and some that he couldn't. He had been told to burn them. On the top one somebody had drawn a careful picture of the man who sat in front of him, asleep.",
+  "ru": "Когда епископы разъехались, привратник нашёл в гардеробной сорок один зонт, девять пар очков и вставную челюсть. Нашёл он и бумаги. Они лежали под сиденьями, мелко сложенные, на одиннадцати языках, которые он мог различить, и на нескольких, которых не различил. Ему велели их сжечь. На верхней кто-то старательно нарисовал спящим человека, сидевшего перед ним."
+ },
+ "te_io_pope_events.12.t": {
+  "en": "The Council Has Answered",
+  "ru": "Собор дал ответ"
+ },
+ "te_io_pope_events.2.a": {
+  "en": "We send our congratulations.",
+  "ru": "Мы шлём свои поздравления."
+ },
+ "te_io_pope_events.2.d": {
+  "en": "The cardinals have elected a cardinal of [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0] from [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag]. He takes the name [GetPlayer.GetCustom('te_io_pe_name_t')], and those who know him have one word for his temper: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!.",
+  "ru": "Кардиналы избрали папой кардинала из страны [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag] (возраст: [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0]). Он принимает имя [GetPlayer.GetCustom('te_io_pe_name_t')], и у тех, кто его знает, есть для его нрава одно слово: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!."
+ },
+ "te_io_pope_events.2.d_cmp": {
+  "en": "The long conclave is over. Neither side could win, so the cardinals have elected a cardinal of [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0] from [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag], whom nobody had thought of. He takes the name [GetPlayer.GetCustom('te_io_pe_name_t')], and those who know him have one word for his temper: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!.",
+  "ru": "Долгий конклав окончен. Ни одна из сторон не могла победить, и кардиналы избрали кардинала из страны [GetPlayer.MakeScope.Var('te_io_pe_c').GetCountry.GetNameNoFlag] (возраст: [GetPlayer.MakeScope.Var('te_io_pe_a').GetValue|0]), о котором никто не думал. Он принимает имя [GetPlayer.GetCustom('te_io_pe_name_t')], и у тех, кто его знает, есть для его нрава одно слово: #v [GetPlayer.GetCustom('te_io_pe_temper_t')]#!."
+ },
+ "te_io_pope_events.2.f": {
+  "en": "Remarks heard in the square after the bells began.\\n\\n\\\"I had him down for the libraries. Shows how much a printer knows.\\\"\\n\\n\\\"I've been on this step since five and I couldn't see a thing. Was he tall?\\\"\\n\\n\\\"My mother saw the last one and the one before, and she says this one has the kindest voice.\\\"\\n\\n\\\"He forgot to raise his hand until the priest beside him raised it for him.\\\"",
+  "ru": "Разговоры на площади после того, как зазвонили колокола.\\n\\n«Я ставил на него как на человека библиотек. Вот и видно, много ли знает печатник».\\n\\n«Стою на этой ступени с пяти и ничего не видел. Он был высокий?»\\n\\n«Моя матушка видела и прошлого, и позапрошлого, и говорит, что у этого самый добрый голос».\\n\\n«Он забыл поднять руку, пока священник рядом не поднял её за него»."
+ },
+ "te_io_pope_events.2.t": {
+  "en": "A New Pope",
+  "ru": "Новый папа"
+ },
+ "te_io_pope_events.3.a": {
+  "en": "Lock the doors, and send up less food.",
+  "ru": "Запереть двери и подавать меньше еды."
+ },
+ "te_io_pope_events.3.b": {
+  "en": "Leave them in peace.",
+  "ru": "Оставить их в покое."
+ },
+ "te_io_pope_events.3.d": {
+  "en": "The cardinals have voted every week for two months, and neither of the last two candidates can reach two thirds. Rome is in our hands. When this happened at Viterbo in 1268, the townspeople locked the cardinals in and cut their meals down to bread and water.",
+  "ru": "Кардиналы два месяца голосуют каждую неделю, и ни один из двух оставшихся кандидатов не может набрать две трети. Рим в наших руках. Когда такое случилось в Витербо в 1268 году, горожане заперли кардиналов и посадили их на хлеб и воду."
+ },
+ "te_io_pope_events.3.f": {
+  "en": "To the governor of the city, from the steward of the conclave.\\n\\nSir, I send you the kitchen's account for the second month. You will see that wine now costs more than bread, and that seven of their eminences have asked for a second mattress. They are in good health. They walk in the courtyard from ten to eleven, and no two from different sides walk together. I am asked every day by the bakers when this will end, and I have stopped making up an answer. I await your instructions about the doors.",
+  "ru": "Губернатору города от управляющего конклавом.\\n\\nСударь, посылаю вам счёт кухни за второй месяц. Вы увидите, что вино теперь стоит дороже хлеба и что семеро их высокопреосвященств просили второй матрас. Здоровье у них доброе. С десяти до одиннадцати они гуляют во дворе, и никакие двое с разных сторон не ходят вместе. Булочники каждый день спрашивают меня, когда это кончится, и я перестал придумывать ответ. Жду ваших указаний насчёт дверей."
+ },
+ "te_io_pope_events.3.t": {
+  "en": "Two Months Without a Pope",
+  "ru": "Два месяца без папы"
+ },
+ "te_io_pope_events.4.a": {
+  "en": "Ask for someone both sides could accept.",
+  "ru": "Просить кого-то, кого приняли бы обе стороны."
+ },
+ "te_io_pope_events.4.b": {
+  "en": "Press for our own candidate.",
+  "ru": "Настаивать на нашем кандидате."
+ },
+ "te_io_pope_events.4.c": {
+  "en": "Slip a message under the door.",
+  "ru": "Просунуть записку под дверь."
+ },
+ "te_io_pope_events.4.d": {
+  "en": "The conclave is still locked, and the cardinals' home countries have begun to write to them. Ours will listen to us. We could ask for someone neither side has thought of, or help the candidate we back.",
+  "ru": "Конклав всё ещё заперт, и родные страны кардиналов начали им писать. Наши нас послушают. Мы могли бы попросить кого-то, о ком не подумала ни одна из сторон, или помочь кандидату, которого поддерживаем."
+ },
+ "te_io_pope_events.4.f": {
+  "en": "\\\"You are the laundress, so nobody will look at you twice, and I need you to listen. There are nineteen shirts in this basket and one of them has a stiff collar. That collar goes to the old man in the corner room and to nobody else. If a guard asks, you starch the way your mother taught you. If the old man asks who sent it, say that a friend of his country did, and go. Don't wait for an answer. I will be at the fountain until dark, and I'd like the basket back.\\\"",
+  "ru": "«Ты прачка, на тебя никто и не взглянет дважды, а мне нужно, чтобы ты выслушала. В этой корзине девятнадцать рубашек, и у одной жёсткий воротник. Этот воротник — старику из угловой комнаты и больше никому. Если спросит стражник, ты крахмалишь, как учила мать. Если старик спросит, кто прислал, скажи, что друг из его страны, и уходи. Ответа не жди. Я буду у фонтана до темноты, и корзину хорошо бы вернуть»."
+ },
+ "te_io_pope_events.4.t": {
+  "en": "Three Months Without a Pope",
+  "ru": "Три месяца без папы"
+ },
+ "te_io_pope_events.5.a": {
+  "en": "Take the roof off.",
+  "ru": "Снять крышу."
+ },
+ "te_io_pope_events.5.b": {
+  "en": "Wait a little longer.",
+  "ru": "Подождать ещё."
+ },
+ "te_io_pope_events.5.d": {
+  "en": "The cardinals still can't agree, and crowds stand in the square all day. At Viterbo, in the third year, the townspeople took the roof off over the cardinals' heads. Our own builders say it could be done in an afternoon.",
+  "ru": "Кардиналы всё не могут договориться, и толпы весь день стоят на площади. В Витербо на третий год горожане сняли крышу над головами кардиналов. Наши строители говорят, что управятся за полдня."
+ },
+ "te_io_pope_events.5.f": {
+  "en": "The builder went up alone first, to look. From the ridge he could see into the courtyard, where a few men in red were walking in a slow circle. He put his palm on the tiles and found them warm. They were good tiles, older than his grandfather, and somebody had scratched a set of initials into one of them before it was fired. He pried it loose and set it down beside him, then the next, until there was a gap wide enough to look through. A man on a narrow bed was looking back up at him.",
+  "ru": "Сначала строитель поднялся один, посмотреть. С конька ему был виден двор, где несколько человек в красном медленно ходили по кругу. Он приложил ладонь к черепице и почувствовал тепло. Черепица была хорошая, старше его деда, и на одной кто-то до обжига нацарапал инициалы. Он поддел её и положил рядом, потом следующую, пока не открылась щель, в которую можно было заглянуть. С узкой кровати на него смотрел человек."
+ },
+ "te_io_pope_events.5.t": {
+  "en": "Four Months Without a Pope",
+  "ru": "Четыре месяца без папы"
+ },
+ "te_io_pope_events.6.a": {
+  "en": "The red hat goes to [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag].",
+  "ru": "Красная шапка достаётся стране [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]."
+ },
+ "te_io_pope_events.6.b": {
+  "en": "The red hat goes to [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag].",
+  "ru": "Красная шапка достаётся стране [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]."
+ },
+ "te_io_pope_events.6.c": {
+  "en": "The red hat goes to [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag].",
+  "ru": "Красная шапка достаётся стране [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]."
+ },
+ "te_io_pope_events.6.d": {
+  "en": "A cardinal's seat is empty, and the pope, who rules us, has three men in mind, from these countries:\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, aged [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]",
+  "ru": "Место кардинала свободно, и у папы, под властью которого мы живём, на примете трое из этих стран:\\n• [GetPlayer.MakeScope.Var('te_io_pe_c1').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t1_t')]#!, возраст: [GetPlayer.MakeScope.Var('te_io_pe_a1').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c2').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t2_t')]#!, возраст: [GetPlayer.MakeScope.Var('te_io_pe_a2').GetValue|0]\\n• [GetPlayer.MakeScope.Var('te_io_pe_c3').GetCountry.GetNameNoFlag]: #v [GetPlayer.GetCustom('te_io_pe_t3_t')]#!, возраст: [GetPlayer.MakeScope.Var('te_io_pe_a3').GetValue|0]"
+ },
+ "te_io_pope_events.6.f": {
+  "en": "\\\"I'm the hatter, and I have made these for thirty years, so let me tell the new clerk how it goes. You will bring me a name, and I'll already have the head. I measure every bishop who comes through the city, for his ordinary hat, and I write it in the book. When the letter comes from the palace I send the red one the same evening. Twice I have sent it to a man who hadn't been told yet. He wept, the second one. He asked me whether there had been a mistake, and I showed him the figure in the book.\\\"",
+  "ru": "«Я шляпник, делаю такие уже тридцать лет, так что позволь новому писцу узнать, как это бывает. Ты приносишь мне имя, а голова у меня уже есть. Я обмеряю каждого епископа, что проезжает через город, для обычной шляпы, и записываю в книгу. Когда из дворца приходит письмо, я в тот же вечер посылаю красную. Дважды я отправил её человеку, которому ещё не сказали. Второй заплакал. Он спросил, нет ли тут ошибки, и я показал ему цифру в книге»."
+ },
+ "te_io_pope_events.6.t": {
+  "en": "An Empty Seat Among the Cardinals",
+  "ru": "Свободное место среди кардиналов"
  },
  "te_jud_docket_events.1.a": {
   "en": "Let the judges decide.",
@@ -29359,6 +29775,34 @@
   "en": "The Long Debate",
   "ru": "Долгие прения"
  },
+ "te_ll.2.a": {
+  "en": "Send all you can spare.",
+  "ru": "Присылайте всё, что можете."
+ },
+ "te_ll.2.a_tt": {
+  "en": "We sign a treaty with $te_lend_lease$.",
+  "ru": "Мы подписываем договор «$te_lend_lease$»."
+ },
+ "te_ll.2.b": {
+  "en": "We will arm ourselves.",
+  "ru": "Мы вооружимся сами."
+ },
+ "te_ll.2.b_tt": {
+  "en": "We sign no treaty and receive no weapons.",
+  "ru": "Мы не подписываем договор и не получаем оружия."
+ },
+ "te_ll.2.d": {
+  "en": "[SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] will not join the war, but it offers to supply our army with weapons until the war is over. We would not have to pay for them. While the agreement lasts, [SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] gains influence over us.",
+  "ru": "Страна [SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] не будет вступать в войну, но предлагает снабжать нашу армию оружием до конца войны. Платить за него нам не пришлось бы. Пока действует соглашение, страна [SCOPE.sCountry('te_ll_donor').GetNameNoFormatting] приобретает на нас влияние."
+ },
+ "te_ll.2.f": {
+  "en": "The crates came with a printed inventory, and the quartermaster checked every line of it. At the bottom was a space marked \\\"Returned.\\\"\\n\\n\\\"What do I write here?\\\"\\n\\n\\\"Nothing yet.\\\"\\n\\n\\\"They want the shells back?\\\"\\n\\n\\\"They want us to sign that we were asked.\\\"",
+  "ru": "К ящикам прилагалась печатная опись, и интендант проверил каждую строчку. Внизу была графа с пометкой «Возвращено».\\n\\n«Что мне здесь писать?»\\n\\n«Пока ничего».\\n\\n«Они хотят снаряды обратно?»\\n\\n«Они хотят, чтобы мы расписались, что нас об этом спрашивали»."
+ },
+ "te_ll.2.t": {
+  "en": "Arms on Loan",
+  "ru": "Оружие взаймы"
+ },
  "te_ln.1.a": {
   "en": "Give them five more years.",
   "ru": "Дайте им ещё пять лет."
@@ -30039,6 +30483,42 @@
   "en": "The Price of It",
   "ru": "Цена вопроса"
  },
+ "te_new_trade.6.a": {
+  "en": "Open every center the merchants ask for.",
+  "ru": "Открыть все центры, каких просят купцы."
+ },
+ "te_new_trade.6.a_tt": {
+  "en": "We pay @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_all')|K]#! from the treasury. We gain #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! government-owned levels of [GetBuildingType('building_trade_center').GetName]. Levels that find no trade still cost upkeep.",
+  "ru": "Мы платим @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_all')|K]#! из казны. Мы получаем государственные уровни здания [GetBuildingType('building_trade_center').GetName]: #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#!. Уровни, не нашедшие торговли, всё равно требуют содержания."
+ },
+ "te_new_trade.6.b": {
+  "en": "Open some of them, and see how they fill.",
+  "ru": "Открыть часть и посмотреть, как они заполнятся."
+ },
+ "te_new_trade.6.b_tt": {
+  "en": "We pay @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_part')|K]#! from the treasury. We gain #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_need_part')|0]#! government-owned levels of [GetBuildingType('building_trade_center').GetName].",
+  "ru": "Мы платим @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_part')|K]#! из казны. Мы получаем государственные уровни здания [GetBuildingType('building_trade_center').GetName]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_need_part')|0]#!."
+ },
+ "te_new_trade.6.c": {
+  "en": "The merchants can build their own.",
+  "ru": "Купцы могут построить свои сами."
+ },
+ "te_new_trade.6.c_tt": {
+  "en": "We pay nothing. New Trade Centers have to be constructed.",
+  "ru": "Мы ничего не платим. Новые центры торговли придётся строить."
+ },
+ "te_new_trade.6.d": {
+  "en": "Our country has a market of its own. What we sold inside the old shared market, and what we bought there, now has to be traded across a border, and we have too few Trade Centers for it. By the ministry's count we lack #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! levels. Building them in the usual way would leave merchants idle for months. The treasury can pay now to have them opened at once, for the price of building them.",
+  "ru": "У нашей страны теперь собственный рынок. То, что мы продавали внутри прежнего общего рынка и покупали там, теперь приходится вести через границу, а центров торговли для этого слишком мало. По подсчётам министерства, нам не хватает уровней: #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#!. Если строить их обычным порядком, купцы будут месяцами сидеть без дела. Казна может заплатить сейчас, чтобы открыть их сразу, по цене их строительства."
+ },
+ "te_new_trade.6.f": {
+  "en": "From a wholesaler's letter to a customer:\\n\\nYour order is packed and has been standing in our yard since the rules changed. The carrier wants a stamp that he says you must obtain, and your clerk says that we must. I have sent a boy to ask at the new office. There are forty people ahead of him and one desk. Please do not cancel. If you can send somebody to your side of the border with the papers, I will have the crates there the same day.",
+  "ru": "Из письма оптовика покупателю:\\n\\nВаш заказ упакован и стоит у нас во дворе с тех пор, как изменились правила. Перевозчик требует печать, которую, по его словам, должны получить вы, а ваш служащий говорит, что получать должны мы. Я послал мальчика спросить в новой конторе. Перед ним сорок человек и один стол. Пожалуйста, не отменяйте заказ. Если сможете прислать кого-нибудь с бумагами на вашу сторону границы, ящики будут там в тот же день."
+ },
+ "te_new_trade.6.t": {
+  "en": "Goods at the Border",
+  "ru": "Товары на границе"
+ },
  "te_occ.1.a": {
   "en": "The army stays until the work is done.",
   "ru": "Армия останется, пока дело не будет сделано."
@@ -30383,17 +30863,37 @@
   "en": "Get replacements into orbit.",
   "ru": "Вывести замену на орбиту."
  },
+ "te_orbital_debris.2.a.tt": {
+  "en": "Our Space Program buys whatever launches keep the [concept_te_satellite_network] full, from next month. Each point a month takes #v [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_units_per_point')|0]#! Launch Capacity a week, about #v £[ROOT.GetCountry.MakeScope.ScriptValue('te_sat_point_cost')|D]#!. The order can be changed in the Space Race tab.",
+  "ru": "Наша «Космическая программа» закупает со следующего месяца столько запусков, сколько нужно, чтобы держать [concept_te_satellite_network|l] на пределе. Каждое очко в месяц требует #v [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_units_per_point')|0]#! пусковых мощностей в неделю, около #v £[ROOT.GetCountry.MakeScope.ScriptValue('te_sat_point_cost')|D]#!. Приказ можно изменить на вкладке «Космическая гонка»."
+ },
+ "te_orbital_debris.2.b": {
+  "en": "Then they will lose theirs.",
+  "ru": "Тогда они лишатся своих."
+ },
+ "te_orbital_debris.2.b.tt": {
+  "en": "We open a campaign against their [concept_te_satellite_network], for half the usual infamy. It adds [concept_orbital_debris], and costs relations and case strength at the UN as any campaign does.",
+  "ru": "Мы начинаем кампанию против их [Concept('concept_te_satellite_network','спутниковой сети')] за половину обычной дурной славы. Она добавляет [concept_orbital_debris|l] и, как любая кампания, стоит отношений и весомости дела в ООН."
+ },
+ "te_orbital_debris.2.c": {
+  "en": "Let the General Assembly see the wreckage.",
+  "ru": "Пусть Генеральная Ассамблея увидит обломки."
+ },
+ "te_orbital_debris.2.c.tt": {
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName]: case strength at the UN #G +[SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('un_dos_points_asat')|0]#!",
+  "ru": "[SCOPE.sCountry('te_asat_striker').GetName]: весомость дела в ООН #G +[SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('un_dos_points_asat')|0]#!"
+ },
  "te_orbital_debris.2.d": {
-  "en": "[SCOPE.sCountry('te_asat_striker').GetName] has destroyed our satellites with interceptor missiles. Our forces have lost their reconnaissance and their links, and our tracking network its view of orbit, until replacements are launched. The wreckage stays in orbit, a hazard to every country's spacecraft, theirs and ours included.",
-  "ru": "Страна [SCOPE.sCountry('te_asat_striker').GetName] уничтожила наши спутники ракетами-перехватчиками. Наши войска лишились разведки и связи, а сеть слежения — обзора орбиты, пока не будут запущены замены. Обломки остаются на орбите и угрожают космическим аппаратам всех стран, их и нашим в том числе."
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName] is destroying our satellites with interceptor missiles. Our network has fallen to [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_net_own')|0], and more will follow each month until they stop or the war ends. The wreckage stays in orbit, a hazard to every country's spacecraft, theirs and ours included.",
+  "ru": "Страна [SCOPE.sCountry('te_asat_striker').GetName] уничтожает наши спутники ракетами-перехватчиками. Сила нашей сети упала до [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_net_own')|0], и каждый месяц будут гибнуть новые спутники, пока они не остановятся или война не закончится. Обломки остаются на орбите и угрожают космическим аппаратам всех стран, их и нашим в том числе."
  },
  "te_orbital_debris.2.f": {
   "en": "The officer on watch at the tracking station saw the first satellite drop off the board a little after her shift began. She marked the time and logged it as a fault. The second went four minutes later, on the far side of the world from the first, and she stopped writing and picked up the direct line. By the time it was answered there were six gaps on the board, and she read out each one's name and the minute it had gone.",
   "ru": "Дежурный офицер станции слежения увидела, как первый спутник пропал с экрана, вскоре после начала смены. Она отметила время и записала это как неисправность. Второй пропал четырьмя минутами позже, на другой стороне планеты, и она перестала писать и взяла прямую линию. Пока на неё ответили, на экране было уже шесть пустых мест, и она зачитала название каждого и минуту, когда он пропал."
  },
  "te_orbital_debris.2.t": {
-  "en": "Our Satellites Destroyed",
-  "ru": "Наши спутники уничтожены"
+  "en": "Our Satellites Under Attack",
+  "ru": "Наши спутники под ударом"
  },
  "te_pa.1.a": {
   "en": "Grant it. The trade is theirs already in all but law.",
@@ -32407,6 +32907,22 @@
   "en": "Bubbles Over the Slope",
   "ru": "Пузыри над склоном"
  },
+ "te_seat_event_art_purchase": {
+  "en": "Steel and Art for a World Event",
+  "ru": "Сталь и искусство для мирового события"
+ },
+ "te_seat_event_art_purchase_desc": {
+  "en": "What we buy to build for the world event we host, set by the bid that won it.",
+  "ru": "Что мы закупаем для строительства к мировому событию, которое принимаем; зависит от заявки, принёсшей его."
+ },
+ "te_seat_event_purchase": {
+  "en": "Goods for a World Event",
+  "ru": "Товары для мирового события"
+ },
+ "te_seat_event_purchase_desc": {
+  "en": "What we buy to build for the world event we host, set by the bid that won it.",
+  "ru": "Что мы закупаем для строительства к мировому событию, которое принимаем; зависит от заявки, принёсшей его."
+ },
  "te_self_government.1.a": {
   "en": "In five years.",
   "ru": "Через пять лет."
@@ -32611,6 +33127,50 @@
   "en": "The End of the Rivalry",
   "ru": "Конец соперничества"
  },
+ "te_sx_events.1.a": {
+  "en": "We will sell to somebody else.",
+  "ru": "Будем продавать кому-нибудь другому."
+ },
+ "te_sx_events.1.b": {
+  "en": "Ask them what they want in writing.",
+  "ru": "Пусть письменно изложат, чего хотят."
+ },
+ "te_sx_events.1.d": {
+  "en": "[ROOT.GetCountry.MakeScope.ScriptValue('te_sx_makers')|0] foreign governments now keep sanctions on our trade. The reason they state is that our country [ROOT.GetCountry.GetCustom('te_sx_cause_t')]. Their notes say that the sanctions will last as long as the reason does, whether or not relations between us improve in the meantime. Our traders ask what we mean to answer.",
+  "ru": "Иностранных правительств, применяющих санкции против нашей торговли: [ROOT.GetCountry.MakeScope.ScriptValue('te_sx_makers')|0]. Названная ими причина: наша страна [ROOT.GetCountry.GetCustom('te_sx_cause_t')]. В их нотах сказано, что санкции будут действовать, пока действует причина, даже если отношения между нами тем временем улучшатся. Наши торговцы спрашивают, что мы намерены ответить."
+ },
+ "te_sx_events.1.f": {
+  "en": "Your freight is in my warehouse and I can't send it on. The agent abroad has written that he may no longer accept anything that comes from our country, and that this goes for goods already paid for. He was polite about it and sent the deposit back. I have asked two other carriers. One has the same instructions. The other will take it by a longer way, at almost double the rate, and wants the money first.\\n\\nPlease tell me by Friday whether I should send it all back to you.",
+  "ru": "Ваш груз у меня на складе, и отправить его дальше я не могу. Агент за границей пишет, что больше не вправе принимать ничего из нашей страны и что это касается и уже оплаченных товаров. Был вежлив и вернул задаток. Я спросил ещё двух перевозчиков. У одного те же указания. Другой возьмётся везти кружным путём, почти за двойную цену, и деньги требует вперёд.\\n\\nСообщите, пожалуйста, до пятницы, не отправить ли всё обратно вам."
+ },
+ "te_sx_events.1.t": {
+  "en": "Closed to Our Goods",
+  "ru": "Наши товары не пускают"
+ },
+ "te_sx_events.2.a": {
+  "en": "Lift the sanctions.",
+  "ru": "Снять санкции."
+ },
+ "te_sx_events.2.b": {
+  "en": "The embargo stays.",
+  "ru": "Эмбарго остаётся."
+ },
+ "te_sx_events.2.b.tt": {
+  "en": "The [concept_embargo] stays at its full price in [concept_influence], and ends if relations rise above Poor.",
+  "ru": "[concept_embargo] остаётся по полной цене в [Concept('concept_influence','влиянии')] и прекращается, если отношения поднимутся выше плохих."
+ },
+ "te_sx_events.2.d": {
+  "en": "We put sanctions on [SCOPE.sCountry('te_sx_t').GetName] for a stated reason, and that reason no longer holds. Our merchants have asked when they may trade there again. The embargo can be lifted, or kept as an ordinary one, which would cost us its full price in influence.",
+  "ru": "Мы ввели санкции против страны [SCOPE.sCountry('te_sx_t').GetName] по объявленной причине, и этой причины больше нет. Наши купцы спрашивают, когда им снова можно будет там торговать. Эмбарго можно снять или оставить как обычное, что будет стоить нам его полной цены во влиянии."
+ },
+ "te_sx_events.2.f": {
+  "en": "The list of forbidden goods runs to forty pages. I am told it will be withdrawn, and I would like to know on what day, because we have customers there who have waited for spare parts since it was printed. If it is to stay, then please say so plainly, and we will write to them and close their accounts.",
+  "ru": "Список запрещённых товаров занимает сорок страниц. Мне сказали, что его отменят, и я хотел бы знать, в какой день, потому что у нас там есть клиенты, которые ждут запчастей с тех самых пор, как его напечатали. Если он останется в силе, прошу так прямо и сказать, и мы напишем им и закроем их счета."
+ },
+ "te_sx_events.2.t": {
+  "en": "A Reason Gone",
+  "ru": "Причина отпала"
+ },
  "te_treaty_ai.3.a": {
   "en": "Remind them what the partnership is worth to them.",
   "ru": "Напомнить им, чего стоит для них это партнёрство."
@@ -32639,6 +33199,62 @@
   "en": "A Donor's Second Thoughts",
   "ru": "Сомнения донора"
  },
+ "te_tv.1.a": {
+  "en": "Let them film",
+  "ru": "Пусть снимают"
+ },
+ "te_tv.1.b": {
+  "en": "Send them with the troops",
+  "ru": "Отправить их с войсками"
+ },
+ "te_tv.1.c": {
+  "en": "Keep them away",
+  "ru": "Не подпускать их"
+ },
+ "te_tv.1.d": {
+  "en": "Our people are watching the war with [ROOT.GetCountry.MakeScope.Var('te_tv_foe_who').GetCountry.GetName], and many of them now object to how we fight it. Their [concept_te_conduct] figure for us is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_own_now')|0]#!, and what the enemy has done excuses only part of it.\\n\\nThis costs us [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2] [concept_war_support] a week. The army asks what the cameras may film.",
+  "ru": "Наши люди следят за войной со страной [ROOT.GetCountry.MakeScope.Var('te_tv_foe_who').GetCountry.GetName], и многие из них теперь возражают против того, как мы её ведём. Их показатель [Concept('concept_te_conduct','поведения на войне')] для нас равен #v [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_own_now')|0]#!, а содеянное противником оправдывает лишь часть этого.\\n\\nЭто стоит нам [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2] [Concept('concept_war_support','воинственности')] в неделю. Армия спрашивает, что можно снимать камерам."
+ },
+ "te_tv.1.e": {
+  "en": "Decide it for every war",
+  "ru": "Решить для всех войн"
+ },
+ "te_tv.1.e_tt": {
+  "en": "We choose an order that stands in every war. It can be changed in the Nation tab, under Governance.",
+  "ru": "Мы выбираем приказ, действующий во всех войнах. Его можно изменить на вкладке «Нация», в разделе «Управление»."
+ },
+ "te_tv.1.f": {
+  "en": "The film arrived by courier in the morning and was shown that evening, after the weather. It ran for four minutes: a street with no roofs, a line of people with buckets, and a woman who told the reporter the names of her neighbors.",
+  "ru": "Плёнку привезли курьером утром и показали тем же вечером после прогноза погоды. Она шла четыре минуты: улица без крыш, очередь людей с вёдрами и женщина, называющая репортёру имена своих соседей."
+ },
+ "te_tv.1.t": {
+  "en": "Pictures from the Front",
+  "ru": "Кадры с фронта"
+ },
+ "te_tv.2.a": {
+  "en": "They may film in every war",
+  "ru": "Пусть снимают на всех войнах"
+ },
+ "te_tv.2.b": {
+  "en": "They travel with the troops",
+  "ru": "Они ездят с войсками"
+ },
+ "te_tv.2.c": {
+  "en": "No cameras at the front",
+  "ru": "Никаких камер на фронте"
+ },
+ "te_tv.2.d": {
+  "en": "The army wants one rule for reporters at the front, in this war and in later ones. It would stand until we change it in the Nation tab, and we would not be asked again.",
+  "ru": "Армия хочет единое правило для репортёров на фронте — и для этой войны, и для будущих. Оно будет действовать, пока мы не изменим его на вкладке «Нация», и больше нас не спросят."
+ },
+ "te_tv.2.f": {
+  "en": "The draft order is two pages long. The first sets out who may issue a pass, and the second lists what may not be photographed: maps, radio sets, the wounded before their families are told.",
+  "ru": "Проект приказа занимает две страницы. На первой сказано, кто может выдавать пропуска, а на второй перечислено, что нельзя фотографировать: карты, радиостанции, раненых до того, как сообщено их семьям."
+ },
+ "te_tv.2.t": {
+  "en": "The Order for the Cameras",
+  "ru": "Приказ для камер"
+ },
  "te_union.1.a": {
   "en": "Our future is in the union.",
   "ru": "Наше будущее — в союзе."
@@ -32650,6 +33266,10 @@
  "te_union.1.b.tt": {
   "en": "We stay outside and keep our own dial. While the leader keeps pressing us, we go on missing the cooperation benefit.",
   "ru": "Мы остаёмся снаружи и сохраняем собственное управление ставкой. Пока лидер продолжает на нас давить, мы по-прежнему лишены выгод сотрудничества."
+ },
+ "te_union.1.c": {
+  "en": "Ask that our exception be put in writing.",
+  "ru": "Попросить закрепить наше исключение письменно."
  },
  "te_union.1.d": {
   "en": "[SCOPE.sCountry('te_union_leader').GetName] has stopped hinting. Its envoys arrive with charts: the bloc's trade, the cost of changing money at every border, the rate at which our bonds sell beside theirs. Until the question is settled, they add, the bloc's monetary cooperation is withheld from us. A single currency would mean a single interest rate, set in their capital for their economy.",
@@ -32671,6 +33291,10 @@
   "en": "We did not choose this, and it costs what leaving by choice costs. Our exchange rate has fallen to where it would have floated. We lost #v 2%#! of GDP from the investment pool, or all of the pool if it held less, and #R 5%#! of our people turned radical. We cannot adopt a common currency again for #b ten years#!.",
   "ru": "Мы не выбирали этого, и это стоит столько же, сколько добровольный выход. Наш обменный курс упал до уровня, на котором держался бы при плавающем курсе. Мы потеряли #v 2%#! ВВП из инвестиционного пула, а если в пуле было меньше — весь пул, и #R 5%#! нашего населения радикализовалось. Мы не сможем снова принять общую валюту в течение #b десяти лет#!."
  },
+ "te_union.2.a.tt_pegged": {
+  "en": "We did not choose this, and it costs what leaving by choice costs. Our exchange rate still follows our anchor's under the peg we signed. We lost #v 2%#! of GDP from the investment pool, or all of the pool if it held less, and #R 5%#! of our people turned radical. We cannot adopt a common currency again for #b ten years#!.",
+  "ru": "Мы этого не выбирали, а стоит это столько же, сколько добровольный уход. Наш обменный курс по-прежнему следует за курсом якорной валюты по подписанной нами привязке. Мы потеряли #v 2%#! ВВП из инвестиционного пула или весь пул, если в нём было меньше, и #R 5%#! нашего народа стали радикалами. Принять общую валюту снова мы не сможем #b десять лет#!."
+ },
  "te_union.2.d": {
   "en": "The common currency we adopted has ended. Our money is our own again from today, and its exchange rate has fallen at once to where it would have floated. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it.",
   "ru": "Принятая нами общая валюта прекратила существование. С сегодняшнего дня наши деньги снова принадлежат нам, а их обменный курс сразу упал до уровня, на котором держался бы при плавающем курсе. Кредиторы, державшие наш долг в прежней валюте, получат платёж в новой и снизили нам за это оценку."
@@ -32683,6 +33307,10 @@
   "en": "We are no longer in the power bloc of [ROOT.GetCountry.MakeScope.Var('te_union_exit_from').GetCountry.GetName], and its common currency went with our membership. Our money is our own again from today, and its exchange rate has fallen at once to where it would have floated. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it.",
   "ru": "Мы больше не входим в блок государств страны [ROOT.GetCountry.MakeScope.Var('te_union_exit_from').GetCountry.GetName], и её общая валюта ушла вместе с нашим членством. С сегодняшнего дня наши деньги снова принадлежат нам, а их обменный курс сразу упал до уровня, на котором держался бы при плавающем курсе. Кредиторы, державшие наш долг в прежней валюте, получат платёж в новой и снизили нам за это оценку."
  },
+ "te_union.2.d_pegged": {
+  "en": "The common currency we adopted has ended for us, and our money is our own again from today. The currency peg we signed is still in force, so its rate has not moved. Lenders who held our debt in the old currency will be repaid in the new one, and they have marked us down for it.",
+  "ru": "Принятая нами общая валюта для нас кончилась, и с сегодняшнего дня наши деньги снова принадлежат нам. Подписанная нами привязка валюты по-прежнему действует, так что её курс не изменился. Кредиторы, державшие наш долг в старой валюте, получат платежи в новой, и за это они понизили нашу оценку."
+ },
  "te_union.2.f": {
   "en": "Notice to depositors, posted at the counters this morning. Accounts held in the common currency are converted today into our own, at the rate printed below. Whatever you hold in the common currency outside this bank can be exchanged here until the end of the month and not after. Foreign bills falling due are payable in the currency they name. Tomorrow's rate will be posted when the exchange opens.",
   "ru": "Объявление вкладчикам, вывешенное сегодня утром у касс. Счета в общей валюте сегодня конвертируются в нашу по курсу, указанному ниже. Всё, что вы держите в общей валюте вне этого банка, можно обменять здесь до конца месяца и не позже. Иностранные векселя, срок которых наступает, оплачиваются в валюте, которую они называют. Завтрашний курс будет вывешен при открытии обменного пункта."
@@ -32690,6 +33318,70 @@
  "te_union.2.t": {
   "en": "Out of the Common Currency",
   "ru": "Выход из общей валюты"
+ },
+ "te_union.3.a": {
+  "en": "Put it in writing.",
+  "ru": "Оформить письменно."
+ },
+ "te_union.3.a.tt": {
+  "en": "[SCOPE.sCountry('te_union_asker').GetName] receives an #b opt-out#! and can no longer be pressed to adopt our currency.",
+  "ru": "Страна [SCOPE.sCountry('te_union_asker').GetName] получает #b право на отказ#!, и на неё больше нельзя давить, чтобы она приняла нашу валюту."
+ },
+ "te_union.3.b": {
+  "en": "No member gets its own terms.",
+  "ru": "Ни один член не получает особых условий."
+ },
+ "te_union.3.b.tt": {
+  "en": "[SCOPE.sCountry('te_union_asker').GetName] receives no opt-out and cannot ask again for #b five years#!. Its people's support for the common currency falls by #R 10#! points.",
+  "ru": "Страна [SCOPE.sCountry('te_union_asker').GetName] не получает права на отказ и не может просить снова #b пять лет#!. Поддержка общей валюты у её народа падает на #R 10#! пунктов."
+ },
+ "te_union.3.d": {
+  "en": "The government of [SCOPE.sCountry('te_union_asker').GetName] says its people will not give up their own currency, and it has asked us to stop expecting them to. It wants the exception written into the terms of our bloc: a right to keep its own money, which we could not press it to surrender. It would remain a member in every other respect. The other members will read whatever we sign.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_union_asker').GetName] говорит, что его народ не откажется от своей валюты, и просит нас перестать этого ждать. Оно хочет, чтобы исключение было вписано в условия нашего блока: право сохранить свои деньги, от которых мы не смогли бы заставить его отказаться. Во всём остальном страна осталась бы членом блока. Всё, что мы подпишем, прочтут и прочие члены."
+ },
+ "te_union.3.f": {
+  "en": "Draft protocol, as submitted by [SCOPE.sCountry('te_union_asker').GetName].\\n\\nFirst. The member shall keep its own currency and its own central bank.\\nSecond. No other benefit of the bloc shall depend on adopting the common currency.\\nThird. The member may end this protocol by giving notice. The other members may not.\\nFourth. The obligations of the member in all other matters are unchanged.",
+  "ru": "Проект протокола, представленный страной [SCOPE.sCountry('te_union_asker').GetName].\\n\\nПервое. Член сохраняет свою валюту и свой центральный банк.\\nВторое. Никакие другие преимущества блока не зависят от принятия общей валюты.\\nТретье. Член может прекратить действие протокола, уведомив об этом. Остальные члены не могут.\\nЧетвёртое. Обязательства члена во всех прочих вопросах не меняются."
+ },
+ "te_union.3.t": {
+  "en": "A Member Asks to Keep Its Money",
+  "ru": "Член блока просит сохранить свои деньги"
+ },
+ "te_union.4.a": {
+  "en": "We will keep it, then.",
+  "ru": "Тогда мы её сохраним."
+ },
+ "te_union.4.a.tt": {
+  "en": "We gain the $amendment_common_currency_opt_out$ amendment on our monetary law. It lowers our $concept_influence$ by #R 5%#!, and we can no longer be pressed to adopt the common currency.",
+  "ru": "К нашему денежному закону принимается поправка «$amendment_common_currency_opt_out$». Она снижает наш показатель «$concept_influence$» на #R 5%#!, и на нас больше нельзя давить, чтобы мы приняли общую валюту."
+ },
+ "te_union.4.b": {
+  "en": "We will ask again.",
+  "ru": "Мы попросим снова."
+ },
+ "te_union.4.b.tt": {
+  "en": "Our relations with the leader have fallen by #R 15#!, and support for the common currency by #v 10#! points. We cannot ask again for #b five years#!.",
+  "ru": "Наши отношения с лидером упали на #R 15#!, а поддержка общей валюты — на #v 10#! пунктов. Просить снова мы не можем #b пять лет#!."
+ },
+ "te_union.4.d_granted": {
+  "en": "[SCOPE.sCountry('te_union_leader').GetName] has agreed to our terms. The bloc recognizes in writing that we keep our own money, and we will not be asked to give it up. We stay in the bloc on the same footing as before in trade and defense, but on questions of money the others will now settle matters without waiting for us.",
+  "ru": "Страна [SCOPE.sCountry('te_union_leader').GetName] согласилась на наши условия. Блок письменно признаёт, что мы сохраняем свои деньги, и нас не будут просить от них отказаться. В торговле и обороне мы остаёмся в блоке на прежних началах, но денежные вопросы остальные отныне будут решать, не дожидаясь нас."
+ },
+ "te_union.4.d_refused": {
+  "en": "[SCOPE.sCountry('te_union_leader').GetName] has refused to exempt us from the common currency. Its reply says that a union in which each member chooses its own obligations is not one. Nothing obliges us to adopt the currency, but we can still be pressed to, and our people have taken the refusal badly.",
+  "ru": "Страна [SCOPE.sCountry('te_union_leader').GetName] отказалась освободить нас от общей валюты. В её ответе сказано, что союз, где каждый член сам выбирает себе обязательства, — не союз. Ничто не обязывает нас принимать валюту, но на нас по-прежнему могут давить, а наш народ принял отказ тяжело."
+ },
+ "te_union.4.f_granted": {
+  "en": "To the central bank, from the treasury. The next issue of our currency, held back until the talks were over, may now go ahead. The name, the units and the approved designs stay as they are. The staff lent to the committee on conversion can return to their departments. Please close the committee's file and send it to the archive.",
+  "ru": "Центральному банку от казначейства. Очередной выпуск нашей валюты, придержанный до окончания переговоров, можно начинать. Название, номиналы и утверждённые эскизы остаются прежними. Сотрудники, прикомандированные к комитету по переходу, могут вернуться в свои отделы. Просим закрыть дело комитета и сдать его в архив."
+ },
+ "te_union.4.f_refused": {
+  "en": "\\\"They asked us in for our goods and our customers, and now they want the money out of our pockets as well. I have been paid in this money since my first week of work. If the government signs it away after this, it can explain itself to me at my own door.\\\"\\n— from a letter to the treasury, one of several hundred received since the reply was published",
+  "ru": "«Нас звали ради наших товаров и наших покупателей, а теперь им подавай ещё и деньги из наших карманов. Мне платят этими деньгами с первой недели моей работы. Если правительство после такого отпишет их, пусть объясняется со мной у моего порога».\\n— из письма в казначейство, одного из нескольких сотен, полученных после обнародования ответа"
+ },
+ "te_union.4.t": {
+  "en": "The Answer on Our Currency",
+  "ru": "Ответ по нашей валюте"
  },
  "te_we_col_event": {
   "en": "Event",
@@ -32718,6 +33410,10 @@
  "te_world_prize_events.2.f": {
   "en": "\\\"The telegram came at breakfast. I read it, and then I read it to the cook, who asked whether there was money in it. I said there was. She asked whether I would be wanting a new coat for the dinner. I had not thought about a dinner. By ten there were eleven people in the front room, and somebody had let the dog out. I should like it put on record that I still had work to finish that day, and that I did not finish it.\\\"",
   "ru": "«Телеграмма пришла за завтраком. Я прочитал её, а потом прочитал кухарке, и та спросила, полагаются ли к ней деньги. Я сказал, что полагаются. Она спросила, не понадобится ли мне новый фрак к ужину. Об ужине я и не думал. К десяти часам в гостиной было одиннадцать человек, и кто-то выпустил собаку. Прошу занести в протокол, что в тот день мне ещё нужно было закончить работу и что я её не закончил»."
+ },
+ "te_world_prize_events.2.f_plain": {
+  "en": "The teacher wrote the winner's name on the board and asked who could say what the prize was for. A boy at the back said it was for money. A girl by the window said it was for the longest homework in the country. The teacher held up the committee's statement, which was two pages, and said they would start with the first sentence. There were four words in it that nobody knew, and it took them until lunch.",
+  "ru": "Учитель написал на доске имя лауреата и спросил, кто может сказать, за что дают премию. Мальчик на задней парте ответил: за деньги. Девочка у окна сказала: за самое длинное домашнее задание в стране. Учитель поднял заявление комитета на двух страницах и сказал, что начнут с первого предложения. В нём оказалось четыре слова, которых никто не знал, и это заняло их до обеда."
  },
  "te_world_prize_events.2.t": {
   "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] Wins the Prize for [ROOT.GetCountry.GetCustom('te_wp_ev_field')]",
@@ -32772,8 +33468,8 @@
   "ru": "Обнародовать успех"
  },
  "treaty_article_events.1.d": {
-  "en": "Our intelligence service has stopped a planned attack on our soil. The warning came from [SCOPE.sCountry('intel_partner').GetName] under our $intelligence_sharing_pact$, and the people involved were identified and watched until they could be arrested. [SCOPE.sCountry('intel_partner').GetName] would rather its part were not made public.",
-  "ru": "Наша разведка предотвратила готовившееся нападение на нашей земле. Предупреждение пришло от страны [SCOPE.sCountry('intel_partner').GetName] в рамках статьи «$intelligence_sharing_pact$» нашего договора, а причастных людей опознали и вели наблюдение, пока их не удалось арестовать. Страна [SCOPE.sCountry('intel_partner').GetName] предпочла бы не афишировать свою роль."
+  "en": "Our intelligence service has stopped a planned attack on our soil. The warning came from [SCOPE.sCountry('intel_partner').GetName], which shares intelligence with us, and the people involved were identified and watched until they could be arrested. [SCOPE.sCountry('intel_partner').GetName] would rather its part were not made public.",
+  "ru": "Наша разведка предотвратила готовившееся нападение на нашей земле. Предупреждение пришло от страны [SCOPE.sCountry('intel_partner').GetName], которая делится с нами разведданными, а причастных людей опознали и вели наблюдение, пока их не удалось арестовать. Страна [SCOPE.sCountry('intel_partner').GetName] предпочла бы не афишировать свою роль."
  },
  "treaty_article_events.1.f": {
   "en": "To the government, from the duty officer of our intelligence service. Our partner's warning reached us before dawn: a description of four persons, the address where they were meeting, and the day on which they intended to act. Within the hour we had officers at the address. By the end of the day all four were under watch, and on the second day we found what they had gathered for the attack in a rented storeroom, which we have emptied. Our partner asks that nothing be said in public about how the warning came, since it would show what they are able to hear. We recommend that the government agree.",
@@ -32960,8 +33656,8 @@
   "ru": "Наша оборона скомпрометирована"
  },
  "treaty_article_events.2.d": {
-  "en": "A warning from [SCOPE.sCountry('intel_partner').GetName] under our $intelligence_sharing_pact$ reached us in good time. It then waited in a queue of routine files and passed from office to office, and it reached the right desk only after the harm it warned of was done. The delay was ours, and an inquiry has begun asking who held it up.",
-  "ru": "Предупреждение от страны [SCOPE.sCountry('intel_partner').GetName] в рамках статьи «$intelligence_sharing_pact$» нашего договора дошло до нас вовремя. Затем оно ждало в очереди обычных дел и переходило из кабинета в кабинет, и попало на нужный стол лишь после того, как вред, о котором оно предупреждало, был нанесён. Задержка произошла по нашей вине, и начато расследование, кто её допустил."
+  "en": "A warning from [SCOPE.sCountry('intel_partner').GetName], which shares intelligence with us, reached us in good time. It then waited in a queue of routine files and passed from office to office, and it reached the right desk only after the harm it warned of was done. The delay was ours, and an inquiry has begun asking who held it up.",
+  "ru": "Предупреждение от страны [SCOPE.sCountry('intel_partner').GetName], которая делится с нами разведданными, дошло до нас вовремя. Затем оно ждало в очереди обычных дел и переходило из кабинета в кабинет, и попало на нужный стол лишь после того, как вред, о котором оно предупреждало, был нанесён. Задержка произошла по нашей вине, и начато расследование, кто её допустил."
  },
  "treaty_article_events.2.f": {
   "en": "\\\"I am the analyst on the night desk. The file came to me marked for routine handling. Our section has two people who read that partner's traffic, and the other one was on leave. I read it in the order it came, after six files that had been marked urgent. When I saw what it was I took it straight to the head of the section, but by then it was eleven days old. I have the logbook here. It shows when each file came in and when I signed it out. I ask the inquiry to find out who marked it routine, and why.\\\"",
@@ -36382,6 +37078,10 @@
  "world_war_events.20.b": {
   "en": "Provide material support only.",
   "ru": "Оказывать только материальную поддержку."
+ },
+ "world_war_events.20.b_tt": {
+  "en": "Sign $te_lend_lease$ with [SCOPE.sCountry('ww_main_defender').GetNameNoFormatting] and up to two countries on its side, if they are on terms with us and goods can reach them.",
+  "ru": "Заключить «$te_lend_lease$» со страной [SCOPE.sCountry('ww_main_defender').GetNameNoFormatting] и не более чем с двумя странами на её стороне, если они в нормальных отношениях с нами и товары могут до них дойти."
  },
  "world_war_events.20.c": {
   "en": "Maintain our neutrality.",

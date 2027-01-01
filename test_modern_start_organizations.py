@@ -1,4 +1,4 @@
-"""companions/modern_start_2026: NATO, the CSTO, ASEAN and the African Union follow the main mod's recipe and names."""
+"""companions/modern_start_2026: the organizations it opens with, NATO to the Red Cross, follow the main mod's recipe and names."""
 import csv
 import itertools
 import json
@@ -30,7 +30,8 @@ class ModernStartOrganizationsTest(unittest.TestCase):
 
     def test_members_are_counted(self):
         seats = {name: 1 + len(row["members"].split()) for name, row in self.rows.items()}
-        self.assertEqual({"nato": 32, "csto": 5, "asean": 11, "african_union": 48}, seats)
+        self.assertEqual({"nato": 32, "csto": 5, "asean": 11, "african_union": 48, "anzus": 3, "five_eyes": 5, "gulf_cooperation_council": 6, "mercosur": 5,
+                          "rcep": 14}, {name: count for name, count in seats.items() if name != "red_cross"})
         self.assertEqual(7, len(self.rows["african_union"]["may_join"].split()))
 
     def test_every_ally_with_a_treaty_sits_in_nato(self):
@@ -54,7 +55,8 @@ class ModernStartOrganizationsTest(unittest.TestCase):
             self.assertRegex(header, rf"\b{name}\b", name)
             self.assertRegex(script, rf"\b{name}\b", name)
         for text in re.split(r"(?m)^\t# ", block(self.table, "te_modern_start_found_organizations"))[1:]:
-            order = [text.index(step) for step in ("te_io_draft", "te_io_y0", "te_modern_start_take_seat", "te_io_activate")]
+            seats = "te_modern_start_seat_everyone" if text.startswith("red_cross") else "te_modern_start_take_seat"
+            order = [text.index(step) for step in ("te_io_draft", "te_io_y0", seats, "te_io_activate")]
             self.assertEqual(sorted(order), order)
 
     def test_names_are_the_main_mods(self):
@@ -115,17 +117,59 @@ class ModernStartOrganizationsTest(unittest.TestCase):
         # A start's te_io_d would raise the price of staying out again (te_io_charter_end)
         self.assertNotIn("name = te_io_d ", self.table)
 
-    def test_only_nato_waits_for_an_attack_on_home_soil(self):
+    def test_nato_and_anzus_wait_for_an_attack_on_home_soil(self):
         """Rule 4, choice 3, and te_io_hr, which has a named list keep to its regions. The main mod must read both."""
-        for name in self.rows:
-            text = self.organization(name)
-            self.assertIn(f"name = te_io_u_4 value = {3 if name == 'nato' else 1} }}", text, name)
-            self.assertEqual(name == "nato", "name = te_io_hr value = 1" in text, name)
+        for name, row in self.rows.items():
+            text, home = self.organization(name), name in ("nato", "anzus")
+            if "defense" in row["purpose"] or row["purpose"] == "consultation":
+                self.assertIn(f"name = te_io_u_4 value = {3 if home else 1} }}", text, name)
+            self.assertEqual(home, "name = te_io_hr value = 1" in text, name)
         triggers = read(REPO / "common/scripted_triggers/te_io_triggers.txt")
         self.assertIn("te_io_soil_struck = yes", block(triggers, "te_io_covers"))
         self.assertIn("has_variable = te_io_hr", block(triggers, "te_io_state_home"))
         # Greenland, the Faroes and Bermuda are unincorporated and still home soil
         self.assertIn("has_variable = te_io_hr", block(triggers, "te_io_soil"))
+
+    def test_the_united_states_owes_new_zealand_nothing(self):
+        """One way, as in 1986, and after the seats are made."""
+        self.assertEqual(["\t\tte_io_duty_suspend = { BY = c:USA WHO = c:NZL }"], [line for line in self.table.splitlines() if "te_io_duty_suspend" in line])
+        anzus = re.split(r"(?m)^\t# anzus$", self.table)[1]
+        self.assertLess(anzus.index("te_io_activate"), anzus.index("te_io_duty_suspend"))
+        with (MOD / "data/ties/relations.csv").open(encoding="utf-8", newline="") as f:
+            relations = {(row["first"], row["second"]): int(row["value"]) for row in csv.DictReader(f)}
+        back = re.search(r"(?m)^te_io_duty_back = (\d+)", read(REPO / "common/script_values/te_io_loyalty_values.txt"))[1]
+        self.assertLess(relations["USA", "NZL"], int(back))
+        self.assertIn(f"80; they open at {relations['USA', 'NZL']}", " ".join(read(MOD / "docs/player_guide.md").split()))
+
+    def test_the_gulf_is_for_trade_first_and_defense_too(self):
+        """The draft reads a second purpose from the founder, whose marks must be gone before the next draft."""
+        text = self.organization("gulf_cooperation_council")
+        self.assertIn("name = te_io_pk value = 2 }", text)
+        order = [text.index(step) for step in ("te_io_pk_1 value = 1", "te_io_draft", "remove_variable = te_io_pk_1")]
+        self.assertEqual(sorted(order), order)
+        self.assertIn("P = te_io_pk_1 O = te_io_k_1", block(self.main, "te_io_draft"))
+        first = [row["purpose"].split()[0] for row in self.rows.values()]
+        most = int(re.search(r"(?m)^te_io_max = (\d+)", read(REPO / "common/script_values/te_io_values.txt"))[1])
+        self.assertLess(max(first.count("defense"), first.count("trade")), most)  # the AI may still found one
+
+    def test_the_red_cross_is_free_and_for_everyone(self):
+        text = self.organization("red_cross")
+        self.assertIn("name = te_io_b value = 5 }", text)
+        self.assertNotIn("te_io_sp", text)
+        self.assertIn("name = te_io_u_6 value = 1 }", text)  # Russia and Ukraine both sit in it
+        self.assertEqual(["1864", "1929", "1949"], re.findall(r"te_io_rv_\d value = (\d+)", text))
+        self.assertIn("te_io_may_sit = yes", block(self.effects, "te_modern_start_seat_everyone"))
+
+    def test_five_eyes_have_the_ministry_a_seat_asks_for(self):
+        """And nothing is founded where the main mod would close it at once."""
+        self.assertIn("limit = { te_covert_warfare_on = yes }", self.organization("five_eyes"))
+        laws = {}
+        for path in (MOD / "common/history/countries").glob("te_modern_start_*.txt"):
+            for tag, body in re.findall(r"(?ms)^\tc:(\w+) \?= {$(.*?)^\t}", read(path)):
+                laws[tag] = laws.get(tag, "") + body
+        row = self.rows["five_eyes"]
+        for tag in (row["founder"], *row["members"].split()):
+            self.assertIn("activate_law = law_type:law_ministry_of_intelligence_and_security", laws[tag], tag)
 
     def test_natos_territory_holds_every_members_capital(self):
         """Its area is marked in the main mod's codes for parts of the world: Europe is 1, and its parts 11 to 16."""

@@ -52,7 +52,7 @@ a non-use pledge between them, −10 for an Arms Limitation treaty.
 | Opposed, relations +20, Arms Limitation | 23 |
 | Not opposed, relations +50 | 8, and over after five years |
 
-What they do to each other comes on top at once: a nuclear crisis +15; arming an enemy of a friend of the other +8; going to
+What they do to each other comes on top at once: a nuclear crisis +15; arming an enemy of the other or of a friend of it (Send Arms), or rebels inside one (Arm the Rebels), +8; going to
 war with a member of the other's bloc +10; a covert operation caught +5. Each counts once while it lasts, and Strain doesn't fall
 by itself while a crisis, such arms or such a war goes on. While the two are at war with each other it rises by 2 a month, there is no
 dividend, and nothing counts toward settling it.
@@ -71,8 +71,9 @@ isn't rolling dice.
 ### Non-Alignment
 
 A decision, open while a rivalry runs to any independent country outside the blocs that is neither of the two and has no alliance or
-defensive pact with either. Giving it up by the entry's button, a bloc or a pact has one price: 5% prestige for five years and ten years before it can be
-taken up again. Being made a subject, and the rivalry's end, are free.
+defensive pact with either. An organization for defense shared with one of them counts as a pact (`te_io_defends_with`), and a country one of them occupies after a
+Regime Change (`te_spr_occupied`) counts as a subject. Giving it up by the entry's button, a bloc or a pact has one price: 5% prestige for five years and ten years before it can be
+taken up again. Being made a subject or occupied by one of the two, and the rivalry's end, are free.
 
 **Standing** with each of the two, 0 to 100, is read: 20, half of relations, 25 with a treaty in force that carries aid, investment, trade or arms
 (once, however many), 20 if it sends us arms.
@@ -87,12 +88,23 @@ It is the weaker friendship that counts. And when the two make up, everyone else
 world's).
 
 **Courting.** With Strain at 45 or more, about every two years, the side that is behind in the largest neutral leaning to the other is asked: send help
-(0.1% of our GDP goes to it, relations +25), lean on it, or leave it. A neutral leaned on gives way (relations −20 with the
+(0.1% of our GDP goes to it, relations +25), lean on it, or leave it. A neutral at war with either of the two is passed over, and so is one whose
+government the side that would be asked refuses. Either event closes, and nothing is paid, once the neutral, the other superpower or the rivalry is gone. A neutral leaned on gives way (relations −20 with the
 other, +15 with the one that asked) or stands firm (relations −25, and +5% prestige for three years).
 
 ### The AI
 
 Below great-power rank and outside the blocs, it takes the stance with a monthly chance of the lower standing / 40 percent (rolled in two steps, 1 in 10 and then standing / 4, so no fraction reaches `random`). It never drops it by choice.
+
+### Who is told
+
+Players only. A country that could take the stance hears when a rivalry opens. A non-aligned one gets an event when a bloc or a pact ends the stance (`te_spr.6`, since the price
+runs for years), and a notice when a superpower sends it money, when it is made a subject or occupied, and when the rivalry ends.
+
+### After a revolution
+
+The winner takes the old government's place among the two, or keeps its stance. It isn't bound by what the old government gave up: `te_spr_barred` is taken off it, because nothing
+shows that an inherited timed variable still runs out. Modifiers aren't inherited, so "The Quarrel Settled" goes too, and with it the ten years in which the two can't open another rivalry.
 
 ### The entry
 
@@ -107,7 +119,7 @@ Its bar and events stay. When its entry ends, or at once, it can run `te_spr_beg
 
 ### Size
 
-5 events, 1 entry, 1 decision, 2 buttons, 5 modifiers on the entry and 4 timed ones. One pulse a month for the world; the entry carries the modifiers, so it takes them along when it ends. Switched off after having been on, everything is cleared at the next monthly pulse, the timed modifiers included (`te_spr_switched_off`). The end of a rivalry leaves those to run out.
+6 events, 1 entry, 1 decision, 2 buttons, 5 modifiers on the entry and 4 timed ones. One pulse a month for the world; the entry carries the modifiers, so it takes them along when it ends. Switched off after having been on, everything is cleared at the next monthly pulse, the timed modifiers included (`te_spr_switched_off`). The end of a rivalry leaves those to run out.
 
 ### Left out
 

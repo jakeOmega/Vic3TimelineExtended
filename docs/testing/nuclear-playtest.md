@@ -93,7 +93,7 @@ From a taboo of 30 the AI strikes an enemy able to answer first only to disarm i
 
 ## True warnings (2027-01-01)
 
-151. **A true warning lands, and the answer after it.** Two countries with Radar at Heightened or higher, each armed and in reach. Fire a false warning on the first (`nd_debug_incident_odds`) and give the launch order. Within a day the log has `type=action; action=true_warning` for the second, which gets Conflicting Indications with no sign that it is real. Wait: on day 5 the strike lands, and its stockpile falls by the figure the option showed. Repeat with the launch order from the second: its strike lands on day 7, costs no infamy, and none of its warheads are lost on the ground. No What the Warning Was follows for the second country.
+151. **A true warning lands, and the answer after it.** Two countries with Radar at Heightened or higher, each armed and in reach. Fire a false warning on the first (`nd_debug_incident_odds`) and give the launch order. Within a day the log has `type=action; action=true_warning` for the second, which gets Conflicting Indications with no sign that it is real. Wait: on day 5 the strike lands, and its stockpile falls by the figure the option showed. Repeat with the launch order from the second: its strike lands on day 7, costs no infamy, and none of its warheads are lost on the ground. No What the Warning Was follows for the second country. Leave the event unanswered past day 5: it closes when the strike lands.
 
 ## The AI's fear of nuclear war (2027-01-01)
 
