@@ -1804,16 +1804,18 @@ pm_condensing_engine_pump_building_tech_metals_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			# Input goods
-			goods_input_tools_add = 15                           # Price:   40, Total cost:   600.0 (100.00%)
+			goods_input_tools_add = 27                           # Price:   40, Total cost:  1080.0 (71.05%)
+			goods_input_sulfur_add = 4                           # Price:   50, Total cost:   200.0 (13.16%)
+			goods_input_fertilizer_add = 8                       # Price:   30, Total cost:   240.0 (15.79%)
 			# Output goods
 			goods_output_tech_metals_add = 40                    # Price:   80, Total cost:  3200.0 (100.00%)
-			# Total input cost: 600.0
+			# Total input cost: 1520.0
 			# Total output cost: 3200.0
-			# Profit: 2600.0
-			# Profit margin: 433.33%
-			# Zero profit price multiplier: 0.19
+			# Profit: 1680.0
+			# Profit margin: 110.53%
+			# Zero profit price multiplier: 0.47
 			# Employment: 5000
-			# Wage breakeven: 0.52
+			# Wage breakeven: 0.34
 		}
 
 		level_scaled = {
@@ -1841,17 +1843,19 @@ pm_diesel_pump_building_tech_metals_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			# Input goods
-			goods_input_tools_add = 15                           # Price:   40, Total cost:   600.0 (75.00%)
-			goods_input_oil_add = 5                              # Price:   40, Total cost:   200.0 (25.00%)
+			goods_input_tools_add = 27                           # Price:   40, Total cost:  1080.0 (46.96%)
+			goods_input_oil_add = 14                             # Price:   40, Total cost:   560.0 (24.35%)
+			goods_input_sulfur_add = 6                           # Price:   50, Total cost:   300.0 (13.04%)
+			goods_input_fertilizer_add = 12                      # Price:   30, Total cost:   360.0 (15.65%)
 			# Output goods
 			goods_output_tech_metals_add = 60                    # Price:   80, Total cost:  4800.0 (100.00%)
-			# Total input cost: 800.0
+			# Total input cost: 2300.0
 			# Total output cost: 4800.0
-			# Profit: 4000.0
-			# Profit margin: 500.00%
-			# Zero profit price multiplier: 0.17
+			# Profit: 2500.0
+			# Profit margin: 108.70%
+			# Zero profit price multiplier: 0.48
 			# Employment: 5000
-			# Wage breakeven: 0.80
+			# Wage breakeven: 0.50
 		}
 
 		level_scaled = {
@@ -2144,19 +2148,21 @@ pm_high_pressure_hydraulic_pump_building_tech_metals_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			# Input goods
-			goods_input_tools_add = 20                           # Price:   40, Total cost:   800.0 (29.63%)
-			goods_input_oil_add = 10                             # Price:   40, Total cost:   400.0 (14.81%)
-			goods_input_electricity_add = 30                     # Price:   30, Total cost:   900.0 (33.33%)
-			goods_input_engines_add = 10                         # Price:   60, Total cost:   600.0 (22.22%)
+			goods_input_tools_add = 30                           # Price:   40, Total cost:  1200.0 (26.67%)
+			goods_input_oil_add = 21                             # Price:   40, Total cost:   840.0 (18.67%)
+			goods_input_electricity_add = 40                     # Price:   30, Total cost:  1200.0 (26.67%)
+			goods_input_engines_add = 10                         # Price:   60, Total cost:   600.0 (13.33%)
+			goods_input_sulfur_add = 6                           # Price:   50, Total cost:   300.0 (6.67%)
+			goods_input_fertilizer_add = 12                      # Price:   30, Total cost:   360.0 (8.00%)
 			# Output goods
 			goods_output_tech_metals_add = 90                    # Price:   80, Total cost:  7200.0 (100.00%)
-			# Total input cost: 2700.0
+			# Total input cost: 4500.0
 			# Total output cost: 7200.0
-			# Profit: 4500.0
-			# Profit margin: 166.67%
-			# Zero profit price multiplier: 0.38
+			# Profit: 2700.0
+			# Profit margin: 60.00%
+			# Zero profit price multiplier: 0.62
 			# Employment: 5250
-			# Wage breakeven: 0.86
+			# Wage breakeven: 0.51
 		}
 
 		level_scaled = {
@@ -2450,20 +2456,22 @@ pm_continuous_miners_building_tech_metals_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			# Input goods
-			goods_input_tools_add = 25                           # Price:   40, Total cost:  1000.0 (16.95%)
-			goods_input_oil_add = 10                             # Price:   40, Total cost:   400.0 (6.78%)
-			goods_input_electricity_add = 30                     # Price:   30, Total cost:   900.0 (15.25%)
-			goods_input_engines_add = 20                         # Price:   60, Total cost:  1200.0 (20.34%)
-			goods_input_electronic_components_add = 30           # Price:   80, Total cost:  2400.0 (40.68%)
+			goods_input_tools_add = 25                           # Price:   40, Total cost:  1000.0 (9.62%)
+			goods_input_oil_add = 45                             # Price:   40, Total cost:  1800.0 (17.31%)
+			goods_input_electricity_add = 50                     # Price:   30, Total cost:  1500.0 (14.42%)
+			goods_input_engines_add = 35                         # Price:   60, Total cost:  2100.0 (20.19%)
+			goods_input_electronic_components_add = 30           # Price:   80, Total cost:  2400.0 (23.08%)
+			goods_input_sulfur_add = 14                          # Price:   50, Total cost:   700.0 (6.73%)
+			goods_input_fertilizer_add = 30                      # Price:   30, Total cost:   900.0 (8.65%)
 			# Output goods
 			goods_output_tech_metals_add = 190                   # Price:   80, Total cost: 15200.0 (100.00%)
-			# Total input cost: 5900.0
+			# Total input cost: 10400.0
 			# Total output cost: 15200.0
-			# Profit: 9300.0
-			# Profit margin: 157.63%
-			# Zero profit price multiplier: 0.39
+			# Profit: 4800.0
+			# Profit margin: 46.15%
+			# Zero profit price multiplier: 0.68
 			# Employment: 6000
-			# Wage breakeven: 1.55
+			# Wage breakeven: 0.80
 		}
 
 		level_scaled = {
@@ -2780,23 +2788,26 @@ pm_smart_miners_building_tech_metals_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			# Input goods
-			goods_input_tools_add = 35                           # Price:   40, Total cost:  1400.0 (9.52%)
-			goods_input_oil_add = 10                             # Price:   40, Total cost:   400.0 (2.72%)
-			goods_input_electricity_add = 30                     # Price:   30, Total cost:   900.0 (6.12%)
-			goods_input_engines_add = 30                         # Price:   60, Total cost:  1800.0 (12.24%)
-			goods_input_electronic_components_add = 30           # Price:   80, Total cost:  2400.0 (16.33%)
-			goods_input_robotics_add = 50                        # Price:   80, Total cost:  4000.0 (27.21%)
-			goods_input_digital_access_add = 20                  # Price:  120, Total cost:  2400.0 (16.33%)
-			goods_input_telephones_add = 20                      # Price:   70, Total cost:  1400.0 (9.52%)
+			goods_input_tools_add = 35                           # Price:   40, Total cost:  1400.0 (5.56%)
+			goods_input_oil_add = 55                             # Price:   40, Total cost:  2200.0 (8.73%)
+			goods_input_electricity_add = 70                     # Price:   30, Total cost:  2100.0 (8.33%)
+			goods_input_engines_add = 30                         # Price:   60, Total cost:  1800.0 (7.14%)
+			goods_input_electronic_components_add = 30           # Price:   80, Total cost:  2400.0 (9.52%)
+			goods_input_robotics_add = 50                        # Price:   80, Total cost:  4000.0 (15.87%)
+			goods_input_digital_access_add = 20                  # Price:  120, Total cost:  2400.0 (9.52%)
+			goods_input_telephones_add = 20                      # Price:   70, Total cost:  1400.0 (5.56%)
+			goods_input_digital_assets_add = 42                  # Price:  100, Total cost:  4200.0 (16.67%)
+			goods_input_sulfur_add = 30                          # Price:   50, Total cost:  1500.0 (5.95%)
+			goods_input_fertilizer_add = 60                      # Price:   30, Total cost:  1800.0 (7.14%)
 			# Output goods
 			goods_output_tech_metals_add = 500                   # Price:   80, Total cost: 40000.0 (100.00%)
-			# Total input cost: 14700.0
+			# Total input cost: 25200.0
 			# Total output cost: 40000.0
-			# Profit: 25300.0
-			# Profit margin: 172.11%
-			# Zero profit price multiplier: 0.37
+			# Profit: 14800.0
+			# Profit margin: 58.73%
+			# Zero profit price multiplier: 0.63
 			# Employment: 6000
-			# Wage breakeven: 4.22
+			# Wage breakeven: 2.47
 		}
 
 		level_scaled = {
