@@ -153,7 +153,7 @@ With the International Organizations rule on, five real ones appear in that wind
 | Arab League | The first day | Egypt, Syria, Transjordan, Iraq, Saudi Arabia, Lebanon and Yemen. Other Arab states may ask later | Consultation |
 | International Red Cross | The first day | 56 countries, with Switzerland as the host. The conventions on the wounded and on prisoners are in force, the one on civilians isn't. The Soviet Union is outside | Relief and limits to war |
 | UKUSA Agreement | March 1946 | The United States and Britain. Canada is asked in 1949, Australia and New Zealand in 1956 | Shared intelligence, with the Covert Warfare rule on |
-| GATT | January 1948 | The United States and those of 22 other countries that can pay for a seat. More may ask from 1950, 1951, 1953 and 1955 | Trade: about 7% more trade advantage and trade capacity |
+| GATT | January 1948 | The United States and those of 22 other countries that can pay for a seat. More are asked in 1950, 1951, 1953 and 1955 | Trade: about 7% more trade advantage and trade capacity |
 | Comecon | January 1949 | Moscow and its Communist friends | Trade |
 
 A seat costs 25 influence, except in the Red Cross, where it is free. If you play a member of
@@ -1038,7 +1038,7 @@ Czechoslovakia and Hungary also decide the fate of the Germans who still live th
 | Hungary | Four months after that | A Prince From the North | Crown the prince, whom the Church dislikes, or write to Otto after all |
 | Hungary | February 1946 | Who Counts as German? | The same, for a smaller number |
 | Poland | March 1946 | The Germans East of the Oder | The same, for about two million |
-| Poland | September 1946 | The Childless Pay Six Percent * | Keep the new tax on people without children, strike it out, or pay mothers instead |
+| Poland | September 1946 | The Childless Pay More * | Keep the new tax on people without children, strike it out, or pay mothers instead |
 | Greece | August 1946 | The King in London | Vote on the king now, vote without the royalist bands, or wait for March 1948. A fair vote helps in the war that follows, and the king may lose it |
 | Greece | September 1946 | The King Comes Home, or No King for Athens | Bring him back, with or without an amnesty, or become a republic |
 | Greece | November 1946 | The Mountains Again | Who pays for the war against the partisans |

@@ -657,3 +657,24 @@ te_ls_note_habsburg = {
 	notification_type = feed
 	color = bad
 }
+
+te_ls_note_habsburg_moscow = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_ls_note_iran_half = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}
+
+te_ls_note_ukusa_refused = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}

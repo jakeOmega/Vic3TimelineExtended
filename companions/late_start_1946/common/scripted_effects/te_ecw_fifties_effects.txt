@@ -240,6 +240,11 @@ te_ecw_settle_oil = {
 	else_if = {
 		limit = { global_var:te_ecw_oil_result ?= 2 }
 		c:PER ?= { add_modifier = { name = te_ecw_half_the_profits months = 120 } }
+		# Where Iran never took the wells, they are the company's still and pay it themselves
+		if = {
+			limit = { has_global_variable = te_ecw_oil_taken }
+			c:GBR ?= { add_modifier = { name = te_ecw_our_half months = 120 } }
+		}
 	}
 	else = {
 		c:PER ?= { add_modifier = { name = te_ecw_consortium months = 120 } }
@@ -259,6 +264,19 @@ te_ecw_oil_month = {
 		}
 		else = {
 			change_global_variable = { name = te_ecw_oil_months add = 1 }
+			# The winner of a revolution inherits the quarrel, but no modifiers
+			c:PER ?= {
+				if = {
+					limit = { NOT = { has_modifier = te_ecw_oil_boycott } }
+					add_modifier = { name = te_ecw_oil_boycott }
+				}
+			}
+			c:GBR ?= {
+				if = {
+					limit = { NOT = { has_modifier = te_ecw_abadan_lost } }
+					add_modifier = { name = te_ecw_abadan_lost }
+				}
+			}
 			if = {
 				limit = {
 					global_var:te_ecw_oil_months >= 10

@@ -116,12 +116,19 @@ te_annals_can_matches = {
 	any_scope_state = { has_building = building_chemical_plant }
 }
 
-# A planned economy whose factories already work in shifts
+# A planned economy whose factories already work in shifts, in a country that rests on Sundays or has given up its religion
 te_annals_can_week = {
 	NOT = { has_variable = te_annals_had_week }
 	te_annals_before_1946 = yes
 	has_law = law_type:law_command_economy
 	has_technology_researched = shift_work
+	OR = {
+		country_has_state_religion = rel:catholic
+		country_has_state_religion = rel:protestant
+		country_has_state_religion = rel:orthodox
+		country_has_state_religion = rel:oriental_orthodox
+		country_has_state_religion = rel:atheist
+	}
 }
 
 # A people without hereditary surnames, and a state that has begun to keep files
@@ -155,7 +162,8 @@ te_annals_can_guano = {
 	any_country = { te_annals_guano_rival = yes }
 }
 
-# Country scope, ROOT the one that would claim the island: a small country on a coast where ROOT has an interest
+# Country scope, ROOT the one that would claim the island: a small country on a coast where ROOT has an interest. The droppings keep only
+# where it is dry and warm, so no country of the north
 te_annals_guano_rival = {
 	NOT = { THIS = ROOT }
 	is_subject = no
@@ -164,19 +172,35 @@ te_annals_guano_rival = {
 	country_rank <= rank_value:minor_power
 	NOT = { has_war_with = ROOT }
 	any_scope_state = { is_coastal = yes }
+	capital.region = {
+		NOR = {
+			this = sr:region_western_europe
+			this = sr:region_northern_europe
+			this = sr:region_central_europe
+			this = sr:region_eastern_europe
+			this = sr:region_southern_europe
+			this = sr:region_balkans
+			this = sr:region_russia
+			this = sr:region_siberia
+			this = sr:region_northeast_asia
+			this = sr:region_canada
+		}
+	}
 	ROOT = { has_interest_marker_in_region = PREV.capital.region }
 }
 
-# Prussia, or the Germany it became, across the road from a free Belgium
+# Prussia, or the Germany it became, across the road from a free Belgium. Moresnet lay beside Aachen, in North Rhine. The mine was worked
+# out in 1885, and the doctor's language came out of a book of 1887
 te_annals_can_moresnet = {
 	NOT = { has_variable = te_annals_had_moresnet }
+	game_date >= 1888.1.1
 	te_annals_before_1946 = yes
 	OR = {
 		c:PRU ?= this
 		c:NGF ?= this
 		c:GER ?= this
 	}
-	any_scope_state = { state_region = s:STATE_RHINELAND }
+	any_scope_state = { state_region = s:STATE_NORTH_RHINE }
 	c:BEL ?= {
 		is_subject = no
 		NOT = { has_war_with = ROOT }

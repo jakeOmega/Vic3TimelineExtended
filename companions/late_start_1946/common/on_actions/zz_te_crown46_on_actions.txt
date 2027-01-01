@@ -31,10 +31,11 @@ te_crown46_empty_throne_month = {
 	}
 }
 
+# To the end of August 1948: an answer to the question of March may take three months, and the count comes with the next month
 te_crown46_month = {
 	trigger = {
 		game_date >= 1946.2.1
-		game_date < 1948.7.1
+		game_date < 1948.9.1
 	}
 	effect = {
 		# The Assembly passed the republic on February 1, 1946

@@ -697,5 +697,8 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   the treaty of 20 years stand, and is the Greenland money paid by both sides? Sell: does Greenland change hands with no war or claim left? If you let the Faroe Islands go, do they keep a market and food?
 - **Little-known laws, the cap and the long waits.** As Denmark from the start, no third one by 1956 (`te_annals_count` stays at 2). As Britain, clearing all of it in January 1947: does
   Thirty-Six Million Pounds come about the end of 1950? In any other start, does the harvest (`te_annals.5` or `.6`) come two years after the full plan, and not at all if the colony was lost?
+- **Answers that used to do nothing** (the review of January 1, 2027). As Britain with Iran's wells taken, offer half (`te_ecw.73`, third option): does Britain get Half of Iran's
+  Oil once Iran accepts? As Hungary, `event te_crown46.1`, first option: does Tildy stay in office from day to day, with no other president in between? As Italy in May 1950 or
+  Japan in September 1955, with GATT standing: does the invitation come?
 - **Little-known laws, the second batch.** `event te_annals.11` in an 1836 game as Britain: does it name a small coastal country, and not an inland or a great one? As the United States,
   `event te_annals46.19`: do only the Indian peoples gain radicals? As Switzerland, `event te_annals46.25`, second option, a few times: does a win make women's suffrage law?

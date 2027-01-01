@@ -5,7 +5,7 @@ te_crown46_hungary_can_choose = {
 	c:HUN ?= this
 	is_revolutionary = no
 	te_ecw_is_communist = no
-	has_law = law_type:law_monarchy
+	country_has_monarchy_law = yes
 }
 
 # Country scope: the throne is empty, and nobody in Moscow or at a front decides who sits on it

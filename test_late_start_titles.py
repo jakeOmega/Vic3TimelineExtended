@@ -43,6 +43,8 @@ class TitlesTest(unittest.TestCase):
             return key[2:] == tag
         if key == "has_law":
             return value.removeprefix("law_type:") in laws
+        if key == "country_has_monarchy_law":
+            return bool(laws & {"law_monarchy", "law_social_monarchy"}) == (value == "yes")
         if key == "has_law_or_variant":
             law = value.removeprefix("law_type:")
             return any(law in (mine, str(self.parents.get(mine)).removeprefix("law_type:")) for mine in laws)
