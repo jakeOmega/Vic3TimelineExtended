@@ -107,7 +107,7 @@ the largest culture's largest one, two or more faiths to the order of size and m
 | Russia: Russian / Tatar | 63 / 8 | 59 / 44 | 59 / 42 |
 | China: Han / Zhuang / Manchu | 45 / 0 / 1 | 42 / 31 / 51 | 42 / 29 / 49 |
 
-The gaps that remain come from where people live: 54% of Quebec has no work in this start, 24% of Ontario. **None of this has been played.**
+The gaps that remain come from where people live: 54% of Quebec has no work in this start, 24% of Ontario. The next test game played it: see below.
 If a state has four points more or fewer jobs than expected, the marked keep their share and the largest culture takes the difference.
 
 **The American vote,** worked out on game 34's saves by moving people of each culture and state between work and none: Democrats 49.7% in February instead of 47.6%, and 53.1% instead of 51.3% in July.
@@ -117,6 +117,27 @@ African Americans' support goes from 66 to 73%, Mexican Americans' from 57 to 65
 
 **When to run it again.** `build_economy.py` writes its pop files through `share_out()`. When the economy moves, measure the share without work from a plain-text save of a new game's first weeks
 (`first_jobs.py --measure SAVE`), then run `first_jobs.py`. The marks change a state's total in work very little, so a save with marks serves too.
+
+## Played: fair in number, not in kind
+
+Test game 35 (January 1 to December 2, 2026; cdc28445, which has this rule and a new plan of jobs) hired who was meant to be hired, to within 0.7% of all people, and it lasts: 88% of African
+Americans had work on January 2 and 84% on December 1, 89 and 84% of Germany's Turks, 79 and 77% of Britain's Punjabis.
+
+**But the marked get the best jobs.** The game fills the professions from the best paid down, and whoever is hired first gets those. Workers by profession, in %:
+
+| | Engineers | Shopkeepers | Machinists | Clerks | Laborers |
+|---|---|---|---|---|---|
+| African Americans, game 34 (no marks) | 1 | 0 | 1 | 15 | 75 |
+| African Americans, game 35 (marks) | 49 | 22 | 10 | 2 | 4 |
+| Americans, game 34 | 25 | 12 | 13 | 20 | 23 |
+| Americans, game 35 | 10 | 4 | 7 | 15 | 56 |
+| Punjabis in Britain, game 34 / game 35 | 0 / 78 | 0 / 22 | 0 / 0 | 0 / 0 | 100 / 0 |
+
+- **It isn't new, only turned round.** Without marks, each American state's largest group is 40% engineers and its third largest 2% (game 34). `te_firstjobs2` already had the marked as engineers; it was read for
+  who has a job only. Always read the professions too: `read_first_jobs.py SAVE USA --professions`.
+- **It upsets the vote.** African Americans back the Democrats' groups at 28% in February, where game 34 had 66%: engineers and shopkeepers back the industrialists. Don't fit the leanings on game 35.
+- **So the marks alone aren't good enough.** To be tried next (`test-mods/te_firstjobs3`): open everyone who should work with a profession of their own (`pop_type = engineers` and so on), in the same mix for
+  every group of a state. Whether the game gives such people the jobs of their profession isn't known.
 
 ## Not known
 

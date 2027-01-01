@@ -75,6 +75,7 @@ class FirstJobs(unittest.TestCase):
         tool = load_tool("read_first_jobs")
         save = tool.read(SAVE.splitlines(keepends=True))
         self.assertEqual({("cm_american",): {"job": 100, "peasants": 50, "neither": 5}}, tool.groups(save, "USA"))
+        self.assertEqual({("cm_american",): {"laborers": 100, "peasants": 50, "neither": 5}}, tool.groups(save, "USA", professions=True))
         self.assertEqual(
             {("cm_american", "protestant"): {"job": 100}, ("cm_american", "catholic"): {"peasants": 50}}, tool.groups(save, "USA", "GEORGIA")
         )
