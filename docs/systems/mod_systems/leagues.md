@@ -62,8 +62,8 @@ order: other monarchies may apply, and it goes if they leave.
 ## The AI
 
 It founds a league only for a law it has and its government likes, and one per cause (per faith for a godly state). As the mover of a
-league it proposes a campaign, first where the rival cause holds and never where its own relations are 20 or more. With no
-gold reserves it votes against the cost.
+league it proposes a campaign, first where the rival cause holds and never where its own relations are 20 or more. The more
+of its credit limit it owes, past half, the more it votes against the cost (`te_io_sa_means`), up to 60 points.
 
 ## Tuning
 
