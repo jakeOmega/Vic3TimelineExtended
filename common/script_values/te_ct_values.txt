@@ -157,22 +157,26 @@ te_ct_s_intelligence = { value = 0 if = { limit = { te_ct_is_intelligence = yes 
 te_ct_s_powers = { value = 0 if = { limit = { te_ct_is_powers = yes } value = te_ct_strength } }
 te_ct_s_reconciliation = { value = 0 if = { limit = { te_ct_is_reconciliation = yes } value = te_ct_strength } }
 
-# The bill, declared on the entry. Money, pounds a week: a share of yearly GDP over 52 weeks, a level.
-te_ct_cost_share = 0.001
-te_ct_cost_share_reconciliation = 0.0015
-te_ct_cost_share_now = {
-	value = te_ct_cost_share
-	if = { limit = { te_ct_is_powers = yes } value = 0 }
-	else_if = { limit = { te_ct_is_reconciliation = yes } value = te_ct_cost_share_reconciliation }
+# The bill, declared on the entry: bureaucracy, a level. A quarter of an institution level's
+# (te_institution_level_bur_value, covert_warfare_script_values.txt), and half as much again for Reconciliation, whose work is talks, hearings and local government. It was 0.10% and 0.15% of GDP.
+te_ct_bur_share = 0.25
+te_ct_bur_reconciliation = 1.5
+te_ct_bur_level = {
+	value = te_institution_level_bur_value
+	multiply = te_ct_bur_share
 }
-te_ct_cost_week = {
-	value = gdp
-	multiply = te_ct_cost_share_now
-	divide = 52
+te_ct_bur_level_reconciliation = {
+	value = te_ct_bur_level
+	multiply = te_ct_bur_reconciliation
+}
+te_ct_bur_now = {
+	value = te_ct_bur_level
+	if = { limit = { te_ct_is_powers = yes } value = 0 }
+	else_if = { limit = { te_ct_is_reconciliation = yes } value = te_ct_bur_level_reconciliation }
 	multiply = te_ct_bill_level
 	if = {
 		limit = { te_ct_granted = { G = hunt } }
-		add = te_ct_cost_level_week
+		add = te_ct_bur_level
 	}
 }
 te_ct_auth_hunt = 20
@@ -629,16 +633,6 @@ te_ct_fear_saved = {
 	value = 1
 	subtract = te_ct_fear_cut
 	multiply = 100
-}
-te_ct_cost_level_week = {
-	value = gdp
-	multiply = te_ct_cost_share
-	divide = 52
-}
-te_ct_cost_level_week_reconciliation = {
-	value = gdp
-	multiply = te_ct_cost_share_reconciliation
-	divide = 52
 }
 
 # ---------------------------------------------------------------------------

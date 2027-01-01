@@ -155,6 +155,14 @@ te_nation_src_governance_count = {
 		limit = { has_modifier = te_regimental_chaplains_ministry }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_tv_reporters_modifier }
+		add = 1
+	}
 }
 
 # Used by: the monthly pulse, for te_nation_src_private_actors
@@ -1265,6 +1273,10 @@ te_nation_src_space_count = {
 		limit = { has_modifier = te_orbital_debris }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_sat_network }
+		add = 1
+	}
 }
 
 # Used by: the monthly pulse, for te_nation_src_commons
@@ -2110,6 +2122,14 @@ te_nation_types_governance_count = {
 		limit = { has_modifier = te_tax_ig_view_trade_unions_p2 }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_tv_reporters_modifier }
+		add = 1
+	}
 }
 
 # Used by: the authority subheading
@@ -2231,6 +2251,14 @@ te_nation_group_authority_count = {
 		limit = { has_modifier = te_ta_security_aid_given }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_tv_reporters_modifier }
+		add = 1
+	}
 }
 
 # Used by: the country_authority_add row
@@ -2330,6 +2358,14 @@ te_nation_type_country_authority_cost_add_count = {
 		limit = { has_modifier = te_leg_whip_cost }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_tv_reporters_modifier }
+		add = 1
+	}
 }
 
 # Used by: the country_bureaucracy_mult row
@@ -2384,6 +2420,19 @@ te_nation_type_country_institution_cost_institution_police_mult_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = te_ta_security_aid_given }
+		add = 1
+	}
+}
+
+# Used by: the country_te_war_reporting_mult row
+te_nation_type_country_te_war_reporting_mult_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_tv_reporters_modifier }
 		add = 1
 	}
 }
@@ -2455,6 +2504,10 @@ te_nation_group_legitimacy_count = {
 		limit = { has_modifier = te_lum_field_athlete }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
+		add = 1
+	}
 }
 
 # Used by: the country_legitimacy_base_add row
@@ -2502,6 +2555,10 @@ te_nation_type_country_legitimacy_base_add_count = {
 	}
 	if = {
 		limit = { has_modifier = te_lum_field_athlete }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
 		add = 1
 	}
 }
@@ -5059,6 +5116,10 @@ te_nation_types_science_and_space_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_sat_network }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_innovation_given }
 		add = 1
 	}
@@ -5468,6 +5529,10 @@ te_nation_group_space_and_seabed_count = {
 		limit = { has_modifier = te_orbital_debris }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_sat_network }
+		add = 1
+	}
 }
 
 # Used by: the country_space_race_progress_mult row
@@ -5566,6 +5631,33 @@ te_nation_type_building_orbital_battlestation_throughput_add_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = te_orbital_debris }
+		add = 1
+	}
+}
+
+# Used by: the unit_army_offense_mult row
+te_nation_type_unit_army_offense_mult_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_sat_network }
+		add = 1
+	}
+}
+
+# Used by: the unit_army_defense_mult row
+te_nation_type_unit_army_defense_mult_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_sat_network }
+		add = 1
+	}
+}
+
+# Used by: the building_electrics_industry_throughput_add row
+te_nation_type_building_electrics_industry_throughput_add_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_sat_network }
 		add = 1
 	}
 }

@@ -1,0 +1,19 @@
+﻿# The Satellite Network and orbital debris (te_satellite_effects.txt).
+te_sat_campaign_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+te_sat_answer_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+te_debris_climb_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}

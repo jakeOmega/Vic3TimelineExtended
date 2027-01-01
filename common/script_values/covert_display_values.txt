@@ -192,14 +192,11 @@ covert_disp_net_strength_frac = {
 
 # ---- Funding Levels table ----------------------------------------------------
 
-# What covert funding costs a week per level, from the terms
-# covert_operation_cost_mult charges: the priority-weighted operations plus one
-# base share, times covert_operations_cost_scale. The table's level N costs N
+# What covert funding costs per level, in bureaucracy, from the terms
+# covert_operation_cost_mult charges (covert_bur_per_level). The table's level N costs N
 # times this, which is what covert_operation_cost_mult charges at level N.
 covert_disp_cost_per_level = {
-	value = covert_priority_cost_units
-	add = 1
-	multiply = covert_operations_cost_scale
+	value = covert_bur_per_level
 	min = 0
 }
 

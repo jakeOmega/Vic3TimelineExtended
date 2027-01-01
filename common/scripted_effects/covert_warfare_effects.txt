@@ -3250,7 +3250,7 @@ covert_op_election_confidence_effect = {
 # priority) has moved: each operation's stored detection display, because
 # funding changes the odds (covert_ops_sync_all). Without it the panel's
 # detection figures would disagree with the roll until the next monthly pulse.
-# The two funding modifiers, covert_operation_funding_cost (the weekly expense)
+# The two funding modifiers, covert_operation_funding_cost (its bureaucracy)
 # and iw_funding_defense (the counterintelligence capacity bonus), are
 # je_covert_warfare's scaling_modifiers_while_active: they follow the variable
 # within a few days by themselves, so nothing here adds or removes them. The

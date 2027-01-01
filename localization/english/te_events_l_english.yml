@@ -6129,7 +6129,7 @@
  te_ct.1.b:0 "Give the officers whatever powers they need."
  te_ct.1.b_tt:0 "Extraordinary Powers become our [concept_te_ct_doctrine], with at least #v 35#! [concept_te_ct_readiness] and an [concept_te_ct_effort] of at least #v 2#!\n[concept_te_ct_resentment] rises by #R 10#!"
  te_ct.1.c:0 "Find the rest of them. Nothing else changes."
- te_ct.1.c_tt:0 "For a year:\n[concept_te_ct_foil]: #G +10%#!\nAuthority held by our [concept_te_ct_doctrine]: #R +20#!\nCost of our [concept_te_ct_doctrine]: #R +£[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_cost_level_week')|K]#! a week"
+ te_ct.1.c_tt:0 "For a year:\n[concept_te_ct_foil]: #G +10%#!\nAuthority held by our [concept_te_ct_doctrine]: #R +20#!\n[concept_bureaucracy] taken by our [concept_te_ct_doctrine]: #R +[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_bur_level')|0]#!"
  te_ct.1.d:0 "There has been an attack in [SCOPE.sState('te_ct_state').GetName]. People are dead and more are injured. The officers who reached the place first believe it was the work of [ROOT.GetCountry.GetCustom('te_ct_cause_cell')], acting without orders from any larger organization. The government is expected to speak before the day is out, and the ministers do not agree on what it should say."
  te_ct.1.d_major:0 "There has been an attack in [SCOPE.sState('te_ct_state').GetName], and the number of dead is still being counted. The officers in charge believe it was the work of [ROOT.GetCountry.GetCustom('te_ct_cause_cell')], acting without orders from any larger organization. Shops across the state have closed and families are asking for lists of names. The government is expected to speak before the day is out, and the ministers do not agree on what it should say."
  te_ct.1.e:0 "Ask what brought them to this."
@@ -6384,7 +6384,7 @@
  te_debug_covert.1.a:0 "Funding 0 - Dormant"
  te_debug_covert.1.b:0 "Funding 1 - Operational"
  te_debug_covert.1.c:0 "Funding 2 - Professional"
- te_debug_covert.1.d:0 "Console-only shortcuts for testing the covert-warfare command center. None of these can happen in normal play.\n\nEach option puts funding at an exact level and reapplies everything that depends on it, so the ladder row, the weekly cost, the counterintelligence bonus and the detection factors should all move in the same instant.\n\n#R Level 0 stands every running operation down#! - each pact's requirement to maintain fails at its next evaluation."
+ te_debug_covert.1.d:0 "Console-only shortcuts for testing the covert-warfare command center. None of these can happen in normal play.\n\nEach option puts funding at an exact level and reapplies everything that depends on it, so the ladder row, the bureaucracy it costs, the counterintelligence bonus and the detection factors should all move in the same instant.\n\n#R Level 0 stands every running operation down#! - each pact's requirement to maintain fails at its next evaluation."
  te_debug_covert.1.e:0 "Funding 3 - Covert Network"
  te_debug_covert.1.f:0 "The budget line is the whole service."
  te_debug_covert.1.g:0 "Funding 4 - Black Budget"
@@ -7819,9 +7819,14 @@
  te_orbital_debris.1.f:0 "\"I am the elevator's chief engineer, and the government has asked me what happened, so here it is from the ground station's log. The fragment was too small to track, and nothing on the debris charts was due to cross at that height. It went through the ribbon edge-on and cut a run of strands about as wide as my hand. The load moved onto the strands beside them within a second, as it was designed to, and the climbers' controllers slowed them to half speed on their own. Nothing above or below the cut has stretched past its limit. We can lay new strands from the ground over the coming months, or bring crews in from both ends at once and close the cut sooner, at a price.\""
  te_orbital_debris.1.t:0 "Ribbon Strike"
  te_orbital_debris.2.a:0 "Get replacements into orbit."
- te_orbital_debris.2.d:0 "[SCOPE.sCountry('te_asat_striker').GetName] has destroyed our satellites with interceptor missiles. Our forces have lost their reconnaissance and their links, and our tracking network its view of orbit, until replacements are launched. The wreckage stays in orbit, a hazard to every country's spacecraft, theirs and ours included."
+ te_orbital_debris.2.a.tt:0 "Our Space Program buys whatever launches keep the [concept_te_satellite_network] full, from next month. Each point a month takes #v [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_units_per_point')|0]#! Launch Capacity a week, about #v £[ROOT.GetCountry.MakeScope.ScriptValue('te_sat_point_cost')|D]#!. The order can be changed in the Space Race tab."
+ te_orbital_debris.2.b:0 "Then they will lose theirs."
+ te_orbital_debris.2.b.tt:0 "We open a campaign against their [concept_te_satellite_network], for half the usual infamy. It adds [concept_orbital_debris], and costs relations and case strength at the UN as any campaign does."
+ te_orbital_debris.2.c:0 "Let the General Assembly see the wreckage."
+ te_orbital_debris.2.c.tt:0 "[SCOPE.sCountry('te_asat_striker').GetName]: case strength at the UN #G +[SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('un_dos_points_asat')|0]#!"
+ te_orbital_debris.2.d:0 "[SCOPE.sCountry('te_asat_striker').GetName] is destroying our satellites with interceptor missiles. Our network has fallen to [ROOT.GetCountry.MakeScope.ScriptValue('te_sat_net_own')|0], and more will follow each month until they stop or the war ends. The wreckage stays in orbit, a hazard to every country's spacecraft, theirs and ours included."
  te_orbital_debris.2.f:0 "The officer on watch at the tracking station saw the first satellite drop off the board a little after her shift began. She marked the time and logged it as a fault. The second went four minutes later, on the far side of the world from the first, and she stopped writing and picked up the direct line. By the time it was answered there were six gaps on the board, and she read out each one's name and the minute it had gone."
- te_orbital_debris.2.t:0 "Our Satellites Destroyed"
+ te_orbital_debris.2.t:0 "Our Satellites Under Attack"
 
 #
 # TE_PA
@@ -8445,6 +8450,24 @@
  te_treaty_ai.3.d:0 "[SCOPE.sCountry('te_tw_donor').GetName] pays for its side of our treaty, and its envoys have begun asking our officials what the payments buy. The period it bound itself to is over, so it may leave the treaty whenever it chooses, and what it gives us under the treaty would end with it. Its government decides at its next yearly review. We can make our case, at some cost, or wait for its answer."
  te_treaty_ai.3.f:0 "A dispatch from our mission in [SCOPE.sCountry('te_tw_donor').GetName] to the government. Their officials received us courteously this week and asked the same three questions at every meeting: what the treaty has achieved since it was signed, whether we still need it, and what we would offer to keep it. They have prepared figures on what it costs them each year and did not show them to us. One official said the matter will go before their government at its next review of foreign commitments. We have promised them an answer before then, and we await instructions."
  te_treaty_ai.3.t:0 "A Donor's Second Thoughts"
+
+#
+# TE_TV
+#
+ te_tv.1.a:0 "Let them film"
+ te_tv.1.b:0 "Send them with the troops"
+ te_tv.1.c:0 "Keep them away"
+ te_tv.1.d:0 "Our people are watching the war with [ROOT.GetCountry.MakeScope.Var('te_tv_foe_who').GetCountry.GetName], and many of them now object to how we fight it. Their [concept_te_conduct] figure for us is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_own_now')|0]#!, and what the enemy has done excuses only part of it.\n\nThis costs us [ROOT.GetCountry.MakeScope.ScriptValue('te_tv_cost')|+=2] [concept_war_support] a week. The army asks what the cameras may film."
+ te_tv.1.e:0 "Decide it for every war"
+ te_tv.1.e_tt:0 "We choose an order that stands in every war. It can be changed in the Nation tab, under Governance."
+ te_tv.1.f:0 "The film arrived by courier in the morning and was shown that evening, after the weather. It ran for four minutes: a street with no roofs, a line of people with buckets, and a woman who told the reporter the names of her neighbors."
+ te_tv.1.t:0 "Pictures from the Front"
+ te_tv.2.a:0 "They may film in every war"
+ te_tv.2.b:0 "They travel with the troops"
+ te_tv.2.c:0 "No cameras at the front"
+ te_tv.2.d:0 "The army wants one rule for reporters at the front, in this war and in later ones. It would stand until we change it in the Nation tab, and we would not be asked again."
+ te_tv.2.f:0 "The draft order is two pages long. The first sets out who may issue a pass, and the second lists what may not be photographed: maps, radio sets, the wounded before their families are told."
+ te_tv.2.t:0 "The Order for the Cameras"
 
 #
 # TE_UNION
@@ -9634,5 +9657,9 @@
  te_reb_fc_event_columns:0 "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_columns')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_columns')|%0]#!."
  te_reb_fc_event_hold:0 "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_hold')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_hold')|%0]#!."
  te_reb_fc_event_relief:0 "In two years, we expect [concept_te_reb_ground] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_held_relief')|0]#! and [Concept('concept_activism','Activism')] of about #v [SCOPE.sState('te_reb_seat').MakeScope.ScriptValue('te_reb_fc_anger_relief')|%0]#!."
+ te_seat_event_art_purchase:0 "Steel and Art for a World Event"
+ te_seat_event_art_purchase_desc:0 "What we buy to build for the world event we host, set by the bid that won it."
+ te_seat_event_purchase:0 "Goods for a World Event"
+ te_seat_event_purchase_desc:0 "What we buy to build for the world event we host, set by the bid that won it."
  te_we_col_event:0 "Event"
  te_wr_event_t:0 "[ScriptContainer.GetCustom('te_wr_event')]"

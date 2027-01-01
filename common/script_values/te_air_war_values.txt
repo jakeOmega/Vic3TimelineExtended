@@ -116,6 +116,8 @@ te_aw_tech_now = {
 te_aw_effectiveness = {
 	value = 1
 	add = modifier:country_te_aw_effectiveness_mult
+	# Satellites guide them (te_satellite_values.txt).
+	multiply = te_sat_air_factor
 	min = 0.1
 }
 
@@ -485,6 +487,8 @@ te_aw_stray = {
 		limit = { has_technology_researched = advanced_military_aircraft }
 		value = 0.25
 	}
+	# Satellites find the target.
+	multiply = te_sat_city_factor
 }
 # How well a state counts that is far from every base of ours: nothing before
 # jets, and more with the late fuels (te_aw_far_fuel, over all its bases).
@@ -1383,9 +1387,9 @@ te_aw_p_tech_target = {
 	multiply = 100
 }
 te_aw_p_other = {
-	value = te_aw_effectiveness_shown
+	value = modifier:country_te_aw_effectiveness_mult
+	multiply = 100
 	subtract = te_aw_p_tech_shown
-	subtract = 100
 }
 # Our wings as three layers of one bar, in percent of the levels.
 te_aw_p_bar_1 = {

@@ -753,8 +753,9 @@ covert_ai_has_money_to_burn = {
 
 # The AI's launch test (will_propose) for the operations whose payoff scales
 # with the target's size: meddling in its politics, economy or movements,
-# building a network there, and sabotage in a war. Upkeep scales with our GDP,
-# so against a much smaller country an operation costs more than it returns;
+# building a network there, and sabotage in a war. An operation takes a slot,
+# influence and officials whatever its target's size, so against a much
+# smaller country it costs more than it returns;
 # the AI runs one there only with money to burn. Espionage (the payoff is our
 # research or space progress), nuclear programme sabotage and secure loose
 # material (the payoff is the threat removed) do not take this test.
@@ -799,12 +800,14 @@ covert_ai_dares_target = {
 # covert_operations.txt § INFLUENCE). The AI launches one only when it can pay
 # it and still holds covert_ai_influence_floor, more than any operation costs
 # even a great power; an operation it calls off in deficit (will_break) frees
-# less than that, so it is not relaunched at once.
+# less than that, so it is not relaunched at once. The operation's staff must
+# be spare too (covert_ai_launch_bureaucracy).
 # Parameters: $TYPE$ = the operation's diplomatic action
 # Scope: country (the operator); scope:target_country = the target
 covert_ai_can_spare_influence = {
 	can_afford_diplomatic_action = { target = scope:target_country type = $TYPE$ }
 	influence >= covert_ai_influence_floor
+	bureaucracy >= covert_ai_launch_bureaucracy
 }
 
 # ============================================================================

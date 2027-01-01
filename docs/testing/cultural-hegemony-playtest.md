@@ -138,3 +138,8 @@ Slices 4 and 5 of the same spec. Built offline; none of it has been seen in game
    country within a month, none left elsewhere. A new one buys nothing until a programme runs.
 3. **The AI's programmes.** In an unattended run past Mass Media: AI countries still fund them, and none pays over 2% of
    GDP a year for art.
+4. **A world event's goods.** While a country that won a bid builds, its Seat of Government buys what the bid's tooltip
+   said (6 steel, 5 glass, 10 services and 1 fine art a set, on top of its other purchases), and nothing a month after the
+   year begins. AI countries still bid: a call nobody answers for decades means `ch_we_ai_bill_max` is too low.
+5. **A station and shelters.** With an Antarctic station open, the Seat of Government buys 100 oil, 50 engines, 25 tools and
+   25 electronic components more a week, and nothing for it a month after it closes. AI countries still keep stations.

@@ -455,18 +455,6 @@ ch_world_events.20 = {
 	}
 }
 
-# A new host's weekly bill (ch_we_start_bill).
-ch_world_events.30 = {
-	type = country_event
-	hidden = yes
-
-	immediate = {
-		ch_we_start_bill = { E = fair }
-		ch_we_start_bill = { E = games }
-		ch_we_start_bill = { E = cup }
-	}
-}
-
 # A country that sent a team to the Games or the Cup (ch_we_team_home).
 ch_world_events.31 = {
 	type = country_event

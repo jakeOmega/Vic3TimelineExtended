@@ -48,15 +48,15 @@ One of four (`te_ct_doctrine`) and an Effort of 0 to 3. **Readiness** (0 to 100)
 
 | Doctrine | A point of strength | Resentment a month | A level costs |
 |---|---|---|---|
-| 1 Protection | Foil +8, Fear from attacks −15%, milder strikes | none | 0.10% of GDP a year |
-| 2 Intelligence | Foil +12, Fear from attacks −5%, organizations' exposure chance +4 | +0.3, doubled under Guaranteed Liberties or Strong Privacy Rights, halved under Intrusive Surveillance | 0.10% of GDP a year, 15 authority |
+| 1 Protection | Foil +8, Fear from attacks −15%, milder strikes | none | a quarter of an institution level's bureaucracy |
+| 2 Intelligence | Foil +12, Fear from attacks −5%, organizations' exposure chance +4 | +0.3, doubled under Guaranteed Liberties or Strong Privacy Rights, halved under Intrusive Surveillance | a quarter of an institution level's bureaucracy, 15 authority |
 | 3 Extraordinary Powers | Foil +6, Threat target −10, Fear falls 2% a month faster | +1, less with Fear | 40 authority; 3 Legitimacy under Right of Assembly or Protected Speech |
-| 4 Reconciliation | Threat target −6, Resentment falls 1% a month faster | −0.3 | 0.15% of GDP a year; −1 approval from three interest groups while Fear is 30 or more |
+| 4 Reconciliation | Threat target −6, Resentment falls 1% a month faster | −0.3 | three eighths of an institution level's bureaucracy; −1 approval from three interest groups while Fear is 30 or more |
 
 - The bill is on the **higher** of Effort and strength (`te_ct_bill_level`), so an idle doctrine can't be kept ready for free.
 - The Foil Chance starts at 10 plus Private Actors' `country_org_exposure_add`, held to 0 to 30, and never passes 80. Intelligence's exposure points are a term of their own in `te_pa_org_expose_value` (`te_ct_expose_term`), not a `country_org_exposure_add`, or they would count twice.
 - A government that answers a [rebellion](rebellions.md) with Columns or Guarded Villages adds 0.4 or 0.3 Resentment a month, half again overseas (`te_reb_resent`, behind that system's switch).
-- `gdp` is a yearly figure and a country's expenses are weekly: the bill divides by 52.
+- The bill is bureaucracy since 2026-12-31 (`te_ct_bur_now`; it was 0.10% and 0.15% of GDP a year a level). An institution level is 1 for each 100,000 people in incorporated states, at least 10 (`te_institution_level_bur_value`), so a level of Protection takes 167 in a country of 67 million, about 760 officials (a late administration level makes 220 bureaucracy with 1,000 staff).
 - Private Actors' Emergency Measures and Sweeps add Resentment too.
 - **The AI** looks twice a year and changes doctrine at most every two years (`te_ct_ai_doctrine`, `te_ct_ai_effort`).
 

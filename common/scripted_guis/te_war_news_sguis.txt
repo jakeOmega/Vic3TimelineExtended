@@ -1,0 +1,26 @@
+﻿# War in the News (docs/systems/mod_systems/war_news.md): the Nation tab's order for the cameras.
+
+te_tv_policy_shows_sgui = {
+	scope = country
+	is_shown = { te_tv_knows > 0 }
+	ai_is_valid = { always = no }
+}
+
+# scope:op is the order: 0 asks in each war, 1 films, 2 sends reporters with the troops, 3 keeps the cameras away.
+te_tv_policy_sgui = {
+	scope = country
+	saved_scopes = { op }
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = { always = yes }
+	effect = {
+		if = {
+			limit = { scope:op = 0 }
+			remove_variable = te_tv_policy
+		}
+		else = {
+			set_variable = { name = te_tv_policy value = scope:op }
+		}
+		te_tv_apply = yes
+	}
+}

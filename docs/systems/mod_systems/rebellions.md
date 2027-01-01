@@ -69,7 +69,7 @@ Under each answer the panel says where it leaves things two years on: Goes on, C
 
 ## At Home
 
-Columns and Guarded Villages add to Political Violence's Resentment (`te_reb_resent`) and put a **Long Campaign** on the country: 3 points and 2 more for each year, at most 12, half again when a seat we fight over is overseas. Each point is 1 legitimacy and 4% more attraction to the peace movement. It fades by 0.6 a month, and the entry stays until it is gone.
+Columns and Guarded Villages add to Political Violence's Resentment (`te_reb_resent`) and put a **Long Campaign** on the country: 3 points and 2 more for each year, at most 12, half again when a seat we fight over is overseas. Each point is 1 legitimacy and 4% more attraction to the peace movement, times what people see of the fighting (`te_tv_campaign_felt`, x0.5 to x1.5, [war_news.md](war_news.md)). It fades by 0.6 a month, and the entry stays until it is gone.
 
 ## Hooks in Other Systems
 
