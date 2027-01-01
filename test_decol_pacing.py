@@ -76,20 +76,32 @@ class TestPacingModel(unittest.TestCase):
         """Owner, 2026-12-28. The programmes and the rest at +0.65 a month in every case."""
         self.assertEqual(self._kept(28, 17, 1.0, other=0.65)[40], 28)
         self.assertLessEqual(self._kept(7, 4, 0.05, other=0.65)[30], 1)
-        # An empire as large and as unaccepted as Britain's of 1952: 44 territories, 40 of them at a weight of 0.6
-        first, second, third = (self._kept(44, 40, share, other=0.65, people=0.6) for share in (1.0, 0.6, 0.35))
+        # An empire as large and as unaccepted as Britain's of 1952: 44 territories, the people at home as
+        # many as 26 of them, 40 of them 0.6 of the way down to 0
+        first, second, third = (self._kept(44, 40, share, other=0.65, people=0.6, home=26)
+                                for share in (1.0, 0.6, 0.35))
         self.assertGreaterEqual(first[40], 40)
         self.assertGreater(first[40], second[40] + 10)
         self.assertGreater(second[40], third[40])
 
     def test_a_law_moves_the_bar_by_degree(self):
-        """Britain's colonies in game M (owner's 1946 start), by the weight of colonial_state_low_acceptance_weight: 11.1
-        under Cultural Exclusion, 24.3 under Cultural Citizenship, 20 acceptance lower. With a line at 20 the term went
-        from 0 to -11 between the two."""
+        """Britain's colonies in the 1946 start: 0.38 of the way down from 40 to 0 under Cultural Exclusion, 0.88 under
+        Cultural Citizenship, 20 acceptance lower. With a line at 20 the term went from 0 to -11 between the two."""
         p = self.sim.Params.from_script()
-        before, after = 11.1 * p.low_acceptance, 24.3 * p.low_acceptance
+        before, after = 0.38 * p.low_acceptance, 0.88 * p.low_acceptance
         self.assertLess(before, -0.5)
         self.assertGreater(after - before, -2)
+
+    def test_acceptance_does_not_count_colonies(self):
+        """Owner, 2027-01-01: an empire's size counts through overextension alone. France's 27 well accepted colonies gave
+        +13.5 a month."""
+        def change(held, accepted, home=None):
+            p = self.sim.Params.from_script(share=0.5, people=0.5, accepted=accepted, home=home)
+            return p.uncapped(held, 0 if accepted else held)
+        for accepted in (0.0, 0.5, 1.0):
+            self.assertAlmostEqual(change(5, accepted), change(50, accepted))
+        self.assertAlmostEqual(change(27, 1.0), 1)
+        self.assertLess(change(50, 1.0, home=20), change(20, 1.0, home=20))
 
     def test_the_prestige_line_reads_the_script(self):
         values = _read("common/script_values/colonial_empire_values.txt")
@@ -97,7 +109,7 @@ class TestPacingModel(unittest.TestCase):
         self.assertIn("value = colonial_prestige_share multiply = { value = colonial_prestige_gain "
                       "subtract = colonial_prestige_loss } add = colonial_prestige_loss", term)
         p = self.sim.Params.from_script(share=0.5)
-        self.assertEqual(p.drift(0), 0)
+        self.assertEqual(p.drift(0, 0), 0)
 
 
 class TestPacingScript(unittest.TestCase):
@@ -168,8 +180,8 @@ class TestPacingScript(unittest.TestCase):
 
     def test_the_model_of_a_collapse_that_stops(self):
         p = self.sim_params(share=0.6)
-        self.assertTrue(p.wave_goes_on(17))
-        self.assertFalse(p.wave_goes_on(0))
+        self.assertTrue(p.wave_goes_on(17, 17))
+        self.assertFalse(p.wave_goes_on(11, 0))
 
     @staticmethod
     def sim_params(**kw):
