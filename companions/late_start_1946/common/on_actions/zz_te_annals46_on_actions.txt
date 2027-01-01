@@ -1,0 +1,199 @@
+﻿# Little-known laws and acts, each near its date (docs/annals_method.md). te_annals_has_room and te_annals_take are the main mod's:
+# two a campaign for a player, whichever start or mod they come from
+
+on_monthly_pulse = {
+	on_actions = {
+		te_annals46_month
+	}
+}
+
+te_annals46_month = {
+	trigger = {
+		game_date >= 1946.5.1
+		game_date < 1956.1.1
+	}
+	effect = {
+		# The Lamine Gueye law passed on May 7, 1946
+		if = {
+			limit = {
+				game_date >= 1946.5.1
+				game_date < 1947.3.1
+				c:FRA ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_rolls }
+					te_annals46_holds_africa = yes
+				}
+			}
+			c:FRA = {
+				te_annals_take = { IDEA = rolls }
+				trigger_event = { id = te_annals46.1 days = 8 popup = yes }
+			}
+		}
+
+		# The strike for the labor code began on November 3, 1952. It follows the vote, and isn't counted again
+		if = {
+			limit = {
+				game_date >= 1952.11.1
+				game_date < 1954.1.1
+				c:FRA ?= {
+					is_player = yes
+					has_variable = te_annals_had_rolls
+					NOT = { has_variable = te_annals46_code_asked }
+					te_annals46_holds_africa = yes
+				}
+			}
+			c:FRA = {
+				set_variable = { name = te_annals46_code_asked value = yes }
+				trigger_event = { id = te_annals46.2 days = 4 popup = yes }
+			}
+		}
+
+		# The decree on registration is of May 17, 1952
+		if = {
+			limit = {
+				game_date >= 1952.5.1
+				game_date < 1955.1.1
+				c:BEL ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_silverware }
+					te_annals46_holds_congo = yes
+				}
+			}
+			c:BEL = {
+				te_annals_take = { IDEA = silverware }
+				trigger_event = { id = te_annals46.3 days = 16 popup = yes }
+			}
+		}
+
+		# The islands voted on September 14, 1946
+		if = {
+			limit = {
+				game_date >= 1946.9.1
+				game_date < 1947.3.1
+				c:DEN ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_faroes }
+					te_annals46_holds_faroes = yes
+				}
+			}
+			c:DEN = {
+				te_annals_take = { IDEA = faroes }
+				trigger_event = { id = te_annals46.4 days = 14 popup = yes }
+			}
+		}
+
+		# Byrnes handed Rasmussen the memorandum on December 14, 1946. An American player is asked what it should say, and Denmark
+		# hears that, whoever plays it. Otherwise a Danish player finds the offer on the table
+		if = {
+			limit = {
+				game_date >= 1946.12.1
+				game_date < 1948.1.1
+				NOT = { has_global_variable = te_annals46_greenland }
+				te_annals46_greenland_is_danish = yes
+			}
+			if = {
+				limit = { c:USA ?= { te_annals_has_room = yes NOT = { has_variable = te_annals_had_greenland } } }
+				c:USA = {
+					te_annals_take = { IDEA = greenland }
+					trigger_event = { id = te_annals46.5 days = 2 popup = yes }
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { c:USA ?= { has_variable = te_annals_had_greenland } }
+					c:DEN ?= { te_annals_has_room = yes }
+				}
+				set_global_variable = { name = te_annals46_greenland value = 1 }
+				c:DEN = {
+					te_annals_take = { IDEA = greenland }
+					te_annals46_ask_denmark = yes
+				}
+			}
+		}
+
+		# Both taxes were in force as the campaign opens: the Soviet one from 1941, the Polish one from January 1, 1946
+		if = {
+			limit = {
+				game_date >= 1946.9.1
+				game_date < 1948.1.1
+				c:RUS ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_childless }
+					is_subject = no
+				}
+			}
+			c:RUS = {
+				te_annals_take = { IDEA = childless }
+				trigger_event = { id = te_annals46.8 days = 10 popup = yes }
+			}
+		}
+
+		# The same for Poland
+		if = {
+			limit = {
+				game_date >= 1946.9.1
+				game_date < 1948.1.1
+				c:POL ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_childless }
+					is_subject = no
+				}
+			}
+			c:POL = {
+				te_annals_take = { IDEA = childless }
+				trigger_event = { id = te_annals46.8 days = 10 popup = yes }
+			}
+		}
+
+		# The Equalization of Burdens Act is of August 14, 1952; its last readings were in the spring
+		if = {
+			limit = {
+				game_date >= 1952.6.1
+				game_date < 1956.1.1
+				c:GUS ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_burden }
+					te_annals46_is_west_germany = yes
+				}
+			}
+			c:GUS = {
+				te_annals_take = { IDEA = burden }
+				trigger_event = { id = te_annals46.9 days = 10 popup = yes }
+			}
+		}
+
+		# Noel Browne resigned on April 11, 1951
+		if = {
+			limit = {
+				game_date >= 1951.4.1
+				game_date < 1954.1.1
+				c:IRE ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_clergy }
+					has_law = law_type:law_charitable_health_system
+				}
+			}
+			c:IRE = {
+				te_annals_take = { IDEA = clergy }
+				trigger_event = { id = te_annals46.10 days = 9 popup = yes }
+			}
+		}
+
+		# The cabinet agreed in January 1947
+		if = {
+			limit = {
+				game_date >= 1947.1.1
+				game_date < 1948.1.1
+				c:GBR ?= {
+					te_annals_has_room = yes
+					NOT = { has_variable = te_annals_had_groundnuts }
+					te_annals46_holds_tanganyika = yes
+				}
+			}
+			c:GBR = {
+				te_annals_take = { IDEA = groundnuts }
+				trigger_event = { id = te_annals46.11 days = 15 popup = yes }
+			}
+		}
+	}
+}
