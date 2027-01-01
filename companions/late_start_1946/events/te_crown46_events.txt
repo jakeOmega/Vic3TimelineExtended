@@ -438,7 +438,7 @@ te_crown46.21 = {
 		te_crown46_king_comes_home = yes
 		custom_tooltip = {
 			text = te_crown46_tt_greeks_trust
-			set_global_variable = te_crown46_greeks_trust
+			set_global_variable = te_crown46_greeks_freed
 		}
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
@@ -627,6 +627,7 @@ te_crown46.40 = {
 	option = {
 		name = te_crown46.40.b
 		te_crown46_write_to_otto = yes
+		te_ls_notice = { TAG = RUS NOTE = habsburg_moscow }
 		te_ls_notice = { TAG = CZH NOTE = habsburg }
 		te_ls_notice = { TAG = YUG NOTE = habsburg }
 		te_ls_notice = { TAG = ROM NOTE = habsburg }
@@ -723,6 +724,7 @@ te_crown46.42 = {
 	option = {
 		name = te_crown46.42.b
 		te_crown46_write_to_otto = yes
+		te_ls_notice = { TAG = RUS NOTE = habsburg_moscow }
 		te_ls_notice = { TAG = CZH NOTE = habsburg }
 		te_ls_notice = { TAG = YUG NOTE = habsburg }
 		te_ls_notice = { TAG = ROM NOTE = habsburg }

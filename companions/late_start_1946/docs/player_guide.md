@@ -153,7 +153,7 @@ With the International Organizations rule on, its window holds five real ones.
 | Arab League | The first day | Egypt, Syria, Transjordan, Iraq, Saudi Arabia, Lebanon and Yemen. Other Arab states may ask later | Consultation |
 | International Red Cross | The first day | 56 countries, with Switzerland as the host. The conventions on the wounded and on prisoners are in force, the one on civilians isn't. The Soviet Union is outside | Relief and limits to war |
 | UKUSA Agreement | March 1946 | The United States and Britain. Canada is asked in 1949, Australia and New Zealand in 1956 | Shared intelligence, with the Covert Warfare rule on |
-| GATT | January 1948 | The United States and those of 22 other countries that can pay for a seat. More may ask from 1950, 1951, 1953 and 1955 | Trade: about 7% more trade advantage and trade capacity |
+| GATT | January 1948 | The United States and those of 22 other countries that can pay for a seat. More are asked in 1950, 1951, 1953 and 1955 | Trade: about 7% more trade advantage and trade capacity |
 | Comecon | January 1949 | Moscow and its Communist friends | Trade |
 
 A seat costs 25 influence, except in the Red Cross, where it is free. If you play a member of
