@@ -7,7 +7,7 @@
 # left; Shrapnel Artillery has no such successor and no gate. test_ai_army_means.py derives them.
 
 # irregular_infantry, line_infantry
-te_ai_outgrew_line_infantry = {
+te_ai_outgrew_line_infantry = {  # REVIEWED 2027-01-01: every technology that unlocks a newer type, as test_ai_army_means.py derives it; hidden AI test
 	is_ai = yes
 	OR = {
 		has_technology_researched = trench_works  # era 4
@@ -17,7 +17,7 @@ te_ai_outgrew_line_infantry = {
 }
 
 # skirmish_infantry
-te_ai_outgrew_skirmish_infantry = {
+te_ai_outgrew_skirmish_infantry = {  # REVIEWED 2027-01-01: every technology that unlocks a newer type, as test_ai_army_means.py derives it; hidden AI test
 	is_ai = yes
 	OR = {
 		has_technology_researched = nco_training  # era 5
@@ -42,7 +42,7 @@ te_ai_outgrew_horses = {
 }
 
 # low_tier_marines
-te_ai_outgrew_low_tier_marines = {
+te_ai_outgrew_low_tier_marines = {  # REVIEWED 2027-01-01: every technology that unlocks a newer type, as test_ai_army_means.py derives it; hidden AI test
 	is_ai = yes
 	OR = {
 		has_technology_researched = landing_craft  # era 4
