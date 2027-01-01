@@ -1,0 +1,68 @@
+﻿# What Indonesia asks of the Netherlands before the Dutch decide (events/te_ls_indonesia_events.txt, docs/asia_method.md,
+# "Indonesia's two answers"). Global variables:
+#   te_ls_indonesia_asked       the question of 1946 has gone out
+#   te_ls_the_hague_asked       and the one of 1949. Taken away when the Dutch refuse, so that it comes again before theirs does
+#   te_ls_indonesia_answering   one of them is on Indonesia's desk. The Dutch aren't asked before it is answered (100 days at most)
+#   te_ls_indonesia_answer      1946: 1 Java and Sumatra and a union, 2 all of the Indies or nothing, 3 a cease-fire and no treaty
+#   te_ls_the_hague_answer      1949: 1 the debt, and New Guinea later, 2 the debt for New Guinea, 3 no debt
+#   te_ls_indonesia_envoys      it has sent envoys round the world, which weighs on the Dutch AI
+
+# Any scope, monthly. WHICH: indonesia or the_hague
+te_ls_ask_indonesia = {
+	set_global_variable = te_ls_$WHICH$_asked
+	set_global_variable = { name = te_ls_indonesia_answering value = yes days = 100 }
+	c:IDN = { trigger_event = { id = $EVENT$ days = $DAYS$ popup = yes } }
+}
+
+# Any scope, in an option of te_ls_indonesia.1 or .2
+te_ls_indonesia_answers = {
+	set_global_variable = { name = te_ls_$WHICH$_answer value = $ANSWER$ }
+	if = {
+		limit = { has_global_variable = te_ls_indonesia_answering }
+		remove_global_variable = te_ls_indonesia_answering
+	}
+	debug_log = "TE_LATE_START Indonesia answers, $WHICH$: $ANSWER$ date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope: the Dutch navy stops what the Republic ships, or lets it pass again
+te_ls_close_the_java_sea = {
+	c:IDN ?= { add_modifier = { name = te_ls_java_sea_closed months = $MONTHS$ } }
+}
+
+te_ls_open_the_java_sea = {
+	c:IDN ?= { te_ecw_drop_modifier = { NAME = te_ls_java_sea_closed } }
+}
+
+# Any scope: Indonesia takes over the debt of the Dutch East Indies. It paid until 1956
+te_ls_hand_over_the_debt = {
+	c:IDN ?= { add_modifier = { name = te_ls_debt_of_the_indies months = 72 } }
+	c:NET ?= { add_modifier = { name = te_ls_installments_from_jakarta months = 72 } }
+}
+
+# ROOT: the Netherlands, which keeps what it holds. The first time Indonesia has a say in what follows. The second refusal is final
+te_ls_keep_the_indies = {
+	if = {
+		limit = { NOT = { has_global_variable = te_late_start_refused_indies } }
+		hidden_effect = {
+			if = {
+				limit = { has_global_variable = te_ls_the_hague_asked }
+				remove_global_variable = te_ls_the_hague_asked
+			}
+			c:IDN ?= { trigger_event = { id = te_ls_indonesia.3 days = 1 popup = yes } }
+		}
+	}
+	else = {
+		te_ls_tell = { TAG = IDN EVENT = te_ls_told.9 WHAT = held }
+	}
+	te_late_start_ask_once_more = { WHAT = indies SENT = te_late_start_sent_9 }
+}
+
+# Any scope: the envoys bring the question back in six months
+te_ls_send_envoys = {
+	if = {
+		limit = { has_global_variable = te_late_start_later_indies }
+		remove_global_variable = te_late_start_later_indies
+	}
+	set_global_variable = { name = te_late_start_later_indies value = yes days = 180 }
+	set_global_variable = te_ls_indonesia_envoys
+}
