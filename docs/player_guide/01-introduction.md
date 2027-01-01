@@ -196,7 +196,8 @@ Four buttons run along the window's top. Full Screen spreads it across the
 screen, each tab in columns, and Side Panel brings it back to the width of the
 other panels; the tab you chose stays chosen. Map Room opens the
 [Map Room](#the-map-room). Popups sets whether two events, Whose War Is It? and
-The Rising, come as a popup, as a notification or not at all.
+The Rising, come as a popup, as a notification or not at all, and turns
+notifications of orbital debris on or off.
 
 A tab with a journal entry ends on the entry's modifier icons, the ones its
 journal page shows at the top right, above the Open Journal Entry button. Hover

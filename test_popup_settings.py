@@ -19,6 +19,8 @@ LOC = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization
 
 
 class PopupSettingTests(unittest.TestCase):
+    NO_POPUP = {"debris"}  # a notification unless switched off (te_satellite_effects.txt)
+
     def test_every_call_names_its_kind(self):
         self.assertEqual(len(CALLS), SCRIPT.count("te_pop_tell = { KEY"))
         self.assertTrue(CALLS)
@@ -41,12 +43,13 @@ class PopupSettingTests(unittest.TestCase):
         for op, name, value in re.findall(
                 r"scope:op = (\d+) \}\s*(?:remove_variable = te_pop_(?=\w)|set_variable = \{ name = te_pop_)(\w+)"
                 r"(?: value = (\d) \})?", SGUIS):
-            writes[op] = (name, int(value or 0))
+            writes[op] = (name, int(value or (name in self.NO_POPUP)))
         shows = {op: (name, int(value)) for op, name, value in re.findall(
             r"'\(CFixedPoint\)(\d+)' \) \)\.End \)\]\"\s*down = \"\[EqualTo_CFixedPoint\( "
             r"GetPlayer\.MakeScope\.ScriptValue\('te_pop_now_(\w+)'\), '\(CFixedPoint\)(\d)'", WINDOW)}
         self.assertEqual(writes, shows)
-        self.assertEqual(sorted(writes.values()), sorted((key, n) for key in {call[0] for call in CALLS} for n in range(3)))
+        self.assertEqual(sorted(writes.values()), sorted([(key, n) for key in {call[0] for call in CALLS} for n in range(3)]
+                                                         + [(key, n) for key in self.NO_POPUP for n in (1, 2)]))
 
 
 if __name__ == "__main__":

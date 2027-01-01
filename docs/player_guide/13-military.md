@@ -443,7 +443,9 @@ half.
 
 Under the Specialized doctrine, wings take a year to change between bombing and
 defending. Multirole wings change in a month but buy more goods. Changing
-doctrine lowers your wings' effectiveness for a year.
+doctrine lowers your wings' effectiveness for a year. A [Satellite
+Network](16-space.md#the-satellite-network) multiplies it, by up to 1.5, and
+spares the cities around your targets.
 
 ## War in the News
 
