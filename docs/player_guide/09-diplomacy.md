@@ -303,7 +303,8 @@ country gives cause when it:
   that war ends;
 - ran a nuclear weapons program in the last year, unless a freeze or a
   disarmament has ended it, or holds a bomb in breach of the Non-Proliferation
-  Treaty;
+  Treaty (nuclear powers that are party to the treaty and didn't break it are
+  exempt);
 - owes you for property it seized;
 - reached Pariah by its infamy and hasn't fallen below Infamous since.
 

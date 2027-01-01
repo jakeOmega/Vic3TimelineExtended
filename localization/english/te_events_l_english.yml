@@ -8444,7 +8444,7 @@
  te_sx_events.1.a:0 "We will sell to somebody else."
  te_sx_events.1.b:0 "Ask them what they want in writing."
  te_sx_events.1.d:0 "[ROOT.GetCountry.MakeScope.ScriptValue('te_sx_makers')|0] foreign governments now keep sanctions on our trade. The reason they state is that our country [ROOT.GetCountry.GetCustom('te_sx_cause_t')]. Their notes say that the sanctions will last as long as the reason does, whether or not relations between us improve in the meantime. Our traders ask what we mean to answer."
- te_sx_events.1.f:0 "Your freight is in my yard and I can't send it on. The agent abroad has written that he may no longer accept anything with our stamp on the papers, and that this goes for goods already paid for. He was polite about it and sent the deposit back. I have asked two other carriers. One has the same instructions. The other will take it by a longer way, at almost double the rate, and wants the money first.\n\nPlease tell me by Friday whether I should unload the carts."
+ te_sx_events.1.f:0 "Your freight is in my warehouse and I can't send it on. The agent abroad has written that he may no longer accept anything that comes from our country, and that this goes for goods already paid for. He was polite about it and sent the deposit back. I have asked two other carriers. One has the same instructions. The other will take it by a longer way, at almost double the rate, and wants the money first.\n\nPlease tell me by Friday whether I should send it all back to you."
  te_sx_events.1.t:0 "Closed to Our Goods"
  te_sx_events.2.a:0 "Lift the sanctions."
  te_sx_events.2.b:0 "The embargo stays."
