@@ -147,7 +147,7 @@ by at most a point a week. No migration is needed.
 `te_shared_threat_measure` (`te_shared_threat_effects.txt`) works for **any group of countries**: fill the temporary list
 `te_threat_members`, call it from a country, and read `local_var:te_thr_best` (0 to 100) and `scope:te_threat_from`. It looks at each
 outsider with 15% of the group's army and navy power projection or more, and asks each member whether it is afraid: fully
-where the outsider fights it or a country on its border, by half for a rival, cold relations or an infamous neighbor. Friends (relations
+where the outsider fights it, or is on the attacking side of a war (the attacking warleader's, joiners included) with a country on its border, by half for a rival, cold relations or an infamous neighbor. A country that defends itself next door counts only for enmity (until 2026-12-31 it counted in full, and NATO feared Ukraine). Friends (relations
 cordial or better) and allies frighten nobody. The score is strength (full at 50% of the group's) times fear (full when
 members with half the group's prestige are fully afraid). It stores nothing: the Framework's pulse keeps the figure on every member and lets it
 fade by 1.67 a month. The Framework calls it, and each International Organization for defense ([`organizations.md`](organizations.md) § "Loyalty"). Call it once

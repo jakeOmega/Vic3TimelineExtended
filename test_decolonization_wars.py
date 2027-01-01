@@ -126,15 +126,13 @@ class GoalAndPlayTests(unittest.TestCase):
         self.assertNotIn("allow_negotiated_peace = no", play)
 
     def test_the_rebels_open_the_war_with_our_goal_as_our_demand(self):
-        # The first build's play from our scope (war = yes, escalation 100)
-        # never became a war in the owner's first game; the rebels open it
-        # now, at dp_sepoy_mutiny's escalation, our reconquest our demand.
+        # It opens as a war: with weeks to run, rebels who expected to lose
+        # backed down and the Fight was won unfought (2027-01-01).
         opening = _def(EFFECTS, "decol_iw_open_war")
         create = _block(_block(opening, "scope:decol_iw_target"), "create_diplomatic_play")
         self.assertIn("type = dp_te_independence_war", create)
         self.assertIn("target_country = scope:decol_iw_self", create)
-        self.assertIn("escalation = 80", create)
-        self.assertNotIn("war = yes", create)
+        self.assertIn("war = yes", create)
         self.assertNotIn("initiator", create)
         demand = _block(create, "add_war_goal")
         for line in ("holder = scope:decol_iw_self", "type = te_colonial_reconquest",
@@ -143,6 +141,23 @@ class GoalAndPlayTests(unittest.TestCase):
                 self.assertIn(line, demand)
         # A second call cannot open a second play.
         self.assertIn("NOT = { decol_iw_slot_has_play = { N = $N$ } }", opening)
+
+    def test_the_rebels_have_an_army_before_the_war_opens(self):
+        # Two territories with no Barracks fought two months with no army.
+        opening = _def(EFFECTS, "decol_iw_open_war")
+        self.assertLess(opening.index("decol_iw_arm_rebels = yes"), opening.index("create_diplomatic_play"))
+        arm = _def(EFFECTS, "decol_iw_arm_rebels")
+        self.assertEqual(re.findall(r"TYPE = (\w+)", arm),
+                         ["squad_infantry", "trench_infantry", "skirmish_infantry", "line_infantry",
+                          "irregular_infantry"])
+        raised = _def(EFFECTS, "decol_iw_raise_first_army")
+        self.assertEqual(re.findall(r"army_size < (\d+)", raised), re.findall(r"count = (\d+)", raised))
+
+    def test_the_war_is_looked_for_again_until_it_is_seen(self):
+        body = _def(EVENTS, "decolonization_events.71")
+        self.assertIn("trigger_event = { id = decolonization_events.71 days = 3 }", body)
+        for n in "123":
+            self.assertIn(f"decol_iw_slot_war_due = {{ N = {n} }}", body)
 
     def test_a_running_play_holds_the_record(self):
         settle = _def(EFFECTS, "decol_iw_settle_slot")
@@ -157,13 +172,13 @@ class GoalAndPlayTests(unittest.TestCase):
         self.assertIn("is_diplomatic_play_type = dp_te_colonial_war", has_play)
 
     def test_the_war_start_check_tells_its_cases_apart(self):
-        # Re-armed (_v2): the first build's check had already fired in a save.
+        # Re-armed (_v3): an earlier build's check may have fired in a save.
         for name, reason in (("decol_iw_settle_slot", "reason=still_a_play"),
                              ("decol_iw_end_won", "reason=won_unfought"),
                              ("decol_iw_end_unstarted", "reason=no_play_no_war")):
             with self.subTest(effect=name):
                 body = _def(EFFECTS, name)
-                self.assertIn("te_selfcheck_decol_iw_war_started_v2", body)
+                self.assertIn("te_selfcheck_decol_iw_war_started_v3", body)
                 self.assertIn(reason, body)
         self.assertNotIn("has_global_variable = te_selfcheck_decol_iw_war_started }", EFFECTS)
         self.assertIn("te_selfcheck_decol_iw_play_created", _def(EFFECTS, "decol_iw_open_war"))

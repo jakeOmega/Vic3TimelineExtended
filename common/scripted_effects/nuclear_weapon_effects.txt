@@ -243,6 +243,7 @@ nuclear_program_weekly_progress = {
 			NOT = { has_variable = is_world_first_nuclear_power }
 			var:nuclear_weapons_program_first_nuke_done = 0
 			var:nuclear_weapon_program_progress >= 75
+			nd_pu_store >= 0.5 # of the first bomb's plutonium
 			NOT = { has_variable = nuclear_proliferation_alert_sent }
 		}
 		set_variable = { name = nuclear_proliferation_alert_sent value = 1 }

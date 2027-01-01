@@ -1,0 +1,270 @@
+﻿# ============================================================================
+# TRADE CENTERS FOR A MARKET OF ONE'S OWN
+# docs/systems/mod_systems/transport_goods.md, "Trade Centers for a new market"
+#   .1 a week after independence   .2 a year later   .3 yearly after that, five times   .4 the first year's bonus, monthly
+#   .5 and .6 the offer to a country that left a shared market   .7 its purchase
+# The hidden ones have no trigger: a delayed event whose trigger is false when queued is dropped.
+# ============================================================================
+namespace = te_new_trade
+
+te_new_trade.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				te_nct_on = yes
+				te_nct_own_market = yes
+			}
+			te_nct_measure = yes
+			if = {
+				limit = { var:te_nct_need >= 1 }
+				set_variable = { name = te_nct_give value = te_nct_need_half }
+				te_nct_hand_out = yes
+				if = {
+					limit = { var:te_nct_total_got >= 1 }
+					post_notification = te_nct_given_notice
+					if = {
+						limit = { te_nct_bridge_on = yes }
+						set_variable = { name = te_nct_months value = 12 }
+						trigger_event = { id = te_new_trade.4 days = 2 }
+					}
+				}
+			}
+			trigger_event = { id = te_new_trade.2 days = 365 }
+		}
+		# Still a subject, or in another's market: it may start again when that ends.
+		else = {
+			remove_variable = te_nct_started
+		}
+	}
+}
+
+# The rest, where the first centers have proved themselves.
+te_new_trade.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				te_nct_on = yes
+				te_nct_own_market = yes
+				any_scope_state = { te_nct_center_healthy = yes }
+			}
+			te_nct_measure = yes
+			if = {
+				limit = { var:te_nct_need >= 1 }
+				set_variable = te_nct_second_look
+				set_variable = { name = te_nct_give value = var:te_nct_need }
+				te_nct_hand_out = yes
+				remove_variable = te_nct_second_look
+				if = {
+					limit = { var:te_nct_total_got >= 1 }
+					post_notification = te_nct_more_notice
+				}
+			}
+		}
+		set_variable = { name = te_nct_looks value = 5 }
+		trigger_event = { id = te_new_trade.3 days = 365 }
+	}
+}
+
+# Given levels still empty go back.
+te_new_trade.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		save_scope_as = te_pa_home # te_pa_pz_g_value reads the government by this name
+		set_variable = { name = te_nct_taken value = 0 }
+		if = {
+			limit = { te_nct_on = yes }
+			every_scope_state = {
+				limit = { te_nct_takeable >= 1 }
+				set_variable = { name = te_nct_n value = te_nct_takeable }
+				root = { change_variable = { name = te_nct_taken add = prev.var:te_nct_n } }
+				change_variable = { name = te_nct_given subtract = var:te_nct_n }
+				change_variable = { name = te_nct_n multiply = -1 }
+				te_nct_change_levels = yes
+				remove_variable = te_nct_n
+			}
+		}
+		if = {
+			limit = { var:te_nct_taken >= 1 }
+			post_notification = te_nct_closed_notice
+			debug_log = "TE_NEW_TRADE: [THIS.GetCountry.GetNameNoFormatting] closed=[THIS.Var('te_nct_taken').GetValue|0]"
+		}
+		change_variable = { name = te_nct_looks subtract = 1 }
+		if = {
+			limit = {
+				te_nct_on = yes
+				var:te_nct_looks >= 1
+			}
+			trigger_event = { id = te_new_trade.3 days = 365 }
+		}
+		else = {
+			every_scope_state = {
+				limit = { has_variable = te_nct_given }
+				remove_variable = te_nct_given
+			}
+			remove_variable = te_nct_looks
+			remove_variable = te_nct_started
+		}
+	}
+}
+
+# Laid for two months and laid again each month, so that it ends by itself if the state or the country goes.
+te_new_trade.4 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		every_scope_state = {
+			limit = { has_variable = te_nct_given }
+			if = {
+				limit = { has_modifier = te_nct_first_traders }
+				remove_modifier = te_nct_first_traders
+			}
+			root = { set_variable = { name = te_nct_slots value = prev.te_nct_bridge_slots } }
+			if = {
+				limit = {
+					te_nct_bridge_on = yes
+					root.var:te_nct_slots >= 1
+				}
+				# The multiplier is read on ROOT, whatever the scope.
+				add_modifier = {
+					name = te_nct_first_traders
+					months = 2
+					multiplier = root.var:te_nct_slots
+				}
+			}
+		}
+		change_variable = { name = te_nct_months subtract = 1 }
+		if = {
+			limit = {
+				te_nct_bridge_on = yes
+				var:te_nct_months >= 0
+			}
+			trigger_event = { id = te_new_trade.4 days = 30 }
+		}
+		else = {
+			remove_variable = te_nct_months
+			remove_variable = te_nct_slots
+		}
+	}
+}
+
+# A country with a new market that isn't newly independent. Asked only when it lacks Trade Centers and can pay.
+te_new_trade.5 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				te_nct_on = yes
+				te_nct_own_market = yes
+				NOT = { has_variable = te_nct_started }
+			}
+			te_nct_measure = yes
+			if = {
+				limit = {
+					var:te_nct_need >= 1
+					te_nct_need_part >= 1
+					in_default = no
+				}
+				save_scope_as = investor_country
+				if = {
+					limit = {
+						any_scope_state = { te_nct_site_ok = yes }
+					}
+					# Not asked again for five years.
+					set_variable = { name = te_nct_offered days = 1825 }
+					trigger_event = { id = te_new_trade.6 }
+				}
+			}
+		}
+	}
+}
+
+te_new_trade.6 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/trade_commerce_port.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	title = te_new_trade.6.t
+	desc = te_new_trade.6.d
+	flavor = te_new_trade.6.f
+
+	duration = 3
+
+	option = {
+		name = te_new_trade.6.a
+		trigger = {
+			has_variable = te_nct_need
+			var:te_nct_need >= 2
+			te_nct_can_pay = { COST = te_nct_cost_all }
+		}
+		custom_tooltip = {
+			text = te_new_trade.6.a_tt
+			set_variable = { name = te_nct_give value = var:te_nct_need }
+			add_treasury = {
+				value = te_nct_cost_all
+				multiply = -1
+			}
+		}
+		hidden_effect = { trigger_event = { id = te_new_trade.7 } }
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 20
+				gold_reserves >= te_nct_cost_all_thrice
+			}
+		}
+	}
+	option = {
+		name = te_new_trade.6.b
+		trigger = {
+			te_nct_need_part >= 1
+			in_default = no
+		}
+		custom_tooltip = {
+			text = te_new_trade.6.b_tt
+			set_variable = { name = te_nct_give value = te_nct_need_part }
+			add_treasury = {
+				value = te_nct_cost_part
+				multiply = -1
+			}
+		}
+		hidden_effect = { trigger_event = { id = te_new_trade.7 } }
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 10
+				gold_reserves >= te_nct_cost_part_thrice
+			}
+		}
+	}
+	option = {
+		name = te_new_trade.6.c
+		default_option = yes
+		custom_tooltip = te_new_trade.6.c_tt # REVIEWED 2026-12-31 (no_effect_option): declining to buy
+		ai_chance = { base = 1 }
+	}
+}
+
+te_new_trade.7 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		set_variable = te_nct_paid
+		te_nct_hand_out = yes
+		remove_variable = te_nct_paid
+	}
+}

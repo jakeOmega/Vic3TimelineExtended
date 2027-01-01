@@ -5575,6 +5575,14 @@ When debugging a calculation chain in a running game (a multi-step script-value 
 
 A `combat_unit` in `common/history/military_formations` builds the barracks it needs. Write `building_barrack` in `common/history/buildings` for the same state as well and the levels add up: the 1946 companion's first test game had 128 levels in Henan for 64 battalions. Vanilla 1.15.3 never gives one state both: of 248 states with battalions in its Europe, Asia and North America files, none has a barracks in the building files, which list them only in other states. Those barracks start on the oldest training method, so an effect at the start has to move them on. Ships are the other way round: vanilla writes `building_naval_administration` out for nearly every country with a fleet.
 
+## Raise an Army for a Country Formed at Run Time With `create_military_formation` and Scoped Regions
+
+A country made by `create_dynamic_country` from land without Barracks has no army, and its AI hadn't built one two months into a war (North Cameroon 1962, read in a save). `create_military_formation` takes runtime scopes, so the region need not be known when the script is written: vanilla's `assign_taiping_states` uses `hq_region = scope:<state>.region` and, in each `combat_unit`, `state_region = scope:<state>.state_region`. Every vanilla `count` is a literal, so size the army by tiers. Example: `decol_iw_raise_first_army` (2027-01-01, not yet seen in a game).
+
+## An AI That Expects to Lose Always Backs Down From a Play: Open It With `war = yes` if the War Must Happen
+
+`NAI.DIPLO_PLAY_BACK_DOWN_GUARANTEED_THRESHOLD` (confidence plus boldness under −75) makes an AI back down before a play becomes a war, and backing down concedes the other side's primary demand. So a scripted play left to run from escalation 80 hands a weak side's land over with no fight: North Borneo's rebels folded in fifteen days of a 1946 test game. `create_diplomatic_play = { … war = yes }` starts it as a war.
+
 ## Building Lifecycle Effect Gotchas
 
 - **`create_building` on an existing building of the same type does not set its level, and in some cases adds to it** (see the observations below). A "reset this site to level 1" helper that does `if = { has_building = X if = { level < 1 } remove_building = X }` then unconditionally `create_building = { building = X level = 1 }` will end up *incrementing* the existing N-level building by 1 each call instead of resetting it. For a true set-to-level-N pattern, always `remove_building` first (when present and at the wrong level), then `create_building`:

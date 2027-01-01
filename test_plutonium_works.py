@@ -171,5 +171,41 @@ class TestOldSavesAndStarts(unittest.TestCase):
             self.assertIn("set_global_variable = nd_pu_migrated", strip_comments(read(ROOT / path)), path)
 
 
+class TestProgramEvents(unittest.TestCase):
+    """An event before the first bomb moves its plutonium as well as its design."""
+
+    EFFECTS = ROOT / "common/scripted_effects/te_event_agency_d_effects.txt"
+
+    def test_a_setback_takes_the_same_share_of_both(self):
+        body = flat(self.EFFECTS, "nw_prolif_progress_setback")
+        self.assertIn("name = nuclear_weapon_program_progress subtract = $AMOUNT$", body)
+        self.assertIn("var:nuclear_weapons_program_first_nuke_done ?= 0 } change_variable = "
+                      "{ name = nd_plutonium subtract = { value = $AMOUNT$ divide = 100 } } "
+                      "if = { limit = { var:nd_plutonium < 0 } set_variable = { name = nd_plutonium value = 0 } }", body)
+
+    def test_a_gain_makes_plutonium_only_in_a_works(self):
+        body = flat(self.EFFECTS, "nw_program_progress_gain")
+        self.assertIn("name = nuclear_weapon_program_progress add = $AMOUNT$", body)
+        self.assertIn("nd_pu_levels >= 1 } change_variable = { name = nd_plutonium add =", body)
+
+    def test_events_change_progress_only_through_the_two_effects(self):
+        events = (ROOT / "events/nuclear_weapon_events.txt").read_text(encoding="utf-8-sig")
+        self.assertNotIn("name = nuclear_weapon_program_progress", events)
+
+    def test_a_frozen_program_is_offered_no_gain(self):
+        may = flat(ROOT / "common/scripted_triggers/nuke_triggers.txt", "nuclear_program_may_advance")
+        for name in ("country_nuclear_program_pause_bool", "country_nuclear_disarmament_bool"):
+            self.assertIn(f"NOT = {{ modifier:{name} = yes }}", may)
+        events = (ROOT / "events/nuclear_weapon_events.txt").read_text(encoding="utf-8-sig")
+        options = [part for part in events.split("\toption = {") if "nw_program_progress_gain" in part]
+        self.assertEqual(len(options), 2)
+        for option in options:
+            self.assertIn("nuclear_program_may_advance = yes", option)
+
+    def test_the_alert_waits_for_half_the_plutonium(self):
+        step = flat(ROOT / "common/scripted_effects/nuclear_weapon_effects.txt", "nuclear_program_weekly_progress")
+        self.assertIn("var:nuclear_weapon_program_progress >= 75 nd_pu_store >= 0.5", step)
+
+
 if __name__ == "__main__":
     unittest.main()
