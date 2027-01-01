@@ -467,6 +467,10 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Ways to the sea** (from December 31, unplayed). Each January `TE_LATE_START ways to the sea` counts the ten transit treaties and
   Switzerland's ships, 11 in all, and 10 once the western zones are one country and the American one no longer needs Britain's ports, after a `tie gone` line for each that is missing. `FRA SWI` should stand past October 1959 and `ITA AUS` and
   `POL CZH` past December 1965, and Swiss GDP shouldn't drop. A war or a revolution may still end one: does the AI sign it again?
+- **Companies of the future** (from January 1, 2027, unplayed). In a save from a long game,
+  `scripts/analysis/pa_save_scan.py SAVE --csv OUT` lists every company and its owner. Before 1967 only a Korea may have Hyundai, and
+  before 1982 only India JSW Steel: France had the first from January 1946 in two games, and the Soviet Union or America the second.
+  A stranger with either means that the test in `attainable` doesn't hold the AI back. What did France found in Hyundai's place?
 - **Yugoslavia's merge** (from December 28, unplayed). It is worked out at about 38 to 44 years, with "Memories of the War" on
   Yugoslavia from the start. After a Yugoslav civil war, does the winner still have the modifier, at about the strength the
   loser's had reached?

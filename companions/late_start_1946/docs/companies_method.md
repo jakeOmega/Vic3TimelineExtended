@@ -68,6 +68,36 @@ left out, and `--check` what is wrong. `test_late_start_companies.py` runs the c
 still there. If not, `TE_LATE_START company gone` names each missing one.
 `common/character_templates/zz_te_late_start_executives.txt` corrects two executives, by hand.
 
+## Companies that were not founded yet
+
+The main mod ties its companies to no country: whoever meets the conditions founds them, and a campaign from 1836 has had a
+century to diverge. In 1946 history hasn't diverged yet, and in both long games of December 31, 2026 France had Hyundai from
+January 1946. So a company that was really founded after January 1, 1946 is kept for its home until January 1 of that year,
+and then opens to everyone (owner, January 1, 2027).
+
+- **Home** is incorporated land in the region of its headquarters. So either Korea may found Hyundai, and whoever governs
+  Bombay may found Reliance, but Portugal's Goa and Macau and America's Bonin Islands don't count.
+- At home a company may come early, as soon as its other conditions are met.
+- The list is the `te_company_home_first` lines in the main mod's `extra_companies_flavored.txt`, with the year in the
+  comment over each company. Hyundai has 1967, when its car company was founded, not the builder's 1947. The switch is
+  `te_start_keeps_companies_home`, which only this mod turns on. It can't be done from here alone without copying all 45
+  companies, since a second `attainable` block may not be injected.
+- Sony isn't on it (May 1946), nor are the companies of fiction, whose technologies are a century away.
+- Vanilla's own companies need nothing: nearly all ask for land or a culture of their region already, Iran's oil company of 1951
+  included.
+
+| Home | Companies and years |
+|---|---|
+| United States | Intel 1968, Microsoft 1975, Apple 1976, Genentech 1976, Oracle 1977, Verizon 1983, Boston Dynamics 1992, Nvidia 1993, Amazon 1994, Lockheed Martin 1995, Netflix 1997, Google 1998, SpaceX 2002, OpenAI 2015, Axiom Space 2016 |
+| China | Huawei 1987, Tencent 1998, Alibaba 1999, BGI 1999, CATL 2011, ByteDance 2012; Formosa: TSMC 1987 |
+| India | Reliance 1973, Biocon 1978, Infosys 1981, JSW Steel 1982 |
+| Soviet Union | Gazprom 1989, Sibur 1995, Rosatom 2007, Roscosmos 2015 |
+| Japan | FANUC 1956, JSR 1957, SoftBank 1981 |
+| Germany | SAP 1972, BioNTech 2008 |
+| Italy | Ferrari 1947, ENI 1953 |
+| Canada | BlackBerry 1984, Shopify 2006 |
+| Others | Petrobras 1953 (Brazil), Hyundai 1967 (Korea), Airbus 1970 (France), Cochlear 1981 (Australia), ASML 1984 (Netherlands), BAE Systems 1999 (Britain) |
+
 ## What they do to the economy
 
 Measured with `estimate_economy.py`'s method on the buildings of December 23 (092c29c), with the companies' throughput
