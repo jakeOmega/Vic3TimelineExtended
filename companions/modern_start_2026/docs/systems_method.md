@@ -6,7 +6,7 @@ Where the main mod's systems stand on January 1, 2026. The script is
 
 Records are set while history loads, before a country's journal entries open. What needs the finished world (buildings,
 modifiers, which land is overseas) waits for the campaign to open, and expected living standards for February's figures.
-`TE_SELF_CHECK` lines named `modern_start_un`, `_climate`, `_space` and `_empires` are written in March 2026,
+`TE_SELF_CHECK` lines named `modern_start_un`, `_food_reserve`, `_climate`, `_space` and `_empires` are written in March 2026,
 `_emissions` in April and `_expectations` in October. Each system stays off when its game rule is off.
 
 ## United Nations
@@ -23,8 +23,13 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
 - **Conventions:** the fourteen of the main mod's that are in force, each binding who had joined by January 1, 2026
   (`un_conventions.csv` has the lists and sources). A country that had given notice and was out within weeks counts as out:
   the United States from the Paris Agreement and the WHO, and Argentina from the WHO.
-- **Left out:** the ban on anti-satellite tests, the space settlement and seabed conservation conventions, the standing force
-  and the World Food Reserve don't exist. The declaration against colonialism of 1960 does, but in the main mod it stirs up
+- **World Food Reserve:** in force. In the main mod it holds no grain: members pledge some of theirs, and a new aid mission draws on the
+  pledges. That is the World Food Programme, founded in 1961 on voluntary contributions [17], with its International Emergency Food
+  Reserve, which one speaker at the WFP's committee said "is not like a bank" [18]. A shared world reserve, as the FAO proposed in the 1940s, was never
+  set up. While it stands, hunger counts for the UN's delivery: +3 while under 0.5% of the members' people live in
+  famine, down to -10 at 5%. In the thirty-seventh test game it was 0.006% in December 2026. Hardly anyone could pledge: one member held 500 units of grain.
+- **Left out:** the ban on anti-satellite tests, the space settlement and seabed conservation conventions and the standing force
+  don't exist. The declaration against colonialism of 1960 does, but in the main mod it stirs up
   colonies and weakens their owners.
 
 ## Climate
@@ -170,3 +175,5 @@ each route.
 14. Wikipedia: https://en.wikipedia.org/wiki/Treaty_of_Guarantee_(1960)
 15. Defense One: https://www.defenseone.com/ideas/2017/02/mapped-americas-collective-defense-agreements/135114/
 16. Prime Minister of Australia: https://www.pm.gov.au/media/alliance-papua-new-guinea-enters-force
+17. FAO: https://www.fao.org/4/p4228e/P4228E14.htm
+18. FAO: https://www.fao.org/4/AK662E/ak662E28.htm
