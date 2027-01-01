@@ -91,6 +91,10 @@ From a taboo of 30 the AI strikes an enemy able to answer first only to disarm i
 149. **An arms race stops.** In the same run, two hostile nuclear great powers build past 50 (`type=arsenal_milestone`) and then level off, somewhere around 325 to 400 (less under a strong taboo) or at 1% of GDP, without debt and without scrapping warheads every few years.
 150. **A full store buys less.** With the store at five, a Works' goods purchase falls toward what the arsenal uses up (`te_plutonium_works_idle` on the building), and rises again when a warhead is built.
 
+## True warnings (2027-01-01)
+
+151. **A true warning lands, and the answer after it.** Two countries with Radar at Heightened or higher, each armed and in reach. Fire a false warning on the first (`nd_debug_incident_odds`) and give the launch order. Within a day the log has `type=action; action=true_warning` for the second, which gets Conflicting Indications with no sign that it is real. Wait: on day 5 the strike lands, and its stockpile falls by the figure the option showed. Repeat with the launch order from the second: its strike lands on day 7, costs no infamy, and none of its warheads are lost on the ground. No What the Warning Was follows for the second country.
+
 ## Self-checks
 
 | Line | What it tests | If BROKEN |
