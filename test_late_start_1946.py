@@ -27,7 +27,7 @@ MOD = REPO / "companions" / "late_start_1946"
 ECONOMY = ("pops", "population", "buildings", "production_methods")
 # Written by hand, unlike everything else in the history and localization folders
 BY_HAND = (
-    "common/history/countries/zz_te_late_start_standing.txt", "common/history/extra_history.txt",
+    "common/history/countries/zz_te_late_start_licenses.txt", "common/history/countries/zz_te_late_start_standing.txt", "common/history/extra_history.txt",
     "common/history/countries/zz_te_late_start_war_memories.txt",
     "common/history/diplomacy/te_late_start_relations.txt",
     "common/history/diplomacy/te_late_start_truces.txt",
