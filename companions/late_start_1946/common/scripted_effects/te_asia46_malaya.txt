@@ -113,6 +113,7 @@ te_asia46_new_malaya = {
 			debug_log = "TE_SELF_CHECK BROKEN late_start_malaya_independent (create_country made no MLY)"
 		}
 	}
+	te_ls_world_new_country = { TAG = MLY FROM = GBR }
 }
 
 # Whoever governs Malaya: the guerrillas have it. A British Malaya becomes a country, a free one changes its government

@@ -322,6 +322,8 @@ class EventSetsTest(unittest.TestCase):
         sent = {}
         for event, what in re.findall(r"te_ls_(?:tell|hear|tell_the_protected) = \{(?: TAG = \w+)? EVENT = (te_ls_told\.\d+) WHAT = (\w+) \}", script):
             sent.setdefault(event, set()).add(what)
+        for event in re.findall(r"te_ls_world_tell = \{ EVENT = (te_ls_told\.\d+) KNOWS", script):
+            sent.setdefault(event, set()).add("world")
         for event in re.findall(r"te_ls_play_on_as_told = \{ TAG = \w+ EVENT = (te_ls_told\.\d+) \}", script):
             sent.setdefault(event, set())
         self.assertEqual(set(told), set(sent))
@@ -353,6 +355,55 @@ class EventSetsTest(unittest.TestCase):
         sent |= set(re.findall(r"te_ls_notice = \{ TAG = \w+ NOTE = (\w+) \}", read(MOD / "common/scripted_effects/te_thaw46_effects.txt")))
         sent |= set(re.findall(r"post_notification = te_ls_note_(\w+)", read(MOD / "common/scripted_effects/te_ls_standing.txt")))
         self.assertEqual(notes, sent)
+
+    def test_the_world_hears_of_the_largest_events(self):
+        """te_ls_world: every event and notice has its text and is sent, and nobody hears of one and the same thing twice."""
+        script = {p.name: read(p) for folder in ("events", "common/scripted_effects") for p in sorted((MOD / folder).glob("*.txt"))}
+        every = "\n".join(script.values())
+        text = read(MOD / "localization/english/te_ls_world_l_english.yml")
+        helpers = {name: body for name, body in re.findall(r"^(te_ls_world_\w+) = \{\n(.*?)^\}", script["te_ls_world.txt"], re.M | re.S)}
+        for name in ("te_ls_world_tell", "te_ls_world_note"):
+            self.assertIn("is_player = yes\n\t\t\t\tNOT = { $KNOWS$ = yes }", helpers[name])
+        knows = {}
+        for name, body in re.findall(r"^(te_ls_knows_of_\w+) = \{\n(.*?)^\}", read(MOD / "common/scripted_triggers/te_ls_world.txt"), re.M | re.S):
+            knows[name] = set(re.findall(r"c:(\w+) \?= this", body))
+        calls = re.findall(r"te_ls_world_\w+ = \{[^}]*KNOWS = (te_ls_\w+) \}", every)
+        self.assertEqual(set(knows) - {"te_ls_knows_of_the_sudan"}, set(calls))
+
+        notes = set(re.findall(r"^te_ls_note_world_(\w+) = \{", read(MOD / "common/messages/te_ls_world_messages.txt"), re.M))
+        self.assertEqual(notes, set(re.findall(r"te_ls_world_note = \{ NOTE = (\w+) ", every)) | {"new_country"})
+        for note in sorted(notes):
+            for part in ("name", "desc", "tooltip"):
+                self.assertIn(f"\n notification_te_ls_note_world_{note}_{part}:0 ", text)
+
+        events = {name: body for name, body in self.events.items() if name.startswith("te_ls_world.")}
+        self.assertEqual(set(events), set(re.findall(r"te_ls_world_tell = \{ EVENT = (te_ls_world\.\d+) ", every)))
+        for event, body in events.items():
+            with self.subTest(event):
+                self.assertNotIn("\n\ttrigger = {", body, "false on the day it is sent, it would be dropped")
+                self.assertEqual(1, body.count("default_option = yes"))
+                self.assertNotRegex(body, r"\n\t\t(?:change_|add_|set_|remove_)", "it only tells")
+
+        # Whoever gets a notice or an event from the same block isn't told a second time
+        blocks = [b for s in script.values() for b in re.findall(r"^(?:\toption|\w+) = \{\n.*?^\t?\}", s, re.M | re.S)]
+        checked = 0
+        for block in blocks:
+            for call in re.findall(r"te_ls_world_\w+ = \{[^}]*KNOWS = (te_ls_knows_of_\w+) \}", block):
+                told = set(re.findall(r"te_ls_(?:tell|notice) = \{ TAG = (\w+) ", block))
+                told |= set(re.findall(r"c:(\w+) \??= \{ (?:te_ls_hear|trigger_event = \{ id = \S+ days = \d+ popup)", block))
+                # te_thaw46_brigade_lands draws one of two, and Moscow is told of one of them
+                self.assertLessEqual(told - ({"RUS"} if call.endswith("the_landing_lost") else set()), knows[call], f"{call}: {block[:60]}")
+                checked += bool(told)
+        self.assertGreater(checked, 15)
+
+    def test_every_war_that_the_world_hears_of_ends(self):
+        """A player who was told that a war began is told how it ended."""
+        every = "\n".join(read(p) for p in sorted((MOD / "common/scripted_effects").glob("*.txt")))
+        for begins, ends in (("te_ls_told.30", "te_ls_world.7"), ("te_ls_told.31", "te_ls_world.8"), ("te_ls_told.32", "te_ls_world.9"),
+                             ("te_ls_world.1", "te_ls_world.2"), ("te_ls_world.3", "te_ls_world.4"), ("te_ls_world.5", "te_ls_world.6"),
+                             ("te_ls_world.10", "te_ls_world.11")):
+            self.assertIn(f"te_ls_world_tell = {{ EVENT = {begins} ", every)
+            self.assertIn(f"te_ls_world_tell = {{ EVENT = {ends} ", every)
 
     def test_whoever_plays_a_country_that_is_annexed_plays_on(self):
         """An option that annexes a country by event first moves its player to the country that takes it in."""

@@ -98,6 +98,7 @@ te_ls_indep_free = {
 			trigger_event = { id = te_ls_indep.20 days = 2 }
 		}
 		set_global_variable = te_ls_indep_freed_$TAG$
+		te_ls_world_new_country = { TAG = $TAG$ FROM = $FROM$ }
 		debug_log = "TE_LATE_START $TAG$ independent [TimeKeeper.GetCurrentDate.GetString]"
 	}
 	te_ls_indep_settle = { TAG = $TAG$ }

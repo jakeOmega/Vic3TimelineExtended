@@ -291,6 +291,11 @@ of West Germany are decided. If an answer joins your country to
 another one, as with Newfoundland and Canada, you go on as the country it joined.
 Smaller changes, such as American arms or a new mark, come as a notice in the feed.
 
+The largest events reach you wherever you play. You get an event when a war begins in
+China, Greece, Palestine, Vietnam or Korea, when Berlin is cut off, and when the rockets
+on Cuba become public, and another when it is over. Partitions, new countries, risings,
+alliances and the Soviet bomb come as a notice.
+
 A few events come from laws and plans that most people have forgotten. They come up only for
 a player, each once, and no more than two in a campaign. More than twenty countries have one.
 The tables below leave them out, so that they can surprise you.

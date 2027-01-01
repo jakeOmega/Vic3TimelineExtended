@@ -70,6 +70,20 @@ them and have no event of their own.
 **Who hears of it.** Moscow and London are told when the war in Greece begins (`te_ls_told.31`), London and Paris when Berlin is cut
 off (`te_ls_told.32`), since all of them hear how it ends (`.11`, `.27`).
 
+Every other player hears of the largest events too, wherever they play. Jake asked for this on January 1, 2027, after playing a
+China that was never told of Korea's war: better to tell a country that isn't concerned than to leave out one that is. The wars in
+China, Greece, Palestine, Vietnam and Korea, the blockade of Berlin and the rockets on Cuba send an event when they begin and
+another when they end (`te_ls_world.1` to `.11`, and `te_ls_told.30` to `.32` for three of the beginnings). Partitions, new
+countries, risings, pacts, the Soviet bomb and Stalin's death send a notice in the feed (`te_ls_note_world_...`). None of them asks
+or changes anything. AI countries get none, since nobody would read them.
+
+- The helpers are `te_ls_world_tell`, `te_ls_world_note` and `te_ls_world_new_country` in `common/scripted_effects/te_ls_world.txt`.
+- Each names a trigger from `common/scripted_triggers/te_ls_world.txt` that lists who has heard already: whoever decided it, and
+  whoever gets an event or notice of their own. A new notice to one country has to be added there. `test_late_start_event_sets.py`
+  checks this.
+- What is secret stays secret. If Washington offers Moscow a quiet trade over Cuba, the world hears neither of the crisis nor of its end.
+- A war in Vietnam that is overtaken by something else, and one in Palestine that ends without a result, send no news of their end.
+
 **Greece.** The government's hold starts at 50 and moves each month by -1, +1.5 for Britain, +4 for America (+6 after a
 year), +1 if Greece pays alone, -1.5 for Yugoslav arms and -0.5 each for Albanian and Bulgarian, and +2 when none of the
 three sends any, so that a cut-off war runs down. After

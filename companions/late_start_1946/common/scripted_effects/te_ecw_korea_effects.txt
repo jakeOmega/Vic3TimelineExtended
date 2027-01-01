@@ -26,6 +26,7 @@ te_ecw_found_south_korea = {
 		te_ecw_seat_ruler = { WHO = te_late_start_SKO_syngman_rhee }
 		set_global_variable = { name = te_ecw_korea value = 2 }
 		te_ls_hear = { EVENT = te_ls_told.13 WHAT = news }
+		te_ls_world_note = { NOTE = south_korea KNOWS = te_ls_knows_of_south_korea }
 		trigger_event = { id = te_ecw.48 days = 220 popup = yes }
 		c:USA ?= { trigger_event = { id = te_ecw.50 days = 300 popup = yes } }
 	}
@@ -50,6 +51,7 @@ te_ecw_found_north_korea = {
 		trigger_event = { id = te_ls_north.2 days = 60 }
 		trigger_event = { id = te_ls_north.3 days = 365 }
 		te_ls_hear = { EVENT = te_ls_told.14 WHAT = news }
+		te_ls_world_note = { NOTE = north_korea KNOWS = te_ls_knows_of_north_korea }
 	}
 }
 
@@ -183,6 +185,7 @@ te_ecw_korea_war_begins = {
 		c:JAP ?= { te_ls_hear = { EVENT = te_ls_told.30 WHAT = japan } }
 		te_ecw_korea_tell_china = { TAG = CHI }
 		te_ecw_korea_tell_china = { TAG = PCN }
+		te_ls_world_tell = { EVENT = te_ls_told.30 KNOWS = te_ls_knows_of_korea }
 		debug_log = "TE_SELF_CHECK OK late_start_korea_war date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
@@ -494,5 +497,6 @@ te_ecw_korea_close = {
 		c:FRA ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
 		c:TUR ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
 	}
+	te_ls_world_tell = { EVENT = te_ls_world.7 KNOWS = te_ls_knows_of_korea_end }
 	debug_log = "TE_LATE_START Korea closed result=$RESULT$ months=[GetGlobalVariable('te_ecw_korea_months').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
