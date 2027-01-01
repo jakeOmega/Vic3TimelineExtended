@@ -184,3 +184,5 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     `debug.log` has a few `congress_called` with both `congress_kept` and `congress_refused` after them. More than half kept means the AI comes too readily: lower the 50 in `te_io_pm_yes`.
 76. A campaign of the league for peace in an attacker: its war support breakdown has a line The League for Peace in the war it opened and not in others, and both are gone the month after the war. Not seen on 2027-01-01: the members voted the
     campaign down, most for want of gold in reserve (#3489 has them go by debt), and now lean 15 more toward one.
+77. Embargoes between fellow members (2027-01-01), a 2026 game run by the AI for a year: `debug.log` has `TE_ORGANIZATIONS left country=` for each AI member that gives a seat up, or
+    `left_embargoed` where a member's embargo stands against it. China is still in the RCEP in January 2027, whoever embargoes it. Many `left_embargoed` lines: lower `te_io_embargo_most` (100).
