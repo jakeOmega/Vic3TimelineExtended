@@ -29,8 +29,9 @@ end of `te_io_modifiers.txt`, `te_io_events.12` and `test_te_io_joint.py`.
 | 5 | Large Hadron Collider | World Wide Web | founder's capital | 10,000 | +10% innovation |
 | 6 | ITER | Fusion Power | founder's capital | 10,000 | +5% innovation |
 
-A work that stands already is off the list for good: `te_io_jp_scan` sets `te_io_jpw_<p>` once a year and whenever a player opens the
-choice. The canals keep vanilla's decisions beside this. Whichever comes first wins, and an organization that is beaten to it closes
+A work that stands already is off the list while it stands: `te_io_jp_scan` sets and clears `te_io_jpw_<p>` once a year and whenever a
+country picks one. The mark is apart from the one that keeps a standing wonder off countries' own build lists. When a finished work is
+destroyed its organization closes the next month (`te_io_jp_stand`, `project_gone` in `debug.log`), and any other may build it again. The canals keep vanilla's decisions beside this. Whichever comes first wins, and an organization that is beaten to it closes
 (`te_io_jp_over`).
 
 ## The Bill
