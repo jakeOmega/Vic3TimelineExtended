@@ -95,7 +95,7 @@ class ResourcesTest(EconomyTest):
         states = defaultdict(str)       # one may stand in several files: flagships have their own
         for m in re.finditer(r"^\ts:STATE_(\w+) = \{\n(.*?)^\t\}", text, re.M | re.S):
             states[m[1]] += m[2]
-        drained = {s for s, block in states.items() if "change_resource_potential = { type = building_oil_rig" in block}
+        drained = {s for s, block in states.items() if "change_resource_potential = { type = building_oil_rig amount = -" in block}
         # Of those that opened with rigs: a field nobody has found is left as the map has it
         pumping = {s for s, block in states.items() if "building_oil_rig" in block}
         self.assertLessEqual({"ELBE", "FRIESLAND", "WALLACHIA", "EAST_GALICIA"}, drained)
