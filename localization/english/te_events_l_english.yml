@@ -7727,8 +7727,8 @@
 #
  te_new_trade.6.a:0 "Open every center the merchants ask for."
  te_new_trade.6.a_tt:0 "We pay @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_all')|K]#! from the treasury. We gain #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! government-owned levels of [GetBuildingType('building_trade_center').GetName]. Levels that find no trade still cost upkeep."
- te_new_trade.6.b:0 "Open half of them, and see how they fill."
- te_new_trade.6.b_tt:0 "We pay @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_half')|K]#! from the treasury. We gain #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_need_half')|0]#! government-owned levels of [GetBuildingType('building_trade_center').GetName]."
+ te_new_trade.6.b:0 "Open some of them, and see how they fill."
+ te_new_trade.6.b_tt:0 "We pay @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_cost_part')|K]#! from the treasury. We gain #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nct_need_part')|0]#! government-owned levels of [GetBuildingType('building_trade_center').GetName]."
  te_new_trade.6.c:0 "The merchants can build their own."
  te_new_trade.6.c_tt:0 "We pay nothing. New Trade Centers have to be constructed."
  te_new_trade.6.d:0 "Our country has a market of its own. What we sold inside the old shared market, and what we bought there, now has to be traded across a border, and we have too few Trade Centers for it. By the ministry's count we lack #v [ROOT.GetCountry.MakeScope.Var('te_nct_need').GetValue|0]#! levels. Building them in the usual way would leave merchants idle for months. The treasury can pay now to have them opened at once, for the price of building them."

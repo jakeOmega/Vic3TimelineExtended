@@ -1,6 +1,6 @@
 # Trade Centers for a new market: play-test
 
-The rule that gives a newly independent country Trade Centers and offers them to one that leaves a shared market (`docs/systems/mod_systems/transport_goods.md`, "Trade Centers for a new market"). Nothing here was run in game before the pull request.
+The rule that gives a newly independent country Trade Centers and offers them to one that leaves a shared market (`docs/systems/mod_systems/transport_goods.md`, "Trade Centers for a new market"). A short check on a fresh 1836 game (December 31, 2026, to February 9, 1836, no crash) had the self-check OK, and giving, buying and closing levels came out exact. Its fixes (the count without ships, the log and notice figures, paying for fewer) have not been in a game.
 
 ## Self-checks
 
@@ -24,6 +24,8 @@ The bonus is off (`te_nct_bridge_on`) until a test game shows it helps. From one
 Read GDP after one year and the staffed levels and cash after five. C should do at least as well as B after a year, with four fifths of its levels staffed after five. The bonus is switched on if D's GDP after a year is above C's. Then Japan (the start's 15 against the rule's own figure, which the estimate puts at 47 and is the least trusted) and a few releases in an 1836 game, one of them small and one without a coast.
 
 ## Look for
+
+- **The offer, where a country has no ships for sale.** In that check Saxony, Bavaria and Hamburg left the Zollverein, were measured, and came out at no need, because their markets sold no Merchant Marine. They should now be offered one or two levels if they can pay.
 
 - **The AI's answer to the offer.** `TE_NEW_TRADE:` lines for countries that left a bloc: levels bought by a country that then can't pay its bills mean `te_nct_can_pay` is too loose.
 - **The offer without a departure.** `on_create_market` is taken to mean that a country left a market. A country asked after forming a new nation or moving its capital needs a test of its own.

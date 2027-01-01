@@ -115,7 +115,8 @@ te_nct_ships_a_level = {
 	else_if = { limit = { var:te_nct_method ?= 8 } value = 14 }
 }
 
-# Country scope: the levels the gap would fill, with what is staffed already.
+# Country scope: the levels the gap would fill, with what is staffed already. Never more of them than Regular Trading would
+# need: a slower method's centers seldom fill.
 te_nct_wanted = {
 	value = 0
 	if = {
@@ -123,7 +124,10 @@ te_nct_wanted = {
 		add = var:te_nct_gap
 	}
 	divide = te_nct_slot_value
-	divide = te_nct_quantity
+	divide = {
+		value = te_nct_quantity
+		min = 1
+	}
 	divide = {
 		value = 1
 		if = {
@@ -135,24 +139,34 @@ te_nct_wanted = {
 	}
 	add = te_nct_staffed
 }
-# The levels its market's ships can serve. Hired Carriers need none.
+# The levels its market's ships can serve, at no fewer than Regular Trading's 4 a level.
 te_nct_ship_limit = {
-	value = 1000
-	if = {
-		limit = { te_nct_ships_a_level > 0 }
-		value = te_nct_market_ships
-		divide = te_nct_ships_a_level
+	value = te_nct_market_ships
+	divide = {
+		value = te_nct_ships_a_level
+		min = 4
+	}
+}
+# The levels wanted once ships are counted: past what they serve a center works at a quarter of its capacity (and Hired
+# Carriers carry a quarter), so a quarter of those levels. A market that has just left another often has no ships for sale.
+te_nct_wanted_shipped = {
+	value = te_nct_wanted
+	subtract = te_nct_ship_limit
+	min = 0
+	multiply = 0.25
+	add = {
+		value = te_nct_wanted
+		max = te_nct_ship_limit
 	}
 }
 te_nct_people_limit = {
 	value = total_population
 	divide = te_nct_people_a_level
 }
-# The levels it lacks: no more than ships and people can serve, less all it has, staffed or empty. A market with no Trade
+# The levels it lacks: what ships allow, no more than people can serve, less all it has, staffed or empty. A market with no Trade
 # Center gets one whatever the figures say, since without one it can't trade at all.
 te_nct_need_value = {
-	value = te_nct_wanted
-	max = te_nct_ship_limit
+	value = te_nct_wanted_shipped
 	max = te_nct_people_limit
 	subtract = te_nct_levels
 	ceiling = yes
@@ -183,9 +197,27 @@ te_nct_level_price = {
 	}
 	multiply = construction_cost_very_low
 }
-te_nct_cost_half = {
+# The smaller offer: half, or what it can pay for when that is less.
+te_nct_need_part = {
+	value = te_nct_need_half
+	max = te_nct_affordable
+}
+te_nct_affordable = {
+	value = gold_reserves
+	if = {
+		limit = {
+			net_fixed_income > 0
+			scaled_debt < 0.25
+		}
+		min = te_nct_half_year_income
+	}
+	divide = te_nct_level_price
+	floor = yes
+	min = 0
+}
+te_nct_cost_part = {
 	value = te_nct_level_price
-	multiply = te_nct_need_half
+	multiply = te_nct_need_part
 }
 te_nct_cost_all = {
 	value = 0
@@ -195,8 +227,8 @@ te_nct_cost_all = {
 	}
 	multiply = te_nct_level_price
 }
-te_nct_cost_half_thrice = {
-	value = te_nct_cost_half
+te_nct_cost_part_thrice = {
+	value = te_nct_cost_part
 	multiply = 3
 }
 te_nct_cost_all_thrice = {

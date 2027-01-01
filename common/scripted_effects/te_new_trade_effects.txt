@@ -103,7 +103,6 @@ te_nct_measure = {
 # Scope: country, ROOT, te_nct_give levels to place (1 to 100). Bought levels (te_nct_paid) aren't marked as given, so
 # nobody takes them back.
 te_nct_hand_out = {
-	save_scope_as = te_nct_c
 	save_scope_as = investor_country
 	set_variable = { name = te_nct_total_before value = te_nct_levels }
 	set_variable = { name = te_nct_total_want value = var:te_nct_give }
@@ -168,7 +167,8 @@ te_nct_hand_out = {
 	}
 	set_variable = { name = te_nct_total_got value = te_nct_levels }
 	change_variable = { name = te_nct_total_got subtract = var:te_nct_total_before }
-	debug_log = "TE_NEW_TRADE: [SCOPE.sCountry('te_nct_c').GetNameNoFormatting] gap=[SCOPE.sCountry('te_nct_c').MakeScope.Var('te_nct_gap').GetValue|0] method=[SCOPE.sCountry('te_nct_c').MakeScope.Var('te_nct_method').GetValue|0] need=[SCOPE.sCountry('te_nct_c').MakeScope.Var('te_nct_need').GetValue|0] levels=[SCOPE.sCountry('te_nct_c').MakeScope.Var('te_nct_total_before').GetValue|0] asked=[SCOPE.sCountry('te_nct_c').MakeScope.Var('te_nct_total_want').GetValue|0] got=[SCOPE.sCountry('te_nct_c').MakeScope.Var('te_nct_total_got').GetValue|0]"
+	# THIS: a scope saved in this same effect prints as nothing here.
+	debug_log = "TE_NEW_TRADE: [THIS.GetCountry.GetNameNoFormatting] gap=[THIS.Var('te_nct_gap').GetValue|0] method=[THIS.Var('te_nct_method').GetValue|0] need=[THIS.Var('te_nct_need').GetValue|0] levels=[THIS.Var('te_nct_total_before').GetValue|0] asked=[THIS.Var('te_nct_total_want').GetValue|0] got=[THIS.Var('te_nct_total_got').GetValue|0]"
 	# Self-check new_country_centers, once a game: the levels came out as asked, and the market's goods were read.
 	if = {
 		limit = {

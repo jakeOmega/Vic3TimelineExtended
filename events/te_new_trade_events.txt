@@ -94,7 +94,7 @@ te_new_trade.3 = {
 		if = {
 			limit = { var:te_nct_taken >= 1 }
 			post_notification = te_nct_closed_notice
-			debug_log = "TE_NEW_TRADE: [ROOT.GetCountry.GetNameNoFormatting] closed=[ROOT.GetCountry.MakeScope.Var('te_nct_taken').GetValue|0]"
+			debug_log = "TE_NEW_TRADE: [THIS.GetCountry.GetNameNoFormatting] closed=[THIS.Var('te_nct_taken').GetValue|0]"
 		}
 		change_variable = { name = te_nct_looks subtract = 1 }
 		if = {
@@ -172,7 +172,8 @@ te_new_trade.5 = {
 			if = {
 				limit = {
 					var:te_nct_need >= 1
-					te_nct_can_pay = { COST = te_nct_cost_half }
+					te_nct_need_part >= 1
+					in_default = no
 				}
 				save_scope_as = investor_country
 				if = {
@@ -228,12 +229,15 @@ te_new_trade.6 = {
 	}
 	option = {
 		name = te_new_trade.6.b
-		trigger = { te_nct_can_pay = { COST = te_nct_cost_half } }
+		trigger = {
+			te_nct_need_part >= 1
+			in_default = no
+		}
 		custom_tooltip = {
 			text = te_new_trade.6.b_tt
-			set_variable = { name = te_nct_give value = te_nct_need_half }
+			set_variable = { name = te_nct_give value = te_nct_need_part }
 			add_treasury = {
-				value = te_nct_cost_half
+				value = te_nct_cost_part
 				multiply = -1
 			}
 		}
@@ -242,7 +246,7 @@ te_new_trade.6 = {
 			base = 5
 			modifier = {
 				add = 10
-				gold_reserves >= te_nct_cost_half_thrice
+				gold_reserves >= te_nct_cost_part_thrice
 			}
 		}
 	}

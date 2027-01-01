@@ -114,9 +114,9 @@ class StepsTest(unittest.TestCase):
         ask = block(EVENTS, "te_new_trade.5")
         before = ask[:ask.index("te_new_trade.6")]
         self.assertIn("var:te_nct_need >= 1", before)
-        self.assertIn("te_nct_can_pay = { COST = te_nct_cost_half }", before)
+        self.assertIn("te_nct_need_part >= 1", before)
         offer = block(EVENTS, "te_new_trade.6")
-        for cost in ("te_nct_cost_all", "te_nct_cost_half"):
+        for cost in ("te_nct_cost_all", "te_nct_cost_part"):
             self.assertRegex(offer, rf"add_treasury = \{{\s*value = {cost}\s*multiply = -1")
         price = block(VALUES, "te_nct_level_price")
         self.assertIn("te_construction_market_price", price)
