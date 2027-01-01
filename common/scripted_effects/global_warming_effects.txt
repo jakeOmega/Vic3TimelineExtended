@@ -880,6 +880,14 @@ gw_aerosol_deployer_month_effect = {
 		set_variable = { name = gw_aerosol_wind_step value = gw_aerosol_ban_step_value }
 		set_variable = { name = gw_aerosol_wind value = gw_aerosol_own_effort }
 		set_variable = { name = gw_aerosol_wind_bound value = yes }
+		# Its overlord signed, not it: tell it.
+		if = {
+			limit = {
+				is_player = yes
+				gw_aerosol_signed_ban = no
+			}
+			post_notification = gw_aerosol_bound_by_overlord_notice
+		}
 	}
 	if = {
 		limit = {

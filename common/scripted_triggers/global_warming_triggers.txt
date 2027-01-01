@@ -557,9 +557,19 @@ gw_aerosol_winding = {
 	has_variable = gw_aerosol_wind
 }
 
-# Bound by treaty to end its haze (end_aerosol_injection, in force)? Scope: country.
+# Bound to end its haze: by its own treaty or by one that a country above it
+# signed, or a subject could fly what its overlord gave up (owner, 2027-01-01)?
+# Scope: country.
 gw_aerosol_bound_to_end = {
 	te_geoengineering_politics_on = yes
+	OR = {
+		gw_aerosol_signed_ban = yes
+		any_overlord_or_above = { gw_aerosol_signed_ban = yes }
+	}
+}
+
+# Has it signed a treaty to end its haze (end_aerosol_injection, in force)? Scope: country.
+gw_aerosol_signed_ban = {
 	save_temporary_scope_as = gw_aerosol_bound
 	any_scope_treaty = {
 		any_scope_article = {

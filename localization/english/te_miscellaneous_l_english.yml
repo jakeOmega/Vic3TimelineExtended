@@ -6733,7 +6733,7 @@
  gw_ban_source_flies_tt:0 "The country that would end its haze runs Aerosol Injection"
  gw_btn_not_ours_tt:0 "These are the policies of #b [Country.GetName]#!, which leads this market. You can see them here, but only [Country.GetName] can adopt or repeal them."
  gw_cond_aerosol_flying:0 "Some of our fleet is flying"
- gw_cond_aerosol_no_ban:0 "Not bound by an Aerosol Injection Ban"
+ gw_cond_aerosol_no_ban:0 "Neither we nor a country above us is bound by an Aerosol Injection Ban"
  gw_cond_aerosol_not_winding:0 "We are not winding our haze down already"
  gw_cond_aerosol_other_goal:0 "This is not the goal we already fly for"
  gw_cond_dislocation_adapted_line:0 "This country is adapted to the climate it feels, so it takes no $gw_climate_dislocation$."

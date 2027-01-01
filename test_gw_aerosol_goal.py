@@ -446,6 +446,10 @@ class TreatyTest(unittest.TestCase):
         objects = self.triggers.split(" gw_aerosol_objects_to_haze = {", 1)[1]
         self.assertIn("NOT = { has_variable = gw_haze_accepted }", objects[:600])
 
+    def test_a_ban_binds_the_signers_subjects(self):
+        self.assertIn("OR = { gw_aerosol_signed_ban = yes any_overlord_or_above = { gw_aerosol_signed_ban = yes } }", self.triggers)
+        self.assertIn("gw_aerosol_signed_ban = no } post_notification = gw_aerosol_bound_by_overlord_notice", self.effects)
+
     def test_the_events_test_again_when_due(self):
         """A country may have accepted the haze, consented or begun to fly its own while the event waited."""
         events = " ".join(strip_comments(_text("events/te_geoengineering_events.txt")).split())

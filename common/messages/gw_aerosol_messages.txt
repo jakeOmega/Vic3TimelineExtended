@@ -7,6 +7,15 @@ gw_aerosol_flying_again_notice = {
 	color = neutral
 }
 
+# Our overlord signed an Aerosol Injection Ban, which binds us too
+# (gw_aerosol_deployer_month_effect).
+gw_aerosol_bound_by_overlord_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = toast
+	color = bad
+}
+
 # A country under the haze protests (te_geoengineering.1, .2), to the country
 # flying it.
 gw_haze_protest_notice = {

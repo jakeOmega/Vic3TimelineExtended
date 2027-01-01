@@ -1830,7 +1830,7 @@
  end_aerosol_injection:0 "Aerosol Injection Ban"
  end_aerosol_injection_article_short_desc:0 "[SOURCE_COUNTRY.GetNameNoFormatting] ends its Aerosol Injection"
  end_aerosol_injection_desc:0 "A promise to ground the injection fleet and leave the sky as it is. Whoever flies the haze decides the weather of countries that were never asked."
- end_aerosol_injection_effects_desc:0 "• The country that flies winds its Aerosol Injection down over #v 5#! years.\n• It can't adopt Aerosol Injection again, or call the wind-down off, while the treaty stands."
+ end_aerosol_injection_effects_desc:0 "• The country that flies winds its Aerosol Injection down over #v 5#! years.\n• It can't adopt Aerosol Injection again, or call the wind-down off, while the treaty stands.\n• The same holds for every country subject to it."
  enemy_war_crime_rage_modifier_desc:0 "Enemy atrocities have enraged the nation, bolstering [concept_war_support] and steeling morale."
  enemy_war_crime_tribunal_modifier_desc:0 "The nation has demanded that those responsible for enemy war crimes face justice, gaining moral authority."
  enforce_emissions_reduction:0 "Emissions Reduction"
