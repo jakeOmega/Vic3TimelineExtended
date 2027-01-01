@@ -317,8 +317,8 @@ read next to two earlier long games with other draws, Q (build 1172341c0) and S 
   million, mostly for want of Moscow's market. East Germany was still a puppet in January 1966, at a liberty desire of 100.
 - **Suez:** the British left Egypt on June 11, 1956, the canal was taken on July 26, and Britain landed on October 24 and held it.
 - **NATO** wasn't founded, as in S. America founded it in Q.
-- `late_start_iran_oil` read BROKEN wrongly. Iran's AI asked for half the profits on March 15, 1951 and never took the wells, which stayed with the British company. The check looks whenever the quarrel is over, however it ended
-  (`te_ecw_oil` is 2 then). It should look only where Iran took the oil.
+- `late_start_iran_oil` read BROKEN wrongly. Iran's AI asked for half the profits on March 15, 1951 and never took the wells, which stayed with the British company. The check looked however the
+  quarrel began. Fixed the same day, unplayed: it looks only where Iran took the wells (`te_ecw_oil_taken`), so a game where Iran asks for half prints no line.
 - **Wars of independence:** two checks of the main mod were BROKEN. North Borneo was won back in September 1960, about two weeks after it rose, with no war seen (`decol_iw_war_started`). North Cameroon had no army two months into its war in 1962, nor a
   Barracks in the save of July 1 (`decol_iw_rebels_armed`), and Britain won it back in September.
 - Also BROKEN: `late_start_air_wings`, `late_start_small_places_later`, `enact_law` (East Germany's Parliamentary Republic, May 1949) and `delayed_state_event` (expected). The first two were not looked into.
@@ -428,7 +428,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_koreas` | In 1949 South Korea is nobody's subject | `te_ecw.47` didn't reach South Korea, or `make_independent` failed |
 | `late_start_korea_war` | The north's play became a war | BROKEN: the engine refused `dp_te_ecw_korean_war`. See `te_ecw_korea_open_play`, and China's `late_start_china_war`, which works the same way |
 | `late_start_korea_peace` | The day after an armistice or a victory the two are at peace | `end_play` didn't stop the war: use Vietnam's way, dropping both goals and the war support |
-| `late_start_iran_oil` | A month or two after Iran takes its oil, the wells of Khuzestan are the state's | `te_ecw_rebuild_rig`: the `country` block of `add_ownership`, or a field over 12 levels. The quarrel runs all the same |
+| `late_start_iran_oil` | A month or two after Iran takes its oil, the wells of Khuzestan are the state's. No line where Iran asks for half or leaves the concession alone | `te_ecw_rebuild_rig`: the `country` block of `add_ownership`, or a field over 12 levels. The quarrel runs all the same |
 | `late_start_stalins_heir` | A month after Stalin's death the man chosen in `te_ecw.79` rules | `te_ecw_seat_heir`: seat him a day after making him |
 | `late_start_japan_peace` | Prints OK with the terms when Japan's treaty takes effect. No BROKEN line: `Japan: the occupation is closed, result 4` means that something else freed it first | Find what freed Japan; look for a war or a revolt |
 | `late_start_kashmir_line` | After a line is drawn Pakistan holds a part of Kashmir | `set_owner_of_provinces` in `te_asia46_kashmir_draw_line` |
