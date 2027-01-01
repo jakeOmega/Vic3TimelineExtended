@@ -1,0 +1,14 @@
+﻿# Country scope: an AI whose government plans the economy and has money its queue can't use
+te_ls_plan_has_money = {
+	is_player = no
+	has_law_or_variant = law_type:law_command_economy
+	te_free_market_construction_on = yes
+	te_ls_plan_idle_points >= 100
+}
+
+# Building scope: full of workers, earning, and with room in its state for a level more
+te_ls_plan_worth_more = {
+	occupancy >= 0.9
+	weekly_profit > 0
+	can_queue_building_levels = 1
+}

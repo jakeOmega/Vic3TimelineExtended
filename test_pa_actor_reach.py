@@ -293,6 +293,9 @@ _CA_ORG_LINE = ("te_pa_ledger_add enters te_pa_org_ledger_fields only behind sco
                 "700, its 701, its posture's 14 to 16) the guard is false and none of the organization's fields is read. "
                 "The reach does not read a variable guard on another scope.")
 CA_ALLOW = {
+    # An AI government's free authority before it grants a bloc or a network a privilege (te_pa_pv_ai_can_pay)
+    ("walker", "te_pa_pv_sum_auth", "every_company"):
+        "Run at country scope through scope:te_pa_home: the sum of its firms' upkeep is the country's own figure.",
     # Phase 3 step 3b: a network's Skim Firms walks its country's companies by design (te_crim_skim), each firm
     # filtered on its own record (te_pa_init, te_pa_hq_state), never compared with the network
     ("walker", "te_crim_verb", "every_company"):
@@ -733,6 +736,9 @@ WALKS = {
     "te_pa_pv_migrate_if": {"every_company": ["firm", "firm", "firm"]},
     "te_pa_pv_ai_quarter": {"any_company": ["firm", "firm", "firm", "firm"],
                             "ordered_company": ["firm", "firm", "firm", "firm"]},
+    # short of authority, an AI government gives up its newest, a firm's or (its movement walk beside it) an
+    # organization's
+    "te_pa_pv_ai_shed": {"ordered_company": ["firm"]},
     # package 3: the month's one negotiated liability whose charge went unpaid, put to the government (its movement
     # walk beside it)
     "te_pa_pv_resume": {"every_company": ["firm"]},

@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_map  # noqa: E402
+import build_nations  # noqa: E402
 
 MOD = Path(__file__).resolve().parent.parent
 TABLES = MOD / "data" / "systems"
@@ -32,14 +33,25 @@ SMALLEST_LOSS = 0.3
 
 # International organizations (docs/systems/mod_systems/organizations.md): te_io_pk's codes, what a seat costs every member, and the
 # year until which the AI's founding members are held, as for the start's other AI limits.
-PURPOSES = {"defense": 1, "trade": 2, "consultation": 3, "relief": 7, "intelligence": 9}
+PURPOSES = {"defense": 1, "trade": 2, "consultation": 3, "relief": 7, "intelligence": 9, "project": 8, "space": 10}
+# The main mod closes these in a month while their game rule is off
+NEEDS_RULE = {"intelligence": "te_covert_warfare_on", "space": "sr_space_race_on"}
 # {column: (the number of the rule, {choice: its number})}, te_io_u_<rule>. An empty cell leaves the main mod's default. `level` is rule 11, Shared Authority, as it stands
 RULES = {"admission": (1, {"majority": 2, "every_member": 4}), "big_decisions": (2, {"two_to_one": 2, "every_member": 3}),
          "called_for": (4, {"any_attack": 1, "home_soil": 3}), "staying_out": (5, {"little": 5, "relations": 2, "prestige": 3}), "attacking_a_member": (6, {"nothing": 1, "seat": 2, "infamy": 3}),
          "others": (10, {"allowed": 1, "none_for_defense": 2}), "level": (11, {"1": 1, "2": 2, "3": 3})}
 SEAT_INFLUENCE = 50
+# The space agency: its emblem, the mission its host flies (1 is Earth orbit), and what its members had reached together before the start
+AGENCY_EMBLEM, AGENCY_MISSION, AGENCY_MILESTONES = 21, 1, ("probe",)
 # What the Red Cross has adopted: the convention for prisoners in 1929 and the one for civilians in 1949. The first, for the wounded, is of 1864
 CONVENTIONS_KEPT = {1: 1864, 2: 1929, 3: 1949}
+# ITER, a joint project (docs/systems/mod_systems/joint_projects.md): its number there, its state, and its bill in pounds: 10,000 construction at 1,000, the
+# price in France as the campaign opens. Three fifths are paid: between the 54% of its parts that the United States has made and Europe's 65%
+ITER_WORK, ITER_STATE, ITER_BILL, ITER_PAID = 6, "s:STATE_PROVENCE.region_state:FRA", 10_000_000, 0.6
+# Percent of the cost: Europe's, and each other signatory's. France gives a fifth of Europe's as the host, and the EU's budget the rest
+ITER_EUROPE, ITER_OTHERS, ITER_HOST = 45.4, {tag: 9.1 for tag in ("USA", "RUS", "CHI", "JAP", "SKO", "BHT")}, 0.2
+ITER_YEARS = 20  # the whole bill is spread over these, not the main mod's four: eight are left, to 2034, when it is to begin
+ITER_BACK = "SWI"  # what it paid until 2020 isn't counted
 # A membership of "all" takes whoever may sit. The start has 202 countries, and a few may be subjects or gone when it is checked
 NEARLY_ALL = 190
 
@@ -91,7 +103,7 @@ def problems() -> list[str]:
             if row[column] and row[column] not in choices:
                 found.append(f"{row['name']}: no such choice for {column} as {row[column]}")
         found += [f"{row['name']}: {tag} joined in {year}, but isn't a later member" for tag, year in joined(row).items()
-                  if tag not in row["members"].split() or not int(row["founded"]) < year <= 2025]
+                  if tag not in row["members"].split() or not int(row["founded"]) < year <= 2026]
         found += [f"{row['name']}: {tag} isn't a member" for pair in suspended(row) for tag in pair if tag not in seated]
         if not row["purpose"] or set(row["purpose"].split()) - set(PURPOSES):
             found.append(f"{row['name']}: no such purpose as {row['purpose']}")
@@ -169,11 +181,83 @@ def suspended(row: dict[str, str]) -> list[tuple[str, str]]:
 
 
 def unless_off(row: dict[str, str], lines: list[str]) -> list[str]:
-    """Shared intelligence needs the Covert Warfare rule: with it off the main mod would close the organization in a month."""
-    if row["purpose"] != "intelligence":
+    """Nothing is founded, or looked for, where the game rule its purpose needs is off."""
+    needed = [NEEDS_RULE[purpose] for purpose in row["purpose"].split() if purpose in NEEDS_RULE]
+    if not needed:
         return lines
     tabs = lines[0][:len(lines[0]) - len(lines[0].lstrip("\t"))]
-    return [f"{tabs}if = {{", f"{tabs}\tlimit = {{ te_covert_warfare_on = yes }}", *(f"\t{line}" for line in lines), f"{tabs}}}"]
+    return [f"{tabs}if = {{", f"{tabs}\tlimit = {{ {needed[0]} = yes }}", *(f"\t{line}" for line in lines), f"{tabs}}}"]
+
+
+def economies() -> dict[str, float]:
+    """{country: its GDP in the economy tables}, all its territories together."""
+    found: dict[str, list[float]] = {}
+    for path in sorted((MOD / "data" / "economy").glob("*.csv")):
+        for row in build_map.read_table(path):
+            if row["gdp"]:  # a head
+                found.setdefault(row["owner"], []).append(float(row["gdp"]) * float(row["population"]))
+    return {tag: math.fsum(parts) for tag, parts in found.items()}
+
+
+def agency_parts(row: dict[str, str]) -> dict[str, float]:
+    """{member: its part of what the agency did before the start}, by the size of its economy, as the main mod's own rule has it.
+    Counted here because most countries' GDP still reads 0 in the game as the campaign opens."""
+    size = economies()
+    members = [row["founder"], *listed(row)]
+    whole = math.fsum(size[tag] for tag in members)
+    return {tag: round(size[tag] / whole, 4) for tag in members}
+
+
+def agency(row: dict[str, str]) -> list[str]:
+    """What the draft of a space agency needs. Its founder is the host. A vote each time it could go further: an AI's draft draws that at random."""
+    return [f"\t\t\tset_variable = {{ name = te_io_em value = {AGENCY_EMBLEM} }}", f"\t\t\tset_variable = {{ name = te_io_sam value = {AGENCY_MISSION} }}",
+            "\t\t\tte_io_var_forget = { N = te_io_saa }"] if row["purpose"] == "space" else []
+
+
+def iter_payments(row: dict[str, str]) -> dict[str, int]:
+    """{member: the pounds it has paid}. Europe's part comes from the EU's budget, so by the size of each economy."""
+    size = economies()
+    union = [tag for tag in (row["founder"], *listed(row)) if tag not in ITER_OTHERS and tag != ITER_BACK]
+    whole = math.fsum(size[tag] for tag in union)
+    percent = {tag: ITER_EUROPE * (1 - ITER_HOST) * size[tag] / whole + (ITER_EUROPE * ITER_HOST if tag == row["founder"] else 0) for tag in union}
+    return {tag: round(ITER_BILL * ITER_PAID * part / 100) for tag, part in (percent | ITER_OTHERS).items()}
+
+
+def project(row: dict[str, str]) -> list[str]:
+    """What the draft of a joint project under way needs. The draft gives it the host's best state for a reactor, and this the real one."""
+    if row["purpose"] != "project":
+        return []
+    return [f"\t\t\tset_variable = {{ name = te_io_jps value = {ITER_STATE} }}", f"\t\t\tset_variable = {{ name = te_io_jpb value = {ITER_BILL} }}",
+            f"\t\t\tset_variable = {{ name = te_io_jpn value = {ITER_YEARS} }}",
+            f"\t\t\tset_variable = {{ name = te_io_jpd value = {sum(iter_payments(row).values())} }}"]
+
+
+def paid_in(row: dict[str, str]) -> list[str]:
+    """Each member's payments, and the steps of a quarter percent of research it has had for them: data/research.csv gives the research itself."""
+    if row["purpose"] != "project":
+        return []
+    return [*(f"\t\tc:{tag} ?= {{ set_variable = {{ name = te_io_jpy_{ITER_WORK} value = {pounds} }} }}" for tag, pounds in iter_payments(row).items()),
+            *(f"\t\tc:{tag} ?= {{ set_variable = {{ name = te_io_jpe_{ITER_WORK} value = {steps} }} }}" for tag, steps in iter_research(row).items())]
+
+
+def iter_research(row: dict[str, str]) -> dict[str, int]:
+    """{member: the steps of research of the quarters paid}, for those that know what leads to Fusion Power. The main mod's te_io_jp_research_now:
+    ten a quarter for a full share, and half as much again at most."""
+    size, paid = economies(), iter_payments(row)
+    wealth = math.fsum(size[tag] for tag in (row["founder"], *listed(row)))
+    known = {nation["tag"]: build_nations.nation_techs(nation) for group in build_nations.GROUPS for nation in build_nations.read_rows("nations", group)}
+    return {tag: int(ITER_PAID * 4) * math.floor(10 * min(1.5, pounds / (ITER_BILL * ITER_PAID) * wealth / size[tag]) + 0.5)
+            for tag, pounds in paid.items() if "directed_energy_defenses" in known[tag] and "fusion_power" not in known[tag]}
+
+
+def reached_together(row: dict[str, str]) -> list[str]:
+    if row["purpose"] != "space":
+        return []
+    lines = []
+    for milestone in AGENCY_MILESTONES:
+        lines += [f"\t\tc:{tag} ?= {{ set_variable = {{ name = te_io_saq_{milestone} value = {part} }} }}" for tag, part in agency_parts(row).items()]
+        lines.append(f"\t\tscope:te_io_o = {{ te_io_sa_start_milestone = {{ M = {milestone} }} }}")
+    return lines
 
 
 def rules(row: dict[str, str]) -> list[str]:
@@ -185,24 +269,27 @@ def founding(row: dict[str, str]) -> list[str]:
     """One organization. The first of its purposes names it, and the draft reads the others from the founder."""
     first, *others = (PURPOSES[purpose] for purpose in row["purpose"].split())
     marks = [f"te_io_pk_{number}" for number in others]
+    work = [f"\t\tset_variable = {{ name = te_io_jp_k value = {ITER_WORK} }}"] if row["purpose"] == "project" else []
     return [f"\t\tset_variable = {{ name = te_io_pk value = {first} }}", *(f"\t\tset_variable = {{ name = {mark} value = 1 }}" for mark in marks),
-            "\t\tset_variable = { name = te_io_pb value = 6 }", "\t\tte_io_draft = yes",
-            *(f"\t\tremove_variable = {mark}" for mark in ("te_io_pk", *marks, "te_io_pb")),
+            "\t\tset_variable = { name = te_io_pb value = 6 }", *work, "\t\tte_io_draft = yes",
+            *(f"\t\tremove_variable = {mark}" for mark in ("te_io_pk", *marks, "te_io_pb", *(["te_io_jp_k"] if work else []))),
             f"\t\tset_variable = te_modern_start_sat_in_{row['code']}", "\t\tscope:te_io_o = {",
             f"\t\t\tset_variable = {{ name = te_io_nm value = {row['code']} }}", *(open_to_all() if row["members"] == "all" else for_a_list(row)),
             f"\t\t\tset_variable = {{ name = te_io_y0 value = {row['founded']} }}", *rules(row),
             *([f"\t\t\tset_variable = {{ name = te_io_rd value = {row['readiness']} }}"] if row["readiness"] else []),
-            *territory(row["territory"].split()), "\t\t}",
+            *territory(row["territory"].split()), *agency(row), *project(row), "\t\t}",
             *([f"\t\tte_modern_start_seat_everyone = {{ CODE = {row['code']} }}"] if row["members"] == "all" else []),
             *(f"\t\tc:{tag} ?= {{ te_modern_start_take_seat = {{ CODE = {row['code']} }} }}" for tag in listed(row)),
             *(f"\t\tc:{tag} ?= {{ te_modern_start_may_take_seat = yes }}" for tag in row["may_join"].split()),
             "\t\tte_io_activate = yes",
             *(f"\t\tc:{tag} ?= {{ te_io_seat_since = {{ WHO = c:{tag} YEAR = {year} }} }}" for tag, year in joined(row).items()),
-            *(f"\t\tte_io_duty_suspend = {{ BY = c:{by} WHO = c:{who} }}" for by, who in suspended(row))]
+            *(f"\t\tte_io_duty_suspend = {{ BY = c:{by} WHO = c:{who} }}" for by, who in suspended(row)),
+            *reached_together(row), *paid_in(row)]
 
 
 def for_a_list(row: dict[str, str]) -> list[str]:
-    return [f"\t\t\tset_variable = {{ name = te_io_sp value = {SEAT_INFLUENCE} }}",
+    """A seat in a space agency or a joint project takes no influence."""
+    return [*([] if row["purpose"] in ("space", "project") else [f"\t\t\tset_variable = {{ name = te_io_sp value = {SEAT_INFLUENCE} }}"]),
             f"\t\t\tadd_to_variable_list = {{ name = te_io_l target = c:{row['founder']} }}"]
 
 

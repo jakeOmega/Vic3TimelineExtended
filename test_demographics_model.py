@@ -180,14 +180,15 @@ class TestMortality(unittest.TestCase):
 
     def test_crowding_raises_infection_by_its_migration_penalty(self):
         # owner, 2026-10-10: a function of how crowded the state is, not a switch. Infection rises by the same share
-        # migration attraction falls (Inputs.crowding: 0.1 x migration_crowding's multiplier), with no ceiling since
-        # 2026-10-20 (owner: the old +50% was a guess; Ile-de-France's pull 1.008 doubles its infection)
+        # migration attraction falls (Inputs.crowding: 0.1 x migration_crowding's multiplier), and at most doubles (owner,
+        # 2027-01-01, #2172; 2026-10-20: the old +50% was a guess, Ile-de-France's pull 1.008 doubles its infection)
         def infection(**kw):
             return M.cause_multipliers(M.Inputs(sol=12, literacy=0.3, **kw))["infection"]
         plain = infection()
         self.assertAlmostEqual(infection(crowding=0.038) / plain, 1.038)
         self.assertAlmostEqual(infection(crowding=0.45) / plain, 1.45)
-        self.assertAlmostEqual(infection(crowding=1.45) / plain, 2.45)
+        self.assertAlmostEqual(infection(crowding=0.95) / plain, 1.95)
+        self.assertAlmostEqual(infection(crowding=1.45) / plain, 2.0)
         self.assertFalse(hasattr(P, "CROWDING_INFECTION_MAX"))
         # the Ministry of Urban Planning works through crowding itself (+10% tolerance a level), not as a gate
         ministry = {"institution_ministry_of_urban_planning": 3}

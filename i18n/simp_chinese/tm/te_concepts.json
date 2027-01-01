@@ -952,8 +952,8 @@
   "zh": "一项[concept_amendment]：对遗产征收赋税，向每个年轻成年人发放一笔资本，正如托马斯·潘恩在1797年所提议的。它自己征收这笔税，因此会取代遗产税。由于税收用于发放这笔资本，它使[concept_inheritance_concentration]的目标降低#v 20#!，幅度小于遗产税。"
  },
  "amendment_cb_dual_mandate_desc": {
-  "en": "An [concept_amendment] making the independent central bank answer for jobs as well as prices, as the Federal Reserve has since 1978. The bank moves to the $banking_dash_mon_mandate_dual$ 12 months after the act passes, and leans against booms and slumps as they come. On a convertible gold standard it defends the peg instead.",
-  "zh": "一项[concept_amendment]：让独立的央行既对就业负责，也对物价负责，正如联邦储备系统自1978年以来所做的那样。法案通过12个月后，央行转为$banking_dash_mon_mandate_dual$，并随时逆着繁荣与衰退的方向调节。在可兑换的金本位下，它转而捍卫挂钩。"
+  "en": "An [concept_amendment] making the independent central bank answer for jobs as well as prices, as the Federal Reserve has since 1977. The bank moves to the $banking_dash_mon_mandate_dual$ 12 months after the act passes, and leans against booms and slumps as they come. On a convertible gold standard it defends the peg instead.",
+  "zh": "一项[concept_amendment]：让独立的央行既对就业负责，也对物价负责，正如联邦储备系统自1977年以来所做的那样。法案通过12个月后，央行转为$banking_dash_mon_mandate_dual$，并随时逆着繁荣与衰退的方向调节。在可兑换的金本位下，它转而捍卫挂钩。"
  },
  "amendment_cb_inflation_targeting_desc": {
   "en": "An [concept_amendment] giving the independent central bank a narrow mandate: it answers for prices alone, as the Bundesbank did. The bank moves to $banking_dash_mon_mandate_inflation$ 12 months after the act passes, and lenders come to believe it more than any other rule. On a convertible gold standard it defends the peg instead.",

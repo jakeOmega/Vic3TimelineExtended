@@ -436,7 +436,8 @@ What holds an organization together and brings its members to each other's defen
 - **An embargo keeps two countries apart** (`te_io_embargoed`), for every purpose: no AI country asks in or is asked, a player's
   Apply button is shut, and a motion to admit lapses if one has begun. If it comes between two members, the one it was laid
   on wants to leave and the one that laid it doesn't, so sanctions don't empty a council. A player stays until voted out,
-  and a start's founding members are held. The UN's arms embargo is no such pact and doesn't count.
+  and a start's founding members are held. The UN's arms embargo is no such pact and doesn't count. The Red Cross and a joint
+  project that is research (the collider, the reactor) take no notice of embargoes (`te_io_heeds_embargoes`), as ITER kept Russia.
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
   stance of 0, and a member whose influence has run out counts 100 against each seat and is looked at first. One whose
   authority has run out proposes to share no more, and counts 60 against it.

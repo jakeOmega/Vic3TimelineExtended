@@ -20,3 +20,5 @@ The system is `docs/systems/mod_systems/loans_and_aid.md`. It is off (`te_ln_on`
 - **An aid treaty ends with its term.** After four years the treaty is gone and nobody's infamy or relations moved.
 - **A revolution on either side.** A borrower's winner still owes, and a lender's winner is still paid.
 - **The switch off again.** Load a save with a loan after setting `te_ln_on` back to `no`: the entry closes, nothing more is paid, and a month later no `te_ln_` variable is left on a country.
+- **An aid treaty drafted with no binding period pays.** Aid arrives each month and the treaty stays until somebody leaves (`binding_period > 0` in `te_ln_aid_month` is read from the engine's docs, not seen).
+- **A donor that breaks its aid treaty early** gains at least 5 infamy, and one whose term runs out gains none.

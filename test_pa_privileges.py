@@ -504,6 +504,51 @@ class ReadersTest(unittest.TestCase):
         self.assertIn("NOT = { var:te_pa_posture ?= 1 }",
                       flat(block("common/scripted_triggers/te_pa_actions_triggers.txt", "te_pa_sa_ai_target")))
 
+    def test_an_ai_government_grants_only_what_its_authority_covers(self):
+        # Modern Day, run 37: the United States granted 350 authority of privileges in a year and stood at -89
+        quarter = flat(block(PV_EFFECTS, "te_pa_pv_ai_quarter"))
+        for g in ("champ", "seat", "proc", "pat", "ovs"):
+            self.assertIn(f"te_pa_pv_ai_{g}_fit = yes }} te_pa_pv_ai_can_pay = {{ ID = {g} }}", quarter, g)
+        blocs = flat(block("common/scripted_effects/te_rb_effects.txt", "te_rb_pv_ai"))
+        for g in ("veto", "fis", "rco"):
+            self.assertIn(f"scope:te_pa_home = {{ te_pa_pv_ai_can_pay = {{ ID = {g} }} }}", blocs, g)
+        for g, name in (("trc", "truce"), ("inf", "inf")):
+            fits = flat(block("common/scripted_triggers/te_crim_triggers.txt", f"te_crim_pv_ai_{name}_fits"))
+            self.assertIn(f"te_pa_pv_ai_can_pay = {{ ID = {g} }}", fits, g)
+        # the need is the upkeep by the country's laws and the reserve; a truce keeps none back
+        for g in ("champ", "seat", "proc", "pat"):
+            self.assertEqual(flat(block(PV_VALUES, f"te_pa_pv_ai_need_{g}")),
+                             f"value = 1 add = modifier:country_pv_{g}_cost_mult min = te_pa_pv_law_floor "
+                             f"multiply = te_pa_gen_pv_{g}_up_auth add = te_pa_pv_ai_auth_reserve", g)
+        for g in ("ovs", "veto", "fis", "rco", "inf"):
+            self.assertEqual(flat(block(PV_VALUES, f"te_pa_pv_ai_need_{g}")),
+                             f"value = te_pa_gen_pv_{g}_up_auth add = te_pa_pv_ai_auth_reserve", g)
+        self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_ai_need_trc")), "value = te_pa_gen_pv_trc_up_auth")
+
+    def test_an_ai_government_long_short_of_authority_gives_up_its_newest(self):
+        self.assertIn("is_ai = yes } te_pa_pv_ai_shed = yes if =", flat(block(PV_EFFECTS, "te_pa_pv_ai_quarter")))
+        shed = flat(block(PV_EFFECTS, "te_pa_pv_ai_shed"))
+        self.assertIn("var:te_pa_pv_ai_short >= te_pa_pv_ai_short_quarters", shed)
+        self.assertIn("else = { te_pa_drop = { VAR = te_pa_pv_ai_short } }", shed)
+        # each ends by the verb the player's own button ends it by
+        sguis = flat(text("common/scripted_guis/te_pa_sguis.txt"))
+        for call, button in (("te_pa_pv_revoke = { ID = pat VAR = te_pa_pv_pat VERB = 492 }",) * 2,
+                             ("te_pa_pv_revoke = { ID = seat VAR = te_pa_pv_seat VERB = 486 }",) * 2,
+                             ("te_pa_pv_lift = { ID = ovs VAR = te_pa_pv_ovs VERB = 502 }",) * 2,
+                             ("te_pa_pv_proc_end = { VERB = 488 }",) * 2,
+                             ("te_pa_pv_revoke = { ID = champ VAR = te_pa_pv_champ VERB = 481 }",
+                              "te_pa_drop = { VAR = te_pa_pv_champ } te_pa_ledger_firm = { VERB = 481 }")):
+            self.assertIn(call, shed)
+            self.assertTrue(button in sguis, button)
+        # the walk, the newest and the branches cover the same five
+        held = ("champ", "seat", "proc", "ovs", "pat")
+        fit = flat(block(PV_TRIGGERS, "te_pa_pv_ai_shed_fit"))
+        newest = flat(block(PV_VALUES, "te_pa_pv_ai_newest"))
+        for g in held:
+            self.assertIn(f"has_variable = te_pa_pv_{g}", fit)
+            self.assertIn(f"min = var:te_pa_pv_{g}", newest)
+
+
 
 class UpkeepTest(unittest.TestCase):
     def test_the_four_modifiers_carry_unit_values(self):
