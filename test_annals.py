@@ -68,8 +68,8 @@ class AnnalsTest(unittest.TestCase):
         """So that Britain, asked about peanuts in 1947, isn't asked again by the general event."""
         general = set(re.findall(r"IDEA = (\w+)", self.mods[0][1]["common/on_actions"]))
         dated = set(re.findall(r"IDEA = (\w+)", self.mods[1][1]["common/on_actions"]))
-        self.assertEqual({"childless", "burden", "clergy", "groundnuts"}, general)
-        self.assertLess(general, dated)
+        self.assertLess({"childless", "burden", "clergy", "groundnuts"}, general)
+        self.assertEqual({"childless", "burden", "clergy", "groundnuts"}, general & dated)
 
     def test_every_event_has_a_picture_a_default_and_real_choices(self):
         for name, body in self.events.items():

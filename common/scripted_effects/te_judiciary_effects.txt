@@ -62,6 +62,31 @@ te_jud_gain = {
 	}
 }
 
+# Country scope: its first score, once. From the monthly pulse and a game's first days (te_first_days_events.txt).
+te_jud_seed = {
+	if = {
+		limit = {
+			has_global_variable = te_jud_world_seeded
+			NOT = { has_variable = te_jud_seeded }
+			NOT = { is_revolutionary = yes }
+			# Every country holds a court law, so a ceiling of 0 means the
+			# laws' modifier sums aren't in place yet: the 30-day pulse can
+			# fall on 1 January.
+			te_jud_ceiling > 0
+		}
+		# An unset score starts at half the ceiling (spec § 5); history sets some
+		# first.
+		if = {
+			limit = { NOT = { has_variable = te_judicial_independence } }
+			set_variable = {
+				name = te_judicial_independence
+				value = te_jud_seed_value
+			}
+		}
+		set_variable = te_jud_seeded
+	}
+}
+
 # ROOT the country (te_jud_monthly, on_monthly_pulse_country). The ONLY
 # writer of the four scaled modifiers. Their multiplier variables are kept,
 # never removed: the engine re-reads them.

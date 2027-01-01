@@ -1,0 +1,47 @@
+﻿# A game's first days (docs/systems/mod_systems/first_days.md). Hidden, no loc. ROOT is the country.
+# Raised by te_first_days_opening (common/on_actions/te_first_days_on_actions.txt). Every step asks for itself
+# whether it is still wanted, so firing one again from the console does no harm.
+namespace = te_first_days
+
+# The first day, a player's country.
+te_first_days.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_first_days_player = yes
+	}
+}
+
+# Two days in, every country: the laws' modifier sums read.
+te_first_days.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_first_days_world = yes
+		te_first_days_country = yes
+		if = {
+			limit = { is_player = yes }
+			te_first_days_player = yes
+		}
+	}
+}
+
+# Ten days in, every country: a weekly budget has run, and a start whose living standards were late has them.
+te_first_days.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_first_days_world = yes
+		te_first_days_late_world = yes
+		te_first_days_country = yes
+		te_first_days_funds = yes
+		if = {
+			limit = { is_player = yes }
+			te_first_days_player = yes
+			te_first_days_late_player = yes
+		}
+	}
+}

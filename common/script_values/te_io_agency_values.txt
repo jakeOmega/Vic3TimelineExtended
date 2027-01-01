@@ -169,8 +169,28 @@ te_io_sa_check_ratio = {
 }
 
 # ---- who pays what ------------------------------------------------------------------
-# What a member chose: 0 nothing, 1 its share, 2 double. The host pays at least its share, and an AI pays its share while it has
-# money. Scope: country.
+# How much of its share an AI's debt leaves it: all of it in surplus or owing under half its credit limit (sr_ai_space_debt_line), less in
+# proportion from there, and nothing at the limit or in default. Not by its gold: half the countries of 2026 have none and can pay.
+# Also for a joint project (te_io_jp_level), the Red Cross's appeals (te_io_rc_giving) and a league's campaigns (te_io_op_cost). Scope: country.
+te_io_sa_means = {
+	value = 0
+	if = {
+		limit = { sr_ai_space_budget_in_trouble = no }
+		value = 1
+		if = {
+			limit = { net_fixed_income < 0 }
+			subtract = scaled_debt
+			divide = {
+				value = 1
+				subtract = sr_ai_space_debt_line
+			}
+			min = 0
+			max = 1
+		}
+	}
+}
+# What a member chose: 0 nothing, 1 its share, 2 double. The host pays at least its share, and an AI what its debt leaves of its share.
+# Scope: country.
 te_io_sa_level = {
 	value = 1
 	if = {
@@ -179,10 +199,7 @@ te_io_sa_level = {
 	}
 	else_if = {
 		limit = { is_player = no }
-		if = {
-			limit = { gold_reserves <= 0 }
-			value = 0
-		}
+		value = te_io_sa_means
 	}
 	else_if = {
 		limit = { has_variable = te_io_sal }
@@ -281,6 +298,73 @@ te_io_sa_weight = {
 		min = 0.01
 	}
 	min = 1
+}
+# On a start's first day many countries' GDP still reads 0 (15 of 23 members on 2 January 2026). One's size is then its people at what a head
+# of the other members makes; with none to go by, its people alone. In thousands (te_io_sa_start_milestone).
+# Scope: organization, saved as te_io_o.
+te_io_sa_head = {
+	value = 1
+	if = {
+		limit = {
+			any_in_list = {
+				variable = te_io_m
+				te_io_brought = no
+				gdp > 0
+			}
+		}
+		value = 0
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				te_io_brought = no
+				gdp > 0
+			}
+			add = {
+				value = gdp
+				divide = 1000
+			}
+		}
+		divide = {
+			value = 0
+			every_in_list = {
+				variable = te_io_m
+				limit = {
+					te_io_brought = no
+					gdp > 0
+				}
+				add = {
+					value = total_population
+					divide = 1000
+				}
+			}
+			min = 1
+		}
+	}
+}
+# Scope: a member, with scope:te_io_o.
+te_io_sa_size = {
+	value = gdp
+	divide = 1000
+	if = {
+		limit = { gdp <= 0 }
+		value = total_population
+		divide = 1000
+		multiply = scope:te_io_o.te_io_sa_head
+	}
+}
+te_io_sa_start_part = {
+	value = te_io_sa_size
+	divide = {
+		value = 0
+		scope:te_io_o = {
+			every_in_list = {
+				variable = te_io_m
+				limit = { te_io_brought = no }
+				add = te_io_sa_size
+			}
+		}
+		min = 0.01
+	}
 }
 # The host's own part, for the AI's mission budget (sr_ai_mission_budget_values.txt): all of it without an agency. Scope: country.
 te_io_sa_own_part = {

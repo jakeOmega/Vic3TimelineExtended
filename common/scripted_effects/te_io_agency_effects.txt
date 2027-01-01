@@ -750,13 +750,7 @@ te_io_sa_start_milestone = {
 		set_variable = { name = sr_completed_$M$ value = yes }
 		if = {
 			limit = { NOT = { has_variable = te_io_saq_$M$ } }
-			set_variable = {
-				name = te_io_saq_$M$
-				value = {
-					value = 1
-					divide = te_io_sa_weight
-				}
-			}
+			set_variable = { name = te_io_saq_$M$ value = te_io_sa_start_part }
 		}
 		set_variable = {
 			name = te_io_sax_$M$
