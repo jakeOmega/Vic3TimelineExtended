@@ -58,6 +58,11 @@ te_modern_start_forces_setup = {
 	te_modern_start_missile_field = { TAG = CHI STATE = DZUNGARIA LEVELS = 1 }
 	te_modern_start_missile_field = { TAG = CHI STATE = GANSU LEVELS = 1 }
 	te_modern_start_missile_field = { TAG = NKO STATE = PYONGYANG LEVELS = 1 }
+	# What they hold, which the main mod first adds up a week later: until then the silos would not count among what survives a first strike
+	c:USA ?= { set_variable = { name = nd_mf_cap value = 10 } }
+	c:RUS ?= { set_variable = { name = nd_mf_cap value = 10 } }
+	c:CHI ?= { set_variable = { name = nd_mf_cap value = 20 } }
+	c:NKO ?= { set_variable = { name = nd_mf_cap value = 10 } }
 	# Warheads that no missile field holds, for zz_te_modern_start_forces_values.txt. North Korea's field holds all it has
 	c:USA ?= { set_variable = { name = te_modern_start_unfielded value = 113 } }
 	c:RUS ?= { set_variable = { name = te_modern_start_unfielded value = 137 } }
@@ -100,7 +105,10 @@ te_modern_start_arsenal = {
 		set_variable = { name = nd_readiness_transition value = 0 }
 		set_variable = { name = nd_hardening value = $HARDENING$ }
 		set_variable = { name = nd_reliability value = $RELIABILITY$ }
-		add_modifier = { name = nuclear_power }
+		if = {
+			limit = { has_game_rule = nuclear_weapons_enabled }
+			add_modifier = { name = nuclear_power }
+		}
 	}
 }
 
@@ -131,15 +139,18 @@ te_modern_start_plutonium = {
 te_modern_start_forces_opening = {
 	debug_log = "TE_MODERN_START opening forces"
 	# The Works that keep the nine arsenals: Savannah River, Mayak, Sellafield, Marcoule, Jiuquan, Trombay, Dimona, Khushab, Yongbyon
-	te_modern_start_plutonium = { TAG = USA STATE = SOUTH_CAROLINA PM = pm_te_automated_reprocessing STORE = 0.3 }
-	te_modern_start_plutonium = { TAG = RUS STATE = CHELYABINSK PM = pm_te_automated_reprocessing STORE = 0.3 }
-	te_modern_start_plutonium = { TAG = GBR STATE = LANCASHIRE PM = pm_te_automated_reprocessing STORE = 0.3 }
-	te_modern_start_plutonium = { TAG = FRA STATE = LANGUEDOC PM = pm_te_automated_reprocessing STORE = 0.3 }
-	te_modern_start_plutonium = { TAG = CHI STATE = GANSU PM = pm_te_automated_reprocessing STORE = 0.3 }
-	te_modern_start_plutonium = { TAG = BHT STATE = BOMBAY PM = pm_te_production_piles STORE = 0.9 }
-	te_modern_start_plutonium = { TAG = ISR STATE = PALESTINE PM = pm_te_production_piles STORE = 0.9 }
-	te_modern_start_plutonium = { TAG = PAK STATE = PUNJAB PM = pm_te_production_piles STORE = 0.9 }
-	te_modern_start_plutonium = { TAG = NKO STATE = PYONGYANG PM = pm_te_production_piles STORE = 0.9 }
+	if = {
+		limit = { has_game_rule = nuclear_weapons_enabled }
+		te_modern_start_plutonium = { TAG = USA STATE = SOUTH_CAROLINA PM = pm_te_automated_reprocessing STORE = 0.3 }
+		te_modern_start_plutonium = { TAG = RUS STATE = CHELYABINSK PM = pm_te_automated_reprocessing STORE = 0.3 }
+		te_modern_start_plutonium = { TAG = GBR STATE = LANCASHIRE PM = pm_te_automated_reprocessing STORE = 0.3 }
+		te_modern_start_plutonium = { TAG = FRA STATE = LANGUEDOC PM = pm_te_automated_reprocessing STORE = 0.3 }
+		te_modern_start_plutonium = { TAG = CHI STATE = GANSU PM = pm_te_automated_reprocessing STORE = 0.3 }
+		te_modern_start_plutonium = { TAG = BHT STATE = BOMBAY PM = pm_te_production_piles STORE = 0.9 }
+		te_modern_start_plutonium = { TAG = ISR STATE = PALESTINE PM = pm_te_production_piles STORE = 0.9 }
+		te_modern_start_plutonium = { TAG = PAK STATE = PUNJAB PM = pm_te_production_piles STORE = 0.9 }
+		te_modern_start_plutonium = { TAG = NKO STATE = PYONGYANG PM = pm_te_production_piles STORE = 0.9 }
+	}
 	# As safe from a first strike as their silos, submarines and shelters can make them
 	every_country = {
 		limit = { has_variable = te_modern_start_arsenal }
@@ -155,6 +166,10 @@ te_modern_start_forces_opening = {
 		set_variable = { name = nd_doctrine_months value = 0 }
 	}
 	if = {
+		limit = { NOT = { has_game_rule = nuclear_weapons_enabled } }
+		debug_log = "TE_MODERN_START forces: the Nuclear Weapons rule is off"
+	}
+	else_if = {
 		limit = {
 			c:USA ?= { var:nuclear_weapon_stockpile = 123 has_modifier = nuclear_power }
 			c:RUS ?= { var:nuclear_weapon_stockpile = 147 has_modifier = nuclear_power }
@@ -369,6 +384,10 @@ te_modern_start_forces_check = {
 		debug_log = "TE_SELF_CHECK BROKEN modern_start_nuclear_nine (an AI country beyond the nine has warheads, missiles or a funded program)"
 	}
 	if = {
+		limit = { NOT = { has_game_rule = nuclear_weapons_enabled } }
+		debug_log = "TE_MODERN_START forces: no missile fields, the Nuclear Weapons rule is off"
+	}
+	else_if = {
 		limit = {
 			c:USA ?= { nd_mf_capacity = 10 }
 			c:RUS ?= { nd_mf_capacity = 10 }
