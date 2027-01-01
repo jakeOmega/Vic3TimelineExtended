@@ -153,11 +153,27 @@ gm_com_grandeur_to_go = {
 	}
 }
 
-# The levels the grandeur still missing takes at today's world-wealth rate
-# (sites spec 2026-10-18 §3.2, Plan B), rounded up, at most 100 a press: one
-# `while` should queue no more.
+# What the levels already finished on construction sites will add once they are
+# dedicated as the opportunity asks. Only dedicated monuments are progress, so
+# without this Raise It queued a site's finished levels a second time.
+gm_com_sites_grandeur = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			gm_state_has_site = yes
+			gm_state_ceremony_offers_opportunity = yes
+		}
+		add = gm_state_site_grandeur_now
+	}
+}
+
+# The levels still to build: the grandeur missing, less what the sites' finished
+# levels will add, at today's world-wealth rate (sites spec 2026-10-18 §3.2,
+# Plan B), rounded up, at most 100 a press: one `while` should queue no more.
 gm_com_levels_to_go = {
 	value = gm_com_grandeur_to_go
+	subtract = gm_com_sites_grandeur
+	min = 0
 	divide = gm_world_rate_value
 	ceiling = yes
 	max = 100
@@ -402,6 +418,72 @@ gm_disp_com_historical = {
 			has_variable = gm_com_source
 			var:gm_com_source = flag:historical
 		}
+		value = 1
+	}
+}
+
+# ---- Dedicate When Ready, Build Missing Levels (gm_com_monthly) -----------------------
+# State scope. The grandeur this site would be dedicated with today: what is
+# counted and the levels finished since, at today's rate, as
+# gm_state_count_site_levels will count them at the dedication.
+gm_state_site_grandeur_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = gm_site_counted
+			has_variable = gm_site_grandeur
+		}
+		value = var:gm_site_grandeur
+		if = {
+			limit = { gm_state_site_level > var:gm_site_counted }
+			add = {
+				value = gm_state_site_level
+				subtract = var:gm_site_counted
+				multiply = gm_world_rate_value
+			}
+		}
+		else_if = {
+			limit = { gm_state_site_level < var:gm_site_counted }
+			multiply = gm_state_site_level
+			divide = var:gm_site_counted
+		}
+	}
+	else = {
+		value = gm_state_site_level
+		multiply = gm_world_rate_value
+	}
+}
+
+# State scope. The grandeur the opportunity would still miss once this site is
+# dedicated; 0 when it completes it.
+gm_state_com_site_short = {
+	value = 0
+	owner = { add = gm_com_grandeur_to_go }
+	subtract = gm_state_site_grandeur_now
+	min = 0
+}
+
+# The levels that takes at today's rate, as gm_com_levels_to_go.
+gm_state_com_site_levels_short = {
+	value = gm_state_com_site_short
+	divide = gm_world_rate_value
+	ceiling = yes
+	max = 100
+}
+
+# 1 while the choice is on, for its checkbox.
+gm_disp_com_auto_dedicate = {
+	value = 0
+	if = {
+		limit = { has_variable = gm_com_auto_dedicate }
+		value = 1
+	}
+}
+
+gm_disp_com_auto_build = {
+	value = 0
+	if = {
+		limit = { has_variable = gm_com_auto_build }
 		value = 1
 	}
 }

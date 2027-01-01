@@ -2424,6 +2424,49 @@ types grand_monuments_widget_types
 							blockoverride "policy_text" { text = "gm_button_com_let_pass" }
 						}
 					}
+
+					# The two standing choices, vanilla's checkbox as on the Seabed
+					# tab (te_seabed_widgets.gui). Each hover is what the click does.
+					widget = {
+						size = { 480 30 }
+
+						button_checkbox_label = {
+							parentanchor = center
+							datacontext = "[GetScriptedGui('gm_com_auto_dedicate_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+
+							blockoverride "checkbox" {
+								checked = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_com_auto_dedicate'), '(CFixedPoint)0' )]"
+							}
+							blockoverride "text" {
+								text = "gm_je_com_auto_dedicate"
+								max_width = 440
+								using = gm_fontsize_row
+							}
+						}
+					}
+					widget = {
+						size = { 480 30 }
+
+						button_checkbox_label = {
+							parentanchor = center
+							datacontext = "[GetScriptedGui('gm_com_auto_build_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+
+							blockoverride "checkbox" {
+								checked = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_com_auto_build'), '(CFixedPoint)0' )]"
+							}
+							blockoverride "text" {
+								text = "gm_je_com_auto_build"
+								max_width = 440
+								using = gm_fontsize_row
+							}
+						}
+					}
 				}
 			}
 		}

@@ -1,0 +1,70 @@
+{
+ "te_ls_comecon.1.a": {
+  "en": "Found the council. They get their one vote each.",
+  "zh": "建立委员会。让他们一人一票。"
+ },
+ "te_ls_comecon.1.b": {
+  "en": "We will go on seeing them one at a time.",
+  "zh": "我们继续一个一个地见。"
+ },
+ "te_ls_comecon.1.d": {
+  "en": "Our friends in Eastern Europe each trade with us by a treaty of their own, and very little with one another. Their delegates are in Moscow this week and ask for something more regular. We could found a council for mutual economic assistance with them. Each country would have one vote, and nothing would be decided without all of them. The other way is to go on as we have, and to name our price to each capital separately.",
+  "zh": "我们在东欧的朋友各自凭一项条约与我们做生意，彼此之间却很少往来。他们的代表本周在莫斯科，要求一种更常规的办法。我们可以同他们一起建立一个经济互助委员会。每国一票，未经全体同意什么也不能决定。另一条路是照老样子办，向各国首都分别开价。"
+ },
+ "te_ls_comecon.1.f": {
+  "en": "To the housekeeper of the fourth floor.\\n\\nThe delegations keep their rooms until Saturday. The Bulgarian comrades have asked for a second lamp, because they are copying tables at night. The Hungarian adding machine is to be plugged in at the end of the corridor and nowhere else, since it put out the lights on Tuesday. Tea at eleven and at four, for thirty. There is a crate of Romanian apples in the linen room, a present. Please give them out evenly and write down who has had some.",
+  "zh": "致四楼管理员。\\n\\n各代表团的房间保留到星期六。保加利亚同志要求再添一盏灯，因为他们夜里抄表格。匈牙利的加法机只能插在走廊尽头，不得插在别处，星期二它把电灯弄灭了。十一点和四点供茶，三十人份。布草间里有一箱罗马尼亚苹果，是礼物。请平均分发，并记下谁领过。"
+ },
+ "te_ls_comecon.1.t": {
+  "en": "One Vote for Each",
+  "zh": "一国一票"
+ },
+ "te_ls_comecon_deals_tt": {
+  "en": "Within two months we exchange [Concept('concept_trade_privilege','$concept_trade_privileges$')] with each independent member for ten years. They cost neither side any influence.",
+  "zh": "两个月内，我们与每个独立成员互换为期十年的[Concept('concept_trade_privilege','$concept_trade_privileges|q$')]。双方都不花费任何影响力。"
+ },
+ "te_ls_comecon_founded_tt": {
+  "en": "We found Comecon, an international organization for trade, with our Communist friends among Bulgaria, Czechoslovakia, Hungary, Poland and Romania. A seat costs each member 25 [concept_influence] and raises its [concept_trade_advantage] and trade capacity with every country. Albania may join from February 1949 and East Germany from September 1950.",
+  "zh": "我们与保加利亚、捷克斯洛伐克、匈牙利、波兰和罗马尼亚中的共产党友邦共同建立经互会，一个贸易方面的国际组织。每个成员的席位花费25[concept_influence]，并提高其对所有国家的[concept_trade_advantage]和贸易容量。阿尔巴尼亚可从1949年2月起加入，东德可从1950年9月起加入。"
+ },
+ "te_ls_comecon_influence": {
+  "en": "Comecon Trade Agreements",
+  "zh": "经互会贸易协定"
+ },
+ "te_ls_comecon_influence_desc": {
+  "en": "The influence that our trade agreements inside Comecon take, returned to us.",
+  "zh": "返还给我们的、经互会内部贸易协定所占用的影响力。"
+ },
+ "te_ls_comecon_none_tt": {
+  "en": "We found no council. Bulgaria, Czechoslovakia, Hungary, Poland and Romania resent it, where they are our Communist friends.",
+  "zh": "我们不建立任何委员会。保加利亚、捷克斯洛伐克、匈牙利、波兰和罗马尼亚中作为我们共产党友邦的国家对此不满。"
+ },
+ "te_ls_comecon_own_prices": {
+  "en": "Prices Set in Moscow",
+  "zh": "莫斯科定价"
+ },
+ "te_ls_comecon_own_prices_desc": {
+  "en": "We name the price of Polish coal and Romanian oil to each government alone, and no other government hears it from us.",
+  "zh": "波兰煤炭和罗马尼亚石油的价格，我们分别向各国政府单独开出，别国政府从我们这里听不到。"
+ },
+ "te_ls_comecon_treaty": {
+  "en": "Comecon Trade Agreement",
+  "zh": "经互会贸易协定"
+ },
+ "te_ls_north_contract": {
+  "en": "Soviet-Korean Supply Contract",
+  "zh": "苏朝供应合同"
+ },
+ "te_ls_north_contracts": {
+  "en": "Contracts with the Soviet Union",
+  "zh": "与苏联的合同"
+ },
+ "te_ls_north_contracts_desc": {
+  "en": "We sell the Soviet Union what our mines, forests and farms make beyond our own needs. This is the influence that the contracts take, returned to us.",
+  "zh": "我们把矿山、森林和农场所产超出自身需要的部分卖给苏联。这是返还给我们的、合同所占用的影响力。"
+ },
+ "te_ls_north_sells_tt": {
+  "en": "We have left the Soviet [concept_market]. From next week we sell the Soviet Union, by treaty and overland, the ore, coal, timber, fish and other raw goods that we can't use.",
+  "zh": "我们已退出苏联的[concept_market]。从下周起，我们依条约经陆路向苏联出售自己用不了的矿石、煤炭、木材、鱼类和其他原料。"
+ }
+}

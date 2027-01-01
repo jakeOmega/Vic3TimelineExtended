@@ -1,0 +1,1166 @@
+{
+ "FAR": {
+  "en": "Faroe Islands",
+  "ko": "페로 제도"
+ },
+ "FAR_ADJ": {
+  "en": "Faroese",
+  "ko": "페로"
+ },
+ "te_annals46.1.a": {
+  "en": "Two rolls where the settlers want them, one elsewhere.",
+  "ko": "정착민이 원하는 곳은 둘로, 다른 곳은 하나로 한다."
+ },
+ "te_annals46.1.b": {
+  "en": "One roll everywhere. They are all citizens.",
+  "ko": "어디서나 하나로 한다. 모두가 시민이다."
+ },
+ "te_annals46.1.c": {
+  "en": "Settle nothing before the next election.",
+  "ko": "다음 선거 전까지는 아무것도 정하지 않는다."
+ },
+ "te_annals46.1.d": {
+  "en": "The people of the overseas territories are French citizens now, and we must decide how they vote. In West Africa and Togo all the voters will share one roll. In Equatorial Africa, Cameroon and Madagascar the settlers want a roll of their own. A few thousand people under French civil law would choose some of the deputies there, and everyone else would share the rest. The African deputies in Paris want one roll everywhere.",
+  "ko": "해외 영토의 주민은 이제 프랑스 시민이며, 우리는 이들이 어떻게 투표할지 정해야 한다. 서아프리카와 토고에서는 모든 유권자가 하나의 선거인단에 속한다. 적도 아프리카, 카메룬, 마다가스카르에서는 정착민들이 자기들만의 선거인단을 원한다. 그러면 프랑스 민법의 적용을 받는 수천 명이 그곳 의원의 일부를 뽑고, 나머지 모두가 남은 의석을 나누게 된다. 파리의 아프리카인 의원들은 어디서나 단일 선거인단을 원한다."
+ },
+ "te_annals46.1.f": {
+  "en": "To the officers in charge of polling in Chad, a draft instruction.\\nTwo boxes will stand on the table. The first is for voters of the first roll and the second is for voters of the second. No paper may pass from one to the other, and a paper found in the wrong box is void. The first roll has 835 names and elects ten members of the council. The second has 27,919 names and elects twenty. An officer who is asked about this should answer that the rolls are laid down by law.",
+  "ko": "차드의 투표 담당 관리들에게 보내는 지침 초안.\\n탁자 위에 투표함 두 개를 놓는다. 첫째는 제1선거인단 유권자용이고 둘째는 제2선거인단용이다. 어떤 투표용지도 한쪽에서 다른 쪽으로 넘어갈 수 없으며, 잘못된 함에서 나온 용지는 무효다. 제1선거인단은 835명이며 평의원 10명을 뽑는다. 제2선거인단은 27,919명이며 20명을 뽑는다. 이에 관한 질문을 받은 관리는 선거인단은 법률로 정해져 있다고 답할 것."
+ },
+ "te_annals46.1.t": {
+  "en": "One Roll or Two",
+  "ko": "선거인단은 하나인가 둘인가"
+ },
+ "te_annals46.10.a": {
+  "en": "Let the minister go, and the scheme with him.",
+  "ko": "장관을 내보내고, 계획도 함께 접는다."
+ },
+ "te_annals46.10.b": {
+  "en": "Pass it as he wrote it, and answer the bishops.",
+  "ko": "장관이 쓴 대로 통과시키고, 주교들에게 답한다."
+ },
+ "te_annals46.10.c": {
+  "en": "Keep the scheme, with a test of means.",
+  "ko": "계획은 살리되 자산 조사를 붙인다."
+ },
+ "te_annals46.10.d": {
+  "en": "The Minister for Health, a young doctor, wants free care for every mother and for every child under sixteen, whatever the family earns. The bishops have written to the Taoiseach. They hold that the state may help those who can't pay and should leave the rest to their families, and they worry about what a public doctor might tell a mother. The doctors worry about their fees. Most of the cabinet would let the minister go. A test of means would bring the bishops around.",
+  "ko": "젊은 의사인 보건장관은 가족의 벌이와 상관없이 모든 어머니와 16세 미만의 모든 아이에게 무상 진료를 제공하려 한다. 주교들은 티셔흐에게 편지를 보냈다. 국가는 돈을 낼 수 없는 사람은 도울 수 있되 나머지는 가족에게 맡겨야 한다는 것이 그들의 생각이며, 공직 의사가 어머니에게 무슨 말을 할지도 걱정한다. 의사들은 진료비를 걱정한다. 내각 대부분은 장관이 물러나도 내버려 둘 것이다. 자산 조사를 붙이면 주교들의 마음을 돌릴 수 있다."
+ },
+ "te_annals46.10.f": {
+  "en": "Remarks on the church steps after Mass.\\n\\\"Free for everybody. Even the Hanlons, with the two motorcars.\\\"\\n\\\"My first was born in the kitchen, with the pump frozen.\\\"\\n\\\"His Lordship knows more about it than I do. I have only had the seven.\\\"\\n\\\"I paid the doctor four pounds, and he came when it was over.\\\"\\n\\\"They should ask the midwife. She has been in all our kitchens.\\\"",
+  "ko": "미사 뒤 성당 계단에서 오간 말.\\n\\\"누구나 공짜라니. 자동차가 두 대인 핸런네까지.\\\"\\n\\\"첫애는 부엌에서 낳았어요. 펌프가 얼어붙은 채로.\\\"\\n\\\"그건 주교님이 저보다 잘 아시겠지요. 저야 일곱 번밖에 안 겪었으니.\\\"\\n\\\"의사한테 4파운드를 냈는데, 다 끝난 다음에 오더라고.\\\"\\n\\\"산파한테 물어봐야지. 우리 부엌마다 다 들어가 본 사람인데.\\\""
+ },
+ "te_annals46.10.t": {
+  "en": "The Bishops and the Doctor",
+  "ko": "주교들과 의사"
+ },
+ "te_annals46.11.a": {
+  "en": "Clear all of it, and start this year.",
+  "ko": "전부 개간하고, 올해 시작한다."
+ },
+ "te_annals46.11.b": {
+  "en": "One farm first. Then we shall see.",
+  "ko": "우선 농장 하나. 그다음은 두고 보자."
+ },
+ "te_annals46.11.c": {
+  "en": "Lend the money to Tanganyika's own farmers.",
+  "ko": "탕가니카의 농민들에게 돈을 빌려준다."
+ },
+ "te_annals46.11.d": {
+  "en": "Fats are still rationed, and housewives are tired of it. A plan on the cabinet table would clear three million acres of bush in Tanganyika, plant them with peanuts and ship the oil home. It would take about 25 million pounds and as many war-surplus tractors as we can find. The mission that drew it up was in Africa for nine weeks. Some of the officers in Tanganyika would begin with a single farm. Others would lend the money to the people who farm there already.",
+  "ko": "지방은 아직도 배급제이고, 주부들은 진저리를 낸다. 내각 탁자에 올라온 계획은 탕가니카의 덤불 300만 에이커를 개간해 땅콩을 심고 기름을 본국으로 실어 오자는 것이다. 여기에는 약 2,500만 파운드와, 구할 수 있는 만큼의 전쟁 잉여 트랙터가 필요하다. 계획을 짠 조사단은 아프리카에 9주 머물렀다. 탕가니카의 일부 관리들은 농장 하나로 시작하려 한다. 다른 이들은 이미 그곳에서 농사짓는 사람들에게 돈을 빌려주려 한다."
+ },
+ "te_annals46.11.f": {
+  "en": "Men wanted for East Africa.\\nDrivers, fitters and foremen are needed for two years to clear land for the groundnut scheme. Former tank crews are welcome, as some of the tractors used to be tanks. There will be tents until the houses are built. Water comes by road. The beer has not arrived, but it has left Mombasa. Applicants should say whether they have seen a groundnut growing. It is not a condition of employment.",
+  "ko": "동아프리카에서 일할 사람 구함.\\n땅콩 계획을 위한 개간에 2년간 일할 운전수, 정비공, 작업반장이 필요함. 트랙터 가운데 일부는 전차였으므로 전차병 출신 환영. 주택이 지어질 때까지는 천막 생활. 물은 육로로 공급. 맥주는 아직 도착하지 않았으나 몸바사는 떠났음. 지원자는 땅콩이 자라는 것을 본 적이 있는지 밝힐 것. 채용 조건은 아님."
+ },
+ "te_annals46.11.t": {
+  "en": "Three Million Acres of Peanuts",
+  "ko": "300만 에이커의 땅콩"
+ },
+ "te_annals46.12.a": {
+  "en": "Write it off, and say so in the House.",
+  "ko": "손실로 처리하고, 하원에 그렇게 말한다."
+ },
+ "te_annals46.12.b": {
+  "en": "One more try, with more money.",
+  "ko": "돈을 더 들여 한 번 더 해 본다."
+ },
+ "te_annals46.12.c": {
+  "en": "Stop, and leave the cleared land to local farmers.",
+  "ko": "중단하고, 개간한 땅은 현지 농민에게 맡긴다."
+ },
+ "te_annals46.12.d": {
+  "en": "The groundnut scheme has used up more than 36 million pounds. Three million acres were to be cleared in Tanganyika, and not one in ten has been. The soil sets hard when the rains stop, and it wore the plows away. Most of the surplus tractors broke down in their first year. All the harvests together come to less than the seed we sent out. The minister has to tell the House of Commons something.",
+  "ko": "땅콩 계획은 3,600만 파운드 넘게 써 버렸다. 탕가니카에서 300만 에이커를 개간할 예정이었으나, 10분의 1도 개간하지 못했다. 흙은 비가 그치면 단단하게 굳어 쟁기를 닳아 없앴다. 잉여 트랙터는 대부분 첫해에 고장 났다. 수확을 모두 합쳐도 우리가 실어 보낸 종자보다 적다. 장관은 하원에 무언가 말해야 한다."
+ },
+ "te_annals46.12.f": {
+  "en": "\\\"I drove a tank from Normandy to the Elbe, and then they gave me a tractor that had been one. You lean on a baobab with it and nothing happens, and then it all goes at once, and there are bees in it. The bees were the worst. In the wet the ground is soup, and in the dry it rings when you hit it. I kept one nut from the first harvest. My mother has it on the mantelpiece in an egg cup.\\\"",
+  "ko": "\\\"노르망디에서 엘베강까지 전차를 몰았는데, 그러고 나니 전차였던 트랙터를 줍디다. 바오바브나무를 밀어도 꿈쩍 않다가 한꺼번에 넘어가는데, 그 안에 벌이 들어 있어요. 벌이 제일 고약했지요. 우기에는 땅이 죽이고, 건기에는 치면 쨍 소리가 나요. 첫 수확에서 땅콩 한 알을 챙겼습니다. 어머니가 달걀 컵에 담아 벽난로 선반에 올려놓으셨지요.\\\""
+ },
+ "te_annals46.12.t": {
+  "en": "Thirty-Six Million Pounds",
+  "ko": "3,600만 파운드"
+ },
+ "te_annals46.13.a": {
+  "en": "Strike out the penalty. Let them call in Arabic.",
+  "ko": "처벌 조항을 없앤다. 아랍어로 부르게 하라."
+ },
+ "te_annals46.13.b": {
+  "en": "It stays in Turkish, and the penalty stays too.",
+  "ko": "튀르키예어를 유지하고, 처벌도 그대로 둔다."
+ },
+ "te_annals46.13.c": {
+  "en": "Keep the law, and tell the police to be deaf.",
+  "ko": "법은 두되, 경찰에게는 못 들은 척하라고 한다."
+ },
+ "te_annals46.13.d": {
+  "en": "Since 1932 the call to prayer has been given in Turkish. It has sounded from every minaret in words that the state wrote for it, and since 1941 a man who calls it in Arabic can be sent to prison for it. Ramadan is about to begin. Deputies from the villages have brought in a bill that would strike out the penalty and let each mosque choose. The army and the schoolteachers see in it the first stone taken out of the wall that Atatürk built.",
+  "ko": "1932년부터 기도 시간을 알리는 아잔은 튀르키예어로 낭송되어 왔다. 모든 첨탑에서 국가가 정해 준 말로 울려 퍼졌고, 1941년부터는 아랍어로 아잔을 하는 사람은 감옥에 갈 수 있다. 라마단이 곧 시작된다. 농촌 출신 의원들이 처벌 조항을 없애고 각 모스크가 선택하게 하자는 법안을 내놓았다. 군과 학교 교사들은 이를 아타튀르크가 쌓은 벽에서 첫 번째 돌을 빼내는 일로 본다."
+ },
+ "te_annals46.13.f": {
+  "en": "\\\"My father was the muezzin here, and he was fined twice. He used to go up, call it in Turkish as he was told, and come down. Then he stood in the yard and said the old words to the wall, quite low. I learned them from behind the door. Now they say that I may have to call it on Friday in front of everybody. I know it well. I have only ever whispered it.\\\"",
+  "ko": "\\\"제 아버지는 여기 무에진이었는데, 두 번 벌금을 물었습니다. 올라가서 시키는 대로 튀르키예어로 외치고 내려오곤 하셨지요. 그러고는 마당에 서서 벽을 향해 옛말을 아주 나직이 외셨습니다. 저는 문 뒤에서 그걸 배웠어요. 이제는 금요일에 제가 모두 앞에서 그렇게 외쳐야 할지도 모른답니다. 잘 알기는 합니다. 다만 속삭여 본 적밖에 없어서요.\\\""
+ },
+ "te_annals46.13.t": {
+  "en": "The Call to Prayer",
+  "ko": "기도 시간의 부름"
+ },
+ "te_annals46.14.a": {
+  "en": "Nine of them, and three from the losing side.",
+  "ko": "아홉 명, 그중 셋은 진 쪽에서."
+ },
+ "te_annals46.14.b": {
+  "en": "One president. Somebody has to decide.",
+  "ko": "대통령은 한 명. 누군가는 결정해야 한다."
+ },
+ "te_annals46.14.c": {
+  "en": "Nine, but all of them from the winning party.",
+  "ko": "아홉 명, 다만 모두 이긴 당에서."
+ },
+ "te_annals46.14.d": {
+  "en": "Uruguay has been thinking about presidents. It has had strong ones and would like to have no more of them. The two large parties have agreed on a new constitution in which nine people would do the president's work together. Six would come from the party that wins and three from the party that loses. The chair would go around among the winners. The voters are to decide this month. Critics ask who will answer the telephone when there is a fire.",
+  "ko": "우루과이는 대통령이라는 것에 대해 생각해 왔다. 강한 대통령들을 겪었고 더는 겪고 싶지 않다. 양대 정당은 아홉 사람이 함께 대통령의 일을 하는 새 헌법에 합의했다. 여섯은 이긴 당에서, 셋은 진 당에서 나온다. 의장직은 이긴 쪽 사람들이 돌아가며 맡는다. 유권자들은 이달에 결정한다. 비판하는 이들은 불이 나면 누가 전화를 받느냐고 묻는다."
+ },
+ "te_annals46.14.f": {
+  "en": "A joke going around the cafés on the avenue.\\nNine councillors are in a boat and it begins to sink. The chairman asks for a motion. The majority is for bailing and the minority is for swimming. A compromise is found, which is to form a committee on boats. An old man at the next table has heard it. \\\"Laugh,\\\" he says. \\\"I have lived under one man who made up his mind very quickly.\\\"",
+  "ko": "대로변 카페에 도는 농담.\\n평의원 아홉 명이 탄 배가 가라앉기 시작한다. 의장이 동의안을 내라고 한다. 다수파는 물을 퍼내자고 하고 소수파는 헤엄치자고 한다. 타협안이 나오는데, 선박 위원회를 구성하자는 것이다. 옆 탁자의 노인은 전에도 들은 이야기다. 노인이 말한다. \\\"웃게나. 나는 결심이 아주 빠른 사람 하나 밑에서 살아 봤네.\\\""
+ },
+ "te_annals46.14.t": {
+  "en": "A Country Without a President",
+  "ko": "대통령 없는 나라"
+ },
+ "te_annals46.15.a": {
+  "en": "Every family gets its land, as we promised.",
+  "ko": "약속한 대로 모든 가족에게 땅을 준다."
+ },
+ "te_annals46.15.b": {
+  "en": "Get them land, and pay the owners what it is worth.",
+  "ko": "땅을 주고, 지주에게는 제값을 치른다."
+ },
+ "te_annals46.15.c": {
+  "en": "Build houses in the towns. We need workers there.",
+  "ko": "도시에 집을 짓는다. 거기에 일손이 필요하다."
+ },
+ "te_annals46.15.d": {
+  "en": "Finland gave up Karelia, and the people of Karelia came with us. More than four hundred thousand of them left their farms behind. The law promises them land, and the soldiers who came home as well. To find it, the state takes fields and forest from large estates, parishes and companies, and pays with bonds that prices are eating up. The owners say that this is robbery with a receipt. Cutting good farms into small ones will cost us some grain as well.",
+  "ko": "핀란드는 카렐리야를 내주었고, 카렐리야 사람들은 우리와 함께 왔다. 40만 명이 넘는 이들이 농장을 두고 떠나왔다. 법은 그들에게, 그리고 귀향한 군인들에게도 땅을 약속한다. 국가는 땅을 마련하기 위해 대농장, 교구, 회사에서 밭과 숲을 거두고, 물가에 갉아먹히는 채권으로 값을 치른다. 지주들은 영수증 끊어 주는 강도질이라고 말한다. 좋은 농장을 잘게 쪼개면 곡물도 얼마간 줄 것이다."
+ },
+ "te_annals46.15.f": {
+  "en": "Lot 17. Four hectares of field, nine of forest, a share in the ditch.\\nGiven to a family of six from Salmi parish, with one horse and two cows. They have built the sauna and live in it. The house will come next, if there are nails.\\nThe former owner came by and said where the field floods. Then he stood for a while.\\nThe grandmother asks if the lake has a name. She had another one and would like to know what to call this.",
+  "ko": "제17번 필지. 밭 4헥타르, 숲 9헥타르, 배수로 지분.\\n살미 교구 출신의 6인 가족에게 말 한 마리, 암소 두 마리와 함께 배정함. 사우나를 짓고 그 안에서 살고 있음. 못이 있으면 다음에는 집을 지을 것임.\\n전 주인이 들러 밭 어디에 물이 차는지 일러 주었음. 그러고는 한동안 서 있었음.\\n할머니가 호수에 이름이 있느냐고 물음. 다른 호수의 이름은 알고 있었으니 이 호수는 뭐라고 불러야 할지 알고 싶다 함."
+ },
+ "te_annals46.15.t": {
+  "en": "Land for the Karelians",
+  "ko": "카렐리야인에게 땅을"
+ },
+ "te_annals46.16.a": {
+  "en": "Discharge them. They can wait in the camps.",
+  "ko": "제대시킨다. 수용소에서 기다리면 된다."
+ },
+ "te_annals46.16.b": {
+  "en": "They served us. Give them houses, work and passports.",
+  "ko": "우리를 위해 싸웠다. 집과 일자리와 여권을 주자."
+ },
+ "te_annals46.16.c": {
+  "en": "Tell Jakarta to let Ambon go.",
+  "ko": "자카르타에 암본을 놓아주라고 말한다."
+ },
+ "te_annals46.16.d": {
+  "en": "The Dutch army in the Indies had soldiers from the Moluccas, and they fought for us to the end. Indonesia is free now, and they will not serve it. They want a republic of their own on Ambon, and Jakarta has sent troops against it. We have brought 12,500 of them, with their wives and children, to Rotterdam. Everyone has been told that it is for a few months. The barracks that stand empty were camps in the war.",
+  "ko": "동인도의 네덜란드 군대에는 몰루카 제도 출신 군인들이 있었고, 그들은 끝까지 우리를 위해 싸웠다. 이제 인도네시아는 독립했고, 그들은 그 나라를 섬기지 않으려 한다. 그들은 암본에 자기들의 공화국을 원하며, 자카르타는 이를 치러 군대를 보냈다. 우리는 그들 12,500명을 처자와 함께 로테르담으로 데려왔다. 모두에게 몇 달 동안만이라고 일러두었다. 비어 있는 막사들은 전쟁 때 수용소였던 곳이다."
+ },
+ "te_annals46.16.f": {
+  "en": "Notice handed out on the gangway.\\nWelcome to the Netherlands. You will go by bus. Keep your children by the hand.\\nYou are discharged from the army as of today. Your sergeant has the papers.\\nThere is a stove in each room. Coal is given out on Tuesdays.\\nYou don't need to look for work, as your stay is temporary.\\nA word is written at the bottom in pencil, in a child's hand. It is the Malay for snow, with a question mark.",
+  "ko": "배 건널판에서 나눠 준 안내문.\\n네덜란드에 오신 것을 환영합니다. 버스로 이동합니다. 아이들의 손을 꼭 잡으십시오.\\n귀하는 오늘부로 제대합니다. 서류는 담당 부사관이 가지고 있습니다.\\n방마다 난로가 있습니다. 석탄은 화요일에 나눠 줍니다.\\n귀하의 체류는 일시적이므로 일자리를 찾을 필요가 없습니다.\\n아래쪽에 아이의 글씨로 연필로 쓴 낱말이 하나 있다. 눈을 뜻하는 말레이어이고, 물음표가 붙어 있다."
+ },
+ "te_annals46.16.t": {
+  "en": "The Soldiers From Ambon",
+  "ko": "암본에서 온 군인들"
+ },
+ "te_annals46.17.a": {
+  "en": "We have no colonies. We have provinces.",
+  "ko": "우리에게 식민지는 없다. 해외주가 있을 뿐이다."
+ },
+ "te_annals46.17.b": {
+  "en": "Then the people in them are citizens, all of them.",
+  "ko": "그렇다면 그곳 사람들은 모두 시민이다."
+ },
+ "te_annals46.17.c": {
+  "en": "A colony is nothing to be ashamed of. Keep the word.",
+  "ko": "식민지는 부끄러울 것이 없다. 그 말을 그대로 쓰자."
+ },
+ "te_annals46.17.d": {
+  "en": "The United Nations has begun to ask about colonies, and Portugal has been looking for an answer. The ministry of colonies has found one. We have none. A law would turn Angola, Mozambique and the rest into overseas provinces, as much a part of Portugal as the Algarve. Very little else would change there. A few thousand Africans have papers that make them citizens, and millions have not. Some officers in Lisbon ask whether a province can have people in it who aren't citizens.",
+  "ko": "국제 연합이 식민지에 관해 묻기 시작했고, 포르투갈은 답을 찾고 있었다. 식민부가 답을 하나 찾아냈다. 우리에게는 식민지가 없다는 것이다. 법률 하나로 앙골라, 모잠비크와 나머지 땅은 알가르브만큼이나 포르투갈의 일부인 해외주가 된다. 그곳에서 달라지는 것은 거의 없다. 아프리카인 몇천 명은 시민임을 증명하는 서류가 있고, 수백만 명은 없다. 리스본의 몇몇 관리는 주에 시민이 아닌 사람이 살 수 있느냐고 묻는다."
+ },
+ "te_annals46.17.f": {
+  "en": "Circular to all offices.\\nFrom the first of the month the word \\\"colony\\\" is not to be used. Write \\\"province\\\". For \\\"colonial\\\" write \\\"overseas\\\". The Colonial School, the Colonial Garden and the Colonial Bulletin have new names, listed below. Stamps in stock may be used up. Forms in stock may be used up, if the word is crossed out with a ruler.\\nThe rules on labor are not affected.",
+  "ko": "모든 관청 앞 회람.\\n다음 달 1일부터 '식민지'라는 말을 쓰지 말 것. '주'라고 쓸 것. '식민'은 '해외'로 쓸 것. 식민 학교, 식민 식물원, 식민 회보의 새 이름은 아래와 같음. 재고 우표는 소진할 때까지 사용 가능. 재고 서식은 해당 낱말을 자를 대고 줄을 그어 지우면 사용 가능.\\n노동에 관한 규정은 변동 없음."
+ },
+ "te_annals46.17.t": {
+  "en": "No More Colonies",
+  "ko": "식민지는 이제 없다"
+ },
+ "te_annals46.18.a": {
+  "en": "Repeal it, and pass a law on repeat offenders.",
+  "ko": "폐지하고, 상습범에 관한 법을 만든다."
+ },
+ "te_annals46.18.b": {
+  "en": "Repeal it, and give them land and schools.",
+  "ko": "폐지하고, 그들에게 땅과 학교를 준다."
+ },
+ "te_annals46.18.c": {
+  "en": "Repeal it, and put nothing in its place.",
+  "ko": "폐지하고, 아무것도 대신 두지 않는다."
+ },
+ "te_annals46.18.d": {
+  "en": "In 1871 the British wrote a law that made whole communities criminals by birth. Thirteen million people in India are under it today, in well over a hundred communities. Grown men have to report to the police every week and may not travel without a pass, whether or not they have ever done anything. The law is to go. The provinces' police chiefs want another that would let them watch anyone convicted more than once. Most of those to be released have no land and no schooling.",
+  "ko": "1871년 영국인들은 공동체 전체를 태어날 때부터 범죄자로 만드는 법을 만들었다. 오늘날 인도에서는 100개가 훨씬 넘는 공동체의 1,300만 명이 이 법 아래 있다. 성인 남자는 무슨 일을 한 적이 있든 없든 매주 경찰에 출석해야 하고, 통행증 없이는 이동할 수 없다. 이 법은 없어질 것이다. 각 주의 경찰 책임자들은 두 번 이상 유죄 판결을 받은 사람을 감시할 수 있는 다른 법을 원한다. 풀려날 사람 대부분은 땅도 없고 배움도 없다."
+ },
+ "te_annals46.18.f": {
+  "en": "Register of a police station, one page.\\nName. Father's name. Tribe. Offense: none. Reported Monday. Reported Monday. Reported Monday. Absent, wife in labor, warned. Reported Monday.\\nSon entered at the age of fifteen. Offense: none. Reported Monday.\\nThe page goes back to 1931. In the column for remarks somebody wrote, in the third year, \\\"Quiet man. Mends our chairs.\\\"",
+  "ko": "어느 경찰서의 명부, 한 쪽.\\n이름. 부친 이름. 부족. 범죄: 없음. 월요일 출석. 월요일 출석. 월요일 출석. 불출석, 아내가 산통 중, 경고함. 월요일 출석.\\n아들 15세에 등재. 범죄: 없음. 월요일 출석.\\n이 쪽의 기록은 1931년부터다. 비고란에는 셋째 해에 누군가 이렇게 적었다. \\\"조용한 사람. 우리 의자를 고쳐 줌.\\\""
+ },
+ "te_annals46.18.t": {
+  "en": "Born Criminals",
+  "ko": "타고난 범죄자"
+ },
+ "te_annals46.19.a": {
+  "en": "Carry it out, tribe by tribe.",
+  "ko": "부족 하나씩 차례로 실행한다."
+ },
+ "te_annals46.19.b": {
+  "en": "We signed treaties. We will keep them.",
+  "ko": "우리는 조약에 서명했다. 지켜야 한다."
+ },
+ "te_annals46.19.c": {
+  "en": "Only where the tribe itself votes for it.",
+  "ko": "부족이 스스로 표결해 찬성한 곳만."
+ },
+ "te_annals46.19.d": {
+  "en": "The House has passed a resolution on the Indian tribes, and the Senate has agreed. It says that they should be freed from federal supervision as soon as possible, and it names the first of them. What would end is the recognition of the tribe itself. With it would go the clinics, the schools and the protection of its land, which could then be taxed and sold. Much of that land is good timber. The treaties had promised all this for good. Most of the tribes have not been asked.",
+  "ko": "하원이 인디언 부족에 관한 결의안을 통과시켰고, 상원도 동의했다. 결의안은 부족들을 하루빨리 연방의 감독에서 풀어 주어야 한다면서 첫 대상들을 지명한다. 끝나는 것은 부족 자체에 대한 승인이다. 이와 함께 진료소와 학교와 토지 보호도 사라지며, 그 토지에는 세금이 매겨지고 매매도 할 수 있게 된다. 그 땅의 상당 부분은 좋은 목재림이다. 조약은 이 모든 것을 영구히 약속했었다. 부족 대부분의 뜻은 묻지 않았다."
+ },
+ "te_annals46.19.f": {
+  "en": "A woman speaks at a hearing in Wisconsin.\\n\\\"We have a sawmill. We have a hospital, and we pay for it from the sawmill. We cut so much each year, and the forest is as big as it was when my grandfather signed. You say that this will make us free. I have read it three times and I can't find the part where we get something. I would like you to show me the page.\\\"",
+  "ko": "위스콘신의 청문회에서 한 여인이 발언한다.\\n\\\"우리에게는 제재소가 있습니다. 병원도 있고, 그 비용은 제재소에서 냅니다. 해마다 정해진 만큼만 베고, 숲은 제 할아버지가 서명하셨을 때만큼 큽니다. 여러분은 이것이 우리를 자유롭게 할 거라고 합니다. 저는 세 번 읽었는데 우리가 무언가를 받는 대목을 찾을 수가 없습니다. 그 쪽을 보여 주시면 좋겠습니다.\\\""
+ },
+ "te_annals46.19.t": {
+  "en": "The End of the Tribes",
+  "ko": "부족의 종말"
+ },
+ "te_annals46.2.a": {
+  "en": "Pass the code. Wages stay where they are.",
+  "ko": "법전을 통과시킨다. 임금은 그대로 둔다."
+ },
+ "te_annals46.2.b": {
+  "en": "Pass the code, and raise the lowest wages by a fifth.",
+  "ko": "법전을 통과시키고 최저 임금을 5분의 1 올린다."
+ },
+ "te_annals46.2.c": {
+  "en": "Wait for them to go back to work.",
+  "ko": "일터로 돌아올 때까지 기다린다."
+ },
+ "te_annals46.2.d": {
+  "en": "The labor code for the overseas territories has been before parliament for years. Dockers, railwaymen and clerks across French West Africa have now gone on strike to have it passed. It would cut the working week from 48 hours to 40, give paid leave and let unions bargain. The unions also want the lowest wages raised by a fifth, so that nobody takes home less for working shorter hours. The trading companies say that they can afford neither.",
+  "ko": "해외 영토를 위한 노동법전은 여러 해째 의회에 계류 중이다. 프랑스령 서아프리카 전역의 부두 노동자, 철도원, 사무원들이 이제 그 통과를 요구하며 파업에 들어갔다. 법전은 주당 노동 시간을 48시간에서 40시간으로 줄이고, 유급 휴가를 주며, 노동조합의 교섭을 허용한다. 노동조합은 더 적게 일한다고 덜 벌어 가는 사람이 없도록 최저 임금도 5분의 1 올리라고 요구한다. 무역 회사들은 어느 쪽도 감당할 수 없다고 말한다."
+ },
+ "te_annals46.2.f": {
+  "en": "Heard at a union meeting in Dakar.\\n\\\"They work forty hours in Marseille and forty-eight here. It is the same crane.\\\"\\n\\\"If they cut the hours and leave the wage, I go home with less. My wife can count.\\\"\\n\\\"The foreman says that he is with us. He said it very quietly.\\\"\\n\\\"Who feeds the children on the third day? I want that written down first.\\\"\\n\\\"Put the railway on the list. Without the railway they will just wait.\\\"",
+  "ko": "다카르의 노동조합 집회에서 들은 말.\\n\\\"마르세유에서는 40시간을 일하고 여기서는 48시간이야. 같은 기중기인데.\\\"\\n\\\"시간만 줄이고 임금은 그대로 두면 난 덜 들고 집에 가. 우리 마누라도 셈은 할 줄 알아.\\\"\\n\\\"감독은 우리 편이래. 아주 조용히 말하더군.\\\"\\n\\\"사흘째에는 누가 애들을 먹이나? 그것부터 적어 두게.\\\"\\n\\\"철도를 명단에 넣어. 철도가 빠지면 저쪽은 그냥 기다릴 거야.\\\""
+ },
+ "te_annals46.2.t": {
+  "en": "The Forty-Hour Week",
+  "ko": "주 40시간 노동"
+ },
+ "te_annals46.20.a": {
+  "en": "Move the families. They can hold the islands for us.",
+  "ko": "가족들을 옮긴다. 우리 대신 섬을 지켜 줄 것이다."
+ },
+ "te_annals46.20.b": {
+  "en": "Send police and a supply ship. Leave the families at home.",
+  "ko": "경찰과 보급선을 보낸다. 가족들은 집에 둔다."
+ },
+ "te_annals46.20.c": {
+  "en": "Leave the islands as they are.",
+  "ko": "섬은 그대로 둔다."
+ },
+ "te_annals46.20.d": {
+  "en": "There are islands in the High Arctic where no Canadian lives, and American airmen come and go. Officials in Ottawa would like to see people there. They propose to take some Inuit families from Inukjuak, where hunting has been poor, and land them about 2,000 kilometers to the north. The families would be told that the game is plentiful and that they can come home after two years. They have never lived where the sun is gone for months. A police post with a ship to supply it would cost far more.",
+  "ko": "고위도 북극에는 캐나다인이 한 명도 살지 않고 미국 비행사들이 드나드는 섬들이 있다. 오타와의 관리들은 그곳에 사람이 살기를 바란다. 이들은 사냥이 신통치 않았던 이누크주악에서 이누이트 가족 몇을 데려다 약 2,000킬로미터 북쪽에 내려놓자고 제안한다. 가족들에게는 사냥감이 풍부하며 2년 뒤에는 집에 돌아갈 수 있다고 말할 것이다. 그들은 해가 몇 달씩 사라지는 곳에서 살아 본 적이 없다. 경찰 초소를 두고 보급선을 보내는 것은 비용이 훨씬 많이 든다."
+ },
+ "te_annals46.20.f": {
+  "en": "A woman remembers.\\n\\\"They said there would be animals. They said that we would all be together. On the ship they told us that some would go to one place and some to another, and the women began to cry, and then the dogs. They left us on a beach of stones. We had tents. It got dark in November and stayed dark. After two years my father asked about going home. They said that he could, if he found somebody else to take his place.\\\"",
+  "ko": "한 여인의 회상.\\n\\\"짐승이 있을 거라고 했어요. 우리 모두 함께 지낼 거라고 했어요. 배에서 그들은 누구는 이리로, 누구는 저리로 갈 거라고 말했고, 여자들이 울기 시작했고, 그다음엔 개들이 울었어요. 우리를 돌투성이 바닷가에 내려놓았지요. 천막이 있었어요. 11월에 어두워지더니 계속 어두웠어요. 2년 뒤에 아버지가 집에 돌아가는 일을 물었어요. 대신할 사람을 찾아오면 갈 수 있다고 하더군요.\\\""
+ },
+ "te_annals46.20.t": {
+  "en": "Families Moved North",
+  "ko": "북으로 옮겨진 가족들"
+ },
+ "te_annals46.21.a": {
+  "en": "Two hundred miles, and everything that swims in them.",
+  "ko": "200해리, 그리고 그 안에서 헤엄치는 모든 것."
+ },
+ "te_annals46.21.b": {
+  "en": "Three miles are enough. We need friends with navies.",
+  "ko": "3해리면 충분하다. 해군을 가진 친구가 필요하다."
+ },
+ "te_annals46.21.c": {
+  "en": "Claim a little more, and sell licenses to fish there.",
+  "ko": "조금 더 주장하고, 그곳의 조업 면허를 판다."
+ },
+ "te_annals46.21.d": {
+  "en": "Foreign ships are fishing and whaling off our coast, and by the old rule there is nothing to be done about it. A country owns the sea for three miles, which is as far as a cannon once could shoot. Our lawyers propose to claim two hundred. They found the figure on a map in a magazine, which showed how far out the neutral zone of the last war had run. No other country has ever asked for so much. The great naval powers will not like it.",
+  "ko": "외국 선박들이 우리 연안에서 물고기와 고래를 잡고 있으며, 옛 규칙으로는 어쩔 도리가 없다. 한 나라의 바다는 3해리까지인데, 한때 대포가 닿던 거리다. 우리 법률가들은 200해리를 주장하자고 제안한다. 이들은 지난 전쟁의 중립 수역이 얼마나 멀리 뻗었는지 보여 주는 어느 잡지의 지도에서 이 숫자를 찾아냈다. 그렇게 넓은 바다를 요구한 나라는 지금껏 없었다. 해군 강국들은 달가워하지 않을 것이다."
+ },
+ "te_annals46.21.f": {
+  "en": "\\\"Three miles I can see. What's at two hundred?\\\"\\n\\\"Water.\\\"\\n\\\"And how will they know that it's ours?\\\"\\n\\\"We'll tell them.\\\"\\n\\\"Who will? There's the one patrol boat, and Hernández is painting it.\\\"\\n\\\"They will have it in writing.\\\"\\n\\\"Well, I am for it. My father used to fill the boat before breakfast. Now there are lights out there all night, like a town.\\\"",
+  "ko": "\\\"3해리는 눈에 보여. 200해리에는 뭐가 있나?\\\"\\n\\\"물이지.\\\"\\n\\\"그게 우리 것인 줄 저들이 어떻게 알고?\\\"\\n\\\"말해 주면 되지.\\\"\\n\\\"누가? 순찰정은 한 척뿐인데, 그마저 에르난데스가 칠하고 있어.\\\"\\n\\\"서면으로 받게 될 거야.\\\"\\n\\\"뭐, 난 찬성일세. 아버지는 아침 먹기 전에 배를 가득 채우곤 하셨지. 지금은 밤새 저 바깥에 불빛이 켜져 있어, 마을처럼 말이야.\\\""
+ },
+ "te_annals46.21.t": {
+  "en": "Two Hundred Miles",
+  "ko": "200해리"
+ },
+ "te_annals46.22.a": {
+  "en": "Close them all, from midnight.",
+  "ko": "자정부터 모두 닫는다."
+ },
+ "te_annals46.22.b": {
+  "en": "Leave them open. The tables pay for hospitals.",
+  "ko": "열어 둔다. 도박대가 병원비를 댄다."
+ },
+ "te_annals46.22.c": {
+  "en": "Spare the spa hotels and close the rest.",
+  "ko": "온천 호텔은 남기고 나머지는 닫는다."
+ },
+ "te_annals46.22.d": {
+  "en": "Brazil has about seventy casinos, and the best singers in the country sing in them. The church wants them closed. So, it is said, does the President's wife. A decree lies ready that would end all gambling at midnight. About 55,000 people work in them as waiters, croupiers, cooks and musicians, and they would be out of work tomorrow. The states would lose what they take from the tables. Some deputies would spare a few hotels at the hot springs.",
+  "ko": "브라질에는 카지노가 70곳쯤 있고, 이 나라 최고의 가수들이 거기서 노래한다. 교회는 이들의 폐쇄를 원한다. 대통령 부인도 그렇다고들 한다. 자정을 기해 모든 도박을 끝내는 법령이 준비되어 있다. 약 55,000명이 웨이터, 딜러, 요리사, 악사로 그곳에서 일하는데, 내일이면 일자리를 잃게 된다. 각 주는 도박대에서 거두던 수입을 잃을 것이다. 일부 의원은 온천지의 호텔 몇 곳은 남겨 두자고 한다."
+ },
+ "te_annals46.22.f": {
+  "en": "At the roulette table nearest the door a man had won eleven times and would not leave. The band had been told to stop at midnight, and the bandleader had taken off his watch and put it in the piano. A cook came out in her apron to look at the chandeliers. She had worked under them for nine years, she said, and had never seen them from this side. At ten past twelve somebody asked the croupier what he would do now. He was still holding the ball.",
+  "ko": "문에서 가장 가까운 룰렛 탁자에서는 한 사내가 열한 번을 따고도 자리를 뜨지 않으려 했다. 악단은 자정에 멈추라는 지시를 받았고, 악단장은 손목시계를 풀어 피아노 안에 넣었다. 요리사 하나가 앞치마를 두른 채 샹들리에를 구경하러 나왔다. 9년 동안 그 밑에서 일했지만 이쪽에서 본 적은 한 번도 없다고 했다. 12시 10분에 누군가 딜러에게 이제 무엇을 할 거냐고 물었다. 그는 아직도 구슬을 쥐고 있었다."
+ },
+ "te_annals46.22.t": {
+  "en": "The Last Night of the Casinos",
+  "ko": "카지노의 마지막 밤"
+ },
+ "te_annals46.23.a": {
+  "en": "A kingdom, and the king can wait.",
+  "ko": "왕국으로 하되, 왕은 기다리게 한다."
+ },
+ "te_annals46.23.b": {
+  "en": "Talk to Don Juan. He may be worth something abroad.",
+  "ko": "돈 후안과 이야기한다. 대외적으로 쓸모가 있을 것이다."
+ },
+ "te_annals46.23.c": {
+  "en": "The Movement needs no king, now or later.",
+  "ko": "국민운동에는 지금도 앞으로도 왕이 필요 없다."
+ },
+ "te_annals46.23.d": {
+  "en": "Spain has no king, and the government would like it to be a kingdom. A law is to be put to the vote. It would make the head of state ruler for life and let him name a king to follow him, when he sees fit. The royal heir, Don Juan, lives by the sea in Portugal and has written against it. The men of the Falange did not fight for any king. Abroad it is hoped that the whole question will end in something easier to shake hands with.",
+  "ko": "스페인에는 왕이 없고, 정부는 이 나라가 왕국이 되기를 바란다. 법안 하나가 국민투표에 부쳐질 예정이다. 이 법은 국가 원수를 종신 통치자로 삼고, 원하는 때에 뒤를 이을 왕을 지명하게 한다. 왕위 계승자 돈 후안은 포르투갈의 바닷가에 살며 이에 반대하는 글을 썼다. 팔랑헤의 사내들은 어떤 왕을 위해서도 싸우지 않았다. 외국에서는 이 문제 전체가 좀 더 악수하기 편한 것으로 마무리되기를 바란다."
+ },
+ "te_annals46.23.f": {
+  "en": "The ballot paper asks whether the citizen approves of the law. It has a space for yes. In the village school the teacher sits behind the glass bowl with two guards and the list. A man asks who the king will be. The teacher says that it isn't known yet. He asks when it will be known. The teacher says that this isn't known either. The man thinks about it, votes, and has his ration card stamped to show that he did.",
+  "ko": "투표용지는 시민에게 이 법에 찬성하느냐고 묻는다. 찬성을 적는 칸이 있다. 마을 학교에서는 교사가 경찰 두 명과 명부를 곁에 두고 유리 투표함 뒤에 앉아 있다. 한 남자가 누가 왕이 되느냐고 묻는다. 교사는 아직 알 수 없다고 한다. 언제 알게 되느냐고 묻는다. 교사는 그것도 알 수 없다고 한다. 남자는 잠시 생각하고, 투표하고, 투표했다는 표시로 배급 카드에 도장을 받는다."
+ },
+ "te_annals46.23.t": {
+  "en": "A Kingdom Without a King",
+  "ko": "왕 없는 왕국"
+ },
+ "te_annals46.24.a": {
+  "en": "Crown the grandson. He is the king now.",
+  "ko": "손자를 즉위시킨다. 이제 그가 왕이다."
+ },
+ "te_annals46.24.b": {
+  "en": "Bring the king home, and share the government.",
+  "ko": "국왕을 모셔 오고, 정부를 나눠 맡는다."
+ },
+ "te_annals46.24.c": {
+  "en": "Send the uncles to talk to him, and some money.",
+  "ko": "숙부들을 보내 말씀드리게 하고, 돈도 좀 보낸다."
+ },
+ "te_annals46.24.d": {
+  "en": "King Tribhuvan set out this morning to shoot tigers, with his sons and a picnic. On the way his cars turned in at the gate of the Indian embassy, and it was closed behind them. He is a king who signs what the Rana prime ministers put before him, as his fathers did for a hundred years. One small grandson was left behind in the palace. India will not give the others back. In Delhi they would like to see the king, his Congress party and the Ranas share a government.",
+  "ko": "트리부반 국왕은 오늘 아침 아들들을 데리고 도시락을 챙겨 호랑이 사냥에 나섰다. 가는 길에 국왕의 차들은 인도 대사관 정문으로 들어갔고, 그 뒤로 문이 닫혔다. 그는 조상들이 100년 동안 그랬듯이, 라나 가문의 총리들이 내미는 것에 서명하는 왕이다. 어린 손자 하나가 왕궁에 남겨졌다. 인도는 나머지를 돌려주지 않을 것이다. 델리에서는 국왕과 그의 회의당, 그리고 라나 가문이 정부를 나눠 맡기를 바란다."
+ },
+ "te_annals46.24.f": {
+  "en": "Report of the officer of the escort.\\nWe were told the hunt would go by the embassy road, which is not the way to any tiger. His Majesty drove himself. At the gate he sounded his horn twice, and it opened at once. The crown prince waved to us. We waited for an hour. Then a servant came out with the lunch baskets and said that we should eat them, as it would be a pity. I have brought back the baskets and count all of them correct.",
+  "ko": "호위대 장교의 보고.\\n사냥 행렬은 대사관 길로 간다고 들었는데, 그 길은 어떤 호랑이에게도 이르지 않습니다. 폐하께서 직접 운전하셨습니다. 정문에서 경적을 두 번 울리시자 문이 곧바로 열렸습니다. 왕세자께서 저희에게 손을 흔드셨습니다. 저희는 한 시간을 기다렸습니다. 그러자 하인 하나가 점심 바구니를 들고 나와, 버리기 아까우니 저희더러 먹으라고 했습니다. 바구니는 가지고 돌아왔으며, 수량은 모두 맞습니다."
+ },
+ "te_annals46.24.t": {
+  "en": "The King's Hunting Trip",
+  "ko": "국왕의 사냥 나들이"
+ },
+ "te_annals46.25.a": {
+  "en": "Put it to the men, and let them answer.",
+  "ko": "남자들에게 부치고, 답하게 한다."
+ },
+ "te_annals46.25.b": {
+  "en": "Campaign for it in every valley.",
+  "ko": "골짜기마다 찬성 운동을 벌인다."
+ },
+ "te_annals46.25.c": {
+  "en": "Let each canton decide for itself.",
+  "ko": "칸톤마다 스스로 정하게 한다."
+ },
+ "te_annals46.25.d": {
+  "en": "Women in Switzerland work, pay taxes and manage farms, and they can't vote. The federal council has proposed to let them. It needs the consent of the voters and the cantons, and all the voters are men. Nobody expects it to pass. In the small valleys they still vote by raising a hand in the square, and say that there is no room for more hands. Two or three cantons in the west would let women vote at home, whatever the country decides.",
+  "ko": "스위스의 여성은 일하고, 세금을 내고, 농장을 꾸리지만, 투표할 수 없다. 연방 평의회는 여성의 투표를 허용하자고 제안했다. 그러려면 유권자와 칸톤의 동의가 필요한데, 유권자는 모두 남자다. 통과되리라고 보는 사람은 없다. 작은 골짜기들에서는 아직도 광장에서 손을 들어 표결하며, 손이 더 들어갈 자리가 없다고 말한다. 서쪽의 두세 칸톤은 나라가 어떻게 정하든 자기 지역에서는 여성에게 투표를 허용할 것이다."
+ },
+ "te_annals46.25.f": {
+  "en": "Overheard at a polling place, by the women serving the coffee.\\n\\\"I'm for it, but my wife says she has enough to do.\\\"\\n\\\"Did you ask her, or did you tell her?\\\"\\n\\\"If they come to the assembly, who will cook on Sundays?\\\"\\n\\\"Mine runs the post office. I vote on her wages.\\\"\\n\\\"So what will you put?\\\"\\n\\\"It's a secret ballot.\\\"\\n\\\"Your wife is standing behind you.\\\"",
+  "ko": "투표소에서 커피를 나르던 여자들이 엿들은 말.\\n\\\"난 찬성인데, 우리 집사람은 할 일이 이미 많대.\\\"\\n\\\"부인한테 물어본 건가, 자네가 말해 준 건가?\\\"\\n\\\"여자들이 주민 총회에 나오면 일요일 밥은 누가 하나?\\\"\\n\\\"우리 마누라는 우체국을 맡고 있지. 난 그 사람 봉급에 투표한다네.\\\"\\n\\\"그래서 뭐라고 쓸 건가?\\\"\\n\\\"비밀 투표야.\\\"\\n\\\"자네 부인이 뒤에 서 있네.\\\""
+ },
+ "te_annals46.25.t": {
+  "en": "The Men Vote",
+  "ko": "남자들의 투표"
+ },
+ "te_annals46.26.a": {
+  "en": "Find it, bring it back, and prosecute nobody.",
+  "ko": "돌을 찾아 되가져오고, 아무도 기소하지 않는다."
+ },
+ "te_annals46.26.b": {
+  "en": "Find them, and put them before a judge.",
+  "ko": "범인들을 찾아 법관 앞에 세운다."
+ },
+ "te_annals46.26.c": {
+  "en": "Stop the search. It was theirs to begin with.",
+  "ko": "수색을 멈춘다. 애초에 그들의 것이었다."
+ },
+ "te_annals46.26.d": {
+  "en": "Somebody has stolen the Stone of Scone. It lay under the coronation chair in Westminster Abbey for 650 years, since Edward I carried it off from Scotland, and on Christmas morning it was gone. There are scratches across the floor and a wristwatch left behind. The police have closed the border with Scotland, which hasn't been done in four centuries, and are searching the cars. In Glasgow they are singing about it. It weighs as much as two men and can't have gone far.",
+  "ko": "누군가 스콘의 돌을 훔쳐 갔다. 그 돌은 에드워드 1세가 스코틀랜드에서 가져온 뒤 650년 동안 웨스트민스터 사원의 대관식 의자 밑에 있었는데, 성탄절 아침에 사라졌다. 바닥에는 긁힌 자국이 있고 손목시계 하나가 남아 있었다. 경찰은 400년 동안 없었던 일로 스코틀랜드와의 경계를 봉쇄하고 자동차를 수색하고 있다. 글래스고에서는 이를 두고 노래를 부른다. 돌은 어른 두 명만큼 무거우니 멀리 갔을 리 없다."
+ },
+ "te_annals46.26.f": {
+  "en": "Items handed in to the police since Christmas Day:\\n- A stone, from a garden in Perth. Too small.\\n- A stone, from a lady in Leeds, who says that it hums.\\n- Eleven letters confessing to the theft, four of them from the same man.\\n- A drawing of the thieves, by a boy of seven. All of them have beards and one is a horse.\\n- A stone, left on the steps of the police station at night, with a note that says \\\"Not this one either.\\\"",
+  "ko": "성탄절 이후 경찰에 접수된 물품:\\n- 퍼스의 어느 정원에서 나온 돌 하나. 너무 작음.\\n- 리즈의 한 부인이 가져온 돌 하나. 부인 말로는 웅웅거린다 함.\\n- 범행을 자백하는 편지 열한 통. 그중 네 통은 같은 사람의 것.\\n- 일곱 살 소년이 그린 도둑들 그림. 모두 수염이 있고 하나는 말임.\\n- 밤중에 경찰서 계단에 놓고 간 돌 하나. \\\"이것도 아닙니다\\\"라는 쪽지가 있음."
+ },
+ "te_annals46.26.t": {
+  "en": "The Stolen Stone",
+  "ko": "도둑맞은 돌"
+ },
+ "te_annals46.3.a": {
+  "en": "Give the card to those who pass the visit.",
+  "ko": "방문 검사를 통과한 사람에게 증명서를 준다."
+ },
+ "te_annals46.3.b": {
+  "en": "Anyone who has finished school gets it. No visits.",
+  "ko": "학교를 마친 사람이면 누구나 준다. 방문은 없다."
+ },
+ "te_annals46.3.c": {
+  "en": "No card. The law stays as it is.",
+  "ko": "증명서는 없다. 법은 그대로 둔다."
+ },
+ "te_annals46.3.d": {
+  "en": "A Congolese clerk or teacher has no way to be judged under the same law as a Belgian. A draft decree would allow it to those who can show that they live as Belgians do. A commission would visit the home, as it has already done in a few trial cases. It would look at the linen and the silverware, and ask which language the children hear and whether husband and wife eat together. Congolese associations say that a school certificate should be enough.",
+  "ko": "콩고인 사무원이나 교사는 벨기에인과 같은 법으로 재판받을 길이 없다. 법령 초안은 벨기에인처럼 산다는 것을 보일 수 있는 사람에게 그 길을 열어 주려 한다. 이미 몇몇 시범 사례에서 그랬듯이 위원회가 가정을 방문할 것이다. 위원회는 침구와 은식기를 살피고, 아이들이 어떤 말을 듣는지, 남편과 아내가 함께 식사하는지 묻는다. 콩고인 단체들은 학교 졸업장이면 충분하다고 말한다."
+ },
+ "te_annals46.3.f": {
+  "en": "\\\"They came on a Tuesday, three of them, and the lady went straight into the kitchen. My wife had borrowed nothing. I want that understood. They counted the forks. They unfolded the sheets. They asked my son in French what he had eaten at noon, and when he told them they wrote down fish. I have kept the company's books for fourteen years. The chairman shook my hand at the door and said that there would be a letter.\\\"",
+  "ko": "\\\"화요일에 세 사람이 왔고, 부인은 곧장 부엌으로 들어갔습니다. 제 아내는 아무것도 빌려 오지 않았습니다. 그 점은 알아주셨으면 합니다. 그들은 포크를 세었습니다. 홑이불도 펼쳐 보았습니다. 제 아들에게 점심에 뭘 먹었느냐고 프랑스어로 물었고, 아이가 대답하자 생선이라고 적었습니다. 저는 14년 동안 회사의 장부를 맡아 왔습니다. 위원장은 문 앞에서 제 손을 잡고 흔들며 편지가 갈 거라고 했습니다.\\\""
+ },
+ "te_annals46.3.t": {
+  "en": "The Silverware Inspection",
+  "ko": "은식기 검사"
+ },
+ "te_annals46.4.a": {
+  "en": "Dissolve the Løgting. Home rule can come after the election.",
+  "ko": "뢰그팅을 해산한다. 자치권은 선거 뒤에 줄 수 있다."
+ },
+ "te_annals46.4.b": {
+  "en": "They have voted. Let them go.",
+  "ko": "표는 던져졌다. 보내 주자."
+ },
+ "te_annals46.4.c": {
+  "en": "Offer them home rule now, without another vote.",
+  "ko": "다시 투표하지 말고, 지금 자치권을 제안한다."
+ },
+ "te_annals46.4.d": {
+  "en": "The Faroe Islands have voted to leave Denmark by 5,660 votes to 5,499. Another 481 papers were blank or spoiled. The islands' parliament, the Løgting, is as divided as the voters, and its speaker takes the result for independence. The King can dissolve it and call an election, which the parties that want to stay expect to win, and we could talk about home rule afterward. We could also accept the count, or offer home rule now and ask nobody to vote again.",
+  "ko": "페로 제도가 5,660표 대 5,499표로 덴마크를 떠나기로 표결했다. 그 밖에 481장은 백지이거나 무효표였다. 제도의 의회인 뢰그팅은 유권자만큼이나 갈라져 있고, 의장은 이 결과를 독립으로 받아들인다. 국왕은 의회를 해산하고 선거를 치르게 할 수 있다. 잔류를 원하는 정당들은 그 선거에서 이기리라 기대하며, 자치권은 그 뒤에 논의할 수 있을 것이다. 개표 결과를 받아들일 수도 있고, 지금 자치권을 제안하고 누구에게도 다시 투표하라고 하지 않을 수도 있다."
+ },
+ "te_annals46.4.f": {
+  "en": "Papers set aside by the counters:\\n- One with a cross against both answers.\\n- One with a cross against neither, and a drawing of a sheep.\\n- One that says, in a clear hand, that this was not the question.\\n- One signed by all nine men of a fishing boat, who add that they are agreed.\\n- One folded around a receipt for rope.\\nAll of them are void. With the blank papers they come to 481.",
+  "ko": "개표원들이 따로 빼 둔 용지:\\n- 두 답 모두에 가위표를 한 것 한 장.\\n- 어느 쪽에도 표하지 않고 양을 그려 놓은 것 한 장.\\n- 또박또박한 글씨로 문제는 이게 아니었다고 쓴 것 한 장.\\n- 어선의 선원 아홉 명이 모두 서명하고, 자기들은 뜻이 같다고 덧붙인 것 한 장.\\n- 밧줄 영수증을 감싸 접은 것 한 장.\\n모두 무효다. 백지와 합치면 481장이 된다."
+ },
+ "te_annals46.4.t": {
+  "en": "By 161 Votes",
+  "ko": "161표 차이"
+ },
+ "te_annals46.5.a": {
+  "en": "Offer them the gold, for all of it.",
+  "ko": "금을 내놓고 섬 전체를 사겠다고 한다."
+ },
+ "te_annals46.5.b": {
+  "en": "Ask only for a lease on the bases.",
+  "ko": "기지의 임차만 요청한다."
+ },
+ "te_annals46.5.c": {
+  "en": "The island is Danish. Ask for nothing.",
+  "ko": "그 섬은 덴마크 땅이다. 아무것도 요구하지 않는다."
+ },
+ "te_annals46.5.d": {
+  "en": "American airmen and weathermen have been in Greenland since 1941, when Denmark was occupied and its envoy in Washington signed an agreement on his own authority. The Danes now ask when we are leaving. Our generals would rather stay. The State Department has drafted an offer for the Danish foreign minister, who is in New York: a hundred million dollars in gold for the whole island. We could also ask only for the land around the bases, on a lease of 99 years.",
+  "ko": "미국의 비행사와 기상 요원들은 덴마크가 점령되고 워싱턴 주재 덴마크 공사가 자기 권한으로 협정에 서명한 1941년부터 그린란드에 있었다. 이제 덴마크인들은 우리가 언제 떠나느냐고 묻는다. 우리 장군들은 남고 싶어 한다. 국무부는 뉴욕에 와 있는 덴마크 외무장관에게 내놓을 제안서를 작성했다. 섬 전체에 금으로 1억 달러를 치르겠다는 것이다. 기지 주변의 땅만 99년 기한으로 빌려 달라고 할 수도 있다."
+ },
+ "te_annals46.5.f": {
+  "en": "From a planning paper, what the island is good for:\\n- Weather. A storm over its coast is over the North Atlantic shipping lanes two days later.\\n- Airfields. The short way between Moscow and New York passes near it.\\n- Cryolite, which aluminum smelters need. The mine at Ivigtut is the only large one.\\n- About twenty thousand people live there. The paper has no heading for them, and they are entered here.\\n- Ice, which covers more than four-fifths of it and has no known use.",
+  "ko": "기획 문서에서, 그 섬의 쓸모:\\n- 날씨. 그 해안의 폭풍은 이틀 뒤 북대서양 항로에 닿는다.\\n- 비행장. 모스크바와 뉴욕을 잇는 지름길이 그 근처를 지난다.\\n- 알루미늄 제련에 필요한 빙정석. 이비그투트 광산이 유일한 대형 광산이다.\\n- 약 2만 명이 그곳에 산다. 문서에 이들을 위한 항목이 없어 여기에 적는다.\\n- 얼음. 섬의 5분의 4 이상을 덮고 있으며, 알려진 용도는 없다."
+ },
+ "te_annals46.5.t": {
+  "en": "A Price for Greenland",
+  "ko": "그린란드의 값"
+ },
+ "te_annals46.6.a": {
+  "en": "We owe the Americans a great deal, but not this.",
+  "ko": "미국에 큰 빚을 졌지만, 이것까지는 안 된다."
+ },
+ "te_annals46.6.b": {
+  "en": "They may lease the bases. The island stays Danish.",
+  "ko": "기지는 빌려줄 수 있다. 섬은 덴마크 땅으로 남는다."
+ },
+ "te_annals46.6.bases": {
+  "en": "Our foreign minister has brought home a memorandum from the Americans. They want a lease of 99 years on the land around their bases in Greenland. Their airfields and weather stations have been there since 1941, and we had expected them to go home after the war. They offer to pay. The Greenlanders have not been asked.",
+  "ko": "외무장관이 미국인들의 각서를 가지고 돌아왔다. 그들은 그린란드에 있는 기지 주변의 땅을 99년간 빌리기를 원한다. 그들의 비행장과 기상 관측소는 1941년부터 그곳에 있었고, 우리는 전쟁이 끝나면 돌아갈 줄 알았다. 그들은 값을 치르겠다고 한다. 그린란드인들의 뜻은 묻지 않았다."
+ },
+ "te_annals46.6.c": {
+  "en": "Sell it. We can't guard it, and we can use the gold.",
+  "ko": "팔자. 지킬 수도 없고, 금은 요긴하게 쓸 수 있다."
+ },
+ "te_annals46.6.d": {
+  "en": "Our foreign minister has brought home a memorandum from the Americans. They offer a hundred million dollars in gold for Greenland. If we won't sell, they would take a lease of 99 years on the land around their bases. Their airfields and weather stations have been there since 1941, and we had expected them to go home after the war. The Greenlanders have not been asked.",
+  "ko": "외무장관이 미국인들의 각서를 가지고 돌아왔다. 그들은 그린란드에 금으로 1억 달러를 제시한다. 우리가 팔지 않겠다면 기지 주변의 땅을 99년간 빌리겠다고 한다. 그들의 비행장과 기상 관측소는 1941년부터 그곳에 있었고, 우리는 전쟁이 끝나면 돌아갈 줄 알았다. 그린란드인들의 뜻은 묻지 않았다."
+ },
+ "te_annals46.6.f": {
+  "en": "\\\"How large is it?\\\"\\n\\\"About fifty times Denmark.\\\"\\n\\\"And how many people?\\\"\\n\\\"Twenty thousand or so, all along the coast.\\\"\\n\\\"Then what do the Americans want with it?\\\"\\n\\\"The air above it, as far as I can tell.\\\"\\n\\\"Can we lease them that?\\\"\\n\\\"They would need somewhere to land.\\\"",
+  "ko": "\\\"얼마나 큰가?\\\"\\n\\\"덴마크의 50배쯤 됩니다.\\\"\\n\\\"사람은 몇이나 되고?\\\"\\n\\\"해안을 따라 2만 명 남짓입니다.\\\"\\n\\\"그럼 미국인들은 거기서 뭘 원하는 건가?\\\"\\n\\\"제가 보기에는 그 위의 하늘입니다.\\\"\\n\\\"하늘을 빌려줄 수 있나?\\\"\\n\\\"내려앉을 곳이 있어야겠지요.\\\""
+ },
+ "te_annals46.6.t": {
+  "en": "The Memorandum From Washington",
+  "ko": "워싱턴에서 온 각서"
+ },
+ "te_annals46.7.a": {
+  "en": "Send word to the men at the airfield.",
+  "ko": "비행장의 병사들에게 소식을 전한다."
+ },
+ "te_annals46.7.d": {
+  "en": "Denmark won't part with Greenland, by sale or by lease. Its foreign minister was polite about it. Our airmen and weathermen are still on the island under the agreement of 1941, and nobody in Copenhagen has told them to pack.",
+  "ko": "덴마크는 팔든 빌려주든 그린란드를 내놓지 않겠다고 한다. 덴마크 외무장관은 이를 정중하게 말했다. 우리 비행사와 기상 요원들은 1941년 협정에 따라 아직 섬에 있고, 코펜하겐의 누구도 그들에게 짐을 싸라고 하지 않았다."
+ },
+ "te_annals46.7.f": {
+  "en": "At the airfield the wind has taken the roof off the mess hall again. Two men lean on the new sheet while a third drives in the nails with his mittens on. The mail plane is nine days late. Inside, by the stove, hangs a calendar from a feed store in Ohio. The days are crossed out up to the middle of last week. Under it the cook has set out every pot that he owns, and the snow is melting into them.",
+  "ko": "비행장에서는 바람이 또 식당 지붕을 날려 버렸다. 두 사람이 새 함석판을 몸으로 누르고, 세 번째 사람이 벙어리장갑을 낀 채 못을 박는다. 우편기는 아흐레째 늦는다. 안에는 난로 옆에 오하이오의 사료 가게에서 준 달력이 걸려 있다. 날짜는 지난주 중반까지 지워져 있다. 그 아래에는 취사병이 가진 냄비를 모조리 늘어놓았고, 눈이 녹아 그 안으로 떨어진다."
+ },
+ "te_annals46.7.leased": {
+  "en": "Denmark has agreed to a lease on our bases in Greenland. The island stays Danish, and our planes, weather stations and troops stay where they are. The first payment has been made. Denmark asks that its flag fly beside ours at each of the airfields.",
+  "ko": "덴마크가 그린란드에 있는 우리 기지의 임차에 동의했다. 섬은 덴마크 땅으로 남고, 우리의 비행기와 기상 관측소와 병력은 있던 자리에 그대로 있다. 첫 대금이 지급되었다. 덴마크는 비행장마다 우리 국기 옆에 자기네 국기를 게양해 달라고 요청한다."
+ },
+ "te_annals46.7.sold": {
+  "en": "Denmark has sold us Greenland. The gold has been moved to its account, and the island is ours, with its ice, its airfields and some twenty thousand people who were Danish subjects last week. The Department of the Interior asks which of its offices is to answer their letters.",
+  "ko": "덴마크가 우리에게 그린란드를 팔았다. 금은 덴마크의 계좌로 옮겨졌고, 섬은 얼음과 비행장, 그리고 지난주까지 덴마크 신민이었던 약 2만 명과 함께 우리 것이 되었다. 내무부는 그들의 편지에 어느 부서가 답해야 하느냐고 묻는다."
+ },
+ "te_annals46.7.t": {
+  "en": "Copenhagen's Answer",
+  "ko": "코펜하겐의 답"
+ },
+ "te_annals46.8.a": {
+  "en": "Keep it. We need the children and the money.",
+  "ko": "유지한다. 아이도 돈도 필요하다."
+ },
+ "te_annals46.8.b": {
+  "en": "The war is over. Strike the tax out.",
+  "ko": "전쟁은 끝났다. 이 세금을 없애자."
+ },
+ "te_annals46.8.c": {
+  "en": "Replace it with allowances for mothers.",
+  "ko": "어머니 수당으로 바꾼다."
+ },
+ "te_annals46.8.d": {
+  "en": "Since November 1941 men of 20 to 50 and women of 20 to 45 who have no children have paid a tax on their wages. It was raised to 6 percent in 1944, and parents of one or two now pay a little as well. The war is over, and many of those who pay lost a husband, a wife or the years in which they would have had a child. The planners would like to keep the money. Allowances for mothers would do more, and would cost us instead.",
+  "ko": "1941년 11월부터 자녀가 없는 20세에서 50세의 남성과 20세에서 45세의 여성은 임금에서 세금을 내 왔다. 세율은 1944년에 6%로 올랐고, 이제는 자녀가 한둘인 부모도 조금씩 낸다. 전쟁은 끝났고, 이 세금을 내는 사람 가운데 많은 이가 남편이나 아내를, 혹은 아이를 가졌을 세월을 잃었다. 계획 당국은 이 돈을 계속 걷고 싶어 한다. 어머니 수당은 더 큰 효과를 내겠지만, 걷는 대신 우리가 돈을 써야 한다."
+ },
+ "te_annals46.8.f": {
+  "en": "\\\"We have been married for six years, and he was away for four of them. Now he sleeps in the day and I work in the day. They take it out at the pay office, before I see the envelope. The girl at the window is sorry about it, because she pays it too. I asked her how long it goes on. She looked it up for me, and said that in my case it would be until I am forty-five.\\\"",
+  "ko": "\\\"우리는 결혼한 지 6년이 됐는데, 그중 4년은 남편이 없었어요. 지금 남편은 낮에 자고 저는 낮에 일해요. 봉투를 보기도 전에 경리과에서 떼어 가요. 창구 아가씨도 그걸 내니까 미안해하지요. 언제까지 내야 하느냐고 물었어요. 아가씨가 찾아보더니, 제 경우에는 마흔다섯 살까지라더군요.\\\""
+ },
+ "te_annals46.8.poland": {
+  "en": "Since the first of January grown men and women who are unmarried or have no children have paid more income tax than their neighbors. Poland lost about a sixth of its people in the war, and the government wants cradles filled. Many of those who pay lost a husband, a wife or the years in which they would have had a child. Allowances for mothers would do more, and would cost us instead.",
+  "ko": "1월 1일부터 결혼하지 않았거나 자녀가 없는 성인 남녀는 이웃보다 많은 소득세를 내 왔다. 폴란드는 전쟁에서 인구의 약 6분의 1을 잃었고, 정부는 요람이 채워지기를 바란다. 이 세금을 내는 사람 가운데 많은 이가 남편이나 아내를, 혹은 아이를 가졌을 세월을 잃었다. 어머니 수당은 더 큰 효과를 내겠지만, 걷는 대신 우리가 돈을 써야 한다."
+ },
+ "te_annals46.8.t": {
+  "en": "The Childless Pay Six Percent",
+  "ko": "자녀 없는 이는 6%를 낸다"
+ },
+ "te_annals46.9.a": {
+  "en": "Half of it, over thirty years.",
+  "ko": "절반을, 30년에 걸쳐."
+ },
+ "te_annals46.9.b": {
+  "en": "A small fund, for those in real need.",
+  "ko": "정말 어려운 이들을 위한 작은 기금."
+ },
+ "te_annals46.9.c": {
+  "en": "Nobody can be paid back for a war.",
+  "ko": "전쟁의 손해는 누구도 갚아 줄 수 없다."
+ },
+ "te_annals46.9.d": {
+  "en": "Some families came through the war with a house and a workshop. Others were bombed out, or were driven from the east with what they could carry, and many of them still live in barracks. A bill before the Bundestag would value all the property that survived and take half of it, in installments over thirty years, for those who lost theirs. Farmers and factory owners call it confiscation. A smaller fund would spare them and leave most of the claims unpaid.",
+  "ko": "어떤 가족은 집과 작업장을 지킨 채 전쟁을 넘겼다. 다른 이들은 폭격으로 집을 잃었거나, 들고 갈 수 있는 것만 챙겨 동부에서 쫓겨났고, 그중 많은 이가 아직도 막사에 산다. 연방의회에 올라온 법안은 남아 있는 모든 재산을 평가해 그 절반을 30년에 걸쳐 분할 징수하여 재산을 잃은 사람들에게 주려 한다. 농민과 공장주들은 이를 몰수라고 부른다. 더 작은 기금은 이들의 부담을 덜어 주지만 청구의 대부분을 갚지 못한 채 남긴다."
+ },
+ "te_annals46.9.f": {
+  "en": "Claim for loss. Sheet 3, household goods.\\nKitchen, complete. Sewing machine, Singer, bought in 1931. Four beds with bedding. Eleven hens.\\nForty fruit trees, pears and plums. Officer's note: trees are land, see Sheet 5.\\nOne bicycle. Officer's note: two were claimed on Sheet 2.\\nOne piano, which was not ours. We were keeping it for the Levy family and nobody came for it. Officer's note: not claimable. Ask the claimant for the address.",
+  "ko": "손실 청구서. 3면, 가재도구.\\n부엌 살림 일체. 싱어 재봉틀, 1931년 구입. 침대 네 개와 침구. 암탉 열한 마리.\\n과일나무 40그루, 배와 자두. 담당관 메모: 나무는 토지에 속함. 5면 참조.\\n자전거 한 대. 담당관 메모: 2면에서는 두 대를 청구했음.\\n피아노 한 대, 우리 것은 아니었음. 레비 가족을 대신해 맡고 있었는데 아무도 찾으러 오지 않았음. 담당관 메모: 청구 불가. 청구인에게 그 주소를 물을 것."
+ },
+ "te_annals46.9.t": {
+  "en": "The Equalization of Burdens",
+  "ko": "부담 조정"
+ },
+ "te_annals46_a_fifth_more": {
+  "en": "A Fifth More Pay",
+  "ko": "5분의 1 임금 인상"
+ },
+ "te_annals46_a_fifth_more_desc": {
+  "en": "The lowest wages rose by a fifth when the hours were cut.",
+  "ko": "노동 시간을 줄일 때 최저 임금이 5분의 1 올랐습니다."
+ },
+ "te_annals46_ambon_quarrel": {
+  "en": "The Quarrel Over Ambon",
+  "ko": "암본을 둘러싼 불화"
+ },
+ "te_annals46_ambon_quarrel_desc": {
+  "en": "We asked Jakarta to give up Ambon, and it took offense.",
+  "ko": "우리는 자카르타에 암본을 포기하라고 요청했고, 자카르타는 불쾌해했습니다."
+ },
+ "te_annals46_arctic_posts": {
+  "en": "Arctic Police Posts",
+  "ko": "북극 경찰 초소"
+ },
+ "te_annals46_arctic_posts_desc": {
+  "en": "Police and a supply ship keep up our claim to the northern islands.",
+  "ko": "경찰과 보급선이 북쪽 섬들에 대한 우리의 영유권 주장을 뒷받침합니다."
+ },
+ "te_annals46_by_canton": {
+  "en": "Votes for Women by Canton",
+  "ko": "칸톤별 여성 투표권"
+ },
+ "te_annals46_by_canton_desc": {
+  "en": "Women vote in a few western cantons, and nowhere else.",
+  "ko": "서부의 몇몇 칸톤에서는 여성이 투표하지만, 다른 곳에서는 그렇지 않습니다."
+ },
+ "te_annals46_by_consent": {
+  "en": "Termination by Consent",
+  "ko": "동의에 의한 승인 종료"
+ },
+ "te_annals46_by_consent_desc": {
+  "en": "A tribe's recognition ends only if its members vote for it, and few do.",
+  "ko": "부족의 승인은 구성원이 표결로 찬성해야만 끝나며, 찬성하는 부족은 거의 없습니다."
+ },
+ "te_annals46_camps": {
+  "en": "The Moluccan Camps",
+  "ko": "몰루카인 수용소"
+ },
+ "te_annals46_camps_desc": {
+  "en": "Moluccan soldiers and their families wait in camps for a journey home that nobody is planning.",
+  "ko": "몰루카 군인과 그 가족들이 아무도 계획하지 않는 귀향길을 수용소에서 기다립니다."
+ },
+ "te_annals46_casinos_few": {
+  "en": "Casinos at the Springs Only",
+  "ko": "온천지에만 남은 카지노"
+ },
+ "te_annals46_casinos_few_desc": {
+  "en": "The casinos in the city are closed. Those at the hot springs are full.",
+  "ko": "도시의 카지노는 문을 닫았습니다. 온천지의 카지노는 만원입니다."
+ },
+ "te_annals46_casinos_shut": {
+  "en": "The Casinos Closed",
+  "ko": "문 닫은 카지노"
+ },
+ "te_annals46_casinos_shut_desc": {
+  "en": "Waiters, croupiers and musicians are looking for other work.",
+  "ko": "웨이터, 딜러, 악사들이 다른 일자리를 찾고 있습니다."
+ },
+ "te_annals46_childless_tax": {
+  "en": "Tax on the Childless",
+  "ko": "무자녀세"
+ },
+ "te_annals46_childless_tax_desc": {
+  "en": "The wartime tax on people without children is still collected.",
+  "ko": "자녀 없는 사람에게 매기던 전시 세금을 여전히 걷습니다."
+ },
+ "te_annals46_citizens_overseas": {
+  "en": "Citizens Overseas",
+  "ko": "해외의 시민"
+ },
+ "te_annals46_citizens_overseas_desc": {
+  "en": "Everyone here is a citizen of Portugal and can't be made to work.",
+  "ko": "이곳의 모든 사람은 포르투갈 시민이며, 강제 노동을 시킬 수 없습니다."
+ },
+ "te_annals46_cleared_land": {
+  "en": "Cleared Land Given Out",
+  "ko": "분배된 개간지"
+ },
+ "te_annals46_cleared_land_desc": {
+  "en": "Local farmers have taken over the land cleared for groundnuts.",
+  "ko": "현지 농민들이 땅콩을 심으려고 개간한 땅을 넘겨받았습니다."
+ },
+ "te_annals46_clearing": {
+  "en": "The Groundnut Army",
+  "ko": "땅콩 부대"
+ },
+ "te_annals46_clearing_desc": {
+  "en": "Tractors are clearing bush here, and the hands come from the farms nearby.",
+  "ko": "이곳에서는 트랙터가 덤불을 개간하고, 일손은 인근 농장에서 옵니다."
+ },
+ "te_annals46_dissolved": {
+  "en": "A Vote Set Aside",
+  "ko": "제쳐 둔 표결"
+ },
+ "te_annals46_dissolved_desc": {
+  "en": "The King dissolved the Faroese parliament after its islands voted to leave.",
+  "ko": "페로 제도가 떠나기로 표결한 뒤 국왕이 페로 의회를 해산했습니다."
+ },
+ "te_annals46_envoys": {
+  "en": "Envoys to the Embassy",
+  "ko": "대사관에 보낸 특사"
+ },
+ "te_annals46_envoys_desc": {
+  "en": "The king is still abroad, and the palace keeps sending him uncles.",
+  "ko": "국왕은 아직 나라 밖에 있고, 왕궁은 계속 숙부들을 보냅니다."
+ },
+ "te_annals46_equal_before_the_judge": {
+  "en": "Equal Before the Judge",
+  "ko": "법관 앞의 평등"
+ },
+ "te_annals46_equal_before_the_judge_desc": {
+  "en": "Anyone here who has finished school is tried under the same law as a Belgian.",
+  "ko": "이곳에서 학교를 마친 사람은 누구나 벨기에인과 같은 법으로 재판받습니다."
+ },
+ "te_annals46_ezan_arabic": {
+  "en": "The Call in Arabic",
+  "ko": "아랍어 아잔"
+ },
+ "te_annals46_ezan_arabic_desc": {
+  "en": "The minarets are heard in Arabic again.",
+  "ko": "첨탑에서 다시 아랍어가 들립니다."
+ },
+ "te_annals46_ezan_turkish": {
+  "en": "The Call in Turkish",
+  "ko": "튀르키예어 아잔"
+ },
+ "te_annals46_ezan_turkish_desc": {
+  "en": "Calling to prayer in Arabic is still punished.",
+  "ko": "아랍어로 아잔을 하면 여전히 처벌받습니다."
+ },
+ "te_annals46_ezan_unpunished": {
+  "en": "A Law Nobody Enforces",
+  "ko": "아무도 집행하지 않는 법"
+ },
+ "te_annals46_ezan_unpunished_desc": {
+  "en": "The law forbids the call in Arabic, and the police don't hear it.",
+  "ko": "법은 아랍어 아잔을 금하지만, 경찰에게는 들리지 않습니다."
+ },
+ "te_annals46_gambling_banned": {
+  "en": "Gambling Banned",
+  "ko": "도박 금지"
+ },
+ "te_annals46_gambling_banned_desc": {
+  "en": "The roulette wheels have been sold or sunk.",
+  "ko": "룰렛 바퀴는 팔렸거나 물속에 가라앉았습니다."
+ },
+ "te_annals46_hardship_fund": {
+  "en": "War Hardship Fund",
+  "ko": "전쟁 구호 기금"
+ },
+ "te_annals46_hardship_fund_desc": {
+  "en": "A small fund helps those whom the war left with least.",
+  "ko": "작은 기금이 전쟁으로 가장 적게 남은 이들을 돕습니다."
+ },
+ "te_annals46_home_rule": {
+  "en": "Faroese Home Rule",
+  "ko": "페로 자치권"
+ },
+ "te_annals46_home_rule_desc": {
+  "en": "The islands keep most of their taxes and run their own affairs.",
+  "ko": "제도는 세금의 대부분을 직접 갖고 자기 일을 스스로 꾸려 갑니다."
+ },
+ "te_annals46_infant_king": {
+  "en": "The Infant King",
+  "ko": "어린 왕"
+ },
+ "te_annals46_infant_king_desc": {
+  "en": "A small boy wears the crown, and no other country has recognized him.",
+  "ko": "어린 소년이 왕관을 쓰고 있으며, 다른 어느 나라도 그를 승인하지 않았습니다."
+ },
+ "te_annals46_kingdom": {
+  "en": "A Kingdom Without a King",
+  "ko": "왕 없는 왕국"
+ },
+ "te_annals46_kingdom_desc": {
+  "en": "Spain is a kingdom by law, and its king is to be named later.",
+  "ko": "스페인은 법률상 왕국이며, 왕은 나중에 지명됩니다."
+ },
+ "te_annals46_labor_code": {
+  "en": "The Overseas Labor Code",
+  "ko": "해외 노동법전"
+ },
+ "te_annals46_labor_code_desc": {
+  "en": "The working week is 40 hours here, with paid leave and the right to bargain.",
+  "ko": "이곳의 주당 노동 시간은 40시간이며, 유급 휴가와 교섭권이 있습니다."
+ },
+ "te_annals46_land_and_schools": {
+  "en": "Land and Schools for the Released",
+  "ko": "풀려난 이들에게 땅과 학교"
+ },
+ "te_annals46_land_and_schools_desc": {
+  "en": "Communities once listed as criminal are getting fields and schoolrooms.",
+  "ko": "한때 범죄자로 등재되었던 공동체들이 밭과 교실을 얻고 있습니다."
+ },
+ "te_annals46_leased": {
+  "en": "American Bases in Greenland",
+  "ko": "그린란드의 미군 기지"
+ },
+ "te_annals46_leased_desc": {
+  "en": "Foreign planes land in Greenland, and we learn of it afterward.",
+  "ko": "외국 비행기가 그린란드에 내리고, 우리는 나중에야 그 사실을 압니다."
+ },
+ "te_annals46_let_them_go": {
+  "en": "The Faroes Let Go",
+  "ko": "떠나보낸 페로 제도"
+ },
+ "te_annals46_let_them_go_desc": {
+  "en": "Denmark accepted a vote that it had lost by 161 papers.",
+  "ko": "덴마크는 161장 차이로 패한 표결을 받아들였습니다."
+ },
+ "te_annals46_letters_printed": {
+  "en": "The Minister’s Letters",
+  "ko": "장관의 편지"
+ },
+ "te_annals46_letters_printed_desc": {
+  "en": "The minister gave the bishops' letters to the newspapers as he left.",
+  "ko": "장관은 물러나면서 주교들의 편지를 신문에 넘겼습니다."
+ },
+ "te_annals46_licences": {
+  "en": "Fishing Licenses",
+  "ko": "조업 면허"
+ },
+ "te_annals46_licences_desc": {
+  "en": "Foreign boats pay us to fish off our coast.",
+  "ko": "외국 어선이 우리 연안에서 조업하는 대가를 냅니다."
+ },
+ "te_annals46_local_farmers": {
+  "en": "Loans to Local Farmers",
+  "ko": "현지 농민 대출"
+ },
+ "te_annals46_local_farmers_desc": {
+  "en": "The farmers here have been lent money for seed, tools and wells.",
+  "ko": "이곳의 농민들은 종자, 연장, 우물을 위한 돈을 빌렸습니다."
+ },
+ "te_annals46_means_test": {
+  "en": "Free Care for Poor Mothers",
+  "ko": "가난한 어머니 무상 진료"
+ },
+ "te_annals46_means_test_desc": {
+  "en": "Mothers and children are treated free if the family earns little.",
+  "ko": "가족의 벌이가 적으면 어머니와 아이가 무료로 진료받습니다."
+ },
+ "te_annals46_men_said_no": {
+  "en": "The Men Said No",
+  "ko": "남자들의 반대"
+ },
+ "te_annals46_men_said_no_desc": {
+  "en": "Swiss men voted against letting Swiss women vote.",
+  "ko": "스위스 남성들은 스위스 여성의 투표를 허용하는 안에 반대표를 던졌습니다."
+ },
+ "te_annals46_mothers_grants": {
+  "en": "Allowances for Mothers",
+  "ko": "어머니 수당"
+ },
+ "te_annals46_mothers_grants_desc": {
+  "en": "The state pays mothers for each child.",
+  "ko": "국가가 자녀 한 명마다 어머니에게 돈을 지급합니다."
+ },
+ "te_annals46_moved_north": {
+  "en": "Families in the High Arctic",
+  "ko": "고위도 북극의 가족들"
+ },
+ "te_annals46_moved_north_desc": {
+  "en": "Inuit families were landed on the northern islands and have not been taken home.",
+  "ko": "이누이트 가족들은 북쪽 섬에 내려졌고, 아직 집으로 돌아가지 못했습니다."
+ },
+ "te_annals46_new_farms": {
+  "en": "Small Farms for Karelians",
+  "ko": "카렐리야인의 소농장"
+ },
+ "te_annals46_new_farms_desc": {
+  "en": "Karelians and veterans are clearing small farms of their own.",
+  "ko": "카렐리야인과 참전 군인들이 자기 소농장을 일구고 있습니다."
+ },
+ "te_annals46_new_streets": {
+  "en": "Houses for Karelians",
+  "ko": "카렐리야인의 주택"
+ },
+ "te_annals46_new_streets_desc": {
+  "en": "Karelian farmers live in new streets in the towns and work in the factories.",
+  "ko": "카렐리야 농민들은 도시의 새 거리에 살며 공장에서 일합니다."
+ },
+ "te_annals46_nine": {
+  "en": "The Council of Nine",
+  "ko": "9인 평의회"
+ },
+ "te_annals46_nine_desc": {
+  "en": "Nine people share the president's work, and three of them lost the election.",
+  "ko": "아홉 사람이 대통령의 일을 나눠 맡으며, 그중 셋은 선거에서 진 쪽입니다."
+ },
+ "te_annals46_offenders_law": {
+  "en": "Watching Repeat Offenders",
+  "ko": "상습범 감시"
+ },
+ "te_annals46_offenders_law_desc": {
+  "en": "The old list of criminal tribes is gone, and a new list of offenders has many of the same names.",
+  "ko": "옛 범죄 부족 명부는 사라졌고, 새 범죄자 명부에는 같은 이름이 많이 올라 있습니다."
+ },
+ "te_annals46_oilseed_farms": {
+  "en": "The Kongwa Farms",
+  "ko": "콩와 농장"
+ },
+ "te_annals46_oilseed_farms_desc": {
+  "en": "The last attempt worked, and groundnuts are shipped from here at last.",
+  "ko": "마지막 시도가 성공해, 마침내 이곳에서 땅콩이 실려 나갑니다."
+ },
+ "te_annals46_one_president": {
+  "en": "One President",
+  "ko": "한 명의 대통령"
+ },
+ "te_annals46_one_president_desc": {
+  "en": "The country kept its president when it might have had nine.",
+  "ko": "이 나라는 아홉을 둘 수도 있었지만 대통령 하나를 지켰습니다."
+ },
+ "te_annals46_one_roll": {
+  "en": "One Roll Overseas",
+  "ko": "해외의 단일 선거인단"
+ },
+ "te_annals46_one_roll_desc": {
+  "en": "Africans and settlers choose their deputies together, and those deputies now hold the balance in Paris.",
+  "ko": "아프리카인과 정착민이 함께 의원을 뽑으며, 그 의원들이 이제 파리에서 캐스팅 보트를 쥐고 있습니다."
+ },
+ "te_annals46_own_losses": {
+  "en": "No Equalization",
+  "ko": "부담 조정 없음"
+ },
+ "te_annals46_own_losses_desc": {
+  "en": "The bombed out and the expelled were told to manage by themselves.",
+  "ko": "폭격 이재민과 추방민은 알아서 살아가라는 말을 들었습니다."
+ },
+ "te_annals46_provinces": {
+  "en": "Overseas Provinces",
+  "ko": "해외주"
+ },
+ "te_annals46_provinces_desc": {
+  "en": "The colonies have been renamed, and our delegates can say that there are none.",
+  "ko": "식민지의 이름이 바뀌어, 우리 대표단은 식민지가 없다고 말할 수 있습니다."
+ },
+ "te_annals46_scheme_kept": {
+  "en": "Free Care for Mothers",
+  "ko": "어머니 무상 진료"
+ },
+ "te_annals46_scheme_kept_desc": {
+  "en": "Mothers and children are treated free, whatever the family earns.",
+  "ko": "가족의 벌이와 상관없이 어머니와 아이가 무료로 진료받습니다."
+ },
+ "te_annals46_settled_soldiers": {
+  "en": "Moluccan Veterans Settled",
+  "ko": "정착한 몰루카 참전 군인"
+ },
+ "te_annals46_settled_soldiers_desc": {
+  "en": "The Moluccan soldiers have houses, work and passports.",
+  "ko": "몰루카 군인들은 집과 일자리와 여권을 얻었습니다."
+ },
+ "te_annals46_shared_burden": {
+  "en": "Equalization of Burdens",
+  "ko": "부담 조정"
+ },
+ "te_annals46_shared_burden_desc": {
+  "en": "Owners whose property survived the war are paying half its value to those who lost theirs.",
+  "ko": "전쟁에서 재산을 지킨 소유자들이 그 가치의 절반을 재산을 잃은 이들에게 치르고 있습니다."
+ },
+ "te_annals46_shared_cabinet": {
+  "en": "A Shared Cabinet",
+  "ko": "분점 내각"
+ },
+ "te_annals46_shared_cabinet_desc": {
+  "en": "The king is home, and the Ranas share the ministries with his friends.",
+  "ko": "국왕은 돌아왔고, 라나 가문은 국왕의 사람들과 장관직을 나눠 갖습니다."
+ },
+ "te_annals46_sold": {
+  "en": "Greenland Sold",
+  "ko": "팔린 그린란드"
+ },
+ "te_annals46_sold_desc": {
+  "en": "The government sold most of the kingdom's land for gold.",
+  "ko": "정부가 왕국 땅의 대부분을 금을 받고 팔았습니다."
+ },
+ "te_annals46_still_colonies": {
+  "en": "Colonies by Name",
+  "ko": "식민지라는 이름"
+ },
+ "te_annals46_still_colonies_desc": {
+  "en": "We still call them colonies, and other delegates ask about them.",
+  "ko": "우리는 여전히 식민지라고 부르며, 다른 나라 대표들이 이에 관해 묻습니다."
+ },
+ "te_annals46_stone_back": {
+  "en": "The Stone Returned",
+  "ko": "돌아온 돌"
+ },
+ "te_annals46_stone_back_desc": {
+  "en": "The Stone of Scone is back in the Abbey, mended with cement.",
+  "ko": "스콘의 돌은 시멘트로 수리되어 사원에 돌아왔습니다."
+ },
+ "te_annals46_stone_gone": {
+  "en": "The Stone in Scotland",
+  "ko": "스코틀랜드의 돌"
+ },
+ "te_annals46_stone_gone_desc": {
+  "en": "The Stone of Scone is somewhere in Scotland, and nobody in London is looking for it.",
+  "ko": "스콘의 돌은 스코틀랜드 어딘가에 있고, 런던에서는 아무도 찾지 않습니다."
+ },
+ "te_annals46_strikes": {
+  "en": "Strikes for the Labor Code",
+  "ko": "노동법전 요구 파업"
+ },
+ "te_annals46_strikes_desc": {
+  "en": "Dockers, railwaymen and plantation hands stop work again and again.",
+  "ko": "부두 노동자, 철도원, 농장 일꾼이 거듭 일손을 놓습니다."
+ },
+ "te_annals46_struck_off": {
+  "en": "Struck Off the Register",
+  "ko": "명부에서 삭제"
+ },
+ "te_annals46_struck_off_desc": {
+  "en": "Thirteen million people no longer report to the police.",
+  "ko": "1,300만 명이 더는 경찰에 출석하지 않습니다."
+ },
+ "te_annals46_talks_in_estoril": {
+  "en": "Talks With Don Juan",
+  "ko": "돈 후안과의 회담"
+ },
+ "te_annals46_talks_in_estoril_desc": {
+  "en": "Envoys have been seen at the house of the royal heir in Portugal.",
+  "ko": "포르투갈에 있는 왕위 계승자의 집에서 특사들이 목격되었습니다."
+ },
+ "te_annals46_termination": {
+  "en": "Termination",
+  "ko": "부족 승인 종료"
+ },
+ "te_annals46_termination_desc": {
+  "en": "Tribes named by Congress are losing their recognition, and their land can be sold.",
+  "ko": "의회가 지명한 부족들은 승인을 잃고 있으며, 그 토지는 팔릴 수 있습니다."
+ },
+ "te_annals46_the_card": {
+  "en": "Equality by Inspection",
+  "ko": "검사를 거친 평등"
+ },
+ "te_annals46_the_card_desc": {
+  "en": "Congolese who want equal rights must first show an official their kitchen.",
+  "ko": "동등한 권리를 원하는 콩고인은 먼저 관리에게 부엌을 보여 주어야 합니다."
+ },
+ "te_annals46_three_miles": {
+  "en": "Three Miles of Sea",
+  "ko": "3해리의 바다"
+ },
+ "te_annals46_three_miles_desc": {
+  "en": "Foreign fleets fish just outside the three miles that we claim.",
+  "ko": "외국 선단이 우리가 주장하는 3해리 바로 바깥에서 조업합니다."
+ },
+ "te_annals46_treaty_greenland": {
+  "en": "The Greenland Bases",
+  "ko": "그린란드 기지"
+ },
+ "te_annals46_trial_plot": {
+  "en": "Groundnut Trial Farm",
+  "ko": "땅콩 시험 농장"
+ },
+ "te_annals46_trial_plot_desc": {
+  "en": "Agricultural officers are finding out what grows here.",
+  "ko": "농업 담당관들이 이곳에서 무엇이 자라는지 알아보고 있습니다."
+ },
+ "te_annals46_tt_ask_for_bases": {
+  "en": "Denmark will be asked to lease the land around the bases. If it agrees, we pay.",
+  "ko": "덴마크에 기지 주변의 땅을 빌려 달라고 요청합니다. 덴마크가 동의하면 우리가 대금을 치릅니다."
+ },
+ "te_annals46_tt_ask_nothing": {
+  "en": "Denmark keeps Greenland and isn't asked.",
+  "ko": "덴마크가 그린란드를 유지하며, 아무 요청도 하지 않습니다."
+ },
+ "te_annals46_tt_ask_to_buy": {
+  "en": "Denmark will be asked to sell Greenland, or to lease the bases. If it agrees, we pay.",
+  "ko": "덴마크에 그린란드를 팔거나 기지를 빌려 달라고 요청합니다. 덴마크가 동의하면 우리가 대금을 치릅니다."
+ },
+ "te_annals46_tt_greenland_sold": {
+  "en": "#v Greenland#! becomes American.",
+  "ko": "#v 그린란드#!가 미국 땅이 됩니다."
+ },
+ "te_annals46_tt_groundnuts": {
+  "en": "In four years we will see what came of it.",
+  "ko": "4년 뒤에 그 결과를 알게 됩니다."
+ },
+ "te_annals46_tt_no_rolls": {
+  "en": "The voting rules overseas stay as they are.",
+  "ko": "해외의 투표 규정이 그대로 유지됩니다."
+ },
+ "te_annals46_tt_one_roll": {
+  "en": "Settlers and Africans vote for the same deputies everywhere.",
+  "ko": "어디서나 정착민과 아프리카인이 같은 의원을 뽑습니다."
+ },
+ "te_annals46_tt_two_rolls": {
+  "en": "In Equatorial Africa, Cameroon and Madagascar the settlers vote for deputies of their own. West Africa and Togo have one roll.",
+  "ko": "적도 아프리카, 카메룬, 마다가스카르에서는 정착민이 자기들의 의원을 따로 뽑습니다. 서아프리카와 토고는 선거인단이 하나입니다."
+ },
+ "te_annals46_two_hundred_miles": {
+  "en": "Two Hundred Miles of Sea",
+  "ko": "200해리의 바다"
+ },
+ "te_annals46_two_hundred_miles_desc": {
+  "en": "Foreign boats are told to leave, as far out as our one patrol boat can go.",
+  "ko": "하나뿐인 순찰정이 갈 수 있는 곳까지, 외국 어선에 떠나라고 통보합니다."
+ },
+ "te_annals46_winners_council": {
+  "en": "The Winners’ Council",
+  "ko": "승자의 평의회"
+ },
+ "te_annals46_winners_council_desc": {
+  "en": "The winning party fills all nine seats, and the other half of the country has none.",
+  "ko": "이긴 당이 아홉 자리를 모두 채우고, 나라의 나머지 절반은 한 자리도 없습니다."
+ },
+ "te_annals46_written_off": {
+  "en": "The Groundnut Scandal",
+  "ko": "땅콩 추문"
+ },
+ "te_annals46_written_off_desc": {
+  "en": "The government spent a fortune on peanuts and has none to show.",
+  "ko": "정부는 땅콩에 거금을 쓰고도 내보일 것이 없습니다."
+ }
+}
