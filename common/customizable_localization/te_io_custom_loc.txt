@@ -4141,6 +4141,10 @@ te_io_rule_t = {
 		localization_key = te_io_sa_m_16
 	}
 	text = {
+		trigger = { var:te_io_mt ?= 11 var:te_io_ms ?= 17 }
+		localization_key = te_io_jp_m_17
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_io_blank
 	}
@@ -6564,6 +6568,10 @@ te_io_ev_rule_t = {
 		localization_key = te_io_sa_m_16
 	}
 	text = {
+		trigger = { var:te_io_ev_mt ?= 11 var:te_io_ev_ms ?= 17 }
+		localization_key = te_io_jp_ev_m_17
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_io_blank
 	}
@@ -6858,6 +6866,10 @@ te_io_ask_rule_t = {
 	text = {
 		trigger = { var:te_io_aqm ?= 11 var:te_io_aqn ?= 16 }
 		localization_key = te_io_sa_m_16
+	}
+	text = {
+		trigger = { var:te_io_aqm ?= 11 var:te_io_aqn ?= 17 }
+		localization_key = te_io_jp_ask_m_17
 	}
 	text = {
 		trigger = { always = yes }
@@ -7307,6 +7319,14 @@ te_io_jp_line_t = {
 		localization_key = te_io_jp_line_new
 	}
 	text = {
+		trigger = { te_io_jp_waits = yes var:te_io_jp ?= 5 }
+		localization_key = te_io_jp_line_waits_5
+	}
+	text = {
+		trigger = { te_io_jp_waits = yes }
+		localization_key = te_io_jp_line_waits_6
+	}
+	text = {
 		trigger = { has_variable = te_io_jpr var:te_io_jpr > 0 }
 		localization_key = te_io_jp_line_pace
 	}
@@ -7326,6 +7346,14 @@ te_io_jp_ours_t = {
 	text = {
 		trigger = { has_variable = te_io_vo var:te_io_vo = { te_io_jp_done = yes } }
 		localization_key = te_io_jp_ours_done
+	}
+	text = {
+		trigger = { var:te_io_vo = { te_io_jp_full = yes } }
+		localization_key = te_io_jp_ours_full
+	}
+	text = {
+		trigger = { te_io_jp_hosts_now = yes }
+		localization_key = te_io_jp_ours_host
 	}
 	text = {
 		trigger = { te_io_jp_level_now <= 0 }
