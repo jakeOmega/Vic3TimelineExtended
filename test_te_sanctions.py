@@ -156,6 +156,13 @@ class UpkeepTest(unittest.TestCase):
             body = block(EFFECTS, home)
             self.assertLess(body.index(f"remove_modifier = {name}"), body.index(f"name = {name} multiplier"))
 
+    def test_the_refund_runs_once_in_an_effect(self):
+        """Two in one effect leave two copies, since has_modifier doesn't see the first."""
+        calls = {name for name in re.findall(r"(?m)^(te_sx_\w+) = \{", EFFECTS) if "te_sx_refund = yes" in block(EFFECTS, name)}
+        self.assertEqual(calls, {"te_sx_maker_month"})
+        self.assertEqual(block(EFFECTS, "te_sx_maker_month").count("te_sx_refund = yes"), 1)
+        self.assertIn("id = te_sx_events.5 days = 1", block(EFFECTS, "te_sx_record"))
+
     def test_a_quarter_is_left_to_pay(self):
         """The pact costs twice te_io_joint_cover (JointEmbargoTest)."""
         shares = [float(x) for x in re.findall(r"multiply = ([\d.]+)", block(VALUES, "te_sx_back_one"))]

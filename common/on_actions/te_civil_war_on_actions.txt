@@ -421,6 +421,7 @@ te_civil_war_on_won = {
 			te_cr_refresh_standing = yes
 		}	# Custom religion: the founding's lasting modifiers
 		te_io_repair_after_civil_war = yes		# Organizations: the old government's seats
+		te_io_si_repair_after_civil_war = yes		# Shared intelligence: the watch on the old government
 		te_cfl_repair_after_civil_war = yes		# Cease-fire lines: the other side's record names the winner
 		te_sx_repair_after_civil_war = yes		# Sanctions: the land taken from the nation, and by it
 		te_spr_repair_after_civil_war = yes		# Superpower rivalry: the old government's place among the two

@@ -67,16 +67,24 @@ te_sat_monthly = {
 		}
 		te_sat_refresh = yes
 	}
+	te_sat_debris_roll = yes
+}
+
+# A new year: what our strikes left this year becomes last year's. By the year on record, since a country's pulse comes every 30
+# days and can miss a month. Before every strike too, so that one in early January counts for its own year. Scope: country.
+te_sat_debris_roll = {
 	if = {
-		limit = {
-			month = 1
-			te_sat_debris_tally > 0
-		}
+		limit = { has_variable = te_sat_debris_year }
 		if = {
-			limit = { has_variable = te_sat_debris_year }
-			set_variable = { name = te_sat_debris_prev value = var:te_sat_debris_year }
+			limit = { NOT = { has_variable = te_sat_debris_of } }
+			set_variable = { name = te_sat_debris_of value = year }
 		}
-		set_variable = { name = te_sat_debris_year value = 0 }
+		else_if = {
+			limit = { year > var:te_sat_debris_of }
+			set_variable = { name = te_sat_debris_prev value = var:te_sat_debris_year }
+			set_variable = { name = te_sat_debris_year value = 0 }
+			set_variable = { name = te_sat_debris_of value = year }
+		}
 	}
 }
 
@@ -243,9 +251,11 @@ te_sat_hit = {
 			multiply = te_sat_debris_each
 		}
 	}
+	te_sat_debris_roll = yes
 	if = {
 		limit = { NOT = { has_variable = te_sat_debris_year } }
 		set_variable = { name = te_sat_debris_year value = 0 }
+		set_variable = { name = te_sat_debris_of value = year }
 	}
 	change_variable = { name = te_sat_debris_year add = local_var:te_sat_wreck }
 	if = {
