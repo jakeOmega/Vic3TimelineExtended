@@ -81,6 +81,9 @@ the Hoover Dam, CERN's Large Hadron Collider, the Svalbard Global Seed Vault and
 nobody can build them again. The World Trade Center is today's One World Trade Center. With the main mod's Grand Monuments on, the great
 monuments stand too, the famous digs are done, and museums abroad hold what they hold today, the Parthenon's marbles among it.
 
+Sixty companies open with their flagship building already standing, among them Apple Park, TSMC's Fab 18 and the Jamnagar refinery.
+Where the real site has closed, moved or lies in another country, the flagship is still yours to build, as in the main mod.
+
 ### Blocs, organizations and treaties
 
 - **The European Union** is a power bloc of 27 members led by Germany, its largest economy. It is a

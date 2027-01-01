@@ -48,6 +48,8 @@ What is in it:
 - **Government services:** health, pensions, police, ministries and the rest, from published figures
   ([docs/services_method.md](docs/services_method.md)).
 - **Companies:** 85 in `data/companies.csv`, handed their buildings by `build_economy.py` ([docs/companies_method.md](docs/companies_method.md)).
+- **Company flagships:** the 60 that stand, such as Apple Park and TSMC's Fab 18 (`data/flagships.csv`, written by
+  `tools/build_flagships.py`; run it after `build_economy.py`; [docs/flagships_method.md](docs/flagships_method.md)).
 - **Armies and navies:** `data/forces/`, 168 countries with an army and about 45 with a navy, from published counts
   ([docs/forces_method.md](docs/forces_method.md)). The armies fighting in Ukraine and Sudan start at the front. Each navy
   opens with the supply ships to put to sea (`data/supply_ships.csv`).
