@@ -181,7 +181,8 @@ war_support_from_journal_entries = {
 	# Its campaign in a country that opened a war, in the war on that target alone.
 	if = {
 		limit = {
-			var:te_io_v_xlg5 ?= { this > 0 }
+			has_variable = te_io_v_xlg5
+			var:te_io_v_xlg5 > 0
 			exists = var:te_io_pm_w
 			scope:war = { is_war_participant = ROOT.var:te_io_pm_w }
 		}
