@@ -100,6 +100,8 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **Methods that need electricity** come on by script as the campaign opens and again on January 2 to 5, 9 and 16 (`te_modern_start_power_on`), since no plant has run as the
   campaign opens. A building switched to a method it already has runs it twice, and makes, uses and employs double: 2,796 did in the
   seventh test game, nearly every town center among them. So every switch asks first (`te_modern_start_switch_on_here`).
+  A method comes on for a whole country at once only where every state with that building has it. Until January 2027 it was enough that no state had
+  another method that needs power, so states on a method without power were switched as well: 7,684 levels in 50 countries.
 - **What a level makes** counts technology and trade unions as well as size (`extra`). Power plants make half as much again as their
   method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
   from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
@@ -111,7 +113,14 @@ countries, since the Congo is too poor in the plan to run more mines.
   China, India and Indonesia were set again after the thirty-third (0.92 and 0.92, 0.90 and 0.88, 0.92 and 0.91). Their plans stop at this limit
   and not for want of workers, and it had been set while the plan counted too few of their town centers. Once it counted them all, their factories
   and farms had to make room, and China's made 11% less. America's row stays: its share is above its income's, but fewer buildings
-  would leave its people without work.
+  would leave its people without work. 62 rows are of the thirty-sixth and thirty-seventh test games, where a country stood on the same side of
+  the plan in February and July of both, by 7% or more: Japan (0.90), Brazil (0.90), Mexico (0.88), Russia (0.92), Taiwan (1.25) and Egypt (1.19) among them.
+- **Rich countries without jobs.** The thirty-seventh test game opened with 43% of Japan's people on subsistence farms, 36% of Canada's and 35% of South Korea's, where
+  America and Germany had 12%. Their buildings earn much for each worker, and the plan stops at a country's income, not at its workers. Three causes are gone:
+  Canada had three tenths of the world's nickel mines, with a fortieth of its real output (a mine of tech metals now has the limit of other mines, `AT_MOST`); fifteen
+  plans went without nearly all their electricity, which the files then added on top, so the games found those countries too rich and `measured` cut the rest (`DARK`); and
+  `measured` no longer takes more than 15% from a rich country (`LEAST_RICH`), at the price of some output above its share. The plan gives work to 68% in Canada (57% before)
+  and 59% in Japan (53%). South Korea stays at 60%: chips and the industries around them are its income.
 - **Metals for chips.** That game opened with 2% less tech metals made than used. By September the AI had opened 76 rare earth mines in California beside
   the 22 there, and those were nearly half of what America's industry had gained since February. The plan counted mines for what the world used in its first pass, before trade,
   and the finished plan used more. It now counts mines a second time for what the finished plan uses, and asks for more of these metals (`SCARCE`), so that
@@ -135,6 +144,10 @@ countries, since the Congo is too poor in the plan to run more mines.
   238,000, and art cost 1.18 of its base price. America gained most, and ended at 1.13 of its share after 0.99. So the plan now makes more
   software and fertilizer (`SCARCE`) and has more builders (`BUILDERS`) and academies (`ACADEMIES`). The software crowded out half of China's
   mills at first, so big countries keep more of them (`MILLS`).
+- **Builders again.** In the thirty-seventh test game the world opened with enough builders for December's work, in the wrong places. Where sites asked for more
+  than a country's own builders made, the AI added 35 to 41% by December, and elsewhere 7 to 15%. So each country now has at least 65% of what its sites
+  are expected to ask for (`LEAST_BUILDERS`, `new_building`), and the world no more than before (`BUILDERS`). Art academies and software also grew by
+  a third and a sixth, and have a little more from the start (`ACADEMIES`, `ART`, `SCARCE`).
 - **Services** opened at 0.49 of their base price in the twentieth and twenty-first test games and stood at 0.71 and 0.74 in December, with no more of them made. The
   game counts output about half at what it sells for, by a fit over 60 countries' output that is good to a sixth, so by that reckoning this alone
   is some fifth of the growth from February to December. The plan now follows how the game sets the number of town centers (above).

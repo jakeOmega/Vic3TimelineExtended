@@ -1166,8 +1166,8 @@ PRODUCTION_METHODS = {
 			activate_production_method = { building_type = building_urban_center production_method = pm_remote_work }
 		}
 		every_scope_state = {
-			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_decentralized_religious_structures } } }
-			activate_production_method = { building_type = building_urban_center production_method = pm_decentralized_religious_structures }
+			limit = { b:building_urban_center ?= { NOT = { has_active_production_method = pm_secular_society } } }
+			activate_production_method = { building_type = building_urban_center production_method = pm_secular_society }
 		}
 	}
 	c:CHL ?= {

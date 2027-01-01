@@ -178,7 +178,7 @@ POPULATION = {
 	}
 	s:STATE_SUNDA_ISLANDS = {
 		region_state:IDN = { te_modern_start_people = { WEALTH = 14 LITERACY = 0.96 } }
-		region_state:TLS = { te_modern_start_people = { WEALTH = 10 LITERACY = 0.69 } }
+		region_state:TLS = { te_modern_start_people = { WEALTH = 11 LITERACY = 0.69 } }
 	}
 	s:STATE_TAHITI = {
 		region_state:FRA = { te_modern_start_people = { WEALTH = 22 LITERACY = 0.98 } }

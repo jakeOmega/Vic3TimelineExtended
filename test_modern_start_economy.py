@@ -645,6 +645,9 @@ class ModernEconomyTest(EconomyTest):
         self.assertEqual("CHI", self.most("graphite_mine")[0])
         self.assertLessEqual({"AST", "GIN", "BRZ"}, set(self.most("bauxite_mine")))
         self.assertLessEqual({"SAF", "GAB"}, set(self.most("manganese_mine", 8)))
+        # Canada digs a fortieth of the world's nickel and cobalt. It had more such mines than Indonesia, for a quarter of its income
+        self.assertEqual("IDN", self.most("nickel_cobalt_mine")[0])
+        self.assertLess(self.levels["CAN", "nickel_cobalt_mine"], 60)
 
     def test_power_follows_each_countrys_own_mix(self):
         self.assertGreater(self.levels["FRA", "nuclear_plant"], 0)
@@ -849,6 +852,21 @@ class ProductionMethods(unittest.TestCase):
                 seen[state, tag, *pair] += 1
         self.assertGreater(len(everywhere), 500)
         self.assertEqual([], [k for k, n in seen.items() if n > 1])
+
+    def test_a_switch_for_a_whole_country_meets_no_other_method(self):
+        """It did in 50 countries: 7,684 levels, radio makers and glassworks above all, lost the method the plan had given their state."""
+        text = (MOD / "common/scripted_effects/te_modern_start_power.txt").read_text(encoding="utf-8-sig")
+        given = defaultdict(list)
+        for path in sorted((MOD / "common/history/buildings").glob("te_modern_start_*.txt")):
+            history = path.read_text(encoding="utf-8-sig")
+            for tag, block in re.findall(r"^\t\tregion_state:(\w+) = \{(.*?)^\t\t\}", history, re.S | re.M):
+                for building, methods in re.findall(r'building = "?(\w+)"?.*?activate_production_methods = \{([^}]*)\}', block, re.S):
+                    given[tag, building].append(set(re.findall(r"\w+", methods)))
+        self.assertGreater(len(given), 2000)
+        for tag, block in re.findall(r"^\tc:(\w+) \?= \{(.*?)^\t\}", text, re.S | re.M):
+            for building, name in re.findall(r"BUILDING = (\w+) PM = (\w+)", block):
+                if building != "building_urban_center":     # history leaves towns to the script
+                    self.assertEqual([], [m for m in given[tag, building] if name not in m], (tag, building, name))
 
     def test_the_methods_come_on_in_january(self):
         nations = (MOD / "common/scripted_effects/te_modern_start_nations.txt").read_text(encoding="utf-8-sig")
