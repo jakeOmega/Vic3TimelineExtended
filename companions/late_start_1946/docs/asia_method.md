@@ -116,7 +116,9 @@ the Malayan election of 1955, Baling and most of the small details in the flavor
 
 Estimates, not sources: the money each contest costs, every chance named above, the size of the modifiers, the two
 battalions Malaya starts with, and Japan's 15 trade centers. Hyderabad's four stand for some 22,000 state troops. `tools/estimate_economy.py` with Japan in a market of its own puts its output a little above that inside
-the American market, with few trade centers or many, so the number matters little there.
+the American market, with few trade centers or many, so the number matters little there. The main mod's rule for new countries
+would add to the 15 (its own figure for Japan is about 47, by estimate), so `te_asia46_free_japan` keeps Japan out of it
+(`te_nct_skip`, 60 days) until a test game compares the two.
 
 ## Not tried in the game
 

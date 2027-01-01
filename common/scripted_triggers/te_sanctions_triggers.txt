@@ -89,6 +89,15 @@ te_sx_bomb_breach = {
 		}
 	}
 }
+# Country scope: a nuclear power that is party to the Non-Proliferation Treaty and broke nothing. What its program does is no
+# cause for sanctions, as the treaty's own nuclear-weapon states may keep and build theirs. The program's own trigger
+# (nuclear_program_is_proliferating) still says yes of it, for covert operations and crises.
+te_sx_bomb_lawful = {
+	un_propose_npt_in_force = yes
+	has_modifier = nuclear_power
+	has_variable = un_nonproliferation_modifier_on
+	te_sx_bomb_breach = no
+}
 # The embargo needs neither relevance nor bad relations, and the AI doesn't end it. ROOT = who lays it, scope:target_country.
 te_sx_stands = {
 	OR = {

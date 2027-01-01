@@ -1,0 +1,71 @@
+debug_log = "QA ran: look"
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			te_io_is_agency = yes
+			var:te_io_f ?= c:GBR
+		}
+		save_scope_as = te_io_o
+		set_variable = { name = te_qa_s value = 0 }
+		if = {
+			limit = { has_variable = te_io_sah }
+			debug_log = "QA look host=[THIS.Var('te_io_sah').GetCountry.GetNameNoFormatting]"
+		}
+		else = { debug_log = "QA look NO HOST" }
+		if = {
+			limit = { has_variable = te_io_sai }
+			debug_log = "QA look mission=[THIS.Var('te_io_sam').GetValue|0] bill=[THIS.Var('te_io_sab').GetValue|1] whole=[THIS.Var('te_io_sak').GetValue|1] rate=[THIS.Var('te_io_sar').GetValue|5] repaid=[THIS.Var('te_io_sai').GetValue|1] counted=[THIS.Var('te_io_saz').GetValue|3] members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		every_in_list = {
+			variable = te_io_m
+			save_scope_as = te_qa_c
+			set_variable = { name = te_qa_g value = gdp }
+			set_variable = { name = te_qa_l value = te_io_sa_level }
+			set_variable = { name = te_qa_p value = te_io_sa_own_share }
+			set_variable = { name = te_qa_w value = te_io_sa_pay_now }
+			set_variable = { name = te_qa_i value = modifier:country_te_budget_income_space_agency_add }
+			set_variable = { name = te_qa_e value = modifier:country_te_budget_expense_space_add }
+			scope:te_io_o = { change_variable = { name = te_qa_s add = scope:te_qa_c.var:te_qa_p } }
+			debug_log = "QA look member=[THIS.GetCountry.GetNameNoFormatting] gdp=[THIS.Var('te_qa_g').GetValue|0] level=[THIS.Var('te_qa_l').GetValue|0] part=[THIS.Var('te_qa_p').GetValue|4] pays=[THIS.Var('te_qa_w').GetValue|1] budget_in=[THIS.Var('te_qa_i').GetValue|1] budget_out=[THIS.Var('te_qa_e').GetValue|1]"
+			remove_variable = te_qa_g
+			remove_variable = te_qa_l
+			remove_variable = te_qa_p
+			remove_variable = te_qa_w
+			remove_variable = te_qa_i
+			remove_variable = te_qa_e
+			if = { limit = { has_variable = te_io_say_suborbital } debug_log = "QA look   account suborbital=[THIS.Var('te_io_say_suborbital').GetValue|3]" }
+			if = { limit = { has_variable = te_io_saq_suborbital } debug_log = "QA look   reward suborbital=[THIS.Var('te_io_saq_suborbital').GetValue|4]" }
+			if = { limit = { has_modifier = sr_first_suborbital } debug_log = "QA look   has sr_first_suborbital" }
+			if = { limit = { has_modifier = sr_suborbital } debug_log = "QA look   has sr_suborbital" }
+			if = { limit = { has_variable = te_io_say_orbital } debug_log = "QA look   account orbital=[THIS.Var('te_io_say_orbital').GetValue|3]" }
+			if = { limit = { has_variable = te_io_saq_orbital } debug_log = "QA look   reward orbital=[THIS.Var('te_io_saq_orbital').GetValue|4]" }
+			if = { limit = { has_modifier = sr_first_orbital } debug_log = "QA look   has sr_first_orbital" }
+			if = { limit = { has_modifier = sr_orbital } debug_log = "QA look   has sr_orbital" }
+			if = { limit = { has_variable = te_io_say_moon_landing } debug_log = "QA look   account moon_landing=[THIS.Var('te_io_say_moon_landing').GetValue|3]" }
+			if = { limit = { has_variable = te_io_saq_moon_landing } debug_log = "QA look   reward moon_landing=[THIS.Var('te_io_saq_moon_landing').GetValue|4]" }
+			if = { limit = { has_modifier = sr_first_moon_landing } debug_log = "QA look   has sr_first_moon_landing" }
+			if = { limit = { has_modifier = sr_moon_landing } debug_log = "QA look   has sr_moon_landing" }
+			if = { limit = { has_variable = te_io_say_probe } debug_log = "QA look   account probe=[THIS.Var('te_io_say_probe').GetValue|3]" }
+			if = { limit = { has_variable = te_io_saq_probe } debug_log = "QA look   reward probe=[THIS.Var('te_io_saq_probe').GetValue|4]" }
+			if = { limit = { has_modifier = sr_first_probe } debug_log = "QA look   has sr_first_probe" }
+			if = { limit = { has_modifier = sr_probe } debug_log = "QA look   has sr_probe" }
+			if = { limit = { has_variable = te_io_say_mars_landing } debug_log = "QA look   account mars_landing=[THIS.Var('te_io_say_mars_landing').GetValue|3]" }
+			if = { limit = { has_variable = te_io_saq_mars_landing } debug_log = "QA look   reward mars_landing=[THIS.Var('te_io_saq_mars_landing').GetValue|4]" }
+			if = { limit = { has_modifier = sr_first_mars_landing } debug_log = "QA look   has sr_first_mars_landing" }
+			if = { limit = { has_modifier = sr_mars_landing } debug_log = "QA look   has sr_mars_landing" }
+		}
+		debug_log = "QA look parts add up to [THIS.Var('te_qa_s').GetValue|4]"
+		remove_variable = te_qa_s
+		if = { limit = { has_variable = te_io_sad_suborbital } debug_log = "QA look agency reached suborbital" }
+		else = { debug_log = "QA look agency progress suborbital=[THIS.Var('te_io_sap_suborbital').GetValue|2]" }
+		if = { limit = { has_variable = te_io_sad_orbital } debug_log = "QA look agency reached orbital" }
+		else = { debug_log = "QA look agency progress orbital=[THIS.Var('te_io_sap_orbital').GetValue|2]" }
+		if = { limit = { has_variable = te_io_sad_moon_landing } debug_log = "QA look agency reached moon_landing" }
+		else = { debug_log = "QA look agency progress moon_landing=[THIS.Var('te_io_sap_moon_landing').GetValue|2]" }
+		if = { limit = { has_variable = te_io_sad_probe } debug_log = "QA look agency reached probe" }
+		else = { debug_log = "QA look agency progress probe=[THIS.Var('te_io_sap_probe').GetValue|2]" }
+		if = { limit = { has_variable = te_io_sad_mars_landing } debug_log = "QA look agency reached mars_landing" }
+		else = { debug_log = "QA look agency progress mars_landing=[THIS.Var('te_io_sap_mars_landing').GetValue|2]" }
+	}
+}

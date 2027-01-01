@@ -41,6 +41,8 @@ Nigeria. Every other country gets a general one.
 
 Twenty-five countries have today's parties under their own names: those fifteen, and Australia, Canada, Indonesia, Ireland, Mexico,
 New Zealand, Pakistan, Poland, South Africa and Turkey. An interest group keeps its party until 2036 and chooses for itself afterward.
+On the Map Room's Elections map the United States is red for Republicans and blue for Democrats,
+and Britain's parties have their own colors: blue for the Conservatives, red for Labour, turquoise for Reform UK.
 
 American states lean as they voted in 2024: Vermont is Democratic and Wyoming Republican, though both are rural. The leaning acts on
 whom people support, so jobs, wages and leaders still move a state, and half of it is gone in about ten years.
@@ -140,7 +142,7 @@ of June 2026 and the Olympic Games of July 2028, and Saudi Arabia for the World'
 
 | Limit on the AI | Until |
 |---|---|
-| Found a union such as Bharat, or free a whole empire at once | 2046 |
+| Found a union such as the Balkan Federation, or free a whole empire at once | 2046 |
 | Found a new power bloc or a unified market | 2036 |
 | Make nuclear threats over a war, or become a new nuclear power | 2036 |
 
@@ -159,8 +161,8 @@ independent minor power, must be one of these.
 A defense treaty isn't enough, so NATO alone won't make an Atlantic Union. Found an economic community early, bring the others in and
 raise its Shared Authority. The Nation Formation screen names the countries that still fall short.
 
-India, Indonesia, China, Scandinavia and the Balkan and Yugoslav federations wait only for the year. If you hold enough of the land
-yourself, you may form one before then, without the neighbors.
+Scandinavia and the Balkan and Yugoslav federations wait only for the year. If you hold enough of the land yourself, you may form one
+before then, without the neighbors. India, Indonesia and China are whole nations already, so they have no formation of their own name.
 
 ## The events
 

@@ -1,4 +1,4 @@
-"""Generate the Budget breakdown's category values, charts and legend.
+﻿"""Generate the Budget breakdown's category values, charts and legend.
 
 Run explicitly after changing this catalogue or adding an institution. No save
 state or refresh effect: the panel evaluates current country data on demand.
@@ -55,8 +55,8 @@ SOURCES = {
                                        "te_ops_generals_paid",
                                        # What answering a rebellion costs, beside it (rebellions.md).
                                        "te_reb_cost_modifier")),
-        # The cultural programs buy art through the Seat of Government, so they are in the government's goods.
-        # A world event's host pays while it builds (ch_world_event_modifiers.txt).
+        # The cultural programs' art and a world event's goods are bought by the Seat of Government (SEAT_PURCHASES).
+        # The three host charges are an older save's (ch_world_event_modifiers.txt).
         "culture": ("Cultural Hegemony", ("ch_we_fair_building", "ch_we_games_building", "ch_we_cup_building",
                                           # The Catholic Church's missions, a league's campaigns and gifts to the Red Cross's
                                           # appeals: too small for a row of their own (catholic_church.md, leagues.md, red_cross.md). A share
@@ -87,7 +87,7 @@ SOURCES = {
         # is listed with the space programmes rather than in a category of
         # its own (a new category adds a row to every Breakdown and
         # regenerates the charts).
-        "space": ("Space Race", ("we_se_debris_clearance", "te_antarctic_station_upkeep", "ste_space_colony_national_cost",
+        "space": ("Space Race", ("we_se_debris_clearance", "te_antarctic_station_upkeep", "ste_space_colony_national_cost", "te_io_mod_sam",
                             "re_orbit_laser_sweep_cost")),
         "drugs": ("Drug Shortage Response", ("drugs_shortage_spending",)),
         "family": ("Family Policy", (
@@ -120,6 +120,7 @@ SOURCES = {
         "reserve": ("Strategic Reserve Sales", ("st_res_sell_profit_modifier",)),
         "war_tax": ("War Profit Tax", ("war_profit_tax_modifier",)),
         "tax_code": ("Spectrum Auctions", ("te_tax_spectrum_auction_proceeds",)),
+        "space_agency": ("Space Agency Repayments", ("te_io_mod_sah",)),
         "colony_exports": ("Colony Exports", ("sr_offworld_exports",)),
         "pension_reform": ("Pension Reform", ("te_demog_wave_pension_cut_income", "te_demog_wave_contributions_income")),
     },
@@ -146,6 +147,43 @@ CARVE_OUTS = {
     # Military's own row, Air Bases (owner, 2026-12-29).
     "military": ("air_base", "Air Bases"),
 }
+
+
+# What the Seat of Government buys (docs/systems/mod_systems/seat_of_government.md),
+# moved from Other Civil Buildings to the row of the system it buys for. Each is
+# (purpose, row, line in the row's hover, the country variable holding the order in
+# sets or units a week, {good: units in a set}). To add a purchase, add a line here
+# and have its refresh effect store the order: the values, the row and the hover
+# follow. A system that pays in money needs only a SOURCES entry instead.
+# test_budget_breakdown.SeatOfGovernmentTest holds the units to the building's
+# method and purchase modifiers.
+SEAT_PURCHASES = (
+    ("art", "culture", "Fine art for cultural programs", "te_seat_buys_art", {"fine_art": 1}),
+    ("event", "culture", "Goods for hosting world events", "te_seat_buys_event",
+     {"steel": 6, "glass": 5, "services": 10, "fine_art": 1}),
+    ("deterrent", "nuclear", "Goods for the nuclear deterrent", "te_seat_nuclear_sets",
+     {"steel": 4, "oil": 5, "explosives": 4, "electronic_components": 5}),
+    ("program", "nuclear", "Goods for the nuclear program", "te_seat_buys_program_goods",
+     {"steel": 4, "engines": 5, "tools": 5, "electricity": 10}),
+    ("shelters", "nuclear_taboo", "Goods for bomb shelters", "te_seat_buys_shelters", {"steel": 12, "tools": 10}),
+    ("station", "space", "Goods for the Antarctic station", "te_seat_buys_station",
+     {"oil": 10, "engines": 5, "tools": 2.5, "electronic_components": 2.5}),
+    ("launches", "space", "Launch Capacity for satellites", "te_seat_buys_launches", {"launch_capacity": 1}),
+    ("haze", "climate", "Goods for Aerosol Injection", "te_seat_buys_haze",
+     {"sulfur": 8, "oil": 8, "aeroplanes": 1, "engines": 2}),
+)
+
+
+def goods_prices():
+    """Base price of each good the Seat buys, from vanilla's snapshot and the mod's own goods."""
+    prices = {key: body[1]["cost"][1] for key, body in
+              json.loads((ROOT / "vanilla_parsed/common/goods.json").read_text()).items()}
+    for path in sorted((ROOT / "common/goods").glob("*.txt")):
+        for key, body in re.findall(r"^(?:\w+:)?(\w+) = \{(.*?)^\}", path.read_text(encoding="utf-8-sig"), re.M | re.S):
+            cost = re.search(r"^\s*cost = (\S+)", body, re.M)
+            if cost:
+                prices[key] = cost.group(1)
+    return {good: prices[good] for good in sorted({g for *_, goods in SEAT_PURCHASES for g in goods})}
 
 
 # The native field each copy repeats. No modifier-type key keeps a field out of
@@ -236,8 +274,9 @@ HOW_TOPICS = (
      "and slave-upkeep total."),
     ("how_sub_civil", "Other Civil Buildings",
      "how_civil", "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space "
-     "Program and Air Bases. The Space Program's weekly operating deficit, its wages and Launch Capacity, appears under "
-     "Program Costs as part of Space Race, and that of Air Bases under Military. Both are capped at what the civil total "
+     "Program, Air Bases and the goods the Seat of Government buys. The Space Program's weekly operating deficit, its wages and Launch Capacity, appears under "
+     "Program Costs as part of Space Race, and that of Air Bases under Military. What the Seat of Government buys "
+     "appears under the system it buys for, such as Nuclear Program, at its state's prices. All are capped at what the civil total "
      "holds after administration. Construction Goods leaves out the "
      "Investment Pool Transfer, which funds private construction."),
     ("how_sub_military", "Military",
@@ -294,7 +333,7 @@ TOOLTIP_TEMPLATES = {
     },
 }
 ROW_TOOLTIPS = {
-    "civil": "Wages and goods of universities, ports and other civil buildings. Government Administration is split among your institutions under Administration, and the Space Program is under Program Costs.",
+    "civil": "Wages and goods of universities, ports and other civil buildings. Government Administration is split among your institutions under Administration, and the Space Program and the goods the Seat of Government buys are under Program Costs.",
     "construction": "Goods for the government's construction. The Investment Pool Transfer, which funds private construction, is left out.",
     "additional_income": "Additional income no row above claims.",
     "additional_expense": "Additional expenses no row above claims.",
@@ -425,6 +464,9 @@ def scope(side):
         expr += ".AddScope('administration_actual', MakeScopeValue(GetPlayer.MakeScope.ScriptValue('te_budget_administration_actual')))"
         expr += "".join(f".AddScope('{name}_actual', MakeScopeValue(GetPlayer.MakeScope.ScriptValue('te_budget_{name}_actual')))"
                         for name, _ in CARVE_OUTS.values())
+        expr += ".AddScope('seat_actual', MakeScopeValue(GetPlayer.MakeScope.ScriptValue('te_budget_seat_actual')))"
+        expr += "".join(f".AddScope('seat_{name}_actual', MakeScopeValue(GetPlayer.MakeScope.ScriptValue('te_budget_seat_{name}_actual')))"
+                        for name, *_ in SEAT_PURCHASES)
         expr += ".AddScope('institution_levels', MakeScopeValue(GetPlayer.MakeScope.ScriptValue('te_budget_institution_levels')))"
         fields = [(f"{key}_{i}", getter) for key, _, getters in EXPENSE for i, getter in enumerate(getters)]
     if side == "expense":
@@ -441,6 +483,45 @@ def expression(side, name):
     return f"TopScope.ScriptValue('te_budget_{name}')"
 
 
+def seat_values():
+    """The Seat of Government's purchases. Each `_actual` is a country value the panel binds once a frame: the
+    order, at the building's staffing and its state's prices. Together they are held to the building's own
+    weekly deficit and to what the civil pool has left, so the rows never take more than the civil getters
+    contain; the building's wages, and anything bought for a purpose that has just ended, stay in Other
+    Civil Buildings."""
+    out = []
+    for good, price in goods_prices().items():
+        # State scope. Pricier and cheaper each clamped (scripting_best_practices.md, "Is it signed below base price?").
+        out.append(sv(f"te_budget_seat_price_{good}",
+                      f"\tvalue = 1\n\tadd = {{ value = 0 sg:{good} ?= {{ add = state_goods_pricier }} min = 0 }}"
+                      f"\n\tsubtract = {{ value = 0 sg:{good} ?= {{ add = state_goods_cheaper }} min = 0 }}"
+                      f"\n\tmin = 0\n\tmultiply = {price}"))
+    for name, _, _, variable, goods in SEAT_PURCHASES:
+        out.append(sv(f"te_budget_seat_{name}_set_price",
+                      "\tvalue = 0\n" + "\n".join(f"\tadd = {{ value = te_budget_seat_price_{good} multiply = {units} }}"
+                                                 for good, units in goods.items())))
+        out.append(sv(f"te_budget_seat_{name}_actual",
+                      f"\tvalue = 0\n\tif = {{\n\t\tlimit = {{ has_variable = {variable} }}"
+                      f"\n\t\tcapital ?= {{\n\t\t\tb:building_te_seat_of_government ?= {{ add = occupancy }}\n\t\t}}"
+                      f"\n\t\tmultiply = {{ value = 0 capital ?= {{ add = te_budget_seat_{name}_set_price }} }}"
+                      f"\n\t\tmultiply = var:{variable}\n\t}}\n\tmin = 0"))
+    guard = "\t\t\texists = scope:seat_actual\n" + "".join(f"\t\t\texists = scope:civil_{i}\n" for i in range(3))
+    guard += "".join(f"\t\t\texists = scope:seat_{name}_actual\n" for name, *_ in SEAT_PURCHASES)
+    out.append(sv("te_budget_seat_goods", "\tvalue = 0\n" + "\n".join(f"\tadd = scope:seat_{name}_actual" for name, *_ in SEAT_PURCHASES)))
+    out.append(sv("te_budget_seat_scale",
+                  "\tvalue = 0\n\tif = {\n\t\tlimit = {\n" + guard + "\t\t\tte_budget_seat_goods > 0\n\t\t}"
+                  "\n\t\tvalue = te_budget_seat_goods\n\t\tmax = scope:seat_actual\n\t\tmax = {"
+                  "\n\t\t\tvalue = scope:civil_0\n\t\t\tadd = scope:civil_1\n\t\t\tadd = scope:civil_2"
+                  "\n\t\t\tsubtract = te_budget_administration_cost\n"
+                  + "\n".join(f"\t\t\tsubtract = te_budget_{name}_cost" for name, _ in CARVE_OUTS.values())
+                  + "\n\t\t\tmin = 0\n\t\t}\n\t\tdivide = te_budget_seat_goods\n\t\tmin = 0\n\t\tmax = 1\n\t}"))
+    for name, *_ in SEAT_PURCHASES:
+        out.append(sv(f"te_budget_seat_{name}_cost",
+                      f"\tvalue = 0\n\tif = {{\n\t\tlimit = {{ exists = scope:seat_{name}_actual exists = scope:seat_scale }}"
+                      f"\n\t\tvalue = scope:seat_{name}_actual\n\t\tmultiply = scope:seat_scale\n\t}}"))
+    return out
+
+
 def generated_values():
     out = ["# AUTO-GENERATED by scripts/generators/gen_budget_breakdown.py; do not edit manually.\n"]
     for key in institutions():
@@ -449,6 +530,7 @@ def generated_values():
     for key in institutions():
         out.append(sv(f"te_budget_expense_{key}", f"\tvalue = scope:institution_pool\n\tmultiply = te_budget_level_{key}\n\tdivide = {{ value = scope:institution_levels min = 1 }}"))
     out.append(sv("te_budget_allocated_institutions", "\tvalue = 0\n" + "\n".join(f"\tadd = te_budget_expense_{key}" for key in institutions())))
+    out += seat_values()
     for side in ("income", "expense"):
         items = categories(side)
         if side == "income":
@@ -466,13 +548,14 @@ def generated_values():
                 if key == "civil":
                     body += "\n\tsubtract = te_budget_administration_cost"
                     body += "".join(f"\n\tsubtract = te_budget_{name}_cost" for name, _ in CARVE_OUTS.values())
+                    body += "".join(f"\n\tsubtract = te_budget_seat_{name}_cost" for name, *_ in SEAT_PURCHASES)
+                body += "".join(f"\n\tadd = te_budget_seat_{name}_cost" for name, row, *_ in SEAT_PURCHASES if row == key)
                 if key in CARVE_OUTS:
                     body += f"\n\tadd = te_budget_{CARVE_OUTS[key][0]}_cost"
                 if key == "additional":
-                    # A carve-out row also holds a building cost that Additional
+                    # A row can also hold a building's cost that Additional
                     # Expenses never contained; remove only its modifier charges.
-                    body += "\n" + "\n".join(f"\tsubtract = scope:{source}_0" if source in CARVE_OUTS else f"\tsubtract = te_budget_expense_{source}"
-                                              for source in SOURCES[side])
+                    body += "\n" + "\n".join(f"\tsubtract = scope:{source}_0" for source in SOURCES[side])
                 out.append(sv(f"te_budget_expense_{key}", body))
         out.append(sv(f"te_budget_{side}_other", "\tvalue = scope:total\n" + "\n".join(f"\tsubtract = te_budget_{side}_{key}" for key, _ in items[:-1])))
         nodes = list(walk(tree(side)))
@@ -691,7 +774,7 @@ def section(side):
 \t}}
 }}'''
     if side == "expense":
-        plots = "flowcontainer = {\n\tdirection = vertical\n\tdatacontext = \"[TopScope.AddScope('institution_pool', MakeScopeValue(TopScope.ScriptValue('te_budget_institution_pool')))]\"\n" + indent(plots) + "\n}"
+        plots = "flowcontainer = {\n\tdirection = vertical\n\tdatacontext = \"[TopScope.AddScope('institution_pool', MakeScopeValue(TopScope.ScriptValue('te_budget_institution_pool'))).AddScope('seat_scale', MakeScopeValue(TopScope.ScriptValue('te_budget_seat_scale')))]\"\n" + indent(plots) + "\n}"
     return indent(f'''type te_budget_{side}_section = flowcontainer {{
 \tdirection = vertical
 \tspacing = 4
@@ -739,6 +822,15 @@ def main():
                 name, building_label = CARVE_OUTS[key]
                 building = (f"\\n{building_label}: @money![TopScope.ScriptValue('te_budget_{name}_cost')|D]"
                             f"\\nThe {building_label}'s wages and input goods, moved here from Other Civil Buildings.")
+            if side == "expense":
+                for name, row, line, *_ in SEAT_PURCHASES:
+                    if row != key:
+                        continue
+                    # Shown only while it is bought.
+                    loc[f"te_budget_chart_seat_{name}_line"] = (
+                        f"\\n{line}: @money![TopScope.ScriptValue('te_budget_seat_{name}_cost')|D]")
+                    building += (f"[SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_{name}_cost'), "
+                                 f"'(CFixedPoint)0' ), 'te_budget_chart_seat_{name}_line', 'te_pa_empty' )]")
             outside = ""
             if (side, key) in OUTSIDE_THE_BUDGET:
                 value, text = OUTSIDE_THE_BUDGET[(side, key)]

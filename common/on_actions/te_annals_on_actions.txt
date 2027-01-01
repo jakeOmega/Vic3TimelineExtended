@@ -1,0 +1,110 @@
+﻿# Events from little-known laws and acts (docs/systems/mod_systems/annals.md)
+
+on_yearly_pulse_country = {
+	on_actions = {
+		te_annals_yearly
+	}
+}
+
+on_monthly_pulse_country = {
+	on_actions = {
+		te_annals_monthly
+	}
+}
+
+# The weights are about the chance in a hundred that an idea comes up in a year when it is the only one that fits: small for one whose
+# conditions hold for decades, so that the two places last beyond the first years, and large for one that soon passes. Each is marked
+# as it is sent and has no trigger of its own, so what is counted is what arrives (the harvest, te_annals.5 and .6, comes of an answer)
+te_annals_yearly = {
+	trigger = {
+		te_annals_ready = yes
+		te_past_start_months = yes
+	}
+	effect = {
+		random_list = {
+			80 = { }
+			12 = {
+				trigger = { te_annals_can_childless = yes }
+				te_annals_take = { IDEA = childless }
+				trigger_event = { id = te_annals.1 days = 20 popup = yes }
+			}
+			25 = {
+				trigger = { te_annals_can_burden = yes }
+				te_annals_take = { IDEA = burden }
+				trigger_event = { id = te_annals.2 days = 20 popup = yes }
+			}
+			6 = {
+				trigger = { te_annals_can_groundnuts = yes }
+				te_annals_take = { IDEA = groundnuts }
+				trigger_event = { id = te_annals.4 days = 20 popup = yes }
+			}
+			3 = {
+				trigger = { te_annals_can_booklet = yes }
+				te_annals_take = { IDEA = booklet }
+				trigger_event = { id = te_annals.7 days = 20 popup = yes }
+			}
+			2 = {
+				trigger = { te_annals_can_matches = yes }
+				te_annals_take = { IDEA = matches }
+				trigger_event = { id = te_annals.8 days = 20 popup = yes }
+			}
+			12 = {
+				trigger = { te_annals_can_week = yes }
+				te_annals_take = { IDEA = week }
+				trigger_event = { id = te_annals.9 days = 20 popup = yes }
+			}
+			3 = {
+				trigger = { te_annals_can_surname = yes }
+				te_annals_take = { IDEA = surname }
+				trigger_event = { id = te_annals.10 days = 20 popup = yes }
+			}
+			2 = {
+				trigger = { te_annals_can_guano = yes }
+				te_annals_take = { IDEA = guano }
+				trigger_event = { id = te_annals.11 days = 20 popup = yes }
+			}
+			3 = {
+				trigger = { te_annals_can_moresnet = yes }
+				te_annals_take = { IDEA = moresnet }
+				trigger_event = { id = te_annals.12 days = 20 popup = yes }
+			}
+			6 = {
+				trigger = { te_annals_can_red_flag = yes }
+				te_annals_take = { IDEA = red_flag }
+				trigger_event = { id = te_annals.13 days = 20 popup = yes }
+			}
+			6 = {
+				trigger = { te_annals_can_right = yes }
+				te_annals_take = { IDEA = right }
+				trigger_event = { id = te_annals.14 days = 20 popup = yes }
+			}
+			15 = {
+				trigger = { te_annals_can_commission = yes }
+				te_annals_take = { IDEA = commission }
+				trigger_event = { id = te_annals.15 days = 20 popup = yes }
+			}
+		}
+	}
+}
+
+# Remembers for five years that there was a war, and looks in on a health law while it goes through the chamber
+te_annals_monthly = {
+	trigger = { is_player = yes }
+	effect = {
+		if = {
+			limit = { is_at_war = yes }
+			set_variable = { name = te_annals_war_recent value = yes days = 1825 }
+		}
+		if = {
+			limit = {
+				te_annals_ready = yes
+				te_annals_can_clergy = yes
+			}
+			random = {
+				chance = 25
+				te_annals_take = { IDEA = clergy }
+				trigger_event = { id = te_annals.3 popup = yes }
+			}
+		}
+	}
+}

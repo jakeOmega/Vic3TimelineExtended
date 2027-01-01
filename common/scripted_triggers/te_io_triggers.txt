@@ -381,6 +381,10 @@ te_io_shares_purpose = {
 			te_io_does = { K = 9 }
 			scope:te_io_o = { te_io_does = { K = 9 } }
 		}
+		AND = {
+			te_io_does = { K = 10 }
+			scope:te_io_o = { te_io_does = { K = 10 } }
+		}
 		te_io_lg_same = yes
 	}
 }
@@ -395,6 +399,7 @@ te_io_kind_open = {
 	te_io_kind_open_for = { K = 7 }
 	te_io_kind_open_for = { K = 8 }
 	te_io_kind_open_for = { K = 9 }
+	te_io_kind_open_for = { K = 10 }
 }
 te_io_kind_open_for = {
 	trigger_if = {
@@ -417,6 +422,7 @@ te_io_tech_for_6 = { te_io_lg_tech = yes }
 te_io_tech_for_7 = { has_technology_researched = modern_nursing }
 te_io_tech_for_8 = { te_io_jp_tech = yes }
 te_io_tech_for_9 = { has_technology_researched = intergovernmental_organizations }
+te_io_tech_for_10 = { has_technology_researched = guided_missiles }
 
 # ---- standards (te_io_standard_move) ----------------------------------------
 # What a country needs to have a standard of its own of each kind.
@@ -528,6 +534,21 @@ te_io_asked_lately = {
 	has_variable = te_io_rz
 	te_io_refused_for < te_io_ask_years
 }
+# Its members refused to expel scope:te_io_subj in the last te_io_ask_years, so the AI doesn't move it
+# again: each try costs relations, which would only bring on the next. Scope: organization.
+te_io_spared_lately = {
+	has_variable = te_io_ez
+	var:te_io_es ?= scope:te_io_subj
+	te_io_spared_for < te_io_ask_years
+}
+# The country moved the expulsion before scope:te_io_o. Scope: country.
+te_io_moved_expulsion = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = {
+		has_variable = te_io_mb
+		var:te_io_mb = scope:te_io_tc
+	}
+}
 # It would leave the organization weaker (te_io_mg, the change in te_io_strength_raw).
 te_io_loosens = {
 	var:te_io_mt = 6
@@ -571,6 +592,11 @@ te_io_clashes = {
 	OR = {
 		var:te_io_u_10 ?= 3
 		scope:te_io_o = { var:te_io_u_10 ?= 3 }
+		# A country has one space program.
+		AND = {
+			te_io_is_agency = yes
+			scope:te_io_o = { te_io_is_agency = yes }
+		}
 		AND = {
 			te_io_does = { K = 1 }
 			scope:te_io_o = { te_io_does = { K = 1 } }
@@ -700,6 +726,10 @@ te_io_pick_open = {
 		limit = { var:te_io_pk = 9 }
 		te_io_free_for = { K = 9 }
 	}
+	trigger_else_if = {
+		limit = { var:te_io_pk = 10 }
+		te_io_free_for = { K = 10 }
+	}
 	trigger_else = {
 		te_io_free_for = { K = 4 }
 	}
@@ -794,6 +824,7 @@ te_io_about_itself = {
 		var:te_io_mt = 6
 		var:te_io_mt = 9
 		var:te_io_mt = 10
+		var:te_io_mt = 11
 	}
 }
 
@@ -925,7 +956,7 @@ te_io_seat_clear = {
 
 # A member of scope:te_io_o has the country in scope as a rival, or is at war with it. For the
 # Church, it attacked a Catholic country in the last two years (te_io_ch_ag). For a league, it
-# lacks the law (te_io_lg_target). For the Red Cross and a joint project, nobody is.
+# lacks the law (te_io_lg_target). For the Red Cross, a joint project and a space agency, nobody is.
 te_io_threat = {
 	trigger_if = {
 		limit = { scope:te_io_o = { te_io_is_church = yes } }
@@ -937,13 +968,14 @@ te_io_threat = {
 		limit = { scope:te_io_o = { te_io_is_league = yes } }
 		te_io_lg_target = yes
 	}
-	# The Red Cross stands against nobody, nor does a joint project.
+	# The Red Cross stands against nobody, nor does a joint project or a space agency.
 	trigger_else_if = {
 		limit = {
 			scope:te_io_o = {
 				OR = {
 					te_io_is_relief = yes
 					te_io_is_joint = yes
+					te_io_is_agency = yes
 				}
 			}
 		}

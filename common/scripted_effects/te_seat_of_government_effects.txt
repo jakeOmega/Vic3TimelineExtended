@@ -102,7 +102,7 @@ te_seat_monthly = {
 			}
 			if = {
 				limit = { te_seat_launch_units > 0 }
-				set_variable = { name = te_seat_buys_launches value = yes }
+				set_variable = { name = te_seat_buys_launches value = te_seat_launch_units }
 			}
 			else_if = {
 				limit = { has_variable = te_seat_buys_launches }
@@ -163,10 +163,12 @@ te_seat_refresh = {
 			add_modifier = { name = te_seat_art_purchase multiplier = local_var:te_seat_mult }
 		}
 	}
-	# Remembered so that the pulse after the last program ends turns it off.
+	# The order, which the Budget Breakdown prices (SEAT_PURCHASES,
+	# gen_budget_breakdown.py). Kept so that the pulse after the last program ends
+	# turns it off; the other te_seat_buys_* are the same.
 	if = {
 		limit = { te_seat_art_units > 0 }
-		set_variable = { name = te_seat_buys_art value = yes }
+		set_variable = { name = te_seat_buys_art value = te_seat_art_units }
 	}
 	else_if = {
 		limit = { has_variable = te_seat_buys_art }
@@ -224,7 +226,7 @@ te_seat_program_refresh = {
 	# Remembered so that the pulse after the program stops turns it off.
 	if = {
 		limit = { nuclear_program_goods_sets > 0 }
-		set_variable = { name = te_seat_buys_program_goods value = yes }
+		set_variable = { name = te_seat_buys_program_goods value = nuclear_program_goods_sets }
 	}
 	else_if = {
 		limit = { has_variable = te_seat_buys_program_goods }
@@ -257,7 +259,7 @@ te_seat_haze_refresh = {
 	# Remembered so that the pulse after the haze ends turns it off.
 	if = {
 		limit = { gw_aerosol_sets_wanted > 0 }
-		set_variable = { name = te_seat_buys_haze value = yes }
+		set_variable = { name = te_seat_buys_haze value = gw_aerosol_sets_wanted }
 	}
 	else_if = {
 		limit = { has_variable = te_seat_buys_haze }
@@ -290,7 +292,7 @@ te_seat_event_refresh = {
 	# Remembered so that the pulse after the event is held turns it off.
 	if = {
 		limit = { ch_we_sets_now > 0 }
-		set_variable = { name = te_seat_buys_event value = yes }
+		set_variable = { name = te_seat_buys_event value = ch_we_sets_now }
 	}
 	else_if = {
 		limit = { has_variable = te_seat_buys_event }
@@ -322,6 +324,23 @@ te_seat_civil_refresh = {
 				add_modifier = { name = te_seat_shelter_purchase multiplier = local_var:te_seat_shelter_now }
 			}
 		}
+	}
+	# The orders, for the Budget Breakdown.
+	if = {
+		limit = { te_seat_station_sets > 0 }
+		set_variable = { name = te_seat_buys_station value = te_seat_station_sets }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_buys_station }
+		remove_variable = te_seat_buys_station
+	}
+	if = {
+		limit = { te_seat_shelter_sets > 0 }
+		set_variable = { name = te_seat_buys_shelters value = te_seat_shelter_sets }
+	}
+	else_if = {
+		limit = { has_variable = te_seat_buys_shelters }
+		remove_variable = te_seat_buys_shelters
 	}
 	# Remembered so that the pulse after both end turns them off.
 	if = {

@@ -5,8 +5,9 @@
 # ======================================================================
 
 # A new game: history has set every court. The scores are seeded at the
-# first monthly pulse (te_jud_monthly), where the laws' modifier sums are
-# certainly in place; this only marks the world as seeded.
+# first monthly pulse (te_jud_monthly) or two days in (te_first_days.2),
+# whichever is first, once the laws' modifier sums are in place; this only
+# marks the world as seeded.
 on_game_started = {
 	on_actions = {
 		te_jud_on_game_started
@@ -35,28 +36,7 @@ on_monthly_pulse_country = {
 
 te_jud_monthly = {
 	effect = {
-		if = {
-			limit = {
-				has_global_variable = te_jud_world_seeded
-				NOT = { has_variable = te_jud_seeded }
-				NOT = { is_revolutionary = yes }
-				# Every country holds a court law, so a ceiling of 0 means the
-				# laws' modifier sums aren't in place yet: the 30-day pulse can
-				# fall on 1 January.
-				te_jud_ceiling > 0
-			}
-			# An unset score starts at half the ceiling (spec § 5); history sets some
-			# first. Called from the monthly pulse only, where the laws' modifier sums
-			# are in place.
-			if = {
-				limit = { NOT = { has_variable = te_judicial_independence } }
-				set_variable = {
-					name = te_judicial_independence
-					value = te_jud_seed_value
-				}
-			}
-			set_variable = te_jud_seeded
-		}
+		te_jud_seed = yes
 		te_jud_refresh = yes
 		# Phase 2: a law forced through goes to the courts once it passes.
 		te_jud_challenge_monthly = yes

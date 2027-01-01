@@ -427,3 +427,63 @@ te_late_start_trophies = {
 	gm_seed_trophy = { LANDMARK = machu_picchu ORIGIN = STATE_ICA ORIGIN_TAG = PEU SITE = STATE_CONNECTICUT SITE_TAG = USA DEDICATION = civic FORM = gate SHARE = piece LEVELS = 2 YEAR = 1912 BUILT = 1450 }
 	gm_seed_trophy = { LANDMARK = great_zimbabwe ORIGIN = STATE_ZAMBEZI ORIGIN_TAG = RHS SITE = STATE_CAPE_COLONY SITE_TAG = SAF DEDICATION = civic FORM = round_tower SHARE = piece LEVELS = 2 YEAR = 1891 BUILT = 1300 }
 }
+
+# No scope, from history: whom the two lists above give something, so that Grand Monuments opens on the first day
+# (je_grand_monuments.txt in the main mod, which takes the mark off two days in).
+te_late_start_mark_monument_owners = {
+	every_country = {
+		limit = {
+			OR = {
+				c:AFG ?= this
+				c:AUS ?= this
+				c:BRZ ?= this
+				c:CHI ?= this
+				c:DEN ?= this
+				c:EGY ?= this
+				c:EOT ?= this
+				c:ETH ?= this
+				c:FRA ?= this
+				c:GBR ?= this
+				c:GFR ?= this
+				c:GRE ?= this
+				c:GSV ?= this
+				c:GUA ?= this
+				c:GUK ?= this
+				c:GUS ?= this
+				c:HAI ?= this
+				c:HND ?= this
+				c:IDN ?= this
+				c:IRQ ?= this
+				c:ITA ?= this
+				c:JAP ?= this
+				c:LEB ?= this
+				c:MEX ?= this
+				c:NEP ?= this
+				c:NET ?= this
+				c:NKO ?= this
+				c:NOR ?= this
+				c:PCN ?= this
+				c:PER ?= this
+				c:PEU ?= this
+				c:POR ?= this
+				c:RHS ?= this
+				c:RUS ?= this
+				c:SAF ?= this
+				c:SIA ?= this
+				c:SKO ?= this
+				c:SPA ?= this
+				c:SUD ?= this
+				c:SWI ?= this
+				c:SYR ?= this
+				c:TIB ?= this
+				c:TUN ?= this
+				c:TUR ?= this
+				c:USA ?= this
+				c:VNM ?= this
+				c:YEM ?= this
+				c:YUG ?= this
+			}
+		}
+		set_variable = gm_opens_with_monuments
+	}
+}

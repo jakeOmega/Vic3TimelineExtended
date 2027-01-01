@@ -1,0 +1,540 @@
+﻿# Four of the real international organizations of the time, as the main mod's (docs/systems/mod_systems/organizations.md, "Organizations a
+# Start Date Has"; docs/organizations_method.md has the history and the choices): the Arab League (306) and the Red Cross (701) from day one,
+# the UKUSA Agreement (911) from March 1946, GATT (912) from January 1948. Comecon has files of its own (te_ls_comecon*).
+# Global variables:
+#   te_ls_orgs_ukusa_sent, te_ls_orgs_gatt_sent   Washington has been asked
+#   te_ls_orgs_opened_<code>    it was founded
+#   te_ls_orgs_wait_<code>      the organization's first weeks, before it is checked
+#   te_ls_orgs_checked_<code>   its self-check is written
+#   te_ls_orgs_round_<year>     the countries of that year's round may join GATT
+# Country variable:
+#   te_ls_orgs_asked            Canada, Australia or New Zealand has had its turn to join the agreement on intelligence
+
+# Any scope, once, as the campaign opens
+te_ls_orgs_day_one = {
+	if = {
+		limit = { te_io_on = yes }
+		c:EGY ?= { te_ls_orgs_found_arab_league = yes }
+		c:SWI ?= { te_ls_orgs_found_red_cross = yes }
+	}
+}
+
+# Any scope, monthly
+te_ls_orgs_month = {
+	# The agreement was signed on March 5, 1946
+	if = {
+		limit = {
+			game_date >= 1946.3.1
+			game_date < 1947.1.1
+			NOT = { has_global_variable = te_ls_orgs_ukusa_sent }
+			te_ls_orgs_may_share = yes
+		}
+		set_global_variable = te_ls_orgs_ukusa_sent
+		c:USA = { trigger_event = { id = te_ls_orgs.1 days = 4 popup = yes } }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.1.1
+			game_date < 1950.1.1
+			NOT = { has_global_variable = te_ls_orgs_gatt_sent }
+			c:USA ?= { te_ls_orgs_may_trade = yes }
+		}
+		set_global_variable = te_ls_orgs_gatt_sent
+		c:USA = { trigger_event = { id = te_ls_orgs.7 days = 1 popup = yes } }
+	}
+	te_ls_orgs_find = { CODE = 911 }
+	if = {
+		limit = { exists = scope:te_io_o }
+		if = {
+			limit = { game_date >= 1949.1.1 }
+			te_ls_orgs_ask = { TAG = CAN }
+		}
+		if = {
+			limit = { game_date >= 1956.1.1 }
+			te_ls_orgs_ask = { TAG = AST }
+			te_ls_orgs_ask = { TAG = NZL }
+		}
+	}
+	te_ls_orgs_find = { CODE = 912 }
+	if = {
+		limit = { exists = scope:te_io_o }
+		te_ls_orgs_rounds = yes
+	}
+	if = {
+		limit = { game_date >= 1946.2.1 }
+		te_ls_orgs_check = { CODE = 306 KEY = arab_league SEATS = 6 MOD = te_io_mod_con VAR = te_io_v_con }
+		te_ls_orgs_check = { CODE = 701 KEY = red_cross SEATS = 45 MOD = te_io_mod_rch VAR = te_io_v_rch }
+		te_ls_orgs_check = { CODE = 911 KEY = ukusa SEATS = 2 MOD = te_io_mod_int VAR = te_io_v_int }
+		te_ls_orgs_check = { CODE = 912 KEY = gatt SEATS = 15 MOD = te_io_mod_trd VAR = te_io_v_trd }
+	}
+}
+
+# Any scope: the organization whose name has this number becomes scope:te_io_o. Without it the scope is cleared
+te_ls_orgs_find = {
+	if = {
+		limit = { exists = scope:te_io_o }
+		clear_saved_scope = te_io_o
+	}
+	global_var:te_io_store ?= {
+		if = {
+			limit = { has_variable_list = te_io_all }
+			random_in_list = {
+				variable = te_io_all
+				limit = { var:te_io_nm ?= $CODE$ }
+				save_scope_as = te_io_o
+			}
+		}
+	}
+}
+
+# Country scope, the founder: a draft for a named list that is still empty, so that it sounds nobody out. It leaves scope:te_io_o.
+# What a player had picked on the founding page would add purposes to this one
+te_ls_orgs_draft = {
+	# Should no container be made, the last organization mustn't be taken for it
+	if = {
+		limit = { exists = scope:te_io_o }
+		clear_saved_scope = te_io_o
+	}
+	te_io_store_make = yes
+	te_io_var_forget = { N = te_io_pk_1 }
+	te_io_var_forget = { N = te_io_pk_2 }
+	te_io_var_forget = { N = te_io_pk_3 }
+	te_io_var_forget = { N = te_io_pk_4 }
+	set_variable = { name = te_io_pk value = $PURPOSE$ }
+	set_variable = { name = te_io_pb value = 6 }
+	te_io_draft = yes
+	remove_variable = te_io_pk
+	remove_variable = te_io_pb
+	if = {
+		limit = { exists = scope:te_io_o }
+		save_scope_as = te_ls_orgs_one
+		scope:te_io_o = {
+			set_variable = { name = te_io_nm value = $CODE$ }
+			add_to_variable_list = { name = te_io_l target = scope:te_ls_orgs_one }
+		}
+	}
+}
+
+# Any scope, with scope:te_io_o a draft: the country sits in it from the start, a player too
+te_ls_orgs_seat = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				te_io_may_sit = yes
+				te_io_outsider = yes
+			}
+		}
+		c:$TAG$ = { save_scope_as = te_io_c }
+		te_io_join = yes
+	}
+}
+
+# Any scope, with scope:te_io_o: the year the country's seat really dates from
+te_ls_orgs_since = {
+	if = {
+		limit = {
+			c:$TAG$ ?= { te_io_outsider = no }
+		}
+		te_io_seat_since = { WHO = c:$TAG$ YEAR = $YEAR$ }
+	}
+}
+
+# Any scope, with scope:te_io_o: the organization is for this country
+te_ls_orgs_list = {
+	c:$TAG$ ?= {
+		save_scope_as = te_ls_orgs_one
+		if = {
+			limit = {
+				scope:te_io_o = {
+					NOT = { is_target_in_variable_list = { name = te_io_l target = scope:te_ls_orgs_one } }
+				}
+			}
+			scope:te_io_o = {
+				add_to_variable_list = { name = te_io_l target = scope:te_ls_orgs_one }
+			}
+		}
+	}
+}
+
+# ---- the Arab League ---------------------------------------------------------
+
+# Scope: Egypt. Any Arab state may ask for a seat later, as the pact has it. The seven are held until 1966 (te_io_hy): in life none left, and
+# Yemen, closed to the world, would walk out in its first months
+te_ls_orgs_found_arab_league = {
+	te_ls_orgs_draft = { PURPOSE = 3 CODE = 306 }
+	if = {
+		limit = { exists = scope:te_io_o }
+		scope:te_io_o = {
+			set_variable = { name = te_io_b value = 2 }	# for the founder's heritage
+			set_variable = { name = te_io_em value = 3 }
+			set_variable = { name = te_io_y0 value = 1945 }
+			set_variable = { name = te_io_sp value = 25 }
+			set_variable = { name = te_io_hy value = 1966 }
+			set_variable = { name = te_io_u_1 value = 2 }
+			set_variable = { name = te_io_u_2 value = 3 }
+			set_variable = { name = te_io_u_3 value = 1 }
+			set_variable = { name = te_io_u_6 value = 3 }
+			set_variable = { name = te_io_u_7 value = 2 }
+			set_variable = { name = te_io_u_9 value = 2 }
+		}
+		te_ls_orgs_seat = { TAG = SYR }
+		te_ls_orgs_seat = { TAG = EOT }
+		te_ls_orgs_seat = { TAG = IRQ }
+		te_ls_orgs_seat = { TAG = ARA }
+		te_ls_orgs_seat = { TAG = LEB }
+		te_ls_orgs_seat = { TAG = YEM }
+		te_io_activate = yes
+		set_global_variable = te_ls_orgs_opened_306
+		set_global_variable = { name = te_ls_orgs_wait_306 value = yes days = 20 }
+		debug_log = "TE_LATE_START Arab League opened"
+	}
+}
+
+# ---- the Red Cross -----------------------------------------------------------
+
+# Scope: Switzerland, the host. Those whose own society Geneva had recognized by 1946, and that run their own foreign policy
+te_ls_orgs_found_red_cross = {
+	te_ls_orgs_draft = { PURPOSE = 7 CODE = 701 }
+	if = {
+		limit = { exists = scope:te_io_o }
+		scope:te_io_o = {
+			set_variable = { name = te_io_b value = 5 }	# for anyone
+			set_variable = { name = te_io_em value = 18 }
+			set_variable = { name = te_io_y0 value = 1863 }
+			set_variable = { name = te_io_rv_1 value = 1864 }	# the wounded
+			set_variable = { name = te_io_rv_2 value = 1929 }	# prisoners. The one for civilians came in 1949 and is the members' to move
+			set_variable = { name = te_io_u_1 value = 1 }
+			set_variable = { name = te_io_u_2 value = 2 }
+			set_variable = { name = te_io_u_3 value = 1 }
+			set_variable = { name = te_io_u_6 value = 1 }
+			set_variable = { name = te_io_u_7 value = 2 }
+			set_variable = { name = te_io_u_9 value = 2 }
+		}
+		te_ls_orgs_seat = { TAG = ALB }
+		te_ls_orgs_seat = { TAG = ARG }
+		te_ls_orgs_seat = { TAG = AST }
+		te_ls_orgs_seat = { TAG = AUS }
+		te_ls_orgs_seat = { TAG = BEL }
+		te_ls_orgs_seat = { TAG = BOL }
+		te_ls_orgs_seat = { TAG = BRZ }
+		te_ls_orgs_seat = { TAG = BUL }
+		te_ls_orgs_seat = { TAG = CAN }
+		te_ls_orgs_seat = { TAG = CHI }
+		te_ls_orgs_seat = { TAG = CHL }
+		te_ls_orgs_seat = { TAG = CLM }
+		te_ls_orgs_seat = { TAG = COS }
+		te_ls_orgs_seat = { TAG = CUB }
+		te_ls_orgs_seat = { TAG = CZH }
+		te_ls_orgs_seat = { TAG = DEN }
+		te_ls_orgs_seat = { TAG = DOM }
+		te_ls_orgs_seat = { TAG = ECU }
+		te_ls_orgs_seat = { TAG = EGY }
+		te_ls_orgs_seat = { TAG = ELS }
+		te_ls_orgs_seat = { TAG = ETH }
+		te_ls_orgs_seat = { TAG = FIN }
+		te_ls_orgs_seat = { TAG = FRA }
+		te_ls_orgs_seat = { TAG = GBR }
+		te_ls_orgs_seat = { TAG = GRE }
+		te_ls_orgs_seat = { TAG = GUA }
+		te_ls_orgs_seat = { TAG = HAI }
+		te_ls_orgs_seat = { TAG = HON }
+		te_ls_orgs_seat = { TAG = HUN }
+		te_ls_orgs_seat = { TAG = ICL }
+		te_ls_orgs_seat = { TAG = IRE }
+		te_ls_orgs_seat = { TAG = IRQ }
+		te_ls_orgs_seat = { TAG = ITA }
+		te_ls_orgs_seat = { TAG = LUX }
+		te_ls_orgs_seat = { TAG = MEX }
+		te_ls_orgs_seat = { TAG = NET }
+		te_ls_orgs_seat = { TAG = NIC }
+		te_ls_orgs_seat = { TAG = NOR }
+		te_ls_orgs_seat = { TAG = NZL }
+		te_ls_orgs_seat = { TAG = PER }
+		te_ls_orgs_seat = { TAG = PEU }
+		te_ls_orgs_seat = { TAG = PNM }
+		te_ls_orgs_seat = { TAG = POL }
+		te_ls_orgs_seat = { TAG = POR }
+		te_ls_orgs_seat = { TAG = PRG }
+		te_ls_orgs_seat = { TAG = ROM }
+		te_ls_orgs_seat = { TAG = SAF }
+		te_ls_orgs_seat = { TAG = SIA }
+		te_ls_orgs_seat = { TAG = SPA }
+		te_ls_orgs_seat = { TAG = SWE }
+		te_ls_orgs_seat = { TAG = TUR }
+		te_ls_orgs_seat = { TAG = URU }
+		te_ls_orgs_seat = { TAG = USA }
+		te_ls_orgs_seat = { TAG = VNZ }
+		te_ls_orgs_seat = { TAG = YUG }
+		te_io_activate = yes
+		# The recognitions after 1916. Thirty years count in full (te_io_years_full), so an older one needs no year
+		te_ls_orgs_since = { TAG = ALB YEAR = 1923 }
+		te_ls_orgs_since = { TAG = AST YEAR = 1927 }
+		te_ls_orgs_since = { TAG = BOL YEAR = 1923 }
+		te_ls_orgs_since = { TAG = CAN YEAR = 1927 }
+		te_ls_orgs_since = { TAG = CLM YEAR = 1922 }
+		te_ls_orgs_since = { TAG = COS YEAR = 1922 }
+		te_ls_orgs_since = { TAG = CZH YEAR = 1919 }
+		te_ls_orgs_since = { TAG = DOM YEAR = 1927 }
+		te_ls_orgs_since = { TAG = ECU YEAR = 1923 }
+		te_ls_orgs_since = { TAG = EGY YEAR = 1924 }
+		te_ls_orgs_since = { TAG = ELS YEAR = 1925 }
+		te_ls_orgs_since = { TAG = ETH YEAR = 1935 }
+		te_ls_orgs_since = { TAG = FIN YEAR = 1920 }
+		te_ls_orgs_since = { TAG = GUA YEAR = 1923 }
+		te_ls_orgs_since = { TAG = HAI YEAR = 1935 }
+		te_ls_orgs_since = { TAG = HON YEAR = 1938 }
+		te_ls_orgs_since = { TAG = ICL YEAR = 1925 }
+		te_ls_orgs_since = { TAG = IRE YEAR = 1939 }
+		te_ls_orgs_since = { TAG = IRQ YEAR = 1934 }
+		te_ls_orgs_since = { TAG = NIC YEAR = 1934 }
+		te_ls_orgs_since = { TAG = NOR YEAR = 1919 }
+		te_ls_orgs_since = { TAG = NZL YEAR = 1919 }
+		te_ls_orgs_since = { TAG = PER YEAR = 1924 }
+		te_ls_orgs_since = { TAG = PNM YEAR = 1924 }
+		te_ls_orgs_since = { TAG = POL YEAR = 1919 }
+		te_ls_orgs_since = { TAG = PRG YEAR = 1922 }
+		te_ls_orgs_since = { TAG = SAF YEAR = 1928 }
+		te_ls_orgs_since = { TAG = SIA YEAR = 1920 }
+		set_global_variable = te_ls_orgs_opened_701
+		set_global_variable = { name = te_ls_orgs_wait_701 value = yes days = 20 }
+		debug_log = "TE_LATE_START Red Cross opened"
+	}
+}
+
+# ---- the agreement on intelligence -------------------------------------------
+
+# Scope: the United States, once both have said yes
+te_ls_orgs_found_ukusa = {
+	te_ls_orgs_draft = { PURPOSE = 9 CODE = 911 }
+	if = {
+		limit = { exists = scope:te_io_o }
+		te_ls_orgs_list = { TAG = GBR }
+		scope:te_io_o = {
+			set_variable = { name = te_io_em value = 20 }
+			set_variable = { name = te_io_sp value = 25 }
+			set_variable = { name = te_io_hy value = 1966 }
+			set_variable = { name = te_io_u_1 value = 4 }
+			set_variable = { name = te_io_u_2 value = 3 }
+			set_variable = { name = te_io_u_3 value = 1 }
+			set_variable = { name = te_io_u_6 value = 2 }
+			set_variable = { name = te_io_u_7 value = 2 }
+			set_variable = { name = te_io_u_8 value = 1 }
+			set_variable = { name = te_io_u_9 value = 2 }
+			set_variable = { name = te_io_u_10 value = 1 }
+			set_variable = { name = te_io_u_11 value = 1 }
+			set_variable = { name = te_io_u_13 value = 1 }
+			set_variable = { name = te_io_u_14 value = 1 }
+			set_variable = { name = te_io_u_15 value = 1 }
+			# No other capital is told (te_io_activate reads it)
+			set_variable = { name = te_io_lg_old value = 1 }
+		}
+		te_ls_orgs_seat = { TAG = GBR }
+		te_io_activate = yes
+		scope:te_io_o = { remove_variable = te_io_lg_old }
+		set_global_variable = te_ls_orgs_opened_911
+		set_global_variable = { name = te_ls_orgs_wait_911 value = yes days = 45 }
+		debug_log = "TE_LATE_START UKUSA signed date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Any scope, with scope:te_io_o: Canada, Australia or New Zealand is asked once
+te_ls_orgs_ask = {
+	if = {
+		limit = {
+			c:$TAG$ ?= { te_ls_orgs_may_be_asked = yes }
+		}
+		te_ls_orgs_list = { TAG = $TAG$ }
+		c:$TAG$ = {
+			set_variable = te_ls_orgs_asked
+			trigger_event = { id = te_ls_orgs.5 days = 6 popup = yes }
+		}
+	}
+}
+
+# Country scope: the seat it said yes to, a few days on, when a new ministry stands
+te_ls_orgs_take_ukusa_seat = {
+	te_ls_orgs_find = { CODE = 911 }
+	if = {
+		limit = { exists = scope:te_io_o }
+		if = {
+			limit = {
+				te_io_may_sit = yes
+				te_io_outsider = yes
+			}
+			save_scope_as = te_io_c
+			te_io_join = yes
+			scope:te_io_o = {
+				add_to_variable_list = { name = te_io_fm target = scope:te_io_c }
+				te_io_count = yes
+			}
+			te_io_members_refresh = yes
+			debug_log = "TE_LATE_START UKUSA takes in [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_LATE_START UKUSA has no seat for [THIS.GetCountry.GetTagName]: its intelligence ministry didn't come, or it sits there already"
+		}
+	}
+}
+
+# ---- GATT --------------------------------------------------------------------
+
+# Scope: the United States. The AI countries among the other 22 are put down as willing, so te_io_activate seats each that can pay and has no
+# quarrel with a member. It asks a player (te_io_events.1). Who is missed may ask for a seat later. Each sets its own tariffs (rule 12): the
+# members can vote to halve the highest, which is what a later round would be
+te_ls_orgs_found_gatt = {
+	te_ls_orgs_draft = { PURPOSE = 2 CODE = 912 }
+	if = {
+		limit = { exists = scope:te_io_o }
+		scope:te_io_o = {
+			set_variable = { name = te_io_em value = 16 }
+			set_variable = { name = te_io_sp value = 25 }
+			set_variable = { name = te_io_u_1 value = 2 }
+			set_variable = { name = te_io_u_2 value = 2 }
+			set_variable = { name = te_io_u_3 value = 1 }
+			set_variable = { name = te_io_u_6 value = 1 }
+			set_variable = { name = te_io_u_7 value = 1 }
+			set_variable = { name = te_io_u_8 value = 1 }
+			set_variable = { name = te_io_u_9 value = 3 }
+			set_variable = { name = te_io_u_10 value = 1 }
+			set_variable = { name = te_io_u_11 value = 1 }
+			set_variable = { name = te_io_u_12 value = 1 }
+			set_variable = { name = te_io_u_13 value = 1 }
+			set_variable = { name = te_io_u_14 value = 1 }
+			set_variable = { name = te_io_u_15 value = 1 }
+		}
+		te_ls_orgs_list = { TAG = AST }
+		te_ls_orgs_list = { TAG = BEL }
+		te_ls_orgs_list = { TAG = BRZ }
+		te_ls_orgs_list = { TAG = BUR }
+		te_ls_orgs_list = { TAG = CAN }
+		te_ls_orgs_list = { TAG = CEY }
+		te_ls_orgs_list = { TAG = CHI }
+		te_ls_orgs_list = { TAG = CHL }
+		te_ls_orgs_list = { TAG = CUB }
+		te_ls_orgs_list = { TAG = CZH }
+		te_ls_orgs_list = { TAG = FRA }
+		te_ls_orgs_list = { TAG = HND }
+		te_ls_orgs_list = { TAG = LEB }
+		te_ls_orgs_list = { TAG = LUX }
+		te_ls_orgs_list = { TAG = NET }
+		te_ls_orgs_list = { TAG = NZL }
+		te_ls_orgs_list = { TAG = NOR }
+		te_ls_orgs_list = { TAG = PAK }
+		te_ls_orgs_list = { TAG = RHS }
+		te_ls_orgs_list = { TAG = SAF }
+		te_ls_orgs_list = { TAG = SYR }
+		te_ls_orgs_list = { TAG = GBR }
+		every_country = {
+			limit = {
+				is_ai = yes
+				te_ls_orgs_gatt_first = yes
+				te_io_outsider = yes
+			}
+			save_scope_as = te_ls_orgs_one
+			scope:te_io_o = {
+				add_to_variable_list = { name = te_io_w target = scope:te_ls_orgs_one }
+			}
+		}
+		te_io_activate = yes
+		set_global_variable = te_ls_orgs_opened_912
+		set_global_variable = { name = te_ls_orgs_wait_912 value = yes days = 45 }
+		debug_log = "TE_LATE_START GATT opened date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Any scope, with scope:te_io_o: those who came in with the rounds of Annecy and Torquay and after. From its date on each may ask for a
+# seat like the first ones, which the AI does in its own time
+te_ls_orgs_rounds = {
+	if = {
+		limit = {
+			game_date >= 1950.5.1
+			NOT = { has_global_variable = te_ls_orgs_round_1950 }
+		}
+		set_global_variable = te_ls_orgs_round_1950
+		te_ls_orgs_list = { TAG = DEN }
+		te_ls_orgs_list = { TAG = DOM }
+		te_ls_orgs_list = { TAG = FIN }
+		te_ls_orgs_list = { TAG = GRE }
+		te_ls_orgs_list = { TAG = HAI }
+		te_ls_orgs_list = { TAG = ITA }
+		te_ls_orgs_list = { TAG = LIB }
+		te_ls_orgs_list = { TAG = NIC }
+		te_ls_orgs_list = { TAG = SWE }
+	}
+	if = {
+		limit = {
+			game_date >= 1951.10.1
+			NOT = { has_global_variable = te_ls_orgs_round_1951 }
+		}
+		set_global_variable = te_ls_orgs_round_1951
+		te_ls_orgs_list = { TAG = AUS }
+		te_ls_orgs_list = { TAG = GUS }
+		te_ls_orgs_list = { TAG = PEU }
+		te_ls_orgs_list = { TAG = TUR }
+	}
+	if = {
+		limit = {
+			game_date >= 1953.12.1
+			NOT = { has_global_variable = te_ls_orgs_round_1953 }
+		}
+		set_global_variable = te_ls_orgs_round_1953
+		te_ls_orgs_list = { TAG = URU }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.9.1
+			NOT = { has_global_variable = te_ls_orgs_round_1955 }
+		}
+		set_global_variable = te_ls_orgs_round_1955
+		te_ls_orgs_list = { TAG = JAP }
+	}
+}
+
+# ---- self-checks (docs/testing/late-start-1946-playtest.md) ------------------
+
+# Any scope: once for each organization, in its second or third month. MOD is what a seat gives the founder, VAR its size
+te_ls_orgs_check = {
+	if = {
+		limit = {
+			has_global_variable = te_ls_orgs_opened_$CODE$
+			NOT = { has_global_variable = te_ls_orgs_wait_$CODE$ }
+			NOT = { has_global_variable = te_ls_orgs_checked_$CODE$ }
+		}
+		set_global_variable = te_ls_orgs_checked_$CODE$
+		te_ls_orgs_find = { CODE = $CODE$ }
+		if = {
+			limit = { exists = scope:te_io_o }
+			scope:te_io_o.var:te_io_f ?= {
+				set_variable = {
+					name = te_ls_orgs_seats
+					value = { value = scope:te_io_o.var:te_io_n }
+				}
+				if = {
+					limit = {
+						var:te_ls_orgs_seats >= $SEATS$
+						has_modifier = $MOD$
+					}
+					debug_log = "TE_SELF_CHECK OK late_start_$KEY$ members=[THIS.Var('te_ls_orgs_seats').GetValue|0] bonus=[THIS.Var('$VAR$').GetValue|2]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN late_start_$KEY$ members=[THIS.Var('te_ls_orgs_seats').GetValue|0] bonus=[THIS.Var('$VAR$').GetValue|2]"
+				}
+				remove_variable = te_ls_orgs_seats
+			}
+			scope:te_io_o = {
+				every_in_list = {
+					variable = te_io_m
+					debug_log = "TE_LATE_START $KEY$ member [THIS.GetCountry.GetTagName]"
+				}
+				every_in_list = {
+					variable = te_io_m
+					limit = { influence < 0 }
+					debug_log = "TE_LATE_START $KEY$ member short of influence: [THIS.GetCountry.GetTagName]"
+				}
+			}
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_$KEY$ (it was founded and is gone again)"
+		}
+	}
+}

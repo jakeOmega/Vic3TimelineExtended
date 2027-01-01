@@ -64,6 +64,7 @@ SETTLED_FROM = 11       # days in, when te_modern_start_nations.2 settles the go
 SETTLED_DAYS = 730
 STATE_LAWS = ("lawgroup_governance_principles", "lawgroup_distribution_of_power", "lawgroup_citizenship",
               "lawgroup_church_and_state", "lawgroup_free_speech")
+TITLES = {"King", "Queen", "Emperor", "Sultan", "Emir", "Duke", "Prince", "Princess", "Crown"}
 
 
 @cache
@@ -416,7 +417,7 @@ def problems() -> list[str]:
         chiefs = [(r["tag"], r["interest_group"]) for r in leaders if "ig_leader" in build_map.tags(r["roles"])]
         found += [f"leaders/{group}: two leaders for {t}'s {i}" for t, i in sorted({c for c in chiefs if chiefs.count(c) > 1})]
         found += [f"leaders/{group}: {p}" for p in ruler_problems(leaders)]
-    return found or [*barracks_problems(), *front_problems(), *ship_name_problems(), *design_problems()]
+    return found or [*royal_name_problems(), *barracks_problems(), *front_problems(), *ship_name_problems(), *design_problems()]
 
 
 def early_laws() -> list[tuple[str, str]]:
@@ -505,6 +506,21 @@ def checks(rulers: dict[str, str]) -> str:
     return "\n".join([*lines, "}", ""])
 
 
+@cache
+def royal_names() -> dict[tuple[str, str], tuple[str, str]]:
+    """{(country, ruler or heir): (first, last)}. The game writes the title itself, so a name that starts with one says King twice.
+    The leaders' tables keep theirs, which the templates are named after: a saved game knows its characters by those."""
+    return {(r["tag"], r["role"]): (r["first"], r["last"]) for r in build_map.read_table(build_map.DATA / "royal_names.csv")}
+
+
+def royal_name_problems() -> list[str]:
+    held = {(r["tag"], role): f"{r['first']} {r['last']}" for g in GROUPS for r in build_nations.read_rows("leaders", g)
+            for role in ("ruler", "heir") if role in build_map.tags(r["roles"])}
+    found = [f"royal_names: {t} has no {role} in leaders/" for t, role in sorted(set(royal_names()) - set(held))]
+    return found + [f"royal_names: {t}'s {role} {who} needs a name without the title" for (t, role), who in sorted(held.items())
+                    if (t, role) not in royal_names() and TITLES & set(who.split())]
+
+
 def outputs() -> dict[Path, str]:
     found, names, rulers = {}, {}, {}
     common = ROOT / "common"
@@ -535,9 +551,12 @@ def outputs() -> dict[Path, str]:
             if "ruler" in roles:
                 rulers[tag] = template
             lines = [f"{template} = {{"]
-            if row["first"]:
-                lines.append(f"\tfirst_name = {name(row['first'])}")
-            lines += [f"\tlast_name = {name(row['last'])}", "\thistorical = yes", f"\tbirth_date = {row['born']}"]
+            first, last = next((royal_names()[tag, role] for role in roles if (tag, role) in royal_names()), (row["first"], row["last"]))
+            if (first, last) != (row["first"], row["last"]):
+                name(row["first"]), name(row["last"])       # games saved before royal_names.csv still ask for these
+            if first:
+                lines.append(f"\tfirst_name = {name(first)}")
+            lines += [f"\tlast_name = {name(last)}", "\thistorical = yes", f"\tbirth_date = {row['born']}"]
             if row["female"]:
                 lines.append("\tfemale = yes")
             if {"ruler", "heir"} & set(roles) and "law_monarchy" in nations()[tag][2]:

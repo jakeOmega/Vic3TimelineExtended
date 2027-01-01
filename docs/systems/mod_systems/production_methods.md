@@ -43,7 +43,9 @@ Any other source can declare these types (a law, a decree, a building) and the s
 
 ### Flat crews: no level keeps a token staff (#1684; owner, 2026-11-13)
 
-No combination of a building's methods leaves a level 1 to 99 staff: a level keeps a real crew, or the building hires a flat one. `test_flat_crews.py`'s `TokenCrewTest` checks every building. It exempts the ownership buildings (company headquarters, financial district, manor house), the Manila Cathedral's ruins and the construction market's marker building, and it leaves out the Urban Center's clergy group.
+No combination of a building's methods leaves a level 1 to 99 staff: a level keeps a real crew, or the building hires a flat one. `test_flat_crews.py`'s `TokenCrewTest` checks every building. It exempts the ownership buildings (company headquarters, financial district, manor house), the Manila Cathedral's ruins and the construction market's marker building, and it leaves out the Urban Center's clergy group. `NoCrewTest` checks that no combination employs nobody, the barracks and the monuments' prestige-only methods aside.
+
+The 13 company shipyards share two later methods, and each has the yard's only jobs: the first methods employ 2,000 a level, Modern 1,750 (800 machinists, 600 engineers, 200 laborers, 150 clerks) and Advanced 1,000 (600 engineers, 250 machinists, 150 clerks). Wage breakeven climbs from 0.33 to 0.43 and 0.60.
 
 A flat crew is the AI-managed tier's pattern (`docs/superpowers/archive/specs/2026-10-16-ai-managed-flat-staff-design.md`). The method cancels its base method's per-level workforce exactly and hires 1,000 in `unscaled`, with `building_job_attractiveness_mult = 5`, so the building's size is no longer limited by the people available to staff it. Where the base methods' crews differ, the method is split by base and hidden when unavailable. Robotic Food Processing has `pm_robotic_food_processing_synthesis` for Programmable Food Synthesis. 3D Printed Buildings has `pm_3d_printed_buildings_nanomaterial` for Nanomaterial and Self-Replicating Construction and their Construction Site twins; the original keeps its per-level cut on the older tiers.
 

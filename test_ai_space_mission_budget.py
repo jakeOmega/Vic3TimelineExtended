@@ -23,6 +23,7 @@ from paradox_file_parser import ParadoxFileParser
 ROOT = Path(__file__).resolve().parent
 VALUES = ROOT / "common/script_values/sr_ai_mission_budget_values.txt"
 SR_VALUES = ROOT / "common/script_values/space_race_values.txt"
+AGENCY_VALUES = ROOT / "common/script_values/te_io_agency_values.txt"
 TRIGGERS = ROOT / "common/scripted_triggers/sr_ai_mission_budget_triggers.txt"
 SR_TRIGGERS = ROOT / "common/scripted_triggers/space_race_triggers.txt"
 EFFECTS = ROOT / "common/scripted_effects/sr_ai_mission_budget_effects.txt"
@@ -177,6 +178,8 @@ class Script:
 
     def __init__(self):
         self.values = {**blocks(read(SR_VALUES)), **blocks(read(VALUES))}
+        # A shared space agency's host pays only its part of the bill (test_te_io_agency.py).
+        self.values["te_io_sa_own_part"] = blocks(read(AGENCY_VALUES))["te_io_sa_own_part"]
         self.constants = {**scalars(read(SR_VALUES)), **scalars(read(VALUES))}
         self.triggers = {**blocks(read(SR_TRIGGERS)), **blocks(read(TRIGGERS))}
         self.effects = blocks(read(EFFECTS))
@@ -304,6 +307,8 @@ class Script:
         if key == "has_building":
             assert value == "building_space_program", value
             return c.pms is not None
+        if key == "te_io_sa_may_run":        # no country here sits in a shared space agency
+            return yes
         if key == "sr_sites_late_open":      # the solar expansion's sites are out of play
             key = "sr_sites_lunar_open"
         if key == "sr_sites_lunar_open":
@@ -568,8 +573,10 @@ class StructureTest(unittest.TestCase):
         self.assertEqual(can_build, [("owner", "?=", [("sr_ai_may_build_space_program", "=", "yes")])])
         triggers = blocks(read(TRIGGERS))
         build = parse(triggers["sr_ai_may_build_space_program"])
-        self.assertEqual([k for k, _, _ in build], ["trigger_if"], "a player's requirements show no line")
+        self.assertEqual([k for k, _, _ in build], ["trigger_if", "trigger_if"], "a player's requirements show no line")
         self.assertEqual(field(field(build, "trigger_if"), "limit"), [("is_ai", "=", "yes")])
+        # And none for a country that may have one: the second speaks to a member of a shared space agency alone.
+        self.assertEqual(field(build[1][2], "limit"), [("te_io_sa_may_run", "=", "no")])
         self.assertIn("sr_ai_may_found_space_program = yes", triggers["sr_ai_may_build_space_program"])
         self.assertNotIn("sr_ai_should_participate", triggers["sr_ai_may_found_space_program"], "a means test, no rank")
         loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")

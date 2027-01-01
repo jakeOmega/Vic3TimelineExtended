@@ -240,6 +240,11 @@ te_lum_world_month = {
 		save_scope_as = te_lum_c
 		te_lum_retire = yes
 	}
+	te_lum_world_figures = yes
+}
+
+# Scope: none. Everyone's place and the players' lists: the month's end, and a game's first days (te_first_days_events.txt).
+te_lum_world_figures = {
 	# A player with none yet has figures too, and a place.
 	every_country = {
 		limit = {
@@ -1323,6 +1328,23 @@ te_lum_count_one = {
 	}
 }
 
+# ROOT and scope: country. Who lives here and what they give: the country's month, and a player's first days
+# (te_first_days_events.txt).
+te_lum_country_figures = {
+	te_lum_count = yes
+	te_lum_bonus = { K = sci MOD = te_lum_scientists }
+	te_lum_bonus = { K = art MOD = te_lum_artists }
+	te_lum_bonus = { K = star MOD = te_lum_stars }
+	te_lum_bonus = { K = pio MOD = te_lum_pioneers }
+	te_lum_bonus = { K = astro MOD = te_lum_astronauts }
+	if = {
+		limit = { var:te_lum_b_phys > 2 }
+		set_variable = { name = te_lum_b_phys value = 2 }
+	}
+	te_lum_bonus = { K = phys MOD = te_lum_chief_physicist }
+	te_lum_field_bonuses = yes
+}
+
 # ROOT and scope: country (on_monthly_pulse_country).
 te_lum_country_month = {
 	te_lum_pioneer_month = yes
@@ -1337,18 +1359,7 @@ te_lum_country_month = {
 				}
 			}
 		}
-		te_lum_count = yes
-		te_lum_bonus = { K = sci MOD = te_lum_scientists }
-		te_lum_bonus = { K = art MOD = te_lum_artists }
-		te_lum_bonus = { K = star MOD = te_lum_stars }
-		te_lum_bonus = { K = pio MOD = te_lum_pioneers }
-		te_lum_bonus = { K = astro MOD = te_lum_astronauts }
-		if = {
-			limit = { var:te_lum_b_phys > 2 }
-			set_variable = { name = te_lum_b_phys value = 2 }
-		}
-		te_lum_bonus = { K = phys MOD = te_lum_chief_physicist }
-		te_lum_field_bonuses = yes
+		te_lum_country_figures = yes
 		te_lum_stand = yes
 	}
 	# A star's part in the war ends with it.
