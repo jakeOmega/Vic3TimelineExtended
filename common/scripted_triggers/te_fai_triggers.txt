@@ -49,8 +49,35 @@ te_fai_entry_due = {
 # with anyone. One accord counts as much as several.
 # Scope: country
 te_fai_has_accord = {
+	save_temporary_scope_as = te_fai_accord_self
+	any_scope_treaty = {
+		any_scope_article = {
+			has_type = te_fai_safety_accord
+			OR = {
+				first_country ?= { te_fai_accord_counts_for = { SELF = scope:te_fai_accord_self } }
+				second_country ?= { te_fai_accord_counts_for = { SELF = scope:te_fai_accord_self } }
+			}
+		}
+	}
+}
+
+# A party to an AI Safety Accord, whether or not it counts for us (te_fai_has_accord).
+# Scope: country
+te_fai_holds_accord = {
 	any_scope_treaty = {
 		any_scope_article = { has_type = te_fai_safety_accord }
+	}
+}
+
+# Is this country a partner whose accord counts for SELF: another country with a
+# program, at least half as capable (owner, 2027-01-01)?
+# Scope: country
+te_fai_accord_counts_for = {
+	NOT = { this = $SELF$ }
+	te_fai_has_program = yes
+	te_fai_cap_value >= {
+		value = $SELF$.te_fai_cap_value
+		multiply = te_fai_accord_min_share
 	}
 }
 

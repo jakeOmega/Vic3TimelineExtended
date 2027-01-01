@@ -1840,7 +1840,10 @@ te_jud_docket_events.20 = {
 
 	option = { # Pack the court
 		name = te_jud_docket_events.20.e
-		trigger = { te_jud_court_can_strike_laws = yes }
+		trigger = {
+			te_jud_court_can_strike_laws = yes
+			NOT = { te_jud_lc_subject_gone = yes }
+		}
 		custom_tooltip = te_jud_lc_packed_tt
 		custom_tooltip = {
 			text = te_jud_spend_pack_tt
