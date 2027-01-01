@@ -19,7 +19,8 @@ power is at war about a fifth of the time (the 1836 to 1886 observer game of
 Launches nobody meant depend on the age. With missiles about, a warning leaves
 minutes. In the bomber age (no missiles or satellites on either side) few
 weapons would survive a strike, which presses a government to answer, but an AI
-then delegates to nobody and gives the order a fifth as often. Wars are counted
+then delegates to nobody and believes a fifth as many warnings. Forces are taken
+as AIs hold them in a game, worn and bold (RiskModel.as_played). Wars are counted
 with both sides under Central Authorization; the last lines of the output give
 a missile-age war in which one side or both have delegated.
 
@@ -149,7 +150,7 @@ def deliberate(model, w, base):
 
 def war_year(risk, authorities=(1, 1), bombers=False):
     """Either side launches at a false alarm in a year of war: the mean of the two war bands."""
-    sides = [risk.at_reliability_target(Posture(readiness=3, authority=a, safeguards=1)) for a in authorities]
+    sides = [risk.as_played(Posture(readiness=3, authority=a, safeguards=1, war=True)) for a in authorities]
     if bombers:
         sides = [risk.bomber_age(side) for side in sides]
     return (risk.war_year(*sides, 2) + risk.war_year(*sides, 3)) / 2
@@ -157,13 +158,13 @@ def war_year(risk, authorities=(1, 1), bombers=False):
 
 def unordered(risk, w, bombers=False):
     war = war_year(risk, bombers=bombers)
-    central, delegated = (risk.acute_posture(a, 1) for a in (1, 2))
+    central, delegated = (risk.as_played(risk.acute_posture(a, 1)) for a in (1, 2))
     if bombers:
         central = risk.bomber_age(central)
         # Nobody delegates, so a peaceful pair has no launch to fear.
         return w.armed_wars * war + w.acute * risk.acute_crisis(central, central)
     acute = (risk.acute_crisis(central, central) + risk.acute_crisis(delegated, delegated)) / 2
-    peace = risk.at_reliability_target(Posture(readiness=2, authority=2, safeguards=2))
+    peace = risk.as_played(Posture(readiness=2, authority=2, safeguards=2))
     return w.armed_wars * war + w.acute * acute + w.pairs * risk.peace_pair_year(peace, peace)
 
 

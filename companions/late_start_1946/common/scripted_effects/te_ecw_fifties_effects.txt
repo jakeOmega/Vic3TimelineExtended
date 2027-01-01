@@ -2,6 +2,7 @@
 #   te_ecw_soviet_bomb	   how Moscow told the world: 1 it didn't, 2 aloud, 3 with an offer
 #   te_ecw_pool_open		 the coal and steel treaty is in force
 #   te_ecw_oil			   0 Iran has taken the oil, 1 Britain boycotts it, 2 closed; te_ecw_oil_months counts the boycott
+#   te_ecw_oil_taken		 Iran took the wells, however the quarrel ends
 #   te_ecw_oil_result		1 Iran keeps it, 2 half each, 3 a consortium after a coup
 #   te_ecw_oil_half_offered  Britain offered half before any boycott
 #   te_ecw_stalin_settled	Stalin rules no more, however that came about. te_ecw_stalin_gone: and he is dead
@@ -102,6 +103,7 @@ te_ecw_rebuild_rig = {
 # Scope: Iran. A field of more than 24 levels keeps its owners (the long game F seems to have passed 12), and Iran only its quarrel
 te_ecw_take_the_oil = {
 	set_global_variable = { name = te_ecw_oil value = 0 }
+	set_global_variable = te_ecw_oil_taken
 	every_scope_state = {
 		limit = {
 			state_region = s:STATE_KHUZESTAN
@@ -293,9 +295,10 @@ te_ecw_oil_month = {
 		set_global_variable = te_ecw_sent_72
 		c:PER = { trigger_event = { id = te_ecw.72 days = 14 popup = yes } }
 	}
+	# Only where Iran took the wells: asking for half the profits leaves them to the British company
 	if = {
 		limit = {
-			has_global_variable = te_ecw_oil
+			has_global_variable = te_ecw_oil_taken
 			has_global_variable = te_ecw_sent_72
 			game_date >= 1951.5.1
 			NOT = { has_global_variable = te_ecw_checked_oil }

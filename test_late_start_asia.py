@@ -159,6 +159,15 @@ class AsiaTest(unittest.TestCase):
         self.assertGreater(low, 15)
         self.assertTrue(1955 <= year <= 1961, (year, low))
 
+    def test_japan_keeps_to_its_own_trade_centers(self):
+        """The main mod's rule for new countries looks a week after independence (te_new_trade.1)."""
+        free = self.effects["te_asia46_free_japan"]
+        skip = re.search(r"set_variable = \{ name = te_nct_skip value = yes days = (\d+) \}", free)
+        self.assertIsNotNone(skip)
+        self.assertGreater(int(skip[1]), 8)
+        self.assertLess(skip.start(), free.index("make_independent = yes"))
+        self.assertIn("NOT = { has_variable = te_nct_skip }", read(REPO / "common/scripted_triggers/te_new_trade_triggers.txt"))
+
     def test_templates_and_states_exist(self):
         templates = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/character_templates").glob("*.txt"))
         for name in set(re.findall(r"\bte_late_start_(?:JAP|HND|PAK)_\w+|te_asia46_(?:HYD|MLY)_\w+", self.script)):
