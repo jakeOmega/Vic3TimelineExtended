@@ -29,6 +29,8 @@ What is in it:
   ([docs/leanings_method.md](docs/leanings_method.md)).
 - **Whose towns keep their clergy:** `data/religious_practice.csv`, from how many people worship every week, written by
   `tools/build_town_faith.py` ([docs/town_faith_method.md](docs/town_faith_method.md)).
+- **Workforce:** one worker stands for about 1.6 people at work, so the jobs planned for the opening stay enough
+  ([docs/workforce_method.md](docs/workforce_method.md)).
 - Who gets the first jobs as the game starts, and why some minorities open without work: [docs/first_jobs.md](docs/first_jobs.md).
 - **What the American states' people have learned:** `data/graduates.csv`, from how many have a degree, written by `tools/build_graduates.py`
   ([docs/graduates_method.md](docs/graduates_method.md)).
