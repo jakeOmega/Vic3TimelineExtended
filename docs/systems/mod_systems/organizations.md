@@ -40,6 +40,7 @@ alert `te_io_vote_open`, `gui/te_organizations.gui` and `test_te_organizations.p
 | Relief | Modern Nursing | none | +3% recovery for each convention kept ([red_cross.md](red_cross.md)) |
 | A joint project | the work's own | none, but a share of the bill | the work's reward, by the part paid ([joint_projects.md](joint_projects.md)) |
 | Shared intelligence | Intergovernmental Organizations | 60, and the ministry | up to +12 intelligence capacity, by what the others know ([shared_intelligence.md](shared_intelligence.md)) |
+| A space agency | Guided Missiles | none, but a share of the bill | a part of what one Space Program gives, by what each paid ([space_agency.md](space_agency.md)) |
 
 - **One purpose or several** (the owner, 2026-12-28). `te_io_k` is the first, which names it, and `te_io_k_1` to `te_io_k_4` mark
   the rest: ask `te_io_does = { K = n }`, never `te_io_k`. Each gives its own bonus at its own strength and adds its price; one
@@ -89,7 +90,10 @@ Names 801 to 806 and 810 and emblem 19 are its own.
 
 **Purpose 9 is shared intelligence** ([shared_intelligence.md](shared_intelligence.md)), for whoever has an intelligence ministry, with no other
 purpose beside it. Its names start at 1100 (`te_io_name_base`), since the nine hundreds are a companion mod's: 1101 to 1105, 1109 and 1110.
-Emblem 20 is its own. The next purpose is 10, and its names 1200; the next motion is 11.
+Emblem 20 is its own.
+
+**Purpose 10 is a space agency** ([space_agency.md](space_agency.md)), for any circle, one to a country, with no other purpose beside it. Names
+1201 to 1205, 1209 and 1210, emblem 21 and motion 11 are its own. The next purpose is 11, and its names 1300; the next motion is 12.
 
 ### Adding a purpose
 

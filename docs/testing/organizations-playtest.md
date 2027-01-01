@@ -42,6 +42,7 @@ until the next month, and three of four conclaves ended on the first ballot. Not
 |---|---|---|
 | `te_io_pope_rules` | A week after a conclave the pope's country is ruled by him, a character script made (`te_io_po_make`). `create_character` might refuse `age`, or the seat go to another | In `te_io_po_born`, leave out `age`; if the seat is lost, create him with `ruler = yes` |
 | `te_io_joint_built` | Two days after a joint project is finished, the building stands in the host's land. `create_building` might honor a building's `possible`, which the organizations rule closes | In `te_io_jp_alone`, let a host with `te_io_jpc` through and set that before `te_io_jp_raise` |
+| `te_io_agency_repaid` | A month after members first pay a space agency, its host's repayments are what they were billed, within 5% | `te_io_apply` rounds or drops the sum: read `ratio`, and set the modifier from `te_io_sa_split` instead |
 | `te_io_backers` | A day after a member answered a call, it stands on the target's side of the play. Once a game for one with no part in the play (`undecided=0`), once for a neighbor that was still undecided in it (`undecided=1`) | `add_target_backers` refuses it: have `te_io_answer` wait and use `join_war` when the war starts |
 
 **Passed, twice in each of three games** (read from the full logs on 2026-12-28; staged attack on Paraguay, March 1947): a day
@@ -165,3 +166,9 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     an independence war or a country that only joined. Two years after such a war `cause_gone` follows. If great powers live under sanctions most of the time, shorten `te_sx_war_days`.
 67. Sanctions beside a treaty (2026-12-31): a start whose country holds investment rights or a trade privilege and is under `te_sx_lay` from the same partner still has the embargo two months on
     (no `lost` line). If it is gone, the engine ends embargoes by a rule script can't waive: end the treaty in the start instead.
+68. Shared space agencies (2027-01-01), an AI game past Guided Missiles: `debug.log` has some `founded` of purpose 10 and, years later, `agency_milestone`. None founded: raise the 40 in `te_io_ai_found`.
+    Nobody but great powers alone in the race: lower the 15 in `te_io_why_agency`.
+69. The host leaves or is annexed with a milestone half done: `agency_host` names another member, which has a Space Program the same month and the same progress within two (`sr_progress_<m>` against
+    `te_io_sap_<m>`). Progress back at 0: its entry opened after the copy was given, so give it again in `te_io_sa_count`.
+70. A member with a program of its own joins: the program is gone, its milestones' entries close with no report of a lost program, and no event of failure comes.
+71. A milestone: the members' parts of its reward (`te_io_saq_<m>`) add up to 1, and each has its modifier once, also a year later and after a revolution in one of them.
