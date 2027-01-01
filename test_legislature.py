@@ -38,8 +38,10 @@ LOC_DIR = _path("localization", "english")
 
 # Marks of one bill, on the country and on an interest group.
 BILL_MARKS = {"te_leg_bill", "te_leg_debated", "te_leg_whip", "te_leg_stake", "te_leg_deals", "te_leg_reward", "te_leg_loss",
-              "te_leg_st", "te_leg_sd", "te_leg_ap", "te_leg_base", "te_leg_raw", "te_leg_deal"}
+              "te_leg_st", "te_leg_sd", "te_leg_ap", "te_leg_base", "te_leg_raw", "te_leg_deal", "te_leg_in_line"}
 CHAMBER_MARKS = {"te_leg_size", "te_leg_count_month", "te_leg_called", "te_leg_seats", "te_leg_clout"}
+# The last reward paid, kept for as long as it fades.
+REWARD_MARKS = {"te_leg_won_amount", "te_leg_won_month"}
 # Scratch the count writes and removes itself.
 COUNT_MARKS = {"te_leg_root", "te_leg_target", "te_leg_weight", "te_leg_winner"}
 TIMED = {"te_leg_confidence_won", "te_leg_confidence_lost", "te_leg_dissolved", "te_leg_whipped", "te_leg_favor",
@@ -132,7 +134,7 @@ class WriterTest(unittest.TestCase):
         for body in self.effects.values():
             written |= set(re.findall(r"set_variable = (te_leg_\w+)", body))
             written |= set(re.findall(r"set_variable = \{ name = (te_leg_\w+)", body))
-        self.assertEqual(written, BILL_MARKS | CHAMBER_MARKS | COUNT_MARKS)
+        self.assertEqual(written, BILL_MARKS | CHAMBER_MARKS | COUNT_MARKS | REWARD_MARKS)
 
         def cleared(name):
             return set(re.findall(r"remove_variable = (te_leg_\w+)", self.effects[name]))
@@ -140,11 +142,38 @@ class WriterTest(unittest.TestCase):
         self.assertEqual(cleared("te_leg_clear_marks"), BILL_MARKS)
         self.assertEqual(cleared("te_leg_clear_chamber"), CHAMBER_MARKS)
         self.assertEqual(cleared("te_leg_count"), COUNT_MARKS)
+        self.assertEqual(cleared("te_leg_clear_timed"), REWARD_MARKS)
 
     def test_a_stake_is_settled_once(self):
         self.assertIn("remove_variable = te_leg_stake", self.effects["te_leg_bill_passed"])
         self.assertIn("has_variable = te_leg_stake", self.effects["te_leg_bill_ended"])
         self.assertTrue(self.effects["te_leg_bill_ended"].strip().endswith("te_leg_clear_bill = yes"))
+
+    def test_a_small_reward_never_replaces_a_larger(self):
+        passed = self.effects["te_leg_bill_passed"]
+        self.assertLess(passed.index("var:te_leg_reward > te_leg_won_left"), passed.index("MODIFIER = te_leg_confidence_won"))
+        self.assertIn("has_modifier = te_leg_confidence_won", self.values["te_leg_won_left"])
+
+    def test_an_event_that_enacts_the_bill_settles_the_stake(self):
+        for path in glob.glob(_path("events", "*.txt")):
+            text = _read(path)
+            for law in re.findall(r"cancel_enactment = yes\s*\}\s*te_enact_law_checked = \{ LAW = law_type:(\w+)", text):
+                self.assertRegex(text, rf"te_leg_settle_by_event = \{{ LAW = {law} \}} \}}\s*cancel_enactment = yes", path)
+
+    def test_only_whipped_groups_lean(self):
+        self.assertIn("has_variable = te_leg_in_line", self.values["te_leg_worked"])
+        self.assertRegex(self.effects["te_leg_whip_the_vote"],
+                         r"limit = \{ is_in_government = yes \}\s*set_variable = te_leg_in_line")
+
+    def test_a_rebel_winner_starts_afresh(self):
+        self.assertIn("te_leg_clear_marks = yes", self.effects["te_leg_repair_after_civil_war"])
+        self.assertIn("te_leg_repair_after_civil_war = yes", _read(_path("common", "on_actions", "te_civil_war_on_actions.txt")))
+
+    def test_the_successor_has_the_numbers(self):
+        triggers = _blocks(_read(TRIGGERS))
+        self.assertIn("te_leg_party_seats > root.te_leg_gov_seats", triggers["te_leg_can_succeed"])
+        self.assertIn("is_insurrectionary = yes", triggers["te_leg_can_succeed"])
+        self.assertIn("colonial_in_own_civil_war = no", triggers["te_leg_motion_due"])
 
     def test_elections_are_called_in_one_guarded_place(self):
         callers = [n for n, body in self.effects.items() if re.search(r"\bcall_election = ", body)]
@@ -200,7 +229,7 @@ class ReferenceTest(unittest.TestCase):
     def test_every_name_is_defined(self):
         globals_ = {"te_leg_check_seats", "te_leg_check_call"}
         tooltips = set(re.findall(r"text = (te_leg_\w+)", self.text))
-        known = self.defined | BILL_MARKS | CHAMBER_MARKS | COUNT_MARKS | globals_ | tooltips | set(re.findall(r"save_scope_as = (te_leg_\w+)", self.text)) | {"te_leg_ig", "te_leg_moved"}
+        known = self.defined | REWARD_MARKS | BILL_MARKS | CHAMBER_MARKS | COUNT_MARKS | globals_ | tooltips | set(re.findall(r"save_scope_as = (te_leg_\w+)", self.text)) | {"te_leg_ig", "te_leg_moved"}
         self.assertEqual(set(re.findall(r"\bte_leg_\w+", self.text)) - known, set())
 
     def test_every_tooltip_and_modifier_has_text(self):

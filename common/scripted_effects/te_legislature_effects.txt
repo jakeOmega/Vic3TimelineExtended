@@ -10,11 +10,13 @@
 #    te_leg_whip, te_leg_stake, te_leg_deals   what was done on this bill
 #    te_leg_debated       The Long Debate has come up on this bill
 #    te_leg_reward, te_leg_loss   the staked confidence's terms, set when staked
+#    te_leg_won_amount, te_leg_won_month   the last reward paid, and when
 #  Interest-group variables:
 #    te_leg_seats, te_leg_clout   the count's
 #    te_leg_st, te_leg_base, te_leg_raw   the bill's stance and leans
 #    te_leg_sd, te_leg_ap   the side and approval in te_leg_base (the card's hover)
 #    te_leg_deal          a deal on this bill
+#    te_leg_in_line       in government when this bill was whipped
 #
 #  EVERY ENTRY POINT HAS ROOT = THE COUNTRY (add_modifier's multiplier reads
 #  ROOT) and calls te_leg_refresh at most once: a second remove in the same
@@ -172,6 +174,7 @@ te_leg_clear_marks = {
 		remove_variable = te_leg_base
 		remove_variable = te_leg_raw
 		remove_variable = te_leg_deal
+		remove_variable = te_leg_in_line
 	}
 }
 
@@ -187,6 +190,8 @@ te_leg_clear_chamber = {
 
 te_leg_clear_timed = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_confidence_won }
+	remove_variable = te_leg_won_amount
+	remove_variable = te_leg_won_month
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_confidence_lost }
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_dissolved }
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_motion_defied }
@@ -223,6 +228,10 @@ te_leg_whip_the_vote = {
 	custom_tooltip = {
 		text = te_leg_whip_effect_tt
 		set_variable = te_leg_whip
+		every_interest_group = {
+			limit = { is_in_government = yes }
+			set_variable = te_leg_in_line
+		}
 	}
 }
 
@@ -288,22 +297,27 @@ te_leg_call_election = {
 
 # ---- The end of a bill ----
 
-# Country scope, on_law_enactment_pass (it runs just before the end hook).
+# Country scope, on_law_enactment_pass (it runs just before the end hook). The
+# better of this reward and what is left of the last: a small one never replaces
+# a larger.
 te_leg_bill_passed = {
 	if = {
 		limit = { has_variable = te_leg_stake }
-		remove_modifier_if_exists_effect = { MODIFIER = te_leg_confidence_won }
 		if = {
 			limit = {
 				has_variable = te_leg_reward
 				var:te_leg_reward > 0
+				var:te_leg_reward > te_leg_won_left
 			}
+			remove_modifier_if_exists_effect = { MODIFIER = te_leg_confidence_won }
 			add_modifier = {
 				name = te_leg_confidence_won
 				multiplier = var:te_leg_reward
 				years = 5
 				is_decaying = yes
 			}
+			set_variable = { name = te_leg_won_amount value = var:te_leg_reward }
+			set_variable = { name = te_leg_won_month value = te_history_month_index }
 		}
 		remove_variable = te_leg_stake
 	}
@@ -333,6 +347,30 @@ te_leg_bill_ended = {
 	te_leg_clear_bill = yes
 }
 
+# Country scope, in an event's option, just before cancel_enactment. The option
+# enacts $LAW$ itself, so a stake on that very bill was neither won nor lost.
+te_leg_settle_by_event = {
+	if = {
+		limit = {
+			has_variable = te_leg_stake
+			is_enacting_law = law_type:$LAW$
+		}
+		remove_variable = te_leg_stake
+	}
+}
+
+# Scope: a civil war's winner, after the merge (te_civil_war_on_won). Rebels who
+# won have the old government's marks and no chamber of their own yet: what it did
+# was done on its bill, not on theirs. Nothing shows that an inherited timed
+# variable still runs out, so the called election's goes too.
+te_leg_repair_after_civil_war = {
+	if = {
+		limit = { var:te_cw_rebels_won ?= 1 }
+		te_leg_clear_marks = yes
+		remove_variable = te_leg_called
+	}
+}
+
 # ---- The AI ----
 
 # Country scope, monthly, a bill in doubt. Marks only: te_leg_monthly refreshes.
@@ -353,12 +391,12 @@ te_leg_ai_work_bill = {
 			NOT = { has_variable = te_leg_deals }
 			in_default = no
 			scaled_gold_reserves > 0.25
-			any_interest_group = { te_leg_open_to_deal = yes }
+			any_interest_group = { te_leg_ai_wants_deal = yes }
 		}
 		random = {
 			chance = 15
 			ordered_interest_group = {
-				limit = { te_leg_open_to_deal = yes }
+				limit = { te_leg_ai_wants_deal = yes }
 				order_by = var:te_leg_seats
 				max = 1
 				save_scope_as = te_leg_ig

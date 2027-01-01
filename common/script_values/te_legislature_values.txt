@@ -110,7 +110,10 @@ te_leg_gov_share = {
 		limit = { has_variable = te_leg_size }
 		add = te_leg_gov_seats
 		multiply = 100
-		divide = var:te_leg_size
+		divide = {
+			value = var:te_leg_size
+			min = 1
+		}
 	}
 }
 
@@ -251,7 +254,8 @@ te_leg_worked = {
 	if = {
 		limit = {
 			is_in_government = yes
-			owner = { has_variable = te_leg_whip }
+			# Only a group that sat in government at the whip, and so paid for it
+			has_variable = te_leg_in_line
 		}
 		add = te_leg_whip_lean
 	}
@@ -554,6 +558,34 @@ te_leg_stake_reward = {
 	round = yes
 }
 
+# Country scope. What is left of the last staked bill's reward: it fades evenly
+# over five years. Nothing without the modifier, which a revolution's winner
+# doesn't inherit.
+te_leg_won_left = {
+	value = 0
+	if = {
+		limit = {
+			has_modifier = te_leg_confidence_won
+			has_variable = te_leg_won_amount
+			has_variable = te_leg_won_month
+		}
+		add = 60
+		subtract = te_history_month_index
+		add = var:te_leg_won_month
+		multiply = var:te_leg_won_amount
+		divide = 60
+	}
+	min = 0
+}
+
+# Country scope, for the texts. What a reward would add to the last one, which it
+# replaces.
+te_leg_stake_reward_net = {
+	value = te_leg_stake_reward
+	subtract = te_leg_won_left
+	min = 0
+}
+
 # Country scope. What it costs if it fails: never less than dissolving.
 te_leg_stake_loss = {
 	value = te_leg_dissolve_cost
@@ -572,7 +604,10 @@ te_leg_seat_share = {
 		}
 		add = var:te_leg_seats
 		multiply = 100
-		divide = owner.var:te_leg_size
+		divide = {
+			value = owner.var:te_leg_size
+			min = 1
+		}
 	}
 }
 
