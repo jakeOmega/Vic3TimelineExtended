@@ -61,6 +61,10 @@ class ModernStartNations(unittest.TestCase):
                 self.assertNotIn("freedom_of_contract" if fact["competition"] == "yes" else "trust_busting", held)
                 top = float(fact["top_tax"])
                 self.assertIn("graduated_taxation" if top >= 35 else "proportional_taxation" if top else "consumption_based_taxation", held)
+                if "collectivized_agriculture" not in held:
+                    large = fact["large_farms"] == "yes" or fact["large_farms"] != "no" and float(fact["large_farms"]) >= 50
+                    self.assertEqual(large, "commercialized_agriculture" in held)
+                    self.assertNotIn("tenant_farmers", held)
                 ministries = fact["ministries"].split(";")
                 self.assertEqual("culture" in ministries, "ministry_of_culture" in held)
                 self.assertEqual("labor" in ministries, "no_ministry_of_labor" not in held)

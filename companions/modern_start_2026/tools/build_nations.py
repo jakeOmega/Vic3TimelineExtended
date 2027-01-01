@@ -126,6 +126,10 @@ def fact_laws(tag: str, held: dict[str, str]) -> set[str]:
         found.add("law_trust_busting" if fact["competition"] == "yes" else "law_freedom_of_contract")
     top = float(fact["top_tax"])
     found.add("law_graduated_taxation" if top >= 35 else "law_proportional_taxation" if top else "law_consumption_based_taxation")
+    if held["lawgroup_land_reform"] != "law_collectivized_agriculture":
+        small = "law_homesteading" if capitals().get(tag) in new_world() else "law_peasant_proprietorship"
+        large = fact["large_farms"] == "yes" or fact["large_farms"] != "no" and float(fact["large_farms"]) >= 50
+        found.add("law_commercialized_agriculture" if large else small)
     ministries = set(build_map.tags(fact["ministries"]))
     if held["lawgroup_church_and_state"] in ("law_total_separation", "law_state_atheism"):
         ministries.discard("religion")      # those laws bar it
@@ -146,8 +150,10 @@ def fact_problems(tags: set[str]) -> list[str]:
             found.append(f"law_facts: {row['tag']}'s leaving_age {row['leaving_age']!r} isn't a whole number")
         if not re.fullmatch(r"\d+(\.\d+)?", row["top_tax"]):
             found.append(f"law_facts: {row['tag']}'s top_tax {row['top_tax']!r} isn't a number (0 for no income tax)")
-        if row["tax_source"] and row["tax_source"] not in sources:
-            found.append(f"law_facts: {row['tag']} cites {row['tax_source']}, not in sources/laws")
+        if not re.fullmatch(r"yes|no|\d+(\.\d+)?", row["large_farms"]):
+            found.append(f"law_facts: {row['tag']}'s large_farms {row['large_farms']!r} isn't yes, no or a percentage")
+        found += [f"law_facts: {row['tag']} cites {row[c]}, not in sources/laws" for c in ("tax_source", "farm_source")
+                  if row[c] and row[c] not in sources]
         if row["competition"] not in ("yes", "no"):
             found.append(f"law_facts: {row['tag']}'s competition is neither yes nor no")
         if unknown := set(build_map.tags(row["ministries"])) - {*MINISTRIES, "labor"}:

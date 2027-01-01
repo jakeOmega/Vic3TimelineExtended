@@ -11,3 +11,15 @@ pwc_pit_2026,PwC Worldwide Tax Summaries: headline personal income tax rates,htt
 te_pit_2026,Trading Economics: personal income tax rate,https://tradingeconomics.com/country-list/personal-income-tax-rate
 wp_tax_rates,Wikipedia: List of countries by tax rates,https://en.wikipedia.org/wiki/List_of_countries_by_tax_rates
 trbc_pit_2026,Tax Rates by Country: highest income tax in Africa and Oceania 2026 (weak source),https://taxratesbycountry.com/tax-rates/rankings/highest-income-tax-africa-2026/
+estat_farm_sizes_2020,"Eurostat ef_lus_main: farmland by size of farm, 2020",https://ec.europa.eu/eurostat/databrowser/view/ef_lus_main
+estat_farm_sizes_2013,"Eurostat ef_kvaareg: farmland by size of farm, 2010 and 2013",https://ec.europa.eu/eurostat/databrowser/view/ef_kvaareg
+owid_farm_sizes,Our World in Data from FAO censuses: agricultural land by farm size,https://ourworldindata.org/grapher/agricultural-land-area-by-farm-size
+owid_farm_average,Our World in Data from FAO censuses: average farm size,https://ourworldindata.org/grapher/average-farm-size
+bo_census_2013,Bolivia: agricultural census of 2013 (Sudamérica Rural),https://www.sudamericarural.org/images/en_papel/archivos/CENSO-AGROPECUARIO-BOLIVIA_final.pdf
+md_census_2011,Moldova: general agricultural census of 2011,https://statistica.gov.md/files/files/publicatii_electronice/Recensamint_agricol/RGA_principalele_rezultate_eng.pdf
+wp_agriculture_russia,Wikipedia: Agriculture in Russia,https://en.wikipedia.org/wiki/Agriculture_in_Russia
+wp_agriculture_belarus,Wikipedia: Agriculture in Belarus,https://en.wikipedia.org/wiki/Agriculture_in_Belarus
+ua_farm_sizes_2020,"Ukraine: agricultural enterprises by size, January 1, 2020",https://www.agmanager.info/sites/default/files/pdf/Broyaka_Tables_05-26-22.pdf
+za_census_2017,Statistics South Africa: census of commercial agriculture 2017,https://statssa.gov.za/?p=13144
+landportal_namibia,Land Portal: Namibia,https://landportal.org/node/217933
+oxfam_colombia,Oxfam: A Snapshot of Inequality (Colombia),https://oxfam.org/en/node/8278
