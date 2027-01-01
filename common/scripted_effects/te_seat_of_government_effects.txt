@@ -77,6 +77,38 @@ te_seat_monthly = {
 			}
 			te_seat_program_refresh = yes
 		}
+		# Launch Capacity for the Satellite Network (te_sat_monthly has just ordered it).
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_seat_buys_launches
+					te_seat_launch_units > 0
+					capital = {
+						b:building_te_seat_of_government ?= {
+							NOT = { has_modifier = te_seat_launch_purchase }
+						}
+					}
+				}
+			}
+			set_local_variable = { name = te_seat_launch_now value = te_seat_launch_mult }
+			capital = {
+				b:building_te_seat_of_government ?= {
+					if = {
+						limit = { has_modifier = te_seat_launch_purchase }
+						remove_modifier = te_seat_launch_purchase
+					}
+					add_modifier = { name = te_seat_launch_purchase multiplier = local_var:te_seat_launch_now }
+				}
+			}
+			if = {
+				limit = { te_seat_launch_units > 0 }
+				set_variable = { name = te_seat_buys_launches value = yes }
+			}
+			else_if = {
+				limit = { has_variable = te_seat_buys_launches }
+				remove_variable = te_seat_buys_launches
+			}
+		}
 		if = {
 			limit = {
 				OR = {

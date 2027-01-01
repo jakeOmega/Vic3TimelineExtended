@@ -50,7 +50,7 @@ types te_popup_settings_types
 			text = "te_pop_title"
 		}
 		blockoverride "popup_size" {
-			size = { 660 360 }
+			size = { 660 420 }
 		}
 		blockoverride "popup_list" {
 			te_nation_note = {
@@ -162,6 +162,47 @@ types te_popup_settings_types
 						blockoverride "view_click" {
 							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)22' ) ).End )]"
 							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_reb_start'), '(CFixedPoint)2' )]"
+							tooltip = "te_pop_none_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_none"
+						}
+					}
+				}
+			}
+			te_pop_row = {
+				visible = "[GetScriptedGui('te_pop_row_debris_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				blockoverride "row_name" {
+					text = "te_pop_name_debris"
+					tooltip = "te_pop_name_debris_tt"
+				}
+				blockoverride "row_buttons" {
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 110 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_debris'), '(CFixedPoint)1' )]"
+							tooltip = "te_pop_notice_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_notice"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 80 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_debris'), '(CFixedPoint)2' )]"
 							tooltip = "te_pop_none_tt"
 						}
 						blockoverride "view_text" {

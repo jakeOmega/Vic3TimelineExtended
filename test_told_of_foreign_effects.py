@@ -85,7 +85,6 @@ EVENTS = {
     "irredentism.13": "events/irredentism_events.txt",
     "te_pb_summit.2": "events/te_power_bloc_summit_events.txt",
     "nuclear_weapon_events.33": "events/nuclear_weapon_events.txt",
-    "te_orbital_debris.2": "events/te_orbital_debris_events.txt",
     # Another country's culture merge, where it reaches us (test_culture_merge_notices.py).
     "te_culture_merge.2": "events/te_culture_merge_events.txt",
     "te_culture_merge.3": "events/te_culture_merge_events.txt",
@@ -413,21 +412,13 @@ class SmallerCases(unittest.TestCase):
             self.assertIn(f"remove_variable = {name}", inner(body, "after = {"))
 
     def test_the_target_of_an_anti_satellite_strike_is_told(self):
-        strike = strip_comments(block(read("common/scripted_effects/te_orbital_debris_effects.txt"),
-                                      "te_asat_strike_effect"))
-        self.assertLess(strike.index("save_scope_as = te_asat_striker"),
-                        strike.index("scope:te_asat_target = { trigger_event = { id = te_orbital_debris.2 popup = yes } }"))
+        action = strip_comments(read("common/diplomatic_actions/te_asat_strike_action.txt"))
+        self.assertRegex(action, r"save_scope_as = te_asat_striker\s+scope:target_country = "
+                                 r"\{ trigger_event = \{ id = te_orbital_debris\.2 popup = yes \} \}")
         self.assertIn("te_asat_striker", KEYS["te_orbital_debris.2.d"])
-
-    def test_the_strike_event_repeats_the_disruption_ladder(self):
-        strike = strip_comments(block(read("common/scripted_effects/te_orbital_debris_effects.txt"),
-                                      "te_asat_strike_effect"))
-        ladder = re.findall(r"add_modifier = \{\s*name = te_orbital_network_disrupted([^}]*)\}", strike)
-        shown = re.findall(r"add_modifier = \{\s*name = te_orbital_network_disrupted([^}]*)\}",
-                           inner(event("te_orbital_debris.2"), "show_as_tooltip = {"))
-        squash = lambda rows: [re.sub(r"\s+", " ", r).strip() for r in rows]  # noqa: E731
-        self.assertEqual(len(ladder), 4)
-        self.assertEqual(squash(shown), squash(ladder))
+        # an answer in kind tells the first striker by a notification, not by the event again
+        events = strip_comments(read("events/te_orbital_debris_events.txt"))
+        self.assertIn("scope:te_asat_target = { post_notification = te_sat_answer_notice }", events)
 
     def test_an_exposure_the_defender_event_skips_still_reaches_it(self):
         attacker = strip_comments(block(read("events/covert_warfare_events.txt"), "covert_warfare.1"))

@@ -1,0 +1,345 @@
+﻿# ============================================================================
+# THE SATELLITE NETWORK AND THE CAMPAIGN AGAINST ONE
+# docs/systems/mod_systems/satellites.md; figures in te_satellite_values.txt
+# ============================================================================
+
+# One month, before the Seat of Government orders the Launch Capacity (te_seat_on_actions.txt):
+# what was ordered goes up, what we strike comes down, and the next order is placed.
+# Scope: country (ROOT).
+te_sat_monthly = {
+	if = {
+		limit = {
+			sr_space_race_on = yes
+			has_technology_researched = guided_missiles
+			sr_has_space_program = yes
+		}
+		if = {
+			limit = { NOT = { has_variable = te_sat_net } }
+			set_variable = { name = te_sat_net value = te_sat_ceiling }
+			set_variable = { name = te_sat_gained value = 0 }
+		}
+		else = {
+			set_local_variable = { name = te_sat_before value = te_sat_net_own }
+			set_variable = { name = te_sat_net value = te_sat_net_next }
+			set_variable = {
+				name = te_sat_gained
+				value = {
+					value = var:te_sat_net
+					subtract = local_var:te_sat_before
+				}
+			}
+		}
+		set_variable = { name = te_sat_lost_shown value = te_sat_lost_now }
+		set_variable = { name = te_sat_lost value = 0 }
+		te_sat_campaign_month = yes
+		set_variable = { name = te_sat_order value = te_sat_order_wanted }
+		te_sat_refresh = yes
+	}
+	# No Space Program, or the space race switched off: the satellites are gone.
+	else_if = {
+		limit = {
+			OR = {
+				has_variable = te_sat_net
+				has_modifier = te_sat_network
+				is_at_war = yes
+			}
+		}
+		if = {
+			limit = { has_variable = te_sat_net }
+			remove_variable = te_sat_net
+			remove_variable = te_sat_gained
+			remove_variable = te_sat_lost_shown
+			remove_variable = te_sat_lost
+			remove_variable = te_sat_order
+			if = {
+				limit = { has_variable = te_sat_campaign_units }
+				remove_variable = te_sat_campaign_units
+			}
+			if = {
+				limit = { has_variable = te_sat_foe }
+				remove_variable = te_sat_foe
+			}
+			if = {
+				limit = { has_variable_list = te_sat_struck }
+				clear_variable_list = te_sat_campaigns
+				clear_variable_list = te_sat_struck
+			}
+		}
+		te_sat_refresh = yes
+	}
+	if = {
+		limit = {
+			month = 1
+			te_sat_debris_tally > 0
+		}
+		if = {
+			limit = { has_variable = te_sat_debris_year }
+			set_variable = { name = te_sat_debris_prev value = var:te_sat_debris_year }
+		}
+		set_variable = { name = te_sat_debris_year value = 0 }
+	}
+}
+
+# Our own network, or half the best of the countries that fight beside us; and the one site
+# of te_sat_network. Scope: country.
+te_sat_refresh = {
+	set_local_variable = { name = te_sat_best value = te_sat_net_own }
+	if = {
+		limit = {
+			is_at_war = yes
+			sr_space_race_on = yes
+		}
+		save_scope_as = te_sat_user
+		every_cobelligerent_in_war = {
+			limit = {
+				NOT = { THIS = scope:te_sat_user }
+				has_variable = te_sat_net
+			}
+			set_local_variable = { name = te_sat_lent value = te_sat_net_own }
+			change_local_variable = { name = te_sat_lent multiply = te_sat_ally_share }
+			if = {
+				limit = { local_var:te_sat_lent > local_var:te_sat_best }
+				set_local_variable = { name = te_sat_best value = local_var:te_sat_lent }
+			}
+		}
+	}
+	if = {
+		limit = { has_modifier = te_sat_network }
+		remove_modifier = te_sat_network
+	}
+	if = {
+		limit = { local_var:te_sat_best > 0 }
+		set_variable = { name = te_sat_use value = local_var:te_sat_best }
+		add_modifier = { name = te_sat_network multiplier = local_var:te_sat_best }
+	}
+	else_if = {
+		limit = { has_variable = te_sat_use }
+		remove_variable = te_sat_use
+	}
+}
+
+# Our campaigns: the ones that are over leave the lists, the rest strike.
+# Scope: country (ROOT), with a Space Program.
+te_sat_campaign_month = {
+	if = {
+		limit = { has_variable = te_sat_foe }
+		remove_variable = te_sat_foe
+	}
+	if = {
+		limit = { has_variable = te_sat_campaign_units }
+		remove_variable = te_sat_campaign_units
+	}
+	if = {
+		limit = { is_at_war = no }
+		if = {
+			limit = { has_variable_list = te_sat_struck }
+			clear_variable_list = te_sat_campaigns
+			clear_variable_list = te_sat_struck
+		}
+	}
+	else = {
+		save_scope_as = te_asat_striker
+		if = {
+			limit = { has_variable_list = te_sat_struck }
+			# One a month is enough: a peace ends one war.
+			random_in_list = {
+				variable = te_sat_struck
+				limit = { NOT = { has_war_with = scope:te_asat_striker } }
+				save_scope_as = te_sat_peace
+			}
+			if = {
+				limit = { exists = scope:te_sat_peace }
+				remove_list_variable = { name = te_sat_struck target = scope:te_sat_peace }
+				if = {
+					limit = {
+						has_variable_list = te_sat_campaigns
+						is_target_in_variable_list = { name = te_sat_campaigns target = scope:te_sat_peace }
+					}
+					remove_list_variable = { name = te_sat_campaigns target = scope:te_sat_peace }
+				}
+			}
+			# An AI stops once orbit is hazardous, unless it is losing, and when it can't pay.
+			if = {
+				limit = {
+					is_ai = yes
+					has_variable_list = te_sat_campaigns
+					OR = {
+						in_default = yes
+						AND = {
+							te_debris_index >= te_debris_tier_hazardous
+							NOT = {
+								any_in_list = {
+									variable = te_sat_campaigns
+									save_temporary_scope_as = te_sat_tested
+									scope:te_asat_striker = { is_losing_war_against = { ENEMY = scope:te_sat_tested } }
+								}
+							}
+						}
+					}
+				}
+				clear_variable_list = te_sat_campaigns
+			}
+		}
+		if = {
+			limit = { has_variable_list = te_sat_campaigns }
+			set_variable = { name = te_sat_campaign_units value = 0 }
+			every_in_list = {
+				variable = te_sat_campaigns
+				limit = {
+					has_war_with = scope:te_asat_striker
+					has_variable = te_sat_net
+				}
+				save_scope_as = te_asat_target
+				scope:te_asat_striker = {
+					change_variable = { name = te_sat_campaign_units add = scope:te_asat_target.te_sat_campaign_units_against }
+					set_local_variable = {
+						name = te_sat_hit
+						value = {
+							value = te_sat_share
+							multiply = te_sat_campaign_share
+							multiply = te_sat_supply
+							multiply = scope:te_asat_target.te_sat_net_own
+						}
+					}
+					te_sat_hit = yes
+					change_infamy = te_sat_campaign_infamy
+				}
+			}
+		}
+		ordered_country = {
+			limit = {
+				has_variable = te_sat_net
+				has_war_with = ROOT
+			}
+			order_by = te_sat_foe_order
+			max = 1
+			save_scope_as = te_sat_shown
+		}
+		if = {
+			limit = {
+				exists = scope:te_sat_shown
+				scope:te_sat_shown = { has_war_with = ROOT }
+			}
+			set_variable = { name = te_sat_foe value = scope:te_sat_shown }
+		}
+	}
+}
+
+# local_var:te_sat_hit points of the target's network destroyed, and the debris they leave,
+# half in low orbits and half in high. Scope: the striker; scope:te_asat_target.
+te_sat_hit = {
+	scope:te_asat_target = {
+		if = {
+			limit = { NOT = { has_variable = te_sat_lost } }
+			set_variable = { name = te_sat_lost value = 0 }
+		}
+		change_variable = { name = te_sat_net subtract = local_var:te_sat_hit }
+		change_variable = { name = te_sat_lost add = local_var:te_sat_hit }
+	}
+	set_local_variable = {
+		name = te_sat_wreck
+		value = {
+			value = local_var:te_sat_hit
+			multiply = te_sat_debris_each
+		}
+	}
+	if = {
+		limit = { NOT = { has_variable = te_sat_debris_year } }
+		set_variable = { name = te_sat_debris_year value = 0 }
+	}
+	change_variable = { name = te_sat_debris_year add = local_var:te_sat_wreck }
+	if = {
+		limit = { NOT = { has_global_variable = te_debris_from_wars } }
+		set_global_variable = { name = te_debris_from_wars value = 0 }
+	}
+	change_global_variable = { name = te_debris_from_wars add = local_var:te_sat_wreck }
+	change_local_variable = { name = te_sat_wreck multiply = 0.5 }
+	te_debris_add = { LOW = local_var:te_sat_wreck HIGH = local_var:te_sat_wreck }
+}
+
+# A campaign begins, or goes on after a halt. The infamy is the caller's, as a visible
+# effect. Scope: the striker, which is scope:te_asat_striker; scope:te_asat_target.
+te_asat_strike_effect = {
+	if = {
+		limit = {
+			NOT = {
+				AND = {
+					has_variable_list = te_sat_struck
+					is_target_in_variable_list = { name = te_sat_struck target = scope:te_asat_target }
+				}
+			}
+		}
+		add_to_variable_list = { name = te_sat_struck target = scope:te_asat_target }
+		set_local_variable = {
+			name = te_sat_hit
+			value = {
+				value = te_sat_share
+				multiply = scope:te_asat_target.te_sat_net_own
+			}
+		}
+		te_sat_hit = yes
+		scope:te_asat_target = { te_sat_refresh = yes }
+		un_dossier_record = { RECORD = asat POINTS = te_asat_case_points }
+		every_country = {
+			limit = {
+				NOT = { THIS = scope:te_asat_striker }
+				te_debris_uses_orbit = yes
+			}
+			change_relations = { country = scope:te_asat_striker value = te_asat_relations }
+			if = {
+				limit = {
+					is_ai = no
+					te_pop_now_debris < 2
+					NOT = { THIS = scope:te_asat_target }
+				}
+				post_notification = te_sat_campaign_notice
+			}
+		}
+		# The records the UN's docket and the Orbit section read.
+		set_global_variable = { name = te_asat_last_strike_month value = te_history_month_index }
+		set_global_variable = { name = te_asat_last_striker value = scope:te_asat_striker }
+		set_global_variable = { name = te_asat_last_target value = scope:te_asat_target }
+		if = {
+			limit = { NOT = { has_global_variable = te_asat_strikes_total } }
+			set_global_variable = { name = te_asat_strikes_total value = 0 }
+		}
+		change_global_variable = { name = te_asat_strikes_total add = 1 }
+		te_asat_un_on_strike = yes
+	}
+	add_to_variable_list = { name = te_sat_campaigns target = scope:te_asat_target }
+	set_variable = { name = te_sat_foe value = scope:te_asat_target }
+}
+
+# Tells the players in orbit that the index climbed: each time wars have added
+# te_sat_notice_step points, and at each new tier. From te_debris_global_monthly.
+te_debris_tell_climb = {
+	if = {
+		limit = { NOT = { has_global_variable = te_debris_tier_told } }
+		set_global_variable = { name = te_debris_tier_told value = te_debris_tier_now }
+	}
+	set_local_variable = { name = te_debris_tell value = 0 }
+	if = {
+		limit = {
+			has_global_variable = te_debris_from_wars
+			global_var:te_debris_from_wars >= te_sat_notice_step
+		}
+		set_global_variable = { name = te_debris_from_wars value = 0 }
+		set_local_variable = { name = te_debris_tell value = 1 }
+	}
+	if = {
+		limit = { te_debris_tier_now > global_var:te_debris_tier_told }
+		set_local_variable = { name = te_debris_tell value = 1 }
+	}
+	set_global_variable = { name = te_debris_tier_told value = te_debris_tier_now }
+	if = {
+		limit = { local_var:te_debris_tell = 1 }
+		every_country = {
+			limit = {
+				is_ai = no
+				te_pop_now_debris < 2
+				te_debris_uses_orbit = yes
+			}
+			post_notification = te_debris_climb_notice
+		}
+	}
+}

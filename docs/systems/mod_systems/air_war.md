@@ -100,7 +100,8 @@ nearly all of which other buildings buy already. A wing standing by buys:
 `te_aw_effectiveness` is 1 + `country_te_aw_effectiveness_mult`, and every rule counts wings times it: at +100%, 10 wings
 do as 20 and lose the same share. Anything can add to the modifier. Technology gives +50% (Jet Engine Technology), +75%
 (Supersonic Aircraft), +150% (Stealth Technology), +250% (Space Militarization) or +400% (Orbital Weapon Platforms), each
-replacing the last, climbing over two years (`te_aw_rearm`). Wings then buy more goods (`te_aw_kit`). Military
+replacing the last, climbing over two years (`te_aw_rearm`). A Satellite Network multiplies the total by up to 1.5 and cuts
+`te_aw_stray` by up to 75% (`satellites.md`). Wings then buy more goods (`te_aw_kit`). Military
 Bases get the technology bonus at the same pace.
 
 ## Doctrine and Roles

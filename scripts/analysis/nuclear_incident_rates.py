@@ -178,6 +178,8 @@ class RiskModel:
             # The levels the fields' upkeep counts: the benchmarks count no fields (their
             # cost is the fields' own line, not the posture's).
             return 0.0
+        if value == "te_sat_share_up":
+            return 1.0  # the benchmarks' satellites are all up (te_satellite_values.txt)
         if value == "sr_mod_units_bunker":
             return posture.command_center  # the benchmarks hold no colonies: 0
         if value.startswith("modifier:"):
