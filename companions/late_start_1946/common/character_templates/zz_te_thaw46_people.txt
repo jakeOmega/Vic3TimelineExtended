@@ -1,0 +1,27 @@
+﻿# Hungary's prime minister of October 1956 and the man who followed (events/te_thaw46_hungary_events.txt)
+
+te_thaw46_HUN_imre_nagy = {
+	first_name = te_thaw46_name_imre
+	last_name = te_thaw46_name_nagy
+	historical = yes
+	birth_date = 1896.6.7
+	culture = cu:hungarian
+	religion = rel:atheist
+	interest_group = ig_trade_unions
+	ideology = ideology_reformer
+	home_region = STATE_TRANSDANUBIA
+	traits = { honorable basic_political_operator }
+}
+
+te_thaw46_HUN_janos_kadar = {
+	first_name = te_thaw46_name_janos
+	last_name = te_thaw46_name_kadar
+	historical = yes
+	birth_date = 1912.5.26
+	culture = cu:hungarian
+	religion = rel:atheist
+	interest_group = ig_trade_unions
+	ideology = ideology_vanguardist
+	home_region = STATE_CENTRAL_HUNGARY
+	traits = { cautious experienced_political_operator }
+}

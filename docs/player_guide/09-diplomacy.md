@@ -868,7 +868,8 @@ the others enough may leave. An outsider to the circle can still apply, but the
 members are much less likely to have it.
 
 Two countries can't join the same organization while one has an embargo on the
-other. If the embargo comes later, an AI member under it soon leaves. An
+other. If the embargo comes later, an AI member under it soon leaves. The Red
+Cross, the collider and the fusion reactor are open to both all the same. An
 organization's page lists the members an embargo stands between you and.
 
 ### Rules of an organization
@@ -1275,7 +1276,7 @@ monarchist movements, or stirs them up. Standing moves by a point a month:
 
 | Raises it | Lowers it |
 |---|---|
-| State Religion and Religious Schools, 10 each, in a Catholic country | Total Separation 15; State Atheism 40; another faith's State Religion 10 |
+| In a Catholic country, State Religion and Religious Schools, 10 each; in any other, Freedom of Conscience, 5 | Total Separation in a Catholic country 15; State Atheism 40; another faith's State Religion 10 |
 | Being the pope's own country, a Catholic theocracy that holds Lazio, 20 | Holding Lazio without being the pope's country or having a concordat, 20 |
 | Good relations with that country, up to 10 | Poor relations with it, up to 10 |
 | Supporting the missions, for 0.1% of GDP a year, 10 | Attacking a Catholic country, 15, fading over five years |

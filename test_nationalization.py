@@ -208,6 +208,20 @@ class WatchTest(unittest.TestCase):
 		step = body(effects, "te_nz_step")
 		self.assertLess(step.index("te_nz_watch_all = yes"), step.index("te_nz_claim_month = yes"))
 
+	def test_an_open_quarrel_hides_no_seizure(self):
+		"""One small claim or an unpaid bill hid everything taken after it (2027-01-01)."""
+		self.assertNotIn("te_nz_disputed", body(code(TRIGGERS), "te_nz_watched"))
+		claimed, more = body(code(EFFECTS), "te_nz_watch").split("te_nz_consequences = yes")
+		self.assertRegex(claimed, r"te_nz_disputed = no\s*te_nz_owes = no\s*\}\s*set_variable = \{ name = te_nz_who")
+		self.assertIn("te_nz_seized_more = yes", more)
+		costs = body(code(EFFECTS), "te_nz_seized_more")
+		self.assertIn("change_infamy = te_nz_inf_none", costs)
+		self.assertIn("te_nz_distrust_at_least = { AMOUNT = 1 }", costs)
+		# a claimant's own answers move relations while the watch runs
+		claimant = body(code(EVENTS), "te_nationalization.10") + body(code(EVENTS), "te_nationalization.12")
+		for fall in re.findall(r"change_relations = \{ country = scope:te_nz_host value = -\d+ \}\s*(\S+ = \{[^\n]*)", claimant):
+			self.assertIn("te_nz_forget_watch = yes", fall)
+
 	def test_what_else_moves_relations_is_not_the_button(self):
 		effects = code(EFFECTS)
 		self.assertIn("change_relations = { country = scope:te_nz_host value = -10 }", body(effects, "te_nz_give_notice"))
@@ -295,6 +309,18 @@ class OneQuarrelTest(unittest.TestCase):
 		month = body(effects, "te_pa_gp_avenge_month")
 		self.assertLess(month.index("te_nz_squared"), month.index("te_pa_gp_break"))
 		self.assertLess(month.index("te_nz_claimant"), month.index("te_pa_gp_break"))  # the clock waits too
+
+
+class BrokenWordTest(unittest.TestCase):
+	def test_a_treaty_broken_early_costs_its_penalties_unless_agreed(self):
+		execute = body(code(EFFECTS), "te_nz_execute")
+		self.assertRegex(execute, r"has_variable = te_nz_broke \}\s*\}\s*withdraw = \{\s*country = scope:te_nz_host\s*apply_break_penalties = yes")
+		self.assertEqual(execute.count("apply_break_penalties"), 1)
+
+	def test_an_enemy_is_paid_nothing(self):
+		step = body(code(EFFECTS), "te_nz_step")
+		self.assertRegex(step, r"te_nz_payee_is_enemy = no\s*\}\s*te_nz_pay_month = yes")
+		self.assertIn("has_war_with = prev", body(code(TRIGGERS), "te_nz_payee_is_enemy"))
 
 
 class SeatsTest(unittest.TestCase):

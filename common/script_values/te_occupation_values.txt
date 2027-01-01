@@ -150,13 +150,19 @@ te_occ_rooted_now = {
 	}
 }
 # A month's step: Consent / 30 while the settlement holds, a quarter more under Cooperate,
-# less what a rebellion there takes.
+# less what a rebellion there takes. Under Punish nothing takes root and a point is lost: a
+# government built up first and milked afterward doesn't keep its good end.
+te_occ_punish_rooted = -1
 te_occ_rooted_step = {
 	value = te_occ_consent_now
 	divide = 30
 	if = {
 		limit = { te_occ_cooperates = yes }
 		multiply = 1.25
+	}
+	if = {
+		limit = { te_occ_punished = yes }
+		value = te_occ_punish_rooted
 	}
 	subtract = te_occ_rebels_take
 	if = {
@@ -241,6 +247,18 @@ te_occ_people_held = {
 			var:te_occ_power ?= scope:te_occ_v_holder
 			te_occ_stands = yes
 		}
+		add = total_population
+	}
+}
+# The same, with those that obstruct counted te_occ_obstruct_cost times.
+te_occ_people_weighed = {
+	value = 0
+	save_temporary_scope_as = te_occ_v_holder
+	every_country = {
+		limit = {
+			var:te_occ_power ?= scope:te_occ_v_holder
+			te_occ_stands = yes
+		}
 		add = {
 			value = total_population
 			if = {
@@ -250,6 +268,8 @@ te_occ_people_held = {
 		}
 	}
 }
+# Obstruction comes on top of the two limits, or it would cost nothing beside a very large or a
+# very small country: 0.25 to 1, and up to 1.5 times that.
 te_occ_burden_now = {
 	value = te_occ_people_held
 	divide = {
@@ -258,6 +278,14 @@ te_occ_burden_now = {
 	}
 	min = 0.25
 	max = 1
+	multiply = {
+		value = te_occ_people_weighed
+		divide = {
+			value = te_occ_people_held
+			min = 1
+		}
+		min = 1
+	}
 }
 te_occ_lands = {
 	value = 0

@@ -28,7 +28,6 @@ te_occ.1 = {
 
 	option = {
 		name = te_occ.1.a
-		default_option = yes
 		ai_chance = {
 			base = 0
 			modifier = {
@@ -57,6 +56,8 @@ te_occ.1 = {
 
 	option = {
 		name = te_occ.1.b
+		# A question left unanswered commits nobody to ten years
+		default_option = yes
 		ai_chance = {
 			base = 1
 		}
@@ -336,7 +337,6 @@ te_occ.5 = {
 		trigger = {
 			scope:te_occ_l = { is_direct_subject_of = ROOT }
 		}
-		default_option = yes
 		ai_chance = {
 			base = 1
 			modifier = {
@@ -369,6 +369,8 @@ te_occ.5 = {
 		trigger = {
 			scope:te_occ_l = { is_direct_subject_of = ROOT }
 		}
+		# A question left unanswered frees no subject
+		default_option = yes
 		ai_chance = {
 			base = 3
 		}

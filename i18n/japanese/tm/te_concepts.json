@@ -952,8 +952,8 @@
   "ja": "遺産に課す税によって、1797年にトマス・ペインが提唱したように、すべての若い成人に資本の元手を支給する[concept_amendment]。この税自体を課すため、相続税に取って代わる。税は元手の支給に充てられるので、[concept_inheritance_concentration]の目標を#v 20#!引き下げるが、相続税ほどではない。"
  },
  "amendment_cb_dual_mandate_desc": {
-  "en": "An [concept_amendment] making the independent central bank answer for jobs as well as prices, as the Federal Reserve has since 1978. The bank moves to the $banking_dash_mon_mandate_dual$ 12 months after the act passes, and leans against booms and slumps as they come. On a convertible gold standard it defends the peg instead.",
-  "ja": "独立した中央銀行に、物価だけでなく雇用にも責任を負わせる[concept_amendment]。1978年以来の連邦準備制度と同様である。法の成立から12か月後、銀行は$banking_dash_mon_mandate_dual$に移行し、好況と不況に逆らうように動く。兌換可能な金本位制のもとでは、代わりに固定相場を防衛する。"
+  "en": "An [concept_amendment] making the independent central bank answer for jobs as well as prices, as the Federal Reserve has since 1977. The bank moves to the $banking_dash_mon_mandate_dual$ 12 months after the act passes, and leans against booms and slumps as they come. On a convertible gold standard it defends the peg instead.",
+  "ja": "独立した中央銀行に、物価だけでなく雇用にも責任を負わせる[concept_amendment]。1977年以来の連邦準備制度と同様である。法の成立から12か月後、銀行は$banking_dash_mon_mandate_dual$に移行し、好況と不況に逆らうように動く。兌換可能な金本位制のもとでは、代わりに固定相場を防衛する。"
  },
  "amendment_cb_inflation_targeting_desc": {
   "en": "An [concept_amendment] giving the independent central bank a narrow mandate: it answers for prices alone, as the Bundesbank did. The bank moves to $banking_dash_mon_mandate_inflation$ 12 months after the act passes, and lenders come to believe it more than any other rule. On a convertible gold standard it defends the peg instead.",

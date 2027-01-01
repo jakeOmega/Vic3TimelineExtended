@@ -279,6 +279,7 @@ te_briefing.6 = {
 			triggered_desc = {
 				desc = te_briefing.6.d_euro
 				trigger = {
+					has_dlc_feature = power_bloc_features # without it the bloc gets no monetary union
 					is_in_power_bloc = yes
 					NOT = { has_game_rule = banking_system_disabled }
 				}
@@ -335,6 +336,7 @@ te_briefing.7 = {
 			triggered_desc = {
 				desc = te_briefing.7.d_euro
 				trigger = {
+					has_dlc_feature = power_bloc_features # without it the bloc gets no monetary union
 					is_in_power_bloc = yes
 					NOT = { has_game_rule = banking_system_disabled }
 				}
@@ -732,7 +734,14 @@ te_briefing.15 = {
 			desc = te_briefing.15.d_oil
 		}
 		first_valid = {
-			desc = te_briefing.15.d_armed
+			triggered_desc = {
+				desc = te_briefing.15.d_armed_rebellion
+				trigger = { te_reb_on = yes }
+			}
+			triggered_desc = {
+				desc = te_briefing.15.d_armed
+				trigger = { always = yes }
+			}
 		}
 	}
 
