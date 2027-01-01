@@ -2,8 +2,8 @@
 # country's figures and docs/money_method.md the reasons.
 
 # As the campaign opens: TAG's price and credit controls last DAYS, its bank holds the rate at RATE until then, and END says
-# how they end (te_late_start_end_controls). A player sets the rate by hand from the start, or the main mod's rule for a
-# delegated bank would answer French inflation with a rate near 50%.
+# how they end (te_late_start_end_controls). A player's bank starts delegated, by the main mod's own default, and is held and
+# settled like an AI's until the player takes control (te_late_start_rate_by_hand).
 te_late_start_controls = {
 	c:$TAG$ ?= {
 		add_modifier = {
@@ -12,22 +12,16 @@ te_late_start_controls = {
 		}
 		set_variable = { name = te_late_start_rate value = $RATE$ }
 		set_variable = { name = te_late_start_controls_end value = $END$ }
-		if = {
-			limit = {
-				is_player = yes
-				te_mon_has_dial = yes
-			}
-			set_variable = { name = te_mon_delegated value = 0 }
-		}
 		te_late_start_hold_money = yes
 	}
 }
 
-# Country scope, each month after the main mod's own monetary update: while controls last, an AI bank keeps its rate, and
+# Country scope, each month after the main mod's own monetary update: while controls last, a bank no player steers keeps its
+# rate, or the main mod's rule would answer French inflation with one near 50%. A player who delegates again gets it back. And
 # rates below inflation don't feed lending, here or in a country whose money follows ours. Nor do rates above it starve
 # lending: Britain's fixed 2% did as its prices began to fall in 1946, and in the 25th test game and the long one with the six
-# systems prices then fell 10% a year, the most the main mod counts, in all the sterling area from 1949 to 1955. A player's high
-# rate still bites.
+# systems prices then fell 10% a year, the most the main mod counts, in all the sterling area from 1949 to 1955. A high rate
+# that a player sets by hand still bites.
 te_late_start_hold_money = {
 	# The market takes some months to find its level after the start, and the main mod counts that against a three-year average: in
 	# January 1946 it took almost 4 points off Britain's inflation. That is no fall in prices, so the average follows until July
@@ -44,7 +38,7 @@ te_late_start_hold_money = {
 		limit = {
 			has_modifier = te_late_start_price_controls
 			has_variable = te_late_start_rate
-			is_player = no
+			te_late_start_rate_by_hand = no
 			te_mon_has_dial = yes
 		}
 		set_variable = { name = te_policy_rate value = var:te_late_start_rate }
@@ -57,7 +51,7 @@ te_late_start_hold_money = {
 			OR = {
 				var:te_mon_stance_gap < 0
 				AND = {
-					is_player = no
+					te_late_start_rate_by_hand = no
 					var:te_mon_stance_gap > 0
 				}
 			}
@@ -66,14 +60,14 @@ te_late_start_hold_money = {
 	}
 }
 
-# Country scope: the controls have run out. Prices settle under an AI government, as they did in France and Italy; a player
-# has to bring them down. A hyperinflation ends in the new currency of Hungary and Romania, or in the main mod's crisis,
-# which a player always gets.
+# Country scope: the controls have run out. Prices settle, as they did in France and Italy, or a delegated bank would fight
+# them with a rate near 35% and years of slump. A player who steers by hand has to bring them down. A hyperinflation ends in
+# the new currency of Hungary and Romania, or in the main mod's crisis, which a player always gets.
 te_late_start_end_controls = {
 	if = {
 		limit = {
 			var:te_late_start_controls_end = 1
-			is_player = no
+			te_late_start_rate_by_hand = no
 			var:te_inflation_core > 4
 		}
 		if = {
@@ -90,7 +84,7 @@ te_late_start_end_controls = {
 	else_if = {
 		limit = {
 			var:te_late_start_controls_end = 1
-			is_player = no
+			te_late_start_rate_by_hand = no
 			var:te_inflation_core < 0
 		}
 		set_variable = { name = te_inflation_core value = 0 }

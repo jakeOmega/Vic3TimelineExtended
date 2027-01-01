@@ -192,7 +192,10 @@ soldiers are smaller than its population suggests.
 Many countries open with high inflation and low interest rates, because their
 governments still hold prices down by law. While the Price and Credit Controls
 modifier lasts, a rate below inflation doesn't overheat your banking cycle, and
-AI banks keep the rate they started with. You may change yours.
+your central bank keeps the rate it started with, as AI banks do. You start with
+the rate delegated to it, so you can leave it alone. Take Control, in the banking
+dashboard, lets you set the rate yourself at any time. If you delegate again while
+the controls last, the bank goes back to its 1946 rate.
 
 | Country | Controls end |
 |---|---|
@@ -204,10 +207,12 @@ AI banks keep the rate they started with. You may change yours.
 | United States | March 1951 |
 | Britain | November 1951 |
 
-When controls end in an AI country, its inflation comes down to 6% or less. In
-yours it doesn't, so bring prices under control before the date. Hungary,
-Romania and China start in hyperinflation. If you play one, the main mod's
-inflation crisis is your first problem.
+When controls end, inflation comes down to 6% or less if your bank is delegated, or
+if your currency follows another country's. From then on a delegated bank sets the
+rate by its mandate. If you set the rate yourself, inflation stays where it is, so
+bring prices under control before the date. Hungary, Romania and China start in
+hyperinflation. If you play one, the main mod's inflation crisis is your first
+problem.
 
 Much of the world's money follows someone else's. Australia, New Zealand, South
 Africa, Ireland, Egypt, Iraq and the British colonies follow the pound. Canada,
@@ -826,8 +831,9 @@ Founding NATO dissolves the Pan-American Union. NATO is a military bloc whose me
 can call each other to war when they are attacked, and it opens with two free
 mandates. It is offered from April 1949 to the end of 1955, and only while the
 Soviet Union leads a bloc, tension is 25 or more and your relations with Moscow
-are below cordial. If your price controls run out in 1951 with inflation still high,
-the [Banking](../../../docs/player_guide/04-banking.md) tools are yours to use.
+are below cordial. If you set interest rates yourself and your price controls run
+out in 1951 with inflation still high, the
+[Banking](../../../docs/player_guide/04-banking.md) tools are yours to use.
 
 ### Soviet Union
 
