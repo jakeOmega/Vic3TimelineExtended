@@ -1713,9 +1713,11 @@ more, and shrinks as the taboo rises: about a third larger at 0 than at 40, and
 half the size at 100, and is 25 warheads at most. The AI stops building there.
 
 An arms race lifts that limit. A nuclear great power whose main rival is another
-one aims for 10% more warheads than it believes the rival has, up to 300. A strong
-taboo lowers that limit, and an AI stops racing once its warheads and works cost
-1% of its GDP a year. When a race ends, it takes its extra warheads apart over
+one aims for 10% more warheads than it believes the rival has. From about 250 it
+grows reluctant: each further warhead of the rival's adds less to what it wants.
+Two even rivals settle near 325, and one facing 600 wants about 400. A weak taboo
+moves these figures up by as much as a third, and a strong one cuts them by up to
+half. An AI also stops racing once its warheads and works cost 1% of its GDP a year. When a race ends, it takes its extra warheads apart over
 years. From a taboo of 70, an AI at peace that faces no plausible
 attacker is far slower to fund a program.
 
@@ -1845,7 +1847,7 @@ From a taboo of 30, then, an AI threatens only in defense, and from 50 also over
 rival's program.
 
 At each posture review the AI also weighs its arsenal. While its arsenal
-burdens it and it holds more than half again the stockpile it wants, it sets a
+burdens it and it holds more than half again the stockpile it wants (twice, in an arms race), it sets a
 ceiling at what it wants; it lifts that ceiling once it wants more, and in a
 war lifts any ceiling below what it wants.
 

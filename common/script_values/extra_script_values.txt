@@ -641,30 +641,49 @@ nuclear_ai_peacetime_stockpile = {
 }
 
 # THE ARMS RACE (owner, 2026-12-31): an armed great power whose main rival is an
-# armed great power aims 10% above what the world thinks that rival holds, up to
-# 300, so two of them climb together for as long as they can pay: it stops where
-# it stands once its deterrent and its Works would cost over 1% of GDP a year. A
-# strong taboo lowers the 300, as it lowers every wish. 0 outside a race.
+# armed great power aims 10% above what the world thinks that rival holds, so two
+# of them climb together for as long as they can pay: it stops where it stands
+# once its deterrent and its Works would cost over 1% of GDP a year.
+# Reluctance in place of a cap (owner, 2027-01-01): past a line, 250 at a taboo of
+# 40, more in a world that treats the bomb as ordinary and less where it is
+# abhorred, each further warhead adds less to the wish. With P the 10% above the
+# rival and K the line, the wish is K x (2 - K / P): P at the line itself, so
+# nothing jumps, and always under 2K, so no estimate, however wrong, can send it
+# on forever. Two even rivals settle at 1.3K, 326 at a taboo of 40. Sums:
+# docs/systems/mod_systems/plutonium_works.md. 0 outside a race.
 nuclear_ai_race_lead = 1.1
-nuclear_ai_race_max = 300
+nuclear_ai_race_reluctance_from = 250
 nuclear_ai_race_gdp_share = 0.01
-nuclear_ai_arms_race_wish = {
+
+nuclear_ai_race_pressure = {
 	value = 0
 	if = {
 		limit = { nd_in_arms_race = yes }
 		var:nd_main_rival = { add = nd_shown_public_estimate }
 		multiply = nuclear_ai_race_lead
-		max = {
-			value = nd_taboo_ai_arsenal_factor
-			max = 1
-			multiply = nuclear_ai_race_max
-		}
-		if = {
-			limit = { nd_pu_bill_share > nuclear_ai_race_gdp_share }
-			max = nd_stockpile
-		}
-		ceiling = yes
 	}
+}
+
+nuclear_ai_race_line = {
+	value = nuclear_ai_race_reluctance_from
+	multiply = nd_taboo_ai_arsenal_factor
+}
+
+nuclear_ai_arms_race_wish = {
+	value = nuclear_ai_race_pressure
+	if = {
+		limit = { nuclear_ai_race_pressure > nuclear_ai_race_line }
+		value = nuclear_ai_race_line
+		divide = nuclear_ai_race_pressure
+		multiply = -1
+		add = 2
+		multiply = nuclear_ai_race_line
+	}
+	if = {
+		limit = { nd_pu_bill_share > nuclear_ai_race_gdp_share }
+		max = nd_stockpile
+	}
+	ceiling = yes
 	min = 0
 }
 

@@ -3,6 +3,7 @@
 Run: python3 test_plutonium_works.py
 """
 
+import math
 import re
 import unittest
 from pathlib import Path
@@ -120,17 +121,50 @@ class TestAI(unittest.TestCase):
     def test_the_arms_race(self):
         values = figures(EXTRA_VALUES)
         self.assertEqual(constant(values, "nuclear_ai_race_lead"), 1.1)
-        self.assertEqual(constant(values, "nuclear_ai_race_max"), 300)
+        self.assertEqual(constant(values, "nuclear_ai_race_reluctance_from"), 250)
         self.assertEqual(constant(values, "nuclear_ai_race_gdp_share"), 0.01)
         wish = flat(EXTRA_VALUES, "nuclear_ai_arms_race_wish")
         # The world's estimate, never the rival's true count.
-        self.assertIn("var:nd_main_rival = { add = nd_shown_public_estimate }", wish)
+        self.assertEqual(flat(EXTRA_VALUES, "nuclear_ai_race_pressure"),
+                         "value = 0 if = { limit = { nd_in_arms_race = yes } "
+                         "var:nd_main_rival = { add = nd_shown_public_estimate } multiply = nuclear_ai_race_lead }")
         self.assertNotIn("nd_stockpile", wish.split("nuclear_ai_race_gdp_share")[0])
         self.assertIn("limit = { nd_pu_bill_share > nuclear_ai_race_gdp_share } max = nd_stockpile", wish)
         race = flat(TRIGGERS, "nd_in_arms_race")
         self.assertEqual(race.count("country_rank >= rank_value:great_power"), 2)
         self.assertIn("nd_believed_armed = yes", race)
         self.assertTrue(flat(EXTRA_VALUES, "nuclear_ai_desired_stockpile").endswith("min = nuclear_ai_arms_race_wish"))
+
+    def test_reluctance_grows_past_the_line_and_nothing_runs_away(self):
+        """The wish is line x (2 - line / pressure) past the line: continuous there,
+        under twice the line whatever the estimate, and a race of two settles."""
+        wish = flat(EXTRA_VALUES, "nuclear_ai_arms_race_wish")
+        self.assertTrue(wish.startswith(
+            "value = nuclear_ai_race_pressure if = { limit = { nuclear_ai_race_pressure > nuclear_ai_race_line } "
+            "value = nuclear_ai_race_line divide = nuclear_ai_race_pressure multiply = -1 add = 2 "
+            "multiply = nuclear_ai_race_line }"), wish)
+        self.assertEqual(flat(EXTRA_VALUES, "nuclear_ai_race_line"),
+                         "value = nuclear_ai_race_reluctance_from multiply = nd_taboo_ai_arsenal_factor")
+
+        def wanted(rival, line):
+            pressure = 1.1 * rival
+            return math.ceil(round(pressure if pressure <= line else line * (2 - line / pressure), 6))
+
+        for line, settled in ((325, 423), (250, 326), (125, 163)):
+            for error in (1, 1.5):
+                arsenal = 10
+                for _ in range(500):
+                    arsenal = max(arsenal, wanted(arsenal * error, line))
+                self.assertLessEqual(arsenal, 2 * line)
+                if error == 1:
+                    self.assertEqual(arsenal, settled)
+        self.assertEqual([wanted(rival, 250) for rival in (200, 300, 400, 600)], [220, 311, 358, 406])
+
+    def test_a_low_estimate_scraps_nothing_in_a_race(self):
+        values = ROOT / "common/script_values/nuclear_taboo_values.txt"
+        self.assertEqual(flat(values, "nd_taboo_ai_reduce_margin"),
+                         "value = nd_taboo_ai_reduce_margin_calm if = { limit = { nd_in_arms_race = yes } "
+                         "value = nd_taboo_ai_reduce_margin_race }")
 
     def test_an_ai_with_a_cap_of_0_runs_no_program(self):
         self.assertIn("var:nuclear_weapons_program_first_nuke_done = 0 } if = { limit = { nuclear_ai_stockpile_cap >= 1 } "
