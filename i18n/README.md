@@ -261,6 +261,12 @@ The first such pass (2026-12-25, `late_start_1946`) made 6,593 keys in all six l
 - **Say where a bare label is used.** The companion's `tools/loc_context.py` writes a `# CONTEXT:` line above each name, tooltip and modifier in a chunk (which event and option, which country's party).
 - **A glossary entry made of everyday words misleads** ("United States" is also a ship, "The First" a title). The prompt has to say that a term counts only where the English means that thing. Chinese still wrote 合众国 for the country in 43 tooltips, corrected by script to 美国.
 
+The second such pass (2027-01-01) brought the companion up to date (701 keys, about 15,200 words of English) together with the 176 keys its project had added to the main mod, and left the main mod's other pending keys to the project that wrote them. 28 recurring names were settled first. Two Sonnet agents per language then took everything, one the history events of both mods and one the rest, in 3 to 4 minutes. Merge rejected one line in five languages, for a missing `|q`. What it adds:
+
+- **To translate only some keys of a shared file**, find each pending key's pull request with `git blame`, and filter `classify`'s result by key before `prepare`. Afterward restore the main mod's memory to the committed version plus those keys, because `merge` also prunes every entry whose English is gone.
+- **Korean wrote the country as 유나이티드 스테이츠** in 12 lines, because a glossary line offered it. It is 미국, and its particles change with it.
+- **A sentence several agents read two ways is an English fault.** Three reports asked whether colonial overreach takes at most half the figure or all of it. The English now says "the full amount".
+
 ## Corrections from players
 
 Edit the key's translation (`"de"`, `"es"`) in `<language>/tm/*.json`, keeping `"en"` as it is, and commit. The next deploy ships it.
