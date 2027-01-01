@@ -14416,84 +14416,84 @@
   "ko": "발각 위기의 공작은 종료되고, 해당 국가의 우리 조직망은 #R [GetPlayer.MakeScope.ScriptValue('covert_net_burn_loss')|0]#!의 강도를 잃으며, 우리 기관의 첩보 기술이 #R [GetPlayer.MakeScope.ScriptValue('covert_tradecraft_burn_loss_value')|0]#! 감소합니다."
  },
  "covert_op_capacity_comms_tt": {
-  "en": "Room for another $iw_op_name_comms_disruption$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_comms_disruption$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_comms_disruption$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_comms_disruption$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_counterintel_support_tt": {
-  "en": "Room for another $iw_op_name_counterintel_support$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_counterintel_support$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_counterintel_support$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_counterintel_support$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_cultivate_assets_tt": {
-  "en": "Room for another $iw_op_name_cultivate_assets$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_cultivate_assets$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_cultivate_assets$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_cultivate_assets$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_destabilization_tt": {
-  "en": "Room for another $iw_op_name_destabilization$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_destabilization$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_destabilization$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_destabilization$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_election_tt": {
-  "en": "Room for another $iw_op_name_election_interference$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_election_interference$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_election_interference$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_election_interference$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_financial_tt": {
-  "en": "Room for another $iw_op_name_financial_subversion$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_financial_subversion$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_financial_subversion$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_financial_subversion$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_fund_org_tt": {
-  "en": "Room for another $iw_op_name_fund_org$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_fund_org$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_fund_org$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)18' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)18' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_fund_org$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)18' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)18' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_ideological_tt": {
-  "en": "Room for another $iw_op_name_ideological_subversion$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_ideological_subversion$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_ideological_subversion$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_ideological_subversion$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_incite_autonomy_tt": {
-  "en": "Room for another $iw_op_name_incite_autonomy$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_incite_autonomy$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_incite_autonomy$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_incite_autonomy$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_industrial_tt": {
-  "en": "Room for another $iw_op_name_industrial_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_industrial_espionage$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_industrial_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_industrial_espionage$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_influence_tt": {
-  "en": "Room for another $iw_op_name_influence_campaign$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_influence_campaign$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_influence_campaign$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_influence_campaign$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_infrastructure_tt": {
-  "en": "Room for another $iw_op_name_infrastructure_sabotage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_infrastructure_sabotage$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_infrastructure_sabotage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_infrastructure_sabotage$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_military_tt": {
-  "en": "Room for another $iw_op_name_military_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_military_espionage$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_military_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_military_espionage$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_nuclear_sabotage_tt": {
-  "en": "Room for another $iw_op_name_nuclear_sabotage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_nuclear_sabotage$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_nuclear_sabotage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_nuclear_sabotage$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_regime_change_tt": {
-  "en": "Room for another $iw_op_name_regime_change$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_regime_change$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_regime_change$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_regime_change$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_sabotage_colony_tt": {
-  "en": "Room for another $iw_op_name_sabotage_colony$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_sabotage_colony$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_sabotage_colony$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_sabotage_colony$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_secure_material_tt": {
-  "en": "Room for another $iw_op_name_secure_material$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_secure_material$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_secure_material$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_secure_material$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_space_espionage_tt": {
-  "en": "Room for another $iw_op_name_space_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_space_espionage$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_space_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_space_espionage$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_survey_defences_tt": {
-  "en": "Room for another $iw_op_name_survey_defences$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_survey_defences$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_survey_defences$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)17' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)17' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_survey_defences$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)17' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)17' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_undermine_org_tt": {
-  "en": "Room for another $iw_op_name_undermine_org$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ko": "$iw_op_name_undermine_org$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개"
+  "en": "Room for another $iw_op_name_undermine_org$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)19' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)19' ) ).End ) ), 'te_tt_blank' )]",
+  "ko": "$iw_op_name_undermine_org$ 공작을 추가할 여력, 한 유형당 최대 [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]개[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)19' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)19' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_detection_warning_tt": {
   "en": "@warning! [concept_operation_detection]: each month the operation runs, its target may catch it. An exposed operation ends and costs [concept_infamy] and [concept_relations].",
@@ -34755,6 +34755,134 @@
   "en": "from putting its reserves at another's disposal",
   "ko": "지급준비금을 남에게 맡기기 때문"
  },
+ "te_annals_asked_and_no": {
+  "en": "The Voters Kept Left",
+  "ko": "좌측통행을 택한 유권자"
+ },
+ "te_annals_child_grants": {
+  "en": "Payments for Children",
+  "ko": "자녀 수당"
+ },
+ "te_annals_childless_tax": {
+  "en": "Tax on the Childless",
+  "ko": "무자녀세"
+ },
+ "te_annals_cleared_land": {
+  "en": "Cleared Land Given Out",
+  "ko": "분배된 개간지"
+ },
+ "te_annals_guano_bought": {
+  "en": "Guano by Contract",
+  "ko": "계약으로 들여오는 구아노"
+ },
+ "te_annals_guano_claimed": {
+  "en": "Our Guano Island",
+  "ko": "우리의 구아노 섬"
+ },
+ "te_annals_hardship_fund": {
+  "en": "War Hardship Fund",
+  "ko": "전쟁 구호 기금"
+ },
+ "te_annals_local_farmers": {
+  "en": "Loans to Local Farmers",
+  "ko": "현지 농민 대출"
+ },
+ "te_annals_matches_banned": {
+  "en": "White Phosphorus Banned",
+  "ko": "백린 금지"
+ },
+ "te_annals_matches_inspected": {
+  "en": "Inspected Match Factories",
+  "ko": "감독받는 성냥 공장"
+ },
+ "te_annals_matches_left": {
+  "en": "Cheap Matches",
+  "ko": "값싼 성냥"
+ },
+ "te_annals_means_test": {
+  "en": "Free for the Poor Only",
+  "ko": "빈민에게만 무상"
+ },
+ "te_annals_moresnet_divided": {
+  "en": "Moresnet Divided",
+  "ko": "분할된 모레스네"
+ },
+ "te_annals_moresnet_taken": {
+  "en": "Moresnet Annexed",
+  "ko": "병합된 모레스네"
+ },
+ "te_annals_no_sunday": {
+  "en": "The Continuous Week",
+  "ko": "연속 주간제"
+ },
+ "te_annals_officials_gone": {
+  "en": "The Named Officials",
+  "ko": "거명된 관리들"
+ },
+ "te_annals_oilseed_estates": {
+  "en": "Private Oilseed Estates",
+  "ko": "민영 유지작물 농장"
+ },
+ "te_annals_oilseed_farms": {
+  "en": "Public Oilseed Farms",
+  "ko": "국영 유지작물 농장"
+ },
+ "te_annals_one_register": {
+  "en": "One Register of Names",
+  "ko": "하나의 성명 등록부"
+ },
+ "te_annals_open_road": {
+  "en": "An Open Road",
+  "ko": "거침없는 도로"
+ },
+ "te_annals_own_losses": {
+  "en": "No Help for the Bombed Out",
+  "ko": "폭격 이재민 지원 없음"
+ },
+ "te_annals_own_names": {
+  "en": "Names of Their Own",
+  "ko": "저마다의 이름"
+ },
+ "te_annals_red_flag": {
+  "en": "The Red Flag Law",
+  "ko": "적기 조례"
+ },
+ "te_annals_scheme_agreed": {
+  "en": "A Bill the Clergy Accept",
+  "ko": "성직자가 받아들인 법안"
+ },
+ "te_annals_scheme_unchanged": {
+  "en": "The Minister’s Own Bill",
+  "ko": "장관의 원안"
+ },
+ "te_annals_shared_burden": {
+  "en": "The Shared Burden",
+  "ko": "함께 지는 부담"
+ },
+ "te_annals_sixth_day": {
+  "en": "One Day in Six",
+  "ko": "엿새에 하루"
+ },
+ "te_annals_stood_alone": {
+  "en": "The Report Refused",
+  "ko": "거부한 보고서"
+ },
+ "te_annals_to_the_right": {
+  "en": "Driving on the Right",
+  "ko": "우측통행"
+ },
+ "te_annals_trial_plot": {
+  "en": "Peanut Trial Plot",
+  "ko": "땅콩 시험 재배지"
+ },
+ "te_annals_tt_harvest": {
+  "en": "The first harvest comes in two years. It may fail.",
+  "ko": "첫 수확은 2년 뒤입니다. 실패할 수도 있습니다."
+ },
+ "te_annals_written_off": {
+  "en": "The Peanut Scandal",
+  "ko": "땅콩 추문"
+ },
  "te_antarctic_denounce_case_tt": {
   "en": "#R The denunciation goes on our record#! (+10 to the case the Assembly could make against us)",
   "ko": "#R 조약 폐기가 우리의 기록에 남음#! (총회가 우리에게 제기할 수 있는 명분 +10)"
@@ -46190,6 +46318,18 @@
  "te_io_nm_907": {
   "en": "Alliance of Sahel States",
   "ko": "사헬 국가 동맹"
+ },
+ "te_io_nm_908": {
+  "en": "Comecon",
+  "ko": "코메콘"
+ },
+ "te_io_nm_911": {
+  "en": "UKUSA Agreement",
+  "ko": "UKUSA 협정"
+ },
+ "te_io_nm_912": {
+  "en": "GATT",
+  "ko": "GATT"
  },
  "te_io_nq_2": {
   "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_of_t')]",

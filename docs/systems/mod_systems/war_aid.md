@@ -92,6 +92,10 @@ The first 2026 game (run 36, January to December, before the fixes below) made t
 week and reached 1.2 million in November, from 25 countries, and its credit still fell from 102 weeks in March to 22 in November: the aid delays the
 end and doesn't prevent it, as the 2/3 cap means it to. That cap set the
 sum from May to October, and the friends' limits in November. Its other spending and its own income stayed level, and military spending rose from 1.2
-to 2.8 million: the money went to the war. Two faults showed and are fixed, not yet seen working: Sudan's RSF got aid in what is a civil war,
+to 2.8 million: the money went to the war. Two faults showed and are fixed: Sudan's RSF got aid in what is a civil war,
 and countries with ties of a fraction of a point paid. A payment also warmed
 relations while it ran, which made the payer give more; it no longer does. China paid Ukraine only for its border with Russia, its friend.
+
+The second (run 37, all of 2026, with the fixes) made all 51 of its payments to Ukraine, from 17 countries whose ties were 23 points or more, and none to
+either side in Sudan or from China. From June the givers' limits set the sum, about 950,000 a week. Ukraine's credit still ran down, from 620 weeks in
+January to 6 in December: its military spending rose sevenfold while its battalions grew by a third.

@@ -99,9 +99,10 @@ GENERATED_RESTATEMENTS = {
         "list and to successors_of)"
     ),
     "common/government_types/zz_te_culture_merge_government_types.txt": (
-        "gen_culture_merges restates eleven vanilla government types (the Kaiser family, the American forms) with the "
-        "merged culture added beside the cultures vanilla names, so the ruler keeps the title; "
-        "test_culture_merge_primary_reads holds each copy to vanilla's text plus that one line"
+        "gen_culture_merges restates 35 vanilla government types (the Kaiser family, the American forms, the French "
+        "republics) with the merged culture added beside the cultures vanilla names, for one nation's type only with "
+        "the capital in its homeland, so the ruler keeps the title; test_culture_merge_primary_reads holds each copy "
+        "to vanilla's text plus those lines"
     ),
     "common/scripted_effects/extra_law_consistency_generated.txt": (
         "gen_law_consistency restates the conditions vanilla's own laws carry (Manorialism and "

@@ -10,8 +10,7 @@ System: `docs/systems/mod_systems/war_aid.md`.
 
 ## To look at
 
-1. The 2026 start, Ukraine, January to September: the `TE_WAR_AID month` lines. Does the aid stay in the treasury, or does `borrows_without_it` grow with `gets`?
-2. The same game: no payer's treaty is signed and ended month after month (`signed` and `ended` lines for one giver).
-3. The same game: no aid for the RSF or Sudan, no payment from China to Ukraine, and a `month country=UKR` line from January.
-4. After a peace: no War Aid Payment is left, and the largest payers hold an obligation.
-5. A civil war in a country that gets War Aid: what happens to the payments.
+1. After a peace: no War Aid Payment is left, and the largest payers hold an obligation.
+2. A civil war in a country that gets War Aid: what happens to the payments.
+
+Seen in the 2026 games of 2027-01-01 (runs 36 and 37): aid reaches Ukraine and goes to its army, nobody pays either side in Sudan, and China pays nothing.

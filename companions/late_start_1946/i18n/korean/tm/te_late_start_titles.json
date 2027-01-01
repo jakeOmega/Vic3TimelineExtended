@@ -1,0 +1,70 @@
+{
+ "RULER_TITLE_TE_LATE_START_ADMINISTRATOR": {
+  "en": "Administrator",
+  "ko": "관리관"
+ },
+ "RULER_TITLE_TE_LATE_START_CROWN_PRINCESS": {
+  "en": "Crown Princess",
+  "ko": "왕세녀"
+ },
+ "RULER_TITLE_TE_LATE_START_DEPUTY": {
+  "en": "Deputy Prime Minister",
+  "ko": "부총리"
+ },
+ "RULER_TITLE_TE_LATE_START_DESIGNATE": {
+  "en": "Governor-General Designate",
+  "ko": "총독 내정자"
+ },
+ "RULER_TITLE_TE_LATE_START_GOVERNOR_DESIGNATE": {
+  "en": "Governor Designate",
+  "ko": "행정관 내정자"
+ },
+ "RULER_TITLE_TE_LATE_START_HIGH_COMMISSIONER": {
+  "en": "High Commissioner",
+  "ko": "고등판무관"
+ },
+ "RULER_TITLE_TE_LATE_START_LIEUTENANT": {
+  "en": "Lieutenant of the Realm",
+  "ko": "왕국 섭정"
+ },
+ "gov_te_late_start_emirate_desc": {
+  "en": "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_EMIR|q$')], under the protection of a greater power.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "ko": "이는 더 강한 열강의 보호 아래, 권력이 주로 [Concept('concept_ruler','$RULER_TITLE_EMIR|q$')]에게 있는 [concept_government_type]입니다.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_international_zone": {
+  "en": "International Zone",
+  "ko": "국제 관리 지역"
+ },
+ "gov_te_late_start_international_zone_desc": {
+  "en": "This is a [concept_government_type] set up by treaty. An [Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_ADMINISTRATOR|q$')] runs it for the powers that signed.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "ko": "이는 조약으로 수립된 [concept_government_type]입니다. [Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_ADMINISTRATOR|q$')]이 조약에 서명한 열강을 대신해 운영합니다.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_lieutenancy": {
+  "en": "Lieutenancy",
+  "ko": "왕국 섭정부"
+ },
+ "gov_te_late_start_lieutenancy_desc": {
+  "en": "This is a [concept_government_type] where a [Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_LIEUTENANT|q$')] holds the powers of a king who has withdrawn, while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "ko": "이는 물러난 국왕의 권한을 [Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_LIEUTENANT|q$')]이 행사하며, [Concept('concept_votes','$concept_voting|q$')]와 헌법이 [Concept('concept_law','$concept_laws|q$')]을 결정하는 [concept_government_type]입니다.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_premiership_desc": {
+  "en": "This is a [concept_government_type] with a monarch in name, or a throne left empty. The [concept_country] is led by its [Concept('concept_ruler','$RULER_TITLE_PRIME_MINISTER|q$')], while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "ko": "이는 군주가 이름뿐이거나 왕좌가 비어 있는 [concept_government_type]입니다. [concept_country]는 [Concept('concept_ruler','$RULER_TITLE_PRIME_MINISTER|q$')]가 이끌며, [Concept('concept_votes','$concept_voting|q$')]와 헌법이 [Concept('concept_law','$concept_laws|q$')]을 결정합니다.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_realm": {
+  "en": "Commonwealth Realm",
+  "ko": "영연방 왕국"
+ },
+ "gov_te_late_start_realm_desc": {
+  "en": "This is a [concept_government_type] that shares its monarch with Great Britain. A [Concept('concept_ruler','$RULER_TITLE_GOVERNOR_GENERAL|q$')] stands in for the monarch as [concept_head_of_state], while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "ko": "이는 대영제국과 군주를 함께하는 [concept_government_type]입니다. [Concept('concept_ruler','$RULER_TITLE_GOVERNOR_GENERAL|q$')]이 [concept_head_of_state]인 군주를 대리하며, [Concept('concept_votes','$concept_voting|q$')]와 헌법이 [Concept('concept_law','$concept_laws|q$')]을 결정합니다.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_self_governing_colony": {
+  "en": "Self-Governing Colony",
+  "ko": "자치 식민지"
+ },
+ "gov_te_late_start_self_governing_colony_desc": {
+  "en": "This is a [concept_government_type] that runs its own affairs under the British Crown. A [Concept('concept_ruler','$RULER_TITLE_GOVERNOR|q$')] sent from London is the [concept_head_of_state], while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "ko": "이는 영국 왕실 아래에서 스스로 살림을 꾸리는 [concept_government_type]입니다. 런던에서 파견한 [Concept('concept_ruler','$RULER_TITLE_GOVERNOR|q$')]이 [concept_head_of_state]이며, [Concept('concept_votes','$concept_voting|q$')]와 헌법이 [Concept('concept_law','$concept_laws|q$')]을 결정합니다.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ }
+}

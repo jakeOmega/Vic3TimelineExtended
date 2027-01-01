@@ -14532,84 +14532,84 @@
   "de": "Die kompromittierte Operation wird beendet, unser Netzwerk in ihrem Land verliert #R [GetPlayer.MakeScope.ScriptValue('covert_net_burn_loss')|0]#! Stärke, und das Spionagehandwerk unserer Behörde sinkt um #R [GetPlayer.MakeScope.ScriptValue('covert_tradecraft_burn_loss_value')|0]#!."
  },
  "covert_op_capacity_comms_tt": {
-  "en": "Room for another $iw_op_name_comms_disruption$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_comms_disruption$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_comms_disruption$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_comms_disruption$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_counterintel_support_tt": {
-  "en": "Room for another $iw_op_name_counterintel_support$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_counterintel_support$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_counterintel_support$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_counterintel_support$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_cultivate_assets_tt": {
-  "en": "Room for another $iw_op_name_cultivate_assets$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_cultivate_assets$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_cultivate_assets$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_cultivate_assets$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_destabilization_tt": {
-  "en": "Room for another $iw_op_name_destabilization$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_destabilization$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_destabilization$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_destabilization$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_election_tt": {
-  "en": "Room for another $iw_op_name_election_interference$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_election_interference$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_election_interference$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_election_interference$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_financial_tt": {
-  "en": "Room for another $iw_op_name_financial_subversion$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_financial_subversion$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_financial_subversion$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_financial_subversion$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_fund_org_tt": {
-  "en": "Room for another $iw_op_name_fund_org$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_fund_org$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_fund_org$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)18' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)18' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_fund_org$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)18' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)18' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_ideological_tt": {
-  "en": "Room for another $iw_op_name_ideological_subversion$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_ideological_subversion$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_ideological_subversion$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_ideological_subversion$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_incite_autonomy_tt": {
-  "en": "Room for another $iw_op_name_incite_autonomy$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_incite_autonomy$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_incite_autonomy$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_incite_autonomy$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_industrial_tt": {
-  "en": "Room for another $iw_op_name_industrial_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_industrial_espionage$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_industrial_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_industrial_espionage$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_influence_tt": {
-  "en": "Room for another $iw_op_name_influence_campaign$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_influence_campaign$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_influence_campaign$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_influence_campaign$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_infrastructure_tt": {
-  "en": "Room for another $iw_op_name_infrastructure_sabotage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_infrastructure_sabotage$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_infrastructure_sabotage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_infrastructure_sabotage$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_military_tt": {
-  "en": "Room for another $iw_op_name_military_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_military_espionage$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_military_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_military_espionage$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_nuclear_sabotage_tt": {
-  "en": "Room for another $iw_op_name_nuclear_sabotage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_nuclear_sabotage$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_nuclear_sabotage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_nuclear_sabotage$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_regime_change_tt": {
-  "en": "Room for another $iw_op_name_regime_change$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_regime_change$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_regime_change$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_regime_change$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_sabotage_colony_tt": {
-  "en": "Room for another $iw_op_name_sabotage_colony$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_sabotage_colony$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_sabotage_colony$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_sabotage_colony$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_secure_material_tt": {
-  "en": "Room for another $iw_op_name_secure_material$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_secure_material$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_secure_material$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_secure_material$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_space_espionage_tt": {
-  "en": "Room for another $iw_op_name_space_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_space_espionage$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_space_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_space_espionage$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_survey_defences_tt": {
-  "en": "Room for another $iw_op_name_survey_defences$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_survey_defences$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_survey_defences$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)17' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)17' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_survey_defences$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)17' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)17' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_undermine_org_tt": {
-  "en": "Room for another $iw_op_name_undermine_org$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "de": "Platz für eine weitere Operation „$iw_op_name_undermine_org$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ"
+  "en": "Room for another $iw_op_name_undermine_org$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)19' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)19' ) ).End ) ), 'te_tt_blank' )]",
+  "de": "Platz für eine weitere Operation „$iw_op_name_undermine_org$“, höchstens [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] je Typ[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)19' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)19' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_detection_warning_tt": {
   "en": "@warning! [concept_operation_detection]: each month the operation runs, its target may catch it. An exposed operation ends and costs [concept_infamy] and [concept_relations].",
@@ -35047,6 +35047,134 @@
   "en": "from putting its reserves at another's disposal",
   "de": "daraus, die eigenen Reserven einem anderen zur Verfügung zu stellen"
  },
+ "te_annals_asked_and_no": {
+  "en": "The Voters Kept Left",
+  "de": "Die Wähler blieben links"
+ },
+ "te_annals_child_grants": {
+  "en": "Payments for Children",
+  "de": "Zahlungen für Kinder"
+ },
+ "te_annals_childless_tax": {
+  "en": "Tax on the Childless",
+  "de": "Steuer für Kinderlose"
+ },
+ "te_annals_cleared_land": {
+  "en": "Cleared Land Given Out",
+  "de": "Gerodetes Land verteilt"
+ },
+ "te_annals_guano_bought": {
+  "en": "Guano by Contract",
+  "de": "Guano auf Vertrag"
+ },
+ "te_annals_guano_claimed": {
+  "en": "Our Guano Island",
+  "de": "Unsere Guanoinsel"
+ },
+ "te_annals_hardship_fund": {
+  "en": "War Hardship Fund",
+  "de": "Härtefonds für Kriegsopfer"
+ },
+ "te_annals_local_farmers": {
+  "en": "Loans to Local Farmers",
+  "de": "Kredite für hiesige Bauern"
+ },
+ "te_annals_matches_banned": {
+  "en": "White Phosphorus Banned",
+  "de": "Weißer Phosphor verboten"
+ },
+ "te_annals_matches_inspected": {
+  "en": "Inspected Match Factories",
+  "de": "Beaufsichtigte Zündholzfabriken"
+ },
+ "te_annals_matches_left": {
+  "en": "Cheap Matches",
+  "de": "Billige Streichhölzer"
+ },
+ "te_annals_means_test": {
+  "en": "Free for the Poor Only",
+  "de": "Kostenlos nur für Arme"
+ },
+ "te_annals_moresnet_divided": {
+  "en": "Moresnet Divided",
+  "de": "Moresnet geteilt"
+ },
+ "te_annals_moresnet_taken": {
+  "en": "Moresnet Annexed",
+  "de": "Moresnet annektiert"
+ },
+ "te_annals_no_sunday": {
+  "en": "The Continuous Week",
+  "de": "Die ununterbrochene Woche"
+ },
+ "te_annals_officials_gone": {
+  "en": "The Named Officials",
+  "de": "Die genannten Beamten"
+ },
+ "te_annals_oilseed_estates": {
+  "en": "Private Oilseed Estates",
+  "de": "Private Ölsaatplantagen"
+ },
+ "te_annals_oilseed_farms": {
+  "en": "Public Oilseed Farms",
+  "de": "Staatliche Ölsaatfarmen"
+ },
+ "te_annals_one_register": {
+  "en": "One Register of Names",
+  "de": "Ein Namensregister"
+ },
+ "te_annals_open_road": {
+  "en": "An Open Road",
+  "de": "Freie Fahrt"
+ },
+ "te_annals_own_losses": {
+  "en": "No Help for the Bombed Out",
+  "de": "Keine Hilfe für Ausgebombte"
+ },
+ "te_annals_own_names": {
+  "en": "Names of Their Own",
+  "de": "Eigene Namen"
+ },
+ "te_annals_red_flag": {
+  "en": "The Red Flag Law",
+  "de": "Das Rote-Flaggen-Gesetz"
+ },
+ "te_annals_scheme_agreed": {
+  "en": "A Bill the Clergy Accept",
+  "de": "Mit Zustimmung der Geistlichkeit"
+ },
+ "te_annals_scheme_unchanged": {
+  "en": "The Minister’s Own Bill",
+  "de": "Das Gesetz des Ministers"
+ },
+ "te_annals_shared_burden": {
+  "en": "The Shared Burden",
+  "de": "Die geteilte Last"
+ },
+ "te_annals_sixth_day": {
+  "en": "One Day in Six",
+  "de": "Ein Tag in sechs"
+ },
+ "te_annals_stood_alone": {
+  "en": "The Report Refused",
+  "de": "Der abgelehnte Bericht"
+ },
+ "te_annals_to_the_right": {
+  "en": "Driving on the Right",
+  "de": "Rechtsverkehr"
+ },
+ "te_annals_trial_plot": {
+  "en": "Peanut Trial Plot",
+  "de": "Erdnuss-Versuchsfläche"
+ },
+ "te_annals_tt_harvest": {
+  "en": "The first harvest comes in two years. It may fail.",
+  "de": "Die erste Ernte kommt in zwei Jahren. Sie kann ausfallen."
+ },
+ "te_annals_written_off": {
+  "en": "The Peanut Scandal",
+  "de": "Der Erdnussskandal"
+ },
  "te_antarctic_denounce_case_tt": {
   "en": "#R The denunciation goes on our record#! (+10 to the case the Assembly could make against us)",
   "de": "#R Die Aufkündigung wird in unserer Bilanz verbucht#! (+10 auf den Fall, den die Versammlung gegen uns führen könnte)"
@@ -45747,13 +45875,13 @@
   "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
   "de": "[GetPlayer.GetCustom('te_io_ev_body_t')] von [GetPlayer.GetCustom('te_io_ev_of_t')]"
  },
- "te_io_ev_nq_3": {
-  "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_word_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
-  "de": "[GetPlayer.GetCustom('te_io_ev_word_t')]-[GetPlayer.GetCustom('te_io_ev_body_t')] von [GetPlayer.GetCustom('te_io_ev_of_t')]"
- },
  "te_io_ev_nq_2": {
   "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_of_t')]",
   "de": "[GetPlayer.GetCustom('te_io_ev_body_t')] von [GetPlayer.GetCustom('te_io_ev_of_t')]"
+ },
+ "te_io_ev_nq_3": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_word_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
+  "de": "[GetPlayer.GetCustom('te_io_ev_word_t')]-[GetPlayer.GetCustom('te_io_ev_body_t')] von [GetPlayer.GetCustom('te_io_ev_of_t')]"
  },
  "te_io_ev_nq_4": {
   "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_states_t')] States",
@@ -46511,17 +46639,29 @@
   "en": "Alliance of Sahel States",
   "de": "Allianz der Sahelstaaten"
  },
+ "te_io_nm_908": {
+  "en": "Comecon",
+  "de": "RGW"
+ },
+ "te_io_nm_911": {
+  "en": "UKUSA Agreement",
+  "de": "UKUSA-Abkommen"
+ },
+ "te_io_nm_912": {
+  "en": "GATT",
+  "de": "GATT"
+ },
  "te_io_nq_1": {
   "en": "[ScriptContainer.GetCustom('te_io_adj_t')] [ScriptContainer.GetCustom('te_io_body_t')]",
+  "de": "[ScriptContainer.GetCustom('te_io_body_t')] von [ScriptContainer.GetCustom('te_io_of_t')]"
+ },
+ "te_io_nq_2": {
+  "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_of_t')]",
   "de": "[ScriptContainer.GetCustom('te_io_body_t')] von [ScriptContainer.GetCustom('te_io_of_t')]"
  },
  "te_io_nq_3": {
   "en": "[ScriptContainer.GetCustom('te_io_adj_t')] [ScriptContainer.GetCustom('te_io_word_t')] [ScriptContainer.GetCustom('te_io_body_t')]",
   "de": "[ScriptContainer.GetCustom('te_io_word_t')]-[ScriptContainer.GetCustom('te_io_body_t')] von [ScriptContainer.GetCustom('te_io_of_t')]"
- },
- "te_io_nq_2": {
-  "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_of_t')]",
-  "de": "[ScriptContainer.GetCustom('te_io_body_t')] von [ScriptContainer.GetCustom('te_io_of_t')]"
  },
  "te_io_nq_4": {
   "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_states_t')] States",
@@ -61511,6 +61651,10 @@
   "en": "sees the government keep its pledge: [ScriptContainer.GetCustom('te_pa_od_law_c')] is in force",
   "de": "sieht die Regierung ihre Zusage halten: [ScriptContainer.GetCustom('te_pa_od_law_c')] ist in Kraft"
  },
+ "te_pa_ledger_verb_390_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_od_law_c')] as kept: it likes the law now in force at least as much",
+  "de": "wertet die Zusage der Regierung zu [ScriptContainer.GetCustom('te_pa_od_law_c')] als gehalten: Das nun geltende Gesetz gefällt mindestens ebenso gut"
+ },
  "te_pa_ledger_verb_391": {
   "en": "has the government's pledge to enact [ScriptContainer.GetCustom('te_pa_od_law_c')] broken",
   "de": "sieht die Zusage der Regierung, [ScriptContainer.GetCustom('te_pa_od_law_c')] zu erlassen, gebrochen"
@@ -62098,6 +62242,10 @@
  "te_pa_ledger_verb_529": {
   "en": "is put under [concept_te_pa_pv_thr] by the government",
   "de": "wird von der Regierung unter [concept_te_pa_pv_thr] gestellt"
+ },
+ "te_pa_ledger_verb_52_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_ledger_law')] as kept: it likes the law now in force at least as much",
+  "de": "wertet die Zusage der Regierung zu [ScriptContainer.GetCustom('te_pa_ledger_law')] als gehalten: Das nun geltende Gesetz gefällt mindestens ebenso gut"
  },
  "te_pa_ledger_verb_53": {
   "en": "sees the government keep its pledge on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] for five years",
@@ -65894,6 +66042,30 @@
  "te_pa_pje_demand_tt": {
   "en": "A diplomatic play opens against the country the pledge names. Against the country that holds the concession, the play demands a $corporate_concessions$ article that names the company, at half the usual infamy. Against the home of a rival company that drove the concession out, the play is a humiliation.",
   "de": "Ein Diplomatiespiel gegen das in der Zusage genannte Land beginnt. Gegen das Land, das die Konzession hält, fordert das Diplomatiespiel einen Artikel „$corporate_concessions$“, der das Unternehmen nennt, mit nur der Hälfte der üblichen Verrufenheit. Gegen die Heimat eines rivalisierenden Unternehmens, das die Konzession verdrängt hat, ist das Diplomatiespiel eine Demütigung."
+ },
+ "te_pa_pje_due_line_1": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!",
+  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!"
+ },
+ "te_pa_pje_due_line_2": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!",
+  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!"
+ },
+ "te_pa_pje_due_line_3": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!",
+  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!"
+ },
+ "te_pa_pje_due_line_4": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!",
+  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!"
+ },
+ "te_pa_pje_due_line_5": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!",
+  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!"
+ },
+ "te_pa_pje_due_line_6": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
+  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!"
  },
  "te_pa_pje_ext_once_tt": {
   "en": "No delay has been announced for this pledge yet",
@@ -79838,37 +80010,5 @@
  "youth_mental_health_funding_modifier": {
   "en": "Youth Mental Health Funding",
   "de": "Förderung der psychischen Gesundheit von Jugendlichen"
- },
- "te_pa_pje_due_line_1": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!",
-  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!"
- },
- "te_pa_pje_due_line_2": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!",
-  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!"
- },
- "te_pa_pje_due_line_3": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!",
-  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!"
- },
- "te_pa_pje_due_line_4": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!",
-  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!"
- },
- "te_pa_pje_due_line_5": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!",
-  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!"
- },
- "te_pa_pje_due_line_6": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
-  "de": "\\n\\nFrist: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!"
- },
- "te_pa_ledger_verb_52_as_good": {
-  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_ledger_law')] as kept: it likes the law now in force at least as much",
-  "de": "wertet die Zusage der Regierung zu [ScriptContainer.GetCustom('te_pa_ledger_law')] als gehalten: Das nun geltende Gesetz gefällt mindestens ebenso gut"
- },
- "te_pa_ledger_verb_390_as_good": {
-  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_od_law_c')] as kept: it likes the law now in force at least as much",
-  "de": "wertet die Zusage der Regierung zu [ScriptContainer.GetCustom('te_pa_od_law_c')] als gehalten: Das nun geltende Gesetz gefällt mindestens ebenso gut"
  }
 }

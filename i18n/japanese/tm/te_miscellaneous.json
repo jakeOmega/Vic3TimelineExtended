@@ -14416,84 +14416,84 @@
   "ja": "露見した作戦は打ち切られ、対象国内の我が国のネットワークは強度を#R [GetPlayer.MakeScope.ScriptValue('covert_net_burn_loss')|0]#!失い、我が国の機関の諜報技術は#R [GetPlayer.MakeScope.ScriptValue('covert_tradecraft_burn_loss_value')|0]#!低下します。"
  },
  "covert_op_capacity_comms_tt": {
-  "en": "Room for another $iw_op_name_comms_disruption$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_comms_disruption$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_comms_disruption$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_comms_disruption$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_counterintel_support_tt": {
-  "en": "Room for another $iw_op_name_counterintel_support$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_counterintel_support$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_counterintel_support$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_counterintel_support$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_cultivate_assets_tt": {
-  "en": "Room for another $iw_op_name_cultivate_assets$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_cultivate_assets$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_cultivate_assets$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_cultivate_assets$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)12' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_destabilization_tt": {
-  "en": "Room for another $iw_op_name_destabilization$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_destabilization$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_destabilization$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_destabilization$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_election_tt": {
-  "en": "Room for another $iw_op_name_election_interference$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_election_interference$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_election_interference$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_election_interference$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_financial_tt": {
-  "en": "Room for another $iw_op_name_financial_subversion$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_financial_subversion$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_financial_subversion$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_financial_subversion$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_fund_org_tt": {
-  "en": "Room for another $iw_op_name_fund_org$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_fund_org$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_fund_org$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)18' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)18' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_fund_org$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)18' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)18' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_ideological_tt": {
-  "en": "Room for another $iw_op_name_ideological_subversion$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_ideological_subversion$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_ideological_subversion$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_ideological_subversion$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_incite_autonomy_tt": {
-  "en": "Room for another $iw_op_name_incite_autonomy$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_incite_autonomy$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_incite_autonomy$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_incite_autonomy$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)15' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_industrial_tt": {
-  "en": "Room for another $iw_op_name_industrial_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_industrial_espionage$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_industrial_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_industrial_espionage$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_influence_tt": {
-  "en": "Room for another $iw_op_name_influence_campaign$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_influence_campaign$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_influence_campaign$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_influence_campaign$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_infrastructure_tt": {
-  "en": "Room for another $iw_op_name_infrastructure_sabotage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_infrastructure_sabotage$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_infrastructure_sabotage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_infrastructure_sabotage$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_military_tt": {
-  "en": "Room for another $iw_op_name_military_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_military_espionage$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_military_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_military_espionage$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_nuclear_sabotage_tt": {
-  "en": "Room for another $iw_op_name_nuclear_sabotage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_nuclear_sabotage$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_nuclear_sabotage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_nuclear_sabotage$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_regime_change_tt": {
-  "en": "Room for another $iw_op_name_regime_change$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_regime_change$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_regime_change$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_regime_change$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_sabotage_colony_tt": {
-  "en": "Room for another $iw_op_name_sabotage_colony$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_sabotage_colony$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_sabotage_colony$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_sabotage_colony$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)16' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_secure_material_tt": {
-  "en": "Room for another $iw_op_name_secure_material$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_secure_material$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_secure_material$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_secure_material$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_space_espionage_tt": {
-  "en": "Room for another $iw_op_name_space_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_space_espionage$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_space_espionage$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_space_espionage$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_survey_defences_tt": {
-  "en": "Room for another $iw_op_name_survey_defences$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_survey_defences$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_survey_defences$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)17' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)17' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_survey_defences$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)17' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)17' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_capacity_undermine_org_tt": {
-  "en": "Room for another $iw_op_name_undermine_org$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type",
-  "ja": "$iw_op_name_undermine_org$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです"
+  "en": "Room for another $iw_op_name_undermine_org$ operation, at most [GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0] of one type[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)19' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)19' ) ).End ) ), 'te_tt_blank' )]",
+  "ja": "$iw_op_name_undermine_org$の作戦をもう1つ実施する余地があります。1種類につき最大[GetPlayer.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]件までです[SelectLocalization( GetScriptedGui('covert_op_type_running_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)19' ) ).End ), Concatenate( Localize( 'te_tt_newline' ), GetScriptedGui('covert_op_type_running_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)19' ) ).End ) ), 'te_tt_blank' )]"
  },
  "covert_op_detection_warning_tt": {
   "en": "@warning! [concept_operation_detection]: each month the operation runs, its target may catch it. An exposed operation ends and costs [concept_infamy] and [concept_relations].",
@@ -34755,6 +34755,134 @@
   "en": "from putting its reserves at another's disposal",
   "ja": "自国の準備金を他国の自由にさせることから"
  },
+ "te_annals_asked_and_no": {
+  "en": "The Voters Kept Left",
+  "ja": "有権者は左を守った"
+ },
+ "te_annals_child_grants": {
+  "en": "Payments for Children",
+  "ja": "子供手当"
+ },
+ "te_annals_childless_tax": {
+  "en": "Tax on the Childless",
+  "ja": "無子税"
+ },
+ "te_annals_cleared_land": {
+  "en": "Cleared Land Given Out",
+  "ja": "開墾地の分配"
+ },
+ "te_annals_guano_bought": {
+  "en": "Guano by Contract",
+  "ja": "契約によるグアノ"
+ },
+ "te_annals_guano_claimed": {
+  "en": "Our Guano Island",
+  "ja": "我が国のグアノ島"
+ },
+ "te_annals_hardship_fund": {
+  "en": "War Hardship Fund",
+  "ja": "戦争困窮者基金"
+ },
+ "te_annals_local_farmers": {
+  "en": "Loans to Local Farmers",
+  "ja": "地元農民への融資"
+ },
+ "te_annals_matches_banned": {
+  "en": "White Phosphorus Banned",
+  "ja": "黄リンの禁止"
+ },
+ "te_annals_matches_inspected": {
+  "en": "Inspected Match Factories",
+  "ja": "検査されるマッチ工場"
+ },
+ "te_annals_matches_left": {
+  "en": "Cheap Matches",
+  "ja": "安いマッチ"
+ },
+ "te_annals_means_test": {
+  "en": "Free for the Poor Only",
+  "ja": "貧者のみ無料"
+ },
+ "te_annals_moresnet_divided": {
+  "en": "Moresnet Divided",
+  "ja": "モレネの分割"
+ },
+ "te_annals_moresnet_taken": {
+  "en": "Moresnet Annexed",
+  "ja": "モレネの併合"
+ },
+ "te_annals_no_sunday": {
+  "en": "The Continuous Week",
+  "ja": "連続週制"
+ },
+ "te_annals_officials_gone": {
+  "en": "The Named Officials",
+  "ja": "名指しされた役人"
+ },
+ "te_annals_oilseed_estates": {
+  "en": "Private Oilseed Estates",
+  "ja": "民営の搾油作物農園"
+ },
+ "te_annals_oilseed_farms": {
+  "en": "Public Oilseed Farms",
+  "ja": "公営の搾油作物農場"
+ },
+ "te_annals_one_register": {
+  "en": "One Register of Names",
+  "ja": "一つの姓名簿"
+ },
+ "te_annals_open_road": {
+  "en": "An Open Road",
+  "ja": "自由な道路"
+ },
+ "te_annals_own_losses": {
+  "en": "No Help for the Bombed Out",
+  "ja": "罹災者への支援なし"
+ },
+ "te_annals_own_names": {
+  "en": "Names of Their Own",
+  "ja": "自分たちの名前"
+ },
+ "te_annals_red_flag": {
+  "en": "The Red Flag Law",
+  "ja": "赤旗法"
+ },
+ "te_annals_scheme_agreed": {
+  "en": "A Bill the Clergy Accept",
+  "ja": "聖職者が認める法案"
+ },
+ "te_annals_scheme_unchanged": {
+  "en": "The Minister’s Own Bill",
+  "ja": "大臣の原案"
+ },
+ "te_annals_shared_burden": {
+  "en": "The Shared Burden",
+  "ja": "負担調整"
+ },
+ "te_annals_sixth_day": {
+  "en": "One Day in Six",
+  "ja": "六日に一日"
+ },
+ "te_annals_stood_alone": {
+  "en": "The Report Refused",
+  "ja": "報告書の拒絶"
+ },
+ "te_annals_to_the_right": {
+  "en": "Driving on the Right",
+  "ja": "右側通行"
+ },
+ "te_annals_trial_plot": {
+  "en": "Peanut Trial Plot",
+  "ja": "落花生の試験区画"
+ },
+ "te_annals_tt_harvest": {
+  "en": "The first harvest comes in two years. It may fail.",
+  "ja": "最初の収穫は2年後です。失敗することもあります。"
+ },
+ "te_annals_written_off": {
+  "en": "The Peanut Scandal",
+  "ja": "落花生スキャンダル"
+ },
  "te_antarctic_denounce_case_tt": {
   "en": "#R The denunciation goes on our record#! (+10 to the case the Assembly could make against us)",
   "ja": "#R 非難は我々の記録に残る#!（総会が我々に対して立てられる案件に+10）"
@@ -45435,13 +45563,13 @@
   "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
   "ja": "[GetPlayer.GetCustom('te_io_ev_adj_t')][GetPlayer.GetCustom('te_io_ev_body_t')]"
  },
- "te_io_ev_nq_3": {
-  "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_word_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
-  "ja": "[GetPlayer.GetCustom('te_io_ev_adj_t')][GetPlayer.GetCustom('te_io_ev_word_t')][GetPlayer.GetCustom('te_io_ev_body_t')]"
- },
  "te_io_ev_nq_2": {
   "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_of_t')]",
   "ja": "[GetPlayer.GetCustom('te_io_ev_of_t')]の[GetPlayer.GetCustom('te_io_ev_body_t')]"
+ },
+ "te_io_ev_nq_3": {
+  "en": "[GetPlayer.GetCustom('te_io_ev_adj_t')] [GetPlayer.GetCustom('te_io_ev_word_t')] [GetPlayer.GetCustom('te_io_ev_body_t')]",
+  "ja": "[GetPlayer.GetCustom('te_io_ev_adj_t')][GetPlayer.GetCustom('te_io_ev_word_t')][GetPlayer.GetCustom('te_io_ev_body_t')]"
  },
  "te_io_ev_nq_4": {
   "en": "[GetPlayer.GetCustom('te_io_ev_body_t')] of [GetPlayer.GetCustom('te_io_ev_states_t')] States",
@@ -46199,17 +46327,29 @@
   "en": "Alliance of Sahel States",
   "ja": "サヘル諸国同盟"
  },
+ "te_io_nm_908": {
+  "en": "Comecon",
+  "ja": "コメコン"
+ },
+ "te_io_nm_911": {
+  "en": "UKUSA Agreement",
+  "ja": "UKUSA協定"
+ },
+ "te_io_nm_912": {
+  "en": "GATT",
+  "ja": "GATT"
+ },
  "te_io_nq_1": {
   "en": "[ScriptContainer.GetCustom('te_io_adj_t')] [ScriptContainer.GetCustom('te_io_body_t')]",
   "ja": "[ScriptContainer.GetCustom('te_io_adj_t')][ScriptContainer.GetCustom('te_io_body_t')]"
  },
- "te_io_nq_3": {
-  "en": "[ScriptContainer.GetCustom('te_io_adj_t')] [ScriptContainer.GetCustom('te_io_word_t')] [ScriptContainer.GetCustom('te_io_body_t')]",
-  "ja": "[ScriptContainer.GetCustom('te_io_adj_t')][ScriptContainer.GetCustom('te_io_word_t')][ScriptContainer.GetCustom('te_io_body_t')]"
- },
  "te_io_nq_2": {
   "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_of_t')]",
   "ja": "[ScriptContainer.GetCustom('te_io_of_t')]の[ScriptContainer.GetCustom('te_io_body_t')]"
+ },
+ "te_io_nq_3": {
+  "en": "[ScriptContainer.GetCustom('te_io_adj_t')] [ScriptContainer.GetCustom('te_io_word_t')] [ScriptContainer.GetCustom('te_io_body_t')]",
+  "ja": "[ScriptContainer.GetCustom('te_io_adj_t')][ScriptContainer.GetCustom('te_io_word_t')][ScriptContainer.GetCustom('te_io_body_t')]"
  },
  "te_io_nq_4": {
   "en": "[ScriptContainer.GetCustom('te_io_body_t')] of [ScriptContainer.GetCustom('te_io_states_t')] States",
@@ -61095,6 +61235,10 @@
   "en": "sees the government keep its pledge: [ScriptContainer.GetCustom('te_pa_od_law_c')] is in force",
   "ja": "は、政府の公約が守られるのを見る。[ScriptContainer.GetCustom('te_pa_od_law_c')]が施行された"
  },
+ "te_pa_ledger_verb_390_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_od_law_c')] as kept: it likes the law now in force at least as much",
+  "ja": "は[ScriptContainer.GetCustom('te_pa_od_law_c')]に関する政府の公約が果たされたとみなす：現行の法律を同等以上に好んでいる"
+ },
  "te_pa_ledger_verb_391": {
   "en": "has the government's pledge to enact [ScriptContainer.GetCustom('te_pa_od_law_c')] broken",
   "ja": "は、[ScriptContainer.GetCustom('te_pa_od_law_c')]を制定するという政府の公約が破られる"
@@ -61682,6 +61826,10 @@
  "te_pa_ledger_verb_529": {
   "en": "is put under [concept_te_pa_pv_thr] by the government",
   "ja": "は、政府に[concept_te_pa_pv_thr]の下に置かれる"
+ },
+ "te_pa_ledger_verb_52_as_good": {
+  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_ledger_law')] as kept: it likes the law now in force at least as much",
+  "ja": "は[ScriptContainer.GetCustom('te_pa_ledger_law')]に関する政府の公約が果たされたとみなす：現行の法律を同等以上に好んでいる"
  },
  "te_pa_ledger_verb_53": {
   "en": "sees the government keep its pledge on the import tariff on [ScriptContainer.GetCustom('te_pa_ledger_good')] for five years",
@@ -65470,6 +65618,30 @@
  "te_pa_pje_demand_tt": {
   "en": "A diplomatic play opens against the country the pledge names. Against the country that holds the concession, the play demands a $corporate_concessions$ article that names the company, at half the usual infamy. Against the home of a rival company that drove the concession out, the play is a humiliation.",
   "ja": "公約が指す国に対して外交戦が始まります。利権を保有する国に対しては、その企業を名指しした$corporate_concessions$の条項を要求する外交戦となり、悪名は通常の半分で済みます。利権を追い出したライバル企業の母国に対しては、屈辱を与える外交戦となります。"
+ },
+ "te_pa_pje_due_line_1": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!",
+  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_1_month')]#!"
+ },
+ "te_pa_pje_due_line_2": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!",
+  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_2_month')]#!"
+ },
+ "te_pa_pje_due_line_3": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!",
+  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_3_month')]#!"
+ },
+ "te_pa_pje_due_line_4": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!",
+  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_4_month')]#!"
+ },
+ "te_pa_pje_due_line_5": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!",
+  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_5_month')]#!"
+ },
+ "te_pa_pje_due_line_6": {
+  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
+  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_6_month')]#!"
  },
  "te_pa_pje_ext_once_tt": {
   "en": "No delay has been announced for this pledge yet",
@@ -79370,37 +79542,5 @@
  "youth_mental_health_funding_modifier": {
   "en": "Youth Mental Health Funding",
   "ja": "若者のメンタルヘルス資金"
- },
- "te_pa_pje_due_line_1": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_1_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]#!",
-  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_1_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_1_month')]#!"
- },
- "te_pa_pje_due_line_2": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_2_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]#!",
-  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_2_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_2_month')]#!"
- },
- "te_pa_pje_due_line_3": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_3_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]#!",
-  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_3_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_3_month')]#!"
- },
- "te_pa_pje_due_line_4": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_4_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]#!",
-  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_4_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_4_month')]#!"
- },
- "te_pa_pje_due_line_5": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_5_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]#!",
-  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_5_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_5_month')]#!"
- },
- "te_pa_pje_due_line_6": {
-  "en": "\\n\\nDeadline: #v [GetPlayer.GetCustom('te_pa_pje_due_6_month')] [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]#!",
-  "ja": "\\n\\n期限：#v [GetPlayer.MakeScope.ScriptValue('te_pa_pje_due_6_y')|0]年[GetPlayer.GetCustom('te_pa_pje_due_6_month')]#!"
- },
- "te_pa_ledger_verb_52_as_good": {
-  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_ledger_law')] as kept: it likes the law now in force at least as much",
-  "ja": "は[ScriptContainer.GetCustom('te_pa_ledger_law')]に関する政府の公約が果たされたとみなす：現行の法律を同等以上に好んでいる"
- },
- "te_pa_ledger_verb_390_as_good": {
-  "en": "counts the government's pledge on [ScriptContainer.GetCustom('te_pa_od_law_c')] as kept: it likes the law now in force at least as much",
-  "ja": "は[ScriptContainer.GetCustom('te_pa_od_law_c')]に関する政府の公約が果たされたとみなす：現行の法律を同等以上に好んでいる"
  }
 }

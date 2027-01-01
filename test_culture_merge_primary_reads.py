@@ -204,7 +204,7 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(by_field[("interest_groups", ("pop_weight",))], {"politics"})
         self.assertEqual(by_field[("technology", ("ai_weight",))], {"ai_weights"})
         self.assertEqual(by_field[("technology", ("on_researched",))], {"politics"})
-        # A ruler's title is cosmetic too, and holds nothing; the ones that belonged to a whole merged people are restated.
+        # A ruler's title is cosmetic too, and holds nothing; most are restated.
         self.assertEqual(kinds["government_types"], {ledger.COSMETIC, ledger.MIRRORED})
         self.assertEqual(kinds["company_types"], {ledger.COMPANY})
         self.assertEqual(kinds["journal_entries"], {ledger.ENTRIES})
@@ -558,6 +558,7 @@ class GovernmentTypeTest(unittest.TestCase):
         cls.inventory = reads.load()
         cls.text = text_of(GOVERNMENT_TYPES)
         cls.restated = ledger.restated_government_types(cls.inventory)
+        cls.nations = ledger.nation_government_types(cls.inventory)
 
     def test_which_types_are_restated(self):
         self.assertEqual(
@@ -577,13 +578,15 @@ class GovernmentTypeTest(unittest.TestCase):
             },
         )
         # One nation's title is not handed to the others: French alone of Latin's core cultures, Swedish alone of
-        # Scandinavian's, Swahili alone of East African's.
+        # Scandinavian's, Swahili alone of East African's. Those need the nation picked out (NationGovernmentTypeTest).
         for name in ("gov_french_3rd_republic_presidential", "gov_folkhemmet", "gov_swahili_sultanate"):
             self.assertIn(name, self.inventory["government_types"])
             self.assertNotIn(name, self.restated)
 
     def test_the_file_replaces_exactly_those(self):
-        self.assertEqual(re.findall(r"^REPLACE:(\w+) = \{", self.text, re.M), list(self.restated))
+        self.assertEqual(re.findall(r"^REPLACE:(\w+) = \{", self.text, re.M),
+                         [name for name in self.inventory["government_types"] if name in self.restated or name in self.nations])
+        self.assertFalse(set(self.restated) & set(self.nations))
         self.assertNotRegex(self.text, r"(?m)^gov_\w+ = \{")  # no bare copy: it would be dropped, or take vanilla's place
 
     def test_each_copy_is_vanillas_text_plus_the_guarded_merged_culture(self):
@@ -621,8 +624,112 @@ class GovernmentTypeTest(unittest.TestCase):
     def test_no_mod_file_injects_into_a_restated_type(self):
         # Every INJECT on a key applies before a plain REPLACE, so it would be lost.
         for path in (ROOT / "common" / "government_types").glob("*.txt"):
-            for name in self.restated:
+            for name in [*self.restated, *self.nations]:
                 self.assertNotRegex(text_of(path), r"(?m)^(TRY_)?INJECT(_OR_CREATE)?:%s\b" % name, path.name)
+
+
+class NationGovernmentTypeTest(unittest.TestCase):
+    """A government type that names one nation of a wider merge (#1564): a Latin France stays a French Third Republic,
+    and a Latin Spain never becomes one. The capital, in a homeland of the nation alone, says which it is."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.inventory = reads.load()
+        cls.text = text_of(GOVERNMENT_TYPES)
+        cls.nations = ledger.nation_government_types(cls.inventory)
+        cls.homelands = ledger.vanilla_homelands()
+
+    def copy_of(self, name):
+        start = self.text.index("REPLACE:%s = {" % name)
+        return self.text[start:self.text.index("\n}\n", start) + 2]
+
+    def holds(self, part, primaries, capital):
+        """Whether the test written for ``part`` holds for a country with these primary cultures and this capital. Reads
+        the generated text, so it checks what ships."""
+        name = next(n for n, p in self.nations.items() if p == part)
+        body = squash(self.copy_of(name))
+        start = body.index("OR = { country_has_primary_culture = cu:%s AND" % part)
+        depth, end = 0, start
+        while True:
+            depth += {"{": 1, "}": -1}.get(body[end], 0)
+            end += 1
+            if depth == 0 and body[end - 1] == "}":
+                break
+        test = body[start:end]
+        if part in primaries:
+            return True
+        homes = self.homelands[capital]
+        branches = re.findall(
+            r"AND = \{ exists = cu:(\w+) country_has_primary_culture = cu:(\w+) capital \?= \{ state_region = \{ "
+            r"is_homeland = cu:(\w+)((?: NO[RT] = \{[^{}]*\})?) \} \} \}", test)
+        self.assertEqual(len(branches), test.count("AND = {"), test)
+        for guard, culture, home, shared in branches:
+            self.assertEqual(guard, culture)
+            if culture in primaries and home in homes and not set(re.findall(r"cu:(\w+)", shared)) & set(homes):
+                return True
+        return False
+
+    def test_which_types_and_which_are_left(self):
+        by_part = {}
+        for name, part in self.nations.items():
+            by_part.setdefault(part, []).append(name)
+        self.assertEqual({part: len(names) for part, names in by_part.items()},
+                         {"french": 17, "japanese": 5, "swedish": 1, "brazilian": 1})
+        left = set(self.inventory["government_types"]) - set(self.nations) - set(ledger.restated_government_types(self.inventory))
+        # No homeland of the Swahili or the Griqua is theirs alone, so a capital tells them from nobody.
+        self.assertEqual(ledger.nation_results("swahili"), {})
+        self.assertEqual(ledger.nation_results("griqua"), {})
+        self.assertEqual(
+            {name for name in left if not re.search("swahili|wilayah", name)},
+            {"gov_griqua_captaincy", *ledger.NATION_TYPES_LEFT},
+        )
+        self.assertEqual(len(left), 12)
+
+    def test_a_merged_country_is_the_nation_only_from_its_own_capital(self):
+        for culture in ("cm_latin", "cm_european"):
+            self.assertTrue(self.holds("french", {culture}, "STATE_ILE_DE_FRANCE"))
+            self.assertTrue(self.holds("french", {culture}, "STATE_PROVENCE"))  # Occitan merges into French
+            for capital in ("STATE_NEW_CASTILE", "STATE_LAZIO", "STATE_SAVOY"):  # Savoy is a North Italian homeland too
+                self.assertFalse(self.holds("french", {culture}, capital), (culture, capital))
+        self.assertFalse(self.holds("french", {"cm_european"}, "STATE_ALSACE_LORRAINE"))
+        self.assertTrue(self.holds("swedish", {"cm_scandinavian"}, "STATE_SVEALAND"))
+        self.assertTrue(self.holds("swedish", {"cm_european"}, "STATE_SVEALAND"))
+        self.assertFalse(self.holds("swedish", {"cm_scandinavian"}, "STATE_ZEALAND"))
+        self.assertFalse(self.holds("swedish", {"cm_european"}, "STATE_UUSIMAA"))  # a European Finland
+        self.assertTrue(self.holds("brazilian", {"cm_latin_american"}, "STATE_RIO_DE_JANEIRO"))
+        self.assertTrue(self.holds("japanese", {"cm_east_asian"}, "STATE_KANTO"))
+        self.assertFalse(self.holds("japanese", {"cm_east_asian"}, "STATE_BEIJING"))
+
+    def test_a_country_without_a_merged_culture_is_as_in_vanilla(self):
+        self.assertTrue(self.holds("french", {"french"}, "STATE_NEW_CASTILE"))  # the part alone, wherever the capital is
+        self.assertFalse(self.holds("french", {"spanish"}, "STATE_ILE_DE_FRANCE"))  # a capital alone is nothing
+
+    def test_each_copy_is_vanillas_text_with_the_one_test_widened(self):
+        added = re.compile(
+            r"(?m)^(\t+)OR = \{\n\t(\1country_has_primary_culture = cu:(\w+))\n"
+            r"(?:\1\tAND = \{\n\1\t\texists = cu:cm_\w+\n\1\t\tcountry_has_primary_culture = cu:cm_\w+\n"
+            r"\1\t\tcapital \?= \{ state_region = \{ is_homeland = cu:\3(?: NO[RT] = \{[^{}]*\})? \} \}\n\1\t\}\n)+\1\}$")
+        for name, part in self.nations.items():
+            back, count = added.subn(r"\2", self.copy_of(name))
+            self.assertGreaterEqual(count, 1, name)
+            vanilla = re.sub(r"(?m)^ +(?=\t)", "", self.inventory["government_types"][name]["text"].rstrip("\n"))
+            self.assertEqual(back.replace("REPLACE:", "", 1), vanilla, name)
+            self.assertEqual(re.findall(r"cu:(cm_\w+)\n\t+capital", self.copy_of(name)), list(ledger.nation_results(part)) * count, name)
+
+    def test_the_left_out_democracy_comes_after_the_type_it_excludes(self):
+        # NATION_TYPES_LEFT's reason: the first type that holds wins, so its exclusion of Brazil's decides nothing.
+        order = list(self.inventory["government_types"])
+        self.assertLess(order.index("gov_brazil_oligarchic_republic_presidential"), order.index("gov_presidential_democracy"))
+
+    def test_another_shape_is_refused(self):
+        for bad in (
+            "gov_x = {\n\tpossible = {\n\t\tany_primary_culture = { this = cu:french }\n\t}\n}",
+            "gov_x = {\n\tpossible = {\n\t\thas_law = law_type:law_monarchy\n\t}\n}",
+        ):
+            with self.assertRaises(ValueError):
+                gen.restate_for_nation("gov_x", bad, "french")
+        with self.assertRaises(ValueError):
+            gen.restate_for_nation("gov_x", "gov_x = {\n\tcountry_has_primary_culture = cu:swahili\n}", "swahili")
 
 
 class ModCompanyTest(unittest.TestCase):
