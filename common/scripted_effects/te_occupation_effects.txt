@@ -61,7 +61,7 @@ te_occ_note_regime_change = {
 			set_variable = { name = te_occ_due value = scope:te_occ_winner days = te_occ_due_days }
 			if = {
 				limit = { has_variable = te_ins_level }
-				set_variable = { name = te_occ_new_bitter value = var:te_ins_level }
+				set_variable = { name = te_occ_new_bitter value = var:te_ins_level days = te_occ_due_days }
 			}
 			else = {
 				remove_variable = te_occ_new_bitter
@@ -95,6 +95,7 @@ te_occ_ask_winner = {
 		limit = {
 			NOT = { exists = var:te_occ_due }
 		}
+		te_occ_break = yes
 		te_occ_drop_due = yes
 	}
 	else_if = {
@@ -129,6 +130,14 @@ te_occ_ask_winner = {
 		}
 		else = {
 			debug_log = "TE_OCC: nobody is asked about [THIS.GetCountry.GetNameNoFormatting]: it is held already, or can't be date=[TimeKeeper.GetCurrentDate.GetString]"
+			# It may be the subject of its older occupier, which the winner can't take it from. The
+			# settlement that one rested on is gone all the same.
+			if = {
+				limit = {
+					NOT = { te_occ_is_held_by = { POWER = scope:te_occ_w } }
+				}
+				te_occ_break = yes
+			}
 			te_occ_drop_due = yes
 		}
 	}
@@ -216,6 +225,12 @@ te_occ_month = {
 		save_scope_as = te_occ_l
 		change_variable = { name = te_occ_months add = 1 }
 		change_variable = { name = te_occ_unseen add = 1 }
+		# A law it has taken from its occupier stays part of the settlement when the occupier later
+		# changes its own.
+		if = {
+			limit = { te_occ_settlement_holds = yes }
+			te_occ_note_laws = yes
+		}
 		set_variable = { name = te_occ_consent value = te_occ_consent_next }
 		change_variable = { name = te_occ_rooted add = te_occ_rooted_step }
 		clamp_variable = { name = te_occ_rooted min = 0 max = 100 }
@@ -563,6 +578,9 @@ te_occ_leave_reward = {
 		limit = {
 			scope:te_occ_l = { var:te_occ_result ?= 3 }
 		}
+		# Another country's may still run: a fresh one takes its place, or six small countries would
+		# give +30% prestige.
+		hidden_effect = { remove_modifier_if_exists_effect = { MODIFIER = te_occ_rebuilder_modifier } }
 		add_modifier = {
 			name = te_occ_rebuilder_modifier
 			days = long_modifier_time
@@ -572,6 +590,7 @@ te_occ_leave_reward = {
 		limit = {
 			scope:te_occ_l = { var:te_occ_result ?= 1 }
 		}
+		hidden_effect = { remove_modifier_if_exists_effect = { MODIFIER = te_occ_wasted_modifier } }
 		add_modifier = {
 			name = te_occ_wasted_modifier
 			days = normal_modifier_time

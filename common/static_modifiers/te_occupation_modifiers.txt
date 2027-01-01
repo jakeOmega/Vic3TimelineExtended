@@ -30,7 +30,7 @@ te_occ_rebuilt_modifier = {
 	state_devastation_decay_mult = 0.5
 }
 
-# On the occupier, x its occupied people over its own (0.25 to 1).
+# On the occupier, x its occupied people over its own (0.25 to 1), half as much again where they obstruct.
 te_occ_duty_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	country_authority_cost_add = 100

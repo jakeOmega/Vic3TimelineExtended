@@ -7869,7 +7869,7 @@
 # TE_OCC
 #
  te_occ.1.a:0 "The army stays until the work is done."
- te_occ.1.a_tt:0 "We occupy [SCOPE.sCountry('te_occ_l').GetName] for #v 10#! years at most. It can't start a [concept_diplomatic_play], except for independence if it is our [concept_subject]. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, and up to #R 100#! [concept_authority], depending on its size. A journal entry holds our choices."
+ te_occ.1.a_tt:0 "We occupy [SCOPE.sCountry('te_occ_l').GetName] for #v 10#! years at most. It can't start a [concept_diplomatic_play], except for independence if it is our [concept_subject]. The garrison costs us between #R 0.5%#! and #R 1.5%#! of its [concept_gdp] a year, and up to #R 100#! [concept_authority], depending on its size. Both are half as much again if it obstructs us. A journal entry holds our choices."
  te_occ.1.b:0 "We have done what we came for. Bring them home."
  te_occ.1.b_tt:0 "The new government is left to itself."
  te_occ.1.d:0 "The war has given [SCOPE.sCountry('te_occ_l').GetName] a government that we chose, and the peace has been made. Our officers there report that the new ministers have few friends and are asking whether our army will stay. If we go home now, they will have to manage alone. If we stay, we can hold the country, punish it or rebuild it, until the new government can stand without us."

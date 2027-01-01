@@ -96,7 +96,8 @@ te_occ_fc_open = {
 te_occ_old_order_waits = {
 	has_variable = te_occ_back_rule
 	has_variable = te_occ_back_vote
-	NOT = {
+	# One of the two may never have changed
+	NAND = {
 		has_law = var:te_occ_back_rule
 		has_law = var:te_occ_back_vote
 	}
@@ -184,7 +185,11 @@ te_occ_ai_time_to_go = {
 te_occ_ai_would_obstruct = {
 	OR = {
 		te_occ_punished = yes
-		te_occ_bitter_now >= te_ins_bitter_from
+		# Gone after five years, as Consent's own term is (te_occ_t_war)
+		AND = {
+			te_occ_bitter_now >= te_ins_bitter_from
+			te_occ_months_now < te_occ_bitter_months
+		}
 	}
 }
 te_occ_ai_would_cooperate = {

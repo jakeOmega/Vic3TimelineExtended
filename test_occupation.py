@@ -125,6 +125,28 @@ class RecordTests(unittest.TestCase):
             self.assertIn("te_occ_note_laws = yes", _block(EFFECTS, name))
         self.assertEqual(len(re.findall(r"set_variable = \{ name = te_occ_law_", EFFECTS)), 2)
 
+    def test_a_third_partys_regime_change_ends_it(self):
+        """The winner can't hold another country's subject, but the old settlement is gone all the same."""
+        ask = _block(EFFECTS, "te_occ_ask_winner")
+        self.assertRegex(ask, r"NOT = \{ te_occ_is_held_by = \{ POWER = scope:te_occ_w \} \}\s*\}\s*te_occ_break = yes")
+        self.assertEqual(ask.count("te_occ_break = yes"), 3)
+
+    def test_a_lapsed_question_changes_nothing(self):
+        """No occupation begins and no subject goes free because a player missed an event."""
+        for event, option in (("te_occ.1", "b"), ("te_occ.5", "c")):
+            parts = _block(EVENTS, event).split("\n\toption = {")[1:]
+            default = [p for p in parts if "default_option = yes" in p]
+            self.assertIn(f"name = {event}.{option}", default[-1])
+            self.assertFalse(any("make_independent" in p or "te_occ_open" in p for p in default))
+
+    def test_one_reward_at_a_time(self):
+        reward = _block(EFFECTS, "te_occ_leave_reward")
+        for name in ("te_occ_rebuilder_modifier", "te_occ_wasted_modifier"):
+            self.assertLess(reward.index(f"MODIFIER = {name}"), reward.index(f"name = {name}"))
+
+    def test_one_old_law_is_enough_to_go_back(self):
+        self.assertIn("NAND = {", _block(TRIGGERS, "te_occ_old_order_waits"))
+
     def test_an_occupier_can_answer_changed_laws(self):
         """A country that replaced a law sat at 0 Rooted for six years in a test game (2026-12-25)."""
         button = _block(BUTTONS, "te_occ_accept_laws_button")

@@ -27,7 +27,8 @@ Rhineland 1918).
 1. `REPLACE:regime_change` (`zz_te_regime_change.txt`) is vanilla's war goal with one line in `on_enforced`. It notes the
    winner on the loser (`te_occ_due`) and Resistance as it was that day (`te_occ_new_bitter`).
 2. In the loser's first monthly pulse at peace with the winner, the winner gets `te_occ.1`: stay, or go home, which is what
-   happens without the system. A new winner breaks off an older one's occupation.
+   happens without the system. A new winner breaks off an older one's occupation,
+   even where it can't take its place (the country is its older occupier's subject). A question left unanswered means going home.
 3. `te_occ_open = { LAND = <country> POWER = <country> }` opens one from a script, between two countries at peace.
    `te_occ_name_the_day` on the occupied country then starts the last twelve months.
 
@@ -51,7 +52,8 @@ down a month toward the sum of these:
 
 **Rooted** (0 to 100) is how far the government stands on its own. It gains Consent / 30 a month while the settlement holds, a quarter more under Cooperate, and
 less by 1 for every 25 of ground its strongest rebellion holds. The settlement holds while the laws on
-who governs and who votes are those of the first day, or the occupier's own. It loses 4 a month when they don't. So a
+who governs and who votes are those of the first day, or the occupier's own. A law the country took from its occupier
+stays part of the settlement when the occupier later changes its own. It loses 4 a month when they don't. So a
 beaten country that votes its old constitution back gets the bad ending, unless its occupier takes the new laws as the
 settlement (Accept the New Laws), at 15 Rooted. An AI occupier does that once Rooted is at 0. The button came from the first
 occupation played (Haiti, in a test game on 2026-12-25): the country replaced a law in 1947, and its government stood at 0
@@ -72,7 +74,7 @@ turns to the next.
 | Rebuild | construction +10%, devastation heals 50% faster | the occupier gives 2% of the country's GDP, at most 1% of its own |
 
 The garrison costs 1.5% of the country's GDP at no Consent and 0.5% at 100, at most 1% of the occupier's own, and 100 authority x the
-occupied people over the occupier's own (0.25 to 1).
+occupied people over the occupier's own (0.25 to 1), half as much again where they obstruct.
 
 The occupied country starts no diplomatic plays, except for independence from an overlord, and has 10% less prestige. Below 50
 Consent it has unrest: up to +0.2 radicalism in its movements, 30% worse turmoil and, for a subject, 0.2 liberty desire. It can ask for a day once a year.
@@ -88,7 +90,8 @@ One of three, changed at most every 180 days (`te_occ_stance`, 2026-12-28). It w
 | Cooperate | Consent's target +10, Rooted 25% faster, and a day named by itself once the government would stand | legitimacy -5 |
 | Obstruct | the garrison's money and the authority x 1.5, half a month a month off the longest stay (about seven years instead of ten), legitimacy +5 | Consent's target -15, relations -2 a month; an authoritarian AI occupier punishes it in the first 18 months |
 
-An AI obstructs an occupier that punishes it or that it resisted hard, cooperates with one that rebuilds it or at 40 Consent, and else waits.
+An AI obstructs an occupier that punishes it or that it resisted hard, cooperates with one that rebuilds it or at 40 Consent, and else waits. Like
+its place in Consent, its bitterness is gone after five years.
 
 ## Rebellions
 
@@ -116,7 +119,9 @@ angriest movement that could rise does, at 40 Ground Held (`te_occ_opponents_ris
 (`te_occ_remember_laws`): nobody has read whether the game changes laws before or after `on_enforced`. A script that opens an occupation
 gives none, and the first choice isn't offered. Both entries say each month which end it would be today.
 
-An occupier that is also the overlord is asked whether to free the country (relations +20) or keep it (+20 liberty desire).
+The occupier's prestige, either way, isn't added up over several countries: the newest takes the older one's place.
+
+An occupier that is also the overlord is asked whether to free the country (relations +20) or keep it (+20 liberty desire); unanswered, it keeps it.
 
 It breaks off with nothing settled, and a notice to both, when the two go to war, another country becomes the overlord, another winner
 changes the government, a revolution wins in the occupied country (`te_occ_repair_after_civil_war`), or the switch goes
