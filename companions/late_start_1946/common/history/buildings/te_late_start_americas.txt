@@ -5948,7 +5948,8 @@ BUILDINGS = {
 			create_building = {
 				building = "building_chemical_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 11 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_NEW_YORK" }
+					company = { type = company_pfizer country = "c:USA" levels = 5 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_nitrogen_fixation" "pm_continuous_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }

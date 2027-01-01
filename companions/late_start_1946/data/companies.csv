@@ -7,7 +7,7 @@ USA,ford_motor,,MICHIGAN,1903.6.16,5,3,5,3,pick,automotive_industry=22;motor_ind
 USA,boeing,,WASHINGTON,1916.7.15,2,5,5,3,pick,aerospace_industry=20,boeing_jobs,"Shrank from 69,884 workers to 8,917 during 1945, so small on size. Picked for the B-29, the only plane that had dropped an atomic bomb"
 USA,united_fruit,,LOUISIANA,1899.3.30,2,2,3,5,no,banana_plantation=60;sugar_plantation=10,united_fruit,"The largest employer in Central America and very powerful there, but its land lay abroad and little of it can be shown inside the United States"
 USA,lockheed_martin,,MARYLAND,,3,5,2,2,no,,,Lockheed and Martin merged only in 1995
-USA,pfizer,,NEW_YORK,1849.1.1,2,3,4,1,no,chemical_plant=3,,"Made most of the penicillin of 1944 and 1945, but still a small company"
+USA,pfizer,,NEW_YORK,1849.1.1,2,3,4,1,asked,chemical_plant=5,,"Made most of the penicillin of 1944 and 1945, but still a small company"
 USA,disney,,CALIFORNIA,1923.10.16,1,1,4,1,no,,,Small and in debt in 1946
 USA,william_cramp,,PENNSYLVANIA,1830.1.1,1,3,4,1,no,shipyard=5,,The wartime yard was closing
 CAN,massey_harris,,ONTARIO,1891.7.22,4,3,5,2,pick,tooling_workshop=25;motor_industry=20,,"The Empire's largest maker of farm machinery, with 1945's harvest brigade of combines behind it"
@@ -38,7 +38,7 @@ GBR,ferranti_ltd,,LANCASHIRE,1885.1.1,2,3,5,1,no,electrics_industry=8;electrics_
 GBR,gwr,,HOME_COUNTIES,1835.8.31,4,4,3,5,blocked,,uk_employers_1935,"One of the Big Four railways nationalized in 1948, with 95,729 workers in 1935. The start gives railways to the state"
 GBR,white_star_line,Cunard White Star,LANCASHIRE,1934.5.10,3,3,4,2,blocked,,uk_employers_1935,The start gives ports to the state
 GBR,imperial_tobacco,,HOME_COUNTIES,1901.12.10,5,1,1,2,no,,uk_employers_1935,"30,000 workers in 1935, but the game only lets it own tobacco plantations, which Britain lacks"
-GBR,jardine_matheson,,GUANGDONG,1832.7.1,2,2,4,2,no,,,Hong Kong and the China coast. Ports and trade centers belong to the state or investors
+GBR,jardine_matheson,,SHAOZHOU,1832.7.1,2,2,4,2,asked,trade_center=4,,"Hong Kong and the China coast. The start gives ports to the state, so it gets a small share of London's trade"
 IRE,guinness,,LEINSTER,1759.12.31,5,1,5,2,pick,food_industry=40,,Ireland's largest company and exporter
 FRA,mines_anzin,Houillères du Nord et du Pas-de-Calais,FRENCH_LOW_COUNTRIES,1944.12.13,5,5,4,5,pick,coal_mine=55,,Anzin and the other northern pits were made one state company in December 1944. The battle for coal decided the winter of 1945
 FRA,renault,Régie nationale des usines Renault,ILE_DE_FRANCE,1945.1.16,4,4,5,5,pick,automotive_industry=35;motor_industry=10,,"Confiscated and nationalized in January 1945. The showpiece of state industry, with a strong Communist union"
@@ -48,7 +48,7 @@ FRA,saint_etienne,,RHONE,1764.1.1,2,4,5,2,pick,arms_industry=60;artillery_foundr
 FRA,fcm,,PROVENCE,1856.1.1,2,3,5,2,no,shipyard=30,,Shipyards at La Seyne
 FRA,societe_mokta_el_hadid,,CONSTANTINE,1865.1.1,2,2,4,2,no,iron_mine=10,,Algerian iron
 FRA,dmc,,BURGUNDY,1746.1.1,2,1,5,1,no,textile_mill=5,,Cotton thread
-FRA,dassault_aviation,,ILE_DE_FRANCE,1929.1.1,1,3,4,2,no,,,Marcel Bloch came back from Buchenwald in 1945 and took the name Dassault in 1947
+FRA,dassault_aviation,,ILE_DE_FRANCE,1929.1.1,1,3,4,2,asked,aerospace_industry=20,,Marcel Bloch came back from Buchenwald in 1945 and took the name Dassault in 1947
 NET,shell,Royal Dutch Shell,HOLLAND,1907.4.23,5,5,5,4,pick,oil_rig=70;DEI:oil_rig=60;chemical_plant=15;synthetics_plant_rubber=20;VNZ:oil_rig=35;IRQ:oil_rig=25,,"Forty percent British. Its Dutch head office came home from Curaçao after the war. Second in Venezuela, with a share of Iraq's oil"
 NET,philips,,GELRE,1891.5.15,4,4,5,2,pick,electrics_industry=60;electrics_industry_radio=60,,The largest Dutch manufacturer
 NET,nhm,,HOLLAND,1824.3.29,3,3,5,3,pick,DEI:coffee_plantation=20;DEI:sugar_plantation=30;DEI:dye_plantation=20,,"Bank and owner of Java estates, which the Indonesian revolution put at risk"
@@ -58,7 +58,7 @@ BEL,franco_belge,,WALLONIA,1859.1.1,2,2,5,1,no,motor_industry=20,,Locomotives
 SWE,lkab,,NORRLAND,1890.12.18,3,5,5,2,pick,iron_mine=80,,The ore that had fed the Ruhr. Half owned by the state
 SWE,ericsson,,SVEALAND,1876.4.1,4,3,5,1,pick,electrics_industry=60,,Telephones
 SWE,gotaverken,,GOTALAND,1841.1.1,3,3,5,1,pick,shipyard=50;motor_industry=20;tooling_workshop=10,,One of the largest shipyards in Europe that the war left whole
-SWE,ikea,,GOTALAND,1943.7.28,0,0,5,0,no,,,A teenager selling pens by mail
+SWE,ikea,,GOTALAND,1943.7.28,0,0,5,0,asked,furniture_manufactory=45,,A teenager selling pens by mail
 SWI,roche,,EAST_SWITZERLAND,1896.10.1,3,3,4,1,pick,chemical_plant=50,,Vitamins and medicine
 SWI,maschinenfabrik_oerlikon,,EAST_SWITZERLAND,1876.1.1,2,3,5,1,pick,motor_industry=40;tooling_workshop=15,,Electric locomotives
 DEN,ap_moller,,ZEALAND,1904.4.16,3,2,4,1,pick,shipyard=80,,Shipping and the Odense yard. Møller ran it until 1965
@@ -83,7 +83,7 @@ POR,ramirez,,ALENTEJO,1853.1.1,1,2,5,1,no,food_industry=15,,Sardines
 POR,mozambique_company,,ZAMBEZIA,1891.2.11,2,2,2,2,no,,,Its charter to govern ended in 1942
 GUK,bayer,,NORTH_RHINE,1863.8.1,4,3,4,2,pick,chemical_plant=30;synthetics_plant=30;synthetics_plant_silk=30,ig_farben,"The Leverkusen works of IG Farben, seized and run under British officers. Legally a company again only in 1951"
 GUK,volkswagen,,HANNOVER,1937.5.28,3,3,5,3,pick,automotive_industry=60,volkswagen,"Held in trust by the British, who had ordered 20,000 cars. Series production began on December 27, 1945"
-GUK,thyssen,Vereinigte Stahlwerke,RUHR,1926.1.14,5,5,4,5,blocked,steel_mill=40;iron_mine=30,thyssen,"The Ruhr's steel trust, held for breaking up. Left out so that the Ruhr starts without its old masters"
+GUK,thyssen,Vereinigte Stahlwerke,RUHR,1926.1.14,5,5,4,5,asked,steel_mill=40;iron_mine=30,thyssen,"The Ruhr's steel trust, held for breaking up. First left out, so that the Ruhr would start without its old masters, but then Brazil founded it by April 1946"
 GUK,krupp,,RUHR,1811.11.20,4,5,5,5,blocked,,krupp,"Works bombed, seized and marked for dismantling, with Alfried Krupp under arrest"
 GUS,siemens_and_halske,,BAVARIA,1847.10.12,4,4,3,2,pick,electrics_industry=60,,"The Berlin works were stripped, so managers worked from Munich and Erlangen, which became the head offices in 1949"
 GUS,ig_farben,,HESSE,1925.12.2,5,5,3,5,blocked,,ig_farben,Seized by the Americans in July 1945 and by all four powers on November 30. Its head office housed the American command
@@ -129,7 +129,8 @@ JAP,mitsubishi,,KANTO,1870.1.1,5,5,5,5,pick,shipyard=30;iron_mine=15;paper_mill=
 JAP,sumitomo,,KANSAI,1615.1.1,5,4,5,4,pick,copper_mine=40;steel_mill=10;chemical_plant=25,scapin_244;zaibatsu,"Copper, steel, chemicals and wire. As above"
 JAP,mitsui,,KANTO,1876.7.1,5,3,4,5,pick,textile_mill=10;silk_plantation=15;dye_plantation=20,scapin_244;zaibatsu,"The largest group: trade, coal, rayon and chemicals. As above"
 JAP,yasuda,,KANTO,1880.1.1,4,2,3,4,pick,sulfur_mine=60,scapin_244;zaibatsu,The banking group. The first to give itself up. The game gives it sulfur mines and ports
-JAP,toyota,,TOKAI,1937.8.28,2,3,5,1,no,automotive_industry=35,,Building trucks by permission. Best founded after the old groups are broken up
+JAP,toyota,,TOKAI,1937.8.28,2,3,5,1,asked,automotive_industry=35,,"Building trucks by permission. It needs all five car plants of Japan, one of them from data/works.csv"
+JAP,ajinomoto,,KANTO,1909.5.20,2,1,4,1,asked,food_industry=10,,"Seasoning, and the soy protein left over from making it. Its works at Kawasaki were bombed in 1945"
 SKO,hanseong_jeongi_hoesa,,SEOUL,1898.1.26,2,3,3,1,no,,,"Power company, by then under another name. Japanese property in Korea was in American hands, and nothing large was Korean-owned"
 RUS,branobel,Azneft,AZERBAIJAN,1920.5.28,5,5,5,3,pick,oil_rig=60,,"The nationalized Baku fields, still most of Soviet oil"
 RUS,putilov_company,Kirov Plant,INGRIA,1934.12.17,4,5,4,3,pick,motor_industry=12;artillery_foundry=20;shipyard=10,,"The Putilov works under its Soviet name, back from the siege to tractors and turbines"
