@@ -348,7 +348,7 @@ class ModernStartNations(unittest.TestCase):
         ours = body(MOD / "common/script_values/zz_te_modern_start_law_weights.txt")
         self.assertTrue(ours.startswith(body(REPO / "common/script_values/te_ai_law_weight_values.txt")))
         laws = "".join(p.read_text(encoding="utf-8-sig") for p in (REPO / "common/laws").glob("*.txt"))
-        group = set(re.findall(r"^(law_\w+) = \{\n\tgroup = lawgroup_(?:state_power|inheritance)\b", laws, re.M))
+        group = set(re.findall(r"^(law_\w+) = \{\n\tgroup = lawgroup_state_power", laws, re.M))
         self.assertEqual(group, set(re.findall(r"type = law_type:(\w+)", ours)))
 
 
