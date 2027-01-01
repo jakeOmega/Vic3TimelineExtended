@@ -334,6 +334,20 @@ class SwitchTest(unittest.TestCase):
         self.assertIn(end, monthly)
         self.assertLess(monthly.index("sr_sites_monthly = yes"), monthly.index(end))
 
+    def test_a_colony_that_grew_while_it_was_off_has_a_balanced_share(self):
+        """The larger of what it had and the share, and no more native-born than people."""
+        grown, kept, shrunk = (World(p, begun=False) for p in (1000, 1000, 100))
+        for colony, had in ((grown, 10.0), (kept, 900.0), (shrunk, 900.0)):
+            for stem in ("sr_site_ind", "sr_site_native"):
+                colony.g[f"{stem}_{colony.key}"] = had
+            colony.month()
+        fresh = World(1000, begun=False)
+        fresh.month()
+        for stem in ("sr_site_ind", "sr_site_native"):
+            self.assertAlmostEqual(grown.g[f"{stem}_{grown.key}"], fresh.g[f"{stem}_{fresh.key}"])
+            self.assertGreater(kept.g[f"{stem}_{kept.key}"], 850)
+        self.assertLessEqual(shrunk.g[f"sr_site_native_{shrunk.key}"], shrunk.people)
+
     def test_the_panel_hides_whole_boxes(self):
         gui = read(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
         self.assertEqual(gui.count("sr_disp_econ_on"), 2)

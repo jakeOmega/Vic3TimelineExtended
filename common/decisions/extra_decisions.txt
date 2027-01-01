@@ -907,17 +907,7 @@ te_decision_resume_solar_colonization = {
 		NOT = { has_variable = sr_colonization_resumed }
 		# A site we can reach: a lunar one, or, for the solar expansion's, as
 		# Begin Solar Colonization's (the entry could not open for it otherwise).
-		OR = {
-			sr_sites_lunar_open = yes
-			AND = {
-				sr_colonization_beyond_moon = yes
-				OR = {
-					sr_has_colony_beyond_moon = yes
-					sr_colonization_inner_open = yes
-					modifier:country_sr_deep_space_exploration_program_bool = yes
-				}
-			}
-		}
+		sr_sites_late_reach = yes
 	}
 
 	possible = {
@@ -962,7 +952,11 @@ te_decision_space_mission_deep_space = {
 		sr_has_space_program = yes
 		modifier:country_sr_mars_mission_program_bool = yes
 		NOT = { modifier:country_sr_deep_space_exploration_program_bool = yes }
-		NOT = { has_global_variable = sr_all_colonies_complete }
+		# ... or the solar expansion's sites came after the race ended.
+		OR = {
+			NOT = { has_global_variable = sr_all_colonies_complete }
+			sr_sites_expansion_open = yes
+		}
 		sr_any_site_unclaimed = yes
 		# Only where Solar Colonization no longer reaches: the inner worlds
 		# beyond the Moon are all claimed (a free lunar world needs no Deep
@@ -1001,6 +995,12 @@ te_decision_space_mission_deep_space = {
 			te_activate_production_method = {
 				BUILDING = building_space_program
 				PM = pm_deep_space_exploration
+			}
+			# With the race over it is for the solar expansion's sites, and the
+			# same choice to colonize as Begin Solar Colonization's.
+			if = {
+				limit = { sr_race_over_moon_free = yes }
+				sr_resume_solar_colonization = yes
 			}
 		}
 	}

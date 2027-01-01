@@ -1,0 +1,8 @@
+﻿# An AI Safety Accord counts for us, so Race is closed and our posture went to
+# Balanced (te_fai_monthly).
+te_fai_race_closed_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}

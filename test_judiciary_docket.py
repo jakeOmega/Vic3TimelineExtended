@@ -161,7 +161,7 @@ class GoneTest(unittest.TestCase):
         self.assertIn("te_jud_lc_subject_gone = yes", block(TRIGGERS, "te_jud_lc_moot"))
 
     def test_an_answer_that_would_do_nothing_is_not_offered(self):
-        for name in ("20.b", "20.c", "21.b"):
+        for name in ("20.b", "20.c", "20.e", "21.b"):
             self.assertIn("NOT = { te_jud_lc_subject_gone = yes }", self.option(name), name)
         for name in ("20.a", "21.a"):
             self.assertNotIn("\t\ttrigger = {\n\t\t\t", self.option(name).split("custom_tooltip")[0], name)

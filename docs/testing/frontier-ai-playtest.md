@@ -14,6 +14,8 @@ The race for a controllable superintelligence (`docs/systems/mod_systems/frontie
 | 6 | A revolution's winner keeps the figures | Let one win in a country with a program | Capability, control or a superintelligence's use is reset |
 | 7 | Switching off cleans up | Load a running game with `te_fai_on` off (or its rule disabled, once that is back) | The entry or a `te_fai_*` variable is left after a month |
 | 8 | Espionage counts | Run Industrial Espionage to its second phase against a leader | `te_fai_spy_lead` is missing on us, or stays after the operation ends |
+| 9 | An activation left open closes by itself | At capability 100 open the decision from the button twice and activate in one window; open it again in another save and lower `te_fai_cap` to 94 | A second window stays and its choice does nothing |
+| 10 | An Advantage ends with its holder | `te_fai_use` at 2 and `te_fai_w_advantage_months` at 180, then annex the holder and wait a month | `te_fai_w_advantage_months` is still set |
 
 ## Numbers to judge
 
