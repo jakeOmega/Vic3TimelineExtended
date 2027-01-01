@@ -31,6 +31,18 @@ te_cfl_government_infamy = {
 		max = 1
 	}
 }
+# SCOPE: a signer. The people of the land it took (te_cfl_take_land).
+te_cfl_people_took = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cfl_took }
+		value = var:te_cfl_took
+	}
+}
+# For the log.
+te_cfl_infamy_now = {
+	value = infamy
+}
 te_cfl_refund_due = {
 	value = 0
 	if = {
@@ -59,25 +71,89 @@ te_cfl_people_lost = {
 	multiply = 100
 }
 
-# SCOPE: country at war, also ROOT (state_infamy_value reads the taker there). The
-# infamy of what an armistice would give it.
-te_cfl_sign_infamy = {
+# SCOPE: country at war. The share of the enemy's people it would gain, 0 to 100.
+te_cfl_people_gained = {
 	value = 0
+	save_temporary_scope_as = te_cfl_v_gainer
 	every_country = {
 		limit = {
-			has_war_with = root
+			has_war_with = scope:te_cfl_v_gainer
+			te_cfl_on_the_table = yes
+		}
+		add = te_cfl_people_lost
+	}
+}
+
+# SCOPE: country at war. The share of the enemy's people that its own allies hold and would hand back.
+te_cfl_people_handed_back = {
+	value = 0
+	save_temporary_scope_as = te_cfl_v_gainer
+	every_country = {
+		limit = {
+			has_war_with = scope:te_cfl_v_gainer
+			te_cfl_on_the_table = yes
+		}
+		add = te_cfl_people_held_by_allies
+	}
+}
+# SCOPE: the enemy; scope:te_cfl_v_gainer.
+te_cfl_people_held_by_allies = {
+	value = 0
+	save_temporary_scope_as = te_cfl_v_owner
+	every_scope_state = {
+		limit = {
+			controller ?= {
+				has_war_with = scope:te_cfl_v_owner
+				NOT = { this = scope:te_cfl_v_gainer }
+				NOT = { has_war_with = scope:te_cfl_v_gainer }
+			}
+		}
+		add = state_population
+	}
+	divide = {
+		value = total_population
+		min = 1
+	}
+	multiply = 100
+}
+
+# SCOPE: country at war. The infamy of what an armistice would give it, without the land its own war goals have
+# paid for. state_infamy_value reads the taker in ROOT, so for anyone else this is an estimate.
+te_cfl_sign_infamy = {
+	value = 0
+	save_temporary_scope_as = te_cfl_v_taker
+	every_country = {
+		limit = {
+			has_war_with = scope:te_cfl_v_taker
 			te_cfl_on_the_table = yes
 		}
 		save_temporary_scope_as = te_cfl_v_owner
 		every_scope_state = {
 			limit = {
-				controller ?= root
+				controller ?= scope:te_cfl_v_taker
 				te_cfl_state_would_go = { OWNER = scope:te_cfl_v_owner }
+				NOT = {
+					te_cfl_goal_paid_for = { OWNER = scope:te_cfl_v_owner TAKER = scope:te_cfl_v_taker }
+				}
 			}
-			add = state_infamy_value
+			if = {
+				limit = { scope:te_cfl_v_taker = root }
+				add = state_infamy_value
+			}
+			else = {
+				add = te_cfl_infamy_guess
+			}
 		}
 	}
 	multiply = te_cfl_infamy_share
+}
+# SCOPE: state; scope:te_cfl_v_taker. A claim cuts it as it cuts the base game's.
+te_cfl_infamy_guess = {
+	value = state_infamy_base
+	if = {
+		limit = { has_claim_by = scope:te_cfl_v_taker }
+		multiply = 0.25
+	}
 }
 
 # What weighs on a country the AI plays when an armistice is on the table. The
@@ -86,11 +162,27 @@ te_cfl_w_base = -40
 te_cfl_w_stalemate = 20
 te_cfl_w_weary = 20
 te_cfl_w_movement = 10
-te_cfl_w_year = 10
+# In two years a war that only stands still is worth ending, to both.
+te_cfl_w_year = 15
 te_cfl_w_order = 25
 te_cfl_w_default = 15
+# A point for each percent of its people left behind, and three for each past ten: a long war that stands still
+# is no reason to sign away a quarter of the country.
 te_cfl_w_lost = {
 	value = te_cfl_people_lost
+	subtract = 10
+	min = 0
+	multiply = 2
+	add = te_cfl_people_lost
+	multiply = -1
+}
+te_cfl_w_gained = {
+	value = te_cfl_people_gained
+	divide = 2
+	max = 20
+}
+te_cfl_w_handed_back = {
+	value = te_cfl_people_handed_back
 	multiply = -1
 }
 # The infamy of the land it would gain, as far as it goes past 50.
@@ -106,16 +198,18 @@ te_cfl_w_infamy = {
 }
 te_cfl_w_beaten = 20
 te_cfl_w_winning = -60
+te_cfl_w_ahead = -20
+te_cfl_w_stronger = -20
 
-# SCOPE: an AI country thinking of offering; scope:target_country, the enemy.
+# SCOPE: an AI country that may offer an armistice or be offered one; scope:te_cfl_v_foe, the other signer.
 te_cfl_ai_wish = {
 	value = te_cfl_w_base
 	if = {
-		limit = { te_cfl_war_stalled = { OTHER = scope:target_country } }
+		limit = { te_cfl_war_stalled = { OTHER = scope:te_cfl_v_foe } }
 		add = te_cfl_w_stalemate
 	}
 	if = {
-		limit = { te_cfl_war_weary = { OTHER = scope:target_country } }
+		limit = { te_cfl_war_weary = { OTHER = scope:te_cfl_v_foe } }
 		add = te_cfl_w_weary
 	}
 	if = {
@@ -123,23 +217,23 @@ te_cfl_ai_wish = {
 		add = te_cfl_w_movement
 	}
 	if = {
-		limit = { te_cfl_war_lasts = { OTHER = scope:target_country MONTHS = 12 } }
+		limit = { te_cfl_war_lasts = { OTHER = scope:te_cfl_v_foe MONTHS = 12 } }
 		add = te_cfl_w_year
 	}
 	if = {
-		limit = { te_cfl_war_lasts = { OTHER = scope:target_country MONTHS = 24 } }
+		limit = { te_cfl_war_lasts = { OTHER = scope:te_cfl_v_foe MONTHS = 24 } }
 		add = te_cfl_w_year
 	}
 	if = {
-		limit = { te_cfl_war_lasts = { OTHER = scope:target_country MONTHS = 36 } }
+		limit = { te_cfl_war_lasts = { OTHER = scope:te_cfl_v_foe MONTHS = 36 } }
 		add = te_cfl_w_year
 	}
 	if = {
-		limit = { te_cfl_war_lasts = { OTHER = scope:target_country MONTHS = 48 } }
+		limit = { te_cfl_war_lasts = { OTHER = scope:te_cfl_v_foe MONTHS = 48 } }
 		add = te_cfl_w_year
 	}
 	if = {
-		limit = { te_cfl_ordered_out_of = { VICTIM = scope:target_country } }
+		limit = { te_cfl_ordered_out_of = { VICTIM = scope:te_cfl_v_foe } }
 		add = te_cfl_w_order
 	}
 	if = {
@@ -151,10 +245,20 @@ te_cfl_ai_wish = {
 		add = te_cfl_w_beaten
 	}
 	if = {
-		limit = { scope:target_country = { enemy_occupation >= 0.4 } }
+		limit = { scope:te_cfl_v_foe = { enemy_occupation >= 0.4 } }
 		add = te_cfl_w_winning
 	}
+	if = {
+		limit = { te_cfl_war_ahead = { OTHER = scope:te_cfl_v_foe } }
+		add = te_cfl_w_ahead
+	}
+	if = {
+		limit = { te_cfl_far_stronger = { OTHER = scope:te_cfl_v_foe } }
+		add = te_cfl_w_stronger
+	}
 	add = te_cfl_w_lost
+	add = te_cfl_w_gained
+	add = te_cfl_w_handed_back
 	add = te_cfl_w_infamy
 }
 
@@ -163,8 +267,27 @@ te_cfl_ai_wish = {
 # is out of reach, is enough, unless its side holds much of the enemy. How long the war has
 # lasted is no such sign. But a goal nobody has marched on yet reads as stalled from the
 # war's first month (test game, 2026-12-25), so it counts only once the war is a year old.
+# One that has no war goal fights for the signer, which has agreed, so that is reason enough, unless it
+# would hand back much land.
 te_cfl_w_ally = -20
 te_cfl_goal_months = 12
+te_cfl_ally_no_goal = 20
+# SCOPE: the ally; scope:te_cfl_enemy.
+te_cfl_ally_hands_back = {
+	value = 0
+	save_temporary_scope_as = te_cfl_v_ally
+	scope:te_cfl_enemy = {
+		every_scope_state = {
+			limit = { controller ?= scope:te_cfl_v_ally }
+			add = state_population
+		}
+		divide = {
+			value = total_population
+			min = 1
+		}
+	}
+	multiply = -100
+}
 te_cfl_ally_wish = {
 	value = te_cfl_w_ally
 	if = {
@@ -198,6 +321,13 @@ te_cfl_ally_wish = {
 		limit = { scope:te_cfl_enemy = { enemy_occupation >= 0.4 } }
 		add = te_cfl_w_winning
 	}
+	if = {
+		limit = {
+			NOT = { te_cfl_has_own_goal = { ENEMY = scope:te_cfl_enemy } }
+		}
+		add = te_cfl_ally_no_goal
+	}
+	add = te_cfl_ally_hands_back
 }
 
 # ---- Tension: what it moves toward. SCOPE: a country with a line. Each term
@@ -360,11 +490,19 @@ te_cfl_break_infamy = {
 }
 
 # ---- The land and the settlement ----
+# What it has given to its subjects since counts too, or a gift would save it the settlement.
 te_cfl_held_people = {
 	value = 0
+	save_temporary_scope_as = te_cfl_v_holder
 	every_scope_state = {
 		limit = { te_cfl_state_is_held = yes }
 		add = state_population
+	}
+	every_subject_or_below = {
+		every_scope_state = {
+			limit = { var:te_cfl_held ?= scope:te_cfl_v_holder }
+			add = state_population
+		}
 	}
 }
 # SCOPE: the holder; scope:te_cfl_t_kin, the country the land was taken from.
@@ -402,8 +540,9 @@ te_cfl_settlement_pay = {
 te_cfl_posture_days = 365
 te_cfl_asked_days = 365
 
-# ---- The AI ----
-te_cfl_ai_army_needed = {
+# ---- The armies ----
+# SCOPE: country with a line. The other side's army, and its protector's.
+te_cfl_army_across = {
 	value = 0
 	if = {
 		limit = { exists = var:te_cfl_other }
@@ -417,11 +556,17 @@ te_cfl_ai_army_needed = {
 			}
 			add = var:te_cfl_other.overlord.army_power_projection
 		}
+	}
+}
+te_cfl_ai_army_needed = {
+	value = te_cfl_army_across
+	if = {
+		limit = { exists = var:te_cfl_other }
+		save_temporary_scope_as = te_cfl_v_breaker
+		var:te_cfl_other = { save_temporary_scope_as = te_cfl_v_victim }
 		# The members of its organization for defense are called, and may stay out: half of each army.
 		if = {
 			limit = { te_cfl_other_has_allies = yes }
-			save_temporary_scope_as = te_cfl_v_breaker
-			var:te_cfl_other = { save_temporary_scope_as = te_cfl_v_victim }
 			scope:te_cfl_v_victim.var:te_io_o_def = {
 				every_in_list = {
 					variable = te_io_m
@@ -437,6 +582,17 @@ te_cfl_ai_army_needed = {
 						multiply = 0.5
 					}
 				}
+			}
+		}
+		# So may whoever else has sworn to defend it, by an alliance, a pact or a guarantee.
+		every_country = {
+			limit = {
+				NOT = { this = scope:te_cfl_v_breaker }
+				te_cfl_sworn_to = { VICTIM = scope:te_cfl_v_victim }
+			}
+			add = {
+				value = army_power_projection
+				multiply = 0.5
 			}
 		}
 		multiply = 1.5
