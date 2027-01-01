@@ -1,0 +1,70 @@
+{
+ "te_ls_comecon.1.a": {
+  "en": "Found the council. They get their one vote each.",
+  "de": "Den Rat gründen. Jeder bekommt seine eine Stimme."
+ },
+ "te_ls_comecon.1.b": {
+  "en": "We will go on seeing them one at a time.",
+  "de": "Wir empfangen sie weiterhin einzeln."
+ },
+ "te_ls_comecon.1.d": {
+  "en": "Our friends in Eastern Europe each trade with us by a treaty of their own, and very little with one another. Their delegates are in Moscow this week and ask for something more regular. We could found a council for mutual economic assistance with them. Each country would have one vote, and nothing would be decided without all of them. The other way is to go on as we have, and to name our price to each capital separately.",
+  "de": "Unsere Freunde in Osteuropa treiben jeder nach einem eigenen Vertrag Handel mit uns und sehr wenig miteinander. Ihre Delegierten sind diese Woche in Moskau und bitten um etwas Regelmäßigeres. Wir könnten mit ihnen einen Rat für gegenseitige Wirtschaftshilfe gründen. Jedes Land hätte eine Stimme, und ohne alle würde nichts entschieden. Der andere Weg ist, weiterzumachen wie bisher und jeder Hauptstadt einzeln unseren Preis zu nennen."
+ },
+ "te_ls_comecon.1.f": {
+  "en": "To the housekeeper of the fourth floor.\\n\\nThe delegations keep their rooms until Saturday. The Bulgarian comrades have asked for a second lamp, because they are copying tables at night. The Hungarian adding machine is to be plugged in at the end of the corridor and nowhere else, since it put out the lights on Tuesday. Tea at eleven and at four, for thirty. There is a crate of Romanian apples in the linen room, a present. Please give them out evenly and write down who has had some.",
+  "de": "An die Wirtschafterin des vierten Stocks.\\n\\nDie Delegationen behalten ihre Zimmer bis Samstag. Die bulgarischen Genossen haben um eine zweite Lampe gebeten, weil sie nachts Tabellen abschreiben. Die ungarische Rechenmaschine ist am Ende des Flurs anzuschließen und nirgends sonst, denn am Dienstag hat sie das Licht ausgehen lassen. Tee um elf und um vier, für dreißig. In der Wäschekammer steht eine Kiste rumänischer Äpfel, ein Geschenk. Bitte gleichmäßig verteilen und aufschreiben, wer welche bekommen hat."
+ },
+ "te_ls_comecon.1.t": {
+  "en": "One Vote for Each",
+  "de": "Jedem eine Stimme"
+ },
+ "te_ls_comecon_deals_tt": {
+  "en": "Within two months we exchange [Concept('concept_trade_privilege','$concept_trade_privileges$')] with each independent member for ten years. They cost neither side any influence.",
+  "de": "Innerhalb von zwei Monaten tauschen wir mit jedem unabhängigen Mitglied für zehn Jahre [Concept('concept_trade_privilege','$concept_trade_privileges|q$')] aus. Sie kosten keine Seite Einfluss."
+ },
+ "te_ls_comecon_founded_tt": {
+  "en": "We found Comecon, an international organization for trade, with our Communist friends among Bulgaria, Czechoslovakia, Hungary, Poland and Romania. A seat costs each member 25 [concept_influence] and raises its [concept_trade_advantage] and trade capacity with every country. Albania may join from February 1949 and East Germany from September 1950.",
+  "de": "Wir gründen den RGW, eine internationale Organisation für den Handel, mit unseren kommunistischen Freunden unter Bulgarien, der Tschechoslowakei, Ungarn, Polen und Rumänien. Ein Sitz kostet jedes Mitglied 25 [concept_influence] und erhöht seinen [concept_trade_advantage] und seine Handelskapazität mit jedem Land. Albanien darf ab Februar 1949 beitreten, Ostdeutschland ab September 1950."
+ },
+ "te_ls_comecon_influence": {
+  "en": "Comecon Trade Agreements",
+  "de": "RGW-Handelsabkommen"
+ },
+ "te_ls_comecon_influence_desc": {
+  "en": "The influence that our trade agreements inside Comecon take, returned to us.",
+  "de": "Der Einfluss, den unsere Handelsabkommen innerhalb des RGW binden, wird uns zurückgegeben."
+ },
+ "te_ls_comecon_none_tt": {
+  "en": "We found no council. Bulgaria, Czechoslovakia, Hungary, Poland and Romania resent it, where they are our Communist friends.",
+  "de": "Wir gründen keinen Rat. Bulgarien, die Tschechoslowakei, Ungarn, Polen und Rumänien nehmen es übel, sofern sie unsere kommunistischen Freunde sind."
+ },
+ "te_ls_comecon_own_prices": {
+  "en": "Prices Set in Moscow",
+  "de": "In Moskau festgesetzte Preise"
+ },
+ "te_ls_comecon_own_prices_desc": {
+  "en": "We name the price of Polish coal and Romanian oil to each government alone, and no other government hears it from us.",
+  "de": "Wir nennen jeder Regierung einzeln den Preis für polnische Kohle und rumänisches Öl, und keine andere erfährt ihn von uns."
+ },
+ "te_ls_comecon_treaty": {
+  "en": "Comecon Trade Agreement",
+  "de": "RGW-Handelsabkommen"
+ },
+ "te_ls_north_contract": {
+  "en": "Soviet-Korean Supply Contract",
+  "de": "Sowjetisch-koreanischer Liefervertrag"
+ },
+ "te_ls_north_contracts": {
+  "en": "Contracts with the Soviet Union",
+  "de": "Verträge mit der Sowjetunion"
+ },
+ "te_ls_north_contracts_desc": {
+  "en": "We sell the Soviet Union what our mines, forests and farms make beyond our own needs. This is the influence that the contracts take, returned to us.",
+  "de": "Wir verkaufen der Sowjetunion, was unsere Bergwerke, Wälder und Höfe über den eigenen Bedarf hinaus hervorbringen. Der Einfluss, den die Verträge binden, wird uns zurückgegeben."
+ },
+ "te_ls_north_sells_tt": {
+  "en": "We have left the Soviet [concept_market]. From next week we sell the Soviet Union, by treaty and overland, the ore, coal, timber, fish and other raw goods that we can't use.",
+  "de": "Wir haben den sowjetischen [concept_market] verlassen. Ab nächster Woche verkaufen wir der Sowjetunion per Vertrag und auf dem Landweg das Erz, die Kohle, das Holz, den Fisch und die anderen Rohstoffe, die wir nicht verbrauchen können."
+ }
+}

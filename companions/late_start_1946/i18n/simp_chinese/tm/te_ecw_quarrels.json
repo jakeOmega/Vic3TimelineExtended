@@ -803,6 +803,22 @@
   "en": "The Guns Stop in Korea",
   "zh": "朝鲜的炮声停了"
  },
+ "te_ecw.95.a": {
+  "en": "The works are the state's.",
+  "zh": "工厂归国家。"
+ },
+ "te_ecw.95.d": {
+  "en": "Most of the big works in North Korea were built by Japanese companies, and their owners went home last year. Soviet officers have been running them with whoever knew the machines. A law read out today makes the state the owner of these mines, mills and power stations, and of the railroads and the banks too. From now on a plan will say how much each of them makes. Small shops and workshops stay with the people who have them.",
+  "zh": "朝鲜的大型工厂大多是日本公司建的，业主去年回国了。苏联军官一直和懂机器的人一起经营它们。今天宣读的一项法律宣布这些矿山、工厂和发电站归国家所有，铁路和银行也一样。今后每一处生产多少，将由计划决定。小商店和小作坊仍归原主。"
+ },
+ "te_ecw.95.f": {
+  "en": "\\\"I am to count everything, so I am counting. Eleven lathes, of which nine turn. One crane. Four hundred and six tins of grease, and I have opened every one, because last time some of them were sand. The foreman follows me with the lamp. He worked here for the Japanese for fourteen years and was never let into the drawing office, so we went in there first, and he sat down in the chief engineer's chair and got up again. The drawings are all in Japanese. He can read them. He had never told anybody.\\\"",
+  "zh": "“让我清点一切，我就清点一切。车床十一台，九台能转。起重机一台。润滑脂四百零六罐，我一罐罐全打开过，因为上回有几罐装的是沙子。工头提着灯跟着我。他在这儿给日本人干了十四年，从没被让进过绘图室，所以我们先进了那儿，他在总工程师的椅子上坐下，又站了起来。图纸全是日文。他看得懂。他从没告诉过任何人。”"
+ },
+ "te_ecw.95.t": {
+  "en": "What the Japanese Left",
+  "zh": "日本人留下的东西"
+ },
  "te_ecw_advisers_gone": {
   "en": "The Advisers Have Gone Home",
   "zh": "顾问都回国了"
@@ -1336,8 +1352,8 @@
   "zh": "今年不会发动进攻。"
  },
  "te_ecw_tt_north_founded": {
-  "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one.",
-  "zh": "朝鲜在其共产党领导下成为独立国家，如果我们领导着一个国家集团，它将加入其中。"
+  "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one. It leaves our market, and sells us its spare raw goods by treaty.",
+  "zh": "朝鲜在其共产党领导下成为独立国家，如果我们领导着一个国家集团，它将加入其中。它退出我们的市场，并依条约向我们出售其富余的原料。"
  },
  "te_ecw_tt_north_holds": {
   "en": "There is no attack this year.",

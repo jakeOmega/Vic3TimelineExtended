@@ -23611,6 +23611,362 @@
   "en": "Inside Our Networks",
   "zh": "我们的网络内部"
  },
+ "te_annals.1.a": {
+  "en": "Those without children will pay a little more.",
+  "zh": "没有子女的人要多缴一点。"
+ },
+ "te_annals.1.b": {
+  "en": "If we want children, we can help to feed them.",
+  "zh": "要想有孩子，我们可以帮着养。"
+ },
+ "te_annals.1.c": {
+  "en": "Leave their bedrooms alone.",
+  "zh": "别管人家卧室里的事。"
+ },
+ "te_annals.1.d": {
+  "en": "The country is short of people, and the newspapers have found someone to blame: the bachelor, and the couple who never got around to it. A bill before us would take a share of the wages of every grown man and married woman without a child, and stop taking it on the day one is born. The Treasury likes it. We could also pay families to have more children, which costs money, or decide that this is nobody's business.",
+  "zh": "国家缺人，报纸找到了可以怪罪的对象：单身汉，还有一直没顾上生孩子的夫妇。摆在我们面前的一项议案，要从每个没有子女的成年男子和已婚妇女的工资里抽走一份，孩子出生那天起停止。财政部很喜欢它。我们也可以付钱鼓励家庭多生孩子，这要花钱；或者认定这事与任何人无关。"
+ },
+ "te_annals.1.f": {
+  "en": "Letters received at the ministry since the bill was printed:\\n- A man of 44 asks if a long engagement counts. His has lasted nineteen years.\\n- A woman of 45 asks whether the tax ends on her birthday or the day after.\\n- Two brothers keep their widowed mother, and want her entered as a dependent.\\n- A couple whose son died in the spring ask which line of the form is theirs.\\n- A schoolteacher has thirty-one children from eight until three, and encloses their names.\\n- A landlord would like to see the list of those who apply.",
+  "zh": "议案公布后本部收到的来信：\\n- 一名44岁男子问，订婚时间长算不算数。他的婚约已经订了十九年。\\n- 一名45岁妇女问，这税是在她生日当天停，还是第二天停。\\n- 两兄弟赡养守寡的母亲，要求把她登记为受抚养人。\\n- 一对夫妇的儿子今年春天去世了，问表上哪一栏该由他们填。\\n- 一位女教师从八点到三点有三十一个孩子，随信附上他们的姓名。\\n- 一位房东想看看申请人的名单。"
+ },
+ "te_annals.1.t": {
+  "en": "A Tax on the Childless",
+  "zh": "无子女税"
+ },
+ "te_annals.10.a": {
+  "en": "Everyone picks from our list, in our language.",
+  "zh": "人人从我们的名单里挑，用我们的语言。"
+ },
+ "te_annals.10.b": {
+  "en": "Any name they like, in any language they speak.",
+  "zh": "爱叫什么叫什么，用什么语言都行。"
+ },
+ "te_annals.10.c": {
+  "en": "They have always known who they are.",
+  "zh": "他们向来知道自己是谁。"
+ },
+ "te_annals.10.d": {
+  "en": "Most of our people have a name of their own and no other. In a large town there may be four hundred men whom the tax office can tell apart only by their fathers, their trades or their limps. The registrars want a law that gives every family two years to choose a surname and hand it down. They would also like to say what a proper name sounds like. Those who speak another language at home have noticed that part.",
+  "zh": "我国大多数人只有一个名字，别无其他。在一个大镇子里，可能有四百个男人，税务所只能凭他们的父亲、行当或瘸腿的样子来区分。户籍官想要一部法律，让每个家庭在两年内选定一个姓，代代相传。他们还想规定像样的姓名该怎么念。在家里讲别种语言的人注意到了这一条。"
+ },
+ "te_annals.10.f": {
+  "en": "A registrar writes to the district office.\\n\\\"I have done eleven villages and send you the lists. In the first the headman chose for everybody, and there are now sixty families called Headman. In the third they asked me for ideas, and I regret to say that I was hungry. You will find Bread, Plum, Goat and two kinds of Onion. One old man wished to be called what his wife calls him. I have left the space empty and would be glad of advice.\\\"",
+  "zh": "一位户籍官致区公所的信。\\n“我已办完十一个村子，现呈上名单。第一个村由村长替大家选，如今有六十户姓村长。第三个村的人请我出主意，很遗憾，当时我正饿着。您会看到姓面包的、姓李子的、姓山羊的，还有两种洋葱。一位老人希望按他老婆叫他的称呼登记。我把那一格空着，盼您指教。”"
+ },
+ "te_annals.10.t": {
+  "en": "Everyone Needs a Surname",
+  "zh": "人人都要有姓"
+ },
+ "te_annals.11.a": {
+  "en": "Raise our flag on it, birds and all.",
+  "zh": "在岛上升起我们的国旗，连鸟带岛全要。"
+ },
+ "te_annals.11.b": {
+  "en": "Pay [SCOPE.sCountry('te_annals_rival').GetName] for the right to dig.",
+  "zh": "付钱给[SCOPE.sCountry('te_annals_rival').GetName]，换取开采权。"
+ },
+ "te_annals.11.c": {
+  "en": "It is theirs. Let them have it.",
+  "zh": "那是人家的。让给他们吧。"
+ },
+ "te_annals.11.d": {
+  "en": "A captain has come home with a sack of gray powder from an island where nobody lives except birds. It is their droppings, many meters deep, and there is hardly a better fertilizer to be had. He asks us to declare the island ours, so that no one can chase his men off it. [SCOPE.sCountry('te_annals_rival').GetName] says that the island is its own. We could take it, or buy the digging rights, or tell the captain to look for other birds.",
+  "zh": "一位船长带回一袋灰色粉末，来自一座除了鸟没人居住的岛。那是鸟的粪便，积了好多米深，再好的肥料也难找了。他请我们宣布该岛归我国所有，免得有人把他的手下赶走。[SCOPE.sCountry('te_annals_rival').GetName]却说这岛是它的。我们可以占下它，或者购买开采权，或者叫船长另找别的鸟去。"
+ },
+ "te_annals.11.f": {
+  "en": "Report of the ship's surgeon on the island.\\n1. It can be smelled before it can be seen.\\n2. It is about a mile long. I walked around it in an hour with a cloth over my face.\\n3. Nothing grows. There is no water. The men who dig would have to be brought everything, including the wish to stay.\\n4. The birds do not move aside.\\n5. I brought some of it home and put it on my wife's roses. She says I may go again.",
+  "zh": "随船外科医生关于该岛的报告。\\n1. 未见其岛，先闻其味。\\n2. 长约一英里。我用布蒙着脸，一小时绕了一圈。\\n3. 寸草不生。没有淡水。挖粪工人的一切都得从外面运来，包括待下去的意愿。\\n4. 鸟见人不让路。\\n5. 我带了一些回家，撒在妻子的玫瑰上。她说我可以再去一趟。"
+ },
+ "te_annals.11.t": {
+  "en": "An Island of Droppings",
+  "zh": "鸟粪之岛"
+ },
+ "te_annals.12.a": {
+  "en": "Leave it alone. It has never done any harm.",
+  "zh": "随它去吧。它从来没碍过谁。"
+ },
+ "te_annals.12.b": {
+  "en": "All of it is ours, and always was.",
+  "zh": "全是我们的，从来都是。"
+ },
+ "te_annals.12.c": {
+  "en": "Draw the line through the middle, and pay for the mine.",
+  "zh": "从中间划界，矿的钱我们付。"
+ },
+ "te_annals.12.d": {
+  "en": "Between us and Belgium lies a village that belongs to neither. When the border was drawn nobody would give up its zinc mine, so it was left out, with a mayor, one policeman and a few hundred families who pay hardly any tax. It was meant to last for a year or two. The mine has less in it every year, and young men who don't care to be soldiers have been moving in. Officials on both sides ask whether it is time to settle the matter.",
+  "zh": "我们和比利时之间有一个村子，两边都不算。当年划界时，谁也不肯放弃它的锌矿，于是把它撇在界外，有一位村长、一名警察和几百户几乎不缴税的人家。原本只打算维持一两年。矿里的东西一年比一年少，不想当兵的年轻人却不断搬进来。双方官员都在问，是不是该了结此事了。"
+ },
+ "te_annals.12.f": {
+  "en": "\\\"How do you arrest a man there?\\\"\\n\\\"You ask the policeman.\\\"\\n\\\"And if he won't?\\\"\\n\\\"Then you wait until the man goes to the shop. The shop is ours.\\\"\\n\\\"Whose law do they have?\\\"\\n\\\"The French Emperor's. Nobody has given them a newer one.\\\"\\n\\\"And what do they want to be?\\\"\\n\\\"The doctor wants them to have a country of their own, with a language that he learned from a book. The others would like to be left as they are.\\\"",
+  "zh": "“在那儿怎么抓人？”\\n“找警察。”\\n“他要是不肯呢？”\\n“那就等那人上铺子买东西。铺子在我们这边。”\\n“他们用谁的法律？”\\n“法兰西皇帝的。没人给过他们更新的。”\\n“他们自己想当什么？”\\n“那位医生想让他们自成一国，讲一种他从书上学来的语言。其余的人只想照老样子过。”"
+ },
+ "te_annals.12.t": {
+  "en": "The Village Nobody Owned",
+  "zh": "无主之村"
+ },
+ "te_annals.13.a": {
+  "en": "Every car goes behind a man with a red flag.",
+  "zh": "每辆汽车前面都要有人举红旗开路。"
+ },
+ "te_annals.13.b": {
+  "en": "Let them drive. The horses will get used to it.",
+  "zh": "让他们开。马会习惯的。"
+ },
+ "te_annals.13.c": {
+  "en": "Number plates, a license, and a limit on their speed.",
+  "zh": "上车牌、发驾照、限车速。"
+ },
+ "te_annals.13.d": {
+  "en": "There are motorcars on the roads now, a few hundred of them, and there have been complaints. Horses bolt. Hens die. The railway companies and the coachmen ask us for a law they have admired elsewhere. Each car would keep to a walking pace, and a man on foot would go ahead of it with a red flag. The car makers say that nobody will buy a machine that has to follow a man. Some officials suggest number plates and a speed limit.",
+  "zh": "如今路上有了汽车，不过几百辆，已经有人告状了。马匹受惊脱缰。母鸡送了命。铁路公司和马车夫请求我们颁布一部他们在别处见过、十分欣赏的法律：每辆汽车只能以步行速度行驶，并由一人举红旗走在前面。汽车制造商说，没人会买一台得跟在人后面的机器。一些官员建议上车牌、定限速。"
+ },
+ "te_annals.13.f": {
+  "en": "Statement of Constable 41.\\nAt ten past four I saw a motorcar come down the hill at what I took to be fifteen miles an hour. I raised my hand. The driver raised his. I pursued on foot as far as the bridge, and then borrowed the baker's bicycle. I found the car stopped at the ford with two hens on the seat. The driver said that they had got in by themselves. He asked me to push. I did push, and it went.",
+  "zh": "第41号警员的陈述。\\n四时十分，我见一辆汽车从坡上下来，我判断时速十五英里。我举起手。驾车人也举起手。我徒步追至桥头，随后借了面包师的自行车。我发现该车停在浅滩处，座位上有两只母鸡。驾车人称是它们自己上来的。他请我推车。我推了，车开走了。"
+ },
+ "te_annals.13.t": {
+  "en": "A Man With a Red Flag",
+  "zh": "举红旗的人"
+ },
+ "te_annals.14.a": {
+  "en": "All of us, on one night, at five in the morning.",
+  "zh": "全体一起，一夜之间，清晨五点。"
+ },
+ "te_annals.14.b": {
+  "en": "Ask the voters first, and do as they say.",
+  "zh": "先问选民，照他们的意思办。"
+ },
+ "te_annals.14.c": {
+  "en": "The left will do. Paint arrows at the border.",
+  "zh": "靠左就挺好。在边境上画几个箭头。"
+ },
+ "te_annals.14.d": {
+  "en": "We drive on the left. Our neighbors drive on the right, and where the roads meet, everyone has to change over and some forget. Most of the cars sold here have the wheel on the wrong side for our roads, so nobody can see around a truck. The road engineers want us to change in a single night. Every sign, bus door and tram stop would have to be moved. Most voters, if asked, would say that the left has always been good enough.",
+  "zh": "我们靠左行驶。邻国靠右行驶，道路相接处人人都得换边，总有人忘记。这里出售的汽车，方向盘多半装在不适合我们道路的一侧，遇上卡车谁也看不到前面。道路工程师要我们一夜之间全部改过来。所有路牌、公共汽车车门和电车站都得挪。要是问起来，大多数选民会说靠左一直挺好。"
+ },
+ "te_annals.14.f": {
+  "en": "Notice to everyone who uses the roads.\\nAt one o'clock all cars leave the roads, except ambulances and the trucks with the signs. At ten to five everything stops where it is. It then crosses slowly to the other side and waits. At five it may go on. Drivers are asked not to be clever. Cows that are walked to milking along a public road should be walked on the other side too, and may take some days to agree.",
+  "zh": "致全体道路使用者的通告。\\n一时整，除救护车和运送路牌的卡车外，所有车辆一律驶离道路。四时五十分，一切车辆原地停下，然后缓缓开到另一侧等候。五时整方可继续行驶。请驾车人不要自作聪明。沿公路赶去挤奶的母牛，也应改走另一侧，它们可能要过几天才能同意。"
+ },
+ "te_annals.14.t": {
+  "en": "Everyone to the Right",
+  "zh": "全体靠右"
+ },
+ "te_annals.15.a": {
+  "en": "Let their advisers in, and open the files.",
+  "zh": "让他们的顾问进来，打开档案。"
+ },
+ "te_annals.15.b": {
+  "en": "The officials they name will go. We will do the rest ourselves.",
+  "zh": "他们点名的官员撤掉。其余的事我们自己办。"
+ },
+ "te_annals.15.c": {
+  "en": "No foreigner will tell us how our people work.",
+  "zh": "我国人民怎么干活，轮不到外国人来指点。"
+ },
+ "te_annals.15.d": {
+  "en": "Three strangers spent four months in our country for the United Nations, and their report has been printed. It says that people here are held to labor they can't leave, and that officials take money for handing them over. It names the officials. It gives the price of a man. Newspapers abroad have copied out the worst pages. The commission wants foreign advisers in our ministries, and some governments hint that they would stop knowing us if we refuse.",
+  "zh": "三个外人受联合国之托在我国待了四个月，他们的报告已经刊印。报告说，这里有人被迫劳动、无法脱身，官员收钱把他们交出去。报告点了官员的名字，还写出了一个人的价钱。国外报纸摘抄了其中最不堪的几页。委员会要求在我国各部派驻外国顾问，有些政府暗示，如果我们拒绝，它们就不再同我们往来。"
+ },
+ "te_annals.15.f": {
+  "en": "From the evidence, witness 31.\\n\\\"The soldiers came to the village and told the chief they wanted twelve. We hid in the swamp for two days. Then they took the chief, and his brother asked us to come out. We walked for six days. I was told it was for a road. I worked on a farm for a man I never saw. It was fourteen months. When I came home they asked me for the tax for the year I was away.\\\"",
+  "zh": "摘自证词，第31号证人。\\n“当兵的来到村里，对酋长说要十二个人。我们在沼泽里躲了两天。后来他们把酋长抓走了，他弟弟叫我们出来。我们走了六天。他们说是去修路。我在一个农场上给一个从没见过面的人干活。干了十四个月。回到家，他们问我要我不在那一年的税。”"
+ },
+ "te_annals.15.t": {
+  "en": "The Commission's Report",
+  "zh": "委员会的报告"
+ },
+ "te_annals.2.a": {
+  "en": "Those who still have a house will help those who don't.",
+  "zh": "房子还在的人要帮房子没了的人。"
+ },
+ "te_annals.2.b": {
+  "en": "A fund for the worst cases, and nothing more.",
+  "zh": "为最困难的人设一笔基金，仅此而已。"
+ },
+ "te_annals.2.c": {
+  "en": "Everyone bears what the war did to them.",
+  "zh": "战争给谁造成什么，谁就自己担着。"
+ },
+ "te_annals.2.d": {
+  "en": "The war flattened some streets and missed others. One family still has its house and its workshop, and the family across the road has a receipt for furniture that burned. A bill would put a value on everything that came through the war, take half of it from the owners in small installments over many years, and give it to those who lost theirs. The owners say that they fired on nobody's house. A fund for the worst cases would cost us money and them nothing.",
+  "zh": "战争夷平了一些街道，又放过了另一些。这一家的房子和作坊还在，马路对面那一家手里只剩一张烧毁家具的收据。一项议案打算给熬过战争的一切财产估价，从业主手里收走一半，分多年小额缴付，交给失去财产的人。业主们说，他们可没朝谁家的房子开过炮。设一笔基金救济最困难的人，花的是我们的钱，他们一文不出。"
+ },
+ "te_annals.2.f": {
+  "en": "Heard in the line outside a valuation office.\\n\\\"We lost the shop and the stock. I have the ledger, if they will take a ledger.\\\"\\n\\\"My roof is whole because I was up on it with buckets of sand for eleven nights.\\\"\\n\\\"He said half. I asked him which half, and he wrote that down.\\\"\\n\\\"My sister's husband sold his place the week before. Ask him how he knew.\\\"\\n\\\"I only want the price of a stove.\\\"",
+  "zh": "估价办公室门外排队时听到的话。\\n“我们的铺子和存货全没了。账本我有，只要他们认账本。”\\n“我家屋顶没坏，是因为我提着沙桶在上面守了十一夜。”\\n“他说收一半。我问他哪一半，他把这话记下来了。”\\n“我妹夫提前一个星期把房子卖了。去问问他是怎么知道的。”\\n“我只要一只炉子的钱。”"
+ },
+ "te_annals.2.t": {
+  "en": "Half of Everything",
+  "zh": "一切的一半"
+ },
+ "te_annals.3.a": {
+  "en": "The bill goes forward as it is written.",
+  "zh": "议案原样提交通过。"
+ },
+ "te_annals.3.b": {
+  "en": "Add a test of means, and keep the peace.",
+  "zh": "加上经济状况审查，息事宁人。"
+ },
+ "te_annals.3.c": {
+  "en": "Withdraw it. We can't fight the clergy over this.",
+  "zh": "撤回。这件事上我们斗不过神职人员。"
+ },
+ "te_annals.3.d": {
+  "en": "The health bill now going through would let anybody walk into a hospital and be treated, without paying and without proving that they are poor. Many of those hospitals belong to the clergy, who run them on gifts. Their leaders have written to us. They ask who will decide what a public doctor tells a young mother, and they say the state should leave families who can pay to look after themselves. Doctors with private patients agree. A test of means would satisfy all of them.",
+  "zh": "正在审议中的医疗议案，将让任何人都能走进医院看病，不必付钱，也不必证明自己穷。其中许多医院属于教会，靠捐款维持。教会领袖已致信我们。他们问，公家医生对年轻母亲说什么，由谁来决定；他们还说，付得起钱的家庭，国家应让其自理。有自费病人的医生们表示赞同。一项经济状况审查就能让他们全都满意。"
+ },
+ "te_annals.3.f": {
+  "en": "\\\"I have the admissions desk. My first question is what hurts, and my second is what they earn. Under a certain wage they go up the left-hand stairs and pay nothing. Over it they go up the right-hand stairs and are sent a bill. People lie about it in both directions. A man told me in the autumn that he was doing well, because his wife was standing next to him, and she sold the clock to pay us.\\\"",
+  "zh": "“我管住院登记台。头一个问题是哪里疼，第二个是挣多少钱。工资低于一定数目的，走左边楼梯，分文不收。高于的，走右边楼梯，账单随后寄到。两头都有人撒谎。秋天有个男人告诉我他日子过得不错，因为他老婆就站在旁边，结果她卖了座钟来付我们的账。”"
+ },
+ "te_annals.3.t": {
+  "en": "The Clergy and the Minister",
+  "zh": "教士与部长"
+ },
+ "te_annals.4.a": {
+  "en": "Order the tractors. We can test the soil as we go.",
+  "zh": "订购拖拉机。土壤可以边干边化验。"
+ },
+ "te_annals.4.b": {
+  "en": "One trial plot first.",
+  "zh": "先辟一块试验田。"
+ },
+ "te_annals.4.c": {
+  "en": "Pay the farmers who are already there.",
+  "zh": "付钱给已经在那里种地的农民。"
+ },
+ "te_annals.4.d": {
+  "en": "Cooking oil costs more than people like to pay, and a company director back from [SCOPE.sState('te_annals_state').GetName] has an answer. There is empty land there, he says. With enough tractors we could clear the bush, plant peanuts by the million acres and have oil for every kitchen in two years. The soil has not been tested. Our own agricultural officers would rather begin with a trial plot, or pay the farmers already there to grow more.",
+  "zh": "食用油贵得让人不愿掏钱，一位刚从[SCOPE.sState('te_annals_state').GetName]回来的公司董事有了办法。他说那里有的是空地。只要拖拉机够多，就能清掉灌木，种上上百万英亩花生，两年之内让家家厨房有油。土壤还没有化验过。我们自己的农业官员主张先辟一块试验田，或者付钱让那里现有的农民多种一些。"
+ },
+ "te_annals.4.f": {
+  "en": "From the report of the survey party.\\nWe were in the country for nine weeks and saw most of it from the road. The soil is red, and it was soft when we came, after the rains. We are told that it sets hard in the dry months, but we could not stay for them. Water was brought to us in drums. The local farmers grow peanuts on small plots and move the plots every few years. We did not learn why. We recommend eighty farms of thirty thousand acres each, and that the tractors be ordered now, as there is a long wait for them.",
+  "zh": "摘自勘察队报告。\\n我们在当地停留九周，大部分地方是从公路上看的。土是红色的，我们到达时雨季刚过，土质松软。据说旱季会结成硬块，但我们没法待到那时。饮水用铁桶运来。当地农民在小块地上种花生，每隔几年换一块地。原因我们没有弄清。我们建议兴办八十个农场，每个三万英亩，拖拉机应立即订购，因交货须久等。"
+ },
+ "te_annals.4.t": {
+  "en": "Peanuts by the Million Acres",
+  "zh": "百万英亩花生"
+ },
+ "te_annals.5.a": {
+  "en": "Write it off, and say so before the newspapers do.",
+  "zh": "认赔了结，赶在报纸之前说出来。"
+ },
+ "te_annals.5.b": {
+  "en": "One more season, and the same money again.",
+  "zh": "再干一季，再拨同样一笔钱。"
+ },
+ "te_annals.5.c": {
+  "en": "Leave the cleared land to the farmers next door.",
+  "zh": "开出的地留给邻近的农民。"
+ },
+ "te_annals.5.d": {
+  "en": "The first harvest from [SCOPE.sState('te_annals_state').GetName] is in, and it weighs less than the seed we planted. Roots broke the plows. The ground set hard as soon as the rains stopped, and there are more tractors in the repair yard than in the fields. The director asks for one more season and the same sum again. The Treasury asks us to stop. We could also leave the cleared land to the farmers who live beside it, with a little money for wells.",
+  "zh": "[SCOPE.sState('te_annals_state').GetName]的头一茬收成进仓了，还没有我们种下去的种子重。树根弄坏了犁。雨一停，土地就结成硬块，修理场里的拖拉机比地里的还多。主任请求再干一季，再拨同样一笔钱。财政部要求我们收手。我们也可以把开出的地留给住在旁边的农民，再给一点打井的钱。"
+ },
+ "te_annals.5.f": {
+  "en": "\\\"How many are running?\\\"\\n\\\"Out of how many?\\\"\\n\\\"Out of all of them.\\\"\\n\\\"Six. Seven, if you count the one that tows the others.\\\"\\n\\\"The minister's office wants a figure for acres cleared.\\\"\\n\\\"Cleared, or cleared and still clear? It grows back.\\\"\\n\\\"There is only one box on the form.\\\"\\n\\\"Then put down the first one, and the date.\\\"",
+  "zh": "“有几台能开？”\\n“总数多少台里的几台？”\\n“全部里头。”\\n“六台。要是算上拖别的车那台，就是七台。”\\n“部长办公室要一个开垦英亩数。”\\n“开垦过的，还是开垦过而且还秃着的？灌木会长回来的。”\\n“表上只有一个格子。”\\n“那就填头一个数，注上日期。”"
+ },
+ "te_annals.5.t": {
+  "en": "Less Than the Seed",
+  "zh": "还不如种子多"
+ },
+ "te_annals.6.a": {
+  "en": "Keep the farms public, and keep clearing.",
+  "zh": "农场仍归公有，继续开垦。"
+ },
+ "te_annals.6.b": {
+  "en": "Sell while the price is good.",
+  "zh": "趁价钱好，卖掉。"
+ },
+ "te_annals.6.d": {
+  "en": "The peanuts came up. The rains in [SCOPE.sState('te_annals_state').GetName] arrived on time, the plows held, and the first ships are loading more than the planners had promised us. The managers want to keep the farms in public hands and go on clearing. Private companies would buy the land from us now, at a good price. They mean to move off the people who graze their cattle along its edge.",
+  "zh": "花生长出来了。[SCOPE.sState('te_annals_state').GetName]的雨水来得准时，犁也扛住了，头几艘船装走的比计划人员许诺的还多。经理们主张农场仍归公有，继续开垦。私营公司愿意现在就出好价钱向我们买地。他们打算把在地边放牛的人赶走。"
+ },
+ "te_annals.6.f": {
+  "en": "The mill at the port runs all night. Men white with dust to the elbows tip sacks into the hopper, and the sacks still to come are stacked four deep along the quay. Boys go around them with brooms, because the clerk pays by weight for whatever is swept up. Somebody has kept the tally in chalk on the wall of the shed. The first columns are neat. Farther along the figures are larger and the writing is worse, and at the corner they have started on the door.",
+  "zh": "港口的榨油厂通宵开工。胳膊肘以下沾满白灰的工人把一袋袋花生倒进料斗，等着上料的麻袋沿码头垛了四层。男孩们拿着扫帚在旁边转，因为账房对扫起来的东西一律按斤两付钱。有人用粉笔在货棚墙上记着数。头几列工工整整。往后数目越来越大，字越来越潦草，到墙角处已经写到门上去了。"
+ },
+ "te_annals.6.t": {
+  "en": "Oil for Every Kitchen",
+  "zh": "家家厨房有油"
+ },
+ "te_annals.7.a": {
+  "en": "A booklet for each of them, and a stamp for each bottle.",
+  "zh": "每人发一个本子，每瓶酒盖一个章。"
+ },
+ "te_annals.7.b": {
+  "en": "Ban it. A little poison is still poison.",
+  "zh": "禁掉。少量的毒药还是毒药。"
+ },
+ "te_annals.7.c": {
+  "en": "What a man drinks is not our business.",
+  "zh": "一个人喝什么，不关我们的事。"
+ },
+ "te_annals.7.d": {
+  "en": "The temperance societies want spirits banned. The distillers, and most of the men who drink, want to be left alone. A doctor has proposed something in between. Everyone allowed to buy spirits would get a booklet, a clerk would stamp it at each purchase, and after so much in a month the shop would serve them no more. A committee in each town would decide who gets a booklet and how large a ration. We would need a good many clerks.",
+  "zh": "禁酒团体要求禁止烈酒。酿酒商和多数喝酒的人只想别来管他们。一位医生提出了折中办法：凡获准购买烈酒的人发给一个本子，每次购买由办事员盖章，一个月内买到一定数量，酒铺就不再卖给他。各镇设一个委员会，决定谁能领本子、定量多少。我们得有不少办事员。"
+ },
+ "te_annals.7.f": {
+  "en": "Decisions of a town committee, first week.\\nMr. A., carpenter, two liters. Mr. B., director of the savings bank, four liters, since he entertains. Mr. C., widower, two liters, to be looked at again if the neighbors write again. Mrs. D., refused, as her husband has a booklet. Mr. D., her husband, one liter. He was asked who had drunk the rest. Miss E., teacher, half a liter for cherries. She brought the cherries.",
+  "zh": "某镇委员会第一周决定。\\nA先生，木匠，两升。B先生，储蓄银行行长，四升，因他常要待客。C先生，鳏夫，两升，邻居如再来信则重新审议。D太太，不予发给，因其丈夫已有本子。其丈夫D先生，一升。问其余的酒是谁喝的。E小姐，教师，半升，泡樱桃用。樱桃她带来了。"
+ },
+ "te_annals.7.t": {
+  "en": "The Drinker's Booklet",
+  "zh": "酒客的本子"
+ },
+ "te_annals.8.a": {
+  "en": "No more white phosphorus, whatever a match costs.",
+  "zh": "不许再用白磷，不管火柴要卖多少钱。"
+ },
+ "te_annals.8.b": {
+  "en": "Washrooms, a dentist, and an inspector twice a year.",
+  "zh": "盥洗室、牙医，外加每年两次检查。"
+ },
+ "te_annals.8.c": {
+  "en": "People need matches, and people need work.",
+  "zh": "人们需要火柴，也需要活干。"
+ },
+ "te_annals.8.d": {
+  "en": "Most of our matches are tipped with white phosphorus, which lights on any wall and costs next to nothing. The people who dip them breathe its fumes, and after some years of that their teeth loosen and the jawbone rots. Doctors have asked us to forbid it. There is a safer kind of phosphorus, but matches made with it cost more and strike only on the box. The owners offer washrooms and a dentist instead.",
+  "zh": "我国多数火柴用白磷做头，随便哪面墙上一划就着，价钱几乎等于白给。蘸火柴头的工人吸入磷烟，几年之后牙齿松动，颌骨腐烂。医生们请我们下令禁用。有一种较安全的磷，但用它做的火柴更贵，而且只能在盒子上划着。厂主们提出以盥洗室和牙医代替。"
+ },
+ "te_annals.8.f": {
+  "en": "\\\"They look at our teeth on the first Monday. If you have a bad one you're sent home until it is out, without pay, so we don't say. My sister had a toothache in March. By summer she kept a scarf round her face, and nobody would sit by her at table because of the smell. At night, when she took it off, her chin shone a little. I thought it was the lamp.\\\"",
+  "zh": "“每月头一个星期一他们查牙。要是有颗坏牙，就打发你回家，拔了才许回来，没有工钱，所以我们都不吭声。我姐姐三月里牙疼。到了夏天，她脸上总裹着围巾，因为那股味道，吃饭时没人肯挨着她坐。夜里她解下围巾，下巴微微发亮。我还以为是灯光。”"
+ },
+ "te_annals.8.t": {
+  "en": "The Match Factory",
+  "zh": "火柴厂"
+ },
+ "te_annals.9.a": {
+  "en": "Five colors, and the machines never stop.",
+  "zh": "五种颜色，机器永不停转。"
+ },
+ "te_annals.9.b": {
+  "en": "One day of rest in six, the same for everybody.",
+  "zh": "六天休一天，人人同一天。"
+ },
+ "te_annals.9.c": {
+  "en": "They keep their Sunday, and the machines rest too.",
+  "zh": "他们照过星期天，机器也一起歇。"
+ },
+ "te_annals.9.d": {
+  "en": "Once a week every machine in the country stands still, and the planners hate to see it. They propose to do away with the common day of rest. The workers would be divided into five groups, each with a color of its own. Every day one group would rest and the other four would work, so that no factory ever stopped. Husbands and wives in different factories would not often rest on the same day. The machines would have no rest at all.",
+  "zh": "每星期有一天全国的机器都停着不动，计划人员见了就难受。他们提议取消共同的休息日。工人分成五组，每组一种颜色。每天一组休息，其余四组上工，这样没有一家工厂需要停工。在不同工厂做工的夫妻难得同一天休息。机器则完全没有休息。"
+ },
+ "te_annals.9.f": {
+  "en": "A notice on a factory gate.\\nYellow rests today. Pink rests tomorrow. Anyone who doesn't know their color should ask the timekeeper.\\nRequests to change color so as to match a wife or husband go to Window 3. Window 3 is closed today, as the clerk is Yellow.\\nThe choir will meet when a day can be found on which it has both tenors and basses.\\nWhoever uses Lathe 14 on Green's day is to stop adjusting it. Its own operator can't get it back.",
+  "zh": "工厂大门上的一张通知。\\n今天黄组休息。明天粉组休息。不知道自己是什么颜色的，请问考勤员。\\n要求换颜色以便与妻子或丈夫同日休息者，请到3号窗口。3号窗口今日不办公，办事员是黄组。\\n合唱团将在找到一个男高音和男低音都在的日子时聚会。\\n凡在绿组休息日使用14号车床者，不要再调它。它的操作工调不回来。"
+ },
+ "te_annals.9.t": {
+  "en": "The Week Without Sunday",
+  "zh": "没有星期天的一周"
+ },
  "te_aw.1.a": {
   "en": "Dig shelters in every city.",
   "zh": "在每座城市挖掘防空洞。"

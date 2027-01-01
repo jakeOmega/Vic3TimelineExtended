@@ -38,7 +38,7 @@ are about to change.
   anything added to `extra_history.txt`, `te_demog_start_ring.txt` or `zz_te_party_join_weights.txt`.
 - **Changed English text ships in English in the other languages until it is translated again**:
   `python3 scripts/i18n/translate_loc.py --companion late_start_1946 --language <language> outdated`.
-- **A new event, journal entry or AI limit gets its row in `docs/player_guide.md` there**, and what only the game can show goes on
+- **A new event, journal entry or AI limit gets its row in `docs/player_guide.md` there** (not a little-known law, `te_annals`: those stay a surprise), and what only the game can show goes on
   `docs/testing/late-start-1946-playtest.md`.
 - **The audits don't read this folder.** Copy `common/`, `events/` and `localization/` over a scratch copy of the repository and run
   `scripts/run_audits.py` there. `mod_structure`, `orphaned_event`, `modifier_name`, `vanilla_override` and two `te_dg_frontier` lines of

@@ -1633,6 +1633,133 @@ class PlainTextLawTests(unittest.TestCase):
             self.assertIn('plain', text)
 
 
+def text_building(bid, type_name, state_id, levels=1, built=None, inputs=None, outputs=None, staffing=None,
+                  employees=None, throughput=None, cost=None, sales=None, pms=('pm_base',), modifiers=(), header=None,
+                  renamed=()):
+    """`building`'s plain-text twin. renamed: {this text's key: another}, for a save whose names are not the guesses."""
+    def goods(key, listed):
+        return [f'\t{key}={{', '\t\ttemplate=none', '\t\tgoods={'] + [
+            line for index, qty in listed.items()
+            for line in (f'\t\t\t{index}={{', f'\t\t\t\tvalue={qty}', '\t\t\t\thistory={ 0 0 0 }', '\t\t\t}')
+        ] + ['\t\t}', '\t}']
+
+    names = {k: k for k in ('throughput', 'construction_date', 'input_goods', 'output_goods')} | dict(renamed)
+    lines = [f'{bid}={{', f'\tbuilding={type_name}', f'\tlevels={levels}', '\tactive=yes', f'\tstate={state_id}']
+    lines += [f'\t{names["construction_date"]}={scp.fmt_hours(built)}'] if built is not None else []
+    lines += goods(names['input_goods'], inputs) if inputs is not None else []
+    lines += goods(names['output_goods'], outputs) if outputs is not None else []
+    for key, value in (('staffing', staffing), (names['throughput'], throughput), ('goods_cost', cost),
+                       ('goods_sales', sales), ('previous_staffing', employees)):
+        lines += [f'\t{key}={value}'] if value is not None else []
+    if pms is not None:
+        lines.append('\tproduction_methods={ ' + ' '.join(f'"{pm}"' for pm in pms) + ' }')
+    if modifiers:
+        lines += ['\ttimed_modifiers={', '\t\tmodifiers={ {']
+        for i, (name, mult, start, end) in enumerate(modifiers):
+            lines += ['\t\t\t} {'] if i else []
+            lines += [f'\t\t\t\tid={i}', f'\t\t\t\tmodifier={name}']
+            lines += [f'\t\t\t\tmultiplier={mult}'] if mult is not None else []
+            lines += [f'\t\t\t\tstart_date={scp.fmt_hours(start)}']
+            lines += [f'\t\t\t\tend_date={scp.fmt_hours(end)}'] if end is not None else []
+        lines += ['\t\t\t} }', '\t}']
+    return '\n'.join(lines) + '\n}'
+
+
+class PlainTextBuildingTests(unittest.TestCase):
+    """--buildings on a plain-text save (#3341): the rows of its binary twin, built from the same arguments.
+
+    The text keys in scp.TEXT_BUILDING_INFERRED are guesses, in this fixture as in the reader: these tests hold that the
+    reader says so, not that the game writes them."""
+
+    GOODS = ['coal', 'iron', 'steel', 'construction']
+    MODS = [('te_capacity', 1.98216, hours(1948, 9, 17), None), ('te_retooling', None, hours(1948, 9, 1), hours(1949, 1, 1))]
+    RECORDS = [
+        ((16777264, 'te_construction_market_site', 31),
+         {'built': hours(1948, 7, 12), 'inputs': {3: 3.05438}, 'staffing': 2.0, 'employees': 2, 'throughput': 2.93914,
+          'cost': 6105.70562, 'pms': ('pm_site', 'pm_no_automation'), 'modifiers': MODS}),
+        ((805306473, 'building_steel_mill', 1039),
+         {'levels': 86, 'built': hours(1916, 3, 14), 'inputs': {0: 1.00138, 1: 5.00691}, 'outputs': {2: 3.12932},
+          'staffing': 0.85, 'employees': 214998, 'throughput': 2.32966, 'cost': 211633.16, 'sales': 338561.31}),
+        ((300, 'building_steel_mill', 31), {'levels': 12, 'outputs': {9: 1.5}}),
+        ((301, 'building_steel_mill', 0xFFFFFFFF), {'levels': 0}),
+        ((302, 'building_steel_mill', 31), {'pms': None}),
+        ((303, 'building_coal_mine', 31), {'outputs': {0: 7.0}}),
+    ]
+    TYPES = ('te_construction_market_site', 'steel_mill')
+
+    @classmethod
+    def setUpClass(cls):
+        cls.binary = write_save([country(4, 'USA'), country(9, 'GER')], date=(1948, 9, 20), records=[
+            state_db(state(31, 'STATE_PENNSYLVANIA', 4), state(1039, 'STATE_RUHR', 9)),
+            *(building(*a, **kw) for a, kw in cls.RECORDS)])
+        cls.text = cls.write('buildings_text.v3', cls.RECORDS)
+
+    @staticmethod
+    def write(name, records, date='1948.9.20', **kw):
+        # the engine closes a record and opens the next on one line, `} 300={`
+        listed = ' '.join(text_building(*a, **{**b, **kw}) for a, b in records)
+        path = Path(_SAVES.name) / name
+        path.write_text(
+            f'SAV0100c0103046000007b9\nmeta_data={{\n\tgame_date={date}\n}}\ndate={date}\n'
+            + (f'building_manager={{\n\tdatabase={{\n{listed}\n7=none\n\t}}\n}}\n' if records else '')
+            + 'states={\n\tdatabase={\n31={\n\tcountry=4\n\tregion="STATE_PENNSYLVANIA"\n} 1039={\n\tcountry=9\n'
+              '\tregion="STATE_RUHR"\n}\n\t}\n}\ncountry_manager={\n\tdatabase={\n4={\n\tdefinition="USA"\n} 9={\n'
+              '\tdefinition="GER"\n}\n\t}\n}\n', encoding='utf-8')
+        return path
+
+    def open(self, path, **filters):
+        return scp.open_buildings(path, scp.BuildingFilters(self.TYPES, **filters), self.GOODS)
+
+    def run_main(self, *argv):
+        with unittest.mock.patch.object(scp, 'known_goods', lambda: self.GOODS):
+            return run_probe(*argv)
+
+    def test_the_same_rows_as_the_binary_twin(self):
+        text, binary = self.open(self.text), self.open(self.binary)
+        self.assertIsInstance(text, scp.TextBuildingSave)
+        self.assertEqual(set(binary.rows()), {16777264, 805306473, 300, 301})
+        self.assertEqual(text.rows(), binary.rows())
+        self.assertEqual((text.date, text.hours), (binary.date, binary.hours))
+        for filters in ({'owners': ['GER']}, {'states': ['pennsylvania']}, {'states': ['1039']}):
+            with self.subTest(filters=filters):
+                self.assertEqual(self.open(self.text, **filters).select(), self.open(self.binary, **filters).select())
+
+    def test_the_command_prints_the_same(self):
+        argv = ('--buildings', 'steel_mill', '--owner', 'USA', '--json')
+        (code, text), (_, binary) = self.run_main(self.text, *argv), self.run_main(self.binary, *argv)
+        self.assertEqual(code, 0)
+        text, binary = json.loads(text), json.loads(binary)
+        self.assertEqual(text['buildings'], binary['buildings'])
+        self.assertEqual([b['id'] for b in text['buildings']], [300])
+        self.assertIn('throughput from `throughput`', text['warnings'][0], 'an inferred key is named as one')
+        out = self.run_main(self.text, '--buildings', 'te_construction_market_site')[1]
+        self.assertIn('level 1  staffing 2  employees 2  throughput 2.93914  started 1948.7.12 (10 weeks)', out)
+        self.assertIn('te_capacity x1.98216 from 1948.9.17; te_retooling from 1948.9.1 to 1949.1.1', out)
+
+    def test_diff(self):
+        site, changed = self.RECORDS[0]
+        after = self.write('buildings_after.v3', [(site, {**changed, 'staffing': 1.0, 'pms': ('pm_site',)})], '1948.10.4')
+        for before in (self.text, self.binary):
+            with self.subTest(before=before):
+                code, out = self.run_main('--diff', before, after, '--buildings', 'te_construction_market_site')
+                self.assertEqual(code, 0)
+                self.assertIn('     staffing: 2 -> 1\n     -pm pm_no_automation\n\n1 buildings compared: 1 changed', out)
+
+    def test_a_key_it_does_not_know_is_reported_not_read_as_none(self):
+        path = self.write('buildings_renamed.v3', self.RECORDS, renamed={'throughput': 'x_rate', 'input_goods': 'x_goods'})
+        save = self.open(path)
+        self.assertEqual(save.unread, {'throughput', 'inputs'})
+        self.assertIsNone(save.rows()[805306473]['throughput'])
+        self.assertEqual(save.rows()[805306473]['staffing'], 0.85)
+        warning = save.warnings()[-1]
+        self.assertIn('known key for inputs, throughput; not read. Keys not known: active, x_goods, x_rate', warning)
+        out = self.run_main('--diff', self.text, path, '--buildings', 'steel_mill')[1]
+        self.assertIn('3 buildings compared: 0 changed', out, 'a figure one save could not give is no change')
+
+    def test_a_save_without_buildings_warns(self):
+        self.assertIn('no building database', self.open(self.write('no_buildings.v3', [])).warnings()[0])
+
+
 class GoodsOrderTests(unittest.TestCase):
     """A building's goods are saved by index: the goods in load order (verified on the 1948 save: index 61 was
     construction, every coal mine made coal, every steel mill steel)."""
