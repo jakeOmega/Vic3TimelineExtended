@@ -45,6 +45,7 @@ Reference for the gameplay systems the mod adds, one file per system in [`mod_sy
 |---|---|---|
 | [Judiciary](mod_systems/judiciary.md) | The judiciary law group, defying the court, its amendments and landmark cases | Judiciary (`lawgroup_judiciary`) |
 | [Legislature](mod_systems/legislature.md) | The elected chamber (behind its switch, off): seats held between elections, the division on a bill, whipping, deals, a staked confidence, dissolving, the AI | Legislature (`te_leg_on`) |
+| [Congresses](mod_systems/congresses.md) | The Berlin Conference (behind its switch, off, and so far only written to the log): who holds Africa, rank and navy, stakes, disputes, a neutral power; the meeting later congresses can reuse | Berlin Conference (`te_bc_on`) |
 | [Superpower Rivalry](mod_systems/superpower_rivalry.md) | The two strongest hostile bloc leaders and the countries between them (behind its switch, off): Strain, détente, summits, Non-Alignment, Weight, courting | Superpower Rivalry (`te_spr_on`) |
 | [One-Party Leadership](mod_systems/one_party_leadership.md) | The leader of a Single-Party State (behind its switch, off): backing in the party, the army and the police, rivals, plots, purges, congresses, successions | One-Party Leadership (`te_ops_on`) |
 | [Coups and Recognition](mod_systems/coups_recognition.md) | Reasons of the army's own for the base game's coup, and refusing a government that came by force (behind its switch, off; a proposal) | The army's reasons<br>Refusing a new government<br>For another script<br>Left out<br>Before switching it on |
