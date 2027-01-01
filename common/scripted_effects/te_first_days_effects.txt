@@ -98,6 +98,22 @@ te_first_days_world = {
 			un_authority_monthly_update = yes
 			remove_global_variable = un_first_figures
 		}
+		# Its other pages, on both days, since many countries' GDP reads 0 as a campaign opens: what the members pay, their
+		# share of the world's GDP, the Development Fund's line and grants (after the budget it reads), the Food Reserve's
+		# grain, and where the headquarters and the permanent members are. Each sets its figure, so a second count adds nothing.
+		if = {
+			limit = {
+				te_united_nations_on = yes
+				has_global_variable = un_founded
+				has_global_variable = un_authority_target
+			}
+			set_global_variable = { name = un_budget_weekly value = un_budget_weekly_value }
+			set_global_variable = { name = un_member_gdp_share value = un_member_gdp_share_value }
+			un_dev_fund_monthly_update = yes
+			un_food_reserve_figures = yes
+			un_hq_refresh_state = yes
+			un_p5_display_refresh = yes
+		}
 		# The cultural census, which waits for living standards to read.
 		if = {
 			limit = {
