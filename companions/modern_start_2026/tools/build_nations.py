@@ -124,6 +124,8 @@ def fact_laws(tag: str, held: dict[str, str]) -> set[str]:
         found.add("law_compulsory_secondary_education" if int(fact["leaving_age"]) >= 15 else "law_compulsory_primary_school")
     if held["lawgroup_antitrust"] in ("law_trust_busting", "law_freedom_of_contract"):
         found.add("law_trust_busting" if fact["competition"] == "yes" else "law_freedom_of_contract")
+    top = float(fact["top_tax"])
+    found.add("law_graduated_taxation" if top >= 35 else "law_proportional_taxation" if top else "law_consumption_based_taxation")
     ministries = set(build_map.tags(fact["ministries"]))
     if held["lawgroup_church_and_state"] in ("law_total_separation", "law_state_atheism"):
         ministries.discard("religion")      # those laws bar it
@@ -135,12 +137,17 @@ def fact_laws(tag: str, held: dict[str, str]) -> set[str]:
 
 def fact_problems(tags: set[str]) -> list[str]:
     rows = build_map.read_table(DATA / "law_facts.csv")
+    sources = {row["key"] for row in build_map.read_table(DATA / "sources" / "laws.csv")}
     seen = [row["tag"] for row in rows]
     found = [f"law_facts: {t} has two rows" for t in sorted({t for t in seen if seen.count(t) > 1})]
     found += [f"law_facts: {t} is no country" for t in sorted(set(seen) - tags)]
     for row in rows:
         if row["leaving_age"] and not row["leaving_age"].isdigit():
             found.append(f"law_facts: {row['tag']}'s leaving_age {row['leaving_age']!r} isn't a whole number")
+        if not re.fullmatch(r"\d+(\.\d+)?", row["top_tax"]):
+            found.append(f"law_facts: {row['tag']}'s top_tax {row['top_tax']!r} isn't a number (0 for no income tax)")
+        if row["tax_source"] and row["tax_source"] not in sources:
+            found.append(f"law_facts: {row['tag']} cites {row['tax_source']}, not in sources/laws")
         if row["competition"] not in ("yes", "no"):
             found.append(f"law_facts: {row['tag']}'s competition is neither yes nor no")
         if unknown := set(build_map.tags(row["ministries"])) - {*MINISTRIES, "labor"}:

@@ -50,6 +50,7 @@ governments that publish none of this have no row and keep their profile's laws.
 | School-leaving age | UNESCO's entrance age plus the years of compulsory schooling, 2025 or the latest before it | The game has two laws: several years of primary school (so leaving at about 12) and school until 17. The nearer one: 15 and over, secondary; under 15, primary. Blank where UNESCO has no figure, and the profile decides |
 | Competition | Is there a competition authority? A member of the International Competition Network or on Wikipedia's list; for Cameroon, Mozambique and Uganda, Bowmans' guide | Yes: Trust Busting. No: Freedom of Contract. Dirigisme and planned economies keep theirs: there the state picks the champions, and having an authority as well (China, Russia) doesn't change that |
 | Ministries of the environment, science, culture, labor and religion | A minister whose title names the subject on January 1, 2026; for labor, "employment", "manpower" and "human resources" count. So does a body that answers to the head of government, such as the EPA (the `note` names each) | It has that ministry. A secular state can't have one of religion, whatever it's called, so its entry has no effect. Labor is pro-labor where unions are free and pro-capital elsewhere |
+| Taxes | The top rate of personal income tax, regional and surtaxes included where the source gives them, without social contributions | None: Consumption-Based Taxation. Under 35%: Proportional Taxation, as a flat tax or a low top rate is close to an equal share for all. 35% and over: Graduated Taxation |
 
 How sure each is:
 
@@ -59,6 +60,9 @@ How sure each is:
   countries, because its site could be read only a few pages at a time. It is the list to check the rest against. Least certain: the
   agencies in the `note` column, small island states, and countries that changed government late in 2025 (Bolivia, Czechia, Madagascar,
   Guinea-Bissau, Saint Vincent).
+- Tax rates are PwC's (most countries), then Trading Economics', then Wikipedia's. Twelve African and Pacific countries rest on a
+  weaker site and seven on memory (see `tax_source` and `note`). The line at 35% is a choice, and 22 countries sit exactly on it, such as
+  Mexico, Indonesia and Vietnam. Benin and Burundi are the ones most likely to be wrong: other sources say 30%.
 - Afghanistan keeps Restricted Child Labor: UNESCO gives 16, but girls may not attend after primary school.
 
 ### Choose a law by what the player reads
