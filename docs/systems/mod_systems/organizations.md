@@ -75,7 +75,7 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
   Economic Community", "Organization of American States"), one of thirteen bodies (`te_io_nb`; Alliance, Pact and Treaty
   Organization for defense alone) and a place (`te_io_nl`: country, capital, continent, culture, world). An AI founder builds one
   where no proper name is free. The capital and culture are kept as they were at the founding (`te_io_ns`, `te_io_nu`). No text can reach a
-  container by name, so `te_io_ev_copy` gives a notice's reader every part. There is no typed name (the owner, 2026-12-28).
+  container by name, so `te_io_ev_copy` gives a notice's reader every part, and a text that stays open reads `te_io_told_name` (§ The Window). There is no typed name (the owner, 2026-12-28).
 - **Names the world knows** (European Economic Community, Arab League and four more) take five members and, for the European ones and the
   Pan-American Union, major powers (`te_io_name_earned`, asked by `te_io_draft` once the willing are known). In a 1946 game Poland had
   founded the first.
@@ -486,7 +486,7 @@ game opened with four (2026-12-28).
 | `te_io_rd` | Adds this many points to the chance that an AI member answers a call, before the limits of 2 and 95 | Level 3 gives 70% to two countries at 0 with each other and with the attacker, and 45% to a small one far away |
 | `te_io_hy` | Until January 1 of this year its founding members, all who sit in it as it is activated, are held (`te_io_held`): the AI doesn't review them, doesn't move to expel them, and counts no other seat for the purpose against this one | A country in three councils always wants to leave one |
 | `te_io_b` = 6 and the list `te_io_l` | It is for the countries on the list. Others may still apply and are much less welcome | A European NATO holds America an outsider |
-| `te_io_nm` = 901 to 914 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States, Comecon, ANZUS, Five Eyes, UKUSA Agreement, GATT, Mercosur, RCEP. 306 is the Arab League, 701 the International Red Cross. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`, or any part's `te_io_rg_<n>` (`te_io_rg` may be a part too). Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
+| `te_io_nm` = 901 to 917 | NATO, CSTO, ASEAN, African Union, BRICS, Gulf Cooperation Council, Alliance of Sahel States, Comecon, ANZUS, Five Eyes, UKUSA Agreement, GATT, Mercosur, RCEP, ITER Organization, Organization of American States, Council of Europe. 306 is the Arab League, 701 the International Red Cross, 409 the International Standards Union. `te_io_em` picks the emblem. A start may also set `te_io_k_1` to `te_io_k_3` and `te_io_rg_1` to `te_io_rg_5`, or any part's `te_io_rg_<n>` (`te_io_rg` may be a part too). Another name takes a row in both lists of `te_io_custom_loc.txt` and a key | A name by purpose and circle |
 
 In the start's effect, with `te_start_runs_organizations` answered yes in its copy of `te_start_date_triggers.txt`:
 
@@ -521,6 +521,9 @@ te_io_seat_since = { WHO = c:GBR YEAR = 1973 }	# then the true year of whoever c
   member's hover on the page says so. A seat holds one such member. For ANZUS, where the United States has done so since 1986.
 - **The Red Cross at a start:** draft it with `te_io_pk` 7 and `te_io_pb` 6, so that it sounds nobody out, then set `te_io_b` = 5 (for anyone), `te_io_rv_1` to
   `te_io_rv_3`, the years of the conventions in force, and `te_io_u_6` = 1, and seat everyone with `te_io_join`. Leave out `te_io_sp`: with it the free seat takes influence.
+- **A standards union at a start:** draft it with `te_io_pk` 4, leave out `te_io_sp` (the seat is free only without it), and set `te_io_sd_<S>`, the year, for each
+  standard already in use, with `te_io_so_<S>` if it was some country's own. Don't call `te_io_standard_adopt`, which pays the owner and charges the rest. `te_io_sq_<S>` = 1
+  marks a standard older than the campaign: a country that joins later doesn't change over to it. `te_io_hb_<S>` on the owner keeps another union from giving it the honor again.
 - **Several purposes:** set `te_io_pk_<k>` on the founder beside `te_io_pk` before the draft and remove it after. The first names it and counts toward `te_io_max`.
 - **Its rules:** the draft has the defaults, and a start may set `te_io_u_1` to `te_io_u_14` on it beside the rest, for example
   `te_io_u_1` = 4 and `te_io_u_4` = 3 for NATO.
@@ -535,7 +538,8 @@ te_io_seat_since = { WHO = c:GBR YEAR = 1973 }	# then the true year of whoever c
 - **Regional unions:** `te_io_union_ripe` reads the founding year too, and says no while `te_ai_may_count_bloc_years` does.
 - The AI founds no more of a purpose once the world has four (`te_io_max`), those of the start among them.
 - The 1946 start's NATO, Commonwealth and Coal and Steel Community are its own and don't use this. Its Comecon does, in January 1949, and so
-  do its Arab League and Red Cross (day one), UKUSA Agreement (March 1946) and GATT (January 1948; `companions/late_start_1946/docs/organizations_method.md`). A
+  do its Arab League, Red Cross and International Standards Union (day one), UKUSA Agreement (March 1946), GATT (January 1948), Organization of
+  American States (April 1948) and Council of Europe (May 1949; `companions/late_start_1946/docs/organizations_method.md`). A
   draft made in play by an AI draws a ready-made set of rules, so the start sets every rule it cares about after the draft.
 
 ## The Window
@@ -568,8 +572,10 @@ The founding page lists every willing country, each asked unless the player leav
 says why (`te_io_draft_choose`). AI founders ask everyone willing.
 A page is the one item of a list on the player (`te_io_view`, `te_io_dl`), because a container becomes a data context only
 as a list's item. Its rows are containers drawn again by `te_io_show` each month and after each press. The members that an embargo stands between the player and are listed under the buttons (`te_io_embargoes`). Notices and events
-can't reach a container by name. `te_io_ev_set` copies what a notice says to the player's `te_io_ev_*`; the event of a call stays open
-while other notices overwrite those, so it names countries (saved scopes), not the organization.
+can't reach a container by name. `te_io_ev_set` copies what a notice says to the player's `te_io_ev_*`. A text that stays open while other
+notices overwrite those calls `te_io_told_name` on a country that carries the organization as `te_io_told`: a request for a vote on the asker
+(`te_io_ask_named`), and a call to defend, an election and an agency's milestone on a country no player rules, saved as `te_io_carrier`
+(`te_io_ev_carry`, 120 days). Every text about one organization names it (the owner, 2027-01-01); only the two alerts, which may stand for several, don't.
 How a vote ended goes through `te_io_tell_vote`: in the feed, on screen or not at all, as Popups is set (`popup_settings.md`).
 
 ## On the Map
