@@ -52,11 +52,14 @@ class MigrationLawTests(unittest.TestCase):
                 self.assertNotIn("group = lawgroup_migration", path.read_text(encoding="utf-8-sig"), path.name)
 
     def test_the_base_games_laws_are_unchanged(self):
-        """FILE replaces the base game's: port what a patch changes in these three, or adds to the group."""
+        """FILE replaces the base game's: port what a patch changes in these three, or adds to the group. Ours add one
+        line, the unions' bonus in the AI's weight (test_ai_law_weights.py)."""
         snapshot = vanilla_parsed.decode(json.loads((ROOT / "vanilla_parsed/common/laws.json").read_text(encoding="utf-8")))
         ours = parser_for("laws")
         ours.parse_file(str(ROOT / FILE), apply_directives=False)
         for law in VANILLA:
+            weight = ours.data[law][1]["ai_enact_weight_modifier"][1]
+            self.assertEqual(weight.pop("add"), ("=", "te_ai_union_bonus_law_weight"), law)
             self.assertEqual(ours.data[law], snapshot[law], law)
         self.assertEqual([law for law, body in snapshot.items() if "'lawgroup_migration'" in str(body)], list(VANILLA))
 
