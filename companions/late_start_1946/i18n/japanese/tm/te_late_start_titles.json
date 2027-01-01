@@ -1,0 +1,70 @@
+{
+ "RULER_TITLE_TE_LATE_START_ADMINISTRATOR": {
+  "en": "Administrator",
+  "ja": "行政長官"
+ },
+ "RULER_TITLE_TE_LATE_START_CROWN_PRINCESS": {
+  "en": "Crown Princess",
+  "ja": "王太女"
+ },
+ "RULER_TITLE_TE_LATE_START_DEPUTY": {
+  "en": "Deputy Prime Minister",
+  "ja": "副首相"
+ },
+ "RULER_TITLE_TE_LATE_START_DESIGNATE": {
+  "en": "Governor-General Designate",
+  "ja": "次期総督"
+ },
+ "RULER_TITLE_TE_LATE_START_GOVERNOR_DESIGNATE": {
+  "en": "Governor Designate",
+  "ja": "次期総督"
+ },
+ "RULER_TITLE_TE_LATE_START_HIGH_COMMISSIONER": {
+  "en": "High Commissioner",
+  "ja": "高等弁務官"
+ },
+ "RULER_TITLE_TE_LATE_START_LIEUTENANT": {
+  "en": "Lieutenant of the Realm",
+  "ja": "王国代理官"
+ },
+ "gov_te_late_start_emirate_desc": {
+  "en": "This is a [concept_government_type] where the power rests mainly with the [Concept('concept_ruler','$RULER_TITLE_EMIR|q$')], under the protection of a greater power.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "ja": "大国の保護の下、権力が主として[Concept('concept_ruler','$RULER_TITLE_EMIR|q$')]に属する[concept_government_type]です。\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_international_zone": {
+  "en": "International Zone",
+  "ja": "国際管理地域"
+ },
+ "gov_te_late_start_international_zone_desc": {
+  "en": "This is a [concept_government_type] set up by treaty. An [Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_ADMINISTRATOR|q$')] runs it for the powers that signed.\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "ja": "条約によって設けられた[concept_government_type]です。[Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_ADMINISTRATOR|q$')]が、調印した諸国のためにこれを運営します。\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_lieutenancy": {
+  "en": "Lieutenancy",
+  "ja": "王国代理府"
+ },
+ "gov_te_late_start_lieutenancy_desc": {
+  "en": "This is a [concept_government_type] where a [Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_LIEUTENANT|q$')] holds the powers of a king who has withdrawn, while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "ja": "[Concept('concept_ruler','$RULER_TITLE_TE_LATE_START_LIEUTENANT|q$')]が退いた国王の権限を預かり、[Concept('concept_votes','$concept_voting|q$')]と憲法が[Concept('concept_law','$concept_laws|q$')]を定める[concept_government_type]です。\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_premiership_desc": {
+  "en": "This is a [concept_government_type] with a monarch in name, or a throne left empty. The [concept_country] is led by its [Concept('concept_ruler','$RULER_TITLE_PRIME_MINISTER|q$')], while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "ja": "君主が名ばかりか、玉座が空いたままの[concept_government_type]です。[concept_country]は[Concept('concept_ruler','$RULER_TITLE_PRIME_MINISTER|q$')]が率い、[Concept('concept_votes','$concept_voting|q$')]と憲法が[Concept('concept_law','$concept_laws|q$')]を定めます。\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_realm": {
+  "en": "Commonwealth Realm",
+  "ja": "英連邦王国"
+ },
+ "gov_te_late_start_realm_desc": {
+  "en": "This is a [concept_government_type] that shares its monarch with Great Britain. A [Concept('concept_ruler','$RULER_TITLE_GOVERNOR_GENERAL|q$')] stands in for the monarch as [concept_head_of_state], while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "ja": "イギリスと君主を共有する[concept_government_type]です。[Concept('concept_ruler','$RULER_TITLE_GOVERNOR_GENERAL|q$')]が君主に代わって[concept_head_of_state]を務め、[Concept('concept_votes','$concept_voting|q$')]と憲法が[Concept('concept_law','$concept_laws|q$')]を定めます。\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_late_start_self_governing_colony": {
+  "en": "Self-Governing Colony",
+  "ja": "自治植民地"
+ },
+ "gov_te_late_start_self_governing_colony_desc": {
+  "en": "This is a [concept_government_type] that runs its own affairs under the British Crown. A [Concept('concept_ruler','$RULER_TITLE_GOVERNOR|q$')] sent from London is the [concept_head_of_state], while [Concept('concept_votes','$concept_voting|q$')] and a constitution dictate the [Concept('concept_law','$concept_laws|q$')].\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
+  "ja": "イギリス王冠の下で自らの内政を行う[concept_government_type]です。ロンドンから派遣された[Concept('concept_ruler','$RULER_TITLE_GOVERNOR|q$')]が[concept_head_of_state]となり、[Concept('concept_votes','$concept_voting|q$')]と憲法が[Concept('concept_law','$concept_laws|q$')]を定めます。\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ }
+}
