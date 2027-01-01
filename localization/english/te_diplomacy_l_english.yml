@@ -197,6 +197,7 @@
  te_rec_ask_action_proposal_third_party_accepted_name:0 "Government Accepted"
  te_rec_ask_action_proposal_third_party_declined_desc:0 "[TARGET_COUNTRY.GetName] still refuses the government of [INITIATOR_COUNTRY.GetName]."
  te_rec_ask_action_proposal_third_party_declined_name:0 "Still Refused"
+ te_rec_need_no_subject_tt:0 "We are not a subject, and [SCOPE.sCountry('target_country').GetName] is not our subject"
  te_rec_refuse_action_pact_desc:0 "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] refuses the government of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]."
  te_seabed_administer_claims_pact_desc:0 "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] administers the seabed claims of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]"
  te_seabed_administer_subject_claimant_tt:0 "The subject has researched $abyssal_plain_mining$ and has a coastal state"
