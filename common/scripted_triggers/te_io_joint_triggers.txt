@@ -61,6 +61,16 @@ te_io_jp_full = {
 	has_variable = te_io_jpb
 	var:te_io_jpd >= var:te_io_jpb  # REVIEWED 2027-01-01 (tooltip_walk_new): the line above tests it
 }
+# Nobody paid this month, so no rate is set, but there is a bill and a host: the next month would set one. Scope: organization.
+te_io_jp_idle = {
+	te_io_is_joint = yes
+	te_io_jp_done = no
+	has_variable = te_io_jpr
+	var:te_io_jpr <= 0  # REVIEWED 2027-01-01 (tooltip_walk_new): the line above tests it
+	has_variable = te_io_jpb
+	te_io_jp_full = no
+	te_io_jp_hosted = yes
+}
 # The country would have research from the work: it has all that leads to its technology, and not that. Scope: country, with
 # scope:te_io_o.
 te_io_jp_learns = {
@@ -340,5 +350,6 @@ te_io_jp_seated = {
 	var:te_io_vo = {
 		has_variable_list = te_io_m
 		is_target_in_variable_list = { name = te_io_m target = scope:te_io_jpt }
+		NOT = { te_io_sits_under = { C = te_io_jpt } }
 	}
 }

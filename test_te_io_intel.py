@@ -112,6 +112,13 @@ class CovertTest(unittest.TestCase):
         self.assertLess(burned.index("te_io_si_watch = yes"), burned.index("te_io_part = yes"))
         self.assertEqual(code("events/covert_warfare_events.txt").count("te_io_si_burned_tt"), 2)
 
+    def test_every_pool_of_the_target_watches(self):
+        """Two pools, or two catches, each keep a watch of their own, which a revolution's winner takes over."""
+        burned = flat(block(EFFECTS, "te_io_si_burned"))
+        self.assertIn("every_in_list = { variable = te_io_in limit = { te_io_is_intel = yes } save_scope_as = te_io_o te_io_si_watch = yes", burned)
+        self.assertIn("name = te_io_si_al target = scope:te_io_si_w", block(TRIGGERS, "te_io_si_watched"))
+        self.assertIn("te_io_si_repair_after_civil_war = yes", code("common/on_actions/te_civil_war_on_actions.txt"))
+
     def test_the_shield_weighs_members_like_partners(self):
         body = block(SHIELD, "update_intel_sharing_defense")
         self.assertEqual(body.count("intel_shield_candidate = yes"), 2)
@@ -131,7 +138,7 @@ class WordsTest(unittest.TestCase):
         self.assertIn(f"loses #positive_value {number('te_io_si_find_loss'):g}#!", line)
         self.assertEqual(number("te_io_si_lent"), 0.5)
         self.assertEqual(number("te_io_si_guarded"), 0.5)
-        self.assertEqual(number("te_io_si_alert_days"), 730)
+        self.assertIn("target = scope:te_io_si_a days = 730 }", block(EFFECTS, "te_io_si_watch"))
         self.assertEqual(number("te_io_si_leak_days"), 730)
 
     def test_an_unfound_network_is_never_told(self):
