@@ -279,3 +279,6 @@
  notification_te_ls_note_north_plan_name:0 "The Works of North Korea"
  notification_te_ls_note_north_plan_desc:0 "The mines, mills, railroads and banks of North Korea belong to the state now, and a plan will set what they make."
  notification_te_ls_note_north_plan_tooltip:0 "#header $notification_te_ls_note_north_plan_name$#!\n$notification_te_ls_note_north_plan_desc$"
+ notification_te_ls_note_habsburg_name:0 "Hungary Sends for a Habsburg"
+ notification_te_ls_note_habsburg_desc:0 "Hungary has asked Otto von Habsburg to be its king. His family ruled part of our country until 1918."
+ notification_te_ls_note_habsburg_tooltip:0 "#header $notification_te_ls_note_habsburg_name$#!\n$notification_te_ls_note_habsburg_desc$"

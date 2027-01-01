@@ -31,7 +31,10 @@ te_late_start_british_governor = {
 # The events seat Nkrumah or Danquah, Tunku Abdul Rahman, Senanayake and Aung San: heads of government under a monarch who isn't shown
 te_late_start_led_by_premier = {
 	OR = {
-		c:HUN ?= this
+		AND = {
+			c:HUN ?= this
+			NOT = { has_variable = te_crown46_has_king }
+		}
 		c:GHA ?= this
 		c:MLY ?= this
 		c:CEY ?= this
@@ -90,6 +93,7 @@ te_late_start_led_by_president = {
 	OR = {
 		c:CZH ?= this
 		c:FIN ?= this
+		c:HUN ?= this
 		c:IDN ?= this
 		c:LEB ?= this
 		c:POL ?= this
