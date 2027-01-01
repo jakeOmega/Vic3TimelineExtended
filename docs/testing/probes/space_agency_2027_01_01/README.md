@@ -2,7 +2,14 @@
 
 **ORDER (coordinator, 02:43Z): 1. Before launching, 2. Build, 3. the launch without debug mode (the last section of this file), FIRST; report its result and the commit at once. 4. If it loaded: the game with the steps. If it hung: stop and report, no second launch.**
 
-The coordinator gave this thread its turn at 02:43Z. Nothing of this has run in a game. The offline checks pass.
+## Result (run 2027-01-01, commit bc7c944c, the laptop)
+Both launches loaded (61 and 59 s of silence after the game-rules line, 48.7 and 50.1 GB at most). Steps 1 to 11 ran and step 12 was skipped.
+- The members' parts added up to 1 every month, and the host was repaid what the others paid (51,830 a week of 100,062, later 92,759 of 178,311; self-check ratio 1.00). Nothing and double did what they say.
+- A member's program closed as it joined, its progress moved over, and nobody reported a loss. A launch-weather event of France's own program was still pending afterwards; it was left unanswered.
+- Suborbital flight, shared 0.473, 0.283 and 0.244, one modifier each. Britain left: France hosted within two days, and had the agency's progress two months later (50.83, then 51.55).
+- The page added no error line in half a minute. The button that opens the window wasn't pressed.
+- Found and mended: the notice of a milestone named another organization and left out the size of our part. The mended notice hasn't been seen.
+- The bill is read once a month, so while a new program hires it lags what the building costs (100,062 against 128,100), and agrees again at the next reading.
 
 ## Permission (for --permission and --owner-confirmed-busy)
 Jake's standing yes for short laptop checks (2026-12-23 22:43Z) and for the missing graphics reading there (2026-12-24 10:57Z). Conditions: no game open, nobody using the laptop.

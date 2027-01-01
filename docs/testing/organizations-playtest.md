@@ -170,7 +170,6 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     None at all means the AI weighs the cost too heavily: raise the 0 in `te_io_ai_move`'s `te_io_ai_expel`.
 69. Shared space agencies (2027-01-01), an AI game past Guided Missiles: `debug.log` has some `founded` of purpose 10 and, years later, `agency_milestone`. None founded: raise the 40 in `te_io_ai_found`.
     Nobody but great powers alone in the race: lower the 15 in `te_io_why_agency`.
-70. The host leaves or is annexed with a milestone half done: `agency_host` names another member, which has a Space Program the same month and the same progress within two (`sr_progress_<m>` against
+70. The host is annexed (leaving was seen 2027-01-01) with a milestone half done: `agency_host` names another member, which has a Space Program the same month and the same progress within two (`sr_progress_<m>` against
     `te_io_sap_<m>`). Progress back at 0: its entry opened after the copy was given, so give it again in `te_io_sa_count`.
-71. A member with a program of its own joins: the program is gone, its milestones' entries close with no report of a lost program, and no event of failure comes.
-72. A milestone: the members' parts of its reward (`te_io_saq_<m>`) add up to 1, and each has its modifier once, also a year later and after a revolution in one of them.
+71. A revolution in a member that has part of a milestone's reward (`te_io_saq_<m>`): the winner has its modifier once, with the same part.
