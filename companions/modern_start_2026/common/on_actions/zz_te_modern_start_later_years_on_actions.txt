@@ -1,8 +1,9 @@
 ﻿# The 2026 start after its first year: the lines other files print each month of 2026 go on once a quarter, so that a game of several years
-# can be read from debug.log. Nothing here changes the game
+# can be read from debug.log. And the cut in the draft of the opening wars ends with its war
 on_monthly_pulse = {
 	on_actions = {
 		te_modern_start_later_quarters
+		te_modern_start_draft_follows_war
 	}
 }
 
@@ -19,5 +20,14 @@ te_modern_start_later_quarters = {
 	}
 	effect = {
 		te_modern_start_log_later_quarter = yes
+	}
+}
+
+te_modern_start_draft_follows_war = {
+	effect = {
+		te_modern_start_draft_follows_one = { TAG = RUS ENEMY = UKR SHARE = 0.125 }
+		te_modern_start_draft_follows_one = { TAG = UKR ENEMY = RUS SHARE = 0.125 }
+		te_modern_start_draft_follows_one = { TAG = SUD ENEMY = RSF SHARE = 1 }
+		te_modern_start_draft_follows_one = { TAG = RSF ENEMY = SUD SHARE = 1 }
 	}
 }

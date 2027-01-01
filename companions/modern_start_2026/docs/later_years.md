@@ -1,0 +1,49 @@
+# After the first year
+
+What this start holds in place for a time, and when each hold ends. Worked out on January 1, 2027, from the script and the logs of test games 35 to
+37, all of which ended within a year. "Projected" is a straight line from one year's figures. Update the tables when a hold changes.
+
+## When holds end
+
+| Date | What ends | Where | How it ends |
+|---|---|---|---|
+| March 2026 to January 2028 | the AI's governments: +50 legitimacy and no change of coalition | `te_modern_start_settle_governments` | spread, each on its own day or at its election |
+| December 31, 2026 | the US treaty with Ukraine stops binding | `history/treaties/te_modern_start_treaties_aid.txt` | the AI may leave. In test game 29 it was still there in April 2027 |
+| December 31, 2027 | the other fourteen treaties with Ukraine, 475,500 a week | the same | together |
+| December 31, 2027 | Ukraine's 375 influence for them | `history/diplomacy/te_modern_start_aid_upkeep.txt` | at once, whether the treaties go or stay |
+| December 31, 2027 | extra defense in Sudan | `te_modern_start_static_front` | at once, for both sides |
+| December 31, 2027 | vanilla's death of an old party leader in an election campaign may come again | `election_leader_death_cooldown` | everywhere, but each only at a campaign |
+| January 1, 2028 | the AI's war support in the two opening wars, up to 20 a month | `te_modern_start_fronts_resolve` | at once |
+| January 1, 2028 | rebellions can't end for lack of anger | `te_modern_start_rebellions_keep` | the earliest end follows six quiet months later |
+| January 2028 | the EU takes no new members | `te_df_close_union` | each needs the members' votes |
+| January 2028 | five members of the EU wait with the euro | `te_modern_start_keep_own_money` | by their own support and inflation |
+| January 2028 | the nine keep their nuclear doctrine | the main mod's 24 months | reviewed twice a year |
+| February 1, 2028 | prime ministers put back | `te_modern_start_restore_rulers` | |
+| the end of its war | fewer men to draft in Russia, Ukraine and Sudan, and no General Mobilization | `te_modern_start_draft_follows_one` | with the war, whenever that is |
+| December 31, 2030 | the AI keeps obsolete ships | `OBSOLETE_SHIP_DISBAND_GRACE_DAYS` | all navies, by vanilla's limits at most 5 ships or 5% at a time |
+| December 31, 2030 | Germany's and Britain's influence for embargoes without a cause | `te_modern_start_sanctions` | at once |
+| January 1, 2031 | 23 currencies tied to the euro may leave it | `te_modern_start_money_treaties.txt` | together. Four others in February, the dollar's twenty on June 1 |
+| January 1, 2031 | the AI leaves federal and unitary laws alone | `zz_te_modern_start_law_weights.txt` | at once |
+| January 2031 | amendments of the start can't be repealed | `cooldown = 60` | each by vote |
+| January 1, 2036 | parties' groups, regional unions, new blocs, arsenals, threats over a war | `te_start_date_triggers.txt`, `te_modern_start_parties.txt`, forces values | see their own documents |
+| 2046 | national unions, irredentism, freeing empires, disarming | the same | |
+
+A war goal held since the start is full after about 100 weeks, in December 2027, so most of what ends at New Year 2028 bears on wars near their end.
+
+## What the first year points to
+
+Test game 37 unless named.
+
+- **Ukraine's credit.** It owed 75 of 92 million on January 1, 2027, with six weeks left on December 16. Its forces cost 3.8 million a week, 0.5 in February. Partners
+  paid about 1.5 million, as much as the rule lets them. In games 35 and 36 the same line runs out in August and late 2027.
+- **Russia's** runs out between April and August 2028 in all three games (projected).
+- **Small countries** run out one by one: about 19 in 2027 and 8 to 10 in each later year (projected). No wave.
+- **The financial cycle doesn't move together.** Changes in the 45 largest economies had a correlation of 0.015, and cycles spread from 49 to 51 in February to
+  25 to 68. Japan alone has a bubble, and may crash late in 2027 (projected with `scripts/analysis/banking_cycle_sim.py`, which leaves out contagion).
+- **People without work** rose from 2.6% to 4.4%, and peasants from 10% to 14% in the United States and 11% to 15% in Germany.
+
+## What to read
+
+`te_modern_start_log_later_quarter` prints the first year's monthly lines each January, April, July and October from April 2027 on, with
+`in_default` and `weak_government` lines for countries that can't pay or can't govern (legitimacy under 25). `draft free again` says that one of the two
+opening wars has ended for a country. Unplayed.

@@ -1,4 +1,4 @@
-"""companions/modern_start_2026: the log goes on after the first year, and nothing else does with it."""
+"""companions/modern_start_2026: the log goes on after the first year, and the cut in the draft ends with its war."""
 import re
 import unittest
 
@@ -28,9 +28,21 @@ class ModernStartLaterYearsTest(unittest.TestCase):
         self.assertIn("game_date < 2027.1.2", economy)
         self.assertIn("game_date >= 2027.1.15", self.pulse)
 
-    def test_it_changes_nothing_of_the_game(self):
+    def test_the_log_changes_nothing_of_the_game(self):
         for change in ("add_modifier", "add_treasury", "add_war_war_support", "set_variable", "trigger_event", "create_"):
-            self.assertNotIn(change, self.effects + self.pulse)
+            self.assertNotIn(change, self.effects.split("# No scope, each month.")[0] + self.pulse)
+
+    def test_the_draft_follows_each_war_with_its_own_share(self):
+        """Held on past its five years at the size the start gave it."""
+        setup = read(MOD / "common" / "scripted_effects" / "te_modern_start_forces.txt")
+        given = {tag: float(share or 1) for tag, share in re.findall(
+            r"c:(\w+) \?= \{\s+add_modifier = \{ name = te_modern_start_men_already_called(?: multiplier = ([\d.]+))? days = 1826 \}", setup)}
+        follows = {tag: (enemy, float(share)) for tag, enemy, share in re.findall(
+            r"te_modern_start_draft_follows_one = \{ TAG = (\w+) ENEMY = (\w+) SHARE = ([\d.]+) \}", self.pulse)}
+        self.assertEqual(4, len(given))
+        self.assertEqual(given, {tag: share for tag, (_, share) in follows.items()})
+        for tag, (enemy, _) in follows.items():
+            self.assertEqual(tag, follows[enemy][0])
 
     def test_the_front_line_is_the_first_years(self):
         lines = re.findall(r'debug_log = "TE_MODERN_START front \$TAG\$ \[[^\n]*', self.all)

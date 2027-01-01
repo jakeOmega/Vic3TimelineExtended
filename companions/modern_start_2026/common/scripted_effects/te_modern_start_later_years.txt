@@ -57,3 +57,50 @@ te_modern_start_log_later_front = {
 		}
 	}
 }
+
+# No scope, each month. te_modern_start_men_already_called stands for the men this war has drafted already, so it lasts as long as the
+# war: te_modern_start_forces_setup gives it for five years, and a peace before then left the country hardly able to call anybody up
+# for the next one, while a war still on in 2031 would have got the whole draft in one day. te_mob_spent, the bar on a General
+# Mobilization, goes the same way. SHARE: the multiplier of te_modern_start_forces_setup
+te_modern_start_draft_follows_one = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				has_modifier = te_modern_start_men_already_called
+				OR = {
+					NOT = { exists = c:$ENEMY$ }
+					NOT = { has_war_with = c:$ENEMY$ }
+				}
+			}
+		}
+		c:$TAG$ = {
+			remove_modifier = te_modern_start_men_already_called
+			if = {
+				limit = { has_variable = te_mob_spent }
+				remove_variable = te_mob_spent
+			}
+			debug_log = "TE_MODERN_START draft free again $TAG$ [TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	else_if = {
+		limit = {
+			game_date >= 2030.11.1
+			exists = c:$ENEMY$
+			c:$TAG$ ?= {
+				has_modifier = te_modern_start_men_already_called
+				has_war_with = c:$ENEMY$
+				NOT = { has_variable = te_modern_start_draft_held_on }
+			}
+		}
+		c:$TAG$ = {
+			set_variable = te_modern_start_draft_held_on
+			remove_modifier = te_modern_start_men_already_called
+			add_modifier = { name = te_modern_start_men_already_called multiplier = $SHARE$ }
+			if = {
+				limit = { has_variable = te_mob_spent }
+				set_variable = { name = te_mob_spent value = 1 }
+			}
+			debug_log = "TE_MODERN_START draft held on $TAG$ [TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
