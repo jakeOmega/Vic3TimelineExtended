@@ -7030,7 +7030,9 @@ The engine builds a copy of an effect that takes `$PARAM$`s for each set of argu
 while it does. In a 1946 game stuck on load (logs silent after the game-rules line, memory flat, cores busy), the
 thread loading scripted effects was spinning on a lock it already held: building `sr_bt_each_unit = { DO = engaged }`
 needed `sr_bt_engaged = { N = 1 }`, which needed `sr_bt_each_unit = { DO = add_engaged }`. One process was read.
-**Give the inner call an effect of its own**, the same body under another name (`sr_bt_each_foe_unit`). A name built from
+**Write the inner calls out where they stand**, as `sr_bt_engaged` and `sr_bt_loss` now do, or give them an effect of
+their own (a second dispatcher over the same family of names makes `script_argument_audit` lose track of both, so not
+that way for `sr_bt_$DO$`). A name built from
 a parameter (`sr_bt_$DO$`) hides such a loop from a text search. `scripts/analysis/template_reentry.py` follows each
 call with its arguments in place, and preflight's `template-reentry` fails on a loop.
 

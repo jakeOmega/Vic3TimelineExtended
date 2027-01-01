@@ -39,7 +39,7 @@ _DIRECTIVE = re.compile(r"^(?:TRY_)?(REPLACE|INJECT|REPLACE_OR_CREATE|INJECT_OR_
 FIX = (
     "An effect or trigger with parameters needs a copy of itself to build a copy of itself, and the game can hang on\n"
     "load over that (docs/guides/scripting_best_practices.md, \"An Effect or Trigger With Parameters Must Not Lead Back\n"
-    "to Itself\"). Give the inner call an effect of its own: a second copy under another name, or the calls written out."
+    "to Itself\"). Write the inner calls out where they stand, or give them an effect of their own under another name."
 )
 
 Call = tuple  # (name, arguments as a tuple of tokens)
