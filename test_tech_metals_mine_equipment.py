@@ -63,6 +63,17 @@ class TechMetalsEquipment(unittest.TestCase):
                 self.assertTrue(self.techs(pm), f"{pm} has no technology")
                 self.assertEqual(self.techs(pm), self.techs(twin))
 
+    def test_each_newer_pump_earns_more(self):
+        """The processing these mines buy must not send the AI back to an older pump."""
+        profits = [float(re.search(r"# Profit: ([-\d.]+)", self.mod_pms[pm])[1]) for pm in self.methods]
+        self.assertEqual(profits, sorted(profits))
+
+    def test_the_mines_buy_their_processing(self):
+        for pm in self.methods:
+            with self.subTest(pm=pm):
+                self.assertIn("goods_input_sulfur_add", self.mod_pms[pm])
+                self.assertIn("goods_input_fertilizer_add", self.mod_pms[pm])
+
 
 if __name__ == "__main__":
     unittest.main()

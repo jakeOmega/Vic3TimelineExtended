@@ -1,0 +1,280 @@
+﻿# The Council for Mutual Economic Assistance, January 1949, as one of the main mod's International Organizations
+# (docs/systems/mod_systems/organizations.md, "Organizations a Start Date Has"; docs/cold_war_method.md, "Trade in the bloc").
+# Global variables:
+#   te_ls_comecon_sent      Moscow has been asked
+#   te_ls_comecon_founded   it stands, or once did
+#   te_ls_comecon_new       its first two months
+#   te_ls_comecon_checked   the self-check is written
+# Country variables:
+#   te_ls_comecon_asked     Albania or East Germany has had its turn to join
+#   te_ls_comecon_deals     how many deals the influence handed back was last counted for
+
+# Any scope, monthly from January 1949
+te_ls_comecon_month = {
+	if = {
+		limit = {
+			game_date < 1950.1.1
+			NOT = { has_global_variable = te_ls_comecon_sent }
+			c:RUS ?= { te_ls_comecon_may_found = yes }
+		}
+		set_global_variable = te_ls_comecon_sent
+		c:RUS = { trigger_event = { id = te_ls_comecon.1 days = 6 popup = yes } }
+	}
+	if = {
+		limit = { has_global_variable = te_ls_comecon_founded }
+		te_ls_comecon_find = yes
+		if = {
+			limit = { exists = scope:te_io_o }
+			# Albania joined in February 1949, East Germany in September 1950
+			if = {
+				limit = { game_date >= 1949.2.1 }
+				te_ls_comecon_take_in = { TAG = ALB }
+			}
+			if = {
+				limit = { game_date >= 1950.9.1 }
+				te_ls_comecon_take_in = { TAG = GSV }
+			}
+			te_ls_comecon_let_go = yes
+			te_ls_comecon_sign = yes
+			if = {
+				limit = {
+					NOR = {
+						has_global_variable = te_ls_comecon_new
+						has_global_variable = te_ls_comecon_checked
+					}
+				}
+				set_global_variable = te_ls_comecon_checked
+				te_ls_comecon_check = yes
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_global_variable = te_ls_comecon_checked } }
+			set_global_variable = te_ls_comecon_checked
+			debug_log = "TE_SELF_CHECK BROKEN late_start_comecon (the organization was founded and is gone again within two months)"
+		}
+		# The next day, when the treaties of today can be counted
+		c:RUS ?= { trigger_event = { id = te_ls_comecon.3 days = 1 } }
+	}
+}
+
+# Any scope: the organization, if it stands, becomes scope:te_io_o
+te_ls_comecon_find = {
+	global_var:te_io_store ?= {
+		if = {
+			limit = { has_variable_list = te_io_all }
+			random_in_list = {
+				variable = te_io_all
+				limit = { var:te_io_nm ?= 908 }
+				save_scope_as = te_io_o
+			}
+		}
+	}
+}
+
+# Scope: the Soviet Union. A player among the members is asked by the main mod (te_io_events.1), as te_io_activate does for anyone it fits
+te_ls_comecon_found = {
+	te_io_store_make = yes
+	# What a player had picked on the founding page would add purposes to this one
+	te_io_var_forget = { N = te_io_pk_1 }
+	te_io_var_forget = { N = te_io_pk_2 }
+	te_io_var_forget = { N = te_io_pk_3 }
+	te_io_var_forget = { N = te_io_pk_4 }
+	set_variable = { name = te_io_pk value = 2 }	# trade
+	set_variable = { name = te_io_pb value = 6 }	# a named list
+	te_io_draft = yes
+	remove_variable = te_io_pk
+	remove_variable = te_io_pb
+	if = {
+		limit = { exists = scope:te_io_o }
+		scope:te_io_o = {
+			set_variable = { name = te_io_nm value = 908 }
+			set_variable = { name = te_io_em value = 2 }
+			set_variable = { name = te_io_sp value = 25 }	# a seat's influence, the same for Moscow and Tirana
+			set_variable = { name = te_io_hy value = 1966 }
+			# One vote each and nothing without everyone's, as its charter had it. The strength is 200%
+			set_variable = { name = te_io_u_1 value = 2 }
+			set_variable = { name = te_io_u_2 value = 3 }
+			set_variable = { name = te_io_u_3 value = 1 }
+			set_variable = { name = te_io_u_6 value = 2 }	# attacking a member costs the seat
+			set_variable = { name = te_io_u_7 value = 3 }	# leaving costs relations and infamy
+			set_variable = { name = te_io_u_8 value = 1 }
+			set_variable = { name = te_io_u_9 value = 3 }	# subjects too: East Germany
+			set_variable = { name = te_io_u_10 value = 1 }
+			set_variable = { name = te_io_u_11 value = 1 }
+			set_variable = { name = te_io_u_12 value = 1 }
+			set_variable = { name = te_io_u_14 value = 3 }	# so does an embargo on one
+			set_variable = { name = te_io_u_15 value = 1 }
+			add_to_variable_list = { name = te_io_l target = c:RUS }
+		}
+		every_country = {
+			limit = { te_ls_comecon_is_founder = yes }
+			te_ls_comecon_list = yes
+			if = {
+				limit = { is_ai = yes }
+				save_scope_as = te_io_c
+				te_io_join = yes
+			}
+		}
+		te_io_activate = yes
+		set_global_variable = te_ls_comecon_founded
+		set_global_variable = { name = te_ls_comecon_new value = yes days = 60 }
+		debug_log = "TE_LATE_START Comecon founded date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Country scope, with scope:te_io_o: it is one of those the organization is for
+te_ls_comecon_list = {
+	save_scope_as = te_ls_comecon_one
+	scope:te_io_o = {
+		add_to_variable_list = { name = te_io_l target = scope:te_ls_comecon_one }
+	}
+}
+
+# Any scope, with scope:te_io_o: a later member. It is held like the first ones; a player is asked
+te_ls_comecon_take_in = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				NOT = { has_variable = te_ls_comecon_asked }
+				te_ls_comecon_is_friend = yes
+				te_io_outsider = yes
+			}
+		}
+		c:$TAG$ = {
+			set_variable = te_ls_comecon_asked
+			te_ls_comecon_list = yes
+			if = {
+				limit = { is_ai = yes }
+				save_scope_as = te_io_c
+				te_io_join = yes
+				scope:te_io_o = {
+					add_to_variable_list = { name = te_io_fm target = scope:te_io_c }
+					te_io_count = yes
+				}
+				te_io_members_refresh = yes
+				debug_log = "TE_LATE_START Comecon takes in $TAG$ date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				scope:te_io_o.var:te_io_f ?= { save_scope_as = te_io_fo }
+				trigger_event = { id = te_io_events.1 popup = yes }
+			}
+		}
+	}
+}
+
+# Any scope, with scope:te_io_o: whoever has left Moscow's camp or its creed may leave the council too (te_io_held)
+te_ls_comecon_let_go = {
+	scope:te_io_o = {
+		if = {
+			limit = { has_variable_list = te_io_fm }
+			every_in_list = {
+				variable = te_io_fm
+				limit = {
+					NOT = { c:RUS ?= this }
+					te_ls_comecon_is_friend = no
+				}
+				add_to_temporary_list = te_ls_comecon_gone
+			}
+			every_in_list = {
+				list = te_ls_comecon_gone
+				save_scope_as = te_ls_comecon_one
+				scope:te_io_o = {
+					remove_list_variable = { name = te_io_fm target = scope:te_ls_comecon_one }
+				}
+			}
+		}
+	}
+}
+
+# Any scope, with scope:te_io_o: Moscow and each independent member favor each other's traders, for ten years. The members' cheaper
+# article (common/treaty_articles/133_members_deals.txt), which holds only between two that sit in one organization for trade. The seats
+# are written down the day after a country joins (te_io_events.4), so this waits for the next month
+te_ls_comecon_sign = {
+	if = {
+		limit = { c:RUS ?= { is_country_alive = yes } }
+		scope:te_io_o = {
+			every_in_list = {
+				variable = te_io_m
+				limit = { te_ls_comecon_may_sign = yes }
+				save_scope_as = te_ls_comecon_one
+				create_treaty = {
+					name = te_ls_comecon_treaty
+					first_country = c:RUS
+					second_country = scope:te_ls_comecon_one
+					is_draft = no
+					binding_period = { years = 10 }
+					articles_to_create = {
+						{ article = te_favored_nation source_country = c:RUS target_country = scope:te_ls_comecon_one }
+						{ article = te_favored_nation source_country = scope:te_ls_comecon_one target_country = c:RUS }
+					}
+				}
+				set_variable = te_ls_comecon_signed
+				debug_log = "TE_LATE_START Comecon deal with [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}
+
+# Any scope: the deals' price in influence, handed back to both sides while they stand
+te_ls_comecon_hand_back = {
+	every_country = {
+		limit = {
+			OR = {
+				c:RUS ?= this
+				has_variable = te_ls_comecon_signed
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = te_ls_comecon_deals } }
+			set_variable = { name = te_ls_comecon_deals value = 0 }
+		}
+		if = {
+			limit = {
+				NOT = { var:te_ls_comecon_deals = te_ls_comecon_deals_now }
+			}
+			set_variable = { name = te_ls_comecon_deals value = te_ls_comecon_deals_now }
+			if = {
+				limit = { has_modifier = te_ls_comecon_influence }
+				remove_modifier = te_ls_comecon_influence
+			}
+			if = {
+				limit = { var:te_ls_comecon_deals > 0 }
+				add_modifier = {
+					name = te_ls_comecon_influence
+					multiplier = var:te_ls_comecon_deals
+				}
+			}
+		}
+	}
+}
+
+# Any scope, with scope:te_io_o, two to three months after the founding (docs/testing/late-start-1946-playtest.md)
+te_ls_comecon_check = {
+	c:RUS ?= {
+		set_variable = {
+			name = te_ls_comecon_seats
+			value = { value = scope:te_io_o.var:te_io_n }
+		}
+		set_variable = { name = te_ls_comecon_left value = influence }
+		if = {
+			limit = {
+				var:te_ls_comecon_seats >= 3
+				te_ls_comecon_deals_now >= 2
+				has_modifier = te_io_mod_trd
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_comecon members=[THIS.Var('te_ls_comecon_seats').GetValue|0] deals=[THIS.ScriptValue('te_ls_comecon_deals_now')|0] trade bonus=[THIS.Var('te_io_v_trd').GetValue|1] Soviet influence left=[THIS.Var('te_ls_comecon_left').GetValue|0]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_comecon members=[THIS.Var('te_ls_comecon_seats').GetValue|0] deals=[THIS.ScriptValue('te_ls_comecon_deals_now')|0] trade bonus=[THIS.Var('te_io_v_trd').GetValue|1] Soviet influence left=[THIS.Var('te_ls_comecon_left').GetValue|0]"
+		}
+		remove_variable = te_ls_comecon_seats
+		remove_variable = te_ls_comecon_left
+	}
+	scope:te_io_o = {
+		every_in_list = {
+			variable = te_io_m
+			limit = { influence < 0 }
+			debug_log = "TE_LATE_START Comecon member short of influence: [THIS.GetCountry.GetTagName]"
+		}
+	}
+}
