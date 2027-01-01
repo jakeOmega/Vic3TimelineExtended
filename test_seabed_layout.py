@@ -88,6 +88,10 @@ class SeabedWidthTest(_Budget, unittest.TestCase):
             with self.subTest(policy=i):
                 self.assertIn(f'text = "te_seabed_policy_short_{i}"', self.gui)
                 self.fits(f"te_seabed_policy_short_{i}", cell)
+                # the policy in force: the button hides and its pressed stand-in shows
+                test = f"EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_policy_value'), '(CFixedPoint){i}' )"
+                self.assertEqual(self.gui.count(f'visible = "[Not( {test} )]"'), 1)
+                self.assertEqual(self.gui.count(f'visible = "[{test}]"'), 1)
 
     def test_overview_cells(self):
         cell = _type_body(self.gui, "te_seabed_ov_cell")
@@ -183,7 +187,8 @@ class SeabedPanelTest(unittest.TestCase):
     def test_every_basin_lists_its_claimants(self):
         """Audit SEA-3's later step: each basin's rivals are one datamodel of
         the player's list of capitals, each item reading its own basin's
-        figures through State.GetCountry, then our own row; no fixed seats."""
+        figures through State.GetCountry; no fixed seats. Our own row, with its
+        button, comes before the list, which can grow to 40 rows (rule 6)."""
         row = _type_body(self.gui, "te_seabed_rival_row")
         self.assertIn('datacontext = "[State.GetCountry]"', row)
         self.assertNotIn("ScriptedGui", row)
@@ -192,12 +197,14 @@ class SeabedPanelTest(unittest.TestCase):
         for b in BASINS:
             with self.subTest(basin=b):
                 at = self.gui.index(f"datamodel = \"[GetPlayer.MakeScope.GetList('te_seabed_rk_list_{b}')]\"")
-                item = self.gui[at:self.gui.index("te_seabed_rival_us = {", at)]
+                item = "item = " + _block_from(self.gui, self.gui.index("item = {", at) + len("item = "))
                 self.assertRegex(item, r'item = \{\s*te_seabed_rival_row = \{\s*datacontext = "\[Scope\.GetState\]"')
                 for value in (f"te_seabed_held_disp_{b}", f"te_seabed_unbuilt_disp_{b}", f"te_seabed_weight_pct_disp_{b}"):
                     self.assertIn(f"State.GetCountry.MakeScope.ScriptValue('{value}')", item)
                 self.assertEqual(set(re.findall(r"_disp_(\w+?)'", item)), {b})
-                self.assertLess(self.gui.rindex("te_seabed_rival_head = {}", 0, at), at)
+                us = self.gui.index("te_seabed_rival_us = {", self.gui.rindex("te_seabed_rival_head = {}", 0, at))
+                self.assertLess(us, at)
+                self.assertIn(f"te_seabed_us_shown_{b}", self.gui[us:at])
         self.assertEqual(self.gui.count("te_seabed_rival_row = {"), len(BASINS))
 
     def test_rivals_collapse_flags_are_open_named(self):

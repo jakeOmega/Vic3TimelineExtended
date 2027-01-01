@@ -116,10 +116,12 @@ types te_seabed_widget_types
 				alpha = 0.3
 			}
 
-			icon = {
-				size = { 44 44 }
-				parentanchor = center
-				block "icon" {}
+			block "icons" {
+				icon = {
+					size = { 44 44 }
+					parentanchor = center
+					block "icon" {}
+				}
 			}
 		}
 		textbox = {
@@ -197,7 +199,7 @@ types te_seabed_widget_types
 
 	### ----------------------------------------------------------------------
 	### The Ocean Basins table: Basin (chevron 20 + 2 + name 82), Free, Pool
-	### (the stacked bar), Weight and +1 licence. 104 + 64 + 144 + 72 + 96 = 480.
+	### (the stacked bar), Weight and the navy for one more licence. 104 + 64 + 144 + 64 + 104 = 480.
 	### ----------------------------------------------------------------------
 	type te_seabed_basin_head = flowcontainer {
 		direction = horizontal
@@ -231,8 +233,8 @@ types te_seabed_widget_types
 			text = "te_seabed_col_pool"
 		}
 		textbox = {
-			minimumsize = { 72 -1 }
-			max_width = 72
+			minimumsize = { 64 -1 }
+			max_width = 64
 			autoresize = yes
 			align = right|nobaseline
 			using = te_seabed_fontsize_row
@@ -240,8 +242,8 @@ types te_seabed_widget_types
 			text = "te_seabed_col_weight"
 		}
 		textbox = {
-			minimumsize = { 96 -1 }
-			max_width = 96
+			minimumsize = { 104 -1 }
+			max_width = 104
 			autoresize = yes
 			align = right|nobaseline
 			using = te_seabed_fontsize_row
@@ -289,16 +291,16 @@ types te_seabed_widget_types
 			block "basin_pool" {}
 		}
 		textbox = {
-			minimumsize = { 72 -1 }
-			max_width = 72
+			minimumsize = { 64 -1 }
+			max_width = 64
 			autoresize = yes
 			align = right|nobaseline
 			using = te_seabed_fontsize_row
 			block "basin_weight" {}
 		}
 		textbox = {
-			minimumsize = { 96 -1 }
-			max_width = 96
+			minimumsize = { 104 -1 }
+			max_width = 104
 			autoresize = yes
 			align = right|nobaseline
 			using = te_seabed_fontsize_row
@@ -511,7 +513,8 @@ types te_seabed_widget_types
 	}
 
 	### Our own row, with the basin's Relinquish or Claim Again in its last
-	### cell (rule 6: beside the item it acts on). The flag is the shown
+	### cell (rule 6: beside the item it acts on, and above the rivals, whose
+	### list can grow to 40 rows). The flag is the shown
 	### country's, Country, as the row's figures are.
 	type te_seabed_rival_us = flowcontainer {
 		direction = horizontal
@@ -631,8 +634,20 @@ types te_seabed_widget_types
 
 					te_seabed_ov_cell = {
 						tooltip = "te_seabed_ov_longhaul_tt"
-						blockoverride "icon" {
-							texture = "gfx/interface/icons/generic_icons/warning.dds"
+						### The warning only while a mine pays the long-haul penalty.
+						blockoverride "icons" {
+							icon = {
+								size = { 44 44 }
+								parentanchor = center
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_distant_total'), '(CFixedPoint)0' )]"
+								texture = "gfx/interface/icons/generic_icons/warning.dds"
+							}
+							icon = {
+								size = { 44 44 }
+								parentanchor = center
+								visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_distant_total'), '(CFixedPoint)0' ) )]"
+								texture = "gfx/interface/icons/topbar/convoys.dds"
+							}
 						}
 						blockoverride "caption" {
 							text = "te_seabed_ov_longhaul_cap"
@@ -673,12 +688,7 @@ types te_seabed_widget_types
 						}
 						blockoverride "fig" {
 							te_seabed_ov_fig = {
-								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_protected_disp'), '(CFixedPoint)0' )]"
 								text = "te_seabed_ov_claims_fig"
-							}
-							te_seabed_ov_fig = {
-								visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_protected_disp'), '(CFixedPoint)0' ) )]"
-								text = "te_seabed_ov_claims_fig_all"
 							}
 						}
 					}
@@ -776,7 +786,10 @@ types te_seabed_widget_types
 	### ----------------------------------------------------------------------
 	### The policy: one national choice, three short buttons centred under the
 	### heading (rule 6); the full name, factor, influence and the five-year lock
-	### on hover (rule 3). The buttons are all it holds, so the whole panel is
+	### on hover (rule 3). The policy in force is a pressed stand-in beside its
+	### button (te_pa_current_mark, gui/te_pa_widgets.gui: the button itself is
+	### disabled then, which grays it), its hover the overview's: what the policy
+	### does now and when it can change. The buttons are all it holds, so the whole panel is
 	### the player's own (te_own_country_only); the overview's Policy box shows
 	### another country's policy and its lock.
 	### ----------------------------------------------------------------------
@@ -798,8 +811,10 @@ types te_seabed_widget_types
 				spacing = 6
 				margin_top = 6
 				margin_bottom = 4
+				ignoreinvisible = yes
 
 				te_seabed_policy_button = {
+					visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_policy_value'), '(CFixedPoint)1' ) )]"
 					blockoverride "policy_context" {
 						datacontext = "[GetScriptedGui('te_seabed_policy_1_sgui')]"
 					}
@@ -807,7 +822,19 @@ types te_seabed_widget_types
 						text = "te_seabed_policy_short_1"
 					}
 				}
+				te_pa_current_mark = {
+					visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_policy_value'), '(CFixedPoint)1' )]"
+					tooltip = "te_seabed_ov_policy_tt"
+					blockoverride "mark_size" {
+						size = { 156 32 }
+					}
+					blockoverride "mark_text" {
+						max_width = 150
+						text = "te_seabed_policy_short_1"
+					}
+				}
 				te_seabed_policy_button = {
+					visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_policy_value'), '(CFixedPoint)2' ) )]"
 					blockoverride "policy_context" {
 						datacontext = "[GetScriptedGui('te_seabed_policy_2_sgui')]"
 					}
@@ -815,11 +842,34 @@ types te_seabed_widget_types
 						text = "te_seabed_policy_short_2"
 					}
 				}
+				te_pa_current_mark = {
+					visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_policy_value'), '(CFixedPoint)2' )]"
+					tooltip = "te_seabed_ov_policy_tt"
+					blockoverride "mark_size" {
+						size = { 156 32 }
+					}
+					blockoverride "mark_text" {
+						max_width = 150
+						text = "te_seabed_policy_short_2"
+					}
+				}
 				te_seabed_policy_button = {
+					visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_policy_value'), '(CFixedPoint)3' ) )]"
 					blockoverride "policy_context" {
 						datacontext = "[GetScriptedGui('te_seabed_policy_3_sgui')]"
 					}
 					blockoverride "policy_text" {
+						text = "te_seabed_policy_short_3"
+					}
+				}
+				te_pa_current_mark = {
+					visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_policy_value'), '(CFixedPoint)3' )]"
+					tooltip = "te_seabed_ov_policy_tt"
+					blockoverride "mark_size" {
+						size = { 156 32 }
+					}
+					blockoverride "mark_text" {
+						max_width = 150
 						text = "te_seabed_policy_short_3"
 					}
 				}
@@ -830,8 +880,8 @@ types te_seabed_widget_types
 	### ----------------------------------------------------------------------
 	### The basins: all five, always (rule 1: live, open). Each opens onto its
 	### claimants (collapsed by default, te_seabed_rivals_<basin>_open: five open
-	### lists would push the rest off the panel), our own row with Relinquish or
-	### Claim Again, and the claimants past six. The bar's legend under the table.
+	### lists would push the rest off the panel): our own row first, with
+	### Relinquish or Claim Again, then every rival. The bar's legend under the table.
 	### The claimants and the chevron that opens them are the player's own
 	### (te_own_country_only; the file's header says why).
 	### ----------------------------------------------------------------------
@@ -935,27 +985,6 @@ types te_seabed_widget_types
 					visible = "[GetVariableSystem.Exists('te_seabed_rivals_pacific_open')]"
 
 					te_seabed_rival_head = {}
-					flowcontainer = {
-						direction = vertical
-						ignoreinvisible = yes
-						spacing = 2
-						datamodel = "[GetPlayer.MakeScope.GetList('te_seabed_rk_list_pacific')]"
-
-						item = {
-							te_seabed_rival_row = {
-								datacontext = "[Scope.GetState]"
-								blockoverride "rival_mines" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_held_disp_pacific')|0]"
-								}
-								blockoverride "rival_claims" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_unbuilt_disp_pacific')|0]"
-								}
-								blockoverride "rival_weight" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_weight_pct_disp_pacific')|0]%"
-								}
-							}
-						}
-					}
 					te_seabed_rival_us = {
 						blockoverride "row_visible" {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_us_shown_pacific'), '(CFixedPoint)0' )]"
@@ -988,6 +1017,27 @@ types te_seabed_widget_types
 						}
 						blockoverride "us_weight" {
 							raw_text = "[Country.MakeScope.ScriptValue('te_seabed_weight_pct_disp_pacific')|0]%"
+						}
+					}
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+						datamodel = "[GetPlayer.MakeScope.GetList('te_seabed_rk_list_pacific')]"
+
+						item = {
+							te_seabed_rival_row = {
+								datacontext = "[Scope.GetState]"
+								blockoverride "rival_mines" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_held_disp_pacific')|0]"
+								}
+								blockoverride "rival_claims" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_unbuilt_disp_pacific')|0]"
+								}
+								blockoverride "rival_weight" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_weight_pct_disp_pacific')|0]%"
+								}
+							}
 						}
 					}
 				}
@@ -1059,27 +1109,6 @@ types te_seabed_widget_types
 					visible = "[GetVariableSystem.Exists('te_seabed_rivals_atlantic_open')]"
 
 					te_seabed_rival_head = {}
-					flowcontainer = {
-						direction = vertical
-						ignoreinvisible = yes
-						spacing = 2
-						datamodel = "[GetPlayer.MakeScope.GetList('te_seabed_rk_list_atlantic')]"
-
-						item = {
-							te_seabed_rival_row = {
-								datacontext = "[Scope.GetState]"
-								blockoverride "rival_mines" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_held_disp_atlantic')|0]"
-								}
-								blockoverride "rival_claims" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_unbuilt_disp_atlantic')|0]"
-								}
-								blockoverride "rival_weight" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_weight_pct_disp_atlantic')|0]%"
-								}
-							}
-						}
-					}
 					te_seabed_rival_us = {
 						blockoverride "row_visible" {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_us_shown_atlantic'), '(CFixedPoint)0' )]"
@@ -1112,6 +1141,27 @@ types te_seabed_widget_types
 						}
 						blockoverride "us_weight" {
 							raw_text = "[Country.MakeScope.ScriptValue('te_seabed_weight_pct_disp_atlantic')|0]%"
+						}
+					}
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+						datamodel = "[GetPlayer.MakeScope.GetList('te_seabed_rk_list_atlantic')]"
+
+						item = {
+							te_seabed_rival_row = {
+								datacontext = "[Scope.GetState]"
+								blockoverride "rival_mines" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_held_disp_atlantic')|0]"
+								}
+								blockoverride "rival_claims" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_unbuilt_disp_atlantic')|0]"
+								}
+								blockoverride "rival_weight" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_weight_pct_disp_atlantic')|0]%"
+								}
+							}
 						}
 					}
 				}
@@ -1183,27 +1233,6 @@ types te_seabed_widget_types
 					visible = "[GetVariableSystem.Exists('te_seabed_rivals_indian_open')]"
 
 					te_seabed_rival_head = {}
-					flowcontainer = {
-						direction = vertical
-						ignoreinvisible = yes
-						spacing = 2
-						datamodel = "[GetPlayer.MakeScope.GetList('te_seabed_rk_list_indian')]"
-
-						item = {
-							te_seabed_rival_row = {
-								datacontext = "[Scope.GetState]"
-								blockoverride "rival_mines" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_held_disp_indian')|0]"
-								}
-								blockoverride "rival_claims" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_unbuilt_disp_indian')|0]"
-								}
-								blockoverride "rival_weight" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_weight_pct_disp_indian')|0]%"
-								}
-							}
-						}
-					}
 					te_seabed_rival_us = {
 						blockoverride "row_visible" {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_us_shown_indian'), '(CFixedPoint)0' )]"
@@ -1236,6 +1265,27 @@ types te_seabed_widget_types
 						}
 						blockoverride "us_weight" {
 							raw_text = "[Country.MakeScope.ScriptValue('te_seabed_weight_pct_disp_indian')|0]%"
+						}
+					}
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+						datamodel = "[GetPlayer.MakeScope.GetList('te_seabed_rk_list_indian')]"
+
+						item = {
+							te_seabed_rival_row = {
+								datacontext = "[Scope.GetState]"
+								blockoverride "rival_mines" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_held_disp_indian')|0]"
+								}
+								blockoverride "rival_claims" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_unbuilt_disp_indian')|0]"
+								}
+								blockoverride "rival_weight" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_weight_pct_disp_indian')|0]%"
+								}
+							}
 						}
 					}
 				}
@@ -1307,27 +1357,6 @@ types te_seabed_widget_types
 					visible = "[GetVariableSystem.Exists('te_seabed_rivals_arctic_open')]"
 
 					te_seabed_rival_head = {}
-					flowcontainer = {
-						direction = vertical
-						ignoreinvisible = yes
-						spacing = 2
-						datamodel = "[GetPlayer.MakeScope.GetList('te_seabed_rk_list_arctic')]"
-
-						item = {
-							te_seabed_rival_row = {
-								datacontext = "[Scope.GetState]"
-								blockoverride "rival_mines" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_held_disp_arctic')|0]"
-								}
-								blockoverride "rival_claims" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_unbuilt_disp_arctic')|0]"
-								}
-								blockoverride "rival_weight" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_weight_pct_disp_arctic')|0]%"
-								}
-							}
-						}
-					}
 					te_seabed_rival_us = {
 						blockoverride "row_visible" {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_us_shown_arctic'), '(CFixedPoint)0' )]"
@@ -1360,6 +1389,27 @@ types te_seabed_widget_types
 						}
 						blockoverride "us_weight" {
 							raw_text = "[Country.MakeScope.ScriptValue('te_seabed_weight_pct_disp_arctic')|0]%"
+						}
+					}
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+						datamodel = "[GetPlayer.MakeScope.GetList('te_seabed_rk_list_arctic')]"
+
+						item = {
+							te_seabed_rival_row = {
+								datacontext = "[Scope.GetState]"
+								blockoverride "rival_mines" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_held_disp_arctic')|0]"
+								}
+								blockoverride "rival_claims" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_unbuilt_disp_arctic')|0]"
+								}
+								blockoverride "rival_weight" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_weight_pct_disp_arctic')|0]%"
+								}
+							}
 						}
 					}
 				}
@@ -1431,27 +1481,6 @@ types te_seabed_widget_types
 					visible = "[GetVariableSystem.Exists('te_seabed_rivals_southern_open')]"
 
 					te_seabed_rival_head = {}
-					flowcontainer = {
-						direction = vertical
-						ignoreinvisible = yes
-						spacing = 2
-						datamodel = "[GetPlayer.MakeScope.GetList('te_seabed_rk_list_southern')]"
-
-						item = {
-							te_seabed_rival_row = {
-								datacontext = "[Scope.GetState]"
-								blockoverride "rival_mines" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_held_disp_southern')|0]"
-								}
-								blockoverride "rival_claims" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_unbuilt_disp_southern')|0]"
-								}
-								blockoverride "rival_weight" {
-									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_weight_pct_disp_southern')|0]%"
-								}
-							}
-						}
-					}
 					te_seabed_rival_us = {
 						blockoverride "row_visible" {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_us_shown_southern'), '(CFixedPoint)0' )]"
@@ -1484,6 +1513,27 @@ types te_seabed_widget_types
 						}
 						blockoverride "us_weight" {
 							raw_text = "[Country.MakeScope.ScriptValue('te_seabed_weight_pct_disp_southern')|0]%"
+						}
+					}
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+						datamodel = "[GetPlayer.MakeScope.GetList('te_seabed_rk_list_southern')]"
+
+						item = {
+							te_seabed_rival_row = {
+								datacontext = "[Scope.GetState]"
+								blockoverride "rival_mines" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_held_disp_southern')|0]"
+								}
+								blockoverride "rival_claims" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_unbuilt_disp_southern')|0]"
+								}
+								blockoverride "rival_weight" {
+									raw_text = "[State.GetCountry.MakeScope.ScriptValue('te_seabed_weight_pct_disp_southern')|0]%"
+								}
+							}
 						}
 					}
 				}
