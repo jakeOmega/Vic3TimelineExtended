@@ -211,7 +211,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_URGA count = 2 }
 			save_scope_as = te_modern_start_MGL_9
 		}
-		create_character = { template = te_modern_start_MGL_sunreviin_ganbyamba save_scope_as = te_modern_start_MGL_9_commander }
+		create_character = { template = te_modern_start_MGL_ganbyamba_sunreviin save_scope_as = te_modern_start_MGL_9_commander }
 		scope:te_modern_start_MGL_9_commander = { transfer_to_formation = scope:te_modern_start_MGL_9 }
 	}
 	c:CHI ?= {
