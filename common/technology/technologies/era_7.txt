@@ -222,6 +222,9 @@ guided_missiles = {
 		ship_hull_damage_mult = 0.05
 		ship_battle_against_ship_type_nuclear_supercarrier_accuracy_mult = 0.20
 		country_aggressor_diplomatic_play_escalation_weekly_add = 0.5
+		# Drafted men serve as infantry from here on, under every army law (owner, 2027-01-01). To apply it in all years, move
+		# this line to the army laws' modifiers. docs/systems/mod_systems/war.md, "Infantry Draft".
+		country_can_only_conscript_peasants_bool = yes
 	}
 
 	ai_weight = {
