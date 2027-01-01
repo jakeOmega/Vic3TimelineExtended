@@ -1,0 +1,26 @@
+﻿# Which of the wonders that any country may build stand somewhere, for te_wonder_not_elsewhere (wonder_triggers.txt), which keeps
+# them off every other country's list. As the campaign opens, for a start that has them built, and each month.
+# Scope: none (any_state has to walk the world, not one owner's states).
+te_wonders_mark_standing = {
+	te_wonder_mark_standing = { BUILDING_TYPE = building_wonder_large_hadron_collider }
+	te_wonder_mark_standing = { BUILDING_TYPE = building_wonder_international_space_station }
+	te_wonder_mark_standing = { BUILDING_TYPE = building_wonder_iter }
+	te_wonder_mark_standing = { BUILDING_TYPE = building_wonder_svalbard_seed_vault }
+	te_wonder_mark_standing = { BUILDING_TYPE = building_wonder_ligo }
+	te_wonder_mark_standing = { BUILDING_TYPE = building_wonder_peace_palace }
+	te_wonder_mark_standing = { BUILDING_TYPE = building_wonder_palais_des_nations }
+}
+
+# The mark goes again with the building, so that a lost wonder can be rebuilt.
+te_wonder_mark_standing = {
+	if = {
+		limit = {
+			any_state = { has_building = $BUILDING_TYPE$ }
+		}
+		set_global_variable = te_stands_$BUILDING_TYPE$
+	}
+	else_if = {
+		limit = { has_global_variable = te_stands_$BUILDING_TYPE$ }
+		remove_global_variable = te_stands_$BUILDING_TYPE$
+	}
+}

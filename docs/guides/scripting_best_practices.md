@@ -3044,7 +3044,7 @@ Script values (`common/script_values/`) evaluate mathematical expressions with t
 - `sr_has_space_program`, `sr_has_running_milestone`
 
 **`wonder_triggers.txt`** — Wonder building checks:
-- `state_is_in_recognized_continent`, `continent_has_no_building_of_type`, `building_unique_per_owner_potential`
+- `state_is_in_recognized_continent`, `continent_has_no_building_of_type`, `building_unique_per_owner_potential`, `te_wonder_not_elsewhere`
 
 **`combined_arms_triggers.txt`** — Combat unit classification:
 - `combat_unit_is_infantry_group`, `combat_unit_is_artillery_group`, `combat_unit_is_cavalry_group`, etc.
