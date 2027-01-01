@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 class BudgetHarness:
-    def __init__(self, *, levels=None, production=2800, usage=1400, administration=39000, civil=50000, total=70000, private_construction=0, charges=None, military_fields=None, military_buildings=(), space_program=0, air_bases=0):
+    def __init__(self, *, levels=None, production=2800, usage=1400, administration=39000, civil=50000, total=70000, private_construction=0, charges=None, military_fields=None, military_buildings=(), space_program=0, air_bases=0, seat=0, seat_goods=None):
         parser = ParadoxFileParser()
         self.values = {}
         for name in ("te_budget_values.txt", "te_budget_generated_values.txt"):
@@ -48,12 +48,17 @@ class BudgetHarness:
             self.buildings.append(("building_space_program", -Decimal(space_program)))
         if air_bases:
             self.buildings.append(("building_air_base", -Decimal(air_bases)))
+        # The building's deficit, and what each purchase is estimated at (seat_goods).
+        self.scopes["seat_actual"] = Decimal(seat)
+        for name, *_ in gen.SEAT_PURCHASES:
+            self.scopes[f"seat_{name}_actual"] = Decimal((seat_goods or {}).get(name, 0))
         # A state holds at most one building of a type; here each building
         # stands in a state of its own, which is what `b:<type>` reads.
         self.states = [{key: profit} for key, profit in self.buildings]
         self.scopes["administration_actual"] = self("administration_actual")
         self.scopes["space_program_actual"] = self("space_program_actual")
         self.scopes["air_base_actual"] = self("air_base_actual")
+        self.scopes["seat_scale"] = self("seat_scale")
         self.scopes["institution_levels"] = self("institution_levels")
         self.scopes["institution_pool"] = self("institution_pool")
         for branch in ("army", "navy"):
@@ -158,7 +163,7 @@ class BudgetAllocationTests(unittest.TestCase):
         # must guard it with `exists` and read 0, not an unset scope.
         h = BudgetHarness()
         h.scopes = {}
-        for name in ("administration_cost", "space_program_cost", "air_base_cost", "institution_pool"):
+        for name in ("administration_cost", "space_program_cost", "air_base_cost", "institution_pool", "seat_scale", "seat_art_cost"):
             with self.subTest(name=name):
                 self.assertEqual(h(name), 0)
 
@@ -274,6 +279,25 @@ class BudgetAllocationTests(unittest.TestCase):
         self.assertEqual(h("space_program_cost"), 1500)
         self.assertEqual(h("air_base_cost"), 500)
         self.assertEqual(h("expense_civil"), 0)
+
+    def test_the_seats_purchases_move_to_the_rows_of_the_systems_they_serve(self):
+        """Owner, 2027-01-01. Civil getters cover administration 39000, a university 11000 and the Seat's 10000,
+        of which 9500 is goods: its wages stay in Other Civil Buildings."""
+        goods = {"deterrent": 4000, "program": 1000, "art": 500, "event": 1500, "shelters": 300, "station": 700,
+                 "launches": 600, "haze": 900}
+        h = BudgetHarness(civil=60000, total=62000, seat=10000, seat_goods=goods,
+                          charges={"additional": 2000, "nuclear": 1500, "climate": 200})
+        for key, value in (("nuclear", 6500), ("culture", 2000), ("nuclear_taboo", 300), ("space", 1300),
+                           ("climate", 1100), ("civil", 11500), ("additional", 300), ("other", 0)):
+            self.assertEqual(h("expense_" + key), value, key)
+        self.assertEqual(sum(h("expense_" + key) for key, _ in gen.categories("expense")), 62000)
+
+    def test_the_seats_rows_never_take_more_than_it_cost_or_civil_holds(self):
+        goods = {"deterrent": 6000, "art": 2000}
+        h = BudgetHarness(civil=54000, total=54000, seat=4000, seat_goods=goods)
+        self.assertEqual((h("expense_nuclear"), h("expense_culture"), h("expense_civil")), (3000, 1000, 11000))
+        h = BudgetHarness(civil=41000, total=41000, seat=8000, seat_goods=goods)
+        self.assertEqual((h("expense_nuclear"), h("expense_culture"), h("expense_civil")), (1500, 500, 0))
 
     def test_no_space_program_leaves_space_race_to_its_charges(self):
         h = BudgetHarness(civil=50000, total=50300, charges={"additional": 300, "space": 300})
@@ -770,6 +794,39 @@ class BuildingLookupTest(unittest.TestCase):
         self.assertEqual(h("navy_support_actual"), 600)
         self.assertEqual(h("army_support_actual"), 50)
         self.assertEqual(h("space_program_actual"), 0)
+
+
+class SeatOfGovernmentTest(unittest.TestCase):
+    """SEAT_PURCHASES restates what the building's method and purchase modifiers buy; hold the two together."""
+
+    MODIFIERS = {
+        "art": ("te_seat_art_purchase",), "event": ("te_seat_event_purchase", "te_seat_event_art_purchase"),
+        "deterrent": ("te_seat_nuclear_purchase",),
+        "program": ("te_seat_program_purchase", "te_seat_program_steel_purchase"),
+        "shelters": ("te_seat_shelter_purchase",), "station": ("te_seat_station_purchase",),
+        "launches": ("te_seat_launch_purchase",), "haze": ("te_seat_haze_purchase", "te_seat_haze_fuel_purchase"),
+    }
+
+    def test_a_sets_goods_are_what_its_modifiers_buy(self):
+        method = (ROOT / "common/production_methods/te_seat_of_government_pms.txt").read_text(encoding="utf-8-sig")
+        lines = {g: float(n) for g, n in re.findall(r"^\s*goods_input_(\w+)_add = ([\d.]+)", method, re.M)}
+        text = (ROOT / "common/static_modifiers/extra_modifiers.txt").read_text(encoding="utf-8-sig")
+        purchases = set(re.findall(r"^(te_seat_\w+_purchase) = \{", text, re.M))
+        self.assertEqual(purchases, {m for names in self.MODIFIERS.values() for m in names},
+                         "a new purchase needs a SEAT_PURCHASES line, or the Breakdown leaves it in Other Civil Buildings")
+        self.assertEqual({name for name, *_ in gen.SEAT_PURCHASES}, set(self.MODIFIERS))
+        for name, row, _, variable, goods in gen.SEAT_PURCHASES:
+            with self.subTest(name=name):
+                bought = {}
+                for modifier in self.MODIFIERS[name]:
+                    body = re.search(rf"^{modifier} = \{{(.*?)^\}}", text, re.M | re.S).group(1)
+                    for good, factor in re.findall(r"goods_input_(\w+)_mult = ([\d.]+)", body):
+                        bought[good] = bought.get(good, 0) + lines[good] * float(factor)
+                self.assertEqual(bought, {g: float(n) for g, n in goods.items()})
+                self.assertIn(row, gen.SOURCES["expense"])
+                effects = (ROOT / "common/scripted_effects/te_seat_of_government_effects.txt").read_text(encoding="utf-8-sig")
+                self.assertRegex(effects, rf"set_variable = \{{ name = {variable} value = (?!yes)\w+ \}}")
+                self.assertIn(f"remove_variable = {variable}\n", effects)
 
 
 LAYOUT = ROOT / "gui/te_budget_breakdown.gui"

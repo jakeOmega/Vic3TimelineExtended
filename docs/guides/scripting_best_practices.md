@@ -3044,7 +3044,7 @@ Script values (`common/script_values/`) evaluate mathematical expressions with t
 - `sr_has_space_program`, `sr_has_running_milestone`
 
 **`wonder_triggers.txt`** — Wonder building checks:
-- `state_is_in_recognized_continent`, `continent_has_no_building_of_type`, `building_unique_per_owner_potential`
+- `state_is_in_recognized_continent`, `continent_has_no_building_of_type`, `building_unique_per_owner_potential`, `te_wonder_not_elsewhere`
 
 **`combined_arms_triggers.txt`** — Combat unit classification:
 - `combat_unit_is_infantry_group`, `combat_unit_is_artillery_group`, `combat_unit_is_cavalry_group`, etc.
@@ -7424,11 +7424,13 @@ him needs `set_character_immortal = yes`, as vanilla's history files give Franci
 his day lives 30 to 180 days more (`GUARANTEED_SURVIVABILITY_DAYS_*`). Stalin died in March 1950 in a 1946 test game this way. The 1946
 start keeps everyone born by 1892 this way until the year they really died (`te_late_start_lives_on`).
 
-## `country_cannot_join_power_bloc_bool` Does Nothing: `country_leverage_resistance_add` Keeps a Country Out of Blocs
+## Keep a Country Out of Blocs With Both `country_cannot_join_power_bloc_bool` and `country_leverage_resistance_add`
 
-Nothing in vanilla or the mod reads the bool (1.15.3); it only tells the player. Joining, being invited and the treaty article all ask for
+Vanilla never reads the bool (1.15.3), so for an ordinary bloc it only tells the player. Joining, being invited and the treaty article all ask for
 leverage, so a large `country_leverage_resistance_add` (1,000 in the 1946 start's `te_ecw_four_powers`) does the work. Script that puts a
-country in a bloc doesn't ask for leverage and still can. Found on 2026-12-27; not yet watched in a game.
+country in a bloc doesn't ask for leverage and still can. A Diplomatic Framework asks for no leverage and reads the bool (`te_df_may_enter`). Don't test
+`modifier:country_leverage_resistance_add` for it: every country has 250, 500, 750 or 1,000 by rank and 25 for each million people, so
+"under 500" shut out every minor power and above (2026-12-31).
 
 ## A Define the Engine Refuses Takes What Follows in Its Block With It
 

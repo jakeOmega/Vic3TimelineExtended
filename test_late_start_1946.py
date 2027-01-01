@@ -46,7 +46,7 @@ BY_HAND = (
     "localization/english/te_ecw_l_english.yml",
     "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml", "localization/english/te_ls_notes_l_english.yml",
     "localization/english/te_ls_told_l_english.yml", "localization/english/te_ls_canada_l_english.yml",
-    "localization/english/te_ls_comecon_l_english.yml",
+    "localization/english/te_ls_comecon_l_english.yml", "localization/english/te_ls_orgs_l_english.yml",
     "localization/english/te_ecw_quarrels_l_english.yml",
     "localization/english/te_ecw_fifties_l_english.yml",
     "common/character_templates/te_meaf46_characters.txt",
@@ -1281,7 +1281,10 @@ class FormationsTest(unittest.TestCase):
                 else:
                     self.assertEqual(["=", {"is_ai": ["=", "no"], "te_ai_may_found_unions": ["=", "yes"]}], candidate.pop("OR"))
                 if tag == "GER":
+                    self.assertEqual(["=", {"NOT": ["=", {"c:LUX": ["?=", "this"]}]}], mine.pop("potential"))
                     self.assertEqual(["=", {"has_modifier": ["=", "te_ls_occupation_statute"]}], candidate.pop("NOT"))
+                if tag == "ITA":
+                    self.assertEqual(["?=", "this"], mine["potential"][1]["NOR"][1].pop("c:TRE"))
                 self.assertEqual(theirs, mine)
 
 

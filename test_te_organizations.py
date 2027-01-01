@@ -235,7 +235,7 @@ class WordsTest(unittest.TestCase):
         world's standards, 10 in general. From 901
         on, the names of real organizations, which only a companion mod's start gives."""
         want = {100 * k + rg for k in PURPOSES for rg in PLACES} | {100 * k + 10 for k in PURPOSES}
-        want |= {306, 307, 308, 409, 501, *range(601, 606), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110} | set(range(901, 909)) | {1000}
+        want |= {306, 307, 308, 409, 501, *range(601, 606), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110} | set(range(901, 909)) | {911, 912, 1000}
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
 
@@ -258,7 +258,7 @@ class WordsTest(unittest.TestCase):
         sent = set(re.findall(r"MSG = (te_io_msg_\w+)", EFFECTS)) | {"te_io_msg_concordat"}  # te_io_church_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("lapsed", "won_over", "cause_won")}  # te_io_league_effects.txt
         sent |= {"te_io_msg_appeal", "te_io_msg_host"}  # te_io_relief_effects.txt
-        sent |= {f"te_io_msg_work_{name}" for name in ("done", "lost", "over")}  # te_io_joint_effects.txt
+        sent |= {f"te_io_msg_work_{name}" for name in ("done", "lost", "over", "gone")}  # te_io_joint_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("spy", "alarm", "leak", "leak_ours")}  # te_io_intel_effects.txt
         self.assertEqual(sent, set(re.findall(r"^(te_io_msg_\w+) =", MESSAGES, re.M)))
         for name in sent:

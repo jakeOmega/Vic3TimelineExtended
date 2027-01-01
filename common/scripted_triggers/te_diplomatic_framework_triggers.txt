@@ -90,10 +90,10 @@ te_df_has_said = {
 	is_target_in_variable_list = { name = te_df_$S$ target = $C$ }
 }
 
-# SCOPE: country, a candidate. A leverage resistance of 500 or more is how a start keeps a country out of every bloc
-# (scripting_best_practices.md), and it must hold where leverage isn't asked for.
+# SCOPE: country, a candidate. Nothing bars it from every bloc, as an occupation or a neutrality may. Its leverage resistance
+# says nothing of that: every country has 250 to 1,000 by rank, and more for its people.
 te_df_may_enter = {
-	modifier:country_leverage_resistance_add < 500
+	NOT = { modifier:country_cannot_join_power_bloc_bool = yes }
 }
 # SCOPE: any. $L$ leads a union, $C$ would come in. Enough of the members agree.
 te_df_has_consent = {
