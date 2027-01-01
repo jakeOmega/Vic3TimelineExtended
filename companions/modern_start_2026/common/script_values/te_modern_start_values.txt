@@ -133,6 +133,18 @@ te_modern_start_money_cycle = {
 	}
 }
 
+# Any scope: how many countries have goods prices that take over a point off their inflation (te_modern_start_prices_selfcheck)
+te_modern_start_falling_prices = {
+	value = 0
+	every_country = {
+		limit = {
+			has_variable = te_cost_push
+			var:te_cost_push < -1
+		}
+		add = 1
+	}
+}
+
 # State scope: devastation in points, for the war damage self-checks
 
 te_modern_start_devastation_points = {

@@ -771,6 +771,18 @@ class ProductionMethods(unittest.TestCase):
         # The AI gives an opt-out up from 60 support, and Denmark's reads 61 until its survey is set
         self.assertNotIn("te_mon_union_give_opt_out", setup)
 
+    def test_the_opening_price_level_is_forgotten(self):
+        """The main mod takes its average of prices anew where te_basket_seeded is 0, so that is what the first months set."""
+        main = (REPO / "common/scripted_effects/te_monetary_effects.txt").read_text(encoding="utf-8-sig")
+        fresh = main.split("var:te_basket_seeded = 0\n")[1].split("else = {")[0]
+        for line in ("name = te_basket_avg value = var:te_basket_index", "name = te_basket_seeded value = 1", "name = te_cost_push value = 0"):
+            self.assertIn(line, fresh)
+        ours = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_forget_opening_prices = {")[1].split("\n}")[0]
+        self.assertIn("name = te_basket_seeded value = 0", ours)
+        settle = script("on_actions/zz_te_modern_start_economy_on_actions.txt").split("te_modern_start_prices_settle = {")[1].split("\n}")[0]
+        self.assertIn("game_date < 2026.4.1", settle)
+        self.assertIn("te_modern_start_forget_opening_prices = yes", settle)
+
     def test_support_for_the_euro_waits_for_the_members(self):
         """It counts them, so it is set days after they adopt, for the six outside, and checked there: an election moves it."""
         text = script("scripted_effects/te_modern_start_economy.txt")

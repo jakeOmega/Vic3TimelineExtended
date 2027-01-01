@@ -54,6 +54,8 @@ giving a law to a country. The first version of this start gave `law_equal_inher
 
 ### Inheritance
 
+Until 2031 an AI changes none of these unless a strong movement asks for it ([growth_by_country.md](growth_by_country.md)).
+
 One question decides: may a parent leave a grown child who can work out of the will?
 
 | Law | Who gets it |
