@@ -130,7 +130,7 @@ nd_wf_protected_by_bomb = {
 					OR = {
 						has_type = alliance
 						has_type = defensive_pact
-						has_type = guarantee_independence
+						te_md_is_guarantee = yes
 					}
 					OR = {
 						nd_wf_armed_party = { SIDE = source_country }
