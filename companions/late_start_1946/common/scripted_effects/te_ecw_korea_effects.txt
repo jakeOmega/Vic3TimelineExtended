@@ -177,7 +177,26 @@ te_ecw_korea_war_begins = {
 		c:NKO = { te_ecw_korea_take_side = { SIDE = 1 } }
 		c:SKO = { te_ecw_korea_take_side = { SIDE = 2 } }
 		c:USA ?= { trigger_event = { id = te_ecw.54 days = 3 popup = yes } }
+		# Everybody else who hears how it ends (te_ecw_korea_close) hears that it has begun
+		c:RUS ?= { te_ls_hear = { EVENT = te_ls_told.30 WHAT = moscow } }
+		c:GBR ?= { te_ls_hear = { EVENT = te_ls_told.30 WHAT = news } }
+		c:JAP ?= { te_ls_hear = { EVENT = te_ls_told.30 WHAT = japan } }
+		te_ecw_korea_tell_china = { TAG = CHI }
+		te_ecw_korea_tell_china = { TAG = PCN }
 		debug_log = "TE_SELF_CHECK OK late_start_korea_war date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Whichever China holds the Yalu, Communist or not, has the war on its border
+te_ecw_korea_tell_china = {
+	c:$TAG$ ?= {
+		if = {
+			limit = { is_adjacent_to_country = c:NKO }
+			te_ls_hear = { EVENT = te_ls_told.30 WHAT = yalu }
+		}
+		else = {
+			te_ls_hear = { EVENT = te_ls_told.30 WHAT = news }
+		}
 	}
 }
 
@@ -469,5 +488,11 @@ te_ecw_korea_close = {
 	c:JAP ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
 	c:CHI ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
 	c:PCN ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
+	# They were asked for a brigade
+	if = {
+		limit = { has_global_variable = te_ecw_sent_55 }
+		c:FRA ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
+		c:TUR ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
+	}
 	debug_log = "TE_LATE_START Korea closed result=$RESULT$ months=[GetGlobalVariable('te_ecw_korea_months').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 }

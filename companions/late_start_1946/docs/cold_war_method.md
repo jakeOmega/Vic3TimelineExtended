@@ -145,6 +145,8 @@ about two times in three, more often with the bomb and a Communist China next do
 Americans signed a pact with the south. So war comes in most games, and not always in 1950. It is a real war on the map:
 
 - The north opens a play that becomes a war the next day, as China's chain does, with one goal on each side: all of Korea.
+- Moscow, Britain, Japan and both Chinas are told the next day that it has begun (`te_ls_told.30`), and all of them how it ends
+  (`.60`), with France and Turkey if they were asked for a brigade.
 - The United States is asked three days in, Moscow, Britain, France and Turkey once the Americans fight, and a Communist
   China on the Yalu after four months or once the north has lost 30% of its land. Each may join, send help or stay out.
 - After a year, or six months if a side has lost 35% of its land, somebody is offered an armistice, and again every 200
