@@ -713,5 +713,8 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   `event te_annals46.19`: do only the Indian peoples gain radicals? As Switzerland, `event te_annals46.25`, second option, a few times: does a win make women's suffrage law?
 - **Asked before the decision** (from January 1, 2027, unplayed; `TE_LATE_START` lines `India answers`, `about its zone:`). In an AI game: does India answer about May 10, 1947 and London decide in June, and do France
   and Britain answer about April 5, 1949 and America decide in May? If London or Washington is never asked, `te_ls_india_answering` or `te_ls_zone_answering` was not cleared.
+- **Indonesia, asked before the Dutch** (from January 1, 2027, unplayed; lines `Indonesia answers`). In an AI game: does Indonesia answer about October 14, 1946 and August 23, 1949, and do the Dutch decide in
+  November both times? As the Netherlands, refuse in 1949: does Indonesia get The Dutch Stay, and does the question come back after six months or two years, with Indonesia asked first? Does the Dutch East Indies
+  stay a colony in between, or does the AI's yearly review free it?
 - **A zone kept out.** As France, `event te_ls_terms.1` in April 1949, third option: West Germany should be founded without the French zone, with no offer of one Germany. Two years later
   (`event te_ls_terms.3`, first option) the zone should join that day, and as the French Zone you should go on as West Germany.

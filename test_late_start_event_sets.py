@@ -44,6 +44,9 @@ WEIGHED = {
     "te_ls_orgs.7": {"b": ["ig_industrialists", "change_relations"]},
     "te_ls_india.1": {"a": ["ig_petty_bourgeoisie", "ig_rural_folk"], "b": ["ig_intelligentsia", "ig_petty_bourgeoisie"], "c": ["ig_devout", "te_ls_india_league_marches"]},
     "te_ls_india.2": {"a": ["ig_intelligentsia"], "b": ["te_ls_india_refuses", "add_radicals"]},
+    "te_ls_indonesia.1": {"a": ["ig_petty_bourgeoisie", "ig_devout"], "b": ["ig_intelligentsia", "ig_trade_unions", "change_relations"], "c": ["ig_intelligentsia"]},
+    "te_ls_indonesia.2": {"a": ["ig_trade_unions", "ig_petty_bourgeoisie"], "b": ["ig_trade_unions", "change_relations"], "c": ["ig_intelligentsia", "change_relations"]},
+    "te_ls_indonesia.3": {"a": ["ig_petty_bourgeoisie", "ig_armed_forces"], "b": ["te_ls_envoys_everywhere", "change_relations"]},
     "te_ls_terms.1": {"b": ["ig_armed_forces", "ig_petty_bourgeoisie"], "c": ["te_ls_zone_to_govern", "change_relations"]},
     "te_ls_terms.2": {"a": ["ig_industrialists"], "c": ["te_ls_zone_to_govern", "change_relations"]},
     "te_ls_terms.3": {"a": ["ig_armed_forces"], "b": ["te_ls_zone_to_govern", "add_radicals"]},
@@ -274,6 +277,27 @@ class EventSetsTest(unittest.TestCase):
         self.assertIn("remove_global_variable = te_ls_india_asked", london["c"])
         self.assertIn("id = te_ls_india.2 ", london["c"])
         self.assertNotIn("WHAT = wait", london["c"])
+
+    def test_indonesia_answers_before_the_dutch_are_asked(self):
+        """Both times its answer comes first and picks what the Dutch can say, and a Dutch refusal in 1949 brings both questions back."""
+        pulse = read(MOD / "common/on_actions/zz_te_late_start_on_actions.txt")
+        for which, number, dutch in (("indonesia", 1, 8), ("the_hague", 2, 9)):
+            asked = pulse.index(f"te_ls_ask_indonesia = {{ WHICH = {which} EVENT = te_ls_indonesia.{number} ")
+            sent = pulse.index(f"id = te_late_start.{dutch} ")
+            self.assertLess(asked, sent)
+            self.assertIn("NOT = { has_global_variable = te_ls_indonesia_answering }", pulse[asked:sent])
+            answers = [re.search(rf"te_ls_indonesia_answers = \{{ WHICH = {which} ANSWER = (\d) \}}", o)[1] for o in options(self.events[f"te_ls_indonesia.{number}"])]
+            self.assertEqual(["1", "2", "3"], answers)
+        self.assertIn("NOT = { has_global_variable = te_late_start_later_indies }", pulse[asked:sent])
+        reply = {re.search(r"name = te_late_start\.8\.(\w)", o)[1]: o for o in options(self.events["te_late_start.8"])}
+        # One default for whatever Indonesia said
+        self.assertEqual({"a", "e"}, {name for name, o in reply.items() if "default_option = yes" in o})
+        self.assertIn("trigger = { te_ls_indonesia_will_sign = yes }", reply["a"])
+        self.assertIn("trigger = { te_ls_indonesia_will_sign = no }", reply["e"])
+        self.assertNotIn("\n\t\ttrigger = {", reply["b"])
+        keep = re.search(r"^te_ls_keep_the_indies = \{.*?^\}", read(MOD / "common/scripted_effects/te_ls_indonesia.txt"), re.M | re.S)[0]
+        self.assertIn("remove_global_variable = te_ls_the_hague_asked", keep)
+        self.assertLess(keep.index("id = te_ls_indonesia.3 "), keep.index("te_late_start_ask_once_more = { WHAT = indies SENT = te_late_start_sent_9 }"))
 
     def test_a_country_changed_by_another_ones_choice_is_told(self):
         """te_ls_told.1 to .29: each is sent, each text can be reached, and none of them does anything or can be dropped."""

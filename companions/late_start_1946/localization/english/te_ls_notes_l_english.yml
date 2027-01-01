@@ -291,3 +291,6 @@
  notification_te_ls_note_india_refuses_name:0 "India Stops Work"
  notification_te_ls_note_india_refuses_desc:0 "India's leaders have left the viceroy's government over the date we didn't give them. The question of India comes back in four months."
  notification_te_ls_note_india_refuses_tooltip:0 "#header $notification_te_ls_note_india_refuses_name$#!\n$notification_te_ls_note_india_refuses_desc$"
+ notification_te_ls_note_indies_envoys_name:0 "Envoys From Jakarta"
+ notification_te_ls_note_indies_envoys_desc:0 "Indonesia has sent envoys round the world to complain that we are keeping the eastern islands. The question comes back in six months."
+ notification_te_ls_note_indies_envoys_tooltip:0 "#header $notification_te_ls_note_indies_envoys_name$#!\n$notification_te_ls_note_indies_envoys_desc$"
