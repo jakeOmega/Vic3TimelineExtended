@@ -133,7 +133,7 @@ The owner didn't want their output cut, because these metals run short around er
 |---|---|---|---|---|---|---|
 | Condensing engine | 4 | 8 | | | 12 `tools` | 920 |
 | Diesel | 6 | 12 | 9 | | 12 `tools` | 1,500 |
-| High-pressure hydraulic | 6 | 12 | 11 | 10 | 10 `tools` | 1,800 |
+| High-pressure hydraulic | 6 | 12 | 11 | 10 | 5 `tools` | 1,600 |
 | Continuous miners | 14 | 30 | 35 | 20 | 15 `engines` | 4,500 |
 | Smart miners | 30 | 60 | 45 | 40 | 42 `digital_assets` | 10,500 |
 
@@ -142,16 +142,18 @@ Profit a level at base prices before wages, with the usual explosives and automa
 | Equipment | Iron, copper | Before | Now | Now, with these metals 50% dearer |
 |---|---|---|---|---|
 | Diesel pump alone | 2,000 | 4,000 | 2,500 | |
-| Hydraulic | 2,550 | 6,550 | 4,750 | nickel 6,800, rare earths 8,900, lithium 9,400 |
+| Hydraulic | 2,550 | 6,550 | 4,950 | nickel 7,000, rare earths 9,100, lithium 9,600 |
 | Continuous miners | 3,500 | 11,300 | 6,800 | 10,600, 14,500, 15,400 |
 | Smart miners | 11,500 | 27,400 | 16,900 | 25,800, 34,700, 36,900 |
 
 - **Two thirds of the gap, not all.** Closing it would put nickel in Indonesia, the Philippines and Brazil and rare earths in Burma at a loss at 2026's prices, and then output would fall after all.
-- **The older pumps buy it too.** Without that the diesel pump would earn more than the hydraulic one, and the AI would go back to it (`test_tech_metals_mine_equipment.py`).
+- **The older pumps buy it too.** Without that the diesel pump would earn more than the hydraulic one, and the AI would stay on it. It counts only 0.9 of a newer method's profit, so each pump has to earn 11% more than the one before (`test_tech_metals_mine_equipment.py`).
 - **Little power**, because it can't be shipped between states: China's largest mining state makes 30,000 and would need 18,500 more for 40 a level.
 - **Only some `fertilizer`**, because it is 63 to 69% of a grain farm's sales. This adds about 4% to the world's use and, by the price formula, 3 to 4 points to its price until chemical plants follow.
 - **`sulfur`** is already short in 2026 (24% more used than made), and this adds about 12%.
 - **In a shortage** these mines still earn two to three times what an iron mine does.
+
+The 2026 start runs its own copies of these methods (`zz_te_modern_start_free_methods.txt`), which follow with it.
 
 None of this has been played. To look for: the metals' price and surplus, grain farms' profit, and old saves, where running mines lose this at once.
 
