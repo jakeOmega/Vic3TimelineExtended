@@ -130,7 +130,7 @@ industrial robotics, and launch capacity for the orbital units. Tanks, aircraft,
 and the new artillery, cavalry and marines after Combined Arms Marines can't be
 built under the Peasant Levies law.
 
-**Conscripts serve as infantry.** From Guided Missiles on,
+**Conscripts are infantry.** From Guided Missiles on,
 conscription centers raise only infantry or marines, and nothing more modern
 than Armored Infantry and Combined Arms Marines. Artillery, reconnaissance
 vehicles, tanks, aircraft and later infantry come from Barracks.
