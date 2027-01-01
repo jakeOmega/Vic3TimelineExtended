@@ -99,6 +99,17 @@ class ModernStartLandmarksTest(unittest.TestCase):
         for mark in ("gm_landmarks_seeded", "gm_landmarks_seeded_2", "sagrada_familia_stage_complete_1_var"):
             self.assertRegex(history, rf"set_variable = {mark}\b|set_global_variable = {mark}\b")
 
+    def test_no_landmark_speaks_of_1836_as_the_present(self):
+        """The main mod's text stays for 1836. Where it changes, the start's copy has to be looked at again."""
+        ours = read("localization/english/replace/te_modern_start_landmarks_l_english.yml")
+        theirs = (REPO / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        for key, said in {"mont_saint_michel": "it has been a prison", "old_city_of_sanaa": "highlands: the seat", "palais_des_papes": "it has served",
+                          "palmyra": "Villagers live", "red_fort": "still holds court", "stelae_of_aksum": "go to be crowned",
+                          "temple_of_heaven": "sacrifices", "tipus_tiger": "It growls"}.items():
+            texts = [re.search(rf'^ gm_landmark_{key}_desc:\d* "(.*)"$', text, re.M)[1] for text in (ours, theirs)]
+            self.assertNotIn(said, texts[0])
+            self.assertIn(said, texts[1])
+
 
 if __name__ == "__main__":
     unittest.main()
