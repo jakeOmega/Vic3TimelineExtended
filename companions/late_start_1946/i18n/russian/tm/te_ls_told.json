@@ -455,6 +455,30 @@
   "en": "The South Joins Hanoi",
   "ru": "Юг присоединяется к Ханою"
  },
+ "te_ls_told.29.a": {
+  "en": "Clear the wrecks and open it to everyone.",
+  "ru": "Расчистить канал и открыть его для всех."
+ },
+ "te_ls_told.29.b": {
+  "en": "They've taken it once. They can lose it again.",
+  "ru": "Раз взяли — могут и снова потерять."
+ },
+ "te_ls_told.29.d_lost": {
+  "en": "The British didn't stop at Port Said. They hold both banks of the canal down to Suez, and an office of theirs collects the tolls. Our army is on the road to Cairo and hasn't been attacked there. London says that it will talk to a government that it can trust, and it hasn't said who should be in it.",
+  "ru": "Британцы не остановились в Порт-Саиде. Они удерживают оба берега канала до самого Суэца, и сборы принимает их контора. Наша армия стоит на дороге в Каир, и там на неё не нападали. Лондон говорит, что будет разговаривать с правительством, которому сможет доверять, а кто должен в него войти, не сказал."
+ },
+ "te_ls_told.29.d_won": {
+  "en": "The British have stopped firing and are going home. United Nations soldiers in blue helmets will stand between us until the last of them has sailed. A good part of Port Said's harbor quarter has burned down. The canal is still ours.",
+  "ru": "Британцы прекратили огонь и уходят домой. Солдаты Организации Объединённых Наций в голубых касках будут стоять между нами, пока не отплывёт последний из них. Изрядная часть портового квартала Порт-Саида сгорела. Канал по-прежнему наш."
+ },
+ "te_ls_told.29.f": {
+  "en": "The diver from the salvage company had a list of wrecks and a school map to mark them on. The harbor master's clerk went through it with him. This one was a dredger. That one was a ferry, and her captain would like to have the bell. The third was no wreck at all, only a crane that had been in the water since before the war. \\\"Shall we leave that?\\\" asked the diver. The clerk said that if they were lifting things anyway, he had been writing to people about that crane for eleven years.",
+  "ru": "У водолаза из судоподъёмной компании был список затонувших судов и школьная карта, чтобы их отметить. Писарь начальника порта прошёлся по списку вместе с ним. Это была землечерпалка. А это паром, и его капитан хотел бы забрать колокол. Третьим номером шло вовсе не судно, а всего лишь кран, лежавший в воде ещё с довоенных времён. «Оставим?» — спросил водолаз. Писарь сказал, что раз уж они всё равно что-то поднимают, то он одиннадцать лет писал людям об этом кране."
+ },
+ "te_ls_told.29.t": {
+  "en": "The Landing Is Over",
+  "ru": "Высадка окончена"
+ },
  "te_ls_told.3.a": {
   "en": "They signed a date. We'll read it out in New York.",
   "ru": "Они подписались под датой. Мы зачитаем её в Нью-Йорке."
@@ -709,7 +733,15 @@
  },
  "te_ls_told_tt_still_occupied": {
   "en": "The four powers stay. We still can't join a power bloc or an alliance. The Soviet Union will be asked again in about two years.",
-  "ru": "Четыре державы остаются. Мы по-прежнему не можем вступить ни в силовой блок, ни в союз. Примерно через два года Советский Союз спросят снова."
+  "ru": "Четыре державы остаются. Мы по-прежнему не можем вступить ни в блок государств, ни в союз. Примерно через два года Советский Союз спросят снова."
+ },
+ "te_ls_told_tt_suez_lost": {
+  "en": "Britain holds the Suez Canal and takes its tolls.",
+  "ru": "Британия удерживает Суэцкий канал и берёт сборы с него."
+ },
+ "te_ls_told_tt_suez_won": {
+  "en": "The British leave Egypt. The Suez Canal and its tolls stay ours.",
+  "ru": "Британцы уходят из Египта. Суэцкий канал и сборы с него остаются нашими."
  },
  "te_ls_told_tt_sultan_away": {
   "en": "Mohammed V stays in exile.",

@@ -455,6 +455,30 @@
   "en": "The South Joins Hanoi",
   "es": "El sur se une a Hanói"
  },
+ "te_ls_told.29.a": {
+  "en": "Clear the wrecks and open it to everyone.",
+  "es": "Retirar los pecios y abrirlo a todos."
+ },
+ "te_ls_told.29.b": {
+  "en": "They've taken it once. They can lose it again.",
+  "es": "Ya lo tomaron una vez. Pueden volver a perderlo."
+ },
+ "te_ls_told.29.d_lost": {
+  "en": "The British didn't stop at Port Said. They hold both banks of the canal down to Suez, and an office of theirs collects the tolls. Our army is on the road to Cairo and hasn't been attacked there. London says that it will talk to a government that it can trust, and it hasn't said who should be in it.",
+  "es": "Los británicos no se detuvieron en Puerto Saíd. Ocupan las dos orillas del canal hasta Suez, y una oficina suya cobra los peajes. Nuestro ejército está en la carretera de El Cairo y allí no ha sido atacado. Londres dice que hablará con un gobierno del que pueda fiarse, y no ha dicho quién debería formar parte de él."
+ },
+ "te_ls_told.29.d_won": {
+  "en": "The British have stopped firing and are going home. United Nations soldiers in blue helmets will stand between us until the last of them has sailed. A good part of Port Said's harbor quarter has burned down. The canal is still ours.",
+  "es": "Los británicos han dejado de disparar y se vuelven a casa. Soldados de las Naciones Unidas con cascos azules se interpondrán entre nosotros hasta que el último haya zarpado. Buena parte del barrio portuario de Puerto Saíd ha ardido. El canal sigue siendo nuestro."
+ },
+ "te_ls_told.29.f": {
+  "en": "The diver from the salvage company had a list of wrecks and a school map to mark them on. The harbor master's clerk went through it with him. This one was a dredger. That one was a ferry, and her captain would like to have the bell. The third was no wreck at all, only a crane that had been in the water since before the war. \\\"Shall we leave that?\\\" asked the diver. The clerk said that if they were lifting things anyway, he had been writing to people about that crane for eleven years.",
+  "es": "El buzo de la compañía de salvamento tenía una lista de pecios y un mapa escolar donde marcarlos. El empleado del capitán del puerto la repasó con él. Este era una draga. Aquel, un transbordador, y a su capitán le gustaría quedarse con la campana. El tercero no era ningún pecio, solo una grúa que estaba en el agua desde antes de la guerra. «¿Esa la dejamos?», preguntó el buzo. El empleado dijo que, ya que estaban sacando cosas, él llevaba once años escribiendo a la gente sobre esa grúa."
+ },
+ "te_ls_told.29.t": {
+  "en": "The Landing Is Over",
+  "es": "El desembarco ha terminado"
+ },
  "te_ls_told.3.a": {
   "en": "They signed a date. We'll read it out in New York.",
   "es": "Firmaron una fecha. La leeremos en Nueva York."
@@ -710,6 +734,14 @@
  "te_ls_told_tt_still_occupied": {
   "en": "The four powers stay. We still can't join a power bloc or an alliance. The Soviet Union will be asked again in about two years.",
   "es": "Las cuatro potencias se quedan. Seguimos sin poder entrar en un bloque de poder ni en una alianza. Dentro de unos dos años se volverá a preguntar a la Unión Soviética."
+ },
+ "te_ls_told_tt_suez_lost": {
+  "en": "Britain holds the Suez Canal and takes its tolls.",
+  "es": "Gran Bretaña ocupa el canal de Suez y cobra sus peajes."
+ },
+ "te_ls_told_tt_suez_won": {
+  "en": "The British leave Egypt. The Suez Canal and its tolls stay ours.",
+  "es": "Los británicos abandonan Egipto. El canal de Suez y sus peajes siguen siendo nuestros."
  },
  "te_ls_told_tt_sultan_away": {
   "en": "Mohammed V stays in exile.",

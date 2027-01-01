@@ -1,0 +1,70 @@
+{
+ "te_ls_comecon.1.a": {
+  "en": "Found the council. They get their one vote each.",
+  "ja": "会議を設立する。各国に一票を。"
+ },
+ "te_ls_comecon.1.b": {
+  "en": "We will go on seeing them one at a time.",
+  "ja": "今後も一国ずつ会うことにする。"
+ },
+ "te_ls_comecon.1.d": {
+  "en": "Our friends in Eastern Europe each trade with us by a treaty of their own, and very little with one another. Their delegates are in Moscow this week and ask for something more regular. We could found a council for mutual economic assistance with them. Each country would have one vote, and nothing would be decided without all of them. The other way is to go on as we have, and to name our price to each capital separately.",
+  "ja": "東ヨーロッパの友好国は、それぞれ個別の条約で我が国と貿易しており、互いの間の貿易はごくわずかです。各国の代表団が今週モスクワに集まり、もっと恒常的な仕組みを求めています。彼らとともに経済相互援助会議を設立することもできます。各国は一票を持ち、全員の賛成がなければ何も決まりません。もう一つの道は、これまでどおり、各国の首都に個別に値段を告げることです。"
+ },
+ "te_ls_comecon.1.f": {
+  "en": "To the housekeeper of the fourth floor.\\n\\nThe delegations keep their rooms until Saturday. The Bulgarian comrades have asked for a second lamp, because they are copying tables at night. The Hungarian adding machine is to be plugged in at the end of the corridor and nowhere else, since it put out the lights on Tuesday. Tea at eleven and at four, for thirty. There is a crate of Romanian apples in the linen room, a present. Please give them out evenly and write down who has had some.",
+  "ja": "4階の客室係へ。\\n\\n代表団は土曜まで部屋を使います。ブルガリアの同志は、夜に表を書き写しているので、ランプをもう一つ求めています。ハンガリーの計算機は、火曜に停電を起こしたので、廊下の突き当たり以外には差し込まないこと。お茶は11時と4時、30人分。リネン室にルーマニアのりんごが一箱あります。贈り物です。均等に配り、誰が受け取ったかを書き留めてください。"
+ },
+ "te_ls_comecon.1.t": {
+  "en": "One Vote for Each",
+  "ja": "各国一票"
+ },
+ "te_ls_comecon_deals_tt": {
+  "en": "Within two months we exchange [Concept('concept_trade_privilege','$concept_trade_privileges$')] with each independent member for ten years. They cost neither side any influence.",
+  "ja": "2か月以内に、独立した各加盟国と10年間の[Concept('concept_trade_privilege','$concept_trade_privileges|q$')]を交換します。どちらの側にも影響力はかかりません。"
+ },
+ "te_ls_comecon_founded_tt": {
+  "en": "We found Comecon, an international organization for trade, with our Communist friends among Bulgaria, Czechoslovakia, Hungary, Poland and Romania. A seat costs each member 25 [concept_influence] and raises its [concept_trade_advantage] and trade capacity with every country. Albania may join from February 1949 and East Germany from September 1950.",
+  "ja": "ブルガリア、チェコスロバキア、ハンガリー、ポーランド、ルーマニアのうち共産主義の友好国とともに、貿易のための国際機関コメコンを設立します。議席には加盟国ごとに25の[concept_influence]がかかり、各加盟国の[concept_trade_advantage]とすべての国との貿易キャパシティが上昇します。アルバニアは1949年2月から、東ドイツは1950年9月から加盟できます。"
+ },
+ "te_ls_comecon_influence": {
+  "en": "Comecon Trade Agreements",
+  "ja": "コメコン貿易協定"
+ },
+ "te_ls_comecon_influence_desc": {
+  "en": "The influence that our trade agreements inside Comecon take, returned to us.",
+  "ja": "コメコン内の貿易協定にかかる影響力が、我が国に還付されます。"
+ },
+ "te_ls_comecon_none_tt": {
+  "en": "We found no council. Bulgaria, Czechoslovakia, Hungary, Poland and Romania resent it, where they are our Communist friends.",
+  "ja": "会議は設立しません。ブルガリア、チェコスロバキア、ハンガリー、ポーランド、ルーマニアのうち共産主義の友好国は、これに不満を抱きます。"
+ },
+ "te_ls_comecon_own_prices": {
+  "en": "Prices Set in Moscow",
+  "ja": "モスクワで決まる価格"
+ },
+ "te_ls_comecon_own_prices_desc": {
+  "en": "We name the price of Polish coal and Romanian oil to each government alone, and no other government hears it from us.",
+  "ja": "ポーランドの石炭とルーマニアの石油の値段は、各政府に個別に告げており、ほかの政府が我々からそれを聞くことはありません。"
+ },
+ "te_ls_comecon_treaty": {
+  "en": "Comecon Trade Agreement",
+  "ja": "コメコン貿易協定"
+ },
+ "te_ls_north_contract": {
+  "en": "Soviet-Korean Supply Contract",
+  "ja": "ソ朝供給契約"
+ },
+ "te_ls_north_contracts": {
+  "en": "Contracts with the Soviet Union",
+  "ja": "ソ連との契約"
+ },
+ "te_ls_north_contracts_desc": {
+  "en": "We sell the Soviet Union what our mines, forests and farms make beyond our own needs. This is the influence that the contracts take, returned to us.",
+  "ja": "鉱山と森林と農場の産物のうち、国内需要を超える分をソ連に売っています。これは契約にかかる影響力が、我が国に還付されたものです。"
+ },
+ "te_ls_north_sells_tt": {
+  "en": "We have left the Soviet [concept_market]. From next week we sell the Soviet Union, by treaty and overland, the ore, coal, timber, fish and other raw goods that we can't use.",
+  "ja": "我が国はソ連の[concept_market]を離れました。来週から、使いきれない鉱石、石炭、木材、魚などの原料を、条約に基づき陸路でソ連に売ります。"
+ }
+}
