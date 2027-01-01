@@ -2510,7 +2510,7 @@ class CommissionLifeTests(unittest.TestCase):
                       "ai_chance = { base = 0 }", ev)
         declines = squash(block(self.t, "gm_com_ai_declines"))
         for s_ in ("is_at_war = yes", "gm_country_hard_times = yes",
-                   "scaled_debt > 0",
+                   "scaled_debt > gm_com_ai_debt_max",
                    # The engine's estimate knows nothing of a market game's purchase (#2152).
                    "AND = { te_free_market_construction_off = yes construction_queue_government_duration >= 52 }",
                    "AND = { te_free_market_construction_on = yes gm_com_ai_build_weeks > gm_com_time_weeks }"):
@@ -7868,7 +7868,7 @@ class SitesFinalReviewTests(unittest.TestCase):
         # 1836's wealth the AI queues the rest once its site is dedicated.
         body = squash(block(read(COM_EFFECTS), "gm_com_monthly"))
         self.assertIn("if = { limit = { has_variable = gm_com_open is_ai = yes gm_com_levels_to_go > 0 "
-                      "is_at_war = no gm_country_hard_times = no NOT = { scaled_debt > 0 } "
+                      "is_at_war = no gm_country_hard_times = no NOT = { scaled_debt > gm_com_ai_debt_max } "
                       "NOT = { any_scope_state = { has_building = building_grand_monument_site } } } "
                       "gm_com_ai_queue = yes }", body)
 
