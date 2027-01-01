@@ -1094,6 +1094,22 @@ class EmbargoTest(unittest.TestCase):
                       "add = -200", against)
         self.assertLess(100 * 0.5 + 20 + 40 - 200, number(VALUES, "te_io_join_at"))
 
+    def test_a_member_weighs_it_by_who_laid_it(self):
+        """Japan's embargo alone drove China out of the RCEP (the 2026 start's long game, 2027-01-01)."""
+        against = " ".join(block(VALUES, "te_io_why_embargo").split())
+        self.assertIn("limit = { te_io_is_member = yes scope:te_io_o = { NOT = { te_io_does = { K = 1 } } } te_io_embargo_on = yes } "
+                      "add = te_io_embargo_weight } else_if", against)
+        weight = " ".join(block(VALUES, "te_io_embargo_weight").split())
+        self.assertIn("who = scope:te_io_c type = embargo is_initiator = yes } } add = gdp", weight)
+        self.assertIn("min = 1 } multiply = te_io_embargo_most multiply = -1", weight)
+        most = number(VALUES, "te_io_embargo_most")
+        fits, market = 20, 25
+        self.assertGreater(fits + market - 905 / 3807 * most, 0)  # Japan's part of the others' economy
+        self.assertLess(fits + market - 0.9 * most, 0)  # most of the group
+
+    def test_what_takes_no_notice_of_embargoes_shields_nobody(self):
+        self.assertIn("te_io_heeds_embargoes = yes", block(TRIGGERS, "te_io_fellow"))
+
 
 class JointEmbargoTest(unittest.TestCase):
     """Motions 7 and 8: the members embargo a country together, and lift it (the owner, 2026-12-28)."""

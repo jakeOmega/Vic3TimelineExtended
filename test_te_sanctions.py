@@ -62,6 +62,11 @@ class EmbargoTest(unittest.TestCase):
         propose = ours["ai"][1]["will_propose"][1]
         self.assertEqual(propose.pop("scope:target_country.relations:root"), ["<=", "relations_threshold:poor"])
         self.assertEqual(propose.pop("has_diplomatic_relevance"), ["=", "scope:target_country"])
+        # Nor is a fellow member of an organization embargoed for its laws alone.
+        reasons = propose["OR"][1]
+        for_laws = reasons.pop("AND")[1]
+        self.assertEqual(for_laws.pop("NOT"), ["=", {"te_io_fellow": ["=", {"C": ["=", "scope:target_country"]}]}])
+        reasons["scope:target_country"] = [reasons["scope:target_country"], for_laws["scope:target_country"]]
         need, need_vanilla = pact.pop("requirement_to_maintain"), theirs["requirement_to_maintain"]
         self.assertEqual(len(need), len(need_vanilla))
         changed = [json.dumps(b) for a, b in zip(need, need_vanilla) if a != b]
