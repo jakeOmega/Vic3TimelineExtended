@@ -2774,6 +2774,14 @@ te_io_told_name = {
 		localization_key = te_io_nm_915
 	}
 	text = {
+		trigger = { var:te_io_told ?= { var:te_io_nm ?= 916 } }
+		localization_key = te_io_nm_916
+	}
+	text = {
+		trigger = { var:te_io_told ?= { var:te_io_nm ?= 917 } }
+		localization_key = te_io_nm_917
+	}
+	text = {
 		trigger = { var:te_io_told ?= { var:te_io_nm ?= 1000 var:te_io_np ?= 1 } }
 		localization_key = te_io_told_nq_1
 	}
@@ -7515,6 +7523,51 @@ te_io_ev_vetoed_t = {
 	text = {
 		trigger = { always = yes }
 		localization_key = te_io_motion_0
+	}
+}
+# Our standing choice on votes to admit: as a vote opens, after one, and on the window's button.
+te_io_ev_auto_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_io_ev_av ?= 1 }
+		localization_key = te_io_ev_auto_for
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_ev_auto_against
+	}
+}
+te_io_ev_ours_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_io_ev_av ?= 1 }
+		localization_key = te_io_ev_ours_for
+	}
+	text = {
+		trigger = { var:te_io_ev_av ?= 2 }
+		localization_key = te_io_ev_ours_against
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_motion_0
+	}
+}
+te_io_auto_all_t = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_io_av ?= 1 }
+		localization_key = te_io_auto_1
+	}
+	text = {
+		trigger = { var:te_io_av ?= 2 }
+		localization_key = te_io_auto_2
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_auto_0
 	}
 }
 # The same rule and choice, from a player's notice and from whoever asks for a vote.
