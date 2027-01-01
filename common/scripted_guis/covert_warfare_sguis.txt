@@ -17,7 +17,8 @@
 #    The op table is restated in the .gui header and in
 #    docs/systems/journal_entry_systems.md — keep all three in step.
 #
-# 2. A TOOLTIP BUILDER (covert_last_exposed_sgui). It exists only so the .gui
+# 2. TOOLTIP BUILDERS (covert_last_exposed_sgui; covert_op_type_running_sgui,
+#    which loc calls the same way). The first exists only so the .gui
 #    can call `[GetScriptedGui('…').ExecuteTooltip(GuiScope.SetRoot(
 #    JournalEntry.GetCountry.MakeScope).End)]` and render the resulting line.
 #    ExecuteTooltip *renders* an effect without running it — vanilla's
@@ -174,6 +175,55 @@ covert_last_exposed_sgui = {
 		else_if = {
 			limit = { has_variable = iw_last_exposed_type }
 			custom_tooltip_no_bullet = je_iw_last_exposed_unknown
+		}
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+# ---- TOOLTIP BUILDER: whom our operations of one type are running against ----
+# The per-type cap's line (covert_op_capacity_*_tt, in every covert action's
+# possible and in Organizations Abroad) ends with this list, so a player at the
+# cap sees which operation to call off (#1436). op is the operation's type code
+# (iw_type_code). It only reads; the cap itself is covert_ops_type_below_cap,
+# which counts pacts, and this walks their containers, so a pact made before
+# containers is missing until the next monthly sync. Runs only while the tooltip
+# is drawn: no AI check reaches it. is_shown tells the line whether the list has
+# anything to say.
+covert_op_type_running_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		exists = scope:op
+		has_variable_list = iw_ops
+		any_in_list = {
+			variable = iw_ops
+			var:iw_type_code ?= scope:op
+			exists = var:iw_target
+		}
+	}
+
+	is_valid = {
+		always = no
+	}
+
+	effect = {
+		if = {
+			limit = { has_variable_list = iw_ops }
+			custom_tooltip_no_bullet = covert_op_type_running_head
+			every_in_list = {
+				variable = iw_ops
+				limit = {
+					var:iw_type_code ?= scope:op
+					exists = var:iw_target
+				}
+				var:iw_target = {
+					custom_tooltip = covert_op_type_running_entry
+				}
+			}
 		}
 	}
 

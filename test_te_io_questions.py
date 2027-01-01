@@ -95,6 +95,16 @@ class TestCouncils(unittest.TestCase):
         self.assertIn("te_io_qu_feel = yes", block(CHURCH, "te_io_ch_forget"))
         self.assertIn("te_io_qu_feel = yes", block(CHURCH, "te_io_ch_refresh"))
 
+    def test_an_ai_popes_country_says_what_he_does(self):
+        meets = block(EFFECTS, "te_io_qu_open")
+        self.assertLess(meets.index("te_io_ch_leads = yes"), meets.index("te_io_qu_home > 0"))
+        self.assertIn("scope:te_io_o.var:te_io_qu_pv ?= 1", meets)
+
+    def test_a_new_pope_may_reopen_it_in_the_same_year(self):
+        self.assertIn("name = te_io_qu_rp value = scope:te_io_o.var:te_io_po_id", block(EFFECTS, "te_io_qu_write"))
+        free = block(TRIGGERS, "te_io_qu_row_free")
+        self.assertLess(free.index("te_io_qu_rp = scope:te_io_o.var:te_io_po_id"), free.index("te_io_qu_ry <"))
+
     def test_late_answers_count_for_nothing(self):
         for name in ("te_io_qu_back", "te_io_qu_court"):
             self.assertIn("has_variable = te_io_qu_c", block(EFFECTS, name))

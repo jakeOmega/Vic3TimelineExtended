@@ -8,9 +8,8 @@
 te_io_si_guarded = 0.5
 # How much of a network's strength counts for, or against, the other members.
 te_io_si_lent = 0.5
-# Raw points of detection against a country the members watch for, and how long they do after they caught it.
+# Raw points of detection against a country the members watch for, for two years after they caught it (te_io_si_watch).
 te_io_si_alert = 4
-te_io_si_alert_days = 730
 # A hostile network this strong in a member may be found: the chance a month in percent, more by a tenth of its strength, and
 # what it loses. The page says for how long who let it in.
 te_io_si_deep = 50

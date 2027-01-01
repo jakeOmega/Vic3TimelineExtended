@@ -106,7 +106,7 @@ the leader loses its rank.
 
 **Consent.** Inviting, asking to join and the join article ask for two thirds of the members instead of the leader's leverage
 (`te_df_has_consent`). A subject has no vote and the leader counts as in favor. A member's vote is `te_df_opinion >= 0`: 10 plus relations with
-the candidate, −50 for a rivalry, −1 a point of infamy over 25, −100 for the outsider the union fears, +20 for a candidate that
+the candidate, −50 for a rivalry, −1 a point of infamy over 25, −100 for the outsider the union fears (until the shared threat has faded to 0), +20 for a candidate that
 fears it too, −10 for each country let in lately (`te_df_pace`, fading over three years, −60 at most). A player states its vote with
 **Oppose Its Entry** or **Back Its Entry**. No country is forced in: the play and the war goal are closed to the leader. Every member
 and the newcomer are told of an entry.
