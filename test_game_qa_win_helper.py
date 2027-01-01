@@ -12,6 +12,7 @@ import os
 import struct
 import subprocess
 import sys
+import shutil
 import tempfile
 import unittest
 import zlib
@@ -274,6 +275,67 @@ class KeysTest(BackendCase):
         self.assertEqual(self.backend.awake, 0)
         self.call("desk", keep_awake=True)
         self.assertEqual((self.backend.awake, self.backend.sent), (1, []))
+
+    def saver(self, name="scrnsave.scr", **state):
+        """A screen saver up, and the helper asked (by an earlier `desk`) to end one that is in the way."""
+        self.assertFalse(self.call("desk", wake=True)["woke"])
+        self.backend.desk = (name, state.pop("flag", True), "Default")
+        for key, value in state.items():
+            setattr(self.backend, key, value)
+
+    def test_without_wake_a_screen_saver_is_left_alone(self):
+        self.backend.desk = ("scrnsave.scr", True, "Default")
+        self.assertTrue(self.call("desk", keep_awake=True)["screensaver"])
+        self.call("presence")
+        self.assertEqual((self.backend.wake_tries, self.backend.display_kept), ([], True))
+
+    def test_wake_ends_a_screen_saver_at_once_and_keeps_only_the_pc_awake(self):
+        self.backend.desk = ("scrnsave.scr", True, "Default")
+        out = self.call("desk", wake=True, keep_awake=True)
+        self.assertEqual((out["woke"], out["screensaver"], self.backend.display_kept), (True, False, False))
+        self.assertEqual(self.backend.wake_tries, ["mouse"])
+
+    def test_every_request_that_needs_the_screen_ends_a_screen_saver_first(self):
+        folder = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, folder)
+        requests = {"focus": {}, "keys": {"steps": [{"scan": 1}]}, "click": {"x": 5, "y": 5},
+                    "wheel": {"x": 5, "y": 5, "notches": 1}, "drag": {"x1": 5, "y1": 5, "x2": 9, "y2": 9},
+                    "move": {"x": 5, "y": 5}, "presence": {}, "screenshot": {"path": os.path.join(folder, "a.png")}}
+        self.assertEqual(set(requests), set(win_helper.NEEDS_SCREEN))
+        for op, fields in requests.items():
+            with self.subTest(op=op):
+                self.saver()
+                self.backend.wake_tries.clear()
+                self.assertTrue(self.call(op, pid=7, **fields)["ok"])
+                self.assertEqual(self.backend.wake_tries, ["mouse"])
+        self.saver()
+        self.backend.wake_tries.clear()
+        self.call("window", pid=7); self.call("cpu", pid=7)
+        self.assertEqual(self.backend.wake_tries, [])
+
+    def test_each_way_is_tried_only_while_the_screen_saver_is_up(self):
+        self.saver(saver_ends_on="close", input_blocked=True)
+        self.assertTrue(self.call("presence")["ok"])
+        self.assertEqual(self.backend.wake_tries, ["mouse", "shift", "close"])
+
+    def test_a_screen_saver_windows_does_not_report_is_known_by_its_program(self):
+        self.saver("Blank.SCR", flag=False)
+        self.assertTrue(self.call("presence")["ok"])
+        self.assertEqual(self.backend.wake_tries, ["mouse"])
+
+    def test_a_screen_saver_that_stays_refuses_the_request_with_nothing_sent(self):
+        self.saver("OLEDCare.exe", saver_ends_on=None)
+        out = self.call("keys", pid=7, steps=[{"text": "event x"}])
+        self.assertEqual((out["error"], out["steps_done"], out["chars_sent"]), ("screen_away", 0, 0))
+        self.assertEqual(self.backend.sent, [])
+
+    def test_ending_a_screen_saver_is_not_taken_for_a_person(self):
+        self.call("idle_ms")
+        before = self.state.last_foreign_tick
+        self.saver(saver_ends_on="shift")
+        self.call("presence")
+        self.call("idle_ms")
+        self.assertEqual(self.state.last_foreign_tick, before)
+        self.assertGreaterEqual(self.state.last_sent_tick, self.backend.last_input)
 
     def test_the_foreground_is_checked_before_every_character(self):
         looked = []
@@ -1407,6 +1469,22 @@ class SentInputTest(unittest.TestCase):
             self.assertEqual(os.listdir(folder), [win_helper.SENT_FILE])
             with open(os.path.join(folder, win_helper.SENT_FILE), encoding="ascii") as f:
                 self.assertEqual(json.load(f), {"sent": [[1, 2], [5, 9]]})
+
+    def test_another_helpers_input_is_kept_but_not_what_is_from_before_a_restart(self):
+        with tempfile.TemporaryDirectory() as folder:
+            win_helper.note_sent([[90, 95]], folder)
+            win_helper.note_sent([[10, 20]], folder)
+            win_helper.note_sent([[10, 20], [30, 40]], folder)
+            win_helper.note_sent([[50, 60]], folder)
+            with open(os.path.join(folder, win_helper.SENT_FILE), encoding="ascii") as f:
+                self.assertEqual(json.load(f)["sent"], [[10, 20], [30, 40], [50, 60]])
+
+    def test_a_nudge_is_noted_for_the_guard(self):
+        backend, noted = fakes.FakeBackend(), []
+        backend.desk = ("scrnsave.scr", True, "Default")
+        self.serve([{"id": 1, "op": "desk", "wake": True}], lambda sent: noted.append(list(sent)), backend)
+        [[[began, ended]]] = noted
+        self.assertTrue(began <= backend.last_input <= ended + win_helper.ALLOWANCE_MS)
 
     def test_the_guard_reads_what_the_helper_writes(self):
         guard = (Path(win_helper.__file__).parent / "person_guard.ps1").read_text(encoding="utf-8")
