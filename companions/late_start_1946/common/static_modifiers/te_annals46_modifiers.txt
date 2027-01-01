@@ -1,0 +1,361 @@
+﻿# Little-known laws and acts (events/te_annals46_events.txt, docs/annals_method.md). All are timed
+# A mortality line has its cause of death beside it (DEATH_CAUSE_TAGS in scripts/analysis/demographics_params.py)
+
+te_annals46_one_roll = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = 0.03
+	country_law_enactment_success_add = -0.05
+}
+
+te_annals46_labor_code = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_lower_strata_standard_of_living_add = 1
+	building_group_bg_plantations_throughput_add = -0.05
+	building_group_bg_mining_throughput_add = -0.03
+}
+
+te_annals46_a_fifth_more = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_radicals_from_political_movements_mult = -0.1
+	building_group_bg_plantations_throughput_add = -0.05
+	building_group_bg_mining_throughput_add = -0.05
+}
+
+te_annals46_strikes = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	building_group_bg_plantations_throughput_add = -0.15
+	building_railway_throughput_add = -0.1
+	state_turmoil_effects_mult = 0.1
+}
+
+te_annals46_the_card = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = -0.03
+	country_legitimacy_base_add = 3
+}
+
+te_annals46_equal_before_the_judge = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_education_access_add = 0.02
+	state_radicals_from_political_movements_mult = -0.1
+	building_group_bg_mining_throughput_add = -0.03
+}
+
+te_annals46_dissolved = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_annals46_home_rule = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_tax_collection_mult = -0.5
+	state_radicals_from_political_movements_mult = -0.2
+}
+
+te_annals46_let_them_go = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_influence_mult = 0.05
+	country_prestige_mult = -0.03
+}
+
+te_annals46_leased = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+	country_military_goods_cost_mult = -0.03
+}
+
+te_annals46_sold = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.1
+	country_legitimacy_base_add = -5
+}
+
+te_annals46_childless_tax = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_birth_rate_mult = 0.03
+	state_tax_collection_mult = 0.02
+}
+
+te_annals46_mothers_grants = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_birth_rate_mult = 0.05
+}
+
+te_annals46_shared_burden = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_lower_strata_standard_of_living_add = 1
+	country_legitimacy_base_add = 5
+	state_capitalists_investment_pool_contribution_add = -0.03
+}
+
+te_annals46_hardship_fund = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_legitimacy_base_add = 3
+	state_mortality_mult = -0.01
+	state_death_cause_inf_mult = -0.01
+}
+
+te_annals46_own_losses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_legitimacy_base_add = -5
+	state_radicals_from_political_movements_mult = 0.15
+}
+
+te_annals46_letters_printed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_annals46_scheme_kept = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_mortality_mult = -0.02
+	state_death_cause_inf_mult = -0.02
+	country_legitimacy_base_add = -3
+}
+
+te_annals46_means_test = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_mortality_mult = -0.01
+	state_death_cause_inf_mult = -0.01
+}
+
+te_annals46_clearing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_group_bg_agriculture_throughput_add = -0.05
+	building_group_bg_plantations_throughput_add = -0.05
+}
+
+te_annals46_trial_plot = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_plantations_throughput_add = 0.05
+}
+
+te_annals46_local_farmers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.1
+	state_standard_of_living_add = 1
+}
+
+te_annals46_written_off = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_prestige_mult = -0.02
+	country_legitimacy_base_add = -3
+}
+
+te_annals46_cleared_land = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.05
+}
+
+te_annals46_oilseed_farms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.15
+	building_group_bg_plantations_throughput_add = 0.15
+}
+
+te_annals46_ezan_arabic = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_law_enactment_success_add = -0.03
+}
+
+te_annals46_ezan_turkish = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_mult = 0.03
+	country_legitimacy_base_add = -3
+}
+
+te_annals46_ezan_unpunished = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = -1
+	state_radicals_from_political_movements_mult = -0.05
+}
+
+te_annals46_nine = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 10
+	country_law_enactment_success_add = -0.1
+	country_bureaucracy_mult = -0.03
+}
+
+te_annals46_one_president = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_success_add = 0.05
+	country_legitimacy_base_add = -3
+}
+
+te_annals46_winners_council = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -3
+	country_law_enactment_success_add = 0.1
+}
+
+te_annals46_new_farms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_lower_strata_standard_of_living_add = 1
+	building_group_bg_agriculture_throughput_add = -0.05
+}
+
+te_annals46_new_streets = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_lower_strata_standard_of_living_add = 1
+	state_radicals_from_political_movements_mult = 0.1
+	building_group_bg_manufacturing_throughput_add = 0.03
+}
+
+te_annals46_camps = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.05
+	country_legitimacy_base_add = -2
+}
+
+te_annals46_settled_soldiers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.02
+}
+
+te_annals46_ambon_quarrel = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_influence_mult = -0.05
+}
+
+te_annals46_provinces = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_legitimacy_base_add = -1
+}
+
+te_annals46_citizens_overseas = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_radicals_from_political_movements_mult = -0.2
+	building_group_bg_plantations_throughput_add = -0.1
+}
+
+te_annals46_still_colonies = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_influence_mult = -0.05
+}
+
+te_annals46_offenders_law = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_mult = 0.03
+	country_influence_mult = -0.02
+}
+
+te_annals46_land_and_schools = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_education_access_add = 0.01
+	country_legitimacy_base_add = 3
+}
+
+te_annals46_struck_off = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 2
+	state_turmoil_effects_mult = 0.05
+}
+
+te_annals46_termination = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = 0.01
+	country_legitimacy_base_add = -2
+}
+
+te_annals46_by_consent = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_bureaucracy_mult = -0.01
+}
+
+te_annals46_moved_north = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.02
+	country_legitimacy_base_add = -2
+}
+
+te_annals46_arctic_posts = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.03
+}
+
+te_annals46_two_hundred_miles = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	building_group_bg_fishing_throughput_add = 0.15
+	building_group_bg_whaling_throughput_add = 0.1
+	country_prestige_mult = 0.03
+}
+
+te_annals46_three_miles = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	building_group_bg_fishing_throughput_add = -0.05
+}
+
+te_annals46_licences = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_fishing_throughput_add = 0.03
+}
+
+te_annals46_casinos_shut = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_group_bg_service_throughput_add = -0.1
+}
+
+te_annals46_gambling_banned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 3
+}
+
+te_annals46_casinos_few = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_group_bg_service_throughput_add = -0.03
+}
+
+te_annals46_kingdom = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+}
+
+te_annals46_talks_in_estoril = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_legitimacy_base_add = -5
+}
+
+te_annals46_infant_king = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = -10
+	country_authority_mult = 0.05
+}
+
+te_annals46_shared_cabinet = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_law_enactment_success_add = 0.1
+	country_authority_mult = -0.05
+}
+
+te_annals46_envoys = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_annals46_men_said_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.03
+	state_pop_support_movement_feminist_mult = 0.25
+}
+
+te_annals46_by_canton = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_pop_support_movement_feminist_mult = 0.1
+	country_legitimacy_base_add = 1
+}
+
+te_annals46_stone_back = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 1
+}
+
+te_annals46_stone_gone = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = -0.01
+}

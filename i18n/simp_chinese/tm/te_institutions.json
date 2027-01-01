@@ -31,6 +31,14 @@
   "en": "No [GetInstitutionType('institution_ministry_of_the_environment').GetName]",
   "zh": "无[GetInstitutionType('institution_ministry_of_the_environment').GetName]"
  },
+ "institution_health_system_hhs": {
+  "en": "Department of Health and Human Services",
+  "zh": "卫生与公众服务部"
+ },
+ "institution_health_system_nhs": {
+  "en": "National Health Service",
+  "zh": "国民保健署"
+ },
  "institution_migration_controls": {
   "en": "Migration Controls",
   "zh": "移民控制"
@@ -127,6 +135,14 @@
   "en": "National Intelligence Agency",
   "zh": "国家情报局"
  },
+ "institution_ministry_of_intelligence_and_security_bnd": {
+  "en": "Federal Intelligence Service (BND)",
+  "zh": "联邦情报局"
+ },
+ "institution_ministry_of_intelligence_and_security_cia": {
+  "en": "Central Intelligence Agency",
+  "zh": "中央情报局"
+ },
  "institution_ministry_of_intelligence_and_security_committee": {
   "en": "Committee for State Security",
   "zh": "国家安全委员会"
@@ -135,9 +151,41 @@
   "en": "The nation's intelligence services, gathering secrets and running covert operations.",
   "zh": "国家的情报机构，负责搜集机密并开展隐秘行动。"
  },
+ "institution_ministry_of_intelligence_and_security_dgse": {
+  "en": "DGSE",
+  "zh": "对外安全总局"
+ },
  "institution_ministry_of_intelligence_and_security_directorate": {
   "en": "Directorate of State Security",
   "zh": "国家安全总局"
+ },
+ "institution_ministry_of_intelligence_and_security_fsb": {
+  "en": "Federal Security Service (FSB)",
+  "zh": "联邦安全局"
+ },
+ "institution_ministry_of_intelligence_and_security_isi": {
+  "en": "Inter-Services Intelligence (ISI)",
+  "zh": "三军情报局"
+ },
+ "institution_ministry_of_intelligence_and_security_kgb": {
+  "en": "KGB",
+  "zh": "克格勃"
+ },
+ "institution_ministry_of_intelligence_and_security_mi6": {
+  "en": "Secret Intelligence Service (MI6)",
+  "zh": "秘密情报局（军情六处）"
+ },
+ "institution_ministry_of_intelligence_and_security_mossad": {
+  "en": "Mossad",
+  "zh": "摩萨德"
+ },
+ "institution_ministry_of_intelligence_and_security_mss": {
+  "en": "Ministry of State Security",
+  "zh": "国家安全部"
+ },
+ "institution_ministry_of_intelligence_and_security_raw": {
+  "en": "Research and Analysis Wing",
+  "zh": "调查分析局"
  },
  "institution_ministry_of_international_aid": {
   "en": "Ministry of International Aid",
@@ -362,5 +410,17 @@
  "institution_national_bank_state_bank": {
   "en": "State Bank",
   "zh": "国营银行"
+ },
+ "institution_schools_department": {
+  "en": "Department of Education",
+  "zh": "教育部"
+ },
+ "institution_workplace_safety_hse": {
+  "en": "Health and Safety Executive",
+  "zh": "健康与安全执行局"
+ },
+ "institution_workplace_safety_osha": {
+  "en": "OSHA",
+  "zh": "OSHA"
  }
 }

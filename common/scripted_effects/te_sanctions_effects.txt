@@ -165,8 +165,12 @@ te_sx_causes = {
 	else = {
 		te_pa_drop = { VAR = te_sx_c1 }
 	}
-	# The bomb.
+	# The bomb. A lawful one clears a mark left from before, and sanctions that rested on it end within the month.
 	if = {
+		limit = { te_sx_bomb_lawful = yes }
+		te_pa_drop = { VAR = te_sx_c2 }
+	}
+	else_if = {
 		limit = {
 			has_game_rule = nuclear_weapons_enabled
 			OR = {
