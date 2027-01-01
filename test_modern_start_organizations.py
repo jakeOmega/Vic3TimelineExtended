@@ -181,6 +181,15 @@ class ModernStartOrganizationsTest(unittest.TestCase):
         opening = block(systems, "te_modern_start_systems_opening")
         self.assertLess(opening.index("te_modern_start_award_milestones"), opening.index("te_modern_start_organizations_opening"))
 
+    def test_iter_payments_are_watched(self):
+        """April notes what each member had paid, and January compares and clears it."""
+        effects = (MOD / "common/scripted_effects/te_modern_start_organizations.txt").read_text(encoding="utf-8-sig")
+        pulse = (MOD / "common/on_actions/zz_te_modern_start_organizations_on_actions.txt").read_text(encoding="utf-8-sig")
+        body = {name: re.search(rf"(?ms)^{name} = {{$(.*?)^}}", effects)[1] for name in ("te_modern_start_check_iter", "te_modern_start_check_iter_paid")}
+        self.assertIn("te_modern_start_note_iter = yes", body["te_modern_start_check_iter"])
+        self.assertIn("remove_variable = te_modern_start_iter_then", body["te_modern_start_check_iter_paid"])
+        self.assertLess(pulse.index("te_modern_start_check_iter = yes"), pulse.index("te_modern_start_check_iter_paid = yes"))
+
     def test_iter_is_under_way(self):
         """Three fifths paid, by those who paid it, and the research of two quarters in data/research.csv."""
         text = re.split(r"(?m)^\t# iter$", self.table)[1].split("\n}\n")[0]

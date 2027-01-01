@@ -45,7 +45,7 @@ te_modern_start_organizations_month = {
 			set_global_variable = te_modern_start_organizations_checked_year
 			te_modern_start_check_organizations_hold = yes
 			te_modern_start_log_space_agency = yes
-			te_modern_start_log_iter = yes
+			te_modern_start_check_iter_paid = yes
 			te_modern_start_log_seats_unpaid = yes
 			te_modern_start_log_danger = yes
 		}

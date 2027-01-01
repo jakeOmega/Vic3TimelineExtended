@@ -315,6 +315,7 @@ te_modern_start_log_space_agency = {
 # No scope, in April 2026: ITER stands in Provence, with half of its research given and no less paid than it opened with
 te_modern_start_check_iter = {
 	te_modern_start_log_iter = yes
+	te_modern_start_note_iter = yes
 	if = {
 		limit = {
 			global_var:te_io_store ?= {
@@ -351,5 +352,74 @@ te_modern_start_log_iter = {
 			}
 			debug_log = "TE_MODERN_START iter [TimeKeeper.GetCurrentDate.GetString] | paid=[THIS.Var('te_io_jpd').GetValue|0] of=[THIS.Var('te_io_jpb').GetValue|0] share=[THIS.Var('te_io_jpr').GetValue|2] months_left=[THIS.Var('te_io_jpm').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0]"
 		}
+	}
+}
+
+# No scope, in April 2026: what each member had paid into ITER, for te_modern_start_check_iter_paid to compare with
+te_modern_start_note_iter = {
+	global_var:te_io_store ?= {
+		every_in_list = {
+			variable = te_io_all
+			limit = { var:te_io_nm ?= 915 }
+			every_in_list = {
+				variable = te_io_m
+				set_variable = { name = te_modern_start_iter_then value = 0 }
+				if = {
+					limit = { has_variable = te_io_jpy_6 }
+					set_variable = { name = te_modern_start_iter_then value = var:te_io_jpy_6 }
+				}
+			}
+		}
+	}
+}
+
+# No scope, in January 2027: has ITER's money moved since April, how many members paid, and did France, its host? An AI deep in debt pays less
+# or nothing, by the main mod's te_io_sa_means
+te_modern_start_check_iter_paid = {
+	te_modern_start_log_iter = yes
+	global_var:te_io_store ?= {
+		every_in_list = {
+			variable = te_io_all
+			limit = { var:te_io_nm ?= 915 }
+			save_scope_as = te_modern_start_iter
+			set_variable = { name = te_modern_start_paying value = 0 }
+			every_in_list = {
+				variable = te_io_m
+				limit = {
+					has_variable = te_modern_start_iter_then
+					has_variable = te_io_jpy_6
+					var:te_io_jpy_6 > var:te_modern_start_iter_then
+				}
+				scope:te_modern_start_iter = { change_variable = { name = te_modern_start_paying add = 1 } }
+			}
+			debug_log = "TE_MODERN_START iter_paying [TimeKeeper.GetCurrentDate.GetString] | paying=[THIS.Var('te_modern_start_paying').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0]"
+			remove_variable = te_modern_start_paying
+		}
+	}
+	c:FRA ?= {
+		if = {
+			limit = {
+				has_variable = te_modern_start_iter_then
+				has_variable = te_io_jpy_6
+			}
+			debug_log = "TE_MODERN_START iter_host [TimeKeeper.GetCurrentDate.GetString] | FRA april=[THIS.Var('te_modern_start_iter_then').GetValue|0] now=[THIS.Var('te_io_jpy_6').GetValue|0]"
+		}
+	}
+	if = {
+		limit = {
+			c:FRA ?= {
+				has_variable = te_modern_start_iter_then
+				has_variable = te_io_jpy_6
+				var:te_io_jpy_6 > var:te_modern_start_iter_then
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_iter_paid"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_iter_paid (France, ITER's host, has paid nothing since April: it is deep in debt or no longer hosts, or te_io_jp_collect did not run)"
+	}
+	every_country = {
+		limit = { has_variable = te_modern_start_iter_then }
+		remove_variable = te_modern_start_iter_then
 	}
 }

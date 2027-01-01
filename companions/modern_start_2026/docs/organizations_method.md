@@ -183,8 +183,9 @@ Added January 1, 2027, on the main mod's joint projects, which may begin before 
 - **Embargoes don't count in it.** The United States, Germany and Japan have one on Russia, which would have made the AI's Russia leave at once. In reality it stays and delivers.
   The main mod's `te_io_heeds_embargoes`, new with this, leaves out the collider and the reactor beside the Red Cross.
 - **They want their seats:** by the start's relations every member is at about 30 or more, India and Russia lowest.
-- **When it opens:** by test game 35's December only members with 3% of the group's GDP had gold to pay with (the main mod asks nothing of an AI in debt). They would pay the rest by about the autumn of 2027, the
-  Netherlands for about 1% of its income. Then it waits for France to have Fusion Power, over six years of its research. In reality operation is to begin in 2034 [23].
+- **When it opens:** the rest is paid by about the autumn of 2027, since the main mod spreads a whole bill over four years, 2.5 million pounds a year, and four of the ten are left. Everyone pays by the size
+  of its economy, and an AI less only once it owes over half its credit limit (PR 3487). By test game 35's December none did (Greece, the highest, owed 35%), so all 34 should pay. France pays double as host:
+  about 6% of each year's bill, 0.05% of its income. Then it waits for France to have Fusion Power, over six years of its research. In reality operation is to begin in 2034 [23].
 
 ## Could Ukraine join NATO?
 
@@ -231,7 +232,8 @@ All of these are lines in `debug.log`.
 | April 1, 2026 | `TE_SELF_CHECK modern_start_newer_organizations` | OK, with five `TE_MODERN_START seat_influence` lines well above 0 | A bonus is missing in Kuwait or Brazil: the second purpose was lost in the draft, or `te_io_refresh` didn't run. No host: Switzerland is at war |
 | April 1, 2026 | `TE_SELF_CHECK modern_start_space_agency` | OK, with a `TE_MODERN_START space_agency` line for the bill, 100,000 to 250,000 a week, `paying=23`, and `host_part` about 0.13 | No program in France: the AI closed it for want of money. Then the agency should move to another host (`TE_ORGANIZATIONS agency_host`) |
 | April 1, 2026 | `TE_SELF_CHECK modern_start_iter` | OK, and the `TE_MODERN_START iter` line has a little over 6,000,000 paid of 10,000,000 | The main mod changed what the start set |
-| January 1, 2027 | `TE_MODERN_START iter` | More paid than in April, and 34 members | The same sum: no member has gold. Fewer members: see `iter_hold`, Russia first |
+| January 1, 2027 | `TE_MODERN_START iter` and `iter_paying` | About 8,300,000 paid, some 1,900,000 more than in April, 34 members and `paying=34` or near it | The same sum: `te_io_jp_collect` didn't run. Fewer paying: those members owe over half their credit limit. Fewer members: see `iter_hold`, Russia first |
+| January 1, 2027 | `TE_SELF_CHECK modern_start_iter_paid` | OK: France has paid since April, by `iter_host` some 100,000 | France is deep in debt, or no longer hosts |
 | Once 7,500,000 is paid | `TE_ORGANIZATIONS project_research` with quarter=3 | Members' Fusion Power moves on | The start's two quarters weren't counted as given, if quarter=1 or 2 appears |
 | A month after members first pay | `TE_SELF_CHECK te_io_agency_repaid` | OK, ratio near 1 | The main mod's own check, `docs/testing/organizations-playtest.md` |
 | January 1, 2027 | `TE_MODERN_START space_agency` | `paying` is 23 still, or near it, and France has its program | A missing `pays` line names who stopped: its debt has passed half its credit limit, or it left. `host_part` says what that costs France |
