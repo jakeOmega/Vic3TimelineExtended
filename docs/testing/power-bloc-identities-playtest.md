@@ -23,6 +23,7 @@ System: `docs/systems/mod_systems/power_blocs.md` § "Diplomatic Framework". A l
 |---|---|---|---|
 | `df_tenure` | `tenure_in_current_power_bloc_years` reads as a value: a leader of a year or more reads at least 1 | It reads 0, so years together add nothing | Build `te_df_member_years` from comparisons, one `if` for each three years |
 | `df_standing` | The bloc stands a month after its leader fell below major power | The bloc was gone within the month, so the rule isn't read as expected (void if the leader dissolved it) | None in script: say in the identity's text that the leader's rank decides |
+| `tie_leaving` | `can_leave_power_bloc` is no above a Leverage Advantage of 30 in vanilla's blocs and yes at 30 or below | It doesn't follow the leverage, so a union's invitation is barred or open for the wrong members | In `te_tie_not_held`, compare `te_tie_leverage <= 30` instead |
 
 ## Creditors' Consortium
 

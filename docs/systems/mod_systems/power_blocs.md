@@ -159,14 +159,15 @@ at once (owner, 2026-12-31). `te_tie_score` (`te_bloc_ties_values.txt`) goes int
 | Its years there | −1 a year, to 30 |
 | Members on its border | −10 each, to 20 |
 | Relations with the members (half the average, half the leader's, then halved) | −40 to +60: a hostile bloc pushes it out |
-| The present leader's Leverage Advantage over it, when a union asks | −0.5 a point, as vanilla pays the inviter for its own |
 
 The first four are multiplied by `te_tie_hold`: the bloc's cohesion over 50 (25 for a union), at most 1. Vanilla's cohesion line
 stays beside them and turns into a bonus when cohesion is low, so a failing bloc still loses members. For a present bloc that is a
 union the line is judged around 25.
 
-**The bar.** At 200 Leverage Advantage or more for its present leader (`te_tie_leverage_bar`), a union can neither invite the country nor take
-its request or its article. Members of a union are exempt, since a union holds nobody by leverage. "We may leave whenever we
+**The bar.** A union can't take a member its present bloc would not let go: `te_tie_not_held` asks `can_leave_power_bloc`, which is the identity's own
+`can_leave` (owner, 2027-01-01). That is a Leverage Advantage of 30 or less in vanilla's six identities, 10 in a Research Commons, and
+the Consortium's own rule. It holds for the invitation, the request and the article. Members of a union are exempt, since a union holds
+nobody by leverage. Below the bar leverage has no line in the score, since it could be worth 15 at most. "We may leave whenever we
 like" is not counted for a member of another union, which has that already.
 
 ### The shared threat

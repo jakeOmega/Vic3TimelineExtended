@@ -180,7 +180,6 @@ class LeavingABlocTest(unittest.TestCase):
                     + min(t["te_tie_neighbors_max"], t["te_tie_per_neighbor"] * bloc["neighbors"]))
             regard = max(t["te_tie_regard_min"], min(t["te_tie_regard_max"], (bloc["members"] + bloc["leader"]) / 2))
             total -= low + ties * max(0, min(1, bloc["cohesion"] / fair)) + regard
-            total -= 0 if bloc["union"] else bloc["leverage"] * t["te_tie_per_leverage"]
         return total
 
     # Jake's case: reluctance, both blocs' other lines, ideology, rank, GDP and attitude. Without the relations.
@@ -189,13 +188,13 @@ class LeavingABlocTest(unittest.TestCase):
     def test_the_cases(self):
         def bloc(**k):
             return dict({"union": False, "cohesion": 50, "market": 1, "currency": 0, "years": 10, "neighbors": 1,
-                         "members": 0, "leader": 0, "leverage": 0}, **k)
+                         "members": 0, "leader": 0}, **k)
         cases = {
             "estonia in the EU": (bloc(union=True, cohesion=100, currency=1, years=33, members=30, leader=30), -137),
             "in no bloc": (None, 53),
-            "a failing bloc": (bloc(cohesion=20, years=3, leverage=50), 60),
-            "at odds with its leader": (bloc(leader=-60, leverage=50), 18),
-            "a sound bloc": (bloc(members=30, leader=30, leverage=150), -92),
+            "a failing bloc": (bloc(cohesion=20, years=3), 85),
+            "at odds with its leader": (bloc(leader=-60), 43),
+            "a sound bloc": (bloc(members=30, leader=30), -17),
         }
         for name, (present, expected) in cases.items():
             with self.subTest(case=name):
@@ -210,11 +209,16 @@ class LeavingABlocTest(unittest.TestCase):
                 if name != "join_power_bloc":   # there the AI asked is the leader
                     self.assertEqual(len(re.findall(r"add = te_tie_score\b", body)), 1)
 
-    def test_the_bar_in_the_texts(self):
-        loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+    def test_the_bar_is_the_games_own(self):
+        """A union takes whom the present bloc would let go. The texts name vanilla's figure, so they follow it."""
+        triggers = bare(text(COMMON / "scripted_triggers" / "te_bloc_ties_triggers.txt"))
+        self.assertIn("can_leave_power_bloc = yes", block(triggers, "te_tie_not_held"))
+        vanilla = (ROOT / "vanilla_parsed/common/power_bloc_identities.json").read_text(encoding="utf-8")
+        figures = set(re.findall(r'"<=",\s*"(\d+)"', vanilla))
+        self.assertEqual(figures, {"30"}, "vanilla's can_leave has changed: the three texts and te_tie_check_leaving say 30")
+        loc = text(ROOT / "localization/english/te_miscellaneous_l_english.yml")
         for way in ("invite", "join", "article"):
-            line = re.search(rf"(?m)^ te_tie_{way}_leverage_tt:.*$", loc).group(0)
-            self.assertIn(f"less than #v {self.t['te_tie_leverage_bar']:.0f}#!", line)
+            self.assertIn("#v 30#! or less", re.search(rf"(?m)^ te_tie_{way}_leverage_tt:.*$", loc).group(0))
 
 
 class SharedThreatTest(unittest.TestCase):

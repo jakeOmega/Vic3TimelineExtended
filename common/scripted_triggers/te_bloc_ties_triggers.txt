@@ -22,10 +22,22 @@ te_tie_by_leverage = {
 	is_power_bloc_leader = no
 	te_df_in_union = no
 }
-# SCOPE: country, a candidate for a union. Its present leader has let go of it far enough.
+# SCOPE: country, a candidate for a union. Its present bloc would let it go: the identity's own can_leave, which is a Leverage
+# Advantage of 30 or less in vanilla's six, 10 in a Research Commons (owner, 2027-01-01: the same bar as for leaving).
 te_tie_not_held = {
 	trigger_if = {
 		limit = { te_tie_by_leverage = yes }
-		te_tie_leverage < te_tie_leverage_bar
+		can_leave_power_bloc = yes
+	}
+}
+
+# SCOPE: country. For te_tie_check_leaving: a member of one of vanilla's identities, for a year or more, so no cooldown runs.
+te_tie_checkable = {
+	te_tie_by_leverage = yes
+	is_subject = no
+	tenure_in_current_power_bloc_years >= 1
+	power_bloc ?= {
+		NOT = { has_identity = identity:identity_creditors_consortium }
+		NOT = { has_identity = identity:identity_research_commons }
 	}
 }

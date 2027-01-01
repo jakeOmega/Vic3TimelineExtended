@@ -11,11 +11,9 @@ te_tie_per_neighbor = 10
 te_tie_neighbors_max = 20
 te_tie_regard_min = -60				# a hostile bloc is one to get out of
 te_tie_regard_max = 40
-te_tie_per_leverage = 0.5			# what vanilla gives the inviting bloc for its own
-te_tie_leverage_bar = 200			# the lead an ordinary bloc needs to invite: with it, the present leader keeps the country from a union
 te_tie_fair_cohesion = 50			# vanilla's middle; te_df_ai_fair_cohesion for a union
 
-# SCOPE: country, a member. Its bloc's leverage over it, less the next bloc's or what is unclaimed.
+# For the tooltips of te_tie_not_held, which a union asks. SCOPE: country, a member. Its bloc's leverage over it, less the next bloc's or what is unclaimed.
 te_tie_leverage = {
 	value = 0
 	save_temporary_scope_as = te_tie_c
@@ -127,16 +125,6 @@ te_tie_score = {
 			desc = "TE_DIPLOMATIC_ACCEPTANCE_TIE_REGARD"
 			value = te_tie_regard
 			multiply = -1
-		}
-		# An ordinary bloc's own leverage is already counted less the present leader's.
-		if = {
-			limit = { scope:actor = { te_df_leads_union = yes } }
-			add = {
-				desc = "TE_DIPLOMATIC_ACCEPTANCE_TIE_LEVERAGE"
-				value = te_tie_leverage
-				multiply = te_tie_per_leverage
-				multiply = -1
-			}
 		}
 	}
 }
