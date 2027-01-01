@@ -181,9 +181,11 @@ What an average battalion costs a week in equipment at base prices, before mobil
 
 The rule weakens every drafted army alike, a player's too, so wars lean on the barracks more. The AI conscript refresh (ai.md) leaves drafted Armored Infantry and Combined Arms Marines alone, since nothing newer would come back.
 
+**The AI asks for infantry while it drafts** (`te_ai_drafts_infantry_only`, `common/scripted_triggers/te_infantry_draft_triggers.txt`). It adds the unit group a formation is shortest of against its weights, and doesn't move on to the next when the draft can't supply it. In the first one-month 2026 game with the rule, Ukraine had drafted 1 battalion by February 1 and Russia 7, against 99 and 121 without it; countries with Guided Missiles had drafted 4,157 battalions in all, against 13,013, all of them infantry, while those without the technology (Sudan and the RSF among them) drafted as before. The 55 countries that had drafted only infantry without the rule kept almost all of it. So at war or in a diplomatic play the other groups' weights are 0; The cost: in a long war the AI adds no new regular artillery, tanks, reconnaissance, aircraft or marines. Those it has stay and refill with men. In peace the weights are whole: an AI then drafts few battalions, which stand empty in peace anyway.
+
 **Leaner AI weights, weighed and not built.** The AI aims at infantry 100, artillery 25, reconnaissance 30, tanks 20, aircraft 10 and marines 10 in every formation, regulars too (`combat_unit_group_weights`), in all eras from Mobile Armor on. The last columns show 100, 40, 3, 5, 2, 2, the mix found to lose the least strength for the money. With drafted men as infantry the weights reach only the barracks, in peace and war. Armies a start date sets up keep their own mix; China's 407 regulars of 2026 cost about £1.3 million a week, which it can pay. Look again if a long game shows AI countries going bankrupt on their barracks.
 
-Not seen in game. The check, before this merges: `docs/testing/infantry-draft-playtest.md`. Pins: `test_infantry_draft.py`.
+Not seen in game since the AI's part was added. The check, before this merges: `docs/testing/infantry-draft-playtest.md`. Pins: `test_infantry_draft.py`.
 
 ## Seize Strait War Goal
 
