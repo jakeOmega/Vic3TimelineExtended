@@ -5621,10 +5621,20 @@ law_neocameralism = {
 		country_pv_seat_cost_mult = -0.25
 	}
 
+	# Under such a ruler, or while a powerful interest group in government is led
+	# by such a leader (2027-01-01: almost no AI ruler ever held the ideology).
 	ai_will_do = {
-		exists = ruler
-		ruler = {
-			has_ideology = ideology:ideology_corporate
+		OR = {
+			ruler ?= {
+				has_ideology = ideology:ideology_corporate
+			}
+			any_interest_group = {
+				is_in_government = yes
+				is_powerful = yes
+				leader ?= {
+					has_ideology = ideology:ideology_corporate
+				}
+			}
 		}
 	}
 
@@ -6143,10 +6153,24 @@ law_algorithmic_governance = {
 		country_court_challenges_ignored_bool = yes
 	}
 
+	# Under such a ruler, or while a powerful interest group in government is led
+	# by such a leader (2027-01-01: almost no AI ruler ever held the ideology).
 	ai_will_do = {
-		exists = ruler
-		ruler = {
-			has_ideology = ideology:ideology_optimist_transhumanist
+		OR = {
+			ruler ?= {
+				has_ideology = ideology:ideology_optimist_transhumanist
+			}
+			any_interest_group = {
+				is_in_government = yes
+				is_powerful = yes
+				leader ?= {
+					OR = {
+						has_ideology = ideology:ideology_optimist_transhumanist
+						has_ideology = ideology:ideology_positivist
+						has_ideology = ideology:ideology_technocratic
+					}
+				}
+			}
 		}
 	}
 
