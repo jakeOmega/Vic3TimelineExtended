@@ -57,6 +57,12 @@ colonial_high_acceptance_full = 1
 # (colonial_overreach_degree). -0.4 a month for each step past 1.5 colonies for
 # every other state until then, though Texas and Rhode Island are one state each.
 colonial_overreach_full = -1.5
+# How much of a colonial subject's people counts with the colonies there (the
+# owner, 2027-01-01): a quarter where we run the country, a tenth where it runs
+# itself under our eye (colonial_subject_counted_people). Small, because liberty
+# desire is a subject's own way out and a dominion, at nothing, should be relief.
+colonial_subject_governed_share = 0.25
+colonial_subject_overseen_share = 0.1
 
 # Count of colonies (is_overseas_colonial_state: non-homeland, 100k+ pop,
 # separated, distinct, subordinated, not settled land)
@@ -329,7 +335,7 @@ colonial_maintenance_bureaucracy_cost = {
 }
 
 # The people of our colonies (is_overseas_colonial_state). Subjects aren't in it:
-# they govern themselves.
+# colonial_subject_people.
 colonial_people = {
 	value = 0
 	every_scope_state = {
@@ -338,8 +344,31 @@ colonial_people = {
 	}
 }
 
+# The part of our direct subjects' people that weighs with the colonies'. A
+# subject's own subjects are its strain, not ours.
+colonial_subject_people = {
+	value = 0
+	every_direct_subject = {
+		add = colonial_subject_counted_people
+	}
+}
+# Country scope: a subject. 0 for a dominion, and for a neighbor or a kindred
+# people held in any other way (colonial_subject_is_apart).
+colonial_subject_counted_people = {
+	value = 0
+	if = {
+		limit = { colonial_subject_is_governed = yes }
+		value = total_population
+		multiply = colonial_subject_governed_share
+	}
+	else_if = {
+		limit = { colonial_subject_is_overseen = yes }
+		value = total_population
+		multiply = colonial_subject_overseen_share
+	}
+}
 # How far an empire is overextended, 0 to 1: 1 less the people at home over the
-# people in the colonies. 0 while the colonies' people don't outnumber the rest,
+# people in the colonies, colonial subjects' share included. 0 while the colonies' people don't outnumber the rest,
 # 0.5 at twice as many, and never quite 1, so nine times as many (Britain with
 # India) is bad and not hopeless. Everybody outside the colonies counts as home,
 # a territory whose people are accepted, incorporated and as well off as the
@@ -352,6 +381,7 @@ colonial_overreach_degree = {
 		min = 0
 		divide = {
 			value = colonial_people
+			add = colonial_subject_people
 			min = 1
 		}
 	}

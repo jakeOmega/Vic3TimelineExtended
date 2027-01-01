@@ -563,13 +563,52 @@ is_qualifying_colonial_subject = {
 		is_subject_type =subject_type_chartered_company
 		AND = {
 			is_subject_type =subject_type_protectorate
-			overlord = { save_temporary_scope_as = ce_overlord_ref }
-			var:ce_subject_separated ?= scope:ce_overlord_ref
-			NOT = {
-				any_primary_culture = {
-					shares_heritage_trait_with_any_primary_culture = scope:ce_overlord_ref
-				}
+			colonial_subject_is_apart = yes
+		}
+	}
+}
+
+# The two tests above for a protectorate, for any subject the overlord's monthly
+# pass has looked at (every type but colony, chartered company and dominion).
+# Country scope: a direct subject.
+colonial_subject_is_apart = {
+	overlord = { save_temporary_scope_as = ce_overlord_ref }
+	var:ce_subject_separated ?= scope:ce_overlord_ref
+	NOT = {
+		any_primary_culture = {
+			shares_heritage_trait_with_any_primary_culture = scope:ce_overlord_ref
+		}
+	}
+}
+
+# Whose people weigh on the overlord's Imperial Overreach, and how much
+# (colonial_subject_counted_people). Governed: vanilla's closest ties. A puppet
+# counts as a colony does, or turning one into the other would dodge the strain.
+# Overseen: the looser ones, a dominion excepted. An occupied zone of Germany, or
+# Hungary under Austria, is no colonial subject and weighs nothing.
+colonial_subject_is_governed = {
+	OR = {
+		is_subject_type = subject_type_colony
+		AND = {
+			OR = {
+				is_subject_type = subject_type_puppet
+				is_subject_type = subject_type_vassal
+				is_subject_type = subject_type_crown_land
 			}
+			colonial_subject_is_apart = yes
+		}
+	}
+}
+colonial_subject_is_overseen = {
+	OR = {
+		is_subject_type = subject_type_chartered_company
+		AND = {
+			OR = {
+				is_subject_type = subject_type_protectorate
+				is_subject_type = subject_type_tributary
+				is_subject_type = subject_type_personal_union
+			}
+			colonial_subject_is_apart = yes
 		}
 	}
 }

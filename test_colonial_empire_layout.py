@@ -1400,7 +1400,7 @@ class AcceptanceByStateTest(unittest.TestCase):
         people at home; a territory's own weight takes its people out of the same quotient."""
         term = " ".join(_block(self.values, "colonial_overreach_degree").split())
         self.assertIn("value = 1 subtract = { value = total_population subtract = colonial_people min = 0 divide = { value = "
-                      "colonial_people min = 1 } } min = 0", term)
+                      "colonial_people add = colonial_subject_people min = 1 } } min = 0", term)
         for value, people in (("colonial_territory_overreach_without", "colonial_territory_colony_people"),
                               ("colonial_bloc_overreach_without", "var:colonial_bloc_colony_people")):
             with self.subTest(value=value):
@@ -1408,6 +1408,35 @@ class AcceptanceByStateTest(unittest.TestCase):
                 self.assertIn(f"divide = {{ value = owner.var:colonial_empire_colony_people subtract = {people} min = 1 }}", body)
                 self.assertIn(f"add = {people} min = 0", body)
                 self.assertIn("min = 0 multiply = colonial_overreach_full", body)
+
+    def test_colonial_subjects_weigh_less_than_colonies(self):
+        """Owner, 2027-01-01: a quarter of a colony's people, a tenth of a protectorate's, none of a dominion's. A puppet
+        weighs as a colony does, or swapping one for the other dodges the strain."""
+        self.assertIn("colonial_subject_governed_share = 0.25", self.values)
+        self.assertIn("colonial_subject_overseen_share = 0.1", self.values)
+        kinds = {}
+        for name in ("colonial_subject_is_governed", "colonial_subject_is_overseen"):
+            body = _block(_read(TRIGGERS), name)
+            free, apart = body.split("AND = {")
+            self.assertIn("colonial_subject_is_apart = yes", apart)
+            kinds[name] = [set(re.findall(r"subject_type_(\w+)", part)) for part in (free, apart)]
+        self.assertEqual(kinds, {
+            "colonial_subject_is_governed": [{"colony"}, {"puppet", "vassal", "crown_land"}],
+            "colonial_subject_is_overseen": [{"chartered_company"}, {"protectorate", "tributary", "personal_union"}]})
+
+    def test_every_kind_of_subject_but_the_dominion_is_weighed(self):
+        """A subject type a patch adds would weigh nothing without a word; the separation pass skips the three types that
+        need no mark."""
+        types = set(json.loads(_read("vanilla_parsed/common/subject_types.json")))
+        weighed = set()
+        for name in ("colonial_subject_is_governed", "colonial_subject_is_overseen"):
+            weighed |= set(re.findall(r"is_subject_type = (subject_type_\w+)", _block(_read(TRIGGERS), name)))
+        self.assertEqual(types - weighed, {"subject_type_dominion"})
+
+    def test_home_is_taken_before_the_subjects_join_the_colonies(self):
+        refresh = _read("common/scripted_effects/colonial_empire_display_effects.txt")
+        home = refresh.index("name = colonial_empire_home_people subtract = var:colonial_empire_colony_people")
+        self.assertLess(home, refresh.index("name = colonial_empire_colony_people add = colonial_subject_people"))
 
     def test_the_people_overseas_are_stored_before_the_rows_read_them(self):
         refresh = _block(_read(DISPLAY), "colonial_empire_refresh_display")

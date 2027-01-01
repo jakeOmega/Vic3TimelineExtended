@@ -150,7 +150,7 @@ colonial_empire_refresh_display = {
 
 		# --- The three drift groups that iterate ---------------------------
 		# Snapshotted because the widget re-evaluates every frame:
-		#   overreach  -> walks every state twice (colonial + metropole counts)
+		#   overreach  -> walks every state and direct subject twice (people)
 		#   gp         -> walks every_country (prestige weights and share)
 		#   acceptance -> walks every state x every pop
 		# The other six groups are read live; see the header.
@@ -233,11 +233,13 @@ colonial_empire_refresh_display = {
 			}
 		}
 		set_variable = { name = colonial_empire_colony_count value = te_jmap_ce_colony_count }
-		# The people in those colonies and everybody else, what overreach is worked
+		# The people in those colonies (and, once home is taken, the part of our
+		# colonial subjects' that counts) and everybody else, what overreach is worked
 		# out from: the territory list's per-territory weight reads the two.
 		set_variable = { name = colonial_empire_colony_people value = te_jmap_ce_colony_people }
 		set_variable = { name = colonial_empire_home_people value = total_population }
 		change_variable = { name = colonial_empire_home_people subtract = var:colonial_empire_colony_people }
+		change_variable = { name = colonial_empire_colony_people add = colonial_subject_people }
 		set_variable = { name = colonial_empire_subject_count value = colonial_subject_count }
 		set_variable = { name = colonial_empire_eligible_count value = colonial_eligible_state_count }
 
