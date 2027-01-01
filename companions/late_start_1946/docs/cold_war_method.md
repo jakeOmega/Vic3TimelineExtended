@@ -201,7 +201,7 @@ size is a judgment.
 
 ## Three crowns
 
-`te_crown46.1` to `.33` (events, effects, triggers, modifiers and on-action in files of that name). Each is sent in its own month of 1946 and
+`te_crown46.1` to `.42` (events, effects, triggers, modifiers and on-action in files of that name). Each is sent in its own month of 1946 and
 only while the country is still a monarchy and not Communist.
 
 | Country | What happened | What the game does |
@@ -220,6 +220,9 @@ only while the country is still a monarchy and not Communist.
   game names, costs the Church's approval and some legitimacy. The AI leaves the throne empty 14 times in 19.
 - **The ruler of Hungary is called Prime Minister until `te_crown46_has_king` is set**, by either king or by any month as a republic, so that
   a monarchy brought back by law has a king too.
+- **George II dies on April 1, 1947** (`.23`), if he reigns with Paul as his heir, as George VI does in 1952. If he never came home he dies
+  unseen that month, so a vote in 1948 brings Paul. The date is his own: `lives_on` only keeps people from dying earlier, and in the test
+  game of January 1, 2027 he still reigned in 1955. The funeral's 0.06% of a year's output is a guess.
 - **Changing the ruler takes three days.** The law goes first, the game picks a head of government of its own, and `te_crown46.30` seats ours and sends
   the king abroad when he no longer rules.
 

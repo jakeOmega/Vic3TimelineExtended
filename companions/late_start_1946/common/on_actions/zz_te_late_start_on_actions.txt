@@ -31,7 +31,10 @@ on_monthly_pulse = {
 }
 
 te_late_start_appointments = {
-	effect = { te_late_start_governors_general = yes }
+	effect = {
+		te_late_start_stand_ins_leave = yes
+		te_late_start_governors_general = yes
+	}
 }
 
 on_yearly_pulse = {

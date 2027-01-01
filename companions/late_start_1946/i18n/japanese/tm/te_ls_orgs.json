@@ -1,0 +1,134 @@
+{
+ "te_ls_orgs.1.a": {
+  "en": "Sign it. We keep reading as one office.",
+  "ja": "署名する。今後も一つの事務所として読み続ける。"
+ },
+ "te_ls_orgs.1.b": {
+  "en": "The war is over. Each of us keeps its own books.",
+  "ja": "戦争は終わった。帳簿はそれぞれで持つ。"
+ },
+ "te_ls_orgs.1.d": {
+  "en": "During the war our codebreakers and Britain's worked as one office. Since the autumn the two sides have agreed how to go on in peace: each gives the other what it picks up of foreign signals, what it breaks and what it translates, and neither tells a third country that the exchange exists. The paper is ready for two signatures. It will not be published.",
+  "ja": "戦時中、我が国とイギリスの暗号解読者は一つの事務所のように働きました。秋以来、双方は平時の継続方法について合意しています。傍受した外国の通信、解読したもの、翻訳したものを互いに渡し、この交換の存在はどちらも第三国に知らせません。文書は二つの署名を待つばかりです。公表はされません。"
+ },
+ "te_ls_orgs.1.f": {
+  "en": "The clerk carried the British boxes up from the loading door, because the elevator was full of desks going the other way. Half the floor had gone home to finish college. On the fourth trip a woman with a British pass held the door and asked where the February material should go. The clerk pointed with an elbow. She set her own box down beside the American one, took two pencils out of her hair and began to sort both piles by frequency.",
+  "ja": "エレベーターは反対方向へ運び出される机でいっぱいだったので、事務員はイギリス側の箱を搬入口から階段で運び上げた。この階の人員の半分は、大学を終えるために帰郷していた。四往復目に、イギリスの通行証を下げた女性が扉を押さえ、2月の資料はどこに置けばよいかと尋ねた。事務員は肘で示した。彼女は自分の箱をアメリカの箱の横に下ろし、髪に挿した鉛筆を二本抜いて、両方の山を周波数順に仕分け始めた。"
+ },
+ "te_ls_orgs.1.t": {
+  "en": "What the Wartime Desks Do Now",
+  "ja": "戦時の机は今"
+ },
+ "te_ls_orgs.2.a": {
+  "en": "Sign. They have the machines and we have the stations.",
+  "ja": "署名せよ。向こうには機械が、こちらには施設がある。"
+ },
+ "te_ls_orgs.2.b": {
+  "en": "Our worksheets stay in our own building.",
+  "ja": "我が国の作業表は我が国の建物から出さない。"
+ },
+ "te_ls_orgs.2.d": {
+  "en": "The Americans will sign the agreement on signals intelligence today if we do. Each side gives the other what it intercepts, breaks and translates, and the exchange is kept from everyone else. Our listening stations reach places where the Americans have none, and their machines and money are more than we can match. They would also see nearly everything we know.",
+  "ja": "我々が署名すれば、アメリカは今日、通信諜報に関する協定に署名します。傍受、解読、翻訳したものを互いに渡し、この交換は他のすべての者に秘匿されます。我が国の傍受施設はアメリカのない場所にまで届き、向こうの機械と資金は我が国の及ぶところではありません。ただし、向こうは我々の知ることをほぼすべて目にすることになります。"
+ },
+ "te_ls_orgs.2.f": {
+  "en": "\\\"I am asked what we lose, and I can only speak for my own section. We have eleven people on a cipher that wants forty. The Americans have the forty. They don't have our stations in the East, and they know it, and they have been very decent about not saying so. If we sign, I send them my worksheets on Fridays and they send me theirs. If we don't, I shall need twenty-nine more people by the summer, and somewhere for them to sit.\\\"",
+  "ja": "「何を失うかとお尋ねですが、自分の課のことしか申せません。40人は要る暗号を、うちは11人でやっています。アメリカにはその40人がいます。東方の傍受施設は持っておらず、本人たちもそれを承知していて、口に出さないでいてくれるのは実に立派です。署名すれば、私は金曜ごとに作業表を送り、向こうも送ってきます。しなければ、夏までにあと29人と、その座る場所が必要です」"
+ },
+ "te_ls_orgs.2.t": {
+  "en": "One Signature for London",
+  "ja": "ロンドンへ一つの署名"
+ },
+ "te_ls_orgs.4.a": {
+  "en": "Then we listen for ourselves.",
+  "ja": "ならば自分の耳で聴く。"
+ },
+ "te_ls_orgs.4.d": {
+  "en": "The British have gone through the agreement on signals intelligence and declined it. They will keep what they intercept to themselves, and expect us to do the same. Their officers at our codebreaking office have been told to pack.",
+  "ja": "イギリスは通信諜報に関する協定を精査したうえで、辞退しました。傍受したものは自分たちだけで保持し、我々にも同じことを期待しています。我が国の暗号解読局にいるイギリスの将校たちは、荷造りを命じられました。"
+ },
+ "te_ls_orgs.4.f": {
+  "en": "\\\"They want their filing cabinets back.\\\"\\n\\n\\\"Which ones are theirs?\\\"\\n\\n\\\"The green ones. And the man on the Baltic desk, he is theirs as well.\\\"\\n\\n\\\"He trained everyone at that table. Who takes over from him?\\\"\\n\\n\\\"I was going to ask you. He has offered to stay until Friday and write down how he does it, if somebody finds him a typist.\\\"\\n\\n\\\"Find him two. And ask him whether the cabinets have to be empty.\\\"",
+  "ja": "「書類整理棚を返してほしいそうです」\\n\\n「どれが向こうのだ？」\\n\\n「緑のやつです。それとバルト担当の机の男も、向こうの人間です」\\n\\n「あの席の全員を仕込んだ男だぞ。誰が引き継ぐんだ？」\\n\\n「それをお聞きしようと思っていました。タイピストを見つけてくれれば、金曜まで残ってやり方を書き残すと言っています」\\n\\n「二人見つけてやれ。それと、棚は空にしなきゃならんのか聞いてくれ」"
+ },
+ "te_ls_orgs.4.t": {
+  "en": "London Won't Sign",
+  "ja": "ロンドンは署名しない"
+ },
+ "te_ls_orgs.5.a": {
+  "en": "We accept, and we'll keep quiet about it.",
+  "ja": "受け入れる。口外はしない。"
+ },
+ "te_ls_orgs.5.b": {
+  "en": "We don't send our secrets abroad.",
+  "ja": "我が国の秘密は国外に送らない。"
+ },
+ "te_ls_orgs.5.d": {
+  "en": "The United States and Britain share what they read of foreign signals under an agreement they have never announced. They now offer us a place in it. We would send them what our own stations pick up, and receive what they break and translate. They ask that one ministry answers for the secret on our side.",
+  "ja": "アメリカとイギリスは、公表していない協定の下で、外国の通信から読み取ったものを共有しています。両国は今、我が国に参加を申し出ています。我が国の傍受施設が拾ったものを送り、向こうが解読し翻訳したものを受け取ることになります。条件は、我が国側で一つの省が秘密保持の責任を負うことです。"
+ },
+ "te_ls_orgs.5.f": {
+  "en": "Rules for clerks of the new section, to be learned and handed back:\\n\\nSay that you work in supply. People ask about most other offices, and nobody asks about supply.\\nCarry nothing out, lunch wrappers included. A wrapper has been used for sums before.\\nThe bags from abroad are opened by two people, so that each can speak for the other.\\nIf you fall ill, telephone this section and no other. Your doctor will be found for you, because fever makes people talk.\\nThe kettle is shared with the floor below. Please don't discuss the work beside it.",
+  "ja": "新設課の事務員心得。暗記のうえ返却すること。\\n\\n補給の仕事をしていると言うこと。ほかの部署のことは尋ねられるが、補給のことは誰も尋ねない。\\n何も持ち出さないこと。昼食の包み紙も含む。包み紙が計算用紙に使われた例がある。\\n国外から届く袋は二人で開け、互いに証人となること。\\n病気になったら、この課に電話し、ほかへはかけないこと。医者はこちらで手配する。熱は人を饒舌にする。\\nやかんは下の階と共用。そのそばで仕事の話をしないこと。"
+ },
+ "te_ls_orgs.5.t": {
+  "en": "A Place in the Exchange",
+  "ja": "情報交換への参加"
+ },
+ "te_ls_orgs.7.a": {
+  "en": "Apply it. The agreement is worth more than the wool.",
+  "ja": "適用する。協定は羊毛より価値がある。"
+ },
+ "te_ls_orgs.7.b": {
+  "en": "Not at the wool growers' expense.",
+  "ja": "羊毛生産者を犠牲にはしない。"
+ },
+ "te_ls_orgs.7.d": {
+  "en": "Through the summer of 1947 twenty-three countries bargained in Geneva over what they charge on each other's goods, and wrote 45,000 promises down. The General Agreement on Tariffs and Trade now waits for us to apply it. Each country keeps its own tariff law, but must offer all the others what it offers one. Any of them may leave. Our wool growers say the price of Australian wool will ruin them, and want us to stay out.",
+  "ja": "1947年の夏の間、23か国がジュネーブで互いの産品にかける関税を交渉し、4万5000の約束を書き記しました。関税及び貿易に関する一般協定は今、我が国の適用を待っています。各国は自国の関税法を維持しますが、一国に与える条件は他のすべての国にも与えねばなりません。どの国も脱退できます。我が国の羊毛生産者は、オーストラリア産羊毛の価格で破滅すると訴え、不参加を望んでいます。"
+ },
+ "te_ls_orgs.7.f": {
+  "en": "To the government, from a wool grower in the West.\\n\\nI run nine hundred ewes on land my father fenced. I have read in the paper that the Australians were promised something on wool, and that in return they will buy our tobacco and our machines. I have nothing against the Australians. My boy was on leave there and they fed him. I would like somebody to come out at shearing and go through my accounts with me, and show me on which line the tobacco comes in.",
+  "ja": "政府へ、西部の羊毛生産者より。\\n\\n私は父が柵を巡らせた土地で、雌羊900頭を飼っています。オーストラリア人は羊毛について何か約束され、その見返りに我が国のたばこと機械を買う、と新聞で読みました。オーストラリア人に恨みはありません。息子は休暇であちらへ行き、食事を振る舞われました。毛刈りの時期にどなたかに来ていただき、一緒に帳簿を見て、たばこはどの行に入ってくるのか教えてほしいのです。"
+ },
+ "te_ls_orgs.7.t": {
+  "en": "Forty-Five Thousand Tariffs",
+  "ja": "4万5000の関税"
+ },
+ "te_ls_orgs_ask_london_tt": {
+  "en": "We put the agreement before Britain. If it signs too, the $te_io_nm_911$ stands: an international organization for shared intelligence, with a seat at 25 [concept_influence] for each of us. Other countries aren't told.",
+  "ja": "協定をイギリスに提示します。イギリスも署名すれば、情報共有のための国際機関$te_io_nm_911$が成立し、議席には各国25の[concept_influence]がかかります。他国には知らされません。"
+ },
+ "te_ls_orgs_gatt_tt": {
+  "en": "We found $te_io_nm_912$, an international organization for trade, with those of the other 22 countries that are willing and can pay. A seat costs each member 25 [concept_influence] and raises its [concept_trade_advantage] and trade capacity with every country. Each member still sets its own tariffs.",
+  "ja": "他の22か国のうち、意思と支払い能力のある国とともに、貿易のための国際機関$te_io_nm_912$を設立します。議席には加盟国ごとに25の[concept_influence]がかかり、各加盟国の[concept_trade_advantage]とすべての国との貿易キャパシティが上昇します。関税は引き続き各加盟国が自ら定めます。"
+ },
+ "te_ls_orgs_join_tt": {
+  "en": "Within a week we take a seat in the $te_io_nm_911$, once our intelligence ministry stands. The seat costs 25 [concept_influence] for as long as we stay.",
+  "ja": "我が国の情報省が設立されていれば、1週間以内に$te_io_nm_911$の議席を得ます。議席には、加盟している間25の[concept_influence]がかかります。"
+ },
+ "te_ls_orgs_london_declined_tt": {
+  "en": "There is no agreement. We share no intelligence with Britain.",
+  "ja": "協定は成立しません。イギリスとは情報を共有しません。"
+ },
+ "te_ls_orgs_no_gatt_tt": {
+  "en": "We found no organization. Our relations with each of the other 22 countries fall by 10.",
+  "ja": "機関は設立しません。他の22か国それぞれとの関係が10低下します。"
+ },
+ "te_ls_orgs_own_books": {
+  "en": "Separate Codebreakers",
+  "ja": "独自の暗号解読"
+ },
+ "te_ls_orgs_own_books_desc": {
+  "en": "We declined to pool our signals intelligence with our wartime partner. Fewer people abroad know what we can read.",
+  "ja": "我々は戦時の協力国と通信諜報を持ち寄ることを辞退しました。我々が何を読めるかを知る外国人は少なくなります。"
+ },
+ "te_ls_orgs_stay_out_tt": {
+  "en": "We take no seat in the $te_io_nm_911$, and won't be asked again.",
+  "ja": "$te_io_nm_911$には加盟せず、再び誘われることもありません。"
+ },
+ "te_ls_orgs_ukusa_tt": {
+  "en": "The $te_io_nm_911$ stands: an international organization for shared intelligence, with us and the United States as its members. A seat costs each of us 25 [concept_influence]. Other countries aren't told. Canada may be asked from 1949, and Australia and New Zealand from 1956.",
+  "ja": "情報共有のための国際機関$te_io_nm_911$が、我が国とアメリカを加盟国として成立します。議席には各国25の[concept_influence]がかかります。他国には知らされません。カナダは1949年から、オーストラリアとニュージーランドは1956年から招くことができます。"
+ }
+}
