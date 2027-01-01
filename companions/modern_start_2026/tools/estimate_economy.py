@@ -87,7 +87,8 @@ def group(tag: str, building: str, methods: tuple[str, ...]) -> Group:
         for kind, n in workers(name).items():
             jobs[kind] += n
     jobs = {kind: max(0.0, n) for kind, n in jobs.items()}
-    return Group(tag, building, methods, 0.0, dict(goods), sum(jobs.values()), sum(n * WAGES.get(k, 0) for k, n in jobs.items()))
+    goods = {g: n * (1 + model.old_firms_mult(tag, g)) if n > 0 else n for g, n in goods.items()}
+    return Group(tag, building, methods, 0.0, goods, sum(jobs.values()), sum(n * WAGES.get(k, 0) for k, n in jobs.items()))
 
 
 def owner_method(building: str) -> tuple[str, ...]:

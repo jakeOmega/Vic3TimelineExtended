@@ -81,6 +81,9 @@ countries, since the Congo is too poor in the plan to run more mines.
   field once its land went to small farms.
 - **South Sudan's ministries** bring more town centers than its income has room for. Where that happens, a plan may pass the country's income by the least that
   lets them stand: 25% there.
+- **Old companies** ([old_firms_method.md](old_firms_method.md)) give their whole country their bonus from the first day, such as 45% more software in America from
+  Google, Microsoft and Amazon together. The plan counts these on output and throughput, so it opens with fewer buildings there. What they change in
+  inputs (IKEA's wood) or only in companies' own buildings (Infosys) is left out: both are small.
 - **Industry that buys services.** Twelve industries can pay a town center for accountants, haulers and agencies and make a little more for it (the
   main mod's Business Services). `contracts` gives them out state by state. `data/service_prices.csv` has what services sold at on July 1 of the
   thirty-third test game, when nobody had such a contract, and from that comes how much each town center makes beyond what its people buy.

@@ -87,6 +87,11 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
 Sixty companies open with their flagship building already standing, among them Apple Park, TSMC's Fab 18 and the Jamnagar refinery.
 Where the real site has closed, moved or lies in another country, the flagship is still yours to build, as in the main mod.
 
+61 large old companies, such as Google, Toyota and Saudi Aramco, are treated as prosperous from the first day: their country has their
+prosperity bonus as a modifier called "A Firm of Long Standing". Their own prosperity still starts at 0 and takes about two years to
+reach 100. Then the real bonus takes over and the modifier goes. A country loses it sooner if the company closes, or if its prosperity stops
+rising for half a year below 75.
+
 ### Blocs, organizations and treaties
 
 - **The European Union** is a power bloc of 27 members led by Germany, its largest economy. It is a

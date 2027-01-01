@@ -35,6 +35,7 @@ sys.path[:0] = [str(REPO), str(Path(__file__).resolve().parent)]
 
 import build_companies  # noqa: E402
 import build_flagships  # noqa: E402
+import build_old_firms  # noqa: E402
 import build_map  # noqa: E402
 import build_nations  # noqa: E402
 import build_people  # noqa: E402
@@ -836,7 +837,7 @@ def at_scale(t: Territory) -> None:
             levels[building] += n
             bonus[building] += n * (scale(t.owner, building, n, state) + flagship(t.owner, state, building))
             for good in method_goods(building):
-                mults[building, good] += n * flagship_mult(t.owner, state, good)
+                mults[building, good] += n * (flagship_mult(t.owner, state, good) + old_firms_mult(t.owner, good))
     for i, r in enumerate(t.recipes):
         n = levels[r.building]
         throughput = 1 + (bonus[r.building] / n if n else 0.0) + extra(t.owner, r.building) - t.damage
@@ -1689,10 +1690,16 @@ def flagship_mult(tag: str, state: str, good: str) -> float:
     return flagships().get((tag, state), {}).get(f"goods_output_{good}_mult", 0.0)
 
 
+def old_firms_mult(tag: str, good: str) -> float:
+    """What a country's large old companies add to all it makes of one good (build_old_firms.py)."""
+    return build_old_firms.given().get(tag, {}).get(f"goods_output_{good}_mult", 0.0)
+
+
 @cache
 def method_goods(building: str) -> tuple[str, ...]:
-    """The goods some flagship raises by itself and a building can make."""
-    raised = {m[1] for given in flagships().values() for key in given if (m := re.fullmatch(r"goods_output_(\w+)_mult", key))}
+    """The goods some flagship or old company raises by itself and a building can make."""
+    bonuses = [*flagships().values(), *build_old_firms.given().values()]
+    raised = {m[1] for given in bonuses for key in given if (m := re.fullmatch(r"goods_output_(\w+)_mult", key))}
     groups = plain(game()["Buildings"][building], "production_method_groups")
     made = {g for group in groups for n in plain(game()["PM Groups"][group], "production_methods") for g, a in method(n).goods.items() if a > 0}
     return tuple(sorted(raised & made))
@@ -1749,7 +1756,7 @@ def town_size(tag: str) -> float:
 
 @cache
 def extra(tag: str, building: str) -> float:
-    """What a country's technology, its climate policy and its trade unions add to a building's output and inputs. Without these
+    """What a country's technology, climate policy, large old companies and trade unions add to a building's output and inputs. Without these
     the seventh test game's power plants made half as much again as planned, and most factories a fifth more."""
     known = build_nations.nation_techs(build_services.nations()[tag])
     kinds = [building, *(f"building_group_{g}" for g in groups_of(building))]
@@ -1760,6 +1767,7 @@ def extra(tag: str, building: str) -> float:
         given = build_services.modifiers(tag)
         found = (sum(given[f"{kind}_throughput_add"] for kind in kinds) + BIG_CITY
                  + planners(tag)["building_urban_center_throughput_add"])
+    found += sum(build_old_firms.given().get(tag, {}).get(f"{kind}_throughput_add", 0.0) for kind in kinds)
     return found + (unions().get(tag, 0.0) if "bg_manufacturing" in groups_of(building) else 0.0)
 
 
@@ -1934,16 +1942,17 @@ def settle(zone: Territory, trading: int = 0) -> dict[str, list[Site]]:
     need = {s: SPARE_POWER * max(0.0, power[s]["electricity"]) for s in states}
     everything = sum(need.values())
     clean = dict.fromkeys(states, 0.0)
+    more = 1 + old_firms_mult(zone.owner, "electricity")
     for building, (part, recipe) in kinds.items():
         if building != "building_power_plant":
             dams = building == "building_hydro_plant"
             weights = {s: need[s] * (s in rivers() or not dams) for s in states}
             caps = {s: zone.room(building) if dams else math.inf for s in states}
-            for s, levels in spread(part * everything / recipe.goods["electricity"], weights, caps).items():
+            for s, levels in spread(part * everything / recipe.goods["electricity"] / more, weights, caps).items():
                 levels = round(plants_for(zone.owner, building, levels)) if levels > 1 else levels
                 if levels:
                     found[s].append(Site(building, levels, recipe.methods))
-                    clean[s] += levels * recipe.goods["electricity"] * (1 + scale(zone.owner, building, levels) + extra(zone.owner, building))
+                    clean[s] += levels * recipe.goods["electricity"] * (1 + scale(zone.owner, building, levels) + extra(zone.owner, building)) * more
     grid = "electrical_capacitors" in zone.techs and zone.gdp >= GRID_INCOME
     over = max(0.0, sum(clean.values()) - sum(min(clean[s], need[s]) for s in states)) if grid else 0.0
     open_ = {s: max(0.0, need[s] - clean[s]) for s in states}
@@ -1952,7 +1961,7 @@ def settle(zone: Territory, trading: int = 0) -> dict[str, list[Site]]:
         levels = 0
         if "building_power_plant" in kinds:
             recipe = kinds["building_power_plant"][1]
-            levels = round(plants_for(zone.owner, "building_power_plant", left_over / recipe.goods["electricity"]))
+            levels = round(plants_for(zone.owner, "building_power_plant", left_over / recipe.goods["electricity"] / more))
             if not clean[s] and states[s] >= SMALL and any(electric(m) for b in found[s] for m in b.methods):
                 levels = max(1, levels)     # a method that needs power is refused in a state without any
             if levels:
