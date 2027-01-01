@@ -13798,7 +13798,7 @@
  te_io_mod_xlg2:0 "Foreign Campaign for the Republic"
  te_io_mod_xlg3:0 "Foreign Campaign for a Godly State"
  te_io_mod_xlg4:0 "Foreign Campaign for separation of Faith and State"
- te_io_mod_xlg5:0 "Foreign Campaign Against Our War"
+ te_io_mod_xlg5:0 "Foreign Campaign Against the War"
  te_io_mod_xtrd:0 "Shut Out of a Common Market"
  te_io_motion_0:0 " "
  te_io_motion_1:0 "Motion: admit [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]"
