@@ -1,0 +1,84 @@
+company,stands,state,place,basis
+saudi_aramco,yes,NEJD,Abqaiq,The world's largest oil processing plant; the game's Nejd runs to the Gulf
+bhp_group,yes,WESTERN_AUSTRALIA,Newman,BHP's open-cut mine in the Pilbara
+branobel,no,,Baku,The Nobel works are gone and SOCAR refines elsewhere in the city
+bengal_coal_company,yes,WEST_BENGAL,Raniganj,Coal India's Eastern Coalfields mines the field
+biocon,yes,MYSORE,Bangalore,Biocon's own campus
+infosys,yes,MYSORE,Mysore,Infosys's training campus
+jsw_steel,yes,MYSORE,Toranagallu,JSW's largest steelworks; most of Karnataka is the game's Mysore
+reliance,yes,GUJARAT,Jamnagar,The world's largest refinery
+tata,yes,BIHAR,Jamshedpur,Tata Steel's first works; Jharkhand is in the game's Bihar
+estanifera_llallagua,no,,Llallagua,Comibol closed its tin works there in the 1980s
+kablin,no,,Zárate,The mill is in Argentina and isn't Klabin's today
+petrobras,yes,RIO_DE_JANEIRO,Rio de Janeiro,CENPES is Petrobras's research center
+vale,yes,PARA,Parauapebas,The largest iron mine in the world
+shopify,no,,Ontario,Shopify sold its logistics business in 2023
+alibaba,yes,ZHEJIANG,Hangzhou,Cainiao is Alibaba's logistics arm
+bytedance,no,,,TikTok's data centers are spread over several countries and no single site answers to the name
+catl,yes,FUJIAN,Ningde,CATL's home plant
+hanyang_arsenal,no,,Hanyang,The ironworks were moved away in 1938 and never returned
+huawei,yes,GUANGDONG,Dongguan,Huawei's Ox Horn research campus
+tencent,yes,GUANGDONG,Shenzhen,Tencent's headquarters since 2017
+ap_moller,yes,ZEALAND,Copenhagen,Maersk's headquarters on the harbor
+novo_nordisk,yes,ZEALAND,Kalundborg,Novo Nordisk's largest plant
+suez_company,yes,SINAI,Ismailia,The Canal Authority's headquarters
+nokia,no,,Helsinki,The Cable Factory is an arts center
+airbus,yes,LANGUEDOC,Toulouse,Airbus's assembly line for its large aircraft
+dassault_aviation,yes,AQUITAINE,Mérignac,Where the Rafale is assembled
+michelin,yes,AUVERGNE_LIMOUSIN,Clermont-Ferrand,Michelin's headquarters and works
+renault,no,,Boulogne-Billancourt,The island plant closed in 1992
+bae_systems,yes,LANCASHIRE,Samlesbury,BAE's aircraft works
+bp,no,,,BP has sold its British refineries
+rolls_royce,yes,MIDLANDS,Derby,Rolls-Royce's civil engine works
+shell,no,,Pernis,The refinery is in the Netherlands and the company is British
+basf,yes,RHINELAND,Ludwigshafen,The world's largest chemical site
+bayer,yes,NORTH_RHINE,Leverkusen,Bayer's headquarters and the chemical park around it
+rheinmetall,yes,ELBE,Unterlüß,Rheinmetall's proving ground; its district is in the game's Elbe
+sap,yes,BADEN,Walldorf,SAP's headquarters
+siemens_and_halske,yes,FRANCONIA,Erlangen,Siemens's campus
+thyssen,yes,RUHR,Duisburg,Thyssenkrupp's steelworks
+volkswagen,yes,BRUNSWICK,Wolfsburg,The Autostadt beside the main plant
+nederlandse_petroleum,no,,Pangkalan Brandan,The refinery closed in 2007
+turkish_petroleum,no,,Kirkuk,The Kirkuk fields belong to another Iraqi company
+eni,yes,LAZIO,Rome,Eni's headquarters
+fiat,no,,Turin,Lingotto stopped making cars in 1982
+pirelli,no,,Milan,The Bicocca plant became a city district
+fanuc,yes,TOKAI,Oshino,Fanuc's headquarters and works; Yamanashi is in the game's Tokai
+mitsubishi,yes,KYUSHU,Nagasaki,Mitsubishi's shipyard
+nintendo,yes,KYOTO,Kyoto,Nintendo's development center
+softbank,no,,London,The Vision Fund is run from London
+sony,no,,Culver City,The studios are in California and the company is Japanese
+sumitomo,no,,Niihama,The Besshi mine closed in 1973
+tokyo_electric_light_company,no,,Tokyo,The Asakusa station is long gone
+toyota,yes,TOKAI,Toyota City,Toyota's headquarters plant and its exhibition hall
+el_aguila,yes,RIO_GRANDE,Ciudad Madero,Pemex runs the refinery El Águila built; Tamaulipas is in the game's Rio Grande
+office_cherifien_des_phosphates,yes,MARRAKECH,Khouribga,OCP's largest phosphate mine
+asml,yes,GELRE,Veldhoven,ASML's headquarters; North Brabant is in the game's Gelre
+philips,no,,Eindhoven,The laboratory is now a campus of many firms
+norsk_hydro,no,,Rjukan,Hydro has left Rjukan and the old plant is a museum
+national_iranian_oil,yes,KHUZESTAN,Masjed Soleyman,Iran's oldest oil field still pumps
+san_miguel,yes,LUZON,Manila,San Miguel still brews in Metro Manila
+gazprom,yes,INGRIA,Saint Petersburg,Gazprom's headquarters tower
+izhevsk_arms_plant,yes,VYATKA,Izhevsk,Kalashnikov's works
+rosatom,yes,CHELYABINSK,Ozyorsk,The Mayak plant
+roscosmos,yes,AMUR,Tsiolkovsky,The Vostochny cosmodrome
+sibur,yes,TOBOLSK,Tobolsk,Sibur's petrochemical complex
+west_ural_petroleum,no,,,No single site of Lukoil's answers to the name
+hyundai,yes,BUSAN,Ulsan,The world's largest car plant; Ulsan is in the game's Busan
+samsung,yes,SEOUL,Suwon,Samsung's headquarters
+secn,yes,GALICIA,Ferrol,Navantia's shipyard
+ericsson,no,,Stockholm,Ericsson left Telefonplan in the 2000s
+ikea,yes,GOTALAND,Älmhult,IKEA's first home and its product development
+lkab,yes,NORRLAND,Kiruna,The world's largest underground iron mine
+roche,yes,WEST_SWITZERLAND,Basel,Roche's two towers
+tsmc,yes,FORMOSA,Tainan,TSMC's largest plant
+amazon,yes,WASHINGTON,Kent,One of Amazon's many; placed in its home state
+apple,yes,CALIFORNIA,Cupertino,Apple's headquarters
+boeing,yes,WASHINGTON,Everett,Boeing's wide-body assembly plant
+ford_motor,yes,MICHIGAN,Dearborn,The Rouge plant builds the F-150
+google,yes,CALIFORNIA,Mountain View,Google's headquarters
+lockheed_martin,yes,CALIFORNIA,Palmdale,The Skunk Works
+microsoft,yes,WASHINGTON,Redmond,Microsoft's headquarters
+nvidia,yes,CALIFORNIA,Santa Clara,Nvidia's headquarters
+standard_oil,yes,TEXAS,Baytown,ExxonMobil's refinery
+caribbean_petroleum,no,,Maracaibo,No single site of PDVSA's answers to the name
