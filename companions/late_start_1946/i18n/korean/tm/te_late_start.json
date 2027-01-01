@@ -687,6 +687,14 @@
   "en": "The Last Flag in the Indies",
   "ko": "동인도의 마지막 깃발"
  },
+ "te_late_start_after_suez": {
+  "en": "After Suez",
+  "ko": "수에즈 이후"
+ },
+ "te_late_start_after_suez_desc": {
+  "en": "Egypt took the Suez Canal and kept it. A point comes back each year.",
+  "ko": "이집트는 수에즈 운하를 차지했고 지켜 냈습니다. 매년 1포인트가 회복됩니다."
+ },
  "te_late_start_american_reach": {
   "en": "American Commitments",
   "ko": "미국의 약속"
@@ -806,6 +814,14 @@
  "te_late_start_east_turkestan_adj": {
   "en": "East Turkestani",
   "ko": "동투르키스탄"
+ },
+ "te_late_start_empire_lost": {
+  "en": "The End of Empire",
+  "ko": "제국의 종언"
+ },
+ "te_late_start_empire_lost_desc": {
+  "en": "London has lost large colonies. In each year in which it loses no other, half a point comes back.",
+  "ko": "런던은 큰 식민지를 잃었습니다. 다른 식민지를 잃지 않은 해마다 0.5포인트가 회복됩니다."
  },
  "te_late_start_empty_farms": {
   "en": "Empty Farms",
@@ -1251,6 +1267,10 @@
   "en": "An Understanding with Washington",
   "ko": "미국과의 양해"
  },
+ "te_late_start_treaty_american_zone_transit": {
+  "en": "The Bremen Enclave Agreement",
+  "ko": "브레멘 월경지 협정"
+ },
  "te_late_start_treaty_anglo_egyptian": {
   "en": "The Anglo-Egyptian Treaty",
   "ko": "영국-이집트 조약"
@@ -1274,10 +1294,6 @@
  "te_late_start_treaty_austrian_control": {
   "en": "The Control Agreement for Austria",
   "ko": "오스트리아 관리 협정"
- },
- "te_late_start_treaty_american_zone_transit": {
-  "en": "The Bremen Enclave Agreement",
-  "ko": "브레멘 월경지 협정"
  },
  "te_late_start_treaty_austrian_transit": {
   "en": "The Trieste Transit Agreement",

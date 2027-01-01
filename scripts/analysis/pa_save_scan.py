@@ -471,11 +471,12 @@ def brace_delta(line):
     return lead, bare.count(b"{") - bare.count(b"}"), rest
 
 
-def text_records(handle, sections=TEXT_SECTIONS, kept_blocks=TEXT_KEPT_BLOCKS, whole=()):
+def text_records(handle, sections=TEXT_SECTIONS, kept_blocks=TEXT_KEPT_BLOCKS, whole=(), every_block=()):
     """(section, record id, {depth-3 field: value}, {kept block: its text}) for each record of the wanted database
     `sections`, with the depth-3 blocks named in `kept_blocks`; ("variables", None, {}, {"variables": text}) for the
     top-level variables where they are asked for; ("date", value, ...) once; and, for a section's depth-1 block named in
-    `whole` (concluded_journal_entries), (that name, None, {}, {name: text})."""
+    `whole` (concluded_journal_entries), (that name, None, {}, {name: text}). A section in `every_block` keeps every
+    depth-3 block of its records, whatever its name."""
     depth, section, rec, fields, blocks = 0, None, None, {}, {}
     kept, block_name, whole_name = None, None, None
     for line in handle:
@@ -520,7 +521,8 @@ def text_records(handle, sections=TEXT_SECTIONS, kept_blocks=TEXT_KEPT_BLOCKS, w
                     block_name = None
             elif at == 3 and b"=" in rest:
                 key, _, value = rest.partition(b"=")
-                if key in kept_blocks and key not in blocks:  # a block on one line, `parent={ ... }`, too
+                wanted = key in kept_blocks or (section in every_block and value.lstrip().startswith(b"{"))
+                if wanted and key not in blocks:  # a block on one line, `parent={ ... }`, too
                     blocks[key] = [rest + b"\n"]
                     block_name = key if delta > 0 else None
                 elif delta == 0:
