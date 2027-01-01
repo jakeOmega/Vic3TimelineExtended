@@ -197,6 +197,10 @@ te_io_month = {
 		}
 	}
 	every_country = {
+		limit = { has_variable = te_io_sao }
+		te_io_sa_collect = yes
+	}
+	every_country = {
 		limit = {
 			is_player = no
 			te_io_can_act = yes
@@ -1398,6 +1402,7 @@ te_io_part = {
 }
 # It gives its seat up, at the price rule 7 puts on it.
 te_io_leave = {
+	te_io_jp_walk_out = yes
 	te_io_seat_empty = yes
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_7 >= 2 }
@@ -2101,45 +2106,21 @@ te_io_ask_refused = {
 # Admitting, loosening and lifting an embargo take more votes for than against; deepening, expelling
 # and acting against take two for each one against. A motion about a country that
 # is no more, or is no longer where the motion found it, lapses unsaid, and so does
-# one to admit a country under an embargo with a member.
+# one to admit a country under an embargo with a member, and a league's campaign against a
+# country that no longer gives it cause (te_io_lapses). No veto is used on one that lapses.
 te_io_motion_close = {
 	set_variable = { name = te_io_mc value = 3 }
-	te_io_veto_settle = yes
 	if = {
 		limit = { var:te_io_mw ?= { is_country_alive = yes } }
 		var:te_io_mw = { save_scope_as = te_io_c }  # REVIEWED 2026-12-25 (tooltip_walk_new): the limit above tests it
 		if = {
-			limit = {
-				OR = {
-					AND = {
-						OR = {
-							var:te_io_mt = 4  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
-							var:te_io_mt = 9  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
-							var:te_io_mt = 10  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
-							var:te_io_mt = 11  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
-						}
-						NOT = { te_io_is_member = yes }
-					}
-					AND = {
-						OR = {
-							var:te_io_mt = 1  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
-							var:te_io_mt = 5  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
-							var:te_io_mt = 7  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
-						}
-						te_io_is_member = yes
-						te_io_is_church = no
-					}
-					AND = {
-						var:te_io_mt = 1  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
-						scope:te_io_c = {
-							OR = {
-								te_io_embargoed = yes
-								te_io_unbound = no
-							}
-						}
-					}
-				}
-			}
+			limit = { te_io_lapses = no }
+			te_io_veto_settle = yes
+		}
+		# The veto saves each great power it asks as te_io_c.
+		var:te_io_mw = { save_scope_as = te_io_c }  # REVIEWED 2027-01-01 (tooltip_walk_new): the limit above tests it
+		if = {
+			limit = { te_io_lapses = yes }
 			set_variable = { name = te_io_mc value = 1 }
 		}
 		else_if = {
@@ -3530,6 +3511,29 @@ te_io_call_again = {
 			save_scope_as = te_io_again
 		}
 	}
+	# That attack is over, but an earlier one may still go on: te_io_pa holds only the latest. Who
+	# was called already stays on te_io_pc, so nobody is asked twice.
+	if = {
+		limit = { NOT = { exists = scope:te_io_again } }
+		random_diplomatic_play = {
+			limit = {
+				target ?= { this = scope:te_io_target }
+				te_io_play_no_attack = no
+				initiator ?= {
+					is_country_alive = yes
+					is_revolutionary = no
+					is_secessionist = no
+					NOT = { is_subject_of = scope:te_io_target }
+				}
+			}
+			save_scope_as = te_io_again
+			initiator = { save_scope_as = te_io_att }
+		}
+		if = {
+			limit = { exists = scope:te_io_again }
+			set_variable = { name = te_io_pa value = scope:te_io_att }
+		}
+	}
 	if = {
 		limit = { exists = scope:te_io_again }
 		scope:te_io_again = { save_scope_as = te_io_play }
@@ -3789,6 +3793,15 @@ te_io_repair_after_civil_war = {
 							set_variable = { name = te_io_v_seat value = 0 }
 						}
 					}
+				}
+				# The Red Cross's appeal for the nation, and its host.
+				if = {
+					limit = { var:te_io_rca ?= scope:te_cw_loser }
+					set_variable = { name = te_io_rca value = scope:te_io_c }
+				}
+				if = {
+					limit = { var:te_io_rch ?= scope:te_cw_loser }
+					set_variable = { name = te_io_rch value = scope:te_io_c }
 				}
 				if = {
 					limit = {

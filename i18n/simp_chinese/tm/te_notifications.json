@@ -1031,6 +1031,22 @@
   "en": "A Year Left on the Opportunity",
   "zh": "机会还剩一年"
  },
+ "notification_gm_com_short_notice_desc": {
+  "en": "Building has stopped on the monument in [SCOPE.sState('gm_com_auto_site').GetName] before it has the [concept_grandeur] the opportunity asks for. Levels still needed at today's rate: #v [SCOPE.sState('gm_com_auto_site').MakeScope.ScriptValue('gm_state_com_site_levels_short')|0]#!. Raise It on the Grand Monuments tab queues them.",
+  "zh": "[SCOPE.sState('gm_com_auto_site').GetName]的奇观在达到机遇所要求的[concept_grandeur]之前已停止建造。按今日比率仍需的等级：#v [SCOPE.sState('gm_com_auto_site').MakeScope.ScriptValue('gm_state_com_site_levels_short')|0]#!。宏伟奇观标签页中的“补齐等级”会将它们排入队列。"
+ },
+ "notification_gm_com_short_notice_name": {
+  "en": "The Monument Falls Short",
+  "zh": "奇观尚有欠缺"
+ },
+ "notification_gm_com_topped_up_notice_desc": {
+  "en": "The monument in [SCOPE.sState('gm_com_auto_site').GetName] stopped short of the [concept_grandeur] the opportunity asks for. The missing levels have been queued as government construction.",
+  "zh": "[SCOPE.sState('gm_com_auto_site').GetName]的奇观未达到机遇所要求的[concept_grandeur]。缺少的等级已作为政府建设排入队列。"
+ },
+ "notification_gm_com_topped_up_notice_name": {
+  "en": "More Levels for the Opportunity",
+  "zh": "为机遇追加等级"
+ },
  "notification_gm_tr_home_reach_notice_desc": {
   "en": "We hold a trophy taken from [SCOPE.sState('gm_tr_notice_state').GetName], one of our own states. Bring It Home, on its row under Trophies, rebuilds it where it stood.",
   "zh": "我们持有一件从[SCOPE.sState('gm_tr_notice_state').GetName]夺来的战利品，该地区是我们自己的地区。在“战利品”下其条目上点击“带回家”，即可将其在原址重建。"
@@ -1150,6 +1166,14 @@
  "notification_gw_haze_bill_refused_notice_name": {
   "en": "Our Claim Over the Haze Is Refused",
   "zh": "我们的雾霾索赔遭拒"
+ },
+ "notification_headlines_nd_hydrogen_fielded_desc": {
+  "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has set off the world's first hydrogen bomb. A warhead of this kind takes less than half the plutonium of the older design.",
+  "zh": "[SCOPE.sCountry('nd_leg_fielder').GetName]引爆了世界上第一枚氢弹。这种弹头所需的钚不到旧式设计的一半。"
+ },
+ "notification_headlines_nd_hydrogen_fielded_name": {
+  "en": "#b THE FIRST HYDROGEN BOMB IS TESTED #!",
+  "zh": "#b 首枚氢弹试验成功 #!"
  },
  "notification_headlines_nd_icbms_fielded_desc": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put the world's first intercontinental missiles in silos. A nuclear warhead launched from one can reach any country in the world.",
@@ -2751,6 +2775,22 @@
   "en": "Forces Still on High Alert",
   "zh": "部队仍处于高度戒备"
  },
+ "notification_nd_pu_warhead_lost_notice_desc": {
+  "en": "We do not have the plutonium to keep all of our warheads, and the oldest has been taken out of service. More $building_te_plutonium_works$ would stop this, and so would a smaller arsenal.",
+  "zh": "我们没有足够的钚维持所有弹头，最旧的一枚已退出现役。更多的$building_te_plutonium_works$可以阻止这种情况，缩减核武库也可以。"
+ },
+ "notification_nd_pu_warhead_lost_notice_name": {
+  "en": "A Warhead Goes Out of Service",
+  "zh": "一枚弹头退出现役"
+ },
+ "notification_nd_pu_works_given_notice_desc": {
+  "en": "Warheads are now made from plutonium, and each uses up a little every year. We have been given $building_te_plutonium_works$ large enough to keep the arsenal we hold. Further warheads need more plutonium, and the program's funding now goes to projects only.",
+  "zh": "现在弹头由钚制成，每一枚每年都会消耗少量钚。我们已获得规模足以维持现有核武库的$building_te_plutonium_works$。更多的弹头需要更多的钚，计划经费现在只投向项目。"
+ },
+ "notification_nd_pu_works_given_notice_name": {
+  "en": "Plutonium Works for Our Arsenal",
+  "zh": "为核武库建的钚工厂"
+ },
  "notification_nd_raze_foreign_assets_lost_desc": {
   "en": "A nuclear weapon has destroyed buildings in [SCOPE.sCountry('nd_raze_owner').GetName] in which our investors held shares, and its government has taken every level still standing into state ownership. Our investors' shares in those buildings are gone.",
   "zh": "一枚核武器摧毁了[SCOPE.sCountry('nd_raze_owner').GetName]境内的建筑，我国投资者持有这些建筑的股份，而其政府已将所有仍然屹立的层级收归国有。我国投资者在这些建筑中的股份已化为乌有。"
@@ -3019,6 +3059,22 @@
   "en": "The Antarctic Treaty Lapses",
   "zh": "南极条约失效"
  },
+ "notification_te_aw_reactor_opened_notice_desc": {
+  "en": "Our raid on [SCOPE.sState('te_aw_rx_state').GetName] broke a nuclear reactor open. The world blames us: we gain #N 5#! [concept_infamy].",
+  "zh": "我们对[SCOPE.sState('te_aw_rx_state').GetName]的空袭炸开了一座核反应堆。世界归咎于我们：我们获得#N 5#! [concept_infamy]。"
+ },
+ "notification_te_aw_reactor_opened_notice_name": {
+  "en": "Our Bombs Hit a Reactor",
+  "zh": "我们的炸弹击中了反应堆"
+ },
+ "notification_te_aw_reactors_reached_notice_desc": {
+  "en": "Enemy bombers can reach our reactor in [SCOPE.sState('te_aw_rx_state').GetName]. A raid could break it open. The Air War tab of the Military panel can shut down every reactor in reach.",
+  "zh": "敌方轰炸机可以打击到我们位于[SCOPE.sState('te_aw_rx_state').GetName]的反应堆。一次空袭就可能把它炸开。军事面板的空中战争页签可以关停打击范围内的所有反应堆。"
+ },
+ "notification_te_aw_reactors_reached_notice_name": {
+  "en": "Reactors in Bombing Range",
+  "zh": "反应堆进入轰炸范围"
+ },
  "notification_te_cfl_ally_refused_notice_desc": {
   "en": "[SCOPE.sCountry('te_cfl_ally').GetName] has refused to agree to the armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName]. The war goes on, and neither of the two can offer the other an armistice for six months.",
   "zh": "[SCOPE.sCountry('te_cfl_ally').GetName]拒绝同意[SCOPE.sCountry('te_cfl_a').GetName]与[SCOPE.sCountry('te_cfl_b').GetName]之间的停战。战争继续，两国在六个月内不能向对方提出停战。"
@@ -3051,6 +3107,14 @@
   "en": "A Rival Government",
   "zh": "对立政府"
  },
+ "notification_te_cfl_no_line_notice_desc": {
+  "en": "The armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName] is in force, and the land has changed hands. No cease-fire line was drawn, because one of the two already stands at a line that divides its own people.",
+  "zh": "[SCOPE.sCountry('te_cfl_a').GetName]与[SCOPE.sCountry('te_cfl_b').GetName]的停战协定已经生效，土地已经易手。没有划定停火线，因为两国中有一国已经守在一条分隔本国人民的停火线上。"
+ },
+ "notification_te_cfl_no_line_notice_name": {
+  "en": "An Armistice Without a Line",
+  "zh": "没有停火线的停战协定"
+ },
  "notification_te_cfl_offer_lapsed_notice_desc": {
   "en": "The armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName] was not signed. Either their war is no longer one that an armistice can end, or an ally that must agree was never reached. The war goes on.",
   "zh": "[SCOPE.sCountry('te_cfl_a').GetName]与[SCOPE.sCountry('te_cfl_b').GetName]之间的停战协定未能签署。要么两国的战争已无法以停战结束，要么始终未能征得某个必须同意的盟友的答复。战争继续。"
@@ -3082,6 +3146,14 @@
  "notification_te_cfl_reunited_notice_name": {
   "en": "One Country Again",
   "zh": "重归一国"
+ },
+ "notification_te_cfl_war_notice_desc": {
+  "en": "We are at war with [SCOPE.sCountry('te_cfl_them').GetName] again. The cease-fire line between us is gone.",
+  "zh": "我们再次与[SCOPE.sCountry('te_cfl_them').GetName]交战。两国之间的停火线已经不复存在。"
+ },
+ "notification_te_cfl_war_notice_name": {
+  "en": "War Across the Line",
+  "zh": "战火越过停火线"
  },
  "notification_te_cfl_ward_notice_desc": {
   "en": "[SCOPE.sCountry('te_cfl_x').GetName] has ended its truce with [SCOPE.sCountry('te_cfl_y').GetName], which is under our protection, and demands land from it.",
@@ -3154,6 +3226,14 @@
  "notification_te_ct_strike_serious_name": {
   "en": "Serious Attack in [SCOPE.sState('te_ct_state').GetName]",
   "zh": "[SCOPE.sState('te_ct_state').GetName]发生严重袭击"
+ },
+ "notification_te_debris_climb_notice_desc": {
+  "en": "[concept_orbital_debris] has climbed to #v [GetPlayer.MakeScope.ScriptValue('te_debris_index')|0]#!. It costs every country in orbit #v [GetPlayer.MakeScope.ScriptValue('te_debris_disp_pace_pct')|0]%#! of its space race pace, and as much as #v [GetPlayer.MakeScope.ScriptValue('te_sat_debris_takes')|0]#! points of our network.",
+  "zh": "[concept_orbital_debris]已上升至#v [GetPlayer.MakeScope.ScriptValue('te_debris_index')|0]#!。它使每个在轨国家损失#v [GetPlayer.MakeScope.ScriptValue('te_debris_disp_pace_pct')|0]%#!的太空竞赛进度，并使我们的网络最多损失#v [GetPlayer.MakeScope.ScriptValue('te_sat_debris_takes')|0]#!点。"
+ },
+ "notification_te_debris_climb_notice_name": {
+  "en": "Orbital Debris Climbs",
+  "zh": "轨道碎片增多"
  },
  "notification_te_demog_ms_crash_campaign_over_desc": {
   "en": "The Crash Campaign has run its five years and ended. It can't return for ten years.",
@@ -3251,6 +3331,46 @@
   "en": "Sex Education Ended",
   "zh": "性教育结束"
  },
+ "notification_te_df_msg_admitted_desc": {
+  "en": "The members of the union led by [SCOPE.sCountry('te_df_host').GetName] have agreed to take us in.",
+  "zh": "[SCOPE.sCountry('te_df_host').GetName]领导的联盟的成员已同意接纳我们。"
+ },
+ "notification_te_df_msg_admitted_name": {
+  "en": "Admitted to the Union",
+  "zh": "加入联盟获准"
+ },
+ "notification_te_df_msg_entry_desc": {
+  "en": "[SCOPE.sCountry('te_df_host').GetName] has brought [SCOPE.sCountry('te_df_cand').GetName] into our union, with #v [GetPlayer.MakeScope.Var('te_df_for').GetValue|0]#! of #v [GetPlayer.MakeScope.Var('te_df_of').GetValue|0]#! members in favor.",
+  "zh": "[SCOPE.sCountry('te_df_host').GetName]已将[SCOPE.sCountry('te_df_cand').GetName]带入我们的联盟，#v [GetPlayer.MakeScope.Var('te_df_of').GetValue|0]#!个成员中有#v [GetPlayer.MakeScope.Var('te_df_for').GetValue|0]#!个赞成。"
+ },
+ "notification_te_df_msg_entry_name": {
+  "en": "New Member of the Union",
+  "zh": "联盟新成员"
+ },
+ "notification_te_df_msg_feared_desc": {
+  "en": "The union led by [SCOPE.sCountry('te_df_host').GetName] has come to fear us. Its [concept_te_shared_threat] holds its members closer together while it lasts.",
+  "zh": "[SCOPE.sCountry('te_df_host').GetName]领导的联盟开始惧怕我们。只要其[concept_te_shared_threat]持续，它的成员就会团结得更紧。"
+ },
+ "notification_te_df_msg_feared_name": {
+  "en": "A Union Against Us",
+  "zh": "针对我们的联盟"
+ },
+ "notification_te_df_msg_low_leader_desc": {
+  "en": "[SCOPE.sCountry('te_df_host').GetName] is no longer a major power. Our union stands on the combined [concept_prestige] of its members, and stays together under the same [concept_power_bloc_leader] for as long as that is enough.",
+  "zh": "[SCOPE.sCountry('te_df_host').GetName]已不再是主要政权。我们的联盟以成员[concept_prestige]的总和立足，只要这一总和足够，就会在同一位[concept_power_bloc_leader]之下继续团结。"
+ },
+ "notification_te_df_msg_low_leader_name": {
+  "en": "The Union Outlives Its Leader",
+  "zh": "联盟比领袖更长久"
+ },
+ "notification_te_df_msg_threat_desc": {
+  "en": "The members of our union have come to fear [SCOPE.sCountry('te_df_foe').GetName]. The [concept_te_shared_threat] holds us closer together while it lasts.",
+  "zh": "我们联盟的成员开始惧怕[SCOPE.sCountry('te_df_foe').GetName]。只要[concept_te_shared_threat]持续，我们就会团结得更紧。"
+ },
+ "notification_te_df_msg_threat_name": {
+  "en": "A Danger We Share",
+  "zh": "我们共同的危险"
+ },
  "notification_te_gar_taken_notice_desc": {
   "en": "People in [SCOPE.sState('te_gar_taken').GetName], which we took in the war, do not want us there. Without a [concept_te_reb_garrison], they may rebel.",
   "zh": "我们在战争中夺取的[SCOPE.sState('te_gar_taken').GetName]，当地人民并不欢迎我们。没有[concept_te_reb_garrison]的话，他们可能叛乱。"
@@ -3259,6 +3379,30 @@
   "en": "Conquered Land Needs a Garrison",
   "zh": "征服的土地需要驻军"
  },
+ "notification_te_grid_cut_rebels_notice_desc": {
+  "en": "Rebels have blown up pylons in [SCOPE.sState('te_grid_cut_state').GetName]. From the next monthly balancing, it is off its [concept_power_grid] for three months.",
+  "zh": "叛军炸毁了[SCOPE.sState('te_grid_cut_state').GetName]的输电铁塔。自下一次每月平衡起，该地区脱离其[concept_power_grid]，为期三个月。"
+ },
+ "notification_te_grid_cut_rebels_notice_name": {
+  "en": "Rebels Cut the Lines",
+  "zh": "叛军切断线路"
+ },
+ "notification_te_grid_cut_sabotage_notice_desc": {
+  "en": "Someone has brought down the power lines in [SCOPE.sState('te_grid_cut_state').GetName]. From the next monthly balancing, it is off its [concept_power_grid] for three months.",
+  "zh": "有人弄倒了[SCOPE.sState('te_grid_cut_state').GetName]的输电线路。自下一次每月平衡起，该地区脱离其[concept_power_grid]，为期三个月。"
+ },
+ "notification_te_grid_cut_sabotage_notice_name": {
+  "en": "Saboteurs Cut the Lines",
+  "zh": "破坏者切断线路"
+ },
+ "notification_te_grid_cut_weather_notice_desc": {
+  "en": "The grid was already short of power when the weather brought down its lines in [SCOPE.sState('te_grid_cut_state').GetName]. It is off its [concept_power_grid] for a month.",
+  "zh": "电网本已缺电，天气又使[SCOPE.sState('te_grid_cut_state').GetName]的线路中断。该地区脱离其[concept_power_grid]一个月。"
+ },
+ "notification_te_grid_cut_weather_notice_name": {
+  "en": "Weather Brings Down the Lines",
+  "zh": "天气导致线路中断"
+ },
  "notification_te_io_msg_against_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to act against us for five years.",
   "zh": "[GetPlayer.GetCustom('te_io_ev_name')]已投票决定对我们采取为期五年的行动。"
@@ -3266,6 +3410,22 @@
  "notification_te_io_msg_against_name": {
   "en": "Organization Against Us",
   "zh": "组织对我行动"
+ },
+ "notification_te_io_msg_alarm_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName] caught an operation by [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]. The members of the [GetPlayer.GetCustom('te_io_ev_name')] watch for its agents for two years.",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName]发现了[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]的一次行动。[GetPlayer.GetCustom('te_io_ev_name')]的成员在两年内留意其特工。"
+ },
+ "notification_te_io_msg_alarm_name": {
+  "en": "Members on Watch",
+  "zh": "成员进入戒备"
+ },
+ "notification_te_io_msg_appeal_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] appeals for [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName], struck by [GetPlayer.GetCustom('te_io_ev_rc_kind_t')]. Its members pay for relief there for a year.",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_name')]为遭受[GetPlayer.GetCustom('te_io_ev_rc_kind_t')]的[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]发出呼吁。其成员出资在当地救济一年。"
+ },
+ "notification_te_io_msg_appeal_name": {
+  "en": "Red Cross Appeal",
+  "zh": "红十字会呼吁"
  },
  "notification_te_io_msg_called_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has asked its members to stand with us against [SCOPE.sCountry('te_io_att').GetName].",
@@ -3283,6 +3443,70 @@
   "en": "Motion Carried",
   "zh": "动议通过"
  },
+ "notification_te_io_msg_cause_gone_desc": {
+  "en": "The cause of the embargo by the members of the [GetPlayer.GetCustom('te_io_ev_name')] is gone, so it has ended.",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_name')]成员实施禁运的理由已不存在，因此禁运结束。"
+ },
+ "notification_te_io_msg_cause_gone_name": {
+  "en": "A Joint Embargo Ends",
+  "zh": "联合禁运结束"
+ },
+ "notification_te_io_msg_cause_won_desc": {
+  "en": "The law that the [GetPlayer.GetCustom('te_io_ev_name')] stands for holds over 90% of the world. The league has closed, and its members are honored for ten years, the longest seated the most.",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_name')]所代表的法律已覆盖全世界90%以上。联盟已解散，成员将获得十年嘉誉，在位最久者所得最多。"
+ },
+ "notification_te_io_msg_cause_won_name": {
+  "en": "A Cause Won",
+  "zh": "事业胜利"
+ },
+ "notification_te_io_msg_chair_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_ch').GetCountry.GetName] has taken the chair of the [GetPlayer.GetCustom('te_io_ev_name')].",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_ch').GetCountry.GetName]就任[GetPlayer.GetCustom('te_io_ev_name')]主席。"
+ },
+ "notification_te_io_msg_chair_name": {
+  "en": "A New Chair",
+  "zh": "新任主席"
+ },
+ "notification_te_io_msg_concordat_desc": {
+  "en": "[GetPlayer.GetCustom('te_io_ch_broke_t')], so our concordat with Rome is over. Rome holds #negative_value 20#! Standing against us.",
+  "zh": "[GetPlayer.GetCustom('te_io_ch_broke_t')]，因此我们与罗马的政教协定终止。罗马扣减我国#negative_value 20#!声望。"
+ },
+ "notification_te_io_msg_concordat_name": {
+  "en": "Concordat Broken",
+  "zh": "政教协定破裂"
+ },
+ "notification_te_io_msg_congress_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has invited [GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] to a congress. Each answers in two weeks.",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_name')]邀请[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName]和[GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName]出席大会。双方两周后答复。"
+ },
+ "notification_te_io_msg_congress_failed_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] did not both come to the congress of the [GetPlayer.GetCustom('te_io_ev_name')]. Their crisis goes on.",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName]和[GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName]未能双双出席[GetPlayer.GetCustom('te_io_ev_name')]的大会。双方的危机仍在继续。"
+ },
+ "notification_te_io_msg_congress_failed_name": {
+  "en": "A Congress Fails",
+  "zh": "大会失败"
+ },
+ "notification_te_io_msg_congress_kept_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName] and [GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName] both came to the congress of the [GetPlayer.GetCustom('te_io_ev_name')]. Their crisis is over without a war.",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_pa').GetCountry.GetName]和[GetPlayer.MakeScope.Var('te_io_ev_pb').GetCountry.GetName]都出席了[GetPlayer.GetCustom('te_io_ev_name')]的大会。双方的危机未经战争便已结束。"
+ },
+ "notification_te_io_msg_congress_kept_name": {
+  "en": "A Congress Keeps the Peace",
+  "zh": "大会守住和平"
+ },
+ "notification_te_io_msg_congress_name": {
+  "en": "A Peace Congress Is Called",
+  "zh": "召开和平大会"
+ },
+ "notification_te_io_msg_council_desc": {
+  "en": "The Catholic Church's council has said whether a nuclear war can be just. Its answer is #v [GetPlayer.GetCustom('te_io_qe_word_t')]#!, and the [concept_nuclear_taboo] moves with it.",
+  "zh": "天主教会的大公会议就核战争能否是正义的作出了表态。其答案是#v [GetPlayer.GetCustom('te_io_qe_word_t')]#!，[concept_nuclear_taboo]随之变化。"
+ },
+ "notification_te_io_msg_council_name": {
+  "en": "The Church on Nuclear War",
+  "zh": "教会论核战争"
+ },
  "notification_te_io_msg_embargo_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted to embargo us. Every member that voted for it takes part.",
   "zh": "[GetPlayer.GetCustom('te_io_ev_name')]已投票决定对我国实施禁运。每个投赞成票的成员都参与其中。"
@@ -3299,6 +3523,14 @@
   "en": "Organization Dissolved",
   "zh": "组织解散"
  },
+ "notification_te_io_msg_expel_moved_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_mb').GetCountry.GetName] has moved to expel us from the [GetPlayer.GetCustom('te_io_ev_name')]. Our relations with it fall by #negative_value 25#!.",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_mb').GetCountry.GetName]提议将我国开除出[GetPlayer.GetCustom('te_io_ev_name')]。我国与它的关系下降#negative_value 25#!。"
+ },
+ "notification_te_io_msg_expel_moved_name": {
+  "en": "A Motion to Expel Us",
+  "zh": "开除我国的动议"
+ },
  "notification_te_io_msg_expelled_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has expelled us for moving against [SCOPE.sCountry('te_io_target').GetName], a fellow member.",
   "zh": "[GetPlayer.GetCustom('te_io_ev_name')]以我们对成员国[SCOPE.sCountry('te_io_target').GetName]采取敌对行动为由将我们开除。"
@@ -3308,8 +3540,8 @@
   "zh": "因侵略被开除"
  },
  "notification_te_io_msg_failed_desc": {
-  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].",
-  "zh": "[GetPlayer.GetCustom('te_io_ev_name')]已投票决定不[GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')]。"
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has voted not [GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')].[GetPlayer.GetCustom('te_io_ev_vetoed_t')]",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_name')]已投票决定不[GetPlayer.GetCustom('te_io_ev_what')][GetPlayer.GetCustom('te_io_ev_rule_t')]。[GetPlayer.GetCustom('te_io_ev_vetoed_t')]"
  },
  "notification_te_io_msg_failed_name": {
   "en": "Motion Defeated",
@@ -3323,6 +3555,22 @@
   "en": "Organization Founded",
   "zh": "组织成立"
  },
+ "notification_te_io_msg_great_war_desc": {
+  "en": "Two great powers are at war. The [GetPlayer.GetCustom('te_io_ev_name')] counts its years of peace from the beginning again, and its members lose the [concept_prestige] the last ones earned.",
+  "zh": "两个列强正在交战。[GetPlayer.GetCustom('te_io_ev_name')]的和平年数从头计算，其成员失去此前挣得的[concept_prestige]。"
+ },
+ "notification_te_io_msg_great_war_name": {
+  "en": "Great Powers at War",
+  "zh": "列强交战"
+ },
+ "notification_te_io_msg_host_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] now hosts the [GetPlayer.GetCustom('te_io_ev_name')].",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]现在是[GetPlayer.GetCustom('te_io_ev_name')]的东道国。"
+ },
+ "notification_te_io_msg_host_name": {
+  "en": "A New Host",
+  "zh": "新东道国"
+ },
  "notification_te_io_msg_joined_desc": {
   "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] has taken a seat in the [GetPlayer.GetCustom('te_io_ev_name')].",
   "zh": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]已在[GetPlayer.GetCustom('te_io_ev_name')]取得席位。"
@@ -3331,6 +3579,54 @@
   "en": "New Member",
   "zh": "新成员"
  },
+ "notification_te_io_msg_lapsed_desc": {
+  "en": "We no longer keep what our seat in the [GetPlayer.GetCustom('te_io_ev_name')] asks of us, so the seat is gone.",
+  "zh": "我们不再满足[GetPlayer.GetCustom('te_io_ev_name')]席位的要求，因此席位丧失。"
+ },
+ "notification_te_io_msg_lapsed_name": {
+  "en": "Seat Lost with the Cause",
+  "zh": "因事业而丧失席位"
+ },
+ "notification_te_io_msg_leak_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has found a network of [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] inside [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName], which had been reading what the members share.",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_name')]在[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName]境内发现了[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]的情报网，它一直在读取成员共享的内容。"
+ },
+ "notification_te_io_msg_leak_name": {
+  "en": "Hostile Network Found",
+  "zh": "发现敌对情报网"
+ },
+ "notification_te_io_msg_leak_ours_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has found our network in [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName] and arrested many of our agents. Its members watch for us for two years.",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_name')]在[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName]发现了我们的情报网，并逮捕了我们的许多特工。其成员在两年内对我们保持警惕。"
+ },
+ "notification_te_io_msg_leak_ours_name": {
+  "en": "Our Network Was Found",
+  "zh": "我国情报网暴露"
+ },
+ "notification_te_io_msg_long_peace_desc": {
+  "en": "No two great powers have been at war for ten years. Each member of the [GetPlayer.GetCustom('te_io_ev_name')] has #positive_value +1%#! [concept_prestige], and more for every further year.",
+  "zh": "已有十年没有两个列强交战。[GetPlayer.GetCustom('te_io_ev_name')]的每个成员[concept_prestige]#positive_value +1%#!，此后每年还会增加。"
+ },
+ "notification_te_io_msg_long_peace_name": {
+  "en": "Ten Years of Peace",
+  "zh": "十年和平"
+ },
+ "notification_te_io_msg_question_desc": {
+  "en": "The Church has a question to answer: #v [GetPlayer.GetCustom('te_io_qe_name_t')]#! The pope may call a council to settle it. What each answer would do is on the Church's page.",
+  "zh": "教会有一个问题要回答：#v [GetPlayer.GetCustom('te_io_qe_name_t')]#!教宗可能召开大公会议加以解决。每种答案的后果见教会页面。"
+ },
+ "notification_te_io_msg_question_name": {
+  "en": "A Question for the Church",
+  "zh": "教会面临的问题"
+ },
+ "notification_te_io_msg_spy_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] was caught spying on [GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName], though both share intelligence in the [GetPlayer.GetCustom('te_io_ev_name')]. It has lost its seat.",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]刺探[GetPlayer.MakeScope.Var('te_io_ev_sit').GetCountry.GetName]时被发现，尽管两国都在[GetPlayer.GetCustom('te_io_ev_name')]中共享情报。它已失去席位。"
+ },
+ "notification_te_io_msg_spy_name": {
+  "en": "Spy among the Members",
+  "zh": "成员中的间谍"
+ },
  "notification_te_io_msg_turned_desc": {
   "en": "The [GetPlayer.GetCustom('te_io_ev_name')] has expelled us for our embargo on a fellow member.",
   "zh": "[GetPlayer.GetCustom('te_io_ev_name')]因我国对成员同伴实施禁运而将我国开除。"
@@ -3338,6 +3634,54 @@
  "notification_te_io_msg_turned_name": {
   "en": "Expelled for an Embargo",
   "zh": "因禁运遭开除"
+ },
+ "notification_te_io_msg_war_over_desc": {
+  "en": "The war that [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] opened is over, and so is the campaign of the [GetPlayer.GetCustom('te_io_ev_name')] against it.",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]发动的战争已经结束，[GetPlayer.GetCustom('te_io_ev_name')]针对它的运动也随之结束。"
+ },
+ "notification_te_io_msg_war_over_name": {
+  "en": "The War Is Over",
+  "zh": "战争结束"
+ },
+ "notification_te_io_msg_won_over_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] has taken up the law that the [GetPlayer.GetCustom('te_io_ev_name')] stands for. The campaign there is over.",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]已采纳[GetPlayer.GetCustom('te_io_ev_name')]所代表的法律。当地的运动结束。"
+ },
+ "notification_te_io_msg_won_over_name": {
+  "en": "A Country Won Over",
+  "zh": "又一国被争取过来"
+ },
+ "notification_te_io_msg_work_done_desc": {
+  "en": "The work of the [GetPlayer.GetCustom('te_io_ev_name')] is finished, in [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]. Its members share what it gives by how well each paid.",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_name')]的工程已在[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]完工。其成员按各自出资多寡分享成果。"
+ },
+ "notification_te_io_msg_work_done_name": {
+  "en": "Joint Project Finished",
+  "zh": "联合项目完工"
+ },
+ "notification_te_io_msg_work_gone_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] is no more: the work it built has been destroyed. Any organization may build it again.",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_name')]已不复存在：它建成的工程已被摧毁。任何组织都可以重新建造。"
+ },
+ "notification_te_io_msg_work_gone_name": {
+  "en": "Joint Project Destroyed",
+  "zh": "联合项目被毁"
+ },
+ "notification_te_io_msg_work_lost_desc": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName] holds the work of the [GetPlayer.GetCustom('te_io_ev_name')] and isn't a member. Those who paid for it have nothing from it until that changes.",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]占有着[GetPlayer.GetCustom('te_io_ev_name')]的工程，却并非成员。在情况改变之前，出资者从中一无所得。"
+ },
+ "notification_te_io_msg_work_lost_name": {
+  "en": "Joint Project Out of Reach",
+  "zh": "联合项目鞭长莫及"
+ },
+ "notification_te_io_msg_work_over_desc": {
+  "en": "The [GetPlayer.GetCustom('te_io_ev_name')] is no more: its work stands already, or no host was found for it in ten years.",
+  "zh": "[GetPlayer.GetCustom('te_io_ev_name')]已不复存在：其工程已经建成，或十年内未能找到东道国。"
+ },
+ "notification_te_io_msg_work_over_name": {
+  "en": "Joint Project Given Up",
+  "zh": "联合项目放弃"
  },
  "notification_te_law_replaced_notice_desc": {
   "en": "One of our laws could no longer stand with our other laws or with what we have researched. [SCOPE.sLaw('te_law_sweep_new_law').GetName] has taken its place.",
@@ -3459,6 +3803,22 @@
   "en": "An Athlete Retires",
   "zh": "运动员退役"
  },
+ "notification_te_mob_enemy_notice_desc": {
+  "en": "[SCOPE.sCountry('te_mob_who').GetName] has called a General Mobilization. It can draft many more soldiers until the war ends.",
+  "zh": "[SCOPE.sCountry('te_mob_who').GetName]发布了总动员令。直到战争结束，它都能征召多得多的士兵。"
+ },
+ "notification_te_mob_enemy_notice_name": {
+  "en": "Enemy Mobilization",
+  "zh": "敌国总动员"
+ },
+ "notification_te_mob_over_notice_desc": {
+  "en": "The war is over, and those called up for it go home.",
+  "zh": "战争结束，为此应召的人员返乡。"
+ },
+ "notification_te_mob_over_notice_name": {
+  "en": "General Mobilization Ends",
+  "zh": "总动员结束"
+ },
  "notification_te_mon_swap_repaid_notice_desc": {
   "en": "Our $swap_line$ to [SCOPE.sCountry('te_mon_swap_settle_recipient').GetName] has ended, and it has repaid the whole balance it had drawn in one payment: @money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!.",
   "zh": "我们对[SCOPE.sCountry('te_mon_swap_settle_recipient').GetName]的$swap_line$已经结束，对方已一次性还清其提取的全部余额：@money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!。"
@@ -3474,6 +3834,30 @@
  "notification_te_mon_swap_settled_notice_name": {
   "en": "Swap Line Called In",
   "zh": "互换额度被收回"
+ },
+ "notification_te_nct_closed_notice_desc": {
+  "en": "No merchants came to some of the Trade Centers opened after independence. The state has closed #v [GetPlayer.MakeScope.Var('te_nct_taken').GetValue|0]#! empty levels, so we no longer pay for their upkeep.",
+  "zh": "独立后开设的部分贸易中心没有商人光顾。国家已关闭#v [GetPlayer.MakeScope.Var('te_nct_taken').GetValue|0]#!级空置等级，因此我们不必再支付其维护费。"
+ },
+ "notification_te_nct_closed_notice_name": {
+  "en": "Empty Trade Centers Close",
+  "zh": "空置的贸易中心关闭"
+ },
+ "notification_te_nct_given_notice_desc": {
+  "en": "Our country is independent and has a market of its own. The state has opened #v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#! levels of Trade Centers, so that goods can cross the new border. In a year, more will open if these have staff, profit and cash. Given levels that stay empty will close in later years.",
+  "zh": "我国已经独立，并拥有自己的市场。国家开设了#v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#!级贸易中心，使货物得以跨越新边界。一年之后，如果它们有员工、有利润且有现金，将开设更多。始终空置的赠予等级会在日后几年内关闭。"
+ },
+ "notification_te_nct_given_notice_name": {
+  "en": "Trade Centers for a New Market",
+  "zh": "新市场的贸易中心"
+ },
+ "notification_te_nct_more_notice_desc": {
+  "en": "Our first Trade Centers are staffed and profitable, and there is trade left for more. The state has opened #v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#! more levels.",
+  "zh": "我国首批贸易中心人员齐备、有利可图，而且还有生意可做。国家又开设了#v [GetPlayer.MakeScope.Var('te_nct_total_got').GetValue|0]#!级。"
+ },
+ "notification_te_nct_more_notice_name": {
+  "en": "More Trade Centers Open",
+  "zh": "更多贸易中心开张"
  },
  "notification_te_nz_claim_dropped_desc": {
   "en": "Nobody claims anything from us any longer for the foreign property we nationalized.",
@@ -4055,6 +4439,14 @@
   "en": "Rights Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Fall Due",
   "zh": "对[SCOPE.sCompany('te_pa_note_firm').GetName]的权利承诺到期"
  },
+ "notification_te_party_split_notice_desc": {
+  "en": "Many members of the [SCOPE.gsInterestGroup('te_split_group').GetName] disagree with their leader, [SCOPE.sCharacter('te_split_leader').GetFullName]. They are campaigning for the [SCOPE.sParty('te_split_party').GetName], which gains [concept_momentum] in this election.",
+  "zh": "[SCOPE.gsInterestGroup('te_split_group').GetName]的许多成员与其领袖[SCOPE.sCharacter('te_split_leader').GetFullName]意见不合。他们正在为[SCOPE.sParty('te_split_party').GetName]助选，该党在本次选举中获得[concept_momentum]。"
+ },
+ "notification_te_party_split_notice_name": {
+  "en": "[SCOPE.gsInterestGroup('te_split_group').GetName] Split",
+  "zh": "[SCOPE.gsInterestGroup('te_split_group').GetName]分裂"
+ },
  "notification_te_pb_regime_swapped_desc": {
   "en": "Our form of government has changed, and our [concept_power_bloc] has replaced its regime principle with the new government's own at the same tier.",
   "zh": "我国的政体已变更，我们的[concept_power_bloc]已将其政体原则替换为新政府自己的同级原则。"
@@ -4183,6 +4575,22 @@
   "en": "A Rebellion Begins",
   "zh": "叛乱爆发"
  },
+ "notification_te_sat_answer_notice_desc": {
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName] has answered our strikes and begun to destroy our satellites.",
+  "zh": "[SCOPE.sCountry('te_asat_striker').GetName]回应了我们的打击，开始摧毁我们的卫星。"
+ },
+ "notification_te_sat_answer_notice_name": {
+  "en": "They Strike Our Satellites Too",
+  "zh": "他们也在打击我们的卫星"
+ },
+ "notification_te_sat_campaign_notice_desc": {
+  "en": "[SCOPE.sCountry('te_asat_striker').GetName] has begun to destroy the satellites of [SCOPE.sCountry('te_asat_target').GetName]. Every point of their network leaves debris in the orbits we use. The index is now #v [SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('te_debris_index')|0]#!.",
+  "zh": "[SCOPE.sCountry('te_asat_striker').GetName]已开始摧毁[SCOPE.sCountry('te_asat_target').GetName]的卫星。其网络每损失一点，都会在我们使用的轨道上留下碎片。当前指数为#v [SCOPE.sCountry('te_asat_striker').MakeScope.ScriptValue('te_debris_index')|0]#!。"
+ },
+ "notification_te_sat_campaign_notice_name": {
+  "en": "Satellites Under Attack",
+  "zh": "卫星遭到攻击"
+ },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
   "zh": "$te_seabed_basin_arctic$海域的每一份[concept_seabed_licence]都已由$building_ocean_mine$的某一级占用，无论已建成还是在排队。在有层级被缩减或摧毁之前，没有人在那里还有剩余的[concept_seabed_claim]。我们在该海域沿岸新建的$building_ocean_mine$，会以降低的吞吐量，从我们有主张的另一海盆占用一份许可。见$te_systems_window_title$窗口的海床标签页。"
@@ -4302,6 +4710,14 @@
  "notification_te_spr_summit_notice_name": {
   "en": "The Summit Is Held",
   "zh": "峰会召开"
+ },
+ "notification_te_sx_msg_lifted_desc": {
+  "en": "Nobody keeps [concept_te_sanctions] on us any longer.",
+  "zh": "已经没有任何国家对我们维持[concept_te_sanctions]。"
+ },
+ "notification_te_sx_msg_lifted_name": {
+  "en": "Sanctions Lifted",
+  "zh": "制裁解除"
  },
  "notification_te_we_host_chosen_cup_desc": {
   "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_cup_name$. $ch_we_award_other_tt$",

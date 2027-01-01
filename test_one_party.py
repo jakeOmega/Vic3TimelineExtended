@@ -92,7 +92,7 @@ class TestState(unittest.TestCase):
     def test_the_end_clears_what_was_set(self):
         self.assertIn("te_ops_drop_timers = yes", EFFECTS["te_ops_close"])
         cleared = "".join(EFFECTS[n] for n in ("te_ops_close", "te_ops_drop_timers", "te_ops_clear_rival", "te_ops_clear_leader_marks",
-                                               "te_ops_plot_ends", "te_ops_plot_done",
+                                               "te_ops_plot_ends", "te_ops_plot_done", "te_ops_settled",
                                                "te_ops_stop_rewards")) + EVENTS["te_one_party.11"]
         written = set(re.findall(r"set_variable = (?:\{ name = )?(te_ops_\w+)", ALL_SCRIPT))
         self.assertGreater(len(written), 10)
@@ -104,8 +104,11 @@ class TestState(unittest.TestCase):
         repair = EFFECTS["te_ops_repair_after_civil_war"]
         self.assertIn("var:te_cw_rebels_won ?= 1", repair)
         self.assertIn("te_ops_drop_timers = yes", repair)
-        dropped = EFFECTS["te_ops_drop_timers"] + EFFECTS["te_ops_plot_done"]
+        # The base game's coup sets coup_event_active too, with no plot of ours to close it.
+        self.assertRegex(repair, r"limit = \{ has_variable = coup_event_active \}\s*remove_variable = coup_event_active")
+        dropped = EFFECTS["te_ops_drop_timers"] + EFFECTS["te_ops_plot_done"] + EFFECTS["te_ops_settled"]
         self.assertIn("te_ops_plot_done = yes", dropped)
+        self.assertIn("te_ops_settled = yes", dropped)
         timed = set(re.findall(r"set_variable = \{ name = (te_ops_\w+|coup_event_active) (?:value = \S+ )?days = ", ALL_SCRIPT))
         self.assertGreater(len(timed), 5)
         for name in sorted(timed):
@@ -148,8 +151,57 @@ class TestState(unittest.TestCase):
         self.assertRegex(EFFECTS["te_ops_month"], r"has_variable = te_ops_leads\s*is_ruler_of_own_country = no\s*\}\s*"
                                                   r"remove_variable = te_ops_leads")
 
-    def test_a_vote_is_dropped_when_its_winner_is_gone(self):
-        self.assertRegex(EVENTS["te_one_party.6"], r"NOT = \{ ruler \?= scope:te_ops_new \}")
+    def test_a_lost_vote_outlives_a_reform_of_the_government(self):
+        """It closed when anybody else came to rule, and te_ops_awaiting then froze the pulse for 100 days."""
+        vote = EVENTS["te_one_party.6"]
+        cancel = vote[vote.index("cancellation_trigger"):vote.index("immediate = {")]
+        self.assertIn("te_ops_vote_stands = no", cancel)
+        self.assertNotIn("ruler ?=", cancel)
+        stands = TRIGGERS["te_ops_vote_stands"]
+        self.assertRegex(stands, r"var:te_ops_chosen \?= \{\s*is_character_alive = yes")
+        self.assertIn("te_ops_leader_here = yes", stands)
+        self.assertEqual(len(re.findall(r"te_ops_seat_new = yes\s*te_ops_new_leader", vote)), 2)
+        sent = EVENTS["te_one_party.8"]
+        self.assertLess(sent.index("name = te_ops_chosen value"), sent.index("id = te_one_party.6"))
+
+    def test_a_vote_with_a_side_gone_frees_the_pulse(self):
+        month = EFFECTS["te_ops_month"]
+        cleared = re.search(r"te_ops_vote_stands = no\s*\}\s*remove_variable = te_ops_chosen\s*if = \{\s*"
+                            r"limit = \{ has_variable = te_ops_awaiting \}\s*remove_variable = te_ops_awaiting", month)
+        self.assertIsNotNone(cleared)
+        self.assertLess(cleared.end(), month.index("te_ops_changing = no"))
+
+    def test_a_plot_outlives_the_game_seating_the_rival(self):
+        """A lost plot was undone: the event closed with the rival in office, and .13 put the old leader back."""
+        for number in (1, 2, 3, 4):
+            head = EVENTS[f"te_one_party.{number}"].split("immediate = {")[0]
+            self.assertEqual(head.count("te_ops_plot_stands"), 2, number)
+            self.assertNotIn("te_ops_rival_here", head)
+        self.assertRegex(TRIGGERS["te_ops_plot_stands"], r"is_ruler_of_own_country = yes[^}]*\}\s*te_ops_leader_here = yes")
+        self.assertIn("te_ops_plot_done = yes", EFFECTS["te_ops_clear_rival"])
+        self.assertIn("te_ops_keep_leader = yes", EFFECTS["te_ops_punish_group"])
+        for number in (2, 4):  # the office goes back before the rival does
+            for option in re.findall(r"option = \{.*?\n\t\}", EVENTS[f"te_one_party.{number}"], re.S):
+                gone = re.search(r"exile_character_with_martyrdom|kill_character", option)
+                if gone:
+                    self.assertLess(option.index("te_ops_punish_group = yes"), gone.start())
+
+    def test_an_election_does_not_settle_a_death(self):
+        self.assertIn("name = te_ops_mourning days = 100", ON_ACTIONS["te_ops_death_on_action"])
+        self.assertIn("NOT = { has_variable = te_ops_mourning }", EVENTS["te_one_party.7"])
+        gone = EVENTS["te_one_party.8"][EVENTS["te_one_party.8"].index("leader_gone"):]
+        self.assertNotIn("te_ops_mourning", gone)
+        for name in ("te_ops_new_leader", "te_ops_keep_leader", "te_ops_drop_timers"):
+            self.assertIn("te_ops_settled = yes", EFFECTS[name])
+
+    def test_every_visible_event_closes_with_the_entry(self):
+        """Answered after te_ops_close, it would leave a modifier for years."""
+        gone = ("te_ops_runs = no", "te_ops_plot_stands = no", "te_ops_rival_here = no", "te_ops_vote_stands = no")
+        for name, body in EVENTS.items():
+            if name.startswith("te_one_party.") and "hidden = yes" not in body:
+                cancel = re.search(r"\n\tcancellation_trigger = (.*?)\n\n", body, re.S)
+                self.assertIsNotNone(cancel, name)
+                self.assertTrue(any(test in cancel.group(1) for test in gone), name)
 
     def test_the_notice_is_held_back_before_a_ruler_is_seated(self):
         for name, body in {**EFFECTS, **EVENTS}.items():
@@ -170,7 +222,8 @@ class TestState(unittest.TestCase):
 
     def test_each_new_ruler_is_marked(self):
         for name, body in {**EFFECTS, **EVENTS}.items():
-            if "set_character_as_ruler = yes" in body and name not in ("te_ops_keep_leader", "te_one_party.13"):
+            if re.search(r"set_character_as_ruler = yes|te_ops_seat_new = yes", body) and name not in (
+                    "te_ops_seat_new", "te_ops_keep_leader", "te_one_party.13"):
                 self.assertRegex(body, r"te_ops_new_leader = |te_ops_succeed = yes", name)
 
     def test_every_leader_change_hides_no_death(self):
@@ -261,9 +314,11 @@ class TestFigures(unittest.TestCase):
         self.assertRegex(EVENTS["te_one_party.8"], r"leader_gone[^\n]*\n\s*remove_variable = te_ops_awaiting")
         passed_over = TRIGGERS["te_ops_leader_passed_over"]
         self.assertIn("has_variable = keep_current_ruler_var", EVENTS["te_one_party.8"])  # a coup that won
-        for guard in ("NOT = { has_variable = te_ops_awaiting }", "NOT = { has_variable = keep_current_ruler_var }",
-                      "NOT = { has_variable = te_ops_own_succession }", "is_in_exile_pool = no", "is_character_alive = yes"):
+        for guard in ("te_ops_changing = no", "NOT = { has_variable = keep_current_ruler_var }",
+                      "NOT = { has_variable = te_ops_own_succession }", "te_ops_leader_here = yes"):
             self.assertIn(guard, passed_over)
+        for guard in ("is_in_exile_pool = no", "is_character_alive = yes"):
+            self.assertIn(guard, TRIGGERS["te_ops_leader_here"])
 
     def test_a_quiet_leader_is_safe(self):
         """A new, ordinary leader with no rival should not sit under the plot line."""

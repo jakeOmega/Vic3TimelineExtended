@@ -22,7 +22,8 @@ the donor joins it, or the rule goes off.
 
 The entry's button signs with up to three belligerents of one side (`te_ll_sign_up`): the largest first, those of no opposed ideology before
 the rest, all of them fighting our rival or an opposed ideology and on terms with us. The Hour of Decision's second option starts with the war's
-main defender. A client ruled by a player is asked (`te_ll.2`). The AI lends only by these two; it accepts a player's draft on the article's own
+main defender. A client ruled by a player is asked (`te_ll.2`), and a refusal
+keeps every AI from offering for a year (`te_ll_declined`). The Industrialists' approval for signing is given once while it lasts. The AI lends only by these two; it accepts a player's draft on the article's own
 score. An AI past half its debt limit ends its agreements.
 
 ## The shipments

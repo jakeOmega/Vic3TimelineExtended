@@ -1522,6 +1522,45 @@ te_io_joint_stands = {
 	can_create_diplomatic_pact = { target = scope:te_io_c type = embargo }
 }
 
+# The motion has lost its object: whom it is about has left or joined meanwhile, or the reason is
+# gone. Scope: organization, with scope:te_io_c whom it is about.
+te_io_lapses = {
+	OR = {
+		AND = {
+			OR = {
+				var:te_io_mt = 4  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
+				var:te_io_mt = 9  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
+				var:te_io_mt = 10  # REVIEWED 2026-12-30 (tooltip_walk_new): set when it is made
+				var:te_io_mt = 11  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
+			}
+			NOT = { te_io_is_member = yes }
+		}
+		AND = {
+			OR = {
+				var:te_io_mt = 1  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
+				var:te_io_mt = 5  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
+				var:te_io_mt = 7  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
+			}
+			te_io_is_member = yes
+			te_io_is_church = no
+		}
+		AND = {
+			var:te_io_mt = 1  # REVIEWED 2026-12-28 (tooltip_walk_new): set when it is made
+			scope:te_io_c = {
+				OR = {
+					te_io_embargoed = yes
+					te_io_unbound = no
+				}
+			}
+		}
+		AND = {
+			var:te_io_mt = 5  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
+			te_io_is_league = yes
+			scope:te_io_c = { te_io_lg_target = no }
+		}
+	}
+}
+
 # Scope: organization.
 te_io_carried = {
 	te_io_majority = yes

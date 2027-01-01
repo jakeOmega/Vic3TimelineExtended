@@ -148,6 +148,11 @@ class CohesionTest(unittest.TestCase):
             with self.subTest(tier=tier):
                 self.assertEqual(float(paid.group(1)) if paid else 0, taken)
 
+    def test_a_menace_no_longer_feared_is_not_held_against_it(self):
+        opinion = bare(block(text(VALUES), "te_df_opinion"))
+        gate = opinion[:opinion.index("add = te_df_opinion_menace")].rsplit("limit = {", 1)[1]
+        self.assertIn("te_df_threat_now > 0", gate)
+
     def test_the_threat_fades_over_five_years(self):
         self.assertAlmostEqual(100 / -self.c["te_df_threat_fade"], 60, delta=1)
         self.assertAlmostEqual(1 / -self.c["te_df_entry_fade"], 36, delta=1)

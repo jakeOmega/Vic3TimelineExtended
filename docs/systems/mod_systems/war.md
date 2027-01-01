@@ -110,7 +110,7 @@ Warfare) make a won battle take 25% more ground each (`unit_occupation_mult`).
 
 **Overwhelming odds.** Each month `te_mw_weigh_sides` compares the army power projection of a country's side in its wars with its
 enemies'. From five times the strength up to ten, home soil's war support fades to nothing for the weaker side, and a country with
-Precision-Guided Munitions on the stronger one gets `te_mw_breakthrough_modifier`, up to +300% occupation: at full odds one won battle takes a state. Every enemy counts, so a
+Precision-Guided Munitions on the stronger one gets `te_mw_breakthrough_modifier`, up to +300% occupation: at full odds one won battle takes a state. Every enemy counts, once however many wars we share, so a
 country with one weak enemy and one strong gets nothing. Once the enemy holds any of its land, the weaker side is routed: up to −10
 war support a week (`te_mw_rout_support`).
 

@@ -162,11 +162,6 @@ te_io_jp_due = {
 	value = te_io_jp_part
 	multiply = te_io_jp_level
 }
-te_io_jp_month_paid = {
-	value = te_io_jp_due
-	multiply = 52
-	divide = 12
-}
 # What the country has paid in, in pounds. Scope: country, with scope:te_io_o.
 te_io_jp_paid = {
 	value = 0
@@ -397,16 +392,43 @@ te_io_jp_share_now = {
 	if = {
 		limit = {
 			has_variable = te_io_vo
-			var:te_io_vo = { has_variable = te_io_jpr }
+			var:te_io_vo = {
+				has_variable = te_io_jpr
+				var:te_io_jpr > 0  # REVIEWED 2027-01-01 (tooltip_walk_new): the line above tests it
+			}
 		}
 		value = gdp
 		divide = 52000
 		multiply = var:te_io_vo.var:te_io_jpr
 	}
+	# Nobody pays yet, so we would pay alone (te_io_jp_rate).
+	else_if = {
+		limit = {
+			has_variable = te_io_vo
+			var:te_io_vo = { te_io_jp_idle = yes }
+		}
+		value = gdp
+		divide = 52000
+		multiply = te_io_jp_most
+		max = te_io_jp_alone_now
+	}
 }
 te_io_jp_double_now = {
 	value = te_io_jp_share_now
 	multiply = 2
+	if = {
+		limit = {
+			has_variable = te_io_vo
+			var:te_io_vo = { te_io_jp_idle = yes }
+		}
+		max = te_io_jp_alone_now
+	}
+}
+# A week of the whole bill over te_io_jp_years: the most that one payer alone is asked for.
+te_io_jp_alone_now = {
+	value = var:te_io_vo.var:te_io_jpb
+	divide = te_io_jp_years
+	divide = 52
 }
 te_io_jp_level_now = {
 	value = 1

@@ -839,17 +839,13 @@
   "en": "Advanced Materials",
   "ru": "Передовые материалы"
  },
- "aerosol_injection_cost_modifier_desc": {
-  "en": "What Stratospheric Aerosol Injection costs each week: one percent of GDP a year for the whole fleet, paid only for the share of it that flies.",
-  "ru": "Еженедельные расходы на стратосферную закачку аэрозолей: один процент ВВП в год за весь флот, выплачивается только за ту его долю, что летает."
- },
  "aerosol_injection_modifier": {
   "en": "Stratospheric Aerosol Injection",
   "ru": "Стратосферная закачка аэрозолей"
  },
  "aerosol_injection_modifier_desc": {
-  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. Paid for by a standing government expense of up to one percent of GDP a year.",
-  "ru": "Самолёты распыляют в стратосфере сульфатные аэрозоли, которые отражают в космос немного солнечного света. Влияние на климат видно в мировой [Concept('concept_temperature_anomaly', 'температурной аномалии')], сдерживаемой аэрозольной завесой, а не здесь. Оплачивается постоянным расходом правительства в размере до одного процента ВВП в год."
+  "en": "Aircraft fly sulfate aerosols into the stratosphere, where they reflect a little sunlight back into space. What it does to the climate shows in the world's [concept_temperature_anomaly], held down by the aerosol mask, not here. The @sulfur! $sulfur$, @oil! $oil$, @aeroplanes! $aeroplanes$ and @engines! $engines$ for it are bought by our [GetBuildingType('building_te_seat_of_government').GetName].",
+  "ru": "Самолёты распыляют в стратосфере сульфатные аэрозоли, которые отражают в космос немного солнечного света. Влияние на климат видно в мировой [Concept('concept_temperature_anomaly', 'температурной аномалии')], сдерживаемой аэрозольной завесой, а не здесь. Нужные для этого @sulfur! $sulfur$, @oil! $oil$, @aeroplanes! $aeroplanes$ и @engines! $engines$ закупает здание «[GetBuildingType('building_te_seat_of_government').GetName]»."
  },
  "agdiff_biotechnology": {
   "en": "Agricultural Biotechnology Diffusion",
@@ -1055,6 +1051,10 @@
   "en": "The merchant houses govern as peers and watch the head they elect closely. It stands while the capital is Venice, or a port with a Ministry of Commerce at level 5.",
   "ru": "Купеческие дома правят как равные и пристально следят за главой, которого сами избирают. Поправка действует, пока столица находится в Венеции или в порту с министерством торговли 5-го уровня."
  },
+ "amendment_common_currency_opt_out_desc": {
+  "en": "An [concept_amendment] that records our right to keep our own money while our [concept_power_bloc] uses a [concept_banking_common_currency]. The bloc's leader has agreed to it and cannot press us to adopt. The right ends if we leave the bloc or give it up in the Banking tab.",
+  "ru": "[concept_amendment], закрепляющая наше право сохранить собственные деньги, пока [concept_power_bloc|l] пользуется [Concept('concept_banking_common_currency','общей валютой')]. Лидер блока согласился на неё и не может принуждать нас принять валюту. Это право утрачивается, если мы покинем блок или откажемся от него на вкладке «Банки»."
+ },
  "amendment_community_service": {
   "en": "Community Service Alternative",
   "ru": "Общественные работы вместо службы"
@@ -1106,6 +1106,14 @@
  "amendment_first_past_the_post_desc": {
   "en": "An [concept_amendment] giving each seat to whoever tops the poll. A vote for a party that can't win is wasted, so interest groups crowd into the two largest parties, which become broad coalitions. Disagreement inside the government costs less [concept_legitimacy], but the voters left without a winning party cost it some.",
   "ru": "[concept_amendment], отдающая каждое место тому, кто лидирует по числу голосов. Голос за партию, которая не может победить, пропадает, поэтому группы интересов стекаются в две крупнейшие партии, превращающиеся в широкие коалиции. Разногласия внутри правительства стоят меньше [Concept('concept_legitimacy', 'легитимности')], но избиратели, оставшиеся без партии-победителя, отнимают у неё часть."
+ },
+ "amendment_general_mobilization": {
+  "en": "General Mobilization",
+  "ru": "Всеобщая мобилизация"
+ },
+ "amendment_general_mobilization_desc": {
+  "en": "An [concept_amendment] that calls up civilians for the duration of a war. Many more can be drafted, but the people tire of the war faster: we lose 0.75 [concept_war_support] a week, or 0.25 where we defend our own soil.",
+  "ru": "[concept_amendment], призывающая гражданских лиц на время войны. Можно призвать гораздо больше людей, но народ быстрее устаёт от войны: мы теряем 0,75 [Concept('concept_war_support','воинственности')] в неделю или 0,25, если защищаем родную землю."
  },
  "amendment_green_party_dominance_desc": {
   "en": "This country has a single-party political system, dominated by the $party_green$.",
@@ -1327,6 +1335,10 @@
   "en": "An [concept_amendment] establishing the most widely spoken minority language as a co-official language alongside the national tongue, with all government services available in both.",
   "ru": "[concept_amendment], делающая самый распространённый язык меньшинства официальным наряду с национальным; все государственные услуги становятся доступны на обоих."
  },
+ "amendment_party_led_unions_desc": {
+  "en": "An [concept_amendment] letting the ruling party appoint the leaders of the unions. Each month, the Trade Unions' [concept_approval] moves to the average of the other groups in government, weighted by [concept_clout]. It can move by up to 10 points, up or down. When the ruling party is unhappy, its unions are too. Workers with no union to complain to turn to political movements. The amendment ends when the country is no longer a [GetLawType('law_single_party_state').GetName].",
+  "ru": "[concept_amendment], позволяющая правящей партии назначать руководителей профсоюзов. Каждый месяц [concept_approval|l] группы «Профсоюзы» приближается к среднему по остальным группам в правительстве, взвешенному по [Concept('concept_clout','уровню влияния')]. Оно может меняться не более чем на 10 пунктов вверх или вниз. Когда правящая партия недовольна, недовольны и её профсоюзы. Рабочие, которым не в какой профсоюз пожаловаться, обращаются к политическим движениям. Поправка перестаёт действовать, когда в стране больше не действует закон «[GetLawType('law_single_party_state').GetName]»."
+ },
  "amendment_peoples_tribunals": {
   "en": "People’s Tribunals",
   "ru": "Народные трибуналы"
@@ -1362,6 +1374,14 @@
  "amendment_religious_exemption_desc": {
   "en": "An [concept_amendment] exempting religious institutions from LGBTQ protections, a compromise that gets the devout on board but limits the law's reach.",
   "ru": "[concept_amendment], освобождающая религиозные учреждения от защиты прав ЛГБТК; компромисс привлекает верующих, но ограничивает охват закона."
+ },
+ "amendment_sanctions_act": {
+  "en": "Sanctions Act",
+  "ru": "Закон о санкциях"
+ },
+ "amendment_sanctions_act_desc": {
+  "en": "An [concept_amendment] that writes [concept_te_sanctions] into law. They cost no [concept_influence], and stay in force when their cause is gone. Neither the government nor an organization can lift them while the amendment stands.",
+  "ru": "[concept_amendment], которая закрепляет [concept_te_sanctions|l] в законе. Они не стоят [Concept('concept_influence','влияния')] и остаются в силе, даже когда их причина исчезла. Пока поправка действует, отменить их не может ни правительство, ни организация."
  },
  "amendment_small_donor_matching_desc": {
   "en": "An [concept_amendment] requiring the government to match small individual campaign donations, boosting grassroots political participation.",
@@ -2139,10 +2159,6 @@
   "en": "Investment in cultural institutions is boosting our creative output and research capabilities.",
   "ru": "Инвестиции в культурные институты повышают наш творческий выпуск и исследовательские возможности."
  },
- "ch_cultural_program_funding_cost_desc": {
-  "en": "State patronage for cultural programs carries a recurring financial cost for each funding level, scaled to the size of the economy.",
-  "ru": "Государственное меценатство в сфере культурных программ несёт повторяющиеся финансовые расходы за каждый уровень финансирования, пропорционально размеру экономики."
- },
  "ch_cultural_program_funding_desc": {
   "en": "The state is directly funding cultural production, creating a flat increase in [concept_cultural_pull] that scales with the chosen funding level.",
   "ru": "Государство напрямую финансирует культурное производство, давая фиксированный прирост [Concept('concept_cultural_pull', 'культурного притяжения')], который растёт с выбранным уровнем финансирования."
@@ -2539,10 +2555,6 @@
   "en": "Tourism",
   "ru": "Туризм"
  },
- "ch_sponsor_orgs_cost_desc": {
-  "en": "The running cost of funding kindred organizations abroad.",
-  "ru": "Текущие расходы на финансирование родственных организаций за рубежом."
- },
  "ch_spv_coffeehouse": {
   "en": "The Coffeehouse",
   "ru": "Кофейня"
@@ -2630,10 +2642,6 @@
  "ch_world_exposition": {
   "en": "International Cultural Outreach",
   "ru": "Международная культурная работа"
- },
- "ch_world_exposition_cost_desc": {
-  "en": "Sustained spending on touring shows, foreign cultural centers, and sponsored translations.",
-  "ru": "Постоянные расходы на гастрольные выставки, зарубежные культурные центры и спонсируемые переводы."
  },
  "ch_world_exposition_desc": {
   "en": "Active state-sponsored projection of our culture abroad — touring exhibitions, foreign cultural centers, sponsored translations — drawing international attention, migration, and prestige while it runs.",
@@ -3060,8 +3068,8 @@
   "ru": "Противоспутниковый удар"
  },
  "concept_asat_strike_desc": {
-  "en": "An anti-satellite strike is a hostile diplomatic action, taken from the Diplomacy panel, against a country at war with the striker. The striker needs Guided Missiles and a Space Program. The target needs a Space Program or an orbital megaproject, and must not have been struck by anyone in the last 12 months.\\n\\nA strike has these effects:\\n• The target's orbital network is disrupted for a year, or for six months from the Mars Mission on. An Orbital Battlestation makes the disruption half as bad.\\n• The strike adds [concept_orbital_debris] that every country in orbit flies through.\\n• The striker pays infamy, relations and case strength at the UN.\\n\\nA party to the Moratorium on Destructive Anti-Satellite Tests pays twice the infamy and twice the case strength.",
-  "ru": "Противоспутниковый удар — враждебное дипломатическое действие, совершаемое с панели дипломатии, против страны, воюющей с нападающим. Нападающему нужны Управляемые ракеты и Космическая программа. Цели нужна Космическая программа или орбитальный мегапроект, и по ней никто не должен был наносить удар за последние 12 месяцев.\\n\\nУдар даёт такие эффекты:\\n• Орбитальная сеть цели выводится из строя на год, а начиная с Марсианской миссии — на шесть месяцев. Орбитальная боевая станция вдвое ослабляет этот сбой.\\n• Удар добавляет [concept_orbital_debris|l], сквозь который летят все страны на орбите.\\n• Нападающий платит дурной славой, отношениями и весомостью дела в ООН.\\n\\nСторона Моратория на разрушительные противоспутниковые испытания платит вдвое больше дурной славы и вдвое больше весомости дела."
+  "en": "An anti-satellite strike opens a campaign against the [concept_te_satellite_network] of a country at war with the striker. It is a diplomatic action, and needs Guided Missiles and a Space Program.\\n\\nThe first strike destroys attack ÷ (attack + defense) of the network. Each month after, the campaign destroys 0.3 times that share of what is left, until it is halted or the war ends.\\n\\nAttack: Guided Missiles 1, Missile Defense Systems 2, Directed Energy Weapons 4, Orbital Weapon Platforms 8.\\nDefense: 1 without protection, Missile Defense Systems 2, Directed Energy Defenses 4, Orbital Weapon Platforms 8, and twice that with an Orbital Battlestation.\\n\\nEvery point destroyed leaves [concept_orbital_debris]. The striker pays infamy, relations and case strength at the UN.",
+  "ru": "Противоспутниковый удар открывает кампанию против [Concept('concept_te_satellite_network','спутниковой сети')] страны, воюющей с нападающим. Это дипломатическое действие, для него нужны Управляемые ракеты и Космическая программа.\\n\\nПервый удар уничтожает долю сети, равную атака ÷ (атака + защита). Затем каждый месяц кампания уничтожает 0,3 этой доли от оставшегося, пока её не остановят или не закончится война.\\n\\nАтака: Управляемые ракеты — 1, Системы противоракетной обороны — 2, Оружие направленной энергии — 4, Орбитальные оружейные платформы — 8.\\nЗащита: 1 без прикрытия, Системы противоракетной обороны — 2, Оборона направленной энергией — 4, Орбитальные оружейные платформы — 8, а с Орбитальной боевой станцией вдвое больше.\\n\\nКаждый уничтоженный пункт оставляет [concept_orbital_debris|l]. Нападающий платит дурной славой, отношениями и весомостью дела в ООН."
  },
  "concept_asset_relief_program_desc": {
   "en": "Government purchase of distressed financial assets from private banks during a [concept_banking_crash], intended to restore solvency and confidence. Politically toxic — taxpayers fund what is widely perceived as a bailout of the financial sector.",
@@ -3114,6 +3122,10 @@
  "concept_banking_currency_reach_desc": {
   "en": "Currency Reach measures how far a [concept_banking_common_currency] extends beyond the economy that issues it. It runs from 0 toward 1.\\n\\nReach is the GDP of the countries using the currency, divided by that GDP plus #v 15%#! of the leader's own GDP. Reach is 0.5 when those countries' GDP comes to 15% of the leader's GDP, and 0.75 at 45%. Reach never gets to 1. Therefore the first adopters count most.\\n\\nThe leader's seigniorage and cut in risk premium are the principle's figures times its reach. Under $principle_monetary_union_5$, once a member has adopted, every country anchored on the money counts, treaty peggers included. The Monetary Union row of the Banking tab shows the leader's reach.",
   "ru": "Охват валюты показывает, как далеко [concept_banking_common_currency|l] выходит за пределы выпускающей её экономики. Он меняется от 0 к 1.\\n\\nОхват равен ВВП стран, использующих валюту, делённому на этот ВВП плюс #v 15%#! собственного ВВП лидера. Охват равен 0,5, когда ВВП этих стран составляет 15% ВВП лидера, и 0,75 при 45%. Охват никогда не достигает 1. Поэтому первые принявшие значат больше всего.\\n\\nСеньораж лидера и снижение его премии за риск равны цифрам принципа, умноженным на охват. При принципе «$principle_monetary_union_5$», как только член принял валюту, учитывается каждая страна, привязанная к этим деньгам, включая привязанные по договору. Строка «Валютный союз» на вкладке «Банки» показывает охват лидера."
+ },
+ "concept_banking_currency_support_desc": {
+  "en": "Support for the Common Currency is the share of a country's people who would give up their own money for the money of their [concept_power_bloc_leader]. A country that has not adopted the [concept_banking_common_currency] sees it in the tooltip of its Monetary Union row.\\n\\nIt starts at 50%, and these things move it:\\n• [Concept('concept_interest_group', 'Interest groups')] that approve of $law_free_trade$ or $law_multicultural$ raise it by their [concept_clout], and those that disapprove lower it.\\n• A trusted central bank lowers it, and high [concept_banking_inflation] at home raises it.\\n• High inflation in the leader's country lowers it.\\n• Years in the bloc, members already using the currency and good relations with the leader raise it.\\n• Leaving the currency, refusing it under pressure and being refused an opt-out lower it. This fades by 2 points a year.\\n\\nBelow 50%, adopting turns people radical: 2% of them for every 10 points missing. A country below 50% can also ask the leader for an opt-out.",
+  "ru": "Поддержка общей валюты — это доля жителей страны, готовых отказаться от своих денег ради денег [Concept('concept_power_bloc_leader','лидера блока государств')]. Страна, не принявшая [Concept('concept_banking_common_currency','общую валюту')], видит этот показатель во всплывающей подсказке своей строки «Валютный союз».\\n\\nОн начинается с 50%, и на него влияют:\\n• [Concept('concept_interest_group', 'Группы интересов')], одобряющие «$law_free_trade$» или «$law_multicultural$», повышают его на свой [concept_clout|l], а не одобряющие — понижают.\\n• Центральный банк, которому доверяют, понижает его, а высокая [concept_banking_inflation|l] внутри страны повышает.\\n• Высокая инфляция в стране лидера понижает его.\\n• Годы в блоке, члены, уже пользующиеся валютой, и хорошие отношения с лидером повышают его.\\n• Выход из валюты, отказ от неё под давлением и отказ в праве не принимать её понижают его. Это угасает на 2 пункта в год.\\n\\nЕсли поддержка ниже 50%, принятие валюты делает людей радикалами: 2% из них за каждые 10 недостающих пунктов. Страна с поддержкой ниже 50% может также попросить у лидера право на отказ."
  },
  "concept_banking_cycle": {
   "en": "Banking Cycle",
@@ -3200,8 +3212,8 @@
   "ru": "Цена краткосрочного кредита в вашей стране и нижний предел, на котором строится любая другая стоимость заимствования. Где есть центральный банк, который её задаёт, она понемногу каждый месяц сближается с [Concept('concept_banking_rate_target', 'целевой ставкой')], поэтому смена курса занимает сезоны, а не недели."
  },
  "concept_banking_policy_stance_desc": {
-  "en": "The Policy Stance says whether our [concept_banking_policy_rate] is loose or tight against what our economy can bear right now, as our central bank reads it. A loose stance adds to the [concept_banking_cycle]'s [concept_banking_momentum] and builds [concept_bubble_pressure]. A tight stance drains both. This is how the rate reaches the cycle at all.",
-  "ru": "Курс политики показывает, мягка или жёстка наша [Concept('concept_banking_policy_rate', 'ключевая ставка')] по сравнению с тем, что наша экономика сейчас способна выдержать, по оценке нашего центрального банка. Мягкий курс добавляет к [Concept('concept_banking_momentum', 'импульсу')] [Concept('concept_banking_cycle', 'банковского цикла')] и наращивает [Concept('concept_bubble_pressure', 'давление пузыря')]. Жёсткий истощает и то, и другое. Именно так ставка вообще достигает цикла."
+  "en": "The Policy Stance says whether our [concept_banking_policy_rate] is loose or tight against what our economy can bear right now, as our central bank reads it.\\n\\nFast growth lets us bear a higher rate, and an old population a lower one.\\n\\nA loose stance adds to the [concept_banking_cycle]'s [concept_banking_momentum] and builds [concept_bubble_pressure]. A tight stance drains both. This is how the rate reaches the cycle at all.",
+  "ru": "Курс политики показывает, мягка или жёстка наша [Concept('concept_banking_policy_rate', 'ключевая ставка')] по сравнению с тем, что наша экономика сейчас способна выдержать, по оценке нашего центрального банка.\\n\\nБыстрый рост позволяет нам выдерживать более высокую ставку, а стареющее население — лишь более низкую.\\n\\nМягкий курс добавляет к [Concept('concept_banking_momentum', 'импульсу')] [Concept('concept_banking_cycle', 'банковского цикла')] и наращивает [Concept('concept_bubble_pressure', 'давление пузыря')]. Жёсткий истощает и то, и другое. Именно так ставка вообще достигает цикла."
  },
  "concept_banking_rate_paid_desc": {
   "en": "The Rate Paid is the yearly interest on our government's debt. The rate is the market yield, our [concept_banking_credit_standing] and our [concept_banking_risk_premium], less the inflation that actually happened. The rate never falls below 0.5%.",
@@ -3312,8 +3324,8 @@
   "ru": "Культурный институт"
  },
  "concept_ch_institute_desc": {
-  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n• 0.05 less [concept_liberty_desire] a week, if the host is the opener's direct subject\\n\\nTwo have no upkeep, three at level 3 of the Ministry's institution, and four at level 5. Each institute beyond those makes every institute cost 0.5 more [concept_ch_soft_power] a month. Upkeep can take the stock into debt, which raises infamy gained and slows its decay. At a debt of a year's income, the newest institute closes.\\n\\nOnly a country with the [GetLawType('law_ministry_of_culture').GetName] can open or keep one. It closes if the two go to war, or if the host enacts Cultural Protectionism.",
-  "ru": "Институт, который страна открывает в другой стране через её дипломатические действия. Пока он действует, он занимает 50 [Concept('concept_influence','влияния')] и даёт:\\n• +0,4 к [Concept('concept_ch_reach','охвату')] в принимающей стране\\n• 3% к множителю притяжения открывшей страны\\n• Постепенное улучшение отношений\\n• Скидку 25% на другие акты [Concept('concept_ch_soft_power','мягкой силы')] открывшей страны там\\n• На 0,05 меньше [Concept('concept_liberty_desire','желания свободы')] в неделю, если принимающая страна — прямое зависимое государство открывшей\\n\\nДва института не требуют содержания, три — на 3-м уровне института министерства и четыре — на 5-м. Каждый институт сверх этого повышает расходы на все институты на 0,5 [Concept('concept_ch_soft_power','мягкой силы')] в месяц. Содержание может увести запас в долг, из-за которого дурная слава растёт сильнее и убывает медленнее. При долге в размере годового дохода новейший институт закрывается.\\n\\nОткрыть или сохранить институт может только страна с законом «[GetLawType('law_ministry_of_culture').GetName]». Он закрывается, если две страны начинают войну или если принимающая страна вводит «Культурный протекционизм»."
+  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n• 0.05 less [concept_liberty_desire] a week, if the host is the opener's direct subject\\n\\nTwo have no upkeep, three at level 3 of the Ministry's institution, and four at level 5. Each institute beyond those makes every institute cost 0.5 more [concept_ch_soft_power] a month. Upkeep can take the stock into debt, which raises infamy gained and slows its decay. At a debt of a year's income, the newest institute closes.\\n\\nOnly a country with the [GetLawType('law_ministry_of_culture').GetName] can open or keep one. It closes if the two go to war, or if the host enacts Cultural Protectionism. If we then occupy the host, its people remember the institute, and their [concept_te_resistance] is lower.",
+  "ru": "Институт, который страна открывает в другой стране через её дипломатические действия. Пока он действует, он занимает 50 [Concept('concept_influence','влияния')] и даёт:\\n• +0,4 к [Concept('concept_ch_reach','охвату')] в принимающей стране\\n• 3% к множителю притяжения открывшей страны\\n• Постепенное улучшение отношений\\n• Скидку 25% на другие акты [Concept('concept_ch_soft_power','мягкой силы')] открывшей страны там\\n• На 0,05 меньше [Concept('concept_liberty_desire','желания свободы')] в неделю, если принимающая страна — прямое зависимое государство открывшей\\n\\nДва института не требуют содержания, три — на 3-м уровне института министерства и четыре — на 5-м. Каждый институт сверх этого повышает расходы на все институты на 0,5 [Concept('concept_ch_soft_power','мягкой силы')] в месяц. Содержание может увести запас в долг, из-за которого дурная слава растёт сильнее и убывает медленнее. При долге в размере годового дохода новейший институт закрывается.\\n\\nОткрыть или сохранить институт может только страна с законом «[GetLawType('law_ministry_of_culture').GetName]». Он закрывается, если две страны начинают войну или если принимающая страна вводит «Культурный протекционизм». Если мы затем оккупируем принимающую страну, её жители помнят этот институт, и их [concept_te_resistance|l] ниже."
  },
  "concept_ch_lingua_franca_desc": {
   "en": "The Lingua Franca is the language the world has learned from its leading cultural power. It adds to the [concept_ch_reach] of every power that speaks it, in every country.\\n\\nIts strength rises by 1 point each year while the leading cultural power speaks it, up to 30 points. Each point adds 0.01 Reach. While a power of another language leads, the strength falls by 0.5 points each year. At zero, the new leader's language takes its place.\\n\\nThe [concept_ch_soft_power] act Spread the Language speeds the rise, holds off the fall, or hastens it for a leader whose language is still waiting.",
@@ -3580,8 +3592,8 @@
   "ru": "Резервирование командования"
  },
  "concept_command_redundancy_desc": {
-  "en": "Command redundancy is how many warheads a country's chain of command can absorb before a strike has any chance of cutting it. The warheads count when they land on the country's command, which is its capital and the other states a Leadership salvo strikes. Only [Concept('concept_launch_authority','Central Authorization')] risks the chain being cut.\\n\\nRedundancy starts at 1 and is never below 1. These factors change it:\\n• Each ten warheads the country holds: #v +1#!\\n• [GetTechnology('satellite_communications').GetName]: #v +2#!\\n• [GetTechnology('mainframe_computers').GetName]: #v +1#!\\n• Each 20 survivability: #v +1#!\\n• Each staffed level of a $sr_mq_module_bunker$ on a colony: #v +2#!, at most #v +6#!\\n• Command reliability: #v +1#! for each 10 above 50, #v −1#! for each 10 below\\n\\nOnce more warheads land than the redundancy, divide the redundancy by the warheads, square the result and take it from 1. This gives the chance of cutting the chain. Twice the redundancy gives 75%, and 25 warheads against a redundancy of 6 give 94%.\\n\\nA command that has been cut off cannot order a launch for two to four weeks.",
-  "ru": "Резервирование командования показывает, сколько боеголовок может выдержать цепочка командования страны, прежде чем у удара появится хоть какая-то возможность её разорвать. Боеголовки считаются, когда падают на командование страны, то есть на её столицу и другие области, по которым бьёт залп «Руководство». Риск разрыва цепочки есть только при [Concept('concept_launch_authority','Централизованном разрешении')].\\n\\nРезервирование начинается с 1 и никогда не опускается ниже 1. Его меняют такие факторы:\\n• За каждые десять боеголовок у страны: #v +1#!\\n• [GetTechnology('satellite_communications').GetName]: #v +2#!\\n• [GetTechnology('mainframe_computers').GetName]: #v +1#!\\n• За каждые 20 единиц живучести: #v +1#!\\n• За каждый укомплектованный уровень здания «$sr_mq_module_bunker$» в колонии: #v +2#!, не более #v +6#!\\n• Надёжность командования: #v +1#! за каждые 10 выше 50, #v −1#! за каждые 10 ниже\\n\\nКогда падает больше боеголовок, чем составляет резервирование, разделите резервирование на число боеголовок, возведите результат в квадрат и вычтите из 1. Так получается шанс разорвать цепочку. Если боеголовок вдвое больше резервирования, шанс составляет 75%, а 25 боеголовок при резервировании 6 дают 94%.\\n\\nОтрезанное командование не может отдать приказ о пуске в течение двух-четырёх недель."
+  "en": "Command redundancy is how many warheads a country's chain of command can absorb before a strike has any chance of cutting it. The warheads count when they land on the country's command, which is its capital and the other states a Leadership salvo strikes. Only [Concept('concept_launch_authority','Central Authorization')] risks the chain being cut.\\n\\nRedundancy starts at 1 and is never below 1. These factors change it:\\n• Each ten warheads the country holds: #v +1#!\\n• [GetTechnology('satellite_communications').GetName]: #v +2#!, less as the [concept_te_satellite_network] falls short of its ceiling\\n• [GetTechnology('mainframe_computers').GetName]: #v +1#!\\n• Each 20 survivability: #v +1#!\\n• Each staffed level of a $sr_mq_module_bunker$ on a colony: #v +2#!, at most #v +6#!\\n• Command reliability: #v +1#! for each 10 above 50, #v −1#! for each 10 below\\n\\nOnce more warheads land than the redundancy, divide the redundancy by the warheads, square the result and take it from 1. This gives the chance of cutting the chain. Twice the redundancy gives 75%, and 25 warheads against a redundancy of 6 give 94%.\\n\\nA command that has been cut off cannot order a launch for two to four weeks.",
+  "ru": "Резервирование командования показывает, сколько боеголовок может выдержать цепочка командования страны, прежде чем у удара появится хоть какая-то возможность её разорвать. Боеголовки считаются, когда падают на командование страны, то есть на её столицу и другие области, по которым бьёт залп «Руководство». Риск разрыва цепочки есть только при [Concept('concept_launch_authority','Централизованном разрешении')].\\n\\nРезервирование начинается с 1 и никогда не опускается ниже 1. Его меняют такие факторы:\\n• За каждые десять боеголовок у страны: #v +1#!\\n• [GetTechnology('satellite_communications').GetName]: #v +2#!, меньше, если [concept_te_satellite_network|l] не достигает своего предела\\n• [GetTechnology('mainframe_computers').GetName]: #v +1#!\\n• За каждые 20 единиц живучести: #v +1#!\\n• За каждый укомплектованный уровень здания «$sr_mq_module_bunker$» в колонии: #v +2#!, не более #v +6#!\\n• Надёжность командования: #v +1#! за каждые 10 выше 50, #v −1#! за каждые 10 ниже\\n\\nКогда падает больше боеголовок, чем составляет резервирование, разделите резервирование на число боеголовок, возведите результат в квадрат и вычтите из 1. Так получается шанс разорвать цепочку. Если боеголовок вдвое больше резервирования, шанс составляет 75%, а 25 боеголовок при резервировании 6 дают 94%.\\n\\nОтрезанное командование не может отдать приказ о пуске в течение двух-четырёх недель."
  },
  "concept_consortium_guarantee": {
   "en": "Consortium Guarantee",
@@ -3624,8 +3636,8 @@
   "ru": "Тайное финансирование"
  },
  "concept_covert_funding_desc": {
-  "en": "Covert funding is what your intelligence agency spends, from level 0 (Dormant) to 5 (Deep State). Every operation needs level 1 or more, so level 0 ends them all.\\n\\nEach level from 2 up has these effects:\\n• It adds [concept_funding_stealth], which cuts every operation's [concept_operation_detection].\\n• It adds [concept_intelligence_capacity].\\n• It raises the [concept_operation_detection] of every foreign operation against you.\\n\\nThe weekly cost grows with your [Concept('concept_gdp', 'GDP')], the level and the operations running.",
-  "ru": "Тайное финансирование — это то, что тратит ваша разведка, от уровня 0 («Спящая») до 5 («Глубинное государство»). Каждой операции нужен уровень 1 или выше, так что уровень 0 прекращает их все.\\n\\nКаждый уровень начиная со 2-го даёт такие эффекты:\\n• Он добавляет [concept_funding_stealth|l], которая снижает [concept_operation_detection|l] каждой операции.\\n• Он добавляет [concept_intelligence_capacity|l].\\n• Он повышает [concept_operation_detection|l] каждой иностранной операции против вас.\\n\\nЕженедельная стоимость растёт вместе с вашим [Concept('concept_gdp', 'ВВП')], уровнем и числом идущих операций."
+  "en": "Covert funding is the size of your intelligence agency, from level 0 (Dormant) to 5 (Deep State). Every operation needs level 1 or more, so level 0 ends them all.\\n\\nEach level from 2 up has these effects:\\n• It adds [concept_funding_stealth], which cuts every operation's [concept_operation_detection].\\n• It adds [concept_intelligence_capacity].\\n• It raises the [concept_operation_detection] of every foreign operation against you.\\n\\nFunding is paid in [concept_bureaucracy]. The cost grows with the people in your incorporated states, the level and the operations running.",
+  "ru": "Тайное финансирование — это размер вашей разведки, от уровня 0 («Спящая») до 5 («Глубинное государство»). Каждой операции нужен уровень 1 или выше, так что уровень 0 прекращает их все.\\n\\nКаждый уровень начиная со 2-го даёт такие эффекты:\\n• Он добавляет [concept_funding_stealth|l], которая снижает [concept_operation_detection|l] каждой операции.\\n• Он добавляет [concept_intelligence_capacity|l].\\n• Он повышает [concept_operation_detection|l] каждой иностранной операции против вас.\\n\\nФинансирование оплачивается [Concept('concept_bureaucracy', 'бюрократией')]. Стоимость растёт вместе с населением ваших включённых областей, уровнем и числом идущих операций."
  },
  "concept_covert_operations": {
   "en": "Covert Operations",
@@ -3964,8 +3976,8 @@
   "ru": "Ядерная программа"
  },
  "concept_nuclear_program_desc": {
-  "en": "A country's nuclear weapons development effort, tracked by a [concept_journal_entry] with a progress bar. Research of the Nuclear Weapons technology and continued funding advances the program. A complete [concept_nuclear_program] enables the use of [Concept('concept_diplomatic_action', 'diplomatic actions')] for strategic and tactical [concept_nuclear_strike]s, and is a major factor in [concept_nuclear_stockpile] size and deterrence.",
-  "ru": "Усилия страны по разработке ядерного оружия, отслеживаемые [Concept('concept_journal_entry','записью журнала')] со шкалой прогресса. Исследование технологии «Ядерное оружие» и продолжающееся финансирование продвигают программу. Завершённая [concept_nuclear_program|l] открывает использование [Concept('concept_diplomatic_action', 'дипломатических действий')] для стратегических и тактических [Concept('concept_nuclear_strike','ядерных ударов')] и является важным фактором размера [Concept('concept_nuclear_stockpile','ядерного арсенала')] и сдерживания."
+  "en": "A country's nuclear weapons development effort, tracked by a [concept_journal_entry] with a progress bar. With $nuclear_weapons$ researched, funding designs the first bomb and $building_te_plutonium_works$ make the plutonium for it. After that, plutonium alone makes warheads, and funding develops the hydrogen bomb, ICBMs or missile submarines. A nuclear weapon enables the use of [Concept('concept_diplomatic_action', 'diplomatic actions')] for strategic and tactical [concept_nuclear_strike]s.",
+  "ru": "Усилия страны по разработке ядерного оружия, отслеживаемые [Concept('concept_journal_entry','записью журнала')] со шкалой прогресса. Когда изучена технология «$nuclear_weapons$», финансирование разрабатывает первую бомбу, а здания «$building_te_plutonium_works$» производят для неё плутоний. Затем боеголовки делаются из одного плутония, а финансирование разрабатывает водородную бомбу, МБР или ракетные подлодки. Ядерное оружие открывает использование [Concept('concept_diplomatic_action', 'дипломатических действий')] для стратегических и тактических [Concept('concept_nuclear_strike','ядерных ударов')]."
  },
  "concept_nuclear_readiness": {
   "en": "Nuclear Readiness",
@@ -3980,8 +3992,8 @@
   "ru": "Ядерный арсенал"
  },
  "concept_nuclear_stockpile_desc": {
-  "en": "The quantity of nuclear weapons a country possesses. Only its [concept_nuclear_program] builds them: funding advances the program's progress, and each time the progress bar fills, one warhead is added. A strike spends one, and a disarmament treaty takes them all. A larger stockpile increases deterrence value but may provoke international concern.",
-  "ru": "Количество ядерного оружия, которым обладает страна. Создаёт его только [concept_nuclear_program|l] страны: финансирование продвигает прогресс программы, и каждый раз, когда шкала прогресса заполняется, добавляется одна боеголовка. Удар тратит одну, а договор о разоружении забирает все. Больший арсенал повышает сдерживание, но может вызвать международную обеспокоенность."
+  "en": "The quantity of nuclear weapons a country possesses. After the first, each is made from the plutonium of its $building_te_plutonium_works$, and each uses up a little more every year. A strike spends one, and a disarmament treaty takes them all. A larger stockpile increases deterrence value but may provoke international concern.",
+  "ru": "Количество ядерного оружия, которым обладает страна. После первой боеголовки каждая делается из плутония зданий «$building_te_plutonium_works$», и каждая ежегодно расходует его ещё немного. Удар тратит одну, а договор о разоружении забирает все. Больший арсенал повышает сдерживание, но может вызвать международную обеспокоенность."
  },
  "concept_nuclear_strike": {
   "en": "Nuclear Strike",
@@ -4092,8 +4104,8 @@
   "ru": "Энергосеть"
  },
  "concept_power_grid_desc": {
-  "en": "A power grid is a set of Grid Transfer Stations that share their $electricity$. A grid starts as one country's stations in one [concept_market_area]. It then joins another group of stations in one of these ways:\\n• Across the sea, where both ends have an undersea cable (an $building_grid_hvdc_interconnector$) and either end's $building_grid_undersea_cable_range_add$ reaches the other.\\n• Across a border, where another country's stations link under a $grid_interconnection_agreement$.\\n• Across a border, through a [concept_power_bloc] that holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V.\\n\\nThe joined stations can be in our [concept_market] or in another.\\n\\nOnce a month, the grid moves $electricity$ from where it is cheap to where it is expensive, until it sells at one price in the states that send it. Some power is lost on the way. Therefore, in the states that receive it, the power sells at that price divided by their owner's #b Grid Transmission Efficiency#!.\\n\\nStations settle in $grid_power$, whose price is fixed:\\n• A sending station is paid for its power at the grid's price.\\n• A receiving station pays what its power sells for.\\n\\nThis settlement covers each station's goods, unless the grid is so short that its receivers' price can rise no further. Power that crosses between markets is paid for at the grid's price too.",
-  "ru": "Энергосеть — это набор станций передачи в сети, делящих товар $electricity$. Сеть начинается как станции одной страны в одной [Concept('concept_market_area','рыночной зоне')]. Затем она присоединяет другую группу станций одним из способов:\\n• Через море, если на обоих концах есть подводный кабель (здание $building_grid_hvdc_interconnector$) и показатель «$building_grid_undersea_cable_range_add$» любого из концов достаёт до другого.\\n• Через границу, если станции другой страны связаны по «$grid_interconnection_agreement$».\\n• Через границу, через [Concept('concept_power_bloc','блок государств')], имеющий принципы $principle_group_market_unification$ или $principle_group_internal_trade$ IV или V.\\n\\nПрисоединённые станции могут быть на нашем [Concept('concept_market','рынке')] или на другом.\\n\\nРаз в месяц сеть перемещает товар $electricity$ оттуда, где он дёшев, туда, где он дорог, пока он не начнёт продаваться по одной цене в областях, которые его отправляют. Часть энергии теряется по пути. Поэтому в областях-получателях энергия продаётся по этой цене, делённой на показатель #b Эффективность передачи в сети#! их владельца.\\n\\nСтанции рассчитываются в товаре $grid_power$, цена которого фиксирована:\\n• Отправляющей станции платят за её энергию по цене сети.\\n• Принимающая станция платит столько, за сколько продаётся её энергия.\\n\\nЭтот расчёт покрывает товары каждой станции, если только в сети не так мало энергии, что цена получателей уже не может подняться. Энергия, переходящая между рынками, тоже оплачивается по цене сети."
+  "en": "A power grid is a set of Grid Transfer Stations that share their $electricity$. A grid starts as one country's stations in one [concept_market_area]. It then joins another group of stations in one of these ways:\\n• Across the sea, where both ends have an undersea cable (an $building_grid_hvdc_interconnector$) and either end's $building_grid_undersea_cable_range_add$ reaches the other.\\n• Across a border, where another country's stations link under a $grid_interconnection_agreement$.\\n• Across a border, through a [concept_power_bloc] that holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V.\\n\\nThe joined stations can be in our [concept_market] or in another.\\n\\nOnce a month, the grid moves $electricity$ from where it is cheap to where it is expensive, until it sells at one price in the states that send it. Some power is lost on the way. Therefore, in the states that receive it, the power sells at that price divided by their owner's #b Grid Transmission Efficiency#!.\\n\\nStations settle in $grid_power$, whose price is fixed:\\n• A sending station is paid for its power at the grid's price.\\n• A receiving station pays what its power sells for.\\n\\nThis settlement covers each station's goods, unless the grid is so short that its receivers' price can rise no further. Power that crosses between markets is paid for at the grid's price too.\\n\\nRaids on infrastructure cut what a state's lines carry. Rebels, saboteurs, great heat and extreme winds can take a state off its grid for a while.",
+  "ru": "Энергосеть — это набор станций передачи в сети, делящих товар $electricity$. Сеть начинается как станции одной страны в одной [Concept('concept_market_area','рыночной зоне')]. Затем она присоединяет другую группу станций одним из способов:\\n• Через море, если на обоих концах есть подводный кабель (здание $building_grid_hvdc_interconnector$) и показатель «$building_grid_undersea_cable_range_add$» любого из концов достаёт до другого.\\n• Через границу, если станции другой страны связаны по «$grid_interconnection_agreement$».\\n• Через границу, через [Concept('concept_power_bloc','блок государств')], имеющий принципы $principle_group_market_unification$ или $principle_group_internal_trade$ IV или V.\\n\\nПрисоединённые станции могут быть на нашем [Concept('concept_market','рынке')] или на другом.\\n\\nРаз в месяц сеть перемещает товар $electricity$ оттуда, где он дёшев, туда, где он дорог, пока он не начнёт продаваться по одной цене в областях, которые его отправляют. Часть энергии теряется по пути. Поэтому в областях-получателях энергия продаётся по этой цене, делённой на показатель #b Эффективность передачи в сети#! их владельца.\\n\\nСтанции рассчитываются в товаре $grid_power$, цена которого фиксирована:\\n• Отправляющей станции платят за её энергию по цене сети.\\n• Принимающая станция платит столько, за сколько продаётся её энергия.\\n\\nЭтот расчёт покрывает товары каждой станции, если только в сети не так мало энергии, что цена получателей уже не может подняться. Энергия, переходящая между рынками, тоже оплачивается по цене сети.\\n\\nНалёты на инфраструктуру сокращают то, что передают линии области. Мятежники, диверсанты, сильная жара и ураганные ветры могут на время отключить область от сети."
  },
  "concept_religious_revival": {
   "en": "Religious Revival",
@@ -4164,8 +4176,8 @@
   "ru": "Навыки"
  },
  "concept_skills_desc": {
-  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. Accepted, literate, comfortable people in ordinary jobs reach about 1 in most of them.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession. Skills that most people share also give the country the bonuses of a [concept_skilled_public].",
-  "ru": "Навыки показывают, что умеют делать жители области. Перепись населения учитывает шесть: словесность, наука, механика, ремёсла, торговля и командование. Принятые, грамотные, обеспеченные люди на обычной работе достигают примерно 1 в большинстве из них.\\n\\nГрамотность и богатство задают уровень, к которому стремится каждый навык. Школы и министерства повышают его. За год навык продвигается к этому уровню лишь немного, потому что люди учатся главным образом до начала работы.\\n\\nКвалифицированные люди также переезжают. Уезжающие в другую область или страну забирают свои навыки с собой.\\n\\nНавыки области определяют её [Concept('concept_trained_workforce','обученную рабочую силу')] для каждой профессии. Навыки, которыми владеет большинство, к тому же дают стране бонусы, которые получает [Concept('concept_skilled_public','умелое население')]."
+  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. Accepted, literate, comfortable people in ordinary jobs reach about 1 in most of them.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it, and so do universities, by how many of the state's people they teach. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession. Skills that most people share also give the country the bonuses of a [concept_skilled_public].",
+  "ru": "Навыки показывают, что умеют делать жители области. Перепись населения учитывает шесть: словесность, наука, механика, ремёсла, торговля и командование. Принятые, грамотные, обеспеченные люди на обычной работе достигают примерно 1 в большинстве из них.\\n\\nГрамотность и богатство задают уровень, к которому стремится каждый навык. Школы и министерства повышают его, как и университеты — в зависимости от того, сколько жителей области они обучают. За год навык продвигается к этому уровню лишь немного, потому что люди учатся главным образом до начала работы.\\n\\nКвалифицированные люди также переезжают. Уезжающие в другую область или страну забирают свои навыки с собой.\\n\\nНавыки области определяют её [Concept('concept_trained_workforce','обученную рабочую силу')] для каждой профессии. Навыки, которыми владеет большинство, к тому же дают стране бонусы, которые получает [Concept('concept_skilled_public','умелое население')]."
  },
  "concept_sol_expectations": {
   "en": "Adaptive SoL Expectations",
@@ -4448,12 +4460,12 @@
   "ru": "Армейский переворот — это [concept_coup|l], который армия начинает по собственной причине. Кто может его начать и как он проходит, решают правила базовой игры: командиру нужны лояльность ниже 25 и достаточная [Concept('concept_coup_strength','сила переворота')] против [Concept('concept_coup_resistance','устойчивости к переворотам')] страны.\\n\\nПричина у армии есть, когда:\\n• Страна проиграла войну за последние 5 лет, если только в ней не [concept_te_new_government|l]\\n• Революция прошла половину пути к началу\\n• Армия 2 года сражается с мятежом\\n• Страна находится в дефолте\\n• Иностранная операция «Смена режима» в стране вышла на полную мощность\\n\\nКаждая причина даёт такому командиру шанс 5% в месяц выступить, но не более 15%. После окончания переворота страна 5 лет в безопасности."
  },
  "concept_te_aw_campaign_desc": {
-  "en": "A Bombing Campaign sends a country's [concept_te_aw_wing] over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left.\\n\\nInterceptors, Military Bases and Radar stop bombers. A state's damage can't pass the share of bombers that gets through. A Missile Defense System halves the damage in its state.\\n\\nBombers fly from states with an $building_air_base$, ours and those of countries fighting on our side. They do full damage in the base's own [concept_strategic_region], in states next to the base's state, and across a sea from it. A raid does 70% of its damage in the other states of a region they reach that way. States farther away need $jet_engine_technology$, and take more damage from wings with later aircraft or fuels.\\n\\nBombing cities costs [concept_infamy]. Bombing industry and railways doesn't.",
-  "ru": "Кампания бомбардировок посылает [Concept('concept_te_aw_wing','авиакрылья')] страны за линию фронта, против областей противника, с которым она воюет.\\n\\nНалёты совершаются раз в месяц. Сначала они поражают самые ценные достижимые области — по одному авиакрылу на каждый миллион жителей области — и переходят к следующим, пока авиакрылья не закончатся.\\n\\nБомбардировщиков останавливают перехватчики, военные базы и радары. Урон области не может превысить долю прорвавшихся бомбардировщиков. Система противоракетной обороны вдвое снижает урон в своей области.\\n\\nБомбардировщики вылетают из областей, где есть $building_air_base$, — наших и тех стран, что воюют на нашей стороне. Они наносят полный урон в [Concept('concept_strategic_region','стратегическом регионе')] самой базы, в областях, соседних с областью базы, и за морем от неё. В остальных областях регионов, до которых они достают таким образом, налёт наносит 70% своего урона. Для более дальних областей нужна технология $jet_engine_technology$, и они получают больше урона от авиакрыльев с более поздними самолётами или топливом.\\n\\nБомбардировка городов приносит [Concept('concept_infamy','дурную славу')]. Бомбардировка промышленности и железных дорог — нет."
+  "en": "A Bombing Campaign sends a country's [concept_te_aw_wing] over the front, against the states of an enemy it is at war with.\\n\\nThe raids fly once a month. They hit the most valuable states in reach first, with one wing for each million people there, and go on to the next until no wings are left.\\n\\nInterceptors, Military Bases and Radar stop bombers. A state's damage can't pass the share of bombers that gets through. A missile battery on a Military Base doubles what that base adds to the defense, a directed energy battery triples it, and either halves the damage in its state.\\n\\nBombers fly from states with an $building_air_base$, ours and those of countries fighting on our side. They do full damage in the base's own [concept_strategic_region], in states next to the base's state, and across a sea from it. A raid does 70% of its damage in the other states of a region they reach that way. States farther away need $jet_engine_technology$, and take more damage from wings with later aircraft or fuels.\\n\\nBombing cities costs [concept_infamy]. Bombing industry and infrastructure doesn't.",
+  "ru": "Кампания бомбардировок посылает [Concept('concept_te_aw_wing','авиакрылья')] страны за линию фронта, против областей противника, с которым она воюет.\\n\\nНалёты совершаются раз в месяц. Сначала они поражают самые ценные достижимые области — по одному авиакрылу на каждый миллион жителей области — и переходят к следующим, пока авиакрылья не закончатся.\\n\\nБомбардировщиков останавливают перехватчики, военные базы и радары. Урон области не может превысить долю прорвавшихся бомбардировщиков. Ракетная батарея на военной базе удваивает вклад этой базы в оборону, батарея направленной энергии утраивает его, и любая из них вдвое снижает урон в своей области.\\n\\nБомбардировщики вылетают из областей, где есть $building_air_base$, — наших и тех стран, что воюют на нашей стороне. Они наносят полный урон в [Concept('concept_strategic_region','стратегическом регионе')] самой базы, в областях, соседних с областью базы, и за морем от неё. В остальных областях регионов, до которых они достают таким образом, налёт наносит 70% своего урона. Для более дальних областей нужна технология $jet_engine_technology$, и они получают больше урона от авиакрыльев с более поздними самолётами или топливом.\\n\\nБомбардировка городов приносит [Concept('concept_infamy','дурную славу')]. Бомбардировка промышленности и инфраструктуры — нет."
  },
  "concept_te_aw_effectiveness_desc": {
-  "en": "Wing Effectiveness measures what a country's [concept_te_aw_wing] are worth. At 200%, a wing bombs, intercepts and covers states as two would.\\n\\nThese technologies raise it, each replacing the one before: $jet_engine_technology$ by 50%, $supersonic_aircraft$ by 75%, $stealth_technology$ by 150%, $space_militarization$ by 250% and $orbital_weapon_platforms$ by 400%. The wings rearm over two years, and buy more aeroplanes, by half the bonus. Military Bases gain the same bonus in air defense.\\n\\nA change of air doctrine lowers it for a year.",
-  "ru": "Эффективность авиакрыльев показывает, чего стоят [Concept('concept_te_aw_wing','авиакрылья')] страны. При 200% одно авиакрыло бомбит, перехватывает и прикрывает области как два.\\n\\nЕё повышают следующие технологии, каждая из которых заменяет предыдущую: $jet_engine_technology$ на 50%, $supersonic_aircraft$ на 75%, $stealth_technology$ на 150%, $space_militarization$ на 250% и $orbital_weapon_platforms$ на 400%. Авиакрылья перевооружаются два года и закупают больше самолётов, на половину бонуса. Военные базы получают такой же бонус к противовоздушной обороне.\\n\\nСмена авиационной доктрины снижает её на год."
+  "en": "Wing Effectiveness measures what a country's [concept_te_aw_wing] are worth. At 200%, a wing bombs, intercepts and covers states as two would.\\n\\nThese technologies raise it, each replacing the one before: $jet_engine_technology$ by 50%, $supersonic_aircraft$ by 75%, $stealth_technology$ by 150%, $space_militarization$ by 250% and $orbital_weapon_platforms$ by 400%. The wings rearm over two years, and buy more aeroplanes, by half the bonus. Military Bases gain the same bonus in air defense.\\n\\nA [concept_te_satellite_network] multiplies the total, by up to 1.5.\\n\\nA change of air doctrine lowers it for a year.",
+  "ru": "Эффективность авиакрыльев показывает, чего стоят [Concept('concept_te_aw_wing','авиакрылья')] страны. При 200% одно авиакрыло бомбит, перехватывает и прикрывает области как два.\\n\\nЕё повышают следующие технологии, каждая из которых заменяет предыдущую: $jet_engine_technology$ на 50%, $supersonic_aircraft$ на 75%, $stealth_technology$ на 150%, $space_militarization$ на 250% и $orbital_weapon_platforms$ на 400%. Авиакрылья перевооружаются два года и закупают больше самолётов, на половину бонуса. Военные базы получают такой же бонус к противовоздушной обороне.\\n\\n[concept_te_satellite_network] умножает итог, не более чем на 1,5.\\n\\nСмена авиационной доктрины снижает её на год."
  },
  "concept_te_aw_wing_desc": {
   "en": "An Air Wing is a force of aircraft and the people who fly and serve them. Each level of an $building_air_base$ forms one in three months and then keeps it. Aircraft in armies are not part of it.\\n\\nA wing is either a bomber or an interceptor wing. Bombers fly the raids of a [concept_te_aw_campaign], and interceptors meet the enemy's. A neighbor's interceptors help an ally in the same war at half strength.\\n\\nThe wings lost on raids grow with the defense they meet, from 2% to 50% a month. The 300 people who fly a lost wing die with it, and its base forms another.",
@@ -4470,6 +4482,14 @@
  "concept_te_backing_police_desc": {
   "en": "Backing in the Police measures how far the security service works for the leader and nobody else.\\n\\nIt moves by up to 2 a month toward #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. That level starts from 35 and adds:\\n• Each level of $institution_home_affairs$: +5\\n• $law_secret_police$: +15\\n• Personal Rule: +10\\n• Shared Leadership: -10\\n• A stronger security service: +15\\n• A show trial in the last 3 years: +10\\n• A purge of the whole apparatus: +15\\n• A [concept_te_party_rival] who stands on it: -10 to -35\\n• Each year of the leader's age past 70: -1.5",
   "ru": "Опора в полиции показывает, насколько служба безопасности работает на лидера и ни на кого другого.\\n\\nОна меняется не более чем на 2 в месяц, стремясь к #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!. Этот уровень отсчитывается от 35 и прибавляет:\\n• Каждый уровень института «$institution_home_affairs$»: +5\\n• $law_secret_police$: +15\\n• Личная власть: +10\\n• Коллективное руководство: -10\\n• Усиленная служба безопасности: +15\\n• Показательный процесс за последние 3 года: +10\\n• Чистка всего аппарата: +15\\n• [concept_te_party_rival], опирающийся на полицию: от -10 до -35\\n• Каждый год возраста лидера свыше 70: -1,5"
+ },
+ "concept_te_conduct": {
+  "en": "Conduct",
+  "ru": "Поведение на войне"
+ },
+ "concept_te_conduct_desc": {
+  "en": "Conduct is what a country has done in a war, from 0 to 100. Our people object to ours, less 67% of the worst enemy's.\\n\\nIt rises by up to 10 a month toward the sum of:\\n• 1 for each 500 civilians our raids kill in a month, up to 60\\n• 1 for each 250,000 people living under Reprisals, up to 40\\n• 20 for six months after a raid breaks open a reactor\\n\\nIt falls by 3 a month at home, but enemies forget only 1 a month. Against an enemy, we also count:\\n• 40 for each nuclear strike\\n• 15 if it started this war\\n• 1 for each percent of our country it occupies, up to 30\\n• 1 for each 5 [concept_infamy], up to 20\\n• 10 if the $united_nations$ condemned it",
+  "ru": "Поведение на войне — это то, что страна натворила на войне, от 0 до 100. Наш народ возмущается нашим поведением за вычетом 67% поведения худшего из врагов.\\n\\nПоказатель растёт не более чем на 10 в месяц, приближаясь к сумме:\\n• 1 за каждые 500 мирных жителей, убитых нашими налётами за месяц, до 60\\n• 1 за каждые 250 000 людей, живущих под репрессиями, до 40\\n• 20 на полгода после того, как налёт вскроет реактор\\n\\nДома он убывает на 3 в месяц, а враги забывают лишь по 1 в месяц. Против врага мы учитываем также:\\n• 40 за каждый ядерный удар\\n• 15, если он начал эту войну\\n• 1 за каждый процент нашей страны, который он занимает, до 30\\n• 1 за каждые 5 [Concept('concept_infamy','дурной славы')], до 20\\n• 10, если его осудила $united_nations$"
  },
  "concept_te_construction_market_desc": {
   "en": "In Timeline Extended, [concept_construction] is a tradeable good rather than a fixed national pool of points. Each $building_construction_sector$ buys wood, iron, steel and the like, and sells construction on the [concept_market].\\n\\nThe construction market works as follows:\\n• Every week the government buys some construction, paid from the [concept_treasury].\\n• Every week private investors buy some from the [concept_investment_pool].\\n• Construction Sites turn what is bought into construction points. The game places them automatically where construction is under way.\\n• Factories and infrastructure also use a little construction as upkeep.\\n• The price rises when buyers want more than is on sale.\\n\\nThe Help page, #b $TE_CM_HOW_IT_WORKS$#!, has the detail. The \\\"?\\\" at the right of the construction panel's $TE_CM_SECTION_HEADER$ header opens it.\\n\\nAt game setup, the Free Market Construction game rule can waive the retooling cost or all upkeep. It can instead turn all of this off for base-game construction. In that case the Construction Site becomes our construction sector, built and expanded like any government building.",
@@ -5224,8 +5244,8 @@
   "ru": "Бонус, который страна получает, когда её Региональное разнообразие ниже 50, а её регионы достаточно похожи, чтобы одна администрация подходила им всем.\\n\\nПри значении 0 и законе, который забирает всё:\\n- Бюрократия: #v +10%#!\\n- Радикализм движений: #v −10%#!\\n\\nЗакон о власти в государстве забирает свою долю: всё при законе «Унитарное государство» и половину при законе «Федеративная система», так что похожие регионы вознаграждают централизованное государство."
  },
  "concept_te_reb_campaign_desc": {
-  "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement.\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
-  "ru": "Долгая кампания — это то, во что подавление [Concept('concept_te_rebellion','мятежа')] обходится правительству внутри страны, от 0 до 18. Каждый пункт снижает [concept_legitimacy|l] на 1 и привлекает на 4% больше людей в движение за мир.\\n\\nОна начинается с 3, когда мы прибегаем к колоннам или охраняемым деревням, и растёт на 2 за каждый следующий год, до 12. Она на 50% выше, когда мятеж, с которым мы боремся, происходит за морем. Когда мы прекращаем, она угасает на 0,6 в месяц."
+  "en": "A Long Campaign is what fighting a [concept_te_rebellion] costs a government at home, from 0 to 18. Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement. Both are halved when people see nothing of the fighting, and 50% higher at 100% [concept_te_war_reporting].\\n\\nIt starts at 3 when we use Columns or Guarded Villages, and rises by 2 for each year we go on, up to 12. It is 50% higher when a rebellion we fight is overseas. It fades by 0.6 a month once we stop.",
+  "ru": "Долгая кампания — это то, во что подавление [Concept('concept_te_rebellion','мятежа')] обходится правительству внутри страны, от 0 до 18. Каждый пункт снижает [concept_legitimacy|l] на 1 и привлекает на 4% больше людей в движение за мир. И то и другое вдвое слабее, когда люди совсем не видят боевых действий, и на 50% сильнее при уровне [Concept('concept_te_war_reporting','военных репортажей')] 100%.\\n\\nОна начинается с 3, когда мы прибегаем к колоннам или охраняемым деревням, и растёт на 2 за каждый следующий год, до 12. Она на 50% выше, когда мятеж, с которым мы боремся, происходит за морем. Когда мы прекращаем, она угасает на 0,6 в месяц."
  },
  "concept_te_reb_garrison_desc": {
   "en": "A garrison is soldiers quartered in a state to keep it from rebelling. It is a building, $building_garrison$, and we pay for its people and supplies.\\n\\nA state needs one after it has rebelled, or after we took it in a war. A full garrison is 10 soldiers for every 1,000 [concept_te_unwilling_people] there. The need falls over twenty years to 20% of what it was. The rest lasts until fewer than 10,000 are unwilling.\\n\\nGarrisons take up the newest infantry weapons we know by themselves. Better weapons cost more to supply, and each soldier holds more people: 1.5 times as many with Squad Infantry's, twice with Armored Infantry's and four times with Robotic Soldiers'. The people are harder to hold in the same way, by the weapons their country had when we took the state, or ours when it last rebelled. So equals always need 10 soldiers for every 1,000, a far more advanced country needs fewer, and a less advanced one needs more.\\n\\nWith a full garrison, a [concept_te_rebellion] is 70% less likely. With none, it is up to 60% more likely, it starts at lower [Concept('concept_activism','Activism')], and it holds more ground from the start. A garrison in any other state also makes a [concept_te_rebellion] less likely there.",
@@ -5252,16 +5272,40 @@
   "ru": "Сопротивление"
  },
  "concept_te_resistance_desc": {
-  "en": "Resistance is how strongly the people of a state fight an enemy who occupies it, from 0 to 100. A state is occupied once enemies hold half of it. A country's Resistance is the average of its occupied states.\\n\\nThe occupied nation's own people, mountains and forests, a stronger occupier, a legitimate government, $law_national_militia$, the $decree_te_arm_guerrillas$ [concept_decree] and arms sent by other countries raise it. Foreign arms land on coasts and at the senders' borders, and spread inland by up to 3 points a month. The occupier's own people living there, its posture and its military police lower it.\\n\\nIt helps the occupied country defend its land. It costs the occupier [concept_war_support], supplies and morale. A state taken in the peace needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years: it pays less tax, and [concept_turmoil] there does more harm. From 60 it may rebel within the year.",
-  "ru": "Сопротивление показывает, насколько упорно жители области борются с занявшим её врагом, от 0 до 100. Область считается оккупированной, когда враги удерживают её половину. Сопротивление страны — это среднее по её оккупированным областям.\\n\\nЕго повышают собственный народ оккупированной нации, горы и леса, более сильный оккупант, легитимное правительство, закон «$law_national_militia$», [concept_decree|l] «$decree_te_arm_guerrillas$» и оружие, присланное другими странами. Иностранное оружие прибывает на побережья и к границам поставщиков и расходится вглубь не более чем на 3 пункта в месяц. Его снижают живущие там соотечественники оккупанта, его позиция и военная полиция.\\n\\nСопротивление помогает оккупированной стране защищать свою землю. Оккупанту оно стоит [Concept('concept_war_support','воинственности')], припасов и боевого духа. Области, отнятой по мирному договору, нужен тем больший [concept_te_reb_garrison|l], чем упорнее она сопротивлялась. Начиная с 40 она пять лет сохраняет озлобление: платит меньше налогов, а [concept_turmoil|l] там вредят сильнее. Начиная с 60 она может взбунтоваться в течение года."
+  "en": "Resistance is how strongly the people of a state fight an enemy who occupies it, from 0 to 100. A state is occupied once enemies hold half of it. A country's Resistance is the average of its occupied states.\\n\\nThe occupied nation's own people, mountains and forests, a stronger occupier, a legitimate government, $law_national_militia$, the $decree_te_arm_guerrillas$ [concept_decree] and arms sent by other countries raise it. Foreign arms land on coasts and at the senders' borders, and spread inland by up to 3 points a month. The occupier's own people living there, its culture, its posture and its military police lower it. Its culture takes off up to 15: its [concept_cultural_pull_share] times its [concept_ch_reach] into the country, and 5 more where it kept a [concept_ch_institute] until the war. Raids on cities and reprisals use that up.\\n\\nIt helps the occupied country defend its land. It costs the occupier [concept_war_support], supplies and morale. A state taken in the peace needs a larger [concept_te_reb_garrison] the more it resisted. From 40 it stays bitter for five years: it pays less tax, and [concept_turmoil] there does more harm. From 60 it may rebel within the year.",
+  "ru": "Сопротивление показывает, насколько упорно жители области борются с занявшим её врагом, от 0 до 100. Область считается оккупированной, когда враги удерживают её половину. Сопротивление страны — это среднее по её оккупированным областям.\\n\\nЕго повышают собственный народ оккупированной нации, горы и леса, более сильный оккупант, легитимное правительство, закон «$law_national_militia$», [concept_decree|l] «$decree_te_arm_guerrillas$» и оружие, присланное другими странами. Иностранное оружие прибывает на побережья и к границам поставщиков и расходится вглубь не более чем на 3 пункта в месяц. Его снижают живущие там соотечественники оккупанта, его культура, позиция и военная полиция. Культура оккупанта отнимает до 15: его [concept_cultural_pull_share|l], умноженная на его [Concept('concept_ch_reach','охват')] в этой стране, и ещё 5, если до войны он держал там [Concept('concept_ch_institute','культурный институт')]. Налёты на города и репрессии расходуют этот эффект.\\n\\nСопротивление помогает оккупированной стране защищать свою землю. Оккупанту оно стоит [Concept('concept_war_support','воинственности')], припасов и боевого духа. Области, отнятой по мирному договору, нужен тем больший [concept_te_reb_garrison|l], чем упорнее она сопротивлялась. Начиная с 40 она пять лет сохраняет озлобление: платит меньше налогов, а [concept_turmoil|l] там вредят сильнее. Начиная с 60 она может взбунтоваться в течение года."
+ },
+ "concept_te_sanctions": {
+  "en": "Sanctions",
+  "ru": "Санкции"
+ },
+ "concept_te_sanctions_desc": {
+  "en": "An [concept_embargo] on a country that has given cause for one. A cause is one of these:\\n• It holds land it took by war from a recognized country that still claims it, or took such a country whole in the last ten years\\n• It ran a nuclear weapons program in the last year, with no freeze or disarmament\\n• It has not paid the embargoing country for property it seized\\n• Its [concept_infamy] reached Pariah and has not fallen below Infamous since\\n\\nSanctions cost 25% of an embargo's [concept_influence]. They need no diplomatic relevance and stay while the cause does, however relations change. The larger the share of the world's economy that keeps them, the worse the target's trade and the interest it pays.",
+  "ru": "[concept_embargo] против страны, давшей для этого повод. Поводом служит одно из следующего:\\n• Она удерживает землю, отнятую войной у признанной страны, которая всё ещё на неё претендует, или за последние десять лет целиком захватила такую страну\\n• За последний год она вела программу ядерного оружия без заморозки или разоружения\\n• Она не заплатила стране, вводящей эмбарго, за изъятое имущество\\n• Её [concept_infamy|l] достиг уровня изгоя и с тех пор не опускался ниже уровня печально известной страны\\n\\nСанкции стоят 25% [Concept('concept_influence','влияния')], которое требует эмбарго. Для них не нужна дипломатическая значимость, и они держатся, пока держится повод, как бы ни менялись отношения. Чем большая доля мировой экономики их соблюдает, тем хуже торговля цели и тем выше проценты, которые она платит."
+ },
+ "concept_te_satellite_network_desc": {
+  "en": "A country with a Space Program has a Satellite Network, with a strength from 0 to 100. Technologies raise its ceiling up to the last era, and [concept_orbital_debris] lowers it. The network regains 5% of the ceiling each month, and extra launches bring it back faster.\\n\\nIt makes air wings and armies stronger, guides raids away from homes, helps electronics industries, and serves nuclear command. A country without a better network of its own uses half of the best network among those who fight beside it.\\n\\nAn enemy can destroy it with an [concept_asat_strike].",
+  "ru": "У страны с «Космической программой» есть спутниковая сеть силой от 0 до 100. Технологии повышают её предел вплоть до последней эпохи, а [concept_orbital_debris|l] понижает. Сеть восстанавливает 5% предела каждый месяц, а дополнительные запуски возвращают её быстрее.\\n\\nОна усиливает авиакрылья и армии, уводит налёты от жилых домов, помогает отраслям электроники и служит ядерному командованию. Страна, у которой нет своей лучшей сети, пользуется половиной лучшей сети из тех, что есть у сражающихся рядом с ней.\\n\\nПротивник может уничтожить её с помощью действия «[concept_asat_strike]»."
+ },
+ "concept_te_shared_threat_desc": {
+  "en": "A Shared Threat measures how much the members of a [concept_power_bloc] fear one strong outsider together. It runs from #v 0#! to #v 100#!.\\n\\nA member fears the outsider in these cases:\\n• The two are at war.\\n• The outsider is on the attacking side of a war with a country on the member's border.\\n• The outsider is a [Concept('concept_rivalry', 'rival')] of the member, or their [concept_relations] are cold or worse. This counts half as much.\\n• The outsider is an infamous neighbor. This counts half as much too.\\n\\nThe threat grows with the share of the members, by [concept_prestige], that fear the outsider, and with its power projection beside theirs. An outsider with less than #v 15%#! of theirs is no threat. The threat rises at once and takes five years to fade from #v 100#! to #v 0#!.\\n\\nIn a $identity_diplomatic$, a threat of #v 100#! adds #v 20#! to [concept_power_bloc_cohesion].",
+  "ru": "Общая угроза показывает, насколько члены [Concept('concept_power_bloc','блока государств')] вместе боятся одного сильного чужака. Она меняется от #v 0#! до #v 100#!.\\n\\nЧлен блока боится чужака в таких случаях:\\n• Они воюют друг с другом.\\n• Чужак — на атакующей стороне в войне против страны на границе члена.\\n• Чужак — [Concept('concept_rivalry', 'соперник')] члена, или их [concept_relations|l] холодные или хуже. Это считается вполовину.\\n• Чужак — печально известный сосед. Это тоже считается вполовину.\\n\\nУгроза растёт вместе с долей членов по [Concept('concept_prestige', 'престижу')], боящихся чужака, и с его демонстрацией силы по сравнению с их собственной. Чужак, у которого она меньше #v 15%#! от их силы, угрозой не считается. Угроза растёт сразу, а от #v 100#! до #v 0#! спадает пять лет.\\n\\nВ блоке «$identity_diplomatic$» угроза в #v 100#! добавляет #v 20#! к [Concept('concept_power_bloc_cohesion', 'сплочённости')]."
  },
  "concept_te_spr_strain_desc": {
   "en": "Strain measures how badly the two superpowers get along, from 0 to 100. The two are the strongest hostile leaders of power blocs.\\n\\nStrain moves by 1 a month to a level. The level starts at 25. It falls by 1 for every 3 points of relations between the two, and rises by 1 for every 3 points below 0. Opposed ideologies add 15. A pledge not to use nuclear weapons takes off 5, and an Arms Limitation treaty 10.\\n\\nA war between the two raises it by 2 a month. What else they do to each other raises Strain at once:\\n  A nuclear crisis between them: 15\\n  War with a member of the other's bloc: 10\\n  Arms for an enemy of the other's friends: 8\\n  A covert operation caught: 5\\n\\nHigh Strain brings the two more leverage, costlier military goods and less influence. Under 40, they gain legitimacy and lose infamy faster. At 30 or less they are in a détente.",
   "ru": "Накал показывает, насколько плохо ладят две сверхдержавы, от 0 до 100. Это два самых сильных враждующих лидера блоков государств.\\n\\nНакал меняется на 1 в месяц, стремясь к определённому уровню. Уровень начинается с 25. Он падает на 1 за каждые 3 пункта отношений между двумя сторонами и растёт на 1 за каждые 3 пункта ниже 0. Противоположные идеологии прибавляют 15. Обязательство не применять ядерное оружие отнимает 5, а договор об ограничении вооружений — 10.\\n\\nВойна между ними повышает его на 2 в месяц. Прочие их действия друг против друга повышают Накал сразу:\\n  Ядерный кризис между ними: 15\\n  Война с членом чужого блока: 10\\n  Оружие врагу друзей соперника: 8\\n  Раскрытая тайная операция: 5\\n\\nВысокий Накал даёт обеим сторонам больше рычагов влияния, более дорогие военные товары и меньше влияния. Ниже 40 они получают легитимность и быстрее теряют дурную славу. При 30 и менее между ними разрядка."
  },
+ "concept_te_union_consent_desc": {
+  "en": "The Members' Consent is how a $identity_diplomatic$ takes in a country: its members decide, and [concept_power_bloc_leverage] plays no part. At least #v 66%#! of them must be in favor. The [concept_power_bloc_leader] puts the question and counts as in favor, and a [concept_subject] has no vote.\\n\\nThese things decide how a member votes:\\n• Its [concept_relations] with the candidate count most.\\n• A rivalry with the candidate counts against it, as does the candidate's [concept_infamy] above #v 25#!.\\n• A candidate that fears the same outsider is more welcome, and the outsider itself is not.\\n• Each country let in during the last three years makes the members more reluctant.\\n\\nWe can also declare our vote on a country beforehand from its diplomacy menu.",
+  "ru": "Согласие членов — это то, как $identity_diplomatic$ принимает страну: решают члены блока, а [concept_power_bloc_leverage|l] не играет роли. За должно быть не менее #v 66%#! из них. [concept_power_bloc_leader] ставит вопрос и считается голосующим за, а у [Concept('concept_subject','субъекта')] нет голоса.\\n\\nВот что решает, как проголосует член:\\n• Больше всего значат его [concept_relations|l] с кандидатом.\\n• Соперничество с кандидатом говорит против него, как и [concept_infamy|l] кандидата выше #v 25#!.\\n• Кандидата, который боится того же чужака, принимают охотнее, а самого чужака — нет.\\n• Каждая страна, принятая за последние три года, делает членов менее сговорчивыми.\\n\\nМы также можем заранее объявить, как проголосуем по стране, через её меню дипломатии."
+ },
  "concept_te_unwilling_people_desc": {
   "en": "Unwilling people are those in a state who do not want us there. They decide how large a [concept_te_reb_garrison] it needs.\\n\\nEveryone we accept too little counts, in part: someone whose [concept_acceptance] is 0 counts whole, at 30 by half, and at 60 or more not at all. For twenty years after a state rebels, its [Concept('concept_radical', 'radicals')] count instead if there are more of them.\\n\\nThe number falls as people assimilate or convert, and when our laws accept more cultures and religions. Once fewer than 10,000 are left in a state, it no longer needs a garrison.",
   "ru": "Недовольные жители — это те жители области, кто не хочет видеть нас здесь. От них зависит, насколько большой [concept_te_reb_garrison|l] ей нужен.\\n\\nЧастично учитываются все, кого мы принимаем слишком мало: тот, чья [concept_acceptance|l] равна 0, учитывается целиком, при 30 — наполовину, а при 60 и выше — не учитывается вовсе. В течение двадцати лет после мятежа в области вместо этого учитываются её [Concept('concept_radical', 'радикалы')], если их больше.\\n\\nЧисло сокращается по мере того, как люди ассимилируются или меняют веру и когда наши законы принимают больше культур и религий. Когда в области остаётся меньше 10 000 таких жителей, гарнизон ей больше не нужен."
+ },
+ "concept_te_war_reporting_desc": {
+  "en": "War Reporting is how much of a war a country's people see at home. When they see their own side behave worse than its enemy, they tire of the war.\\n\\nThese technologies raise it: $mass_media$ by 20%, $television_broadcasting$ by 40%, $satellite_communications$ by 10% and $social_media$ by 30%. Laws on speech, information and the internet then raise or lower it, as does our order for the cameras in the Nation tab. It can't pass 125%, and no law hides more than 90% of what the technologies show.\\n\\nAt 100%, a people that objects fully costs us #R 0.5#! [concept_war_support] a week and draws #R 40%#! more people to the peace movement. How much it objects depends on our [concept_te_conduct] and the enemy's.",
+  "ru": "Военные репортажи — это то, сколько из происходящего на войне народ страны видит дома. Когда люди видят, что их сторона ведёт себя хуже врага, война им надоедает.\\n\\nПоказатель повышают эти технологии: «$mass_media$» на 20%, «$television_broadcasting$» на 40%, «$satellite_communications$» на 10% и «$social_media$» на 30%. Затем законы о свободе слова, информации и интернете повышают или понижают его, как и наш приказ о камерах на вкладке «Нация». Он не может превышать 125%, и ни один закон не скрывает более 90% того, что показывают технологии.\\n\\nПри 100% народ, возмущённый в полной мере, стоит нам #R 0,5#! [Concept('concept_war_support','воинственности')] в неделю и привлекает на #R 40%#! больше людей в движение за мир. Сила возмущения зависит от нашего [Concept('concept_te_conduct','поведения на войне')] и поведения врага."
  },
  "concept_te_world_prize_desc": {
   "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winning luminary's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years. With the prize for Peace, the ruler's country gains #P +5%#! [concept_prestige] for five years and loses #P 10#! [concept_infamy].",
@@ -5944,8 +5988,8 @@
   "ru": "Это действует при любой настройке игрового правила «$rule_assimilation_cultures_rule$», при любом действующем законе из группы «$lawgroup_bodily_autonomy$». При настройке «$setting_assimilation_cultures_hybrid$» группы населения всё же перенимают язык большинства в гибридной культуре."
  },
  "country_gw_aerosol_injection_bool_desc": {
-  "en": "Unlocks the Stratospheric Aerosol Injection [Concept('concept_climate_policy','climate policy')] in the Global Warming journal entry, once there is #v 1.0 °C#! of warming beneath any haze already flying. The countries running it mask a degree of the world's warming for each fifth of world GDP among them, at most #v 2 °C#!, at a running cost of one percent of GDP a year.",
-  "ru": "Открывает [Concept('concept_climate_policy','климатическую политику')] «Стратосферная закачка аэрозолей» в записи журнала «Глобальное потепление», когда потепление под любой уже висящей дымкой составляет #v 1,0 °C#!. Страны, которые её проводят, скрывают градус мирового потепления на каждую пятую часть мирового ВВП среди них, не более #v 2 °C#!, при текущих расходах в один процент ВВП в год."
+  "en": "Unlocks the Stratospheric Aerosol Injection [Concept('concept_climate_policy','climate policy')] in the Global Warming journal entry, once there is #v 1.0 °C#! of warming beneath any haze already flying. The countries running it buy goods for their aircraft and mask at most #v 2 °C#! among them. A degree takes the same goods whoever hides it, so a large economy can do it alone and a small one hardly at all.",
+  "ru": "Открывает [Concept('concept_climate_policy','климатическую политику')] «Стратосферная закачка аэрозолей» в записи журнала «Глобальное потепление», когда потепление под любой уже висящей дымкой составляет #v 1,0 °C#!. Страны, которые её проводят, закупают товары для своих самолётов и вместе скрывают не более #v 2 °C#!. Один градус требует одних и тех же товаров, кто бы его ни скрывал, поэтому крупная экономика может справиться с этим в одиночку, а малая — едва ли вообще."
  },
  "country_homelands_can_change_bool_desc": {
   "en": "Allows [concept_homeland] assignments to shift over time based on which cultures predominantly inhabit a state.",
@@ -6456,20 +6500,20 @@
   "ru": "Страна [INITIATOR_COUNTRY.GetName] начала операцию саботажа ядерной программы."
  },
  "covert_nuclear_sabotage_action_desc": {
-  "en": "Infiltrate a foreign nuclear weapons program and quietly sabotage it — faulty parts, failed centrifuges, scientists who stop coming to work — slowing its progress towards the bomb, or towards its next warhead. Requires the target to be running a funded program and an agency of at least #bold Seasoned#! Tradecraft.\\n$iw_exposure_tier_severe_note$",
-  "ru": "Проникнуть в иностранную программу ядерного оружия и тихо саботировать её — негодные детали, вышедшие из строя центрифуги, учёные, переставшие выходить на работу, — замедляя её продвижение к бомбе или к следующей боеголовке. Требует, чтобы цель вела финансируемую программу, и агентства с шпионским ремеслом не ниже #bold опытного#! уровня.\\n$iw_exposure_tier_severe_note$"
+  "en": "Infiltrate a foreign nuclear weapons program and quietly sabotage it — faulty parts, failed centrifuges, scientists who stop coming to work — slowing its progress toward the bomb, or toward its next warhead. Requires a target that is funding a program or adding to its arsenal, and an agency of at least #bold Seasoned#! Tradecraft.\\n$iw_exposure_tier_severe_note$",
+  "ru": "Проникнуть в иностранную программу ядерного оружия и тихо саботировать её — негодные детали, вышедшие из строя центрифуги, учёные, переставшие выходить на работу, — замедляя её продвижение к бомбе или к следующей боеголовке. Требует, чтобы цель финансировала программу или пополняла свой арсенал, и агентства с шпионским ремеслом не ниже #bold опытного#! уровня.\\n$iw_exposure_tier_severe_note$"
  },
  "covert_nuclear_sabotage_desc": {
-  "en": "Centrifuges fail, parts arrive faulty and scientists disappear. Our nuclear weapons program progresses #R 20%#! more slowly at the operation's base strength, and up to [GetPlayer.MakeScope.ScriptValue('covert_op_mult_p3_pri3')|1] times that at its strongest.",
-  "ru": "Центрифуги выходят из строя, детали приходят негодными, а учёные исчезают. Наша программа ядерного оружия продвигается на #R 20%#! медленнее при базовой силе операции и до [GetPlayer.MakeScope.ScriptValue('covert_op_mult_p3_pri3')|1] раз больше при её наибольшей силе."
+  "en": "Centrifuges fail, parts arrive faulty and scientists disappear. Our nuclear weapons program and our $building_te_plutonium_works$ work #R 20%#! more slowly at the operation's base strength, and up to [GetPlayer.MakeScope.ScriptValue('covert_op_mult_p3_pri3')|1] times that at its strongest.",
+  "ru": "Центрифуги выходят из строя, детали приходят негодными, а учёные исчезают. Наша программа ядерного оружия и здания «$building_te_plutonium_works$» работают на #R 20%#! медленнее при базовой силе операции и до [GetPlayer.MakeScope.ScriptValue('covert_op_mult_p3_pri3')|1] раз больше при её наибольшей силе."
  },
  "covert_op_heightened_vigilance_modifier_desc": {
   "en": "A detected espionage operation has prompted a comprehensive review of counterintelligence measures.",
   "ru": "Обнаруженная шпионская операция вызвала всесторонний пересмотр мер контрразведки."
  },
  "covert_operation_funding_cost_desc": {
-  "en": "The cost of maintaining active covert intelligence operations against foreign targets.",
-  "ru": "Стоимость поддержания действующих тайных разведывательных операций против иностранных целей."
+  "en": "The staff of our intelligence agency, at home and on its operations abroad.",
+  "ru": "Штат нашей разведки — дома и в операциях за рубежом."
  },
  "covert_regime_change": {
   "en": "Foreign-Backed Regime Change",
@@ -7434,6 +7478,34 @@
  "financial_commission": {
   "en": "International Financial Commission",
   "ru": "Международная финансовая комиссия"
+ },
+ "financial_cycle_econ_bureaucracy_desc": {
+  "en": "The planning offices fall behind while the planning cycle is low, and keep pace while it is high.",
+  "ru": "Плановые органы не поспевают, пока плановый цикл на низком уровне, и справляются, пока он на высоком."
+ },
+ "financial_cycle_econ_construction_desc": {
+  "en": "State construction wastes more goods while the planning cycle is low, and fewer while it is high.",
+  "ru": "Государственное строительство тратит впустую больше товаров, пока плановый цикл на низком уровне, и меньше, пока он на высоком."
+ },
+ "financial_cycle_econ_contribution_desc": {
+  "en": "Capitalists put less of their income into the investment pool in a bust, and more in a boom.",
+  "ru": "Капиталисты вкладывают в инвестиционный пул меньшую часть дохода в период спада и большую — в период бума."
+ },
+ "financial_cycle_econ_coop_pool_desc": {
+  "en": "The cooperative investment pool takes in less while the cooperative cycle is low, and more while it is high.",
+  "ru": "Кооперативный инвестиционный пул получает меньше, пока кооперативный цикл на низком уровне, и больше, пока он на высоком."
+ },
+ "financial_cycle_econ_factories_desc": {
+  "en": "Manufacturing follows the financial cycle, slowing in a bust and speeding up in a boom.",
+  "ru": "Промышленность следует за финансовым циклом: замедляется в период спада и ускоряется в период бума."
+ },
+ "financial_cycle_econ_risk_desc": {
+  "en": "Lenders ask for a higher premium while the financial cycle is low.",
+  "ru": "Кредиторы требуют более высокую премию, пока финансовый цикл на низком уровне."
+ },
+ "financial_cycle_econ_services_desc": {
+  "en": "Services output follows the financial cycle, falling in a bust and rising in a boom.",
+  "ru": "Выпуск услуг следует за финансовым циклом: падает в период спада и растёт в период бума."
  },
  "financial_cycle_government_fiscal_policy_effect_desc": {
   "en": "Represents the effect of current government fiscal policy on the financial cycle.",
@@ -8884,8 +8956,8 @@
   "ru": "Подкуп, шантаж и тайные СМИ, нацеленные на независимость правительства. Пока операция идёт, при базовой силе её цель получает:\\n[GetStaticModifier('covert_influence_campaign').GetDesc]"
  },
  "iw_op_exposed_desc_infrastructure_sabotage": {
-  "en": "Sabotage of industry and transport: each month it also strikes one of the target's states, costing it [concept_infrastructure] and [concept_throughput] for a time. While it runs, at base strength, its target carries:\\n[GetStaticModifier('covert_infra_sabotage_morale').GetDesc]",
-  "ru": "Диверсии в промышленности и на транспорте: каждый месяц она также бьёт по одной из областей цели, в результате чего на время падают [concept_infrastructure|l] и [concept_throughput|l] этой области. Пока операция идёт, при базовой силе её цель получает:\\n[GetStaticModifier('covert_infra_sabotage_morale').GetDesc]"
+  "en": "Sabotage of industry and transport: each month it also strikes one of the target's states, costing it [concept_infrastructure] and [concept_throughput] for a time, and sometimes its place on a [concept_power_grid]. While it runs, at base strength, its target carries:\\n[GetStaticModifier('covert_infra_sabotage_morale').GetDesc]",
+  "ru": "Диверсии в промышленности и на транспорте: каждый месяц она также бьёт по одной из областей цели, в результате чего на время падают [concept_infrastructure|l] и [concept_throughput|l] этой области, а иногда она теряет место в [Concept('concept_power_grid','энергосети')]. Пока операция идёт, при базовой силе её цель получает:\\n[GetStaticModifier('covert_infra_sabotage_morale').GetDesc]"
  },
  "iw_op_exposed_desc_military_espionage": {
   "en": "Intelligence-gathering on a country's armed forces: the country running it gains progress toward military technologies its target has researched. While it runs, at base strength, its target carries:\\n[GetStaticModifier('covert_military_espionage_detected').GetDesc]",
@@ -10136,8 +10208,8 @@
   "ru": "Расходы на учения, боевые вылеты и аварийный ремонт наших ядерных сил."
  },
  "nd_fallout_tt": {
-  "en": "Fallout settles on every neighboring state, whoever owns it, killing 1% of its people and adding #b Nuclear Fallout#! for a year. A neighbor that is neither side loses #R 15#! relations with the striker. The smoke and dust darken the sky worldwide, cooling the climate for a year or two.",
-  "ru": "Радиоактивные осадки оседают на каждой соседней области, кому бы она ни принадлежала, убивая 1% её населения и добавляя на год #b Ядерные осадки#!. Сосед, не являющийся стороной конфликта, теряет #R 15#! отношений с нанёсшим удар государством. Дым и пыль затемняют небо по всему миру, охлаждая климат на год-два."
+  "en": "Fallout settles on every neighboring state, whoever owns it, killing 1% of its people and adding #b Nuclear Fallout#! for a year. A neighbor that is neither side loses #R 15#! relations with the striker. The smoke and dust darken the sky worldwide and cool the climate for years, cutting harvests in every country. The more warheads land, the worse the famine.",
+  "ru": "Радиоактивные осадки оседают на каждой соседней области, кому бы она ни принадлежала, убивая 1% её населения и добавляя на год #b Ядерные осадки#!. Сосед, не являющийся стороной конфликта, теряет #R 15#! отношений с нанёсшим удар государством. Дым и пыль затемняют небо по всему миру и на годы охлаждают климат, сокращая урожаи во всех странах. Чем больше боеголовок падает, тем сильнее голод."
  },
  "nd_focus_terms_icbms_desc": {
   "en": "What an intercontinental missile force gives once it is fielded.",
@@ -10340,12 +10412,16 @@
   "ru": "Содержание ядерного сдерживания"
  },
  "nd_upkeep_cost_desc": {
-  "en": "Custody, readiness, safeguards and hardening of our nuclear forces.",
-  "ru": "Хранение, готовность, меры безопасности и укрепление наших ядерных сил."
+  "en": "The staff and goods that keep our nuclear forces: custody, readiness, safeguards, hardening, missile fields and submarines.",
+  "ru": "Персонал и товары, содержащие наши ядерные силы: хранение, готовность, меры безопасности, укрепление, ракетные поля и подлодки."
  },
  "nd_weapons_accident_contamination_desc": {
   "en": "An accident with nuclear weapons has contaminated this state.",
   "ru": "Авария с ядерным оружием загрязнила эту область."
+ },
+ "nd_wf_support_desc": {
+  "en": "Fears a nuclear war",
+  "ru": "Боится ядерной войны"
  },
  "nd_withdraw_umbrella_action_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] counts us under its nuclear umbrella again.",
@@ -10472,8 +10548,8 @@
   "ru": "Соглашение, по которому страна демонтирует свою [Concept('concept_nuclear_program','ядерную программу')] и отказывается от ядерного оружия."
  },
  "nuclear_disarmament_effects_desc": {
-  "en": "• The disarming country's [concept_nuclear_stockpile] is destroyed over 12 to 36 months, longer for a larger one. None of it can be used meanwhile.\\n• It loses its missiles, its missile submarines and all [concept_nuclear_program] progress at once, and its program funding drops to zero.\\n• While the treaty stands inspectors stay in the country, which cannot run a nuclear program or launch a [concept_nuclear_strike].\\n• If the treaty ends early, the warheads not yet destroyed return to active service. If the disarming country breaks it within its binding period, that costs 5 to 20 [concept_infamy], more the longer the period had left, and adds #R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#! to its [Concept('concept_un_case', 'case strength')] at the United Nations.\\n• Can be enforced as a war goal.",
-  "ru": "• [concept_nuclear_stockpile] разоружающейся страны уничтожается за 12–36 месяцев, дольше для более крупного. Всё это время его нельзя использовать.\\n• Она сразу теряет свои ракеты, ракетные подводные лодки и весь прогресс [Concept('concept_nuclear_program','ядерной программы')], а финансирование программы падает до нуля.\\n• Пока договор действует, в стране остаются инспекторы, и она не может вести ядерную программу и наносить [Concept('concept_nuclear_strike','ядерный удар')].\\n• Если договор прекращается досрочно, ещё не уничтоженные боеголовки возвращаются в строй. Если разоружающаяся страна нарушает его в течение срока исполнения обязательств, это стоит от 5 до 20 [Concept('concept_infamy','дурной славы')], тем больше, чем дольше оставался срок, и добавляет #R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#! к [Concept('concept_un_case', 'весомости её дела')] в Организации Объединённых Наций.\\n• Может быть закреплено как цель войны."
+  "en": "• The disarming country's [concept_nuclear_stockpile] is destroyed over 12 to 36 months, longer for a larger one. None of it can be used meanwhile.\\n• It loses its plutonium, its missiles, its missile submarines and all [concept_nuclear_program] progress at once, and its program funding drops to zero.\\n• While the treaty stands inspectors stay in the country, which cannot run a nuclear program or launch a [concept_nuclear_strike].\\n• If the treaty ends early, the warheads not yet destroyed return to active service. If the disarming country breaks it within its binding period, that costs 5 to 20 [concept_infamy], more the longer the period had left, and adds #R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#! to its [Concept('concept_un_case', 'case strength')] at the United Nations.\\n• Can be enforced as a war goal.",
+  "ru": "• [concept_nuclear_stockpile] разоружающейся страны уничтожается за 12–36 месяцев, дольше для более крупного. Всё это время его нельзя использовать.\\n• Она сразу теряет свой плутоний, свои ракеты, ракетные подводные лодки и весь прогресс [Concept('concept_nuclear_program','ядерной программы')], а финансирование программы падает до нуля.\\n• Пока договор действует, в стране остаются инспекторы, и она не может вести ядерную программу и наносить [Concept('concept_nuclear_strike','ядерный удар')].\\n• Если договор прекращается досрочно, ещё не уничтоженные боеголовки возвращаются в строй. Если разоружающаяся страна нарушает его в течение срока исполнения обязательств, это стоит от 5 до 20 [Concept('concept_infamy','дурной славы')], тем больше, чем дольше оставался срок, и добавляет #R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#! к [Concept('concept_un_case', 'весомости её дела')] в Организации Объединённых Наций.\\n• Может быть закреплено как цель войны."
  },
  "nuclear_fallout": {
   "en": "Nuclear Fallout",
@@ -10532,8 +10608,8 @@
   "ru": "Помощь [Concept('concept_nuclear_program','ядерной программе')] позволяет стране оказывать другой стране содействие в развитии её ядерной программы."
  },
  "nuclear_program_aid_effects_desc": {
-  "en": "• Provides [concept_nuclear_program] assistance to the target country, enabling them to develop nuclear weapons.\\n• The program makes #v 100%#! more progress at aid level 1. Each level above the first adds #v 25%#!, up to #v 200%#! at level 5.\\n• Each level above the first costs the donor #v 50#! weekly [concept_innovation].",
-  "ru": "• Оказывает содействие [Concept('concept_nuclear_program','ядерной программе')] целевой страны, позволяя ей создавать ядерное оружие.\\n• Программа продвигается на #v 100%#! быстрее на уровне помощи 1. Каждый уровень выше первого добавляет #v 25%#!, до #v 200%#! на уровне 5.\\n• Каждый уровень выше первого стоит донору #v 50#! [Concept('concept_innovation','инноваций')] в неделю."
+  "en": "• Provides [concept_nuclear_program] assistance to the target country, enabling them to develop nuclear weapons.\\n• The program makes #v 100%#! more progress and plutonium at aid level 1. Each level above the first adds #v 25%#!, up to #v 200%#! at level 5.\\n• Each level above the first costs the donor #v 50#! weekly [concept_innovation].",
+  "ru": "• Оказывает содействие [Concept('concept_nuclear_program','ядерной программе')] целевой страны, позволяя ей создавать ядерное оружие.\\n• Программа даёт на #v 100%#! больше прогресса и плутония на уровне помощи 1. Каждый уровень выше первого добавляет #v 25%#!, до #v 200%#! на уровне 5.\\n• Каждый уровень выше первого стоит донору #v 50#! [Concept('concept_innovation','инноваций')] в неделю."
  },
  "nuclear_program_pause": {
   "en": "Nuclear Program Freeze",
@@ -10548,8 +10624,8 @@
   "ru": "Соглашение, по которому страна прекращает вкладываться в свою [Concept('concept_nuclear_program','ядерную программу')]. Уже созданное оружие и достигнутый прогресс сохраняются."
  },
  "nuclear_program_pause_effects_desc": {
-  "en": "• The frozen country's [concept_nuclear_program] funding is set to zero and cannot be raised, so the program makes no progress.\\n• Its existing [concept_nuclear_stockpile] and program progress are kept.\\n• The freeze lasts as long as the treaty.\\n• Can be enforced as a war goal.$te_pa_gen_ps_sys_nuclear_freeze$",
-  "ru": "• Финансирование [Concept('concept_nuclear_program','ядерной программы')] замороженной страны обнуляется и не может быть повышено, поэтому программа не продвигается.\\n• Её имеющийся [Concept('concept_nuclear_stockpile','ядерный арсенал')] и достигнутый прогресс программы сохраняются.\\n• Заморозка длится, пока действует договор.\\n• Заморозку можно навязать как цель войны.$te_pa_gen_ps_sys_nuclear_freeze$"
+  "en": "• The frozen country's [concept_nuclear_program] funding is set to zero and cannot be raised, so the program makes no progress. Its $building_te_plutonium_works$ stop, so its warheads slowly decay once its plutonium store is empty.\\n• Its existing [concept_nuclear_stockpile] and program progress are kept.\\n• The freeze lasts as long as the treaty.\\n• Can be enforced as a war goal.$te_pa_gen_ps_sys_nuclear_freeze$",
+  "ru": "• Финансирование [Concept('concept_nuclear_program','ядерной программы')] замороженной страны обнуляется и не может быть повышено, поэтому программа не продвигается. Её здания «$building_te_plutonium_works$» останавливаются, так что боеголовки медленно выбывают, когда хранилище плутония пустеет.\\n• Её имеющийся [Concept('concept_nuclear_stockpile','ядерный арсенал')] и достигнутый прогресс программы сохраняются.\\n• Заморозка длится, пока действует договор.\\n• Заморозку можно навязать как цель войны.$te_pa_gen_ps_sys_nuclear_freeze$"
  },
  "nuclear_safety_review": {
   "en": "Nuclear Safety Review",
@@ -11588,16 +11664,16 @@
   "ru": "В этой области действуют иностранные миссионеры: они привлекают поселенцев и постепенно меняют религиозный состав населения."
  },
  "renewable_investment_cost_modifier_desc": {
-  "en": "What Renewable Investment costs each week: half a percent of GDP a year, paid for as long as the policy is in force.",
-  "ru": "Недельная стоимость инвестиций в возобновляемую энергетику: полпроцента ВВП в год, пока действует политика."
+  "en": "What Renewable Investment costs each week: 10% of the value of the electricity our $building_renewable_energy_plant$s sell, and home heating grants of @money!#v 50#! for each million people.",
+  "ru": "Еженедельная стоимость инвестиций в возобновляемую энергетику: 10% стоимости электроэнергии, которую продают наши здания «$building_renewable_energy_plant$», и субсидии на отопление жилья в размере @money!#v 50#! на каждый миллион человек."
  },
  "renewable_investment_modifier": {
   "en": "Renewable Energy Investment",
   "ru": "Инвестиции в возобновляемую энергетику"
  },
  "renewable_investment_modifier_desc": {
-  "en": "State investment in renewable energy: boosts renewable plant output while reducing conventional power plant [concept_throughput], speeds the construction of clean power plants, and cuts greenhouse gas emissions by 15%. Paid for by a standing government expense of half a percent of GDP a year.",
-  "ru": "Государственные инвестиции в возобновляемую энергетику: повышают выпуск возобновляемых электростанций, снижая при этом [Concept('concept_throughput','пропускную способность')] обычных электростанций, ускоряют строительство чистых электростанций и сокращают выбросы парниковых газов на 15%. Оплачиваются постоянными государственными расходами в полпроцента ВВП в год."
+  "en": "State investment in renewable energy: boosts renewable plant output while reducing conventional power plant [concept_throughput], speeds the construction of clean power plants, and helps households replace fossil heating. Paid for by a subsidy on the plants' electricity and by home heating grants.",
+  "ru": "Государственные инвестиции в возобновляемую энергетику: повышают выпуск возобновляемых электростанций, снижая при этом [Concept('concept_throughput','пропускную способность')] обычных электростанций, ускоряют строительство чистых электростанций и помогают домохозяйствам заменить отопление ископаемым топливом. Оплачиваются субсидией на электроэнергию этих электростанций и субсидиями на отопление жилья."
  },
  "reproductive_rights_progressive_modifier_desc": {
   "en": "Progressive reproductive rights legislation has improved women's health outcomes and earned international [concept_prestige].",
@@ -14648,32 +14724,48 @@
   "ru": "Эта страна содержит исследовательскую станцию на антарктическом льду."
  },
  "te_antarctic_station_upkeep_desc": {
-  "en": "A research station on the Antarctic ice costs 0.1% of GDP a year to keep, billed each week. The cost is never less than 1,000 a week.",
-  "ru": "Содержание исследовательской станции на антарктическом льду обходится в 0,1% ВВП в год, взимаемых еженедельно. Стоимость никогда не бывает меньше 1 000 в неделю."
+  "en": "What the research station on the Antarctic ice costs each week.",
+  "ru": "Сколько каждую неделю стоит исследовательская станция на антарктическом льду."
  },
  "te_antarctic_station_whalers_desc": {
   "en": "Our station on the Antarctic ice grew out of a whaling harbor. The scientists travel south with the fleet and report where the whales are.",
   "ru": "Наша станция на антарктическом льду выросла из китобойной гавани. Учёные отправляются на юг вместе с флотом и сообщают, где киты."
  },
+ "te_arms_shipment": {
+  "en": "Arms Shipment",
+  "ru": "Поставка оружия"
+ },
+ "te_arms_shipment_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] ships arms to [TARGET_COUNTRY.GetNameNoFormatting]",
+  "ru": "Страна [SOURCE_COUNTRY.GetNameNoFormatting] поставляет оружие стране [TARGET_COUNTRY.GetNameNoFormatting]"
+ },
+ "te_arms_shipment_desc": {
+  "en": "Weapons sent under $te_lend_lease$ or $te_px_arms_action$.",
+  "ru": "Оружие, поставляемое по договору «$te_lend_lease$» или действием «$te_px_arms_action$»."
+ },
+ "te_arms_shipment_effects_desc": {
+  "en": "• The source country gets back 10 [concept_influence] of what the goods transfer costs.\\n• The shipment is made, changed and ended by $te_lend_lease$ or $te_px_arms_action$. A shipment canceled by itself is sent again a month later.",
+  "ru": "• Страна-источник получает обратно 10 [Concept('concept_influence','влияния')] из стоимости передачи товаров.\\n• Поставки создаются, меняются и прекращаются по «$te_lend_lease$» или «$te_px_arms_action$». Поставка, отменённая сама по себе, отправляется снова через месяц."
+ },
  "te_asat_strike_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has destroyed our satellites with interceptor missiles. Our orbital network is disrupted until replacements are up.",
-  "ru": "Страна [INITIATOR_COUNTRY.GetName] уничтожила наши спутники ракетами-перехватчиками. Наша орбитальная сеть выведена из строя, пока не будут запущены замены."
+  "en": "[INITIATOR_COUNTRY.GetName] has begun to destroy our satellites with interceptor missiles.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] начала уничтожать наши спутники ракетами-перехватчиками."
  },
  "te_asat_strike_action_action_notification_third_party_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has destroyed the satellites of [TARGET_COUNTRY.GetName] with interceptor missiles. The debris is a hazard to every country in orbit.",
-  "ru": "Страна [INITIATOR_COUNTRY.GetName] уничтожила спутники страны [TARGET_COUNTRY.GetName] ракетами-перехватчиками. Обломки опасны для каждой страны на орбите."
+  "en": "[INITIATOR_COUNTRY.GetName] has begun to destroy the satellites of [TARGET_COUNTRY.GetName]. The debris is a hazard to every country in orbit.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] начала уничтожать спутники страны [TARGET_COUNTRY.GetName]. Обломки опасны для каждой страны на орбите."
  },
  "te_asat_strike_action_desc": {
-  "en": "Destroy their satellites with interceptor missiles. Their forces and their space program lose their eyes and links in orbit for a year, but the debris stays up for everyone, us included, and the world will hold it against us.",
-  "ru": "Уничтожить их спутники ракетами-перехватчиками. Их войска и космическая программа на год лишатся глаз и связи на орбите, но обломки останутся на орбите для всех, нас в том числе, и мир поставит нам это в вину."
+  "en": "Destroy their satellites, a large share at once and more each month until we halt. Their wings and armies lose their eyes and links in orbit, but the debris stays up for everyone, us included, and the world will hold it against us.",
+  "ru": "Уничтожать их спутники: сразу большую долю и ещё каждый месяц, пока мы не остановимся. Их авиакрылья и армии лишатся глаз и связи на орбите, но обломки останутся на орбите для всех, нас в том числе, и мир поставит нам это в вину."
  },
  "te_asat_strike_action_effect_desc_first": {
   "en": "[COUNTRY.GetAdjectiveNoFlag] interceptors destroy the satellites of [TARGET_COUNTRY.GetName]",
   "ru": "[COUNTRY.GetAdjectiveNoFlag] перехватчик уничтожает спутники страны [TARGET_COUNTRY.GetName]"
  },
  "te_asat_strike_action_effect_desc_global": {
-  "en": "Destroys their satellites and leaves debris in orbit",
-  "ru": "Уничтожает их спутники и оставляет обломки на орбите"
+  "en": "Destroys their satellites month after month, and leaves debris in orbit",
+  "ru": "Месяц за месяцем уничтожает их спутники и оставляет обломки на орбите"
  },
  "te_asat_strike_action_effect_desc_third": {
   "en": "[COUNTRY.GetName] has destroyed the satellites of [TARGET_COUNTRY.GetName]",
@@ -14735,6 +14827,10 @@
   "en": "Wings that are forming or flying raids need more electricity than wings standing by.",
   "ru": "Авиакрыльям, которые формируются или совершают налёты, нужно больше электроэнергии, чем крыльям в ожидании."
  },
+ "te_aw_buys_electronic_components_modifier_desc": {
+  "en": "Wings that are forming or flying raids need more electronic components than wings standing by.",
+  "ru": "Авиакрыльям, которые формируются или совершают налёты, нужно больше электронных компонентов, чем крыльям в ожидании."
+ },
  "te_aw_buys_oil_modifier_desc": {
   "en": "Wings that are forming or flying raids need more fuel than wings standing by.",
   "ru": "Авиакрыльям, которые формируются или совершают налёты, нужно больше топлива, чем крыльям в ожидании."
@@ -14751,13 +14847,25 @@
   "en": "Factories here work under broken roofs and stop whenever the sirens sound.",
   "ru": "Заводы здесь работают под пробитыми крышами и останавливаются всякий раз, когда воют сирены."
  },
+ "te_aw_meltdown_modifier_desc": {
+  "en": "Bombs broke a reactor open here. Farmers plow the topsoil under, and the children are kept indoors.",
+  "ru": "Здесь бомбы разворотили реактор. Крестьяне запахивают верхний слой почвы, а детей не выпускают из дома."
+ },
  "te_aw_rail_damage_modifier_desc": {
-  "en": "Bridges and rail yards here have been hit, and trains wait for the line to be mended.",
-  "ru": "Здесь разбиты мосты и сортировочные станции, и поезда ждут, пока починят пути."
+  "en": "Bridges, rail yards and power stations here have been hit. Trains wait for the line to be mended, and the lights go out at night.",
+  "ru": "Здесь разбиты мосты, сортировочные станции и электростанции. Поезда ждут, пока починят пути, а по ночам гаснет свет."
+ },
+ "te_aw_reactors_shut_modifier_desc": {
+  "en": "The rods are in and the turbines are still. The plant waits for the bombers to stop coming.",
+  "ru": "Стержни опущены, турбины стоят. Станция ждёт, пока бомбардировщики перестанут прилетать."
  },
  "te_aw_retraining_modifier_desc": {
   "en": "Our crews are learning a new doctrine, and it will be a year before they fly as well as they did.",
   "ru": "Наши экипажи осваивают новую доктрину, и пройдёт год, прежде чем они будут летать так же хорошо, как раньше."
+ },
+ "te_aw_slowed_program_modifier_desc": {
+  "en": "The works that supply our nuclear program are on the bombers' maps too.",
+  "ru": "Предприятия, снабжающие нашу ядерную программу, тоже отмечены на картах бомбардировщиков."
  },
  "te_cede_colony": {
   "en": "Cede Colony",
@@ -15200,8 +15308,8 @@
   "ru": "Авторитет, который занимает наша доктрина безопасности."
  },
  "te_ct_doctrine_cost_desc": {
-  "en": "The weekly cost of our security doctrine.",
-  "ru": "Еженедельные расходы на нашу доктрину безопасности."
+  "en": "The officials our security doctrine takes.",
+  "ru": "Чиновники, которых требует наша доктрина безопасности."
  },
  "te_ct_doctrine_intelligence_desc": {
   "en": "We put informants among the groups. Each level of [concept_te_ct_effort], once ready, adds #v 12%#! to the [concept_te_ct_foil], 4% to the chance that an organization is exposed, and #v 0.3#! [concept_te_ct_resentment] a month. The Resentment is doubled under $law_guaranteed_liberties$ or $law_strong_privacy_rights$, and halved under $law_intrusive_surveillance$.",
@@ -15286,6 +15394,22 @@
  "te_declare_non_alignment_desc": {
   "en": "[GetGlobalVariable('te_spr_a').GetCountry.GetName] and [GetGlobalVariable('te_spr_b').GetCountry.GetName] each lead a camp, and both would like us in theirs. We can declare [concept_te_non_alignment] and deal with both.",
   "ru": "Страна [GetGlobalVariable('te_spr_a').GetCountry.GetName] и страна [GetGlobalVariable('te_spr_b').GetCountry.GetName] возглавляют каждая свой лагерь, и обе хотели бы видеть нас в нём. Мы можем провозгласить [Concept('concept_te_non_alignment','неприсоединение')] и иметь дело с обеими."
+ },
+ "te_df_back_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has declared that it will vote for us if we ask to join its union.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] объявила, что проголосует за нас, если мы попросим принять нас в её союз."
+ },
+ "te_df_back_action_desc": {
+  "en": "Declare that we will vote for this country if it asks to join our union. It joins only with the [concept_te_union_consent].",
+  "ru": "Объявить, что мы проголосуем за эту страну, если она попросится в наш союз. Вступить она может только при наличии [Concept('concept_te_union_consent','согласия членов')]."
+ },
+ "te_df_oppose_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has declared that it will vote against us if we ask to join its union.",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName] объявила, что проголосует против нас, если мы попросим принять нас в её союз."
+ },
+ "te_df_oppose_action_desc": {
+  "en": "Declare that we will vote against this country if it asks to join our union. It joins only with the [concept_te_union_consent].",
+  "ru": "Объявить, что мы проголосуем против этой страны, если она попросится в наш союз. Вступить она может только при наличии [Concept('concept_te_union_consent','согласия членов')]."
  },
  "te_direct_construction_base_modifier_desc": {
   "en": "With the Free Market Construction game rule off, every country gets this construction on top of what its Construction Sites provide, so a country without any can still build them.",
@@ -15523,6 +15647,18 @@
   "en": "• When the treaty enters into force, the whole sum moves from the source country's treasury to the target country's.\\n• The target country then pays back the sum in equal monthly parts over #v 20#! years, with interest. The interest rate is set at signing and never changes: the source country's own rate plus #v 1#! percentage point, between #v 2%#! and #v 9%#!. The treaty draft shows the rate and the first payment.\\n• The debt remains if the treaty ends.\\n• While the target country is in [concept_default], it pays nothing, and the interest is added to the debt.\\n• While the two countries are at war, nothing is paid and no interest is charged.",
   "ru": "• Когда договор вступает в силу, вся сумма переходит из казны страны-источника в казну страны-получателя.\\n• Затем страна-получатель возвращает сумму равными ежемесячными частями в течение #v 20#! лет, с процентами. Ставка устанавливается при подписании и не меняется: ставка страны-источника плюс #v 1#! процентный пункт, от #v 2%#! до #v 9%#!. Ставка и первый платёж указаны в проекте договора.\\n• Долг сохраняется, если договор прекращается.\\n• Пока в стране-получателе [concept_default|l], она ничего не платит, а проценты прибавляются к долгу.\\n• Пока две страны воюют, выплаты не производятся и проценты не начисляются."
  },
+ "te_grid_cut_rebels_modifier_desc": {
+  "en": "Rebels have felled the pylons, and repair crews won't go out without an escort.",
+  "ru": "Повстанцы повалили опоры, а ремонтные бригады не выезжают без охраны."
+ },
+ "te_grid_cut_sabotage_modifier_desc": {
+  "en": "Somebody knew which towers to bring down, and when nobody would be watching.",
+  "ru": "Кто-то знал, какие опоры свалить и когда никто не будет смотреть."
+ },
+ "te_grid_cut_weather_modifier_desc": {
+  "en": "Overloaded lines sagged and failed, and the crews are still finding the breaks.",
+  "ru": "Перегруженные линии провисли и не выдержали, и бригады до сих пор находят обрывы."
+ },
  "te_hist_since": {
   "en": "#lore History available since [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!",
   "ru": "#lore История доступна с [Country.MakeScope.ScriptValue('te_history_since_year')|0].[Country.MakeScope.ScriptValue('te_history_since_month')|0].#!"
@@ -15626,6 +15762,10 @@
  "te_io_title": {
   "en": "International Organizations",
   "ru": "Международные организации"
+ },
+ "te_io_vetoed": {
+  "en": "\\nVetoed by [ScriptContainer.MakeScope.Var('te_io_vt').GetCountry.GetNameNoFlag].",
+  "ru": "\\nВето наложила страна [ScriptContainer.MakeScope.Var('te_io_vt').GetCountry.GetNameNoFlag]."
  },
  "te_jmap_area": {
   "en": "Area",
@@ -15864,8 +16004,8 @@
   "ru": "Окрашивает одну организацию. Её участники — тёмно-зелёные, зависимые государства, вошедшие вместе с участником, — бледно-зелёные, а страна, против которой она действует, — красная. Янтарные полосы отмечают страну, по которой идёт голосование о приёме, исключении или действиях против неё. Организацию выбирают кнопкой карты на её странице в окне «Организации». Пока ни одна не выбрана, эта кнопка недоступна."
  },
  "te_jmap_pick_ownership_desc": {
-  "en": "Color each state by who holds most of its capital, the levels of the buildings that earn for an owner: private owners gold, their own workers green, the state red. The color is full where one holds them all and pale at 40%. Subsistence farms, government buildings and the ownership buildings (financial districts, manor houses, company headquarters) are left out. Counted once a year.",
-  "ru": "Окрасить области по тому, кому принадлежит основная часть их капитала — уровни зданий, приносящих доход владельцу: частные владельцы — золотой, их собственные рабочие — зелёный, государство — красный. Цвет полный там, где одна сторона владеет всем, и бледный при 40%. Натуральные хозяйства, государственные здания и здания-владельцы (финансовые районы, усадьбы, штаб-квартиры компаний) не учитываются. Подсчёт раз в год."
+  "en": "Color each state by who holds most of its capital, the levels of the buildings that earn for an owner: private owners gold, their own workers green, the state red. The color is full where one holds them all and pale at 40%. Subsistence farms, government buildings, Urban Centers and the ownership buildings (financial districts, manor houses, company headquarters) are left out. Counted once a year.",
+  "ru": "Окрасить области по тому, кому принадлежит основная часть их капитала — уровни зданий, приносящих доход владельцу: частные владельцы — золотой, их собственные рабочие — зелёный, государство — красный. Цвет полный там, где одна сторона владеет всем, и бледный при 40%. Натуральные хозяйства, государственные здания, городские центры и здания-владельцы (финансовые районы, усадьбы, штаб-квартиры компаний) не учитываются. Подсчёт раз в год."
  },
  "te_jmap_pick_political_models_desc": {
   "en": "Color each country by its political model at the last census of models, in the colors of the Cultural Hegemony panel's model chart.",
@@ -15916,8 +16056,8 @@
   "ru": "Раскрасить каждую область по тому, что больше всего отличает её от остальной страны в системе «$te_pa_system_name$»: земледелие — зелёный, промышленность — синий, городской труд — оранжевый, рабы — тёмно-красный, другие культуры — фиолетовый, другие вероисповедания — золотой. Цвет бледный там, где область во многом похожа на страну, и полный там, где её расхождение достигает 1, после чего на ней лежит торможение «Нетипичный регион». Считается раз в год, для страны с четырьмя включёнными областями и более."
  },
  "te_jmap_pick_resistance_desc": {
-  "en": "Color each occupied country by its Resistance, pale to deep violet, on a fixed scale from 0 to 100. From 20 it costs the occupier [concept_war_support], supplies and morale. States taken from a country at 40 or more stay bitter for years. A country that isn't resisting an occupier is pale.\\nAmber stripes mark a country at war that others are sending arms.",
-  "ru": "Раскрасить каждую оккупированную страну по её Сопротивлению, от бледного до густо-фиолетового, по фиксированной шкале от 0 до 100. Начиная с 20 оно подтачивает [Concept('concept_war_support','воинственность')], снабжение и боевой дух оккупанта. Области, отнятые у страны при 40 и выше, ожесточены годами. Страна, не сопротивляющаяся оккупанту, бледная.\\nЯнтарные полоски отмечают воюющую страну, которой другие шлют оружие."
+  "en": "Color each occupied state by its own Resistance, pale to deep violet, on a fixed scale from 0 to 100. From 20 it costs the occupier [concept_war_support], supplies and morale. A state taken in the peace at 40 or more stays bitter for years. Every other state is pale.\\nAmber stripes mark an occupied state that foreign arms have reached.",
+  "ru": "Раскрасить каждую оккупированную область по её собственному Сопротивлению, от бледного до густо-фиолетового, по фиксированной шкале от 0 до 100. Начиная с 20 оно подтачивает [Concept('concept_war_support','воинственность')], снабжение и боевой дух оккупанта. Область, отнятая по мирному договору при 40 и выше, ожесточена годами. Все прочие области бледные.\\nЯнтарные полоски отмечают оккупированную область, до которой дошло иностранное оружие."
  },
  "te_jmap_pick_sex_balance_desc": {
   "en": "Color each state by its men per 100 women aged 20 to 59 in the last census. The midpoint is even, 100.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sex_lo')|0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sex_hi')|0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sex_balance_colors', 'te_jmap_color_in_force_mid' )]",
@@ -16343,6 +16483,22 @@
   "en": "Public Confidence Shaken",
   "ru": "Общественное доверие подорвано"
  },
+ "te_lend_lease": {
+  "en": "Lend-Lease",
+  "ru": "Ленд-лиз"
+ },
+ "te_lend_lease_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] sends weapons to [TARGET_COUNTRY.GetNameNoFormatting] and asks no payment",
+  "ru": "Страна [SOURCE_COUNTRY.GetNameNoFormatting] поставляет оружие стране [TARGET_COUNTRY.GetNameNoFormatting] и не просит платы"
+ },
+ "te_lend_lease_desc": {
+  "en": "A country outside the world war supplies one that is fighting it with weapons, and leaves the bill unpaid.",
+  "ru": "Страна, не участвующая в мировой войне, снабжает оружием воюющую в ней и не требует оплаты."
+ },
+ "te_lend_lease_effects_desc": {
+  "en": "• The source country ships small arms, ammunition, artillery, tanks and aeroplanes to the target's [concept_market]. The target gets up to [GetPlayer.MakeScope.ScriptValue('te_sh_share')|%0] of what its market uses of each, and the source sends no more than [GetPlayer.MakeScope.ScriptValue('te_sh_made_share')|%0] of what its own market makes.\\n• The source buys the goods at home. What they sell for in the target's market goes back to the target's [concept_treasury] each month. A year of goods is worth at most [GetPlayer.MakeScope.ScriptValue('te_ll_budget_rate')|%0] of the source's [concept_gdp], shared by all the countries it lends to.\\n• The goods need a route: a port on each side or a common border, and two separate markets. The amounts are reviewed each month.\\n• The agreement ends when the target leaves the world war or the source joins it.",
+  "ru": "• Страна-источник отправляет стрелковое оружие, боеприпасы, артиллерию, танки и аэропланы на [Concept('concept_market','рынок')] цели. Цель получает не более [GetPlayer.MakeScope.ScriptValue('te_sh_share')|%0] того, что её рынок потребляет по каждому из них, а источник отправляет не более [GetPlayer.MakeScope.ScriptValue('te_sh_made_share')|%0] того, что производит его собственный рынок.\\n• Источник закупает товары у себя. Выручка от их продажи на рынке цели каждый месяц возвращается в [Concept('concept_treasury','казну')] цели. Товары за год стоят не более [GetPlayer.MakeScope.ScriptValue('te_ll_budget_rate')|%0] [Concept('concept_gdp', 'ВВП')] источника, в общей сумме на все страны, которым он помогает.\\n• Товарам нужен путь: порт с каждой стороны или общая граница и два отдельных рынка. Объёмы пересматриваются каждый месяц.\\n• Соглашение прекращается, когда цель выходит из мировой войны или источник вступает в неё."
+ },
  "te_lum_artists": {
   "en": "Resident Artists",
   "ru": "Наши деятели искусства"
@@ -16527,9 +16683,25 @@
   "en": "While a singer of note lives in a country, it has #P +5%#! $state_loyalists_from_political_movements_mult$. This is on top of what every [concept_te_luminary] of their kind gives.",
   "ru": "Пока в стране живёт выдающийся певец, она получает #P +5%#! $state_loyalists_from_political_movements_mult$. Это сверх того, что даёт каждое [Concept('concept_te_luminary','светило')] того же рода."
  },
+ "te_mob_call_decision_desc": {
+  "en": "Our army is built from trained soldiers and guided weapons, and few civilians are drafted. In a long war we can call up the rest.",
+  "ru": "Наша армия состоит из обученных солдат и управляемого оружия, и гражданских призывают мало. В долгой войне мы можем призвать остальных."
+ },
+ "te_mob_end_decision_desc": {
+  "en": "The men and women called up for this war can go home before it is over.",
+  "ru": "Мужчины и женщины, призванные на эту войну, могут вернуться домой до её окончания."
+ },
  "te_month_may": {
   "en": "May",
   "ru": "Май"
+ },
+ "te_mw_breakthrough_modifier_desc": {
+  "en": "Our side's armies are far stronger than all our enemies' together, and with guided weapons we take more ground after each victory.",
+  "ru": "Армии нашей стороны намного сильнее армий всех наших врагов вместе взятых, и с управляемым оружием мы занимаем больше земли после каждой победы."
+ },
+ "te_nct_first_traders_desc": {
+  "en": "Merchants use the new Trade Centers before their offices are fully staffed.",
+  "ru": "Купцы пользуются новыми центрами торговли ещё до того, как их конторы полностью укомплектованы."
  },
  "te_neutrality": {
   "en": "Neutrality",
@@ -16771,10 +16943,6 @@
   "en": "Debris in Earth orbit makes every launch riskier, every mission slower and every orbital building less productive. It scales with the [concept_orbital_debris] index and clears as the debris does.",
   "ru": "Мусор на околоземной орбите делает каждый запуск рискованнее, каждую миссию медленнее, а каждое орбитальное здание менее производительным. Масштабируется с индексом [Concept('concept_orbital_debris','орбитального мусора')] и убывает по мере его очистки."
  },
- "te_orbital_network_disrupted_desc": {
-  "en": "An anti-satellite strike destroyed our satellites. Our forces have lost their reconnaissance and links, and our space program its tracking network, until replacements are launched.",
-  "ru": "Противоспутниковый удар уничтожил наши спутники. Наши войска лишились разведки и связи, а космическая программа — сети слежения, пока не будут запущены замены."
- },
  "te_party_apra": {
   "en": "APRA",
   "ru": "АПРА"
@@ -16823,6 +16991,10 @@
   "en": "Kuomintang",
   "ru": "Гоминьдан"
  },
+ "te_party_led_unions_shift_desc": {
+  "en": "The ruling party appoints the leaders of the unions, and they answer to it.",
+  "ru": "Правящая партия назначает руководителей профсоюзов, и те отвечают перед ней."
+ },
  "te_party_left": {
   "en": "Left Party",
   "ru": "Левая партия"
@@ -16862,6 +17034,10 @@
  "te_party_united": {
   "en": "United Party",
   "ru": "Объединённая партия"
+ },
+ "te_party_views": {
+  "en": "Views of its leader and members on the party's positions",
+  "ru": "Взгляды лидера и членов партии на её позиции"
  },
  "te_party_vvd": {
   "en": "VVD",
@@ -16939,6 +17115,10 @@
   "en": "The bloc's scientific congress set its members' laboratories a common program of research.",
   "ru": "Научный конгресс блока задал лабораториям его членов общую программу исследований."
  },
+ "te_plutonium_works_idle_desc": {
+  "en": "The works make only the plutonium that is needed now, and buy fewer goods.",
+  "ru": "Комбинат производит только нужный сейчас плутоний и закупает меньше товаров."
+ },
  "te_pm_retooling": {
   "en": "Production Method Retooling",
   "ru": "Переналадка метода производства"
@@ -17012,8 +17192,8 @@
   "ru": "Страна [INITIATOR_COUNTRY.GetName] поставляет оружие и деньги стране [TARGET_COUNTRY.GetName] для её войны."
  },
  "te_px_arms_action_desc": {
-  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
-  "ru": "Вооружить воюющую страну, не вступая в войну. Пока идёт война, армия получателя сражается с модификатором «Иностранное оружие», а его [concept_treasury|l] каждый месяц получает деньги из нашей. Если страна оккупирована, оружие также повышает её [concept_te_resistance|l]. Всем видно, кто поставляет. Страна может вооружать только одну другую страну или [concept_te_rebellion|l] одновременно."
+  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. Part of the help is weapons, shipped from our market where goods can reach it. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ru": "Вооружить воюющую страну, не вступая в войну. Пока идёт война, армия получателя сражается с модификатором «Иностранное оружие», а его [concept_treasury|l] каждый месяц получает деньги из нашей. Часть помощи — это оружие, отправляемое с нашего рынка туда, куда могут дойти товары. Если страна оккупирована, оружие также повышает её [concept_te_resistance|l]. Всем видно, кто поставляет. Страна может вооружать только одну другую страну или [concept_te_rebellion|l] одновременно."
  },
  "te_px_arms_action_effect_desc_first": {
   "en": "[COUNTRY.GetAdjectiveNoFlag] sends arms to [TARGET_COUNTRY.GetName]",
@@ -17036,8 +17216,8 @@
   "ru": "Страны, не участвующие в нашей войне, присылают нам оружие, боеприпасы и инструкторов."
  },
  "te_px_offer_action_desc": {
-  "en": "Offer to arm a country that is at war, without joining the war. If it accepts, its army fights with Foreign Arms while the war lasts, and its [concept_treasury] receives money from ours each month. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
-  "ru": "Предложить вооружить воюющую страну, не вступая в войну. Если она согласится, пока идёт война, её армия будет сражаться с модификатором «Иностранное оружие», а её [concept_treasury|l] — каждый месяц получать деньги из нашей. Если страна оккупирована, оружие также повышает её [concept_te_resistance|l]. Всем видно, кто поставляет. Страна может вооружать только одну другую страну или [concept_te_rebellion|l] одновременно."
+  "en": "Offer to arm a country that is at war, without joining the war. If it accepts, its army fights with Foreign Arms while the war lasts, and its [concept_treasury] receives money from ours each month. Part of the help is weapons, shipped from our market where goods can reach it. If it is occupied, the arms also raise its [concept_te_resistance]. Everyone can see who is sending them. A country can arm only one other country or [concept_te_rebellion] at a time.",
+  "ru": "Предложить вооружить воюющую страну, не вступая в войну. Если она согласится, пока идёт война, её армия будет сражаться с модификатором «Иностранное оружие», а её [concept_treasury|l] — каждый месяц получать деньги из нашей. Часть помощи — это оружие, отправляемое с нашего рынка туда, куда могут дойти товары. Если страна оккупирована, оружие также повышает её [concept_te_resistance|l]. Всем видно, кто поставляет. Страна может вооружать только одну другую страну или [concept_te_rebellion|l] одновременно."
  },
  "te_px_offer_action_effect_desc_first": {
   "en": "We offer arms to [TARGET_COUNTRY.GetName]",
@@ -17391,6 +17571,14 @@
   "en": "Debris cut into the elevator's tether. The climbers run on the undamaged strands at half their rate until the ribbon is re-laid.",
   "ru": "Обломки перерезали трос лифта. Подъёмники идут по неповреждённым нитям вполовину медленнее, пока лента не будет заложена заново."
  },
+ "te_sat_network": {
+  "en": "Satellite Network",
+  "ru": "Спутниковая сеть"
+ },
+ "te_sat_network_desc": {
+  "en": "Satellites show the armies where the enemy is and carry their orders.",
+  "ru": "Спутники показывают армиям, где противник, и передают им приказы."
+ },
  "te_seabed_administer_claims_action_notification_break_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] no longer administers our [concept_seabed_claim]s. We keep our own share again from the next sharing. Licenses it built on our claims still count against our share.",
   "ru": "Страна [INITIATOR_COUNTRY.GetName] больше не управляет нашими [Concept('concept_seabed_claim', 'претензиями на морское дно')]. С ближайшего раздела мы снова сохраняем свою долю. Лицензии, которые она построила на наших претензиях, по-прежнему засчитываются против нашей доли."
@@ -17558,6 +17746,38 @@
  "te_seabed_tender_inquiry_desc": {
   "en": "The mine's support fleet is in port while an inquiry looks into the loss of one of its vessels.",
   "ru": "Суда снабжения шахты стоят в порту, пока расследование разбирает потерю одного из них."
+ },
+ "te_seat_art_purchase_desc": {
+  "en": "What the state's cultural programs buy, set by how many of them run.",
+  "ru": "Что закупают культурные программы государства; зависит от того, сколько их работает."
+ },
+ "te_seat_haze_fuel_purchase_desc": {
+  "en": "What our Aerosol Injection fleet buys, set by how much of it flies.",
+  "ru": "Что закупает наш флот для закачки аэрозолей; зависит от того, сколько аэрозоля распыляется."
+ },
+ "te_seat_haze_purchase_desc": {
+  "en": "What our Aerosol Injection fleet buys, set by how much of it flies.",
+  "ru": "Что закупает наш флот для закачки аэрозолей; зависит от того, сколько аэрозоля распыляется."
+ },
+ "te_seat_nuclear_purchase_desc": {
+  "en": "What the upkeep of our nuclear weapons buys, set by the arsenal and its posture.",
+  "ru": "Что закупается для содержания нашего ядерного оружия; зависит от арсенала и режима его готовности."
+ },
+ "te_seat_program_purchase_desc": {
+  "en": "What our nuclear weapons program buys, set by its funding steps.",
+  "ru": "Что закупает наша программа ядерного оружия; зависит от ступеней её финансирования."
+ },
+ "te_seat_program_steel_purchase_desc": {
+  "en": "What our nuclear weapons program buys, set by its funding steps.",
+  "ru": "Что закупает наша программа ядерного оружия; зависит от ступеней её финансирования."
+ },
+ "te_seat_shelter_purchase_desc": {
+  "en": "What our civil defense buys to build and stock its shelters, set by our population.",
+  "ru": "Что закупает наша гражданская оборона, чтобы строить и снабжать убежища; зависит от нашего населения."
+ },
+ "te_seat_station_purchase_desc": {
+  "en": "What our Antarctic research station takes to keep running.",
+  "ru": "Что требуется нашей антарктической исследовательской станции для работы."
  },
  "te_security_cooperation": {
   "en": "Security Cooperation",
@@ -17735,6 +17955,34 @@
   "en": "• $te_support_for_entry_tt$\\n• Improves relations over time (at most +20).\\n• Ends once the target country sits in every organization where the source country could vote for it, or if the two go to war.",
   "ru": "• $te_support_for_entry_tt$\\n• Со временем улучшает отношения (не более чем на +20).\\n• Прекращается, когда целевая страна состоит во всех организациях, где страна-источник могла за неё голосовать, или если обе страны начинают воевать."
  },
+ "te_sx_bite": {
+  "en": "Sanctioned",
+  "ru": "Под санкциями"
+ },
+ "te_sx_bite_desc": {
+  "en": "Other countries keep [concept_te_sanctions] on this one. The larger their share of the world's economy, the stronger this is.",
+  "ru": "Другие страны применяют против этой [concept_te_sanctions|l]. Чем больше их доля в мировой экономике, тем это сильнее."
+ },
+ "te_sx_defiant": {
+  "en": "Defying the Sanctions",
+  "ru": "Наперекор санкциям"
+ },
+ "te_sx_defiant_desc": {
+  "en": "The government has told the country that it will not be moved by sanctions.",
+  "ru": "Правительство заявило стране, что санкции его не сломят."
+ },
+ "te_sx_seeks_terms_desc": {
+  "en": "The government has asked those who sanction us for their terms.",
+  "ru": "Правительство запросило у тех, кто вводит против нас санкции, их условия."
+ },
+ "te_sx_upkeep": {
+  "en": "Sanctions with a Cause",
+  "ru": "Санкции с обоснованием"
+ },
+ "te_sx_upkeep_desc": {
+  "en": "[concept_te_sanctions] cost 25% of what an [concept_embargo] does. This is the rest, given back.",
+  "ru": "[concept_te_sanctions] стоят 25% того, что требует [concept_embargo]. Это возвращает остальное."
+ },
  "te_ta_army_over_limit_desc": {
   "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",
   "ru": "Наша армия больше лимита батальонов, который мы приняли по договору «$forced_disarmament$». Каждый мирный месяц сверх лимита добавляет [Concept('concept_infamy','дурную славу')]: #v 1#! при армии вдвое больше лимита и не более #v 1,5#!, пока наша дурная слава не достигнет #v 50#!. Кроме того, дурная слава угасает медленнее. Чтобы выполнить договор, сократите казармы."
@@ -17806,6 +18054,22 @@
  "te_ta_un_support_paid_desc": {
   "en": "We pay for United Nations missions abroad under our $te_un_mission_support$ treaties.",
   "ru": "Мы оплачиваем миссии Организации Объединённых Наций за рубежом по нашим договорам «$te_un_mission_support$»."
+ },
+ "te_tv_away_modifier_desc": {
+  "en": "No camera goes to the front without the government's leave.",
+  "ru": "Ни одна камера не отправляется на фронт без разрешения правительства."
+ },
+ "te_tv_protest_modifier_desc": {
+  "en": "Our people see how we fight this war, and more of them join the peace movement.",
+  "ru": "Наши люди видят, как мы ведём эту войну, и всё больше из них присоединяется к движению за мир."
+ },
+ "te_tv_reporters_modifier_desc": {
+  "en": "Reporters travel with our troops and see what the officers show them.",
+  "ru": "Репортёры ездят с нашими войсками и видят то, что им показывают офицеры."
+ },
+ "te_tv_row": {
+  "en": "War in the News: [Country.MakeScope.ScriptValue('te_tv_cost')|+=2] [concept_war_support] a week",
+  "ru": "Война в новостях: [Country.MakeScope.ScriptValue('te_tv_cost')|+=2] [concept_war_support|l] в неделю"
  },
  "te_ui_cancel": {
   "en": "Cancel",

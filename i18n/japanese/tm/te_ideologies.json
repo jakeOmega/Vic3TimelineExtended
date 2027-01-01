@@ -275,6 +275,102 @@
   "en": "This movement wants its faith's place in the law: an established church, religious schools and, at its furthest, government by the faith. It speaks for the faithful across borders, abroad as well as at home.",
   "ja": "この運動は、自らの信仰を法に位置づけることを求める。国教会、宗教学校、そして究極的には信仰による統治である。国境を越えて、国内でも国外でも、信者を代弁する。"
  },
+ "ideology_te_qu_1_no": {
+  "en": "Master and Servant",
+  "ja": "主人と僕"
+ },
+ "ideology_te_qu_1_no_desc": {
+  "en": "The Church has said that slavery is no sin in itself, and asks only that masters be just.",
+  "ja": "教会は、奴隷制はそれ自体罪ではないと述べ、主人が正しくあることだけを求めています。"
+ },
+ "ideology_te_qu_1_yes": {
+  "en": "Abolitionist Faith",
+  "ja": "奴隷制廃止の信仰"
+ },
+ "ideology_te_qu_1_yes_desc": {
+  "en": "The Church has said that slavery is a sin, and the faithful want it ended.",
+  "ja": "教会は奴隷制は罪であると述べ、信者はその廃止を望んでいます。"
+ },
+ "ideology_te_qu_2_no": {
+  "en": "Throne and Altar",
+  "ja": "王座と祭壇"
+ },
+ "ideology_te_qu_2_no_desc": {
+  "en": "The Church has said that no state can be separate from it, and the faithful hold governments to that.",
+  "ja": "教会はいかなる国家も教会から分離できないと述べ、信者は政府にそれを守らせようとしています。"
+ },
+ "ideology_te_qu_2_yes": {
+  "en": "A Free Church",
+  "ja": "自由な教会"
+ },
+ "ideology_te_qu_2_yes_desc": {
+  "en": "The Church has said that a state can be separate from it, and asks only to be left free.",
+  "ja": "教会は国家が教会から分離してもよいと述べ、自由であることだけを求めています。"
+ },
+ "ideology_te_qu_3_no": {
+  "en": "Charity Alone",
+  "ja": "慈善のみ"
+ },
+ "ideology_te_qu_3_no_desc": {
+  "en": "The Church has said that the poor are owed charity and not rights, and leaves wages to those who pay them.",
+  "ja": "教会は、貧しい者に与えるべきは権利ではなく慈善だと述べ、賃金は支払う者に任せています。"
+ },
+ "ideology_te_qu_3_yes": {
+  "en": "Social Catholicism",
+  "ja": "社会カトリシズム"
+ },
+ "ideology_te_qu_3_yes_desc": {
+  "en": "The Church has said that workers have rights it defends, and the faithful have taken up their cause.",
+  "ja": "教会は労働者には教会が擁護する権利があると述べ、信者はその大義を掲げています。"
+ },
+ "ideology_te_qu_4_no": {
+  "en": "Be Fruitful",
+  "ja": "産めよ、増えよ"
+ },
+ "ideology_te_qu_4_no_desc": {
+  "en": "The Church has said that no couple may plan its family, and the faithful fight whoever helps them to.",
+  "ja": "教会はいかなる夫婦も家族計画をしてはならないと述べ、信者はそれを手助けする者すべてと戦っています。"
+ },
+ "ideology_te_qu_4_yes": {
+  "en": "Responsible Parenthood",
+  "ja": "責任ある親"
+ },
+ "ideology_te_qu_4_yes_desc": {
+  "en": "The Church has said that a couple may plan its family.",
+  "ja": "教会は夫婦が家族計画をしてもよいと述べています。"
+ },
+ "ideology_te_qu_5_no": {
+  "en": "No Just Nuclear War",
+  "ja": "正しい核戦争はない"
+ },
+ "ideology_te_qu_5_no_desc": {
+  "en": "The Church has said that a nuclear war can never be just, and the faithful ask for humane rules in every other.",
+  "ja": "教会は核戦争が正しいことは決してないと述べ、信者はその他のあらゆる戦争にも人道的な規則を求めています。"
+ },
+ "ideology_te_qu_5_yes": {
+  "en": "Just Deterrence",
+  "ja": "正当な抑止"
+ },
+ "ideology_te_qu_5_yes_desc": {
+  "en": "The Church has said that even a nuclear war can be just, if it defends the innocent.",
+  "ja": "教会は、罪なき者を守るためならば核戦争も正しくあり得ると述べています。"
+ },
+ "ideology_te_qu_6_no": {
+  "en": "The Body as Given",
+  "ja": "授かりしままの身体"
+ },
+ "ideology_te_qu_6_no_desc": {
+  "en": "The Church has said that nobody may remake the body they were given, except to heal it.",
+  "ja": "教会は、授かった身体は治療のため以外に作り替えてはならないと述べています。"
+ },
+ "ideology_te_qu_6_yes": {
+  "en": "A Body to Tend",
+  "ja": "手当てすべき身体"
+ },
+ "ideology_te_qu_6_yes_desc": {
+  "en": "The Church has said that people may remake the body they were given.",
+  "ja": "教会は、人は授かった身体を作り替えてもよいと述べています。"
+ },
  "ideology_technocratic_movement_desc": {
   "en": "This movement wants the state run by experts: engineers, scientists and career officials chosen for what they know. It opposes rule by monarchs, by elites and by elections.",
   "ja": "この運動は、国家が専門家によって運営されることを求める。知識を買われて選ばれた技師、科学者、職業官僚である。君主、エリート、選挙による統治には反対する。"

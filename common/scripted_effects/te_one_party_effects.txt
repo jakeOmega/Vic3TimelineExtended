@@ -11,7 +11,9 @@
 #                         service is strengthened: toggles, paid through the entry
 #    te_ops_plot_open     a plot or a purge is on the player's desk (timed)
 #    te_ops_quiet         no new rival and no plot (timed)
-#    te_ops_awaiting      a change of leader is being settled (timed)
+#    te_ops_awaiting      an election's choice of leader is being settled (timed)
+#    te_ops_chosen        the one the party chose over the leader, while .6 asks (timed)
+#    te_ops_mourning      a leader's death is being settled (timed)
 #    te_ops_reseating     the game just seated somebody; .13 looks who should rule (timed)
 #    te_ops_style_lock, te_ops_purge_lock   button cooldowns (timed)
 #    te_ops_check         what te_one_party.11 looks at: 1 a congress, 2 a takeover
@@ -89,10 +91,6 @@ te_ops_drop_timers = {
 		remove_variable = te_ops_quiet
 	}
 	if = {
-		limit = { has_variable = te_ops_awaiting }
-		remove_variable = te_ops_awaiting
-	}
-	if = {
 		limit = { has_variable = te_ops_reseating }
 		remove_variable = te_ops_reseating
 	}
@@ -104,13 +102,31 @@ te_ops_drop_timers = {
 		limit = { has_variable = te_ops_purge_lock }
 		remove_variable = te_ops_purge_lock
 	}
+	te_ops_settled = yes
 	te_ops_plot_done = yes
+}
+
+# Country scope. No election, vote or death is being settled any more.
+te_ops_settled = {
+	if = {
+		limit = { has_variable = te_ops_awaiting }
+		remove_variable = te_ops_awaiting
+	}
+	if = {
+		limit = { has_variable = te_ops_chosen }
+		remove_variable = te_ops_chosen
+	}
+	if = {
+		limit = { has_variable = te_ops_mourning }
+		remove_variable = te_ops_mourning
+	}
 }
 
 # Scope: a civil war's winner, after the merge (te_civil_war_on_won). Rebels who won
 # have the old government's record. Nothing shows that an inherited timed variable
 # still runs out, and te_ops_awaiting or coup_event_active left for good would stop
-# the entry, or every coup, so they lose the timed ones. The next pulse finds a
+# the entry, or every coup, so they lose the timed ones, coup_event_active also where
+# the base game's coup set it and no plot was open. The next pulse finds a
 # ruler without the mark and starts a new leader. A government that won keeps its own.
 te_ops_repair_after_civil_war = {
 	if = {
@@ -119,6 +135,10 @@ te_ops_repair_after_civil_war = {
 			has_variable = te_ops_party
 		}
 		te_ops_drop_timers = yes
+		if = {
+			limit = { has_variable = coup_event_active }
+			remove_variable = coup_event_active
+		}
 	}
 }
 
@@ -139,7 +159,9 @@ te_ops_clear_leader_marks = {
 	}
 }
 
+# Country scope. Without a rival there is no plot either.
 te_ops_clear_rival = {
+	te_ops_plot_done = yes
 	if = {
 		limit = { has_variable = te_ops_rival }
 		remove_variable = te_ops_rival
@@ -153,10 +175,22 @@ te_ops_clear_rival = {
 
 # Country scope. The pulse.
 te_ops_month = {
+	# .6 was cancelled: the one the party chose, or the leader it passed over, is gone.
+	if = {
+		limit = {
+			has_variable = te_ops_chosen
+			te_ops_vote_stands = no
+		}
+		remove_variable = te_ops_chosen
+		if = {
+			limit = { has_variable = te_ops_awaiting }
+			remove_variable = te_ops_awaiting
+		}
+	}
 	if = {
 		limit = {
 			exists = ruler
-			NOT = { has_variable = te_ops_awaiting }
+			te_ops_changing = no
 			NOT = { has_variable = te_ops_reseating }
 		}
 		if = {
@@ -224,7 +258,6 @@ te_ops_month_rival = {
 				has_variable = te_ops_plot_open
 				te_ops_rival_here = no
 			}
-			te_ops_plot_done = yes
 			te_ops_clear_rival = yes
 		}
 	}
@@ -413,10 +446,7 @@ te_ops_new_leader = {
 		}
 		te_ops_clear_rival = yes
 	}
-	if = {
-		limit = { has_variable = te_ops_awaiting }
-		remove_variable = te_ops_awaiting
-	}
+	te_ops_settled = yes
 }
 
 # Country scope, the new leader in scope:te_ops_new, the last one dead. The style decides how orderly it is.
@@ -448,9 +478,7 @@ te_ops_succeed = {
 # Country scope. The rival takes the office, as scope:te_ops_new. The caller sends the old leader away.
 te_ops_rival_takes_over = {
 	var:te_ops_rival = { save_scope_as = te_ops_new }
-	set_variable = { name = hide_ruler_change_notification days = 3 }
-	set_variable = { name = keep_current_ruler_var days = 7 }
-	scope:te_ops_new = { set_character_as_ruler = yes }
+	te_ops_seat_new = yes
 	# Their own following comes with them.
 	if = {
 		limit = { var:te_ops_rival_base ?= 1 }
@@ -470,15 +498,25 @@ te_ops_rival_takes_over = {
 	te_ops_look_later = { WHAT = 2 WHO = te_ops_new }
 }
 
-# Country scope. Puts the last leader, scope:te_ops_old, back after an election.
-te_ops_keep_leader = {
-	set_variable = { name = hide_ruler_change_notification days = 3 }
-	set_variable = { name = keep_current_ruler_var days = 7 }
-	scope:te_ops_old = { set_character_as_ruler = yes }
+# Country scope. Seats scope:te_ops_new, unless the game has done so already.
+te_ops_seat_new = {
 	if = {
-		limit = { has_variable = te_ops_awaiting }
-		remove_variable = te_ops_awaiting
+		limit = { scope:te_ops_new = { is_ruler_of_own_country = no } }
+		set_variable = { name = hide_ruler_change_notification days = 3 }
+		set_variable = { name = keep_current_ruler_var days = 7 }
+		scope:te_ops_new = { set_character_as_ruler = yes }
 	}
+}
+
+# Country scope. Puts the last leader, scope:te_ops_old, back in office, unless the game has.
+te_ops_keep_leader = {
+	if = {
+		limit = { scope:te_ops_old = { is_ruler_of_own_country = no } }
+		set_variable = { name = hide_ruler_change_notification days = 3 }
+		set_variable = { name = keep_current_ruler_var days = 7 }
+		scope:te_ops_old = { set_character_as_ruler = yes }
+	}
+	te_ops_settled = yes
 }
 
 # Country scope. The party kept its leader. The delegates only have something to
@@ -521,8 +559,19 @@ te_ops_plot_ends = {
 	}
 }
 
-# Country scope. The rival's group remembers what was done.
+# Country scope, before the rival is sent away or shot. Their group remembers what was done.
 te_ops_punish_group = {
+	# The game has just seated the rival (te_ops_plot_stands): the leader goes back first.
+	hidden_effect = {
+		if = {
+			limit = { scope:te_ops_rival_now = { is_ruler_of_own_country = yes } }
+			random_scope_character = {
+				limit = { has_variable = te_ops_leads }
+				save_scope_as = te_ops_old
+			}
+			te_ops_keep_leader = yes
+		}
+	}
 	scope:te_ops_rival_now.interest_group ?= {
 		remove_modifier_if_exists_effect = { MODIFIER = te_ops_group_purged }
 		add_modifier = { name = te_ops_group_purged years = 5 is_decaying = yes }

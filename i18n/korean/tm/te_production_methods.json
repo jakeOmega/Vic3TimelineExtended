@@ -1523,19 +1523,35 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "ko": "부분 탄소 포집 (석유 10)"
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "ko": "부분 탄소 포집 (석유 14)"
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil14_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "ko": "부분 탄소 포집 (석유 5)"
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "ko": "부분 탄소 포집 (석유 21)"
  },
- "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil21_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "ko": "부분 탄소 포집 (석유 45)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil45_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "ko": "부분 탄소 포집 (석유 55)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_lithium_mine_coal0_oil55_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
@@ -1571,35 +1587,67 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "ko": "부분 탄소 포집 (석유 10)"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "ko": "부분 탄소 포집 (석유 14)"
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil14_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "ko": "부분 탄소 포집 (석유 5)"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "ko": "부분 탄소 포집 (석유 21)"
  },
- "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil21_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "ko": "부분 탄소 포집 (석유 10)"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "ko": "부분 탄소 포집 (석유 45)"
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil45_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "ko": "부분 탄소 포집 (석유 5)"
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "ko": "부분 탄소 포집 (석유 55)"
  },
- "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_nickel_cobalt_mine_coal0_oil55_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "ko": "부분 탄소 포집 (석유 14)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil14_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "ko": "부분 탄소 포집 (석유 21)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "ko": "부분 탄소 포집 (석유 45)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "ko": "부분 탄소 포집 (석유 55)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_platinum_group_metals_mine_coal0_oil55_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
@@ -1635,19 +1683,35 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil10": {
-  "en": "Partial Carbon Capture (10 Oil)",
-  "ko": "부분 탄소 포집 (석유 10)"
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil14": {
+  "en": "Partial Carbon Capture (14 Oil)",
+  "ko": "부분 탄소 포집 (석유 14)"
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil14_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil5": {
-  "en": "Partial Carbon Capture (5 Oil)",
-  "ko": "부분 탄소 포집 (석유 5)"
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil21": {
+  "en": "Partial Carbon Capture (21 Oil)",
+  "ko": "부분 탄소 포집 (석유 21)"
  },
- "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil45": {
+  "en": "Partial Carbon Capture (45 Oil)",
+  "ko": "부분 탄소 포집 (석유 45)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil55": {
+  "en": "Partial Carbon Capture (55 Oil)",
+  "ko": "부분 탄소 포집 (석유 55)"
+ },
+ "pm_carbon_capture_1_mining_equipment_building_rare_earth_metals_mine_coal0_oil55_desc": {
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 25.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
@@ -2819,19 +2883,35 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "ko": "탄소 포집 및 저장 (석유 10)"
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 14)"
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil14_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "ko": "탄소 포집 및 저장 (석유 5)"
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 21)"
  },
- "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil21_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 45)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil45_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 55)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_lithium_mine_coal0_oil55_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
@@ -2867,35 +2947,67 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "ko": "탄소 포집 및 저장 (석유 10)"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 14)"
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil14_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "ko": "탄소 포집 및 저장 (석유 5)"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 21)"
  },
- "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil21_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "ko": "탄소 포집 및 저장 (석유 10)"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 45)"
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil45_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "ko": "탄소 포집 및 저장 (석유 5)"
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 55)"
  },
- "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_nickel_cobalt_mine_coal0_oil55_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 14)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil14_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 21)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 45)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 55)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_platinum_group_metals_mine_coal0_oil55_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
@@ -2931,19 +3043,35 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil10": {
-  "en": "Carbon Capture and Storage (10 Oil)",
-  "ko": "탄소 포집 및 저장 (석유 10)"
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil14": {
+  "en": "Carbon Capture and Storage (14 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 14)"
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil14_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil5": {
-  "en": "Carbon Capture and Storage (5 Oil)",
-  "ko": "탄소 포집 및 저장 (석유 5)"
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil21": {
+  "en": "Carbon Capture and Storage (21 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 21)"
  },
- "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil45": {
+  "en": "Carbon Capture and Storage (45 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 45)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil55": {
+  "en": "Carbon Capture and Storage (55 Oil)",
+  "ko": "탄소 포집 및 저장 (석유 55)"
+ },
+ "pm_carbon_capture_2_mining_equipment_building_rare_earth_metals_mine_coal0_oil55_desc": {
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 50.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
@@ -4115,19 +4243,35 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "ko": "고급 탄소 포집 (석유 10)"
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "ko": "고급 탄소 포집 (석유 14)"
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil14_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "ko": "고급 탄소 포집 (석유 5)"
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "ko": "고급 탄소 포집 (석유 21)"
  },
- "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil21_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "ko": "고급 탄소 포집 (석유 45)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil45_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "ko": "고급 탄소 포집 (석유 55)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_lithium_mine_coal0_oil55_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
@@ -4163,35 +4307,67 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "ko": "고급 탄소 포집 (석유 10)"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "ko": "고급 탄소 포집 (석유 14)"
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil14_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "ko": "고급 탄소 포집 (석유 5)"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "ko": "고급 탄소 포집 (석유 21)"
  },
- "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil21_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "ko": "고급 탄소 포집 (석유 10)"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "ko": "고급 탄소 포집 (석유 45)"
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil45_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "ko": "고급 탄소 포집 (석유 5)"
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "ko": "고급 탄소 포집 (석유 55)"
  },
- "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_nickel_cobalt_mine_coal0_oil55_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "ko": "고급 탄소 포집 (석유 14)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil14_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "ko": "고급 탄소 포집 (석유 21)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "ko": "고급 탄소 포집 (석유 45)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "ko": "고급 탄소 포집 (석유 55)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_platinum_group_metals_mine_coal0_oil55_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
@@ -4227,19 +4403,35 @@
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil10": {
-  "en": "Advanced Carbon Capture (10 Oil)",
-  "ko": "고급 탄소 포집 (석유 10)"
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil14": {
+  "en": "Advanced Carbon Capture (14 Oil)",
+  "ko": "고급 탄소 포집 (석유 14)"
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil10_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil14_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil5": {
-  "en": "Advanced Carbon Capture (5 Oil)",
-  "ko": "고급 탄소 포집 (석유 5)"
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil21": {
+  "en": "Advanced Carbon Capture (21 Oil)",
+  "ko": "고급 탄소 포집 (석유 21)"
  },
- "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil5_desc": {
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil21_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil45": {
+  "en": "Advanced Carbon Capture (45 Oil)",
+  "ko": "고급 탄소 포집 (석유 45)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil45_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil55": {
+  "en": "Advanced Carbon Capture (55 Oil)",
+  "ko": "고급 탄소 포집 (석유 55)"
+ },
+ "pm_carbon_capture_3_mining_equipment_building_rare_earth_metals_mine_coal0_oil55_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ko": "이 생산 방식 그룹의 연료 배출량 중 75.00%를 포집합니다. 고용 인원과 처리율에 따라 제거량과 운영비가 비례합니다."
  },
@@ -5258,6 +5450,54 @@
  "pm_continuous_processing": {
   "en": "Continuous Processing",
   "ko": "연속 공정"
+ },
+ "pm_contracted_services_building_automotive_industry": {
+  "en": "Contracted Services",
+  "ko": "계약 서비스"
+ },
+ "pm_contracted_services_building_electrics_industry": {
+  "en": "Contracted Services",
+  "ko": "계약 서비스"
+ },
+ "pm_contracted_services_building_electrics_industry_appliances": {
+  "en": "Contracted Services",
+  "ko": "계약 서비스"
+ },
+ "pm_contracted_services_building_electrics_industry_radio": {
+  "en": "Contracted Services",
+  "ko": "계약 서비스"
+ },
+ "pm_contracted_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Contracted Services",
+  "ko": "계약 서비스"
+ },
+ "pm_contracted_services_building_food_industry": {
+  "en": "Contracted Services",
+  "ko": "계약 서비스"
+ },
+ "pm_contracted_services_building_motor_industry": {
+  "en": "Contracted Services",
+  "ko": "계약 서비스"
+ },
+ "pm_contracted_services_building_robotics_industry": {
+  "en": "Contracted Services",
+  "ko": "계약 서비스"
+ },
+ "pm_contracted_services_building_software_industry": {
+  "en": "Contracted Services",
+  "ko": "계약 서비스"
+ },
+ "pm_contracted_services_building_steel_mill": {
+  "en": "Contracted Services",
+  "ko": "계약 서비스"
+ },
+ "pm_contracted_services_building_synthetics_plant_opium": {
+  "en": "Contracted Services",
+  "ko": "계약 서비스"
+ },
+ "pm_contracted_services_building_tooling_workshop": {
+  "en": "Contracted Services",
+  "ko": "계약 서비스"
  },
  "pm_cordoba_railway_alta_gracia_works": {
   "en": "Córdoba Railway Alta Gracia Works",
@@ -6355,6 +6595,54 @@
   "en": "Integrated Optical Chip Networks",
   "ko": "집적 광칩 네트워크"
  },
+ "pm_integrated_services_building_automotive_industry": {
+  "en": "Integrated Services",
+  "ko": "통합 서비스"
+ },
+ "pm_integrated_services_building_electrics_industry": {
+  "en": "Integrated Services",
+  "ko": "통합 서비스"
+ },
+ "pm_integrated_services_building_electrics_industry_appliances": {
+  "en": "Integrated Services",
+  "ko": "통합 서비스"
+ },
+ "pm_integrated_services_building_electrics_industry_radio": {
+  "en": "Integrated Services",
+  "ko": "통합 서비스"
+ },
+ "pm_integrated_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Integrated Services",
+  "ko": "통합 서비스"
+ },
+ "pm_integrated_services_building_food_industry": {
+  "en": "Integrated Services",
+  "ko": "통합 서비스"
+ },
+ "pm_integrated_services_building_motor_industry": {
+  "en": "Integrated Services",
+  "ko": "통합 서비스"
+ },
+ "pm_integrated_services_building_robotics_industry": {
+  "en": "Integrated Services",
+  "ko": "통합 서비스"
+ },
+ "pm_integrated_services_building_software_industry": {
+  "en": "Integrated Services",
+  "ko": "통합 서비스"
+ },
+ "pm_integrated_services_building_steel_mill": {
+  "en": "Integrated Services",
+  "ko": "통합 서비스"
+ },
+ "pm_integrated_services_building_synthetics_plant_opium": {
+  "en": "Integrated Services",
+  "ko": "통합 서비스"
+ },
+ "pm_integrated_services_building_tooling_workshop": {
+  "en": "Integrated Services",
+  "ko": "통합 서비스"
+ },
  "pm_intel_ronler_acres": {
   "en": "Intel Ronler Acres Campus",
   "ko": "인텔 론러 에이커스 캠퍼스"
@@ -7291,6 +7579,10 @@
   "en": "Local Recognition",
   "ko": "지역 인지도"
  },
+ "pm_no_business_services": {
+  "en": "In-House Services",
+  "ko": "자체 서비스"
+ },
  "pm_no_carbon_capture_aeroplanes": {
   "en": "No Carbon Capture",
   "ko": "탄소 포집 없음"
@@ -7850,6 +8142,54 @@
  "pm_oriental_dev_kunsan_granary": {
   "en": "Oriental Development Kunsan Granary",
   "ko": "동양척식 군산 곡물 창고"
+ },
+ "pm_outsourced_services_building_automotive_industry": {
+  "en": "Outsourced Services",
+  "ko": "외주 서비스"
+ },
+ "pm_outsourced_services_building_electrics_industry": {
+  "en": "Outsourced Services",
+  "ko": "외주 서비스"
+ },
+ "pm_outsourced_services_building_electrics_industry_appliances": {
+  "en": "Outsourced Services",
+  "ko": "외주 서비스"
+ },
+ "pm_outsourced_services_building_electrics_industry_radio": {
+  "en": "Outsourced Services",
+  "ko": "외주 서비스"
+ },
+ "pm_outsourced_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Outsourced Services",
+  "ko": "외주 서비스"
+ },
+ "pm_outsourced_services_building_food_industry": {
+  "en": "Outsourced Services",
+  "ko": "외주 서비스"
+ },
+ "pm_outsourced_services_building_motor_industry": {
+  "en": "Outsourced Services",
+  "ko": "외주 서비스"
+ },
+ "pm_outsourced_services_building_robotics_industry": {
+  "en": "Outsourced Services",
+  "ko": "외주 서비스"
+ },
+ "pm_outsourced_services_building_software_industry": {
+  "en": "Outsourced Services",
+  "ko": "외주 서비스"
+ },
+ "pm_outsourced_services_building_steel_mill": {
+  "en": "Outsourced Services",
+  "ko": "외주 서비스"
+ },
+ "pm_outsourced_services_building_synthetics_plant_opium": {
+  "en": "Outsourced Services",
+  "ko": "외주 서비스"
+ },
+ "pm_outsourced_services_building_tooling_workshop": {
+  "en": "Outsourced Services",
+  "ko": "외주 서비스"
  },
  "pm_panama_company_culebra_cut": {
   "en": "Panama Company Culebra Cut",
@@ -8983,6 +9323,10 @@
   "en": "Tata Jamshedpur Works",
   "ko": "타타 잠셰드푸르 제철소"
  },
+ "pm_te_automated_reprocessing": {
+  "en": "Automated Reprocessing",
+  "ko": "자동 재처리"
+ },
  "pm_te_construction_market_base": {
   "en": "Basic Construction Market",
   "ko": "기본 건설 시장"
@@ -8994,6 +9338,18 @@
  "pm_te_pa_works_none": {
   "en": "No Works Purchasing",
   "ko": "공사 발주 없음"
+ },
+ "pm_te_production_piles": {
+  "en": "Production Piles",
+  "ko": "생산용 원자 파일"
+ },
+ "pm_te_production_reactors": {
+  "en": "Production Reactors",
+  "ko": "생산용 원자로"
+ },
+ "pm_te_seat_of_government": {
+  "en": "Government Offices",
+  "ko": "정부 관청"
  },
  "pm_teletype_communications": {
   "en": "Teletype Communications",
@@ -9746,6 +10102,54 @@
  "pmg_bunge_born_buenos_aires_grain_silo": {
   "en": "Bunge & Born Buenos Aires Grain Silo",
   "ko": "번지 & 본 부에노스 아이레스 곡물 저장고"
+ },
+ "pmg_business_services_building_automotive_industry": {
+  "en": "Business Services",
+  "ko": "기업 서비스"
+ },
+ "pmg_business_services_building_electrics_industry": {
+  "en": "Business Services",
+  "ko": "기업 서비스"
+ },
+ "pmg_business_services_building_electrics_industry_appliances": {
+  "en": "Business Services",
+  "ko": "기업 서비스"
+ },
+ "pmg_business_services_building_electrics_industry_radio": {
+  "en": "Business Services",
+  "ko": "기업 서비스"
+ },
+ "pmg_business_services_building_electronic_components_and_semiconductor_industry": {
+  "en": "Business Services",
+  "ko": "기업 서비스"
+ },
+ "pmg_business_services_building_food_industry": {
+  "en": "Business Services",
+  "ko": "기업 서비스"
+ },
+ "pmg_business_services_building_motor_industry": {
+  "en": "Business Services",
+  "ko": "기업 서비스"
+ },
+ "pmg_business_services_building_robotics_industry": {
+  "en": "Business Services",
+  "ko": "기업 서비스"
+ },
+ "pmg_business_services_building_software_industry": {
+  "en": "Business Services",
+  "ko": "기업 서비스"
+ },
+ "pmg_business_services_building_steel_mill": {
+  "en": "Business Services",
+  "ko": "기업 서비스"
+ },
+ "pmg_business_services_building_synthetics_plant_opium": {
+  "en": "Business Services",
+  "ko": "기업 서비스"
+ },
+ "pmg_business_services_building_tooling_workshop": {
+  "en": "Business Services",
+  "ko": "기업 서비스"
  },
  "pmg_bytedance_data_fortress": {
   "en": "TikTok Data Fortress",
@@ -11406,6 +11810,14 @@
  "pmg_te_pa_works": {
   "en": "Build Works",
   "ko": "공사"
+ },
+ "pmg_te_plutonium_works": {
+  "en": "Plutonium Production",
+  "ko": "플루토늄 생산"
+ },
+ "pmg_te_seat_of_government": {
+  "en": "State Purchases",
+  "ko": "국가 구매"
  },
  "pmg_tencent_seafront_towers": {
   "en": "Tencent Seafront Towers",

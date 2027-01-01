@@ -167,6 +167,11 @@ class WarSupportTests(unittest.TestCase):
         guide = _read("docs/player_guide/13-military.md")
         self.assertIn(f"up to +{number(VALUES, 'te_mw_breakthrough_full') * each:.0%} at ten times", guide)
 
+    def test_a_country_in_two_of_our_wars_counts_once(self):
+        body = _block(EFFECTS, "te_mw_weigh_sides")
+        self.assertIn("NOT = { is_in_list = te_mw_weighed }", body)
+        self.assertEqual(body.count("add_to_temporary_list = te_mw_weighed"), 1)
+
     def test_the_two_lines_meet_at_half_the_country(self):
         self.assertEqual(self.home(0.5), 0)
         self.assertEqual(self.collapse(0.5), 0)
