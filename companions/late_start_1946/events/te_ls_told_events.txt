@@ -475,6 +475,7 @@ te_ls_told.14 = {
 		if = {
 			limit = { is_subject = no }
 			custom_tooltip = te_ls_tt_no_subject
+			custom_tooltip = te_ls_north_sells_tt
 		}
 		if = {
 			limit = { has_law_or_variant = law_type:law_single_party_state has_law_or_variant = law_type:law_command_economy }

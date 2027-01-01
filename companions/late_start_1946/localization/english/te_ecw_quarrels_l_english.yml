@@ -237,7 +237,7 @@
  te_ecw_tt_korea_waits:0 "Korea stays as it is, under two armies."
  te_ecw_tt_korea_refused:0 "South Korea votes on its own, and becomes an independent country in about three months."
  te_ecw_tt_korea_whole:0 "North and South Korea become one independent country, governed from Seoul."
- te_ecw_tt_north_founded:0 "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one."
+ te_ecw_tt_north_founded:0 "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one. It leaves our market, and sells us its spare raw goods by treaty."
  te_ecw_tt_north_kept:0 "North Korea stays under our army."
  te_ecw_tt_garrison_home:0 "Our troops leave South Korea, with no promise to return."
  te_ecw_tt_korea_pact:0 "We sign a defensive pact with South Korea for at least ten years. North Korea is much less likely to attack."

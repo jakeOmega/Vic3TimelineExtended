@@ -1670,14 +1670,12 @@ nuclear_weapon_events.18 = {
 		name = nuclear_weapon_events.18.opt_b
 		trigger = {
 			NOT = { has_modifier = nuclear_power }
-			nuclear_program_has_programme = yes
-			has_variable = nuclear_weapon_program_progress
-			has_variable = nuclear_weapons_program_funding
+			nuclear_program_may_advance = yes
 		}
 		highlighted_option = yes
 		custom_tooltip = {
 			text = NW_PROLIF_CRASH_TT
-			change_variable = { name = nuclear_weapon_program_progress add = 12 }
+			nw_program_progress_gain = { AMOUNT = 12 }
 		}
 		add_radicals = {
 			value = medium_radicals
@@ -1723,13 +1721,12 @@ nuclear_weapon_events.18 = {
 		name = nuclear_weapon_events.18.opt_c
 		trigger = {
 			NOT = { has_modifier = nuclear_power }
-			nuclear_program_has_programme = yes
-			has_variable = nuclear_weapon_program_progress
-			has_variable = nuclear_weapons_program_funding
+			nuclear_program_may_advance = yes
+			var:nuclear_weapons_program_funding >= 1 # a course to stay
 		}
 		custom_tooltip = {
 			text = NW_PROGRESS_ADD_5_TT
-			change_variable = { name = nuclear_weapon_program_progress add = 5 }
+			nw_program_progress_gain = { AMOUNT = 5 }
 		}
 		ai_chance = {
 			base = 4

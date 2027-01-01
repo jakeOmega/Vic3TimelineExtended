@@ -1,0 +1,17 @@
+﻿# The Council for Mutual Economic Assistance, January 1949 (common/scripted_effects/te_ls_comecon.txt)
+on_monthly_pulse = {
+	on_actions = {
+		te_ls_comecon_monthly
+	}
+}
+
+te_ls_comecon_monthly = {
+	trigger = {
+		game_date >= 1949.1.1
+		game_date < 1992.1.1
+		te_io_on = yes
+	}
+	effect = {
+		te_ls_comecon_month = yes
+	}
+}

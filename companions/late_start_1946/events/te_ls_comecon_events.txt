@@ -1,0 +1,138 @@
+﻿namespace = te_ls_comecon
+namespace = te_ls_north
+
+# The Council for Mutual Economic Assistance, and what North Korea sells to Moscow (docs/cold_war_method.md, "Trade in the bloc").
+
+# Moscow, January 1949
+te_ls_comecon.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_comecon.1.t
+	desc = te_ls_comecon.1.d
+	flavor = te_ls_comecon.1.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-31 (delayed_trigger): its sender tests all of it a few days before; cancels if it changed since
+		c:RUS ?= this
+		te_ls_comecon_may_found = yes
+	}
+
+	option = {
+		name = te_ls_comecon.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_comecon_founded_tt
+			trigger_event = { id = te_ls_comecon.2 }
+		}
+		custom_tooltip = te_ls_comecon_deals_tt
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_comecon.1.b
+		custom_tooltip = te_ls_comecon_none_tt
+		add_modifier = { name = te_ls_comecon_own_prices months = 36 }
+		every_country = {
+			limit = { te_ls_comecon_is_founder = yes }
+			change_relations = { country = ROOT value = -10 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# The same day. An option's tooltip walks its effects, so the founding is done here
+te_ls_comecon.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ls_comecon_found = yes
+	}
+}
+
+# Hidden, Moscow, each month while the council's rules run
+te_ls_comecon.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ls_comecon_hand_back = yes
+	}
+}
+
+# Hidden, North Korea, a week after it is founded and then again and again for ten years: what it sells to Moscow. No trigger.
+te_ls_north.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ls_north_sells = yes
+		te_ls_north_looks_again = yes
+	}
+}
+
+# Self-check late_start_north_sells, two months on (docs/testing/late-start-1946-playtest.md)
+te_ls_north.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { te_ls_can_sell_across = { WITH = RUS } }
+			te_ls_count_contracts = { WITH = RUS }
+			set_variable = {
+				name = te_ls_north_iron
+				value = {
+					value = 0
+					market.mg:iron ?= { add = treaty_exports }
+				}
+			}
+			if = {
+				limit = {
+					var:te_ls_contracts >= 3
+					var:te_ls_north_iron > 0
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_north_sells contracts=[THIS.Var('te_ls_contracts').GetValue|0] iron a week=[THIS.Var('te_ls_north_iron').GetValue|0]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_north_sells contracts=[THIS.Var('te_ls_contracts').GetValue|0] iron a week=[THIS.Var('te_ls_north_iron').GetValue|0]"
+			}
+			remove_variable = te_ls_contracts
+			remove_variable = te_ls_north_iron
+		}
+		else = {
+			debug_log = "TE_LATE_START North Korea can't sell to Moscow: a subject again, at war with it, or without a border"
+		}
+	}
+}
+
+# Self-check late_start_north_output, a year on: did independence cost North Korea its trade?
+te_ls_north.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_subject = no
+				has_variable = te_ls_north_output
+			}
+			set_variable = { name = te_ls_north_output_now value = gdp }
+			if = {
+				limit = { gdp >= { value = var:te_ls_north_output multiply = 0.8 } }
+				debug_log = "TE_SELF_CHECK OK late_start_north_output before=[THIS.Var('te_ls_north_output').GetValue|0] a year later=[THIS.Var('te_ls_north_output_now').GetValue|0]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_north_output before=[THIS.Var('te_ls_north_output').GetValue|0] a year later=[THIS.Var('te_ls_north_output_now').GetValue|0]"
+			}
+			remove_variable = te_ls_north_output
+			remove_variable = te_ls_north_output_now
+		}
+	}
+}
