@@ -109,8 +109,8 @@ te_modern_start_BAH_floyd_moxey = {
 	interest_group = ig_armed_forces
 	ideology = ideology_moderate
 }
-te_modern_start_BLZ_froyla_tzalam = {
-	first_name = te_modern_start_froyla
+te_modern_start_BLZ_dame_froyla_tzalam = {
+	first_name = te_modern_start_dame_froyla
 	last_name = te_modern_start_tzalam
 	historical = yes
 	birth_date = 1971.7.27
@@ -722,8 +722,8 @@ te_modern_start_KNA_terrance_drew = {
 	home_region = STATE_WEST_INDIES
 	traits = { basic_political_operator }
 }
-te_modern_start_LCA_errol_charles = {
-	first_name = te_modern_start_errol
+te_modern_start_LCA_sir_errol_charles = {
+	first_name = te_modern_start_sir_errol
 	last_name = te_modern_start_charles
 	historical = yes
 	birth_date = 1941.12.10

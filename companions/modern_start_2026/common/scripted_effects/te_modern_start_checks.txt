@@ -313,12 +313,12 @@ te_modern_start_restore_rulers = {
 	c:BLZ ?= {
 		if = {
 			limit = {
-				NOT = { ruler ?= { has_template = te_modern_start_BLZ_froyla_tzalam } }
-				any_scope_character = { has_template = te_modern_start_BLZ_froyla_tzalam }
+				NOT = { ruler ?= { has_template = te_modern_start_BLZ_dame_froyla_tzalam } }
+				any_scope_character = { has_template = te_modern_start_BLZ_dame_froyla_tzalam }
 				te_modern_start_may_restore = yes
 			}
 			random_scope_character = {
-				limit = { has_template = te_modern_start_BLZ_froyla_tzalam }
+				limit = { has_template = te_modern_start_BLZ_dame_froyla_tzalam }
 				set_character_as_ruler = yes
 			}
 			debug_log = "TE_LATE_START ruler put back BLZ date=[TimeKeeper.GetCurrentDate.GetString]"
@@ -1419,12 +1419,12 @@ te_modern_start_restore_rulers = {
 	c:LCA ?= {
 		if = {
 			limit = {
-				NOT = { ruler ?= { has_template = te_modern_start_LCA_errol_charles } }
-				any_scope_character = { has_template = te_modern_start_LCA_errol_charles }
+				NOT = { ruler ?= { has_template = te_modern_start_LCA_sir_errol_charles } }
+				any_scope_character = { has_template = te_modern_start_LCA_sir_errol_charles }
 				te_modern_start_may_restore = yes
 			}
 			random_scope_character = {
-				limit = { has_template = te_modern_start_LCA_errol_charles }
+				limit = { has_template = te_modern_start_LCA_sir_errol_charles }
 				set_character_as_ruler = yes
 			}
 			debug_log = "TE_LATE_START ruler put back LCA date=[TimeKeeper.GetCurrentDate.GetString]"
@@ -1545,12 +1545,12 @@ te_modern_start_restore_rulers = {
 	c:MGL ?= {
 		if = {
 			limit = {
-				NOT = { ruler ?= { has_template = te_modern_start_MGL_ukhnaagiin_khurelsukh } }
-				any_scope_character = { has_template = te_modern_start_MGL_ukhnaagiin_khurelsukh }
+				NOT = { ruler ?= { has_template = te_modern_start_MGL_khurelsukh_ukhnaagiin } }
+				any_scope_character = { has_template = te_modern_start_MGL_khurelsukh_ukhnaagiin }
 				te_modern_start_may_restore = yes
 			}
 			random_scope_character = {
-				limit = { has_template = te_modern_start_MGL_ukhnaagiin_khurelsukh }
+				limit = { has_template = te_modern_start_MGL_khurelsukh_ukhnaagiin }
 				set_character_as_ruler = yes
 			}
 			debug_log = "TE_LATE_START ruler put back MGL date=[TimeKeeper.GetCurrentDate.GetString]"
@@ -2693,12 +2693,12 @@ te_modern_start_restore_rulers = {
 	c:UWS ?= {
 		if = {
 			limit = {
-				NOT = { ruler ?= { has_template = te_modern_start_UWS_youxiang_bao } }
-				any_scope_character = { has_template = te_modern_start_UWS_youxiang_bao }
+				NOT = { ruler ?= { has_template = te_modern_start_UWS_bao_youxiang } }
+				any_scope_character = { has_template = te_modern_start_UWS_bao_youxiang }
 				te_modern_start_may_restore = yes
 			}
 			random_scope_character = {
-				limit = { has_template = te_modern_start_UWS_youxiang_bao }
+				limit = { has_template = te_modern_start_UWS_bao_youxiang }
 				set_character_as_ruler = yes
 			}
 			debug_log = "TE_LATE_START ruler put back UWS date=[TimeKeeper.GetCurrentDate.GetString]"
@@ -4294,11 +4294,11 @@ te_modern_start_log_rulers = {
 	}
 	c:BLZ ?= {
 		if = {
-			limit = { NOT = { ruler ?= { has_template = te_modern_start_BLZ_froyla_tzalam } } }
+			limit = { NOT = { ruler ?= { has_template = te_modern_start_BLZ_dame_froyla_tzalam } } }
 			debug_log = "TE_LATE_START ruler lost BLZ now=[THIS.GetCountry.GetRuler.GetFullName]"
 			change_global_variable = { name = te_modern_start_rulers_lost add = 1 }
 			if = {
-				limit = { any_scope_character = { has_template = te_modern_start_BLZ_froyla_tzalam } }
+				limit = { any_scope_character = { has_template = te_modern_start_BLZ_dame_froyla_tzalam } }
 				debug_log = "TE_LATE_START ruler still alive BLZ"
 			}
 		}
@@ -5161,11 +5161,11 @@ te_modern_start_log_rulers = {
 	}
 	c:LCA ?= {
 		if = {
-			limit = { NOT = { ruler ?= { has_template = te_modern_start_LCA_errol_charles } } }
+			limit = { NOT = { ruler ?= { has_template = te_modern_start_LCA_sir_errol_charles } } }
 			debug_log = "TE_LATE_START ruler lost LCA now=[THIS.GetCountry.GetRuler.GetFullName]"
 			change_global_variable = { name = te_modern_start_rulers_lost add = 1 }
 			if = {
-				limit = { any_scope_character = { has_template = te_modern_start_LCA_errol_charles } }
+				limit = { any_scope_character = { has_template = te_modern_start_LCA_sir_errol_charles } }
 				debug_log = "TE_LATE_START ruler still alive LCA"
 			}
 		}
@@ -5260,11 +5260,11 @@ te_modern_start_log_rulers = {
 	}
 	c:MGL ?= {
 		if = {
-			limit = { NOT = { ruler ?= { has_template = te_modern_start_MGL_ukhnaagiin_khurelsukh } } }
+			limit = { NOT = { ruler ?= { has_template = te_modern_start_MGL_khurelsukh_ukhnaagiin } } }
 			debug_log = "TE_LATE_START ruler lost MGL now=[THIS.GetCountry.GetRuler.GetFullName]"
 			change_global_variable = { name = te_modern_start_rulers_lost add = 1 }
 			if = {
-				limit = { any_scope_character = { has_template = te_modern_start_MGL_ukhnaagiin_khurelsukh } }
+				limit = { any_scope_character = { has_template = te_modern_start_MGL_khurelsukh_ukhnaagiin } }
 				debug_log = "TE_LATE_START ruler still alive MGL"
 			}
 		}
@@ -6161,11 +6161,11 @@ te_modern_start_log_rulers = {
 	}
 	c:UWS ?= {
 		if = {
-			limit = { NOT = { ruler ?= { has_template = te_modern_start_UWS_youxiang_bao } } }
+			limit = { NOT = { ruler ?= { has_template = te_modern_start_UWS_bao_youxiang } } }
 			debug_log = "TE_LATE_START ruler lost UWS now=[THIS.GetCountry.GetRuler.GetFullName]"
 			change_global_variable = { name = te_modern_start_rulers_lost add = 1 }
 			if = {
-				limit = { any_scope_character = { has_template = te_modern_start_UWS_youxiang_bao } }
+				limit = { any_scope_character = { has_template = te_modern_start_UWS_bao_youxiang } }
 				debug_log = "TE_LATE_START ruler still alive UWS"
 			}
 		}

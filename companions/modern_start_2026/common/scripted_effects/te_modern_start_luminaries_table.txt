@@ -27,7 +27,7 @@ te_modern_start_luminaries = {
 	te_modern_start_fame = { MONTH = 24310 }
 	te_lum_real = { TAG = BHT STATE = STATE_MYSORE WHO = te_modern_start_lum_c_n_r_rao JOB = 2 SINCE = 23574 }
 	te_modern_start_luminary_left_alone = yes
-	te_lum_real = { TAG = BHT STATE = STATE_MADRAS WHO = te_modern_start_lum_a_r_rahman JOB = 15 SINCE = 23965 }
+	te_lum_real = { TAG = BHT STATE = STATE_MADRAS WHO = te_modern_start_lum_rahman_a_r JOB = 15 SINCE = 23965 }
 	te_modern_start_luminary_left_alone = yes
 	te_lum_real = { TAG = BHT STATE = STATE_DELHI WHO = te_modern_start_lum_shah_rukh_khan JOB = 21 SINCE = 23951 }
 	te_modern_start_luminary_left_alone = yes
@@ -125,7 +125,7 @@ te_modern_start_luminaries = {
 	te_modern_start_luminary_left_alone = yes
 	te_lum_real = { TAG = NZL STATE = STATE_NORTH_ISLAND WHO = te_modern_start_lum_lucy_lawless JOB = 21 SINCE = 23979 }
 	te_modern_start_luminary_left_alone = yes
-	te_lum_real = { TAG = SKO STATE = STATE_YANGHO WHO = te_modern_start_lum_v_narry_kim JOB = 3 SINCE = 23994 }
+	te_lum_real = { TAG = SKO STATE = STATE_YANGHO WHO = te_modern_start_lum_kim_v_narry JOB = 3 SINCE = 23994 }
 	te_modern_start_luminary_left_alone = yes
 	te_lum_real = { TAG = SKO STATE = STATE_YANGHO WHO = te_modern_start_lum_kang_han JOB = 11 SINCE = 24300 }
 	te_modern_start_luminary_left_alone = yes
@@ -137,9 +137,9 @@ te_modern_start_luminaries = {
 	te_modern_start_luminary_left_alone = yes
 	te_modern_start_laureate = yes # 1986
 	scope:te_lum_new ?= { save_scope_as = te_modern_start_lum_yuan_tseh_lee }
-	te_lum_real = { TAG = TWN STATE = STATE_FORMOSA WHO = te_modern_start_lum_ang_lee JOB = 17 SINCE = 23818 }
+	te_lum_real = { TAG = TWN STATE = STATE_FORMOSA WHO = te_modern_start_lum_lee_ang JOB = 17 SINCE = 23818 }
 	te_modern_start_luminary_left_alone = yes
-	te_lum_real = { TAG = TWN STATE = STATE_FORMOSA WHO = te_modern_start_lum_jolin_tsai JOB = 22 SINCE = 24129 }
+	te_lum_real = { TAG = TWN STATE = STATE_FORMOSA WHO = te_modern_start_lum_tsai_jolin JOB = 22 SINCE = 24129 }
 	te_modern_start_luminary_left_alone = yes
 	te_lum_real = { TAG = ISR STATE = STATE_PALESTINE WHO = te_modern_start_lum_dan_shechtman JOB = 6 SINCE = 24144 }
 	te_modern_start_luminary_left_alone = yes
