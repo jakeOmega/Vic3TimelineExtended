@@ -59,3 +59,9 @@ te_nz_decree_lapsed = {
 	notification_type = feed
 	color = bad
 }
+te_nz_matter_over = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
