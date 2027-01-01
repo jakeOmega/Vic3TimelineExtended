@@ -7011,7 +7011,7 @@
  iw_funding_not_zero_tt:0 "[concept_covert_funding] is at least 1"
  iw_funding_state_dormant:0 "#R Unfunded.#! No operation can be launched until funding reaches level 1."
  iw_funding_state_dormant_with_ops:0 "#R Unfunded.#! The pacts still standing do nothing and will lapse."
- iw_funding_state_ready:0 "#G Funded, with nothing running.#! Base maintenance buys the defensive benefits below."
+ iw_funding_state_ready:0 "#G Funded, with nothing running#!"
  iw_funding_state_running:0 "#G Operations are active.#!"
  iw_has_available_slot_tt:0 "We have a free [Concept('concept_operation_slots', 'operation slot')]"
  iw_increase_funding_button:0 "Increase Covert Funding"
