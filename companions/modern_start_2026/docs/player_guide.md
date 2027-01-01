@@ -45,6 +45,10 @@ New Zealand, Pakistan, Poland, South Africa and Turkey. An interest group keeps 
 American states lean as they voted in 2024: Vermont is Democratic and Wyoming Republican, though both are rural. The leaning acts on
 whom people support, so jobs, wages and leaders still move a state, and half of it is gone in about ten years.
 
+African Americans have equal rights under the American laws, but their communities open with an acceptance penalty of 20 points that
+fades over about twenty years. In places where a quarter of the people or more worship every week, such as Utah, Mississippi or Poland,
+town centers run on Decentralized Religious Structures and employ clergy; Vermont's or Germany's run on Secular Society and don't.
+
 ## What is different
 
 ### The map
@@ -79,16 +83,24 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
 
 ### Blocs, organizations and treaties
 
-- **The European Union** is a power bloc of 27 members led by Germany, its largest economy. Its treaties hold it together for twenty
-  years. The euro members adopt the shared currency in February 2026.
+- **The European Union** is a power bloc of 27 members led by Germany, its largest economy. It is a
+  [Diplomatic Framework](../../../docs/player_guide/09-diplomacy.md) with a shared market, and takes no new members before 2028. Its treaties
+  hold it together for twenty years. The euro members adopt the shared currency on the first day.
+  Denmark gets its opt-out in February. The AI in Czechia, Hungary, Poland, Romania and Sweden waits until 2028 at least, and then goes by
+  what its people think of the euro.
 - **NATO, the CSTO, ASEAN and the African Union** are [international organizations](../../../docs/player_guide/09-diplomacy.md#international-organizations),
-  so a country can sit in one and in a power bloc too. The AI's founding members stay until 2036. You may leave at any time.
+  so a country can sit in one and in a power bloc too. Each country's loyalty grows with its years
+  of membership, counted from the real year it joined. You may leave at any time.
   In all but the African Union, one vote against stops an admission or a big decision. Ukraine, Georgia and Bosnia and Herzegovina are welcome in NATO
   if every member agrees. Attacking a fellow member costs your seat in NATO or the CSTO, and 10 infamy in the other two.
   NATO calls its members for an attack on home soil in Europe, North America or Turkey. An attack on the Falklands calls nobody.
+- **The Catholic Church** has Leo XIV as its pope, a Reformer. Thirty-eight countries, Italy, Germany and Brazil among them, open with a concordat.
 - **The United States** also has a defense treaty with each NATO ally, and with Japan, South Korea, Australia, the Philippines
   and Thailand.
-- **Fourteen embargoes** stand on Russia, Iran, North Korea and Cuba. For five years the AI leaves them alone. You may end yours.
+- **Fourteen embargoes** stand on Russia, Iran, North Korea and Cuba. Twelve count as [sanctions](../../../docs/player_guide/09-diplomacy.md#sanctions-with-a-cause):
+  those on Russia, for the land it took from Ukraine, last while Ukraine claims it, Japan's and South Korea's on North Korea last while it keeps
+  its bombs, and the four American ones stand by the Sanctions Act, so as the United States you must repeal it first. The AI keeps the other two,
+  Germany's and Britain's on Iran, for five years. You may end yours.
 - **The United Nations** opens with its members, five permanent seats and the conventions in force.
 
 ### Nuclear weapons
@@ -96,8 +108,8 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
 Nine countries open with their arsenals. One warhead stands for about 30 real ones, since a single strike in this mod does the damage
 of many: Russia has 147, the United States 123, China 21, France 10, Britain 8, India and Pakistan 6 each, Israel 3 and North Korea 2.
 
-Until 2036 the AI keeps them, adds at most half as many again and never strikes first, and no other AI country builds a bomb.
-None of that binds a player.
+Until 2036 the AI keeps them, adds at most half as many again and threatens nobody over a war unless its own existence is at stake,
+and no other AI country builds a bomb. None of that binds a player. An AI may strike first, as in the main mod, but very rarely.
 
 ### Research under way
 
@@ -130,7 +142,7 @@ of June 2026 and the Olympic Games of July 2028, and Saudi Arabia for the World'
 |---|---|
 | Found a union such as Bharat, or free a whole empire at once | 2046 |
 | Found a new power bloc or a unified market | 2036 |
-| Strike first with nuclear weapons, or become a new nuclear power | 2036 |
+| Make nuclear threats over a war, or become a new nuclear power | 2036 |
 
 You may do any of these when the main mod's own conditions are met.
 

@@ -602,8 +602,11 @@ class UpkeepTest(unittest.TestCase):
         self.assertEqual(no_comments(text(PV_EFFECTS)).count("te_pa_pv_bur_unit_now"), 1)
         for path in (ROOT / "common").rglob("*.txt"):
             if path.name not in ("te_pa_pv_values.txt", "te_pa_pv_effects.txt"):
-                self.assertNotIn("te_pa_pv_bur_unit_now", no_comments(path.read_text(encoding="utf-8-sig")),
-                                 path.name)
+                body = no_comments(path.read_text(encoding="utf-8-sig"))
+                if path.name in ("je_covert_warfare.txt", "je_te_political_violence.txt"):
+                    # these two store it for their own bureaucracy, from the entry's start and its monthly pulse
+                    body = body.replace("set_variable = { name = te_institution_level_bur value = te_pa_pv_bur_unit_now }", "")
+                self.assertNotIn("te_pa_pv_bur_unit_now", body, path.name)
         # every bureaucracy base is scaled, and no other axis is
         gen = flat(text(GEN_VALUES))
         for g in cfg.PV_GRANTS:

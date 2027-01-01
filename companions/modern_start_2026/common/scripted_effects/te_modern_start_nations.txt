@@ -18,8 +18,10 @@ te_modern_start_nations_opening = {
 	every_country = { ruler ?= { set_variable = te_modern_start_ruler } }
 	te_modern_start_long_lives = yes
 	set_global_variable = te_modern_start_nations_opened
+	te_modern_start_town_faith = yes
 	te_modern_start_power_on = yes
 	c:USA ?= {
+		trigger_event = { id = te_modern_start_nations.16 days = 1 }
 		trigger_event = { id = te_modern_start_nations.3 days = 1 }
 		trigger_event = { id = te_modern_start_nations.4 days = 3 }
 		# The methods that need electricity. The game takes them out of use where a state has none, so they are tried as the game opens and again. Until they ran, the mines and

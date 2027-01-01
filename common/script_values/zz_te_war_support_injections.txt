@@ -368,6 +368,20 @@ war_support_from_journal_entries = {
 		}
 	}
 
+	# ---- War in the News (te_war_news_values.txt) ----
+	# What our people see of our own raids and reprisals, less what they hold against the enemy in this war.
+	if = {
+		limit = {
+			has_variable = te_tv_own
+			var:te_tv_own > 0
+			te_tv_support < 0
+		}
+		add = {
+			value = te_tv_support
+			desc = "WAR_SUPPORT_TE_TV_NEWS"
+		}
+	}
+
 	# ---- Wars of independence (decolonization_war_effects.txt) ----
 	# A colony fighting us for its independence: a territory's rebels, a
 	# colonial subject or a secession, each holding var:decol_iw_metropole (us)

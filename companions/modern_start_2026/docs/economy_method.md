@@ -34,9 +34,26 @@ countries, since the Congo is too poor in the plan to run more mines.
   started at 26, and 11 to 15 in the poor ones (`SETTLED`, `SETTLING`). None starts under 9. Shops and factories are planned for what
   incomes could buy with everyone at work. Planned for the starting wealth, rich countries had a third less to do.
 - **Town centers** come with the other buildings, whatever anyone buys. A plan that is paid for filling jobs takes department stores
-  everywhere and makes three times the services people want, so services left unsold cost it dearly (`UNSOLD`).
-  No plan has them now. In the eighteenth test game the towns of Britain, France and Italy had them, found 46% of the staff that takes, against
+  everywhere and makes three times the services people want, so no plan may have them. In the eighteenth test game the towns of Britain, France and Italy had them, found 46% of the staff that takes, against
   80 to 98% elsewhere, and these three made the least of what was planned for them.
+  They are as many as the game gives a state for its urbanization (`town_size`: 42.5 a level in America, 32.5 in China), and make what laws, the ministry of
+  urban planning and a skilled public add. Until the thirty-first test game both were counted too low: over a third of America's town center levels and over
+  half of Germany's and China's sold services for next to nothing. The plan may also light towns with electric lights of an older kind, because LEDs make 20
+  services a level, more than market stalls do. Nearly every country opens with those now, and can change to LEDs once its people buy more.
+  Planning services for only what people buy on the first day was tried and left out: it hardly changed the number of town centers, and cost Germany and
+  Britain an eighth of the rest of their output.
+- **Universities** are 1.5 levels for a million people in rich countries, fewer in poor ones. Where `data/graduates.csv` gives the part of a state's adults with a degree, so
+  far only in the United States, the country's levels are shared by those instead: a level teaches a number of people, so more of them stand where more have
+  a degree. This moves some from Texas and Georgia to New York and Massachusetts.
+- **Headquarters** stand where their buildings do. Financial districts all opened in each country's largest state before, 14,743 of them in California, and
+  its town centers with them.
+- **Industry that buys services.** Twelve industries can pay a town center for accountants, haulers and agencies and make a little more for it (the
+  main mod's Business Services). `contracts` gives them out state by state. `data/service_prices.csv` has what services sold at on July 1 of the
+  thirty-third test game, when nobody had such a contract, and from that comes how much each town center makes beyond what its people buy.
+  The industries that make most of a service take theirs first, each on the best contract that still fits, until that is used up; where
+  services are dear, nobody has one. So the rule is the same for every country and names no industry. Contracts take a fifth of China's and India's services, an
+  eighth of America's and a tenth of Britain's and France's. If all opened without, the AI would sign them in the first months, and
+  output would grow without anyone building or working for it. The plan doesn't count the extra goods.
 - **Methods.** Countries over 16,000 dollars of 1990 a person run the newest method or the one before it, poorer ones older ones too (`OLDER`), and
   plantations nowhere more than one step back (`PLANTATIONS`). On the newest alone the plan has work for 68% of America's workers, and with the one before it
   for 83%. From February to July of the nineteenth test game two fifths of the growth in world output was buildings turning to newer methods, most of it in
@@ -61,6 +78,14 @@ countries, since the Congo is too poor in the plan to run more mines.
   China stood at 0.95 and 0.99, the United States at 1.00 and 1.10, India at 0.98 and 0.98, Russia at 1.01 and 1.02, Japan at 1.09 and 1.03, Germany at
   1.02 and 0.98, France at 1.03 and 0.95, Italy at 1.04 and 0.92, Britain at 0.96 and 0.93 and Taiwan at 0.90 and 1.00.
   `measured` turns that into more or fewer buildings, part of the way and by 1.6 times at most; Britain and Italy are at that limit.
+  China, India and Indonesia were set again after the thirty-third (0.92 and 0.92, 0.90 and 0.88, 0.92 and 0.91). Their plans stop at this limit
+  and not for want of workers, and it had been set while the plan counted too few of their town centers. Once it counted them all, their factories
+  and farms had to make room, and China's made 11% less. America's row stays: its share is above its income's, but fewer buildings
+  would leave its people without work.
+- **Metals for chips.** That game opened with 2% less tech metals made than used. By September the AI had opened 76 rare earth mines in California beside
+  the 22 there, and those were nearly half of what America's industry had gained since February. The plan counted mines for what the world used in its first pass, before trade,
+  and the finished plan used more. It now counts mines a second time for what the finished plan uses, and asks for more of these metals (`SCARCE`), so that
+  it opens with a surplus like the games before, in which no such mines were opened.
   Two games on one economy have differed by up to 4 points for the large countries and 11 for France, Italy and Taiwan, so one game's dip says
   little. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
   are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since
@@ -73,7 +98,7 @@ countries, since the Congo is too poor in the plan to run more mines.
   mills at first, so big countries keep more of them (`MILLS`).
 - **Services** opened at 0.49 of their base price in the twentieth and twenty-first test games and stood at 0.71 and 0.74 in December, with no more of them made. The
   game counts output about half at what it sells for, by a fit over 60 countries' output that is good to a sixth, so by that reckoning this alone
-  is some fifth of the growth from February to December. The game sets the number of town centers, so it stays.
+  is some fifth of the growth from February to December. The plan now follows how the game sets the number of town centers (above).
 - **No season.** In the twenty-fourth test game the world grew 0.4% from February to July and 7.1% from July to December by the log. Counted building
   by building, goods made grew by some 7% and 6%, so there is no rhythm to the year: falling prices, those of services above all, hid the first half's growth.
   The count gives the first half 3.5% with prices in, and why the log shows less isn't known. The fifteenth, the only log past New Year, stood still
@@ -125,6 +150,16 @@ countries, since the Congo is too poor in the plan to run more mines.
   in some thirty countries, France losing it and India gaining it, and Italy lost it within the second. It is much of why one economy gives
   different games. China's unions stood at -3 until July and 14 in December, which gave some 3 points of the world's growth by itself, so for ten
   years they are held up (`te_modern_start_party_unions`): the ruling party runs them.
+- **Party-led unions.** The main mod's Party-Led Unions amendment is the general form of that: each month the unions' approval moves to the
+  ruling party's, by 10 points at most. Five countries open with it (`te_modern_start_party_led_unions`), those where one party leads the only
+  federation there is: [China](https://en.wikipedia.org/wiki/All-China_Federation_of_Trade_Unions),
+  [Vietnam](https://en.wikipedia.org/wiki/Vietnam_General_Confederation_of_Labour), [Laos](https://en.wikipedia.org/wiki/Lao_Federation_of_Trade_Unions),
+  [Cuba](https://en.wikipedia.org/wiki/Workers%27_Central_Union_of_Cuba) and [North Korea](https://en.wikipedia.org/wiki/General_Federation_of_Trade_Unions_of_Korea).
+  About thirty more have both laws it needs. Eritrea and Turkmenistan come closest, but the sources say that the government controls the unions there,
+  not that the party leads them, so they are left out. The main mod can still give it to any of them later.
+  China keeps its 9 points until a test game shows that it can do without: `TE_MODERN_START party unions CHI` in `debug.log`, each month of the
+  first year, gives what its unions would show without them (`without_bonus`). If that stays at 5 or more, take the 9 points out. If it doesn't, `party`
+  says whether the ruling party is unhappy itself. `TE_SELF_CHECK modern_start_party_unions` in February says whether all five have the amendment.
 - **Electricity.** Buildings used 14% more than was made in February of the sixteenth test game, so plants make 15% more than the plan uses
   (`SPARE_POWER`). In the eighteenth they made enough in February and 6% too little by June. The smart systems of the newest plants cost a level
   1,100 a week and save some 500 in wages, so a sixth of the plants that had them went back to manual work, with four times the staff to

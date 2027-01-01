@@ -4625,6 +4625,13 @@ building_synthetics_plant_coal_throughput_add = {
 	decimals = 0
 }
 
+# What the technologies let a Satellite Network grow to (te_satellite_values.txt).
+country_te_satellite_ceiling_add = {
+	color = good
+	decimals = 0
+	script_only = yes
+}
+
 # === Strategic air war (pm_air_base; te_aw_supplied; te_aw_effectiveness) ===
 state_te_aw_base_add = {
 	color = good
@@ -4649,6 +4656,20 @@ state_te_aw_aircraft_add = {
 
 country_te_aw_effectiveness_mult = {
 	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+
+# War in the News (te_war_news_values.txt): what the technologies add, and what laws and orders make of it.
+country_te_war_reporting_add = {
+	color = neutral
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+country_te_war_reporting_mult = {
+	color = neutral
 	percent = yes
 	decimals = 0
 	script_only = yes
@@ -4709,8 +4730,31 @@ goods_input_lead_mult = {
 	}
 }
 
-# The Plutonium Works' goods when it runs below full output (te_plutonium_works_idle, 2026-12-31)
+# The Plutonium Works' goods when it runs below full output (te_plutonium_works_idle, 2026-12-31),
+# and Aerosol Injection's sulfur at the Seat of Government (te_seat_haze_purchase)
 goods_input_sulfur_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# A world event's glass at the Seat of Government (te_seat_event_purchase, 2026-12-31)
+goods_input_glass_mult = {
+	decimals = 0
+	color = bad
+	percent = yes
+
+	game_data = {
+		ai_value = -250
+	}
+}
+
+# A world event's services at the Seat of Government (te_seat_event_purchase, 2026-12-31)
+goods_input_services_mult = {
 	decimals = 0
 	color = bad
 	percent = yes

@@ -149,6 +149,15 @@ je_te_occupation = {
 		}
 		first_valid = {
 			triggered_desc = {
+				desc = je_te_occupation_news
+				trigger = {
+					te_ins_is_occupier = yes
+					te_tv_row_on > 0
+				}
+			}
+		}
+		first_valid = {
+			triggered_desc = {
 				desc = je_te_occupation_armed
 				trigger = { te_ins_is_occupier = yes var:te_ins_worst_in ?= { te_ins_a_arms_now > 0 } }
 			}

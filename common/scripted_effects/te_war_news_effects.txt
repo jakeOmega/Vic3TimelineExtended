@@ -1,0 +1,168 @@
+﻿# War in the News (docs/systems/mod_systems/war_news.md; the variables are listed in te_war_news_values.txt).
+
+# A country's month. ROOT and scope: the country, at war or with something still remembered.
+te_tv_month = {
+	set_variable = { name = te_tv_raids value = te_tv_raids_goal }
+	set_variable = { name = te_tv_reprisals value = te_tv_reprisals_goal }
+	set_variable = { name = te_tv_reactor value = te_tv_reactor_goal }
+	if = {
+		limit = { has_variable = te_aw_k_dead }
+		set_variable = { name = te_tv_seen_dead value = var:te_aw_k_dead }
+	}
+	else = {
+		remove_variable = te_tv_seen_dead
+	}
+	set_variable = { name = te_tv_own value = te_tv_own_next }
+	set_variable = { name = te_tv_shown value = te_tv_shown_next }
+	set_variable = { name = te_tv_held value = te_tv_held_next }
+	if = {
+		limit = { is_at_war = yes }
+		te_tv_weigh_wars = yes
+	}
+	else = {
+		remove_variable = te_tv_obj
+		remove_variable = te_tv_foe
+		remove_variable = te_tv_foe_who
+		remove_variable = te_tv_answer
+		remove_variable = te_tv_asked
+		if = {
+			limit = {
+				te_tv_own_now <= 0
+				te_tv_shown_now <= 0
+			}
+			remove_variable = te_tv_own
+			remove_variable = te_tv_shown
+			remove_variable = te_tv_held
+			remove_variable = te_tv_raids
+			remove_variable = te_tv_reprisals
+			remove_variable = te_tv_reactor
+		}
+	}
+	te_tv_apply = yes
+}
+
+# Finds the war our people object to most, and asks or answers for the cameras. ROOT: the country.
+te_tv_weigh_wars = {
+	set_variable = { name = te_tv_obj value = -1 }
+	every_scope_war = {
+		save_scope_as = war
+		ROOT = {
+			if = {
+				limit = { te_tv_objection > var:te_tv_obj }
+				set_variable = { name = te_tv_obj value = te_tv_objection }
+				set_variable = { name = te_tv_foe value = te_tv_foe_score }
+				scope:war = {
+					ordered_war_participant = {
+						limit = { has_war_with = ROOT }
+						order_by = te_tv_held_now
+						max = 1
+						save_scope_as = te_tv_worst
+					}
+				}
+				if = {
+					limit = { exists = scope:te_tv_worst }
+					set_variable = { name = te_tv_foe_who value = scope:te_tv_worst }
+					# Once a game: the script value finds the same enemy as this effect does.
+					if = {
+						limit = {
+							NOT = { has_global_variable = te_tv_checked }
+							scope:te_tv_worst = { te_tv_held_now >= 1 }
+						}
+						set_global_variable = te_tv_checked
+						if = {
+							limit = { te_tv_foe_score >= scope:te_tv_worst.te_tv_held_now }
+							debug_log = "TE_SELF_CHECK OK war_news_foe country=[THIS.GetCountry.GetNameNoFormatting]"
+						}
+						else = {
+							debug_log = "TE_SELF_CHECK BROKEN war_news_foe country=[THIS.GetCountry.GetNameNoFormatting]: te_tv_foe_score reads less than the worst enemy's te_tv_held, so ordered_war_participant adds nothing in a script value"
+						}
+					}
+				}
+			}
+		}
+	}
+	clamp_variable = { name = te_tv_obj min = 0 max = 100 }
+	if = {
+		limit = { is_ai = yes }
+		if = {
+			limit = { te_tv_ai_tires = yes }
+			set_variable = { name = te_tv_ai_minded days = 365 }
+			if = {
+				limit = {
+					NOT = { has_variable = te_tv_answer }
+					authority >= 150
+					country_is_authoritarian = yes
+				}
+				set_variable = { name = te_tv_answer value = 3 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_variable = te_tv_answer }
+					authority >= 75
+				}
+				set_variable = { name = te_tv_answer value = 2 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_tv_policy }
+			NOT = { has_variable = te_tv_asked }
+			var:te_tv_obj >= te_tv_ask_from
+			te_tv_reporting >= 0.1
+		}
+		set_variable = te_tv_asked
+		trigger_event = { id = te_tv.1 }
+	}
+}
+
+# Puts the order in force and its price, and what the pictures do to the peace movement. Scope: country; safe to
+# run twice.
+te_tv_apply = {
+	if = {
+		limit = { has_modifier = te_tv_protest_modifier }
+		remove_modifier = te_tv_protest_modifier
+	}
+	if = {
+		limit = { has_modifier = te_tv_reporters_modifier }
+		remove_modifier = te_tv_reporters_modifier
+	}
+	if = {
+		limit = { has_modifier = te_tv_away_modifier }
+		remove_modifier = te_tv_away_modifier
+	}
+	if = {
+		limit = {
+			is_at_war = yes
+			te_tv_knows > 0
+		}
+		if = {
+			limit = { te_tv_mode = 2 }
+			add_modifier = { name = te_tv_reporters_modifier }
+		}
+		else_if = {
+			limit = { te_tv_mode = 3 }
+			add_modifier = { name = te_tv_away_modifier }
+		}
+		if = {
+			limit = { te_tv_protest > 0.01 }
+			add_modifier = {
+				name = te_tv_protest_modifier
+				months = 2
+				multiplier = te_tv_protest
+			}
+		}
+	}
+}
+
+# A nuclear weapon of this country's went off: its enemies remember. Scope: country.
+te_tv_note_strike = {
+	if = {
+		limit = { NOT = { has_variable = te_tv_shown } }
+		set_variable = { name = te_tv_shown value = te_tv_strike_points }
+	}
+	else = {
+		change_variable = { name = te_tv_shown add = te_tv_strike_points }
+		clamp_variable = { name = te_tv_shown min = 0 max = 100 }
+	}
+}

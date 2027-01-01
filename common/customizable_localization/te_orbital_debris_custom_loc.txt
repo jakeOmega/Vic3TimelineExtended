@@ -35,27 +35,25 @@ te_debris_tier = {
 # the state words of two rows, and the Moratorium row's hover. Every branch
 # reads the country's own modifiers and buildings or globals, so they are safe
 # for any country, and every target key is plain text: the hovers' numbers are
-# in their outer keys (te_orbit_satellites_tt, on te_asat_disp_satellites).
+# in their outer keys.
 # ============================================================================
 
-# Our Satellites: whether a strike has disrupted our orbital network
-# (te_orbital_network_disrupted, te_asat_strike_effect), and whether we have
-# anything a strike could hit (te_asat_has_orbital_assets).
-te_asat_satellites_state = {
+# Our launch order: off, up to a limit, or whatever keeps the network full.
+te_sat_launch_setting = {
 	type = country
 	random_valid = no
 
 	text = {
-		trigger = { has_modifier = te_orbital_network_disrupted }
-		localization_key = te_asat_satellites_disrupted
+		trigger = { te_sat_d_setting = 2 }
+		localization_key = te_sat_launch_full
 	}
 	text = {
-		trigger = { te_asat_has_orbital_assets = yes }
-		localization_key = te_asat_satellites_intact
+		trigger = { te_sat_d_setting = 1 }
+		localization_key = te_sat_launch_limited
 	}
 	text = {
 		trigger = { always = yes }
-		localization_key = te_asat_satellites_none
+		localization_key = te_sat_launch_off
 	}
 }
 

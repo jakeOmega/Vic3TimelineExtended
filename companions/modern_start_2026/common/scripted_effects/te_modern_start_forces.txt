@@ -145,17 +145,13 @@ te_modern_start_forces_opening = {
 		limit = { has_variable = te_modern_start_arsenal }
 		set_variable = { name = nd_survivability value = nd_survivability_target }
 	}
-	# The AI strikes first with nuclear weapons in no war before 2036, though it may still answer a strike. In the fifth test game
-	# Russia struck on February 1. The main mod counts both variables down by the month: the first shuts the event in which a country
-	# at war with an unarmed one may strike, the second every other first use the AI decides on. The AI also keeps its doctrine of
-	# January 1 for two years, which it otherwise draws anew in the first month. A player's country is held to none of this
+	# The AI keeps its doctrine of January 1 for two years, which it otherwise draws anew in the first month. A player's country may
+	# change it at once. How rarely the AI strikes first is the main mod's rule (nuclear_first_use_values.txt)
 	every_country = {
 		limit = {
 			has_variable = te_modern_start_arsenal
 			is_ai = yes
 		}
-		set_variable = { name = nd_monopoly_window_months value = te_modern_start_no_first_use_months }
-		set_variable = { name = nd_first_use_cooldown value = te_modern_start_no_first_use_months }
 		set_variable = { name = nd_doctrine_months value = 0 }
 	}
 	if = {
@@ -267,34 +263,29 @@ te_modern_start_to_front = {
 	}
 }
 
-# No scope, monthly. Until the end of 2035 the AI's hold on striking first never falls under a year. It would be lost after a use, even in
-# answer to a strike (the main mod sets nd_first_use_cooldown to 6), and a country that a player leaves to the AI never had it
-te_modern_start_keep_nuclear_hold = {
+# Country scope and root, by te_modern_start_forces.3, each month until 2036 for each AI with a start arsenal at war: the chance, in
+# 100,000, that it decides this month to strike each enemy first (the main mod's nd_ai_fu_month), where it may consider that at all.
+# Added up over a game, the lines give the first strikes to expect, which are too rare to count
+te_modern_start_nuclear_odds = {
+	save_scope_as = nd_fu_self
 	every_country = {
-		limit = {
-			has_variable = te_modern_start_arsenal
-			is_ai = yes
-			OR = {
-				NOT = { has_variable = nd_monopoly_window_months }
-				NOT = { has_variable = nd_first_use_cooldown }
-				AND = { has_variable = nd_monopoly_window_months var:nd_monopoly_window_months < 12 }
-				AND = { has_variable = nd_first_use_cooldown var:nd_first_use_cooldown < 12 }
+		limit = { has_war_with = scope:nd_fu_self }
+		save_scope_as = nd_sv_enemy
+		scope:nd_fu_self = {
+			if = {
+				limit = {
+					nd_doctrine_permits_strike = { ENEMY = scope:nd_sv_enemy }
+					nd_reaches_country = { TARGET = scope:nd_sv_enemy }
+					nd_ai_first_use_open = { ENEMY = scope:nd_sv_enemy }
+				}
+				set_variable = { name = te_modern_start_nuclear_chance value = nd_ai_fu_month }
+				debug_log = "TE_MODERN_START nuclear odds [THIS.GetCountry.GetTagName] enemy=[SCOPE.sCountry('nd_sv_enemy').GetTagName] chance=[THIS.Var('te_modern_start_nuclear_chance').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+				remove_variable = te_modern_start_nuclear_chance
 			}
 		}
-		if = {
-			limit = {
-				NOT = { AND = { has_variable = nd_monopoly_window_months var:nd_monopoly_window_months >= 12 } }
-			}
-			set_variable = { name = nd_monopoly_window_months value = 12 }
-		}
-		if = {
-			limit = {
-				NOT = { AND = { has_variable = nd_first_use_cooldown var:nd_first_use_cooldown >= 12 } }
-			}
-			set_variable = { name = nd_first_use_cooldown value = 12 }
-		}
-		debug_log = "TE_MODERN_START nuclear hold put back [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
+	clear_saved_scope = nd_sv_enemy
+	clear_saved_scope = nd_fu_self
 }
 
 # No scope. Once, in April 2026: has the AI kept the arsenals, and has nobody else started one or been handed missiles?
@@ -315,28 +306,12 @@ te_modern_start_forces_check = {
 	}
 	if = {
 		limit = {
-			NOT = {
-				any_country = {
-					OR = {
-						has_variable = nd_has_used
-						AND = {
-							has_variable = te_modern_start_arsenal
-							is_ai = yes
-							NOT = {
-								AND = {
-									has_variable = nd_monopoly_window_months
-									has_variable = nd_first_use_cooldown
-								}
-							}
-						}
-					}
-				}
-			}
+			NOT = { any_country = { has_variable = nd_has_used } }
 		}
 		debug_log = "TE_SELF_CHECK OK modern_start_no_nuclear_use"
 	}
 	else = {
-		debug_log = "TE_SELF_CHECK BROKEN modern_start_no_nuclear_use (a country has used a nuclear weapon, or an AI country lost the hold on striking first)"
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_no_nuclear_use (a country has used a nuclear weapon within three months. The main mod aims at about 1% a year for the whole world, so by chance this is about one start in 400: read the TE_NUCLEAR lines of first_use_decided and first_use_ordered)"
 	}
 	if = {
 		limit = {
@@ -383,7 +358,9 @@ te_modern_start_fronts_note = {
 
 # No scope, each month until 2028: neither side of the two opening wars is worn down into giving up. In the sixth test game
 # Ukraine gave up in September 2026 from a war support of 42. Below 75, where the game stops counting it toward giving up, the AI gets 20 back.
-# Vanilla's changes, up to 5 a week for a country overrun, can still outweigh that. Players get none
+# Vanilla's changes, up to 5 a week for a country overrun, can still outweigh that. Players get none. Since the main mod's Modern
+# Wars a country attacked at home gains 1.5 a week by itself, unless the attacker is over three times as strong. If the lines below never say
+# "helped", this can go. Each month they give battalions, strength in percent of the first pulse, the enemy's strength over ours, and the part of the country occupied
 te_modern_start_fronts_resolve = {
 	te_modern_start_front_resolve = { TAG = RUS ENEMY = UKR }
 	te_modern_start_front_resolve = { TAG = UKR ENEMY = RUS }
@@ -392,6 +369,15 @@ te_modern_start_fronts_resolve = {
 }
 
 te_modern_start_front_resolve = {
+	if = {
+		limit = {
+			exists = c:$ENEMY$
+			c:$TAG$ ?= { has_war_with = c:$ENEMY$ }
+		}
+		c:$TAG$ = {
+			debug_log = "TE_MODERN_START front $TAG$ [TimeKeeper.GetCurrentDate.GetString] | battalions=[THIS.ScriptValue('te_modern_start_front_battalions')|0] strength=[THIS.ScriptValue('te_modern_start_strength_now')|0]% enemy_over_ours=[THIS.ScriptValue('te_modern_start_front_odds')|1] occupied=[THIS.ScriptValue('te_modern_start_front_occupied')|0]%"
+		}
+	}
 	if = {
 		limit = {
 			exists = c:$ENEMY$
@@ -410,6 +396,7 @@ te_modern_start_front_resolve = {
 					target = c:$TAG$
 					value = 20
 				}
+				debug_log = "TE_MODERN_START front $TAG$ helped: war support under 75 [TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 	}

@@ -278,6 +278,8 @@ space_militarization = {
 	}
 
 	modifier = {
+		# The Satellite Network's ceiling (docs/systems/mod_systems/satellites.md)
+		country_te_satellite_ceiling_add = 10
 		country_space_race_max_funding_add = 1
 		country_aggressor_diplomatic_play_escalation_weekly_add = 2.0
 		country_aggressor_diplomatic_play_escalation_weekly_mult = 0.10
@@ -330,6 +332,8 @@ quantum_communications = {
 	}
 
 	modifier = {
+		# The Satellite Network's ceiling (docs/systems/mod_systems/satellites.md)
+		country_te_satellite_ceiling_add = 10
 		country_weekly_innovation_max_add = 100
 		country_intelligence_capacity_add = 4
 		country_covert_operation_efficiency_mult = 0.15

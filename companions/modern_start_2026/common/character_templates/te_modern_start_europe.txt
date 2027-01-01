@@ -619,8 +619,8 @@ te_modern_start_GER_friedrich_merz = {
 	ig_leader = yes
 	culture = cu:cm_german
 	religion = rel:catholic
-	interest_group = ig_intelligentsia
-	ideology = ideology_liberal_leader
+	interest_group = ig_industrialists
+	ideology = ideology_market_liberal
 	home_region = STATE_WESTPHALIA
 	traits = { expert_political_operator }
 }
@@ -785,8 +785,8 @@ te_modern_start_IRE_catherine_connolly = {
 	ig_leader = yes
 	culture = cu:irish
 	religion = rel:catholic
-	interest_group = ig_petty_bourgeoisie
-	ideology = ideology_moderate
+	interest_group = ig_trade_unions
+	ideology = ideology_reformer
 	home_region = STATE_CONNAUGHT
 	traits = { experienced_political_operator }
 }
@@ -1371,7 +1371,7 @@ te_modern_start_POL_donald_tusk = {
 	culture = cu:polish
 	religion = rel:catholic
 	interest_group = ig_intelligentsia
-	ideology = ideology_moderate
+	ideology = ideology_liberal_leader
 	home_region = STATE_WEST_PRUSSIA
 	traits = { expert_political_operator }
 }
@@ -1384,7 +1384,7 @@ te_modern_start_POL_karol_nawrocki = {
 	culture = cu:polish
 	religion = rel:catholic
 	interest_group = ig_petty_bourgeoisie
-	ideology = ideology_moderate
+	ideology = ideology_traditionalist
 	home_region = STATE_WEST_PRUSSIA
 	traits = { basic_political_operator }
 }
