@@ -2140,7 +2140,11 @@ te_io_motion_close = {
 			}
 			else_if = {
 				limit = { var:te_io_mt = 11 }  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
-				te_io_sa_adopt = yes
+				if = {
+					limit = { te_io_is_joint = yes }
+					te_io_jp_adopt = yes
+				}
+				else = { te_io_sa_adopt = yes }
 			}
 		}
 		else = {
@@ -2986,6 +2990,11 @@ te_io_ai_move = {
 				trigger = { te_io_is_intel = yes }
 				te_io_si_ai_cut = yes
 			}
+			# Who hosts a joint project, while that is still open.
+			40 = {
+				trigger = { te_io_jp_site_open = yes }
+				te_io_jp_ai_bid = yes
+			}
 			# A shared agency's next mission.
 			10 = {
 				trigger = { te_io_sa_next_open = yes }
@@ -3165,6 +3174,11 @@ te_io_ai_found = {
 		40 = {
 			trigger = { te_io_jp_ai_any = yes }
 			te_io_jp_ai_pick = yes
+		}
+		# One begun before its technology is known.
+		20 = {
+			trigger = { te_io_jp_ai_early = yes }
+			te_io_jp_ai_pick_early = yes
 		}
 		40 = {
 			trigger = { te_io_si_ai_would = yes }

@@ -768,9 +768,22 @@ te_io_why_joint = {
 		else_if = {
 			limit = {
 				te_io_outsider = yes
-				scope:te_io_o = { te_io_jp_done = yes }
+				scope:te_io_o = {
+					OR = {
+						te_io_jp_done = yes
+						te_io_jp_full = yes
+					}
+				}
 			}
 			add = -85
+		}
+		# The research on the way.
+		if = {
+			limit = {
+				te_io_jp_learns = yes
+				scope:te_io_o = { te_io_jp_full = no }
+			}
+			add = 15
 		}
 		if = {
 			limit = {
@@ -1813,6 +1826,7 @@ te_io_op_need = {
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 11 }
 		add = te_io_sa_view
+		add = te_io_jp_view
 	}
 	# An applicant to shared intelligence is worth what its agency knows.
 	else_if = {

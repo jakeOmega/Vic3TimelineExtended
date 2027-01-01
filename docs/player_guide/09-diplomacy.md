@@ -1136,8 +1136,8 @@ work is built once in the world, and its organization is for anyone.
 | Panama Canal | Civilizing Mission | Panama | +10% trade capacity |
 | Channel Tunnel | Globalization | Home Counties | +10% trade advantage |
 | International Space Station | Satellite Communications | The founder's capital | +0.3 Space Race progress a month |
-| Large Hadron Collider | World Wide Web | The founder's capital | +10% innovation |
-| ITER Fusion Reactor | Fusion Power | The founder's capital | +5% innovation |
+| Large Hadron Collider | World Wide Web | The host's state with the most universities | +10% innovation |
+| ITER Fusion Reactor | Fusion Power | The host's state with the most nuclear plants | +5% innovation |
 
 Each also gives 2% prestige. The host is the country that holds the land: all of
 Sinai, Panama or the Home Counties, or for a canal a treaty port there. Work
@@ -1153,6 +1153,17 @@ pay more and you have up to 150%. A country that joins later gets nothing.
 The host keeps the building, but the members have their rewards only while it is
 a member. A host that walks out loses 50 relations with each of them and gains
 10 infamy.
+
+**The collider and the reactor can begin early**, once you have every technology
+that leads to theirs: Fiber Optics and Computer Networks for the collider,
+Directed Energy Defenses for the reactor. A member without the technology then
+gains 2.5% of its research at each quarter of the bill for paying its share,
+10% in all and 15% at most. Paid in full, the work waits at no cost until its
+host has the technology.
+
+The founder hosts these two unless the members vote for another that asks,
+which each can do once, before a quarter of the bill is paid. The host pays
+double its share.
 
 With the International Organizations rule on, the four wonders in the table can
 only be built this way. The canals can still be built through their own

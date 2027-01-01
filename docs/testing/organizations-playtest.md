@@ -172,3 +172,5 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     `te_io_sap_<m>`). Progress back at 0: its entry opened after the copy was given, so give it again in `te_io_sa_count`.
 70. A member with a program of its own joins: the program is gone, its milestones' entries close with no report of a lost program, and no event of failure comes.
 71. A milestone: the members' parts of its reward (`te_io_saq_<m>`) add up to 1, and each has its modifier once, also a year later and after a revolution in one of them.
+72. A joint project begun early (2027-01-01), an AI game past Directed Energy Defenses, or the 2026 start once it has ITER: `debug.log` has `project_research` with quarters 1 to 4, and the members'
+    Fusion Power research jumps by about 2.5% each time. `project_done` comes only after the host has the technology, and a fully paid project is not given up after ten years.
