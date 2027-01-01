@@ -28,6 +28,10 @@ FLOOR = ["=", {
     "limit": ["=", {"has_variable": ["=", "te_ai_army_floor"]}],
     "min": ["=", "var:te_ai_army_floor"],
 }]
+HOLD = ["=", {
+    "limit": ["=", {"has_variable": ["=", "te_ai_army_hold"], "is_at_war": ["=", "yes"]}],
+    "min": ["=", "te_ai_army_hold_wish"],
+}]
 CEILING = ["=", {
     "limit": ["=", {"has_variable": ["=", "te_ai_army_ceiling"]}],
     "max": ["=", "var:te_ai_army_ceiling"],
@@ -49,6 +53,7 @@ class AiArmySizeTest(unittest.TestCase):
         value = ours()[NAME]
         self.assertEqual(value[1]["if"].pop(), CAP, "the cap is the last `if`")
         self.assertEqual(value[1]["if"].pop(), CEILING, "a script's own ceiling comes before it")
+        self.assertEqual(value[1]["if"].pop(), HOLD, "an invaded country's barracks before that")
         self.assertEqual(value[1]["if"].pop(), FLOOR, "and a script's own floor before that")
         vanilla = json.loads((ROOT / "vanilla_parsed/common/script_values.json").read_text(encoding="utf-8"))
         self.assertEqual(value, vanilla[NAME], "vanilla's value changed: restate it")
@@ -67,6 +72,46 @@ class AiArmySizeTest(unittest.TestCase):
         holders = [p.name for p in SCRIPT_VALUES.glob("*.txt")
                    if re.search(rf"^(?:\w+:)?{NAME}\s*=", p.read_text(encoding="utf-8-sig"), re.M)]
         self.assertEqual(holders, [OURS.name])
+
+
+
+class InvadedArmyTest(unittest.TestCase):
+    """An AI fighting on its own soil keeps its barracks (docs/systems/mod_systems/ai.md, "An Invaded AI's Army")."""
+
+    def setUp(self):
+        self.ai = json.loads((ROOT / "vanilla_parsed/defines.json").read_text(encoding="utf-8"))["NAI"]
+        self.values = (SCRIPT_VALUES / "te_ai_army_hold_values.txt").read_text(encoding="utf-8-sig")
+        self.hooks = (ROOT / "common/on_actions/te_ai_army_hold_on_actions.txt").read_text(encoding="utf-8-sig")
+
+    def block(self, text, name):
+        return re.search(rf"(?ms)^{name} = \{{\n(.*?)^\}}", text)[1]
+
+    def multiplier(self, name):
+        return float(re.search(r"multiply = ([\d.]+)", self.block(self.values, name))[1])
+
+    def test_half_the_wish_is_the_barracks_it_keeps(self):
+        half = float(self.ai["MONEY_SPENDING_MILITARY_CRITICAL_THRESHOLD"])
+        self.assertGreaterEqual(half * self.multiplier("te_ai_army_hold_wish"), 1)
+
+    def test_the_doubled_wish_covers_every_cut_and_no_building(self):
+        # a surplus s of income is an income of 1 / (1 - s) times expenses
+        line = 1 / (1 - self.multiplier("te_ai_army_tight_line"))
+        self.assertGreater(line, float(self.ai["MONEY_SPENDING_MAX_RATIO_TO_REMOVE_SHOULD_HAVE"]))
+        self.assertLess(line, float(self.ai["MONEY_SPENDING_MIN_RATIO_TO_ADD_SHOULD_HAVE"]))
+
+    def test_bankruptcy_ends_it_until_peace(self):
+        default = self.block(self.hooks, "te_ai_army_hold_default")
+        self.assertIn("remove_variable = te_ai_army_hold\n", default)
+        self.assertIn("set_variable = te_ai_army_hold_lapsed", default)
+        monthly = self.block(self.hooks, "te_ai_army_hold_monthly")
+        begins = monthly[monthly.rindex("else_if"):]
+        for gate in ("is_ai = yes", "in_default = no", "NOT = { has_variable = te_ai_army_hold_lapsed }", "te_ai_army_on_soil = yes"):
+            self.assertIn(gate, begins)
+
+    def test_whoever_started_the_war_gets_nothing(self):
+        triggers = (ROOT / "common/scripted_triggers/te_modern_war_triggers.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("\t\tte_mw_did_not_start = yes\n\t\tOR = {", self.block(triggers, "te_ai_army_on_soil"))
+        self.assertIn("\tte_mw_did_not_start = yes\n", self.block(triggers, "te_mw_defends_home"))
 
 
 if __name__ == "__main__":
