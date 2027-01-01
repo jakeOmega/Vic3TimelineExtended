@@ -185,7 +185,8 @@ def gather_paths(accept_all: bool) -> dict[str, str]:
     else:
         info("Non-WSL platform — autodetection limited; you'll be prompted for most paths.")
 
-    resolved: dict[str, str] = {}
+    # What this script does not ask about (`game_qa_backup_path`, `game_qa_patient_looks`) is kept as it is.
+    resolved: dict[str, str] = {k: v for k, v in existing.items() if k not in {spec[0] for spec in PATH_SPECS}}
     for key, label, env_var, optional, validator in PATH_SPECS:
         # Prefer existing config; else env var; else autodetected.
         default = (

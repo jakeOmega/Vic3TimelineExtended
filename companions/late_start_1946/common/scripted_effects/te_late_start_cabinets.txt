@@ -71,6 +71,132 @@ te_late_start_join_party = {
 	}
 }
 
+# Any scope, ten days in, once the groups have joined their parties, and again on January 28 for a country that had to wait: a
+# one-party state's only legal party is the one its ruler's group is in. The law names it as it is activated, but history activates
+# laws before there are rulers. In the game of December 31, 2026 the Soviet Union still had a legal Agrarian Party in 1965
+te_late_start_only_party = {
+	every_country = {
+		limit = {
+			has_law_or_variant = law_type:law_single_party_state
+			NOT = { has_variable = te_late_start_party_named }
+			te_late_start_bans_other_parties = yes
+			ruler ?= { interest_group ?= { has_party = yes } }
+		}
+		te_late_start_name_only_party = yes
+	}
+}
+
+# Country scope, a one-party state whose ruler's group is in a party: that party becomes the only legal one
+te_late_start_name_only_party = {
+	set_only_legal_party_from_ig = ruler.interest_group
+	set_variable = te_late_start_party_named
+	ruler.interest_group = {
+		debug_log = "TE_LATE_START only party taken from: [THIS.GetInterestGroup.GetCountry.GetTagName] [THIS.GetInterestGroup.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Any scope, monthly, once a country: a one-party state with a second party never had its only party named. That is every one in a campaign begun before
+# January 2, 2027 (Jake's China had two Kuomintangs and the Democratic League), and a country that was founded with the law before it had a
+# ruler. Groups that lose their party keep their seats: a player decides who governs, and te_late_start_hold_party sees to the AI's
+te_late_start_end_second_parties = {
+	every_country = {
+		limit = {
+			NOT = { has_variable = te_late_start_party_named }
+			te_late_start_has_second_party = yes
+		}
+		te_late_start_name_only_party = yes
+		post_notification = te_ls_note_one_party
+	}
+}
+
+# Country scope: the AI's ruling party is held in office in the Communist one-party states until 1966. Not a player's, and not once the
+# law, the party or the country goes. China and the Dominican Republic stay free to open up: their parties held on in game S without this,
+# and China's AI gave up the law in 1948, 1952 and 1954 in games U, T and Q
+te_late_start_hold_party = {
+	if = {
+		limit = {
+			is_player = no
+			te_late_start_party_state = yes
+			ruler ?= {
+				interest_group ?= {
+					has_party = yes
+					is_insurrectionary = no
+				}
+			}
+		}
+		# It went some other way, such as a petition or an event: the lock opens, the party comes back whole, and the rest go
+		if = {
+			limit = { ruler.interest_group = { is_in_government = no } }
+			if = {
+				limit = { has_modifier = te_late_start_party_governs }
+				remove_modifier = te_late_start_party_governs
+			}
+			ruler.interest_group = {
+				save_scope_as = te_late_start_ruling_group
+				add_ruling_interest_group = yes
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					NOT = { this = scope:te_late_start_ruling_group }
+					NOT = { party ?= { has_party_member = scope:te_late_start_ruling_group } }
+				}
+				remove_ruling_interest_group = yes
+			}
+			debug_log = "TE_LATE_START ruling party put back in government: [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		if = {
+			limit = { NOT = { has_modifier = te_late_start_party_governs } }
+			add_modifier = { name = te_late_start_party_governs }
+		}
+	}
+	else_if = {
+		limit = { has_modifier = te_late_start_party_governs }
+		remove_modifier = te_late_start_party_governs
+		debug_log = "TE_LATE_START ruling party no longer held in government: [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Any scope, monthly and on January 11. The AI drops groups that its strategy is against, the ruler's too. In the game of
+# December 31, 2026 the Soviet one, on the confrontation agenda, put the petty bourgeoisie alone in office between April and
+# July 1949, under Stalin. Only states whose party our script named, those of 1946 above all: they alone have the variable
+te_late_start_hold_parties = {
+	every_country = {
+		limit = { has_variable = te_late_start_party_named }
+		te_late_start_hold_party = yes
+	}
+}
+
+# Any scope, on January 28: self-check late_start_one_party. No trigger reads which party is legal, so it looks for a group that is
+# in another party than the ruler's
+te_late_start_check_one_party = {
+	every_country = {
+		limit = { te_late_start_has_second_party = yes }
+		save_scope_as = te_late_start_two_parties
+		debug_log = "TE_LATE_START one-party state with a second party: [THIS.GetCountry.GetTagName]"
+	}
+	every_country = {
+		limit = {
+			has_law_or_variant = law_type:law_single_party_state
+			NOT = { ruler ?= { interest_group ?= { has_party = yes } } }
+		}
+		debug_log = "TE_LATE_START one-party state whose ruler has no party: [THIS.GetCountry.GetTagName]"
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:te_late_start_two_parties }
+			c:RUS ?= {
+				has_law_or_variant = law_type:law_single_party_state
+				ruler ?= { interest_group ?= { has_party = yes } }
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_one_party the Soviet Union and the other one-party states have no second party"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_one_party a one-party state has a second party, or the Soviet ruler has none: the lines above name it"
+	}
+}
+
 # Any scope, on January 28: self-check late_start_parties
 te_late_start_check_parties = {
 	if = {
@@ -99,20 +225,29 @@ te_late_start_check_parties = {
 	}
 }
 
-# Any scope, on January 28: self-check late_start_cabinets
+# Any scope, on January 28: self-check late_start_cabinets. The rural folk may govern too, but only in the party of the cabinet: the
+# engine draws groups without a party into the only legal one, and a party governs whole
 te_late_start_check_cabinets = {
 	c:RUS ?= {
 		if = {
 			limit = { is_player = no }
 			if = {
 				limit = {
-					ig:ig_trade_unions ?= { is_in_government = yes }
-					ig:ig_rural_folk ?= { is_in_government = no }
+					ig:ig_trade_unions ?= {
+						is_in_government = yes
+						save_temporary_scope_as = te_late_start_soviet_unions
+					}
+					ig:ig_armed_forces ?= { is_in_government = yes }
+					ig:ig_intelligentsia ?= { is_in_government = yes }
+					OR = {
+						ig:ig_rural_folk ?= { is_in_government = no }
+						ig:ig_rural_folk ?= { party ?= { has_party_member = scope:te_late_start_soviet_unions } }
+					}
 				}
 				debug_log = "TE_SELF_CHECK OK late_start_cabinets the Soviet cabinet of 1946 governs"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN late_start_cabinets the Soviet Union is not governed by the cabinet of data/nations (trade unions, armed forces, intelligentsia)"
+				debug_log = "TE_SELF_CHECK BROKEN late_start_cabinets the Soviet Union is not governed by the cabinet of data/nations (trade unions, armed forces, intelligentsia), or the rural folk govern outside its party"
 			}
 		}
 	}

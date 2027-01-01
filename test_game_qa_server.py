@@ -29,7 +29,7 @@ from game_qa import client, crash_reporter, fakes, gate, overlay, profiling, ser
 from game_qa import fixture as fixture_mod
 from game_qa.console import ConsoleError, Reply
 from game_qa.dap import DebuggerError
-from game_qa.helper import HelperError
+from game_qa.helper import Desk, HelperError
 from game_qa.logtail import Pending
 
 REPO = Path(__file__).resolve().parent
@@ -65,7 +65,7 @@ class FakeSession:
 
     def start(self, permission, as_tag=None, setups=None, save=None, playset="mod_only", owner_confirmed_busy=False,
               switch_rules=None, game_args=None, add_mods=None, fixture_date=None, unresponsive_s=None, gui_from=None,
-              tick_settle_s=None, slow_load=None):
+              tick_settle_s=None, slow_load=None, wake_screen=False):
         self._call("start", permission, as_tag, setups, save, playset, owner_confirmed_busy)
         self.gui_from = gui_from
         self.switch_rules = switch_rules
@@ -1166,6 +1166,24 @@ class FixtureVerbTest(ServerTestCase):
                 self.assertEqual(self.run_cli("start", "--permission", PERMISSION, *argv)[1], 0)
                 self.assertEqual(start.call_args.args[1].get("slow_load"), expected)
                 self.assertEqual(start.call_args.kwargs["timeout"], client.START_TIMEOUT_S + extra)
+
+    def test_start_passes_wake_screen_on_only_when_asked(self):
+        for argv, expected in (((), None), (("--wake-screen",), True)):
+            with self.subTest(argv=argv), mock.patch.object(client, "start_session", return_value=({}, 0)) as start:
+                self.assertEqual(self.run_cli("start", "--permission", PERMISSION, *argv)[1], 0)
+                self.assertEqual(start.call_args.args[1].get("wake_screen"), expected)
+        self.assertIn("wake_screen", server.START_ARGS)
+
+    def test_wake_screen_needs_no_session_and_says_whether_the_screen_is_free(self):
+        for desk, expected in ((Desk("victoria3.exe", False, "Default", True), ({"woke": True}, 0)),
+                               (Desk(None, False, None), ({"refused": "screen_away"}, 2))):
+            with self.subTest(desk=desk), mock.patch.object(client, "ProcessHelper") as made:
+                made.return_value.desk.return_value = desk
+                reply, code = self.run_cli("wake-screen")
+                self.assertEqual(code, expected[1])
+                self.assertLessEqual(expected[0].items(), reply.items())
+                made.return_value.desk.assert_called_once_with(wake=True)
+                made.return_value.close.assert_called_once_with()
 
     def test_start_passes_the_gui_checkout_on_as_an_absolute_path(self):
         for argv, expected in (((), None), (("--gui-from", "."), os.path.abspath("."))):

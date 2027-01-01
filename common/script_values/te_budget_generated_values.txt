@@ -811,6 +811,10 @@ te_budget_income_tax_code = {
 	value = scope:tax_code
 }
 
+te_budget_income_organizations = {
+	value = scope:organizations
+}
+
 te_budget_income_space_agency = {
 	value = scope:space_agency
 }
@@ -829,6 +833,7 @@ te_budget_income_additional = {
 	subtract = te_budget_income_reserve
 	subtract = te_budget_income_war_tax
 	subtract = te_budget_income_tax_code
+	subtract = te_budget_income_organizations
 	subtract = te_budget_income_space_agency
 	subtract = te_budget_income_colony_exports
 	subtract = te_budget_income_pension_reform
@@ -849,6 +854,7 @@ te_budget_income_other = {
 	subtract = te_budget_income_reserve
 	subtract = te_budget_income_war_tax
 	subtract = te_budget_income_tax_code
+	subtract = te_budget_income_organizations
 	subtract = te_budget_income_space_agency
 	subtract = te_budget_income_colony_exports
 	subtract = te_budget_income_pension_reform
@@ -1560,6 +1566,47 @@ te_budget_income_tax_code_share = {
 	max = 1
 }
 
+te_budget_income_organizations_positive = {
+	value = scope:row_organizations
+	min = 0
+}
+
+te_budget_income_organizations_active = {
+	value = 0
+	if = { limit = { NOT = { scope:row_organizations = 0 } } value = 1 }
+}
+
+te_budget_income_organizations_subtree_rows = {
+	value = te_budget_income_organizations_active
+}
+
+te_budget_income_organizations_visible = {
+	value = te_budget_income_organizations_active
+}
+
+te_budget_income_organizations_cached_amount = {
+	value = scope:row_organizations
+}
+
+te_budget_income_organizations_in_slot = {
+	value = 0
+	if = {
+		limit = { scope:active_organizations > 0 scope:rank_organizations >= scope:row_slot scope:row_slot >= scope:rank_organizations }
+		value = 1
+	}
+}
+
+te_budget_income_organizations_slice = {
+	value = scope:positive_income_organizations
+}
+
+te_budget_income_organizations_share = {
+	value = scope:positive_income_organizations
+	divide = { value = scope:positive_total min = 0.001 }
+	min = 0
+	max = 1
+}
+
 te_budget_income_space_agency_positive = {
 	value = scope:row_space_agency
 	min = 0
@@ -1774,6 +1821,7 @@ te_budget_income_positive_total = {
 	add = te_budget_income_un_positive
 	add = te_budget_income_reserve_positive
 	add = te_budget_income_tax_code_positive
+	add = te_budget_income_organizations_positive
 	add = te_budget_income_space_agency_positive
 	add = te_budget_income_colony_exports_positive
 	add = te_budget_income_pension_reform_positive
@@ -1793,6 +1841,7 @@ te_budget_income_taxes_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_taxes } add = scope:subtree_organizations }
 	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
@@ -1811,6 +1860,7 @@ te_budget_income_income_tax_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_taxes } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
@@ -1835,6 +1885,7 @@ te_budget_income_poll_tax_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_taxes } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
@@ -1859,6 +1910,7 @@ te_budget_income_consumption_tax_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_taxes } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
@@ -1883,6 +1935,7 @@ te_budget_income_dividends_tax_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_taxes } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
@@ -1907,6 +1960,7 @@ te_budget_income_tariffs_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_taxes } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
@@ -1931,6 +1985,7 @@ te_budget_income_war_tax_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_taxes } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_taxes } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_taxes } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_taxes } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_taxes } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_taxes } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_taxes } add = scope:subtree_pension_reform }
@@ -1952,6 +2007,7 @@ te_budget_income_diplomacy_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_diplomacy } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_diplomacy } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_diplomacy } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_diplomacy } add = scope:subtree_organizations }
 	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_diplomacy } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_diplomacy } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_diplomacy } add = scope:subtree_pension_reform }
@@ -1970,6 +2026,7 @@ te_budget_income_pacts_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_diplomacy } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_diplomacy } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_diplomacy } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_diplomacy } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_diplomacy } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_diplomacy } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_diplomacy } add = scope:subtree_pension_reform }
@@ -1990,6 +2047,7 @@ te_budget_income_treaties_display_rank = {
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_diplomacy } add = scope:subtree_un }
 		if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_diplomacy } add = scope:subtree_reserve }
 		if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_diplomacy } add = scope:subtree_tax_code }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_diplomacy } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_diplomacy } add = scope:subtree_space_agency }
 		if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_diplomacy } add = scope:subtree_colony_exports }
 		if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_diplomacy } add = scope:subtree_pension_reform }
@@ -2007,6 +2065,7 @@ te_budget_income_minting_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_minting } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_minting } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_minting } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_minting } add = scope:subtree_organizations }
 	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_minting } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_minting } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_minting } add = scope:subtree_pension_reform }
@@ -2022,6 +2081,7 @@ te_budget_income_government_dividends_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_government_dividends } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_government_dividends } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_government_dividends } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_government_dividends } add = scope:subtree_organizations }
 	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_government_dividends } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_government_dividends } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_government_dividends } add = scope:subtree_pension_reform }
@@ -2037,6 +2097,7 @@ te_budget_income_un_display_rank = {
 	if = { limit = { scope:subtree_government_dividends > 0 scope:row_government_dividends >= scope:row_un } add = scope:subtree_government_dividends }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve > scope:row_un } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_un } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_un } add = scope:subtree_organizations }
 	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_un } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_un } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_un } add = scope:subtree_pension_reform }
@@ -2052,6 +2113,7 @@ te_budget_income_reserve_display_rank = {
 	if = { limit = { scope:subtree_government_dividends > 0 scope:row_government_dividends >= scope:row_reserve } add = scope:subtree_government_dividends }
 	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_reserve } add = scope:subtree_un }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code > scope:row_reserve } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_reserve } add = scope:subtree_organizations }
 	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_reserve } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_reserve } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_reserve } add = scope:subtree_pension_reform }
@@ -2067,11 +2129,28 @@ te_budget_income_tax_code_display_rank = {
 	if = { limit = { scope:subtree_government_dividends > 0 scope:row_government_dividends >= scope:row_tax_code } add = scope:subtree_government_dividends }
 	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_tax_code } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve >= scope:row_tax_code } add = scope:subtree_reserve }
+	if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_tax_code } add = scope:subtree_organizations }
 	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_tax_code } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_tax_code } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_tax_code } add = scope:subtree_pension_reform }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_tax_code } add = scope:subtree_additional }
 	if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_tax_code } add = scope:subtree_other }
+}
+
+te_budget_income_organizations_display_rank = {
+	value = 0
+	if = { limit = { scope:subtree_taxes > 0 scope:row_taxes >= scope:row_organizations } add = scope:subtree_taxes }
+	if = { limit = { scope:subtree_diplomacy > 0 scope:row_diplomacy >= scope:row_organizations } add = scope:subtree_diplomacy }
+	if = { limit = { scope:subtree_minting > 0 scope:row_minting >= scope:row_organizations } add = scope:subtree_minting }
+	if = { limit = { scope:subtree_government_dividends > 0 scope:row_government_dividends >= scope:row_organizations } add = scope:subtree_government_dividends }
+	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_organizations } add = scope:subtree_un }
+	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve >= scope:row_organizations } add = scope:subtree_reserve }
+	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code >= scope:row_organizations } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency > scope:row_organizations } add = scope:subtree_space_agency }
+	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_organizations } add = scope:subtree_colony_exports }
+	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_organizations } add = scope:subtree_pension_reform }
+	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_organizations } add = scope:subtree_additional }
+	if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_organizations } add = scope:subtree_other }
 }
 
 te_budget_income_space_agency_display_rank = {
@@ -2083,6 +2162,7 @@ te_budget_income_space_agency_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_space_agency } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve >= scope:row_space_agency } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code >= scope:row_space_agency } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_space_agency } add = scope:subtree_organizations }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports > scope:row_space_agency } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_space_agency } add = scope:subtree_pension_reform }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_space_agency } add = scope:subtree_additional }
@@ -2098,6 +2178,7 @@ te_budget_income_colony_exports_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_colony_exports } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve >= scope:row_colony_exports } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code >= scope:row_colony_exports } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_colony_exports } add = scope:subtree_organizations }
 	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency >= scope:row_colony_exports } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform > scope:row_colony_exports } add = scope:subtree_pension_reform }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_colony_exports } add = scope:subtree_additional }
@@ -2113,6 +2194,7 @@ te_budget_income_pension_reform_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_pension_reform } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve >= scope:row_pension_reform } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code >= scope:row_pension_reform } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_pension_reform } add = scope:subtree_organizations }
 	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency >= scope:row_pension_reform } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports >= scope:row_pension_reform } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_pension_reform } add = scope:subtree_additional }
@@ -2128,6 +2210,7 @@ te_budget_income_additional_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_additional } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve >= scope:row_additional } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code >= scope:row_additional } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_additional } add = scope:subtree_organizations }
 	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency >= scope:row_additional } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports >= scope:row_additional } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform >= scope:row_additional } add = scope:subtree_pension_reform }
@@ -2143,6 +2226,7 @@ te_budget_income_other_display_rank = {
 	if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_other } add = scope:subtree_un }
 	if = { limit = { scope:subtree_reserve > 0 scope:row_reserve >= scope:row_other } add = scope:subtree_reserve }
 	if = { limit = { scope:subtree_tax_code > 0 scope:row_tax_code >= scope:row_other } add = scope:subtree_tax_code }
+	if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_other } add = scope:subtree_organizations }
 	if = { limit = { scope:subtree_space_agency > 0 scope:row_space_agency >= scope:row_other } add = scope:subtree_space_agency }
 	if = { limit = { scope:subtree_colony_exports > 0 scope:row_colony_exports >= scope:row_other } add = scope:subtree_colony_exports }
 	if = { limit = { scope:subtree_pension_reform > 0 scope:row_pension_reform >= scope:row_other } add = scope:subtree_pension_reform }
@@ -2158,6 +2242,7 @@ te_budget_income_display_count = {
 	add = scope:subtree_un
 	add = scope:subtree_reserve
 	add = scope:subtree_tax_code
+	add = scope:subtree_organizations
 	add = scope:subtree_space_agency
 	add = scope:subtree_colony_exports
 	add = scope:subtree_pension_reform
@@ -2333,7 +2418,7 @@ te_budget_income_cum_15 = {
 	add = scope:positive_income_un
 	add = scope:positive_income_reserve
 	add = scope:positive_income_tax_code
-	add = te_budget_income_space_agency_slice
+	add = te_budget_income_organizations_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -2348,8 +2433,8 @@ te_budget_income_cum_16 = {
 	add = scope:positive_income_un
 	add = scope:positive_income_reserve
 	add = scope:positive_income_tax_code
-	add = scope:positive_income_space_agency
-	add = te_budget_income_colony_exports_slice
+	add = scope:positive_income_organizations
+	add = te_budget_income_space_agency_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -2364,9 +2449,9 @@ te_budget_income_cum_17 = {
 	add = scope:positive_income_un
 	add = scope:positive_income_reserve
 	add = scope:positive_income_tax_code
+	add = scope:positive_income_organizations
 	add = scope:positive_income_space_agency
-	add = scope:positive_income_colony_exports
-	add = te_budget_income_pension_reform_slice
+	add = te_budget_income_colony_exports_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -2381,10 +2466,10 @@ te_budget_income_cum_18 = {
 	add = scope:positive_income_un
 	add = scope:positive_income_reserve
 	add = scope:positive_income_tax_code
+	add = scope:positive_income_organizations
 	add = scope:positive_income_space_agency
 	add = scope:positive_income_colony_exports
-	add = scope:positive_income_pension_reform
-	add = te_budget_income_additional_slice
+	add = te_budget_income_pension_reform_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -2399,6 +2484,26 @@ te_budget_income_cum_19 = {
 	add = scope:positive_income_un
 	add = scope:positive_income_reserve
 	add = scope:positive_income_tax_code
+	add = scope:positive_income_organizations
+	add = scope:positive_income_space_agency
+	add = scope:positive_income_colony_exports
+	add = scope:positive_income_pension_reform
+	add = te_budget_income_additional_slice
+	divide = { value = scope:positive_total min = 0.001 }
+	min = 0
+	max = 1
+}
+
+te_budget_income_cum_20 = {
+	value = 0
+	add = scope:positive_income_taxes
+	add = scope:positive_income_diplomacy
+	add = scope:positive_income_minting
+	add = scope:positive_income_government_dividends
+	add = scope:positive_income_un
+	add = scope:positive_income_reserve
+	add = scope:positive_income_tax_code
+	add = scope:positive_income_organizations
 	add = scope:positive_income_space_agency
 	add = scope:positive_income_colony_exports
 	add = scope:positive_income_pension_reform
@@ -2507,6 +2612,11 @@ te_budget_expense_culture = {
 	add = te_budget_seat_event_cost
 }
 
+te_budget_expense_organizations = {
+	value = 0
+	add = scope:organizations_0
+}
+
 te_budget_expense_colonial = {
 	value = 0
 	add = scope:colonial_0
@@ -2575,6 +2685,7 @@ te_budget_expense_additional = {
 	subtract = scope:banking_0
 	subtract = scope:covert_0
 	subtract = scope:culture_0
+	subtract = scope:organizations_0
 	subtract = scope:colonial_0
 	subtract = scope:un_0
 	subtract = scope:nuclear_0
@@ -2628,6 +2739,7 @@ te_budget_expense_other = {
 	subtract = te_budget_expense_banking
 	subtract = te_budget_expense_covert
 	subtract = te_budget_expense_culture
+	subtract = te_budget_expense_organizations
 	subtract = te_budget_expense_colonial
 	subtract = te_budget_expense_un
 	subtract = te_budget_expense_nuclear
@@ -4587,6 +4699,7 @@ te_budget_expense_programmes = {
 	add = te_budget_expense_banking
 	add = te_budget_expense_covert
 	add = te_budget_expense_culture
+	add = te_budget_expense_organizations
 	add = te_budget_expense_colonial
 	add = te_budget_expense_un
 	add = te_budget_expense_nuclear
@@ -4605,6 +4718,7 @@ te_budget_expense_programmes_positive = {
 	add = te_budget_expense_banking_positive
 	add = te_budget_expense_covert_positive
 	add = te_budget_expense_culture_positive
+	add = te_budget_expense_organizations_positive
 	add = te_budget_expense_colonial_positive
 	add = te_budget_expense_un_positive
 	add = te_budget_expense_nuclear_positive
@@ -4623,6 +4737,7 @@ te_budget_expense_programmes_active = {
 	add = te_budget_expense_banking_active
 	add = te_budget_expense_covert_active
 	add = te_budget_expense_culture_active
+	add = te_budget_expense_organizations_active
 	add = te_budget_expense_colonial_active
 	add = te_budget_expense_un_active
 	add = te_budget_expense_nuclear_active
@@ -4643,6 +4758,7 @@ te_budget_expense_programmes_subtree_rows = {
 		add = te_budget_expense_banking_subtree_rows
 		add = te_budget_expense_covert_subtree_rows
 		add = te_budget_expense_culture_subtree_rows
+		add = te_budget_expense_organizations_subtree_rows
 		add = te_budget_expense_colonial_subtree_rows
 		add = te_budget_expense_un_subtree_rows
 		add = te_budget_expense_nuclear_subtree_rows
@@ -4821,6 +4937,52 @@ te_budget_expense_culture_slice = {
 
 te_budget_expense_culture_share = {
 	value = scope:positive_expense_culture
+	divide = { value = scope:positive_total min = 0.001 }
+	min = 0
+	max = 1
+}
+
+te_budget_expense_organizations_positive = {
+	value = scope:row_organizations
+	min = 0
+}
+
+te_budget_expense_organizations_active = {
+	value = 0
+	if = { limit = { NOT = { scope:row_organizations = 0 } } value = 1 }
+}
+
+te_budget_expense_organizations_subtree_rows = {
+	value = te_budget_expense_organizations_active
+}
+
+te_budget_expense_organizations_visible = {
+	value = 0
+	if = { limit = { scope:open_programmes = 1 } value = te_budget_expense_organizations_active }
+}
+
+te_budget_expense_organizations_cached_amount = {
+	value = scope:row_organizations
+}
+
+te_budget_expense_organizations_in_slot = {
+	value = 0
+	if = {
+		limit = { scope:active_organizations > 0 scope:rank_organizations >= scope:row_slot scope:row_slot >= scope:rank_organizations }
+		value = 1
+	}
+}
+
+te_budget_expense_organizations_slice = {
+	value = 0
+	if = {
+		limit = { scope:open_programmes = 1 }
+		value = scope:positive_expense_organizations
+	}
+}
+
+te_budget_expense_organizations_share = {
+	value = scope:positive_expense_organizations
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -7282,6 +7444,7 @@ te_budget_expense_banking_display_rank = {
 		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_programmes } add = scope:subtree_other }
 		if = { limit = { scope:subtree_covert > 0 scope:row_covert > scope:row_banking } add = scope:subtree_covert }
 		if = { limit = { scope:subtree_culture > 0 scope:row_culture > scope:row_banking } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_banking } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial > scope:row_banking } add = scope:subtree_colonial }
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_banking } add = scope:subtree_un }
 		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear > scope:row_banking } add = scope:subtree_nuclear }
@@ -7316,6 +7479,7 @@ te_budget_expense_covert_display_rank = {
 		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_programmes } add = scope:subtree_other }
 		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_covert } add = scope:subtree_banking }
 		if = { limit = { scope:subtree_culture > 0 scope:row_culture > scope:row_covert } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_covert } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial > scope:row_covert } add = scope:subtree_colonial }
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_covert } add = scope:subtree_un }
 		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear > scope:row_covert } add = scope:subtree_nuclear }
@@ -7350,6 +7514,7 @@ te_budget_expense_culture_display_rank = {
 		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_programmes } add = scope:subtree_other }
 		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_culture } add = scope:subtree_banking }
 		if = { limit = { scope:subtree_covert > 0 scope:row_covert >= scope:row_culture } add = scope:subtree_covert }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations > scope:row_culture } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial > scope:row_culture } add = scope:subtree_colonial }
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_culture } add = scope:subtree_un }
 		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear > scope:row_culture } add = scope:subtree_nuclear }
@@ -7361,6 +7526,41 @@ te_budget_expense_culture_display_rank = {
 		if = { limit = { scope:subtree_climate > 0 scope:row_climate > scope:row_culture } add = scope:subtree_climate }
 		if = { limit = { scope:subtree_energy_industry > 0 scope:row_energy_industry > scope:row_culture } add = scope:subtree_energy_industry }
 		if = { limit = { scope:subtree_privileges > 0 scope:row_privileges > scope:row_culture } add = scope:subtree_privileges }
+	}
+}
+
+te_budget_expense_organizations_display_rank = {
+	value = 0
+	if = {
+		limit = { scope:open_programmes = 1 }
+		value = 1
+		if = { limit = { scope:subtree_administration_group > 0 scope:row_administration_group >= scope:row_programmes } add = scope:subtree_administration_group }
+		if = { limit = { scope:subtree_military > 0 scope:row_military >= scope:row_programmes } add = scope:subtree_military }
+		if = { limit = { scope:subtree_shipping > 0 scope:row_shipping >= scope:row_programmes } add = scope:subtree_shipping }
+		if = { limit = { scope:subtree_diplomacy > 0 scope:row_diplomacy > scope:row_programmes } add = scope:subtree_diplomacy }
+		if = { limit = { scope:subtree_civil > 0 scope:row_civil > scope:row_programmes } add = scope:subtree_civil }
+		if = { limit = { scope:subtree_construction > 0 scope:row_construction > scope:row_programmes } add = scope:subtree_construction }
+		if = { limit = { scope:subtree_welfare > 0 scope:row_welfare > scope:row_programmes } add = scope:subtree_welfare }
+		if = { limit = { scope:subtree_subsidies > 0 scope:row_subsidies > scope:row_programmes } add = scope:subtree_subsidies }
+		if = { limit = { scope:subtree_subventions > 0 scope:row_subventions > scope:row_programmes } add = scope:subtree_subventions }
+		if = { limit = { scope:subtree_government_losses > 0 scope:row_government_losses > scope:row_programmes } add = scope:subtree_government_losses }
+		if = { limit = { scope:subtree_interest > 0 scope:row_interest > scope:row_programmes } add = scope:subtree_interest }
+		if = { limit = { scope:subtree_additional > 0 scope:row_additional > scope:row_programmes } add = scope:subtree_additional }
+		if = { limit = { scope:subtree_other > 0 scope:row_other > scope:row_programmes } add = scope:subtree_other }
+		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_organizations } add = scope:subtree_banking }
+		if = { limit = { scope:subtree_covert > 0 scope:row_covert >= scope:row_organizations } add = scope:subtree_covert }
+		if = { limit = { scope:subtree_culture > 0 scope:row_culture >= scope:row_organizations } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial > scope:row_organizations } add = scope:subtree_colonial }
+		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_organizations } add = scope:subtree_un }
+		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear > scope:row_organizations } add = scope:subtree_nuclear }
+		if = { limit = { scope:subtree_nuclear_taboo > 0 scope:row_nuclear_taboo > scope:row_organizations } add = scope:subtree_nuclear_taboo }
+		if = { limit = { scope:subtree_space > 0 scope:row_space > scope:row_organizations } add = scope:subtree_space }
+		if = { limit = { scope:subtree_drugs > 0 scope:row_drugs > scope:row_organizations } add = scope:subtree_drugs }
+		if = { limit = { scope:subtree_family > 0 scope:row_family > scope:row_organizations } add = scope:subtree_family }
+		if = { limit = { scope:subtree_pensions > 0 scope:row_pensions > scope:row_organizations } add = scope:subtree_pensions }
+		if = { limit = { scope:subtree_climate > 0 scope:row_climate > scope:row_organizations } add = scope:subtree_climate }
+		if = { limit = { scope:subtree_energy_industry > 0 scope:row_energy_industry > scope:row_organizations } add = scope:subtree_energy_industry }
+		if = { limit = { scope:subtree_privileges > 0 scope:row_privileges > scope:row_organizations } add = scope:subtree_privileges }
 	}
 }
 
@@ -7385,6 +7585,7 @@ te_budget_expense_colonial_display_rank = {
 		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_colonial } add = scope:subtree_banking }
 		if = { limit = { scope:subtree_covert > 0 scope:row_covert >= scope:row_colonial } add = scope:subtree_covert }
 		if = { limit = { scope:subtree_culture > 0 scope:row_culture >= scope:row_colonial } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_colonial } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_un > 0 scope:row_un > scope:row_colonial } add = scope:subtree_un }
 		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear > scope:row_colonial } add = scope:subtree_nuclear }
 		if = { limit = { scope:subtree_nuclear_taboo > 0 scope:row_nuclear_taboo > scope:row_colonial } add = scope:subtree_nuclear_taboo }
@@ -7419,6 +7620,7 @@ te_budget_expense_un_display_rank = {
 		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_un } add = scope:subtree_banking }
 		if = { limit = { scope:subtree_covert > 0 scope:row_covert >= scope:row_un } add = scope:subtree_covert }
 		if = { limit = { scope:subtree_culture > 0 scope:row_culture >= scope:row_un } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_un } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial >= scope:row_un } add = scope:subtree_colonial }
 		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear > scope:row_un } add = scope:subtree_nuclear }
 		if = { limit = { scope:subtree_nuclear_taboo > 0 scope:row_nuclear_taboo > scope:row_un } add = scope:subtree_nuclear_taboo }
@@ -7453,6 +7655,7 @@ te_budget_expense_nuclear_display_rank = {
 		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_nuclear } add = scope:subtree_banking }
 		if = { limit = { scope:subtree_covert > 0 scope:row_covert >= scope:row_nuclear } add = scope:subtree_covert }
 		if = { limit = { scope:subtree_culture > 0 scope:row_culture >= scope:row_nuclear } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_nuclear } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial >= scope:row_nuclear } add = scope:subtree_colonial }
 		if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_nuclear } add = scope:subtree_un }
 		if = { limit = { scope:subtree_nuclear_taboo > 0 scope:row_nuclear_taboo > scope:row_nuclear } add = scope:subtree_nuclear_taboo }
@@ -7487,6 +7690,7 @@ te_budget_expense_nuclear_taboo_display_rank = {
 		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_nuclear_taboo } add = scope:subtree_banking }
 		if = { limit = { scope:subtree_covert > 0 scope:row_covert >= scope:row_nuclear_taboo } add = scope:subtree_covert }
 		if = { limit = { scope:subtree_culture > 0 scope:row_culture >= scope:row_nuclear_taboo } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_nuclear_taboo } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial >= scope:row_nuclear_taboo } add = scope:subtree_colonial }
 		if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_nuclear_taboo } add = scope:subtree_un }
 		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear >= scope:row_nuclear_taboo } add = scope:subtree_nuclear }
@@ -7521,6 +7725,7 @@ te_budget_expense_space_display_rank = {
 		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_space } add = scope:subtree_banking }
 		if = { limit = { scope:subtree_covert > 0 scope:row_covert >= scope:row_space } add = scope:subtree_covert }
 		if = { limit = { scope:subtree_culture > 0 scope:row_culture >= scope:row_space } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_space } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial >= scope:row_space } add = scope:subtree_colonial }
 		if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_space } add = scope:subtree_un }
 		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear >= scope:row_space } add = scope:subtree_nuclear }
@@ -7555,6 +7760,7 @@ te_budget_expense_drugs_display_rank = {
 		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_drugs } add = scope:subtree_banking }
 		if = { limit = { scope:subtree_covert > 0 scope:row_covert >= scope:row_drugs } add = scope:subtree_covert }
 		if = { limit = { scope:subtree_culture > 0 scope:row_culture >= scope:row_drugs } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_drugs } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial >= scope:row_drugs } add = scope:subtree_colonial }
 		if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_drugs } add = scope:subtree_un }
 		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear >= scope:row_drugs } add = scope:subtree_nuclear }
@@ -7589,6 +7795,7 @@ te_budget_expense_family_display_rank = {
 		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_family } add = scope:subtree_banking }
 		if = { limit = { scope:subtree_covert > 0 scope:row_covert >= scope:row_family } add = scope:subtree_covert }
 		if = { limit = { scope:subtree_culture > 0 scope:row_culture >= scope:row_family } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_family } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial >= scope:row_family } add = scope:subtree_colonial }
 		if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_family } add = scope:subtree_un }
 		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear >= scope:row_family } add = scope:subtree_nuclear }
@@ -7623,6 +7830,7 @@ te_budget_expense_pensions_display_rank = {
 		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_pensions } add = scope:subtree_banking }
 		if = { limit = { scope:subtree_covert > 0 scope:row_covert >= scope:row_pensions } add = scope:subtree_covert }
 		if = { limit = { scope:subtree_culture > 0 scope:row_culture >= scope:row_pensions } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_pensions } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial >= scope:row_pensions } add = scope:subtree_colonial }
 		if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_pensions } add = scope:subtree_un }
 		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear >= scope:row_pensions } add = scope:subtree_nuclear }
@@ -7657,6 +7865,7 @@ te_budget_expense_climate_display_rank = {
 		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_climate } add = scope:subtree_banking }
 		if = { limit = { scope:subtree_covert > 0 scope:row_covert >= scope:row_climate } add = scope:subtree_covert }
 		if = { limit = { scope:subtree_culture > 0 scope:row_culture >= scope:row_climate } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_climate } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial >= scope:row_climate } add = scope:subtree_colonial }
 		if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_climate } add = scope:subtree_un }
 		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear >= scope:row_climate } add = scope:subtree_nuclear }
@@ -7691,6 +7900,7 @@ te_budget_expense_energy_industry_display_rank = {
 		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_energy_industry } add = scope:subtree_banking }
 		if = { limit = { scope:subtree_covert > 0 scope:row_covert >= scope:row_energy_industry } add = scope:subtree_covert }
 		if = { limit = { scope:subtree_culture > 0 scope:row_culture >= scope:row_energy_industry } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_energy_industry } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial >= scope:row_energy_industry } add = scope:subtree_colonial }
 		if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_energy_industry } add = scope:subtree_un }
 		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear >= scope:row_energy_industry } add = scope:subtree_nuclear }
@@ -7725,6 +7935,7 @@ te_budget_expense_privileges_display_rank = {
 		if = { limit = { scope:subtree_banking > 0 scope:row_banking >= scope:row_privileges } add = scope:subtree_banking }
 		if = { limit = { scope:subtree_covert > 0 scope:row_covert >= scope:row_privileges } add = scope:subtree_covert }
 		if = { limit = { scope:subtree_culture > 0 scope:row_culture >= scope:row_privileges } add = scope:subtree_culture }
+		if = { limit = { scope:subtree_organizations > 0 scope:row_organizations >= scope:row_privileges } add = scope:subtree_organizations }
 		if = { limit = { scope:subtree_colonial > 0 scope:row_colonial >= scope:row_privileges } add = scope:subtree_colonial }
 		if = { limit = { scope:subtree_un > 0 scope:row_un >= scope:row_privileges } add = scope:subtree_un }
 		if = { limit = { scope:subtree_nuclear > 0 scope:row_nuclear >= scope:row_privileges } add = scope:subtree_nuclear }
@@ -8635,7 +8846,7 @@ te_budget_expense_cum_42 = {
 	add = scope:positive_expense_banking
 	add = scope:positive_expense_covert
 	add = scope:positive_expense_culture
-	add = te_budget_expense_colonial_slice
+	add = te_budget_expense_organizations_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -8649,8 +8860,8 @@ te_budget_expense_cum_43 = {
 	add = scope:positive_expense_banking
 	add = scope:positive_expense_covert
 	add = scope:positive_expense_culture
-	add = scope:positive_expense_colonial
-	add = te_budget_expense_un_slice
+	add = scope:positive_expense_organizations
+	add = te_budget_expense_colonial_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -8664,9 +8875,9 @@ te_budget_expense_cum_44 = {
 	add = scope:positive_expense_banking
 	add = scope:positive_expense_covert
 	add = scope:positive_expense_culture
+	add = scope:positive_expense_organizations
 	add = scope:positive_expense_colonial
-	add = scope:positive_expense_un
-	add = te_budget_expense_nuclear_slice
+	add = te_budget_expense_un_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -8680,10 +8891,10 @@ te_budget_expense_cum_45 = {
 	add = scope:positive_expense_banking
 	add = scope:positive_expense_covert
 	add = scope:positive_expense_culture
+	add = scope:positive_expense_organizations
 	add = scope:positive_expense_colonial
 	add = scope:positive_expense_un
-	add = scope:positive_expense_nuclear
-	add = te_budget_expense_nuclear_taboo_slice
+	add = te_budget_expense_nuclear_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -8697,11 +8908,11 @@ te_budget_expense_cum_46 = {
 	add = scope:positive_expense_banking
 	add = scope:positive_expense_covert
 	add = scope:positive_expense_culture
+	add = scope:positive_expense_organizations
 	add = scope:positive_expense_colonial
 	add = scope:positive_expense_un
 	add = scope:positive_expense_nuclear
-	add = scope:positive_expense_nuclear_taboo
-	add = te_budget_expense_space_slice
+	add = te_budget_expense_nuclear_taboo_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -8715,12 +8926,12 @@ te_budget_expense_cum_47 = {
 	add = scope:positive_expense_banking
 	add = scope:positive_expense_covert
 	add = scope:positive_expense_culture
+	add = scope:positive_expense_organizations
 	add = scope:positive_expense_colonial
 	add = scope:positive_expense_un
 	add = scope:positive_expense_nuclear
 	add = scope:positive_expense_nuclear_taboo
-	add = scope:positive_expense_space
-	add = te_budget_expense_drugs_slice
+	add = te_budget_expense_space_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -8734,13 +8945,13 @@ te_budget_expense_cum_48 = {
 	add = scope:positive_expense_banking
 	add = scope:positive_expense_covert
 	add = scope:positive_expense_culture
+	add = scope:positive_expense_organizations
 	add = scope:positive_expense_colonial
 	add = scope:positive_expense_un
 	add = scope:positive_expense_nuclear
 	add = scope:positive_expense_nuclear_taboo
 	add = scope:positive_expense_space
-	add = scope:positive_expense_drugs
-	add = te_budget_expense_family_slice
+	add = te_budget_expense_drugs_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -8754,14 +8965,14 @@ te_budget_expense_cum_49 = {
 	add = scope:positive_expense_banking
 	add = scope:positive_expense_covert
 	add = scope:positive_expense_culture
+	add = scope:positive_expense_organizations
 	add = scope:positive_expense_colonial
 	add = scope:positive_expense_un
 	add = scope:positive_expense_nuclear
 	add = scope:positive_expense_nuclear_taboo
 	add = scope:positive_expense_space
 	add = scope:positive_expense_drugs
-	add = scope:positive_expense_family
-	add = te_budget_expense_pensions_slice
+	add = te_budget_expense_family_slice
 	divide = { value = scope:positive_total min = 0.001 }
 	min = 0
 	max = 1
@@ -8775,6 +8986,29 @@ te_budget_expense_cum_50 = {
 	add = scope:positive_expense_banking
 	add = scope:positive_expense_covert
 	add = scope:positive_expense_culture
+	add = scope:positive_expense_organizations
+	add = scope:positive_expense_colonial
+	add = scope:positive_expense_un
+	add = scope:positive_expense_nuclear
+	add = scope:positive_expense_nuclear_taboo
+	add = scope:positive_expense_space
+	add = scope:positive_expense_drugs
+	add = scope:positive_expense_family
+	add = te_budget_expense_pensions_slice
+	divide = { value = scope:positive_total min = 0.001 }
+	min = 0
+	max = 1
+}
+
+te_budget_expense_cum_51 = {
+	value = 0
+	add = scope:positive_expense_administration_group
+	add = scope:positive_expense_military
+	add = scope:positive_expense_shipping
+	add = scope:positive_expense_banking
+	add = scope:positive_expense_covert
+	add = scope:positive_expense_culture
+	add = scope:positive_expense_organizations
 	add = scope:positive_expense_colonial
 	add = scope:positive_expense_un
 	add = scope:positive_expense_nuclear
@@ -8789,7 +9023,7 @@ te_budget_expense_cum_50 = {
 	max = 1
 }
 
-te_budget_expense_cum_51 = {
+te_budget_expense_cum_52 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8797,6 +9031,7 @@ te_budget_expense_cum_51 = {
 	add = scope:positive_expense_banking
 	add = scope:positive_expense_covert
 	add = scope:positive_expense_culture
+	add = scope:positive_expense_organizations
 	add = scope:positive_expense_colonial
 	add = scope:positive_expense_un
 	add = scope:positive_expense_nuclear
@@ -8812,7 +9047,7 @@ te_budget_expense_cum_51 = {
 	max = 1
 }
 
-te_budget_expense_cum_52 = {
+te_budget_expense_cum_53 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8820,6 +9055,7 @@ te_budget_expense_cum_52 = {
 	add = scope:positive_expense_banking
 	add = scope:positive_expense_covert
 	add = scope:positive_expense_culture
+	add = scope:positive_expense_organizations
 	add = scope:positive_expense_colonial
 	add = scope:positive_expense_un
 	add = scope:positive_expense_nuclear
@@ -8836,7 +9072,7 @@ te_budget_expense_cum_52 = {
 	max = 1
 }
 
-te_budget_expense_cum_53 = {
+te_budget_expense_cum_54 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8848,7 +9084,7 @@ te_budget_expense_cum_53 = {
 	max = 1
 }
 
-te_budget_expense_cum_54 = {
+te_budget_expense_cum_55 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8860,7 +9096,7 @@ te_budget_expense_cum_54 = {
 	max = 1
 }
 
-te_budget_expense_cum_55 = {
+te_budget_expense_cum_56 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8873,7 +9109,7 @@ te_budget_expense_cum_55 = {
 	max = 1
 }
 
-te_budget_expense_cum_56 = {
+te_budget_expense_cum_57 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8886,7 +9122,7 @@ te_budget_expense_cum_56 = {
 	max = 1
 }
 
-te_budget_expense_cum_57 = {
+te_budget_expense_cum_58 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8900,7 +9136,7 @@ te_budget_expense_cum_57 = {
 	max = 1
 }
 
-te_budget_expense_cum_58 = {
+te_budget_expense_cum_59 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8915,7 +9151,7 @@ te_budget_expense_cum_58 = {
 	max = 1
 }
 
-te_budget_expense_cum_59 = {
+te_budget_expense_cum_60 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8931,7 +9167,7 @@ te_budget_expense_cum_59 = {
 	max = 1
 }
 
-te_budget_expense_cum_60 = {
+te_budget_expense_cum_61 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8948,7 +9184,7 @@ te_budget_expense_cum_60 = {
 	max = 1
 }
 
-te_budget_expense_cum_61 = {
+te_budget_expense_cum_62 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8966,7 +9202,7 @@ te_budget_expense_cum_61 = {
 	max = 1
 }
 
-te_budget_expense_cum_62 = {
+te_budget_expense_cum_63 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -8985,7 +9221,7 @@ te_budget_expense_cum_62 = {
 	max = 1
 }
 
-te_budget_expense_cum_63 = {
+te_budget_expense_cum_64 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military
@@ -9005,7 +9241,7 @@ te_budget_expense_cum_63 = {
 	max = 1
 }
 
-te_budget_expense_cum_64 = {
+te_budget_expense_cum_65 = {
 	value = 0
 	add = scope:positive_expense_administration_group
 	add = scope:positive_expense_military

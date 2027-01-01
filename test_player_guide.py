@@ -9,7 +9,8 @@ and the rules of ``scripts/analysis/check_player_guide_style.py``.
 import sys
 import tempfile
 import unittest
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+from unittest import mock
 
 REPO_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
@@ -121,6 +122,18 @@ class TableWidthTests(unittest.TestCase):
 
 
 class FingerprintTests(GuideDirTestCase):
+    def test_images_come_in_the_same_order_on_windows(self):
+        # Windows sorts paths without regard to case, which put the UN_ images last and failed every --check there.
+        images = [PureWindowsPath(str(p)) for p in guide.image_paths()]
+        self.assertIn("UN_mission.png", [p.name for p in images])
+        self.assertEqual(sorted(images, key=lambda p: p.parts), images)
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        (root / "images").mkdir()
+        for name in ("b.png", "UN_a.png"):
+            (root / "images" / name).write_bytes(b"")
+        with mock.patch.object(type(root), "__lt__", lambda a, b: str(a).lower() < str(b).lower()):
+            self.assertEqual([p.name for p in guide.image_paths(root)], ["UN_a.png", "b.png"])
+
     def test_changes_with_content_and_ignores_line_endings(self):
         root = self.make_guide({"01-a.md": "# A\n\nText.\n"})
         before = guide.source_fingerprint(root)
