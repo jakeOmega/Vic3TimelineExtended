@@ -385,10 +385,10 @@ OLDSAVE_DIGESTS = {
     ("line_effects", "te_demog_lines_refresh"): "1a0591a62e33de9586551a24793b8d46e0c1dd05a398a2bab382f1957756d0bb",
 }
 # Crowding's infection factor stops at a pull of 1 (#2172, 2027-01-01; at 5 since #1476)
-# (P.CROWDING_INFECTION_PULL_MAX).
+# (P.CROWDING_INFECTION_PULL_MAX), and what it adds shrinks with medicine and public health (2027-01-01).
 GUARDS_DIGESTS = {
     ("generated_values", "te_demog_f_infection_crowding"):
-        "e3b0f87cdc0abcc5c8393d01ba200f271ba28ae91ae72711d0f445f991f171bf",
+        "27b04100f730937de0478a9d4cb2b6a6b5bb85a0b16dfa9ec8f7aaef295be12f",
 }
 # Fast mode's class pairs (#1046): the walk's Full-only sums gain the moved lines' class pairs at their pops' bare deaths
 # (te_dg_w_edl), which only fast mode's first Full step reads; no recorded case holds a class pair, so no number changes.
