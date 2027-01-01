@@ -512,7 +512,6 @@ COUNTRIES = {
 		add_technology_researched = advanced_materials_armor
 		add_technology_researched = predictive_logistics
 		add_technology_researched = supersonic_aircraft
-		add_technology_researched = stealth_technology
 		add_technology_researched = precision_guided_munitions
 		add_technology_researched = infrared_night_vision
 		add_technology_researched = unmanned_aerial_vehicles
