@@ -1,0 +1,225 @@
+﻿# Hungary, Italy and Greece and their crowns in 1946 (events/te_crown46_events.txt).
+# Global variables: te_crown46_sent_N (an event went out), te_crown46_hungary_asks (the people vote in June),
+# te_crown46_italy_vote (1 the government kept out of it, 2 spoke for the republic, 3 for the king),
+# te_crown46_greek_vote (1 the vote of September 1946 as it was, 2 one without the bands), te_crown46_greece_waits (until March 1948),
+# te_crown46_greeks_trust (read by te_ecw_front_change)
+
+# Country scope, in an option. te_crown46.30 seats the one who led the republic three days later
+te_crown46_becomes_republic = {
+	te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
+	hidden_effect = {
+		trigger_event = { id = te_crown46.30 days = 3 }
+	}
+}
+
+te_crown46_hungary_becomes_republic = {
+	custom_tooltip = te_crown46_tt_tildy_is_president
+	te_crown46_becomes_republic = yes
+}
+
+te_crown46_italy_becomes_republic = {
+	custom_tooltip = te_crown46_tt_umberto_leaves
+	te_crown46_becomes_republic = yes
+}
+
+te_crown46_greece_becomes_republic = {
+	custom_tooltip = te_crown46_tt_regent_steps_down
+	te_crown46_becomes_republic = yes
+}
+
+# Country scope. The largest party led both first governments, and the game's own pick stands if it has left the government since
+te_crown46_seat_the_republic = {
+	if = {
+		limit = { c:HUN ?= this }
+		te_ecw_seat_ruler = { WHO = te_late_start_HUN_zoltan_tildy }
+	}
+	else_if = {
+		limit = { c:ITA ?= this }
+		if = {
+			limit = { ig:ig_devout ?= { is_in_government = yes } }
+			te_ecw_seat_ruler = { WHO = te_late_start_ITA_alcide_de_gasperi }
+		}
+		te_crown46_goes_abroad = { WHO = te_late_start_ITA_prince_umberto }
+		te_crown46_goes_abroad = { WHO = te_late_start_ITA_prince_vittorio_emanuele }
+	}
+	else_if = {
+		limit = { c:GRE ?= this }
+		if = {
+			limit = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+			te_ecw_seat_ruler = { WHO = te_late_start_GRE_themistoklis_sofoulis }
+		}
+		te_crown46_goes_abroad = { WHO = te_late_start_GRE_king_george_ii }
+	}
+}
+
+te_crown46_goes_abroad = {
+	random_scope_character = {
+		limit = { has_template = $WHO$ }
+		exile_character_with_role_cleanup = yes
+	}
+}
+
+# Scope: Greece. George II died on April 1, 1947, so a vote in 1948 may bring home his brother
+te_crown46_king_comes_home = {
+	custom_tooltip = te_crown46_tt_king_comes_home
+	hidden_effect = {
+		if = {
+			limit = { any_scope_character = { has_template = te_late_start_GRE_king_george_ii } }
+			te_ecw_seat_ruler = { WHO = te_late_start_GRE_king_george_ii }
+			trigger_event = { id = te_crown46.32 days = 3 }
+		}
+		else = {
+			# See te_ecw_seat_ruler
+			set_variable = { name = keep_current_ruler_var days = 7 }
+			create_character = {
+				template = te_crown46_GRE_paul
+				on_created = {
+					te_crown46_as_paul = yes
+					set_character_as_ruler = yes
+				}
+			}
+		}
+		trigger_event = { id = te_crown46.33 days = 30 }
+	}
+}
+
+# Scope: Greece. An heir the game made up gives way first, and the place is empty the next day
+te_crown46_paul_is_heir = {
+	if = {
+		limit = {
+			has_law = law_type:law_monarchy
+			ruler ?= { has_template = te_late_start_GRE_king_george_ii }
+			NOT = { any_scope_character = { has_template = te_crown46_GRE_paul } }
+		}
+		if = {
+			limit = {
+				exists = heir
+				NOT = { has_variable = te_crown46_heir_gave_way }
+			}
+			set_variable = { name = te_crown46_heir_gave_way days = 30 }
+			heir = { disinherit_character = yes }
+			trigger_event = { id = te_crown46.32 days = 1 }
+		}
+		else = {
+			create_character = {
+				template = te_crown46_GRE_paul
+				heir = yes
+				on_created = { te_crown46_as_paul = yes }
+			}
+		}
+	}
+}
+
+# Character scope. He lived until March 6, 1964, and married Frederica of Hanover in 1938
+te_crown46_as_paul = {
+	te_late_start_lives_on = { DAYS = 6360 }
+	set_variable = is_married
+}
+
+# No scope, June 1946. Unmeddled, the republic wins seven times in ten: it had 54% of the real vote
+te_crown46_italy_counts = {
+	random_list = {
+		70 = {
+			modifier = {
+				if = {
+					limit = { global_var:te_crown46_italy_vote ?= 2 }
+					add = 20
+				}
+				if = {
+					limit = { global_var:te_crown46_italy_vote ?= 3 }
+					add = -25
+				}
+			}
+			c:ITA ?= { trigger_event = { id = te_crown46.11 days = 9 popup = yes } }
+		}
+		30 = {
+			modifier = {
+				if = {
+					limit = { global_var:te_crown46_italy_vote ?= 2 }
+					add = -20
+				}
+				if = {
+					limit = { global_var:te_crown46_italy_vote ?= 3 }
+					add = 25
+				}
+			}
+			c:ITA ?= { trigger_event = { id = te_crown46.12 days = 9 popup = yes } }
+		}
+	}
+}
+
+# No scope, June 1946
+te_crown46_hungary_counts = {
+	random_list = {
+		60 = {
+			c:HUN ?= { trigger_event = { id = te_crown46.2 days = 14 popup = yes } }
+		}
+		40 = {
+			c:HUN ?= { trigger_event = { id = te_crown46.3 days = 14 popup = yes } }
+		}
+	}
+}
+
+# No scope, September 1946 or April 1948. The king had 68% of the real vote, and the observers thought that he would have won a fair one
+te_crown46_greece_counts = {
+	random_list = {
+		95 = {
+			modifier = {
+				if = {
+					limit = { global_var:te_crown46_greek_vote ?= 2 }
+					add = -25
+				}
+			}
+			c:GRE ?= { trigger_event = { id = te_crown46.21 days = 3 popup = yes } }
+		}
+		5 = {
+			modifier = {
+				if = {
+					limit = { global_var:te_crown46_greek_vote ?= 2 }
+					add = 25
+				}
+			}
+			c:GRE ?= { trigger_event = { id = te_crown46.22 days = 3 popup = yes } }
+		}
+	}
+}
+
+# Country scope: a month after the law or the king changed
+te_crown46_check = {
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					c:HUN ?= this
+					has_law = law_type:law_parliamentary_republic
+					ruler ?= { has_template = te_late_start_HUN_zoltan_tildy }
+				}
+				AND = {
+					c:ITA ?= this
+					has_law = law_type:law_parliamentary_republic
+					NOT = { any_scope_character = { has_template = te_late_start_ITA_prince_umberto } }
+				}
+				AND = {
+					c:GRE ?= this
+					has_law = law_type:law_parliamentary_republic
+					NOT = { any_scope_character = { has_template = te_late_start_GRE_king_george_ii } }
+				}
+				AND = {
+					c:GRE ?= this
+					has_law = law_type:law_monarchy
+					OR = {
+						ruler ?= { has_template = te_crown46_GRE_paul }
+						AND = {
+							ruler ?= { has_template = te_late_start_GRE_king_george_ii }
+							heir ?= { has_template = te_crown46_GRE_paul }
+						}
+					}
+				}
+			}
+		}
+		debug_log = "TE_SELF_CHECK OK late_start_crowns country=[THIS.GetCountry.GetTagName]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_crowns country=[THIS.GetCountry.GetTagName] (a month on, the law, the ruler or the heir isn't the one the event chose)"
+	}
+}

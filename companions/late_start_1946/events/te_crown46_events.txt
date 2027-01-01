@@ -1,0 +1,543 @@
+﻿# Who wears the crown: Hungary becomes a republic, Italy and Greece vote on their kings (docs/cold_war_method.md, "Three crowns").
+# Sent by common/on_actions/zz_te_crown46_on_actions.txt. The first answer is what happened
+
+namespace = te_crown46
+
+# Hungary, February 1, 1946: the Assembly has a bill for a republic
+te_crown46.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.1.t
+	desc = te_crown46.1.d
+	flavor = te_crown46.1.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:HUN ?= this
+		te_crown46_hungary_can_choose = yes
+	}
+
+	option = {
+		name = te_crown46.1.a
+		default_option = yes
+		te_crown46_hungary_becomes_republic = yes
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_crown46.1.b
+		custom_tooltip = {
+			text = te_crown46_tt_hungary_asks
+			set_global_variable = te_crown46_hungary_asks
+		}
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		add_modifier = { name = te_crown46_nobody_decides months = 5 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_crown46.1.c
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -25 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Hungary, June 1946, if the people were asked: the republic has won
+te_crown46.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.2.t
+	desc = te_crown46.2.d
+	flavor = te_crown46.2.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests all of it a few days before, and it cancels if it changed since
+		c:HUN ?= this
+		te_crown46_hungary_can_choose = yes
+	}
+
+	option = {
+		name = te_crown46.2.a
+		default_option = yes
+		te_crown46_hungary_becomes_republic = yes
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_crown46_voted_for months = 36 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_crown46.2.b
+		te_crown46_hungary_becomes_republic = yes
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_crown46_voted_for months = 36 }
+		ai_chance = { base = 6 }
+	}
+}
+
+# The same, if the crown has won
+te_crown46.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.3.t
+	desc = te_crown46.3.d
+	flavor = te_crown46.3.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests all of it a few days before, and it cancels if it changed since
+		c:HUN ?= this
+		te_crown46_hungary_can_choose = yes
+	}
+
+	option = {
+		name = te_crown46.3.a
+		default_option = yes
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		add_modifier = { name = te_crown46_voted_for months = 36 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_crown46.3.b
+		te_crown46_hungary_becomes_republic = yes
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		add_modifier = { name = te_crown46_against_the_vote months = 24 }
+		ai_chance = { base = 8 }
+	}
+}
+
+# Italy, May 10, 1946: Victor Emmanuel III has gone, and his son has three weeks
+te_crown46.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.10.t
+	desc = te_crown46.10.d
+	flavor = te_crown46.10.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests all of it a few days before, and it cancels if it changed since
+		c:ITA ?= this
+		te_crown46_italy_can_choose = yes
+	}
+
+	option = {
+		name = te_crown46.10.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_crown46_tt_italy_vote_1
+			set_global_variable = { name = te_crown46_italy_vote value = 1 }
+		}
+		add_modifier = { name = te_crown46_open_campaign months = 12 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_crown46.10.b
+		custom_tooltip = {
+			text = te_crown46_tt_italy_vote_2
+			set_global_variable = { name = te_crown46_italy_vote value = 2 }
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_crown46.10.c
+		custom_tooltip = {
+			text = te_crown46_tt_italy_vote_3
+			set_global_variable = { name = te_crown46_italy_vote value = 3 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 2 }
+	}
+}
+
+# Italy, June 10, 1946: the republic has won
+te_crown46.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.11.t
+	desc = te_crown46.11.d
+	flavor = te_crown46.11.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests all of it a few days before, and it cancels if it changed since
+		c:ITA ?= this
+		te_crown46_italy_can_choose = yes
+	}
+
+	option = {
+		name = te_crown46.11.a
+		default_option = yes
+		te_crown46_italy_becomes_republic = yes
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		every_scope_state = {
+			limit = { te_crown46_in_the_south = yes }
+			add_radicals_in_state = { value = 0.03 }
+		}
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_crown46.11.b
+		custom_tooltip = {
+			text = te_crown46_tt_italy_waits
+			trigger_event = { id = te_crown46.31 days = 8 }
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		every_scope_state = {
+			limit = { te_crown46_in_the_north = yes }
+			add_radicals_in_state = { value = 0.03 }
+		}
+		add_modifier = { name = te_crown46_court_agreed months = 24 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_crown46.11.c
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = large_radicals }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		add_modifier = { name = te_crown46_against_the_vote months = 36 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The same, if the king has won
+te_crown46.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.12.t
+	desc = te_crown46.12.d
+	flavor = te_crown46.12.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests all of it a few days before, and it cancels if it changed since
+		c:ITA ?= this
+		te_crown46_italy_can_choose = yes
+	}
+
+	option = {
+		name = te_crown46.12.a
+		default_option = yes
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		every_scope_state = {
+			limit = { te_crown46_in_the_north = yes }
+			add_radicals_in_state = { value = 0.05 }
+		}
+		add_modifier = { name = te_crown46_voted_for months = 36 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_crown46.12.b
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_crown46_crown_without_powers months = 60 }
+		ai_chance = { base = 8 }
+	}
+}
+
+# Greece, August 1946, and once more in March 1948 if it waited
+te_crown46.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.20.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_crown46.20.d_again
+				trigger = { game_date >= 1948.1.1 }
+			}
+			triggered_desc = {
+				desc = te_crown46.20.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_crown46.20.f
+
+	event_image = { video = "europenorthamerica_political_extremism" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): [2 calls] its sender tests all of it a few days before, and it cancels if it changed since
+		c:GRE ?= this
+		te_crown46_greece_can_choose = yes
+	}
+
+	option = {
+		name = te_crown46.20.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_crown46_tt_greek_vote_1
+			set_global_variable = { name = te_crown46_greek_vote value = 1 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_crown46_bands_at_the_polls months = 24 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_crown46.20.b
+		custom_tooltip = {
+			text = te_crown46_tt_greek_vote_2
+			set_global_variable = { name = te_crown46_greek_vote value = 2 }
+		}
+		custom_tooltip = {
+			text = te_crown46_tt_greeks_trust
+			set_global_variable = te_crown46_greeks_trust
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_crown46.20.c
+		trigger = { game_date < 1948.1.1 }
+		custom_tooltip = {
+			text = te_crown46_tt_greece_waits
+			set_global_variable = te_crown46_greece_waits
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 10 }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+# Greece, September 1946: the king has won
+te_crown46.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.21.t
+	desc = te_crown46.21.d
+	flavor = te_crown46.21.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests all of it a few days before, and it cancels if it changed since
+		c:GRE ?= this
+		te_crown46_greece_can_choose = yes
+	}
+
+	option = {
+		name = te_crown46.21.a
+		default_option = yes
+		te_crown46_king_comes_home = yes
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_crown46_king_is_back months = 24 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_crown46.21.b
+		te_crown46_king_comes_home = yes
+		custom_tooltip = {
+			text = te_crown46_tt_greeks_trust
+			set_global_variable = te_crown46_greeks_trust
+		}
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 4 }
+	}
+}
+
+# The same, if the republic has won
+te_crown46.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.22.t
+	desc = te_crown46.22.d
+	flavor = te_crown46.22.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests all of it a few days before, and it cancels if it changed since
+		c:GRE ?= this
+		te_crown46_greece_can_choose = yes
+	}
+
+	option = {
+		name = te_crown46.22.a
+		default_option = yes
+		te_crown46_greece_becomes_republic = yes
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		add_modifier = { name = te_crown46_voted_for months = 36 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_crown46.22.b
+		te_crown46_king_comes_home = yes
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = large_radicals }
+		add_modifier = { name = te_crown46_against_the_vote months = 36 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Three days after a country became a republic: the game has picked a head of government of its own by then. The king goes last, when he
+# no longer rules
+te_crown46.30 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_crown46_seat_the_republic = yes
+		trigger_event = { id = te_crown46.33 days = 27 }
+	}
+}
+
+# Italy, June 18, 1946, if it waited for the judges
+te_crown46.31 = {
+	type = country_event
+	hidden = yes
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): eight days after the answer; a monarchy that ended by another road needs no second law
+		te_crown46_italy_can_choose = yes
+	}
+
+	immediate = {
+		te_crown46_italy_becomes_republic = yes
+	}
+}
+
+# Greece, three days after George II came home
+te_crown46.32 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_crown46_paul_is_heir = yes
+	}
+}
+
+# Self-check late_start_crowns, a month later
+te_crown46.33 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_crown46_check = yes
+	}
+}

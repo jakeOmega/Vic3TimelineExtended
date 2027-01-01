@@ -1,0 +1,14 @@
+﻿# George II's brother, who followed him in 1947 (events/te_crown46_events.txt)
+
+te_crown46_GRE_paul = {
+	first_name = te_crown46_name_paul
+	last_name = te_late_start_glucksburg
+	historical = yes
+	birth_date = 1901.12.14
+	noble = yes
+	culture = cu:greek
+	interest_group = ig_landowners
+	ideology = ideology_royalist
+	home_region = STATE_ATTICA
+	traits = { honorable basic_political_operator }
+}
