@@ -140,6 +140,10 @@ class TheStaleRule(unittest.TestCase):
 
     def test_the_trigger_is_nothing_but_those_lines(self):
         body = _norm(_block(_code(TRIGGERS), "te_ai_conscript_unit_stale"))
+        # First the types an infantry-only draft would rebuild unchanged (test_infantry_draft.py checks which).
+        exemption = re.match(r"NOT = \{ AND = \{ owner = \{ [^{}]* \} OR = \{ [^{}]* \} \} \} ", body)
+        self.assertIsNotNone(exemption)
+        body = body[exemption.end():]
         self.assertTrue(body.startswith("OR = {"))
         self.assertEqual(body.count("has_unit_type"), len(trigger_rule()))
 
