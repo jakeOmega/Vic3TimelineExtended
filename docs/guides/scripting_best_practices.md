@@ -7024,6 +7024,27 @@ never ripens) and tie its line to the modifier's: Private Actors' law picks skip
 `test_gen_private_actors.py` holds equal to `legislative_efficiency`'s success line) and score the rest by side times
 chance (`te_pa_gen_try_chance`).
 
+## An Effect or Trigger With Parameters Must Not Lead Back to Itself, Even With Other Arguments (Read From a Stuck Game, 2027-01-01)
+
+The engine builds a copy of an effect that takes `$PARAM$`s for each set of arguments, and holds that effect's lock
+while it does. In a 1946 game stuck on load (logs silent after the game-rules line, memory flat, cores busy), the
+thread loading scripted effects was spinning on a lock it already held: building `sr_bt_each_unit = { DO = engaged }`
+needed `sr_bt_engaged = { N = 1 }`, which needed `sr_bt_each_unit = { DO = add_engaged }`. One process was read.
+**Give the inner call an effect of its own**, the same body under another name (`sr_bt_each_foe_unit`). A name built from
+a parameter (`sr_bt_$DO$`) hides such a loop from a text search. `scripts/analysis/template_reentry.py` follows each
+call with its arguments in place, and preflight's `template-reentry` fails on a loop.
+
+**What it may explain (inferred, not shown).** Most builds with the loop loaded. If the copies `engaged` needs happen to
+be built first, nothing waits, so the order of building would decide, and any effect added anywhere could change it.
+The loop was the only one in the mod, its two starts and vanilla, and it came in on 2026-11-25 (#2069), five days
+before the first of the hangs in the next section and the ones after it. So the line at 8,190 effects, the
+expanded-size theory and the corporate colonies may all be this one fault. Keep those budgets until a build past one
+of them has loaded several times without the loop.
+
+**Not known: a loop through an effect without parameters.** `--all` lists four (`sr_fl_each_slot` by way of
+`sr_loc_rebuild`, `sr_site_by_key`, `te_pa_gen_ma_each_slot`, and `te_modern_start_supply` in the 2026 start). They are
+the next suspects if a build without the loop above hangs.
+
 ## The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects (1.15.2 and 1.15.3)
 
 Every top-level definition under `common/scripted_effects/` is drawn from one fixed budget, shared by vanilla and every

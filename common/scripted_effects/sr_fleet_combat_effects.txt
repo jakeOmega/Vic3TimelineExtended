@@ -160,8 +160,8 @@ sr_combat_at = {
 #      stamp, debris at Earth, the self-checks; everything cleared, and the
 #      location records rebuilt.
 # A unit is a slot 1-9 or bs; the passes that read only its battle figures go
-# through sr_bt_each_unit, the ones that read or cut a fleet through
-# sr_fl_each_slot and the battlestation's own.
+# through sr_bt_each_unit (sr_bt_each_foe_unit inside one), the ones that read
+# or cut a fleet through sr_fl_each_slot and the battlestation's own.
 sr_battle_global_tick = {
 	sr_battle_at = { LOC = earth CODE = 1 }
 	sr_battle_at = { LOC = mercury CODE = 18 }
@@ -391,6 +391,24 @@ sr_battle_run = {
 # Every unit: slots 1-9 and the battlestation (bs), for the passes that read
 # only a unit's battle figures (sr_fl_<n>_bt_*).
 sr_bt_each_unit = {
+	sr_bt_$DO$ = { N = 1 }
+	sr_bt_$DO$ = { N = 2 }
+	sr_bt_$DO$ = { N = 3 }
+	sr_bt_$DO$ = { N = 4 }
+	sr_bt_$DO$ = { N = 5 }
+	sr_bt_$DO$ = { N = 6 }
+	sr_bt_$DO$ = { N = 7 }
+	sr_bt_$DO$ = { N = 8 }
+	sr_bt_$DO$ = { N = 9 }
+	sr_bt_$DO$ = { N = bs }
+}
+
+# The same, for a pass run inside another's: sr_bt_engaged and sr_bt_loss go
+# through each enemy's units. An effect of its own, because building a copy of
+# sr_bt_each_unit must not need another copy of it: the game locks the effect
+# while it builds one, and a new game hung on load waiting for its own lock
+# (2027-01-01; template_reentry.py).
+sr_bt_each_foe_unit = {
 	sr_bt_$DO$ = { N = 1 }
 	sr_bt_$DO$ = { N = 2 }
 	sr_bt_$DO$ = { N = 3 }
@@ -815,7 +833,7 @@ sr_bt_engaged = {
 				has_variable = sr_bt_present
 				has_war_with = prev
 			}
-			sr_bt_each_unit = { DO = add_engaged }
+			sr_bt_each_foe_unit = { DO = add_engaged }
 		}
 		set_variable = { name = sr_fl_$N$_bt_r value = 0 }
 		set_variable = { name = sr_fl_$N$_bt_p value = 0 }
@@ -849,7 +867,7 @@ sr_bt_loss = {
 				has_variable = sr_bt_present
 				has_war_with = prev
 			}
-			sr_bt_each_unit = { DO = add_fire }
+			sr_bt_each_foe_unit = { DO = add_fire }
 		}
 		set_variable = {
 			name = sr_fl_$N$_bt_l
