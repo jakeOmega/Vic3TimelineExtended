@@ -866,6 +866,12 @@ for a region, your heritage, your former empire, the countries outside any
 bloc, or anyone. The page lists the countries that would join today, and you
 need at least two, except for a joint project, which you can build alone.
 
+Founding one uses 500 influence if it is for defense, trade or consultation, and
+250 for any other purpose. The cost fades over five years, even if the
+organization ends. You need that much available, and the influence your own seat
+takes too. Countries that join don't pay it, and organizations a start date
+begins with cost nothing.
+
 A region is your whole continent at first. Press one of its parts, such as
 Western Europe or the Balkans, to narrow it, and add any other continents or
 parts you like; your own part is always in.
@@ -1162,6 +1168,11 @@ members appeal for the one worst hit, for a year. Each member pays its share,
 at most 0.05% of its GDP a year, or chooses to give nothing or double. Deaths
 in the struck states fall by up to 30% as the money nears the need. Givers gain
 prestige, and better relations with the country they help.
+
+Generosity also earns forgiveness. Your infamy decays 10% faster while you are
+set to give your share and 20% faster for double, or half that under Total War.
+It works between appeals too, but there it is limited to what your average
+giving during the last appeal would earn.
 
 Members also agree on three conventions for war, one after the other, and your
 Rules of War law decides how many you keep:
