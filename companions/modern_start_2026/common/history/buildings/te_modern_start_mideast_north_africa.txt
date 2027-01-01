@@ -276,7 +276,7 @@ BUILDINGS = {
 					country = { country = "c:ABU" levels = 17 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -578,7 +578,7 @@ BUILDINGS = {
 					country = { country = "c:QTR" levels = 5 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -864,7 +864,7 @@ BUILDINGS = {
 					country = { country = "c:BHN" levels = 2 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -1140,7 +1140,7 @@ BUILDINGS = {
 					country = { country = "c:TUR" levels = 13 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -1336,7 +1336,7 @@ BUILDINGS = {
 					country = { country = "c:TUR" levels = 2 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -1522,7 +1522,7 @@ BUILDINGS = {
 					country = { country = "c:SYR" levels = 6 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -1872,7 +1872,7 @@ BUILDINGS = {
 					country = { country = "c:ALD" levels = 26 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -2036,7 +2036,7 @@ BUILDINGS = {
 					country = { country = "c:MOR" levels = 8 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -2280,7 +2280,7 @@ BUILDINGS = {
 					country = { country = "c:TUR" levels = 17 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -2372,7 +2372,7 @@ BUILDINGS = {
 					country = { country = "c:AZB" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -2622,7 +2622,7 @@ BUILDINGS = {
 					country = { country = "c:ARM" levels = 4 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -2742,7 +2742,7 @@ BUILDINGS = {
 					country = { country = "c:RUS" levels = 4 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -2986,7 +2986,7 @@ BUILDINGS = {
 					country = { country = "c:TUR" levels = 12 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -3252,7 +3252,7 @@ BUILDINGS = {
 					country = { country = "c:AZB" levels = 9 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -3532,7 +3532,7 @@ BUILDINGS = {
 					country = { country = "c:IRQ" levels = 38 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -3640,7 +3640,7 @@ BUILDINGS = {
 					country = { country = "c:AFG" levels = 3 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -3804,7 +3804,7 @@ BUILDINGS = {
 					country = { country = "c:PAK" levels = 10 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -3940,7 +3940,7 @@ BUILDINGS = {
 					country = { country = "c:IRQ" levels = 13 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -4266,7 +4266,7 @@ BUILDINGS = {
 					country = { country = "c:KUW" levels = 8 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -4494,7 +4494,7 @@ BUILDINGS = {
 					country = { country = "c:SUD" levels = 6 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -4596,7 +4596,7 @@ BUILDINGS = {
 					country = { country = "c:AFG" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -4764,7 +4764,7 @@ BUILDINGS = {
 					country = { country = "c:TCD" levels = 2 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -5004,7 +5004,7 @@ BUILDINGS = {
 					country = { country = "c:ALD" levels = 27 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -5248,7 +5248,7 @@ BUILDINGS = {
 					country = { country = "c:CYP" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -5370,7 +5370,7 @@ BUILDINGS = {
 					country = { country = "c:TNC" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -5578,7 +5578,7 @@ BUILDINGS = {
 					country = { country = "c:RUS" levels = 5 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -5694,7 +5694,7 @@ BUILDINGS = {
 					country = { country = "c:RSF" levels = 2 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -5730,7 +5730,7 @@ BUILDINGS = {
 					country = { country = "c:IRQ" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -5788,7 +5788,7 @@ BUILDINGS = {
 					country = { country = "c:SYR" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -5926,7 +5926,7 @@ BUILDINGS = {
 					country = { country = "c:SDF" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -6130,7 +6130,7 @@ BUILDINGS = {
 					country = { country = "c:TUR" levels = 14 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -6296,7 +6296,7 @@ BUILDINGS = {
 					country = { country = "c:SUD" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -6420,7 +6420,7 @@ BUILDINGS = {
 					country = { country = "c:BHT" levels = 3 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -6590,7 +6590,7 @@ BUILDINGS = {
 					country = { country = "c:BHU" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -6710,7 +6710,7 @@ BUILDINGS = {
 					country = { country = "c:MAL" levels = 4 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -6758,7 +6758,7 @@ BUILDINGS = {
 					country = { country = "c:ALD" levels = 2 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -6818,7 +6818,7 @@ BUILDINGS = {
 					country = { country = "c:EGY" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -6894,7 +6894,7 @@ BUILDINGS = {
 					country = { country = "c:ERI" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -7064,7 +7064,7 @@ BUILDINGS = {
 					country = { country = "c:DJI" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -7276,7 +7276,7 @@ BUILDINGS = {
 					country = { country = "c:TUR" levels = 6 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -7516,7 +7516,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 12 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -7704,7 +7704,7 @@ BUILDINGS = {
 					country = { country = "c:MOR" levels = 11 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -8004,7 +8004,7 @@ BUILDINGS = {
 					country = { country = "c:GEO" levels = 5 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -8282,7 +8282,7 @@ BUILDINGS = {
 					country = { country = "c:ARA" levels = 9 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -8372,7 +8372,7 @@ BUILDINGS = {
 					country = { country = "c:EOT" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -8724,7 +8724,7 @@ BUILDINGS = {
 					country = { country = "c:ARA" levels = 31 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -8834,7 +8834,7 @@ BUILDINGS = {
 					country = { country = "c:AFG" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -9086,7 +9086,7 @@ BUILDINGS = {
 					country = { country = "c:NEP" levels = 18 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -9434,7 +9434,7 @@ BUILDINGS = {
 					country = { country = "c:TUR" levels = 21 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -9534,7 +9534,7 @@ BUILDINGS = {
 					country = { country = "c:MRT" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -9626,7 +9626,7 @@ BUILDINGS = {
 					country = { country = "c:MOR" levels = 7 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -9958,7 +9958,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 39 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -10130,7 +10130,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 11 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -10294,7 +10294,7 @@ BUILDINGS = {
 					country = { country = "c:AFG" levels = 4 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -10370,7 +10370,7 @@ BUILDINGS = {
 					country = { country = "c:AFG" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -10446,7 +10446,7 @@ BUILDINGS = {
 					country = { country = "c:TUR" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -10528,7 +10528,7 @@ BUILDINGS = {
 					country = { country = "c:GEO" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -10628,7 +10628,7 @@ BUILDINGS = {
 					country = { country = "c:TUR" levels = 4 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -10808,7 +10808,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 6 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -11072,7 +11072,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 14 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -11248,7 +11248,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 7 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -11484,7 +11484,7 @@ BUILDINGS = {
 					country = { country = "c:KYR" levels = 6 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -11776,7 +11776,7 @@ BUILDINGS = {
 					country = { country = "c:TUR" levels = 16 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -11844,7 +11844,7 @@ BUILDINGS = {
 					country = { country = "c:SUD" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -11878,7 +11878,7 @@ BUILDINGS = {
 					country = { country = "c:RSF" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -12144,7 +12144,7 @@ BUILDINGS = {
 					country = { country = "c:RUS" levels = 10 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -12265,7 +12265,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 3 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -12589,7 +12589,7 @@ BUILDINGS = {
 					country = { country = "c:LEB" levels = 7 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -12685,7 +12685,7 @@ BUILDINGS = {
 					country = { country = "c:CHI" levels = 5 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -12877,7 +12877,7 @@ BUILDINGS = {
 					country = { country = "c:LBE" levels = 3 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -12941,7 +12941,7 @@ BUILDINGS = {
 					country = { country = "c:LBE" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -13314,7 +13314,7 @@ BUILDINGS = {
 					country = { country = "c:EGY" levels = 118 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -13458,7 +13458,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 5 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -13766,7 +13766,7 @@ BUILDINGS = {
 					country = { country = "c:MOR" levels = 19 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -13854,7 +13854,7 @@ BUILDINGS = {
 					country = { country = "c:EGY" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -14090,7 +14090,7 @@ BUILDINGS = {
 					country = { country = "c:MRT" levels = 3 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -14242,7 +14242,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 13 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -14550,7 +14550,7 @@ BUILDINGS = {
 					country = { country = "c:EGY" levels = 38 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -14719,7 +14719,7 @@ BUILDINGS = {
 					country = { country = "c:IRQ" levels = 19 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -15011,7 +15011,7 @@ BUILDINGS = {
 					country = { country = "c:ARA" levels = 12 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -15388,7 +15388,7 @@ BUILDINGS = {
 					country = { country = "c:OMA" levels = 8 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -15568,7 +15568,7 @@ BUILDINGS = {
 					country = { country = "c:ALD" levels = 13 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -15916,7 +15916,7 @@ BUILDINGS = {
 					country = { country = "c:ISR" levels = 14 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -16174,7 +16174,7 @@ BUILDINGS = {
 					country = { country = "c:PAL" levels = 3 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -16354,7 +16354,7 @@ BUILDINGS = {
 					country = { country = "c:PAK" levels = 30 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -16482,7 +16482,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 6 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -16630,7 +16630,7 @@ BUILDINGS = {
 					country = { country = "c:PAK" levels = 4 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -16678,7 +16678,7 @@ BUILDINGS = {
 					country = { country = "c:ALD" levels = 2 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -16926,7 +16926,7 @@ BUILDINGS = {
 					country = { country = "c:RUS" levels = 9 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -17070,7 +17070,7 @@ BUILDINGS = {
 					country = { country = "c:RUS" levels = 4 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -17146,7 +17146,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -17339,7 +17339,7 @@ BUILDINGS = {
 					country = { country = "c:EGY" levels = 5 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -17479,7 +17479,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 5 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -17755,7 +17755,7 @@ BUILDINGS = {
 					country = { country = "c:SYR" levels = 8 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -17919,7 +17919,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 11 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -18139,7 +18139,7 @@ BUILDINGS = {
 					country = { country = "c:TJI" levels = 5 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -18191,7 +18191,7 @@ BUILDINGS = {
 					country = { country = "c:MAL" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -18403,7 +18403,7 @@ BUILDINGS = {
 					country = { country = "c:TUR" levels = 6 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -18703,7 +18703,7 @@ BUILDINGS = {
 					country = { country = "c:EOT" levels = 13 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -18936,7 +18936,7 @@ BUILDINGS = {
 					country = { country = "c:LBY" levels = 7 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -19298,7 +19298,7 @@ BUILDINGS = {
 					country = { country = "c:TUN" levels = 19 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -19588,7 +19588,7 @@ BUILDINGS = {
 					country = { country = "c:TRC" levels = 7 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -19880,7 +19880,7 @@ BUILDINGS = {
 					country = { country = "c:EGY" levels = 15 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -20004,7 +20004,7 @@ BUILDINGS = {
 					country = { country = "c:PER" levels = 6 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -20216,7 +20216,7 @@ BUILDINGS = {
 					country = { country = "c:UZB" levels = 21 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -20452,7 +20452,7 @@ BUILDINGS = {
 					country = { country = "c:MAL" levels = 4 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_national_labs" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_national_labs" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -20504,7 +20504,7 @@ BUILDINGS = {
 					country = { country = "c:MOR" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_academic_computing" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_academic_computing" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -20670,7 +20670,7 @@ BUILDINGS = {
 					country = { country = "c:SYE" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -20760,7 +20760,7 @@ BUILDINGS = {
 					country = { country = "c:HOU" levels = 4 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_religious_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -20850,7 +20850,7 @@ BUILDINGS = {
 					country = { country = "c:YEM" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_government_administration"

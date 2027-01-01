@@ -68,6 +68,27 @@ PUBLIC = {"building_government_administration", "building_university", "building
           "building_construction_sector", "building_grid_transfer_station"} | ROADS
 OWNERS = {"building_financial_district": 70, "building_manor_house": 50}        # the jobs in a level
 GAS = "pm_te_modern_start_natural_gas"          # this mod's own (common/production_methods/te_modern_start_gas_methods.txt)
+# What a country opens with in the groups whose methods make and use no goods, the first it may use. Until January 2027 the last in the game's
+# list was taken: military research, which puts soldiers in the place of academics, in nearly every university
+CHOSEN = {"pmg_university_academia": ("pm_secular_academia", "pm_religious_academia"),
+          "pmg_government_administration_religious_administration": ("pm_secular_bureaucrats", "pm_religious_bureaucrats"),
+          "pmg_ownership_building_art_academy": ("pm_media_corporations", "pm_independent_artists", "pm_bourgeoisie_patronage", "pm_traditional_patronage"),
+          "pmg_urban_clergy": ("pm_secular_society", "pm_decentralized_religious_structures", "pm_no_urban_clergy", "pm_free_urban_clergy"),     # and build_town_faith
+          "pmg_effluent_filtration": ("pm_waste_fiber_recovery", "pm_no_effluent_filtration"),
+          "pmg_shipyard_focus": ("pm_focus_naval_production",)}
+# Buildings that open on the first method of a group though they may use others, with the reason. The game puts most of them up itself
+UNCHOSEN = {
+    "building_barrack": "come with their battalions: no organized training. Officer academies would fit 2026, but ten times the officers have to be found",
+    "building_conscription_center": "the same as barracks",
+    "building_army_logistics_center": "come with the armies: basic supply",
+    "building_financial_district": "come with the shares in other buildings: privately owned. Publicly traded would fit 2026",
+    "building_company_headquarter": "come with their company: privately owned",
+    "building_company_regional_headquarter": "the same as headquarters",
+    "building_air_base": "the main mod picks each base's crews by technology (te_modern_start_air.txt)",
+    "building_space_program": "flies to orbit, with none of the later modules",
+    "building_sagrada_familia_cathedral_3": "stands as the church it is (default_building), which is the first",
+    "building_power_plant": "without carbon capture where they burn gas, by this mod's own method",
+}
 LOCAL = ("services", "transportation", "electricity", "digital_access")
 # Goods of a later age than 2026, those of the sailing ship's, and those the game makes by other means
 LATER = {"launch_capacity", "advanced_materials", "antimatter", "magnetic_drive_ships", "grid_power", "works_investment", "clippers"}
@@ -294,6 +315,14 @@ def recipes(building: str, techs: frozenset[str], laws: frozenset[str], gdp: flo
     return [r for r in found.values() if any(v > 0 for v in r.goods.values())][-64:]
 
 
+def chosen_method(building: str, group: str, allowed: list[str]) -> str:
+    """The method of CHOSEN, for a group in which nothing makes or uses goods, so that the balance can't tell its methods apart."""
+    wanted = CHOSEN.get(group)
+    if not wanted or not (known := [n for n in wanted if n in allowed]):
+        raise ValueError(f"{building}: nobody has chosen between {', '.join(allowed)}. Add {group} to CHOSEN")
+    return known[0]
+
+
 @cache
 def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float, behind: int = 0,
          base: str = "") -> list[Recipe]:
@@ -351,6 +380,8 @@ def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float,
                     # Electric lights of an older kind too, where towns would make too much: LEDs make 20 services a level, more than its market
                     # does. With LEDs in every rich country, Britain, France and Japan made twice the services they bought
                     picked = allowed[allowed.index("pm_electric_streetlights"):at + 1]
+            elif len(allowed) > 1 and not any(method(n).goods for n in allowed):
+                picked = [chosen_method(building, group, allowed)]
             else:
                 kinds = {tuple(sorted(g for g, n in method(name).goods.items() if n > 0)): name for name in allowed}
                 picked = list(kinds.values())
