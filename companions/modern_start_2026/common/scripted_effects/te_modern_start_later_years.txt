@@ -1,0 +1,59 @@
+﻿# No scope, once a quarter from April 2027 on (on_actions/zz_te_modern_start_later_years_on_actions.txt): what the first year printed
+# each month. Only lines for debug.log
+te_modern_start_log_later_quarter = {
+	te_modern_start_log_census = yes
+	te_modern_start_log_poor = yes
+	te_modern_start_log_party_unions = yes
+	te_modern_start_economy_log_budgets = yes
+	te_modern_start_economy_log_money = yes
+	te_modern_start_log_seats_unpaid = yes
+	te_modern_start_log_danger = yes
+	te_modern_start_log_in_trouble = yes
+	# The opening wars print theirs each month until 2028, where the help to them ends (te_modern_start_fronts_resolve)
+	if = {
+		limit = { game_date >= 2028.1.1 }
+		te_modern_start_log_later_front = { TAG = RUS ENEMY = UKR }
+		te_modern_start_log_later_front = { TAG = UKR ENEMY = RUS }
+		te_modern_start_log_later_front = { TAG = SUD ENEMY = RSF }
+		te_modern_start_log_later_front = { TAG = RSF ENEMY = SUD }
+	}
+	if = {
+		limit = {
+			exists = c:UKR
+			c:UKR = { is_at_war = yes }
+		}
+		te_modern_start_aid_check = yes
+	}
+}
+
+# No scope: countries in default, and governments too weak to pass a law
+te_modern_start_log_in_trouble = {
+	every_country = {
+		limit = {
+			total_population > 0
+			in_default = yes
+		}
+		debug_log = "TE_MODERN_START in_default [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName]"
+	}
+	every_country = {
+		limit = {
+			total_population > 0
+			NOT = { is_country_type = decentralized }
+			government_legitimacy < 25
+		}
+		debug_log = "TE_MODERN_START weak_government [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName]"
+	}
+}
+
+# No scope. The line of te_modern_start_front_resolve, without its help
+te_modern_start_log_later_front = {
+	if = {
+		limit = {
+			exists = c:$ENEMY$
+			c:$TAG$ ?= { has_war_with = c:$ENEMY$ }
+		}
+		c:$TAG$ = {
+			debug_log = "TE_MODERN_START front $TAG$ [TimeKeeper.GetCurrentDate.GetString] | battalions=[THIS.ScriptValue('te_modern_start_front_battalions')|0] strength=[THIS.ScriptValue('te_modern_start_strength_now')|0]% enemy_over_ours=[THIS.ScriptValue('te_modern_start_front_odds')|1] occupied=[THIS.ScriptValue('te_modern_start_front_occupied')|0]%"
+		}
+	}
+}
