@@ -6374,6 +6374,13 @@ decolonization_events.74 = {
 				}
 				factor = 0
 			}
+			# No pact binds us to rebels, and the metropole has the bomb (the AI's fear of nuclear war, nuclear.md).
+			modifier = {
+				trigger = {
+					scope:decol_iw_gp_metropole = { nd_believed_armed = yes }
+				}
+				factor = 0.05
+			}
 		}
 		scope:decol_iw_gp_rebels = {
 			every_scope_war = {

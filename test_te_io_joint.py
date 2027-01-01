@@ -40,6 +40,7 @@ class WorkTest(unittest.TestCase):
             with self.subTest(work=p):
                 self.assertIn(f"var:te_io_jp_k = {p} has_technology_researched = {technology} ", tech)
                 self.assertIn(f"te_io_jp_scan_one = {{ P = {p} B = {building} }}", scan)
+                self.assertIn(f"te_io_jp_stand = {{ P = {p} B = {building} }}", block(EFFECTS, "te_io_jp_over"))
                 self.assertIn(f"te_io_jp_raise = {{ P = {p} B = {building} T = {technology} }}", raised)
                 self.assertIn(f"te_io_jp_ai_open = {{ P = {p} T = {technology} }}", TRIGGERS)
                 self.assertIn(f"trigger = {{ te_io_jp_ai_open = {{ P = {p} T = {technology} }} }}", EFFECTS)
@@ -53,6 +54,15 @@ class WorkTest(unittest.TestCase):
             body = block(WONDERS, f"building_{building}")
             self.assertRegex(body, rf"unlocking_technologies = \{{\s*{technology}\s*\}}")
             self.assertRegex(body, r"possible = \{\s*owner = \{\s*te_io_jp_alone = yes")
+
+    def test_a_destroyed_work_can_be_built_again(self):
+        """Both the mark and the organization that finished it keep the work closed (te_io_jp_open)."""
+        scan, stand = (flat(block(EFFECTS, name)) for name in ("te_io_jp_scan_one", "te_io_jp_stand"))
+        for body in (scan, stand):
+            self.assertIn("remove_global_variable = te_io_jpw_$P$", body)
+        self.assertIn("else_if = { limit = { has_global_variable = te_io_jpw_$P$ NOT = { any_country = {", scan)
+        self.assertIn("set_variable = { name = te_io_jpx value = 1 }", stand)
+        self.assertIn("te_io_jp_scan = yes", block(EFFECTS, "te_io_jp_ai_pick"))
 
     def test_every_part_of_an_account_is_forgotten(self):
         forget = block(EFFECTS, "te_io_jp_forget")

@@ -1530,11 +1530,11 @@ ceiling stepper, Lift the arsenal ceiling with its Lift button, Dismantle the
 arsenal with Begin, and Halt the dismantling with Halt.
 
 The **arsenal ceiling** is the most warheads you will hold. The minus button
-sets one below your stock, or lowers the one you have, by 1 warhead up to 10,
-by 5 up to 50 and by 25 above that, and the plus button raises it by the same
-steps. Each button's tooltip gives the burden of the bomb and the weekly upkeep
-at the new ceiling, against now. It goes no lower than 1; below that you
-dismantle.
+sets one below your stock, or lowers the one you have, by 1 warhead, and the
+plus button raises it by 1. Shift-click either to move it 10% at a time, and at
+least 5. Each button's tooltip gives the burden of the bomb and the weekly
+upkeep one warhead away, against now. The ceiling goes no lower than 1; below
+that you dismantle.
 
 Warheads above the ceiling are taken apart, a tenth of the excess a month and
 at least one, and each strengthens the taboo a little.
@@ -1761,6 +1761,32 @@ warheads would survive short of High Alert; otherwise to Heightened in any war
 or Confrontation, and to Recessed only at peace with nothing to deter and
 nobody to protect, and then only under a cautious ruler, No First Use or a
 default.
+
+### When the AI avoids a nuclear power's wars
+
+The AI fears fighting a country known to have nuclear weapons. In a diplomatic
+play the fear lowers its wish to join the side facing one, most of all when it
+has no bomb itself or no reason beyond friendship:
+
+| Whose side it would join | How often a friendly AI with its own bomb wants to join |
+|---|---|
+| A friend with no pact | 3% (91% if the enemy has no bomb) |
+| Such a friend next door, or in a region where its interest is Pervasive or higher | 13% |
+| A power bloc partner with no pact that is attacked | three-quarters of the time |
+| An ally that started it | 42% |
+| An ally or defensive pact partner that is attacked | nearly always |
+| Its subject or overlord, or its own land | as if there were no bomb |
+
+An enemy that is a pariah, or that has under a tenth of the AI's warheads,
+frightens it less. An obligation called in or an offer of land can still
+persuade it, and an AI that has joined may leave when a nuclear power joins the
+other side.
+
+The AI also seldom starts a play against a nuclear power or a country one is
+sworn to defend, short of a great national cause such as a unification. When it
+did start a play and faces a nuclear power in it, it is likelier to back down.
+Your own bomb, or a pact with a country that has one, therefore keeps most AI
+countries out of wars against you.
 
 ### When the AI strikes
 

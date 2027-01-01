@@ -1,0 +1,5 @@
+﻿# On the United States or Britain for five years, if it declines the agreement on intelligence (te_ls_orgs.1, .2)
+te_ls_orgs_own_books = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_covert_defense_military_add = 5
+}
