@@ -108,6 +108,20 @@ class MoneyTests(unittest.TestCase):
                  for text in (offer, _block(EFFECTS, "te_ln_sign_aid"))]
         self.assertEqual(*gates)
 
+    def test_aid_treaties_dont_stack_or_end_unpaid(self):
+        """Ten treaties at the least sum would bring ten times the leverage, and a broken promise has a price."""
+        aid = _block(ARTICLES, "te_economic_aid")
+        self.assertIn("no_duplicate_treaty_article = { ARTICLE_TYPE = te_economic_aid }", aid)
+        self.assertRegex(aid, r"on_break = \{\s*if = \{\s*limit = \{ scope:withdrawing_country = scope:article.source_country \}")
+        self.assertRegex(_block(EFFECTS, "te_ln_aid_month"), r"binding_period > 0\s*remaining_binding_period <= 0")
+
+    def test_a_lender_hears_of_a_debtor_that_is_gone(self):
+        """Every other way a balance falls counts the loans again, or is a month's payment."""
+        month = _block(EFFECTS, "te_ln_month")
+        self.assertLess(month.index("te_ln_lost_since"), month.index("te_ln_count_lent"))
+        for name in ("te_ln_record", "te_ln_close", "te_ln_longer", "te_ln_write_off"):
+            self.assertIn("te_ln_count_lent = yes", _block(EFFECTS, name))
+
     def test_a_loan_repays_in_twenty_years(self):
         """The script's own arithmetic, stepped: 240 payments, and the total a level principal gives."""
         left, rate, months = 1_000_000.0, 5.0, _value("te_ln_months")
@@ -130,7 +144,7 @@ class LoanTests(unittest.TestCase):
 
     def test_closing_drops_all_a_record_sets(self):
         close = _block(EFFECTS, "te_ln_close")
-        for var in ("lender", "left", "rate", "part", "wait", "extended"):
+        for var in ("lender", "left", "sum", "age", "rate", "part", "wait", "extended"):
             self.assertRegex(close, rf"(remove_variable = |VAR = )te_ln_{var}\b")
 
     def test_a_lender_that_is_gone_is_never_paid(self):
@@ -138,6 +152,22 @@ class LoanTests(unittest.TestCase):
         self.assertLess(month.index("te_ln_lender_lives = no"), month.index("add_treasury"))
         for button in ("te_ln_pay_off_button", "te_ln_terms_button", "te_ln_repudiate_button"):
             self.assertIn("te_ln_lender_lives = yes", _block(BUTTONS, button))
+
+    def test_no_loan_is_repudiated_while_it_is_young(self):
+        """Borrow a tenth of GDP and refuse to repay it the same day (2027-01-01)."""
+        self.assertEqual(_value("te_ln_young_months"), 24)  # "at least two years ago"
+        self.assertIn("var:te_ln_age >= te_ln_young_months", _block(TRIGGERS, "te_ln_may_repudiate"))
+        self.assertIn("te_ln_may_repudiate = yes", _block(BUTTONS, "te_ln_repudiate_button").split("possible = {")[1])
+        self.assertIn("name = te_ln_age value = 0", _block(EFFECTS, "te_ln_record"))
+        month = _block(EFFECTS, "te_ln_debt_month")
+        self.assertLess(month.index("name = te_ln_age add = 1"), month.index("te_ln_lender_lives = no"))
+
+    def test_a_debt_in_default_stops_growing(self):
+        most = _value("te_ln_most_owed")
+        self.assertIn(f"#v {most * 100:.0f}%#!", LOC["te_government_loan_effects_desc"])
+        self.assertIn(f"#v {most * 100:.0f}%#!", LOC["te_ln.2.d"])
+        self.assertRegex(_block(EFFECTS, "te_ln_debt_month"), r"in_default = yes \}\s*change_variable = \{ name = te_ln_left add = te_ln_interest_kept \}")
+        self.assertIn("multiply = te_ln_most_owed", _block(VALUES, "te_ln_interest_kept"))
 
     def test_a_revolution_carries_the_debts(self):
         self.assertIn("te_ln_repair_after_civil_war = yes", _read("common/on_actions/te_civil_war_on_actions.txt"))
