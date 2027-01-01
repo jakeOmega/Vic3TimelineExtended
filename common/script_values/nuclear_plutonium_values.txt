@@ -105,7 +105,15 @@ nd_pu_store_cap = {
 nd_pu_store_wanted = {
 	value = nd_pu_store_cap
 	if = {
-		limit = { nuclear_program_ai_at_stockpile_cap = yes }
+		limit = {
+			OR = {
+				nuclear_program_ai_at_stockpile_cap = yes
+				AND = {
+					is_ai = yes
+					nd_at_arsenal_ceiling = yes
+				}
+			}
+		}
 		value = nd_pu_store_first
 	}
 }
@@ -213,10 +221,14 @@ nd_pu_ai_level_cost = {
 }
 
 # The plutonium a year it wants: enough to reach its wanted arsenal in
-# nd_pu_ai_years and to keep it.
+# nd_pu_ai_years, or what a ceiling leaves of it, and to keep what it has.
 nd_pu_ai_rate_wanted = {
 	value = nuclear_ai_desired_stockpile
 	max = nuclear_ai_stockpile_cap
+	if = {
+		limit = { nd_taboo_has_ceiling = yes }
+		max = nd_taboo_effective_ceiling_value
+	}
 	subtract = nd_stockpile
 	min = 0
 	multiply = nd_pu_warhead_cost

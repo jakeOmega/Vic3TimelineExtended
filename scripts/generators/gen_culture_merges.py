@@ -129,7 +129,9 @@ Outputs, all rewritten only when their content changes (UTF-8 BOM):
   ``ledger.TRIGGER_OVERRIDES`` with the merged cultures added (``trigger_override_additions``).
 * ``common/government_types/zz_te_culture_merge_government_types.txt``: ``REPLACE`` copies of the vanilla government
   types whose culture test names every core culture of a merge (``ledger.restated_government_types``: the Kaiser
-  family, the American forms), the merged culture added (``restate_with_result``), so the ruler keeps the title.
+  family, the American forms), the merged culture added (``restate_with_result``), so the ruler keeps the title; and
+  of those that name one nation of a merge (``ledger.nation_government_types``: the French republics, Folkhemmet),
+  the merged culture added for a country whose capital is in that nation's homeland (``restate_for_nation``).
 * The notices (2026-11-14): who else is told of a merge's start, a culture's switch and its completion
   (``docs/systems/mod_systems/culture_merges.md`` § The Notices). The triggers file gains ``te_cmg_<m>_involves`` (a
   culture of the merge is a primary culture here, or a state here is a homeland of one: ``involving_cultures``); the
@@ -3269,29 +3271,74 @@ def restate_with_result(name: str, text: str, result: str, merges: tuple[cfg.Mer
     return "\n".join(out)
 
 
+def restate_for_nation(name: str, text: str, part: str) -> str:
+    """Vanilla's text of one entity with each test for ``part`` as a primary culture widened to "or the merged culture,
+    with the capital in a homeland of the part" (``ledger.nation_results``). The test becomes an ``OR`` in its place,
+    which means the same wherever it stands. The ``exists`` guard is ``restate_with_result``'s. Raises if the entity
+    names the part in any other way, or not at all."""
+    results = ledger.nation_results(part)
+    if not results:
+        raise ValueError("%s: no merged culture of %s can be told by its capital" % (name, part))
+    out: list[str] = []
+    for line in text.split("\n"):
+        match = _PRIMARY_LINE.match(line)
+        if not match or match.group(2) != part:
+            if re.search(r"\bcu:%s\b" % re.escape(part), line):
+                raise ValueError("%s names %s outside a plain primary-culture test: %s" % (name, part, line.strip()))
+            out.append(line)
+            continue
+        indent = match.group(1)
+        out += [indent + "OR = {", "\t" + line]
+        for result, neighbors in results.items():
+            shared = ""
+            if neighbors:
+                shared = " %s = { %s }" % ("NOR" if len(neighbors) > 1 else "NOT", " ".join("is_homeland = cu:%s" % c for c in neighbors))
+            out += [
+                indent + "\tAND = {",
+                indent + "\t\texists = cu:%s" % result,
+                indent + "\t\tcountry_has_primary_culture = cu:%s" % result,
+                indent + "\t\tcapital ?= { state_region = { is_homeland = cu:%s%s } }" % (part, shared),
+                indent + "\t}",
+            ]
+        out.append(indent + "}")
+    if len(out) == len(text.split("\n")):
+        raise ValueError("%s does not name %s" % (name, part))
+    return "\n".join(out)
+
+
 def render_government_types(inventory: dict | None = None) -> str:
-    """``REPLACE`` copies of the vanilla government types in ``ledger.restated_government_types``."""
+    """``REPLACE`` copies of the vanilla government types in ``ledger.restated_government_types`` and
+    ``ledger.nation_government_types``, in vanilla's order."""
     inventory = primary_reads.load() if inventory is None else inventory
     out = [HEADER, "#"]
     out += [
         "# VANILLA OVERRIDE. A government type carries the ruler's title, and vanilla keys some on a culture: a German",
         "# empire's monarch is a Kaiser because North or South German is a primary culture. Those cultures leave the primary",
         "# cultures once they have switched into the merged one (te_cm_monthly_switched_culture), so each type here is",
-        "# vanilla's own, restated with the merged culture beside the parts (owner, 2026-11-09). Only types that name every",
-        "# core culture of a merge (culture_merge_primary_ledger.restated_government_types): the title then belonged to the",
-        "# whole merged people already. A REPLACE, not a sibling type: the engine takes the first type whose `possible` holds,",
-        "# and vanilla lists the dual monarchy and the crown lands before gov_kaiser, so a copy in a file of its own would",
-        "# take them. A REPLACE keeps vanilla's place. Vanilla's text is read from culture_merge_primary_reads.json; another",
-        "# mod's INJECT into one of these types is lost (every INJECT applies before a plain REPLACE).",
+        "# vanilla's own, restated with the merged culture beside the parts (owner, 2026-11-09). A type that names every core",
+        "# culture of a merge takes the merged culture as it is (culture_merge_primary_ledger.restated_government_types): the",
+        "# title belonged to the whole merged people already. A type that names one nation of a merge takes it only with the",
+        "# capital in a homeland of that nation, and of no other people of the merge (nation_government_types, #1564): a Latin",
+        "# France stays a French Third Republic and a Latin Spain never becomes one. A REPLACE, not a sibling type: the",
+        "# engine takes the first type whose `possible` holds, and vanilla lists the dual monarchy and the crown lands before",
+        "# gov_kaiser, so a copy in a file of its own would take them. A REPLACE keeps vanilla's place. Vanilla's text is read",
+        "# from culture_merge_primary_reads.json; another mod's INJECT into one of these types is lost (every INJECT applies",
+        "# before a plain REPLACE).",
     ]
-    for name, results in ledger.restated_government_types(inventory).items():
-        entry = inventory["government_types"][name]
+    whole = ledger.restated_government_types(inventory)
+    nations = ledger.nation_government_types(inventory)
+    for name, entry in inventory["government_types"].items():
+        if name not in whole and name not in nations:
+            continue
         text = entry["text"]
-        for result in results:
+        if name in nations:
+            text = restate_for_nation(name, text, nations[name])
+        for result in whole.get(name, ()):
             text = restate_with_result(name, text, result)
         head, rest = text.split("\n", 1)
         if not re.fullmatch(r"%s\s*=\s*\{" % re.escape(name), head.strip()):
             raise ValueError("%s does not open as `%s = {`" % (name, name))
+        rest = re.sub(r"(?m)^ +(?=\t)", "", rest)  # vanilla has a stray space before a tab, which the tab check refuses
         out += ["", "# vanilla: %s" % entry["file"], "REPLACE:%s = {" % name, rest]
     return "\n".join(out) + "\n"
 

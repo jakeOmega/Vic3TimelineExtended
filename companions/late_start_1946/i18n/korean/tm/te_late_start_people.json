@@ -1,7 +1,19 @@
 {
+ "te_late_start_abd_al_ilah": {
+  "en": "Abd al-Ilah",
+  "ko": "압둘일라"
+ },
  "te_late_start_abdul_haris": {
   "en": "Abdul Haris",
   "ko": "압둘 하리스"
+ },
+ "te_late_start_abdul_majeed": {
+  "en": "Abdul Majeed",
+  "ko": "압둘 마지드"
+ },
+ "te_late_start_abdulaziz": {
+  "en": "Abdulaziz",
+  "ko": "압둘아지즈"
  },
  "te_late_start_abdullah": {
   "en": "Abdullah",
@@ -47,6 +59,10 @@
   "en": "Ahmad",
   "ko": "아마드"
  },
+ "te_late_start_ahmad_shah": {
+  "en": "Ahmad Shah",
+  "ko": "아흐마드 샤"
+ },
  "te_late_start_ahmed_ali": {
   "en": "Ahmed Ali",
   "ko": "아흐메드 알리"
@@ -78,6 +94,10 @@
  "te_late_start_al_chadirji": {
   "en": "al-Chadirji",
   "ko": "알차디르지"
+ },
+ "te_late_start_al_husayni": {
+  "en": "al-Husayni",
+  "ko": "알후세이니"
  },
  "te_late_start_al_jaber_al_sabah": {
   "en": "Al-Jaber Al-Sabah",
@@ -147,6 +167,10 @@
   "en": "Alanbrooke",
   "ko": "앨런브룩"
  },
+ "te_late_start_alaoui": {
+  "en": "Alaoui",
+  "ko": "알라위"
+ },
  "te_late_start_albanian_national_army": {
   "en": "Albanian National Army",
   "ko": "알바니아 국민군"
@@ -183,6 +207,10 @@
   "en": "Alfred",
   "ko": "앨프리드"
  },
+ "te_late_start_ali_reza": {
+  "en": "Ali Reza",
+  "ko": "알리 레자"
+ },
  "te_late_start_allied_garrison_of_trieste": {
   "en": "Allied Garrison of Trieste",
   "ko": "트리에스테 연합군 주둔대"
@@ -210,6 +238,10 @@
  "te_late_start_an_nukrashi": {
   "en": "an-Nukrashi",
   "ko": "안누크라시"
+ },
+ "te_late_start_ananda": {
+  "en": "Ananda",
+  "ko": "아난다"
  },
  "te_late_start_anastas": {
   "en": "Anastas",
@@ -479,6 +511,10 @@
   "en": "Beneš",
   "ko": "베네시"
  },
+ "te_late_start_bernadotte": {
+  "en": "Bernadotte",
+  "ko": "베르나도테"
+ },
  "te_late_start_bertil": {
   "en": "Bertil",
   "ko": "베르틸"
@@ -499,6 +535,10 @@
   "en": "Bey's Guard",
   "ko": "베이 근위대"
  },
+ "te_late_start_bhumibol": {
+  "en": "Bhumibol",
+  "ko": "푸미폰"
+ },
  "te_late_start_biao": {
   "en": "Biao",
   "ko": "뱌오"
@@ -518,6 +558,10 @@
  "te_late_start_bin_abdullah": {
   "en": "bin Abdullah",
   "ko": "빈 압둘라"
+ },
+ "te_late_start_bin_al_hussein": {
+  "en": "bin Al-Hussein",
+  "ko": "빈 알후세인"
  },
  "te_late_start_bin_said": {
   "en": "bin Said",
@@ -967,6 +1011,10 @@
   "en": "Dewey",
   "ko": "듀이"
  },
+ "te_late_start_di_savoia": {
+  "en": "di Savoia",
+  "ko": "디 사보이아"
+ },
  "te_late_start_didi": {
   "en": "Didi",
   "ko": "디디"
@@ -1175,6 +1223,10 @@
   "en": "Evered",
   "ko": "에버레드"
  },
+ "te_late_start_ezzeddine": {
+  "en": "Ezzeddine",
+  "ko": "에제딘"
+ },
  "te_late_start_fadden": {
   "en": "Fadden",
   "ko": "패든"
@@ -1182,6 +1234,10 @@
  "te_late_start_fagerholm": {
   "en": "Fagerholm",
   "ko": "파예르홀름"
+ },
+ "te_late_start_faisal_ii": {
+  "en": "Faisal II",
+  "ko": "파이살 2세"
  },
  "te_late_start_far_east_command": {
   "en": "Far East Command",
@@ -1198,6 +1254,10 @@
  "te_late_start_faris": {
   "en": "Faris",
   "ko": "파리스"
+ },
+ "te_late_start_farouk": {
+  "en": "Farouk",
+  "ko": "파루크"
  },
  "te_late_start_farrell": {
   "en": "Farrell",
@@ -1439,6 +1499,10 @@
   "en": "Glubb",
   "ko": "글럽"
  },
+ "te_late_start_glucksburg": {
+  "en": "Glücksburg",
+  "ko": "글뤽스부르크"
+ },
  "te_late_start_godfrey": {
   "en": "Godfrey",
   "ko": "고드프리"
@@ -1534,6 +1598,10 @@
  "te_late_start_haj_ali": {
   "en": "Haj Ali",
   "ko": "하지 알리"
+ },
+ "te_late_start_hamad": {
+  "en": "Hamad",
+  "ko": "하마드"
  },
  "te_late_start_hambro": {
   "en": "Hambro",
@@ -2023,6 +2091,10 @@
   "en": "Irish Army",
   "ko": "아일랜드 육군"
  },
+ "te_late_start_isa": {
+  "en": "Isa",
+  "ko": "이사"
+ },
  "te_late_start_ishaq_beg": {
   "en": "Ishaq Beg",
   "ko": "이스하크 베그"
@@ -2114,6 +2186,14 @@
  "te_late_start_jeno": {
   "en": "Jenő",
   "ko": "예뇌"
+ },
+ "te_late_start_jigme": {
+  "en": "Jigme",
+  "ko": "지그메"
+ },
+ "te_late_start_jigme_dorji": {
+  "en": "Jigme Dorji",
+  "ko": "지그메 도르지"
  },
  "te_late_start_jimenez": {
   "en": "Jiménez",
@@ -2615,6 +2695,10 @@
   "en": "Mahatma",
   "ko": "마하트마"
  },
+ "te_late_start_mahendra": {
+  "en": "Mahendra",
+  "ko": "마헨드라"
+ },
  "te_late_start_mahidol": {
   "en": "Mahidol",
   "ko": "마히돈"
@@ -2783,9 +2867,25 @@
   "en": "Mohammad Hashim",
   "ko": "모하마드 하심"
  },
+ "te_late_start_mohammad_reza": {
+  "en": "Mohammad Reza",
+  "ko": "모하마드 레자"
+ },
  "te_late_start_mohammed": {
   "en": "Mohammed",
   "ko": "모하메드"
+ },
+ "te_late_start_mohammed_ali": {
+  "en": "Mohammed Ali",
+  "ko": "무함마드 알리"
+ },
+ "te_late_start_mohammed_v": {
+  "en": "Mohammed V",
+  "ko": "무함마드 5세"
+ },
+ "te_late_start_mohammed_zahir": {
+  "en": "Mohammed Zahir",
+  "ko": "무함마드 자히르"
  },
  "te_late_start_mohan_shumsher": {
   "en": "Mohan Shumsher",
@@ -2847,6 +2947,10 @@
   "en": "Muhammad ibn Ibrahim",
   "ko": "무함마드 이븐 이브라힘"
  },
+ "te_late_start_muhammad_viii": {
+  "en": "Muhammad VIII",
+  "ko": "무함마드 8세"
+ },
  "te_late_start_mulcahy": {
   "en": "Mulcahy",
   "ko": "멀케이히"
@@ -2874,6 +2978,10 @@
  "te_late_start_mustafa": {
   "en": "Mustafa",
   "ko": "무스타파"
+ },
+ "te_late_start_nassau": {
+  "en": "Nassau",
+  "ko": "나사우"
  },
  "te_late_start_nasution": {
   "en": "Nasution",
@@ -3007,6 +3115,10 @@
   "en": "Oerip",
   "ko": "우립"
  },
+ "te_late_start_of_belgium": {
+  "en": "of Belgium",
+  "ko": "드 벨지크"
+ },
  "te_late_start_of_egypt": {
   "en": "of Egypt",
   "ko": "이집트"
@@ -3026,6 +3138,18 @@
  "te_late_start_of_morocco": {
   "en": "of Morocco",
   "ko": "모로코"
+ },
+ "te_late_start_of_romania": {
+  "en": "of Romania",
+  "ko": "루마니아"
+ },
+ "te_late_start_of_saxe_coburg_gotha": {
+  "en": "of Saxe-Coburg-Gotha",
+  "ko": "작센코부르크고타"
+ },
+ "te_late_start_of_tonga": {
+  "en": "of Tonga",
+  "ko": "통가"
  },
  "te_late_start_of_transjordan": {
   "en": "of Transjordan",
@@ -3355,6 +3479,10 @@
   "en": "Puaux",
   "ko": "퓌오"
  },
+ "te_late_start_qaboos": {
+  "en": "Qaboos",
+  "ko": "카부스"
+ },
  "te_late_start_qasimi": {
   "en": "Qasimi",
   "ko": "카시미"
@@ -3623,6 +3751,10 @@
   "en": "Saadallah",
   "ko": "사아달라"
  },
+ "te_late_start_said": {
+  "en": "Said",
+  "ko": "사이드"
+ },
  "te_late_start_salazar": {
   "en": "Salazar",
   "ko": "살라자르"
@@ -3634,6 +3766,14 @@
  "te_late_start_salih_saib": {
   "en": "Salih Saib",
   "ko": "살리흐 사이브"
+ },
+ "te_late_start_salman": {
+  "en": "Salman",
+  "ko": "살만"
+ },
+ "te_late_start_salote_tupou_iii": {
+  "en": "Sālote Tupou III",
+  "ko": "살로테 투포우 3세"
  },
  "te_late_start_salvador": {
   "en": "Salvador",
@@ -3654,6 +3794,10 @@
  "te_late_start_saracoglu": {
   "en": "Saracoğlu",
   "ko": "사라조을루"
+ },
+ "te_late_start_saud": {
+  "en": "Saud",
+  "ko": "사우드"
  },
  "te_late_start_saudi_army_and_ikhwan_levies": {
   "en": "Saudi Army and Ikhwan Levies",
@@ -3723,6 +3867,10 @@
   "en": "Shah Mohammad Reza",
   "ko": "샤 모하마드 레자"
  },
+ "te_late_start_shakhbut": {
+  "en": "Shakhbut",
+  "ko": "샤크부트"
+ },
  "te_late_start_shanxi_chahar_hebei_field_army": {
   "en": "Shanxi-Chahar-Hebei Field Army",
   "ko": "진찰기 야전군"
@@ -3786,6 +3934,10 @@
  "te_late_start_shuming": {
   "en": "Shuming",
   "ko": "수밍"
+ },
+ "te_late_start_siaosi_taufaahau": {
+  "en": "Siaosi Tāufaʻāhau",
+  "ko": "시아오시 타우파아하우"
  },
  "te_late_start_sidney": {
   "en": "Sidney",
@@ -4095,6 +4247,10 @@
   "en": "Taktra",
   "ko": "탁트라"
  },
+ "te_late_start_talal": {
+  "en": "Talal",
+  "ko": "탈랄"
+ },
  "te_late_start_tamborini": {
   "en": "Tamborini",
   "ko": "탐보리니"
@@ -4214,6 +4370,10 @@
  "te_late_start_tribal_levies": {
   "en": "Tribal Levies",
   "ko": "부족 징모대"
+ },
+ "te_late_start_tribhuvan": {
+  "en": "Tribhuvan",
+  "ko": "트리부반"
  },
  "te_late_start_tributs": {
   "en": "Tributs",
@@ -4555,6 +4715,10 @@
   "en": "van Mook",
   "ko": "판 모크"
  },
+ "te_late_start_van_oranje_nassau": {
+  "en": "van Oranje-Nassau",
+  "ko": "판 오라녜나사우"
+ },
  "te_late_start_van_oyen": {
   "en": "van Oyen",
   "ko": "판 오이언"
@@ -4715,6 +4879,10 @@
   "en": "Wim",
   "ko": "빔"
  },
+ "te_late_start_windsor": {
+  "en": "Windsor",
+  "ko": "윈저"
+ },
  "te_late_start_winston": {
   "en": "Winston",
   "ko": "윈스턴"
@@ -4750,6 +4918,14 @@
  "te_late_start_yague": {
   "en": "Yagüe",
   "ko": "야궤"
+ },
+ "te_late_start_yahya": {
+  "en": "Yahya",
+  "ko": "야흐야"
+ },
+ "te_late_start_yamato": {
+  "en": "Yamato",
+  "ko": "야마토"
  },
  "te_late_start_yan": {
   "en": "Yan",

@@ -44,9 +44,13 @@ te_aw_monthly_country = {
 					has_variable = te_aw_b
 					has_variable = te_aw_threat_by
 					has_variable = te_aw_by
-					# Kept with the rule on: a country waits for its first base.
+					# Kept with the rule on: a country waits for its first base, and a
+					# player's order to shut reactors stands.
 					AND = {
-						has_variable = te_aw_ordered
+						OR = {
+							has_variable = te_aw_ordered
+							has_variable = te_aw_rx_shut
+						}
 						te_air_war_on = no
 					}
 				}

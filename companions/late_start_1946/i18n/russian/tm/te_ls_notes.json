@@ -239,6 +239,38 @@
   "en": "#header $notification_te_ls_note_brigade_name$#!\\n$notification_te_ls_note_brigade_desc$",
   "ru": "#header $notification_te_ls_note_brigade_name$#!\\n$notification_te_ls_note_brigade_desc$"
  },
+ "notification_te_ls_note_canadian_oil_desc": {
+  "en": "Canada is becoming independent and leaves Britain's market. It will sell us the oil, grain and metals that it can't use itself.",
+  "ru": "Канада становится независимой и покидает британский рынок. Она будет продавать нам нефть, зерно и металлы, которые не может использовать сама."
+ },
+ "notification_te_ls_note_canadian_oil_name": {
+  "en": "Oil from Over the Border",
+  "ru": "Нефть из-за границы"
+ },
+ "notification_te_ls_note_canal_board_desc": {
+  "en": "An international board runs the Suez Canal now. We have a seat on it.",
+  "ru": "Суэцким каналом теперь управляет международный совет. У нас в нём есть место."
+ },
+ "notification_te_ls_note_canal_board_name": {
+  "en": "A Board for the Canal",
+  "ru": "Совет управляющих канала"
+ },
+ "notification_te_ls_note_canal_taken_desc": {
+  "en": "Egypt has taken over the Suez Canal Company and says that it will pay the shareholders. We decide later this year what to do about it.",
+  "ru": "Египет взял в свои руки Компанию Суэцкого канала и говорит, что заплатит акционерам. Позже в этом году мы решим, что с этим делать."
+ },
+ "notification_te_ls_note_canal_taken_name": {
+  "en": "Egypt Takes the Canal",
+  "ru": "Египет забирает канал"
+ },
+ "notification_te_ls_note_canal_tolls_desc": {
+  "en": "Egypt now gets half of the Suez Canal's tolls. The company keeps the canal until 1968.",
+  "ru": "Теперь Египет получает половину сборов Суэцкого канала. Канал остаётся за компанией до 1968 года."
+ },
+ "notification_te_ls_note_canal_tolls_name": {
+  "en": "Half the Tolls for Egypt",
+  "ru": "Половина сборов — Египту"
+ },
  "notification_te_ls_note_china_guns_desc": {
   "en": "China is sending us guns for two years. It isn't sending any soldiers.",
   "ru": "Китай два года будет присылать нам оружие. Солдат он не присылает."
@@ -250,6 +282,14 @@
  "notification_te_ls_note_china_guns_tooltip": {
   "en": "#header $notification_te_ls_note_china_guns_name$#!\\n$notification_te_ls_note_china_guns_desc$",
   "ru": "#header $notification_te_ls_note_china_guns_name$#!\\n$notification_te_ls_note_china_guns_desc$"
+ },
+ "notification_te_ls_note_colony_lost_desc": {
+  "en": "London no longer rules [SCOPE.sStateRegion('te_ls_lost_land').GetName] or the country around it. Our prestige falls, and a little of it comes back in each year in which we lose no other large colony.",
+  "ru": "Лондон больше не правит областью [SCOPE.sStateRegion('te_ls_lost_land').GetName] и окружающими её землями. Наш престиж падает, и понемногу он возвращается за каждый год, в который мы не теряем другой крупной колонии."
+ },
+ "notification_te_ls_note_colony_lost_name": {
+  "en": "A Colony Lost",
+  "ru": "Потерянная колония"
  },
  "notification_te_ls_note_council_desc": {
   "en": "France brings back neither of the two sultans. A council is to sit in the palace, and people here are angry about it.",
@@ -322,6 +362,14 @@
  "notification_te_ls_note_depots_tooltip": {
   "en": "#header $notification_te_ls_note_depots_name$#!\\n$notification_te_ls_note_depots_desc$",
   "ru": "#header $notification_te_ls_note_depots_name$#!\\n$notification_te_ls_note_depots_desc$"
+ },
+ "notification_te_ls_note_dollars_stop_desc": {
+  "en": "The United States will block every loan to Britain until it ceases fire in Egypt.",
+  "ru": "Соединённые Штаты будут блокировать любые займы Британии, пока она не прекратит огонь в Египте."
+ },
+ "notification_te_ls_note_dollars_stop_name": {
+  "en": "No Dollars for Britain",
+  "ru": "Долларов для Британии нет"
  },
  "notification_te_ls_note_dunkirk_desc": {
   "en": "France has signed the treaty of fifty years. If Germany attacks one of us again, the other comes to its aid.",
@@ -430,6 +478,14 @@
  "notification_te_ls_note_guns_only_tooltip": {
   "en": "#header $notification_te_ls_note_guns_only_name$#!\\n$notification_te_ls_note_guns_only_desc$",
   "ru": "#header $notification_te_ls_note_guns_only_name$#!\\n$notification_te_ls_note_guns_only_desc$"
+ },
+ "notification_te_ls_note_habsburg_desc": {
+  "en": "Hungary has asked Otto von Habsburg to be its king. His family ruled part of our country until 1918.",
+  "ru": "Венгрия попросила Отто фон Габсбурга стать её королём. Его семья до 1918 года правила частью нашей страны."
+ },
+ "notification_te_ls_note_habsburg_name": {
+  "en": "Hungary Sends for a Habsburg",
+  "ru": "Венгрия зовёт Габсбурга"
  },
  "notification_te_ls_note_heavy_guns_desc": {
   "en": "The American troops are leaving our country. They are leaving us weapons that work.",
@@ -598,6 +654,14 @@
  "notification_te_ls_note_no_state_tooltip": {
   "en": "#header $notification_te_ls_note_no_state_name$#!\\n$notification_te_ls_note_no_state_desc$",
   "ru": "#header $notification_te_ls_note_no_state_name$#!\\n$notification_te_ls_note_no_state_desc$"
+ },
+ "notification_te_ls_note_north_plan_desc": {
+  "en": "The mines, mills, railroads and banks of North Korea belong to the state now, and a plan will set what they make.",
+  "ru": "Рудники, заводы, железные дороги и банки Северной Кореи теперь принадлежат государству, а что им производить, определит план."
+ },
+ "notification_te_ls_note_north_plan_name": {
+  "en": "The Works of North Korea",
+  "ru": "Заводы Северной Кореи"
  },
  "notification_te_ls_note_old_mark_desc": {
   "en": "The Americans have put off the new mark. Our zone has to go on with money that nobody wants.",
@@ -779,6 +843,14 @@
   "en": "#header $notification_te_ls_note_rhine_name$#!\\n$notification_te_ls_note_rhine_desc$",
   "ru": "#header $notification_te_ls_note_rhine_name$#!\\n$notification_te_ls_note_rhine_desc$"
  },
+ "notification_te_ls_note_rocket_letter_desc": {
+  "en": "The Soviet Union has asked in a letter what we would do if rockets fell on us. It wants the landing in Egypt stopped.",
+  "ru": "Советский Союз в письме спросил, что бы мы стали делать, если бы на нас падали ракеты. Он хочет, чтобы высадку в Египте остановили."
+ },
+ "notification_te_ls_note_rocket_letter_name": {
+  "en": "Moscow Writes About Rockets",
+  "ru": "Москва пишет о ракетах"
+ },
  "notification_te_ls_note_stockholders_desc": {
   "en": "The United States wouldn't send a sack of wheat before the owners of the mines were paid. We have paid them from the treasury.",
   "ru": "Соединённые Штаты не хотели прислать ни мешка пшеницы, пока не заплатят владельцам рудников. Мы заплатили им из казны."
@@ -886,6 +958,46 @@
  "notification_te_ls_note_sudan_waits_tooltip": {
   "en": "#header $notification_te_ls_note_sudan_waits_name$#!\\n$notification_te_ls_note_sudan_waits_desc$",
   "ru": "#header $notification_te_ls_note_sudan_waits_name$#!\\n$notification_te_ls_note_sudan_waits_desc$"
+ },
+ "notification_te_ls_note_suez_held_desc": {
+  "en": "Britain didn't stop at Port Said. It holds the whole Suez Canal and takes the tolls.",
+  "ru": "Британия не остановилась в Порт-Саиде. Она удерживает весь Суэцкий канал и берёт сборы."
+ },
+ "notification_te_ls_note_suez_held_name": {
+  "en": "The Canal Changes Hands",
+  "ru": "Канал меняет хозяев"
+ },
+ "notification_te_ls_note_suez_landing_desc": {
+  "en": "Britain is sending an army to Port Said to take the Suez Canal back.",
+  "ru": "Британия отправляет армию в Порт-Саид, чтобы вернуть себе Суэцкий канал."
+ },
+ "notification_te_ls_note_suez_landing_name": {
+  "en": "The Fleet Sails for Port Said",
+  "ru": "Флот идёт в Порт-Саид"
+ },
+ "notification_te_ls_note_suez_left_alone_desc": {
+  "en": "Britain has ceased fire at Suez and told us afterward. We can't go on alone, and our troops are leaving Egypt too.",
+  "ru": "Британия прекратила огонь у Суэца и сообщила нам об этом после. Продолжать одни мы не можем, и наши войска тоже уходят из Египта."
+ },
+ "notification_te_ls_note_suez_left_alone_name": {
+  "en": "A Cease-Fire Without Us",
+  "ru": "Прекращение огня без нас"
+ },
+ "notification_te_ls_note_suez_no_landing_desc": {
+  "en": "Britain won't use force over the Suez Canal. Egypt keeps it.",
+  "ru": "Британия не станет применять силу из-за Суэцкого канала. Он остаётся за Египтом."
+ },
+ "notification_te_ls_note_suez_no_landing_name": {
+  "en": "No Landing at Suez",
+  "ru": "Высадки в Суэце не будет"
+ },
+ "notification_te_ls_note_suez_straits_desc": {
+  "en": "The British are leaving Egypt, and we are giving Sinai back. United Nations soldiers will keep the Gulf of Aqaba open to our ships.",
+  "ru": "Британцы уходят из Египта, а мы возвращаем Синай. Солдаты Организации Объединённых Наций будут держать Акабский залив открытым для наших судов."
+ },
+ "notification_te_ls_note_suez_straits_name": {
+  "en": "Ships for Eilat",
+  "ru": "Корабли на Эйлат"
  },
  "notification_te_ls_note_tin_desc": {
   "en": "The United States is going to buy its tin from Malaya and not from us. It was our best customer.",

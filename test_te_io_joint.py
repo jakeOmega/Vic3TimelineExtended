@@ -70,7 +70,7 @@ class WorkTest(unittest.TestCase):
 
     def test_every_part_of_an_account_is_forgotten(self):
         forget = block(EFFECTS, "te_io_jp_forget")
-        for name in set(re.findall(r"\bte_io_jp[lyq]_\$P\$", EFFECTS)):
+        for name in set(re.findall(r"\bte_io_jp[lkyq]_\$P\$", EFFECTS)):
             self.assertIn(f"te_io_var_forget = {{ N = {name} }}", forget)
         for name in ("te_io_jp_drop", "te_io_jp_teardown"):
             self.assertTrue(set(re.findall(r"P = (\d)", block(EFFECTS, name))) == set("123456"), name)
@@ -166,6 +166,18 @@ class SeatTest(unittest.TestCase):
     def test_a_founder_may_build_alone(self):
         self.assertIn("te_io_is_joint = yes", block(TRIGGERS, "te_io_found_enough"))
 
+    def test_only_a_host_that_walks_out_is_punished(self):
+        self.assertIn("te_io_jp_walk_out = yes", block(IO_EFFECTS, "te_io_leave"))
+        for name in ("te_io_part", "te_io_seat_empty"):
+            self.assertNotIn("te_io_jp_walk_out", block(IO_EFFECTS, name))
+        self.assertIn("var:te_io_jpz ?= scope:te_io_c", block(EFFECTS, "te_io_jp_watch"))
+
+    def test_a_vote_on_the_host_begun_in_time_counts(self):
+        self.assertNotIn("te_io_jp_site_open", block(EFFECTS, "te_io_jp_adopt"))
+
+    def test_a_subject_brought_in_has_no_part(self):
+        self.assertIn("NOT = { te_io_sits_under = { C = te_io_jpt } }", block(TRIGGERS, "te_io_jp_seated"))
+
     def test_the_rewards_stop_without_the_host(self):
         self.assertIn("te_io_jp_runs = yes", block(EFFECTS, "te_io_jp_reap"))
         self.assertIn("te_io_jp_hosted = yes", block(TRIGGERS, "te_io_jp_runs"))
@@ -187,6 +199,11 @@ class MoneyTest(unittest.TestCase):
         a_year = sum(gdp / 52000 * rate * level * 52 for gdp, level in payers)
         self.assertAlmostEqual(a_year * number("te_io_jp_years"), bill, delta=1)
 
+    def test_a_start_may_give_a_work_more_years(self):
+        self.assertIn("divide = te_io_jp_span", block(VALUES, "te_io_jp_rate"))
+        self.assertIn("value = var:te_io_jpn", block(VALUES, "te_io_jp_span"))
+        self.assertIn("min = te_io_jp_years", block(VALUES, "te_io_jp_span"))
+
     def test_no_share_passes_the_cap(self):
         rate = self.rate(4e6, [(10e6, 1)])
         self.assertEqual(rate, number("te_io_jp_most"))
@@ -205,6 +222,22 @@ class MoneyTest(unittest.TestCase):
         self.assertEqual(effort(4e6, 10e6, 4e6, 40e6), 1.5)
         self.assertEqual(effort(0, 10e6, 4e6, 20e6), 0)
         self.assertIn("150%", LOC["te_io_jp_ours_tt"])
+
+
+    def test_a_member_is_credited_with_what_it_was_charged(self):
+        """Paying double on the last day of a month alone counted as a month of it."""
+        for name in ("te_io_jp_credit", "te_io_jp_charge"):
+            self.assertIn("te_io_jpk_$P$", block(EFFECTS, name))
+            self.assertNotIn("te_io_jp_due", block(EFFECTS, name))
+        self.assertIn("name = te_io_jpk_$P$ value = te_io_jp_due", block(EFFECTS, "te_io_jp_ask"))
+        month = flat(block(EFFECTS, "te_io_jp_month"))
+        self.assertLess(month.index("te_io_jp_collect = yes"), month.index("te_io_jp_ask = {"))
+        self.assertLess(month.index("name = te_io_jpr value = te_io_jp_rate"), month.index("te_io_jp_ask = {"))
+
+    def test_a_lone_payer_is_quoted_what_it_would_pay(self):
+        share, double = (flat(block(VALUES, f"te_io_jp_{n}_now")) for n in ("share", "double"))
+        self.assertIn("te_io_jp_idle = yes } } value = gdp divide = 52000 multiply = te_io_jp_most max = te_io_jp_alone_now", share)
+        self.assertIn("max = te_io_jp_alone_now", double)
 
 
 class WordsTest(unittest.TestCase):

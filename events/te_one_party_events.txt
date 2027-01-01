@@ -27,13 +27,13 @@ te_one_party.1 = {
 	duration = 3
 
 	trigger = {
-		te_ops_rival_here = yes
+		te_ops_plot_stands = yes
 		exists = ruler
 	}
 
 	cancellation_trigger = {
 		OR = {
-			te_ops_rival_here = no
+			te_ops_plot_stands = no
 			te_ops_coup_on = yes
 		}
 	}
@@ -159,9 +159,9 @@ te_one_party.2 = {
 
 	duration = 3
 
-	trigger = { te_ops_rival_here = yes }
+	trigger = { te_ops_plot_stands = yes }
 
-	cancellation_trigger = { te_ops_rival_here = no }
+	cancellation_trigger = { te_ops_plot_stands = no }
 
 	immediate = {
 		te_ops_plot_opens = yes
@@ -237,16 +237,25 @@ te_one_party.3 = {
 	duration = 3
 
 	trigger = {
-		te_ops_rival_here = yes
+		te_ops_plot_stands = yes
 		exists = ruler
 	}
 
-	cancellation_trigger = { te_ops_rival_here = no }
+	cancellation_trigger = { te_ops_plot_stands = no }
 
 	immediate = {
 		te_ops_plot_opens = yes
 		var:te_ops_rival = { save_scope_as = te_ops_rival_now }
-		ruler = { save_scope_as = te_ops_fallen }
+		if = { # the game may have seated the rival already
+			limit = { var:te_ops_rival = { is_ruler_of_own_country = yes } }
+			random_scope_character = {
+				limit = { has_variable = te_ops_leads }
+				save_scope_as = te_ops_fallen
+			}
+		}
+		else = {
+			ruler = { save_scope_as = te_ops_fallen }
+		}
 	}
 
 	option = { # A pension
@@ -308,13 +317,13 @@ te_one_party.4 = {
 	duration = 3
 
 	trigger = {
-		te_ops_rival_here = yes
+		te_ops_plot_stands = yes
 		exists = ruler
 	}
 
 	cancellation_trigger = {
 		OR = {
-			te_ops_rival_here = no
+			te_ops_plot_stands = no
 			te_ops_coup_on = yes
 		}
 	}
@@ -427,6 +436,8 @@ te_one_party.5 = {
 		exists = ruler
 	}
 
+	cancellation_trigger = { te_ops_runs = no }
+
 	immediate = {
 		if = {
 			limit = { te_ops_rival_stands = yes }
@@ -496,19 +507,20 @@ te_one_party.6 = {
 	trigger = {
 		te_ops_runs = yes
 		exists = ruler
-		any_scope_character = { has_variable = te_ops_leads }
+		te_ops_vote_stands = yes
 	}
 
-	# The second: the one the party chose has died or fallen, and .7 or the pulse settles who follows.
+	# One of the two is gone, or a coup won: .7, .13 or the pulse settles who follows. Another
+	# ruler alone is no reason, or a reform of the government would be a way around the vote.
 	cancellation_trigger = {
 		OR = {
-			NOT = { any_scope_character = { has_variable = te_ops_leads } }
-			NOT = { ruler ?= scope:te_ops_new }
+			te_ops_vote_stands = no
+			has_variable = keep_current_ruler_var
 		}
 	}
 
 	immediate = {
-		ruler = { save_scope_as = te_ops_new }
+		var:te_ops_chosen = { save_scope_as = te_ops_new }
 		random_scope_character = {
 			limit = { has_variable = te_ops_leads }
 			save_scope_as = te_ops_old
@@ -520,6 +532,7 @@ te_one_party.6 = {
 		default_option = yes
 		custom_tooltip = {
 			text = te_ops_start_40_tt
+			te_ops_seat_new = yes
 			te_ops_new_leader = { START = 40 }
 			te_ops_show_bars = yes
 		}
@@ -542,6 +555,7 @@ te_one_party.6 = {
 				te_ops_keep_leader = yes
 			}
 			else = {
+				te_ops_seat_new = yes
 				te_ops_new_leader = { START = 35 }
 				scope:te_ops_old = { exile_character_with_martyrdom = yes }
 			}
@@ -592,7 +606,7 @@ te_one_party.7 = {
 	cancellation_trigger = {
 		OR = {
 			te_ops_runs = no
-			NOT = { has_variable = te_ops_awaiting }
+			NOT = { has_variable = te_ops_mourning }
 		}
 	}
 
@@ -679,14 +693,7 @@ te_one_party.8 = {
 				remove_variable = te_ops_awaiting
 			}
 			else_if = {
-				limit = {
-					any_scope_character = {
-						has_variable = te_ops_leads
-						is_character_alive = yes
-						is_in_exile_pool = no
-						is_in_void = no
-					}
-				}
+				limit = { te_ops_leader_here = yes }
 				if = {
 					# While a coup is open, that is where the office is decided.
 					limit = {
@@ -704,10 +711,17 @@ te_one_party.8 = {
 					te_ops_call_congress = yes
 				}
 				else = {
+					# If the first one the game seated has died since, the vote settles that too.
+					if = {
+						limit = { has_variable = te_ops_mourning }
+						remove_variable = te_ops_mourning
+					}
+					ruler = { save_scope_as = te_ops_new }
+					set_variable = { name = te_ops_chosen value = scope:te_ops_new days = 100 }
 					trigger_event = { id = te_one_party.6 popup = yes }
 				}
 			}
-			# The old leader is gone. The next pulse starts the new one.
+			# The old leader is gone. The next pulse starts the new one, or .7 after a death (te_ops_mourning).
 			else = {
 				debug_log = "TE_OPS leader_gone after an election: [THIS.GetCountry.GetNameNoFormatting]"
 				remove_variable = te_ops_awaiting
@@ -726,10 +740,19 @@ te_one_party.9 = {
 			limit = {
 				te_ops_runs = yes
 				exists = ruler
+				has_variable = te_ops_mourning
 				NOT = { has_variable = te_ops_own_succession } # REVIEWED 2026-12-25: a companion mod's start date sets it; docs/systems/mod_systems/one_party_leadership.md
 				ruler = { NOT = { has_variable = te_ops_leads } }
 			}
 			trigger_event = { id = te_one_party.7 popup = yes }
+		}
+		# The leader is back in office: it was somebody else the game had seated who died.
+		else_if = {
+			limit = {
+				has_variable = te_ops_mourning
+				ruler ?= { has_variable = te_ops_leads }
+			}
+			remove_variable = te_ops_mourning
 		}
 	}
 }
@@ -755,9 +778,21 @@ te_one_party.13 = {
 			limit = {
 				te_ops_runs = yes
 				ruler ?= { NOT = { has_variable = te_ops_leads } }
-				NOT = { has_variable = te_ops_awaiting }
+				te_ops_changing = no
 			}
 			debug_log = "TE_OPS leader_not_back outside an election: [THIS.GetCountry.GetNameNoFormatting]"
+		}
+		# A coup that won ends an open vote (.6). The next pulse starts the new leader.
+		if = {
+			limit = {
+				has_variable = te_ops_chosen
+				has_variable = keep_current_ruler_var
+			}
+			remove_variable = te_ops_chosen
+			if = {
+				limit = { has_variable = te_ops_awaiting }
+				remove_variable = te_ops_awaiting
+			}
 		}
 		if = {
 			limit = { has_variable = te_ops_reseating }
