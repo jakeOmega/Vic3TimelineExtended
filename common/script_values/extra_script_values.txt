@@ -4228,6 +4228,21 @@ population_transfer_pop_ratio_score = {
 	max = 50
 }
 
+# What the source loses by it: -10 for each percent of its own people who would
+# go past the first, so -10 at 2%, -90 at 10% and -190 at 20%. Its other terms
+# come to +100 at most, with unrest, harsh laws and friendship all in play.
+population_transfer_source_loss_score = {
+	value = population_transfer_number
+	divide = {
+		value = scope:source_country.te_demog_total_population
+		min = 1
+	}
+	multiply = 100
+	subtract = 1
+	multiply = -10
+	max = 0
+}
+
 # State Collapse's status line (je_state_collapse, country scope): the weeks
 # left before the bar fills and the state collapses.
 state_collapse_weeks_left = {

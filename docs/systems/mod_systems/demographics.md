@@ -287,7 +287,7 @@ Owner, 2026-11-14: the Healthcare power bloc ladder (`principle_healthcare_1` to
 
 | Line | Block | I | II | III | IV | V |
 |---|---|---|---|---|---|---|
-| Health System cost (`country_institution_cost_institution_health_system_mult`) | member | −10% | −20% | −30% | −40% | −50% |
+| Health System cost (`country_institution_cost_institution_health_system_mult`) | member | −10% | −20% | −30% | −40% | −40% |
 | Spread of Medicine (`state_medical_diffusion_add`) | member | | +5% | +5% | +10% | +10% |
 | Malaria Control (`state_malaria_control_add`) | member | | | +25% | +50% | +50% |
 | Family Policy Upkeep (`country_family_policy_upkeep_mult`) | member | | | −10% | −20% | −30% |

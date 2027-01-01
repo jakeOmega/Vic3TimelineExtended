@@ -649,6 +649,7 @@ Public Transit, Fossil-Fuel Divestment and Green Building Codes. It appears past
 including against a market member. The source must have researched the
 technologies those policies need: Clean Energy Technologies, Pollution Control
 and Modern Urban Planning. Below 1.0 °C it still forces Fossil-Fuel Divestment.
+A country can be bound by only one such treaty at a time.
 
 The article can be a war goal, Enforce Emissions Reduction, or a requested or
 offered treaty article. Climate Adaptation, Carbon Removal Support and

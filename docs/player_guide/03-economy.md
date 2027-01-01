@@ -1445,8 +1445,8 @@ Moving against a firm costs approval with its executive's interest group, up to
 an Inquiry or an audit costs half. Censorship makes both 15% smaller, Outlawed
 Dissent 25%, and leading a Rule of Experts bloc up to 15%. A firm with Standing
 under 30 is unpopular enough that moving against it costs no approval and wins
-loyalists in its seat. So it pays to act while a firm's Standing is low, or
-after an exposure has cut it.
+loyalists in its seat, at most once in 12 months for each firm. So it pays to
+act while a firm's Standing is low, or after an exposure has cut it.
 
 #### Domestic investigation
 

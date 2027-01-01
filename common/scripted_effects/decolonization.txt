@@ -23,6 +23,7 @@
 # drain to every other country running the colonial-empire JE, one copy at a
 # time per empire (decol_liberation_contagion). Produces the historical wave
 # pattern: India 1947 → Burma, Ceylon, Indonesia.
+# Home rule (decol_home_rule) spreads none.
 # Last, it sends the new country the Nationalization Question (.15).
 #
 # A war of independence (decol_iw_fight, decolonization_war_effects.txt) forms
@@ -62,6 +63,9 @@ apply_decolonization_path = {
 			# Not the overlord of the country it left: its own subject's
 			# release is no contagion from abroad (2026-12-04).
 			NOT = { any_subject_or_below = { this = scope:decolonizing_parent } }
+			# Nor is home rule: the territory has not left its empire. Here, so
+			# it doesn't use up the year's one copy either (2027-01-01).
+			NOT = { scope:decolonizing_parent ?= { has_variable = decolonization_path_home_rule } }
 		}
 		set_variable = { name = decol_liberation_contagion months = 12 }
 		# One notice per copy, so one a year at most; it names the new

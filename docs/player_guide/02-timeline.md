@@ -531,8 +531,8 @@ lease.
 
 No country barred by the Antarctic Treaty can lease Southern claims or receive
 them, and Sponsor Contractors protects no leased claims. AI countries offer
-claims they are unlikely to use soon, and ask for them when they are short of
-claims and the Deep-Sea Mine's metals sell above base price.
+claims they are unlikely to use soon, though a larger lease costs more, and ask
+for them when they are short of claims and the Deep-Sea Mine's metals sell above base price.
 
 An overlord can take its subject's unused claims with Administer Seabed Claims,
 an action like Raise Subject Payments: no approval, and not on a protectorate or
@@ -782,8 +782,8 @@ engineers and professionals (the Orbital Battlestation's also takes officers), a
 it uses Advanced Materials, Electronic Components and other high-tech goods,
 plus Launch Capacity for the Space Elevator, Orbital Solar Collector and Orbital
 Battlestation.
-3. Progress builds monthly in proportion to how fully the site is staffed. It
-stops completely in any month the site is short of an input good, so a supply
+3. Progress builds weekly in proportion to how fully the site is staffed. It
+stops completely in any week the site is short of an input good, so a supply
 gap stalls the whole project. Hover over the site to see its progress.
 4. When progress reaches 100%, the site disappears and the megaproject gains a
 level (or appears at level 1). To add another level, build a new site in the
@@ -1586,7 +1586,8 @@ which stops your dig with its progress kept; the host can then finish the dig
 itself. A war can enforce a concession but not a permit. An AI host signs a
 permit far more readily than a concession, and hardly ever a concession once it
 has researched Pan-nationalism. A major AI power with Empiricism asks for one
-now and then.
+now and then. An AI gives nothing for a site where another power already holds
+the right to dig.
 
 ### Vanity backlash
 

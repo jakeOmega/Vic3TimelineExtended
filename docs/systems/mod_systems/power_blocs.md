@@ -63,6 +63,10 @@ Probed with the power bloc test console's mandate options (`te_debug_pb.1` optio
 
 Tiers IV and V restate vanilla tier III's flat +25% trade advantage and `country_no_advantage_loss_from_lack_of_interest_bool`, and add 1.15's `country_interest_tier_<tier>_trade_advantage_mult` on top: IV +5%, +10%, +15%, +20% for engaged, influential, pervasive and hegemonic; V doubles them. No vanilla principle uses the tier types (1.15.1 snapshot), so nothing below tier IV needs restating; if a patch adds them to tiers I to III, `principle_tier_audit` will flag IV and V.
 
+## Institution cost cuts
+
+A principle's cut adds to the provider law's and to amendments'. Since 2027-01-01 the mod's go to −40% at most: Education III to V (schools), Healthcare IV and V (health), Internal Trade, External Trade and Market Unification IV and V (Ministry of Commerce). Police Coordination keeps vanilla's −50%. Worst sums: commerce −80% (two of the three groups at once); schools −100% (Education, Private Schools −40%, a constructed language or national script −10%, Language Advisory Panel −10%); health −90% standing (Healthcare, Private Health Insurance −40%, Food Standardization −10%), −100% with the UN's pandemic cooperation at full enforcement; police −90% with Private Policing, −115% for a totalitarian custom religion with a loyal clergy. `test_healthcare_principles.InstitutionCostSumsTest` holds the figures.
+
 ## Advanced Research IV and V
 
 Academics' political strength is flat on these tiers' `member_modifier` (III +5%, IV +15%, V +25%), never on their `institution_modifier`, which the engine multiplies by the Ministry of Science's level. The Ministry already gives academics +5% a level (+48% at level 8 under tier V's +20% institution impact), so a per-level copy counted the level twice: until 2026-12-03 IV gave +5% and V +15% a level, so +45% and +125% at level 8. In an era 10 game at level 8 that left academics with 35% of clout at 10% of the population and the Intelligentsia with half (owner, 2026-12-03). The per-level blocks keep only research: the ahead-of-time penalty, the innovation cap, research speed, and V's +50 authority a level.
