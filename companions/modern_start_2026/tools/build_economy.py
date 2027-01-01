@@ -69,13 +69,14 @@ PUBLIC = {"building_government_administration", "building_university", "building
 OWNERS = {"building_financial_district": 70, "building_manor_house": 50}        # the jobs in a level
 GAS = "pm_te_modern_start_natural_gas"          # this mod's own (common/production_methods/te_modern_start_gas_methods.txt)
 # What a country opens with in the groups whose methods make and use no goods, the first it may use. Until January 2027 the last in the game's
-# list was taken: military research, which puts soldiers in the place of academics, in nearly every university
+# list was taken: military research, which puts soldiers in the place of academics, in nearly every university, and the naval focus in every
+# shipyard, which sells a fifth fewer ships. The plan counts them without that loss
 CHOSEN = {"pmg_university_academia": ("pm_secular_academia", "pm_religious_academia"),
           "pmg_government_administration_religious_administration": ("pm_secular_bureaucrats", "pm_religious_bureaucrats"),
           "pmg_ownership_building_art_academy": ("pm_media_corporations", "pm_independent_artists", "pm_bourgeoisie_patronage", "pm_traditional_patronage"),
           "pmg_urban_clergy": ("pm_secular_society", "pm_decentralized_religious_structures", "pm_no_urban_clergy", "pm_free_urban_clergy"),     # and build_town_faith
           "pmg_effluent_filtration": ("pm_waste_fiber_recovery", "pm_no_effluent_filtration"),
-          "pmg_shipyard_focus": ("pm_focus_naval_production",)}
+          "pmg_shipyard_focus": ("pm_focus_balanced_production",)}
 # Buildings that open on the first method of a group though they may use others, with the reason. The game puts most of them up itself
 UNCHOSEN = {
     "building_barrack": "come with their battalions: no organized training. Officer academies would fit 2026, but ten times the officers have to be found",

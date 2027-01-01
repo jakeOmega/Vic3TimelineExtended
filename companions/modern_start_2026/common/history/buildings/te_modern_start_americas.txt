@@ -1240,7 +1240,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CLM" levels = 1 region = "STATE_ANTIOQUIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -4138,7 +4138,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:ARG" levels = 1 region = "STATE_BUENOS_AIRES" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -4788,7 +4788,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 7 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -27950,7 +27950,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:BRZ" levels = 1 region = "STATE_SAO_PAULO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -30026,7 +30026,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:URU" levels = 1 region = "STATE_URUGUAY" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"

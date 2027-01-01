@@ -916,7 +916,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 9 region = "STATE_BEIJING" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
+				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -1242,7 +1242,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:SKO" levels = 4 region = "STATE_BUSAN" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
+				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -1570,7 +1570,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CAM" levels = 1 region = "STATE_CAMBODIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_metal_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
+				activate_production_methods = { "pm_metal_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_steel_mill"
@@ -3247,7 +3247,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:TWN" levels = 1 region = "STATE_FORMOSA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -4007,7 +4007,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_GUANGDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
+				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -6945,7 +6945,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 3 region = "STATE_KANSAI" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
+				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -7309,7 +7309,7 @@ BUILDINGS = {
 					company = { type = company_mitsubishi country = "c:JAP" levels = 7 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -8397,7 +8397,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:VNM" levels = 2 region = "STATE_MEKONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -8797,7 +8797,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:SIA" levels = 2 region = "STATE_NAKHON_RATCHASIMA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -11076,7 +11076,7 @@ BUILDINGS = {
 					company = { type = company_samsung country = "c:SKO" levels = 6 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
+				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -11544,7 +11544,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 15 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
+				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -12217,7 +12217,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 11 region = "STATE_SHAOZHOU" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
+				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -12578,7 +12578,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 5 region = "STATE_SHENGJING" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
+				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -16271,7 +16271,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_YANGHO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
+				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -16911,7 +16911,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_ZHEJIANG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -17259,7 +17259,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 9 region = "STATE_ZHILI" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
+				activate_production_methods = { "pm_diesel_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"

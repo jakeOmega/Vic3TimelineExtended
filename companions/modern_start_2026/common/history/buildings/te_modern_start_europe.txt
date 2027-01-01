@@ -7096,7 +7096,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:ITA" levels = 3 region = "STATE_CAMPANIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -7732,7 +7732,7 @@ BUILDINGS = {
 					company = { type = company_secn country = "c:SPA" levels = 5 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -8740,7 +8740,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:UKR" levels = 1 region = "STATE_CHERSON" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -10126,7 +10126,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:ROM" levels = 1 region = "STATE_DOBRUDJA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_trade_center"
@@ -16076,7 +16076,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:GER" levels = 4 region = "STATE_HANNOVER" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -16740,7 +16740,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:NET" levels = 1 region = "STATE_HOLLAND" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -17070,7 +17070,7 @@ BUILDINGS = {
 					company = { type = company_bae_systems country = "c:GBR" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -17854,7 +17854,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:RUS" levels = 2 region = "STATE_INGRIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -20897,7 +20897,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:FRA" levels = 3 region = "STATE_LANGUEDOC" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -39564,7 +39564,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:FIN" levels = 1 region = "STATE_UUSIMAA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"
@@ -43370,7 +43370,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:POL" levels = 1 region = "STATE_WEST_PRUSSIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -44603,7 +44603,7 @@ BUILDINGS = {
 					company = { type = company_ap_moller country = "c:DEN" levels = 5 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
+				activate_production_methods = { "pm_robotic_ship_assembly" "pm_focus_balanced_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_software_industry"

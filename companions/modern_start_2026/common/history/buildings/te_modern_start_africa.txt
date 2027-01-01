@@ -5677,7 +5677,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:KEN" levels = 1 region = "STATE_KENYA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_metal_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
+				activate_production_methods = { "pm_metal_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_opium"
@@ -7019,7 +7019,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 3 region = "STATE_NIGER_DELTA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_metal_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
+				activate_production_methods = { "pm_metal_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
 			}
 			create_building = {
 				building = "building_steel_mill"

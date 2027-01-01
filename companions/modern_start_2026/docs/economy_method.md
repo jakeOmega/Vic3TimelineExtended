@@ -48,7 +48,7 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **Headquarters** stand where their buildings do. Financial districts all opened in each country's largest state before, 14,743 of them in California, and
   its town centers with them.
 - **Methods nobody can weigh.** Where no method of a group makes or uses goods, the balance can't tell them apart, and the tool took the last in the game's list: military
-  research in nearly every university. It now takes what `CHOSEN` says and stops if a group isn't there. Buildings the game puts up itself, such as barracks and financial
+  research in nearly every university, and the naval focus in every shipyard, which sells a fifth fewer ships. It now takes what `CHOSEN` says and stops if a group isn't there. Buildings the game puts up itself, such as barracks and financial
   districts, open on the first method of each group; `UNCHOSEN` names them with the reason, and a test finds any that are missing.
 - **Industry that buys services.** Twelve industries can pay a town center for accountants, haulers and agencies and make a little more for it (the
   main mod's Business Services). `contracts` gives them out state by state. `data/service_prices.csv` has what services sold at on July 1 of the

@@ -477,6 +477,12 @@ class ModernEconomyTest(EconomyTest):
         self.assertEqual(0, found["military_research"])
         self.assertGreater(found["secular_academia"], found["religious_academia"])
 
+    def test_shipyards_sell_what_the_plan_counts(self):
+        """The naval focus sells a fifth fewer ships, which the plan doesn't know: by December of the thirty-fifth test game they were short."""
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
+        self.assertIn("pm_focus_balanced_production", text)
+        self.assertNotIn("pm_focus_naval_production", text)
+
     def test_town_centers_are_counted_as_the_game_counts_them(self):
         """Measured in the February save of the twenty-ninth test game: urbanization a level of a town center."""
         size = self.tools["build_economy"].town_size
