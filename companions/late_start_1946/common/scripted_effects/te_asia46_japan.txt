@@ -70,6 +70,9 @@ te_asia46_close_japan = {
 te_asia46_free_japan = {
 	set_global_variable = { name = te_asia46_japan_peace value = global_var:te_asia46_japan_signed }
 	c:JAP = {
+		# Its 15 trade centers below are all it gets: the main mod's rule for new countries, a week after independence, may ask for
+		# three times as many (an estimate). Two months, so that it can still be offered some if it leaves a shared market later
+		set_variable = { name = te_nct_skip value = yes days = 60 }
 		make_independent = yes
 		set_country_type = recognized
 		trigger_event = { id = te_asia46.14 days = 1 popup = yes }
