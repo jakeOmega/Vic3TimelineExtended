@@ -36,7 +36,8 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
 - **Carbon pricing:** in force in the EU, Iceland, Norway, Switzerland and Britain [3].
 - **Support for wind and solar:** the main mod's Renewable Investment is in force in the 30 countries of `renewable_policies.csv`, whose
   governments were still offering new plants a guaranteed price, a premium, a grant or a tax credit at the end of 2025. Each has a source.
-  It costs 0.5% of GDP a year whatever the country really spends, since the main mod knows one size. The economy plan has 15%
+  It costs a tenth of the value of the plants' electricity and a small heating grant by the head (since 2026-12-31; it was 0.5% of GDP),
+  about 0.5% of GDP in America, 1% in Britain and 0.4% in China by the plants placed here at base prices. The economy plan has 15%
   fewer wind and solar plants there for the fifth more each makes, and more plants that burn fuel for the tenth less.
   - *Closed to new plants or only planned:* Sweden, Brazil (its discount ended for new plants in November 2025), Estonia,
     Lithuania at sea, Vietnam.
