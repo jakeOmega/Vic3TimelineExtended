@@ -416,7 +416,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_titles` | In the middle of January 1946, twelve countries have the government type their ruler's title comes from, and Canada's next governor general is grown up | One type's `possible` fails: compare the countries the line names with `common/government_types/00_te_late_start_government_types.txt`. If all do, the file loads after vanilla's |
 | `late_start_titles_later` | Two months after Israel is founded it is a parliamentary republic, Italy's Umberto is no longer Lieutenant, and an independent Transjordan has a king | Israel: `enact_law` was refused, so read `TE_SELF_CHECK` lines of `te_enact_law`. Italy or Transjordan: the game reads a government type again only after some changes, so re-enact the country's own governance law when the date or the independence comes |
 | `late_start_crowns` | A month after Hungary or Italy becomes a republic, or a king comes home to Greece: Tildy rules Hungary, Umberto has left Italy, in Greece George II rules with Paul as his heir, and a king of Hungary isn't titled Prime Minister and has Robert as heir if he is Otto. One line a country | The law: read the `TE_SELF_CHECK` lines of `te_enact_law`. The ruler: `te_crown46.30` ran before the game had picked its own, so send it later. Paul: `disinherit_character` left the place filled for more than a day. The title: the game rereads a government type only after some changes, so re-enact the monarchy |
-| `late_start_german_firms` | In January 1950 West Germany still has Volkswagen, Bayer and the steel trust, each if the British zone had it when it joined | No free company slot, or `add_company` right after `annex` does nothing. See "Volkswagen and Bayer in 1949" below |
+| `late_start_german_firms` | In January 1950 West Germany still has Volkswagen, Bayer and the steel trust, each if the British zone had it when it joined | A `founded again` line for the missing one means that it closed since; none, that `add_company` failed. See "Volkswagen and Bayer in 1949" below |
 | `late_start_west_germany` | In January 1950 West Germany is its own country under the Occupation Statute, guaranteed by America, Britain and France | The three `West Germany guaranteed by` lines before it say whose treaty is missing. A guarantee ends if its giver ranks below West Germany, and may be refused where relations are poor |
 | `late_start_austria` | In January 1947 Austria is occupied, in no bloc or alliance, and paid the Soviet Union last month; `pays=` is the sum | An alliance: `country_disallow_aggressive_plays_bool` came too late to stop it. A bloc: 1,000 leverage resistance wasn't enough. Neither: `te_ecw_austria_month` |
 | `late_start_faroes` | Only after Denmark lets the Faroe Islands go (`event te_annals46.4` as Denmark, second option): the country FAR exists | `create_country` refused a part of a state: found it with `origin` left out, or keep the islands and only give the modifiers (`te_annals46_found_the_faroes`) |
@@ -461,9 +461,10 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 
 ## Look for
 
-- **Volkswagen and Bayer in 1949** (from January 1, 2027, unplayed). The line `founded again in West Germany` should come for each, and
-  for the steel trust, as the zones join, and all three should still stand a year later with at least five levels. With neither that line nor the company, `add_company`
-  doesn't work in the same effect as `annex`: move `te_ls_british_zone_firms_after` to the next monthly pulse.
+- **Volkswagen and Bayer in 1949** (game U, January 1, 2027: Volkswagen came back and stood in 1955, Bayer and the steel trust didn't,
+  because West Germany had six companies of seven; fixed the same day, unplayed). The line `founded again in West Germany` should come for
+  all three as the zones join, and all three should stand a year later with at least five levels. No line `West Germany has more companies
+  than its limit` should come in an AI game: one means that too few ordinary companies closed. No save before 1966 should have IG Farben.
 - **Party rule in the Communist states** (from December 28, unplayed). `TE_LATE_START single-party rule ended in` and
   `Cooperative Ownership in` date the change in the Soviet Union, Yugoslavia, Communist China, Mongolia and Albania. In an AI game
   neither should come for the Soviet Union before 1956 in most games. `party appoints` lines name the new leaders: none at all by 1950

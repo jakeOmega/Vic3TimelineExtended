@@ -82,6 +82,7 @@ Always no in this mod, and not candidates for switching on. A companion mod with
 | Land whose war of independence events tell | The general rules start no second rising there | `te_state_awaits_scripted_settlement` |
 | A start that has international organizations | They run whatever the game rule says | `te_start_runs_organizations` |
 | A start at which history has hardly diverged, so that companies belong to their real homes ([ai.md](mod_systems/ai.md)) | Each can only be founded at home until 1966, or its real year if later | `te_start_keeps_companies_home` |
+| A start just after the Allies seized IG Farben | Nobody can found it before 1966 | `te_start_has_seized_ig_farben` |
 
 ## Retired, kept so that saves load
 
