@@ -98,7 +98,8 @@ class CongressTest(unittest.TestCase):
         self.assertIn(pct("te_io_pm_refused"), LOC["te_io_pm_away_tt"])
         self.assertIn(f"{figure('te_io_pm_refused', 'interest_group_ig_intelligentsia_approval_add'):g}#!", LOC["te_io_pm_away_tt"])
         self.assertIn(f"+{figure('te_io_pm_refused', 'country_war_support_casualties_mult') * 100:g}%", LOC["te_io_pm_away_tt"])
-        self.assertIn(f"up to #positive_value {re.search(r'max = (\d+)', block(VALUES, 'te_io_pm_honor')).group(1)}%", LOC["te_io_pm_line_tt"])
+        most = re.search(r"max = (\d+)", block(VALUES, "te_io_pm_honor")).group(1)
+        self.assertIn(f"up to #positive_value {most}%", LOC["te_io_pm_line_tt"])
 
     def test_the_teardown_forgets_the_wars(self):
         gone = block(LEAGUE_EFFECTS, "te_io_lg_teardown")
