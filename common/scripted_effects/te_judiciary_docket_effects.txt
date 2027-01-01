@@ -39,16 +39,25 @@ te_jud_lc_monthly = {
 		else_if = {
 			limit = { has_variable = te_jud_lc_ruled }
 			# The event was lost with the losing side of a revolution, or timed out
-			# without an answer: put it again.
+			# without an answer: put it again, unless the new government has since ended
+			# what it was about, or has no court left to enforce it.
 			if = {
 				limit = { te_np_lc_months <= 0 }
-				te_jud_lc_announce = yes
+				if = {
+					limit = { te_jud_lc_moot = yes }
+					post_notification = te_jud_lc_case_dropped
+					te_jud_lc_clear = yes
+				}
+				else = {
+					te_jud_lc_announce = yes
+				}
 			}
 		}
 		else_if = {
 			limit = { has_variable = te_jud_lc_case }
 			if = {
 				limit = { te_jud_lc_moot = yes }
+				post_notification = te_jud_lc_case_dropped
 				te_jud_lc_clear = yes
 			}
 			else_if = {
