@@ -995,6 +995,26 @@ te_io_why_agency = {
 		}
 	}
 }
+# What a country gains by a seat: somewhere to turn once it is in debt, and a say over others' debts and cheaper credit before that.
+te_io_why_fund = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_is_fund = yes } }
+		add = 15
+		add = {
+			value = scaled_debt
+			multiply = 40
+			min = 0
+			max = 40
+			round = yes
+		}
+		# Nobody walks out on a rescue.
+		if = {
+			limit = { te_io_rf_owes = yes }
+			add = 40
+		}
+	}
+}
 # The years it has sat there, and the outsider that the members of a common defense fear together (te_io_loyalty_values.txt).
 te_io_why_years = {
 	value = 0

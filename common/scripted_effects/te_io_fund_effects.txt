@@ -261,6 +261,25 @@ te_io_rf_collect = {
 te_io_rf_share = {
 	if = {
 		limit = { te_io_rf_paid_sum >= 1 }
+		# Before they are made to fit: in a month only interest and a small repayment come between them.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_selfcheck_io_fund }
+				te_io_rf_value >= 1000
+				te_io_rf_debtors >= 1
+			}
+			set_global_variable = { name = te_selfcheck_io_fund value = yes }
+			if = {
+				limit = {
+					te_io_rf_scale >= 0.9
+					te_io_rf_scale <= 1.1
+				}
+				debug_log = "TE_SELF_CHECK OK io_fund_accounts has=[THIS.ScriptValue('te_io_rf_value')|0] accounts=[THIS.ScriptValue('te_io_rf_paid_sum')|0] lent=[THIS.Var('te_io_rf_ln').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN io_fund_accounts has=[THIS.ScriptValue('te_io_rf_value')|0] accounts=[THIS.ScriptValue('te_io_rf_paid_sum')|0] lent=[THIS.Var('te_io_rf_ln').GetValue|0] (the members' accounts don't add up to the fund's cash and loans: votes and refunds are off) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
 		save_scope_value_as = { name = te_io_rf_by value = te_io_rf_scale }
 		every_in_list = {
 			variable = te_io_m
@@ -346,6 +365,29 @@ te_io_rf_debtor_month = {
 		te_io_rf_repay = yes
 	}
 	te_io_rf_sync = yes
+	if = {
+		limit = {
+			te_io_rf_gave = yes
+			NOT = { has_global_variable = te_selfcheck_io_fund_rights }
+			var:te_io_rf_l1 ?= { is_country_alive = yes }
+		}
+		set_global_variable = { name = te_selfcheck_io_fund_rights value = yes }
+		if = {
+			limit = {
+				any_scope_treaty = {
+					binds = scope:te_io_rf_b.var:te_io_rf_l1
+					any_scope_article = {
+						te_md_is_investment_rights = yes
+						source_country = scope:te_io_rf_b
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK io_fund_rights borrower=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN io_fund_rights borrower=[THIS.GetCountry.GetNameNoFormatting] (a lender was noted, and no treaty gives it investment rights) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
 }
 # Half a year is over: the next part comes, or not. Scope: country, saved as te_io_rf_b, with scope:te_io_o.
 te_io_rf_review = {
@@ -942,13 +984,14 @@ te_io_rf_log = {
 #   te_io_rf_sc   its account; te_io_rf_sd its debt; te_io_rf_sp parts to come; te_io_rf_sw months to the next, or to repay in
 #   te_io_rf_sb   months it borrowed in since the last; te_io_rf_sf a part today; te_io_rf_sr what it repays a month
 #   te_io_rf_ss   those it has picked will do
-#   te_io_rf_sn   terms it has to accept; te_io_rf_sm, those it has picked; te_io_rf_sl, debtors; te_io_rf_sv, votes
+#   te_io_rf_sn   terms it has to accept; te_io_rf_sm, those it has picked; te_io_rf_sl, debtors; te_io_rf_sx, the most it holds; te_io_rf_sv, votes
 te_io_rf_show = {
 	if = {
 		limit = { te_io_is_fund = yes }
 		te_io_rf_ready = yes
 		te_io_dues_reckon = yes
 		set_variable = { name = te_io_rf_sl value = te_io_rf_debtors }
+		set_variable = { name = te_io_rf_sx value = te_io_rf_most }
 		set_variable = { name = te_io_rf_st value = 0 }
 		set_variable = { name = te_io_rf_sc value = scope:te_io_pl.te_io_rf_account }
 		set_variable = { name = te_io_rf_sf value = scope:te_io_pl.te_io_rf_part_now }

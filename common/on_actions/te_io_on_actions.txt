@@ -172,6 +172,9 @@ on_country_default = {
 	on_actions = { te_io_fund_on_country_default }
 }
 te_io_fund_on_country_default = {
-	trigger = { te_io_rf_sits = yes }
+	trigger = {
+		te_io_on = yes
+		te_io_rf_sits = yes
+	}
 	effect = { trigger_event = { id = te_io_events.17 days = 5 } }
 }

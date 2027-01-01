@@ -2866,6 +2866,14 @@ te_io_told_name = {
 		localization_key = te_io_nm_915
 	}
 	text = {
+		trigger = { var:te_io_told ?= { var:te_io_nm ?= 916 } }
+		localization_key = te_io_nm_916
+	}
+	text = {
+		trigger = { var:te_io_told ?= { var:te_io_nm ?= 917 } }
+		localization_key = te_io_nm_917
+	}
+	text = {
 		trigger = { var:te_io_told ?= { var:te_io_nm ?= 1000 var:te_io_np ?= 1 } }
 		localization_key = te_io_told_nq_1
 	}

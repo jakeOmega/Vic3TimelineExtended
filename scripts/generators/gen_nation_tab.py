@@ -588,6 +588,7 @@ SOURCE_GROUPS = {
     "shared_intelligence": ("te_io_mod_int",),
     "space_agency": ("te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap", "te_io_mod_sagx", "te_io_mod_sapx",
                      "te_io_mod_sr_*"),
+    "monetary_fund": ("te_io_mod_rf*",),
     "caused_sanctions": ("te_sx_*",),
     # A dynasty's continuity
     "inheritance": ("inh_*",),
@@ -750,6 +751,10 @@ _LUM_FIELD = "the luminaries' fields' own lines (te_lum_field_*), and each one's
 
 # Types the tab's modifiers carry that get no row, each with what shows them.
 NOT_A_ROW = {
+    "country_government_wages_mult": "a monetary fund's rescue: the term's own line, and the fund's page",
+    "country_military_wages_mult": "a monetary fund's rescue: the term's own line, and the fund's page",
+    "state_welfare_payments_mult": "a monetary fund's rescue: the term's own line, and the fund's page",
+    "country_force_privatization_bool": "a monetary fund's rescue: the term's own line, and the fund's page",
     "building_group_bg_arts_throughput_add": "the artists who live here; the Luminaries section's Artists cell gives it",
     "country_aristocrats_pol_str_mult": "row: Wealth Concentration (Great Family Fortunes, Dispersed Wealth)",
     "country_capitalists_pol_str_mult": "row: Wealth Concentration (Great Family Fortunes)",

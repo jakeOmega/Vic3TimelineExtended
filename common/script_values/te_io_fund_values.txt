@@ -326,27 +326,6 @@ te_io_rf_risk = {
 	min = -45
 	round = yes
 }
-# What a country gains by a seat: somewhere to turn once it is in debt, and a say over others' debts and cheaper credit before that.
-te_io_why_fund = {
-	value = 0
-	if = {
-		limit = { scope:te_io_o = { te_io_is_fund = yes } }
-		add = 15
-		add = {
-			value = scaled_debt
-			multiply = 40
-			min = 0
-			max = 40
-			round = yes
-		}
-		# Nobody walks out on a rescue.
-		if = {
-			limit = { te_io_rf_owes = yes }
-			add = 40
-		}
-	}
-}
-
 te_io_rf_ai_chance = {
 	value = 30
 	if = {
@@ -381,9 +360,6 @@ te_io_has_uses = {
 te_io_rf_show_credit = {
 	value = te_io_strength
 	multiply = 0.25
-}
-te_io_rf_show_most = {
-	value = te_io_rf_most
 }
 # Our debt and its program have a line.
 te_io_rf_has_state = {

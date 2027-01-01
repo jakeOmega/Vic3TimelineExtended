@@ -422,11 +422,11 @@ te_io_dues_good_3 = {
 }
 # The two together, dues and their use, as they stand and as a motion on either would leave
 # them; the lower rate gives and takes 40% of the higher's. Who pays with little say resents it.
+# A fund gives most of it back: te_io_why_fund has what it is for.
 te_io_dues_view = {
 	value = 0
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_15 ?= { this >= 2 } }
-		# A fund gives most of it back: te_io_why_fund has what it is for.
 		if = {
 			limit = { scope:te_io_o = { te_io_is_fund = yes } }
 			value = 8
