@@ -45,6 +45,7 @@ BY_HAND = (
     "localization/english/te_late_start_china_l_english.yml",
     "localization/english/te_ecw_l_english.yml",
     "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml", "localization/english/te_ls_notes_l_english.yml",
+    "localization/english/te_ls_world_l_english.yml",
     "localization/english/te_late_start_titles_l_english.yml", "localization/english/te_ls_told_l_english.yml", "localization/english/te_ls_canada_l_english.yml",
     "localization/english/te_ls_terms_l_english.yml", "localization/english/te_ls_india_l_english.yml", "localization/english/te_ls_indonesia_l_english.yml",
     "localization/english/te_ls_comecon_l_english.yml", "localization/english/te_ls_orgs_l_english.yml",

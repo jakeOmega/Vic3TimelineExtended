@@ -430,7 +430,18 @@ te_ls_home_military_party = {
 				OR = {
 					c:FRA ?= this
 					c:BUL ?= this
+					c:CHI ?= this
+					c:TUR ?= this
+					c:DOM ?= this
 					c:SKO ?= this
+				}
+			}
+		}
+		AND = {
+			is_interest_group_type = ig_industrialists
+			owner = {
+				OR = {
+					c:CHI ?= this
 				}
 			}
 		}
@@ -439,6 +450,16 @@ te_ls_home_military_party = {
 			owner = {
 				OR = {
 					c:BUL ?= this
+					c:TUR ?= this
+				}
+			}
+		}
+		AND = {
+			is_interest_group_type = ig_landowners
+			owner = {
+				OR = {
+					c:CHI ?= this
+					c:DOM ?= this
 				}
 			}
 		}
@@ -599,6 +620,11 @@ te_ls_home_socialist_party = {
 			is_interest_group_type = ig_armed_forces
 			owner = {
 				OR = {
+					c:RUS ?= this
+					c:YUG ?= this
+					c:ALB ?= this
+					c:MGL ?= this
+					c:PCN ?= this
 					c:BUR ?= this
 				}
 			}
@@ -626,6 +652,10 @@ te_ls_home_socialist_party = {
 					c:AUS ?= this
 					c:POL ?= this
 					c:GFR ?= this
+					c:RUS ?= this
+					c:YUG ?= this
+					c:MGL ?= this
+					c:PCN ?= this
 					c:SKO ?= this
 					c:IDN ?= this
 					c:IRQ ?= this
@@ -643,6 +673,9 @@ te_ls_home_socialist_party = {
 					c:NZL ?= this
 					c:FRA ?= this
 					c:NOR ?= this
+					c:YUG ?= this
+					c:ALB ?= this
+					c:PCN ?= this
 					c:JAP ?= this
 					c:ISR ?= this
 				}
@@ -673,6 +706,7 @@ te_ls_home_socialist_party = {
 					c:GUS ?= this
 					c:GER ?= this
 					c:GFR ?= this
+					c:RUS ?= this
 					c:JAP ?= this
 					c:CEY ?= this
 					c:IDN ?= this

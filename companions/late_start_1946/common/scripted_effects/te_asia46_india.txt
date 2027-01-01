@@ -25,6 +25,7 @@ te_asia46_kashmir_begin = {
 	c:HND = { te_ecw_add_entry = { JE = je_te_asia46_kashmir } }
 	c:PAK = { te_ecw_add_entry = { JE = je_te_asia46_kashmir } }
 	debug_log = "TE_LATE_START Kashmir: the fighting begins [TimeKeeper.GetCurrentDate.GetString]"
+	te_ls_world_note = { NOTE = kashmir KNOWS = te_ls_knows_of_kashmir }
 }
 
 # Any scope. SIDE is india or pakistan
@@ -119,6 +120,7 @@ te_asia46_kashmir_end = {
 	te_ecw_forget = { NAME = te_asia46_vote_offered }
 	te_ecw_forget = { NAME = te_asia46_vote_waits }
 	debug_log = "TE_LATE_START Kashmir closed result=[GetGlobalVariable('te_asia46_kashmir_result').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	te_ls_world_note = { NOTE = kashmir_over KNOWS = te_ls_knows_of_kashmir }
 }
 
 # Any scope: a line across Kashmir. Pakistan keeps the far north whatever happens, since Gilgit's scouts went over by
@@ -204,6 +206,7 @@ te_asia46_kashmir_open_war = {
 		}
 		trigger_event = { id = te_asia46.34 days = 1 }
 	}
+	te_ls_world_note = { NOTE = kashmir_war KNOWS = te_ls_knows_of_kashmir }
 }
 
 # ROOT, a country at war for Kashmir, has had its way (the war goal)
