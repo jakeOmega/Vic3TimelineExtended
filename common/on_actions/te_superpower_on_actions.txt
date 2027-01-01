@@ -21,3 +21,26 @@ te_spr_off_on_action = {
 	}
 	effect = { te_spr_switched_off = yes }
 }
+
+# ROOT = who enforced a war goal, scope:target = against whom. The month reads it, should
+# the goal have put a non-aligned country in ROOT's bloc (te_spr_forced_in). A goal taken by
+# occupation during the war fires the second one at once, and the first at the peace.
+on_wargoal_enforced = {
+	on_actions = { te_spr_wargoal_on_action }
+}
+on_wargoal_enforced_by_timer = {
+	on_actions = { te_spr_wargoal_on_action }
+}
+te_spr_wargoal_on_action = {
+	trigger = {
+		te_spr_runs = yes
+		is_in_power_bloc = yes
+		scope:target ?= { has_variable = te_spr_na }
+	}
+	effect = {
+		save_scope_as = te_spr_winner
+		scope:target = {
+			set_variable = { name = te_spr_enforcer value = scope:te_spr_winner days = 62 }
+		}
+	}
+}
