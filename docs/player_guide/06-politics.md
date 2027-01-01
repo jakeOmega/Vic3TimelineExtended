@@ -928,6 +928,9 @@ you can't repeal it for five years; refusing angers the petitioners. Each
 petition has a yearly chance of 2.5% to 25% while you qualify, and after any
 petition no other comes for five years.
 
+With a few exceptions, an AI country repeals one of these, once it can, only if
+the groups that dislike it hold more than half of its government's clout.
+
 The three schools amendments don't wait for a roll: each is offered once as soon
 as you have its technology and a law that takes it, and again after you change
 your schools law. If you refuse, it comes back only as a petition. [Amendment

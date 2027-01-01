@@ -39,6 +39,43 @@ te_cong_standing_calc = {
 te_cong_clear_case = 66.66
 # A host follows the stronger side from this lead up, and else looks for a neutral
 te_cong_clear_lead = 10
+# What a claim spent on pressing a dispute adds to a case
+te_cong_press_points = 10
+# Months of bargaining
+te_cong_meeting_months = 3
+# Relations: with each signer on walking out, with the winner of an objected stake, and
+# a ruling's for the side it favors, against the other, and when it goes to a neutral
+te_cong_walk_relations = -20
+te_cong_object_relations = -15
+te_cong_rule_for = 20
+te_cong_rule_against = -20
+te_cong_rule_neutral = 10
+te_cong_rule_both = -5
+
+# Scope: country. What signing is worth to it, in the AI's eyes and on the table's hover:
+# the agenda's part, staying at the table, and relations with the host.
+te_cong_sum_stay = 2
+te_cong_sum_host = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_cong_host
+			NOT = { this = global_var:te_cong_host }
+		}
+		value = "relations(global_var:te_cong_host)"
+		divide = 25
+		round = yes
+	}
+}
+te_cong_sum = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cong_worth }
+		value = var:te_cong_worth
+		add = te_cong_sum_stay
+		add = te_cong_sum_host
+	}
+}
 
 # ---- the agenda for Africa ----------------------------------------------------
 
@@ -194,19 +231,242 @@ te_bc_case_calc = {
 	add = {
 		value = var:te_bc_bid_near
 		divide = {
-			value = global_var:te_bc_t_near
+			value = scope:te_bc_m.var:te_bc_m_tn
 			min = 1
 		}
 	}
 	add = {
 		value = var:te_cong_standing
 		divide = {
-			value = global_var:te_bc_t_standing
+			value = scope:te_bc_m.var:te_bc_m_ts
 			min = 0.1
 		}
 	}
 	multiply = 50
 }
+
+# Scope: matter, scope:te_bc_c a delegation: the case it has here, or would have on
+# bidding, 0 to 100
+te_bc_hope = {
+	value = 0
+	add = {
+		value = var:te_bc_m_r.te_bc_near
+		divide = {
+			value = var:te_bc_m_tn
+			if = {
+				limit = { NOT = { is_target_in_variable_list = { name = te_cong_bids target = scope:te_bc_c } } }
+				add = var:te_bc_m_r.te_bc_near
+			}
+			min = 1
+		}
+	}
+	add = {
+		value = scope:te_bc_c.var:te_cong_standing
+		divide = {
+			value = var:te_bc_m_ts
+			if = {
+				limit = { NOT = { is_target_in_variable_list = { name = te_cong_bids target = scope:te_bc_c } } }
+				add = scope:te_bc_c.var:te_cong_standing
+			}
+			min = 0.1
+		}
+	}
+	multiply = 50
+	# Nobody else there: it wins
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable_list = te_cong_bids }
+				NOT = {
+					any_in_list = {
+						variable = te_cong_bids
+						NOT = { this = scope:te_bc_c }
+					}
+				}
+			}
+		}
+		value = 100
+	}
+}
+# An AI doesn't bid where the other side would win outright
+te_bc_hope_min = 33.34
+# Scope: matter, scope:te_bc_c: how much an AI wants it. While Portugal's Pink Map runs,
+# the regions between Angola and Mozambique come first.
+te_bc_want = {
+	value = var:te_bc_m_r.te_bc_near
+	if = {
+		limit = {
+			scope:te_bc_c = { has_journal_entry = je_the_pink_map }
+			var:te_bc_m_st ?= {
+				OR = {
+					is_in_geographic_region = geographic_region_angola
+					is_in_geographic_region = geographic_region_mozambique
+					is_in_geographic_region = geographic_region_zambezi_basin
+				}
+			}
+		}
+		add = 5
+	}
+}
+# Scope: matter, scope:te_bc_c a player. The window's order: ours, then within reach
+te_bc_row_order = {
+	value = var:te_bc_m_r.te_bc_near
+	if = {
+		limit = { is_target_in_variable_list = { name = te_cong_bids target = scope:te_bc_c } }
+		add = 100
+	}
+}
+# Scope: matter. Its region's size
+te_bc_matter_size = { value = var:te_bc_m_r.num_provinces }
+
+# The four parts of a case, for the window. Scope: country, a side. In a split region
+# its shares in percent, in an open one its nearness and the two shares
+te_bc_split_part1 = {
+	value = var:te_bc_land
+	divide = {
+		value = global_var:te_bc_t_land
+		min = 1
+	}
+	multiply = 100
+}
+te_bc_split_part2 = {
+	value = var:te_bc_people
+	divide = {
+		value = global_var:te_bc_t_people
+		min = 1
+	}
+	multiply = 100
+}
+te_bc_split_part3 = {
+	value = var:te_bc_works
+	divide = {
+		value = global_var:te_bc_t_works
+		min = 1
+	}
+	multiply = 100
+}
+te_bc_split_part4 = {
+	value = var:te_cong_standing
+	divide = {
+		value = global_var:te_bc_t_standing
+		min = 0.1
+	}
+	multiply = 100
+}
+te_bc_open_part1 = { value = var:te_bc_bid_near }
+te_bc_open_part2 = {
+	value = var:te_bc_bid_near
+	divide = {
+		value = scope:te_bc_m.var:te_bc_m_tn
+		min = 1
+	}
+	multiply = 100
+}
+te_bc_open_part3 = { value = var:te_cong_standing }
+te_bc_open_part4 = {
+	value = var:te_cong_standing
+	divide = {
+		value = scope:te_bc_m.var:te_bc_m_ts
+		min = 0.1
+	}
+	multiply = 100
+}
+
+# An AI with claims to spare keeps an outpost of this many people
+te_bc_keep_people = 50000
+
+# What signing is worth: each state gained, ceded, corner, region reserved, ruling lost
+te_bc_worth_gain = 4
+te_bc_worth_cede = -3
+te_bc_worth_corner = 2
+te_bc_worth_region = 6
+te_bc_worth_lost = -2
+# Scope: country.
+te_bc_worth_calc = {
+	value = 0
+	add = {
+		value = var:te_bc_gn
+		multiply = te_bc_worth_gain
+	}
+	add = {
+		value = var:te_bc_ln
+		multiply = te_bc_worth_cede
+	}
+	add = {
+		value = var:te_bc_cn
+		multiply = te_bc_worth_corner
+	}
+	add = {
+		value = var:te_bc_rn
+		multiply = te_bc_worth_region
+	}
+	add = {
+		value = var:te_bc_lost
+		multiply = te_bc_worth_lost
+	}
+}
+
+# Scope: state. What its buildings cost to build, at scope:te_bc_payer's price, and not
+# the fields its people already farm
+te_bc_price_calc = {
+	value = 0
+	every_scope_building = {
+		limit = {
+			is_subsistence_building = no
+			level >= 1
+		}
+		add = {
+			value = level
+			multiply = this.type.required_construction
+		}
+	}
+	multiply = scope:te_bc_payer.te_nz_point_price
+	round = yes
+}
+te_bc_pay_months = 12
+# Scope: country. This month's share of what it still owes (below 0) or is owed
+te_bc_due_share = {
+	value = var:te_bc_due
+	divide = {
+		value = var:te_bc_due_left
+		min = 1
+	}
+}
+
+# The share of the powers' land its signatories must hold, and what they hold
+te_bc_sign_min = 50
+te_bc_sign_share = {
+	value = 0
+	every_in_global_list = {
+		variable = te_cong_seats
+		limit = {
+			NOT = { has_variable = te_cong_walk }
+			NOT = { te_cong_walks_ai = yes }
+		}
+		add = var:te_bc_all
+	}
+	divide = {
+		value = global_var:te_bc_all_sum
+		min = 1
+	}
+	multiply = 100
+}
+# Scope: country, scope:te_bc_c the same. Provinces it or its subjects hold
+te_bc_all_calc = {
+	value = 0
+	every_state_region_in_subsaharan_africa = {
+		every_scope_state = {
+			limit = { te_bc_of = { POWER = scope:te_bc_c } }
+			add = num_provinces
+		}
+	}
+}
+# A reserved region is kept for this many months
+te_bc_reserve_months = 120
+# The involvement a stake brings: the first tier, so that the claim counts
+te_bc_involvement = 2500
+# The share of the people of a last corner who become radicals
+te_bc_corner_radicals = 0.5
 
 # ---- for the log --------------------------------------------------------------
 # A line of debug_log can't read a variable, only a script value
@@ -220,10 +480,252 @@ te_bc_log_stake = {
 	}
 }
 te_bc_log_case = { value = var:te_cong_case }
-te_bc_log_liked = { value = var:te_cong_liked }
 te_bc_log_provinces = { value = num_provinces }
 te_bc_log_people = { value = state_population }
 te_bc_log_g_regions = { value = global_var:te_bc_n_regions }
 te_bc_log_g_links = { value = global_var:te_bc_n_links }
 te_bc_log_g_matters = { value = global_var:te_bc_n_matters }
 te_bc_log_g_navy = { value = global_var:te_cong_navy_top }
+te_bc_log_m_ca = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cong_ca }
+		value = var:te_cong_ca
+	}
+}
+te_bc_log_sum = { value = te_cong_sum }
+te_bc_log_due = {
+	value = 0
+	if = {
+		limit = { has_variable = te_bc_due }
+		value = var:te_bc_due
+	}
+}
+te_bc_log_g_share = { value = te_bc_sign_share }
+
+# ---- for the window --------------------------------------------------------------
+# Scope: country, the player's. 0 no window, 2 bargaining, 3 after the signing
+te_bc_v_phase = {
+	value = 0
+	if = {
+		limit = {
+			te_bc_on = yes
+			has_variable_list = te_bc_l_seats
+			global_var:te_cong_phase ?= 2
+		}
+		value = 2
+	}
+	else_if = {
+		limit = {
+			te_bc_on = yes
+			has_variable = te_cong_standing
+			global_var:te_cong_phase ?= 3
+		}
+		value = 3
+	}
+}
+te_bc_v_months = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_cong_months }
+		value = global_var:te_cong_months
+	}
+}
+te_bc_v_seated = {
+	value = 0
+	if = {
+		limit = { te_cong_seated = yes }
+		value = 1
+	}
+}
+te_bc_v_is_host = {
+	value = 0
+	if = {
+		limit = { global_var:te_cong_host ?= this }
+		value = 1
+	}
+}
+te_bc_v_standing_navy = { value = te_cong_navy_points }
+te_bc_v_standing_rank = { value = te_cong_rank_points }
+# Scope: country, a delegation. 0 it would walk out, 1 it would sign, 2 a player's own
+te_bc_v_signs = {
+	value = 1
+	if = {
+		limit = { is_player = yes }
+		value = 2
+	}
+	else_if = {
+		limit = { te_cong_walks_ai = yes }
+		value = 0
+	}
+}
+te_bc_v_walk = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cong_walk }
+		value = 1
+	}
+}
+# What we would pay (below 0) or be paid for the land that changes hands
+te_bc_v_money = {
+	value = 0
+	if = {
+		limit = { has_variable = te_bc_get }
+		value = var:te_bc_get
+		subtract = var:te_bc_pay
+	}
+}
+te_bc_v_people = {
+	value = 0
+	if = {
+		limit = { has_variable = te_bc_gp }
+		value = var:te_bc_gp
+		subtract = var:te_bc_lp
+	}
+}
+te_bc_v_due = {
+	value = 0
+	if = {
+		limit = { has_variable = te_bc_due }
+		value = var:te_bc_due
+	}
+}
+
+# Scope: matter, scope:te_bc_c the player. Each 0 or 1 unless it says otherwise
+te_bc_v_bid = {
+	value = 0
+	if = {
+		limit = { is_target_in_variable_list = { name = te_cong_bids target = scope:te_bc_c } }
+		value = 1
+	}
+}
+te_bc_v_kept = {
+	value = 0
+	if = {
+		limit = { is_target_in_variable_list = { name = te_cong_keep target = scope:te_bc_c } }
+		value = 1
+	}
+}
+te_bc_v_pressed = {
+	value = 0
+	if = {
+		limit = { is_target_in_variable_list = { name = te_cong_press target = scope:te_bc_c } }
+		value = 1
+	}
+}
+# We have land here that passes to another, or that we have claimed back
+te_bc_v_cedes = {
+	value = 0
+	if = {
+		limit = {
+			save_temporary_scope_as = te_bc_m
+			scope:te_bc_c = { te_bc_cedes_here = yes }
+		}
+		value = 1
+	}
+}
+# It goes to us
+te_bc_v_ours = {
+	value = 0
+	if = {
+		limit = { var:te_cong_out ?= scope:te_bc_c }
+		value = 1
+	}
+}
+# We are one of its two sides
+te_bc_v_side = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				var:te_cong_a ?= scope:te_bc_c
+				var:te_cong_b ?= scope:te_bc_c
+			}
+		}
+		value = 1
+	}
+}
+te_bc_v_reach = {
+	value = 0
+	if = {
+		limit = {
+			save_temporary_scope_as = te_bc_m
+			scope:te_bc_c = { te_bc_reaches = yes }
+		}
+		value = 1
+	}
+}
+# 3 and up a foothold, 1 and 2 land next door
+te_bc_v_near = { value = var:te_bc_m_r.te_bc_near }
+te_bc_v_can_rule = {
+	value = 0
+	if = {
+		limit = {
+			save_temporary_scope_as = te_bc_m
+			scope:te_bc_c = { te_bc_can_rule = yes }
+		}
+		value = 1
+	}
+}
+# 0 nothing to rule on; else te_cong_said: 1 a side, 2 the other, 3 the neutral, 4 leave it
+te_bc_v_said = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cong_case_open
+			has_variable = te_cong_said
+		}
+		value = var:te_cong_said
+	}
+}
+te_bc_v_has_b = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cong_b
+			has_variable = te_cong_cb
+		}
+		value = 1
+	}
+}
+te_bc_v_has_neutral = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cong_case_open
+			has_variable = te_cong_neutral
+		}
+		value = 1
+	}
+}
+te_bc_v_objected = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cong_objector }
+		value = 1
+	}
+}
+# scope:te_bc_r a region, scope:te_bc_out its holder: the percent of it the holder has
+te_bc_held_land_calc = {
+	value = 0
+	scope:te_bc_r = {
+		every_scope_state = {
+			limit = { te_bc_of = { POWER = scope:te_bc_out } }
+			add = num_provinces
+		}
+	}
+	divide = {
+		value = scope:te_bc_r.num_provinces
+		min = 1
+	}
+	multiply = 100
+}
+# Scope: state. Its share of its region in percent
+te_bc_v_state_share = {
+	value = num_provinces
+	divide = {
+		value = state_region.num_provinces
+		min = 1
+	}
+	multiply = 100
+}

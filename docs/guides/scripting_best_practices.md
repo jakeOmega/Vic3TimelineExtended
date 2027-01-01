@@ -6548,6 +6548,7 @@ From the Grand Monuments typed-name prototype (2026-10-05, 1.14.5). The GUI side
 - **`country_building_<b>_require_subsidies_bool` and `country_<bg>_require_subsidies_bool` enforce live and reversibly, on buildings that predate the modifier too.** In the 2026-10-07 console probe (1.14.5; the player's Great Britain and the AI's Sweden), an airport and highway created with `subsidized = no` and then put under Interventionism read `is_subsidized = yes` as soon as the modifier took effect and still did 39 days later. After the law lapsed (Laissez-Faire) the ones created unsubsidized read no again within two days, while those created subsidized, or created under the law with no flag given, stayed subsidized. The `modifier:` read itself can still be false in the same effect block as `activate_law`; it was true two days later.
 - **A save records only the chosen flag.** Only a chosen subsidy (`set_subsidized`, `create_building = { subsidized = yes }`, and the flag a script-created building gets under the law) writes `subsidized=yes` on the building record. A law-forced building has no `subsidized` field, but its record carries `balance_subsidies` of the same size as a chosen one's (Sweden's forced pre-law airport 8933, a chosen one 8883). To count subsidized buildings in a save, count `balance_subsidies`. Issue #792 counted `subsidized=yes` and found 35 of 52 airports and highways under the two laws subsidized; that was almost certainly an undercount, and its 2073 save was overwritten before a recount.
 - **In a binary save (1.14.5) the building record holds `subsidized` as token 0x57dc** (a bool after the two privatization flags 0x60fc and 0x60fd) **and `balance_subsidies` as 0x4f51** (after `goods_sales`, 0x5606). They were matched by field order against a plain-text save, and the other building tokens are in `save_world_report.py`'s BINARY LAYOUT. Summed `balance_subsidies` came to 97–98% of the budget's subsidy slot (`weekly_expenses` slot 8) for the player and the AI alike, in the owner's EU game (2026-10-18, #933).
+- **A law's forced subsidy can't lapse while the law stands.** To end it on a condition, give the law a `script_only` marker and hold the engine's bool in a static modifier script adds and removes (`te_law_subsidies_monthly`, 2027-01-01).
 - **Don't enforce a requirement modifier with `set_subsidized = yes`.** It turns the reversible forced subsidy into a permanent chosen one: the building stays subsidized after the law is repealed. PR #796's sweep would have done that, and it was not merged.
 - **A building group's `subsidized = yes` applies only at campaign start** (vanilla `00_building_groups.txt`: "has no effect after campaign start"). Buildings made later get no default subsidy from it, which is why airports and highways outside the two laws were 0 of 250 subsidized.
 - **The engine's AI strips subsidies that nothing requires.** On Sweden a subsidized furniture factory lost its subsidy within 9 days. On Kandahar, which held no forcing law, a subsidized furniture factory, airport and highway were all off by day 39. The law-forced buildings were never stripped. Script that sets a chosen subsidy on an AI building may be undone within days; the company flagship subsidies of #791 are untested on this.
@@ -7023,6 +7024,29 @@ weighs laws by this chance should treat a reading at or below the bonus as no ba
 never ripens) and tie its line to the modifier's: Private Actors' law picks skip it (`te_pa_law_pick_floor`, which
 `test_gen_private_actors.py` holds equal to `legislative_efficiency`'s success line) and score the rest by side times
 chance (`te_pa_gen_try_chance`).
+
+## An Effect or Trigger With Parameters Must Not Lead Back to Itself, Even With Other Arguments (Read From a Stuck Game, 2027-01-01)
+
+The engine builds a copy of an effect that takes `$PARAM$`s for each set of arguments, and holds that effect's lock
+while it does. In a 1946 game stuck on load (logs silent after the game-rules line, memory flat, cores busy), the
+thread loading scripted effects was spinning on a lock it already held: building `sr_bt_each_unit = { DO = engaged }`
+needed `sr_bt_engaged = { N = 1 }`, which needed `sr_bt_each_unit = { DO = add_engaged }`. One process was read.
+**Write the inner calls out where they stand**, as `sr_bt_engaged` and `sr_bt_loss` now do, or give them an effect of
+their own (a second dispatcher over the same family of names makes `script_argument_audit` lose track of both, so not
+that way for `sr_bt_$DO$`). A name built from
+a parameter (`sr_bt_$DO$`) hides such a loop from a text search. `scripts/analysis/template_reentry.py` follows each
+call with its arguments in place, and preflight's `template-reentry` fails on a loop.
+
+**What it may explain (inferred, not shown).** Most builds with the loop loaded. If the copies `engaged` needs happen to
+be built first, nothing waits, so the order of building would decide, and any effect added anywhere could change it.
+This was the only loop from copy to copy in the mod, its two starts and vanilla, and it came in on 2026-11-25 (#2069), five days
+before the first of the hangs in the next section and the ones after it. So the line at 8,190 effects, the
+expanded-size theory and the corporate colonies may all be this one fault. Keep those budgets until a build past one
+of them has loaded several times without the loop.
+
+**A loop through an effect without parameters is not known to hang.** The stuck process doesn't say either way. Three stood
+in the mod, and are written out as well, to be safe: `sr_fl_each_slot` by way of `sr_loc_rebuild`, `sr_site_by_key` by way
+of `sr_site_sync`, and `te_pa_gen_ma_each_slot` by way of `te_pa_org_slot_guard` and a self-check. The check fails on these too.
 
 ## The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects (1.15.2 and 1.15.3)
 

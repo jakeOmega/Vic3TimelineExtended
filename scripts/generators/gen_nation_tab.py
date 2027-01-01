@@ -208,8 +208,8 @@ SECTIONS = {
         "te_io_mod_int",
         "te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap",
         "te_io_mod_sagx", "te_io_mod_sapx",
-        # Sanctions with a cause (te_sx_target_month, te_sx_refund)
-        "te_sx_bite", "te_sx_upkeep",
+        # Sanctions with a cause (te_sx_target_month, te_sx_refund, te_sx_wish_month)
+        "te_sx_bite", "te_sx_upkeep", "te_sx_dues",
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
         # regime, membership's benefits, mandates, development grants and observers are declared on the
         # UN's entry since #1404, and the UN's absence and NPT disarmament are added to it:
@@ -261,6 +261,8 @@ OPEN_ROWS = ("judicial_independence",)
 # list moved to the tab's All Modifiers section (2026-11-03), which shows every
 # modifier, so All Modifiers alone shows these. Each with its reason.
 KEEP_IN_LIST = {
+    "te_law_transport_subsidies": "Interventionism's and Command Economy's airport and highway subsidies, held outside "
+                                  "default: the law's own lines say it",
     "te_nz_button_price": "Expanded Nationalization's price for the Nationalize button, whose own tooltip shows the sum",
     "te_aw_aircraft_modifier": "Strategic air war (off by default): the air war entry shows the wings' effectiveness",
     "nuclear_power": "spec § 6: moves to the Nuclear Program entry later; All Modifiers shows it until then",
@@ -504,6 +506,8 @@ NOT_ON_COUNTRY = {
     # Private Actors' organizations (slice B1): a March let through and the revulsion after a head of state's killing,
     # on the organization's movement
     "te_pa_org_march": "political movements", "te_pa_org_revulsion": "political movements",
+    # The Berlin Conference's reserved regions, a state modifier for the ten years (te_bc_speed)
+    "te_bc_reserved_modifier": "states",
     # Cultural Friction's four, state modifiers from the state pulse (te_fric_state_refresh)
     "te_fric_*": "states",
     "te_reserve_cadre_*": "states",

@@ -78,6 +78,12 @@ te_io_is_member = {
 	}
 }
 
+# scope:te_io_o has invited it, and it has yet to answer (te_io_invite). Scope: country.
+te_io_invited = {
+	has_variable_list = te_io_iv
+	is_target_in_variable_list = { name = te_io_iv target = scope:te_io_o }
+}
+
 # A founding member that a companion mod's start holds to scope:te_io_o until the year
 # te_io_hy: the AI neither leaves nor moves to expel it, and its other seats for the
 # purpose don't count against this one. Its own attack on a member still costs it the

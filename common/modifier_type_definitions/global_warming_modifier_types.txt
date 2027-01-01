@@ -103,6 +103,26 @@ country_building_highway_require_subsidies_bool = {
 	}
 }
 
+# The laws' markers for the two above: te_law_subsidies_monthly (te_subsidy_effects.txt) forces the subsidies
+# while a country has the marker and isn't in default.
+country_law_subsidizes_airport_bool = {
+	color = bad
+	boolean = yes
+	script_only = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_law_subsidizes_highway_bool = {
+	color = bad
+	boolean = yes
+	script_only = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
 # Missing modifier type definitions for climate/colonial systems
 country_enactment_success_chance_law_ministry_of_the_environment_add = {
 	decimals = 0

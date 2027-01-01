@@ -3987,6 +3987,24 @@ te_io_needed_t = {
 	}
 }
 
+# The share of the votes a motion carries at, for the bar's hover (te_io_mx). Scope: organization.
+te_io_mark_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_io_mx >= 1000 }
+		localization_key = te_io_mark_all
+	}
+	text = {
+		trigger = { var:te_io_mx = 2 }
+		localization_key = te_io_mark_two
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_mark_half
+	}
+}
+
 # The rule a motion would set (te_io_mr, te_io_mv). Scope: organization or a settled motion.
 te_io_rule_t = {
 	type = container
@@ -4424,19 +4442,6 @@ te_io_kept_5_t = {
 }
 
 # ---- the Catholic Church ----
-# The page's line, and what is said of several organizations for one purpose, are its own.
-te_io_page_line_t = {
-	type = container
-	random_valid = no
-	text = {
-		trigger = { te_io_is_church = yes }
-		localization_key = te_io_page_line_faith
-	}
-	text = {
-		trigger = { always = yes }
-		localization_key = te_io_page_line_other
-	}
-}
 te_io_best_t = {
 	type = container
 	random_valid = no

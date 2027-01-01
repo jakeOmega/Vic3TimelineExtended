@@ -1890,7 +1890,7 @@ my_dangerous_sgui = {
 
 ## This Mod's GUI Files
 
-Currently 80 GUI files at the top of `gui/`: 29 full-file replacements of vanilla panels plus 51 additive files (marked below):
+Currently 81 GUI files at the top of `gui/`: 29 full-file replacements of vanilla panels plus 52 additive files (marked below):
 
 | File | Vanilla Panel | Purpose of Override |
 |---|---|---|
@@ -1948,6 +1948,7 @@ Currently 80 GUI files at the top of `gui/`: 29 full-file replacements of vanill
 | `te_nation_tab.gui` | (additive, type library) | The Nation tab of the Timeline Extended window: the overview, five sections (each its score rows, then its type rows), Where These Come From (the country's own permanent modifiers, collapsed), All Modifiers (every timed modifier in vanilla's row, unfiltered, collapsed), the Help page's body (How the Nation Works) and `te_nation_tab_body`, the tab's frame (its header and "?"), which the window mounts |
 | `te_national_info_generated.gui` | (additive, generated templates and types) | National Info's selection templates, strips (`te_ni_strips`) and column of mounts (`te_ni_tabs`): Pops, then each public tab, the player's own country's mount and another country's; written by `scripts/generators/gen_te_systems_window.py` from its `TABS` registry (`public`, `NI_ORDER`), and instanced by `pop_browser_panel.gui`; never edit it by hand |
 | `te_national_politics_tab.gui` | (additive, type library) | The National Politics tab (Politics window, Timeline Extended window, National Info): the overview, a card a national political system (Judiciary, Cultural Friction; Regional Diversity and Corruption to come), its Help page. `docs/systems/mod_systems/state_and_nation_panels.md` § National Politics Tab |
+| `te_berlin_conference.gui` | (additive, type library) | The Berlin Conference (`docs/systems/mod_systems/congresses.md`): the popup `te_berlin_conference_popup` (three columns while it bargains, the reserved regions after), and the Nation tab's button `te_nation_berlin_conference` |
 | `te_organizations.gui` | (additive, type library) | International Organizations (`docs/systems/mod_systems/organizations.md`): the popup `te_organizations_popup`, with the list, an organization's page and the founding page, and the Nation tab's line `te_nation_organizations` |
 | `te_pa_ca.gui` | (additive, type library) | The Private Actors container actors (`te_pa_ca_*`, Phase 1's container host): the tab's Other Actors section, the window's list of them, a container actor's read-only page section by section and its ledger line; each shows only while the country's `te_pa_ca_rows` holds a row, which nothing makes on `main` |
 | `te_pa_cards.gui` | (additive, type library) | The Private Actors window's holding cards: `te_pa_holding_card`, a card's head and body, and each holding's card derived from it (`te_pa_card_<h>`), which a firm's page places in its seven slots in the order of [Ordering a fixed set of cards](#ordering-a-fixed-set-of-cards) |

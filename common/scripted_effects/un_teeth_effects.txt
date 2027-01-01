@@ -107,6 +107,7 @@ un_teeth_lift_embargoes = {
 					has_diplomatic_pact = { who = scope:un_embargo_target type = embargo }
 					NOT = { te_sx_act_holds = { ON = scope:un_embargo_target } }
 				}
+				te_sx_release = { ON = scope:un_embargo_target }
 				remove_diplomatic_pact = {
 					country = scope:un_embargo_target
 					type = embargo

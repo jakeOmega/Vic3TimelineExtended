@@ -133,6 +133,7 @@ class SwitchTest(unittest.TestCase):
                           ("te_journal_map_sguis.txt", "te_io_on"),
                           ("te_journal_map_values.txt", "te_io_on"),
                           ("te_system_alerts.txt", "te_io_on"),
+                          ("te_popup_setting_triggers.txt", "te_io_on"),
                           ("te_sanctions_triggers.txt", "te_io_play_no_attack")})  # which plays are no attack, one list for both
 
 
@@ -185,10 +186,8 @@ class ModifierTest(unittest.TestCase):
         self.assertIn("K = 2 } } } add = { value = scope:te_io_o.te_io_strength multiply = 25 add = 50", price)  # trade, 75 at the usual strength
         self.assertRegex(price, r"rank_value:great_power \} multiply = 4 .*rank_value:major_power \} multiply = 2")
         self.assertIn("GetCustom('te_io_seat_t')", LOC["te_io_page_gives_tt"])
-        for key in ("te_io_join_tt",):
-            self.assertRegex(LOC[key], r"100#!.* for defense and 5 more for each member past the third, #negative_value 75#! for trade "
-                                       r"and 25 more .* 50#! for consultation and 1 more for every 2 members past the tenth, up to 75\. "
-                                       r"A major power pays twice that, and a great power four times\.")
+        # Accept names the page's own figure for us.
+        self.assertIn("GetVariableValue('te_io_pq')", LOC["te_io_btn_accept_tt"])
         self.assertIn("#negative_value 100#! [concept_influence] and 5 more for each member past the third", LOC["te_io_seat_1"])
         self.assertIn("#negative_value 75#! [concept_influence] and 25 more for each 100% of strength", LOC["te_io_seat_2"])
         self.assertIn("#negative_value 50#! [concept_influence] and 1 more for every 2 members past the tenth, up to 75", LOC["te_io_seat_3"])
@@ -264,6 +263,8 @@ class WordsTest(unittest.TestCase):
     def test_every_message_sent_is_defined_and_worded(self):
         sent = set(re.findall(r"MSG = (te_io_msg_\w+)", EFFECTS)) | {"te_io_msg_concordat"}  # te_io_church_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("lapsed", "won_over", "cause_won")}  # te_io_league_effects.txt
+        for how in re.findall(r"HOW = (\w+)", EFFECTS):  # te_io_tell_vote, in the feed or on screen
+            sent |= {f"te_io_msg_{how}", f"te_io_msg_{how}_toast"}
         sent |= {"te_io_msg_appeal", "te_io_msg_host"}  # te_io_relief_effects.txt
         sent |= {f"te_io_msg_work_{name}" for name in ("done", "lost", "over", "gone")}  # te_io_joint_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("spy", "alarm", "leak", "leak_ours")}  # te_io_intel_effects.txt
@@ -439,7 +440,7 @@ class StandardsTest(unittest.TestCase):
     def test_a_newcomer_changes_over_once(self):
         """By invitation and by a vote. Not the founders, who have no standards yet, nor a country back after a revolution."""
         callers = re.findall(r"^(\w+) = \{(?:(?!^\}).)*?te_io_catch_up = yes", EFFECTS, re.M | re.S)
-        self.assertEqual(set(callers), {"te_io_ask_in", "te_io_motion_close"})
+        self.assertEqual(set(callers), {"te_io_ask_in", "te_io_invite_accept", "te_io_motion_close"})
 
     def test_the_teardown_takes_every_copy_off(self):
         body = block(EFFECTS, "te_io_teardown")
@@ -892,8 +893,7 @@ class SeveralOfOnePurposeTest(unittest.TestCase):
         for name in ("te_io_bring", "te_io_activate", "te_io_ask_in"):
             self.assertIn("te_io_unbound", block(EFFECTS, name), name)
         self.assertIn("te_io_unbound = no", block(TRIGGERS, "te_io_lapses"))
-        self.assertEqual(SGUIS.count("te_io_unbound = yes"), 2)
-        self.assertIn("te_io_unbound = yes", EVENTS)
+        self.assertEqual(SGUIS.count("te_io_unbound = yes"), 3)  # apply, accept an invitation, found
         # A start seats whom it likes, and a member that sits in both stays.
         for name in ("te_io_join", "te_io_prune", "te_io_org_month"):
             self.assertNotIn("te_io_unbound", block(EFFECTS, name), name)
@@ -922,8 +922,49 @@ class SubjectsTest(unittest.TestCase):
         self.assertLess(empty.index("every_subject_or_below"), empty.index("te_io_m target = scope:te_io_c"))
 
 
+class InvitationTest(unittest.TestCase):
+    """A player is asked in by a notice and answers on the page, where the rules are (the owner, 2027-01-01)."""
+
+    def test_the_founding_asks_by_notice_and_not_by_event(self):
+        self.assertIn("te_io_invite = yes", block(EFFECTS, "te_io_activate"))
+        self.assertNotIn("te_io_events.1 ", EVENTS)
+        invite = block(EFFECTS, "te_io_invite")
+        self.assertIn("MSG = te_io_msg_invited", invite)
+        # The alert's variable and the list's entry lapse together.
+        self.assertEqual(re.findall(r"days = (\d+)", invite), ["92", "92"])
+
+    def test_the_alert_goes_out_with_the_last_invitation(self):
+        alert = block(code("common/alert_types/te_system_alerts.txt"), "te_io_invitation")
+        self.assertIn("has_variable = te_io_ivd", alert)
+        self.assertIn("te_io_invites_due = yes", block(EFFECTS, "te_io_window"))
+        self.assertIn("remove_variable = te_io_ivd", block(EFFECTS, "te_io_invites_due"))
+
+    def test_an_invitation_ends_with_a_seat_and_with_the_organization(self):
+        self.assertIn("te_io_invite_forget = yes", block(EFFECTS, "te_io_join"))
+        dissolve = block(EFFECTS, "te_io_dissolve")
+        self.assertLess(dissolve.index("te_io_invite_forget = yes"), dissolve.index("destroy_container = yes"))
+        self.assertIn("te_io_list_forget = { L = te_io_iv }", block(EFFECTS, "te_io_teardown"))
+
+    def test_accepting_asks_what_applying_asks_but_a_door(self):
+        answer = block(block(SGUIS, "te_io_invited_sgui"), "is_valid")
+        for need in ("te_io_btn_cause", "te_io_may_sit", "te_io_unbound", "te_io_btn_influence"):
+            self.assertIn(f"{need} = yes", answer)
+        self.assertIn("te_io_embargoed = no", answer)
+        self.assertNotIn("te_io_need_door", answer)
+        # Apply, which may put it to a vote, makes way for Accept.
+        self.assertIn("te_io_invited = no", block(SGUIS, "te_io_act_sgui"))
+
+
 class VotesTest(unittest.TestCase):
     """te_io_needed against the text: more for than against, or two for each one against."""
+
+    def test_the_alert_opens_the_organization_it_is_about(self):
+        """Vote Open is lit by te_io_waits, so its click picks by the same test, and before the window is drawn."""
+        alert = block(EFFECTS, "te_io_votes_due")
+        click = block(SGUIS, "te_io_open_vote_sgui")
+        for body in (alert, click):
+            self.assertIn("te_io_waits = { C = te_io_c }", body)
+        self.assertLess(click.index("name = te_io_vo value = scope:te_io_pick"), click.index("te_io_window = yes"))
 
     @staticmethod
     def needed(motion, against):
@@ -1252,7 +1293,7 @@ class SeatsTest(unittest.TestCase):
     def test_one_seats_influence_does_not_buy_two(self):
         """The figure lags the seat by a day, so on a paused game it would pay for each seat in turn."""
         self.assertIn("NOT = { has_variable = te_io_jn }", block(TRIGGERS, "te_io_btn_influence"))
-        self.assertIn("NOT = { has_variable = te_io_jn }", EVENTS[:EVENTS.index("te_io_join_tt")])
+        self.assertIn("te_io_btn_influence = yes", block(block(SGUIS, "te_io_invited_sgui"), "is_valid"))
 
     def test_a_free_seat_makes_a_player_wait_for_nothing(self):
         mark = block(code("common/scripted_effects/te_io_effects.txt"), "te_io_seat_mark")
@@ -1389,7 +1430,7 @@ class StartDateOrganizationsTest(unittest.TestCase):
 class EventsTest(unittest.TestCase):
     def test_a_players_answer_is_the_players(self):
         """Each option that acts names root as the country in hand: the effect that sent it may have gone on."""
-        for effect in ("te_io_join = yes", "te_io_answer = yes", "te_io_refuse = yes"):
+        for effect in ("te_io_answer = yes", "te_io_refuse = yes"):
             at = EVENTS.index(effect)
             self.assertIn("root = { save_scope_as = te_io_c }", EVENTS[EVENTS.rindex("option = {", 0, at):at])
 
@@ -1605,6 +1646,32 @@ class SetsTest(unittest.TestCase):
         self.assertIn("te_io_var_forget = { N = te_io_ps }", block(EFFECTS, "te_io_rule_picks_forget"))
         self.assertEqual({int(n) for n in re.findall(r"has_variable = te_io_p_(\d+)", block(TRIGGERS, "te_io_picks_none"))}, set(RULES))
         self.assertEqual({int(n) for n in re.findall(r"te_io_pick_forget = \{ N = (\d+) \}", block(EFFECTS, "te_io_rule_picks_forget"))}, set(RULES))
+
+
+class MotionBarTest(unittest.TestCase):
+    """The motion's box: right under the name, its bar's layers and its marks (owner's mock-up, 2027-01-01)."""
+
+    LAYERS = ("against", "lean_against", "open", "lean_for", "for")
+
+    def test_the_motion_follows_the_name(self):
+        page = GUI[GUI.index("type te_io_org_page ="):GUI.index("type te_io_found_page =")]
+        order = ("te_io_page_name", "te_io_page_motion", "te_io_sec_facts", "te_io_sec_gives", "te_io_sec_members")
+        places = [page.index(f'"{key}"') for key in order]
+        self.assertEqual(places, sorted(places))
+
+    def test_the_largest_layer_is_drawn_first(self):
+        bar = GUI[GUI.index("type te_io_vote_bar ="):GUI.index("type te_io_org_page =")]
+        self.assertEqual(tuple(re.findall(r"ScriptValue\('te_io_bar_(\w+)'\)", bar)), self.LAYERS)
+        for layer in self.LAYERS:
+            self.assertIn("te_io_bar_all > 0", block(VALUES, f"te_io_bar_{layer}"))
+
+    def test_a_mark_stands_where_the_motion_carries(self):
+        """Votes for must pass te_io_mx for each against: mx / (mx + 1) of the votes cast, or all of them."""
+        bar = GUI[GUI.index("type te_io_vote_bar ="):GUI.index("type te_io_org_page =")]
+        marks = re.findall(r"'te_io_mx'\), '\(CFixedPoint\)(\d+)'.*?position = \{ (\d+) 0 \}", bar, re.S)
+        self.assertEqual([int(mx) for mx, _ in marks], [1, 2, 1000])
+        for mx, x in marks:
+            self.assertAlmostEqual(int(x) + 1.5, 900 * int(mx) / (int(mx) + 1), delta=2)
 
 
 if __name__ == "__main__":

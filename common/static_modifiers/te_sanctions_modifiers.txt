@@ -12,6 +12,11 @@ te_sx_upkeep = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_influence_add = 1
 }
+# On a member of a customs union, times its part of the price of sanctions the leader keeps for it (te_sx_wish_month).
+te_sx_dues = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_cost_add = 1
+}
 # The target's answer (te_sx_events.1).
 te_sx_defiant = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds

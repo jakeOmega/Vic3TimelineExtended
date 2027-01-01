@@ -152,6 +152,8 @@ class ArmisticeTests(unittest.TestCase):
         self.assertIn("$SIGNER$ = { is_subject_of = scope:te_cfl_t_ally }", ally)
         self.assertIn("army_power_projection > $SIGNER$.army_power_projection", ally)
         self.assertIn("any_scope_state = { controller ?= scope:te_cfl_t_ally }", ally)
+        # an overlord speaks for its subjects: fourteen British colonies had a veto in the test game
+        self.assertIn("overlord = { NOT = { has_war_with = $ENEMY$ } }", ally)
         for text, name in ((TRIGGERS, "te_cfl_waits_for_ally"), (EFFECTS, "te_cfl_stop_war")):
             block = _block(text, name)
             self.assertIn("{ SIGNER = scope:te_cfl_a ENEMY = scope:te_cfl_b }", block)

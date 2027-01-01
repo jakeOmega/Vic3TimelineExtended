@@ -161,6 +161,19 @@ class ColdWarTest(unittest.TestCase):
 
     # ---- The Italian vote ----
 
+    def test_whoever_hears_how_korea_ended_heard_it_begin(self):
+        """A player of China read The Guns Stop in Korea and had never been told of a war (January 1, 2027)."""
+        begins, ends = self.body("te_ecw_korea_war_begins"), self.body("te_ecw_korea_close")
+        ends, brigades = ends.split("has_global_variable = te_ecw_sent_55")
+        told = set(re.findall(r"c:(\w+) \?= \{ te_ls_hear = \{ EVENT = te_ls_told\.30", begins)) | set(re.findall(r"te_ecw_korea_tell_china = \{ TAG = (\w+)", begins))
+        self.assertEqual({"USA"}, set(re.findall(r"c:(\w+) \?= \{ trigger_event = \{ id = te_ecw\.54 ", begins)))
+        heard = r"c:(\w+) \?= \{ trigger_event = \{ id = te_ecw\.60 "
+        self.assertEqual(told | {"USA"}, set(re.findall(heard, ends)))
+        self.assertIn("CHI", told)
+        # The others who are asked for a brigade (te_ecw.56) hear the end if they were
+        asked = set(re.findall(r"te_ecw_korea_ask_brigade = \{ TAG = (\w+)", self.body("te_ecw_korea_war_month")))
+        self.assertEqual(asked - told, set(re.findall(heard, brigades)))
+
     def test_the_soviet_zones_get_a_planned_economy(self):
         """A subject without one, under an overlord with one, gains 1 liberty desire a week: North Korea fought the Soviet Union over it."""
         zone = re.search(r"^te_ecw_zone_without_a_plan = \{(.*?)^\}", self.all, re.M | re.S)[1]

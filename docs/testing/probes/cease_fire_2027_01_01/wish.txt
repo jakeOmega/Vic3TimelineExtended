@@ -1,0 +1,25 @@
+debug_log = "QA ran: wish [TimeKeeper.GetCurrentDate.GetString]"
+c:FRA = { save_scope_as = te_cfl_v_foe }
+c:SAR = {
+	set_variable = { name = te_qa_w value = te_cfl_ai_wish }
+	debug_log = "QA wish of Sardinia toward France=[THIS.Var('te_qa_w').GetValue|1]"
+	remove_variable = te_qa_w
+}
+c:SAR = { save_scope_as = te_cfl_v_foe }
+c:FRA = {
+	set_variable = { name = te_qa_w value = te_cfl_ai_wish }
+	debug_log = "QA wish of France toward Sardinia=[THIS.Var('te_qa_w').GetValue|1]"
+	remove_variable = te_qa_w
+}
+c:RUS = { save_scope_as = te_cfl_v_foe }
+c:PER = {
+	set_variable = { name = te_qa_w value = te_cfl_ai_wish }
+	debug_log = "QA wish of Persia toward Russia=[THIS.Var('te_qa_w').GetValue|1]"
+	remove_variable = te_qa_w
+}
+c:PER = { save_scope_as = te_cfl_v_foe }
+c:RUS = {
+	set_variable = { name = te_qa_w value = te_cfl_ai_wish }
+	debug_log = "QA wish of Russia toward Persia=[THIS.Var('te_qa_w').GetValue|1]"
+	remove_variable = te_qa_w
+}

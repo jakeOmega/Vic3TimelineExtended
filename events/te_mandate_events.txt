@@ -104,11 +104,6 @@ te_mandate.1 = {
 				}
 				add = 20
 			}
-			# a government mostly against the act would repeal it again
-			modifier = {
-				trigger = { te_ai_government_is_against = { LAW = law_gold_standard } }
-				factor = 0
-			}
 		}
 	}
 
@@ -172,14 +167,6 @@ te_mandate.1 = {
 					}
 				}
 				add = 20
-			}
-			# the same for this one, unless it is against both
-			modifier = {
-				trigger = {
-					te_ai_government_is_against = { LAW = law_directed_credit_development_banks }
-					NOT = { te_ai_government_is_against = { LAW = law_gold_standard } }
-				}
-				factor = 0
 			}
 		}
 	}

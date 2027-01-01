@@ -1,8 +1,8 @@
 """Congresses and the Berlin Conference (docs/systems/mod_systems/congresses.md).
 
-Static checks: the switch ships off and the only hook reads it, this build changes
-nothing a game keeps, the meeting knows nothing of Africa, and whatever the draft
-sets it also clears.
+Static checks: the switch ships off and every way in reads it, the meeting knows
+nothing of Africa, whatever the conference sets it also clears, each button goes
+by the rule the AI goes by, and the window's rows and answers reach the script.
 
 Run: python3 test_congresses.py
 """
@@ -21,15 +21,30 @@ def _read(*parts):
 def _blocks(text):
     return {
         match.group(1): text[match.end():text.index("\n}", match.end())]
-        for match in re.finditer(r"^(\w+) = \{", text, re.M)
+        for match in re.finditer(r"^([\w.]+) = \{", text, re.M)
     }
 
 
 TRIGGERS = _blocks(_read("common", "scripted_triggers", "te_congress_triggers.txt"))
 EFFECTS = _blocks(_read("common", "scripted_effects", "te_congress_effects.txt"))
 ON_ACTIONS = _blocks(_read("common", "on_actions", "te_congress_on_actions.txt"))
+SGUIS = _blocks(_read("common", "scripted_guis", "te_congress_sguis.txt"))
+EVENTS = _blocks(_read("events", "berlin_conference_events.txt"))
+MODIFIERS = _blocks(_read("common", "static_modifiers", "te_congress_modifiers.txt"))
+MESSAGES = _blocks(_read("common", "messages", "te_congress_messages.txt"))
 VALUES_TEXT = _read("common", "script_values", "te_congress_values.txt")
+WINDOW = _read("gui", "te_berlin_conference.gui")
 ALL_EFFECTS = "\n".join(EFFECTS.values())
+
+# What outlives the conference: that it has met, the pause after a year too thin to
+# meet about, the once-a-game read of the map, and what the week-on check compares.
+STAYS = {"te_bc_held", "te_bc_rest", "te_bc_read_once", "te_bc_chk_young_r", "te_bc_chk_young_c",
+         "te_bc_chk_old_r", "te_bc_chk_old_c"}
+# On a matter, a script container te_bc_clear destroys; on a state only while the land
+# is handed over, removed in the effect that sets it.
+WITH_THE_MATTER = re.compile(r"te_bc_m_\w*|te_bc_from|te_cong_(|a|b|ca|cb|win|objector|case_open|neutral|lean|ruling|"
+                             r"said|out|to_neutral|bids|keep|press|refused)")
+IN_HAND = {"te_bc_go", "te_bc_cede", "te_bc_price"}
 
 
 class TestSwitch(unittest.TestCase):
@@ -39,17 +54,20 @@ class TestSwitch(unittest.TestCase):
     def test_the_month_reads_the_switch_first(self):
         self.assertRegex(ON_ACTIONS["te_bc_month_on_action"], r"trigger = \{\s*te_bc_on = yes")
 
+    def test_every_way_in_reads_it(self):
+        for name, body in SGUIS.items():
+            self.assertRegex(body, r"is_shown = \{\s*te_bc_on = yes", name)
+        self.assertIn("te_bc_on = yes", EVENTS["berlin_conference.90"])
+        self.assertIn("te_bc_on = yes", _blocks(_read("common", "alert_types", "te_system_alerts.txt"))
+                      ["te_bc_claims_unspent"])
+        self.assertIn("te_bc_on = yes", _blocks(VALUES_TEXT)["te_bc_v_phase"])
+
+    def test_it_is_taken_down_when_switched_off(self):
+        self.assertTrue(any("te_bc_on = no" in body and "te_bc_clear = yes" in body for body in ON_ACTIONS.values()))
+
     def test_it_meets_once(self):
         self.assertIn("NOT = { has_global_variable = te_bc_held }", TRIGGERS["te_bc_ripe"])
-        self.assertIn("set_global_variable = te_bc_held", EFFECTS["te_bc_draft"])
-
-
-class TestLogOnly(unittest.TestCase):
-    def test_no_effect_that_moves_anything(self):
-        for name in ("set_state_owner", "add_claim", "remove_claim", "change_relations", "add_modifier",
-                     "add_treasury", "trigger_event", "create_", "add_journal_entry", "set_relations", "add_prestige",
-                     "set_owner", "post_notification"):
-            self.assertNotIn(name, ALL_EFFECTS)
+        self.assertIn("set_global_variable = te_bc_held", EFFECTS["te_bc_convene"])
 
 
 class TestMeeting(unittest.TestCase):
@@ -63,14 +81,19 @@ class TestMeeting(unittest.TestCase):
 
 class TestClearing(unittest.TestCase):
     def test_all_it_sets_is_cleared(self):
-        cleared = EFFECTS["te_bc_clear"]
+        cleared = EFFECTS["te_bc_clear"] + EFFECTS["te_bc_forget"]
+        self.assertIn("destroy_container = yes", cleared)
         for kind in ("variable", "global_variable"):
-            names = set(re.findall(r"\bset_%s = (?:\{ name = )?(\w+)" % kind, ALL_EFFECTS)) - {"te_bc_held"}
+            names = set(re.findall(r"\bset_%s = (?:\{ name = )?(\w+)" % kind, ALL_EFFECTS)) - STAYS
             self.assertTrue(names)
             for name in names:
-                self.assertRegex(cleared, r"\bremove_%s = %s\b" % (kind, name))
+                if name.startswith("te_bc_chk_") or WITH_THE_MATTER.fullmatch(name):
+                    continue
+                where = ALL_EFFECTS if name in IN_HAND else cleared
+                self.assertRegex(where, r"\bremove_%s = %s\b" % (kind, name))
             for name in re.findall(r"\badd_to_%s_list = \{ name = (\w+)" % kind, ALL_EFFECTS):
-                self.assertRegex(cleared, r"\bclear_%s_list = %s\b" % (kind, name))
+                if not WITH_THE_MATTER.fullmatch(name):
+                    self.assertRegex(cleared, r"\bclear_%s_list = %s\b" % (kind, name))
 
     def test_picks_take_one(self):
         for body in EFFECTS.values():
@@ -82,9 +105,65 @@ class TestClearing(unittest.TestCase):
 class TestFigures(unittest.TestCase):
     def test_every_figure_named_exists(self):
         defined = set(re.findall(r"^(te_\w+) = ", VALUES_TEXT, re.M)) | set(TRIGGERS) | set(EFFECTS) | set(ON_ACTIONS)
-        logged = re.findall(r"ScriptValue\('(\w+)'\)", ALL_EFFECTS)
+        logged = re.findall(r"ScriptValue\('(te_\w+)'\)", ALL_EFFECTS + WINDOW)
         self.assertTrue(logged)
         self.assertEqual([name for name in logged if name not in defined], [])
+
+    def test_texts_give_the_figures_the_script_uses(self):
+        loc = {}
+        folder = os.path.join(REPO, "localization", "english")
+        for name in os.listdir(folder):
+            if name.endswith(".yml"):
+                with open(os.path.join(folder, name), encoding="utf-8-sig") as handle:
+                    loc.update(re.findall(r'^ ((?:te_bc_|berlin_)[\w.]+):0 "(.*)"', handle.read(), re.M))
+
+        def figure(name):
+            return re.search(r"^%s = (-?[\d.]+)" % name, VALUES_TEXT, re.M).group(1).lstrip("-")
+
+        for key, names in {
+            "te_bc_walk_tt": ("te_cong_walk_relations",),
+            "te_bc_object_tt": ("te_cong_object_relations",),
+            "te_bc_press_tt": ("te_cong_press_points",),
+            "te_bc_rule_1_row": ("te_cong_rule_for", "te_cong_rule_against"),
+            "te_bc_rule_3_row": ("te_cong_rule_neutral", "te_cong_rule_both"),
+            "te_bc_led_share_tt": ("te_bc_sign_min",),
+            "te_bc_sum_lines": ("te_bc_worth_gain", "te_bc_worth_cede", "te_bc_worth_corner", "te_bc_worth_region",
+                                "te_bc_worth_lost", "te_cong_sum_stay"),
+            "berlin_conference.3.b.tt": ("te_cong_walk_relations",),
+        }.items():
+            for name in names:
+                self.assertRegex(loc[key], r"[+\-v ]%s%%?#!" % re.escape(figure(name)), (key, name))
+        for key in ("te_bc_cell_host_tt", "berlin_conference.1.a.tt"):
+            for modifier in ("te_bc_host_modifier", "te_bc_failed_modifier"):
+                amount = re.search(r"country_prestige_add = -?(\d+)", MODIFIERS[modifier]).group(1)
+                self.assertIn("#v %s#!" % amount, loc[key])
+
+
+class TestWiring(unittest.TestCase):
+    def test_every_event_is_fired_and_every_notice_posted(self):
+        for name in EVENTS:
+            if name != "berlin_conference.90":
+                self.assertIn("id = %s" % name, ALL_EFFECTS)
+        for name in MESSAGES:
+            self.assertIn("post_notification = %s" % name, ALL_EFFECTS)
+
+    def test_every_modifier_ends(self):
+        for name in MODIFIERS:
+            self.assertTrue(re.search(r"name = %s days = \d+" % name, ALL_EFFECTS)
+                            or "remove_modifier = %s" % name in EFFECTS["te_bc_clear"], name)
+
+    def test_the_window_uses_every_button(self):
+        used = set(re.findall(r"GetScriptedGui\('(\w+)'\)", WINDOW))
+        self.assertEqual(used, set(SGUIS))
+
+    def test_a_players_change_is_worked_out_at_once(self):
+        for name, body in SGUIS.items():
+            if name not in ("te_bc_select_sgui", "te_bc_answer_sgui"):
+                self.assertIn("te_bc_settle = yes", body, name)
+
+    def test_the_windows_lists_are_ones_the_script_fills(self):
+        for name in set(re.findall(r"GetPlayer\.MakeScope\.GetList\('(\w+)'\)", WINDOW)):
+            self.assertIn("add_to_variable_list = { name = %s " % name, ALL_EFFECTS)
 
 
 if __name__ == "__main__":

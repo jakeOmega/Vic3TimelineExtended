@@ -1156,3 +1156,43 @@ te_ls_told.29 = {
 		ai_chance = { base = 10 }
 	}
 }
+
+# The war in Korea has begun: the Soviet Union, Britain, Japan and both Chinas (te_ecw_korea_war_begins). America is asked what it
+# will do (te_ecw.54). All of them hear how it ends (te_ecw.60)
+te_ls_told.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_told.30.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_told.30.d_yalu
+				trigger = { has_variable = te_ls_told_yalu }
+			}
+			triggered_desc = {
+				desc = te_ls_told.30.d_moscow
+				trigger = { has_variable = te_ls_told_moscow }
+			}
+			triggered_desc = {
+				desc = te_ls_told.30.d_japan
+				trigger = { has_variable = te_ls_told_japan }
+			}
+			desc = te_ls_told.30.d
+		}
+	}
+	flavor = te_ls_told.30.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_told.30.a
+		default_option = yes
+		custom_tooltip = te_ls_told_tt_korea_war
+		ai_chance = { base = 10 }
+	}
+}

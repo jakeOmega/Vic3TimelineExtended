@@ -815,7 +815,18 @@ sr_bt_engaged = {
 				has_variable = sr_bt_present
 				has_war_with = prev
 			}
-			sr_bt_each_unit = { DO = add_engaged }
+			# Written out, not sr_bt_each_unit, which runs this effect: a load can hang
+			# when an effect leads back to itself (template_reentry.py, 2027-01-01).
+			sr_bt_add_engaged = { N = 1 }
+			sr_bt_add_engaged = { N = 2 }
+			sr_bt_add_engaged = { N = 3 }
+			sr_bt_add_engaged = { N = 4 }
+			sr_bt_add_engaged = { N = 5 }
+			sr_bt_add_engaged = { N = 6 }
+			sr_bt_add_engaged = { N = 7 }
+			sr_bt_add_engaged = { N = 8 }
+			sr_bt_add_engaged = { N = 9 }
+			sr_bt_add_engaged = { N = bs }
 		}
 		set_variable = { name = sr_fl_$N$_bt_r value = 0 }
 		set_variable = { name = sr_fl_$N$_bt_p value = 0 }
@@ -849,7 +860,17 @@ sr_bt_loss = {
 				has_variable = sr_bt_present
 				has_war_with = prev
 			}
-			sr_bt_each_unit = { DO = add_fire }
+			# Written out, as in sr_bt_engaged.
+			sr_bt_add_fire = { N = 1 }
+			sr_bt_add_fire = { N = 2 }
+			sr_bt_add_fire = { N = 3 }
+			sr_bt_add_fire = { N = 4 }
+			sr_bt_add_fire = { N = 5 }
+			sr_bt_add_fire = { N = 6 }
+			sr_bt_add_fire = { N = 7 }
+			sr_bt_add_fire = { N = 8 }
+			sr_bt_add_fire = { N = 9 }
+			sr_bt_add_fire = { N = bs }
 		}
 		set_variable = {
 			name = sr_fl_$N$_bt_l

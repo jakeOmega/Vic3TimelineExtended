@@ -1,0 +1,8 @@
+﻿# Subsidies in default (common/scripted_effects/te_subsidy_effects.txt).
+on_monthly_pulse_country = {
+	on_actions = { te_law_subsidies_on_monthly_pulse }
+}
+
+te_law_subsidies_on_monthly_pulse = {
+	effect = { te_law_subsidies_monthly = yes }
+}

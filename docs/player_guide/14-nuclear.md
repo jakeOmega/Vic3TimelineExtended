@@ -1603,7 +1603,10 @@ covers a walk-out.
 An AI party accepts more readily as the taboo rises above 50 and as its arsenal
 burdens it, is very reluctant under a militarist government, and resists a
 ceiling that stops it building the arsenal it wants or cuts it deeper than the
-other party.
+other party. It rarely cuts its own arsenal for a party with less than half as
+many warheads, or a quarter for a rival, and it is slow to take a lower ceiling
+while it is still taking warheads apart under the last one. Two AI countries never
+agree a lower ceiling while one they signed still stands.
 
 ### The United Nations and the taboo
 

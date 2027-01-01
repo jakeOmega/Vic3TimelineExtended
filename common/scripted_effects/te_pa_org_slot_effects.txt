@@ -507,7 +507,11 @@ te_pa_org_slot_unlisted = {
 te_pa_org_slot_guard = {
 	if = {
 		limit = { has_variable = te_pa_org_slot }
-		te_pa_gen_ma_each_slot = { DO = te_pa_org_slot_guard_one }
+		# Written out: an effect that leads back to itself can hang a load (template_reentry.py).
+		te_pa_org_slot_guard_one = { N = 1 }
+		te_pa_org_slot_guard_one = { N = 2 }
+		te_pa_org_slot_guard_one = { N = 3 }
+		te_pa_org_slot_guard_one = { N = 4 }
 	}
 }
 
@@ -553,7 +557,11 @@ te_pa_org_selfcheck_slots_largest = {
 		remove_global_variable = te_pa_sc_org_big_armed
 		set_global_variable = { name = te_pa_sc_org_big_min value = 1 }
 		set_global_variable = { name = te_pa_sc_org_big_max value = 0 }
-		te_pa_gen_ma_each_slot = { DO = te_pa_org_selfcheck_slots_waiting }
+		# Written out: an effect that leads back to itself can hang a load (template_reentry.py).
+		te_pa_org_selfcheck_slots_waiting = { N = 1 }
+		te_pa_org_selfcheck_slots_waiting = { N = 2 }
+		te_pa_org_selfcheck_slots_waiting = { N = 3 }
+		te_pa_org_selfcheck_slots_waiting = { N = 4 }
 		every_political_movement = {
 			limit = {
 				has_variable = te_pa_init

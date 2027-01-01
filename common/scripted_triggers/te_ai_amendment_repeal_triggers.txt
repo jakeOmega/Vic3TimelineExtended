@@ -1,9 +1,9 @@
 ﻿# When an AI government undoes an act. docs/systems/mod_systems/amendments.md § When the AI Repeals an Amendment.
 
-# Country scope. Most of the government, by clout, dislikes $LAW$, the parent law of an act. One small group against it in a
-# broad coalition is no reason to undo it: in a test game 60 acts went in the month their protection ended (2027-01-01).
-# The engine also asks that the opponents in government outweigh the supporters. Each law has its value in
-# te_ai_amendment_repeal_values.txt.
+# Country scope. Most of the government, by clout, dislikes $LAW$, the law that stands for an act (its parent, mostly). One
+# small group against it in a broad coalition is no reason to undo it: in a test game 60 acts went in the month their
+# protection ended (2027-01-01). The engine also asks that the opponents in government outweigh the supporters. Each law
+# has its value in te_ai_amendment_repeal_values.txt.
 te_ai_government_is_against = {
 	te_ai_gov_against_$LAW$ > te_ai_gov_half_clout
 }
