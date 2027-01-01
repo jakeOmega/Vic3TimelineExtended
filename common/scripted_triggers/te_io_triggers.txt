@@ -1291,7 +1291,6 @@ te_io_callable = {
 	is_subject = no
 	NOT = { this = scope:te_io_target }
 	NOT = { this = scope:te_io_att }
-	te_io_unsworn = no
 	# Committed, that is: a neighbor still undecided in the play is one to ask.
 	NOT = { is_diplomatic_play_participant_with = scope:te_io_target }
 	# Nor one fighting either of them already, as te_io_call_stands has it for a player.

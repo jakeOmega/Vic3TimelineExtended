@@ -40,6 +40,11 @@ DIPLOMACY = {
 		set_relations = { country = c:SYR value = 50 }
 		set_relations = { country = c:YEM value = 60 }
 	}
+	c:ARG ?= {
+		set_relations = { country = c:BOL value = 30 }
+		set_relations = { country = c:PRG value = 50 }
+		set_relations = { country = c:URU value = 40 }
+	}
 	c:ARM ?= {
 		set_relations = { country = c:AZB value = -30 }
 		set_relations = { country = c:FRA value = 60 }
@@ -122,6 +127,12 @@ DIPLOMACY = {
 		set_relations = { country = c:NEP value = 20 }
 		set_relations = { country = c:PAK value = -80 }
 		set_relations = { country = c:TUR value = -30 }
+	}
+	c:BRZ ?= {
+		set_relations = { country = c:ARG value = 10 }
+		set_relations = { country = c:BOL value = 40 }
+		set_relations = { country = c:PRG value = 40 }
+		set_relations = { country = c:URU value = 60 }
 	}
 	c:BUL ?= {
 		set_relations = { country = c:ALB value = 30 }
@@ -601,6 +612,12 @@ DIPLOMACY = {
 		set_relations = { country = c:BRD value = 40 }
 		set_relations = { country = c:RWD value = -70 }
 	}
+	c:KUW ?= {
+		set_relations = { country = c:ABU value = 50 }
+		set_relations = { country = c:BHN value = 50 }
+		set_relations = { country = c:OMA value = 50 }
+		set_relations = { country = c:QTR value = 50 }
+	}
 	c:LAT ?= {
 		set_relations = { country = c:ALB value = 30 }
 		set_relations = { country = c:LIT value = 40 }
@@ -735,6 +752,11 @@ DIPLOMACY = {
 		set_relations = { country = c:SWE value = 30 }
 		set_relations = { country = c:TUR value = 30 }
 	}
+	c:OMA ?= {
+		set_relations = { country = c:ABU value = 30 }
+		set_relations = { country = c:BHN value = 30 }
+		set_relations = { country = c:QTR value = 50 }
+	}
 	c:PAK ?= {
 		set_relations = { country = c:AFG value = -60 }
 		set_relations = { country = c:ARA value = 70 }
@@ -775,6 +797,13 @@ DIPLOMACY = {
 		set_relations = { country = c:SPA value = 40 }
 		set_relations = { country = c:SWE value = 40 }
 		set_relations = { country = c:TUR value = 30 }
+	}
+	c:PRG ?= {
+		set_relations = { country = c:BOL value = 30 }
+	}
+	c:QTR ?= {
+		set_relations = { country = c:ABU value = 20 }
+		set_relations = { country = c:BHN value = 10 }
 	}
 	c:ROM ?= {
 		set_relations = { country = c:ALB value = 30 }
@@ -950,6 +979,10 @@ DIPLOMACY = {
 		set_relations = { country = c:SPA value = 40 }
 		set_relations = { country = c:SWE value = 60 }
 		set_relations = { country = c:TUR value = 30 }
+	}
+	c:URU ?= {
+		set_relations = { country = c:BOL value = 20 }
+		set_relations = { country = c:PRG value = 50 }
 	}
 	c:USA ?= {
 		set_relations = { country = c:ABU value = 50 }

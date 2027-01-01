@@ -3456,33 +3456,36 @@ te_io_answer = {
 	}
 }
 
-# scope:te_io_c stays out, at the price te_io_duty puts on it.
+# scope:te_io_c stays out, at the price te_io_duty puts on it: none if it has suspended that duty.
 te_io_refuse = {
 	scope:te_io_c = {
 		if = {
-			limit = { scope:te_io_o ?= { te_io_duty = 1 } }
-			change_relations = { country = scope:te_io_target value = -5 }
-		}
-		else_if = {
-			limit = { scope:te_io_o ?= { te_io_duty >= 2 } }
-			change_relations = { country = scope:te_io_target value = -25 }
-			te_io_seat_shaken = yes
-		}
-		if = {
-			limit = { scope:te_io_o ?= { te_io_duty >= 3 } }
+			limit = { te_io_unsworn = no }
 			if = {
-				limit = { has_modifier = te_io_forsaken }
-				remove_modifier = te_io_forsaken
+				limit = { scope:te_io_o ?= { te_io_duty = 1 } }
+				change_relations = { country = scope:te_io_target value = -5 }
 			}
-			add_modifier = { name = te_io_forsaken months = 60 }
-		}
-		if = {
-			limit = {
-				scope:te_io_o ?= { te_io_duty >= 4 }
-				te_io_held = no
+			else_if = {
+				limit = { scope:te_io_o ?= { te_io_duty >= 2 } }
+				change_relations = { country = scope:te_io_target value = -25 }
+				te_io_seat_shaken = yes
 			}
-			scope:te_io_o = {
-				add_to_variable_list = { name = te_io_q target = scope:te_io_c }
+			if = {
+				limit = { scope:te_io_o ?= { te_io_duty >= 3 } }
+				if = {
+					limit = { has_modifier = te_io_forsaken }
+					remove_modifier = te_io_forsaken
+				}
+				add_modifier = { name = te_io_forsaken months = 60 }
+			}
+			if = {
+				limit = {
+					scope:te_io_o ?= { te_io_duty >= 4 }
+					te_io_held = no
+				}
+				scope:te_io_o = {
+					add_to_variable_list = { name = te_io_q target = scope:te_io_c }
+				}
 			}
 		}
 	}

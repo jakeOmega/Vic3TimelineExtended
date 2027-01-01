@@ -44,7 +44,7 @@ te_io_seat_since = {
 	}
 }
 # $BY$ has suspended its duty to defend $WHO$, though both keep their seats: the United States toward New Zealand since 1986.
-# A start calls it, after te_io_activate. Until their relations reach te_io_duty_back no call reaches $BY$ for $WHO$.
+# A start calls it, after te_io_activate. Until their relations reach te_io_duty_back a call for $WHO$ asks $BY$, which owes nothing if it stays out.
 te_io_duty_suspend = {
 	scope:te_io_o = {
 		if = {

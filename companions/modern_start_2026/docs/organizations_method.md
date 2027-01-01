@@ -1,6 +1,6 @@
-# NATO, the CSTO, ASEAN, the African Union, ANZUS and Five Eyes
+# NATO, the CSTO, ASEAN, the African Union and six others
 
-Six real organizations open with the campaign, in the main mod's
+Ten real organizations open with the campaign, in the main mod's
 [International Organizations](../../../docs/systems/mod_systems/organizations.md). A country can sit in several, beside its one
 power bloc. The table is `data/systems/organizations.csv`; `tools/build_systems.py` writes
 `te_modern_start_organizations_table.txt` from it, by the main mod's recipe for a start date. First played in the twentieth test
@@ -14,6 +14,10 @@ game, January to December 2026: see "What the first game showed".
 | African Union | Consultation | None | 48, the Sahrawi Republic among them [4] | those, and the seven that were suspended after coups: Burkina Faso, Guinea, Guinea-Bissau, Madagascar, Mali, Niger and Sudan |
 | ANZUS | Defense | None | 3: the United States, Australia, New Zealand [9] | the same |
 | Five Eyes | Shared intelligence | None | 5: the United States, Britain, Canada, Australia, New Zealand [11] | the same |
+| Gulf Cooperation Council | Trade and defense | None | 6: Saudi Arabia, the Emirates, Bahrain, Kuwait, Oman, Qatar [12] | the same |
+| Mercosur | Trade | None | 5, with Bolivia since July 2024 [14] | those, and Venezuela, suspended since 2016 |
+| RCEP | Trade | None | 14: China, Japan, South Korea, nine of ASEAN, Australia, New Zealand [15] | those, Myanmar, and Bangladesh, Chile, East Timor and Sri Lanka |
+| Red Cross | Relief | None | Every country, with Switzerland as host [16] | anyone |
 
 Any other country may still apply and is much less welcome.
 
@@ -83,21 +87,22 @@ Jake agreed to these on December 27, 2026, from the
   is ASEAN's largest member, and Ethiopia the African Union's seat.
 - **The AI may found others** as in any game, up to four for each purpose.
 
-Later, if these hold: BRICS, the Gulf Cooperation Council, the Arab League and the Alliance of Sahel States. The main mod has names
-for all four.
+Left out for now (January 1, 2027): BRICS, the Arab League and the Organization of American States would be little more than labels, and the three countries of the
+Alliance of Sahel States have defense treaties already. The main mod has names for the first two and the last. ITER waits for a rule of the main mod.
 
 ## ANZUS and Five Eyes
 
 Added January 1, 2027, at Jake's word, and not played yet.
 
 - **The gap between the United States and New Zealand** is in the rules. In 1986 the United States suspended its obligations to New Zealand, over its ban on nuclear
-  ships. Australia's ties to both stand, and New Zealand's own word to the United States was never withdrawn [9]. So a call for New Zealand reaches Australia alone, and
-  one for Australia or the United States reaches both others. This is the main mod's `te_io_duty_suspend`, asked for by `suspended` in the table.
-  It ends at relations of 80. They open at 50. The two have drawn closer since 2010, and whether the treaty binds them again is unclear [9]; this file takes it as still suspended.
+  ships. Australia's ties to both stand, and New Zealand's own word to the United States was never withdrawn [9]. The alliance was never formally restored, but the
+  Wellington Declaration (November 2010) and the Washington Declaration (June 19, 2012) brought most of the practical cooperation back [17]. So a call for New Zealand
+  asks the United States too, which owes nothing: no rule moves it, and staying out costs it nothing (Jake found it odd that it wasn't asked at all). This is the main mod's
+  `te_io_duty_suspend`, asked for by `suspended` in the table. The full duty is back at relations of 80. They open at 50.
 - **ANZUS calls for home soil** in Oceania (with Hawaii and Micronesia) and the United States. Articles IV and V name an attack in the Pacific on a member's
   own territory, its islands there or its forces there [10]. Ships and bases can't be told apart from other targets here, and the American East Coast counts, as it did in 2001.
 - **Staying out costs 25 relations**, between NATO's price and the CSTO's: each acts "in accordance with its constitutional processes".
-- **How surely they answer**, against China at the start's relations and before any shared danger: the United States for Australia 95%, Australia and New Zealand for each
+- **How surely they answer**, against China at the start's relations and before any shared danger: the United States for Australia 95% and for New Zealand 72%, Australia and New Zealand for each
   other 91%, Australia for the United States 58% and New Zealand 50%, both being smaller countries an ocean away. Worked out from `te_io_call_chance`.
 - **Nobody shares authority**, since ANZUS has no common command, and the United States, Canada and Australia were short of it at times in the test games.
 - **Other memberships are allowed** in ANZUS, as the United States sits in NATO. NATO keeps the main mod's default, which bars a second defense
@@ -108,10 +113,35 @@ Added January 1, 2027, at Jake's word, and not played yet.
   Nothing is founded with the Covert Warfare rule off, since the main mod would close it within a month.
 - **Years:** the UKUSA Agreement is of March 5, 1946. Canada joined in 1948, Australia and New Zealand in 1956 [11]. All are past the 30 years that count.
 - **Each seat costs 50 influence**, like the others. By the main mod's price the United States would pay 400 for ANZUS and 240 for Five Eyes before the
-  rise for a second defense. The United States now pays 150 in all for its seats, Britain and Canada 100, Australia and New Zealand 100. No member was short of influence on the
-  days the test games looked; the margin isn't known, so `TE_MODERN_START five_eyes` prints it in April.
+  rise for a second defense. The United States now pays 150 in all for its seats, Britain and Canada 100, Australia and New Zealand 150 with RCEP. They can: see below.
 - **Canada opens at 70 with Australia and New Zealand.** The table had nothing for those pairs, which meant 0.
 - **With ANZUS the world has three defense organizations**, so the AI may found one more, not two.
+
+## The Gulf Cooperation Council, Mercosur, RCEP and the Red Cross
+
+Added January 1, 2027, picked by Jake from a longer list, and not played yet.
+
+- **Influence is there.** The lowest-ranked country has 600 by the game's own figures, 100 and at least 500 by its rank, and pays at most 150 for these seats. In test game 35 the AI
+  took on far more by itself: by December China and Japan paid 300 each for seats, the United States and Britain 350. `TE_MODERN_START seat_influence` prints what five of them have left in April.
+- **Real trade groups take the AI's place.** In game 35 it founded one for countries outside any bloc: 13 members with China in the chair and 57% of the world's GDP. The AI founds no
+  more of a purpose once the world has four, so now it may found one for trade and one for defense.
+- **Trade is the Gulf's first purpose**, and defense its second, so it counts toward the four for trade. Its customs union works, and its joint defense has yet to: by the agreement of 2000 an
+  attack on one is an attack on all, but when Qatar was struck in 2025 the others sent sympathy [13]. So staying out costs 5 relations, as in the CSTO. Against Iran, at the start's relations,
+  each answers for another 40 to 84% of the time, Saudi Arabia for Kuwait 64%.
+- **Each tariff stays its own.** The main mod's rule 12 lowers a member's tariffs toward everyone, because the game has no tariff by partner. Mercosur and the Gulf keep a common
+  tariff toward outsiders, and RCEP lowers them among members, so none of them fits that rule.
+- **All agree** on admissions and big decisions: Mercosur decides by consensus and every member ratifies an entry [14], and the Gulf's Supreme Council is unanimous on what matters [12]. For RCEP it
+  is this file's guess.
+- **Attacking a member** costs the Gulf seat. In Mercosur and RCEP it costs nothing, since a trade agreement says nothing of wars, and RCEP seats both Thailand and Cambodia.
+- **RCEP dates from its signing** in November 2020. It came into force between January 2022 and June 2023. Myanmar signed too, but whether its ratification counts is disputed [15], so it is
+  among those that may join. Indonesia stands first because ASEAN proposed it there in 2011; China is by far the largest. With six years behind it, RCEP is held together by its
+  nearly 30% of the world's GDP (25 points) and not by loyalty.
+- **The Red Cross takes no influence** and seats rivals side by side. In game 35 the AI founded it in 2026 and it had 201 members by December. Now it has its real year, 1863 [16], and all three of
+  the main mod's conventions: the wounded 1864, prisoners 1929, civilians 1949 [18].
+- **Every country falls short of the third convention**, and the 71 with Traditional Rules of War of the second too, by the main mod's list of laws that keep them. Each costs 2% prestige, and makes the
+  laws that would keep it 10% likelier to pass. Most of it is the same for everyone, so ranks hardly move.
+- **Relations** for the fifteen pairs of the Gulf and the ten of Mercosur are in `data/ties/relations.csv`, judgments like the rest. Saudi Arabia and the Emirates have none, which means 0:
+  they stood on opposite sides in Yemen that December.
 
 ## Could Ukraine join NATO?
 
@@ -152,12 +182,13 @@ All of these are lines in `debug.log`.
 
 | When | Line | Right | Otherwise |
 |---|---|---|---|
-| February 1, 2026 | `TE_SELF_CHECK modern_start_nato_open`, `_csto_open`, `_asean_open`, `_african_union_open`, `_anzus_open`, `_five_eyes_open` | OK | `TE_MODERN_START organization <code> lost` names who has no seat. 901 is NATO, 902 the CSTO, 903 ASEAN, 904 the African Union, 909 ANZUS, 910 Five Eyes |
-| February 1, 2026 | `TE_SELF_CHECK modern_start_anzus` | OK: no call for New Zealand reaches the United States | `te_io_duty_suspend` found no seat to mark |
+| February 1, 2026 | `TE_SELF_CHECK modern_start_nato_open`, `_csto_open`, `_asean_open`, `_african_union_open`, `_anzus_open`, `_five_eyes_open`, `_gulf_cooperation_council_open`, `_mercosur_open`, `_rcep_open`, `_red_cross_open` | OK | `TE_MODERN_START organization <code> lost` names who has no seat. 901 is NATO, 902 the CSTO, 903 ASEAN, 904 the African Union, 909 ANZUS, 910 Five Eyes, 906 the Gulf Cooperation Council, 911 Mercosur, 912 RCEP, 701 the Red Cross |
+| February 1, 2026 | `TE_SELF_CHECK modern_start_anzus` | OK: the United States owes New Zealand nothing | `te_io_duty_suspend` found no seat to mark |
 | April 1, 2026 | `TE_SELF_CHECK modern_start_five_eyes` | OK, with five `TE_MODERN_START five_eyes` lines: influence left above 0, and capacity above 0 | The line with capacity 0 names who has no bonus. Influence near 0: such a member may leave, so lower `SEAT_INFLUENCE` for it |
+| April 1, 2026 | `TE_SELF_CHECK modern_start_newer_organizations` | OK, with five `TE_MODERN_START seat_influence` lines well above 0 | A bonus is missing in Kuwait or Brazil: the second purpose was lost in the draft, or `te_io_refresh` didn't run. No host: Switzerland is at war |
 | February 1, 2026 | `TE_SELF_CHECK modern_start_seats` | OK: Estonia and Egypt pay for their seats and have the bonus | The main mod's `te_io_refresh` didn't run for a member |
 | February 1, April 1, January 1, 2027 | `TE_MODERN_START seats_unpaid` | Few lines, and no more each time | Many `authority` lines for NATO's members, each short by less than 50: lower it to level 2 (25 authority) |
-| January 1, 2027 | `TE_SELF_CHECK modern_start_nato_hold` and the other five | OK | A member left, unless it is gone, a subject, or (NATO and the CSTO) attacked a fellow member: its loyalty was too low, or its influence ran out |
+| January 1, 2027 | `TE_SELF_CHECK modern_start_nato_hold` and the other nine | OK | A member left, unless it is gone, a subject, or (NATO and the CSTO) attacked a fellow member: its loyalty was too low, or its influence ran out |
 | February 1, April 1, January 1, 2027 | `TE_MODERN_START shared_danger` | 901 (NATO) fears Russia, 40 or more | It fears China, or nobody: nothing is added against Russia, and Finland and Sweden can count on some 21 of 31 |
 | A week into any war against a member | `TE_SELF_CHECK modern_start_organization_fights` | OK, one line for each member that fights for another, the United States (`member=USA`) among them | BROKEN: it stood with the victim in the play and isn't in the war. The main mod's `te_io_answer` then needs `join_war` as the war starts |
 | Eight days into a war against Britain, France, the United States or the Netherlands, if NATO was called only once it had begun | `TE_SELF_CHECK modern_start_organization_late` | OK | BROKEN: nobody came in. `join_war` in the main mod's `te_io_answer` has never been seen to work for the AI |
@@ -187,3 +218,10 @@ States, Ukraine's row on NATO's page says why it doesn't want in, and how each m
 9. https://en.wikipedia.org/wiki/ANZUS
 10. https://avalon.law.yale.edu/20th_century/usmu002.asp (the treaty, Articles IV, V, VII and VIII)
 11. https://en.wikipedia.org/wiki/Five_Eyes
+12. https://en.wikipedia.org/wiki/Gulf_Cooperation_Council
+13. https://arabcenterdc.org/resource/israels-attack-on-qatar-and-the-failure-of-gcc-defense-cooperation/
+14. https://en.wikipedia.org/wiki/Mercosur
+15. https://en.wikipedia.org/wiki/Regional_Comprehensive_Economic_Partnership
+16. https://www.icrc.org/en/who-we-are/history/founding
+17. https://www.everycrsreport.com/reports/R42993.html
+18. https://en.wikipedia.org/wiki/Geneva_Conventions

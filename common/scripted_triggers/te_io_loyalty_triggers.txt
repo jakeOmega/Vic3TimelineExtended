@@ -38,10 +38,10 @@ te_io_seat_suspended = {
 		"relations(scope:te_io_tq)" < te_io_duty_back
 	}
 }
-# Scope: a member. It has suspended its duty to scope:te_io_target, so a call to defend that one passes it by.
+# Scope: a member. It has suspended its duty to scope:te_io_target: a call to defend that one still asks it, and it may stay out at no cost.
 te_io_unsworn = {
 	save_temporary_scope_as = te_io_tc
-	scope:te_io_o = {
+	scope:te_io_o ?= {
 		has_variable_list = te_io_se
 		any_in_list = {
 			variable = te_io_se

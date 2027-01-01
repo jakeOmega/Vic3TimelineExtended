@@ -235,7 +235,7 @@ class WordsTest(unittest.TestCase):
         world's standards, 10 in general. From 901
         on, the names of real organizations, which only a companion mod's start gives."""
         want = {100 * k + rg for k in PURPOSES for rg in PLACES} | {100 * k + 10 for k in PURPOSES}
-        want |= {306, 307, 308, 409, 501, *range(601, 606), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110} | set(range(901, 911)) | {1000}
+        want |= {306, 307, 308, 409, 501, *range(601, 606), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110} | set(range(901, 913)) | {1000}
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
 
@@ -810,7 +810,12 @@ class LoyaltyTest(unittest.TestCase):
         self.assertIn("trigger_event = { id = te_io_events.13 }", block(EFFECTS, "te_io_org_month"))
 
     def test_a_suspended_duty_is_asked_and_told(self):
-        self.assertIn("te_io_unsworn = no", block(TRIGGERS, "te_io_callable"))
+        """Whoever suspended its duty is called like the rest, no rule moves it, and staying out is free."""
+        self.assertNotIn("te_io_unsworn", block(TRIGGERS, "te_io_callable"))
+        self.assertRegex(block(EFFECTS, "te_io_refuse"), r"scope:te_io_c = {\s+if = {\s+limit = { te_io_unsworn = no }")
+        self.assertRegex(block(VALUES, "te_io_duty_chance"), r"limit = { te_io_unsworn = yes }\s+value = 0")
+        self.assertRegex(EVENTS, r"limit = { te_io_unsworn = yes }\s+custom_tooltip = te_io_refuse_unsworn_tt")
+        self.assertIn("costs nothing", LOC["te_io_refuse_unsworn_tt"])
         self.assertIn("te_io_seat_suspended = yes", block(EFFECTS, "te_io_row"))
         self.assertIn("GetCustom('te_io_unsworn_t')", LOC["te_io_row_member_tt"])
         back = re.search(r"(?m)^te_io_duty_back = (\d+)", read("common/script_values/te_io_loyalty_values.txt"))[1]
