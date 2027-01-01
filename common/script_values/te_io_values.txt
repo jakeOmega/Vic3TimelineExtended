@@ -2303,6 +2303,114 @@ te_io_needed = {
 	}
 	min = 1
 }
+# The bar of a motion's vote (te_io_vote_bar): every vote, cast or leaning or undecided, then how far
+# each layer reaches from the left as a part of it. Before a forecast is made the votes cast are all.
+# Scope: organization with a motion.
+te_io_bar_all = {
+	value = var:te_io_y
+	add = var:te_io_x
+	if = {
+		limit = { has_variable = te_io_fy }
+		value = var:te_io_fy
+		add = var:te_io_fn
+		add = var:te_io_fz
+	}
+}
+te_io_bar_leans_for = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_fy }
+		value = var:te_io_fy
+		subtract = var:te_io_y
+		min = 0
+	}
+}
+te_io_bar_leans_against = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_fn }
+		value = var:te_io_fn
+		subtract = var:te_io_x
+		min = 0
+	}
+}
+te_io_bar_undecided = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_fz }
+		value = var:te_io_fz
+	}
+}
+te_io_bar_for = {
+	value = 0
+	if = {
+		limit = { te_io_bar_all > 0 }
+		value = var:te_io_y
+		divide = te_io_bar_all
+		min = 0
+		max = 1
+	}
+}
+te_io_bar_lean_for = {
+	value = 0
+	if = {
+		limit = { te_io_bar_all > 0 }
+		value = var:te_io_y
+		add = te_io_bar_leans_for
+		divide = te_io_bar_all
+		min = 0
+		max = 1
+	}
+}
+te_io_bar_open = {
+	value = 0
+	if = {
+		limit = { te_io_bar_all > 0 }
+		value = var:te_io_y
+		add = te_io_bar_leans_for
+		add = te_io_bar_undecided
+		divide = te_io_bar_all
+		min = 0
+		max = 1
+	}
+}
+te_io_bar_lean_against = {
+	value = 0
+	if = {
+		limit = { te_io_bar_all > 0 }
+		value = te_io_bar_all
+		subtract = var:te_io_x
+		divide = te_io_bar_all
+		min = 0
+		max = 1
+	}
+}
+te_io_bar_against = {
+	value = 0
+	if = {
+		limit = { te_io_bar_all > 0 }
+		value = 1
+	}
+}
+# When its page draws a league's bar (the league for peace has no share to win), its mark, and a
+# joint project's. Scope: organization.
+te_io_lg_bar_on = {
+	value = 0
+	if = { limit = { te_io_is_league = yes te_io_is_peace = no has_variable = te_io_lg_w } value = 1 }
+}
+te_io_lg_mark_on = {
+	value = 0
+	if = { limit = { te_io_lg_can_win = yes } value = 1 }
+}
+te_io_jp_bar_on = {
+	value = 0
+	if = { limit = { has_variable = te_io_jpb te_io_jp_done = no } value = 1 }
+}
+# Our seat in the Church, which is what its Standing gives us something for. Scope: country.
+te_io_ch_sits = {
+	value = 0
+	if = { limit = { has_variable = te_io_ch_st te_io_ch_faithful = yes } value = 1 }
+}
 # How a forecast (te_io_fy, te_io_fn, te_io_fz) clears the votes needed, if every undecided
 # member is against, and if every one is for: at 0 or more it carries. Scope: organization or
 # row, each with the te_io_mx of its motion.
