@@ -1,0 +1,344 @@
+﻿namespace = te_annals
+
+# Events from little-known laws and acts, for every start (docs/systems/mod_systems/annals.md). te_annals_yearly and
+# te_annals_monthly (common/on_actions/te_annals_on_actions.txt) send them, to players alone, two a campaign at most.
+
+# A tax on the childless. The Soviet Union had one from November 1941 to 1992, 6% of wages for men of 20 to 50 and women of
+# 20 to 45; Poland from January 1946; Romania from the 1960s. Gates: te_annals_can_childless
+te_annals.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.1.t
+	desc = te_annals.1.d
+	flavor = te_annals.1.f
+
+	event_image = { video = "votp_realist_household" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.1.a
+		default_option = yes
+		add_modifier = { name = te_annals_childless_tax days = long_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.01 }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.1.b
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.05
+		}
+		add_modifier = { name = te_annals_child_grants days = long_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.1.c
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Half of everything. West Germany's Equalization of Burdens Act of August 14, 1952 took half of what each owner still had at the currency reform
+# of 1948, over thirty years, for those who had lost theirs. Gates: te_annals_can_burden
+te_annals.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.2.t
+	desc = te_annals.2.d
+	flavor = te_annals.2.f
+
+	event_image = { texture = "gfx/event_pictures/strategic_bombing_ruins.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.2.a
+		default_option = yes
+		add_modifier = { name = te_annals_shared_burden days = very_long_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_loyalists = { value = 0.02 }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.2.b
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.05
+		}
+		add_modifier = { name = te_annals_hardship_fund days = long_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.2.c
+		add_modifier = { name = te_annals_own_losses days = normal_modifier_time }
+		add_radicals = { value = medium_radicals }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The clergy and the minister. Ireland, April 1951: Noel Browne's free care for mothers and children, with no test of means, fell to the
+# bishops and the doctors. The 1946 start tells that one itself. Gates: te_annals_can_clergy, on the day it is sent
+te_annals.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.3.t
+	desc = te_annals.3.d
+	flavor = te_annals.3.f
+
+	event_image = { video = "unspecific_sick_in_hospital" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	option = {
+		name = te_annals.3.a
+		default_option = yes
+		add_modifier = { name = te_annals_scheme_unchanged months = 24 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.3.b
+		add_modifier = { name = te_annals_scheme_agreed months = 24 }
+		add_modifier = { name = te_annals_means_test days = long_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.3.c
+		if = {
+			limit = { is_enacting_law = law_type:law_public_health_insurance }
+			cancel_enactment = yes
+		}
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Peanuts by the million acres. Britain's Tanganyika groundnut scheme: agreed in January 1947, given up in January 1951, 36.5 million pounds
+# lost. The 1946 start tells that one itself. Gates: te_annals_can_groundnuts. te_annals_land is the colony; the capital stands in
+# for it only when the console sends this to a country with none
+te_annals.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.4.t
+	desc = te_annals.4.d
+	flavor = te_annals.4.f
+
+	event_image = { texture = "gfx/event_pictures/deforestation_contrast.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	immediate = {
+		ordered_scope_state = {
+			limit = { te_annals_empty_land = yes }
+			order_by = free_arable_land
+			max = 1
+			check_range_bounds = no
+			save_scope_as = te_annals_state
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_annals_state } }
+			capital ?= { save_scope_as = te_annals_state }
+		}
+		set_variable = { name = te_annals_land value = scope:te_annals_state }
+	}
+
+	option = {
+		name = te_annals.4.a
+		default_option = yes
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.05
+		}
+		var:te_annals_land ?= {
+			add_modifier = { name = te_annals_clearing months = 24 }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		custom_tooltip = {
+			text = te_annals_tt_harvest
+			random_list = {
+				7 = { trigger_event = { id = te_annals.5 days = 730 popup = yes } }
+				3 = { trigger_event = { id = te_annals.6 days = 730 popup = yes } }
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.4.b
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.01
+		}
+		var:te_annals_land ?= {
+			add_modifier = { name = te_annals_trial_plot days = long_modifier_time }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.4.c
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.03
+		}
+		var:te_annals_land ?= {
+			add_modifier = { name = te_annals_local_farmers days = long_modifier_time }
+			add_loyalists_in_state = { value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The first harvest, 7 times in 10: less than the seed
+te_annals.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.5.t
+	desc = te_annals.5.d
+	flavor = te_annals.5.f
+
+	event_image = { texture = "gfx/event_pictures/dust_storm_homestead.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): sent two years ahead; it should be dropped if the colony has been lost or freed since
+		var:te_annals_land ?= { owner = ROOT }
+	}
+
+	immediate = {
+		var:te_annals_land ?= { save_scope_as = te_annals_state }
+	}
+
+	option = {
+		name = te_annals.5.a
+		default_option = yes
+		add_modifier = { name = te_annals_written_off days = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.5.b
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.05
+		}
+		var:te_annals_land ?= {
+			random_list = {
+				4 = { add_modifier = { name = te_annals_oilseed_farms days = long_modifier_time } }
+				6 = { ROOT = { add_modifier = { name = te_annals_written_off days = long_modifier_time } } }
+			}
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.5.c
+		add_modifier = { name = te_annals_written_off days = normal_modifier_time }
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = -0.01
+		}
+		var:te_annals_land ?= {
+			add_modifier = { name = te_annals_cleared_land days = long_modifier_time }
+			add_loyalists_in_state = { value = 0.05 }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The first harvest, 3 times in 10: it worked
+te_annals.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_annals.6.t
+	desc = te_annals.6.d
+	flavor = te_annals.6.f
+
+	event_image = { video = "africa_prosperous_farm" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): sent two years ahead; it should be dropped if the colony has been lost or freed since
+		var:te_annals_land ?= { owner = ROOT }
+	}
+
+	immediate = {
+		var:te_annals_land ?= { save_scope_as = te_annals_state }
+	}
+
+	option = {
+		name = te_annals.6.a
+		default_option = yes
+		var:te_annals_land ?= {
+			add_modifier = { name = te_annals_oilseed_farms days = long_modifier_time }
+		}
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_annals.6.b
+		add_treasury = {
+			value = yearly_gross_income
+			multiply = 0.04
+		}
+		var:te_annals_land ?= {
+			add_modifier = { name = te_annals_oilseed_estates days = long_modifier_time }
+			add_radicals_in_state = { value = 0.05 }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+}

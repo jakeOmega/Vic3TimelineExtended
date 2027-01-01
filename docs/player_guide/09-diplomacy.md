@@ -303,7 +303,8 @@ country gives cause when it:
   that war ends;
 - ran a nuclear weapons program in the last year, unless a freeze or a
   disarmament has ended it, or holds a bomb in breach of the Non-Proliferation
-  Treaty;
+  Treaty (nuclear powers that are party to the treaty and didn't break it are
+  exempt);
 - owes you for property it seized;
 - reached Pariah by its infamy and hasn't fallen below Infamous since.
 
@@ -511,7 +512,9 @@ Members get +10% influence; the leader gets +50% pact leverage generation and
 A country joins with the consent of two thirds of the members, whatever the
 leader's leverage over it, and no war can force it in. A member votes by its
 relations with the candidate, and grows more reluctant with each country let in
-over the last three years. As a member you can settle your own vote beforehand with
+over the last three years. A country already in an ordinary bloc can't come over
+until it is free to leave, which in most blocs takes a Leverage Advantage over it
+of 30 or less. As a member you can settle your own vote beforehand with
 Oppose Its Entry or Back Its Entry.
 
 Cohesion starts low, near 25 for a new union of six, and grows slowly: with the
@@ -982,7 +985,10 @@ time to improve relations with the undecided. Before you propose anything,
 hover the country to see how the vote would go today.
 
 A country remembers a vote about itself: 5 better relations with each member
-that voted its way, 5 worse with the rest.
+that voted its way, 5 worse with the rest. Expelling a member costs more: whoever
+proposes it loses 25 relations with that member at once, even if the motion
+fails, and each other member that votes for it loses 10. A vote that the rules
+call for has no proposer.
 
 You can also buy votes. Ask for a Vote, in a fellow member's diplomatic actions
 or on its row of the page, has it vote your way at once, and you owe it an

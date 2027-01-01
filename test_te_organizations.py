@@ -235,7 +235,7 @@ class WordsTest(unittest.TestCase):
         world's standards, 10 in general. From 901
         on, the names of real organizations, which only a companion mod's start gives."""
         want = {100 * k + rg for k in PURPOSES for rg in PLACES} | {100 * k + 10 for k in PURPOSES}
-        want |= {306, 307, 308, 409, 501, *range(601, 606), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110} | set(range(901, 909)) | {1000}
+        want |= {306, 307, 308, 409, 501, *range(601, 606), 610, 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110} | set(range(901, 909)) | {911, 912, 1000}
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
 
@@ -258,7 +258,7 @@ class WordsTest(unittest.TestCase):
         sent = set(re.findall(r"MSG = (te_io_msg_\w+)", EFFECTS)) | {"te_io_msg_concordat"}  # te_io_church_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("lapsed", "won_over", "cause_won")}  # te_io_league_effects.txt
         sent |= {"te_io_msg_appeal", "te_io_msg_host"}  # te_io_relief_effects.txt
-        sent |= {f"te_io_msg_work_{name}" for name in ("done", "lost", "over")}  # te_io_joint_effects.txt
+        sent |= {f"te_io_msg_work_{name}" for name in ("done", "lost", "over", "gone")}  # te_io_joint_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("spy", "alarm", "leak", "leak_ours")}  # te_io_intel_effects.txt
         sent |= {"te_io_msg_question", "te_io_msg_council"}  # te_io_question_effects.txt
         self.assertEqual(sent, set(re.findall(r"^(te_io_msg_\w+) =", MESSAGES, re.M)))
@@ -933,6 +933,42 @@ class VotesTest(unittest.TestCase):
         self.assertRegex(block(TRIGGERS, "te_io_waits"), r"var:te_io_mt = 4\s*var:te_io_mt = 5\s*\}\s*\}\s*NOT = \{ var:te_io_mw = scope:\$C\$ \}")
 
 
+class ExpulsionTest(unittest.TestCase):
+    """Moving to expel a member costs relations with it (the owner, 2027-01-01)."""
+
+    def test_the_mover_pays_at_once_and_a_vote_of_the_rules_has_none(self):
+        opened = block(EFFECTS, "te_io_motion_open")
+        self.assertLess(opened.index("te_io_expel_moved = yes"), opened.index("te_io_motion_check = yes"))
+        moved = block(EFFECTS, "te_io_expel_moved")
+        self.assertRegex(moved, r"var:te_io_mt = 4\s*NOT = \{ scope:te_io_mover = \{ this = scope:te_io_subj \} \}")
+        self.assertIn("MSG = te_io_msg_expel_moved", moved)
+        self.assertIn("scope:te_io_subj = { save_scope_as = te_io_mover }", block(EFFECTS, "te_io_put_to_vote"))
+
+    def test_the_mover_does_not_pay_twice(self):
+        self.assertIn("te_io_moved_expulsion = no", block(EFFECTS, "te_io_remember_list"))
+        self.assertIn("te_io_var_forget = { N = te_io_mb }", block(EFFECTS, "te_io_motion_end"))
+        closed = block(EFFECTS, "te_io_motion_close")
+        self.assertLess(closed.rindex("te_io_record = {"), closed.index("te_io_motion_end = yes"))
+
+    def test_the_texts_figures_are_the_scripts(self):
+        self.assertRegex(VALUES, r"(?m)^te_io_expel_move_relations = -25$")
+        self.assertRegex(VALUES, r"(?m)^te_io_expel_vote_relations = -10$")
+        for key in ("te_io_btn_expel_tt", "te_io_past_tt", "notification_te_io_msg_expel_moved_desc"):
+            self.assertIn("#negative_value 25#!", LOC[key], key)
+        for key in ("te_io_btn_expel_tt", "te_io_past_tt", "te_io_btn_for_expel_tt"):
+            self.assertIn("#negative_value 10#!", LOC[key], key)
+
+    def test_the_ai_weighs_it_and_does_not_ask_again_soon(self):
+        weighed = block(EFFECTS, "te_io_ai_expel")
+        for part in ("te_io_spared_lately = no", '"relations(scope:te_io_subj)" < $BELOW$', "te_io_margin_best >= 0"):
+            self.assertIn(part, weighed)
+        # No motion is left behind where it decides against one.
+        self.assertIn("te_io_motion_kind = { M = 0 }", weighed.split("else = {")[1])
+        self.assertIn("te_io_ai_expel = {", block(EFFECTS, "te_io_ai_move"))
+        self.assertNotIn("te_io_motion = { M = 4 }", block(EFFECTS, "te_io_ai_move"))
+        self.assertIn("set_variable = { name = te_io_ez value = year }", block(EFFECTS, "te_io_motion_close"))
+
+
 class TiesTest(unittest.TestCase):
     """The rest of the mod knows who sits with whom, beside its blocs and treaties (the owner, 2026-12-25)."""
 
@@ -1156,6 +1192,11 @@ class SeatsTest(unittest.TestCase):
         self.assertIn("NOT = { has_variable = te_io_jn }", block(TRIGGERS, "te_io_btn_influence"))
         self.assertIn("NOT = { has_variable = te_io_jn }", EVENTS[:EVENTS.index("te_io_join_tt")])
 
+    def test_a_free_seat_makes_a_player_wait_for_nothing(self):
+        mark = block(code("common/scripted_effects/te_io_effects.txt"), "te_io_seat_mark")
+        self.assertRegex(mark, r"limit = \{ scope:te_io_o = \{ te_io_seat_free = no \} \}\s*"
+                               r"set_variable = \{ name = te_io_jn value = 1 days = 3 \}")
+
 
 class FoundingTest(unittest.TestCase):
     def test_an_ai_drafts_only_what_it_may_found(self):
@@ -1242,7 +1283,7 @@ class StartDateOrganizationsTest(unittest.TestCase):
         self.assertEqual(month.count("te_io_held = no"), 3)  # both picks, and whoever an empty pick left in te_io_c
         self.assertRegex(month, r"te_io_held = no\s+te_io_stance < 0")
         move = block(EFFECTS, "te_io_ai_move")
-        self.assertRegex(move, r"te_io_held = no\s+te_io_st_rel <= -15\s*\}[^{]*any_in_list[^\n]*\s*\}\s*te_io_motion = \{ M = 4 \}")
+        self.assertRegex(move, r"te_io_held = no\s+te_io_st_rel <= -15\s*\}[^{]*any_in_list[^\n]*\s*\}\s*te_io_ai_expel = \{ BELOW = 0 \}")
         self.assertNotIn("te_io_held", SGUIS)  # a player may leave, and may move to expel
 
     def test_its_other_seats_do_not_count_against_one_it_is_held_to(self):

@@ -57,6 +57,14 @@ te_io_msg_expelled = {
 	color = bad
 }
 
+# A fellow member has moved to expel us.
+te_io_msg_expel_moved = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
 # We laid an embargo on a fellow member, whose organization expels for it.
 te_io_msg_turned = {
 	type = country
@@ -176,6 +184,14 @@ te_io_msg_work_lost = {
 
 # The members have given up a project.
 te_io_msg_work_over = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# The finished work was destroyed, and its organization ends with it.
+te_io_msg_work_gone = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
 	notification_type = feed

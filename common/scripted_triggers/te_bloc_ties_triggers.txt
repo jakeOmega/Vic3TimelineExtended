@@ -1,0 +1,43 @@
+﻿# ============================================================================
+# WHAT A COUNTRY WOULD LEAVE BEHIND IN ITS POWER BLOC: triggers
+# docs/systems/mod_systems/power_blocs.md § "Leaving One Bloc for Another".
+# ============================================================================
+
+# SCOPE: country. Its market is its bloc leader's.
+te_tie_shares_market = {
+	is_power_bloc_leader = no
+	exists = market
+	save_temporary_scope_as = te_tie_c
+	power_bloc ?= {
+		power_bloc_leader ?= {
+			exists = market
+			market = scope:te_tie_c.market
+		}
+	}
+}
+
+# SCOPE: country. A member of a bloc whose leader holds it by leverage. A Diplomatic Framework holds nobody that way.
+te_tie_by_leverage = {
+	is_in_power_bloc = yes
+	is_power_bloc_leader = no
+	te_df_in_union = no
+}
+# SCOPE: country, a candidate for a union. Its present bloc would let it go: the identity's own can_leave, which is a Leverage
+# Advantage of 30 or less in vanilla's six, 10 in a Research Commons (owner, 2027-01-01: the same bar as for leaving).
+te_tie_not_held = {
+	trigger_if = {
+		limit = { te_tie_by_leverage = yes }
+		can_leave_power_bloc = yes
+	}
+}
+
+# SCOPE: country. For te_tie_check_leaving: a member of one of vanilla's identities, for a year or more, so no cooldown runs.
+te_tie_checkable = {
+	te_tie_by_leverage = yes
+	is_subject = no
+	tenure_in_current_power_bloc_years >= 1
+	power_bloc ?= {
+		NOT = { has_identity = identity:identity_creditors_consortium }
+		NOT = { has_identity = identity:identity_research_commons }
+	}
+}

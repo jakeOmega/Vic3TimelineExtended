@@ -375,12 +375,65 @@ def phase_of(value: float) -> str:
     return FRENZY
 
 
+# ── what the cycle does to the economy (te_banking_phase_values.txt) ──────────
+# Each figure has its full value at a phase's midpoint and slides in a straight
+# line to the next one; the phase modifiers below carry only the push on the
+# cycle itself, which still changes at the phase's edge (§32).
+PHASE_MIDPOINTS = [5, 17.5, 32.5, 50, 67.5, 81.5, 94]
+PHASE_VALUE_FILE = REPO / "common/script_values/te_banking_phase_values.txt"
+
+
+def phase_weights(value: float) -> dict[str, float]:
+    """banking_phase_weight_<phase>: how much of each phase's figures applies."""
+    points = PHASE_MIDPOINTS
+    if value <= points[0]:
+        return {PHASES[0]: 1.0}
+    for i in range(len(points) - 1):
+        if value <= points[i + 1]:
+            t = (value - points[i]) / (points[i + 1] - points[i])
+            return {PHASES[i]: 1 - t, PHASES[i + 1]: t}
+    return {PHASES[-1]: 1.0}
+
+
+def _phase_figures() -> dict[str, dict[str, dict[str, float]]]:
+    """{economy: {modifier key: {phase: figure}}}, joining each banking_phase_*_pct
+    to the one-point modifier (financial_cycle_econ_*) je_banking.txt declares at it."""
+    src = _strip_comments(_read(PHASE_VALUE_FILE))
+    row = re.compile(r"banking_phase_weight_(\w+) multiply = (-?[\d.]+)")
+    out: dict[str, dict[str, dict[str, float]]] = {"market": {}, "command": {}, "coop": {}}
+    for name in re.findall(r"(?m)^banking_phase_(\w+)_pct = \{", src):
+        body = _block(src, f"banking_phase_{name}_pct")
+        ((key, unit),) = K.modifier(f"financial_cycle_econ_{name}").items()
+        for economy, trigger in (("market", "market"), ("command", "command"), ("coop", "cooperative")):
+            part = body
+            if "limit" in body:
+                branches = re.split(r"limit = \{ banking_is_(\w+)_economy = yes \}", body)
+                part = dict(zip(branches[1::2], branches[2::2])).get(trigger, "")
+            figures = {phase: round(float(n) * unit, 10) for phase, n in row.findall(part)}
+            if figures:
+                out[economy][key] = figures
+    return out
+
+
+PHASE_FIGURES = _phase_figures()
+
+
+def phase_economy(economy: str, value: float, key: str) -> float:
+    """What the cycle adds to `key` at this cycle value (`--tune pre_slide`: by phase, as before §32)."""
+    figures = PHASE_FIGURES[economy].get(key)
+    if figures is None:
+        return 0.0
+    if TUNE.get("slide") == "off":
+        return figures.get(phase_of(value), 0.0)
+    return sum(w * figures.get(phase, 0.0) for phase, w in phase_weights(value).items())
+
+
 # ── the modifiers the cycle reads, pulled from the mod ────────────────────────
 PHASE_MODIFIERS = {p: K.modifier(f"financial_cycle_phase_{p}") for p in PHASES if p != STABLE}
 
 # The economic side effects summed for the payoff index (State.payoff). All are
-# read from the same modifier blocks the cycle logic reads, so a retune of a
-# phase modifier's throughput line changes the payoff without editing this.
+# read from the mod's own blocks, the phases' through phase_economy, so a retune
+# of a phase's throughput figure changes the payoff without editing this.
 PAYOFF_KEYS = (
     "building_group_bg_manufacturing_throughput_add",
     "goods_output_services_mult",
@@ -741,6 +794,11 @@ PRE_OMO_SCALE = {
 PRE_CRASH_TOOLS = {
     "crash_tools": "off",
 }
+# What the cycle does to the economy before §32 (2027-01-01): each phase's whole figure
+# from its edge. Moves the payoff and the toy pool only. `--tune pre_slide`.
+PRE_SLIDE = {
+    "slide": "off",
+}
 PRESETS = {
     "pre_retune": PRE_RETUNE,
     "pre_boom_rescue": PRE_BOOM_RESCUE,
@@ -756,6 +814,7 @@ PRESETS = {
     "pre_1084": PRE_1084,
     "pre_omo_scale": PRE_OMO_SCALE,
     "pre_crash_tools": PRE_CRASH_TOOLS,
+    "pre_slide": PRE_SLIDE,
 }
 # Measured but NOT shipped (§3): `crash_mult`, `stance_bubble`, `hyper_edge`,
 # `fiat_pull` (the last two contradict the documented fiat design), and
@@ -967,6 +1026,7 @@ class State:
 
     # modifiers currently ON the journal entry (applied at the END of last month)
     active_phase: str | None = None
+    active_cycle_value: float | None = None  # the cycle value active_phase was read at
     active_inertia_mult: float = 0.0
     active_inertia_key: str | None = None
     active_fiscal_size: float = 0.0
@@ -1094,6 +1154,11 @@ def modifier_sum(state: State, key: str) -> float:
     """
     total = 0.0
     if state.active_phase is not None:
+        total += phase_economy(
+            state.economy,
+            state.finance_cycle_value if state.active_cycle_value is None else state.active_cycle_value,
+            key,
+        )
         val = ECONOMY_PHASE_MODIFIERS[state.economy][state.active_phase].get(key, 0.0)
         if key == "country_bubble_pressure_monthly_add" and val > 0:
             val *= tuned("phase_bubble", 1.0)
@@ -2434,6 +2499,7 @@ def best_softening(cfg: Config, state: State, month: int) -> tuple[float, float,
 def apply_phase_modifiers(cfg: Config, state: State) -> None:
     state.economy = cfg.economy
     state.active_phase = phase_of(state.finance_cycle_value)
+    state.active_cycle_value = state.finance_cycle_value
     if cfg.economy == "command":
         state.active_inertia_key, state.active_inertia_mult = None, 0.0
         return
@@ -4127,7 +4193,8 @@ def main() -> int:
                          "--tune pre_deficit_cap for the uncapped deficit term before #1084, or "
                          "--tune pre_rate_reach for the 25 ceiling, flat drift and shared stance clamp "
                          "before #1084, or --tune pre_1084 for both, or --tune pre_omo_scale "
-                         "for Open-Market Operations' flat point before §28.")
+                         "for Open-Market Operations' flat point before §28, or --tune pre_slide "
+                         "for the phases' economic figures by phase before §32.")
     ap.add_argument("--self-test", action="store_true",
                     help="check the monetary port against the expected numbers in "
                          "events/te_debug_monetary_events.txt")

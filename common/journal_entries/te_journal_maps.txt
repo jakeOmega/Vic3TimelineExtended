@@ -2434,6 +2434,33 @@ je_te_map_room = {
 				factor = te_jmap_el_factor
 			}
 		}
+		# Republicans red and Democrats blue where a start asks for it (te_el_red_blue)
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_red_blue = yes
+				te_jmap_el_led_by = { C = 4 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_red_pale"
+				max_color = "te_jmap_el_red"
+				factor = te_jmap_el_factor
+			}
+		}
+		# Britain: Conservatives blue, and below the Liberal Democrats amber, the Scottish National Party yellow and Reform UK
+		# turquoise, where a start asks for it (te_el_british_colors)
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_british = yes
+				te_jmap_el_led_by = { C = 4 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_blue_pale"
+				max_color = "te_jmap_el_blue"
+				factor = te_jmap_el_factor
+			}
+		}
 		else_if = {
 			limit = {
 				te_jmap_selector = 120
@@ -2467,6 +2494,31 @@ je_te_map_room = {
 				factor = te_jmap_el_factor
 			}
 		}
+		# Its blue half
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_red_blue = yes
+				te_jmap_el_led_by = { C = 7 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_blue_pale"
+				max_color = "te_jmap_el_blue"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_british = yes
+				te_jmap_el_led_by = { C = 7 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_amber_pale"
+				max_color = "te_jmap_el_amber"
+				factor = te_jmap_el_factor
+			}
+		}
 		else_if = {
 			limit = {
 				te_jmap_selector = 120
@@ -2486,6 +2538,18 @@ je_te_map_room = {
 			lerp = {
 				min_color = "te_jmap_el_8_pale"
 				max_color = "te_jmap_el_8"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_british = yes
+				te_jmap_el_led_by = { C = 9 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_7_pale"
+				max_color = "te_jmap_el_7"
 				factor = te_jmap_el_factor
 			}
 		}
@@ -2530,6 +2594,18 @@ je_te_map_room = {
 			lerp = {
 				min_color = "te_jmap_el_12_pale"
 				max_color = "te_jmap_el_12"
+				factor = te_jmap_el_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 120
+				te_jmap_el_british = yes
+				te_jmap_el_led_by = { C = 13 }
+			}
+			lerp = {
+				min_color = "te_jmap_el_turquoise_pale"
+				max_color = "te_jmap_el_turquoise"
 				factor = te_jmap_el_factor
 			}
 		}

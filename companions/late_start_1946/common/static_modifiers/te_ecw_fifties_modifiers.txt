@@ -331,9 +331,9 @@ te_ecw_oil_for_moscow = {
 	state_trade_capacity_mult = -0.02
 }
 
-# Austria while the four powers hold it. No alliance or defensive pact stands while either side may not start plays. Nothing
-# in the game reads country_cannot_join_power_bloc_bool: it tells the player, and the leverage resistance does the work, since
-# every way into a bloc but script asks for leverage
+# Austria while the four powers hold it. No alliance or defensive pact stands while either side may not start plays. Of
+# the ways into a bloc only a Diplomatic Framework's reads country_cannot_join_power_bloc_bool (te_df_may_enter). Every other bloc
+# asks for leverage, so there the leverage resistance does the work
 te_ecw_four_powers = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_legitimacy_base_add = -5
@@ -362,6 +362,7 @@ te_ecw_austria_is_free = {
 	country_legitimacy_base_add = 10
 	state_trade_capacity_mult = 0.05
 	country_prestige_mult = 0.05
+	country_cannot_join_power_bloc_bool = yes
 	country_leverage_resistance_add = 500
 }
 
