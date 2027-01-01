@@ -859,11 +859,15 @@ te_pa_sa_ai_price_restrained = 0.15
 te_pa_sa_ai_price_tolerated = 0.3
 te_pa_sa_ai_price_favored = 0.6
 
+# A firm in a cartel is acted on at this share of its line: cartels lift a price by less than the lines ask.
+te_pa_sa_ai_price_cartel = 0.5
+
 # Company scope. The price line for this firm's posture.
 te_pa_sa_ai_price_line = {
 	value = te_pa_sa_ai_price_tolerated
 	if = { limit = { var:te_pa_posture ?= -1 } value = te_pa_sa_ai_price_restrained }
 	else_if = { limit = { var:te_pa_posture ?= 1 } value = te_pa_sa_ai_price_favored }
+	if = { limit = { te_pa_holds_cartel = yes } multiply = te_pa_sa_ai_price_cartel }
 }
 
 # ---------------------------------------------------------------------------
