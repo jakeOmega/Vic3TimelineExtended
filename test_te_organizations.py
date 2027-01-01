@@ -1607,5 +1607,31 @@ class SetsTest(unittest.TestCase):
         self.assertEqual({int(n) for n in re.findall(r"te_io_pick_forget = \{ N = (\d+) \}", block(EFFECTS, "te_io_rule_picks_forget"))}, set(RULES))
 
 
+class MotionBarTest(unittest.TestCase):
+    """The motion's box: right under the name, its bar's layers and its marks (owner's mock-up, 2027-01-01)."""
+
+    LAYERS = ("against", "lean_against", "open", "lean_for", "for")
+
+    def test_the_motion_follows_the_name(self):
+        page = GUI[GUI.index("type te_io_org_page ="):GUI.index("type te_io_found_page =")]
+        order = ("te_io_page_name", "te_io_page_motion", "te_io_sec_facts", "te_io_sec_gives", "te_io_sec_members")
+        places = [page.index(f'"{key}"') for key in order]
+        self.assertEqual(places, sorted(places))
+
+    def test_the_largest_layer_is_drawn_first(self):
+        bar = GUI[GUI.index("type te_io_vote_bar ="):GUI.index("type te_io_org_page =")]
+        self.assertEqual(tuple(re.findall(r"ScriptValue\('te_io_bar_(\w+)'\)", bar)), self.LAYERS)
+        for layer in self.LAYERS:
+            self.assertIn("te_io_bar_all > 0", block(VALUES, f"te_io_bar_{layer}"))
+
+    def test_a_mark_stands_where_the_motion_carries(self):
+        """Votes for must pass te_io_mx for each against: mx / (mx + 1) of the votes cast, or all of them."""
+        bar = GUI[GUI.index("type te_io_vote_bar ="):GUI.index("type te_io_org_page =")]
+        marks = re.findall(r"'te_io_mx'\), '\(CFixedPoint\)(\d+)'.*?position = \{ (\d+) 0 \}", bar, re.S)
+        self.assertEqual([int(mx) for mx, _ in marks], [1, 2, 1000])
+        for mx, x in marks:
+            self.assertAlmostEqual(int(x) + 1.5, 900 * int(mx) / (int(mx) + 1), delta=2)
+
+
 if __name__ == "__main__":
     unittest.main()
