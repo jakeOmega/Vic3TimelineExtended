@@ -524,6 +524,20 @@ te_cfl_faded_notice = {
 	color = good
 }
 
+te_cfl_war_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_cfl_no_line_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
 te_cfl_recognized_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"

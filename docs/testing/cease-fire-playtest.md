@@ -57,6 +57,20 @@ In all three games:
 
 - **Still untested**: the offer itself (the diplomatic action, its text and an AI's answer), allies that are asked, and the world war rule.
 
+## Questions for the next game
+
+The changes of 2027-01-01 (`cease_fire_lines.md` § "What the search for edge cases changed") rest on the script and the base game's files alone. In the order of what they could change:
+
+1. **Is infamy refunded as the war ends?** `TE_CFL signing` logs each signer's infamy just before `end_play`, `TE_CFL day_after` the day after. If a country with a
+   war goal on land it keeps gets half of that goal's infamy back, it pays half a conquest for it: then bill the other half in `te_cfl_take_land`.
+2. **Does an AI offer now, and how often?** Offers, answers and lines in each decade from 1836. The aim is under "What the AI does" below.
+3. **The offer itself**, never opened in a game: each of its lines reads well, and the AI's answer lists its reasons, with no raw key.
+4. **An ally with the larger army, or an overlord**, is listed and asked (`TE_CFL ally`, `must_agree=1`).
+5. **An attacked puppet**: who is the target of the play, it or its overlord, so who can be offered an armistice?
+6. **A third country's goal**: stage a war of A on B and one of C on B for a state that A occupies. A's armistice leaves that state with B, and C's war goes on with its goal.
+7. **Who controls a state** that two allies took together? Whoever it is, only a signer keeps it.
+8. **An older line through a divided people**: a second armistice logs `TE_CFL no_line`, and the first line's entry is still there.
+
 ## To look at
 
 1. **An armistice between two countries with allies.** The offer lists the states and the infamy, and just those change hands. No
