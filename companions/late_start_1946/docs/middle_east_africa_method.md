@@ -12,7 +12,7 @@ day it arrives. The figures after an answer are the AI's weights; "+" is what th
 
 | Event | When | Answers, history first |
 |---|---|---|
-| `.1` Egypt: the mandate ends | May 1948, or up to 1951 if Israel is founded late; neither is at war | Invade 14 (+3 with the armed forces in office, -8 under 5 battalions); volunteers 4; stay out 2 |
+| `.1` Egypt: the mandate ends | May 1948, or up to 1951 if Israel is founded late; neither is at war | Invade 20 (+3 with the armed forces in office, -14 under 5 battalions); volunteers 4; stay out 2 |
 | `.2` Syria, Lebanon, Iraq, Saudi Arabia | Egypt is at war | Join 15 (Saudi Arabia 4; -6 under 2 battalions); volunteers 5 (Saudi Arabia 14); stay out 2 |
 | `.3` Transjordan's Legion | The same | Hold the hills 14; go to the sea 3; stay out 4 |
 | `.4` Israel's arms | A week in | Czech rifles 14; volunteers from overseas 4; everyone called up 3 |
@@ -57,7 +57,7 @@ a year.
 
 | Event | When | Answers, history first |
 |---|---|---|
-| `.30` The garrisons | October 1946, Britain | To the canal 14; out altogether 3; stay in Cairo 2 |
+| `.30` The garrisons | October 1946, Britain | To the canal 14; out altogether 1, since it ends the Canal Zone raids and most of the way to Suez (it was 3, and came in five of twelve test games); stay in Cairo 2 |
 | `.31` The treaty of 1936 | October 1951 | Torn up 13; more talks 4; a Western command 2 |
 | `.32` Ismailia | January 1952, if it was torn up | The barracks stormed 14; surrounded 4; pull back 2 |
 | `.33` Cairo burns | The day after `.32`'s first answer | The government dismissed 14; kept 3; the king turns to London 3 |
