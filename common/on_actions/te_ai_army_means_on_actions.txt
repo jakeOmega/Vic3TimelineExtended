@@ -1,0 +1,70 @@
+﻿# An AI country at peace that is short of money shrinks its army to what it can pay for (owner, 2027-01-01).
+# docs/systems/mod_systems/ai.md, "An AI Army Within Its Means". Variables on the country:
+#   te_ai_army_means          barracks it can pay for, set again each month; wanted_army_size_script_value reads it through
+#                             te_ai_army_means_wish, and the engine's budget AI closes the rest
+#   te_ai_army_means_months   months in a row it has held, for the self-check
+
+on_monthly_pulse_country = {
+	on_actions = { te_ai_army_means_monthly }
+}
+te_ai_army_means_monthly = {
+	trigger = {
+		OR = {
+			has_variable = te_ai_army_means
+			te_ai_army_short_of_money = yes
+		}
+	}
+	effect = {
+		if = {
+			limit = { te_ai_army_short_of_money = yes }
+			if = {
+				limit = { NOT = { has_variable = te_ai_army_means } }
+				set_variable = { name = te_ai_army_means_months value = 0 }
+				set_variable = { name = te_ai_army_means value = te_ai_army_affordable }
+				if = {
+					limit = { te_ai_army_barracks > te_ai_army_means_ok }
+					debug_log = "TE_INFO ai_army_means begins country=[THIS.GetCountry.GetTagName] affordable=[THIS.Var('te_ai_army_means').GetValue|0] barracks=[SCOPE.ScriptValue('te_ai_army_barracks')|0] newest_bill=[SCOPE.ScriptValue('te_ai_army_newest_bill')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+			else = {
+				set_variable = { name = te_ai_army_means value = te_ai_army_affordable }
+				change_variable = { name = te_ai_army_means_months add = 1 }
+			}
+			# TE_SELF_CHECK ai_army_means, once a game: a country short of money for two years has closed what it can't pay for.
+			# Only one that began well over its means, so that OK says something.
+			if = {
+				limit = {
+					NOT = { has_variable = te_ai_army_means_from }
+					te_ai_army_barracks >= 10
+					te_ai_army_barracks > te_ai_army_means_ok
+				}
+				set_variable = { name = te_ai_army_means_from value = te_ai_army_barracks }
+				set_variable = { name = te_ai_army_means_months value = 0 }
+			}
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_ai_army_means_checked }
+					has_variable = te_ai_army_means_from
+					var:te_ai_army_means_months >= 24
+				}
+				set_global_variable = te_ai_army_means_checked
+				if = {
+					limit = { te_ai_army_barracks <= te_ai_army_means_ok }
+					debug_log = "TE_SELF_CHECK OK ai_army_means country=[THIS.GetCountry.GetTagName] from=[THIS.Var('te_ai_army_means_from').GetValue|0] barracks=[SCOPE.ScriptValue('te_ai_army_barracks')|0] affordable=[THIS.Var('te_ai_army_means').GetValue|0] (two years short of money, it has closed the barracks it can't pay for)"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN ai_army_means country=[THIS.GetCountry.GetTagName] from=[THIS.Var('te_ai_army_means_from').GetValue|0] barracks=[SCOPE.ScriptValue('te_ai_army_barracks')|0] affordable=[THIS.Var('te_ai_army_means').GetValue|0] (two years short of money, it still has barracks it can't pay for)"
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { has_variable = te_ai_army_means_from }
+				debug_log = "TE_INFO ai_army_means over country=[THIS.GetCountry.GetTagName] from=[THIS.Var('te_ai_army_means_from').GetValue|0] affordable=[THIS.Var('te_ai_army_means').GetValue|0] barracks=[SCOPE.ScriptValue('te_ai_army_barracks')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+				remove_variable = te_ai_army_means_from
+			}
+			remove_variable = te_ai_army_means
+			remove_variable = te_ai_army_means_months
+		}
+	}
+}

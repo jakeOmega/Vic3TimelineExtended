@@ -1,0 +1,344 @@
+﻿# What an AI country's army costs and what it can pay for (docs/systems/mod_systems/ai.md, "An AI Army Within Its Means").
+
+# ---- Country scope: a week's equipment for one battalion of the newest type the country has in a group, at base prices.
+# The engine upgrades every battalion to it, whatever it costs, so the army is priced as if that were done.
+# test_ai_army_means.py checks the figures against the unit types.
+
+te_ai_newest_infantry_cost = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = molecular_assemblers }
+		add = 24150  # grey_goo
+	}
+	else_if = {
+		limit = { has_technology_researched = swarm_technology }
+		add = 11910  # swarm_bots
+	}
+	else_if = {
+		limit = { has_technology_researched = autonomous_weapons }
+		add = 5950  # robotic_soldiers
+	}
+	else_if = {
+		limit = { has_technology_researched = combined_arms }
+		add = 1100  # armored_infantry
+	}
+	else_if = {
+		limit = { has_technology_researched = mobile_armor }
+		add = 495  # mechanized_infantry
+	}
+	else_if = {
+		limit = { has_technology_researched = nco_training }
+		add = 335  # squad_infantry
+	}
+	else_if = {
+		limit = { has_technology_researched = trench_works }
+		add = 230  # trench_infantry
+	}
+	else_if = {
+		limit = { has_technology_researched = general_staff }
+		add = 145  # skirmish_infantry
+	}
+	else_if = {
+		limit = { has_technology_researched = line_infantry }
+		add = 60  # line_infantry
+	}
+}
+
+te_ai_newest_artillery_cost = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = antimatter_production }
+		add = 38700  # orbital_precision_antimatter_strikes
+	}
+	else_if = {
+		limit = { has_technology_researched = space_militarization }
+		add = 18900  # orbital_bombardment
+	}
+	else_if = {
+		limit = { has_technology_researched = network_centric_warfare }
+		add = 9600  # networked_guided_artillery_projectiles
+	}
+	else_if = {
+		limit = { has_technology_researched = guided_missiles }
+		add = 3880  # guided_artillery_projectiles
+	}
+	else_if = {
+		limit = { has_technology_researched = motorized_artillery }
+		add = 1900  # motorized_artillery
+	}
+	else_if = {
+		limit = { has_technology_researched = defense_in_depth }
+		add = 460  # siege_artillery
+	}
+	else_if = {
+		limit = { has_technology_researched = breech_loading_artillery }
+		add = 285  # shrapnel_artillery
+	}
+	else_if = {
+		limit = { has_technology_researched = napoleonic_warfare }
+		add = 140  # mobile_artillery
+	}
+	else_if = {
+		limit = { has_technology_researched = artillery }
+		add = 70  # cannon_artillery
+	}
+}
+
+te_ai_newest_tanks_cost = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = compact_fusion_reactors }
+		add = 89100  # DEW_tank
+	}
+	else_if = {
+		limit = { has_technology_researched = hypersonic_weapons }
+		add = 46560  # railgun_tank
+	}
+	else_if = {
+		limit = { has_technology_researched = advanced_materials_armor }
+		add = 16550  # reactive_armor_tank
+	}
+	else_if = {
+		limit = { has_technology_researched = guided_missiles }
+		add = 9500  # main_battle_tank
+	}
+	else_if = {
+		limit = { has_technology_researched = mobile_armor }
+		add = 1040  # heavy_tank
+	}
+}
+
+te_ai_newest_cavalry_cost = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = augmented_reality_warfare }
+		add = 33600  # holographic_ambush_combat_vehicle
+	}
+	else_if = {
+		limit = { has_technology_researched = rapid_deployment_forces }
+		add = 17400  # stealth_reconnaissance_drone_carrier
+	}
+	else_if = {
+		limit = { has_technology_researched = inertial_navigation_systems }
+		add = 6630  # light_scout_tanks
+	}
+	else_if = {
+		limit = { has_technology_researched = mobile_armor }
+		add = 670  # light_tanks
+	}
+	else_if = {
+		limit = { has_technology_researched = napoleonic_warfare }
+		add = 240  # lancers
+	}
+	else_if = {
+		limit = { has_technology_researched = line_infantry }
+		add = 140  # cuirassiers
+	}
+	else_if = {
+		limit = { has_technology_researched = line_infantry }
+		add = 140  # dragoons
+	}
+	else_if = {
+		limit = { has_technology_researched = standing_army }
+		add = 20  # hussars
+	}
+}
+
+te_ai_newest_marines_cost = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = bioenhanced_soldiers }
+		add = 54710  # bioenhanced_marines
+	}
+	else_if = {
+		limit = { has_technology_researched = jadc2 }
+		add = 24625  # networked_marines
+	}
+	else_if = {
+		limit = { has_technology_researched = stealth_technology }
+		add = 7040  # stealth_marines
+	}
+	else_if = {
+		limit = { has_technology_researched = combined_arms }
+		add = 2170  # combined_arms_marines
+	}
+	else_if = {
+		limit = { has_technology_researched = landing_craft }
+		add = 315  # high_tier_marines
+	}
+	else_if = {
+		limit = { has_technology_researched = power_of_the_purse }
+		add = 187.5  # mid_tier_marines
+	}
+	else_if = {
+		limit = { has_technology_researched = line_infantry }
+		add = 90  # low_tier_marines
+	}
+}
+
+te_ai_newest_aircraft_cost = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = orbital_weapon_platforms }
+		add = 137600  # orbital_weapons_platforms
+	}
+	else_if = {
+		limit = { has_technology_researched = space_militarization }
+		add = 77600  # orbital_tactical_vehicles
+	}
+	else_if = {
+		limit = { has_technology_researched = stealth_technology }
+		add = 29000  # stealth_aircraft
+	}
+	else_if = {
+		limit = { has_technology_researched = jet_engine_technology }
+		add = 13800  # jet_powered_fighters
+	}
+	else_if = {
+		limit = { has_technology_researched = bombing_aircraft }
+		add = 7400  # bomber_aircraft
+	}
+}
+
+# ---- Combat unit scope: what this battalion costs once it is the newest of its group.
+te_ai_unit_newest_cost = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_unit_type = unit_type:combat_unit_type_irregular_infantry
+				has_unit_type = unit_type:combat_unit_type_line_infantry
+				has_unit_type = unit_type:combat_unit_type_skirmish_infantry
+				has_unit_type = unit_type:combat_unit_type_trench_infantry
+				has_unit_type = unit_type:combat_unit_type_squad_infantry
+				has_unit_type = unit_type:combat_unit_type_mechanized_infantry
+				has_unit_type = unit_type:combat_unit_type_armored_infantry
+				has_unit_type = unit_type:combat_unit_type_robotic_soldiers
+				has_unit_type = unit_type:combat_unit_type_swarm_bots
+				has_unit_type = unit_type:combat_unit_type_grey_goo
+			}
+		}
+		add = owner.te_ai_newest_infantry_cost
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_unit_type = unit_type:combat_unit_type_cannon_artillery
+				has_unit_type = unit_type:combat_unit_type_mobile_artillery
+				has_unit_type = unit_type:combat_unit_type_shrapnel_artillery
+				has_unit_type = unit_type:combat_unit_type_siege_artillery
+				has_unit_type = unit_type:combat_unit_type_motorized_artillery
+				has_unit_type = unit_type:combat_unit_type_guided_artillery_projectiles
+				has_unit_type = unit_type:combat_unit_type_networked_guided_artillery_projectiles
+				has_unit_type = unit_type:combat_unit_type_orbital_bombardment
+				has_unit_type = unit_type:combat_unit_type_orbital_precision_antimatter_strikes
+			}
+		}
+		add = owner.te_ai_newest_artillery_cost
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_unit_type = unit_type:combat_unit_type_heavy_tank
+				has_unit_type = unit_type:combat_unit_type_main_battle_tank
+				has_unit_type = unit_type:combat_unit_type_reactive_armor_tank
+				has_unit_type = unit_type:combat_unit_type_railgun_tank
+				has_unit_type = unit_type:combat_unit_type_DEW_tank
+			}
+		}
+		add = owner.te_ai_newest_tanks_cost
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_unit_type = unit_type:combat_unit_type_hussars
+				has_unit_type = unit_type:combat_unit_type_dragoons
+				has_unit_type = unit_type:combat_unit_type_cuirassiers
+				has_unit_type = unit_type:combat_unit_type_lancers
+				has_unit_type = unit_type:combat_unit_type_light_tanks
+				has_unit_type = unit_type:combat_unit_type_light_scout_tanks
+				has_unit_type = unit_type:combat_unit_type_stealth_reconnaissance_drone_carrier
+				has_unit_type = unit_type:combat_unit_type_holographic_ambush_combat_vehicle
+			}
+		}
+		add = owner.te_ai_newest_cavalry_cost
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_unit_type = unit_type:combat_unit_type_low_tier_marines
+				has_unit_type = unit_type:combat_unit_type_mid_tier_marines
+				has_unit_type = unit_type:combat_unit_type_high_tier_marines
+				has_unit_type = unit_type:combat_unit_type_combined_arms_marines
+				has_unit_type = unit_type:combat_unit_type_stealth_marines
+				has_unit_type = unit_type:combat_unit_type_networked_marines
+				has_unit_type = unit_type:combat_unit_type_bioenhanced_marines
+			}
+		}
+		add = owner.te_ai_newest_marines_cost
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_unit_type = unit_type:combat_unit_type_bomber_aircraft
+				has_unit_type = unit_type:combat_unit_type_jet_powered_fighters
+				has_unit_type = unit_type:combat_unit_type_stealth_aircraft
+				has_unit_type = unit_type:combat_unit_type_orbital_tactical_vehicles
+				has_unit_type = unit_type:combat_unit_type_orbital_weapons_platforms
+			}
+		}
+		add = owner.te_ai_newest_aircraft_cost
+	}
+}
+
+# ---- Country scope: the barracks' battalions, all at their newest type.
+te_ai_army_newest_bill = {
+	value = 0
+	every_scope_state = {
+		limit = { has_building = building_barrack }
+		b:building_barrack = {
+			every_combat_unit = {
+				add = te_ai_unit_newest_cost
+			}
+		}
+	}
+	min = 1
+}
+
+# The barracks it can pay for: equipment for a third of its fixed income. Never under one for each 2.5 million
+# people in its incorporated states, or two: a country keeps some defense however poor it is.
+te_ai_army_affordable = {
+	value = fixed_income
+	divide = 3
+	multiply = te_ai_army_barracks
+	divide = te_ai_army_newest_bill
+	min = {
+		value = cached_ai_incorporated_population
+		divide = 2500000
+	}
+	min = 2
+	round = yes
+}
+
+# What it should want (wanted_army_size_script_value). An AI short of money cuts to half its wish and stops there
+# (NAI.MONEY_SPENDING_MILITARY_CRITICAL_THRESHOLD), so the wish is twice what it can pay for. Vanilla's wish counts people, not
+# money: in a 2026 game Yemen kept 19 barracks for four years whose equipment cost more than its whole income.
+te_ai_army_means_wish = {
+	value = 1000
+	if = {
+		limit = { has_variable = te_ai_army_means }
+		value = var:te_ai_army_means
+		multiply = 2
+	}
+}
+
+# The self-check's line: a third more than it can pay for, and two.
+te_ai_army_means_ok = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ai_army_means }
+		add = var:te_ai_army_means
+	}
+	multiply = 1.33
+	add = 2
+}
