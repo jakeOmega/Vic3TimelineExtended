@@ -452,7 +452,7 @@ NOT_ON_COUNTRY = {
     "orbital_battlestation_progress": "the megaproject's building",
     "solar_collector_progress": "the megaproject's building",
     "space_elevator_progress": "the megaproject's building",
-    "demilitarized_zone_state_modifier": "states", "free_port_*": "states", "migration_crowding": "states",
+    "demilitarized_zone_state_modifier": "states", "te_io_mod_canal_open": "states", "free_port_*": "states", "migration_crowding": "states",
     "local_climate_discomfort": "states",
     "ch_world_treasure": "states",
     "local_climate_amenity": "states",
