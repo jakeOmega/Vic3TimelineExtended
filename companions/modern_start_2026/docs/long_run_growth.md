@@ -111,3 +111,28 @@ Each building type's value added is split by changing one thing at a time at ave
 throughput, prices. Companies' bonuses are valued at what the buildings they touch sold. Boom is read from town centers' services per staffed level and from a
 regression of yearly growth on the change in the cycle (265 country-years, correlation 0.5). The scripts are in the project files, `economy-2026/growth/`
 (`yr.py`, `top.py`, `jobs.py`, `more.py`, `fin.py`, `co3.py`, `oil.py`).
+
+## The second long game: who moves, and who builds
+
+From the long test game of commit 53eaf1041, read on January 2, 2027. The world grew 7.0% a year from January 2027 to January 2031, and 5.0% without the United
+States and China.
+
+| A year, January 2027 to January 2031 | First long game | Second |
+|---|---|---|
+| World | 7.1% | 7.0% |
+| Without the United States and China | 6.2% | 5.0% |
+| United States | 11.4% | 12.8% |
+| of it, output per head | 7.1% | 7.8% |
+| China | 6.4% | 6.9% |
+
+- **America took in the world's people.** It had 355 million in January 2027 and 425 million in January 2031, 42 million of them added in 2030. Between January
+  2029 and January 2031 it gained 31 million Russians, while Russia fell from 154 to 119 million though its people lived better each year. Germany went from 84 to 111
+  million in five years. The first long game did much the same.
+- **Why:** up to half a percent of a state's people may leave each week (26% a year), three times that in a mass migration. The room where they arrive grows with infrastructure, 5 people
+  a point, and American states have some 9,800 points each. In 1836 those limits hold; in 2026 they don't.
+- **Done, not yet played:** `zz_te_modern_start_defines.txt` lets about 1% of a state's people leave in a year, and 3% in a mass migration. It counts
+  moves inside a country as well. The unemployed may leave on top of that, 0.2% of them a week instead of 5%.
+- **What to read next:** the people of the United States, Germany and Russia in the census lines. If nobody moves at all, the limit is too low: the game moves people
+  in groups, and how it rounds small ones isn't known.
+- **Building is private.** In January 2029 and 2031 the governments of America and China had at most one project in their queues, and investors 1,236 to
+  2,000. America's staffed construction rose from 1,031 levels to 1,913 in four years, China's from 732 to 1,987 in two.

@@ -318,6 +318,16 @@ class GovernmentPayTest(unittest.TestCase):
         self.assertGreater(debt, float(vanilla["WAGE_CUT_SIGNIFICANT_DEBT_RATIO"]))
         self.assertGreater(restore / (1 + 0.1 * 0.5), cut)
 
+    def test_few_can_leave_a_state_in_a_year(self):
+        """31 million Russians moved to America in two years of a test game. About 1% of a state's people a year, 3% in a mass migration."""
+        vanilla = json.loads((REPO / "vanilla_parsed" / "defines.json").read_text(encoding="utf-8"))["NPops"]
+        ours = {k: float(v) for k, v in re.findall(r"^\t(MIGRATION_\w+) = ([\d.]+)", script("defines/zz_te_modern_start_defines.txt"), flags=re.M)}
+        self.assertEqual({"MIGRATION_MAX_EMIGRATION_AS_POPULATION_FRACTION", "MIGRATION_MAX_PER_STATE_UNEMPLOYMENT_ORIGIN_FRACTION"}, set(ours))
+        self.assertTrue(all(0 < v < float(vanilla[k]) for k, v in ours.items()))
+        year = 52 * ours["MIGRATION_MAX_EMIGRATION_AS_POPULATION_FRACTION"]
+        self.assertTrue(0.005 <= year <= 0.02)
+        self.assertLess(year * float(vanilla["MIGRATION_MAX_PER_STATE_MASS_EMIGRATION_MULT"]), 0.05)
+
 
 class CompaniesTest(EconomyTest):
     @classmethod

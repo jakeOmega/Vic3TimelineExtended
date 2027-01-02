@@ -82,3 +82,12 @@ NAI = {
 	WAGE_RESTORE_INCOME_RATIO_THRESHOLD = 1.0	# vanilla 1.25: restores a level from here up
 	WAGE_CUT_SIGNIFICANT_DEBT_RATIO = 0.5		# vanilla 0.25 of the debt limit, which is where America opens
 }
+
+# The game lets half a percent of a state's people leave each week, a quarter of them in a year, and three times that in a mass
+# migration. Where they go, room grows with infrastructure, and a state of 2026 has thousands of points of it. In the test game to 2031 some 31
+# million Russians moved to the United States in two years, and Germany went from 84 to 111 million people (docs/long_run_growth.md).
+# So about 1% of a state's people a year, and 3% in a mass migration. Those without work get less extra room too
+NPops = {
+	MIGRATION_MAX_EMIGRATION_AS_POPULATION_FRACTION = 0.0002	# vanilla 0.005, a week
+	MIGRATION_MAX_PER_STATE_UNEMPLOYMENT_ORIGIN_FRACTION = 0.002	# vanilla 0.05: this part of the unemployed on top, a week
+}
