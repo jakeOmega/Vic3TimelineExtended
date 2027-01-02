@@ -31,7 +31,7 @@
 # 103 bloc status (2026-12-11); 104 illicit activity (criminal networks, 2026-12-11); 105 leading firms and 106 locals
 # by stage (2026-12-19); 107 political violence (each country's Threat, 2026-12-25); 108 refugees across borders, 109-114 the six
 # skills (letters, science, mechanics, crafts, commerce, command) and 115 Resistance (2026-12-25); 116 bomber range (the viewer's side's
-# Air Bases), 117 rebellions, 118 garrisons and 119 one organization (chosen on its page; 2026-12-28); 0 none. 6
+# Air Bases), 117 rebellions, 118 garrisons and 119 one organization (chosen on its page; 2026-12-28); 122 the Berlin Conference (2027-01-02); 0 none. 6
 # was the scope probe until the fourth session. A global variable (te_jmap_set_selector), since a state's map_color reaches neither the
 # entry nor a country (the scope probe painted blue, 2026-11-05): one player's pick is every player's in multiplayer.
 # Root-free, so the Map Room's state roots and the pick buttons' country roots read the same number.
@@ -1333,6 +1333,24 @@ te_jmap_io_ready = {
 		limit = {
 			te_io_on = yes
 			global_var:te_jmap_io_org ?= { has_variable_list = te_io_m }
+		}
+		value = 1
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Berlin Conference (122), 2027-01-02. Root-free: 1 while it meets or its act is in force; else 0, and the Map Room's pick
+# of the map greys.
+# ---------------------------------------------------------------------------
+te_jmap_bc_ready = {
+	value = 0
+	if = {
+		limit = {
+			te_bc_on = yes
+			OR = {
+				global_var:te_cong_phase ?= 2
+				global_var:te_cong_phase ?= 3
+			}
 		}
 		value = 1
 	}

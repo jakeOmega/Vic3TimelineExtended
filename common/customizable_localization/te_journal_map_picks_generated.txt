@@ -365,6 +365,10 @@ te_jmap_map_name = {
 		localization_key = te_jmap_pick_leading_parties
 	}
 	text = {
+		trigger = { te_jmap_selector = 122 }
+		localization_key = te_jmap_pick_berlin_conference
+	}
+	text = {
 		trigger = { te_jmap_selector = 48 }
 		localization_key = te_jmap_pick_class_aristocrats_count
 	}
@@ -855,6 +859,10 @@ te_jmap_map_legend = {
 	text = {
 		trigger = { te_jmap_selector = 121 }
 		localization_key = te_jmap_pick_leading_parties_desc
+	}
+	text = {
+		trigger = { te_jmap_selector = 122 }
+		localization_key = te_jmap_pick_berlin_conference_desc
 	}
 	text = {
 		trigger = { te_jmap_selector = 48 }
