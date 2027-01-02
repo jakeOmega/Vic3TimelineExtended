@@ -247,6 +247,7 @@ ART = 5.0                   # how much more art to make than people buy at its b
                             # test game the AI made nearly four times as much by December, at 1.06 of the base price in February and 0.80 then.
                             # At 2, with 6 academies for ten million people, it made 2.3 times as much in the twenty-sixth, at 0.94 and 0.70.
                             # At 4, with 12 academies, half as much again in the thirty-seventh, at 0.79 and 0.67
+ALONE = (0.82, 1.12)        # what a small country's works get for their goods and pay for what they use, over base prices: 36 countries' in February of game 39
 ROUNDED = 0.1               # the part of its output that a country may lose as its levels are rounded to whole ones
 TOGETHER = 10                # the levels of a factory a country puts in a state before it opens one in another
 TRADING = 3e4               # and those a country needs to run a trade center: Nauru and Tuvalu can't
@@ -1942,8 +1943,9 @@ def spare_hands(zone: Territory, busy: dict[str, float], farms: dict[str, float]
 
 def whole_works(zone: Territory) -> tuple[list[float], float]:
     """A zone's levels, and the goods it has to trade for them a week. A small country's plan has a third of a factory of nearly every kind, and
-    nearly all of those would be rounded to none: Barbados lost three fifths of its output. So it gets whole ones of the kinds
-    it has most of, until they make what rounding takes away, and sells what it can't use itself."""
+    nearly all of those would be rounded to none: Barbados lost three fifths of its output. So it gets whole ones until they make what rounding takes away, and sells what it can't use itself. First
+    come the kinds that earn the most at the prices of a small market, by how much of one it would have. Until the thirty-ninth test game it was the kinds it had most of:
+    their textile mills and engine works lost money in February, and the smallest countries kept 16% of their real size by December."""
     levels = [float(x) for x in zone.levels]
     kinds: dict[str, list[int]] = defaultdict(list)
     for i, r in enumerate(zone.recipes):
@@ -1957,9 +1959,10 @@ def whole_works(zone: Territory) -> tuple[list[float], float]:
     carried_goods = 0.0
     if lost < ROUNDED * zone.output:
         return levels, carried_goods
-    for b in sorted((b for b in kinds if b in FACTORIES and round(total[b]) == 0), key=lambda b: (-total[b], b)):
+    earns = {b: sum(amount * price(good) * ALONE[amount < 0] for good, amount in zone.recipes[i].goods.items()) for b, i in lead.items()}
+    for b in sorted((b for b in kinds if b in FACTORIES | MODERN_SERVICES and round(total[b]) == 0), key=lambda b: (-total[b] * earns[b], b)):
         r = zone.recipes[lead[b]]
-        if worth[b] <= 0 or lost < worth[b] / 2 or hands < r.jobs / 2:
+        if earns[b] <= 0 or lost < worth[b] / 2 or hands < r.jobs / 2:
             continue
         for i in kinds[b]:
             levels[i] = float(i == lead[b])
