@@ -290,7 +290,7 @@ class WordsTest(unittest.TestCase):
                 self.assertIn(f"notification_{name}_{part}", LOC)
 
     def test_every_refusal_has_words(self):
-        for key in set(re.findall(r"text = (te_io_\w+)", TRIGGERS + SGUIS)):
+        for key in set(re.findall(r"text = (te_io_\w+)(?![\w$])", TRIGGERS + SGUIS)):
             self.assertIn(key, LOC)
 
 
@@ -379,13 +379,46 @@ class NewPurposeTest(unittest.TestCase):
             with self.subTest(purpose=k):
                 self.assertIn(f"te_io_pk_{k}_now", GUI)
                 self.assertIn(f"te_io_pick_kind_{k}_tt", GUI)
-                self.assertIn(f"GetTechnology('{tech}')", LOC["te_io_need_tech"])
                 self.assertIn(f"te_io_kind_{k}_t", LOC["te_io_kinds"])
                 self.assertIn(f"te_io_gives_{k}_t", LOC["te_io_page_gives"])
                 self.assertIn(f"te_io_offers_{k}_t", read("localization/english/te_miscellaneous_l_english.yml"))
                 self.assertIn(f"te_io_seat_{k}", block(CUSTOM, "te_io_seat_t"))
                 self.assertIn(f"te_io_word_{k}", block(CUSTOM, "te_io_word_t"))
                 self.assertIn(f"te_io_word_{k}", block(CUSTOM, "te_io_ev_word_t"))
+
+    def test_the_found_button_names_the_chosen_purposes_technology(self):
+        """A line for each technology asked, each the one te_io_tech_for_<k> tests (Jake, 2027-01-02: it listed them all)."""
+        self.assertIn("te_io_btn_tech = yes", block(SGUIS, "te_io_found_sgui"))
+        flat = " ".join(block(TRIGGERS, "te_io_btn_tech").split())
+        asked = [int(k) for k in re.findall(r"te_io_kind_open_for = \{ K = (\d+) \}", block(TRIGGERS, "te_io_kind_open"))]
+        self.assertEqual(sorted(asked), sorted(int(k) for k in re.findall(r"te_io_picks_kind = \{ K = (\d+) \}", flat)))
+        parts = re.split(r"(?=trigger_if = \{ limit = \{ (?:OR = \{ )?te_io_picks_kind)", flat)[1:]
+        pairs = r"var:{} \?= (\d+) \}} (?:te_io_btn_tech_line = \{{ T = (\w+)|custom_tooltip = \{{ text = \w+ (\w+ = yes))"
+        tests = {6: ("te_io_lg_tech", "te_io_lg_k"), 8: ("te_io_jp_tech", "te_io_jp_k")}
+        sources = {6: code("common/scripted_triggers/te_io_league_triggers.txt"),
+                   8: code("common/scripted_triggers/te_io_joint_triggers.txt")}
+        for part in parts:
+            for k in map(int, re.findall(r"te_io_picks_kind = \{ K = (\d+) \}", part)):
+                with self.subTest(purpose=k):
+                    if k in tests:
+                        name, var = tests[k]
+                        told = {(n, t or own) for n, t, own in re.findall(pairs.format(var), part)}
+                        real = " ".join(block(sources[k], name).split())
+                        wants = set(re.findall(rf"var:{var} \??= (\d+) (?:\}} )?(?:has_technology_researched = (\w+)|(?=te_io_jp_begins))", real))
+                        wants = {(n, t or f"te_io_jp_begins_{n} = yes") for n, t in wants}
+                        self.assertTrue(wants)
+                        self.assertEqual(told, wants)
+                    else:
+                        tech = re.search(r"te_io_btn_tech_line = \{ T = (\w+) \}", part).group(1)
+                        self.assertIn(f"has_technology_researched = {tech} ", block(TRIGGERS, f"te_io_tech_for_{k}") + " ")
+        for tech in re.findall(r"te_io_btn_tech_line = \{ T = (\w+) \}", flat):
+            self.assertEqual(LOC[f"te_io_need_tech_{tech}"], f"We have [GetTechnology('{tech}').GetName]")
+        for key, n in (("collider", 5), ("reactor", 6)):
+            self.assertIn(f"te_io_need_tech_{key}", flat)
+            joint = sources[8]
+            techs = re.findall(r"has_technology_researched = (\w+)", block(joint, f"te_io_jp_begins_{n}"))
+            techs += re.findall(r"has_technology_researched = (\w+)", re.search(rf"^te_io_jp_leads_{n} = \{{.*?\}}", joint, re.M | re.S).group(0))
+            self.assertEqual(re.findall(r"GetTechnology\('(\w+)'\)", LOC[f"te_io_need_tech_{key}"]), techs)
 
     def test_the_purposes_read_as_a_list(self):
         """Every mix of purposes, put together as the custom loc does."""
