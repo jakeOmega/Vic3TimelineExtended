@@ -1,0 +1,5 @@
+debug_log = "QA ran: prep"
+c:GBR = { add_technology_researched = international_exchange_standards }
+c:FRA = { add_technology_researched = international_exchange_standards }
+c:ITA ?= { add_technology_researched = international_exchange_standards }
+c:BEL ?= { add_technology_researched = international_exchange_standards }

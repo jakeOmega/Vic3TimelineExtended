@@ -1,0 +1,7 @@
+debug_log = "QA ran: clear"
+c:FRA = {
+	save_scope_as = te_io_rf_b
+	te_io_rf_end = yes
+	set_variable = { name = te_io_rf_d value = 0.5 }
+	set_variable = { name = te_io_rf_m value = 1 }
+}

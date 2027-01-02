@@ -1,0 +1,21 @@
+debug_log = "QA ran: ask"
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			te_io_is_fund = yes
+			var:te_io_f ?= c:GBR
+		}
+		save_scope_as = te_io_o
+		c:FRA = {
+			save_scope_as = te_io_c
+			if = { limit = { te_io_rf_may_ask = yes } debug_log = "QA ask allowed" }
+			else = { debug_log = "QA ask NOT ALLOWED" }
+			if = { limit = { te_io_rf_can_7 = yes } debug_log = "QA ask rights open" }
+			else = { debug_log = "QA ask rights CLOSED" }
+			set_variable = { name = te_io_rf_x1 value = 1 }
+			set_variable = { name = te_io_rf_x7 value = 1 }
+			te_io_rf_start = yes
+		}
+	}
+}
