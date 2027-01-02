@@ -18,7 +18,7 @@ The movement is matched itself, never by type. A month that finds it gone closes
 
 Twice a year (`te_reb_look_over`) each movement that may rise (`te_reb_may_rise`) picks a seat and rolls 20% to 60% by its activism and the seat's ground (`te_reb_start_chance`; 10% to 40% until 2026-12-28, when the test games' two to four rebellions a decade in the whole world were judged too few). At most two in a country, one a movement.
 
-- Its kind fights (`te_reb_kind_fights`): peoples, faiths, national causes, land, the revolutionary left, radicals, the radical and dynastic right.
+- Its kind fights (`te_reb_kind_fights`): peoples, faiths, national causes, land, the revolutionary left, radicals, the radical and dynastic right. A movement type that only a companion mod has says so by a variable on the movement, `te_reb_may_fight` (the 2026 start's Home Rule Movement).
 - With an organization (Private Actors): it is Armed, its armed wing has 5, and activism is 50%. One that is not Armed keeps its movement out. Without one: activism 60% at two looks running (65% until 2026-12-28).
 - None of its own in the last five years: kept on its states, on the movement, and by kind on the country for kinds with no people or faith.
 
