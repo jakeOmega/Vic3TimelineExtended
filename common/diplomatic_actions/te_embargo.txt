@@ -79,6 +79,13 @@ REPLACE:embargo = {
 				text = te_sx_act_holds_tt
 				NOT = { te_sx_act_holds = { ON = scope:target_country } }
 			}
+			# An AI short of influence drops pacts by a rule of the engine's own, which doesn't ask will_break. It goes by the
+			# pact's price, not by the refund: Germany, whose members paid most of it, lost its sanctions so (2026-09-15).
+			# te_sx_end lifts them by effect, which doesn't ask here.
+			trigger_if = {
+				limit = { is_player = no }
+				NOT = { te_sx_stands = yes }
+			}
 		}
 		first_modifier = {
 			country_pact_leverage_generation_mult = -0.5

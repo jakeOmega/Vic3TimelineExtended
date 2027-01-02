@@ -232,6 +232,7 @@ class CustomsUnionTest(unittest.TestCase):
 
     def test_the_ai_pays_the_real_price(self):
         self.assertIn("influence >= te_sx_net_one", block(TRIGGERS, "te_sx_ai_can"))
+        self.assertIn("influence >= te_sx_leader_net", block(TRIGGERS, "te_sx_ai_leader_can"))
         self.assertRegex(block(VALUES, "te_sx_net_one"), r"value = te_io_joint_cover\s*multiply = 0\.5")
 
 

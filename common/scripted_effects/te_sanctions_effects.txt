@@ -667,7 +667,7 @@ te_sx_wish_month = {
 						}
 					}
 					trigger_else = {
-						te_sx_ai_can = yes
+						te_sx_ai_leader_can = yes
 					}
 				}
 			}
