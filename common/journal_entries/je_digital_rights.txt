@@ -44,6 +44,12 @@ je_digital_rights = {
 		NOT = {
 			has_law = law_type:law_strong_privacy_rights
 		}
+		# Not while a law in force would end it at once (a start, or a country founded
+		# with its parent's laws); it opens if those laws change later.
+		NAND = {
+			has_law = law_type:law_intrusive_surveillance
+			has_law = law_type:law_ministry_of_intelligence_and_security
+		}
 	}
 
 	possible = {
@@ -54,6 +60,10 @@ je_digital_rights = {
 		}
 		NOT = {
 			has_law = law_type:law_strong_privacy_rights
+		}
+		NAND = {
+			has_law = law_type:law_intrusive_surveillance
+			has_law = law_type:law_ministry_of_intelligence_and_security
 		}
 	}
 
