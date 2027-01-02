@@ -1,0 +1,35 @@
+debug_log = "QA ran: found"
+c:GBR = {
+	set_variable = { name = te_io_pk value = 11 }
+	set_variable = { name = te_io_pb value = 5 }
+	te_io_draft = yes
+	remove_variable = te_io_pk
+	remove_variable = te_io_pb
+}
+if = {
+	limit = { exists = scope:te_io_o }
+	scope:te_io_o = {
+		if = {
+			limit = { has_variable_list = te_io_w }
+			clear_variable_list = te_io_w
+		}
+		set_variable = { name = te_io_u_15 value = 3 }
+	}
+	te_io_activate = yes
+	c:FRA = { save_scope_as = te_io_c }
+	te_io_join = yes
+	c:ITA ?= {
+		save_scope_as = te_io_c
+		te_io_join = yes
+	}
+	c:BEL ?= {
+		save_scope_as = te_io_c
+		te_io_join = yes
+	}
+	scope:te_io_o = {
+		te_io_count = yes
+		te_io_members_refresh = yes
+		debug_log = "QA founded name=[THIS.Var('te_io_nm').GetValue|0] members=[THIS.Var('te_io_n').GetValue|0]"
+	}
+}
+else = { debug_log = "QA NO DRAFT" }
