@@ -113,7 +113,7 @@ class ModernStartLuminaries(unittest.TestCase):
         self.assertEqual(set(), gone & set(re.findall(r"\b(\w+) = (?:yes|\{)", text)))
 
     def test_one_head_of_the_armed_forces_a_country(self):
-        chiefs = [row for row in self.leaders if row["roles"] in ("general", "admiral")]
+        chiefs = [row for row in self.leaders if {"general", "admiral"} & set(row["roles"].split(";"))]
         self.assertEqual([tag for tag, n in Counter(row["tag"] for row in chiefs).items() if n > 1], [])
         for row in chiefs:
             self.assertEqual((row["interest_group"], row["ideology"], row["traits"]), ("armed_forces", "moderate", ""), row["tag"])

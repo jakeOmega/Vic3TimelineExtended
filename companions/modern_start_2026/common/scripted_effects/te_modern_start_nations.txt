@@ -346,6 +346,16 @@ te_modern_start_nations_month = {
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN modern_start_rulers_kept lost=[GetGlobalVariable('te_modern_start_rulers_lost').GetValue|0] (more rulers of January 1 are gone than deaths explain: the TE_LATE_START ruler lines name them)"
 		}
+		set_global_variable = { name = te_modern_start_heads_lost value = 0 }
+		te_modern_start_log_heads = yes
+		# 585 groups have a leader in data/leaders. One in ten may have another by now
+		if = {
+			limit = { global_var:te_modern_start_heads_lost <= 58 }
+			debug_log = "TE_SELF_CHECK OK modern_start_group_leaders lost=[GetGlobalVariable('te_modern_start_heads_lost').GetValue|0]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_group_leaders lost=[GetGlobalVariable('te_modern_start_heads_lost').GetValue|0] (the game gave many interest groups another leader: the TE_LATE_START leader lines name them)"
+		}
 		te_modern_start_log_laws = yes
 		te_modern_start_check_titles = yes
 		te_modern_start_check_parties = yes

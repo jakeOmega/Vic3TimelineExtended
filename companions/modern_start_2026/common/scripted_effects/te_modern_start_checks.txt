@@ -6271,6 +6271,5276 @@ te_modern_start_log_rulers = {
 	}
 }
 
+# A month in: the interest groups under someone else, counted in te_modern_start_heads_lost
+te_modern_start_log_heads = {
+	c:ABK ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ABK_vladimir_savchenko } } }
+				debug_log = "TE_LATE_START leader lost ABK armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ABK ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ABK_badra_gunba } } }
+				debug_log = "TE_LATE_START leader lost ABK intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ABU ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ABU_issa_al_mazrouei } } }
+				debug_log = "TE_LATE_START leader lost ABU armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ABU ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ABU_mohammed_bin_rashid_al_maktoum } } }
+				debug_log = "TE_LATE_START leader lost ABU intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AFC ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AFC_sultani_makenga } } }
+				debug_log = "TE_LATE_START leader lost AFC armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AFC ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AFC_bertrand_bisimwa } } }
+				debug_log = "TE_LATE_START leader lost AFC petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AFG ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AFG_fasihuddin_fitrat } } }
+				debug_log = "TE_LATE_START leader lost AFG armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AFG ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AFG_hasan_akhund } } }
+				debug_log = "TE_LATE_START leader lost AFG intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AGO ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AGO_altino_carlos_jose_dos_santos } } }
+				debug_log = "TE_LATE_START leader lost AGO armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AGO ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AGO_joao_lourenco } } }
+				debug_log = "TE_LATE_START leader lost AGO trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ALB ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ALB_arben_kingji } } }
+				debug_log = "TE_LATE_START leader lost ALB armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ALB ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ALB_bajram_begaj } } }
+				debug_log = "TE_LATE_START leader lost ALB intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ALB ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ALB_edi_rama } } }
+				debug_log = "TE_LATE_START leader lost ALB trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ALD ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ALD_said_chengriha } } }
+				debug_log = "TE_LATE_START leader lost ALD armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ALD ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ALD_abdelmadjid_tebboune } } }
+				debug_log = "TE_LATE_START leader lost ALD industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ALD ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ALD_sifi_ghrieb } } }
+				debug_log = "TE_LATE_START leader lost ALD intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ARA ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ARA_fayyadh_al_ruwaili } } }
+				debug_log = "TE_LATE_START leader lost ARA armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ARA ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ARA_saleh_al_fawzan } } }
+				debug_log = "TE_LATE_START leader lost ARA devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ARA ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ARA_abdullah_kamel } } }
+				debug_log = "TE_LATE_START leader lost ARA industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ARG ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ARG_marcelo_dalle_nogare } } }
+				debug_log = "TE_LATE_START leader lost ARG armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ARG ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ARG_javier_milei } } }
+				debug_log = "TE_LATE_START leader lost ARG industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ARG ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ARG_victoria_villarruel } } }
+				debug_log = "TE_LATE_START leader lost ARG petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ARG ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ARG_andrea_sarnari } } }
+				debug_log = "TE_LATE_START leader lost ARG rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ARG ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ARG_jorge_sola } } }
+				debug_log = "TE_LATE_START leader lost ARG trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ARM ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ARM_edvard_asryan } } }
+				debug_log = "TE_LATE_START leader lost ARM armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ARM ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ARM_nikol_pashinyan } } }
+				debug_log = "TE_LATE_START leader lost ARM intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ARM ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ARM_vahagn_khachaturyan } } }
+				debug_log = "TE_LATE_START leader lost ARM petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AST ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AST_david_johnston } } }
+				debug_log = "TE_LATE_START leader lost AST armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AST ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AST_timothy_costelloe } } }
+				debug_log = "TE_LATE_START leader lost AST devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AST ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AST_sussan_ley } } }
+				debug_log = "TE_LATE_START leader lost AST industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AST ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AST_richard_marles } } }
+				debug_log = "TE_LATE_START leader lost AST intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AST ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AST_david_littleproud } } }
+				debug_log = "TE_LATE_START leader lost AST landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AST ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AST_hamish_mcintyre } } }
+				debug_log = "TE_LATE_START leader lost AST rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AST ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AST_anthony_albanese } } }
+				debug_log = "TE_LATE_START leader lost AST trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ATG ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ATG_telbert_benjamin } } }
+				debug_log = "TE_LATE_START leader lost ATG armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ATG ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ATG_gaston_browne } } }
+				debug_log = "TE_LATE_START leader lost ATG trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AUS ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AUS_rudolf_striedinger } } }
+				debug_log = "TE_LATE_START leader lost AUS armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AUS ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AUS_christian_stocker } } }
+				debug_log = "TE_LATE_START leader lost AUS industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AUS ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AUS_alexander_van_der_bellen } } }
+				debug_log = "TE_LATE_START leader lost AUS intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AZB ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AZB_karim_valiyev } } }
+				debug_log = "TE_LATE_START leader lost AZB armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AZB ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AZB_ilham_aliyev } } }
+				debug_log = "TE_LATE_START leader lost AZB industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:AZB ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_AZB_ali_asadov } } }
+				debug_log = "TE_LATE_START leader lost AZB petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BAH ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BAH_floyd_moxey } } }
+				debug_log = "TE_LATE_START leader lost BAH armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BAH ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BAH_philip_davis } } }
+				debug_log = "TE_LATE_START leader lost BAH intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BEL ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BEL_frederik_vansina } } }
+				debug_log = "TE_LATE_START leader lost BEL armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BEL ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BEL_bart_de_wever } } }
+				debug_log = "TE_LATE_START leader lost BEL industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BEN ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BEN_fructueux_gbaguidi } } }
+				debug_log = "TE_LATE_START leader lost BEN armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BEN ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BEN_patrice_talon } } }
+				debug_log = "TE_LATE_START leader lost BEN intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BGD ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BGD_waker_uz_zaman } } }
+				debug_log = "TE_LATE_START leader lost BGD armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BGD ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BGD_muhammad_yunus } } }
+				debug_log = "TE_LATE_START leader lost BGD intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BGD ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BGD_mohammed_shahabuddin } } }
+				debug_log = "TE_LATE_START leader lost BGD petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BHN ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BHN_theyab_bin_saqer_al_noaimi } } }
+				debug_log = "TE_LATE_START leader lost BHN armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BHT ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BHT_anil_chauhan } } }
+				debug_log = "TE_LATE_START leader lost BHT armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BHT ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BHT_alok_kumar } } }
+				debug_log = "TE_LATE_START leader lost BHT devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BHT ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BHT_droupadi_murmu } } }
+				debug_log = "TE_LATE_START leader lost BHT industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BHT ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BHT_rahul_gandhi } } }
+				debug_log = "TE_LATE_START leader lost BHT intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BHT ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BHT_jagat_prakash_nadda } } }
+				debug_log = "TE_LATE_START leader lost BHT landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BHT ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BHT_narendra_modi } } }
+				debug_log = "TE_LATE_START leader lost BHT petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BHT ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BHT_hiranmay_pandya } } }
+				debug_log = "TE_LATE_START leader lost BHT trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BHU ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BHU_batoo_tshering } } }
+				debug_log = "TE_LATE_START leader lost BHU armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BHU ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BHU_tshering_tobgay } } }
+				debug_log = "TE_LATE_START leader lost BHU intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BLZ ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BLZ_azariel_loria } } }
+				debug_log = "TE_LATE_START leader lost BLZ armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BLZ ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BLZ_johnny_briceno } } }
+				debug_log = "TE_LATE_START leader lost BLZ trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BOL ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BOL_victor_hugo_balderrama_quezada } } }
+				debug_log = "TE_LATE_START leader lost BOL armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BOL ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BOL_rodrigo_paz } } }
+				debug_log = "TE_LATE_START leader lost BOL industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BOS ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BOS_gojko_knezevic } } }
+				debug_log = "TE_LATE_START leader lost BOS armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BOS ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BOS_borjana_kristo } } }
+				debug_log = "TE_LATE_START leader lost BOS industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BOS ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BOS_zeljko_komsic } } }
+				debug_log = "TE_LATE_START leader lost BOS trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRB ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRB_carlos_lovell } } }
+				debug_log = "TE_LATE_START leader lost BRB armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRB ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRB_jeffrey_bostic } } }
+				debug_log = "TE_LATE_START leader lost BRB intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRB ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRB_mia_mottley } } }
+				debug_log = "TE_LATE_START leader lost BRB trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRD ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRD_evariste_ndayishimiye } } }
+				debug_log = "TE_LATE_START leader lost BRD armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRD ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRD_nestor_ntahontuye } } }
+				debug_log = "TE_LATE_START leader lost BRD intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRU ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRU_haszaimi_bol_hassan } } }
+				debug_log = "TE_LATE_START leader lost BRU armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRZ ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRZ_renato_freire } } }
+				debug_log = "TE_LATE_START leader lost BRZ armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRZ ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRZ_marcos_pereira } } }
+				debug_log = "TE_LATE_START leader lost BRZ devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRZ ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRZ_baleia_rossi } } }
+				debug_log = "TE_LATE_START leader lost BRZ industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRZ ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRZ_geraldo_alckmin } } }
+				debug_log = "TE_LATE_START leader lost BRZ intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRZ ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRZ_joao_martins_da_silva } } }
+				debug_log = "TE_LATE_START leader lost BRZ landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRZ ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRZ_valdemar_costa_neto } } }
+				debug_log = "TE_LATE_START leader lost BRZ petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRZ ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRZ_vania_marques_pinto } } }
+				debug_log = "TE_LATE_START leader lost BRZ rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BRZ ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BRZ_luiz_inacio_lula_da_silva } } }
+				debug_log = "TE_LATE_START leader lost BRZ trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BST ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BST_mojalefa_letsoela } } }
+				debug_log = "TE_LATE_START leader lost BST armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BST ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BST_sam_matekane } } }
+				debug_log = "TE_LATE_START leader lost BST intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BUG ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BUG_muhoozi_kainerugaba } } }
+				debug_log = "TE_LATE_START leader lost BUG armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BUG ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BUG_yoweri_museveni } } }
+				debug_log = "TE_LATE_START leader lost BUG industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BUG ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BUG_robinah_nabbanja } } }
+				debug_log = "TE_LATE_START leader lost BUG petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BUL ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BUL_emil_eftimov } } }
+				debug_log = "TE_LATE_START leader lost BUL armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BUL ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BUL_rosen_zhelyazkov } } }
+				debug_log = "TE_LATE_START leader lost BUL industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BUL ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BUL_rumen_radev } } }
+				debug_log = "TE_LATE_START leader lost BUL intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BUR ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BUR_nyo_saw } } }
+				debug_log = "TE_LATE_START leader lost BUR petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BYE ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BYE_pavel_muraveiko } } }
+				debug_log = "TE_LATE_START leader lost BYE armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BYE ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BYE_alexander_lukashenko } } }
+				debug_log = "TE_LATE_START leader lost BYE industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:BYE ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_BYE_alexander_turchin } } }
+				debug_log = "TE_LATE_START leader lost BYE intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CAF ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CAF_zephirin_mamadou } } }
+				debug_log = "TE_LATE_START leader lost CAF armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CAF ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CAF_faustin_archange_touadera } } }
+				debug_log = "TE_LATE_START leader lost CAF industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CAF ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CAF_felix_moloua } } }
+				debug_log = "TE_LATE_START leader lost CAF intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CAM ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CAM_pisen_vong } } }
+				debug_log = "TE_LATE_START leader lost CAM armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CAM ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CAM_manet_hun } } }
+				debug_log = "TE_LATE_START leader lost CAM industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CAN ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CAN_jennie_carignan } } }
+				debug_log = "TE_LATE_START leader lost CAN armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CAN ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CAN_pierre_goudreault } } }
+				debug_log = "TE_LATE_START leader lost CAN devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CAN ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CAN_candace_laing } } }
+				debug_log = "TE_LATE_START leader lost CAN industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CAN ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CAN_mark_carney } } }
+				debug_log = "TE_LATE_START leader lost CAN intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CAN ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CAN_pierre_poilievre } } }
+				debug_log = "TE_LATE_START leader lost CAN petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CAN ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CAN_keith_currie } } }
+				debug_log = "TE_LATE_START leader lost CAN rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CAN ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CAN_bea_bruske } } }
+				debug_log = "TE_LATE_START leader lost CAN trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CEY ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CEY_lasantha_rodrigo } } }
+				debug_log = "TE_LATE_START leader lost CEY armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CEY ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CEY_harini_amarasuriya } } }
+				debug_log = "TE_LATE_START leader lost CEY intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CEY ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CEY_anura_kumara_dissanayake } } }
+				debug_log = "TE_LATE_START leader lost CEY trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CHI ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CHI_zhenli_liu } } }
+				debug_log = "TE_LATE_START leader lost CHI armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CHI ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CHI_yanjue } } }
+				debug_log = "TE_LATE_START leader lost CHI devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CHI ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CHI_yunlong_gao } } }
+				debug_log = "TE_LATE_START leader lost CHI industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CHI ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CHI_qiang_li } } }
+				debug_log = "TE_LATE_START leader lost CHI intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CHI ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CHI_mingjin_hao } } }
+				debug_log = "TE_LATE_START leader lost CHI petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CHI ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CHI_yuyan_wang } } }
+				debug_log = "TE_LATE_START leader lost CHI rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CHI ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CHI_jinping_xi } } }
+				debug_log = "TE_LATE_START leader lost CHI trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CHL ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CHL_leonardo_romanini_gutierrez } } }
+				debug_log = "TE_LATE_START leader lost CHL armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CHL ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CHL_gabriel_boric } } }
+				debug_log = "TE_LATE_START leader lost CHL trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CIV ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CIV_lassina_doumbia } } }
+				debug_log = "TE_LATE_START leader lost CIV armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CIV ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CIV_alassane_ouattara } } }
+				debug_log = "TE_LATE_START leader lost CIV industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CIV ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CIV_robert_beugre_mambe } } }
+				debug_log = "TE_LATE_START leader lost CIV intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CLM ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CLM_hugo_alejandro_lopez_barreto } } }
+				debug_log = "TE_LATE_START leader lost CLM armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CLM ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CLM_gustavo_petro } } }
+				debug_log = "TE_LATE_START leader lost CLM trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CMO ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CMO_azali_assoumani } } }
+				debug_log = "TE_LATE_START leader lost CMO trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CMR ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CMR_rene_claude_meka } } }
+				debug_log = "TE_LATE_START leader lost CMR armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CMR ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CMR_paul_biya } } }
+				debug_log = "TE_LATE_START leader lost CMR industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CMR ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CMR_joseph_dion_ngute } } }
+				debug_log = "TE_LATE_START leader lost CMR intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:COG ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_COG_guy_blanchard_okoi } } }
+				debug_log = "TE_LATE_START leader lost COG armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:COG ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_COG_anatole_collinet_makosso } } }
+				debug_log = "TE_LATE_START leader lost COG intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:COG ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_COG_denis_sassou_nguesso } } }
+				debug_log = "TE_LATE_START leader lost COG trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:COS ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_COS_rodrigo_chaves } } }
+				debug_log = "TE_LATE_START leader lost COS intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CPV ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CPV_antonio_duarte_monteiro } } }
+				debug_log = "TE_LATE_START leader lost CPV armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CPV ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CPV_ulisses_correia_e_silva } } }
+				debug_log = "TE_LATE_START leader lost CPV intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CPV ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CPV_jose_maria_neves } } }
+				debug_log = "TE_LATE_START leader lost CPV trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CRO ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CRO_tihomir_kundid } } }
+				debug_log = "TE_LATE_START leader lost CRO armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CRO ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CRO_andrej_plenkovic } } }
+				debug_log = "TE_LATE_START leader lost CRO industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CRO ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CRO_zoran_milanovic } } }
+				debug_log = "TE_LATE_START leader lost CRO trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CUB ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CUB_roberto_legra_sotolongo } } }
+				debug_log = "TE_LATE_START leader lost CUB armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CUB ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CUB_manuel_marrero_cruz } } }
+				debug_log = "TE_LATE_START leader lost CUB intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CUB ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CUB_miguel_diaz_canel } } }
+				debug_log = "TE_LATE_START leader lost CUB trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CYP ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CYP_emmanouil_theodorou } } }
+				debug_log = "TE_LATE_START leader lost CYP armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CYP ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CYP_nikos_christodoulides } } }
+				debug_log = "TE_LATE_START leader lost CYP intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CZE ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CZE_karel_rehka } } }
+				debug_log = "TE_LATE_START leader lost CZE armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CZE ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CZE_andrej_babis } } }
+				debug_log = "TE_LATE_START leader lost CZE intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:CZE ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_CZE_petr_pavel } } }
+				debug_log = "TE_LATE_START leader lost CZE petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:DEN ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_DEN_michael_hyldgaard } } }
+				debug_log = "TE_LATE_START leader lost DEN armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:DEN ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_DEN_mette_frederiksen } } }
+				debug_log = "TE_LATE_START leader lost DEN trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:DJI ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_DJI_zakaria_cheikh_ibrahim } } }
+				debug_log = "TE_LATE_START leader lost DJI armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:DJI ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_DJI_ismail_omar_guelleh } } }
+				debug_log = "TE_LATE_START leader lost DJI industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:DJI ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_DJI_abdoulkader_kamil_mohamed } } }
+				debug_log = "TE_LATE_START leader lost DJI intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:DMA ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_DMA_sylvanie_burton } } }
+				debug_log = "TE_LATE_START leader lost DMA intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:DMA ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_DMA_roosevelt_skerrit } } }
+				debug_log = "TE_LATE_START leader lost DMA trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:DOM ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_DOM_carlos_antonio_fernandez_onofre } } }
+				debug_log = "TE_LATE_START leader lost DOM armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:DOM ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_DOM_luis_abinader } } }
+				debug_log = "TE_LATE_START leader lost DOM intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ECU ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ECU_henry_santiago_delgado_salvador } } }
+				debug_log = "TE_LATE_START leader lost ECU armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ECU ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ECU_daniel_noboa } } }
+				debug_log = "TE_LATE_START leader lost ECU industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:EGY ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_EGY_abdel_fattah_el_sisi } } }
+				debug_log = "TE_LATE_START leader lost EGY armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:EGY ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_EGY_mostafa_madbouly } } }
+				debug_log = "TE_LATE_START leader lost EGY intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ELS ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ELS_carlos_alberto_tejada_murcia } } }
+				debug_log = "TE_LATE_START leader lost ELS armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ELS ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ELS_nayib_bukele } } }
+				debug_log = "TE_LATE_START leader lost ELS industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:EOT ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_EOT_yousef_huneiti } } }
+				debug_log = "TE_LATE_START leader lost EOT armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:EOT ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_EOT_jafar_hassan } } }
+				debug_log = "TE_LATE_START leader lost EOT intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ERI ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ERI_filipos_woldeyohannes } } }
+				debug_log = "TE_LATE_START leader lost ERI armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ERI ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ERI_isaias_afwerki } } }
+				debug_log = "TE_LATE_START leader lost ERI trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:EST ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_EST_andrus_merilo } } }
+				debug_log = "TE_LATE_START leader lost EST armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:EST ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_EST_kristen_michal } } }
+				debug_log = "TE_LATE_START leader lost EST industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:EST ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_EST_alar_karis } } }
+				debug_log = "TE_LATE_START leader lost EST intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ETH ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ETH_birhanu_jula } } }
+				debug_log = "TE_LATE_START leader lost ETH armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ETH ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ETH_abiy_ahmed } } }
+				debug_log = "TE_LATE_START leader lost ETH intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ETH ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ETH_taye_atske_selassie } } }
+				debug_log = "TE_LATE_START leader lost ETH petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FIN ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FIN_janne_jaakkola } } }
+				debug_log = "TE_LATE_START leader lost FIN armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FIN ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FIN_petteri_orpo } } }
+				debug_log = "TE_LATE_START leader lost FIN industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FIN ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FIN_alexander_stubb } } }
+				debug_log = "TE_LATE_START leader lost FIN petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FJI ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FJI_jone_kalouniwai } } }
+				debug_log = "TE_LATE_START leader lost FJI armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FJI ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FJI_sitiveni_rabuka } } }
+				debug_log = "TE_LATE_START leader lost FJI industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FJI ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FJI_ratu_naiqama_lalabalavu } } }
+				debug_log = "TE_LATE_START leader lost FJI petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FRA ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FRA_fabien_mandon } } }
+				debug_log = "TE_LATE_START leader lost FRA armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FRA ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FRA_jean_marc_aveline } } }
+				debug_log = "TE_LATE_START leader lost FRA devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FRA ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FRA_patrick_martin } } }
+				debug_log = "TE_LATE_START leader lost FRA industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FRA ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FRA_emmanuel_macron } } }
+				debug_log = "TE_LATE_START leader lost FRA intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FRA ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FRA_bruno_retailleau } } }
+				debug_log = "TE_LATE_START leader lost FRA landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FRA ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FRA_sebastien_lecornu } } }
+				debug_log = "TE_LATE_START leader lost FRA petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FRA ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FRA_jordan_bardella } } }
+				debug_log = "TE_LATE_START leader lost FRA rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:FRA ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_FRA_olivier_faure } } }
+				debug_log = "TE_LATE_START leader lost FRA trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GAB ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GAB_brice_oligui_nguema } } }
+				debug_log = "TE_LATE_START leader lost GAB armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GBR ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GBR_sir_rich_knighton } } }
+				debug_log = "TE_LATE_START leader lost GBR armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GBR ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GBR_stephen_cottrell } } }
+				debug_log = "TE_LATE_START leader lost GBR devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GBR ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GBR_kemi_badenoch } } }
+				debug_log = "TE_LATE_START leader lost GBR industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GBR ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GBR_david_lammy } } }
+				debug_log = "TE_LATE_START leader lost GBR intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GBR ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GBR_gavin_lane } } }
+				debug_log = "TE_LATE_START leader lost GBR landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GBR ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GBR_nigel_farage } } }
+				debug_log = "TE_LATE_START leader lost GBR petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GBR ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GBR_tom_bradshaw } } }
+				debug_log = "TE_LATE_START leader lost GBR rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GBR ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GBR_keir_starmer } } }
+				debug_log = "TE_LATE_START leader lost GBR trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GEO ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GEO_giorgi_matiashvili } } }
+				debug_log = "TE_LATE_START leader lost GEO armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GEO ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GEO_irakli_kobakhidze } } }
+				debug_log = "TE_LATE_START leader lost GEO intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GEO ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GEO_mikheil_kavelashvili } } }
+				debug_log = "TE_LATE_START leader lost GEO petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GER ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GER_carsten_breuer } } }
+				debug_log = "TE_LATE_START leader lost GER armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GER ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GER_georg_batzing } } }
+				debug_log = "TE_LATE_START leader lost GER devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GER ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GER_friedrich_merz } } }
+				debug_log = "TE_LATE_START leader lost GER industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GER ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GER_bettina_rockenbach } } }
+				debug_log = "TE_LATE_START leader lost GER intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GER ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GER_max_von_elverfeldt } } }
+				debug_log = "TE_LATE_START leader lost GER landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GER ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GER_alice_weidel } } }
+				debug_log = "TE_LATE_START leader lost GER petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GER ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GER_joachim_rukwied } } }
+				debug_log = "TE_LATE_START leader lost GER rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GER ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GER_frank_walter_steinmeier } } }
+				debug_log = "TE_LATE_START leader lost GER trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GHA ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GHA_william_agyapong } } }
+				debug_log = "TE_LATE_START leader lost GHA armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GHA ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GHA_john_mahama } } }
+				debug_log = "TE_LATE_START leader lost GHA trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GIN ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GIN_mamadi_doumbouya } } }
+				debug_log = "TE_LATE_START leader lost GIN armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GIN ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GIN_bah_oury } } }
+				debug_log = "TE_LATE_START leader lost GIN intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GMB ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GMB_yankuba_drammeh } } }
+				debug_log = "TE_LATE_START leader lost GMB armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GMB ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GMB_adama_barrow } } }
+				debug_log = "TE_LATE_START leader lost GMB intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GNB ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GNB_tomas_djassi } } }
+				debug_log = "TE_LATE_START leader lost GNB armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GNB ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GNB_ilidio_vieira_te } } }
+				debug_log = "TE_LATE_START leader lost GNB intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GNQ ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GNQ_teodoro_obiang_nguema_mbasogo } } }
+				debug_log = "TE_LATE_START leader lost GNQ industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GNQ ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GNQ_manuel_osa_nsue_nsua } } }
+				debug_log = "TE_LATE_START leader lost GNQ intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GRD ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GRD_dickon_mitchell } } }
+				debug_log = "TE_LATE_START leader lost GRD intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GRE ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GRE_dimitrios_choupis } } }
+				debug_log = "TE_LATE_START leader lost GRE armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GRE ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GRE_kyriakos_mitsotakis } } }
+				debug_log = "TE_LATE_START leader lost GRE industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GRE ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GRE_konstantinos_tasoulas } } }
+				debug_log = "TE_LATE_START leader lost GRE petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GUA ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GUA_jose_giovani_martinez_milian } } }
+				debug_log = "TE_LATE_START leader lost GUA armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GUA ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GUA_bernardo_arevalo } } }
+				debug_log = "TE_LATE_START leader lost GUA trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GUY ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GUY_omar_khan } } }
+				debug_log = "TE_LATE_START leader lost GUY armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GUY ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GUY_mark_phillips } } }
+				debug_log = "TE_LATE_START leader lost GUY intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:GUY ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_GUY_irfaan_ali } } }
+				debug_log = "TE_LATE_START leader lost GUY trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:HAI ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_HAI_alix_didier_fils_aime } } }
+				debug_log = "TE_LATE_START leader lost HAI intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:HON ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_HON_hector_benjamin_valerio_ardon } } }
+				debug_log = "TE_LATE_START leader lost HON armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:HON ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_HON_xiomara_castro } } }
+				debug_log = "TE_LATE_START leader lost HON trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:HOU ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_HOU_yusuf_al_madani } } }
+				debug_log = "TE_LATE_START leader lost HOU armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:HOU ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_HOU_mahdi_al_mashat } } }
+				debug_log = "TE_LATE_START leader lost HOU intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:HUN ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_HUN_gabor_borondi } } }
+				debug_log = "TE_LATE_START leader lost HUN armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:HUN ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_HUN_tamas_sulyok } } }
+				debug_log = "TE_LATE_START leader lost HUN intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:HUN ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_HUN_viktor_orban } } }
+				debug_log = "TE_LATE_START leader lost HUN petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ICL ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ICL_halla_tomasdottir } } }
+				debug_log = "TE_LATE_START leader lost ICL intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ICL ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ICL_kristrun_frostadottir } } }
+				debug_log = "TE_LATE_START leader lost ICL trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IDN ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IDN_agus_subiyanto } } }
+				debug_log = "TE_LATE_START leader lost IDN armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IDN ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IDN_muhaimin_iskandar } } }
+				debug_log = "TE_LATE_START leader lost IDN devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IDN ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IDN_bahlil_lahadalia } } }
+				debug_log = "TE_LATE_START leader lost IDN industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IDN ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IDN_megawati_sukarnoputri } } }
+				debug_log = "TE_LATE_START leader lost IDN intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IDN ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IDN_gibran_rakabuming_raka } } }
+				debug_log = "TE_LATE_START leader lost IDN landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IDN ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IDN_prabowo_subianto } } }
+				debug_log = "TE_LATE_START leader lost IDN petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IDN ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IDN_andi_gani_nena_wea } } }
+				debug_log = "TE_LATE_START leader lost IDN trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IRE ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IRE_rossa_mulcahy } } }
+				debug_log = "TE_LATE_START leader lost IRE armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IRE ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IRE_eamon_martin } } }
+				debug_log = "TE_LATE_START leader lost IRE devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IRE ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IRE_simon_harris } } }
+				debug_log = "TE_LATE_START leader lost IRE industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IRE ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IRE_micheal_martin } } }
+				debug_log = "TE_LATE_START leader lost IRE intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IRE ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IRE_finbarr_filan } } }
+				debug_log = "TE_LATE_START leader lost IRE petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IRE ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IRE_francie_gorman } } }
+				debug_log = "TE_LATE_START leader lost IRE rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IRE ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IRE_catherine_connolly } } }
+				debug_log = "TE_LATE_START leader lost IRE trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IRQ ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IRQ_abdul_amir_yarallah } } }
+				debug_log = "TE_LATE_START leader lost IRQ armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IRQ ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IRQ_mohammed_shia_al_sudani } } }
+				debug_log = "TE_LATE_START leader lost IRQ intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:IRQ ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_IRQ_abdul_latif_rashid } } }
+				debug_log = "TE_LATE_START leader lost IRQ trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ISR ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ISR_eyal_zamir } } }
+				debug_log = "TE_LATE_START leader lost ISR armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ISR ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ISR_aryeh_deri } } }
+				debug_log = "TE_LATE_START leader lost ISR devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ISR ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ISR_yair_lapid } } }
+				debug_log = "TE_LATE_START leader lost ISR industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ISR ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ISR_isaac_herzog } } }
+				debug_log = "TE_LATE_START leader lost ISR intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ISR ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ISR_yariv_levin } } }
+				debug_log = "TE_LATE_START leader lost ISR landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ISR ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ISR_benjamin_netanyahu } } }
+				debug_log = "TE_LATE_START leader lost ISR petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ISR ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ISR_yair_golan } } }
+				debug_log = "TE_LATE_START leader lost ISR rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ITA ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ITA_luciano_portolano } } }
+				debug_log = "TE_LATE_START leader lost ITA armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ITA ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ITA_matteo_zuppi } } }
+				debug_log = "TE_LATE_START leader lost ITA devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ITA ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ITA_antonio_tajani } } }
+				debug_log = "TE_LATE_START leader lost ITA industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ITA ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ITA_sergio_mattarella } } }
+				debug_log = "TE_LATE_START leader lost ITA intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ITA ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ITA_matteo_salvini } } }
+				debug_log = "TE_LATE_START leader lost ITA landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ITA ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ITA_giorgia_meloni } } }
+				debug_log = "TE_LATE_START leader lost ITA petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ITA ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ITA_ettore_prandini } } }
+				debug_log = "TE_LATE_START leader lost ITA rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ITA ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ITA_elly_schlein } } }
+				debug_log = "TE_LATE_START leader lost ITA trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:JAM ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_JAM_antonette_wemyss_gorman } } }
+				debug_log = "TE_LATE_START leader lost JAM armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:JAM ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_JAM_andrew_holness } } }
+				debug_log = "TE_LATE_START leader lost JAM industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:JAP ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_JAP_hiroaki_uchikura } } }
+				debug_log = "TE_LATE_START leader lost JAP armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:JAP ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_JAP_tetsuo_saito } } }
+				debug_log = "TE_LATE_START leader lost JAP devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:JAP ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_JAP_yoshinobu_tsutsui } } }
+				debug_log = "TE_LATE_START leader lost JAP industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:JAP ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_JAP_yoshihiko_noda } } }
+				debug_log = "TE_LATE_START leader lost JAP intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:JAP ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_JAP_sanae_takaichi } } }
+				debug_log = "TE_LATE_START leader lost JAP petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:JAP ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_JAP_toru_yamano } } }
+				debug_log = "TE_LATE_START leader lost JAP rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:JAP ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_JAP_tomoko_yoshino } } }
+				debug_log = "TE_LATE_START leader lost JAP trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KAZ ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KAZ_sultan_kamaletdinov } } }
+				debug_log = "TE_LATE_START leader lost KAZ armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KAZ ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KAZ_kassym_jomart_tokayev } } }
+				debug_log = "TE_LATE_START leader lost KAZ industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KAZ ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KAZ_olzhas_bektenov } } }
+				debug_log = "TE_LATE_START leader lost KAZ petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KEN ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KEN_charles_muriu_kahariri } } }
+				debug_log = "TE_LATE_START leader lost KEN armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KEN ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KEN_william_ruto } } }
+				debug_log = "TE_LATE_START leader lost KEN industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KNA ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KNA_terrance_drew } } }
+				debug_log = "TE_LATE_START leader lost KNA trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KON ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KON_jules_banza_mwilambwe } } }
+				debug_log = "TE_LATE_START leader lost KON armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KON ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KON_felix_tshisekedi } } }
+				debug_log = "TE_LATE_START leader lost KON intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KON ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KON_judith_suminwa_tuluka } } }
+				debug_log = "TE_LATE_START leader lost KON petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KOS ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KOS_bashkim_jashari } } }
+				debug_log = "TE_LATE_START leader lost KOS armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KOS ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KOS_vjosa_osmani } } }
+				debug_log = "TE_LATE_START leader lost KOS industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KOS ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KOS_albin_kurti } } }
+				debug_log = "TE_LATE_START leader lost KOS trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KUW ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KUW_khaled_daraj_saad_al_shuraian } } }
+				debug_log = "TE_LATE_START leader lost KUW armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KUW ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KUW_ahmad_al_abdullah_al_sabah } } }
+				debug_log = "TE_LATE_START leader lost KUW intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KYR ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KYR_tariel_otonbaev } } }
+				debug_log = "TE_LATE_START leader lost KYR armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KYR ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KYR_sadyr_japarov } } }
+				debug_log = "TE_LATE_START leader lost KYR industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:KYR ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_KYR_adylbek_kasymaliyev } } }
+				debug_log = "TE_LATE_START leader lost KYR intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LAO ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LAO_saichay_kommasith } } }
+				debug_log = "TE_LATE_START leader lost LAO armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LAO ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LAO_sonexay_siphandone } } }
+				debug_log = "TE_LATE_START leader lost LAO intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LAO ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LAO_thongloun_sisoulith } } }
+				debug_log = "TE_LATE_START leader lost LAO trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LAT ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LAT_kaspars_pudans } } }
+				debug_log = "TE_LATE_START leader lost LAT armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LAT ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LAT_evika_silina } } }
+				debug_log = "TE_LATE_START leader lost LAT industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LAT ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LAT_edgars_rinkevics } } }
+				debug_log = "TE_LATE_START leader lost LAT intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LBE ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LBE_osama_hammad } } }
+				debug_log = "TE_LATE_START leader lost LBE intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LBY ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LBY_salah_al_namroush } } }
+				debug_log = "TE_LATE_START leader lost LBY armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LBY ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LBY_abdul_hamid_dbeibeh } } }
+				debug_log = "TE_LATE_START leader lost LBY intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LCA ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LCA_philip_j_pierre } } }
+				debug_log = "TE_LATE_START leader lost LCA trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LEB ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LEB_rodolphe_haykal } } }
+				debug_log = "TE_LATE_START leader lost LEB armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LEB ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LEB_nawaf_salam } } }
+				debug_log = "TE_LATE_START leader lost LEB intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LEB ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LEB_joseph_aoun } } }
+				debug_log = "TE_LATE_START leader lost LEB petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LIB ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LIB_davidson_f_forleh } } }
+				debug_log = "TE_LATE_START leader lost LIB armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LIB ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LIB_joseph_boakai } } }
+				debug_log = "TE_LATE_START leader lost LIB industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LIT ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LIT_raimundas_vaiksnoras } } }
+				debug_log = "TE_LATE_START leader lost LIT armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LIT ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LIT_gitanas_nauseda } } }
+				debug_log = "TE_LATE_START leader lost LIT intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LIT ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LIT_inga_ruginiene } } }
+				debug_log = "TE_LATE_START leader lost LIT trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LUX ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LUX_steve_thull } } }
+				debug_log = "TE_LATE_START leader lost LUX armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:LUX ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_LUX_luc_frieden } } }
+				debug_log = "TE_LATE_START leader lost LUX industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MAD ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MAD_demosthene_pikulas } } }
+				debug_log = "TE_LATE_START leader lost MAD armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MAD ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MAD_herintsalama_rajaonarivelo } } }
+				debug_log = "TE_LATE_START leader lost MAD intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MAL ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MAL_oumar_diarra } } }
+				debug_log = "TE_LATE_START leader lost MAL armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MAL ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MAL_abdoulaye_maiga } } }
+				debug_log = "TE_LATE_START leader lost MAL petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MCR ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MCR_wesley_simina } } }
+				debug_log = "TE_LATE_START leader lost MCR intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MEX ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MEX_ricardo_trevilla_trejo } } }
+				debug_log = "TE_LATE_START leader lost MEX armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MEX ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MEX_jose_medina_mora } } }
+				debug_log = "TE_LATE_START leader lost MEX industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MEX ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MEX_jose_seade } } }
+				debug_log = "TE_LATE_START leader lost MEX intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MEX ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MEX_jorge_romero_herrera } } }
+				debug_log = "TE_LATE_START leader lost MEX petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MEX ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MEX_claudia_sheinbaum } } }
+				debug_log = "TE_LATE_START leader lost MEX trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MGL ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MGL_ganbyamba_sunreviin } } }
+				debug_log = "TE_LATE_START leader lost MGL armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MGL ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MGL_zandanshatar_gombojavyn } } }
+				debug_log = "TE_LATE_START leader lost MGL intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MGL ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MGL_khurelsukh_ukhnaagiin } } }
+				debug_log = "TE_LATE_START leader lost MGL trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MHL ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MHL_hilda_heine } } }
+				debug_log = "TE_LATE_START leader lost MHL intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MKD ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MKD_sasko_lafciski } } }
+				debug_log = "TE_LATE_START leader lost MKD armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MKD ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MKD_hristijan_mickoski } } }
+				debug_log = "TE_LATE_START leader lost MKD industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MKD ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MKD_gordana_siljanovska_davkova } } }
+				debug_log = "TE_LATE_START leader lost MKD petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MLD ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MLD_ibrahim_hilmy } } }
+				debug_log = "TE_LATE_START leader lost MLD armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MLD ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MLD_mohamed_muizzu } } }
+				debug_log = "TE_LATE_START leader lost MLD industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MLT ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MLT_clinton_j_o_neill } } }
+				debug_log = "TE_LATE_START leader lost MLT armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MLT ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MLT_myriam_spiteri_debono } } }
+				debug_log = "TE_LATE_START leader lost MLT intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MLT ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MLT_robert_abela } } }
+				debug_log = "TE_LATE_START leader lost MLT trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MLY ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MLY_zulhelmy_ithnain } } }
+				debug_log = "TE_LATE_START leader lost MLY armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MLY ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MLY_anwar_ibrahim } } }
+				debug_log = "TE_LATE_START leader lost MLY intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MOL ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MOL_vitalie_micov } } }
+				debug_log = "TE_LATE_START leader lost MOL armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MOL ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MOL_alexandru_munteanu } } }
+				debug_log = "TE_LATE_START leader lost MOL intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MOL ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MOL_maia_sandu } } }
+				debug_log = "TE_LATE_START leader lost MOL petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MON ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MON_miodrag_vuksanovic } } }
+				debug_log = "TE_LATE_START leader lost MON armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MON ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MON_milojko_spajic } } }
+				debug_log = "TE_LATE_START leader lost MON intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MON ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MON_jakov_milatovic } } }
+				debug_log = "TE_LATE_START leader lost MON petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MOR ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MOR_mohammed_berrid } } }
+				debug_log = "TE_LATE_START leader lost MOR armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MOR ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MOR_aziz_akhannouch } } }
+				debug_log = "TE_LATE_START leader lost MOR industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MOS ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MOS_moussa_diallo } } }
+				debug_log = "TE_LATE_START leader lost MOS armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MOS ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MOS_jean_emmanuel_ouedraogo } } }
+				debug_log = "TE_LATE_START leader lost MOS intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MOZ ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MOZ_julio_dos_santos_jane } } }
+				debug_log = "TE_LATE_START leader lost MOZ armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MOZ ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MOZ_maria_benvinda_levy } } }
+				debug_log = "TE_LATE_START leader lost MOZ intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MOZ ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MOZ_daniel_chapo } } }
+				debug_log = "TE_LATE_START leader lost MOZ trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MRT ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MRT_mohamed_val_ould_rayess } } }
+				debug_log = "TE_LATE_START leader lost MRT armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MRT ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MRT_mohamed_ould_ghazouani } } }
+				debug_log = "TE_LATE_START leader lost MRT intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MRT ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MRT_mokhtar_ould_djay } } }
+				debug_log = "TE_LATE_START leader lost MRT petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MUS ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MUS_dharam_gokhool } } }
+				debug_log = "TE_LATE_START leader lost MUS intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MUS ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MUS_navin_ramgoolam } } }
+				debug_log = "TE_LATE_START leader lost MUS trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MWI ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MWI_george_jafu } } }
+				debug_log = "TE_LATE_START leader lost MWI armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:MWI ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_MWI_peter_mutharika } } }
+				debug_log = "TE_LATE_START leader lost MWI intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NEP ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NEP_ashok_raj_sigdel } } }
+				debug_log = "TE_LATE_START leader lost NEP armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NEP ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NEP_sushila_karki } } }
+				debug_log = "TE_LATE_START leader lost NEP intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NEP ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NEP_ram_chandra_poudel } } }
+				debug_log = "TE_LATE_START leader lost NEP trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NER ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NER_moussa_salaou_barmou } } }
+				debug_log = "TE_LATE_START leader lost NER armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NER ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NER_ali_lamine_zeine } } }
+				debug_log = "TE_LATE_START leader lost NER industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NET ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NET_onno_eichelsheim } } }
+				debug_log = "TE_LATE_START leader lost NET armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NET ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NET_dick_schoof } } }
+				debug_log = "TE_LATE_START leader lost NET intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NIC ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NIC_julio_cesar_aviles_castillo } } }
+				debug_log = "TE_LATE_START leader lost NIC armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NIC ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NIC_rosario_murillo } } }
+				debug_log = "TE_LATE_START leader lost NIC intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NIC ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NIC_daniel_ortega } } }
+				debug_log = "TE_LATE_START leader lost NIC trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NIG ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NIG_olufemi_oluyede } } }
+				debug_log = "TE_LATE_START leader lost NIG armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NIG ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NIG_sa_adu_abubakar } } }
+				debug_log = "TE_LATE_START leader lost NIG devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NIG ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NIG_francis_meshioye } } }
+				debug_log = "TE_LATE_START leader lost NIG industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NIG ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NIG_kashim_shettima } } }
+				debug_log = "TE_LATE_START leader lost NIG landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NIG ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NIG_bola_tinubu } } }
+				debug_log = "TE_LATE_START leader lost NIG trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NKO ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NKO_yong_gil_ri } } }
+				debug_log = "TE_LATE_START leader lost NKO armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NKO ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NKO_thae_song_pak } } }
+				debug_log = "TE_LATE_START leader lost NKO intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NKO ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NKO_jong_un_kim } } }
+				debug_log = "TE_LATE_START leader lost NKO trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NMB ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NMB_martin_pinehas } } }
+				debug_log = "TE_LATE_START leader lost NMB armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NMB ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NMB_elijah_ngurare } } }
+				debug_log = "TE_LATE_START leader lost NMB intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NMB ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NMB_netumbo_nandi_ndaitwah } } }
+				debug_log = "TE_LATE_START leader lost NMB trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NOR ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NOR_eirik_kristoffersen } } }
+				debug_log = "TE_LATE_START leader lost NOR armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NOR ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NOR_jonas_gahr_stre } } }
+				debug_log = "TE_LATE_START leader lost NOR trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NRU ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NRU_david_adeang } } }
+				debug_log = "TE_LATE_START leader lost NRU industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NZL ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NZL_tony_davies } } }
+				debug_log = "TE_LATE_START leader lost NZL armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NZL ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NZL_stephen_lowe } } }
+				debug_log = "TE_LATE_START leader lost NZL devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NZL ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NZL_christopher_luxon } } }
+				debug_log = "TE_LATE_START leader lost NZL industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NZL ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NZL_chris_hipkins } } }
+				debug_log = "TE_LATE_START leader lost NZL intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NZL ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NZL_david_seymour } } }
+				debug_log = "TE_LATE_START leader lost NZL petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NZL ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NZL_wayne_langford } } }
+				debug_log = "TE_LATE_START leader lost NZL rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:NZL ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_NZL_sandra_grey } } }
+				debug_log = "TE_LATE_START leader lost NZL trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:OMA ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_OMA_abdullah_bin_khamis_bin_abdullah_al_raisi } } }
+				debug_log = "TE_LATE_START leader lost OMA armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PAK ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PAK_asim_munir } } }
+				debug_log = "TE_LATE_START leader lost PAK armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PAK ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PAK_fazlur_rehman } } }
+				debug_log = "TE_LATE_START leader lost PAK devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PAK ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PAK_shehbaz_sharif } } }
+				debug_log = "TE_LATE_START leader lost PAK industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PAK ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PAK_gohar_ali_khan } } }
+				debug_log = "TE_LATE_START leader lost PAK intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PAK ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PAK_bilawal_bhutto_zardari } } }
+				debug_log = "TE_LATE_START leader lost PAK landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PAK ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PAK_ishaq_dar } } }
+				debug_log = "TE_LATE_START leader lost PAK petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PAK ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PAK_khalid_khokhar } } }
+				debug_log = "TE_LATE_START leader lost PAK rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PAK ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PAK_asif_ali_zardari } } }
+				debug_log = "TE_LATE_START leader lost PAK trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PAL ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PAL_mohammad_mustafa } } }
+				debug_log = "TE_LATE_START leader lost PAL intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PER ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PER_abdolrahim_mousavi } } }
+				debug_log = "TE_LATE_START leader lost PER armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PER ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PER_alireza_arafi } } }
+				debug_log = "TE_LATE_START leader lost PER devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PER ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PER_samad_hassanzadeh } } }
+				debug_log = "TE_LATE_START leader lost PER industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PER ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PER_masoud_pezeshkian } } }
+				debug_log = "TE_LATE_START leader lost PER intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PER ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PER_alireza_mahjoub } } }
+				debug_log = "TE_LATE_START leader lost PER trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PEU ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PEU_cesar_augusto_briceno_valdivia } } }
+				debug_log = "TE_LATE_START leader lost PEU armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PEU ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PEU_jose_jeri } } }
+				debug_log = "TE_LATE_START leader lost PEU industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PEU ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PEU_ernesto_alvarez_miranda } } }
+				debug_log = "TE_LATE_START leader lost PEU petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PHI ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PHI_romeo_brawner } } }
+				debug_log = "TE_LATE_START leader lost PHI armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PHI ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PHI_ferdinand_marcos_jr } } }
+				debug_log = "TE_LATE_START leader lost PHI industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PNM ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PNM_jose_raul_mulino } } }
+				debug_log = "TE_LATE_START leader lost PNM industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:POL ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_POL_wiesaw_kukua } } }
+				debug_log = "TE_LATE_START leader lost POL armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:POL ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_POL_tadeusz_wojda } } }
+				debug_log = "TE_LATE_START leader lost POL devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:POL ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_POL_marek_gorski } } }
+				debug_log = "TE_LATE_START leader lost POL industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:POL ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_POL_donald_tusk } } }
+				debug_log = "TE_LATE_START leader lost POL intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:POL ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_POL_jarosaw_kaczynski } } }
+				debug_log = "TE_LATE_START leader lost POL landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:POL ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_POL_karol_nawrocki } } }
+				debug_log = "TE_LATE_START leader lost POL petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:POL ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_POL_wadysaw_kosiniak_kamysz } } }
+				debug_log = "TE_LATE_START leader lost POL rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:POL ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_POL_piotr_duda } } }
+				debug_log = "TE_LATE_START leader lost POL trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:POR ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_POR_jose_nunes_da_fonseca } } }
+				debug_log = "TE_LATE_START leader lost POR armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:POR ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_POR_marcelo_rebelo_de_sousa } } }
+				debug_log = "TE_LATE_START leader lost POR industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:POR ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_POR_luis_montenegro } } }
+				debug_log = "TE_LATE_START leader lost POR petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PPU ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PPU_philip_polewara } } }
+				debug_log = "TE_LATE_START leader lost PPU armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PPU ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PPU_james_marape } } }
+				debug_log = "TE_LATE_START leader lost PPU trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PRG ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PRG_oscar_arnaldo_cardozo } } }
+				debug_log = "TE_LATE_START leader lost PRG armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:PRG ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_PRG_santiago_pena } } }
+				debug_log = "TE_LATE_START leader lost PRG industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:QTR ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_QTR_jassim_bin_mohammed_al_mannai } } }
+				debug_log = "TE_LATE_START leader lost QTR armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:QTR ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_QTR_mohammed_bin_abdulrahman_al_thani } } }
+				debug_log = "TE_LATE_START leader lost QTR intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ROM ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ROM_gheorghita_vlad } } }
+				debug_log = "TE_LATE_START leader lost ROM armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ROM ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ROM_ilie_bolojan } } }
+				debug_log = "TE_LATE_START leader lost ROM industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ROM ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ROM_nicusor_dan } } }
+				debug_log = "TE_LATE_START leader lost ROM intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:RSF ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_RSF_mohamed_hassan_al_ta_ishi } } }
+				debug_log = "TE_LATE_START leader lost RSF petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:RUS ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_RUS_valery_gerasimov } } }
+				debug_log = "TE_LATE_START leader lost RUS armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:RUS ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_RUS_patriarch_kirill } } }
+				debug_log = "TE_LATE_START leader lost RUS devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:RUS ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_RUS_vladimir_putin } } }
+				debug_log = "TE_LATE_START leader lost RUS industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:RUS ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_RUS_mikhail_mishustin } } }
+				debug_log = "TE_LATE_START leader lost RUS intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:RUS ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_RUS_alexander_kalinin } } }
+				debug_log = "TE_LATE_START leader lost RUS petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:RUS ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_RUS_vladimir_plotnikov } } }
+				debug_log = "TE_LATE_START leader lost RUS rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:RUS ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_RUS_gennady_zyuganov } } }
+				debug_log = "TE_LATE_START leader lost RUS trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:RWD ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_RWD_mubarak_muganga } } }
+				debug_log = "TE_LATE_START leader lost RWD armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:RWD ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_RWD_paul_kagame } } }
+				debug_log = "TE_LATE_START leader lost RWD industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:RWD ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_RWD_justin_nsengiyumva } } }
+				debug_log = "TE_LATE_START leader lost RWD intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SAF ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SAF_rudzani_maphwanya } } }
+				debug_log = "TE_LATE_START leader lost SAF armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SAF ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SAF_kenneth_meshoe } } }
+				debug_log = "TE_LATE_START leader lost SAF devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SAF ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SAF_mxolisi_mgojo } } }
+				debug_log = "TE_LATE_START leader lost SAF industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SAF ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SAF_paul_mashatile } } }
+				debug_log = "TE_LATE_START leader lost SAF intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SAF ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SAF_john_steenhuisen } } }
+				debug_log = "TE_LATE_START leader lost SAF landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SAF ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SAF_willem_de_chavonnes_vrugt } } }
+				debug_log = "TE_LATE_START leader lost SAF rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SAF ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SAF_cyril_ramaphosa } } }
+				debug_log = "TE_LATE_START leader lost SAF trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SAH ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SAH_mohamed_wali_akeik } } }
+				debug_log = "TE_LATE_START leader lost SAH armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SAH ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SAH_brahim_ghali } } }
+				debug_log = "TE_LATE_START leader lost SAH industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SAH ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SAH_bouchraya_hammoudi_bayoun } } }
+				debug_log = "TE_LATE_START leader lost SAH intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SDF ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SDF_ilham_ahmed } } }
+				debug_log = "TE_LATE_START leader lost SDF petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SDS ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SDS_paul_nang_majok } } }
+				debug_log = "TE_LATE_START leader lost SDS armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SEN ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SEN_mbaye_cisse } } }
+				debug_log = "TE_LATE_START leader lost SEN armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SEN ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SEN_ousmane_sonko } } }
+				debug_log = "TE_LATE_START leader lost SEN intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SEN ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SEN_bassirou_diomaye_faye } } }
+				debug_log = "TE_LATE_START leader lost SEN trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SER ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SER_milan_mojsilovic } } }
+				debug_log = "TE_LATE_START leader lost SER armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SER ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SER_aleksandar_vucic } } }
+				debug_log = "TE_LATE_START leader lost SER industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SER ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SER_uro_macut } } }
+				debug_log = "TE_LATE_START leader lost SER intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SGP ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SGP_beng_aaron } } }
+				debug_log = "TE_LATE_START leader lost SGP armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SGP ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SGP_wong_lawrence } } }
+				debug_log = "TE_LATE_START leader lost SGP industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SGP ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SGP_shanmugaratnam_tharman } } }
+				debug_log = "TE_LATE_START leader lost SGP petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SIA ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SIA_ukris_boontanondha } } }
+				debug_log = "TE_LATE_START leader lost SIA armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SIA ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SIA_anutin_charnvirakul } } }
+				debug_log = "TE_LATE_START leader lost SIA industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SIL ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SIL_amara_idara_bangura } } }
+				debug_log = "TE_LATE_START leader lost SIL armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SIL ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SIL_julius_maada_bio } } }
+				debug_log = "TE_LATE_START leader lost SIL intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SKO ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SKO_young_seung_jin } } }
+				debug_log = "TE_LATE_START leader lost SKO armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SKO ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SKO_jinwoo } } }
+				debug_log = "TE_LATE_START leader lost SKO devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SKO ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SKO_jin_ryu } } }
+				debug_log = "TE_LATE_START leader lost SKO industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SKO ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SKO_jae_myung_lee } } }
+				debug_log = "TE_LATE_START leader lost SKO intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SKO ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SKO_dong_hyuk_jang } } }
+				debug_log = "TE_LATE_START leader lost SKO landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SKO ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SKO_min_seok_kim } } }
+				debug_log = "TE_LATE_START leader lost SKO petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SKO ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SKO_ho_dong_kang } } }
+				debug_log = "TE_LATE_START leader lost SKO rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SKO ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SKO_dong_myeong_kim } } }
+				debug_log = "TE_LATE_START leader lost SKO trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SLB ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SLB_jeremiah_manele } } }
+				debug_log = "TE_LATE_START leader lost SLB intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SLO ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SLO_bostjan_mocnik } } }
+				debug_log = "TE_LATE_START leader lost SLO armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SLO ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SLO_natasa_pirc_musar } } }
+				debug_log = "TE_LATE_START leader lost SLO intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SLO ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SLO_robert_golob } } }
+				debug_log = "TE_LATE_START leader lost SLO trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SLV ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SLV_daniel_zmeko } } }
+				debug_log = "TE_LATE_START leader lost SLV armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SLV ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SLV_peter_pellegrini } } }
+				debug_log = "TE_LATE_START leader lost SLV intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SLV ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SLV_robert_fico } } }
+				debug_log = "TE_LATE_START leader lost SLV trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SOL ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SOL_nimcaan_yusuf_osman } } }
+				debug_log = "TE_LATE_START leader lost SOL armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SOL ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SOL_abdirahman_mohamed_abdullahi } } }
+				debug_log = "TE_LATE_START leader lost SOL intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SOM ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SOM_odowaa_yusuf_rageh } } }
+				debug_log = "TE_LATE_START leader lost SOM armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SOM ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SOM_hamza_abdi_barre } } }
+				debug_log = "TE_LATE_START leader lost SOM petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SPA ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SPA_teodoro_esteban_lopez_calderon } } }
+				debug_log = "TE_LATE_START leader lost SPA armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SPA ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SPA_luis_arguello } } }
+				debug_log = "TE_LATE_START leader lost SPA devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SPA ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SPA_antonio_garamendi } } }
+				debug_log = "TE_LATE_START leader lost SPA industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SPA ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SPA_maria_jesus_montero } } }
+				debug_log = "TE_LATE_START leader lost SPA intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SPA ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SPA_santiago_abascal } } }
+				debug_log = "TE_LATE_START leader lost SPA landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SPA ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SPA_alberto_nunez_feijoo } } }
+				debug_log = "TE_LATE_START leader lost SPA petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SPA ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SPA_pedro_barato } } }
+				debug_log = "TE_LATE_START leader lost SPA rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SPA ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SPA_pedro_sanchez } } }
+				debug_log = "TE_LATE_START leader lost SPA trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SRN ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SRN_werner_kioe_a_sen } } }
+				debug_log = "TE_LATE_START leader lost SRN armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SRN ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SRN_jennifer_geerlings_simons } } }
+				debug_log = "TE_LATE_START leader lost SRN trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:STP ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_STP_joao_pedro_cravid } } }
+				debug_log = "TE_LATE_START leader lost STP armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:STP ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_STP_carlos_vila_nova } } }
+				debug_log = "TE_LATE_START leader lost STP industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:STP ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_STP_americo_ramos } } }
+				debug_log = "TE_LATE_START leader lost STP intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SUD ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SUD_muhammad_othman_al_hussein } } }
+				debug_log = "TE_LATE_START leader lost SUD armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SUD ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SUD_kamil_idris } } }
+				debug_log = "TE_LATE_START leader lost SUD intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SWE ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SWE_michael_claesson } } }
+				debug_log = "TE_LATE_START leader lost SWE armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SWE ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SWE_ulf_kristersson } } }
+				debug_log = "TE_LATE_START leader lost SWE industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SWI ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SWI_benedikt_roos } } }
+				debug_log = "TE_LATE_START leader lost SWI armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SWI ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SWI_guy_parmelin } } }
+				debug_log = "TE_LATE_START leader lost SWI petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SWZ ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SWZ_mashikilisane_fakudze } } }
+				debug_log = "TE_LATE_START leader lost SWZ armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SWZ ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SWZ_russell_dlamini } } }
+				debug_log = "TE_LATE_START leader lost SWZ intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SYC ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SYC_patrick_herminie } } }
+				debug_log = "TE_LATE_START leader lost SYC trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:SYR ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_SYR_ali_noureddine_al_naasan } } }
+				debug_log = "TE_LATE_START leader lost SYR armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TCD ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TCD_mahamat_idriss_deby } } }
+				debug_log = "TE_LATE_START leader lost TCD armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TCD ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TCD_allamaye_halina } } }
+				debug_log = "TE_LATE_START leader lost TCD intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TGO ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TGO_dimini_allahare } } }
+				debug_log = "TE_LATE_START leader lost TGO armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TGO ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TGO_faure_gnassingbe } } }
+				debug_log = "TE_LATE_START leader lost TGO intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TGO ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TGO_jean_lucien_savi_de_tove } } }
+				debug_log = "TE_LATE_START leader lost TGO petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TJI ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TJI_bobojon_saidzoda } } }
+				debug_log = "TE_LATE_START leader lost TJI armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TJI ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TJI_kokhir_rasulzoda } } }
+				debug_log = "TE_LATE_START leader lost TJI intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TJI ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TJI_emomali_rahmon } } }
+				debug_log = "TE_LATE_START leader lost TJI trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TLS ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TLS_falur_rate_laek } } }
+				debug_log = "TE_LATE_START leader lost TLS armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TLS ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TLS_jose_ramos_horta } } }
+				debug_log = "TE_LATE_START leader lost TLS intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TLS ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TLS_xanana_gusmao } } }
+				debug_log = "TE_LATE_START leader lost TLS trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TNC ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TNC_ilker_gorgulu } } }
+				debug_log = "TE_LATE_START leader lost TNC armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TNC ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TNC_unal_ustel } } }
+				debug_log = "TE_LATE_START leader lost TNC petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TNC ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TNC_tufan_erhurman } } }
+				debug_log = "TE_LATE_START leader lost TNC trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TNG ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TNG_tupou_tongapouli_aleamotua } } }
+				debug_log = "TE_LATE_START leader lost TNG armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TNG ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TNG_fatafehi_fakafanua } } }
+				debug_log = "TE_LATE_START leader lost TNG intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TRC ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TRC_akmurad_anamedov } } }
+				debug_log = "TE_LATE_START leader lost TRC armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TRC ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TRC_serdar_berdimuhamedow } } }
+				debug_log = "TE_LATE_START leader lost TRC petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TSW ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TSW_mpho_churchill_orebotse_mophuting } } }
+				debug_log = "TE_LATE_START leader lost TSW armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TSW ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TSW_duma_boko } } }
+				debug_log = "TE_LATE_START leader lost TSW intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TTO ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TTO_don_polo } } }
+				debug_log = "TE_LATE_START leader lost TTO armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TTO ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TTO_christine_kangaloo } } }
+				debug_log = "TE_LATE_START leader lost TTO intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TTO ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TTO_kamla_persad_bissessar } } }
+				debug_log = "TE_LATE_START leader lost TTO trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TUN ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TUN_mohamed_el_ghoul } } }
+				debug_log = "TE_LATE_START leader lost TUN armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TUN ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TUN_kais_saied } } }
+				debug_log = "TE_LATE_START leader lost TUN intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TUN ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TUN_sarra_zaafrani_zenzri } } }
+				debug_log = "TE_LATE_START leader lost TUN petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TUR ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TUR_selcuk_bayraktaroglu } } }
+				debug_log = "TE_LATE_START leader lost TUR armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TUR ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TUR_safi_arpagus } } }
+				debug_log = "TE_LATE_START leader lost TUR devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TUR ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TUR_cevdet_ylmaz } } }
+				debug_log = "TE_LATE_START leader lost TUR industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TUR ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TUR_recep_tayyip_erdogan } } }
+				debug_log = "TE_LATE_START leader lost TUR petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TUR ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TUR_semsi_bayraktar } } }
+				debug_log = "TE_LATE_START leader lost TUR rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TUR ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TUR_ozgur_ozel } } }
+				debug_log = "TE_LATE_START leader lost TUR trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TVL ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TVL_feleti_teo } } }
+				debug_log = "TE_LATE_START leader lost TVL intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TWN ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TWN_chia_shu_mei } } }
+				debug_log = "TE_LATE_START leader lost TWN armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TWN ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TWN_chun_jung_pan } } }
+				debug_log = "TE_LATE_START leader lost TWN industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TWN ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TWN_ching_te_lai } } }
+				debug_log = "TE_LATE_START leader lost TWN intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TWN ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TWN_li_wun_cheng } } }
+				debug_log = "TE_LATE_START leader lost TWN landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TWN ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TWN_jung_tai_cho } } }
+				debug_log = "TE_LATE_START leader lost TWN petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TWN ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TWN_bi_khim_hsiao } } }
+				debug_log = "TE_LATE_START leader lost TWN rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TZA ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TZA_jacob_john_mkunda } } }
+				debug_log = "TE_LATE_START leader lost TZA armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TZA ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TZA_mwigulu_nchemba } } }
+				debug_log = "TE_LATE_START leader lost TZA intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:TZA ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_TZA_samia_suluhu_hassan } } }
+				debug_log = "TE_LATE_START leader lost TZA trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:UKR ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_UKR_oleksandr_syrskyi } } }
+				debug_log = "TE_LATE_START leader lost UKR armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:UKR ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_UKR_metropolitan_epiphanius } } }
+				debug_log = "TE_LATE_START leader lost UKR devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:UKR ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_UKR_mykhailo_fedorov } } }
+				debug_log = "TE_LATE_START leader lost UKR industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:UKR ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_UKR_volodymyr_zelenskyy } } }
+				debug_log = "TE_LATE_START leader lost UKR intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:UKR ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_UKR_petro_poroshenko } } }
+				debug_log = "TE_LATE_START leader lost UKR landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:UKR ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_UKR_yulia_svyrydenko } } }
+				debug_log = "TE_LATE_START leader lost UKR petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:UKR ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_UKR_andriy_dykun } } }
+				debug_log = "TE_LATE_START leader lost UKR rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:UKR ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_UKR_serhiy_byzov } } }
+				debug_log = "TE_LATE_START leader lost UKR trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:URU ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_URU_rodolfo_pereyra_martinez } } }
+				debug_log = "TE_LATE_START leader lost URU armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:URU ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_URU_yamandu_orsi } } }
+				debug_log = "TE_LATE_START leader lost URU trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:USA ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_USA_dan_caine } } }
+				debug_log = "TE_LATE_START leader lost USA armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:USA ?= {
+		ig:ig_devout ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_USA_paul_coakley } } }
+				debug_log = "TE_LATE_START leader lost USA devout"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:USA ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_USA_suzanne_clark } } }
+				debug_log = "TE_LATE_START leader lost USA industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:USA ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_USA_hakeem_jeffries } } }
+				debug_log = "TE_LATE_START leader lost USA intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:USA ?= {
+		ig:ig_landowners ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_USA_jd_vance } } }
+				debug_log = "TE_LATE_START leader lost USA landowners"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:USA ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_USA_donald_trump } } }
+				debug_log = "TE_LATE_START leader lost USA petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:USA ?= {
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_USA_zippy_duvall } } }
+				debug_log = "TE_LATE_START leader lost USA rural_folk"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:USA ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_USA_liz_shuler } } }
+				debug_log = "TE_LATE_START leader lost USA trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:UZB ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_UZB_zainobiddin_iminov } } }
+				debug_log = "TE_LATE_START leader lost UZB armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:UZB ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_UZB_shavkat_mirziyoyev } } }
+				debug_log = "TE_LATE_START leader lost UZB intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:UZB ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_UZB_abdulla_aripov } } }
+				debug_log = "TE_LATE_START leader lost UZB petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:VCT ?= {
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_VCT_godwin_friday } } }
+				debug_log = "TE_LATE_START leader lost VCT industrialists"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:VNM ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_VNM_tan_cuong_nguyen } } }
+				debug_log = "TE_LATE_START leader lost VNM armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:VNM ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_VNM_minh_chinh_pham } } }
+				debug_log = "TE_LATE_START leader lost VNM intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:VNM ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_VNM_cuong_luong } } }
+				debug_log = "TE_LATE_START leader lost VNM petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:VNM ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_VNM_lam_to } } }
+				debug_log = "TE_LATE_START leader lost VNM trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:VNT ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_VNT_jotham_napat } } }
+				debug_log = "TE_LATE_START leader lost VNT intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:VNT ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_VNT_nikenike_vurobaravu } } }
+				debug_log = "TE_LATE_START leader lost VNT trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:VNZ ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_VNZ_domingo_hernandez_larez } } }
+				debug_log = "TE_LATE_START leader lost VNZ armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:VNZ ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_VNZ_nicolas_maduro } } }
+				debug_log = "TE_LATE_START leader lost VNZ trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:WSM ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_WSM_laauli_leuatea_schmidt } } }
+				debug_log = "TE_LATE_START leader lost WSM intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:WSM ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_WSM_tuimalealiifano_vaaletoa_sualauvi_ii } } }
+				debug_log = "TE_LATE_START leader lost WSM petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:YEM ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_YEM_sagheer_bin_aziz } } }
+				debug_log = "TE_LATE_START leader lost YEM armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:YEM ?= {
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_YEM_salem_saleh_bin_braik } } }
+				debug_log = "TE_LATE_START leader lost YEM petty_bourgeoisie"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ZIM ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ZIM_emmanuel_matatu } } }
+				debug_log = "TE_LATE_START leader lost ZIM armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ZIM ?= {
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ZIM_emmerson_mnangagwa } } }
+				debug_log = "TE_LATE_START leader lost ZIM trade_unions"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ZMB ?= {
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ZMB_geoffrey_choongo_zyeele } } }
+				debug_log = "TE_LATE_START leader lost ZMB armed_forces"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	c:ZMB ?= {
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { NOT = { leader ?= { has_template = te_modern_start_ZMB_hakainde_hichilema } } }
+				debug_log = "TE_LATE_START leader lost ZMB intelligentsia"
+				change_global_variable = { name = te_modern_start_heads_lost add = 1 }
+			}
+		}
+	}
+	debug_log = "TE_LATE_START leaders checked: 585 groups"
+}
+
 # A month in: the laws that say what kind of state it is, and any given before their technology, where they are gone
 te_modern_start_log_laws = {
 	c:ABK ?= {
