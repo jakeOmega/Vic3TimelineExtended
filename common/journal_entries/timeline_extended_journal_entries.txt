@@ -14,10 +14,16 @@
 	# went on collapsing it: Dharampur, landless in the 2026-10-06 observer
 	# run, carried two Failed State modifiers. can_deactivate returns the entry
 	# to inactive when the country loses its capital.
+	#
+	# state_collapse_held: a start can hold the entry back for its first weeks, when
+	# living standards read far too low because nobody has been paid yet. Only the 2026
+	# start sets it (te_modern_start_settled_entries). Here, not in possible, so it
+	# never touches an active record.
 	is_shown_when_inactive = {
 		exists = capital
 		average_sol < 5
 		NOT = { is_country_type = decentralized }
+		NOT = { has_variable = state_collapse_held } # REVIEWED 2027-01-02: only the 2026 companion mod sets it
 	}
 
 	possible = {
