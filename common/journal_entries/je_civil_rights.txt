@@ -35,11 +35,23 @@
 				pop_acceptance < acceptance_status_4
 			}
 		}
+		# Not while a law in force would end it at once (a start, or a country founded
+		# with its parent's laws); it opens if those laws change later.
+		NOT = { has_law = law_type:law_minority_rights_affirmative_action }
+		NAND = {
+			has_law = law_type:law_multicultural
+			has_law = law_type:law_minority_rights_protection
+		}
 	}
 
 	possible = {
 		NOT = { has_variable = civil_rights_resolved }
 		has_active_civil_rights_movement = yes
+		NOT = { has_law = law_type:law_minority_rights_affirmative_action }
+		NAND = {
+			has_law = law_type:law_multicultural
+			has_law = law_type:law_minority_rights_protection
+		}
 	}
 
 	scripted_progress_bar = civil_rights_support_bar
