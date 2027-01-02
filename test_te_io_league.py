@@ -146,6 +146,13 @@ class SeatTest(unittest.TestCase):
                 self.assertIn(f"te_io_apply = {{ N = {part} }}", put if part in seats else feel)
                 self.assertIn(f"set_variable = {{ name = te_io_v_{part} value = 0 }}", zero if part in seats else feel)
 
+    def test_a_campaigns_target_is_looked_at_until_every_campaign_is_over(self):
+        """The country's monthly look stops with te_io_v_seat: causes 6 to 10 were missing from the list until 2027-01-02."""
+        causes = set(re.findall(r"set_variable = \{ name = te_io_v_xlg(\d+) value = 0 \}", EFFECTS))
+        self.assertEqual(causes, {str(n) for n in range(1, 11)})
+        held = re.search(r"var:te_io_v_seat <= 0((?:\s+var:\w+ <= 0)+)\s*\}\s*remove_variable = te_io_v_seat", IO_EFFECTS).group(1)
+        self.assertEqual(set(re.findall(r"te_io_v_xlg(\d+)", held)), causes)
+
     def test_the_windows_figures_are_the_modifiers(self):
         shown = {name: float(re.search(r"multiply = ([\d.]+)(?: \})?$", flat(block(VALUES, f"te_io_show_{name}"))).group(1))
                  for name in ("6_3", "6_10", "push_3", "push_10", "push_25")}

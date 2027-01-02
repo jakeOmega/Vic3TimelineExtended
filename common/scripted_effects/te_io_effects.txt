@@ -1770,6 +1770,11 @@ te_io_refresh = {
 			var:te_io_v_xlg3 <= 0
 			var:te_io_v_xlg4 <= 0
 			var:te_io_v_xlg5 <= 0
+			var:te_io_v_xlg6 <= 0
+			var:te_io_v_xlg7 <= 0
+			var:te_io_v_xlg8 <= 0
+			var:te_io_v_xlg9 <= 0
+			var:te_io_v_xlg10 <= 0
 		}
 		remove_variable = te_io_v_seat
 	}
