@@ -774,13 +774,24 @@ te_io_may_move = {
 	save_temporary_scope_as = te_io_tc
 	scope:te_io_o = { te_io_proposes = { C = te_io_tc } }
 }
-# scope:te_io_subj takes its seat with no vote: whom it is for walks in at an open door, and
-# its founder's guest is a member.
+# It was put out of scope:te_io_o in the last ten years and not voted back in (te_io_put_out_mark). Scope: country.
+te_io_put_out = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = {
+		has_variable_list = te_io_po
+		is_target_in_variable_list = { name = te_io_po target = scope:te_io_tc }
+	}
+}
+# scope:te_io_subj takes its seat with no vote: whom it is for walks in at an open door, unless it
+# was put out lately, and its founder's guest is a member.
 te_io_walks_in = {
 	OR = {
 		AND = {
 			scope:te_io_o.var:te_io_u_1 = 1
-			scope:te_io_subj = { te_io_fits = yes }
+			scope:te_io_subj = {
+				te_io_fits = yes
+				te_io_put_out = no
+			}
 		}
 		AND = {
 			scope:te_io_o.var:te_io_u_1 = 5

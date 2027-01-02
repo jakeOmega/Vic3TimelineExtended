@@ -40,6 +40,8 @@
 #   te_io_mw   the country the motion is about
 #   te_io_mb   the member that moved to expel it, none where the rules did (te_io_expel_moved)
 #   te_io_es, te_io_ez   the member it last refused to expel, and the year
+#   te_io_po   list: the countries put out of it in the last ten years, which its open door (rule 1) doesn't
+#              let back in without a vote (te_io_put_out_mark)
 #   te_io_ml, te_io_mc   months left to vote, months until the next motion
 #   te_io_vy, te_io_vn   lists: who voted for and against; te_io_y, te_io_x
 #              their counts
@@ -1501,6 +1503,7 @@ te_io_join = {
 			add_to_variable_list = { name = te_io_m target = scope:te_io_c }
 		}
 		te_io_seat_since = { WHO = scope:te_io_c YEAR = year }
+		te_io_put_out_forget = yes
 		scope:te_io_c = {
 			te_io_invite_forget = yes
 			te_io_seat_mark = yes
@@ -1547,9 +1550,29 @@ te_io_found_charge = {
 }
 
 # scope:te_io_c loses its seat in scope:te_io_o, and the members think a little less of it.
+# However it was put out, by a vote, an attack, an embargo or spying, an open door is shut to it a while.
 te_io_part = {
 	te_io_seat_empty = yes
+	te_io_put_out_mark = yes
 	te_io_part_goodwill = yes
+}
+# For ten years from now scope:te_io_c takes a seat in scope:te_io_o only by a vote, an open door or not
+# (te_io_walks_in). The owner, 2027-01-02: an expelled country could walk straight back in.
+te_io_put_out_mark = {
+	te_io_put_out_forget = yes
+	scope:te_io_o = {
+		add_to_variable_list = { name = te_io_po target = scope:te_io_c days = 3650 }
+	}
+}
+te_io_put_out_forget = {
+	if = {
+		limit = {
+			scope:te_io_c = { te_io_put_out = yes }
+		}
+		scope:te_io_o = {
+			remove_list_variable = { name = te_io_po target = scope:te_io_c }
+		}
+	}
 }
 # It gives its seat up, at the price rule 7 puts on it.
 te_io_leave = {
@@ -4121,6 +4144,14 @@ te_io_repair_after_civil_war = {
 				te_io_standard_heir = { S = 3 }
 				te_io_standard_heir = { S = 4 }
 				te_io_standard_heir = { S = 5 }
+				# Put out with the old government, for ten years from now: a list doesn't say how many are left.
+				if = {
+					limit = {
+						scope:te_cw_loser = { te_io_put_out = yes }
+					}
+					remove_list_variable = { name = te_io_po target = scope:te_cw_loser }
+					te_io_put_out_mark = yes
+				}
 				te_io_heir = { L = te_io_fm }
 				te_io_heir = { L = te_io_rf_dl }
 				te_io_heir = { L = te_io_l }
