@@ -131,6 +131,17 @@ class PartiesTest(unittest.TestCase):
         actions = (MOD / "common" / "on_actions" / "zz_te_late_start_on_actions.txt").read_text(encoding="utf-8-sig")
         self.assertIn("te_late_start_party_holds\n", actions.split("on_monthly_pulse = {")[1].split("\n}\n")[0])
 
+    def test_turkey_and_china_are_asked_to_open_up(self):
+        """Opening up passes the voting law and sets a date; Turkey's refusal makes its ruling party the only legal one."""
+        events = (MOD / "events" / "te_votes46_events.txt").read_text(encoding="utf-8-sig")
+        options = dict(re.findall(r"\toption = \{\n\t\tname = te_votes46\.(\w+\.\w)\n(.*?)\n\t\}", events, re.S))
+        self.assertEqual({"1.a", "1.b", "1.c", "2.a", "2.b", "2.c"}, set(options))
+        for name, option in options.items():
+            opens = name[-1] != "c"
+            self.assertEqual(opens, "LAW = law_type:law_universal_suffrage" in option, name)
+            self.assertEqual(opens, "call_election" in option or "set_next_election_date = 1950.5.14" in option, name)
+        self.assertIn("te_late_start_name_only_party = yes", options["1.c"])
+
 
 if __name__ == "__main__":
     unittest.main()

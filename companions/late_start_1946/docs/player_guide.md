@@ -250,10 +250,12 @@ SFIO, the Popular Republican Movement and others. Interest groups stay in the
 party they belonged to until January 1, 1956, and choose for themselves
 afterward. A party governs whole: to bring in one of its interest groups, you
 take them all. Some groups belong to no party, such as the armed forces in most
-countries. In a one-party state, such as the Soviet Union, China or the Dominican
-Republic, only the ruler's party is legal. Groups outside it have none until they join it,
+countries.
+
+In a one-party state, such as the Soviet Union, China or the Dominican Republic, only the ruler's party is legal. Groups outside it have none until they join it,
 and then they govern too. Turkey is the exception: it had begun to allow other parties,
-so they stand beside the ruling one.
+so they stand beside the ruling one. Turkey in February 1946 and China in December 1946
+choose whether to open up: Universal Suffrage and a date for the vote, or one party.
 
 The older leaders of 1946 don't die of old age before they did in fact, whoever plays
 their country. Adenauer, for example, can govern into the 1960s. Wars, coups and events
@@ -1193,6 +1195,7 @@ Egypt. The war of 1948 and the canal have [journal entries](#the-war-for-palesti
 | Country | When | Event | What you decide |
 |---|---|---|---|
 | Transjordan | May 1946 | A Crown in Amman | What sort of king the emir will be |
+| Turkey | February 1946 | A Second Party in Ankara | Let other parties stand with a free vote in 1950, in five months, or never |
 | Turkey | August 1946 | A Note from Moscow | Refuse Soviet bases, accept them, or offer talks |
 | Iran | December 1946 | The Road to Tabriz | Retake the northwest, or let it govern itself |
 | Iran | October 1947 | Fifty-One Shares in a Hundred | Whether the Soviet Union gets the northern oil it was promised for leaving |
@@ -1277,6 +1280,7 @@ China's story is in [its own section](#china-the-truce-and-the-war), and Korea's
 | China | May 1946 | North of Siping | How far to push into the Northeast |
 | Communist China | May 1946 | Settling Accounts | Whether to divide the land now |
 | China | June 1946 | The Term Runs Out | War, another year, a line, or one government |
+| China | December 1946 | The End of Tutelage | Adopt the constitution and vote 13 months later, or keep one-party rule. While the truce holds, a third answer takes in the Communists' clauses and eases the strain |
 | China and Communist China | During their war | What Can Still Be Held, or At the River | Whether to offer or accept a line |
 | North Korea | August 1946 | What the Japanese Left | Nothing: Moscow gives you Command Economy, unless you have left it |
 | South Korea | February 1949 | Whose Rice Fields | Land reform |

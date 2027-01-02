@@ -1,0 +1,46 @@
+﻿# Turkey and China choose whether other parties may stand (docs/parties_method.md, "Turkey and China open up"). The windows stay open for
+# some years so that a campaign begun before January 2, 2027 is still asked
+
+on_monthly_pulse = {
+	on_actions = {
+		te_votes46_month
+	}
+}
+
+te_votes46_month = {
+	trigger = {
+		game_date >= 1946.2.1
+		game_date < 1950.1.1
+	}
+	effect = {
+		# The Democrats registered on January 7, 1946
+		if = {
+			limit = {
+				game_date < 1949.1.1
+				c:TUR ?= {
+					NOT = { has_variable = te_votes46_asked }
+					te_votes46_turkey_may_open = yes
+				}
+			}
+			c:TUR = {
+				set_variable = te_votes46_asked
+				trigger_event = { id = te_votes46.1 days = 3 popup = yes }
+			}
+		}
+
+		# The National Assembly adopted the constitution on December 25, 1946
+		if = {
+			limit = {
+				game_date >= 1946.12.1
+				c:CHI ?= {
+					NOT = { has_variable = te_votes46_asked }
+					te_votes46_china_may_open = yes
+				}
+			}
+			c:CHI = {
+				set_variable = te_votes46_asked
+				trigger_event = { id = te_votes46.2 days = 24 popup = yes }
+			}
+		}
+	}
+}

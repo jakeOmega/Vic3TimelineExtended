@@ -58,7 +58,7 @@ BY_HAND = (
     "common/character_templates/zz_te_crown46_people.txt",
     "localization/english/te_crown46_l_english.yml",
     "common/character_templates/zz_te_thaw46_people.txt",
-    "localization/english/te_thaw46_l_english.yml",
+    "localization/english/te_thaw46_l_english.yml", "localization/english/te_votes46_l_english.yml",
     "localization/english/te_meaf46_l_english.yml",
     "common/character_templates/te_asia46_characters.txt",
     "common/country_definitions/te_asia46_countries.txt",

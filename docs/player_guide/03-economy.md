@@ -1087,7 +1087,7 @@ it.
 
 The bureaucracy a grant takes grows with your country, as an institution's
 does. An institution level costs 1 bureaucracy for each 100,000 people in your
-incorporated states, at least 10, and a grant takes its share of that. A
+incorporated states, at least 1, and a grant takes its share of that. A
 larger actor takes more, up to double, and a smaller one as little as half: a
 firm by its share of your buildings, an organization by its movement's
 support. The popup gives the figure for the actor you are looking at.
