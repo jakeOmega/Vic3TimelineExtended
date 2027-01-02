@@ -9,7 +9,7 @@
 #                  tell the shipments it made from the treaties players sign.
 # ============================================================================
 te_lend_lease = {
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/goods_transfer_treaties.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_lend_lease.dds"
 	kind = directed
 	# The goods are the cost: the donor hands back what they sell for
 	cost = 0
@@ -186,7 +186,7 @@ te_lend_lease = {
 }
 
 te_arms_shipment = {  # REVIEWED 2026-12-30 (involvement): the mark beside a shipment; the agreement or pact behind it carries the involvement
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/goods_transfer_treaties.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_arms_shipment.dds"
 	kind = directed
 	cost = 0
 

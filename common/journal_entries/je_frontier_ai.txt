@@ -14,7 +14,7 @@
 # ============================================================================
 
 je_frontier_ai = {
-	icon = "gfx/interface/icons/event_icons/je_digital_rights.dds"
+	icon = "gfx/interface/icons/event_icons/je_frontier_ai.dds"
 	group = je_group_te_systems
 
 	activation_description = {
