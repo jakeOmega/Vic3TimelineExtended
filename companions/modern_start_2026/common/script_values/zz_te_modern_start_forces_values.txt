@@ -25,6 +25,37 @@ nd_taboo_ai_reduce_target_value = {
 	}
 }
 
+# What a treaty's ceiling forbids an AI that weighs the treaty: the main mod's figure, and before 2036, for the nine, a ceiling below
+# the start arsenal is out of the question, whoever asks. In the long game to 2031 France signed away 2 of its 10 warheads to match
+# Britain's 8 within three months. Scope: the evaluating country, with scope:article
+nd_taboo_ai_arms_growth_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = scope:article.input_quantity
+			nuclear_ai_desired_stockpile > scope:article.input_quantity
+		}
+		value = nuclear_ai_desired_stockpile
+		subtract = scope:article.input_quantity
+		divide = {
+			value = nuclear_ai_desired_stockpile
+			min = 1
+		}
+		multiply = nd_taboo_arms_ai_growth_weight
+		multiply = -1
+		round = yes
+	}
+	if = {
+		limit = {
+			has_variable = te_modern_start_arsenal
+			game_date < 2036.1.1
+			exists = scope:article.input_quantity
+			scope:article.input_quantity < var:te_modern_start_arsenal
+		}
+		value = -1000
+	}
+}
+
 # How much the taboo must weigh before the AI gives the bomb up altogether. For the nine, out of reach before 2046
 nd_taboo_ai_dismantle_burden = {
 	value = 0.3
