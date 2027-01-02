@@ -1,5 +1,5 @@
-﻿# Service Workers (docs/systems/mod_systems/service_workers.md): log lines only, nothing here changes a game.
-# The engine asks the group's `enable` once a month, so each check waits for the second pulse under a setting.
+﻿# Service Workers (docs/systems/mod_systems/service_workers.md): with the rule on, a group without a party joins
+# one. The rest is log lines. The engine asks the group's `enable` once a month, so each check waits for the second pulse under a setting.
 
 on_monthly_pulse = {
 	on_actions = { te_service_workers_check }
@@ -15,8 +15,14 @@ te_service_workers_check = {
 			if = {
 				limit = { NOT = { has_global_variable = te_sw_seen_off } }
 				set_global_variable = te_sw_seen_off
-				remove_global_variable = te_sw_seen_on
-				remove_global_variable = te_sw_checked_on
+				if = {
+					limit = { has_global_variable = te_sw_party_due }
+					remove_global_variable = te_sw_party_due
+				}
+				if = {
+					limit = { has_global_variable = te_sw_party_checked }
+					remove_global_variable = te_sw_party_checked
+				}
 			}
 			else = {
 				set_global_variable = te_sw_checked_off
@@ -36,32 +42,44 @@ te_service_workers_check = {
 		if = {
 			limit = { te_service_workers_on = yes }
 			if = {
-				limit = { NOT = { has_global_variable = te_sw_seen_on } }
-				set_global_variable = te_sw_seen_on
+				limit = { has_global_variable = te_sw_seen_off }
 				remove_global_variable = te_sw_seen_off
+			}
+			if = {
+				limit = { has_global_variable = te_sw_checked_off }
 				remove_global_variable = te_sw_checked_off
 			}
-			else_if = {
-				limit = { NOT = { has_global_variable = te_sw_checked_on } }
-				set_global_variable = te_sw_checked_on
+			every_country = {
+				limit = { ig:ig_te_service_workers ?= { has_party = no } }
+				te_service_workers_join_party = yes
+			}
+			# A group that joins in this pulse is read in a later one. Until some country has people enough there is nothing to say.
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_sw_party_checked }
+					any_country = { te_service_workers_can_have_party = yes }
+				}
 				if = {
-					limit = {
-						any_country = {
-							country_has_voting_franchise = yes
-							any_interest_group = {
-								is_interest_group_type = ig_te_service_workers
-								ig_clout >= 0.01
-								has_party = yes
-							}
-						}
-					}
-					debug_log = "TE_SELF_CHECK OK service_workers_present the group has clout and a party somewhere with a vote"
+					limit = { NOT = { has_global_variable = te_sw_party_due } }
+					set_global_variable = te_sw_party_due
 				}
 				else = {
-					debug_log = "TE_SELF_CHECK BROKEN service_workers_present no country with a vote has the group with 1% of the clout and a party: the lines TE_SERVICE_WORKERS say what it has"
+					set_global_variable = te_sw_party_checked
+					if = {
+						limit = {
+							any_country = {
+								te_service_workers_can_have_party = yes
+								ig:ig_te_service_workers ?= { has_party = yes }
+							}
+						}
+						debug_log = "TE_SELF_CHECK OK service_workers_present the group has the people for a party and is in one somewhere"
+					}
+					else = {
+						debug_log = "TE_SELF_CHECK BROKEN service_workers_present countries have the group with 3% of the people, and it has a party in none: the lines TE_SERVICE_WORKERS say what it has"
+					}
 				}
 			}
-			# Every month while the rule is on. The party's votes have a line of their own: one the engine can't write is dropped.
+			# Every month while the rule is on
 			every_country = {
 				limit = {
 					country_has_voting_franchise = yes
@@ -70,11 +88,8 @@ te_service_workers_check = {
 				random_interest_group = {
 					limit = { is_interest_group_type = ig_te_service_workers }
 					debug_log = "TE_SERVICE_WORKERS [THIS.GetInterestGroup.GetCountry.GetTagName] clout=[THIS.GetInterestGroup.GetClout|%1] people=[THIS.GetInterestGroup.GetPopulation|D]"
-					if = {
-						limit = { has_party = yes }
-						debug_log = "TE_SERVICE_WORKERS [THIS.GetInterestGroup.GetCountry.GetTagName] party=[THIS.GetInterestGroup.GetParty.GetNameNoFormatting]"
-						debug_log = "TE_SERVICE_WORKERS [THIS.GetInterestGroup.GetCountry.GetTagName] votes of its party=[THIS.GetInterestGroup.GetParty.GetCurrentPollVotingPowerShare|%1]"
-					}
+					# The type by name: a log line can't read a group's party (it wants a non-const group)
+					te_service_workers_log_party = yes
 				}
 			}
 		}

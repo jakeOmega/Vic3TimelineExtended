@@ -5,3 +5,19 @@
 te_service_workers_on = {
 	has_game_rule = te_service_workers_enabled
 }
+
+# Country scope: the group has the people a party asks for, and a party that would suit it is active.
+te_service_workers_can_have_party = {
+	country_has_voting_franchise = yes
+	any_active_party = { te_service_workers_party = yes }
+	ig:ig_te_service_workers ?= { interest_group_population >= te_sw_party_people }
+}
+
+# Party scope: a party the group may join.
+te_service_workers_party = {
+	OR = {
+		is_party_type = socialist_party
+		is_party_type = liberal_party
+		is_party_type = radical_party
+	}
+}

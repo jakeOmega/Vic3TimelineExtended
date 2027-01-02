@@ -36,6 +36,17 @@ class ServiceWorkersTest(unittest.TestCase):
         self.assertEqual(block(self.group, "enable").split(), "te_service_workers_on = yes".split())
         self.assertTrue(" ".join(block(self.group, "pop_potential").split()).startswith("owner = { te_service_workers_on = yes }"))
 
+    def test_a_group_without_a_party_joins_one_as_the_engine_would_allow(self):
+        join = " ".join(block(read("common/scripted_effects/te_service_workers_effects.txt"), "te_service_workers_join_party").split())
+        self.assertIn("te_service_workers_can_have_party = yes ig:ig_te_service_workers ?= { has_party = no }", join)
+        self.assertIn("add_ig_to_party = scope:te_sw_joiner", join)
+        pulse = " ".join(block(read("common/on_actions/te_service_workers_on_actions.txt"), "te_service_workers_check").split())
+        on = pulse[pulse.index("limit = { te_service_workers_on = yes }"):]
+        self.assertIn("te_service_workers_join_party = yes", on)
+        self.assertEqual(pulse.count("te_service_workers_join_party"), 1)
+        values = read("common/script_values/te_service_workers_values.txt")
+        self.assertIn("multiply = 0.03", block(values, "te_sw_party_people"))
+
     def test_the_index_follows_vanillas(self):
         import vanilla_parsed
         groups = vanilla_parsed.load_tables({"Interest Groups": "interest_groups"}, str(ROOT / "vanilla_parsed"))["Interest Groups"]

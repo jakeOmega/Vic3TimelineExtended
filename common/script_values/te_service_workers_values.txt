@@ -14,3 +14,34 @@ te_sw_attraction_free_unions = 0.9
 te_sw_attraction_state_unions = 0.7
 te_sw_attraction_sectoral_bargaining = 0.6
 te_sw_attraction_factory_councils = 0.5
+
+# Interest group scope. The people a marginal group needs before the engine lets it into a party: 3% of the country's
+# (MARGINAL_IG_JOIN_PARTY_POPULATION_THRESHOLD, 00_defines.txt). Below 2% it is put out again.
+te_sw_party_people = {
+	value = owner.total_population
+	multiply = 0.03
+}
+
+# Party scope, scope:te_sw_joiner the group. Which party it would rather join, by its leader: a radical the Radicals, a
+# reformer the Liberals, anyone else the Socialists. The two others follow, so that it always finds one.
+te_sw_party_fit = {
+	value = 1
+	if = {
+		limit = { is_party_type = socialist_party }
+		add = 1
+	}
+	if = {
+		limit = {
+			is_party_type = liberal_party
+			scope:te_sw_joiner = { leader ?= { OR = { has_ideology = ideology:ideology_reformer has_ideology = ideology:ideology_radical } } }
+		}
+		add = 2
+	}
+	if = {
+		limit = {
+			is_party_type = radical_party
+			scope:te_sw_joiner = { leader ?= { has_ideology = ideology:ideology_radical } }
+		}
+		add = 3
+	}
+}

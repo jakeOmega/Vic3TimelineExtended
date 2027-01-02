@@ -1,0 +1,61 @@
+﻿# Service Workers (docs/systems/mod_systems/service_workers.md).
+
+# Country scope, monthly with the rule on (te_service_workers_monthly). The engine lets groups choose a party only as a
+# campaign opens, and a group without one gets no votes, which keeps its clout and so its pull on every party low: in the
+# first test (2026-12-07) 3.6 million Germans backed the group and it had 0.5% of the clout. So a group with no party and
+# people enough for one joins the party that suits it best now. At the next campaign the engine judges it like any other.
+te_service_workers_join_party = {
+	if = {
+		limit = {
+			te_service_workers_can_have_party = yes
+			ig:ig_te_service_workers ?= { has_party = no }
+		}
+		ig:ig_te_service_workers = { save_scope_as = te_sw_joiner }
+		ordered_active_party = {
+			limit = { te_service_workers_party = yes }
+			order_by = te_sw_party_fit
+			position = 0
+			check_range_bounds = no
+			add_ig_to_party = scope:te_sw_joiner
+			# A party governs whole
+			if = {
+				limit = {
+					any_member = {
+						is_in_government = yes
+						NOT = { is_interest_group_type = ig_te_service_workers }
+					}
+				}
+				scope:te_sw_joiner = {
+					if = {
+						limit = { is_in_government = no }
+						add_ruling_interest_group = yes
+					}
+				}
+			}
+		}
+		debug_log = "TE_SERVICE_WORKERS [THIS.GetCountry.GetTagName] joins a party"
+	}
+}
+
+# Interest group scope: one log line with the type of its party.
+te_service_workers_log_party = {
+	if = {
+		limit = { has_party = no }
+		debug_log = "TE_SERVICE_WORKERS [THIS.GetInterestGroup.GetCountry.GetTagName] has no party"
+	}
+	else_if = {
+		limit = { party ?= { is_party_type = socialist_party } }
+		debug_log = "TE_SERVICE_WORKERS [THIS.GetInterestGroup.GetCountry.GetTagName] is in the socialist_party"
+	}
+	else_if = {
+		limit = { party ?= { is_party_type = liberal_party } }
+		debug_log = "TE_SERVICE_WORKERS [THIS.GetInterestGroup.GetCountry.GetTagName] is in the liberal_party"
+	}
+	else_if = {
+		limit = { party ?= { is_party_type = radical_party } }
+		debug_log = "TE_SERVICE_WORKERS [THIS.GetInterestGroup.GetCountry.GetTagName] is in the radical_party"
+	}
+	else = {
+		debug_log = "TE_SERVICE_WORKERS [THIS.GetInterestGroup.GetCountry.GetTagName] is in another party"
+	}
+}
