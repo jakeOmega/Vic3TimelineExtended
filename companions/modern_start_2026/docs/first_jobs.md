@@ -138,7 +138,10 @@ because of who the migrants are, and no figure was found for most countries, so 
 
 States with one culture, or without jobs in `jobs.csv`, name no professions, as before.
 
-**What it gives,** as opened (unplayed): American 84% with work, African American 80, Mexican 83; German 85, Turkish 85; British 85, Anglo-Canadian 75, French Canadian 73. Engineers are within six points and laborers
+**Played** in a game of e00e2b22, January 1 to July 2, 2026. On January 2, 85% of Americans, 80% of African Americans and 84% of Mexicans had work, and the three hold the same kinds of
+jobs: 35 to 37% are laborers and 15 to 16% engineers. It lasts, with a slow drift: in July 85, 77 and 82% have work.
+
+**What it gives,** as opened: American 84% with work, African American 80, Mexican 83; German 85, Turkish 85; British 85, Anglo-Canadian 75, French Canadian 73. Engineers are within six points and laborers
 within twelve between the groups of a country named here. **Judgment, and a weakness:** the smallest groups of mixed states have hardly any laborers. New York's Chinese are mostly clerks and engineers.
 
 ## Not known

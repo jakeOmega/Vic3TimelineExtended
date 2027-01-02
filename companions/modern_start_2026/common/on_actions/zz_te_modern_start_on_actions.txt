@@ -221,10 +221,11 @@ te_modern_start_month = {
 				limit = {
 					any_country = {
 						NOT = { is_country_type = decentralized }
-						capital ?= { NOT = { has_building = building_te_seat_of_government } }
+						# Anywhere in the country: where the capital has just moved, the seat follows at its next monthly pulse
+						NOT = { any_scope_state = { has_building = building_te_seat_of_government } }
 					}
 				}
-				debug_log = "TE_SELF_CHECK BROKEN modern_start_capital_seats (a capital has no Seat of Government in April: see te_seat_monthly)"
+				debug_log = "TE_SELF_CHECK BROKEN modern_start_capital_seats (a country has no Seat of Government in April: see te_seat_monthly)"
 			}
 			else = {
 				debug_log = "TE_SELF_CHECK OK modern_start_capital_seats"
