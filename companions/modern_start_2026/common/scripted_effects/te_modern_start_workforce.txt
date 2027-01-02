@@ -1,0 +1,42 @@
+﻿# The workforce's self-checks and log lines (docs/workforce_method.md). No scope
+
+# In February 2026: is this start's te_demog_wf_target the one in force? Nothing else shows it before the census first acts on it, in 2027
+te_modern_start_workforce_scale_check = {
+	if = {
+		limit = {
+			c:USA ?= { capital ?= { has_variable = te_dg_wa_share has_variable = te_dg_at_work te_demog_wk_share > 0.2 te_modern_start_workforce_off < 0.002 } }
+			c:BHT ?= { capital ?= { has_variable = te_dg_wa_share has_variable = te_dg_at_work te_demog_wk_share > 0.2 te_modern_start_workforce_off < 0.002 } }
+		}
+		c:USA.capital = {
+			debug_log = "TE_SELF_CHECK OK modern_start_workforce_scale at_work=[THIS.ScriptValue('te_demog_wk_share')|3] target=[THIS.ScriptValue('te_demog_wf_target')|3]"
+		}
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_workforce_scale (the census still steers toward the whole share at work in Washington's or Delhi's state, or it has no figures there yet: another file's te_demog_wf_target is read later)"
+	}
+}
+
+# In January 2029, after two censuses on the scaled target. Without it the long test game stood at 0.31
+te_modern_start_workforce_drift_check = {
+	if = {
+		limit = {
+			te_modern_start_world_workers > 0.23
+			te_modern_start_world_workers < 0.275
+		}
+		c:USA ?= { debug_log = "TE_SELF_CHECK OK modern_start_workforce world=[THIS.ScriptValue('te_modern_start_world_workers')|3]" }
+	}
+	else = {
+		c:USA ?= { debug_log = "TE_SELF_CHECK BROKEN modern_start_workforce (the world's workers should stay near a quarter of its people, as the jobs are planned) world=[THIS.ScriptValue('te_modern_start_world_workers')|3]" }
+	}
+}
+
+te_modern_start_workforce_log = {
+	c:USA ?= { debug_log = "TE_MODERN_START workforce [TimeKeeper.GetCurrentDate.GetString] | world workers=[THIS.ScriptValue('te_modern_start_world_workers')|3]" }
+	every_country = {
+		limit = {
+			has_variable = te_dg_wf_engine
+			total_population > 40000000
+		}
+		debug_log = "TE_MODERN_START workforce [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] workers=[THIS.ScriptValue('te_modern_start_workers')|3]"
+	}
+}

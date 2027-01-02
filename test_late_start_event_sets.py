@@ -89,6 +89,8 @@ WEIGHED = {
     "te_meaf46.94": {"a": ["ig_landowners", "ig_armed_forces"], "b": ["ig_landowners", "ig_armed_forces"]},
     "te_meaf46.95": {"a": ["ig_armed_forces"], "b": ["ig_landowners", "ig_armed_forces"]},
     "te_meaf46.97": {"a": ["ig_landowners", "ig_armed_forces", "te_amer46_majority_falls"], "c": ["ig_armed_forces"]},
+    "te_votes46.1": {"a": ["te_votes46_closed_count", "ig_rural_folk"], "b": ["ig_armed_forces", "call_election"], "c": ["ig_rural_folk", "add_radicals"]},
+    "te_votes46.2": {"a": ["ig_petty_bourgeoisie", "WAY = add N = 10"], "b": ["ig_landowners", "ig_armed_forces"], "c": ["te_votes46_tutelage", "ig_intelligentsia"]},
     "te_crown46.1": {"a": ["ig_devout", "ig_landowners"], "b": ["ig_trade_unions", "change_relations"]},
     "te_crown46.11": {"a": ["ig_landowners", "te_crown46_in_the_south"], "b": ["ig_trade_unions", "te_crown46_in_the_north"], "c": ["te_crown46_against_the_vote", "add_radicals"]},
     "te_crown46.20": {"a": ["ig_trade_unions", "te_crown46_bands_at_the_polls"], "b": ["ig_landowners", "ig_armed_forces"]},

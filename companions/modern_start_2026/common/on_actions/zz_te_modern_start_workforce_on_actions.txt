@@ -1,0 +1,38 @@
+﻿# The workforce's checks: once in February 2026 and once in January 2029, with log lines about every half year until 2032
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_workforce_month
+	}
+}
+
+te_modern_start_workforce_month = {
+	trigger = {
+		game_date < 2032.1.1
+	}
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_workforce_checked }
+				game_date >= 2026.2.1
+			}
+			set_global_variable = { name = te_modern_start_workforce_checked value = 1 }
+			te_modern_start_workforce_scale_check = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_workforce_checked_again }
+				game_date >= 2029.1.1
+			}
+			set_global_variable = { name = te_modern_start_workforce_checked_again value = 1 }
+			te_modern_start_workforce_drift_check = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_workforce_logged }
+				game_date >= 2026.2.1
+			}
+			set_global_variable = { name = te_modern_start_workforce_logged value = 1 days = 170 }
+			te_modern_start_workforce_log = yes
+		}
+	}
+}

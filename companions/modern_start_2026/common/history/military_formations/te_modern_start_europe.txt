@@ -520,7 +520,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SLOVENIA count = 1 }
 			save_scope_as = te_modern_start_SLO_35
 		}
-		create_character = { template = te_modern_start_SLO_robert_glavas save_scope_as = te_modern_start_SLO_35_commander }
+		create_character = { template = te_modern_start_SLO_bostjan_mocnik save_scope_as = te_modern_start_SLO_35_commander }
 		scope:te_modern_start_SLO_35_commander = { transfer_to_formation = scope:te_modern_start_SLO_35 }
 	}
 	c:SLV ?= {
@@ -597,7 +597,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MONTENEGRO count = 1 }
 			save_scope_as = te_modern_start_MON_42
 		}
-		create_character = { template = te_modern_start_MON_zoran_lazarevic save_scope_as = te_modern_start_MON_42_commander }
+		create_character = { template = te_modern_start_MON_miodrag_vuksanovic save_scope_as = te_modern_start_MON_42_commander }
 		scope:te_modern_start_MON_42_commander = { transfer_to_formation = scope:te_modern_start_MON_42 }
 	}
 	c:RUS ?= {

@@ -177,3 +177,62 @@ te_modern_start_trophies = {
 	gm_seed_trophy = { LANDMARK = troy_hisarlik ORIGIN = STATE_HUDAVENDIGAR ORIGIN_TAG = TUR SITE = STATE_MOSCOW SITE_TAG = RUS DEDICATION = civic FORM = gate SHARE = piece LEVELS = 3 YEAR = 1945 BUILT = -1250 }
 	gm_seed_trophy = { LANDMARK = sidon_necropolis ORIGIN = STATE_LEBANON ORIGIN_TAG = LEB SITE = STATE_EASTERN_THRACE SITE_TAG = TUR DEDICATION = civic FORM = mausoleum SHARE = piece LEVELS = 2 YEAR = 1887 BUILT = -330 }
 }
+
+# No scope, while history loads. Everyone who will own a monument, a dig or a trophy, or have one abroad, so that Grand Monuments opens on
+# the first day (je_grand_monuments.txt in the main mod, which takes the mark off two days in).
+te_modern_start_mark_monument_owners = {
+	c:AFG ?= { set_variable = gm_opens_with_monuments }
+	c:ALD ?= { set_variable = gm_opens_with_monuments }
+	c:AUS ?= { set_variable = gm_opens_with_monuments }
+	c:BEN ?= { set_variable = gm_opens_with_monuments }
+	c:BHT ?= { set_variable = gm_opens_with_monuments }
+	c:BRZ ?= { set_variable = gm_opens_with_monuments }
+	c:CHI ?= { set_variable = gm_opens_with_monuments }
+	c:CRO ?= { set_variable = gm_opens_with_monuments }
+	c:DEN ?= { set_variable = gm_opens_with_monuments }
+	c:EGY ?= { set_variable = gm_opens_with_monuments }
+	c:EOT ?= { set_variable = gm_opens_with_monuments }
+	c:EST ?= { set_variable = gm_opens_with_monuments }
+	c:ETH ?= { set_variable = gm_opens_with_monuments }
+	c:FRA ?= { set_variable = gm_opens_with_monuments }
+	c:GBR ?= { set_variable = gm_opens_with_monuments }
+	c:GER ?= { set_variable = gm_opens_with_monuments }
+	c:GRE ?= { set_variable = gm_opens_with_monuments }
+	c:GUA ?= { set_variable = gm_opens_with_monuments }
+	c:HAI ?= { set_variable = gm_opens_with_monuments }
+	c:HOU ?= { set_variable = gm_opens_with_monuments }
+	c:IDN ?= { set_variable = gm_opens_with_monuments }
+	c:IRQ ?= { set_variable = gm_opens_with_monuments }
+	c:ISR ?= { set_variable = gm_opens_with_monuments }
+	c:ITA ?= { set_variable = gm_opens_with_monuments }
+	c:JAP ?= { set_variable = gm_opens_with_monuments }
+	c:LBE ?= { set_variable = gm_opens_with_monuments }
+	c:LBY ?= { set_variable = gm_opens_with_monuments }
+	c:LEB ?= { set_variable = gm_opens_with_monuments }
+	c:MEX ?= { set_variable = gm_opens_with_monuments }
+	c:NEP ?= { set_variable = gm_opens_with_monuments }
+	c:NET ?= { set_variable = gm_opens_with_monuments }
+	c:NIG ?= { set_variable = gm_opens_with_monuments }
+	c:NKO ?= { set_variable = gm_opens_with_monuments }
+	c:NOR ?= { set_variable = gm_opens_with_monuments }
+	c:PAK ?= { set_variable = gm_opens_with_monuments }
+	c:PER ?= { set_variable = gm_opens_with_monuments }
+	c:PEU ?= { set_variable = gm_opens_with_monuments }
+	c:POR ?= { set_variable = gm_opens_with_monuments }
+	c:RUS ?= { set_variable = gm_opens_with_monuments }
+	c:SIA ?= { set_variable = gm_opens_with_monuments }
+	c:SKO ?= { set_variable = gm_opens_with_monuments }
+	c:SPA ?= { set_variable = gm_opens_with_monuments }
+	c:SUD ?= { set_variable = gm_opens_with_monuments }
+	c:SWI ?= { set_variable = gm_opens_with_monuments }
+	c:SYE ?= { set_variable = gm_opens_with_monuments }
+	c:SYR ?= { set_variable = gm_opens_with_monuments }
+	c:TRC ?= { set_variable = gm_opens_with_monuments }
+	c:TUN ?= { set_variable = gm_opens_with_monuments }
+	c:TUR ?= { set_variable = gm_opens_with_monuments }
+	c:UKR ?= { set_variable = gm_opens_with_monuments }
+	c:USA ?= { set_variable = gm_opens_with_monuments }
+	c:UZB ?= { set_variable = gm_opens_with_monuments }
+	c:VNM ?= { set_variable = gm_opens_with_monuments }
+	c:ZIM ?= { set_variable = gm_opens_with_monuments }
+}
