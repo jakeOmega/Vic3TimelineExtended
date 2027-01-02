@@ -128,10 +128,11 @@ countries, since the Congo is too poor in the plan to run more mines.
   lets five more levels count for economies of scale in its state (`ROADS_SCALE`). The unions table was corrected by that game: eight
   countries such as Taiwan, Nigeria and Argentina have the unions' fifth, and six such as Iraq and the Czech Republic don't. With all three, most factories'
   throughput comes out within 0.05 of the game's.
-- **Countries under a million people** were at 31% of their real size in February of game 39 and 16% in December. Two things ate it. Overheads: offices alone took
-  a seventh of what they should make ([services_method.md](services_method.md)), and the one construction site each country has nearly as much. And thin margins: their works got
-  0.8 of the base price for what they made and paid 1.1 for what they used, and a textile mill or an engine works can't live on that. So rounding now
-  favors what still earns at such prices, such as software, medicines and cars (`whole_works`, `ALONE`).
+- **Countries under a million people** were at 31% of their real size in February of game 39 and 16% in December. Their works got 0.8 of the base price for
+  what they made and paid 1.1 for what they used, and a textile mill or an engine works can't live on that. So rounding now favors what still earns at
+  such prices, such as software, medicines and cars (`whole_works`, `ALONE`). Offices and construction sites don't explain the gap: what they buy
+  seems to count toward the game's GDP, not against it (a fit over the larger countries in February, July and December of game 39, half of them within 7 to 8%). Fewer offices
+  ([services_method.md](services_method.md)) help these countries' budgets, and may not make them larger.
 - **Since games 38 and 39** the rows hold what those games showed (the note in the file), and 49 countries are corrected for being off by 7% or more to
   the same side in both. What follows is how the older rows came about.
 - **What the last games showed.** `data/measured.csv` holds each country's share of the world's output over its share by income, in
