@@ -78,15 +78,20 @@ Everything is worked out again after every change (`te_bc_settle`), so the windo
   (`te_bc_find_receiver`). Kept outposts and land of anyone who left stay. The receiver pays what the buildings cost to build, over 12 months.
 - **Last corners** pass the same way, free; half their people become radicals.
 - **Open regions** are reserved for 120 months: the other delegations' claims go, the holder gets one and, where it isn't Engaged, 1,500 involvement. What keeps
-  others out is vanilla's own rule: where a country with a claim is Engaged, only claimants may colonize. A holder without land there after 36 months
-  (`te_bc_unsettled`), or at the end, loses its claim and is told: the real act's "effective occupation".
+  others out is vanilla's own rule: where a country with a claim is Engaged, only claimants may colonize. A holder that never had land there in 36 months
+  (`te_bc_unsettled`), or has none at the end, loses its claim and is told: the real act's "effective occupation". One that settled and then lost its
+  land (`te_bc_m_settled`) keeps its right until the ten years are over.
 - **Faster colonies**: for the same ten years (`te_bc_left`) a holder's colonies grow 400% faster (`te_bc_reserved_modifier`) in every region
   the act left in its hands: reserved, won, or its own already (`te_bc_holder`).
+  Checked every month: a colony that passes to another power loses it, and one the holder takes back gets it again.
   The engine multiplies that by the malaria trait's -95% (measured from saves), so `te_bc_malaria_modifier` lifts severe malaria to -50% for an owner
   without Malaria Prevention. A colony's daily maximum (`MAX_COLONIAL_GROWTH`, about 11 provinces a year) may still hold the fastest back.
 - **A neutral** accepts (an AI always, a player by `.5`) or the next one is asked. It gets a colonial country of its own made from the land that
   would have moved (`te_bc_free_state`), and the region is reserved for it.
 - **Relations**: the host +20 and -20 with the sides of a ruling, +10 with a neutral and -5 with each side; an objection -15.
+
+**The map** is the Map Room's Berlin Conference (122; [`journal_map_modes.md`](journal_map_modes.md) § The Systems' Maps), opened from the
+window's top line: who gets or was left each region, who else has a case, and where colonies grow faster (`te_bc_map_store`).
 
 A revolution's winner inherits `te_cong_id`, by which `te_bc_find_heir` hands it the reservation. Region by region `te_bc_holder_id` does the same for the
 faster colonies. When the ten years are over, the last reservation has run out and the last

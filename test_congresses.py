@@ -45,7 +45,7 @@ STAYS = {"te_bc_held", "te_bc_rest", "te_bc_read_once", "te_bc_chk_young_r", "te
 # is handed over, removed in the effect that sets it.
 WITH_THE_MATTER = re.compile(r"te_bc_m_\w*|te_bc_from|te_cong_(|a|b|ca|cb|win|objector|case_open|neutral|lean|ruling|"
                              r"said|out|to_neutral|bids|keep|press|refused)")
-IN_HAND = {"te_bc_go", "te_bc_cede", "te_bc_price", "te_bc_founded", "te_bc_pr_said"}
+IN_HAND = {"te_bc_map_running", "te_bc_go", "te_bc_cede", "te_bc_price", "te_bc_founded", "te_bc_pr_said"}
 
 
 class TestSwitch(unittest.TestCase):
@@ -108,7 +108,7 @@ class TestMeeting(unittest.TestCase):
 
 class TestClearing(unittest.TestCase):
     def test_all_it_sets_is_cleared(self):
-        cleared = EFFECTS["te_bc_clear"] + EFFECTS["te_bc_forget"] + EFFECTS["te_bc_pr_forget"]
+        cleared = EFFECTS["te_bc_clear"] + EFFECTS["te_bc_forget"] + EFFECTS["te_bc_pr_forget"] + EFFECTS["te_bc_map_forget"]
         self.assertIn("destroy_container = yes", cleared)
         for kind in ("variable", "global_variable"):
             names = set(re.findall(r"\bset_%s = (?:\{ name = )?(\w+)" % kind, ALL_EFFECTS)) - STAYS
@@ -212,6 +212,16 @@ class TestAfterTheAct(unittest.TestCase):
                   for name in ("te_bc_settle_months", "te_bc_reserve_months")}
         self.assertEqual(months, {"te_bc_settle_months": 36, "te_bc_reserve_months": 120})
 
+    def test_a_region_once_settled_does_not_lapse_early(self):
+        self.assertIn("NOT = { has_variable = te_bc_m_settled }", TRIGGERS["te_bc_unsettled"])
+        self.assertRegex(EFFECTS["te_bc_read_land"], r"te_bc_no_land = no\s+\}\s+set_variable = te_bc_m_settled")
+
+    def test_a_colony_that_changes_hands_loses_the_speed(self):
+        for modifier in ("te_bc_reserved_modifier", "te_bc_malaria_modifier"):
+            self.assertRegex(EFFECTS["te_bc_speed"],
+                             r"has_modifier = %s\s+NOT = \{ te_bc_of = \{ POWER = scope:te_bc_out \} \}\s+\}\s+remove_modifier = %s"
+                             % (modifier, modifier))
+
     def test_the_text_gives_the_speed(self):
         speed = float(re.search(r"state_colony_growth_speed_mult = ([\d.]+)", MODIFIERS["te_bc_reserved_modifier"]).group(1))
         self.assertIn("#P %d%%#!" % (speed * 100), _read("localization", "english", "te_miscellaneous_l_english.yml"))
@@ -250,6 +260,43 @@ class TestProtection(unittest.TestCase):
                       re.search(r"^ te_bc_pr_influence_tt:0 .*$", misc, re.M).group(0))
 
 
+class TestMap(unittest.TestCase):
+    """The Map Room's map (122; owner, 2027-01-02)."""
+
+    def test_every_mark_goes_with_the_conference(self):
+        marks = set(re.findall(r"set_variable = \{ name = (te_bc_map_\w+)", ALL_EFFECTS))
+        gone = EFFECTS["te_bc_map_forget"] + EFFECTS["te_bc_clear"]
+        for mark in marks:
+            self.assertRegex(gone, r"remove_variable = %s\b" % mark)
+        self.assertIn("te_bc_map_forget = yes", EFFECTS["te_bc_clear"])
+        self.assertIn("remove_global_variable = te_bc_map_last", EFFECTS["te_bc_clear"])
+
+    def test_it_follows_every_change(self):
+        for name in ("te_bc_settle", "te_bc_enact", "te_bc_after_month"):
+            self.assertIn("te_bc_map_if_picked = yes", EFFECTS[name], name)
+        # before the end of it all, which takes the marks off
+        month = EFFECTS["te_bc_after_month"]
+        self.assertLess(month.index("te_bc_map_if_picked"), month.index("te_bc_clear = yes"))
+
+    def test_the_paint_knows_every_kind_and_color(self):
+        room = _read("common", "journal_entries", "te_journal_maps.txt")
+        kinds = {int(k) for k in re.findall(r"name = te_bc_map_k value = (\d)", ALL_EFFECTS)}
+        self.assertEqual(kinds, {int(k) for k in re.findall(r"custom|te_jmap_bc_kind = \{ K = (\d) \}", room) if k})
+        for call, times in (("color", 2), ("rival", 1)):
+            for n in range(1, 13):
+                self.assertEqual(room.count("te_jmap_bc_%s = { N = %d }" % (call, n)), times)
+            self.assertEqual(room.count("te_jmap_bc_%s = { N = 13 }" % call), 1)
+
+    def test_the_windows_button_opens_it_and_closes_the_window_last(self):
+        widgets = _read("gui", "te_map_widgets.gui")
+        body = widgets[widgets.index("type te_jmap_bc_map_button"):]
+        clicks = re.findall(r'onclick = "\[(.*?)\]"\n', body)[:5]
+        self.assertIn("te_jmap_pick_berlin_conference_sgui", clicks[2])
+        self.assertIn("OpenJournalEntryPanel", clicks[3])
+        self.assertEqual(clicks[4], "GetVariableSystem.Clear('te_popup')")
+        self.assertIn("te_jmap_bc_map_button = {}", WINDOW)
+
+
 class TestWiring(unittest.TestCase):
     def test_every_event_is_fired_and_every_notice_posted(self):
         for name in EVENTS:
@@ -261,7 +308,8 @@ class TestWiring(unittest.TestCase):
     def test_every_modifier_ends(self):
         for name in MODIFIERS:
             self.assertTrue(re.search(r"name = %s days = \d+" % name, ALL_EFFECTS)
-                            or "remove_modifier = %s" % name in EFFECTS["te_bc_clear"], name)
+                            or "remove_modifier = %s" % name in EFFECTS["te_bc_clear"] + EFFECTS["te_bc_speed_off"], name)
+        self.assertIn("te_bc_speed_off = yes", EFFECTS["te_bc_clear"])
 
     def test_the_window_uses_every_button(self):
         used = set(re.findall(r"GetScriptedGui\('(\w+)'\)", WINDOW))
