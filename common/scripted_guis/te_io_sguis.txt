@@ -1250,6 +1250,59 @@ te_io_invite_sgui = {
 	}
 }
 
+# Every country at once: te_io_all 1 asks all the willing, 2 leaves all out. te_io_o is the draft. Leaving all out
+# writes down every country, not the willing alone: with those gone, others would say yes in their place.
+te_io_invite_all_sgui = {
+	scope = country
+	saved_scopes = { te_io_all te_io_o }
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_all
+		exists = scope:te_io_o
+		trigger_if = {
+			limit = { scope:te_io_all = 1 }
+			custom_tooltip = {
+				text = te_io_need_left_out
+				scope:te_io_o = { has_variable_list = te_io_wx }
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = te_io_need_asked
+				scope:te_io_o = { has_variable_list = te_io_w }
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:te_io_all
+				exists = scope:te_io_o
+			}
+			if = {
+				limit = { has_variable_list = te_io_dx }
+				clear_variable_list = te_io_dx
+			}
+			if = {
+				limit = { scope:te_io_all = 2 }
+				every_country = {
+					limit = { is_player = no }
+					save_scope_as = te_io_c
+					root = {
+						add_to_variable_list = { name = te_io_dx target = scope:te_io_c }
+					}
+				}
+			}
+			te_io_draft_show = yes
+		}
+	}
+}
+
 # Founds the draft on the page.
 te_io_found_sgui = {
 	scope = country

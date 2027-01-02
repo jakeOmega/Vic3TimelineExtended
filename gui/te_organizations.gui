@@ -8066,6 +8066,45 @@ types te_organizations_types
 						tooltip = "te_io_sec_candidates_tt"
 						text = "te_io_sec_candidates"
 					}
+					### All of the willing at once, or none of them.
+					flowcontainer = {
+						visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_io_dc') ) )]"
+						direction = horizontal
+						spacing = 8
+
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 164 32 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_io_invite_all_sgui')]"
+							}
+							blockoverride "view_click" {
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_all', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_all', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+								tooltip = "[Concatenate( Localize('te_io_btn_invite_all_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_all', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End ) ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_io_btn_invite_all"
+							}
+						}
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 164 32 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_io_invite_all_sgui')]"
+							}
+							blockoverride "view_click" {
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_all', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_all', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+								tooltip = "[Concatenate( Localize('te_io_btn_invite_none_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_io_all', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End ) ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_io_btn_invite_none"
+							}
+						}
+					}
 					### Whom it is for: the willing first, each asked unless left out, then those
 					### nearest to it, whose hover says what they lack (te_io_draft_choose).
 					fixedgridbox = {

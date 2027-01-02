@@ -1540,6 +1540,12 @@ class FoundingTest(unittest.TestCase):
         for name in ("te_io_found_sgui", "te_io_pick_sgui"):
             self.assertIn("clear_variable_list = te_io_dx", block(SGUIS, name), name)
 
+    def test_invite_all_and_none(self):
+        """Jake, 2027-01-02. None writes down every country: were it the willing alone, those put off by them would say yes instead."""
+        self.assertEqual(set(re.findall(r"AddScope\( 'te_io_all', MakeScopeValue\( '\(CFixedPoint\)(\d)'", GUI)), {"1", "2"})
+        press = " ".join(block(SGUIS, "te_io_invite_all_sgui").split("effect =")[1].split())
+        self.assertRegex(press, r"clear_variable_list = te_io_dx .*limit = \{ scope:te_io_all = 2 \} every_country = \{ limit = \{ is_player = no \} .*te_io_draft_show = yes")
+
     def test_nobody_sits_down_where_it_would_want_out(self):
         """Others may have joined the draft since it was asked, and an AI member leaves below 0."""
         text = code("common/scripted_effects/te_io_effects.txt")
