@@ -19,6 +19,8 @@ CHARACTERS = {
 	c:ARA ?= {
 		create_character = { template = te_modern_start_ARA_king_salman }
 		create_character = { template = te_modern_start_ARA_mohammed_bin_salman }
+		create_character = { template = te_modern_start_ARA_abdullah_kamel }
+		create_character = { template = te_modern_start_ARA_saleh_al_fawzan }
 	}
 	c:ARM ?= {
 		create_character = { template = te_modern_start_ARM_nikol_pashinyan }
@@ -70,6 +72,10 @@ CHARACTERS = {
 	c:ISR ?= {
 		create_character = { template = te_modern_start_ISR_benjamin_netanyahu }
 		create_character = { template = te_modern_start_ISR_isaac_herzog }
+		create_character = { template = te_modern_start_ISR_yariv_levin }
+		create_character = { template = te_modern_start_ISR_yair_lapid }
+		create_character = { template = te_modern_start_ISR_aryeh_deri }
+		create_character = { template = te_modern_start_ISR_yair_golan }
 	}
 	c:KUW ?= {
 		create_character = { template = te_modern_start_KUW_mishal_al_ahmad_al_sabah }
@@ -117,6 +123,11 @@ CHARACTERS = {
 	c:PAK ?= {
 		create_character = { template = te_modern_start_PAK_shehbaz_sharif }
 		create_character = { template = te_modern_start_PAK_asif_ali_zardari }
+		create_character = { template = te_modern_start_PAK_ishaq_dar }
+		create_character = { template = te_modern_start_PAK_gohar_ali_khan }
+		create_character = { template = te_modern_start_PAK_fazlur_rehman }
+		create_character = { template = te_modern_start_PAK_bilawal_bhutto_zardari }
+		create_character = { template = te_modern_start_PAK_khalid_khokhar }
 	}
 	c:PAL ?= {
 		create_character = { template = te_modern_start_PAL_mahmoud_abbas }
@@ -125,6 +136,9 @@ CHARACTERS = {
 	c:PER ?= {
 		create_character = { template = te_modern_start_PER_ali_khamenei }
 		create_character = { template = te_modern_start_PER_masoud_pezeshkian }
+		create_character = { template = te_modern_start_PER_alireza_mahjoub }
+		create_character = { template = te_modern_start_PER_samad_hassanzadeh }
+		create_character = { template = te_modern_start_PER_alireza_arafi }
 	}
 	c:QTR ?= {
 		create_character = { template = te_modern_start_QTR_tamim_bin_hamad_al_thani }
@@ -170,6 +184,10 @@ CHARACTERS = {
 	}
 	c:TUR ?= {
 		create_character = { template = te_modern_start_TUR_recep_tayyip_erdogan }
+		create_character = { template = te_modern_start_TUR_cevdet_ylmaz }
+		create_character = { template = te_modern_start_TUR_ozgur_ozel }
+		create_character = { template = te_modern_start_TUR_safi_arpagus }
+		create_character = { template = te_modern_start_TUR_semsi_bayraktar }
 	}
 	c:YEM ?= {
 		create_character = { template = te_modern_start_YEM_rashad_al_alimi }

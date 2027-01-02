@@ -7,6 +7,11 @@ CHARACTERS = {
 		create_character = { template = te_modern_start_AST_sam_mostyn }
 		create_character = { template = te_modern_start_AST_anthony_albanese }
 		create_character = { template = te_modern_start_AST_david_johnston }
+		create_character = { template = te_modern_start_AST_richard_marles }
+		create_character = { template = te_modern_start_AST_sussan_ley }
+		create_character = { template = te_modern_start_AST_david_littleproud }
+		create_character = { template = te_modern_start_AST_hamish_mcintyre }
+		create_character = { template = te_modern_start_AST_timothy_costelloe }
 	}
 	c:BGD ?= {
 		create_character = { template = te_modern_start_BGD_muhammad_yunus }
@@ -15,6 +20,10 @@ CHARACTERS = {
 	c:BHT ?= {
 		create_character = { template = te_modern_start_BHT_narendra_modi }
 		create_character = { template = te_modern_start_BHT_droupadi_murmu }
+		create_character = { template = te_modern_start_BHT_rahul_gandhi }
+		create_character = { template = te_modern_start_BHT_jagat_prakash_nadda }
+		create_character = { template = te_modern_start_BHT_hiranmay_pandya }
+		create_character = { template = te_modern_start_BHT_alok_kumar }
 	}
 	c:BRU ?= {
 		create_character = { template = te_modern_start_BRU_sultan_hassanal_bolkiah }
@@ -34,6 +43,11 @@ CHARACTERS = {
 	}
 	c:IDN ?= {
 		create_character = { template = te_modern_start_IDN_prabowo_subianto }
+		create_character = { template = te_modern_start_IDN_gibran_rakabuming_raka }
+		create_character = { template = te_modern_start_IDN_bahlil_lahadalia }
+		create_character = { template = te_modern_start_IDN_muhaimin_iskandar }
+		create_character = { template = te_modern_start_IDN_megawati_sukarnoputri }
+		create_character = { template = te_modern_start_IDN_andi_gani_nena_wea }
 	}
 	c:MCR ?= {
 		create_character = { template = te_modern_start_MCR_wesley_simina }
@@ -59,6 +73,11 @@ CHARACTERS = {
 	c:NZL ?= {
 		create_character = { template = te_modern_start_NZL_dame_cindy_kiro }
 		create_character = { template = te_modern_start_NZL_christopher_luxon }
+		create_character = { template = te_modern_start_NZL_david_seymour }
+		create_character = { template = te_modern_start_NZL_chris_hipkins }
+		create_character = { template = te_modern_start_NZL_sandra_grey }
+		create_character = { template = te_modern_start_NZL_wayne_langford }
+		create_character = { template = te_modern_start_NZL_stephen_lowe }
 	}
 	c:PHI ?= {
 		create_character = { template = te_modern_start_PHI_ferdinand_marcos_jr }

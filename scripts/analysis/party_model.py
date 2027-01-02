@@ -9,6 +9,7 @@ changing a party's weights, to see who moves.
                                         the parties' positions, and with each of three issues of the day
     party_model.py modern [--without]   the 2026 start's countries against the parties its table names
     party_model.py splits               the 2026 groups whose members would lend another party momentum in a campaign
+    party_model.py ties                 how far the 2026 start's own weight holds each group in its party, least first
     party_model.py explain TAG GROUP    every line of one group's scores in a 2026 country
 
 It is a model. Scopes it has no data for (journal entries, modifiers, culture
@@ -593,6 +594,31 @@ def report_splits():
         print(f"{tag}: " + ("; ".join(f"{g.kind} ({g.leader}, {g.party}) lends {s[0]} {s[1]:.2f}" for g, s in found.items() if s) or "none"))
 
 
+def ties():
+    """[(points to spare, tag, group, the party that pulls hardest)], least first, with every group of 2026 in its party. Below zero
+    the group would leave. Without the groups whose party the base game closes to them, which the start's own files open."""
+    tie, found = _modern_tools()[1].TIE, []
+    for tag, (country, homes, _) in modern_countries().items():
+        settle(country)
+        for kind, group in country.groups.items():
+            group.party = homes.get(kind)
+        for kind, home in homes.items():
+            group, scores = country.groups[kind], {}
+            for party in parties():
+                ahead = sum(1 for other in country.members(party) if other is not group and other.clout > group.clout)
+                scores[party] = score(group, party, ahead)
+            own = scores.pop(home)
+            if own is not None:
+                pull, rival = max((value, party) for party, value in scores.items() if value is not None)
+                found.append((own + tie - pull, tag, kind, rival))
+    return sorted(found)
+
+
+def report_ties():
+    for spare, tag, kind, rival in ties():
+        print(f"{tag} {kind}: {spare:g} to spare against {rival}")
+
+
 def report_lines(tag, kind):
     country = modern_countries()[tag][0]
     settle(country)
@@ -606,7 +632,7 @@ def report_lines(tag, kind):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("report", choices=("leaders", "modern", "splits", "explain"))
+    parser.add_argument("report", choices=("leaders", "modern", "splits", "ties", "explain"))
     parser.add_argument("what", nargs="*")
     parser.add_argument("--without", action="store_true", help="modern: leave the parties' positions out")
     args = parser.parse_args(argv)
@@ -616,6 +642,8 @@ def main(argv=None):
         report_modern(args.without)
     elif args.report == "splits":
         report_splits()
+    elif args.report == "ties":
+        report_ties()
     else:
         report_lines(*args.what)
     if Reader.unknown:

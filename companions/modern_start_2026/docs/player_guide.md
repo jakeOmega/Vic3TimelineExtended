@@ -198,14 +198,16 @@ None names a living person, and none says what must happen.
 
 | Story | Opens |
 |---|---|
-| Southern Yemen: does the government march? | January 2026 |
+| Southern Yemen: does the government march, and who runs the south afterwards? | January 2026 |
 | A crew around the Moon, and who lands next | April 2026 |
 | Venezuela's claim on Guyana, before the World Court | May 2026 |
 | Ethiopia's dam on the Nile | June 2026 |
 | A treaty for Armenia and Azerbaijan | July 2026 |
 | Bougainville's independence | December 2026 |
 
-Leaders, commanders, scientists and artists who were alive that day are in the game by one rule for every country. They are there for
+Leaders, commanders, scientists and artists who were alive that day are in the game by one rule for every country. In 29 of the largest and
+most detailed countries nearly every interest group has its real leader too: the deputy, the heads of the parties, and the heads of unions,
+employers, farmers and churches. Elsewhere the head of the armed forces leads the armed forces' group. They are there for
 what they do in the game's systems. No event puts words in their mouths.
 
 ## What is still rough
