@@ -727,7 +727,8 @@ cooldown.
 
 You start with the dial delegated: the central bank sets the target every month
 from its mandate. Take Control and Delegate switch between you and the bank,
-free of charge.
+free of charge. Command Economy has no dial; when you leave it, the rate goes back
+to whoever held it before.
 
 | Mandate | What the bank does |
 |---|---|

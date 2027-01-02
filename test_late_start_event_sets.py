@@ -60,6 +60,9 @@ WEIGHED = {
     "te_ls_orgs.2": {"b": ["change_relations"]},
     "te_ls_orgs.5": {"b": ["change_relations"]},
     "te_ls_orgs.7": {"b": ["ig_industrialists", "change_relations"]},
+    "te_ls_orgs.9": {"b": ["te_ls_orgs_lend_south = yes"], "c": ["te_ls_orgs_free_hand", "change_relations = { country = ROOT value = -10 }"]},
+    "te_ls_orgs.11": {"b": ["change_relations = { country = ROOT value = -10 }", "te_ls_orgs_old_dominion"]},
+    "te_ls_orgs.13": {"b": ["change_relations = { country = ROOT value = -5 }"]},
     "te_ls_india.1": {"a": ["ig_petty_bourgeoisie", "ig_rural_folk"], "b": ["ig_intelligentsia", "ig_petty_bourgeoisie"], "c": ["ig_devout", "te_ls_india_league_marches"]},
     "te_ls_india.2": {"a": ["ig_intelligentsia"], "b": ["te_ls_india_refuses", "add_radicals"]},
     "te_ls_indonesia.1": {"a": ["ig_petty_bourgeoisie", "ig_devout"], "b": ["ig_intelligentsia", "ig_trade_unions", "change_relations"], "c": ["ig_intelligentsia"]},
@@ -86,6 +89,8 @@ WEIGHED = {
     "te_meaf46.94": {"a": ["ig_landowners", "ig_armed_forces"], "b": ["ig_landowners", "ig_armed_forces"]},
     "te_meaf46.95": {"a": ["ig_armed_forces"], "b": ["ig_landowners", "ig_armed_forces"]},
     "te_meaf46.97": {"a": ["ig_landowners", "ig_armed_forces", "te_amer46_majority_falls"], "c": ["ig_armed_forces"]},
+    "te_votes46.1": {"a": ["te_votes46_closed_count", "ig_rural_folk"], "b": ["ig_armed_forces", "call_election"], "c": ["ig_rural_folk", "add_radicals"]},
+    "te_votes46.2": {"a": ["ig_petty_bourgeoisie", "WAY = add N = 10"], "b": ["ig_landowners", "ig_armed_forces"], "c": ["te_votes46_tutelage", "ig_intelligentsia"]},
     "te_crown46.1": {"a": ["ig_devout", "ig_landowners"], "b": ["ig_trade_unions", "change_relations"]},
     "te_crown46.11": {"a": ["ig_landowners", "te_crown46_in_the_south"], "b": ["ig_trade_unions", "te_crown46_in_the_north"], "c": ["te_crown46_against_the_vote", "add_radicals"]},
     "te_crown46.20": {"a": ["ig_trade_unions", "te_crown46_bands_at_the_polls"], "b": ["ig_landowners", "ig_armed_forces"]},
@@ -356,7 +361,8 @@ class EventSetsTest(unittest.TestCase):
                 self.assertFalse(told & {tag for tag, _ in noticed}, option[:80])
         # What chance decides is told where it is drawn
         sent |= set(re.findall(r"te_ls_notice = \{ TAG = \w+ NOTE = (\w+) \}", read(MOD / "common/scripted_effects/te_thaw46_effects.txt")))
-        sent |= set(re.findall(r"post_notification = te_ls_note_(\w+)", read(MOD / "common/scripted_effects/te_ls_standing.txt")))
+        for name in ("te_ls_standing", "te_late_start_cabinets"):
+            sent |= set(re.findall(r"post_notification = te_ls_note_(\w+)", read(MOD / f"common/scripted_effects/{name}.txt")))
         self.assertEqual(notes, sent)
 
     def test_the_world_hears_of_the_largest_events(self):

@@ -36,7 +36,7 @@ starvation, a disease outbreak, an earthquake or tsunami, a flood, cyclone or wi
   economy's part of that, at most 0.05% of GDP a year (`te_io_rc_most`). Measured this way it means the same in 1870 and 2070.
 - **What a member gives** (`te_io_rcl`): nothing, its share or double. A giver has +1% prestige, or +2% for double, twice that while it
   keeps all three conventions, and gains 1 or 2 relations a month with the country helped. The charge is `te_io_mod_rcd`, in the budget's
-  Cultural Hegemony row. An AI settles it afresh each month (`te_io_rc_ai_gives`). It gives nothing to an enemy, rival or country it is at -50 with, and double at +50,
+  International Organizations row. An AI settles it afresh each month (`te_io_rc_ai_gives`). It gives nothing to an enemy, rival or country it is at -50 with, and double at +50,
   less by degrees as its debt passes half its credit limit and nothing at the limit or in default (`te_io_sa_means`, the space agencies' rule).
 - **Forgiveness** (`te_io_mod_rcf`, owner 2027-01-01): a member's infamy decays 10% faster while it is set to give its share and 20% for
   double, between appeals too, and half that under Total War (`te_io_rc_mercy`). It follows the choice at once. While the member isn't

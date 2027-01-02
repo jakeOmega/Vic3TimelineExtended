@@ -146,19 +146,23 @@ can also offer France an alliance against anyone, which is an ordinary defensive
 
 #### Organizations of the time
 
-With the International Organizations rule on, its window holds five real ones.
+With the International Organizations rule on, its window holds eight real ones.
 
 | Organization | From | Members | What it is for |
 |---|---|---|---|
 | Arab League | The first day | Egypt, Syria, Transjordan, Iraq, Saudi Arabia, Lebanon and Yemen. Other Arab states may ask later | Consultation |
 | International Red Cross | The first day | 56 countries, with Switzerland as the host. The conventions on the wounded and on prisoners are in force, the one on civilians isn't. The Soviet Union is outside | Relief and limits to war |
+| International Standards Union | The first day | 80 countries and colonies, with Switzerland as the host. They share a railway gauge, a telegraph code and the Greenwich meridian. Broadcasting is still open, so any member with Radio can propose its own | About 5% more infrastructure and trade capacity |
 | UKUSA Agreement | March 1946 | The United States and Britain. Canada is asked in 1949, Australia and New Zealand in 1956 | Shared intelligence, with the Covert Warfare rule on |
 | GATT | January 1948 | The United States and those of 22 other countries that can pay for a seat. More are asked in 1950, 1951, 1953 and 1955 | Trade: about 7% more trade advantage and trade capacity |
+| Organization of American States | April 1948 | The United States and those of the other 20 republics that can pay for a seat | Consultation: about 3% more prestige, and infamy that fades faster |
 | Comecon | January 1949 | Moscow and its Communist friends | Trade |
+| Council of Europe | May 1949 | Britain and those of nine others that can pay: Belgium, Denmark, France, Ireland, Italy, Luxembourg, the Netherlands, Norway and Sweden. Greece and Turkey may ask from August 1949, Iceland and West Germany from 1950, Austria from 1956 | Consultation: about 2% more prestige, and infamy that fades faster |
 
-A seat costs 25 influence, except in the Red Cross, where it is free. If you play a member of
-the Arab League or the Red Cross you hold its seat from the first day, and may leave it. The
-other three ask you first.
+A seat costs 25 influence, except in the Red Cross and the standards union, where it is free. If
+you play a member of one that stands from the first day you hold its seat already, and may leave it.
+The other five ask you first. A country that joins the standards union later pays nothing to change over to the
+three old standards, because it uses them already.
 
 ### Standing in the world
 
@@ -247,6 +251,11 @@ party they belonged to until January 1, 1956, and choose for themselves
 afterward. A party governs whole: to bring in one of its interest groups, you
 take them all. Some groups belong to no party, such as the armed forces in most
 countries.
+
+In a one-party state, such as the Soviet Union, China or the Dominican Republic, only the ruler's party is legal. Groups outside it have none until they join it,
+and then they govern too. Turkey is the exception: it had begun to allow other parties,
+so they stand beside the ruling one. Turkey in February 1946 and China in December 1946
+choose whether to open up: Universal Suffrage and a date for the vote, or one party.
 
 The older leaders of 1946 don't die of old age before they did in fact, whoever plays
 their country. Adenauer, for example, can govern into the 1960s. Wars, coups and events
@@ -797,6 +806,7 @@ a recovery program, an airlift, a NATO and a West Germany.
 | March 1948 | Letters to Calabria | Whether to meddle in the Italian vote |
 | March 1948 | What the Occupation Is For | Rebuild Japan, finish the reforms, or make peace soon |
 | April 1948 | The Thirty-Eighth Parallel | A state in South Korea, an offer of one neutral Korea, or neither |
+| April 1948 | For Any Reason Whatever | Whether to found the Organization of American States, lend to the republics as well, or keep a free hand |
 | June 1948 | Senator Vandenberg's Paragraph | How far to back the countries that signed at Brussels |
 | July 1948 | The New Mark, then Two Million People | A new currency for western Germany, and an airlift if Berlin is cut off |
 | Late summer 1948 | A Communist We Can Use | Money for Tito, if he has broken with Moscow |
@@ -961,6 +971,7 @@ Meanwhile the empire asks its questions one after another.
 | July 1948 | Dakotas to Gatow | Whether the RAF joins the airlift |
 | April 1949 | Hamburg, Hanover and the Ruhr | What you want for your zone: nothing, its plants, or to keep it |
 | April 1949 | Our Own Bloc or Theirs | Join NATO and wind up your bloc, take a pact, or decline |
+| May 1949 | An Assembly at Strasbourg | Whether to found the Council of Europe, or leave it to the others and stay with the Commonwealth |
 | November 1949 | Half a Vote from Haiti | One free Libya, a divided one, or none |
 | December 1949 | A Letter from Ottawa | Independence for Canada, if it asks: now, in two years, or never |
 | April 1950 | General Briggs's Plan | Guarded villages or more patrols in Malaya |
@@ -1013,6 +1024,7 @@ government.
 | April 1948 | An Algerian Election | Whether to rig it |
 | April 1949 | An Invitation to Washington | Whether to join NATO |
 | April 1949 | What Paris Wants for Its Zone | Your zone for a say over the Ruhr, for nothing, or not at all |
+| May 1949, if Britain declines | London Stays Outside | Whether to found the Council of Europe without Britain |
 | May 1950 | An Authority for Coal and Steel | Whether to pool coal and steel with Germany |
 | Spring 1951 | A Treaty Without a Text | What kind of pool to sign |
 | December 1951 | A Note for the Bey | Home rule for Tunisia, or a refusal |
@@ -1143,6 +1155,7 @@ Egypt. The war of 1948 and the canal have [journal entries](#the-war-for-palesti
 | Country | When | Event | What you decide |
 |---|---|---|---|
 | Transjordan | May 1946 | A Crown in Amman | What sort of king the emir will be |
+| Turkey | February 1946 | A Second Party in Ankara | Let other parties stand with a free vote in 1950, in five months, or never |
 | Turkey | August 1946 | A Note from Moscow | Refuse Soviet bases, accept them, or offer talks |
 | Iran | December 1946 | The Road to Tabriz | Retake the northwest, or let it govern itself |
 | Iran | October 1947 | Fifty-One Shares in a Hundred | Whether the Soviet Union gets the northern oil it was promised for leaving |
@@ -1226,6 +1239,7 @@ China's story is in [its own section](#china-the-truce-and-the-war), and Korea's
 | China | May 1946 | North of Siping | How far to push into the Northeast |
 | Communist China | May 1946 | Settling Accounts | Whether to divide the land now |
 | China | June 1946 | The Term Runs Out | War, another year, a line, or one government |
+| China | December 1946 | The End of Tutelage | Adopt the constitution and vote 13 months later, or keep one-party rule. While the truce holds, a third answer takes in the Communists' clauses and eases the strain |
 | China and Communist China | During their war | What Can Still Be Held, or At the River | Whether to offer or accept a line |
 | North Korea | August 1946 | What the Japanese Left | Nothing: Moscow gives you Command Economy, unless you have left it |
 | South Korea | February 1949 | Whose Rice Fields | Land reform |

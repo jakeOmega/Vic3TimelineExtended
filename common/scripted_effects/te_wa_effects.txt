@@ -66,6 +66,7 @@ te_wa_read = {
 			value = te_wa_transfers_now
 			subtract = te_wa_paid_now
 			add = te_wa_by_script_now
+			add = te_wa_relief_now
 		}
 	}
 	set_variable = { name = te_wa_need value = te_wa_need_now }

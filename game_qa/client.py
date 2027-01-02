@@ -106,7 +106,7 @@ from pathlib import Path
 from typing import Any
 
 from game_qa import crash_reporter, fixture, force, gate, overlay, restore, server, session, snapshot
-from game_qa.helper import ProcessHelper, to_windows_path
+from game_qa.helper import HelperError, ProcessHelper, to_windows_path
 from game_qa.report import read_steps, utc_now
 from game_qa import profiling, selfchecks
 
@@ -865,6 +865,8 @@ def cmd_start(args) -> tuple[dict, int]:
         body["capture"] = True
     if args.gui_from is not None:
         body["gui_from"] = os.path.abspath(args.gui_from)
+    if args.wake_screen:
+        body["wake_screen"] = True
     timeout = START_TIMEOUT_S
     if args.slow_load is not None:
         body["slow_load"] = args.slow_load
@@ -1147,6 +1149,22 @@ def _install_reporters() -> list:
     return crash_reporter.this_installs(crash_reporter.list_reporters(), gate.windows_path(exe))
 
 
+def cmd_wake_screen(args) -> tuple[dict, int]:
+    """End a screen saver, for someone about to look at a game no session drives (`launch`, `fixture`): `woke` says
+    whether one was up and ended. The input it sends is noted as the harness's own (win_helper.SENT_FILE). Refused
+    `screen_away` when the screen is still not free, the lock screen included, which is never touched."""
+    helper = ProcessHelper()
+    try:
+        desk = helper.desk(wake=True)
+    except HelperError as e:
+        return {"refused": e.code, "detail": e.detail}, 2
+    finally:
+        helper.close()
+    if desk.away:
+        return {"refused": "screen_away", "detail": str(desk), "woke": desk.woke}, 2
+    return {"woke": desk.woke, "detail": str(desk)}, 0
+
+
 def cmd_remove_overlay(args) -> tuple[dict, int]:
     return remove_overlay(_resolve("game_user_data_path"), _backup_root(), gate.list_games)
 
@@ -1194,6 +1212,9 @@ def add_verbs(sub) -> None:
     p.add_argument("--slow-load", type=float, metavar="N",
                    help="stretch every wait on the game's load N times over (1 to %g), the hung-load check's silence "
                         "included, for a PC that loads slowly" % session.MAX_SLOW_LOAD)
+    p.add_argument("--wake-screen", action="store_true",
+                   help="let the PC's screen saver run during the session: end it whenever a verb needs the screen, and "
+                        "keep the PC awake but not the display. Without it a screen saver refuses the start")
     p.add_argument("--tick-settle-s", type=float, metavar="S",
                    help="how long each round's pause may wait for a long tick to end before anything is typed "
                         "(#1963; the game's CPU rate back to its paused rate): %g s by default, %g to %g, and "
@@ -1371,6 +1392,7 @@ def add_verbs(sub) -> None:
     for name, fn, text in (("status", cmd_status, "the session server and its session"),
                            ("doctor", cmd_doctor, "is this machine ready for a session? (starts nothing, changes "
                                                   "nothing)"),
+                           ("wake-screen", cmd_wake_screen, "end the PC's screen saver, if one is up; needs no session"),
                            ("remove-overlay", cmd_remove_overlay, "remove the overlay folder an earlier run left, "
                                                                   "once no server, game, unfinished run or held "
                                                                   "playset can still use it")):

@@ -64,7 +64,7 @@ The 2026 start's ITER is one.
   So a few small members take longer, and when one stops the rest pay more, up to that cap.
 - **What a member pays** (`te_io_jpl_<p>`): nothing, its share, or double. An AI pays its share (a research host, double) while it is in
   surplus or owes less than half its credit limit, then less by degrees, and nothing at the limit or in default. The rule is the space
-  agencies' (`te_io_sa_means`), and gold doesn't count: most members of a 2026 project have none. A subject its overlord brought pays nothing. The charge is `te_io_mod_jpd`, one for all its works, in the budget's Cultural Hegemony row.
+  agencies' (`te_io_sa_means`), and gold doesn't count: most members of a 2026 project have none. A subject its overlord brought pays nothing. The charge is `te_io_mod_jpd`, one for all its works, in the budget's International Organizations row.
 - What a member pays is fixed for the month (`te_io_jpk_<p>`, set by `te_io_jp_ask`): it is charged that, and credited with the same a month later (`te_io_jp_collect`).
   A choice made on the way counts from the next month, or paying double for a day would count as a month of it.
 

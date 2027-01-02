@@ -41,17 +41,24 @@ te_ls_orgs_may_be_asked = {
 	"relations(c:GBR)" >= 0
 }
 
-# Scope: the United States. An organization of fewer than three doesn't last
-te_ls_orgs_may_trade = {
+# Country scope, a founder. FIRST names a trigger for the others. An organization of fewer than three doesn't last
+te_ls_orgs_may_found = {
 	is_country_alive = yes
 	is_subject = no
 	is_revolutionary = no
 	country_has_isolationism = no
 	te_io_on = yes
+	save_temporary_scope_as = te_ls_orgs_founder
 	any_country = {
 		count >= 2
-		te_ls_orgs_gatt_first = yes
+		NOT = { this = scope:te_ls_orgs_founder }
+		$FIRST$ = yes
 	}
+}
+
+# Scope: the United States
+te_ls_orgs_may_trade = {
+	te_ls_orgs_may_found = { FIRST = te_ls_orgs_gatt_first }
 }
 
 # Country scope: one of the other 22 that made the agreement in Geneva in 1947
@@ -79,6 +86,42 @@ te_ls_orgs_gatt_first = {
 		c:SAF ?= this
 		c:SYR ?= this
 		c:GBR ?= this
+	}
+	is_country_alive = yes
+	is_revolutionary = no
+}
+
+# Country scope: one of the other 20 republics that signed the charter at Bogotá in 1948
+te_ls_orgs_oas_first = {
+	te_pact46_is_american = yes
+	is_country_alive = yes
+	is_revolutionary = no
+}
+
+# Country scope: one of the other nine that signed the statute in London in 1949
+te_ls_orgs_council_first = {
+	OR = {
+		c:BEL ?= this
+		c:DEN ?= this
+		c:FRA ?= this
+		c:IRE ?= this
+		c:ITA ?= this
+		c:LUX ?= this
+		c:NET ?= this
+		c:NOR ?= this
+		c:SWE ?= this
+	}
+	is_country_alive = yes
+	is_revolutionary = no
+}
+
+# Country scope: an old Dominion, which Britain would put before Europe
+te_ls_orgs_old_dominion = {
+	OR = {
+		c:AST ?= this
+		c:CAN ?= this
+		c:NZL ?= this
+		c:SAF ?= this
 	}
 	is_country_alive = yes
 	is_revolutionary = no

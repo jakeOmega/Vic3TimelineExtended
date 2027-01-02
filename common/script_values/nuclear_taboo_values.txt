@@ -49,6 +49,7 @@ nd_taboo_pledge_cap = 5
 nd_taboo_renounced_point = 3
 nd_taboo_renounced_cap = 10
 nd_taboo_church_cap = 5	# the Catholic Church's word on nuclear war, by the weight of the Catholic powers
+nd_taboo_league_cap = 5	# the League for Peace, by the weight of its members without warheads
 nd_taboo_weight_great = 1
 nd_taboo_weight_major = 0.5
 nd_taboo_weight_minor = 0.25
@@ -527,6 +528,11 @@ nd_taboo_part_church_value = {
 	value = te_io_qu_taboo
 }
 
+# The League for Peace, by its members without warheads (te_io_peace_values.txt).
+nd_taboo_part_league_value = {
+	value = te_io_pm_taboo
+}
+
 # ---- THE TARGET AND THE STEP ---------------------------------------------------
 
 # The equilibrium, from the snapshots the monthly update has just written.
@@ -544,6 +550,10 @@ nd_taboo_target_sum = {
 	if = {
 		limit = { has_global_variable = nd_tb_church }
 		add = global_var:nd_tb_church
+	}
+	if = {
+		limit = { has_global_variable = nd_tb_league }
+		add = global_var:nd_tb_league
 	}
 	add = global_var:nd_tb_ledger
 	min = 0
@@ -639,6 +649,14 @@ nd_disp_tb_church = {
 	if = {
 		limit = { has_global_variable = nd_tb_church }
 		value = global_var:nd_tb_church
+	}
+}
+
+nd_disp_tb_league = {
+	value = 0
+	if = {
+		limit = { has_global_variable = nd_tb_league }
+		value = global_var:nd_tb_league
 	}
 }
 

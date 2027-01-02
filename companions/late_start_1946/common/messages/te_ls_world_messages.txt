@@ -321,3 +321,17 @@ te_ls_note_world_joins_SKO = {
 	notification_type = feed
 	color = neutral
 }
+
+te_ls_note_world_turkey_votes = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_ls_note_world_china_votes = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
