@@ -12,6 +12,7 @@ te_modern_start_new_country = {
 	}
 	effect = {
 		te_modern_start_old_business = yes
+		te_modern_start_hold_entries = yes
 		te_modern_start_old_armies = yes
 		# Its investors are as careful as everyone's by now (te_modern_start_careful_investors, which fades over forty years)
 		if = {

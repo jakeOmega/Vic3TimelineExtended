@@ -129,6 +129,7 @@ GLOBAL = {
 	set_global_variable = gm_landmarks_seeded
 	set_global_variable = gm_landmarks_seeded_2
 	every_country = { te_modern_start_old_business = yes }
+	every_country = { te_modern_start_hold_entries = yes }
 	c:RUS ?= {
 		set_variable = russian_revolution_concluded
 		set_variable = rlit_arc_abandoned
