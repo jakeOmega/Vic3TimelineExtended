@@ -1263,10 +1263,7 @@ te_io_found_sgui = {
 			text = te_io_need_may_sit
 			te_io_may_sit = yes
 		}
-		custom_tooltip = {
-			text = te_io_need_tech
-			te_io_kind_open = yes
-		}
+		te_io_btn_tech = yes
 		custom_tooltip = {
 			text = te_io_need_fit
 			te_io_fits = yes
