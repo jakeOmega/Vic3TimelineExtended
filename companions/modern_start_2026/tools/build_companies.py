@@ -396,7 +396,7 @@ def without_companies(files: dict[Path, str]) -> dict[Path, str]:
             return m[0]
         levels = sum(int(n) for n in re.findall(r"levels = (\d+)", m[4]))
         first = m[4].split("\n")[0]
-        if "company = " in first:
+        if "company = " in first or f'"c:{land}"' not in first:
             first = f'\t\t\t\t\tcountry = {{ country = "c:{land}" levels = 0 }}'
         return m[2] + re.sub(r"levels = \d+", f"levels = {levels}", first) + m[5]
     found = {}
