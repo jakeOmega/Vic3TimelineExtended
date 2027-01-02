@@ -17,7 +17,7 @@ Check out `claude/project-thread-8v8czm` detached.
 2. The same with `common/combat_unit_types/extra_combat_units.txt` and `common/script_values/zz_te_ai_army_size.txt` checked out from
    the merge base with `main`, into `variants/army_old`; then put the two files back.
 3. `companions/late_start_1946/tools/build_mod.py` into `variants/army_1946`, `companions/modern_start_2026/tools/build_mod.py` into
-   `variants/army_2026`. If PR 3566 isn't in `main` yet, take the 2026 start from its branch.
+   `variants/army_2026`. 
 4. Copy this folder's `log_folder` to `variants/army_log`.
 
 ## Launch
