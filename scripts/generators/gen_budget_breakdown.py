@@ -345,7 +345,8 @@ ROW_TOOLTIPS = {
     # A third of the budget sat here one week with no word of why (#2012): the
     # game's welfare figure read 0 while its weekly total held the payments.
     "other_expense": "What the game's weekly total holds beyond the rows above: temporary flows and uncategorized items. It is negative when the total leaves out part of a row."
-                     "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.GetWelfarePaymentsExpenses, '(CFixedPoint)0' ), 'te_budget_chart_other_expense_welfare', 'te_pa_empty' )]",
+                     "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.GetWelfarePaymentsExpenses, '(CFixedPoint)0' ), 'te_budget_chart_other_expense_welfare', 'te_pa_empty' )]"
+                     "[SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_first_week_note'), '(CFixedPoint)0' ), 'te_budget_chart_other_expense_first_week', 'te_pa_empty' )]",
     "administration": "Government Administration's cost that no institution takes: unused capacity and bureaucracy used outside institutions.",
     "wages_army": "The army's wages: its forecast total less its goods.",
     "wages_navy": "The navy's wages: its forecast total less its goods.",
@@ -359,6 +360,8 @@ for key, text in ROW_TOOLTIPS.items():
     LOCALIZATION[key + "_tt"] = text
 # Spliced into Other Expenses' hover while the welfare figure reads 0.
 LOCALIZATION["other_expense_welfare"] = "\\n\\nWelfare Payments read 0 this week. If the country pays welfare, the payments are counted here."
+# The same while a game's first week has no figure for nationally owned buildings' losses (te_budget_first_week_note).
+LOCALIZATION["other_expense_first_week"] = "\\n\\nUntil the game's first weekly update, this can include losses from nationally owned buildings, such as Construction Sectors without orders."
 
 
 def row_tooltip(side, key):
@@ -503,6 +506,7 @@ def scope(side):
         expr += ".AddScope('seat_actual', MakeScopeValue(GetPlayer.MakeScope.ScriptValue('te_budget_seat_actual')))"
         expr += "".join(f".AddScope('seat_{name}_actual', MakeScopeValue(GetPlayer.MakeScope.ScriptValue('te_budget_seat_{name}_actual')))"
                         for name, *_ in SEAT_PURCHASES)
+        expr += ".AddScope('first_week_losses_actual', MakeScopeValue(GetPlayer.MakeScope.ScriptValue('te_budget_first_week_losses_actual')))"
         expr += ".AddScope('institution_levels', MakeScopeValue(GetPlayer.MakeScope.ScriptValue('te_budget_institution_levels')))"
         fields = [(f"{key}_{i}", getter) for key, _, getters in EXPENSE for i, getter in enumerate(getters)]
     if side == "expense":
@@ -586,6 +590,8 @@ def generated_values():
                     body += "".join(f"\n\tsubtract = te_budget_{name}_cost" for name, _ in CARVE_OUTS.values())
                     body += "".join(f"\n\tsubtract = te_budget_seat_{name}_cost" for name, *_ in SEAT_PURCHASES)
                 body += "".join(f"\n\tadd = te_budget_seat_{name}_cost" for name, row, *_ in SEAT_PURCHASES if row == key)
+                if key == "government_losses":
+                    body += "\n\tadd = te_budget_first_week_losses"
                 if key in CARVE_OUTS:
                     body += f"\n\tadd = te_budget_{CARVE_OUTS[key][0]}_cost"
                 if key == "additional":
@@ -593,6 +599,9 @@ def generated_values():
                     # Expenses never contained; remove only its modifier charges.
                     body += "\n" + "\n".join(f"\tsubtract = scope:{source}_0" for source in SOURCES[side])
                 out.append(sv(f"te_budget_expense_{key}", body))
+            # What the first week's stand-in for the engine's losses may take (te_budget_first_week_losses).
+            out.append(sv("te_budget_expense_unlisted", "\tvalue = scope:total\n" + "\n".join(
+                f"\tsubtract = te_budget_expense_{key}" for key, _ in items[:-1] if key != "government_losses")))
         out.append(sv(f"te_budget_{side}_other", "\tvalue = scope:total\n" + "\n".join(f"\tsubtract = te_budget_{side}_{key}" for key, _ in items[:-1])))
         nodes = list(walk(tree(side)))
         if side == "expense":

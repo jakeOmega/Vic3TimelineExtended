@@ -10,6 +10,7 @@ run it two weeks and search `debug.log` for `first_days`. Once in 1836 and once 
 | `first_days_monuments` | Day 2 | An owner of a monument has no Grand Monuments entry: left out of the list, or the engine looks before history's variables | Add the tag. If everyone lacks it, `add_journal_entry` on day 0 for a country with no inactive copy |
 | `first_days_nuclear` | Day 2, a start after the first bomb | Nuclear Program is missing in some country | The same |
 | `first_days_census` | Day 10 | No cultural census, or one that took living standards as 0 | Call the census again a few days later |
+| `first_days_budget` | Day 0, a player with Construction Sectors of its own in five states | A building's `weekly_profit` reads 0 before the first weekly update, so the Budget Breakdown leaves those losses in Other Expenses that week | The hover line on Other Expenses already says so; nothing else to do |
 
 ## To look at
 

@@ -142,6 +142,61 @@ te_budget_seat_actual = {
 	}
 }
 
+# Until a game's first weekly update the engine's "Losses from Nationally Owned
+# Buildings" reads 0, while its weekly total already holds them. Nearly all are
+# Construction Sectors nobody has ordered from yet, so for that week their own
+# deficits, by the share a country owns, stand in for the engine's figure.
+# te_budget_first_week (te_first_days_on_actions.txt) ends within seven days.
+te_budget_first_week_losses_actual = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_budget_first_week }
+		every_scope_state = {
+			limit = { exists = b:building_construction_sector }
+			b:building_construction_sector = {
+				add = { value = weekly_profit multiply = -1 min = 0 multiply = country_ownership_fraction }
+			}
+		}
+	}
+}
+
+# Nothing once the engine gives a figure, and never more than the rows leave of
+# the total (te_budget_expense_unlisted, generated), which would otherwise be
+# Other Expenses.
+te_budget_first_week_losses = {
+	value = 0
+	if = {
+		limit = {
+			exists = scope:first_week_losses_actual
+			exists = scope:government_losses_0
+			scope:first_week_losses_actual > 0
+			scope:government_losses_0 = 0
+		}
+		value = scope:first_week_losses_actual
+		max = { value = te_budget_expense_unlisted min = 0 }
+	}
+}
+
+# 1 while Other Expenses may still hold such losses (its hover's first-week
+# line): the same week, no figure from the engine, money in the row, and a
+# Construction Sector of the country's own.
+te_budget_first_week_note = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_budget_first_week
+			exists = scope:government_losses_0
+			exists = scope:row_other
+			scope:government_losses_0 = 0
+			scope:row_other > 0
+			any_scope_state = {
+				b:building_construction_sector ?= { country_ownership_fraction > 0 }
+			}
+		}
+		value = 1
+	}
+}
+
 te_budget_produced_bureaucracy = { value = produced_bureaucracy min = 0 }
 
 te_budget_institution_pool = {

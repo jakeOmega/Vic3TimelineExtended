@@ -232,6 +232,21 @@ of the estimates and F the building's weekly deficit (`te_budget_seat_actual`):
 Additional Expenses takes off each row's modifier charges alone (`scope:<row>_0`), since a building's cost was never in it.
 A save from before this stores `yes` in some of the variables until the next month begins, and those lines are wrong until then.
 
+## A game's first week
+
+Until the first weekly update `PredictGovernmentShareLosses` reads 0, though the weekly total already holds those
+losses: about 30% of the United States' budget sat in Other Expenses as a 2026 game opened (2027-01-02). Nearly all of
+it is Construction Sectors without orders. Until then the row takes:
+
+- First-week losses = min(S, max(total − every other row, 0)), where S is the deficits of the country's Construction
+  Sectors × the share of each owned by a country (`te_budget_first_week_losses_actual`)
+
+It applies only while `te_budget_first_week` is set, seven days from the start, and the engine's figure is 0. The cap keeps
+it from taking more than Other Expenses would show. Other nationally owned buildings' losses stay in Other Expenses, whose
+hover adds a line that week for a country with a Construction Sector of its own (`te_budget_first_week_note`). The amount's own
+hover is the engine's graph and still has nothing that week. The self-check `first_days_budget` reports whether the
+balances read that early.
+
 ## Files and regeneration
 
 `scripts/generators/gen_budget_breakdown.py` contains the income/expense
