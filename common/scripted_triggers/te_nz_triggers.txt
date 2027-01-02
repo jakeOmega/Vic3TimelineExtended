@@ -289,7 +289,7 @@ te_nz_losing_war = {
 # Country scope: foreigners own so much, and so many people are radicals, that the government may act on that alone.
 te_nz_public_angry = {
 	te_nz_v_share >= te_nz_anger_share
-	radical_fraction >= te_nz_anger_radicals
+	radical_fraction = { value >= te_nz_anger_radicals }
 }
 
 # Country scope, a player's as an owner: our standing answer KEY (nz_notice or nz_claim, common/script_values/

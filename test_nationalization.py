@@ -33,6 +33,15 @@ def body(text, name):
 	return text[match.end():index - 1]
 
 
+class FractionTriggerTest(unittest.TestCase):
+	def test_radical_and_loyalist_fraction_take_a_block(self):
+		"""The game rejects `radical_fraction >= x` at load and wants `radical_fraction = { value >= x }` (2027-01-02)."""
+		for folder in ("common", "events"):
+			for path in (ROOT / folder).rglob("*.txt"):
+				bare = re.search(rb"(?<!\w)(?:radical|loyalist)_fraction\s*[<>]", path.read_bytes())
+				self.assertIsNone(bare, path)
+
+
 class SwitchTest(unittest.TestCase):
 	def test_the_rule_is_off_by_default(self):
 		rule = body(code("common/game_rules/extra_game_rules.txt"), RULE)
