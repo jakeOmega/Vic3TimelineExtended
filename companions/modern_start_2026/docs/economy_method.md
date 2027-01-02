@@ -123,6 +123,13 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **What a level makes** counts technology and trade unions as well as size (`extra`). Power plants make half as much again as their
   method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
   from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
+  The thirty-ninth game showed what was missing, 4.8% of the world's output and 12% of Taiwan's. A building makes more by the part of it that
+  companies own (`company_bonus`): 10%, up to 20% by the country's rank, and what its laws say, 54% in America and 32% in Russia. And each highway or airport
+  lets five more levels count for economies of scale in its state (`ROADS_SCALE`). The unions table was corrected by that game: eight
+  countries such as Taiwan, Nigeria and Argentina have the unions' fifth, and six such as Iraq and the Czech Republic don't. With all three, most factories'
+  throughput comes out within 0.05 of the game's.
+- **Since games 38 and 39** the rows hold what those games showed (the note in the file), and 49 countries are corrected for being off by 7% or more to
+  the same side in both. What follows is how the older rows came about.
 - **What the last games showed.** `data/measured.csv` holds each country's share of the world's output over its share by income, in
   February and July of the twenty-first to twenty-third test games together, the last with half the weight, since one game says little (below).
   China stood at 0.95 and 0.99, the United States at 1.00 and 1.10, India at 0.98 and 0.98, Russia at 1.01 and 1.02, Japan at 1.09 and 1.03, Germany at

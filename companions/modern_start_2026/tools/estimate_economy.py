@@ -119,8 +119,16 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
         if key not in found:
             found[key] = group(*key)
         found[key].levels += levels
-        found[key].bonus += levels * (model.scale(tag, building, levels, state) + model.extra(tag, building) + model.flagship(tag, state, building) - lost)
+        found[key].bonus += levels * (model.scale(tag, building, levels, state, roads[tag, state]) + model.extra(tag, building) + model.flagship(tag, state, building) - lost)
 
+    roads: dict[tuple[str, str], int] = defaultdict(int)
+    for path in sorted((HISTORY / "buildings").glob("*.txt")):
+        tag = state = ""
+        for m in re.finditer(r'\ts:STATE_(\w+) = |region_state:(\w+) = |building = "?(building_\w+)"?\s+add_ownership = \{(.*?)\n\t{4}\}',
+                             path.read_text(encoding="utf-8-sig"), re.S):
+            state, tag = m[1] or state, m[2] or tag
+            if m[3] in model.ROADS:
+                roads[tag, state] += sum(int(n) for n in re.findall(r"levels = (\d+)", m[4]))
     urban: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     losses: dict[str, float] = {}
     damage = build_war_damage.devastation()
