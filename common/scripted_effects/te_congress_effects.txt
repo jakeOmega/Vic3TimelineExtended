@@ -26,6 +26,7 @@
 #   te_bc_m_k (1 split, 2 open, 3 a last corner), te_bc_m_tn and te_bc_m_ts (nearness and
 #   standing bid), te_bc_m_a1 to a4 and b1 to b4 (the parts of the two cases),
 #   te_bc_m_n, te_bc_m_pp and te_bc_m_price (states, people and money that move), te_bc_m_left (months reserved), te_bc_m_land (percent held),
+#   te_bc_m_settled (its holder has held land there),
 #   te_bc_m_holder_id, te_bc_m_asked (a neutral is asked), list te_bc_from
 #   on a country: te_bc_all, _land, _people, _works, _sphere, _bid_near; as things stand
 #   te_bc_gn, _gp (states and people gained), _ln, _lp (ceded), _cn, _cp (corners), _rn
@@ -1588,11 +1589,32 @@ te_bc_read_land = {
 	var:te_cong_out = { save_scope_as = te_bc_out }
 	var:te_bc_m_r = { save_scope_as = te_bc_r }
 	set_variable = { name = te_bc_m_land value = te_bc_held_land_calc }
+	if = {
+		limit = {
+			NOT = { has_variable = te_bc_m_settled }
+			te_bc_no_land = no
+		}
+		set_variable = te_bc_m_settled
+	}
 }
 
 # Scope: state region, scope:te_bc_out its holder. Colonies there grow faster, those begun
-# since last month too.
+# since last month too, and one that has passed to another power no longer does.
 te_bc_speed = {
+	every_scope_state = {
+		limit = {
+			has_modifier = te_bc_reserved_modifier
+			NOT = { te_bc_of = { POWER = scope:te_bc_out } }
+		}
+		remove_modifier = te_bc_reserved_modifier
+	}
+	every_scope_state = {
+		limit = {
+			has_modifier = te_bc_malaria_modifier
+			NOT = { te_bc_of = { POWER = scope:te_bc_out } }
+		}
+		remove_modifier = te_bc_malaria_modifier
+	}
 	every_scope_state = {
 		limit = {
 			is_under_colonization = yes
@@ -1604,6 +1626,7 @@ te_bc_speed = {
 	every_scope_state = {
 		limit = {
 			has_modifier = te_bc_reserved_modifier
+			te_bc_of = { POWER = scope:te_bc_out }
 			has_state_trait = state_trait_severe_malaria
 			NOT = { has_modifier = te_bc_malaria_modifier }
 			owner = { NOT = { has_technology_researched = malaria_prevention } }
@@ -1616,6 +1639,18 @@ te_bc_speed = {
 			has_modifier = te_bc_malaria_modifier
 			owner = { has_technology_researched = malaria_prevention }
 		}
+		remove_modifier = te_bc_malaria_modifier
+	}
+}
+
+# Scope: state region. No colony there grows faster any more.
+te_bc_speed_off = {
+	every_scope_state = {
+		limit = { has_modifier = te_bc_reserved_modifier }
+		remove_modifier = te_bc_reserved_modifier
+	}
+	every_scope_state = {
+		limit = { has_modifier = te_bc_malaria_modifier }
 		remove_modifier = te_bc_malaria_modifier
 	}
 }
@@ -1642,6 +1677,7 @@ te_bc_speed_all = {
 			var:te_bc_holder = { save_scope_as = te_bc_out }
 			te_bc_speed = yes
 		}
+		else = { te_bc_speed_off = yes }
 	}
 }
 
@@ -1904,21 +1940,14 @@ te_bc_find_heir = {
 	}
 }
 
-# Scope: matter, its time up, or its holder without land there after three years. Without
+# Scope: matter, its time up, or its holder never settled there in three years. Without
 # land the claim goes, and anyone may colonize.
 te_bc_release = {
 	remove_variable = te_bc_m_left
 	var:te_bc_m_r = {
 		remove_variable = te_bc_holder
 		remove_variable = te_bc_holder_id
-		every_scope_state = {
-			limit = { has_modifier = te_bc_reserved_modifier }
-			remove_modifier = te_bc_reserved_modifier
-		}
-		every_scope_state = {
-			limit = { has_modifier = te_bc_malaria_modifier }
-			remove_modifier = te_bc_malaria_modifier
-		}
+		te_bc_speed_off = yes
 	}
 	if = {
 		limit = { var:te_cong_out ?= { is_country_alive = yes } }
@@ -2259,14 +2288,7 @@ te_bc_clear = {
 		remove_variable = te_bc_holder_id
 		remove_variable = te_bc_foot
 		clear_variable_list = te_bc_neighbors
-		every_scope_state = {
-			limit = { has_modifier = te_bc_reserved_modifier }
-			remove_modifier = te_bc_reserved_modifier
-		}
-		every_scope_state = {
-			limit = { has_modifier = te_bc_malaria_modifier }
-			remove_modifier = te_bc_malaria_modifier
-		}
+		te_bc_speed_off = yes
 	}
 	clear_global_variable_list = te_cong_seats
 	clear_global_variable_list = te_cong_sides
