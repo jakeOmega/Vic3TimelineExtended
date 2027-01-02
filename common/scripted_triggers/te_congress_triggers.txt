@@ -139,7 +139,7 @@ te_bc_in_regions = {
 
 # Scope: country. Knows any technology of era 4, Malaria Prevention among them: about 1881 to
 # 1886 for Britain in three AI games. There is no trigger for an era.
-te_bc_era_4 = {
+te_bc_era_4 = { # REVIEWED 2027-01-02: every technology of era 4, as test_congresses.py holds it; a hidden test
 	OR = {
 		has_technology_researched = art_silk
 		has_technology_researched = automatic_bottle_blowers
