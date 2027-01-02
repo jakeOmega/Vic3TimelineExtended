@@ -2,6 +2,7 @@
 
     read_first_jobs.py SAVE USA              the country's cultures
     read_first_jobs.py SAVE USA GEORGIA      one state's groups, largest first
+    read_first_jobs.py SAVE USA --professions   the same, with the professions of those with a job
 """
 from __future__ import annotations
 
@@ -31,8 +32,8 @@ def read(lines: Iterable[str]) -> dict[str, dict[int, dict[str, str]]]:
     return found
 
 
-def groups(save: dict[str, dict[int, dict[str, str]]], tag: str, state: str = "") -> dict[tuple[str, ...], Counter[str]]:
-    """People by culture, and in one state by faith too: with a job, as peasants, and with neither."""
+def groups(save: dict[str, dict[int, dict[str, str]]], tag: str, state: str = "", professions: bool = False) -> dict[tuple[str, ...], Counter[str]]:
+    """People by culture, and in one state by faith too: with a job (or by the job's profession), as peasants, and with neither."""
     out: dict[tuple[str, ...], Counter[str]] = defaultdict(Counter)
     for pop in save["pops"].values():
         place = save["states"].get(int(pop.get("location", -1)), {})
@@ -41,21 +42,24 @@ def groups(save: dict[str, dict[int, dict[str, str]]], tag: str, state: str = ""
             continue
         culture = save["cultures"].get(int(pop.get("culture", -1)), {}).get("type", "?")
         key = (culture, pop.get("religion", "?")) if state else (culture,)
-        kind = "peasants" if pop.get("type") == "peasants" else "job" if "workplace" in pop else "neither"
+        kind = "peasants" if pop.get("type") == "peasants" else (pop.get("type", "?") if professions else "job") if "workplace" in pop else "neither"
         out[key][kind] += int(pop.get("workforce", 0)) + int(pop.get("dependents", 0))
     return out
 
 
 def main() -> int:
-    if len(sys.argv) not in (3, 4):
+    args = [a for a in sys.argv[1:] if a != "--professions"]
+    professions = len(args) < len(sys.argv) - 1
+    if len(args) not in (2, 3):
         print(__doc__)
         return 2
-    with open(sys.argv[1], encoding="utf-8", errors="replace") as file:
-        table = groups(read(file), *sys.argv[2:])
+    with open(args[0], encoding="utf-8", errors="replace") as file:
+        table = groups(read(file), *args[1:], professions=professions)
     for key, people in sorted(table.items(), key=lambda item: -item[1].total())[:20]:
         total = people.total()
         if total:
-            shares = "  ".join(f"{kind} {100 * people[kind] / total:3.0f}%" for kind in ("job", "peasants", "neither"))
+            kinds = [kind for kind, n in people.most_common() if n >= total / 200] if professions else ("job", "peasants", "neither")
+            shares = "  ".join(f"{kind} {100 * people[kind] / total:3.0f}%" for kind in kinds)
             print(f"{' '.join(key):34}{total / 1e3:10,.0f}k  {shares}")
     return 0
 
