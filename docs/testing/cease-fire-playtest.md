@@ -72,13 +72,20 @@ named these files.
 - **A play against a puppet names the overlord as its target** (Prussia's on Luxembourg: the Netherlands).
 - The wishes: Sardinia toward France -20, France -120, Persia toward Russia -61, Russia -53.
 
-## The game from 1836, part 1 (January 1836 to January 1860, 2027-01-02)
+## The game from 1836 to 1890 (2027-01-02)
 
-- No armistice in 24 years, on main cf91e975 with the switch on. `cfl_controller_read` OK (Bolivia, January 1837), so the system was running.
-- Only five wars between two countries lasted over two years, by the yearly saves: Britain and China (1836), Britain and Siam (1848), Shewa and Gaza (1852), the United
-  States and Mexico (1855), Persia and Bukhara (1857). Who held what in them wasn't read.
-- The wish asked for about two years of a dead front, from both sides at once, and never counted the front as dead for the side that held its own war goal. Changed the same day:
-  `te_cfl_w_base` -40 to -30, `te_cfl_war_still`, and an AI at war looks at the action five times as often. Not yet played.
+Main cf91e975 with the switch on. `cfl_controller_read` OK in January 1837, and nothing of the system's read BROKEN.
+
+- **1836 to 1860, the old wish, no log line: no armistice.** Five wars between two countries lasted over two years, by the yearly saves. Who held what in them wasn't read.
+- **1860 to July 1878, the old wish with `TE_CFL wish`: none in 30 wars.** Most were over within a year and one-sided, and in most neither side held a state
+  of the other outside its capital (`block=` with 2 in it). Persia and Bukhara, and Peru and Bolivia, both wished for an end and had no land to draw a line
+  through. Turkey, a third occupied, wished for one in 1874, and Greece, winning, didn't. In no war did the wish alone stop an armistice that should have come.
+- **July 1878 to 1890, the wish as it is now: one.** Britain and the Ottomans signed on February 12, 1888, a year into the war; the Ottomans kept Nejd and Hail. At the
+  old figures both would have stood at about -5 and waited another year (worked out, not seen). `cfl_land_moved` OK, 22 countries beside them and none with a say, and the line
+  still stood in January 1890, its Tension at 49.
+- France and Britain (1879) and Jaipur and the Mughals (1885 to 1887) stood still for two years or more with nobody holding anything. An
+  armistice has nothing to offer there: such a war is vanilla's to end.
+- One armistice in under twelve years is too few to tune by. The figures stay.
 
 ## Questions for the next game
 

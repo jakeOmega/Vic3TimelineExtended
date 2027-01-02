@@ -71,8 +71,8 @@ the 1946 companion).
   most 20), -1 for each percent its allies would hand back, and -1 for each point of the land's infamy that would put it past 50.
   So a war that only stands still is worth ending to both sides after a year where hardly any land is held, and after two where about a tenth of a country's people is.
   Until 2027-01-02 it was -40 and two years, and the stalled war goal alone: the side that holds the land it came for has an occupied goal, not a
-  stalled one, so it never wished for an end before the third year. Each of the two has to agree, and the game wears both down from the twelfth month, so few wars got there:
-  none was signed in an 1836 game to 1860.
+  stalled one, so it never wished for an end before the third year. Each of the two has to agree, and the game wears both down from the twelfth month, so few wars got there.
+  The commoner reason that no armistice comes is that neither holds a state of the other outside its capital (`docs/testing/cease-fire-playtest.md`).
 - **The log.** `TE_CFL wish` in debug.log, every three months and for each of the two that began a war: the wish, `block=` (what stops the offer, a sum the
   header of `common/scripted_effects/te_cease_fire_log_effects.txt` spells out) and what the wish is made of.
 - **An AI offers an AI only what it would accept** (`te_cfl_ai_would_offer` weighs the same wish from both chairs). `NAI` has
