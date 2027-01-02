@@ -2001,7 +2001,7 @@ te_ecw.103 = {
 			text = te_ecw_tt_mine_secret
 			te_ecw_japan_keeps_quiet = yes
 		}
-		add_treasury = { value = gdp multiply = -2e-05 }
+		add_treasury = { value = gdp multiply = -0.00002 }
 		te_meaf46_relations = { TAG = USA VALUE = 10 }
 		ai_chance = { base = 14 }
 	}
