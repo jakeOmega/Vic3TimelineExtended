@@ -5,7 +5,7 @@
 # Country scope. Called monthly and on the game's second day (te_first_days_country). The only site that adds or removes
 # te_law_transport_subsidies.
 #
-# te_subsidies_suspended is set in default and stays until the country is out with debt under half its credit limit: if
+# te_subsidies_suspended is set in default, or by a monetary fund's terms, and stays until the country is out with debt under half its credit limit: if
 # they came back the month default ended, with the debt still at the limit, they would put the country straight back in.
 te_law_subsidies_monthly = {
 	# Self-check, once a game: an AI country in default for a month or more runs no airport or highway subsidized.
@@ -46,7 +46,12 @@ te_law_subsidies_monthly = {
 		}
 	}
 	if = {
-		limit = { in_default = yes }
+		limit = {
+			OR = {
+				in_default = yes
+				has_variable = te_io_rf_t2
+			}
+		}
 		if = {
 			limit = { NOT = { has_variable = te_subsidies_suspended } }
 			set_variable = { name = te_subsidies_suspended value = yes }
@@ -79,11 +84,16 @@ te_law_subsidies_monthly = {
 	}
 	# The AI never drops a subsidy on its own (in default it still paid for 60 of 61 railways), and a building built under
 	# the law keeps a chosen subsidy when the forcing lapses, so in default script takes them all off. A player's are the
-	# player's. A Grid Transfer Station is always subsidized (base_values).
+	# player's, unless it promised a monetary fund to end them (te_io_rf_t2, te_io_fund_effects.txt). A Grid Transfer Station is always subsidized (base_values).
 	if = {
 		limit = {
-			is_ai = yes
-			in_default = yes
+			OR = {
+				AND = {
+					is_ai = yes
+					in_default = yes
+				}
+				has_variable = te_io_rf_t2
+			}
 		}
 		every_scope_state = {
 			every_scope_building = {

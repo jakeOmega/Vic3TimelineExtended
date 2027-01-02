@@ -5,7 +5,7 @@
 # allies that must agree, and .90 to .92 end the war, move the land and open the line (te_cease_fire_effects.txt).
 # ============================================================================
 te_cfl_armistice_action = {
-	texture = "gfx/interface/icons/diplomatic_action_icons/diplomatic_alignment.dds"
+	texture = "gfx/interface/icons/diplomatic_action_icons/te_cfl_armistice_action.dds"
 	groups = {
 		general
 	}
@@ -126,7 +126,11 @@ te_cfl_armistice_action = {
 
 	ai = {
 		evaluation_chance = {
-			value = 0.05
+			value = 0
+			if = {
+				limit = { is_at_war = yes }
+				add = 0.25
+			}
 		}
 
 		will_propose = {
@@ -146,7 +150,10 @@ te_cfl_armistice_action = {
 			}
 			if = {
 				limit = {
-					te_cfl_war_stalled = { OTHER = scope:actor }
+					OR = {
+						te_cfl_war_stalled = { OTHER = scope:actor }
+						te_cfl_war_still = { OTHER = scope:actor }
+					}
 				}
 				add = {
 					desc = "TE_CFL_ACCEPT_STALEMATE"

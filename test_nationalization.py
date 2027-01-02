@@ -33,6 +33,15 @@ def body(text, name):
 	return text[match.end():index - 1]
 
 
+class FractionTriggerTest(unittest.TestCase):
+	def test_radical_and_loyalist_fraction_take_a_block(self):
+		"""The game rejects `radical_fraction >= x` at load and wants `radical_fraction = { value >= x }` (2027-01-02)."""
+		for folder in ("common", "events"):
+			for path in (ROOT / folder).rglob("*.txt"):
+				bare = re.search(rb"(?<!\w)(?:radical|loyalist)_fraction\s*[<>]", path.read_bytes())
+				self.assertIsNone(bare, path)
+
+
 class SwitchTest(unittest.TestCase):
 	def test_the_rule_is_off_by_default(self):
 		rule = body(code("common/game_rules/extra_game_rules.txt"), RULE)
@@ -335,6 +344,11 @@ class OccasionTest(unittest.TestCase):
 		self.assertRegex(chance, r"te_nz_public_angry = yes\s*NOT = \{ var:te_nz_inv_up \?= 1 \}")
 		year = body(code(EFFECTS), "te_nz_year")
 		self.assertLess(year.index("te_nz_measure = yes"), year.index("chance = te_nz_ai_chance"))
+
+	def test_every_end_without_a_takeover_is_logged_while_the_owner_is_known(self):
+		for name, how in (("te_nz_make_deal", "deal"), ("te_nz_withdraw_notice", "withdrawn"), ("te_nz_matter_month", "dropped")):
+			text = body(code(EFFECTS), name)
+			self.assertLess(text.index(f"TE_NZ_END how={how} "), text.index("te_nz_clear_matter = yes"), name)
 
 	def test_every_road_to_independence_opens_it(self):
 		pulses = code("common/on_actions/te_nz_on_actions.txt")

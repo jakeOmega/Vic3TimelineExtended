@@ -221,7 +221,7 @@ te_ls_orgs_found_arab_league = {
 		limit = { exists = scope:te_io_o }
 		scope:te_io_o = {
 			set_variable = { name = te_io_b value = 2 }	# for the founder's heritage
-			set_variable = { name = te_io_em value = 3 }
+			set_variable = { name = te_io_em value = 505 }
 			set_variable = { name = te_io_y0 value = 1945 }
 			set_variable = { name = te_io_sp value = 25 }
 			set_variable = { name = te_io_hy value = 1966 }
@@ -254,7 +254,7 @@ te_ls_orgs_found_red_cross = {
 		limit = { exists = scope:te_io_o }
 		scope:te_io_o = {
 			set_variable = { name = te_io_b value = 5 }	# for anyone
-			set_variable = { name = te_io_em value = 18 }
+			set_variable = { name = te_io_em value = 701 }
 			set_variable = { name = te_io_y0 value = 1863 }
 			set_variable = { name = te_io_rv_1 value = 1864 }	# the wounded
 			set_variable = { name = te_io_rv_2 value = 1929 }	# prisoners. The one for civilians came in 1949 and is the members' to move
@@ -367,7 +367,7 @@ te_ls_orgs_found_standards = {
 		limit = { exists = scope:te_io_o }
 		scope:te_io_o = {
 			set_variable = { name = te_io_b value = 5 }	# for anyone
-			set_variable = { name = te_io_em value = 16 }
+			set_variable = { name = te_io_em value = 402 }
 			set_variable = { name = te_io_y0 value = 1865 }
 			set_variable = { name = te_io_hy value = 1966 }
 			set_variable = { name = te_io_sd_1 value = 1882 }	# the gauge, at Bern
@@ -488,7 +488,7 @@ te_ls_orgs_found_ukusa = {
 		limit = { exists = scope:te_io_o }
 		te_ls_orgs_list = { TAG = GBR }
 		scope:te_io_o = {
-			set_variable = { name = te_io_em value = 20 }
+			set_variable = { name = te_io_em value = 901 }
 			set_variable = { name = te_io_sp value = 25 }
 			set_variable = { name = te_io_hy value = 1966 }
 			set_variable = { name = te_io_u_1 value = 4 }
@@ -566,7 +566,7 @@ te_ls_orgs_found_gatt = {
 	if = {
 		limit = { exists = scope:te_io_o }
 		scope:te_io_o = {
-			set_variable = { name = te_io_em value = 16 }
+			set_variable = { name = te_io_em value = 203 }
 			set_variable = { name = te_io_sp value = 25 }
 			set_variable = { name = te_io_u_1 value = 2 }
 			set_variable = { name = te_io_u_2 value = 2 }
@@ -684,7 +684,7 @@ te_ls_orgs_found_oas = {
 	if = {
 		limit = { exists = scope:te_io_o }
 		scope:te_io_o = {
-			set_variable = { name = te_io_em value = 3 }
+			set_variable = { name = te_io_em value = 503 }
 			set_variable = { name = te_io_sp value = 25 }
 			set_variable = { name = te_io_hy value = 1966 }
 			set_variable = { name = te_io_u_1 value = 1 }
@@ -755,7 +755,7 @@ te_ls_orgs_found_council = {
 	if = {
 		limit = { exists = scope:te_io_o }
 		scope:te_io_o = {
-			set_variable = { name = te_io_em value = 13 }
+			set_variable = { name = te_io_em value = 307 }
 			set_variable = { name = te_io_sp value = 25 }
 			set_variable = { name = te_io_hy value = 1966 }
 			set_variable = { name = te_io_u_1 value = 3 }

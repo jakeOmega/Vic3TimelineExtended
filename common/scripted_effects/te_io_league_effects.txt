@@ -38,49 +38,47 @@ te_io_lg_draft = {
 		set_variable = { name = te_io_lg_0 value = var:te_io_lg_w }
 	}
 }
-# Its emblem by its cause: the helmet, the ballot box (the vote has it too), the dove (peace has it too), the hands that break
-# free, the coins, the sheaf of grain, the scales, and the quill. Scope: organization, a draft.
+# Its emblem by its cause: the crown, the urn, the candle, the open book, the dove, the cogwheel and wheat, the market stall, the hands
+# that break free, the ballot box, and the open gate. Two are still borrowed art. Scope: organization, a draft or one of an older save.
 te_io_lg_emblem = {
 	if = {
 		limit = { var:te_io_lg ?= 1 }
-		set_variable = { name = te_io_em value = 5 }
+		set_variable = { name = te_io_em value = 601 }
 	}
 	else_if = {
-		limit = {
-			OR = {
-				var:te_io_lg ?= 2
-				var:te_io_lg ?= 9
-			}
-		}
-		set_variable = { name = te_io_em value = 14 }
+		limit = { var:te_io_lg ?= 2 }
+		set_variable = { name = te_io_em value = 602 }
+	}
+	else_if = {
+		limit = { var:te_io_lg ?= 3 }
+		set_variable = { name = te_io_em value = 603 }
+	}
+	else_if = {
+		limit = { var:te_io_lg ?= 4 }
+		set_variable = { name = te_io_em value = 604 }
+	}
+	else_if = {
+		limit = { var:te_io_lg ?= 5 }
+		set_variable = { name = te_io_em value = 304 }
 	}
 	else_if = {
 		limit = { var:te_io_lg ?= 6 }
-		set_variable = { name = te_io_em value = 8 }
+		set_variable = { name = te_io_em value = 605 }
 	}
 	else_if = {
 		limit = { var:te_io_lg ?= 7 }
-		set_variable = { name = te_io_em value = 7 }
+		set_variable = { name = te_io_em value = 606 }
 	}
 	else_if = {
 		limit = { var:te_io_lg ?= 8 }
 		set_variable = { name = te_io_em value = 6 }
 	}
 	else_if = {
-		limit = { var:te_io_lg ?= 10 }
-		set_variable = { name = te_io_em value = 2 }
-	}
-	else_if = {
-		limit = {
-			OR = {
-				var:te_io_lg ?= 3
-				var:te_io_lg ?= 5
-			}
-		}
-		set_variable = { name = te_io_em value = 3 }
+		limit = { var:te_io_lg ?= 9 }
+		set_variable = { name = te_io_em value = 14 }
 	}
 	else = {
-		set_variable = { name = te_io_em value = 13 }
+		set_variable = { name = te_io_em value = 607 }
 	}
 }
 # The share of the world its cause has. Scope: organization, saved as te_io_o.
@@ -119,6 +117,7 @@ te_io_lg_pick = {
 	te_io_var_forget = { N = te_io_pk_4 }
 	te_io_var_forget = { N = te_io_pk_9 }
 	te_io_var_forget = { N = te_io_pk_10 }
+	te_io_var_forget = { N = te_io_pk_11 }
 	te_io_var_forget = { N = te_io_pk_8 }
 	te_io_var_forget = { N = te_io_pk_7 }
 	set_variable = { name = te_io_pk_6 value = 1 }

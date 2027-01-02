@@ -327,3 +327,64 @@ te_bc_answer_sgui = {
 		}
 	}
 }
+
+# Offer protection to a state left to us (scope:te_bc_ps).
+te_bc_offer_sgui = {
+	scope = country
+	saved_scopes = { te_bc_ps }
+
+	is_shown = {
+		te_bc_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_bc_pr_can_offer = yes
+	}
+
+	effect = {
+		set_variable = te_bc_click
+		if = {
+			limit = {
+				has_variable = te_bc_click
+				exists = scope:te_bc_ps
+			}
+			te_bc_pr_offer = yes
+			te_bc_rows_after = yes
+		}
+		remove_variable = te_bc_click
+	}
+}
+
+# Press an offer it refused: a diplomatic play.
+te_bc_force_sgui = {
+	scope = country
+	saved_scopes = { te_bc_ps }
+
+	is_shown = {
+		te_bc_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_bc_pr_can_press = yes
+	}
+
+	effect = {
+		set_variable = te_bc_click
+		if = {
+			limit = {
+				has_variable = te_bc_click
+				exists = scope:te_bc_ps
+			}
+			te_bc_pr_press = yes
+		}
+		remove_variable = te_bc_click
+	}
+}

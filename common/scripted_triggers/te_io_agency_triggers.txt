@@ -46,6 +46,7 @@ te_io_sa_shares = {
 	any_in_list = {
 		variable = te_io_in
 		te_io_is_agency = yes
+		save_temporary_scope_as = te_io_o
 		te_io_sa_hosted = yes
 	}
 }

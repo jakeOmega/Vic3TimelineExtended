@@ -218,6 +218,14 @@ wanted_army_size_script_value = {
 		multiply = 1.25
 	}
 
+	# Timeline Extended: at peace and short of money, no more than it can pay for (te_ai_army_means_on_actions.txt)
+	if = {
+		limit = {
+			has_variable = te_ai_army_means
+			is_at_war = no
+		}
+		max = te_ai_army_means_wish
+	}
 	# Timeline Extended: a country a script founds with an army keeps it. Vanilla's value for a small new country is 2 or 3
 	# barracks, and the AI closes what is over twice that within weeks. Whoever sets the variable gives it a time limit.
 	if = {

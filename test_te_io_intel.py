@@ -72,13 +72,13 @@ class SeatTest(unittest.TestCase):
         self.assertIn("te_io_var_forget = { N = te_io_pk_9 }", block(SGUIS, "te_io_pick_sgui"))
 
     def test_the_price_is_the_texts(self):
-        price = flat(block(IO_VALUES, "te_io_price"))
+        price = flat(block(IO_VALUES, "te_io_price_9"))
         self.assertIn("te_io_is_intel = yes } } add = 60 }", price)
         self.assertIn("60#! [concept_influence]", LOC["te_io_seat_9"])
 
     def test_its_names_keep_off_a_companions(self):
         base = flat(block(IO_VALUES, "te_io_name_base"))
-        self.assertIn("multiply = 100 if = { limit = { OR = { te_io_is_intel = yes te_io_is_agency = yes } } add = 200 }", base)
+        self.assertIn("multiply = 100 if = { limit = { OR = { te_io_is_intel = yes te_io_is_agency = yes te_io_is_fund = yes } } add = 200 }", base)
         for n in (*range(1101, 1106), 1109, 1110):
             self.assertIn(f"te_io_nm_{n}", LOC)
 

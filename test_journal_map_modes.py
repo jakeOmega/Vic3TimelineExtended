@@ -74,6 +74,8 @@ SYSTEM_MAPS = (
     (117, "common/journal_entries/je_te_rebellions.txt", "je_te_rebellions", "rebellions", None, None, "te_reb_on = yes"),
     (118, None, None, "garrisons", "gar", "gui/journal_entry_widgets/te_rebellions_widget.gui", "te_gar_on = yes"),
     (119, None, None, "organizations", None, None, "te_io_on = yes"),
+    # The Berlin Conference's button closes its window too (its own test, test_congresses.py)
+    (122, None, None, "berlin_conference", None, None, "te_bc_on = yes"),
     # Power Grids have no entry and no game rule, as their tab has none.
     (31, None, None, "power_grids", "grid", "gui/te_grid_widgets.gui", "is_player = yes"),
 )
@@ -319,7 +321,11 @@ class CauseColorsTest(unittest.TestCase):
                           "te_jmap_selector = 116 te_jmap_in_area = yes te_jmap_aw_bombed = yes",
                           "te_jmap_selector = 116 te_jmap_in_area = yes te_jmap_aw_based = yes",
                           "te_jmap_selector = 117 te_jmap_in_area = yes te_jmap_reb_helped = yes",
-                          "te_jmap_selector = 119 te_jmap_in_area = yes te_jmap_io_voted_on = yes"])
+                          "te_jmap_selector = 119 te_jmap_in_area = yes te_jmap_io_voted_on = yes"] +
+                         # Berlin Conference: another power with a case, then a colony growing faster (2027-01-02)
+                         [f"te_jmap_selector = 122 te_jmap_in_area = yes te_jmap_bc_rival = {{ N = {n} }}"
+                          for n in range(1, 14)] +
+                         ["te_jmap_selector = 122 te_jmap_in_area = yes te_jmap_bc_fast = yes"])
 
     def test_the_census_stores_the_runner_up(self):
         # te_dg_dc_second is the largest slice but the leader's, in te_dg_dc_lead's codes, for every slice
@@ -362,8 +368,8 @@ class MapRoomTest(unittest.TestCase):
         # and 104 Illicit Activity (criminal networks, 2026-12-11); 105-106 Leading Firms and Locals by Stage (Private
         # Actors' map wave 2, 2026-12-19); 107 Political Violence, 108 Refugees, 109-114 the six
         # skills and 115 Resistance (2026-12-25); 116 Bomber Range, 117 Rebellions, 118 Garrisons and 119 Organizations
-        # (2026-12-28); 120 Elections and 121 Leading Parties (2026-12-29)
-        self.assertEqual(sorted(picks.values()), list(range(1, 122)), "one pick per selector")
+        # (2026-12-28); 120 Elections and 121 Leading Parties (2026-12-29); 122 Berlin Conference (2027-01-02)
+        self.assertEqual(sorted(picks.values()), list(range(1, 123)), "one pick per selector")
         # the "no data" branch names the figure maps in an OR; a pick needs a branch of its own
         color = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_color"))
         tooltip = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_tooltip"))
@@ -1581,6 +1587,7 @@ class CategoriesTest(unittest.TestCase):
                         "company_hqs", "investment", "trade_capacity", "infrastructure", "market_access",
                         "concessions", "firm_holdings", "firm_leads", "power_grids", "grid_flows"),
             "politics": ("turmoil", "radicals_loyalists", "discrimination", "elections", "leading_parties",
+                         "berlin_conference",
                          "cultural_distance", "org_locals",
                          "local_stages", "illicit_activity", "political_violence", "organizations", "political_models",
                          "united_nations", "colonies", "regional_blocs", "bloc_status",
@@ -1693,7 +1700,7 @@ class OptionsTest(unittest.TestCase):
 
     def test_no_stripes_and_no_second_line_outside_the_area(self):
         stripes = branches_of(block(self.room, "map_color_second"))
-        self.assertEqual(len(stripes), 33)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes,
+        self.assertEqual(len(stripes), 47)  # Berlin Conference's 14, Greyscale's, the grids' hubs, the regional HQs, the seven causes,
         # Nuclear Reach's submarines over the bombers, One Firm's five second kinds, a bloc's anchor, the locals' two,
         # Bloc Status's four, a criminal network's located state, Political Violence's four attacks and
         # the arms sent to a country at war (Resistance); an Air Base, a helped rebellion, a country voted on

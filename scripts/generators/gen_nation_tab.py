@@ -208,6 +208,9 @@ SECTIONS = {
         "te_io_mod_int",
         "te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap",
         "te_io_mod_sagx", "te_io_mod_sapx",
+        # A monetary fund's seat, and a rescue's terms (te_io_rf_seat, te_io_rf_sync)
+        "te_io_mod_rfm", "te_io_mod_rfl", "te_io_mod_rf1", "te_io_mod_rf2", "te_io_mod_rf3", "te_io_mod_rf4", "te_io_mod_rf5",
+        "te_io_mod_rf6",
         # Sanctions with a cause (te_sx_target_month, te_sx_refund, te_sx_wish_month)
         "te_sx_bite", "te_sx_upkeep", "te_sx_dues",
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
@@ -449,7 +452,7 @@ NOT_ON_COUNTRY = {
     "orbital_battlestation_progress": "the megaproject's building",
     "solar_collector_progress": "the megaproject's building",
     "space_elevator_progress": "the megaproject's building",
-    "demilitarized_zone_state_modifier": "states", "free_port_*": "states", "migration_crowding": "states",
+    "demilitarized_zone_state_modifier": "states", "te_io_mod_canal_open": "states", "free_port_*": "states", "migration_crowding": "states",
     "local_climate_discomfort": "states",
     "ch_world_treasure": "states",
     "local_climate_amenity": "states",
@@ -507,7 +510,7 @@ NOT_ON_COUNTRY = {
     # on the organization's movement
     "te_pa_org_march": "political movements", "te_pa_org_revulsion": "political movements",
     # The Berlin Conference's reserved regions, a state modifier for the ten years (te_bc_speed)
-    "te_bc_reserved_modifier": "states",
+    "te_bc_reserved_modifier": "states", "te_bc_malaria_modifier": "states",
     # Cultural Friction's four, state modifiers from the state pulse (te_fric_state_refresh)
     "te_fric_*": "states",
     "te_reserve_cadre_*": "states",
@@ -586,6 +589,7 @@ SOURCE_GROUPS = {
     "shared_intelligence": ("te_io_mod_int",),
     "space_agency": ("te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap", "te_io_mod_sagx", "te_io_mod_sapx",
                      "te_io_mod_sr_*"),
+    "monetary_fund": ("te_io_mod_rf*",),
     "caused_sanctions": ("te_sx_*",),
     # A dynasty's continuity
     "inheritance": ("inh_*",),
@@ -748,6 +752,10 @@ _LUM_FIELD = "the luminaries' fields' own lines (te_lum_field_*), and each one's
 
 # Types the tab's modifiers carry that get no row, each with what shows them.
 NOT_A_ROW = {
+    "country_government_wages_mult": "a monetary fund's rescue: the term's own line, and the fund's page",
+    "country_military_wages_mult": "a monetary fund's rescue: the term's own line, and the fund's page",
+    "state_welfare_payments_mult": "a monetary fund's rescue: the term's own line, and the fund's page",
+    "country_force_privatization_bool": "a monetary fund's rescue: the term's own line, and the fund's page",
     "building_group_bg_arts_throughput_add": "the artists who live here; the Luminaries section's Artists cell gives it",
     "country_aristocrats_pol_str_mult": "row: Wealth Concentration (Great Family Fortunes, Dispersed Wealth)",
     "country_capitalists_pol_str_mult": "row: Wealth Concentration (Great Family Fortunes)",

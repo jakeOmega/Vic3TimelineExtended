@@ -22,7 +22,7 @@
 # The entry is the player's tool only: no AI country sets anything here, and it has no effect.
 
 je_te_map_room = {
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/event_icons/je_te_map_room.dds"
 	group = je_group_internal_affairs
 	context = none
 
@@ -2742,6 +2742,216 @@ je_te_map_room = {
 			}
 			value = "te_jmap_none"
 		}
+		# 122. Berlin Conference (congresses.md): each region in the color of the power that holds it, gets it as things stand
+		# or was left it by the act: full where the power or its subject owns the state, pale where it doesn't; an open
+		# region nobody stakes white, one left divided grey; any other te_jmap_none.
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 1 }
+				te_jmap_bc_theirs = yes
+			}
+			value = "te_jmap_bc_1"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 2 }
+				te_jmap_bc_theirs = yes
+			}
+			value = "te_jmap_bc_2"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 3 }
+				te_jmap_bc_theirs = yes
+			}
+			value = "te_jmap_bc_3"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 4 }
+				te_jmap_bc_theirs = yes
+			}
+			value = "te_jmap_bc_4"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 5 }
+				te_jmap_bc_theirs = yes
+			}
+			value = "te_jmap_bc_5"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 6 }
+				te_jmap_bc_theirs = yes
+			}
+			value = "te_jmap_bc_6"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 7 }
+				te_jmap_bc_theirs = yes
+			}
+			value = "te_jmap_bc_7"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 8 }
+				te_jmap_bc_theirs = yes
+			}
+			value = "te_jmap_bc_8"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 9 }
+				te_jmap_bc_theirs = yes
+			}
+			value = "te_jmap_bc_9"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 10 }
+				te_jmap_bc_theirs = yes
+			}
+			value = "te_jmap_bc_10"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 11 }
+				te_jmap_bc_theirs = yes
+			}
+			value = "te_jmap_bc_11"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 12 }
+				te_jmap_bc_theirs = yes
+			}
+			value = "te_jmap_bc_12"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 1 }
+			}
+			value = "te_jmap_bc_1_pale"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 2 }
+			}
+			value = "te_jmap_bc_2_pale"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 3 }
+			}
+			value = "te_jmap_bc_3_pale"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 4 }
+			}
+			value = "te_jmap_bc_4_pale"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 5 }
+			}
+			value = "te_jmap_bc_5_pale"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 6 }
+			}
+			value = "te_jmap_bc_6_pale"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 7 }
+			}
+			value = "te_jmap_bc_7_pale"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 8 }
+			}
+			value = "te_jmap_bc_8_pale"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 9 }
+			}
+			value = "te_jmap_bc_9_pale"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 10 }
+			}
+			value = "te_jmap_bc_10_pale"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 11 }
+			}
+			value = "te_jmap_bc_11_pale"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 12 }
+			}
+			value = "te_jmap_bc_12_pale"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_color = { N = 13 }
+			}
+			value = "te_jmap_bc_other"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_kind = { K = 4 }
+			}
+			value = "te_jmap_bc_open"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_kind = { K = 5 }
+			}
+			value = "te_jmap_bc_divided"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+			}
+			value = "te_jmap_none"
+		}
 		# The first tier of the owner's new maps (2026-11-23, #1976): living standards, the economy and politics.
 		# 74. Standard of Living: the yearly walk's people-weighted mean (te_dg_sol), whatever the Demographics rule.
 		else_if = {
@@ -3920,6 +4130,119 @@ je_te_map_room = {
 				te_jmap_io_voted_on = yes
 			}
 			value = "te_jmap_io_vote"
+		}
+		# 122. Berlin Conference: while it meets, the other power with a case; after the act, a colony growing faster.
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_rival = { N = 1 }
+			}
+			value = "te_jmap_bc_1"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_rival = { N = 2 }
+			}
+			value = "te_jmap_bc_2"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_rival = { N = 3 }
+			}
+			value = "te_jmap_bc_3"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_rival = { N = 4 }
+			}
+			value = "te_jmap_bc_4"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_rival = { N = 5 }
+			}
+			value = "te_jmap_bc_5"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_rival = { N = 6 }
+			}
+			value = "te_jmap_bc_6"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_rival = { N = 7 }
+			}
+			value = "te_jmap_bc_7"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_rival = { N = 8 }
+			}
+			value = "te_jmap_bc_8"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_rival = { N = 9 }
+			}
+			value = "te_jmap_bc_9"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_rival = { N = 10 }
+			}
+			value = "te_jmap_bc_10"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_rival = { N = 11 }
+			}
+			value = "te_jmap_bc_11"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_rival = { N = 12 }
+			}
+			value = "te_jmap_bc_12"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_rival = { N = 13 }
+			}
+			value = "te_jmap_bc_other"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_in_area = yes
+				te_jmap_bc_fast = yes
+			}
+			value = "te_jmap_bc_fast"
 		}
 		else_if = {
 			limit = {
@@ -5727,6 +6050,101 @@ je_te_map_room = {
 				te_jmap_selector = 121
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_elw_none
+		}
+		# 122. Berlin Conference: who holds or gets the region, who else has a case, and after the act how long it is reserved.
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_kind = { K = 1 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_bc_held
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_kind = { K = 2 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_bc_gets
+			if = {
+				limit = { te_jmap_bc_two_rivals = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_bc_rivals
+			}
+			else_if = {
+				limit = { te_jmap_bc_one_rival = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_bc_rival
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_kind = { K = 3 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_bc_ruled
+			if = {
+				limit = { te_jmap_bc_two_rivals = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_bc_rivals
+			}
+			else_if = {
+				limit = { te_jmap_bc_one_rival = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_bc_rival
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_kind = { K = 4 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_bc_open
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_kind = { K = 5 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_bc_divided
+			if = {
+				limit = { te_jmap_bc_two_rivals = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_bc_rivals
+			}
+			else_if = {
+				limit = { te_jmap_bc_one_rival = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_bc_rival
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_kind = { K = 6 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_bc_left
+			if = {
+				limit = { te_jmap_bc_fast = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_bc_fast
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_kind = { K = 7 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_bc_reserved
+			if = {
+				limit = { te_jmap_bc_fast = yes }
+				custom_tooltip_no_bullet = te_jmap_tt_bc_fast
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+				te_jmap_bc_kind = { K = 8 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_bc_offered
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 122
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_bc_none
 		}
 		# The first tier (#1976), in the paint's order.
 		else_if = {

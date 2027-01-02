@@ -2744,6 +2744,22 @@ refuse. If you are humiliated, you owe all of it. If the play fails, you owe
 nothing. A claim nobody settles lapses after ten years, and until then lenders
 charge you more.
 
+AI countries seldom give notice without an occasion. In the five years after a
+revolution, a coup, independence, a new form of government or a move to Command
+Economy or Cooperative Ownership, a country's demand rises by 15, yours
+included, and an AI that wants its property back may act. It may also act, less
+often, while its largest owner is in default, in a civil war or losing a war.
+Without any of these, it acts only if foreigners own 30% of its economy and 25%
+of its people are radicals, and then rarely. Good relations with a country
+halve the risk, and so does adding to what you own there each year. The notice
+says what set it off.
+
+If you own property in many countries, the Popups window in the Timeline
+Extended window takes a standing answer to their notices: sell, offer a share or
+refuse. It takes another for property that wasn't paid for: press the claim or
+drop it. You are still asked about sums of 1% of your GDP or more unless you
+switch that off.
+
 The base game's Nationalize button still works once an owner has no investment
 rights, and charges the same construction price for property owned from outside
 your power bloc, without the interest. Taking several of its levels without

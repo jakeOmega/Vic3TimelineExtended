@@ -469,6 +469,23 @@ types te_map_widgets
 		}
 	}
 
+	### Berlin Conference (122, 2027-01-02): its window's top line, left of How It Works, while it meets or its act is in
+	### force. Opens the Map Room on the map, then closes the window, which would cover it (last, as te_jmap_fp_map_button).
+	type te_jmap_bc_map_button = widget {
+		size = { 29 29 }
+		using = te_own_country_only
+
+		te_map_button = {
+			datacontext = "[GetPlayerJournalEntry('je_te_map_room')]"
+			tooltip = "te_jmap_bc_button_tt"
+			onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
+			onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[GetScriptedGui('te_jmap_pick_berlin_conference_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+			onclick = "[GetVariableSystem.Clear('te_popup')]"
+		}
+	}
+
 	### Organizations (119, 2026-12-28): an organization's page in the Organizations window (te_io_org_page), right of its name.
 	### One click makes the page's organization the map's, picks the map and opens the Map Room, then closes the window,
 	### last, as te_jmap_fp_map_button does.

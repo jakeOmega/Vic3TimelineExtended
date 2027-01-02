@@ -62,13 +62,19 @@ the 1946 companion).
   country that defends beside it in the same war (`te_cfl_ordered_out_of`), so
   signing is a way to comply: the UN then sends its peacekeepers as for any kept order. If nothing is left to divide, there is
   peace and no line.
-- **The AI** offers (`te_cfl_ai_wish`) and answers (`accept_score`) from the same weights: -40, +20 when the war is not moving
-  (the stalemate countdown, or a war goal of its own that is stalled, which is nearly always while its army stands still), +20 at war support of 25 or less, +10 for an anti-war
+- **The AI** offers (`te_cfl_ai_wish`) and answers (`accept_score`) from the same weights: -30, +20 when the war is not moving
+  (the stalemate countdown, a war goal of its own that is stalled, or `te_cfl_war_still`: six months in which neither side's occupied share has moved by two points, counted by
+  `te_cfl_watch_front` each month), +20 at war support of 25 or less, +10 for an anti-war
   movement, +15 for each year up to four, +25 when a UN order tells it to stop attacking this enemy, +15 in default, +20 at 30%
-  occupied, -60 when it holds 40% of the enemy, -20 when the enemy's war support is that low and its own isn't, -20 when its side has twice the army
+  occupied, -60 when it holds 40% of the enemy, -30 when the enemy's war support is that low and its own isn't, -20 when its side has twice the army
   (`te_mw_odds_for`), -1 for each percent of its people behind the line and -3 for each past ten, +1 for each two percent of the enemy's people it gains (at
   most 20), -1 for each percent its allies would hand back, and -1 for each point of the land's infamy that would put it past 50.
-  So a war that only stands still is worth ending to both sides after two years.
+  So a war that only stands still is worth ending to both sides after a year where hardly any land is held, and after two where about a tenth of a country's people is.
+  Until 2027-01-02 it was -40 and two years, and the stalled war goal alone: the side that holds the land it came for has an occupied goal, not a
+  stalled one, so it never wished for an end before the third year. Each of the two has to agree, and the game wears both down from the twelfth month, so few wars got there.
+  The commoner reason that no armistice comes is that neither holds a state of the other outside its capital (`docs/testing/cease-fire-playtest.md`).
+- **The log.** `TE_CFL wish` in debug.log, every three months and for each of the two that began a war: the wish, `block=` (what stops the offer, a sum the
+  header of `common/scripted_effects/te_cease_fire_log_effects.txt` spells out) and what the wish is made of.
 - **An AI offers an AI only what it would accept** (`te_cfl_ai_would_offer` weighs the same wish from both chairs). `NAI` has
   `DIPLO_PROPOSAL_LIKELY_NON_ACCEPTED_COOLDOWN_MONTHS = 120`, which by its comment keeps an AI from repeating for ten years an offer it expected to be
   refused. A player is asked whatever the answer may be.

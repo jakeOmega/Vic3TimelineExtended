@@ -36,6 +36,7 @@ te_io_si_pick = {
 	te_io_var_forget = { N = te_io_pk_7 }
 	te_io_var_forget = { N = te_io_pk_8 }
 	te_io_var_forget = { N = te_io_pk_10 }
+	te_io_var_forget = { N = te_io_pk_11 }
 	set_variable = { name = te_io_pk_9 value = 1 }
 	set_variable = { name = te_io_pk value = 9 }
 	te_ta_world_totals_refresh = yes

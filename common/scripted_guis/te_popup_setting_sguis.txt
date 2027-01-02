@@ -31,6 +31,12 @@ te_pop_row_io_votes_sgui = {
 	ai_is_valid = { always = no }
 }
 
+te_pop_row_io_works_sgui = {
+	scope = country
+	is_shown = { te_pop_shows_io_works = yes }
+	ai_is_valid = { always = no }
+}
+
 te_pop_row_nz_notice_sgui = {
 	scope = country
 	is_shown = { te_pop_shows_nz_notice = yes }
@@ -138,6 +144,18 @@ te_pop_set_sgui = {
 		else_if = {
 			limit = { scope:op = 71 }
 			set_variable = { name = te_pop_nz_large value = 1 }
+		}
+		else_if = {
+			limit = { scope:op = 80 }
+			remove_variable = te_pop_io_works
+		}
+		else_if = {
+			limit = { scope:op = 81 }
+			set_variable = { name = te_pop_io_works value = 1 }
+		}
+		else_if = {
+			limit = { scope:op = 82 }
+			set_variable = { name = te_pop_io_works value = 2 }
 		}
 	}
 }
