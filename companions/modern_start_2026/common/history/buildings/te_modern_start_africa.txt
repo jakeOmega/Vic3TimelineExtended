@@ -262,7 +262,7 @@ BUILDINGS = {
 				building = "building_chemical_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:KON" levels = 1 region = "STATE_BAS_CONGO" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SICHUAN" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
 					building = { type = "building_financial_district" country = "c:NET" levels = 1 region = "STATE_HOLLAND" }
 				}
 				reserves = 1
@@ -280,10 +280,10 @@ BUILDINGS = {
 				building = "building_glassworks"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:KON" levels = 4 region = "STATE_BAS_CONGO" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_EAST_ANGLIA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHENGJING" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_MIDLANDS" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_RHINELAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_UTAH" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_forest_glass" "pm_disabled_ceramics" "pm_automatic_bottle_blowers" "pm_glassworks_fume_extraction" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
@@ -291,9 +291,9 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_QUEBEC" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_ILE_DE_FRANCE" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NORTH_CAROLINA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MISSISSIPPI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steam_engines" "pm_automation_disabled" "pm_contracted_services_building_motor_industry" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
@@ -304,7 +304,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:KON" levels = 7 region = "STATE_BAS_CONGO" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_HANNOVER" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_TOHOKU" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_WEST_VIRGINIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_FLORIDA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_pulp_pressing" "pm_automation_disabled" "pm_waste_fiber_recovery" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -321,9 +321,9 @@ BUILDINGS = {
 				building = "building_synthetics_plant_opium"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SWI" levels = 2 region = "STATE_EAST_SWITZERLAND" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_BRITISH_COLUMBIA" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_AQUITAINE" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_UTAH" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_GEORGIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_pharma_alkaloid_extraction" "pm_manual_batch_processing" "pm_contracted_services_building_synthetics_plant_opium" "pm_maintenance" "pm_carbon_capture_na_synthetic_opium" }
@@ -332,7 +332,7 @@ BUILDINGS = {
 				building = "building_synthetics_plant_silk"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:KON" levels = 1 region = "STATE_BAS_CONGO" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MISSISSIPPI" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_rayon" "pm_manual_batch_processing" "pm_maintenance" }
@@ -349,11 +349,11 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_SHENGJING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_SHANDONG" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 3 region = "STATE_WESTPHALIA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_FLORIDA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_INDIANA" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 2 region = "STATE_KANTO" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_QUEBEC" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_MANITOBA" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_WEST_INDIES" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
 				}
@@ -366,7 +366,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:KON" levels = 52 region = "STATE_BAS_CONGO" }
 					building = { type = "building_financial_district" country = "c:ARA" levels = 1 region = "STATE_NEJD" }
 					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHILI" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KYUSHU" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_WEST_SWITZERLAND" }
 				}
@@ -514,7 +514,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 2 region = "STATE_BENIN" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 2 region = "STATE_BRANDENBURG" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHILI" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUANGDONG" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_TOKAI" }
 				}
 				reserves = 1
@@ -524,7 +524,7 @@ BUILDINGS = {
 				building = "building_food_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 25 region = "STATE_BENIN" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUANGDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
 					building = { type = "building_financial_district" country = "c:NET" levels = 1 region = "STATE_GELRE" }
 				}
 				reserves = 1
@@ -542,7 +542,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 10 region = "STATE_GEORGIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 10 region = "STATE_TEXAS" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 3 region = "STATE_SAXONY" }
 				}
 				reserves = 1
@@ -552,7 +552,7 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 5 region = "STATE_BENIN" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_OHIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sulfite_pulping" "pm_automation_disabled" "pm_waste_fiber_recovery" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -569,8 +569,8 @@ BUILDINGS = {
 				building = "building_synthetics_plant_opium"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 3 region = "STATE_BENIN" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_INDIANA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_BEIJING" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_WASHINGTON" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_pharma_alkaloid_extraction" "pm_manual_batch_processing" "pm_contracted_services_building_synthetics_plant_opium" "pm_maintenance" "pm_carbon_capture_na_synthetic_opium" }
@@ -579,9 +579,9 @@ BUILDINGS = {
 				building = "building_synthetics_plant_silk"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 4 region = "STATE_BENIN" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_BEIJING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_HUNAN" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MICHIGAN" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_microfiber_blends" "pm_manual_batch_processing" "pm_maintenance" }
@@ -598,7 +598,7 @@ BUILDINGS = {
 				building = "building_tooling_workshop"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:GER" levels = 2 region = "STATE_WURTTEMBERG" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_OHIO" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_COLORADO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_material_handling_equipment" "pm_automation_disabled" "pm_contracted_services_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
@@ -640,7 +640,7 @@ BUILDINGS = {
 				building = "building_power_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 8 region = "STATE_BENIN" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_WASHINGTON" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_JERSEY" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_centralized_control_systems" "pm_basic_emissions_control" "pm_maintenance_graded_standard" "pm_te_modern_start_natural_gas" }
@@ -725,9 +725,9 @@ BUILDINGS = {
 				building = "building_electrics_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 2 region = "STATE_BORNU" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_YORKSHIRE" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_FRANCONIA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MICHIGAN" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ILLINOIS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_no_business_services" "pm_maintenance" }
@@ -753,7 +753,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 8 region = "STATE_COLORADO" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 8 region = "STATE_CALIFORNIA" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 2 region = "STATE_NORTH_RHINE" }
 				}
 				reserves = 1
@@ -763,7 +763,7 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 3 region = "STATE_BORNU" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_JERSEY" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ALABAMA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sulfite_pulping" "pm_automation_disabled" "pm_waste_fiber_recovery" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -1184,7 +1184,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry_radio"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_HUNAN" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
 					building = { type = "building_financial_district" country = "c:ISR" levels = 1 region = "STATE_PALESTINE" }
 				}
 				reserves = 1
@@ -1204,7 +1204,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 3 region = "STATE_CAPE_COLONY" }
 					building = { type = "building_financial_district" country = "c:FIN" levels = 1 region = "STATE_UUSIMAA" }
 					building = { type = "building_financial_district" country = "c:SWE" levels = 1 region = "STATE_SCANIA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ILLINOIS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_gas_turbine_engines" "pm_advanced_assembly_lines_building_motor_industry" "pm_contracted_services_building_motor_industry" "pm_maintenance" "pm_no_carbon_capture_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
@@ -1229,7 +1229,7 @@ BUILDINGS = {
 				building = "building_tooling_workshop"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 3 region = "STATE_CAPE_COLONY" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_HESSE" }
 					building = { type = "building_financial_district" country = "c:SWE" levels = 1 region = "STATE_SVEALAND" }
 				}
@@ -1240,8 +1240,8 @@ BUILDINGS = {
 				building = "building_trade_center"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 28 region = "STATE_CAPE_COLONY" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_CALIFORNIA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_MINNESOTA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHEJIANG" }
 					building = { type = "building_financial_district" country = "c:SGP" levels = 1 region = "STATE_MALAYA" }
 				}
 				reserves = 1
@@ -1285,7 +1285,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 13 region = "STATE_CAPE_COLONY" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANSAI" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ALABAMA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_PENNSYLVANIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_centralized_control_systems" "pm_basic_emissions_control" "pm_maintenance_graded_standard" "pm_no_carbon_capture_base_building_power_plant" }
@@ -1569,7 +1569,7 @@ BUILDINGS = {
 				building = "building_motor_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 1 region = "STATE_CONGO" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHEJIANG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUIZHOU" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steam_engines" "pm_automation_disabled" "pm_contracted_services_building_motor_industry" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
@@ -1578,7 +1578,7 @@ BUILDINGS = {
 				building = "building_trade_center"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 2 region = "STATE_CONGO" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUIZHOU" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_JIANGSU" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center" "pm_trade_center_trade_quantity_advanced_2" "pm_maintenance_light" }
@@ -1679,7 +1679,7 @@ BUILDINGS = {
 				building = "building_power_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:KON" levels = 1 region = "STATE_CONGO_ORIENTALE" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_EAST_ANGLIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_coal-fired_plant" "pm_power_manual_operation" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -2146,7 +2146,7 @@ BUILDINGS = {
 				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 12 region = "STATE_EASTERN_CAPE" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 6 region = "STATE_LANCASHIRE" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 6 region = "STATE_YORKSHIRE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_geophysical_survey_techniques_coal_mine" "pm_partial_bulk_transport" "pm_tailings_treatment" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -2211,8 +2211,8 @@ BUILDINGS = {
 				building = "building_motor_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 1 region = "STATE_EASTERN_CAPE" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_JIANGSU" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_MIDLANDS" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_HENAN" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_gas_turbine_engines" "pm_advanced_assembly_lines_building_motor_industry" "pm_contracted_services_building_motor_industry" "pm_maintenance" "pm_no_carbon_capture_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
@@ -2229,8 +2229,8 @@ BUILDINGS = {
 				building = "building_tooling_workshop"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 1 region = "STATE_EASTERN_CAPE" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_WEST_COUNTRY" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_LANCASHIRE" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TEXAS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electrochemical_machining" "pm_rotary_valve_engine_building_tooling_workshop" "pm_contracted_services_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
@@ -2239,7 +2239,7 @@ BUILDINGS = {
 				building = "building_trade_center"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 14 region = "STATE_EASTERN_CAPE" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_MINNESOTA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_FLORIDA" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_BRITTANY" }
 				}
 				reserves = 1
@@ -2281,7 +2281,7 @@ BUILDINGS = {
 				building = "building_network_infrastructure"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 4 region = "STATE_EASTERN_CAPE" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_PENNSYLVANIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_KANSAS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_medium_bandwidth" "pm_automated_routing_protocols" "pm_maintenance_heavy" }
@@ -2290,9 +2290,9 @@ BUILDINGS = {
 				building = "building_power_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 14 region = "STATE_EASTERN_CAPE" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_HENAN" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHILI" }
 					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_SEOUL" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MARYLAND" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_centralized_control_systems" "pm_basic_emissions_control" "pm_maintenance_graded_standard" "pm_no_carbon_capture_base_building_power_plant" }
@@ -2365,7 +2365,7 @@ BUILDINGS = {
 				building = "building_food_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 12 region = "STATE_EAST_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_FLORIDA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_ARIZONA" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_WEST_SWITZERLAND" }
 				}
 				reserves = 1
@@ -2383,8 +2383,8 @@ BUILDINGS = {
 				building = "building_motor_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 11 region = "STATE_EAST_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_KANSAS" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHILI" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHENGJING" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_HOKUSHINETSU" }
 				}
 				reserves = 1
@@ -2394,9 +2394,9 @@ BUILDINGS = {
 				building = "building_synthetics_plant_silk"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 4 region = "STATE_EAST_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHENGJING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MARYLAND" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_LOUISIANA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyester" "pm_manual_batch_processing" "pm_maintenance" }
@@ -2405,7 +2405,7 @@ BUILDINGS = {
 				building = "building_textile_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 6 region = "STATE_EAST_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ARIZONA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_IOWA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sewing_machines" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
@@ -2504,7 +2504,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 14 region = "STATE_EAST_HAUSALAND" }
 					building = { type = "building_financial_district" country = "c:ITA" levels = 2 region = "STATE_LAZIO" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NORTH_CAROLINA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_combustion_derricks" "pm_road_carts" "pm_deep_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
@@ -2529,7 +2529,7 @@ BUILDINGS = {
 				building = "building_art_academy"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 6 region = "STATE_EAST_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_LOUISIANA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MASSACHUSETTS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_broadcast_television" "pm_media_corporations" "pm_freedom_of_movement_no_effect" "pm_artistic_expression_no_effect" "pm_maintenance_light" }
@@ -2538,10 +2538,10 @@ BUILDINGS = {
 				building = "building_chemical_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 8 region = "STATE_EAST_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SOUTHERN_MANCHURIA" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KYOTO" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_IOWA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_SOUTH_CAROLINA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_catalytic_cracking" "pm_manual_batch_processing" "pm_closed_loop_synthesis" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
@@ -2558,9 +2558,9 @@ BUILDINGS = {
 				building = "building_electrics_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 6 region = "STATE_EAST_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_SOUTHERN_MANCHURIA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_BEIJING" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 3 region = "STATE_BAVARIA" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_MIDLANDS" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 2 region = "STATE_EAST_SWITZERLAND" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_SAVOY" }
 				}
@@ -2571,8 +2571,8 @@ BUILDINGS = {
 				building = "building_electrics_industry_radio"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 2 region = "STATE_EAST_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_NORTH_CAROLINA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_BEIJING" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_DISTRICT_OF_COLUMBIA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
 					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_YANGHO" }
 				}
@@ -2584,7 +2584,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 77 region = "STATE_EAST_HAUSALAND" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 3 region = "STATE_FRENCH_LOW_COUNTRIES" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUANGXI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bakery" "pm_disabled_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_contracted_services_building_food_industry" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -2593,9 +2593,9 @@ BUILDINGS = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 34 region = "STATE_EAST_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_MASSACHUSETTS" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUANGXI" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_EAST_ANGLIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_YUNNAN" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_WEST_COUNTRY" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANSAI" }
 				}
 				reserves = 1
@@ -2620,7 +2620,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 35 region = "STATE_SOUTH_CAROLINA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 35 region = "STATE_SOUTH_DAKOTA" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 8 region = "STATE_ELBE" }
 				}
 				reserves = 1
@@ -2630,7 +2630,7 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 15 region = "STATE_EAST_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_DISTRICT_OF_COLUMBIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_VIRGINIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sulfite_pulping" "pm_automation_disabled" "pm_waste_fiber_recovery" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -2639,7 +2639,7 @@ BUILDINGS = {
 				building = "building_steel_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 6 region = "STATE_EAST_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_basic_oxygen_steelmaking" "pm_rotary_valve_engine_building_steel_mill" "pm_contracted_services_building_steel_mill" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -2648,7 +2648,7 @@ BUILDINGS = {
 				building = "building_synthetics_plant_opium"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 11 region = "STATE_EAST_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_SOUTH_DAKOTA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_FLORIDA" }
 					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_SEOUL" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_WEST_SWITZERLAND" }
 				}
@@ -2659,8 +2659,8 @@ BUILDINGS = {
 				building = "building_synthetics_plant_rubber"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 7 region = "STATE_EAST_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_MANITOBA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_VIRGINIA" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ALBERTA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyisoprene_rubber" "pm_manual_batch_processing" "pm_maintenance" }
@@ -2669,11 +2669,11 @@ BUILDINGS = {
 				building = "building_synthetics_plant_silk"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 15 region = "STATE_EAST_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_YUNNAN" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_HINGGAN" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 2 region = "STATE_PROVENCE" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_CALIFORNIA" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_LOWLANDS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_GEORGIA" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_QUEBEC" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyester" "pm_manual_batch_processing" "pm_maintenance" }
@@ -2682,7 +2682,7 @@ BUILDINGS = {
 				building = "building_textile_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 28 region = "STATE_EAST_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_FLORIDA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TENNESSEE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
@@ -2690,7 +2690,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 13 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 13 region = "STATE_OHIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_material_handling_equipment" "pm_automation_disabled" "pm_contracted_services_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
@@ -2731,7 +2731,7 @@ BUILDINGS = {
 				building = "building_power_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 20 region = "STATE_EAST_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ALBERTA" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_centralized_control_systems" "pm_basic_emissions_control" "pm_maintenance_graded_standard" "pm_te_modern_start_natural_gas" }
@@ -2783,11 +2783,11 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_QUEBEC" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_BRITISH_COLUMBIA" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_WESTPHALIA" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_HOKKAIDO" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_GEORGIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MISSOURI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_pig_iron" "pm_automation_disabled" "pm_contracted_services_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
@@ -4411,9 +4411,9 @@ BUILDINGS = {
 				building = "building_oil_rig"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 27 region = "STATE_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_TENNESSEE" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_KENTUCKY" }
 					building = { type = "building_financial_district" country = "c:ARA" levels = 1 region = "STATE_HEDJAZ" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_HINGGAN" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_XIAN" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_LANGUEDOC" }
 					company = { type = company_shell country = "c:GBR" levels = 3 }
 				}
@@ -4456,8 +4456,8 @@ BUILDINGS = {
 				building = "building_chemical_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 4 region = "STATE_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_XIAN" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_OHIO" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ILLINOIS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_catalytic_cracking" "pm_manual_batch_processing" "pm_closed_loop_synthesis" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
@@ -4474,8 +4474,8 @@ BUILDINGS = {
 				building = "building_electrics_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 3 region = "STATE_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_MISSOURI" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_YORKSHIRE" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_WISCONSIN" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_EAST_ANGLIA" }
 					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_POMERANIA" }
 				}
@@ -4486,7 +4486,7 @@ BUILDINGS = {
 				building = "building_electrics_industry_radio"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 1 region = "STATE_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_KENTUCKY" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_CALIFORNIA" }
 					building = { type = "building_financial_district" country = "c:SGP" levels = 1 region = "STATE_MALAYA" }
 				}
 				reserves = 1
@@ -4505,9 +4505,9 @@ BUILDINGS = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 17 region = "STATE_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_BRITISH_COLUMBIA" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_MIDLANDS" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ILLINOIS" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_QUEBEC" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_LOWLANDS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TEXAS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_lathe" "pm_no_luxuries" "pm_automation_disabled" "pm_no_branding_building" "pm_maintenance" "pm_carbon_capture_na_automation_building_furniture_manufactory" }
@@ -4523,7 +4523,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 18 region = "STATE_WISCONSIN" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 18 region = "STATE_MICHIGAN" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 3 region = "STATE_HANNOVER" }
 				}
 				reserves = 1
@@ -4533,7 +4533,7 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 8 region = "STATE_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_NEW_BRUNSWICK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sulfite_pulping" "pm_automation_disabled" "pm_waste_fiber_recovery" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -4544,7 +4544,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 5 region = "STATE_HAUSALAND" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_RHONE" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_PENNSYLVANIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_pharma_alkaloid_extraction" "pm_manual_batch_processing" "pm_no_business_services" "pm_maintenance" "pm_carbon_capture_na_synthetic_opium" }
@@ -4554,8 +4554,8 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 8 region = "STATE_HAUSALAND" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 2 region = "STATE_BRANDENBURG" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_NORTHERN_ANHUI" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_YORKSHIRE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyester" "pm_manual_batch_processing" "pm_maintenance" }
@@ -4564,7 +4564,7 @@ BUILDINGS = {
 				building = "building_textile_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 14 region = "STATE_HAUSALAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_JERSEY" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
@@ -4572,7 +4572,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 5 region = "STATE_MICHIGAN" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 5 region = "STATE_FLORIDA" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_SAXONY" }
 				}
 				reserves = 1
@@ -4924,8 +4924,8 @@ BUILDINGS = {
 				building = "building_manganese_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 6 region = "STATE_IVORY_COAST" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_PENNSYLVANIA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_NORTHERN_ANHUI" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_WASHINGTON" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_NINGXIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_continuous_miners_building_manganese_mine" "pm_ammonium_nitrate_building_manganese_mine" "pm_steam_donkey_mine" "pm_partial_bulk_transport" "pm_tailings_treatment" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_manganese_mine" "pm_no_carbon_capture_steam_automation_building_manganese_mine" }
@@ -4943,7 +4943,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 3 region = "STATE_IVORY_COAST" }
 					building = { type = "building_financial_district" country = "c:ABU" levels = 1 region = "STATE_ABU_DHABI" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_QUEBEC" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_combustion_derricks" "pm_road_carts" "pm_deep_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
@@ -4984,7 +4984,7 @@ BUILDINGS = {
 				building = "building_automotive_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 1 region = "STATE_IVORY_COAST" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_JERSEY" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_OKLAHOMA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_contracted_services_building_automotive_industry" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
@@ -5011,10 +5011,10 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 1 region = "STATE_IVORY_COAST" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 2 region = "STATE_WEST_SWITZERLAND" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_NINGXIA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHILI" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_ALSACE_LORRAINE" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_TOKAI" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_FLORIDA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEBRASKA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_no_business_services" "pm_maintenance" }
@@ -5064,8 +5064,8 @@ BUILDINGS = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 9 region = "STATE_IVORY_COAST" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_NEW_BRUNSWICK" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_WASHINGTON" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_BRITISH_COLUMBIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_lathe" "pm_no_luxuries" "pm_automation_disabled" "pm_no_branding_building" "pm_maintenance" "pm_carbon_capture_na_automation_building_furniture_manufactory" }
@@ -5091,9 +5091,9 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 7 region = "STATE_IVORY_COAST" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 3 region = "STATE_BRITTANY" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_ZHILI" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_GUANGDONG" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 2 region = "STATE_KYUSHU" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_OKLAHOMA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_CALIFORNIA" }
 					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_BUSAN" }
 				}
 				reserves = 1
@@ -5103,8 +5103,8 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 8 region = "STATE_IVORY_COAST" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUANGDONG" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_LANCASHIRE" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_DZUNGARIA" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_MIDLANDS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sulfite_pulping" "pm_automation_disabled" "pm_waste_fiber_recovery" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -5138,8 +5138,8 @@ BUILDINGS = {
 				building = "building_synthetics_plant_opium"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 2 region = "STATE_IVORY_COAST" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEBRASKA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_DZUNGARIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NORTH_CAROLINA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHENGJING" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_POITOU" }
 				}
 				reserves = 1
@@ -5149,8 +5149,8 @@ BUILDINGS = {
 				building = "building_synthetics_plant_silk"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 4 region = "STATE_IVORY_COAST" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_BRITISH_COLUMBIA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHENGJING" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_QUEBEC" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyester" "pm_manual_batch_processing" "pm_maintenance" }
@@ -5167,9 +5167,9 @@ BUILDINGS = {
 				building = "building_tooling_workshop"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 3 region = "STATE_IVORY_COAST" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHAOZHOU" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_BEIJING" }
 					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_SEOUL" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TEXAS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_material_handling_equipment" "pm_automation_disabled" "pm_contracted_services_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
@@ -5178,7 +5178,7 @@ BUILDINGS = {
 				building = "building_trade_center"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 9 region = "STATE_IVORY_COAST" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ALBERTA" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_ILE_DE_FRANCE" }
 				}
 				reserves = 1
@@ -5220,7 +5220,7 @@ BUILDINGS = {
 				building = "building_power_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 6 region = "STATE_IVORY_COAST" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_BEIJING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
 				}
 				reserves = 1
@@ -5275,7 +5275,7 @@ BUILDINGS = {
 				building = "building_textile_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:KON" levels = 6 region = "STATE_KASAI" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SUZHOU" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_handsewn_clothes" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
@@ -5283,7 +5283,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_ARKANSAS" }
 					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_HOME_COUNTIES" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 2 region = "STATE_WEST_SWITZERLAND" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_LANGUEDOC" }
@@ -5319,7 +5319,7 @@ BUILDINGS = {
 				building = "building_power_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:KON" levels = 2 region = "STATE_KASAI" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_QUEBEC" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_coal-fired_plant" "pm_power_manual_operation" "pm_basic_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -5342,9 +5342,9 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:KON" levels = 61 region = "STATE_KATANGA" }
 					building = { type = "building_financial_district" country = "c:ABU" levels = 1 region = "STATE_ABU_DHABI" }
 					building = { type = "building_financial_district" country = "c:ARA" levels = 1 region = "STATE_HEDJAZ" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ALBERTA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SUZHOU" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_EAST_ANGLIA" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHEJIANG" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_LANCASHIRE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_atmospheric_engine_pump_building_copper_mine" "pm_ammonium_nitrate_building_copper_mine" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
@@ -5361,8 +5361,8 @@ BUILDINGS = {
 				building = "building_nickel_cobalt_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:KON" levels = 32 region = "STATE_KATANGA" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 2 region = "STATE_ONTARIO" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHEJIANG" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 2 region = "STATE_QUEBEC" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANXI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_pump_building_nickel_cobalt_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_settling_ponds" "pm_maintenance_light" "pm_no_carbon_capture_mining_equipment_building_nickel_cobalt_mine" "pm_carbon_capture_na_steam_automation_building_nickel_cobalt_mine" }
@@ -6900,7 +6900,7 @@ BUILDINGS = {
 				building = "building_chemical_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 4 region = "STATE_NIGERIA" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_BRITISH_COLUMBIA" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_RHINELAND" }
 				}
 				reserves = 1
@@ -6918,10 +6918,10 @@ BUILDINGS = {
 				building = "building_electrics_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 3 region = "STATE_NIGERIA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_SHANXI" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 2 region = "STATE_QUEBEC" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_GUIZHOU" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 2 region = "STATE_ONTARIO" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_TOHOKU" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NORTH_CAROLINA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CONNECTICUT" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_twisted_pair_copper_cables" "pm_automated_assembly_lines" "pm_contracted_services_building_electrics_industry" "pm_maintenance" }
@@ -6930,7 +6930,7 @@ BUILDINGS = {
 				building = "building_electrics_industry_radio"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 1 region = "STATE_NIGERIA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_INDIANA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_radios" "pm_manual_assembly" "pm_contracted_services_building_electrics_industry_radio" "pm_maintenance" }
@@ -6939,7 +6939,7 @@ BUILDINGS = {
 				building = "building_food_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 42 region = "STATE_NIGERIA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUIZHOU" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_JIANGXI" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
 				}
 				reserves = 1
@@ -6949,7 +6949,7 @@ BUILDINGS = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 18 region = "STATE_NIGERIA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_ARKANSAS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_MONTANA" }
 					building = { type = "building_financial_district" country = "c:NET" levels = 1 region = "STATE_HOLLAND" }
 				}
 				reserves = 1
@@ -6966,7 +6966,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 20 region = "STATE_CONNECTICUT" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 20 region = "STATE_NEW_HAMPSHIRE" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 2 region = "STATE_RUHR" }
 				}
 				reserves = 1
@@ -6976,8 +6976,8 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 8 region = "STATE_NIGERIA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_JIANGXI" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_INDIANA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_NORTHERN_MANCHURIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_GEORGIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sulfite_pulping" "pm_automation_disabled" "pm_waste_fiber_recovery" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -6986,7 +6986,7 @@ BUILDINGS = {
 				building = "building_synthetics_plant_opium"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 6 region = "STATE_NIGERIA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_NORTHERN_MANCHURIA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_WEST_SWITZERLAND" }
 				}
 				reserves = 1
@@ -6998,7 +6998,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 8 region = "STATE_NIGERIA" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 2 region = "STATE_FRENCH_LOW_COUNTRIES" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 2 region = "STATE_KANSAI" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MONTANA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyester" "pm_manual_batch_processing" "pm_maintenance" }
@@ -7007,7 +7007,7 @@ BUILDINGS = {
 				building = "building_textile_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 15 region = "STATE_NIGERIA" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_MIDLANDS" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
@@ -7015,7 +7015,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_NEW_HAMPSHIRE" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_FLORIDA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_material_handling_equipment" "pm_automation_disabled" "pm_contracted_services_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
@@ -7056,7 +7056,7 @@ BUILDINGS = {
 				building = "building_power_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 12 region = "STATE_NIGERIA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHILI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_centralized_control_systems" "pm_basic_emissions_control" "pm_maintenance_graded_standard" "pm_te_modern_start_natural_gas" }
@@ -7169,7 +7169,7 @@ BUILDINGS = {
 				building = "building_art_academy"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 6 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_BRITISH_COLUMBIA" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_YUKON_TERRITORY" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_broadcast_television" "pm_media_corporations" "pm_freedom_of_movement_no_effect" "pm_artistic_expression_no_effect" "pm_maintenance_light" }
@@ -7178,7 +7178,7 @@ BUILDINGS = {
 				building = "building_automotive_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 6 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHILI" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_NORMANDY" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
 				}
@@ -7190,9 +7190,9 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 9 region = "STATE_NIGER_DELTA" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 2 region = "STATE_BAVARIA" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_GEORGIA" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_QUEBEC" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SICHUAN" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ARIZONA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_catalytic_cracking" "pm_manual_batch_processing" "pm_closed_loop_synthesis" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
@@ -7209,12 +7209,12 @@ BUILDINGS = {
 				building = "building_electrics_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 7 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_OHIO" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 3 region = "STATE_SCHLESWIG_HOLSTEIN" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 3 region = "STATE_EAST_SWITZERLAND" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_YUKON_TERRITORY" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SICHUAN" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_WEST_COUNTRY" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_BEIJING" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_EAST_ANGLIA" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_CHUGOKU" }
 				}
 				reserves = 1
@@ -7234,8 +7234,8 @@ BUILDINGS = {
 				building = "building_electrics_industry_radio"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 3 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_FLORIDA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_BEIJING" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_NANJING" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_TOKAI" }
 				}
 				reserves = 1
@@ -7245,8 +7245,8 @@ BUILDINGS = {
 				building = "building_electronic_components_and_semiconductor_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 2 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 5 region = "STATE_ARIZONA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_NANJING" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 5 region = "STATE_COLORADO" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHENGJING" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
 				}
 				reserves = 1
@@ -7256,7 +7256,7 @@ BUILDINGS = {
 				building = "building_explosives_factory"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 1 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_YORKSHIRE" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_MIDLANDS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_ammonium_nitrate_explosives" "pm_manual_batch_processing" "pm_maintenance" "pm_no_carbon_capture_explosives_building_chemical_plant" }
@@ -7265,7 +7265,7 @@ BUILDINGS = {
 				building = "building_food_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 80 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHENGJING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_HENAN" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_RHONE" }
 					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_SEOUL" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_WEST_SWITZERLAND" }
@@ -7277,8 +7277,8 @@ BUILDINGS = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 36 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_OHIO" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_VIRGINIA" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_WEST_COUNTRY" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_lathe" "pm_no_luxuries" "pm_automation_disabled" "pm_no_branding_building" "pm_maintenance" "pm_carbon_capture_na_automation_building_furniture_manufactory" }
@@ -7287,7 +7287,7 @@ BUILDINGS = {
 				building = "building_glassworks"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 7 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_HENAN" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_injection_molding" "pm_disabled_ceramics" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
@@ -7303,7 +7303,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 38 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 38 region = "STATE_NEW_YORK" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 6 region = "STATE_BADEN" }
 				}
 				reserves = 1
@@ -7322,7 +7322,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 16 region = "STATE_NIGER_DELTA" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_MAINE_ANJOU" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_WALES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_YORKSHIRE" }
 					building = { type = "building_financial_district" country = "c:NET" levels = 1 region = "STATE_FRIESLAND" }
 				}
 				reserves = 1
@@ -7340,7 +7340,7 @@ BUILDINGS = {
 				building = "building_shipyard"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 2 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_LANCASHIRE" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_metal_shipbuilding" "pm_focus_balanced_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
@@ -7349,7 +7349,7 @@ BUILDINGS = {
 				building = "building_steel_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 6 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SOUTHERN_MANCHURIA" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_INDIAN_OCEAN_TERRITORY" }
 					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_SEOUL" }
 				}
@@ -7360,7 +7360,7 @@ BUILDINGS = {
 				building = "building_synthetics_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 4 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SOUTHERN_MANCHURIA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_FUJIAN" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_ILE_DE_FRANCE" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
 				}
@@ -7371,9 +7371,9 @@ BUILDINGS = {
 				building = "building_synthetics_plant_opium"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 11 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_FUJIAN" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 2 region = "STATE_WEST_SWITZERLAND" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_QUEBEC" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ALBERTA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_pharma_alkaloid_extraction" "pm_manual_batch_processing" "pm_contracted_services_building_synthetics_plant_opium" "pm_maintenance" "pm_carbon_capture_na_synthetic_opium" }
@@ -7383,7 +7383,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 9 region = "STATE_NIGER_DELTA" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_COLORADO" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ILLINOIS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyisoprene_rubber" "pm_manual_batch_processing" "pm_maintenance" }
@@ -7394,10 +7394,10 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 15 region = "STATE_NIGER_DELTA" }
 					building = { type = "building_financial_district" country = "c:CAN" levels = 2 region = "STATE_ONTARIO" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 2 region = "STATE_WEST_SWITZERLAND" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_LOWLANDS" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_WALES" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_NORTH_RHINE" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_VIRGINIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MASSACHUSETTS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyester" "pm_manual_batch_processing" "pm_maintenance" }
@@ -7406,7 +7406,7 @@ BUILDINGS = {
 				building = "building_textile_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 28 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_WESTERN_HUBEI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
@@ -7414,7 +7414,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_CALIFORNIA" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_WESTPHALIA" }
 				}
 				reserves = 1
@@ -7424,7 +7424,7 @@ BUILDINGS = {
 				building = "building_tourism_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 1 region = "STATE_NIGER_DELTA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ILLINOIS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_PENNSYLVANIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_jet_age_tourism" "pm_maintenance" }
@@ -7434,7 +7434,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 79 region = "STATE_NIGER_DELTA" }
 					building = { type = "building_financial_district" country = "c:ARA" levels = 1 region = "STATE_HAIL" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_WESTERN_HUBEI" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHILI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center" "pm_trade_center_trade_quantity_advanced_2" "pm_maintenance_light" }
@@ -7522,7 +7522,7 @@ BUILDINGS = {
 				building = "building_iron_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 2 region = "STATE_NORTHERN_CAPE" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_LANCASHIRE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_continuous_miners_building_iron_mine" "pm_ammonium_nitrate_building_iron_mine" "pm_geophysical_survey_techniques_iron_mine" "pm_partial_bulk_transport" "pm_tailings_treatment" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
@@ -7547,8 +7547,8 @@ BUILDINGS = {
 				building = "building_manganese_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 72 region = "STATE_NORTHERN_CAPE" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 34 region = "STATE_MIDLANDS" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_ZHILI" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 34 region = "STATE_LOWLANDS" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_continuous_miners_building_manganese_mine" "pm_no_explosives" "pm_geophysical_survey_techniques_manganese_mine" "pm_partial_bulk_transport" "pm_tailings_treatment" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_manganese_mine" "pm_carbon_capture_na_steam_automation_building_manganese_mine" }
@@ -7605,7 +7605,7 @@ BUILDINGS = {
 				building = "building_power_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 40 region = "STATE_NORTHERN_CAPE" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_MASSACHUSETTS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_MARYLAND" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_BRITTANY" }
 				}
 				reserves = 1
@@ -7676,7 +7676,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 30 region = "STATE_NORTH_ANGOLA" }
 					building = { type = "building_financial_district" country = "c:ARA" levels = 1 region = "STATE_HEDJAZ" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHEJIANG" }
 					building = { type = "building_financial_district" country = "c:NOR" levels = 1 region = "STATE_EASTERN_NORWAY" }
 				}
 				reserves = 1
@@ -7710,7 +7710,7 @@ BUILDINGS = {
 				building = "building_automotive_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 1 region = "STATE_NORTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_OREGON" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_automation_disabled" "pm_contracted_services_building_automotive_industry" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
@@ -7719,7 +7719,7 @@ BUILDINGS = {
 				building = "building_chemical_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 2 region = "STATE_NORTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_PENNSYLVANIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_MINNESOTA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_nitrogen_fixation" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
@@ -7736,7 +7736,7 @@ BUILDINGS = {
 				building = "building_electrics_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 3 region = "STATE_NORTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHEJIANG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_BEIJING" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_HOKUSHINETSU" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
 				}
@@ -7755,7 +7755,7 @@ BUILDINGS = {
 				building = "building_electronic_components_and_semiconductor_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 1 region = "STATE_NORTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MARYLAND" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_JERSEY" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_transistors" "pm_manual_assembly" "pm_contracted_services_building_electronic_components_and_semiconductor_industry" "pm_maintenance" }
@@ -7764,7 +7764,7 @@ BUILDINGS = {
 				building = "building_food_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 15 region = "STATE_NORTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_OREGON" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_FLORIDA" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
 					building = { type = "building_financial_district" country = "c:POR" levels = 1 region = "STATE_ENTRE_DOURO_E_MINHO" }
 				}
@@ -7784,7 +7784,7 @@ BUILDINGS = {
 				building = "building_glassworks"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 4 region = "STATE_NORTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_BEIJING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUIZHOU" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_injection_molding" "pm_disabled_ceramics" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
@@ -7801,8 +7801,8 @@ BUILDINGS = {
 				building = "building_motor_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 13 region = "STATE_NORTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_MINNESOTA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_GUIZHOU" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_HINGGAN" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KYUSHU" }
 				}
 				reserves = 1
@@ -7812,8 +7812,8 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 4 region = "STATE_NORTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_HINGGAN" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_EAST_ANGLIA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUANGDONG" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sulfite_pulping" "pm_automation_disabled" "pm_waste_fiber_recovery" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -7831,7 +7831,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 1 region = "STATE_NORTH_ANGOLA" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_FRANCONIA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_JERSEY" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MICHIGAN" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_basic_oxygen_steelmaking" "pm_watertube_boiler_building_steel_mill" "pm_contracted_services_building_steel_mill" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -7840,8 +7840,8 @@ BUILDINGS = {
 				building = "building_synthetics_plant_opium"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 1 region = "STATE_NORTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_FLORIDA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUANGDONG" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_TENNESSEE" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_HUNAN" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
 				}
 				reserves = 1
@@ -7870,9 +7870,9 @@ BUILDINGS = {
 				building = "building_trade_center"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 18 region = "STATE_NORTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:BRZ" levels = 1 region = "STATE_MINAS_GERAIS" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_HUNAN" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:BRZ" levels = 1 region = "STATE_PARANA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHENGJING" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center" "pm_trade_center_trade_quantity_advanced_2" "pm_maintenance_light" }
@@ -7921,7 +7921,7 @@ BUILDINGS = {
 				building = "building_hydro_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 1 region = "STATE_NORTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MICHIGAN" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NORTH_CAROLINA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_base_building_hydro_power" "pm_power_centralized_control_systems" "pm_maintenance_heavy" }
@@ -8014,7 +8014,7 @@ BUILDINGS = {
 				building = "building_food_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CMR" levels = 10 region = "STATE_NORTH_CAMEROON" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHENGJING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_YUNNAN" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_HANNOVER" }
 				}
 				reserves = 1
@@ -8024,7 +8024,7 @@ BUILDINGS = {
 				building = "building_glassworks"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CMR" levels = 7 region = "STATE_NORTH_CAMEROON" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_YUNNAN" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_BURGUNDY" }
 				}
 				reserves = 1
@@ -8042,9 +8042,9 @@ BUILDINGS = {
 				building = "building_motor_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CMR" levels = 1 region = "STATE_NORTH_CAMEROON" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_TENNESSEE" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_ALABAMA" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_LANGUEDOC" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_YORKSHIRE" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_MIDLANDS" }
 					building = { type = "building_financial_district" country = "c:SGP" levels = 1 region = "STATE_MALAYA" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
 				}
@@ -8073,7 +8073,7 @@ BUILDINGS = {
 				building = "building_synthetics_plant_opium"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CMR" levels = 3 region = "STATE_NORTH_CAMEROON" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
 					building = { type = "building_financial_district" country = "c:ITA" levels = 1 region = "STATE_APULIA" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANSAI" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
@@ -8085,7 +8085,7 @@ BUILDINGS = {
 				building = "building_synthetics_plant_silk"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CMR" levels = 6 region = "STATE_NORTH_CAMEROON" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_EAST_ANGLIA" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_SAXONY" }
 					building = { type = "building_financial_district" country = "c:SGP" levels = 1 region = "STATE_MALAYA" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
@@ -9037,7 +9037,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_ALSACE_LORRAINE" }
 					building = { type = "building_financial_district" country = "c:SPA" levels = 1 region = "STATE_NEW_CASTILE" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_WEST_SWITZERLAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_SOUTH_CAROLINA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_contracted_services_building_electrics_industry" "pm_maintenance" }
@@ -9045,7 +9045,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry_appliances"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NORTH_CAROLINA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_PUERTO_RICO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_television" "pm_manual_assembly" "pm_contracted_services_building_electrics_industry_appliances" "pm_maintenance" }
@@ -9053,7 +9053,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry_radio"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ALABAMA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_UTAH" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_vhf_and_uhf_transmission" "pm_manual_assembly" "pm_contracted_services_building_electrics_industry_radio" "pm_maintenance" }
@@ -9079,7 +9079,7 @@ BUILDINGS = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SEN" levels = 6 region = "STATE_SENEGAL" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_WEST_COUNTRY" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_YORKSHIRE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_lathe" "pm_no_luxuries" "pm_automation_disabled" "pm_no_branding_building" "pm_maintenance" "pm_carbon_capture_na_automation_building_furniture_manufactory" }
@@ -9105,7 +9105,7 @@ BUILDINGS = {
 				building = "building_motor_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SEN" levels = 1 region = "STATE_SENEGAL" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_SOUTH_CAROLINA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_NEW_YORK" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 2 region = "STATE_EAST_SWITZERLAND" }
 					building = { type = "building_financial_district" country = "c:BHT" levels = 1 region = "STATE_GUJARAT" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_AQUITAINE" }
@@ -9118,7 +9118,7 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SEN" levels = 13 region = "STATE_SENEGAL" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_PUERTO_RICO" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_WASHINGTON" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_WURTTEMBERG" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_WEST_SWITZERLAND" }
 				}
@@ -9154,8 +9154,8 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SEN" levels = 2 region = "STATE_SENEGAL" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 2 region = "STATE_EAST_SWITZERLAND" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_MIDLANDS" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_UTAH" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_GEORGIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_pharma_alkaloid_extraction" "pm_manual_batch_processing" "pm_contracted_services_building_synthetics_plant_opium" "pm_maintenance" "pm_carbon_capture_na_synthetic_opium" }
@@ -9915,7 +9915,7 @@ BUILDINGS = {
 				building = "building_electrics_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 3 region = "STATE_SOUTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_twisted_pair_copper_cables" "pm_manual_assembly" "pm_contracted_services_building_electrics_industry" "pm_maintenance" }
@@ -9924,9 +9924,9 @@ BUILDINGS = {
 				building = "building_food_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 13 region = "STATE_SOUTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHAOZHOU" }
-					building = { type = "building_financial_district" country = "c:BRZ" levels = 1 region = "STATE_SAO_PAULO" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_WASHINGTON" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_GUANGXI" }
+					building = { type = "building_financial_district" country = "c:BRZ" levels = 1 region = "STATE_MINAS_GERAIS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TEXAS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bakery" "pm_disabled_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_contracted_services_building_food_industry" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -9943,11 +9943,11 @@ BUILDINGS = {
 				building = "building_motor_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 12 region = "STATE_SOUTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_GEORGIA" }
-					building = { type = "building_financial_district" country = "c:BRZ" levels = 1 region = "STATE_CEARA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUANGXI" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_FLORIDA" }
+					building = { type = "building_financial_district" country = "c:BRZ" levels = 1 region = "STATE_SAO_PAULO" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_TIANSHAN" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_ILE_DE_FRANCE" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_LANCASHIRE" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_WEST_COUNTRY" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steam_engines" "pm_automation_disabled" "pm_contracted_services_building_motor_industry" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
@@ -9956,7 +9956,7 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 4 region = "STATE_SOUTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_OHIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sulfite_pulping" "pm_automation_disabled" "pm_waste_fiber_recovery" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -9965,7 +9965,7 @@ BUILDINGS = {
 				building = "building_synthetics_plant_opium"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 2 region = "STATE_SOUTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_NEVADA" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_NORMANDY" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_WEST_SWITZERLAND" }
 				}
@@ -9976,9 +9976,9 @@ BUILDINGS = {
 				building = "building_synthetics_plant_silk"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:AGO" levels = 2 region = "STATE_SOUTH_ANGOLA" }
-					building = { type = "building_financial_district" country = "c:BRZ" levels = 1 region = "STATE_RIO_DE_JANEIRO" }
+					building = { type = "building_financial_district" country = "c:BRZ" levels = 1 region = "STATE_CEARA" }
 					building = { type = "building_financial_district" country = "c:POR" levels = 1 region = "STATE_ENTRE_DOURO_E_MINHO" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_FLORIDA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_LOUISIANA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyester" "pm_manual_batch_processing" "pm_maintenance" }
@@ -10132,7 +10132,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_automotive_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_TIANSHAN" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHILI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_automation_disabled" "pm_contracted_services_building_automotive_industry" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_carbon_capture_na_automation_building_automotive_industry" }
@@ -10141,7 +10141,7 @@ BUILDINGS = {
 				building = "building_chemical_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CMR" levels = 2 region = "STATE_SOUTH_CAMEROON" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHILI" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_NORTHERN_ANHUI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
@@ -10158,10 +10158,10 @@ BUILDINGS = {
 				building = "building_electrics_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CMR" levels = 1 region = "STATE_SOUTH_CAMEROON" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_OHIO" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_NORTHERN_ANHUI" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_MISSOURI" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_BEIJING" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_POITOU" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_MIDLANDS" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_TOHOKU" }
 					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_SEOUL" }
 				}
@@ -10179,7 +10179,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electronic_components_and_semiconductor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEVADA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ILLINOIS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_transistors" "pm_manual_assembly" "pm_contracted_services_building_electronic_components_and_semiconductor_industry" "pm_maintenance" }
@@ -10197,7 +10197,7 @@ BUILDINGS = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CMR" levels = 5 region = "STATE_SOUTH_CAMEROON" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_EAST_ANGLIA" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_LANCASHIRE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_lathe" "pm_no_luxuries" "pm_automation_disabled" "pm_no_branding_building" "pm_maintenance" "pm_carbon_capture_na_automation_building_furniture_manufactory" }
@@ -10215,8 +10215,8 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CMR" levels = 1 region = "STATE_SOUTH_CAMEROON" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 3 region = "STATE_BRUNSWICK" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_BEIJING" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_LOUISIANA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SUZHOU" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_PENNSYLVANIA" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_PICARDY" }
 				}
 				reserves = 1
@@ -10226,7 +10226,7 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CMR" levels = 8 region = "STATE_SOUTH_CAMEROON" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SUZHOU" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
 					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_BUSAN" }
 				}
 				reserves = 1
@@ -10255,7 +10255,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_MISSOURI" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_IDAHO" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_WEST_SWITZERLAND" }
 				}
@@ -11557,7 +11557,7 @@ BUILDINGS = {
 				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 21 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 10 region = "STATE_YORKSHIRE" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 10 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_geophysical_survey_techniques_coal_mine" "pm_partial_bulk_transport" "pm_tailings_treatment" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -11574,7 +11574,7 @@ BUILDINGS = {
 				building = "building_gold_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 2 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_EAST_ANGLIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_continuous_miners_building_gold_mine" "pm_ammonium_nitrate_building_gold_mine" "pm_geophysical_survey_techniques_gold_mine" "pm_partial_bulk_transport" "pm_tailings_treatment" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_gold_mine" "pm_carbon_capture_na_steam_automation_building_gold_mine" }
@@ -11583,7 +11583,7 @@ BUILDINGS = {
 				building = "building_iron_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 29 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 13 region = "STATE_MIDLANDS" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 13 region = "STATE_YORKSHIRE" }
 					building = { type = "building_financial_district" country = "c:DEN" levels = 1 region = "STATE_JUTLAND" }
 				}
 				reserves = 1
@@ -11643,7 +11643,7 @@ BUILDINGS = {
 				building = "building_chemical_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 1 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_ILLINOIS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_flow_chemistry_production" "pm_advanced_process_control" "pm_basic_fume_scrubbers" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
@@ -11660,7 +11660,7 @@ BUILDINGS = {
 				building = "building_electrics_industry_appliances"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 1 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_DZUNGARIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_smart_phones" "pm_automated_assembly_lines" "pm_contracted_services_building_electrics_industry_appliances" "pm_maintenance" }
@@ -11668,8 +11668,8 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry_radio"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 9 region = "STATE_LOWLANDS" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_PENNSYLVANIA" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 9 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_NEW_MEXICO" }
 					building = { type = "building_financial_district" country = "c:SGP" levels = 2 region = "STATE_MALAYA" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_CORSICA" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_WEST_SWITZERLAND" }
@@ -11680,9 +11680,9 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electronic_components_and_semiconductor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_DZUNGARIA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHAOZHOU" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 2 region = "STATE_ILE_DE_FRANCE" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_MEXICO" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_ARIZONA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_multicore_processors" "pm_automated_assembly_lines" "pm_contracted_services_building_electronic_components_and_semiconductor_industry" "pm_maintenance" }
@@ -11691,10 +11691,10 @@ BUILDINGS = {
 				building = "building_explosives_factory"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 4 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_EASTERN_HUBEI" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_RHONE" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_RHINELAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TEXAS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_plastic_explosives" "pm_continuous_processing" "pm_maintenance" "pm_no_carbon_capture_explosives_building_chemical_plant" }
@@ -11703,7 +11703,7 @@ BUILDINGS = {
 				building = "building_food_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 5 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_IDAHO" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_WISCONSIN" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_food_additives" "pm_disabled_canning" "pm_engineered_yeast" "pm_manual_dough_processing" "pm_contracted_services_building_food_industry" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -11712,7 +11712,7 @@ BUILDINGS = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 7 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ARIZONA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_workshops" "pm_no_luxuries" "pm_watertube_boiler_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
@@ -11721,8 +11721,8 @@ BUILDINGS = {
 				building = "building_glassworks"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 8 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_EASTERN_HUBEI" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_LHASA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_VIRGINIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_blow_molding" "pm_disabled_ceramics" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
@@ -11740,12 +11740,12 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 23 region = "STATE_TRANSVAAL" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 8 region = "STATE_ANHALT" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_WISCONSIN" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_FLORIDA" }
 					building = { type = "building_financial_district" country = "c:SWE" levels = 4 region = "STATE_SVEALAND" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 3 region = "STATE_TOKAI" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_LHASA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHENGJING" }
 					building = { type = "building_financial_district" country = "c:FIN" levels = 1 region = "STATE_UUSIMAA" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_LANCASHIRE" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_MIDLANDS" }
 					building = { type = "building_financial_district" country = "c:SGP" levels = 1 region = "STATE_MALAYA" }
 				}
 				reserves = 1
@@ -11755,7 +11755,7 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 15 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_JERSEY" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
 				}
 				reserves = 1
@@ -11765,8 +11765,8 @@ BUILDINGS = {
 				building = "building_software_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 8 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 3 region = "STATE_HOME_COUNTIES" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_VIRGINIA" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 3 region = "STATE_LOWLANDS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NORTH_CAROLINA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_web_one" "pm_version_control_and_distribution_platforms" "pm_contracted_services_building_software_industry" "pm_maintenance_light" }
@@ -11776,7 +11776,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 9 region = "STATE_TRANSVAAL" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_BRITTANY" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_FLORIDA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chromium_substitution" "pm_rotary_valve_engine_building_steel_mill" "pm_contracted_services_building_steel_mill" "pm_basic_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -11785,9 +11785,9 @@ BUILDINGS = {
 				building = "building_synthetics_plant_opium"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 2 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_NEW_JERSEY" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_INDIANA" }
 					building = { type = "building_financial_district" country = "c:AST" levels = 1 region = "STATE_QUEENSLAND" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ALBERTA" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_BRITISH_COLUMBIA" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_AQUITAINE" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
 				}
@@ -11798,7 +11798,7 @@ BUILDINGS = {
 				building = "building_textile_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 24 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHENGJING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SOUTHERN_MANCHURIA" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_BADEN" }
 				}
 				reserves = 1
@@ -11809,10 +11809,10 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 18 region = "STATE_TRANSVAAL" }
 					building = { type = "building_financial_district" country = "c:SWE" levels = 6 region = "STATE_GOTALAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_NORTH_CAROLINA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_KENTUCKY" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 3 region = "STATE_HANNOVER" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SOUTHERN_MANCHURIA" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_WEST_COUNTRY" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_LANCASHIRE" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 2 region = "STATE_KANSAI" }
 					building = { type = "building_financial_district" country = "c:FIN" levels = 1 region = "STATE_OSTROBOTHNIA" }
 					building = { type = "building_financial_district" country = "c:SGP" levels = 1 region = "STATE_MALAYA" }
@@ -11856,8 +11856,8 @@ BUILDINGS = {
 				building = "building_network_infrastructure"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 17 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_CALIFORNIA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_MICHIGAN" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_HENAN" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_medium_bandwidth" "pm_automated_routing_protocols" "pm_maintenance_heavy" }
@@ -11874,8 +11874,8 @@ BUILDINGS = {
 				building = "building_power_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 69 region = "STATE_TRANSVAAL" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_INDIANA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_HENAN" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_MASSACHUSETTS" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_GUIZHOU" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 2 region = "STATE_LANGUEDOC" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KYUSHU" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_WEST_SWITZERLAND" }
@@ -12668,7 +12668,7 @@ BUILDINGS = {
 				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 13 region = "STATE_VRYSTAAT" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 5 region = "STATE_ULSTER" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 5 region = "STATE_HOME_COUNTIES" }
 					building = { type = "building_financial_district" country = "c:DEN" levels = 2 region = "STATE_ZEALAND" }
 				}
 				reserves = 1
@@ -12686,7 +12686,7 @@ BUILDINGS = {
 				building = "building_gold_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 3 region = "STATE_VRYSTAAT" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_MIDLANDS" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_WEST_COUNTRY" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_continuous_miners_building_gold_mine" "pm_ammonium_nitrate_building_gold_mine" "pm_geophysical_survey_techniques_gold_mine" "pm_partial_bulk_transport" "pm_tailings_treatment" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_gold_mine" "pm_carbon_capture_na_steam_automation_building_gold_mine" }
@@ -12695,8 +12695,8 @@ BUILDINGS = {
 				building = "building_iron_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 15 region = "STATE_VRYSTAAT" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 6 region = "STATE_EAST_ANGLIA" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUIZHOU" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 6 region = "STATE_ULSTER" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHEJIANG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_continuous_miners_building_iron_mine" "pm_ammonium_nitrate_building_iron_mine" "pm_geophysical_survey_techniques_iron_mine" "pm_partial_bulk_transport" "pm_tailings_treatment" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
@@ -12778,7 +12778,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 18 region = "STATE_VRYSTAAT" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 2 region = "STATE_ILE_DE_FRANCE" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_KENTUCKY" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TEXAS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_centralized_control_systems" "pm_basic_emissions_control" "pm_maintenance_graded_standard" "pm_no_carbon_capture_base_building_power_plant" }
@@ -12890,7 +12890,7 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CMR" levels = 5 region = "STATE_WADDAI" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_MIDLANDS" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
 				}
 				reserves = 1
@@ -13019,9 +13019,9 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_MICHIGAN" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHEJIANG" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_GEORGIA" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_QUEBEC" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_ZHILI" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_ALSACE_LORRAINE" }
 				}
 				reserves = 1
@@ -13031,7 +13031,7 @@ BUILDINGS = {
 				building = "building_food_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 12 region = "STATE_WINDWARD_COAST" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_BRITISH_COLUMBIA" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_PROVENCE" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_WEST_SWITZERLAND" }
 				}
@@ -13059,10 +13059,10 @@ BUILDINGS = {
 				building = "building_motor_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 5 region = "STATE_WINDWARD_COAST" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_MASSACHUSETTS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_MARYLAND" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 3 region = "STATE_EAST_SWITZERLAND" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_QUEBEC" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_YORKSHIRE" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_NEW_BRUNSWICK" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_EAST_ANGLIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steam_engines" "pm_automation_disabled" "pm_contracted_services_building_motor_industry" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
@@ -13072,7 +13072,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CIV" levels = 5 region = "STATE_WINDWARD_COAST" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sulfite_pulping" "pm_automation_disabled" "pm_waste_fiber_recovery" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -13254,7 +13254,7 @@ BUILDINGS = {
 				building = "building_chemical_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 6 region = "STATE_YORUBA_STATES" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_ZHILI" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_BEIJING" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_SAXONY" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_SHIKOKU" }
 				}
@@ -13273,10 +13273,10 @@ BUILDINGS = {
 				building = "building_electrics_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 5 region = "STATE_YORUBA_STATES" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_BEIJING" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_WALES" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SOUTHERN_ANHUI" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_HOME_COUNTIES" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 2 region = "STATE_TOKAI" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_GEORGIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_OHIO" }
 					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_BRITTANY" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_WURTTEMBERG" }
@@ -13288,9 +13288,9 @@ BUILDINGS = {
 				building = "building_electrics_industry_radio"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 2 region = "STATE_YORUBA_STATES" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_MARYLAND" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_NEW_BRUNSWICK" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SOUTHERN_ANHUI" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_FLORIDA" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_MANITOBA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
 				}
 				reserves = 1
@@ -13300,7 +13300,7 @@ BUILDINGS = {
 				building = "building_food_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 60 region = "STATE_YORUBA_STATES" }
-					building = { type = "building_financial_district" country = "c:BRZ" levels = 1 region = "STATE_SAO_PAULO" }
+					building = { type = "building_financial_district" country = "c:BRZ" levels = 1 region = "STATE_RIO_DE_JANEIRO" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_FRANCHE_COMTE" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
 				}
@@ -13311,7 +13311,7 @@ BUILDINGS = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 26 region = "STATE_YORUBA_STATES" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_COLORADO" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_TOHOKU" }
 				}
 				reserves = 1
@@ -13336,7 +13336,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 25 region = "STATE_OHIO" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 25 region = "STATE_NEW_YORK" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 7 region = "STATE_BAVARIA" }
 				}
 				reserves = 1
@@ -13346,9 +13346,9 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 12 region = "STATE_YORUBA_STATES" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHAOZHOU" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANDONG" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANSAI" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_FLORIDA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_TENNESSEE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sulfite_pulping" "pm_automation_disabled" "pm_waste_fiber_recovery" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -13365,7 +13365,7 @@ BUILDINGS = {
 				building = "building_synthetics_plant_opium"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 9 region = "STATE_YORUBA_STATES" }
-					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_QUEBEC" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_ILE_DE_FRANCE" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_WEST_SWITZERLAND" }
@@ -13377,10 +13377,10 @@ BUILDINGS = {
 				building = "building_synthetics_plant_silk"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 11 region = "STATE_YORUBA_STATES" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 4 region = "STATE_LANCASHIRE" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 4 region = "STATE_YORKSHIRE" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_BRANDENBURG" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_HOKUSHINETSU" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_COLORADO" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_PENNSYLVANIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyester" "pm_manual_batch_processing" "pm_maintenance" }
@@ -13389,7 +13389,7 @@ BUILDINGS = {
 				building = "building_textile_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 22 region = "STATE_YORUBA_STATES" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ILLINOIS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
@@ -13397,7 +13397,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 9 region = "STATE_TENNESSEE" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 9 region = "STATE_TEXAS" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_NORTH_RHINE" }
 				}
 				reserves = 1
@@ -13441,7 +13441,7 @@ BUILDINGS = {
 				building = "building_power_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:NIG" levels = 20 region = "STATE_YORUBA_STATES" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_GUANGDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_coal-fired_plant" "pm_power_centralized_control_systems" "pm_basic_emissions_control" "pm_maintenance_graded_standard" "pm_te_modern_start_natural_gas" }
@@ -14266,7 +14266,7 @@ BUILDINGS = {
 				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 12 region = "STATE_ZULULAND" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 6 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 6 region = "STATE_WALES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_continuous_miners_building_coal_mine" "pm_ammonium_nitrate_building_coal_mine" "pm_geophysical_survey_techniques_coal_mine" "pm_partial_bulk_transport" "pm_tailings_treatment" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -14347,8 +14347,8 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry_radio"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_PENNSYLVANIA" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_MIDLANDS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_WASHINGTON" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_LANCASHIRE" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_HESSE" }
 					building = { type = "building_financial_district" country = "c:ISR" levels = 1 region = "STATE_PALESTINE" }
 					building = { type = "building_financial_district" country = "c:SGP" levels = 1 region = "STATE_MALAYA" }
@@ -14360,7 +14360,7 @@ BUILDINGS = {
 				building = "building_glassworks"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 2 region = "STATE_ZULULAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_ILLINOIS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MINNESOTA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_blow_molding" "pm_disabled_ceramics" "pm_massed_produced_plastics" "pm_glassworks_closed_loop_recycling" "pm_maintenance" "pm_carbon_capture_na_glassblowing" }
@@ -14379,7 +14379,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 9 region = "STATE_ZULULAND" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 4 region = "STATE_WESTPHALIA" }
 					building = { type = "building_financial_district" country = "c:SWE" levels = 3 region = "STATE_SCANIA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_TEXAS" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_CALIFORNIA" }
 					building = { type = "building_financial_district" country = "c:FIN" levels = 1 region = "STATE_UUSIMAA" }
 				}
 				reserves = 1
@@ -14389,7 +14389,7 @@ BUILDINGS = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 5 region = "STATE_ZULULAND" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_YORKSHIRE" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sulfite_pulping" "pm_automation_disabled" "pm_waste_fiber_recovery" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -14398,7 +14398,7 @@ BUILDINGS = {
 				building = "building_software_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 2 region = "STATE_ZULULAND" }
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_MIDLANDS" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_FRANCONIA" }
 				}
 				reserves = 1
@@ -14418,7 +14418,7 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 1 region = "STATE_ZULULAND" }
 					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_RHONE" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_WASHINGTON" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_OKLAHOMA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_pharma_alkaloid_extraction" "pm_manual_batch_processing" "pm_contracted_services_building_synthetics_plant_opium" "pm_maintenance" "pm_carbon_capture_na_synthetic_opium" }
@@ -14427,7 +14427,7 @@ BUILDINGS = {
 				building = "building_textile_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 9 region = "STATE_ZULULAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MINNESOTA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_IOWA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sewing_machines" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
@@ -14437,11 +14437,11 @@ BUILDINGS = {
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 7 region = "STATE_ZULULAND" }
 					building = { type = "building_financial_district" country = "c:SWE" levels = 3 region = "STATE_SVEALAND" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_GUANGDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANXI" }
 					building = { type = "building_financial_district" country = "c:FIN" levels = 1 region = "STATE_UUSIMAA" }
 					building = { type = "building_financial_district" country = "c:GER" levels = 1 region = "STATE_RHINELAND" }
 					building = { type = "building_financial_district" country = "c:SGP" levels = 1 region = "STATE_MALAYA" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_CALIFORNIA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_MISSISSIPPI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electrochemical_machining" "pm_rotary_valve_engine_building_tooling_workshop" "pm_contracted_services_building_tooling_workshop" "pm_ventilation_systems" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
@@ -14450,10 +14450,10 @@ BUILDINGS = {
 				building = "building_trade_center"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 75 region = "STATE_ZULULAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_OKLAHOMA" }
-					building = { type = "building_financial_district" country = "c:FRA" levels = 3 region = "STATE_LANGUEDOC" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_CONNECTICUT" }
+					building = { type = "building_financial_district" country = "c:FRA" levels = 3 region = "STATE_MAINE_ANJOU" }
 					building = { type = "building_financial_district" country = "c:JAP" levels = 2 region = "STATE_KANTO" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_SHANXI" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_HINGGAN" }
 					building = { type = "building_financial_district" country = "c:NET" levels = 1 region = "STATE_GELRE" }
 					building = { type = "building_financial_district" country = "c:NOR" levels = 1 region = "STATE_WESTERN_NORWAY" }
 					building = { type = "building_financial_district" country = "c:SGP" levels = 1 region = "STATE_MALAYA" }
@@ -14497,7 +14497,7 @@ BUILDINGS = {
 				building = "building_network_infrastructure"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 7 region = "STATE_ZULULAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_IOWA" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_SOUTH_CAROLINA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_medium_bandwidth" "pm_automated_routing_protocols" "pm_maintenance_heavy" }
@@ -14506,8 +14506,8 @@ BUILDINGS = {
 				building = "building_power_plant"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SAF" levels = 35 region = "STATE_ZULULAND" }
-					building = { type = "building_financial_district" country = "c:USA" levels = 5 region = "STATE_MISSISSIPPI" }
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_HINGGAN" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 5 region = "STATE_NORTH_CAROLINA" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_XIAN" }
 					building = { type = "building_financial_district" country = "c:SWI" levels = 1 region = "STATE_EAST_SWITZERLAND" }
 				}
 				reserves = 1

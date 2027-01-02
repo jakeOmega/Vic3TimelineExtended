@@ -63,12 +63,12 @@ DISTRICT = re.compile(r'building = \{ type = "building_financial_district" count
 
 
 @cache
-def table() -> dict[tuple[str, str], tuple[float, dict[str, float]]]:
-    """{(country, industry): (the part foreigners own, {owner: its part of that})}."""
+def table() -> dict[tuple[str, str], tuple[float, dict[str, int]]]:
+    """{(country, industry): (the part foreigners own, {owner: its percent of that})}."""
     found = {}
     for r in build_map.read_table(TABLE):
         owners = {tag: int(n) for tag, n in (text.split("=") for text in r["owners"].split())}
-        found[r["tag"], r["industry"]] = int(r["percent"]) / 100, {tag: n / sum(owners.values()) for tag, n in owners.items()}
+        found[r["tag"], r["industry"]] = int(r["percent"]) / 100, owners
     return found
 
 
@@ -86,21 +86,24 @@ def problems() -> list[str]:
     return found
 
 
-def share(tag: str, building: str) -> tuple[float, dict[str, float]]:
+def share(tag: str, building: str) -> tuple[float, dict[str, int]]:
     return table().get((tag, INDUSTRY.get(building, "")), (0.0, {}))
 
 
 class Turns:
-    """Shares out one at a time, each to whoever is furthest behind its part."""
-    def __init__(self) -> None:
-        self.due: dict[str, float] = defaultdict(float)
+    """Shares out one at a time, each to whoever is furthest behind its part. In whole numbers: Python 3.12 adds up fractions more exactly than
+    3.11, and a tie decided the other way changed every file."""
+    ONE = 10 ** 9
 
-    def next(self, parts: dict[str, float]) -> str:
+    def __init__(self) -> None:
+        self.due: dict[str, int] = defaultdict(int)
+
+    def next(self, parts: dict[str, int]) -> str:
         whole = sum(parts.values())
         for name, part in parts.items():
-            self.due[name] += part / whole
+            self.due[name] += part * self.ONE // whole
         pick = min(parts, key=lambda name: (-self.due[name], name))
-        self.due[pick] -= 1
+        self.due[pick] -= self.ONE
         return pick
 
 
@@ -164,7 +167,7 @@ def hand_over(files: dict[Path, str]) -> dict[Path, str]:
             over = max(-0.5, min(0.5, aim - n))             # what rounding takes from one industry goes to the next
             spots = Turns()
             for _ in range(n):
-                spot = spots.next({str(i): float(p["free"]) for i, p in enumerate(works) if p["free"]})
+                spot = spots.next({str(i): p["free"] for i, p in enumerate(works) if p["free"]})
                 p = works[int(spot)]
                 p["free"] -= 1
                 p["sold"][owners.next(wanted)] += 1
