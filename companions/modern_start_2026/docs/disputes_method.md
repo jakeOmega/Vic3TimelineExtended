@@ -70,7 +70,9 @@ first. Yemen is one state once the south is in it, so a rebellion stands on all 
 
 In a test game without this aftermath (main at 266efbc40), the south dissolved itself on about January 4 and Yemen granted autonomy on January 9. No
 war was fought, so the lines about wars ending had nothing to report. Yemen's part of the region went from 6.9 to 15.0 million people, well past the half
-more that marks a conquest. Unplayed: watch the lines `TE_MODERN_START southern Yemen` (dissolved itself, taken in a war, runs itself, ruled directly),
+more that marks a conquest. In the second long game, with the aftermath, it went the same way, and the south stayed calm under Devolution to February 2031:
+no southern movement, no script error. Yemen's only rebellion, from June 2030, was a fascist movement's, after the state's bankruptcy.
+Unplayed: a war over the south, and the choice to rule it directly. Watch the lines `TE_MODERN_START southern Yemen` (dissolved itself, taken in a war, runs itself, ruled directly),
 `TE_MODERN_START home rule movement` (activism and support each month until 2029) and `TE_REB start`.
 
 ## Back to the Moon
