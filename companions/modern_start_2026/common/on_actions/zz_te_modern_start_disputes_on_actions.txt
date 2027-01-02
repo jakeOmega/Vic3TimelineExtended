@@ -38,6 +38,25 @@ te_modern_start_disputes_month = {
 		game_date < 2061.1.1
 	}
 	effect = {
+		# Yemen has taken the south in a war, however it began. Dissolving itself, the south sends the same event at once
+		if = {
+			limit = {
+				NOT = { exists = c:SYE }
+				c:YEM ?= {
+					is_revolutionary = no
+					has_variable = te_dispute_yemen_people
+				}
+				s:STATE_YEMEN.region_state:YEM ?= { state_population >= c:YEM.var:te_dispute_yemen_people }
+			}
+			c:YEM = {
+				remove_variable = te_dispute_yemen_people
+				set_variable = te_dispute_south_beaten
+				trigger_event = { id = te_dispute.32 days = 5 popup = yes }
+			}
+			debug_log = "TE_MODERN_START southern Yemen taken in a war date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		te_dispute_home_rule_month = yes
+
 		# The World Court heard Guyana's case from May 4, 2026
 		if = {
 			limit = {

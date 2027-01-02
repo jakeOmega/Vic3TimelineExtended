@@ -1013,6 +1013,18 @@ te_dispute.30 = {
 		NOT = { has_war_with = c:SYE }
 	}
 
+	# What its part of the region would hold at least with the south in it: te_modern_start_disputes_month looks for that. The two
+	# parts had 6.9 and 8.1 million people
+	immediate = {
+		set_variable = {
+			name = te_dispute_yemen_people
+			value = {
+				value = s:STATE_YEMEN.region_state:YEM.state_population
+				multiply = 1.5
+			}
+		}
+	}
+
 	option = {
 		name = te_dispute.30.a
 		default_option = yes
@@ -1109,7 +1121,18 @@ te_dispute.32 = {
 	placement = ROOT
 
 	title = te_dispute.32.t
-	desc = te_dispute.32.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_dispute.32.d_war
+				trigger = { has_variable = te_dispute_south_beaten }
+			}
+			triggered_desc = {
+				desc = te_dispute.32.d
+				trigger = { always = yes }
+			}
+		}
+	}
 	flavor = te_dispute.32.f
 
 	event_image = { texture = "gfx/event_pictures/regime_change_occupation.dds" }
@@ -1125,7 +1148,13 @@ te_dispute.32 = {
 	option = {
 		name = te_dispute.32.a
 		default_option = yes
+		activate_law = law_type:law_devolution
 		add_modifier = { name = te_dispute_southern_autonomy months = 60 }
+		custom_tooltip = {
+			text = te_dispute_tt_autonomy
+			set_variable = te_modern_start_home_rule
+		}
+		debug_log = "TE_MODERN_START southern Yemen runs itself date=[TimeKeeper.GetCurrentDate.GetString]"
 		ai_chance = { base = 12 }
 	}
 
@@ -1133,7 +1162,18 @@ te_dispute.32 = {
 		name = te_dispute.32.b
 		add_radicals = { value = 0.05 }
 		add_modifier = { name = te_dispute_one_command months = 60 }
-		ai_chance = { base = 6 }
+		custom_tooltip = {
+			text = te_dispute_tt_home_rule
+			te_dispute_home_rule_begins = yes
+		}
+		debug_log = "TE_MODERN_START southern Yemen ruled directly date=[TimeKeeper.GetCurrentDate.GetString]"
+		ai_chance = {
+			base = 6
+			modifier = {
+				trigger = { has_variable = te_dispute_south_beaten }
+				add = 6
+			}
+		}
 	}
 }
 
