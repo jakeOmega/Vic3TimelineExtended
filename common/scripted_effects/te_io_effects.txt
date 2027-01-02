@@ -103,7 +103,8 @@
 #   te_io_sq_1 to te_io_sq_5   that standard is older than the campaign: who joins uses it already, and
 #              doesn't change over to it (te_io_catch_up_one)
 # ON A COUNTRY: te_io_v_<x>, what its seats give now, and te_io_a_<x>, what its
-# modifiers te_io_mod_<x> were last set to; te_io_o_<x>, the organization whose
+# modifiers te_io_mod_<x> were last set to; te_io_dry, how many months running its influence has
+# been below 0 (te_io_dry_count); te_io_o_<x>, the organization whose
 # bonus it has, which the rest of the mod asks after (te_io_triggers.txt); the list te_io_in, the
 # organizations it sits in, for its panel (te_io_country_list); te_io_jn
 # for the month after it takes a seat (a player: three days, and only if the seat takes influence). Those with te_io_v_seat are looked at each
@@ -149,6 +150,18 @@ te_io_month = {
 	te_io_store_make = yes
 	te_io_ch_make = yes
 	te_io_lg_holy_make = yes
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = te_io_dry
+				AND = {
+					has_variable = te_io_v_seat
+					influence < 0
+				}
+			}
+		}
+		te_io_dry_count = yes
+	}
 	global_var:te_io_store = {
 		if = {
 			limit = { has_variable_list = te_io_all }
@@ -233,6 +246,23 @@ te_io_month = {
 	}
 }
 
+# How many months running the country's influence has been below 0. Once a month, before the
+# organizations' own month: a seat counts as unpaid from the third (te_io_dry_long). Scope: country.
+te_io_dry_count = {
+	if = {
+		limit = {
+			has_variable = te_io_v_seat
+			influence < 0
+		}
+		if = {
+			limit = { has_variable = te_io_dry }
+			change_variable = { name = te_io_dry add = 1 }
+		}
+		else = { set_variable = { name = te_io_dry value = 1 } }
+	}
+	else = { te_io_var_forget = { N = te_io_dry } }
+}
+
 # One organization's month. Scope: organization, saved as te_io_o.
 te_io_org_month = {
 	te_io_rules_fill = yes
@@ -305,14 +335,14 @@ te_io_org_month = {
 		}
 		save_scope_as = te_io_c
 	}
-	# One that can't pay for its seats comes first.
+	# One that hasn't been able to pay for its seats for three months comes first.
 	random_in_list = {
 		variable = te_io_m
 		limit = {
 			is_player = no
 			te_io_brought = no
 			te_io_held = no
-			influence < 0
+			te_io_dry_long = yes
 		}
 		save_scope_as = te_io_c
 	}
@@ -329,13 +359,17 @@ te_io_org_month = {
 		random = {
 			chance = 25
 			scope:te_io_c = {
+				set_variable = { name = te_io_li value = influence }
+				set_variable = { name = te_io_lt value = te_io_stance }
 				if = {
 					limit = { te_io_embargo_on = yes }
-					debug_log = "TE_ORGANIZATIONS left_embargoed country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+					debug_log = "TE_ORGANIZATIONS left_embargoed country=[THIS.GetCountry.GetNameNoFormatting] influence=[THIS.Var('te_io_li').GetValue|0] stance=[THIS.Var('te_io_lt').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 				}
 				else = {
-					debug_log = "TE_ORGANIZATIONS left country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+					debug_log = "TE_ORGANIZATIONS left country=[THIS.GetCountry.GetNameNoFormatting] influence=[THIS.Var('te_io_li').GetValue|0] stance=[THIS.Var('te_io_lt').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 				}
+				remove_variable = te_io_li
+				remove_variable = te_io_lt
 			}
 			te_io_leave = yes
 		}
@@ -4185,6 +4219,7 @@ te_io_teardown = {
 		remove_modifier = te_io_forsaken
 	}
 	every_country = {
+		te_io_var_forget = { N = te_io_dry }
 		te_io_var_forget = { N = te_io_hb_1 }
 		te_io_var_forget = { N = te_io_hb_2 }
 		te_io_var_forget = { N = te_io_hb_3 }

@@ -78,6 +78,14 @@ te_io_is_member = {
 	}
 }
 
+# Its influence is below 0, and was at the last three monthly looks (te_io_dry_count): it can't pay for its
+# seats. One month below isn't enough. Scope: country.
+te_io_dry_long = {
+	influence < 0
+	has_variable = te_io_dry
+	var:te_io_dry >= 3
+}
+
 # scope:te_io_o has invited it, and it has yet to answer (te_io_invite). Scope: country.
 te_io_invited = {
 	has_variable_list = te_io_iv
