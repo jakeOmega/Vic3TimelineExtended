@@ -37,7 +37,7 @@ Jake agreed to these on December 27, 2026, from the
   `founded` and `joined` in the table give each member's real year: up to 30 years count, a point each, on wanting to stay and on
   answering a call. By the start's relations and rules, every member of the four wants its seat by 30 points or more; the lowest are East Timor
   (31), Morocco (32), South Sudan (40), Sweden (41) and Finland (42). Under 0 the AI may leave, and influence below 0
-  takes 100. No member was that short in the thirtieth test game. A player may leave at any time. A member of NATO or the CSTO that attacks another loses its seat, and in all four so does one that loses its own foreign policy.
+  for three months running takes 100. No member was that short in the thirtieth test game. A player may leave at any time. A member of NATO or the CSTO that attacks another loses its seat, and in all four so does one that loses its own foreign policy.
 - **Attacking a member of ASEAN or the African Union costs 10 infamy, not the seat** (Jake, December 31, 2026). Thailand and Cambodia fought in
   2025, and both stayed. Strength is the same either way. NATO and the CSTO keep the seat as the price, or an attacker could sit in
   the same defense as its victim.

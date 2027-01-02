@@ -1450,6 +1450,31 @@ class FoundingTest(unittest.TestCase):
         self.assertRegex(block(text, "te_io_activate"), r"te_io_stance >= 0\s*\}\s*te_io_join = yes")
         self.assertRegex(block(text, "te_io_org_month"), r"te_io_stance < 0")
 
+    def test_a_seat_is_unpaid_only_after_three_months_below_zero(self):
+        """Germany left NATO in a 2026 game, most likely over one month's shortage."""
+        flat = {n: " ".join(t.split()) for n, t in {
+            "long": block(TRIGGERS, "te_io_dry_long"), "why": block(VALUES, "te_io_why_influence"),
+            "count": block(EFFECTS, "te_io_dry_count"), "month": block(EFFECTS, "te_io_month"),
+            "org": block(EFFECTS, "te_io_org_month")}.items()}
+        self.assertEqual(flat["long"], "influence < 0 has_variable = te_io_dry var:te_io_dry >= 3")
+        self.assertIn("te_io_is_member = yes te_io_dry_long = yes } add = -100", flat["why"])
+        self.assertNotIn("influence < 0", flat["why"])
+        self.assertIn("te_io_held = no te_io_dry_long = yes } save_scope_as = te_io_c", flat["org"])
+        self.assertNotIn("influence < 0", flat["org"])
+        # Once a month, before any organization looks; a month at 0 or above, or without a seat, starts it over.
+        self.assertEqual(EFFECTS.count("te_io_dry_count = yes"), 1)
+        self.assertLess(flat["month"].index("te_io_dry_count = yes"), flat["month"].index("te_io_org_month = yes"))
+        self.assertTrue(flat["count"].endswith("else = { te_io_var_forget = { N = te_io_dry } }"))
+        self.assertIn("te_io_var_forget = { N = te_io_dry }", block(EFFECTS, "te_io_teardown"))
+
+    def test_who_leaves_is_logged_with_its_influence_and_stance(self):
+        month = block(code("common/scripted_effects/te_io_effects.txt"), "te_io_org_month")
+        lines = re.findall(r'debug_log = "(TE_ORGANIZATIONS left\w* [^"]*)"', month)
+        self.assertEqual(len(lines), 2)
+        for line in lines:
+            self.assertIn("influence=[THIS.Var('te_io_li').GetValue|0] stance=[THIS.Var('te_io_lt').GetValue|0]", line)
+        self.assertLess(month.index("name = te_io_lt"), month.index("TE_ORGANIZATIONS left"))
+
 
 class KnownNamesTest(unittest.TestCase):
     """A real organization's name goes to a group like it (a 1946 game had Poland found the European Economic Community)."""

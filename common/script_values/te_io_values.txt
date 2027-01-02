@@ -1091,7 +1091,8 @@ te_io_why_clash = {
 		add = -200
 	}
 }
-# No influence for it, where it takes any.
+# No influence for it, where it takes any. A member is given three months to find it: the AI ends pacts
+# of its own accord when its influence runs out, and is soon above 0 again.
 te_io_why_influence = {
 	value = 0
 	if = {
@@ -1112,7 +1113,7 @@ te_io_why_influence = {
 	else_if = {
 		limit = {
 			te_io_is_member = yes
-			influence < 0
+			te_io_dry_long = yes
 		}
 		add = -100
 	}

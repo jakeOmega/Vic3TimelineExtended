@@ -15671,7 +15671,7 @@
  te_io_why_fit:0 "\n• It is a country the organization is for: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]"
  te_io_why_fit_not:0 "\n• It isn't a country the organization is for: [ScriptContainer.GetVariableValue('te_io_why_fit')|+0]"
  te_io_why_fund:0 "\n• Somewhere to turn in debt, and cheaper credit until then: [ScriptContainer.GetVariableValue('te_io_why_fund')|+0]"
- te_io_why_influence:0 "\n• It is short of [concept_influence] for a seat, or took one elsewhere this month: [ScriptContainer.GetVariableValue('te_io_why_influence')|+0]"
+ te_io_why_influence:0 "\n• It is short of [concept_influence] for a seat, or took one elsewhere this month, or as a member has had none left for three months: [ScriptContainer.GetVariableValue('te_io_why_influence')|+0]"
  te_io_why_intel:0 "\n• What the others' agencies know: [ScriptContainer.GetVariableValue('te_io_why_intel')|+0]"
  te_io_why_isolation:0 "\n• Its law of [GetLawType('law_isolationism').GetName]: [ScriptContainer.GetVariableValue('te_io_why_isolation')|+0]"
  te_io_why_joint:0 "\n• What it stands to gain from the work: [ScriptContainer.GetVariableValue('te_io_why_joint')|+0]"

@@ -472,8 +472,10 @@ What holds an organization together and brings its members to each other's defen
   and a start's founding members are held. The UN's arms embargo is no such pact and doesn't count. The Red Cross and a joint
   project that is research (the collider, the reactor) take no notice of embargoes (`te_io_heeds_embargoes`), as ITER kept Russia.
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
-  stance of 0, and a member whose influence has run out counts 100 against each seat and is looked at first. One whose
-  authority has run out proposes to share no more, and counts 60 against it.
+  stance of 0, and a member whose influence has been below 0 for three months running (`te_io_dry`, `te_io_dry_long`) counts 100
+  against each seat and is looked at first. Until 2027-01-02 a single month was enough: in a 2026 game Germany left NATO in November,
+  most likely over a short shortage, where the AI usually ends a few pacts and is above 0 again. `TE_ORGANIZATIONS left` and
+  `left_embargoed` log the member's `influence` and `stance`. One whose authority has run out proposes to share no more, and counts 60 against it.
 - **Refused once, not asked again soon.** After the members vote down a rule that asks more of them (11 to 13), no AI member proposes one there for five years (`te_io_ask_years`). In the overnight
   game of 2026-12-31 Shared Authority was moved five times in 16 months and never carried. `TE_ORGANIZATIONS rule_refused` logs the votes.
 - One with a single member left ends.
