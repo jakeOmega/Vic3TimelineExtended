@@ -17,7 +17,7 @@
 	#
 	# state_collapse_held: a start can hold the entry back for its first weeks, when
 	# living standards read far too low because nobody has been paid yet. Only the 2026
-	# start sets it (te_modern_start_settled_entries). Here, not in possible, so it
+	# start sets it (te_modern_start_hold_entries). Here, not in possible, so it
 	# never touches an active record.
 	is_shown_when_inactive = {
 		exists = capital

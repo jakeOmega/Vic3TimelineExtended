@@ -71,30 +71,35 @@ class ModernStartOldEvents(unittest.TestCase):
         for effect in ("te_modern_start_old_business", "te_modern_start_old_armies"):
             self.assertIn(f"{effect} = yes", handler)
 
-    def test_an_entry_a_country_opens_at_the_end_of_is_settled(self):
-        """On day one 19 countries had won the Mental Health Crisis and 7 had lost Digital Rights."""
-        self.assertRegex(self.extra, r"every_country = \{ te_modern_start_settled_entries = yes \}")
-        self.assertIn("te_modern_start_settled_entries = yes", block(
-            read("common/on_actions/zz_te_modern_start_old_events_on_actions.txt"), "te_modern_start_new_country"))
+    def test_no_country_opens_a_debate_it_has_finished(self):
+        """In January 2026 19 countries won the Mental Health Crisis and 7 lost Digital Rights. The entries stay closed there now."""
+        won = {tag for tag in self.having("law_rehabilitation_focused_criminal_justice") if int(re.search(
+            r"institution = institution_social_security level = (\d)", self.countries[tag])[1]) >= 4}
+        lost = self.having("law_intrusive_surveillance") & self.having("law_ministry_of_intelligence_and_security")
+        self.assertEqual((19, 7), (len(won), len(lost)))
+        self.assertIn("GER", won)
+        self.assertIn("RUS", lost)
         triggers = read("common/scripted_triggers/te_modern_start_old_events_triggers.txt")
-        settled = block(self.effects, "te_modern_start_settled_entries")
-        for entry, event, trigger, variable in (
-                ("je_mental_health", "mental_health_events.200", "te_modern_start_mental_health_won", "mental_health_crisis_resolved"),
-                ("je_digital_rights", "surveillance_events.100", "te_modern_start_digital_rights_lost", "digital_rights_resolved")):
+        for entry, event, trigger in (("je_mental_health", "mental_health_events.200", "te_modern_start_mental_health_won"),
+                                      ("je_digital_rights", "surveillance_events.100", "te_modern_start_digital_rights_lost")):
             text = re.sub(r"#.*", "", (REPO / f"common/journal_entries/{entry}.txt").read_text(encoding="utf-8-sig"))
             outcome = next(o for o in text.split("\toutcome = {")[1:] if event in o)
-            theirs = outcome.split("trigger = {", 1)[1].split("\n\t\t}\n")[0]
-            self.assertEqual(theirs.split(), block(triggers, trigger).split(), entry)
-            self.assertIn(f"set_variable = {variable}\n", outcome)
-            self.assertRegex(settled, rf"limit = \{{ {trigger} = yes \}}\s*set_variable = {variable}\n")
+            ending = " ".join(outcome.split("trigger = {", 1)[1].split("\n\t\t}\n")[0].split())
+            self.assertEqual(ending, " ".join(block(triggers, trigger).split()), entry)
+            for gate in ("is_shown_when_inactive", "possible"):
+                body = " ".join(text.split(f"\t{gate} = {{\n")[1].split("\n\t}\n")[0].split())
+                self.assertIn(f"NAND = {{ {ending} }}", body, f"{entry} {gate}")
 
     def test_living_standards_settle_before_an_entry_reads_them(self):
-        settled = block(self.effects, "te_modern_start_settled_entries")
+        self.assertRegex(self.extra, r"every_country = \{ te_modern_start_hold_entries = yes \}")
+        self.assertIn("te_modern_start_hold_entries = yes", block(
+            read("common/on_actions/zz_te_modern_start_old_events_on_actions.txt"), "te_modern_start_new_country"))
+        held = block(self.effects, "te_modern_start_hold_entries")
         entry = (REPO / "common/journal_entries/timeline_extended_journal_entries.txt").read_text(
             encoding="utf-8-sig").split("je_state_collapse = {")[1].split("\n}")[0]
         vanilla = json.loads((REPO / "vanilla_parsed/common/journal_entries.json").read_text(encoding="utf-8"))
         for variable, reader in (("state_collapse_held", entry), ("completed_sol_je", str(vanilla["je_sol_1"]))):
-            self.assertIn(f"set_variable = {{ name = {variable} days = 60 }}", settled)
+            self.assertIn(f"set_variable = {{ name = {variable} days = 60 }}", held)
             self.assertIn(variable, reader)
 
     def test_every_language_reform_says_what_it_reforms(self):

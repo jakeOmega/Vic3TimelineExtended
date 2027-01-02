@@ -25,27 +25,17 @@ te_modern_start_old_business = {
 	set_variable = princely_state_decision_taken
 }
 
-# Country scope, once a country: as history loads, after every law and institution is set, and in the first month of one founded
-# later. Journal entries that would open only to end in the first weeks, with an outcome nobody had played for
-# (docs/old_events_method.md, "Entries that ended by themselves in January").
-te_modern_start_settled_entries = {
-	# The two debates a country opens at the finish of, by the entries' own conditions: nineteen had won the Mental Health Crisis and
-	# seven had lost Digital Rights. Each entry sets the same variable when it ends
-	if = {
-		limit = { te_modern_start_mental_health_won = yes }
-		set_variable = mental_health_crisis_resolved
-	}
-	if = {
-		limit = { te_modern_start_digital_rights_lost = yes }
-		set_variable = digital_rights_resolved
-	}
-	# Living standards read far too low until the first wages are paid, and State Collapse and vanilla's Poverty Crisis opened on that.
-	# Vanilla holds the Poverty Crisis back with this variable after each one
+# Country scope, once a country: as history loads, and in the first month of one founded later. Living standards read far too low until
+# the first wages are paid, and State Collapse and vanilla's Poverty Crisis opened on that, only to end by themselves in the first
+# weeks (docs/old_events_method.md, "Entries that ended by themselves in January"). Vanilla holds the Poverty Crisis back with this
+# variable after each one.
+te_modern_start_hold_entries = {
 	set_variable = { name = state_collapse_held days = 60 }
 	set_variable = { name = completed_sol_je days = 60 }
 }
 
-# No scope, as the campaign opens, after the game's first look at the journal
+# No scope, as the campaign opens, after the game's first look at the journal. The main mod keeps the two debates closed while the
+# laws they end on hold.
 te_modern_start_settled_entries_selfcheck = {
 	if = {
 		limit = {
@@ -53,28 +43,28 @@ te_modern_start_settled_entries_selfcheck = {
 				OR = {
 					AND = {
 						te_modern_start_mental_health_won = yes
-						NOT = { has_variable = mental_health_crisis_resolved }
+						has_journal_entry = je_mental_health_crisis
 					}
 					AND = {
 						te_modern_start_digital_rights_lost = yes
-						NOT = { has_variable = digital_rights_resolved }
+						has_journal_entry = je_digital_rights
 					}
 					has_journal_entry = je_state_collapse
 					has_journal_entry = je_sol_1
 				}
 			}
 		}
-		debug_log = "TE_SELF_CHECK BROKEN modern_start_settled_entries (a country opens with the Mental Health Crisis won or Digital Rights lost and nothing marking it, or with State Collapse or the Poverty Crisis open: te_modern_start_settled_entries ran before the institutions were set, or doesn't hold the entries back)"
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_settled_entries (a country opens with a Mental Health Crisis it has won or a Digital Rights debate it has lost, or with State Collapse or the Poverty Crisis: the entries' own conditions or te_modern_start_hold_entries don't hold them back)"
 	}
 	else_if = {
 		limit = {
-			c:GER ?= { has_variable = mental_health_crisis_resolved }
-			c:RUS ?= { has_variable = digital_rights_resolved }
+			c:GER ?= { te_modern_start_mental_health_won = yes }
+			c:RUS ?= { te_modern_start_digital_rights_lost = yes }
 		}
 		debug_log = "TE_SELF_CHECK OK modern_start_settled_entries"
 	}
 	else = {
-		debug_log = "TE_SELF_CHECK BROKEN modern_start_settled_entries (Germany should open with the Mental Health Crisis settled and Russia with Digital Rights: their laws or institutions have changed, or read as missing)"
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_settled_entries (Germany should open with the laws that settle the Mental Health Crisis and Russia with those that settle Digital Rights: they have changed, or read as missing)"
 	}
 }
 
