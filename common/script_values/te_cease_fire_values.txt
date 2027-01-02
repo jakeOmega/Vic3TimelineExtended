@@ -5,6 +5,9 @@
 
 # ---- The armistice ----
 te_cfl_min_months = 6
+# Months in which a country's occupied share has moved by less than te_cfl_still_band before its war stands still.
+te_cfl_still_months = 6
+te_cfl_still_band = 0.02
 # Of the infamy a conquest would cost: all of it, or an armistice is a cheap war goal.
 te_cfl_infamy_share = 1
 # SCOPE: a country that took land (te_cfl_take_land counts te_cfl_bill).
@@ -158,11 +161,13 @@ te_cfl_infamy_guess = {
 
 # What weighs on a country the AI plays when an armistice is on the table. The
 # action's accept_score shows each as a line.
-te_cfl_w_base = -40
+te_cfl_w_base = -30
 te_cfl_w_stalemate = 20
 te_cfl_w_weary = 20
 te_cfl_w_movement = 10
-# In two years a war that only stands still is worth ending, to both.
+# A war that only stands still is worth ending to both after a year where little land is at stake, and after two
+# where about a tenth of a country's people is. It can't take much longer: the game itself wears both sides down from
+# the twelfth month (WAR_SUPPORT_CHANGE_DURATION_DRAIN_GRACE_MONTHS), and few wars see a third year.
 te_cfl_w_year = 15
 te_cfl_w_order = 25
 te_cfl_w_default = 15
@@ -198,14 +203,19 @@ te_cfl_w_infamy = {
 }
 te_cfl_w_beaten = 20
 te_cfl_w_winning = -60
-te_cfl_w_ahead = -20
+te_cfl_w_ahead = -30
 te_cfl_w_stronger = -20
 
 # SCOPE: an AI country that may offer an armistice or be offered one; scope:te_cfl_v_foe, the other signer.
 te_cfl_ai_wish = {
 	value = te_cfl_w_base
 	if = {
-		limit = { te_cfl_war_stalled = { OTHER = scope:te_cfl_v_foe } }
+		limit = {
+			OR = {
+				te_cfl_war_stalled = { OTHER = scope:te_cfl_v_foe }
+				te_cfl_war_still = { OTHER = scope:te_cfl_v_foe }
+			}
+		}
 		add = te_cfl_w_stalemate
 	}
 	if = {
