@@ -8,7 +8,7 @@
 #                     that te_wa_month can tell its own from the players'.
 # ============================================================================
 te_war_aid = {  # REVIEWED 2027-01-01 (involvement): a pledge moves nothing; the payment beside it carries the involvement
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/bankroll_treaties.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_war_aid.dds"
 	kind = directed
 	# The money is the cost
 	cost = 0
@@ -122,7 +122,7 @@ te_war_aid = {  # REVIEWED 2027-01-01 (involvement): a pledge moves nothing; the
 }
 
 te_war_aid_payment = {
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/bankroll_treaties.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_war_aid.dds"
 	kind = directed
 	cost = 0
 

@@ -75,6 +75,16 @@ def number(text, name):
     return float(re.search(rf"^{name} = ([\d.]+)$", text, re.M).group(1))
 
 
+EMBLEM_VALUES = (ROOT / "common/script_values/te_io_emblem_values.txt").read_text(encoding="utf-8-sig")
+
+
+def emblems(text: str, key: str) -> dict[int, str]:
+    """Each emblem's code and its art, from the icons (key visible) or the picker's buttons (key down)."""
+    found = re.findall(key + r" = \"\[EqualTo_CFixedPoint\( ScriptContainer\.GetVariableValue\('te_io_em'\), '\(CFixedPoint\)(\d+)' \)\]\""
+                       r"(?:(?!EqualTo_CFixedPoint).)*?texture = \"(gfx/[^\"]+)\"", text, re.S)
+    return {int(code): path for code, path in found}
+
+
 class SwitchTest(unittest.TestCase):
     """On by default, in an older save too (the owner, 2026-12-30); switched off, nothing runs."""
 
@@ -600,17 +610,40 @@ class NamesTest(unittest.TestCase):
                                           r"\.AddScope\( 'op', MakeScopeValue\( '\(CFixedPoint\)(\d+)' \) \)\.AddScope\( 'te_io_o', "
                                           r"ScriptContainer\.MakeScope \)\.End \)", GUI)}
         ops -= {20}  # te_io_auto_sgui's As Elsewhere
-        self.assertEqual(ops, {10, *range(11, 15), *range(21, 34), *range(41, 46), *range(51, 67)})
-        emblem = GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")]
-        art = re.findall(r"texture = \"(gfx/[^\"]+)\"", emblem)
-        self.assertEqual(len(set(art)), 21)  # the last five are the Catholic Church's, vanilla's, the Red Cross's, a joint project's, shared intelligence's and a space agency's: no founder's
+        self.assertEqual(ops, {10, *range(11, 15), *range(21, 34), *range(41, 46), *(50 + code for code in emblems(GUI[GUI.index("type te_io_name_button ="):], "down"))})
+
+    def test_every_emblem_is_drawn_offered_named_and_counted(self):
+        """The same codes and art on the page, in the picker, in the texts and in te_io_em_room."""
+        drawn = emblems(GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")], "visible")
+        own = {code: path for code, path in drawn.items() if code > 100}
+        self.assertEqual(emblems(GUI[GUI.index("type te_io_name_button ="):], "down"), own)
+        self.assertEqual(len(set(own.values())), len(own))
+        self.assertEqual({int(n) for n in re.findall(r"te_io_emblem_(\d+)_tt", " ".join(LOC))}, set(own))
+        rooms = {int(n): int(room) for n, room in re.findall(r"var:te_io_em > (\d+)\s+var:te_io_em < \d+\s+\}\s+value = (\d+)", EMBLEM_VALUES)}
+        for base in {code // 100 * 100 for code in own}:
+            group = sorted(code for code in own if code // 100 * 100 == base)
+            self.assertEqual(group, list(range(base + 1, base + 1 + rooms.get(base, 12))))
+            self.assertEqual(len({own[code].rsplit("/", 1)[1].split("_")[0] for code in group}), 1)
+
+    def test_whatever_sets_an_emblem_sets_one_that_is_drawn(self):
+        drawn = emblems(GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")], "visible")
+        for folder in ("common", "companions"):
+            for path in (ROOT / folder).rglob("scripted_effects/*.txt"):
+                for code in re.findall(r"name = te_io_em value = (\d+)", path.read_text(encoding="utf-8-sig")):
+                    self.assertIn(int(code), drawn, path.name)
+
+    def test_no_start_gives_two_organizations_one_emblem(self):
+        for start in ("late_start_1946", "modern_start_2026"):
+            text = "".join(p.read_text(encoding="utf-8-sig") for p in sorted((ROOT / "companions" / start).rglob("scripted_effects/*.txt")))
+            codes = re.findall(r"name = te_io_em value = (\d+)", text)
+            self.assertGreater(len(codes), 5)
+            self.assertEqual(len(codes), len(set(codes)), start)
 
     @unittest.skipUnless((ROOT / "gfx/interface/icons").is_dir(), "checkout has no gfx/ (CI's main job)")
     def test_every_emblem_has_its_art(self):
-        art = set(re.findall(r'texture = "(gfx/interface/icons/(?:un|luminaries)_icons/[^"]+)"', GUI))
-        self.assertEqual(len(art), 18)
-        for path in art:
-            self.assertTrue((ROOT / path).exists(), path)
+        for path in emblems(GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")], "visible").values():
+            if "organization_icons" in path or "un_icons" in path or "luminaries_icons" in path:
+                self.assertTrue((ROOT / path).exists(), path)
 
 
 class RulesTest(unittest.TestCase):

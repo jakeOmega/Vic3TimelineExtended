@@ -2,7 +2,7 @@
 # and the police, the rival, and what the leader can do about them. Behind te_ops_on. It opens in any Single-Party State
 # without a crown and closes when the country stops being one.
 je_te_one_party = {
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/event_icons/je_te_one_party.dds"
 
 	group = je_group_te_systems
 
