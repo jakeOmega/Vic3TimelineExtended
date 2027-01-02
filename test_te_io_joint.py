@@ -70,10 +70,21 @@ class WorkTest(unittest.TestCase):
 
     def test_every_part_of_an_account_is_forgotten(self):
         forget = block(EFFECTS, "te_io_jp_forget")
-        for name in set(re.findall(r"\bte_io_jp[lkyqoi]_\$P\$", EFFECTS)):
+        for name in set(re.findall(r"\bte_io_jp[lkyq]_\$P\$", EFFECTS)):
             self.assertIn(f"te_io_var_forget = {{ N = {name} }}", forget)
         for name in ("te_io_jp_drop", "te_io_jp_teardown"):
             self.assertTrue(set(re.findall(r"P = (\d)", block(EFFECTS, name))) == set("123456"), name)
+
+    def test_the_owners_terms_are_read_for_the_canals_alone(self):
+        """The game logs te_io_jpo_4 as used and never set where any call reads it for a work that isn't a canal."""
+        forget = block(EFFECTS, "te_io_jp_forget_terms")
+        readers = {name for name, body in re.findall(r"^(te_io_jp_\w+) = \{\n(.*?)^\}", EFFECTS, re.M | re.S)
+                   if re.search(r"te_io_jp[oi]_\$P\$", body)}
+        self.assertEqual(readers, {"te_io_jp_terms_one", "te_io_jp_settle_up", "te_io_jp_forget_terms"})
+        for name in readers | {"te_io_jp_drop_terms"}:
+            self.assertEqual(set(re.findall(rf"\b{name} = \{{ P = (\d)", EFFECTS)), set("12"), name)
+        for part in "oi":
+            self.assertIn(f"te_io_var_forget = {{ N = te_io_jp{part}_$P$ }}", forget)
 
 
 class FinishedTest(unittest.TestCase):
