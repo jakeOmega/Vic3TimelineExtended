@@ -148,13 +148,53 @@ te_io_strength_raw = {
 		}
 	}
 }
+# The strength that applies: the rules' sum, no less than 0.5. Past 2 each further rule adds less than
+# the one before, with no ceiling to hit (the owner, 2027-01-02): 5 - 9 / (1 + sum) meets the sum at 2, as
+# steep as it there, and gives 2.43 for 2.5, 2.75 for 3, 3 for 3.5 and 3.62 for every rule at its
+# strictest, 5.5. Rounded to a whole percent, as the page shows it. Scope: organization.
 te_io_strength = {
 	value = te_io_strength_raw
 	min = 0.5
-	max = 3
+	if = {
+		limit = { te_io_strength_raw > 2 }
+		value = 5
+		subtract = {
+			value = 9
+			divide = {
+				value = te_io_strength_raw
+				add = 1
+			}
+		}
+	}
+	multiply = 100
+	round = yes
+	divide = 100
+}
+# The same two once the motion's change is made (te_io_mg). Scope: organization, with te_io_mg.
+te_io_strength_next_raw = {
+	value = te_io_strength_raw
+	add = var:te_io_mg
+}
+te_io_strength_next = {
+	value = te_io_strength_next_raw
+	min = 0.5
+	if = {
+		limit = { te_io_strength_next_raw > 2 }
+		value = 5
+		subtract = {
+			value = 9
+			divide = {
+				value = te_io_strength_next_raw
+				add = 1
+			}
+		}
+	}
+	multiply = 100
+	round = yes
+	divide = 100
 }
 # The rule its motion would change, or 0; and what that does to its strength, in points of
-# percent, within the bounds above. Scope: organization.
+# percent, as it applies. Scope: organization.
 te_io_prop = {
 	value = 0
 	if = {
@@ -169,18 +209,18 @@ te_io_show_gain = {
 	value = 0
 	if = {
 		limit = { has_variable = te_io_mg }
-		add = {
-			value = te_io_strength_raw
-			add = var:te_io_mg
-			min = 0.5
-			max = 3
-		}
+		add = te_io_strength_next
 		subtract = te_io_strength
 		multiply = 100
 	}
 }
 te_io_show_strength = {
 	value = te_io_strength
+	multiply = 100
+}
+# What its rules add up to, for the hover.
+te_io_show_sum = {
+	value = te_io_strength_raw
 	multiply = 100
 }
 # How strong its bonus is for each purpose (te_io_does): its rules' strength, less in a
