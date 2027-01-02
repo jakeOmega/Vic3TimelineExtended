@@ -146,9 +146,9 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
                 chosen = re.search(r"activate_production_methods = \{([^}]*)\}", part)
                 methods = tuple(re.findall(r'"(\w[\w-]*)"', chosen[1] if chosen else ""))
                 add(tag, building, methods if power else without_power(building, methods), levels, lost, state)
-                for owner, n in re.findall(r'type = "?(\w+)"? country = "c:\w+" levels = (\d+)', part):
-                    if owner in OWNERS:
-                        add(tag, owner, owner_method(owner), int(n), 0.0)
+                for owner, home, n in re.findall(r'type = "?(\w+)"? country = "c:(\w+)" levels = (\d+)', part):
+                    if owner in OWNERS:         # they work where the owner is
+                        add(home, owner, owner_method(owner), int(n), 0.0)
                     elif owner.startswith("company_"):      # its headquarters employs half as many as a financial district
                         add(tag, "building_financial_district", owner_method("building_financial_district"), int(n) / 2, 0.0)
                 urban[tag][state] += levels * model.urbanization(building)

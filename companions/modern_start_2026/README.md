@@ -54,6 +54,9 @@ What is in it:
 - **Government services:** health, pensions, police, ministries and the rest, from published figures
   ([docs/services_method.md](docs/services_method.md)).
 - **Companies:** 85 in `data/companies.csv`, handed their buildings by `build_economy.py` ([docs/companies_method.md](docs/companies_method.md)).
+- **Foreign owners:** each country's private works belong to foreigners in the part published for 2023, by industry and owner
+  (`data/foreign_owners.csv`, handed over by `build_economy.py` or `tools/build_foreign_owners.py`;
+  [docs/foreign_owners_method.md](docs/foreign_owners_method.md)).
 - **Company flagships:** the 60 that stand, such as Apple Park and TSMC's Fab 18 (`data/flagships.csv`, written by
   `tools/build_flagships.py`; run it after `build_economy.py`; [docs/flagships_method.md](docs/flagships_method.md)).
 - **Old companies:** 62 large ones, such as Google and Toyota, give their country the bonus of a prosperous company from the first day, until
