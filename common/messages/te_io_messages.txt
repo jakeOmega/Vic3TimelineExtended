@@ -12,6 +12,14 @@ te_io_msg_invited = {
 	color = neutral
 }
 
+# The same for a player that owns the land a canal needs.
+te_io_msg_land = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = toast
+	color = neutral
+}
+
 # Another country has founded one we were not asked to join.
 te_io_msg_founded = {
 	type = country

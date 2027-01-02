@@ -91,6 +91,9 @@
 #   te_io_u_15 dues: 1 none [1], 2 0.1% of GDP a year, 3 0.25%
 #   te_io_u_16 what they pay for: 1 poorer members [1], 2 members under attack [2 if it is for
 #              defense], 3 a stronger organization
+#   te_io_u_17 what the owner of a canal's land gets: 1 nothing, 2 its land is its share [2 in a new canal], 3 a payment on top,
+#              4 a rent on top (te_io_joint_effects.txt)
+#   te_io_u_18 what it accepts on tolls: 1 nothing, 2 members pass free [2 in a new canal], 3 everybody does
 # The chair, the veto, dues and the ready-made sets of rules have files of their own, which list
 # their variables: te_io_chair_effects.txt, te_io_dues_effects.txt and te_io_sets_effects.txt. So have the members'
 # years and the danger they share: te_io_loyalty_effects.txt.
@@ -117,7 +120,7 @@
 # containers tagged te_io_row), te_io_xm, te_io_xc and te_io_xh (each shown whole), te_io_nc and
 # te_io_nh (how many the last two would hold), te_io_qn, te_io_qb, te_io_qp, te_io_qe and te_io_qu (the
 # name's pattern, body and place, the emblem and the culture picked), te_io_pk (the first purpose) and te_io_pk_1 to te_io_pk_4 (each chosen), te_io_pb, te_io_pr_1 to
-# te_io_pr_5 (continents added), te_io_pr_11 to te_io_pr_45 (parts of one) and te_io_pf (its own part, not its whole continent), te_io_p_1 to te_io_p_16 (the rules picked), te_io_ps (the ready-made set they came from), te_io_dr and the lists te_io_dl, te_io_dc
+# te_io_pr_5 (continents added), te_io_pr_11 to te_io_pr_45 (parts of one) and te_io_pf (its own part, not its whole continent), te_io_p_1 to te_io_p_18 (the rules picked), te_io_ps (the ready-made set they came from), te_io_dr and the lists te_io_dl, te_io_dc
 # (its rows) and te_io_dx (whom the player leaves out) (the founding page), te_io_ev_* (what the latest notice is about).
 # te_io_eb (list: the members of the organization shown that an embargo stands between us and),
 # te_io_ec their number and te_io_ef the first.
@@ -222,6 +225,7 @@ te_io_month = {
 		}
 	}
 	te_io_dues_bill = yes
+	te_io_jp_tolls = yes
 	every_country = {
 		limit = { has_variable = te_io_sao }
 		te_io_sa_collect = yes
@@ -641,6 +645,9 @@ te_io_rules_late = {
 	else = {
 		te_io_rule_fill = { N = 16 D = 1 }
 	}
+	# A canal's own, which te_io_jp_draft_terms sets for a new one.
+	te_io_rule_fill = { N = 17 D = 1 }
+	te_io_rule_fill = { N = 18 D = 1 }
 }
 te_io_rules_usual = {
 	te_io_rf_rules = yes
@@ -685,6 +692,8 @@ te_io_rules_picked = {
 	te_io_rule_picked = { N = 14 }
 	te_io_rule_picked = { N = 15 }
 	te_io_rule_picked = { N = 16 }
+	te_io_rule_picked = { N = 17 }
+	te_io_rule_picked = { N = 18 }
 	# Picked while it was still to be for defense.
 	if = {
 		limit = {
@@ -714,6 +723,8 @@ te_io_rule_put = {
 	te_io_rule_put_one = { P = $P$ N = 14 }
 	te_io_rule_put_one = { P = $P$ N = 15 }
 	te_io_rule_put_one = { P = $P$ N = 16 }
+	te_io_rule_put_one = { P = $P$ N = 17 }
+	te_io_rule_put_one = { P = $P$ N = 18 }
 }
 # What the change would do to its strength, kept as te_io_mg: the rule is changed, read and put
 # back. Scope: organization, with te_io_rn and te_io_rc.
@@ -765,6 +776,8 @@ te_io_rule_picks_forget = {
 	te_io_pick_forget = { N = 14 }
 	te_io_pick_forget = { N = 15 }
 	te_io_pick_forget = { N = 16 }
+	te_io_pick_forget = { N = 17 }
+	te_io_pick_forget = { N = 18 }
 	te_io_var_forget = { N = te_io_ps }
 }
 te_io_picks_forget = {
@@ -3408,6 +3421,11 @@ te_io_ai_move = {
 			40 = {
 				trigger = { te_io_jp_site_open = yes }
 				te_io_jp_ai_bid = yes
+			}
+			# More for the owner of a canal's land, which has no seat yet.
+			40 = {
+				trigger = { te_io_jp_could_offer = yes }
+				te_io_jp_ai_offer = yes
 			}
 			# A shared agency's next mission.
 			10 = {

@@ -10,6 +10,8 @@ te_io_jp_patience = 120 # months without a host before the members give up
 te_io_jp_part_most = 1.5 # the most a member's reward can be, for one that paid well past its part
 te_io_jp_breach_relations = -50 # a host that walks out with the finished work, with each member
 te_io_jp_breach_infamy = 10
+te_io_jp_tip = 1.15 # what a member pays for each pound of the bill where the owner is paid on top (rule 17, choice 3)
+te_io_jp_rent_part = 0.02 # of the bill, a year, that the owner has in rent from an open canal (rule 17, choice 4)
 te_io_jp_research_steps = 10 # of a quarter of a percent of the technology (te_io_jp_teach), for a full share at each quarter of the bill
 te_io_jp_research_most = 60 # of them a country can ever have from one work: 15%
 
@@ -45,10 +47,18 @@ te_io_jp_gdp_half = {
 	multiply = 0.5
 }
 # What a member chose: 0 nothing, 1 its share, 2 double. An AI pays what its debt leaves of its share (te_io_sa_means, which a
-# shared space agency asks too). The host of the collider or the reactor pays double, a player too. Scope: country, with scope:te_io_o.
+# shared space agency asks too). The host of the collider or the reactor pays double, a player too. A canal's owner whose land counts
+# as its share pays nothing unless it chooses to. Scope: country, with scope:te_io_o.
 te_io_jp_level = {
 	value = 1
 	if = {
+		limit = {
+			te_io_jp_spared = yes
+			te_io_jp_chose = no
+		}
+		value = 0
+	}
+	else_if = {
 		limit = { is_player = no }
 		value = te_io_sa_means
 		if = {
@@ -116,11 +126,18 @@ te_io_jp_pledged = {
 		}
 	}
 }
+# The economies that the bill is shared among. An owner whose land is its share is left out, unless it has paid.
 te_io_jp_wealth = {
 	value = 0
 	every_in_list = {
 		variable = te_io_m
-		limit = { te_io_brought = no }
+		limit = {
+			te_io_brought = no
+			trigger_if = {
+				limit = { te_io_jp_spared = yes }
+				te_io_jp_paid > 0
+			}
+		}
 		add = {
 			value = gdp
 			divide = 1000
@@ -138,7 +155,7 @@ te_io_jp_span = {
 	min = te_io_jp_years
 }
 # One share, in thousandths of an economy a year: the bill over te_io_jp_span, or the most they can be asked for. With nobody
-# paying it is 0. Scope: organization, saved as te_io_o.
+# paying it is 0. What goes to the owner on top (te_io_jp_extra) counts toward the most. Scope: organization, saved as te_io_o.
 te_io_jp_rate = {
 	value = 0
 	if = {
@@ -149,7 +166,14 @@ te_io_jp_rate = {
 			value = te_io_jp_pledged
 			min = 1
 		}
-		max = te_io_jp_most
+		max = te_io_jp_rate_most
+	}
+}
+te_io_jp_rate_most = {
+	value = te_io_jp_most
+	if = {
+		limit = { te_io_jp_tips = yes }
+		divide = te_io_jp_tip
 	}
 }
 # A share in pounds a week, and what the country pays. Scope: country, with scope:te_io_o.
@@ -224,6 +248,147 @@ te_io_jp_effort = {
 	min = 0
 	max = te_io_jp_part_most
 }
+# The part of the reward it gets for that: all of it, or more, for an owner whose land is its share.
+te_io_jp_won = {
+	value = te_io_jp_effort
+	if = {
+		limit = { te_io_jp_spared = yes }
+		min = 1
+	}
+}
+# ---- the owner's terms (rules 17 and 18) ----
+# What the country pays the owner of a canal's land a week: a part on top of what it pays toward the bill, or its part of the rent.
+# Scope: country, with scope:te_io_o.
+te_io_jp_extra = {
+	value = 0
+	if = {
+		limit = {
+			te_io_jp_pays = yes
+			te_io_jp_holds = no
+			scope:te_io_o = { te_io_jp_tips = yes }
+		}
+		value = te_io_jp_tip
+		subtract = 1
+		multiply = te_io_jp_due
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o = { te_io_jp_rented = yes }
+			te_io_jp_rents = yes
+		}
+		value = gdp
+		divide = 52000
+		multiply = scope:te_io_o.te_io_jp_rent_rate
+	}
+}
+# What the owner has from all of them, a week. Scope: organization, saved as te_io_o.
+te_io_jp_extras = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		add = te_io_jp_extra
+	}
+}
+# The rent in thousandths of an economy a year, by the size of the payers', and never more than a share can be. Scope: organization,
+# saved as te_io_o.
+te_io_jp_rent_rate = {
+	value = var:te_io_jpb
+	multiply = te_io_jp_rent_part
+	divide = te_io_jp_rent_wealth
+	max = te_io_jp_most
+}
+te_io_jp_rent_wealth = {
+	value = 0
+	every_in_list = {
+		variable = te_io_m
+		limit = { te_io_jp_rents = yes }
+		add = {
+			value = gdp
+			divide = 1000
+		}
+	}
+	min = 1
+}
+# What the terms are worth to an AI country that owns the land and has no seat (te_io_why_joint): what it gets, less what it gives up.
+# Scope: organization.
+te_io_jp_worth = {
+	value = -30
+	if = {
+		limit = { var:te_io_u_17 ?= 2 }
+		value = -10
+	}
+	else_if = {
+		limit = { var:te_io_u_17 ?= { this >= 3 } }
+		value = 10
+	}
+	subtract = te_io_jp_worth_tolls
+}
+te_io_jp_worth_tolls = {
+	value = 0
+	if = {
+		limit = { var:te_io_u_18 ?= { this >= 2 } }
+		value = var:te_io_u_18
+		subtract = 1
+		multiply = 10
+	}
+}
+# The best that members can offer it beyond that: a payment, and tolls of its own. Scope: organization.
+te_io_jp_offer_left = {
+	value = 10
+	subtract = te_io_jp_worth
+}
+# The terms as one number, to tell whether the owner was asked on them. Scope: organization.
+te_io_jp_offer = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_u_17
+			has_variable = te_io_u_18
+		}
+		value = var:te_io_u_17
+		multiply = 10
+		add = var:te_io_u_18
+	}
+}
+# Scope: country, with scope:te_io_o.
+te_io_jp_stance_best = {
+	value = te_io_stance
+	add = scope:te_io_o.te_io_jp_offer_left
+}
+# How much more the change before the members would be worth to the owner. Scope: organization with te_io_mr 17 or 18 and te_io_mv.
+te_io_jp_worth_change = {
+	value = 0
+	if = {
+		limit = { var:te_io_mr ?= 17 }
+		value = var:te_io_mv
+		max = 3
+		subtract = {
+			value = var:te_io_u_17
+			max = 3
+		}
+		multiply = 20
+	}
+	else_if = {
+		limit = { var:te_io_mr ?= 18 }
+		value = var:te_io_u_18
+		subtract = var:te_io_mv
+		multiply = 10
+	}
+}
+# What a member thinks of that: the owner by what it gains, the others by what it costs them, or by what it takes to win the owner
+# over while it has no seat (te_io_order_need). Scope: country, with scope:te_io_o.
+te_io_jp_terms_view = {
+	value = scope:te_io_o.te_io_jp_worth_change
+	if = {
+		limit = { te_io_jp_holds = yes }
+		multiply = 2
+	}
+	else_if = {
+		limit = { scope:te_io_o = { te_io_jp_hosted = yes } }
+		multiply = -0.75
+	}
+}
+# ---- research and the host ----
 # The steps of research a member has at this quarter of the bill (te_io_jpg), by how well it has paid its part so far, and no more than
 # are left to it. Scope: country, with scope:te_io_o.
 te_io_jp_research_now = {
@@ -375,6 +540,11 @@ te_io_is_work = {
 	value = 0
 	if = { limit = { te_io_is_joint = yes } value = 1 }
 }
+# 1 for a canal, whose founding and rules have the two rows on its owner. Scope: organization.
+te_io_has_terms = {
+	value = 0
+	if = { limit = { te_io_jp_terms = yes } value = 1 }
+}
 te_io_jp_show_done = {
 	value = 0
 	if = {
@@ -410,7 +580,60 @@ te_io_jp_share_now = {
 		value = gdp
 		divide = 52000
 		multiply = te_io_jp_most
+		divide = te_io_jp_tip_now
 		max = te_io_jp_alone_now
+	}
+	multiply = te_io_jp_tip_now
+}
+# What we pay for each pound of the bill, with what goes to the owner.
+te_io_jp_tip_now = {
+	value = 1
+	if = {
+		limit = {
+			has_variable = te_io_vo
+			te_io_jp_owns_now = no
+			var:te_io_vo = {
+				te_io_jp_terms = yes
+				var:te_io_u_17 ?= 3
+				te_io_jp_hosted = yes
+			}
+		}
+		value = te_io_jp_tip
+	}
+}
+# What the owner's terms bring us, or cost us beside our share, a week (te_io_jp_terms_month).
+te_io_jp_gets_now = {
+	value = 0
+	if = {
+		limit = {
+			var:te_io_vo.var:te_io_jp = 1
+			has_variable = te_io_jpi_1
+		}
+		value = var:te_io_jpi_1
+	}
+	else_if = {
+		limit = {
+			var:te_io_vo.var:te_io_jp = 2
+			has_variable = te_io_jpi_2
+		}
+		value = var:te_io_jpi_2
+	}
+}
+te_io_jp_gives_now = {
+	value = 0
+	if = {
+		limit = {
+			var:te_io_vo.var:te_io_jp = 1
+			has_variable = te_io_jpo_1
+		}
+		value = var:te_io_jpo_1
+	}
+	else_if = {
+		limit = {
+			var:te_io_vo.var:te_io_jp = 2
+			has_variable = te_io_jpo_2
+		}
+		value = var:te_io_jpo_2
 	}
 }
 te_io_jp_double_now = {
@@ -421,7 +644,10 @@ te_io_jp_double_now = {
 			has_variable = te_io_vo
 			var:te_io_vo = { te_io_jp_idle = yes }
 		}
-		max = te_io_jp_alone_now
+		max = {
+			value = te_io_jp_alone_now
+			multiply = te_io_jp_tip_now
+		}
 	}
 }
 # A week of the whole bill over te_io_jp_span: the most that one payer alone is asked for.
@@ -440,6 +666,10 @@ te_io_jp_level_now = {
 		limit = {
 			has_variable = te_io_vo
 			var:te_io_vo = { has_variable = te_io_jp }
+		}
+		if = {
+			limit = { te_io_jp_spared_now = yes }
+			value = 0
 		}
 		if = {
 			limit = {
@@ -644,6 +874,7 @@ te_io_jp_first = {
 # ---- multipliers ------------------------------------------------------------------------
 # Read against ROOT, as te_io_mult_def and the rest.
 te_io_mult_jpd = { value = var:te_io_v_jpd }
+te_io_mult_jpg = { value = var:te_io_v_jpg }
 te_io_mult_jp1 = { value = var:te_io_v_jp1 }
 te_io_mult_jp2 = { value = var:te_io_v_jp2 }
 te_io_mult_jp3 = { value = var:te_io_v_jp3 }

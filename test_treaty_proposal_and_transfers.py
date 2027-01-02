@@ -69,7 +69,8 @@ class ProposeAndLensTests(unittest.TestCase):
     def test_every_article_without_inputs_shows_in_the_lens(self):
         missing = []
         for name, body in self.articles.items():
-            if field(body, 'required_inputs') is not None or name in ('te_reparations', 'te_arms_shipment', 'te_war_aid_payment'):  # script's own
+            if field(body, 'required_inputs') is not None or name in ('te_reparations', 'te_arms_shipment', 'te_war_aid_payment',
+                                                                                 'te_io_canal_passage', 'te_io_canal_free'):  # script's own
                 continue
             if 'show_in_lens' not in (field(body, 'flags') or '').split():
                 missing.append(name)

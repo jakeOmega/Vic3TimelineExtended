@@ -1841,6 +1841,8 @@ te_io_rule_stands = {
 		te_io_rule_is = { N = 14 }
 		te_io_rule_is = { N = 15 }
 		te_io_rule_is = { N = 16 }
+		te_io_rule_is = { N = 17 }
+		te_io_rule_is = { N = 18 }
 	}
 }
 te_io_rule_is = {

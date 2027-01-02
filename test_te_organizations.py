@@ -163,7 +163,7 @@ class ModifierTest(unittest.TestCase):
                          | {f"{part}{cause}" for part in ("lg", "xlg", "t") for cause in (1, 2, 3, 4, 6, 7, 8, 9, 10)} | {"lgl"}  # test_te_io_league.py
                          | {"lg5", "xlg5", "pmb", "pmh"}  # test_te_io_peace.py
                          | {f"rc{part}" for part in ("w", "p", "h", "d", "g", "f", "s", "t", "e1", "e2", "e3")}  # test_te_io_relief.py
-                         | {"jpd", *(f"jp{work}" for work in range(1, 7))}  # test_te_io_joint.py
+                         | {"jpd", "jpg", *(f"jp{work}" for work in range(1, 7))}  # test_te_io_joint.py
                          | {"int"}  # test_te_io_intel.py
                          | {"dud", "dug"}  # DuesTest
                          | {"sam", "sah", "sai", "saj", "sag", "sap", "sagx", "sapx", "sr_moon_landing", "sr_probe", "sr_mars_landing"}
@@ -279,7 +279,7 @@ class WordsTest(unittest.TestCase):
         for how in re.findall(r"HOW = (\w+)", EFFECTS):  # te_io_tell_vote, in the feed or on screen
             sent |= {f"te_io_msg_{how}", f"te_io_msg_{how}_toast"}
         sent |= {"te_io_msg_appeal", "te_io_msg_host"}  # te_io_relief_effects.txt
-        sent |= {f"te_io_msg_work_{name}" for name in ("done", "lost", "over", "gone")}  # te_io_joint_effects.txt
+        sent |= {f"te_io_msg_work_{name}" for name in ("done", "lost", "over", "gone")} | {"te_io_msg_land"}  # te_io_joint_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("spy", "alarm", "leak", "leak_ours")}  # te_io_intel_effects.txt
         sent |= {"te_io_msg_question", "te_io_msg_council"}  # te_io_question_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("war_over", "great_war", "long_peace", "congress", "congress_kept", "congress_failed")}  # te_io_peace_effects.txt
@@ -327,7 +327,7 @@ class ButtonsTest(unittest.TestCase):
         self.assertEqual(SGUIS.count("ai_is_valid = { always = no }"), len(re.findall(r"^te_io_\w+ = \{", SGUIS, re.M)))
 
 
-RULES = {1: 6, 2: 4, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 4, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 3}
+RULES = {1: 6, 2: 4, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 4, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 3, 17: 4, 18: 3}
 # What each choice adds to an organization's strength, in percent; those of 4 and 5 for defense, of 12
 # for trade and of 13 for consultation alone, and of 15 while the dues pay for strength.
 STRENGTH = {(4, 2): -25, (4, 3): -25, (5, 1): -25, (5, 2): 10, (5, 3): 25, (5, 4): 50, (6, 2): 25, (6, 3): 25, (6, 4): 50,
@@ -668,7 +668,7 @@ class NamesTest(unittest.TestCase):
 
 
 class RulesTest(unittest.TestCase):
-    """The sixteen rules of an organization, te_io_u_1 to te_io_u_16."""
+    """The eighteen rules of an organization, te_io_u_1 to te_io_u_18."""
 
     def test_every_option_is_named_and_told(self):
         for n, count in RULES.items():

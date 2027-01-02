@@ -76,7 +76,39 @@ The 2026 start's ITER is one.
 Whoever holds the state in `te_io_jps`, if it has a seat with a vote (`te_io_jp_hosted`). Works 1 to 3 look for a country that holds the whole
 region or, as vanilla's canals allow, a treaty port there. Works 4 to 6 go to the founder, or the member with the largest economy that can
 host once the host is gone: to its capital, or for 5 and 6 to its state with the most university or nuclear plant levels (`te_io_jp_site_worth`). Without a host the rate is 0 and what is paid is kept; after 120 months the members give up.
-An AI country that holds the site asks for a seat by itself (`te_io_jp_welcome`).
+An AI country that holds the site asks for a seat by itself (`te_io_jp_welcome`). A player that holds a canal's land is asked, whatever the
+door rule says, once for each owner and each set of terms (`te_io_jpa`, `te_io_jpao`).
+
+## A Canal's Owner: Its Terms and the Tolls
+
+Rules 17 and 18, the owner's choice of 2027-01-02; every figure is a proposal. Only the two canals have them (`te_io_jp_terms`), a new one with
+the second choice of each. A canal begun before them keeps the first, as it always was.
+
+| `te_io_u_17` | The owner gets | Worth to an AI owner |
+|---|---|---|
+| 1 | nothing extra | -30 |
+| 2 | its land as its share: it pays nothing, and has all of the reward or more (`te_io_jp_spared`, `te_io_jp_won`) | -10 |
+| 3 | that, and 15% of the bill as it is built | +10 |
+| 4 | that, and 2% of the bill a year while the canal serves its members | +10 |
+
+| `te_io_u_18` | Tolls | Worth |
+|---|---|---|
+| 1 | its own | 0 |
+| 2 | none from members | -10 |
+| 3 | none from anyone | -20 |
+
+- **Who pays.** The others share the whole bill (`te_io_jp_wealth` leaves the owner out unless it has paid). The payment and the rent go through the budget
+  like the bill: `te_io_jpo_<p>` from each member on `te_io_mod_jpd`, `te_io_jpi_<p>` to the owner on `te_io_mod_jpg`, set each month by `te_io_jp_terms_month`. A
+  share with the payment on it, or the rent alone, is at most 0.5% of GDP a year. Rent falls on the members with a reward, by GDP. An owner
+  with no other voting member pays like any founder.
+- **A new owner** of a finished canal's land has the same terms from the month it joins; the old one keeps what it paid for (`te_io_jp_watch`).
+- **Tolls** are kept by treaties that script signs and ends (`te_io_jp_tolls`, once a month; articles in `137_canal_tolls.txt`): `te_io_canal_passage` with each member,
+  or one `te_io_canal_free` with any of them. The base game has no toll of one strait alone, so they cover every strait the host controls.
+  That our articles work by the base game's `is_toll_exemption` and `is_no_tolls` flags is unproven: the self-check `canal_tolls` asks, a month after the first is signed. Fallback: sign the base game's
+  own `toll_exemption` and `no_tolls`, which ask that the host control a strait.
+- **Changing them.** Votes like the other rules, but while the owner is a member only it may ask (`te_io_rule_sgui`). While it isn't, AI members raise the offer if that would
+  win it over, or once a player has let a year go by (`te_io_jp_should_offer`): first the payment, then tolls of its own. An AI founder starts there if the owner
+  likes it less than 10 (the payment) or -30 (tolls too).
 
 ## Finishing and Rewards
 
@@ -91,9 +123,16 @@ An AI country that holds the site asks for a seat by itself (`te_io_jp_welcome`)
 
 A country at peace that could pay its full share (`te_io_sa_means` at 1), and is a major power or holds all of Sinai or Panama, may start one it has the technology for
 (`te_io_jp_ai_any`). The stance (`te_io_why_joint`) is +25, +40 more for whoever holds the site, down to -40 as its debt grows, and far below
-zero for an outsider once the work is finished.
+zero for an outsider once the work is finished. The owner of a canal's land has the worth of its terms in place of the +40 until it has a seat, and debt doesn't
+count for one that pays nothing. With the usual fit it joins at relations with the members of:
+
+| | Own tolls | Members free | No tolls |
+|---|---|---|---|
+| Nothing extra | +30 | +50 | +70 |
+| Land as its share | -10 | +10 | +30 |
+| Payment or rent | -50 | -30 | -10 |
 
 ## Tuning
 
 The head of `te_io_joint_values.txt`, and the unit figures in `te_io_modifiers.txt`; `test_te_io_joint.py` holds the page's words to them.
-`debug.log` has `TE_ORGANIZATIONS project_begun`, `project_done` and `project_lost`.
+`debug.log` has `TE_ORGANIZATIONS project_begun`, `project_done`, `project_lost`, `project_owner_asked` and `canal_tolls`.

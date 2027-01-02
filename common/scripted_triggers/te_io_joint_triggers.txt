@@ -353,3 +353,145 @@ te_io_jp_seated = {
 		NOT = { te_io_sits_under = { C = te_io_jpt } }
 	}
 }
+
+# ---- the owner's terms and the tolls ---------------------------------------------
+# A canal has two rules of its own: what the owner of its land gets (te_io_u_17) and what it accepts on tolls (te_io_u_18). Scope:
+# organization.
+te_io_jp_terms = {
+	te_io_is_joint = yes
+	te_io_jp_canal = yes
+}
+# Its land counts as its share: it owns a canal's land under such terms, and another member has a vote and can pay. Scope: country,
+# with scope:te_io_o.
+te_io_jp_spared = {
+	te_io_jp_holds = yes
+	te_io_brought = no
+	save_temporary_scope_as = te_io_jpu
+	scope:te_io_o = {
+		te_io_jp_terms = yes
+		var:te_io_u_17 ?= { this >= 2 }
+		any_in_list = {
+			variable = te_io_m
+			NOT = { this = scope:te_io_jpu }
+			te_io_brought = no
+		}
+	}
+}
+# We own the land of the work on the page. Scope: country.
+te_io_jp_owns_now = {
+	has_variable = te_io_vo
+	save_temporary_scope_as = te_io_jpt
+	var:te_io_vo = {
+		var:te_io_jps ?= { owner ?= { this = scope:te_io_jpt } }
+	}
+}
+# te_io_jp_spared of the organization on its page, which has no scope:te_io_o. Scope: country.
+te_io_jp_spared_now = {
+	te_io_jp_seated = yes
+	te_io_jp_owns_now = yes
+	save_temporary_scope_as = te_io_jpt
+	var:te_io_vo = {
+		te_io_jp_terms = yes
+		var:te_io_u_17 ?= { this >= 2 }
+		save_temporary_scope_as = te_io_jpu
+		any_in_list = {
+			variable = te_io_m
+			NOT = { this = scope:te_io_jpt }
+			save_temporary_scope_as = te_io_jpt2
+			scope:te_io_jpu = { NOT = { te_io_sits_under = { C = te_io_jpt2 } } }
+		}
+	}
+}
+# The player has chosen what to pay for the canal. Scope: country, with scope:te_io_o.
+te_io_jp_chose = {
+	is_player = yes
+	OR = {
+		AND = {
+			scope:te_io_o.var:te_io_jp = 1
+			has_variable = te_io_jpl_1
+		}
+		AND = {
+			scope:te_io_o.var:te_io_jp = 2
+			has_variable = te_io_jpl_2
+		}
+	}
+}
+# The other members pay the owner on top of the bill. Scope: organization, saved as te_io_o.
+te_io_jp_tips = {
+	te_io_jp_terms = yes
+	var:te_io_u_17 ?= 3
+	te_io_jp_hosted = yes
+	var:te_io_jps.owner = { te_io_jp_spared = yes }  # REVIEWED 2027-01-02 (tooltip_walk_new): te_io_jp_hosted holds
+}
+# The open canal pays its owner a rent. Scope: organization, saved as te_io_o.
+te_io_jp_rented = {
+	te_io_jp_terms = yes
+	var:te_io_u_17 ?= 4
+	te_io_jp_runs = yes
+}
+# The member pays a part of that rent, as all do that have a reward from the canal. Scope: country, with scope:te_io_o.
+te_io_jp_rents = {
+	te_io_brought = no
+	te_io_jp_holds = no
+	in_default = no
+	te_io_jp_reward > 0
+}
+# The country that holds the land has no seat, and may have one. Scope: organization, saved as te_io_o.
+te_io_jp_owner_out = {
+	var:te_io_jps ?= {
+		owner ?= {
+			te_io_may_sit = yes
+			te_io_outsider = yes
+		}
+	}
+}
+# It has been asked to join already, on the terms that stand. Scope: organization with te_io_jps.
+te_io_jp_told = {
+	has_variable = te_io_jpa
+	has_variable = te_io_jpao
+	var:te_io_jpa = var:te_io_jps.owner  # REVIEWED 2027-01-02 (tooltip_walk_new): only te_io_jp_welcome asks, which tests it
+	var:te_io_jpao = te_io_jp_offer
+}
+# Members could offer the land's owner more, which has no seat. Scope: organization, saved as te_io_o.
+te_io_jp_could_offer = {
+	te_io_jp_terms = yes
+	te_io_jp_done = no
+	te_io_jp_hosted = no
+	te_io_jp_owner_out = yes
+	te_io_jp_offer_left > 0
+}
+# And it would take more: an AI that wouldn't join on these terms and would on the best, or a player that has let a year go by. Scope:
+# organization with te_io_jp_could_offer, saved as te_io_o, and the owner saved as te_io_c, as te_io_stance reads it.
+te_io_jp_should_offer = {
+	trigger_if = {
+		limit = { scope:te_io_c = { is_player = yes } }
+		var:te_io_jpw ?= { this >= 12 }
+	}
+	trigger_else = {
+		scope:te_io_c = {
+			te_io_stance < te_io_join_at
+			te_io_jp_stance_best >= te_io_join_at
+		}
+	}
+}
+# A finished canal under toll rule $C$, whose host is scope:te_io_jp_th and which scope:te_io_jp_tc is a member of. Scope: any.
+te_io_jp_passes = {
+	global_var:te_io_store ?= {
+		has_variable_list = te_io_all
+		any_in_list = {
+			variable = te_io_all
+			te_io_jp_terms = yes
+			te_io_jp_runs = yes
+			var:te_io_u_18 ?= $C$
+			var:te_io_jps.owner = { this = scope:te_io_jp_th }  # REVIEWED 2027-01-02 (tooltip_walk_new): te_io_jp_runs tests it
+			is_target_in_variable_list = { name = te_io_m target = scope:te_io_jp_tc }
+		}
+	}
+}
+# A treaty in scope has the mark $A$ with scope:te_io_jp_th as the country that gives up its tolls. Scope: treaty.
+te_io_jp_toll_act = {
+	any_scope_article = {
+		has_type = $A$
+		source_country = { this = scope:te_io_jp_th }
+	}
+}

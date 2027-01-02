@@ -127,8 +127,8 @@ a bonus.
 
 ## Rules
 
-The founder picks sixteen rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
-An organization holds them as `te_io_u_1` to `te_io_u_16`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_16`,
+The founder picks eighteen rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
+An organization holds them as `te_io_u_1` to `te_io_u_18`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_18`,
 and both sets of buttons are `te_io_rule_sgui` (rule × 10 + choice). The default is in bold. An organization from an older save
 gets the defaults (`te_io_rules_fill`).
 
@@ -150,6 +150,8 @@ gets the defaults (`te_io_rules_fill`).
 | 14 Embargoing a member | **Nothing**, a vote on expelling it, the seat |
 | 15 Dues | **None**, 0.1% of GDP a year, 0.25% |
 | 16 Dues pay for | **Poorer members**, members under attack (**the default for one that has defense among its purposes**), strength. Shown while there are dues |
+| 17 Canal owner gets | Nothing extra (**an older canal**), **its land as its share**, a payment on top, a rent on top. A joint project's canal only ([joint_projects.md](joint_projects.md)) |
+| 18 Canal tolls | The owner decides (**an older canal**), **members pass free**, nobody pays. The same |
 
 **Strength is the sum of the rules** (the owner, 2026-12-28; `te_io_strength_raw`). The charter and its three levels are gone. The usual
 rules make 100%, and the sum is held between 50% and 300%:

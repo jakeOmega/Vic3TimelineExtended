@@ -1149,6 +1149,18 @@ te_io_rule_sgui = {
 				te_io_share_more_open = yes
 			}
 		}
+		# A canal's owner agreed to its terms: while it has its seat, only it may ask for others.
+		trigger_else_if = {
+			limit = {
+				scope:op >= 171
+				NOT = { var:te_io_dr ?= scope:te_io_o }
+				scope:te_io_o = { te_io_jp_hosted = yes }
+			}
+			custom_tooltip = {
+				text = te_io_jp_need_owner
+				te_io_jp_holds = yes
+			}
+		}
 	}
 
 	effect = {

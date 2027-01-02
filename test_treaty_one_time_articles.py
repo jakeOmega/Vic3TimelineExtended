@@ -27,8 +27,10 @@ ONE_OFFS = {
 
 # Ongoing articles kept out of renegotiation on purpose: each has an on_entry_into_force that a renegotiation would
 # re-run (scripting_best_practices.md § "1.15: renegotiation re-runs on_entry_into_force").
+# The two canal articles are te_io_jp_tolls' own (joint_projects.md).
 # te_war_aid_payment (war_aid.md) and te_arms_shipment: the latter marks a treaty script makes, resizes and ends (lend_lease.md): anything a player added to one would go with it.
-LOCKED_ONGOING = {"nuclear_disarmament", "nuclear_program_pause", "forced_disarmament", "te_arms_shipment", "te_war_aid_payment"}
+LOCKED_ONGOING = {"nuclear_disarmament", "nuclear_program_pause", "forced_disarmament", "te_arms_shipment", "te_war_aid_payment",
+                  "te_io_canal_passage", "te_io_canal_free"}
 
 
 def unwrap(value):
