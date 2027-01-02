@@ -59,6 +59,7 @@ class RulesTest(unittest.TestCase):
 class ScriptedPlaysTest(unittest.TestCase):
     def test_the_mod_starts_no_play_for_a_bound_country(self):
         for path, name in (("common/scripted_triggers/te_cease_fire_triggers.txt", "te_cfl_can_demand"),
+                           ("common/scripted_triggers/te_congress_triggers.txt", "te_bc_pr_can_press"),
                            ("common/scripted_triggers/te_pa_protect_triggers.txt", "te_pa_gp_can_press"),
                            ("common/scripted_triggers/te_pa_pledge_je_triggers.txt", "te_pa_pje_can_demand"),
                            ("common/scripted_triggers/te_nz_triggers.txt", "te_nz_can_threaten"),
@@ -73,6 +74,7 @@ class ScriptedPlaysTest(unittest.TestCase):
         """Every file that starts a play by script. A new one reads te_has_renounced_plays, or is listed with why not."""
         known = {
             "common/scripted_effects/te_cease_fire_effects.txt",  # te_cfl_can_demand
+            "common/scripted_effects/te_congress_effects.txt",  # te_bc_pr_can_press
             # te_nz_can_threaten; te_nz_run_play is only how a country takes over buildings on its own soil
             "common/scripted_effects/te_nz_effects.txt",
             "common/scripted_effects/te_pa_protect_effects.txt",  # te_pa_gp_can_press

@@ -13,7 +13,8 @@ The design, with the figures measured from saves, is in the owner's design docum
 ### The idea
 
 Recognized powers meet once about Africa south of the Sahara, without Mauritius and Réunion. They trade away the scraps of land they hold inside each other's
-colonies and divide up who may colonize the rest. Kingdoms there are not on the table.
+colonies and divide up who may colonize the rest. Independent states there are not at the table: whoever their region is left to
+may offer them protection afterwards, and each answers for itself (owner, 2027-01-02).
 
 ### Two halves
 
@@ -46,7 +47,7 @@ wait for most of Africa to be colonized: in two AI games recognized powers held 
   a protected kingdom with more land than all the colonies breaks the tie, and else it is a dispute. Only land of a power itself or of
   a colonial country can move; capitals stay.
 - **Held**: the winner's sphere has a quarter of the region. With half of it, a corner held by peoples without a state passes to it.
-- **Open region**: peoples without a state hold half and nobody a quarter. Delegations with claims bid in rounds, one region each, for
+- **Open region**: peoples without a state and independent states hold half between them (`te_bc_free_land`) and no power a quarter. Delegations with claims bid in rounds, one region each, for
   the nearest (3 for a foothold, 1 for each neighbor held or staked; one with no land in Africa may try a coast nobody has touched). A
   contested one goes by half nearness, half standing, with the same 66.66.
 - **Objection**: once each, strongest first, to the largest stake of a rival or of the largest holder (relations under 50), where there is a
@@ -91,6 +92,24 @@ A revolution's winner inherits `te_cong_id`, by which `te_bc_find_heir` hands it
 faster colonies. When the ten years are over, the last reservation has run out and the last
 bill is paid, `te_bc_clear` removes everything but `te_bc_held`. Switching the system off does the same at once.
 
+### Protection for the states there (`te_bc_pr_`)
+
+For 36 months after the signing (`te_bc_pr_open`). A state is an independent unrecognized country with its capital south of the Sahara:
+31 in an 1881 save, most of them in regions no power held land in, which is why a region of such states is open to stakes.
+
+- **Whose it is** (`te_bc_pr_read`, every month): the power the region of its capital was left to, else that of its largest state in
+  anybody's hands. Reserved, won and already held regions all count.
+- **The answer** (`te_bc_pr_will`), yes at 0 or more: 15, less 200 times its army over the power's (60 at most), less 10 from regional
+  power up, plus relations / 5. Counted by battalions in that save, at relations of 0: Sokoto, Ethiopia and Madagascar refuse Britain
+  and Buganda, Benin and the small ones accept. A weak protector is refused by most. A player's state is asked (`.8`).
+- **Yes**: a protectorate the same day by `create_diplomatic_pact`, which keeps its ruler and laws. It needs the rank vanilla's subject type asks
+  for and 10 influence to spare. Its land counts as the power's, so the region's reservation no longer lapses.
+- **No**: relations -10 and a year before it may be asked again. The power may press it (`te_bc_pr_press`), vanilla's `dp_make_protectorate`
+  at the usual infamy; a player's is asked (`.9`). The other signatories can't join either side (`te_bc_pr_stays_out`, read by
+  `can_join_side_in_diplomatic_play`). Whoever walked out or never came still can.
+- **AI powers** make one move a month: an offer that would be accepted, or to a player, or that they would fight for
+  (`te_bc_pr_ai_bold`: four times its army's strength, at peace, infamy under 15, relations under 40). They press a refusal with 25% a month.
+
 ### The window
 
 `gui/te_berlin_conference.gui` (`te_popup` = `berlin_conference`), from the Nation tab, the diplomacy panel and the alert Claims Unspent.
@@ -104,4 +123,4 @@ with the switch on, ripe or not. The self-checks are in the [play-test list](../
 
 ### To build next
 
-The African countries' answers, news for countries not at the table, the player guide and translations.
+News for countries not at the table, the player guide and translations.
