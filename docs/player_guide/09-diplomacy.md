@@ -848,6 +848,7 @@ economies, or those that most want in.
 | A joint project | The technology of the work | No influence, but a share of the bill | What the finished work gives, by how much of your part you paid |
 | Shared intelligence | Intergovernmental Organizations | 60 influence, and the Ministry of Intelligence and Security | Up to +12 intelligence capacity and a stronger intelligence ministry at the usual rules |
 | A space agency | Guided Missiles | No influence, but a share of the bill | A part of what one space program earns, by what you paid |
+| A monetary fund | International Exchange Standards | No influence, but dues | A loan when you are deep in debt, and slightly cheaper credit |
 
 A major power pays twice the influence and a great power four times. You can
 belong to several organizations for the same purpose, if their rules allow it.
@@ -860,8 +861,8 @@ each costs 25% more.
 
 Found an Organization asks what the body is for and whom it is for. It can have
 several purposes, and members then get every bonus and pay every price; only a
-league for a cause, the Red Cross, a joint project, shared intelligence and a
-space agency have no other. It can be
+league for a cause, the Red Cross, a joint project, shared intelligence, a
+space agency and a monetary fund have no other. It can be
 for a region, your heritage, your former empire, the countries outside any
 bloc, or anyone. The page lists the countries that would join today, and you
 need at least two, except for a joint project, which you can build alone.
@@ -987,8 +988,9 @@ you back a month before.
 If an AI holds the chair, it also proposes what you ask, as long as your
 relations are 20 or better and you owe it no obligation. You then owe it one.
 
-Dues go from each treasury every month, but not from a country in default. What
-they do depends on what the members chose:
+Every member pays dues, except one in default. What you pay and what you get are
+in your weekly budget, under International Organizations in the Breakdown tab,
+and are set anew each month. What dues do depends on what the members chose:
 
 | Dues pay for | What happens to the money |
 |---|---|
@@ -1023,6 +1025,16 @@ member lists what moves it: relations with the country concerned, its needs,
 wars and rivalries, and the cost. You have that time to improve relations with
 the undecided. Before you propose anything, hover the country to see how the
 vote would go today.
+
+You can leave votes on admitting a country to your relations with it. Under
+Newcomers, at the top of the Organizations window's list, *Friends In, Foes Out*
+votes for a country at Cordial or better and asks you about those in between.
+*All but Foes* votes for everyone else. Both vote against a foe: a country at
+Poor or worse, a rival, or one you are at war with. *Still Ask Us About* keeps
+great powers, or great and major powers, for you to decide. An organization's
+page can have a choice of its own. An automatic vote is cast in the last month,
+with the other members' votes, so you can still vote by hand or sell your vote
+before then.
 
 A country remembers a vote about itself: 5 better relations with each member
 that voted its way, 5 worse with the rest. Expelling a member costs more: whoever
@@ -1114,7 +1126,7 @@ the most.
 ### Leagues for a cause
 
 Leagues for a cause gather countries that share a law and work to spread it.
-Each cause has a rival:
+Some causes have a rival:
 
 | Cause | The law its members keep | Rival |
 |---|---|---|
@@ -1122,9 +1134,21 @@ Each cause has a rival:
 | The Republic | Presidential or Parliamentary Republic | The Old Order |
 | A Godly State | Theocracy, or State Religion with Religious Schools, for one faith | Separation |
 | Separation of Faith and State | Freedom of Conscience or Total Separation | A Godly State |
+| Socialism | Council Republic, Command Economy or Cooperative Ownership | Free Enterprise |
+| Free Enterprise | 3 points of free-market laws (below) | Socialism |
+| Abolition | Slavery Banned | None |
+| The Vote | Universal Suffrage or Liquid Democracy, with Women's Suffrage or Protected Class | None |
+| Free Trade | Free Trade | None |
 | Peace | None: they have opened no war for ten years | None |
 
-A country that gives up the law loses its seat. The Holy Alliance of Russia,
+Free Enterprise counts 2 points for Laissez-Faire and 1 each for Interventionism,
+Free Trade, Commercialized Agriculture, Freedom of Contract or Trust Busting,
+and Private Health Insurance. A country with one of the socialist laws has none.
+So Interventionism can qualify with two of the others.
+
+Founding needs Socialism for that cause, and International Trade for Free
+Enterprise or Free Trade. A country that gives up the law loses its seat. A
+country in several leagues has the legitimacy of the strongest alone. The Holy Alliance of Russia,
 Austria and Prussia stands from the start of an 1836 game.
 
 Instead of acting against a country, a league campaigns in one that lacks its
@@ -1138,7 +1162,7 @@ While a league stands, every 5% of the world under its law makes the law 1%
 likelier to pass everywhere else, up to 15%. At 90% the cause is won: the
 league closes, and for ten years its members have 10% more prestige, or up to
 30% for the longest seated. A league that began with over 60% of the world only
-guards what it has.
+guards what it has. Abolition is won at 95%, if it began at 80% or less.
 
 The league for peace works differently. Its members can't start a diplomatic
 play or join the side that started one, though they may defend themselves and
@@ -1152,7 +1176,10 @@ resent the seat, and losses in a war cost you more war support.
   away loses prestige and war support. You may be asked to host, which earns 10%
   prestige if it works and costs 5% if it doesn't.
 - **Campaigns.** The league campaigns only in a country fighting a war it
-  opened. Its people tire of that war sooner.
+  opened, whose people tire of that war sooner, or in one that has nuclear
+  warheads, for five years or until they are gone.
+- **The nuclear taboo.** Members without warheads raise the
+  [taboo's](14-nuclear.md#the-nuclear-taboo) target by up to 5.
 - **The long peace.** After ten years without a war between great powers, each
   member has 1% more prestige, rising by 1% a year to 15%. Such a war starts the
   count again.
@@ -1295,6 +1322,29 @@ only one.
 If you leave, you keep the milestones you have and nothing of the running
 program. A host that leaves keeps the building and the part of each unfinished
 milestone it paid for. Attack a fellow member and you lose your seat.
+
+### Monetary funds
+
+Members pay [dues](#chair-and-dues) into one fund, which lends to a member that is deep in
+debt. The more you have paid in, the more votes you have.
+
+- **Asking.** After a year as a member you can ask for a rescue if you are in
+  default or owe 75% of your credit limit. You get 1% of your GDP at once. The
+  members then vote on six more parts, half a year apart. From the third on, a
+  part comes only if you borrowed in no more than three of the last six months.
+  Miss one and it waits half a year; miss a second and the program ends.
+- **The terms.** You accept two of your choice, or three within ten years of
+  another rescue: lower government pay, no subsidies, half the welfare, lower
+  military pay, selling state firms, foreign officials in your customs house, or
+  investment rights for the three largest contributors. One has to be among the
+  first five. They end with the program, except investment rights, which last
+  until you have repaid.
+- **Repaying** takes ten years at 3% interest, and waits while you are in
+  default. If you break off the program or fail it, you pay 3 percentage points
+  more interest for five years.
+- **Lending.** What you have paid in earns the interest and bears the losses. If
+  you leave, you get your part of the cash, but not of what is still on loan.
+  The largest contributor has 3% more prestige.
 
 ### The Catholic Church
 
