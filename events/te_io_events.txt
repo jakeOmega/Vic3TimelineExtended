@@ -337,10 +337,14 @@ te_io_events.17 = {
 	type = country_event
 	hidden = yes
 
-	trigger = {
-		te_io_rf_sits = yes
-		in_default = yes
+	# No trigger: one that is false as it is queued drops the event, and the country may not read as in default yet.
+	immediate = {
+		if = {
+			limit = {
+				te_io_rf_sits = yes
+				in_default = yes
+			}
+			te_io_rf_defaulted = yes
+		}
 	}
-
-	immediate = { te_io_rf_defaulted = yes }
 }
