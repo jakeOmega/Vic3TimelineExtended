@@ -1023,7 +1023,7 @@ te_io_pick_sgui = {
 }
 
 # The founding page's name and emblem. op: 10 the name that fits by itself, 11 to 14 a
-# pattern, 21 to 33 the body, 41 to 45 the place, 51 to 66 the emblem. te_io_o is the draft,
+# pattern, 21 to 33 the body, 41 to 46 the place (46 a joint project's work), 51 to 66 the emblem. te_io_o is the draft,
 # told without being drawn up again.
 te_io_name_sgui = {
 	scope = country

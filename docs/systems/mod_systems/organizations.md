@@ -74,7 +74,7 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
   the founder's adjective where that one is taken. Names that belong to a date (the Council of Europe, the OAS) are left out.
   A player can build one instead (code 1000, `te_io_name_sgui`): a form (`te_io_np`: "European Union", "Council of Europe", "European
   Economic Community", "Organization of American States"), one of thirteen bodies (`te_io_nb`; Alliance, Pact and Treaty
-  Organization for defense alone) and a place (`te_io_nl`: country, capital, continent, culture, world). An AI founder builds one
+  Organization for defense alone) and a place (`te_io_nl`: country, capital, continent, culture, world, or a joint project's work). An AI founder builds one
   where no proper name is free. The capital and culture are kept as they were at the founding (`te_io_ns`, `te_io_nu`). No text can reach a
   container by name, so `te_io_ev_copy` gives a notice's reader every part, and a text that stays open reads `te_io_told_name` (§ The Window). There is no typed name (the owner, 2026-12-28).
 - **Names the world knows** (European Economic Community, Arab League and four more) take five members and, for the European ones and the
