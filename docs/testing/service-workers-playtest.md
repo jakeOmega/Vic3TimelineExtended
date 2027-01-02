@@ -7,7 +7,7 @@ A ninth interest group behind `te_service_workers_rule`, off by default (2027-01
 | Line in `debug.log` | When | BROKEN means | Fallback |
 |---|---|---|---|
 | `TE_SELF_CHECK OK\|BROKEN service_workers_absent` | The second month of any game with the rule off | The engine keeps a group in the country though its `enable` is false. It holds nobody (`pop_potential`), but it can have a leader, and script that walks every group meets it | Take the group's file out of the mod until it is wanted, or ship it as a companion mod |
-| `TE_SELF_CHECK OK\|BROKEN service_workers_present` | The month after some country with a vote first has the group with 3% of its people | The group has no party in any of them (it was so in the first run, before `te_service_workers_join_party`). The lines `TE_SERVICE_WORKERS` say what each major power has | `asks the …_party` lines but still none: the engine only queues the join, so give the group a campaign instead (`call_election`) |
+| `TE_SELF_CHECK OK\|BROKEN service_workers_present` | The month after some country with a vote first has the group with 3% of its people | The group has no party in any of them (it was so in the first run, before `te_service_workers_join_party`). The lines `TE_SERVICE_WORKERS` say what each major power has | `asks the …_party` lines but still none: the engine refuses it, so give the group a campaign instead (`call_election`) |
 
 ## Checks
 

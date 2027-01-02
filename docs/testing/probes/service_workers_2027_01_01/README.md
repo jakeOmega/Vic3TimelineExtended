@@ -2,7 +2,7 @@
 
 **Run once (January 2, 2027, build b284febc6, from October 1, 2026).** With the rule off, an old save kept its eight groups (`service_workers_absent` OK). With it on, the group appeared and the panel showed it, but it had no party anywhere: it came into the only campaign of the test with nobody in it, and the engine lets groups choose a party only as a campaign opens, and a marginal one only with 3% of the people. Script now finds it one (`te_service_workers_join_party`). 
 
-**Run again (same day, build c10fc6d13, rule on, to March 23, 2027).** In a party in 16 countries, with clout to match (France 0.4%, then 4.7%). In 11 the join was queued and never finished (`party_to_join` in the save, no `party`; the United States, Britain, Sweden, Spain and others), and in four of those the group governed without a party. Now the script asks once, waits three months and then asks another party, and the group enters a government only once it is in the party. Left: one launch with the rule on.
+**Run again (same day, build c10fc6d13, rule on, to March 23, 2027).** In a party in 16 countries, with clout to match (France 0.4%, then 4.7%). In 11 the engine refused the join, in the same second and every month again (the United States, Britain, Sweden, Spain and others), and in four of those the group governed without a party. In the refused ones `party_to_join` in the save named the party already. Now script takes the group out and adds it again after a refusal, then asks the next best party, then waits three months, and the group enters a government only once it is in the party. Left: one launch with the rule on.
 
 ## What it needs
 
@@ -11,15 +11,15 @@
 
 ## The launch: the rule on
 
-Start as Germany, with the setup `sw_list`. Advance to July 1, 2027, about 270 days: first asks came between December and March, and a second ask comes three months after the first. `run-setup sw_list` every 90 days. Save on March 1 and at the end. Picture of the politics panel's overview, as a country that is in a party. `stop`.
+Start as Germany, with the setup `sw_list`. Advance to March 23, 2027, as in the second run, where every refusal came by March 1. Save on March 1. Picture of the politics panel's overview, as a country whose group is in a party. `stop`.
 
 | Question | Yes if |
 |---|---|
-| Does a queued join finish when it is left alone? | `asks the …_party`, up to two `waits for the party it asked`, and no more of either: the country is in. By country in the end save: `party` set, `party_to_join` empty |
-| If not, does another party take it? | A second `asks the …_party` line with another party, then none |
-| Does it govern only with its party? | No country of the end save has the group in government with no `party`. `enters the government with its party` lines name the ones that followed |
+| Does a refused group get in? | After `asks the …_party`: `got in at the second try, taken out first` (then the plan for the next campaign was the cause), or `got into the next best party`. `was refused by every party it asked` is a no. The countries to read are the 11 of the second run: the United States, Sweden, Singapore, Britain, Belgium, Spain, Costa Rica, Uruguay, Lithuania, Croatia, Seychelles |
+| Does it govern only with its party? | In the March 1 save no country has the group in government with no `party`. `enters the government with its party` lines name the ones that followed |
+| Does taking it out log an error? | No error.log line names `remove_ig_from_party` |
 
-For a country still waiting at the end, the end save's `party_to_join`, whether that party governs, and the date of its last government reform or election would say what the engine waits for.
+A country refused by all is not a failure of the trial: the engine joins the group by itself as the next campaign opens.
 
 ## End
 

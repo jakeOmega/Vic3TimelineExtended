@@ -44,9 +44,9 @@ class ServiceWorkersTest(unittest.TestCase):
         on = pulse[pulse.index("limit = { te_service_workers_on = yes }"):]
         self.assertIn("te_service_workers_join_party = yes", on)
         self.assertEqual(pulse.count("te_service_workers_join_party"), 1)
-        # Asked once, then left alone for three months; and no government before the party is really its own
-        self.assertIn("limit = { has_variable = te_sw_party_wait }", join)
-        self.assertLess(join.index("has_variable = te_sw_party_wait"), join.index("add_ig_to_party"))
+        # A refusal shows at once: a second try, the next best party, then a wait; and no government before the party is its own
+        self.assertEqual(join.count("te_service_workers_ask_party = yes"), 2)
+        self.assertIn("NOT = { has_variable = te_sw_party_wait }", join)
         self.assertNotIn("add_ruling_interest_group", join)
         follow = " ".join(block(read("common/scripted_effects/te_service_workers_effects.txt"), "te_service_workers_follow_party").split())
         self.assertLess(follow.index("party ?= { any_member = { is_in_government = yes"), follow.index("add_ruling_interest_group"))
