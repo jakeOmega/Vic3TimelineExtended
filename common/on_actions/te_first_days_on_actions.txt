@@ -10,6 +10,8 @@ on_game_started_after_lobby = {
 
 te_first_days_opening = {
 	effect = {
+		# The Budget Breakdown's stand-in for a figure the engine lacks until its first weekly update (te_budget_values.txt).
+		set_global_variable = { name = te_budget_first_week value = yes days = 7 }
 		every_country = {
 			limit = { is_player = yes }
 			trigger_event = { id = te_first_days.1 }

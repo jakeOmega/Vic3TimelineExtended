@@ -70,6 +70,36 @@ te_first_days_player = {
 		}
 		te_jmap_note_viewer = yes
 	}
+	# Self-check, once a game: whether a building's weekly_profit reads before the first weekly update, which the Budget
+	# Breakdown's first week rests on (te_budget_first_week_losses_actual). Only where there is enough to read.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_selfcheck_first_days_budget }
+			has_global_variable = te_budget_first_week
+			any_scope_state = {
+				count >= 5
+				b:building_construction_sector ?= {
+					level >= 1
+					country_ownership_fraction > 0
+				}
+			}
+		}
+		set_global_variable = { name = te_selfcheck_first_days_budget value = te_budget_first_week_losses_actual }
+		if = {
+			limit = {
+				any_scope_state = {
+					b:building_construction_sector ?= {
+						country_ownership_fraction > 0
+						NOT = { weekly_profit = 0 }
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK first_days_budget losses=[GetGlobalVariable('te_selfcheck_first_days_budget').GetValue|0] (Construction Sectors' balances read before the first weekly update) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN first_days_budget (every nationally owned Construction Sector's weekly_profit reads 0 before the first weekly update, so the Budget Breakdown leaves their losses in Other Expenses) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
 }
 
 # Scope: a country, every one's call; the first of the day does the work for the world. Two and ten days in.

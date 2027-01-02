@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 class BudgetHarness:
-    def __init__(self, *, levels=None, production=2800, usage=1400, administration=39000, civil=50000, total=70000, private_construction=0, charges=None, military_fields=None, military_buildings=(), space_program=0, air_bases=0, seat=0, seat_goods=None):
+    def __init__(self, *, levels=None, production=2800, usage=1400, administration=39000, civil=50000, total=70000, private_construction=0, charges=None, military_fields=None, military_buildings=(), space_program=0, air_bases=0, seat=0, seat_goods=None, sectors=0, losses=0, first_week=False, owned=1):
         parser = ParadoxFileParser()
         self.values = {}
         for name in ("te_budget_values.txt", "te_budget_generated_values.txt"):
@@ -48,6 +48,10 @@ class BudgetHarness:
             self.buildings.append(("building_space_program", -Decimal(space_program)))
         if air_bases:
             self.buildings.append(("building_air_base", -Decimal(air_bases)))
+        if sectors:
+            self.buildings.append(("building_construction_sector", -Decimal(sectors)))
+        self.first_week, self.owned = first_week, Decimal(str(owned))
+        self.scopes["government_losses_0"] = Decimal(losses)
         # The building's deficit, and what each purchase is estimated at (seat_goods).
         self.scopes["seat_actual"] = Decimal(seat)
         for name, *_ in gen.SEAT_PURCHASES:
@@ -58,6 +62,7 @@ class BudgetHarness:
         self.scopes["administration_actual"] = self("administration_actual")
         self.scopes["space_program_actual"] = self("space_program_actual")
         self.scopes["air_base_actual"] = self("air_base_actual")
+        self.scopes["first_week_losses_actual"] = self("first_week_losses_actual")
         self.scopes["seat_scale"] = self("seat_scale")
         self.scopes["institution_levels"] = self("institution_levels")
         self.scopes["institution_pool"] = self("institution_pool")
@@ -88,6 +93,8 @@ class BudgetHarness:
             return Decimal(self.levels[context])
         if item == "weekly_profit":
             return context[1]
+        if item == "country_ownership_fraction":
+            return self.owned
         if re.fullmatch(r"-?[\d.]+", item):
             return Decimal(item)
         assert item.startswith("te_budget_"), item
@@ -98,6 +105,13 @@ class BudgetHarness:
         for key, op, value in entries(node):
             if key == "has_institution":
                 results.append(value in self.levels)
+            elif key == "has_global_variable":
+                assert value == "te_budget_first_week", value
+                results.append(self.first_week)
+            elif key == "any_scope_state":
+                (building, _, body), = entries(value)
+                results.append(any(self.limit(body, (building[2:], state[building[2:]]))
+                                   for state in self.states if building[2:] in state))
             elif key == "exists" and value.startswith("b:"):
                 results.append(value[2:] in context)  # context: a state
             elif key == "exists":
@@ -163,7 +177,7 @@ class BudgetAllocationTests(unittest.TestCase):
         # must guard it with `exists` and read 0, not an unset scope.
         h = BudgetHarness()
         h.scopes = {}
-        for name in ("administration_cost", "space_program_cost", "air_base_cost", "institution_pool", "seat_scale", "seat_art_cost"):
+        for name in ("administration_cost", "space_program_cost", "air_base_cost", "institution_pool", "seat_scale", "seat_art_cost", "first_week_losses", "first_week_note"):
             with self.subTest(name=name):
                 self.assertEqual(h(name), 0)
 
@@ -298,6 +312,28 @@ class BudgetAllocationTests(unittest.TestCase):
         self.assertEqual((h("expense_nuclear"), h("expense_culture"), h("expense_civil")), (3000, 1000, 11000))
         h = BudgetHarness(civil=41000, total=41000, seat=8000, seat_goods=goods)
         self.assertEqual((h("expense_nuclear"), h("expense_culture"), h("expense_civil")), (1500, 500, 0))
+
+    def first_week(self, **kwargs):
+        h = BudgetHarness(**{"total": 70000, "civil": 50000, "sectors": 30000, "first_week": True, **kwargs})
+        h.side = "expense"
+        h.scopes["row_other"] = h("expense_other")
+        return h("expense_government_losses"), h("expense_other"), h("first_week_note")
+
+    def test_first_week_losses_leave_other_expenses_for_their_own_row(self):
+        # 20,000 of the total has no row; the sectors lost more, or less, than that.
+        self.assertEqual(self.first_week(), (20000, 0, 0))
+        self.assertEqual(self.first_week(sectors=15000), (15000, 5000, 1))
+        self.assertEqual(self.first_week(owned=0.5, sectors=20000), (10000, 10000, 1))
+        # A total below the rows is not made up for.
+        self.assertEqual(self.first_week(total=45000), (0, -5000, 0))
+
+    def test_first_week_losses_end_with_the_week_or_the_engines_own_figure(self):
+        self.assertEqual(self.first_week(first_week=False), (0, 20000, 0))
+        self.assertEqual(self.first_week(losses=12000), (12000, 8000, 0))
+
+    def test_first_week_line_needs_a_sector_the_country_owns(self):
+        self.assertEqual(self.first_week(sectors=0), (0, 20000, 0))
+        self.assertEqual(self.first_week(owned=0), (0, 20000, 0))
 
     def test_no_space_program_leaves_space_race_to_its_charges(self):
         h = BudgetHarness(civil=50000, total=50300, charges={"additional": 300, "space": 300})
@@ -728,6 +764,7 @@ class BuildingLookupTest(unittest.TestCase):
     SELECTED = {
         "te_budget_administration_actual": {"building_government_administration"},
         "te_budget_space_program_actual": {"building_space_program"},
+        "te_budget_first_week_losses_actual": {"building_construction_sector"},
         "te_budget_army_support_actual": {"group:bg_army_logistics_center"},
         "te_budget_navy_support_actual": {"group:bg_naval_fortification", "group:bg_naval_logistics_center"},
     }
