@@ -349,6 +349,7 @@ te_modern_start_nations_month = {
 		te_modern_start_log_laws = yes
 		te_modern_start_check_titles = yes
 		te_modern_start_check_parties = yes
+		te_modern_start_check_primary_cultures = { WHEN = february }
 	}
 	# After the check, which would otherwise count nobody who has just been put back
 	if = {

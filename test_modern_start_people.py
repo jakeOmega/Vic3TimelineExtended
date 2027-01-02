@@ -6,7 +6,6 @@ import conftest  # noqa: F401  (stands in for the game's paths)
 import test_modern_start_2026 as shared
 
 MOD = shared.MOD
-IMMIGRANT_STATES = {"QTR"}      # its citizens are a seventh of its people
 
 
 def load_tools():
@@ -86,9 +85,16 @@ class PeopleTest(unittest.TestCase):
                 if tag in size:
                     size[tag][culture] = size[tag].get(culture, 0) + share * self.people.people()[state, tag]
         for tag, cultures in size.items():
-            if cultures and tag not in IMMIGRANT_STATES:
+            if cultures and tag not in self.people.IMMIGRANT_STATES:
                 self.assertIn(max(cultures, key=cultures.get), listed[tag], tag)
                 self.assertEqual(set(), {c for c in listed[tag] if not cultures.get(c)}, f"{tag} lists a people that has nobody there")
+
+    def test_the_check_on_primary_cultures_covers_every_country(self):
+        wanted = self.people.primary_cultures()
+        self.assertEqual(set(), {tag for _, tag in self.people.mixes()} - set(wanted) - self.people.IMMIGRANT_STATES)
+        self.assertEqual({"sephardic"}, wanted["ISR"])
+        self.assertEqual({"chilean"}, wanted["CHL"])
+        self.assertIn("quechua", wanted["BOL"])
 
     def test_ages_are_those_of_2026(self):
         def share(code, ages):

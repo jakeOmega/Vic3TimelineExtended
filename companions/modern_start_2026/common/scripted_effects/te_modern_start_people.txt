@@ -38,6 +38,15 @@ te_modern_start_people_setup = {
 		te_modern_start_primary_culture = { CULTURE = aimara }
 		te_modern_start_primary_culture = { CULTURE = guarani }
 	}
+	# Vanilla gives these the Platinean or Andean people of 1836, and the national peoples of today to nobody
+	c:ARG ?= { te_modern_start_primary_culture = { CULTURE = argentine } }
+	c:CHL ?= { te_modern_start_primary_culture = { CULTURE = chilean } }
+	c:CLM ?= { te_modern_start_primary_culture = { CULTURE = colombian } }
+	c:ECU ?= { te_modern_start_primary_culture = { CULTURE = ecuadorian } }
+	c:PEU ?= { te_modern_start_primary_culture = { CULTURE = peruvian } }
+	c:PRG ?= { te_modern_start_primary_culture = { CULTURE = paraguayan } }
+	c:URU ?= { te_modern_start_primary_culture = { CULTURE = uruguayan } }
+	c:VNZ ?= { te_modern_start_primary_culture = { CULTURE = venezuelan } }
 	c:IDN ?= {
 		te_modern_start_primary_culture = { CULTURE = javan }
 		te_modern_start_primary_culture = { CULTURE = moluccan }
@@ -201,17 +210,7 @@ te_modern_start_people_communities = {
 te_modern_start_people_opening = {
 	debug_log = "TE_MODERN_START opening people"
 	c:USA ?= { te_modern_start_people_communities = { GROUP = heritage_group_african } }
-	if = {
-		limit = {
-			c:BUG ?= { country_has_primary_culture = cu:lacustrine_bantu }
-			c:PAK ?= { country_has_primary_culture = cu:panjabi }
-			c:BHT ?= { country_has_primary_culture = cu:bihari }
-		}
-		debug_log = "TE_SELF_CHECK OK modern_start_primary_cultures date=[TimeKeeper.GetCurrentDate.GetString]"
-	}
-	else = {
-		debug_log = "TE_SELF_CHECK BROKEN modern_start_primary_cultures (Uganda, Pakistan or India lacks a people that te_modern_start_people_setup gives it: move the additions to te_modern_start_people_opening)"
-	}
+	te_modern_start_check_primary_cultures = { WHEN = opening }
 	# Australia had 5.1 million people on Christmas Island in the first draft, and Britain 640,000 in the Chagos
 	if = {
 		limit = {
