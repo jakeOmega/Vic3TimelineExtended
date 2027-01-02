@@ -26,6 +26,11 @@
 #   te_sx_pts    the influence it is given back
 #   te_sx_m      months it has sanctioned anybody
 #   te_sx_fresh  something changed within two months, so nothing is ended yet
+#   te_sx_uw     list: whom it would sanction and can't, or lost for want of influence (te_sx_wish_month)
+#   te_sx_dp     the influence it pays toward sanctions its customs union's leader keeps for it
+# On the leader of a customs union:
+#   te_sx_ua     some member has such a wish
+#   te_sx_asked  list: on whom a player was asked to lay sanctions for the members
 # Global list te_sx_wanted: the countries a cause stands against.
 # ============================================================================
 
@@ -368,17 +373,40 @@ te_sx_accept = {
 		}
 	}
 }
-# Country scope: lays sanctions on ON with no request and no cause asked for. For a start's history, and the AI.
+# Country scope: lays sanctions on ON with no request and no cause asked for. For a start's history, and the AI. A member of a
+# customs union can hold no embargo, so it asks the union's leader for them (te_sx_wish_month).
 te_sx_lay = {
 	save_scope_as = te_sx_s
 	$ON$ = { save_scope_as = te_sx_t }
 	if = {
-		limit = {
-			NOT = { has_diplomatic_pact = { who = scope:te_sx_t type = embargo is_initiator = yes } }
-		}
-		create_diplomatic_pact = { country = scope:te_sx_t type = embargo }
+		limit = { te_sx_union_member = yes }
+		te_sx_wish = yes
 	}
-	te_sx_record = yes
+	else = {
+		if = {
+			limit = {
+				NOT = { has_diplomatic_pact = { who = scope:te_sx_t type = embargo is_initiator = yes } }
+			}
+			create_diplomatic_pact = { country = scope:te_sx_t type = embargo }
+		}
+		te_sx_record = yes
+	}
+}
+# scope:te_sx_s would sanction scope:te_sx_t, and can't or couldn't keep it up.
+te_sx_wish = {
+	scope:te_sx_s = {
+		if = {
+			limit = { NOT = { te_sx_wishes = { ON = scope:te_sx_t } } }
+			add_to_variable_list = { name = te_sx_uw target = scope:te_sx_t }
+		}
+	}
+}
+# Country scope: an organization or the UN has lifted its embargo on ON, which is not to be read as lost.
+te_sx_release = {
+	if = {
+		limit = { te_sx_sanctions = { ON = $ON$ } }
+		remove_list_variable = { name = te_sx_on target = $ON$ }
+	}
 }
 # scope:te_sx_s no longer sanctions scope:te_sx_t. Its own list is its monthly pass's to fill.
 te_sx_forget = {
@@ -441,11 +469,28 @@ te_sx_maker_month = {
 					te_sx_forget = yes
 					if = {
 						limit = {
-							is_player = no
 							NOT = { has_war_with = scope:te_sx_t }
 							scope:te_sx_t = { te_sx_cause_for = { S = scope:te_sx_s } }
 						}
-						te_sx_note = { WHAT = lost }
+						if = {
+							limit = { is_player = no }
+							te_sx_note = { WHAT = lost }
+							# Why: union=1 it joined a customs union, which ends an embargo; influence is what it has left.
+							set_variable = { name = te_sx_lo value = 0 }
+							if = {
+								limit = { is_junior_in_customs_union = yes }
+								set_variable = { name = te_sx_lo value = 1 }
+							}
+							set_variable = { name = te_sx_li value = influence }
+							debug_log = "TE_SANCTIONS lost_why by=[THIS.GetCountry.GetTagName] union=[THIS.GetCountry.MakeScope.Var('te_sx_lo').GetValue|0] influence=[THIS.GetCountry.MakeScope.Var('te_sx_li').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+							remove_variable = te_sx_lo
+							remove_variable = te_sx_li
+							te_sx_wish = yes
+						}
+						else_if = {
+							limit = { te_sx_union_member = yes }
+							trigger_event = { id = te_sx_events.7 }
+						}
 					}
 				}
 				else_if = {
@@ -495,6 +540,7 @@ te_sx_maker_month = {
 			te_sx_record = yes
 		}
 	}
+	te_sx_wish_month = yes
 	te_sx_refund = yes
 	if = {
 		limit = { has_variable_list = te_sx_on }
@@ -508,6 +554,146 @@ te_sx_maker_month = {
 		te_pa_drop = { VAR = te_sx_m }
 	}
 }
+# What it would sanction and doesn't. In a customs union the leader does it for the members, once those who want it hold half
+# the union's economy, and they pay their part of it. An AI outside one tries again by itself. One country a month.
+# Scope: scope:te_sx_s, which is ROOT.
+te_sx_wish_month = {
+	if = {
+		limit = { has_modifier = te_sx_dues }
+		remove_modifier = te_sx_dues
+	}
+	te_pa_drop = { VAR = te_sx_dp }
+	# The list is filled anew with what still holds.
+	if = {
+		limit = { has_variable_list = te_sx_uw }
+		every_in_list = {
+			variable = te_sx_uw
+			limit = {
+				is_country_alive = yes
+				save_temporary_scope_as = te_sx_t
+				te_sx_cause_for = { S = scope:te_sx_s }
+				te_sx_friend = no
+				scope:te_sx_s = {
+					is_subject = no
+					OR = {
+						is_player = no
+						te_sx_union_member = yes
+					}
+					NOT = { has_war_with = scope:te_sx_t }
+					NOT = { has_diplomatic_pact = { who = scope:te_sx_t type = embargo is_initiator = yes } }
+				}
+			}
+			save_scope_as = te_sx_t
+			scope:te_sx_s = {
+				add_to_variable_list = { name = te_sx_uk target = scope:te_sx_t }
+			}
+		}
+		clear_variable_list = te_sx_uw
+		if = {
+			limit = { has_variable_list = te_sx_uk }
+			every_in_list = {
+				variable = te_sx_uk
+				save_scope_as = te_sx_t
+				te_sx_wish = yes
+			}
+			clear_variable_list = te_sx_uk
+		}
+	}
+	if = {
+		limit = { has_variable_list = te_sx_uw }
+		# A member: the leader hears of it, and is paid for what it already keeps.
+		if = {
+			limit = { te_sx_union_member = yes }
+			market = {
+				owner = { save_scope_as = te_sx_l }
+			}
+			scope:te_sx_l = { set_variable = { name = te_sx_ua days = 40 } }
+			set_variable = { name = te_sx_dp value = 0 }
+			every_in_list = {
+				variable = te_sx_uw
+				limit = {
+					save_temporary_scope_as = te_sx_t
+					scope:te_sx_l = { te_sx_sanctions = { ON = scope:te_sx_t } }
+				}
+				save_scope_as = te_sx_t
+				scope:te_sx_s = {
+					change_variable = { name = te_sx_dp add = te_sx_due_one }
+				}
+			}
+			if = {
+				limit = { var:te_sx_dp > 0 }
+				add_modifier = { name = te_sx_dues multiplier = te_sx_dues_now }
+			}
+		}
+		# An AI whose sanctions were lost.
+		else = {
+			random_in_list = {
+				variable = te_sx_uw
+				limit = {
+					save_temporary_scope_as = te_sx_t
+					scope:te_sx_s = { te_sx_ai_can = yes }
+				}
+				save_scope_as = te_sx_pick
+				scope:te_sx_s = { te_sx_lay = { ON = scope:te_sx_pick } }
+			}
+		}
+	}
+	# The leader.
+	if = {
+		limit = {
+			has_variable = te_sx_ua
+			is_junior_in_customs_union = no
+			has_global_variable_list = te_sx_wanted
+		}
+		save_scope_as = te_sx_l
+		random_in_global_list = {
+			variable = te_sx_wanted
+			limit = {
+				is_country_alive = yes
+				NOT = { this = scope:te_sx_s }
+				save_temporary_scope_as = te_sx_t
+				te_sx_cause_for = { S = scope:te_sx_s }
+				te_sx_friend = no
+				scope:te_sx_s = {
+					te_sx_wanted_by_members >= te_sx_union_half
+					trigger_if = {
+						limit = { is_player = yes }
+						te_sx_can_lay = yes
+						NOT = {
+							AND = {
+								has_variable_list = te_sx_asked
+								is_target_in_variable_list = { name = te_sx_asked target = scope:te_sx_t }
+							}
+						}
+					}
+					trigger_else = {
+						te_sx_ai_can = yes
+					}
+				}
+			}
+			save_scope_as = te_sx_pick
+			save_scope_as = te_sx_t
+			scope:te_sx_s = {
+				if = {
+					limit = { is_player = yes }
+					add_to_variable_list = { name = te_sx_asked target = scope:te_sx_t days = 1825 }
+					trigger_event = { id = te_sx_events.6 }
+				}
+				else = {
+					te_sx_lay = { ON = scope:te_sx_pick }
+					te_sx_note = { WHAT = for_members }
+					every_country = {
+						limit = {
+							is_player = yes
+							te_sx_member_wants = yes
+						}
+						post_notification = te_sx_msg_union
+					}
+				}
+			}
+		}
+	}
+}
 # The influence its sanctions give back. The one place te_sx_upkeep is set. Only once in an effect, and only where ROOT is the country:
 # the month and te_sx_events.5. Scope: scope:te_sx_s.
 te_sx_refund = {
@@ -515,6 +701,7 @@ te_sx_refund = {
 		limit = { has_modifier = te_sx_upkeep }
 		remove_modifier = te_sx_upkeep
 	}
+	save_scope_as = te_sx_l
 	if = {
 		limit = { has_variable_list = te_sx_on }
 		set_variable = { name = te_sx_pts value = 0 }
@@ -523,6 +710,7 @@ te_sx_refund = {
 			save_scope_as = te_sx_t
 			scope:te_sx_s = {
 				change_variable = { name = te_sx_pts add = te_sx_back_one }
+				change_variable = { name = te_sx_pts add = te_sx_members_pay }
 			}
 		}
 		add_modifier = { name = te_sx_upkeep multiplier = te_sx_back }
@@ -584,7 +772,8 @@ te_sx_target_month = {
 }
 
 # ---- the AI --------------------------------------------------------------------------
-# Once a year, one country it would sanction.
+# Once a year, one country it would sanction. Its next month lays them (te_sx_wish_month), where the refund is in at once: the
+# pact alone costs four times as much, and an AI short of influence for a day may drop one.
 te_sx_ai_year = {
 	save_scope_as = te_sx_s
 	random = {
@@ -597,20 +786,25 @@ te_sx_ai_year = {
 				save_temporary_scope_as = te_sx_t
 				scope:te_sx_s = {
 					te_sx_ai_cares = yes
-					te_sx_ai_can = yes
+					OR = {
+						te_sx_ai_can = yes
+						AND = {
+							te_sx_union_member = yes
+							NOT = { te_sx_wishes = { ON = scope:te_sx_t } }
+						}
+					}
 				}
 			}
-			save_scope_as = te_sx_pick
 			save_scope_as = te_sx_t
 			scope:te_sx_s = {
 				if = {
 					limit = { te_sx_ai_cares_fully = yes }
-					te_sx_lay = { ON = scope:te_sx_pick }
+					te_sx_wish = yes
 				}
 				else = {
 					random = {
 						chance = te_sx_ai_claim_share
-						te_sx_lay = { ON = scope:te_sx_pick }
+						te_sx_wish = yes
 					}
 				}
 			}

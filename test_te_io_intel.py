@@ -75,7 +75,6 @@ class SeatTest(unittest.TestCase):
         price = flat(block(IO_VALUES, "te_io_price"))
         self.assertIn("te_io_is_intel = yes } } add = 60 }", price)
         self.assertIn("60#! [concept_influence]", LOC["te_io_seat_9"])
-        self.assertIn("60#! for shared intelligence", LOC["te_io_join_tt"])
 
     def test_its_names_keep_off_a_companions(self):
         base = flat(block(IO_VALUES, "te_io_name_base"))

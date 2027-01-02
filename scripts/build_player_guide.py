@@ -69,7 +69,8 @@ def image_paths(guide_dir: Path = GUIDE_DIR) -> list[Path]:
     images = guide_dir / "images"
     if not images.is_dir():
         return []
-    return sorted(p for p in images.rglob("*") if p.suffix.lower() in IMAGE_SUFFIXES)
+    # By the parts, not the paths: Windows compares paths without regard to case, and the order is in the fingerprint.
+    return sorted((p for p in images.rglob("*") if p.suffix.lower() in IMAGE_SUFFIXES), key=lambda p: p.parts)
 
 
 def source_paths(guide_dir: Path = GUIDE_DIR) -> list[Path]:

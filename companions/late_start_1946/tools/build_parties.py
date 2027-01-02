@@ -79,6 +79,8 @@ def problems() -> list[str]:
         seen.add((tag, party))
         if not row["name"] or '"' in row["name"]:
             found.append(f"{name}: needs a name, without quotation marks")
+        if row["groups"] and (tag, party) in namesakes():
+            found.append(f"{name}: has the name of the {namesakes()[tag, party]} party, which has groups too")
         for group in build_map.tags(row["groups"]):
             if group not in build_nations.INTEREST_GROUPS:
                 found.append(f"{name}: no interest group {group!r}")
@@ -123,14 +125,31 @@ def named(desc: str, conditions: list[str]) -> list[str]:
             *(f"\t\t\t\t\t{line}" for line in conditions), "\t\t\t\t}", "\t\t\t}"]
 
 
+@cache
+def namesakes() -> dict[tuple[str, str], str]:
+    """{(country, party): the party it gives its name up to} where one country has a name twice. The name belongs to the row with
+    groups, or else to the first."""
+    found, rows = {}, defaultdict(list)
+    for row in table():
+        rows[row["tag"], row["name"]].append(row)
+    for (tag, _), same in rows.items():
+        first = next((row for row in same if row["groups"]), same[0])
+        found |= {(tag, row["party"]): first["party"] for row in same if row is not first}
+    return found
+
+
 def name_lines(party: str) -> list[str]:
-    """Our names, then a plain one for our countries without a row, then the main mod's for everybody else."""
+    """Our names, then a plain one for our countries without a row, then the main mod's for everybody else. Two parties of a
+    country never show one name: the second takes the plain one while the first has members."""
     ladder = names(party)
     rows = [row for row in table() if row["party"] == party]
-    others = sorted({row["tag"] for row in table()} - {row["tag"] for row in rows})
+    alone = {row["tag"] for row in rows if (row["tag"], party) not in namesakes()}
+    others = sorted({row["tag"] for row in table()} - alone)
     lines = ["\tname = {", "\t\tfirst_valid = {"]
     for row in rows:
-        lines += named(loc_key(row), [f"c:{row['tag']} ?= THIS"])
+        first = namesakes().get((row["tag"], party))
+        lines += named(loc_key(row), [f"c:{row['tag']} ?= THIS",
+                                      *([f"NOT = {{ py:{first}_party ?= {{ party_has_members = yes }} }}"] if first else [])])
     anyone = ["OR = {", *(f"\tc:{tag} ?= THIS" for tag in others), "}"]
     if party == "religious":
         for desc, heritage in FAITHS:

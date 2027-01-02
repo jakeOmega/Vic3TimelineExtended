@@ -78,6 +78,12 @@ te_io_is_member = {
 	}
 }
 
+# scope:te_io_o has invited it, and it has yet to answer (te_io_invite). Scope: country.
+te_io_invited = {
+	has_variable_list = te_io_iv
+	is_target_in_variable_list = { name = te_io_iv target = scope:te_io_o }
+}
+
 # A founding member that a companion mod's start holds to scope:te_io_o until the year
 # te_io_hy: the AI neither leaves nor moves to expel it, and its other seats for the
 # purpose don't count against this one. Its own attack on a member still costs it the
@@ -1429,6 +1435,108 @@ te_io_waits = {
 	NOT = { te_io_sits_under = { C = $C$ } }
 }
 
+# ---- a player's standing choice on votes to admit ----------------------------
+# The owner, 2027-01-01: automatic votes by relations, and still asked about the strongest countries.
+# te_io_av on the player is its choice for every organization (1 friends in and foes out, 2 all but foes,
+# none: ask), te_io_aa_<k> on an organization list those with another there, te_io_ag whom it is still
+# asked about (1 great powers, 2 major powers too). Each below: scope organization, $C$ the player's scope.
+
+# The choice of scope:$C$ here is $K$.
+te_io_auto_set = {
+	OR = {
+		te_io_auto_own = { C = $C$ K = $K$ }
+		AND = {
+			scope:$C$ = { var:te_io_av ?= $K$ }
+			NOR = {
+				te_io_auto_own = { C = $C$ K = 0 }
+				te_io_auto_own = { C = $C$ K = 1 }
+				te_io_auto_own = { C = $C$ K = 2 }
+			}
+		}
+	}
+}
+# It chose $K$ for this organization alone.
+te_io_auto_own = {
+	has_variable_list = te_io_aa_$K$
+	is_target_in_variable_list = { name = te_io_aa_$K$ target = scope:$C$ }
+}
+# That choice may answer the motion: one to admit a country it isn't to be asked about, until the AI
+# members vote. It is asked where its vote alone decides, and where a larger defense would take
+# influence it lacks (the AI's own line, te_io_op_cost).
+te_io_auto_on = {
+	var:te_io_mt ?= 1
+	has_variable = te_io_mo
+	scope:$C$ = { is_player = yes }
+	OR = {
+		te_io_auto_set = { C = $C$ K = 1 }
+		te_io_auto_set = { C = $C$ K = 2 }
+	}
+	NAND = {
+		var:te_io_u_3 ?= 5
+		var:te_io_ld ?= { this = scope:$C$ }
+	}
+	NAND = {
+		te_io_does = { K = 1 }
+		NOT = { has_variable = te_io_sp }
+		scope:$C$ = { influence < 10 }
+	}
+	var:te_io_mw ?= {
+		is_country_alive = yes
+		trigger_if = {
+			limit = {
+				scope:$C$ = { var:te_io_ag ?= 1 }
+			}
+			country_rank < rank_value:great_power
+		}
+		trigger_else_if = {
+			limit = {
+				scope:$C$ = { var:te_io_ag ?= 2 }
+			}
+			country_rank < rank_value:major_power
+		}
+	}
+}
+# scope:te_io_at counts as a foe to the country in scope.
+te_io_auto_foe = {
+	OR = {
+		"relations(scope:te_io_at)" <= relations_threshold:poor
+		has_war_with = scope:te_io_at
+		has_diplomatic_pact = { who = scope:te_io_at type = rivalry }
+	}
+}
+# It votes for the motion, or against it, unless scope:$C$ votes by hand first.
+te_io_auto_for = {
+	te_io_auto_on = { C = $C$ }
+	var:te_io_mw ?= { save_temporary_scope_as = te_io_at }
+	scope:$C$ = { te_io_auto_foe = no }
+	OR = {
+		te_io_auto_set = { C = $C$ K = 2 }
+		scope:$C$ = { "relations(scope:te_io_at)" >= relations_threshold:cordial }
+	}
+}
+te_io_auto_against = {
+	te_io_auto_on = { C = $C$ }
+	var:te_io_mw ?= { save_temporary_scope_as = te_io_at }
+	scope:$C$ = { te_io_auto_foe = yes }
+}
+# A vote waits for scope:$C$ that its standing choice won't cast.
+te_io_wants_us = {
+	te_io_waits = { C = $C$ }
+	NOR = {
+		te_io_auto_for = { C = $C$ }
+		te_io_auto_against = { C = $C$ }
+	}
+}
+# scope:target_country would vote $D$ (for, against) on the motion asked about by its standing choice. Only an
+# AI asks with this in the deal: a player isn't shown another's choice. Scope: the asker.
+te_io_ask_auto = {
+	is_player = no
+	var:te_io_aq ?= {
+		te_io_waits = { C = target_country }
+		te_io_auto_$D$ = { C = target_country }
+	}
+}
+
 # The country may ask scope:$C$ for its vote: the motion it is after (te_io_aq) is before an
 # organization both have a vote in, and that one hasn't voted. Scope: country.
 te_io_ask_open = {
@@ -1637,6 +1745,45 @@ te_io_can_pay = {
 	OR = {
 		scope:te_io_o = { te_io_seat_free = yes }
 		influence >= te_io_price
+	}
+}
+
+# Founding it costs what a power bloc does (te_io_found_cost). Scope: organization.
+te_io_founds_dear = {
+	OR = {
+		te_io_does = { K = 1 }
+		te_io_does = { K = 2 }
+		te_io_does = { K = 3 }
+	}
+}
+# The country can found scope:te_io_o and take its own seat there. Founding always takes influence, so the
+# figure must have caught up with the last one founded or joined (te_io_jn). Scope: country.
+te_io_can_found = {
+	NOT = { has_variable = te_io_jn }
+	influence >= te_io_found_price
+}
+te_io_btn_found = {
+	custom_tooltip = {
+		text = te_io_need_settled
+		NOT = { has_variable = te_io_jn }
+	}
+	custom_tooltip = {
+		text = te_io_need_found_influence
+		influence >= te_io_found_price
+	}
+}
+# An AI country drafts none that it couldn't pay for, seat aside. Scope: country, with te_io_pk.
+te_io_ai_can_found = {
+	influence >= 250
+	trigger_if = {
+		limit = {
+			OR = {
+				var:te_io_pk = 1
+				var:te_io_pk = 2
+				var:te_io_pk = 3
+			}
+		}
+		influence >= 500
 	}
 }
 

@@ -617,4 +617,28 @@ the log or the panels shows a rule that never lets go, or one that still lets go
 | Measure | What to look for |
 |---|---|
 | Amendments of one kind in two AI-only saves ten years apart | most still there, and some gone: none gone at all means the clout sums read 0 (`te_ai_gov_against_<law>`) |
-| A government that dropped one | its groups against the parent law hold over half of the government's clout |
+| A government that dropped one | its groups against the act's law hold over half of the government's clout |
+
+## No subsidies in default (2027-01-01)
+
+Airport and highway subsidies forced by law lapse in default, and the AI drops its others (`docs/systems/mod_systems/ai.md`,
+"No subsidies in default").
+
+| Self-check | When | BROKEN means | Fallback |
+|---|---|---|---|
+| `default_subsidies` | Once a game: an AI country that has been in default a month or more and owns an airport or highway | One is still subsidized: taking `te_law_transport_subsidies` off didn't end the forcing, or the AI put the subsidy back within the month | If the modifier: take the two lines out of the static modifier and set the subsidies per building. If the AI: drop them every week |
+
+| Measure | What to look for |
+|---|---|
+| Countries bankrupt three times or more in five years, in a long 2026 game | well under the 47 of the game before it. About as many: the rest of their spending is the cause |
+
+## Service costs under a million people (2027-01-01)
+
+A level of an institution costs at least 1 bureaucracy, not vanilla's 10 (`NPolitics.MINIMUM_INVESTMENT_COST`;
+`docs/systems/mod_systems/ai.md`, "Service costs follow the population under a million"). No self-check: script can't read
+what a level costs.
+
+| Measure | What to look for |
+|---|---|
+| Government Administration levels and bureaucracy balance of AI countries under 500,000 people after a year (2026: Tonga, Seychelles, Antigua, St. Lucia, Tuvalu) | Offices they no longer need are gone, and they are out of default. Offices kept with a large surplus: the budget AI doesn't close them, so an AI pass should |
+| Their institution levels | About where they started. Raised until they need the offices again: the AI spends the saving, so consider 2 |

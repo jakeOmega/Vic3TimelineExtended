@@ -10,14 +10,49 @@ on_monthly_pulse = {
 te_bc_month_on_action = {
 	trigger = {
 		te_bc_on = yes
-		te_bc_ripe = yes
+		OR = {
+			has_global_variable = te_cong_phase
+			te_bc_ripe = yes
+		}
 	}
-	effect = { te_bc_draft = yes }
+	effect = {
+		if = {
+			limit = { global_var:te_cong_phase ?= 3 }
+			te_bc_after_month = yes
+		}
+		else_if = {
+			limit = { global_var:te_cong_phase ?= 2 }
+			te_bc_month = yes
+		}
+		# A player asked to host has three months to answer
+		else_if = {
+			limit = { global_var:te_cong_phase ?= 1 }
+			change_global_variable = { name = te_cong_months add = -1 }
+			if = {
+				limit = { global_var:te_cong_months <= 0 }
+				if = {
+					limit = { has_global_variable = te_cong_host }
+					global_var:te_cong_host = { te_bc_decline = yes }
+				}
+				else = { te_bc_clear = yes }
+			}
+		}
+		else = { te_bc_call = yes }
+	}
 }
+# Switched off in the middle of it: whoever was at the table or under the act is freed
 te_bc_off_on_action = {
 	trigger = {
 		te_bc_on = no
-		has_global_variable = te_bc_held
+		OR = {
+			has_global_variable = te_bc_held
+			has_global_variable = te_cong_phase
+		}
 	}
-	effect = { remove_global_variable = te_bc_held }
+	effect = {
+		te_bc_clear = yes
+		remove_global_variable = te_bc_held
+		remove_global_variable = te_bc_rest
+		remove_global_variable = te_bc_read_once
+	}
 }

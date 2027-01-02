@@ -307,6 +307,22 @@ types diplomatic_panel
 						onclick = "[GetVariableSystem.Set('te_popup', 'organizations')]"
 					}
 				}
+				### The Berlin Conference, while it meets or its act is in force
+				### (gui/te_berlin_conference.gui).
+				widget = {
+					visible = "[And( Not( GetMetaPlayer.IsObserver ), GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_bc_v_phase'), '(CFixedPoint)0' ) )]"
+					parentanchor = hcenter
+					size = { @panel_width 48 }
+
+					button = {
+						parentanchor = bottom|hcenter
+						using = default_button
+						text = "te_bc_title"
+						tooltip = "te_bc_open_tt"
+						size = { @panel_width 40 }
+						onclick = "[GetVariableSystem.Set('te_popup', 'berlin_conference')]"
+					}
+				}
 				### END MOD ###
 
 				widget = {

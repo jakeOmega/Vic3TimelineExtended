@@ -45,7 +45,10 @@ the Houthis, Venezuela on Guyana, Syria on the northeast and China on the Philip
 
 - **Where it comes from:** the 1946 start drops such plans each month too, but by a list of countries that may fight. The main mod does it
   between members of a bloc (#3413), and Austria's plan for Germany, dropped once on January 11, didn't return all year in games 34 to 37.
-- **Not played yet.** `TE_MODERN_START plans dropped` gives the two counts each month, and `plan dropped against` and `by` name the plans of conquest.
+- **Played in the thirty-eighth game, all 2026.** 52 plans of conquest and 95 to oppose fell on January 2, and no more than 2 of conquest in any month after.
+  Three stood on better than poor terms at the end, each on a claim: China on Bhutan, South Sudan on Sudan, the Philippines on Malaysia. The rivalries above are gone.
+  Plans to oppose keep coming back, up to 31 a month, and are dropped again.
+- **To read in a game:** `TE_MODERN_START plans dropped` gives the two counts each month, and `plan dropped against` and `by` name the plans of conquest.
   The self-check `modern_start_plans` in April is BROKEN when more than 15 plans of conquest came back within a month.
 
 ## Embargoes

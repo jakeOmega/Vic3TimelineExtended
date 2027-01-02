@@ -37,6 +37,72 @@ te_sx_back_one = {
 	}
 }
 
+# What sanctions cost the country after the refund, its members' part not counted: a quarter of an embargo, or nothing under the
+# Act. Scope: who keeps them.
+te_sx_net_one = {
+	value = te_io_joint_cover
+	multiply = 0.5
+	if = {
+		limit = { te_sx_has_act = yes }
+		multiply = 0
+	}
+}
+
+# ---- a customs union's sanctions (te_sx_wish_month). scope:te_sx_l = its leader, scope:te_sx_t = on whom ----
+# The economy of the members that want them. Scope: the leader.
+te_sx_wanted_by_members = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sx_ua }
+		every_country = {
+			limit = { te_sx_member_wants = yes }
+			add = gdp
+		}
+	}
+}
+# Half the union's economy, the leader's own counted. Scope: the leader.
+te_sx_union_half = {
+	value = gdp
+	every_country = {
+		limit = {
+			te_sx_union_member = yes
+			exists = market.owner
+			market.owner = scope:te_sx_l
+		}
+		add = gdp
+	}
+	multiply = 0.5
+}
+# What the leader's sanctions are paid by: itself and the members that want them, by the size of their economies.
+te_sx_payers_gdp = {
+	value = gdp
+	add = te_sx_wanted_by_members
+	min = 1
+}
+# The members' part of the leader's price, on top of its refund. Scope: the leader.
+te_sx_members_pay = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sx_ua }
+		add = te_sx_wanted_by_members
+		divide = te_sx_payers_gdp
+		multiply = te_sx_net_one
+	}
+}
+# One member's part. Scope: the member.
+te_sx_due_one = {
+	value = gdp
+	divide = scope:te_sx_l.te_sx_payers_gdp
+	multiply = scope:te_sx_l.te_sx_net_one
+}
+te_sx_dues_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sx_dp }
+		add = var:te_sx_dp
+	}
+}
+
 # The economy scope:te_sx_s closes to the target: its own, and its market's where it leads a customs union, whose juniors can
 # lay no embargo of their own.
 te_sx_market_gdp = {

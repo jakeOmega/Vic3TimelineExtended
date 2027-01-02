@@ -819,6 +819,11 @@ CHECKS: tuple[Check, ...] = (
           fix="Find the copies with `python3 scripts/analysis/expansion_cost.py --deployed --top 20`, and move the part of "
               "a big parameterized effect that uses no $PARAM$ to an effect of its own. Don't raise the budget: past "
               "about 223 M tokens a player's game has hung on load, and neither CI nor the QA harness can see it."),
+    Check("template-reentry", "content", "No effect or trigger with parameters leads back to itself",
+          command(PY, "scripts/analysis/template_reentry.py", "--check"),
+          ("common/*", "events/*", "companions/*", "scripts/analysis/template_reentry.py"),
+          fix="Write the inner calls out where they stand, as `sr_bt_engaged` does, or give them an effect of their own. The game locks an effect while it builds a copy of it, and a new game hung on load "
+              "waiting for its own lock; most launches load all the same, so a launch doesn't clear one."),
     # --- audits ---------------------------------------------------------------
     Check("audits", "audits", "The offline audits (audit_registry.py), in parallel",
           check_audits, MOD_CONTENT + PYTHON + ("docs/engine/*", "vanilla_parsed/*"),

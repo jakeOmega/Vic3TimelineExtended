@@ -1408,7 +1408,7 @@ class ForeignViewTest(unittest.TestCase):
     hide and nothing that acts."""
 
     GUARDED = {"te_lum_card", "te_nation_section_luminaries", "te_lum_view_button", "te_nation_organizations",
-               "te_nation_cameras"}
+               "te_nation_berlin_conference", "te_nation_cameras"}
 
     def test_nothing_is_hidden_and_nothing_acts(self):
         from gui_test_helpers import CONTROL, GUARD, mod_types, type_closure

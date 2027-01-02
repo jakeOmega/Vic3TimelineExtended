@@ -273,8 +273,8 @@ class RecordTest(unittest.TestCase):
         for site in gss.SITES:
             body = gss.effect_body(self.effects, gss.sync_call(site.key))
             with self.subTest(site=site.key):
-                self.assertLess(body.index(gss.by_key_call("unmirror", site.key)),
-                                body.index(gss.by_key_call("mirror_on", site.key)))
+                self.assertLess(body.index(gss.by_key_lines("unmirror", site.key)[1]),
+                                body.index(gss.by_key_lines("mirror_on", site.key)[1]))
                 self.assertIn("is_country_alive = yes", body)
 
     def test_the_shared_helpers_remove_only_what_is_there(self):

@@ -523,6 +523,12 @@ Railways and ports add infrastructure for every level, whether or not the
 level is staffed. The AI doesn't subsidize either: a state that needs more of
 them has expensive Transportation, and they pay their way there.
 
+Interventionism and Command Economy make the government subsidize every airport
+and highway. In default the requirement lapses, and it returns once you are out
+with debt under half your credit limit; you can switch off those still
+subsidized yourself. An AI country in default drops all its other subsidies too,
+except for its Grid Transfer Stations.
+
 Because Transportation can't be imported from another state, a state that buys
 a lot of it needs railways or highways of its own. The largest buyer is
 construction: a state with a large Construction Sector needs railways beside
@@ -1081,7 +1087,7 @@ it.
 
 The bureaucracy a grant takes grows with your country, as an institution's
 does. An institution level costs 1 bureaucracy for each 100,000 people in your
-incorporated states, at least 10, and a grant takes its share of that. A
+incorporated states, at least 1, and a grant takes its share of that. A
 larger actor takes more, up to double, and a smaller one as little as half: a
 firm by its share of your buildings, an organization by its movement's
 support. The popup gives the figure for the actor you are looking at.

@@ -235,20 +235,10 @@ class RegistryTests(unittest.TestCase):
 
     def test_journal_categories_cover_every_mod_entry_but_the_nuclear_one(self):
         """Every mod-defined journal entry is in the registry, except the nuclear one (own art).
-        The Map Room (te_journal_maps.txt) borrows vanilla's event_map.dds while it is under test
-        (docs/testing/journal-map-modes-playtest.md); its page is opened only by buttons. The World Climate
+        The World Climate
         entry (je_world_climate.txt, #1448) shares Global Warming's icon, as the same climate seen from the world.
-        The Frontier AI Race (je_frontier_ai.txt) borrows Digital Rights' icon until it has its own, while it is
-        switched off.
         The Private Actors' law pledges (je_te_pa_pledges.txt) use vanilla's promise icon, event_scales.dds.
-        Resistance's two (je_te_resistance.txt) use vanilla's event_military.dds until an icon pass, while switched off.
-        So do Rebellion (je_te_rebellions.txt) and The Air War (je_te_air_war.txt), which are switched off.
-        The Party Leadership (je_te_one_party.txt) uses vanilla's event_portrait.dds on the same terms.
-        Foreign Property (je_te_foreign_property.txt) uses vanilla's event_trade.dds until an icon pass, while switched off.
-        So does Loans Between Governments (je_te_government_loans.txt).
-        The cease-fire line (je_te_cease_fire.txt) uses vanilla's event_map.dds, also while switched off.
-        So does Superpower Rivalry (je_te_superpowers.txt), which is switched off.
-        Occupation's two (je_te_occ.txt) use vanilla's event_military.dds, also while switched off.
+        The borrowed icons of the systems switched off, the map room and frontier AI have subjects waiting (seed None).
         The culture merge entries (te_culture_merges_generated.txt, one per merge) share one picture, the
         journal_entry_shared entry the generator points them all at (#1508): checked here by its path, since the
         registry does not wire a generated file.
@@ -270,12 +260,21 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r'^\ticon = "%s"$' % re.escape(gcm.JE_ICON), generated, re.M)), len(merges))
         # The Private Actors' law pledges use vanilla's promise icon (event_scales.dds), as vanilla's petitions do.
         self.assertEqual(defined - registered - merges,
-                         {"je_nuclear_program", "je_te_map_room", "je_world_climate",
-                           "je_frontier_ai",
-                           "je_te_cease_fire_line", "je_te_occ_land", "je_te_occ_power", "je_te_foreign_property", "je_te_one_party",
-                           "je_te_government_loans", "je_te_superpowers"}
+                         {"je_nuclear_program", "je_world_climate"}
                          | {"je_te_pa_pledge_%d" % n for n in range(1, PLEDGE_JE_SLOTS + 1)})
         self.assertEqual(registered - defined, set())
+
+
+class OrganizationEmblemTests(unittest.TestCase):
+    """The organizations' emblems (docs/systems/organizations_gui_icons.md): one folder, a disc color a purpose."""
+
+    def test_keys_are_unique_across_the_shared_folder_and_discs_differ(self):
+        cats = [c for c, s in ip.CATEGORIES.items() if s["folder"] == "organization_icons"]
+        keys = [k for c in cats for k in ip.ICONS[c]]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertTrue(all(k.startswith(c.removeprefix("org_") + "_") for c in cats for k in ip.ICONS[c]))
+        discs = {ip.CATEGORIES[c]["backdrop"]["drawn"]["centre"] for c in cats}
+        self.assertEqual(len(discs), len(cats))
 
 
 class WriteDecisionTests(unittest.TestCase):
@@ -814,6 +813,24 @@ class BackedComposeTests(unittest.TestCase):
         self.assertTrue((a[..., 3] == b[..., 3]).all())                # the disc's outline is unchanged
         far = (c, int(self.SIZE * 0.2))
         self.assertTrue((a[far] == b[far]).all())                       # away from the subject: bare disc
+
+    def test_subject_tint_recasts_the_subject_and_leaves_the_disc(self):
+        """The organizations' gold-relief look: the same render, its subject in one metal."""
+        from PIL import Image
+        disc = Image.new("RGBA", (150, 150), (40, 60, 120, 255))
+        green = Image.new("RGBA", (64, 64), (40, 160, 60, 255))
+        spec = {"size": 150, "fill": 0.5, "mode": "backed"}
+        saved = self.r.cut
+        self.r.cut = lambda raw, spec: raw
+        try:
+            plain = self.r.compose_backed(green, spec, (0.45, 0.57), disc).getpixel((75, 75))
+            gold = self.r.compose_backed(green, dict(spec, subject_tint="gold"), (0.45, 0.57), disc)
+        finally:
+            self.r.cut = saved
+        self.assertGreater(plain[1], plain[0])
+        r, _g, b, _a = gold.getpixel((75, 75))
+        self.assertGreater(r, b + 30)
+        self.assertEqual(gold.getpixel((5, 5)), (40, 60, 120, 255))
 
     def test_backed_needs_its_backdrop(self):
         composer = self.r.Composer()

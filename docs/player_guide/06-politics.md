@@ -803,7 +803,9 @@ Sixteen law groups each decide whether a ministry exists. A ministry is an
 institution you invest in like schools or police. Its law sets a starting cap of
 one to three levels, and later-era technologies raise the cap, most of them by
 one level. The mod raises the ceiling on every institution, the base game's
-included, from 5 levels to 9.
+included, from 5 levels to 9. A level costs 1 bureaucracy for each 100,000
+people in your incorporated states, and at least 1. The base game charges at
+least 10, so countries of under a million people pay less here.
 
 | Ministry | Technology | Also needs | Each level of investment |
 |---|---|---|---|
@@ -927,6 +929,9 @@ Attaching the amendment pleases the petitioners and angers its opponents, and
 you can't repeal it for five years; refusing angers the petitioners. Each
 petition has a yearly chance of 2.5% to 25% while you qualify, and after any
 petition no other comes for five years.
+
+With a few exceptions, an AI country repeals one of these, once it can, only if
+the groups that dislike it hold more than half of its government's clout.
 
 The three schools amendments don't wait for a roll: each is offered once as soon
 as you have its technology and a law that takes it, and again after you change

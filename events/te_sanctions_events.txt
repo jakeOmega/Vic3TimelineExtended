@@ -1,7 +1,7 @@
 ﻿namespace = te_sx_events
 
 # Sanctions with a cause (docs/systems/mod_systems/sanctions.md). .1 tells the target, .2 asks a player whose cause is gone,
-# .3 to .5 are hidden.
+# .3 to .5 are hidden, .6 asks a player who leads a customs union to lay its members', .7 a player who joined one.
 
 # ---- 1: they sanction us -------------------------------------------------------
 # From te_sx_record, once a year at most. ROOT = the target.
@@ -130,5 +130,105 @@ te_sx_events.5 = {
 	immediate = {
 		save_scope_as = te_sx_s
 		te_sx_refund = yes
+	}
+}
+
+# ---- 6: the members of our customs union want them ------------------------------------
+# From te_sx_wish_month. ROOT = a player who leads one, scope:te_sx_t = on whom.
+te_sx_events.6 = {
+	type = country_event
+	placement = root
+
+	title = te_sx_events.6.t
+	desc = te_sx_events.6.d
+	flavor = te_sx_events.6.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = scope:te_sx_t
+		NOT = { has_diplomatic_pact = { who = scope:te_sx_t type = embargo is_initiator = yes } }
+	}
+
+	# Lay them
+	option = {
+		name = te_sx_events.6.a
+		default_option = yes
+		custom_tooltip = te_sx_events.6.a.tt
+		hidden_effect = {
+			te_sx_lay = { ON = scope:te_sx_t }
+			every_country = {
+				limit = {
+					is_player = yes
+					te_sx_member_wants = yes
+				}
+				post_notification = te_sx_msg_union
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+
+	# Refuse the members
+	option = {
+		name = te_sx_events.6.b
+		custom_tooltip = te_sx_events.6.b.tt
+		hidden_effect = {
+			every_country = {
+				limit = { te_sx_member_wants = yes }
+				change_relations = { country = ROOT value = -10 }
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+}
+
+# ---- 7: ours ended as we joined a customs union -----------------------------------------
+# From te_sx_maker_month. ROOT = a player, scope:te_sx_t = whom it sanctioned.
+te_sx_events.7 = {
+	# REVIEWED 2027-01-01 (unchosen_self_action): it reaches a player only for an embargo on its own record (te_sx_on) that ended, in a customs union it is a member of
+	type = country_event
+	placement = root
+
+	title = te_sx_events.7.t
+	desc = te_sx_events.7.d
+	flavor = te_sx_events.7.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		exists = scope:te_sx_t
+		te_sx_union_member = yes
+	}
+
+	# Ask the leader for them
+	option = {
+		name = te_sx_events.7.a
+		default_option = yes
+		custom_tooltip = te_sx_events.7.a.tt
+		hidden_effect = {
+			save_scope_as = te_sx_s
+			te_sx_wish = yes
+		}
+		ai_chance = { base = 1 }
+	}
+
+	# Let them go
+	option = {
+		name = te_sx_events.7.b
+		custom_tooltip = te_sx_events.7.b.tt
+		change_relations = { country = scope:te_sx_t value = 10 }
+		ai_chance = { base = 0 }
 	}
 }

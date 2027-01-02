@@ -27,7 +27,7 @@ the 1946 companion).
   other, whoever began it, one of them perhaps no longer a great power. Its peace has winners and terms, and an armistice would leave it with neither.
 - **Nor while the two fight each other in a second war** (`te_cfl_two_wars`): an armistice ends one war, and land can't change hands
   between countries still at war.
-- **Allies that must agree** (`te_cfl_must_agree`): on either side, never a subject of the country that signs for it. Its overlord; an ally with the
+- **Allies that must agree** (`te_cfl_must_agree`): on either side, never a subject of the country that signs for it, nor one whose own overlord fights there too. Its overlord; an ally with the
   larger army; and one of at least its rank that has a war goal of its own in the war or occupies land of the enemy. The owner's rule of 2026-12-25 was the rank and the
   war goal alone. The rest was added on 2027-01-01 (not yet confirmed by the owner): the ally that did most of the fighting for a small country could
   be sent home with nothing, unasked, and a puppet could end its overlord's war. The offer lists them, and
@@ -184,8 +184,8 @@ By reading the script and the base game's files, at the owner's request. Fixed: 
 war goal voided by someone else's armistice, a divided people's line lost to a small border war, infamy paid twice, and five smaller ones. Left as they are:
 
 - *Two wars at once, each ended by its own armistice*: the order in which they are signed decides which line stands. Rare, and the offer says it.
-- *Whom a play against a puppet names as its target*: the puppet or its overlord signs, by what the engine puts there. A question for the game
-  (`docs/testing/cease-fire-playtest.md`, Questions for the next game).
+- *A play against a puppet* names its overlord as the target (seen in game), so the overlord signs. Only the signers trade land, so an armistice leaves the
+  puppet's own states with it.
 - *The 1946 companion's own lines* keep their own rules.
 
 ## Before switching it on

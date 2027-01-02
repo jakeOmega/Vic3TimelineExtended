@@ -307,7 +307,8 @@ An embargo on a country that has given cause for one counts as sanctions. A
 country gives cause when it:
 
 - holds land it took by war from a recognized country that still claims it, or
-  took such a country whole in the last ten years;
+  took such a country whole in the last ten years, other than by unifying a
+  region or winning a civil war;
 - opened a war of aggression against a recognized country, until two years after
   that war ends;
 - ran a nuclear weapons program in the last year, unless a freeze or a
@@ -325,6 +326,11 @@ country that is waging a war of aggression itself. A claim alone doesn't excuse
 a war, though AI countries sanction a war for claimed land only a third as
 often, unless they were the one attacked.
 
+Most AI countries act only for themselves, a friend or an ally. Taking a whole
+country draws more of them: its former friends, neighbors on Poor terms with
+you, and, while the United Nations stands, any member that isn't undermining it.
+Members that border you or champion the UN are the quickest to act.
+
 Sanctions cost a quarter of an embargo's influence. You can lay them without
 bad relations or diplomatic relevance, and they stay while the cause does,
 however relations change. The target is told how many keep them and why. The
@@ -337,6 +343,12 @@ country](#acting-against-or-embargoing-a-country)).
 While either country sanctions the other, they can't sign trade privileges or
 investment rights with each other. If you already have such a treaty with a
 country, end it before you lay sanctions.
+
+A member of a customs union can't keep an embargo of its own, so joining one ends
+your sanctions. The union's leader lays them for everyone once members with
+half of the union's economy want them, and those members pay part of the
+influence cost. You are asked when you lead the union, and when joining one ends
+your own.
 
 When the cause is gone, AI countries lift theirs, and you are asked. Once you
 have kept sanctions for five years, a petition may offer the Sanctions Act, an
@@ -820,10 +832,10 @@ the Diplomacy tab of any country's panel lists the ones it is in.
 
 The button there, or the one at the foot of the Diplomacy panel's Overview,
 opens the International Organizations window, which lists the world's
-organizations and shows the chosen one's members, its terms, the motion before
-it, the countries that could join and those its members are at odds with. A
-long list opens on its first rows: the largest economies, or those that most
-want in.
+organizations. The chosen one's page opens with the motion before it, then
+shows its terms, its members, the countries that could join and those its
+members are at odds with. A long list opens on its first rows: the largest
+economies, or those that most want in.
 
 | Purpose | Founding needs | A seat takes | What members get |
 |---|---|---|---|
@@ -853,6 +865,12 @@ space agency have no other. It can be
 for a region, your heritage, your former empire, the countries outside any
 bloc, or anyone. The page lists the countries that would join today, and you
 need at least two, except for a joint project, which you can build alone.
+
+Founding one uses 500 influence if it is for defense, trade or consultation, and
+250 for any other purpose. The cost fades over five years, even if the
+organization ends. You need that much available, and the influence your own seat
+takes too. Countries that join don't pay it, and organizations a start date
+begins with cost nothing.
 
 A region is your whole continent at first. Press one of its parts, such as
 Western Europe or the Balkans, to narrow it, and add any other continents or
@@ -910,6 +928,12 @@ Until you choose otherwise, an organization works as described below.
 | Other memberships | Allowed, none for defense (usual for a defense organization), or none for any purpose the organization has. A country already in both keeps both |
 | Dues | None, 0.1% of GDP a year, or 0.25% |
 | What dues pay for | Poorer members, members under attack (usual for a defense organization), or strength |
+
+When another country founds an organization you fit, and your relations with it
+aren't negative, you are invited. The Invitation to Join alert opens the
+organization's page with its rules shown, and you Accept or Decline there.
+Accepting takes no vote. An invitation lapses after three months, and you can
+still apply later.
 
 Show Rules on an organization's page lists the rules it has, whether or not you
 are in it. Hover one to see what it does. A motion to change a rule names it,
@@ -993,10 +1017,12 @@ member that voted for. The page warns you when a great power that leans against
 could veto.
 
 The other members vote in the motion's last month. Until then the page shows
-how each leans, and hovering a member lists what moves it: relations with the
-country concerned, its needs, wars and rivalries, and the cost. You have that
-time to improve relations with the undecided. Before you propose anything,
-hover the country to see how the vote would go today.
+how each leans. A bar adds it up: bright for votes cast, dark for how the rest
+lean, and a mark at what the motion needs. Hover it for the numbers. Hovering a
+member lists what moves it: relations with the country concerned, its needs,
+wars and rivalries, and the cost. You have that time to improve relations with
+the undecided. Before you propose anything, hover the country to see how the
+vote would go today.
 
 A country remembers a vote about itself: 5 better relations with each member
 that voted its way, 5 worse with the rest. Expelling a member costs more: whoever
@@ -1142,6 +1168,11 @@ members appeal for the one worst hit, for a year. Each member pays its share,
 at most 0.05% of its GDP a year, or chooses to give nothing or double. Deaths
 in the struck states fall by up to 30% as the money nears the need. Givers gain
 prestige, and better relations with the country they help.
+
+Generosity also earns forgiveness. Your infamy decays 10% faster while you are
+set to give your share and 20% faster for double, or half that under Total War.
+It works between appeals too, but there it is limited to what your average
+giving during the last appeal would earn.
 
 Members also agree on three conventions for war, one after the other, and your
 Rules of War law decides how many you keep:

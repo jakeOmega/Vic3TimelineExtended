@@ -1,16 +1,26 @@
 # Berlin Conference: play-test
 
-The draft of the conference, written to the log only (`docs/systems/mod_systems/congresses.md`). Ships off: set `te_bc_on` to `always = yes` in the test copy first. Not yet seen in game. One observed game from 1836 to about 1890 covers it, or any save and `effect te_bc_draft = yes` in the console.
+The conference (`docs/systems/mod_systems/congresses.md`). Ships off: set `te_bc_on` to `always = yes` in the test copy first. Not yet seen in game. One observed game from 1836 to about 1890 covers the AI's half; a player's half takes a save from the 1870s or later and `event berlin_conference.90` in the console, which calls it that day.
 
 ## Self-checks
 
 | Line in `debug.log` | Good | Bad | Fallback |
 |---|---|---|---|
 | `TE_SELF_CHECK … berlin_draft` | OK, with regions=68 or close, links over 20 and a navy above 0 | BROKEN, or links=0: the script can't list a region's neighbors | give each region its neighbors by hand |
+| `TE_SELF_CHECK … berlin_passed_young` | OK, a week after the act: a state still being colonized changed hands | BROKEN | leave states under colonization out of the act until they are finished |
+| `TE_SELF_CHECK … berlin_passed_old` | OK, the same for a finished state | BROKEN | hand land over by `create_dynamic_country` and annexation |
+| `TE_SELF_CHECK … berlin_free_state` | OK: the neutral's colony exists. Absent if no case went to a neutral | BROKEN | pass the land to the neutral itself |
 
 ## Read in the `TE_BC` lines
 
-- **The year.** The draft begins between 1870 and 1890. Never by 1900, or before 1860, means `te_bc_ripe` is off.
-- **Split regions.** About 8 states move and 2 regions are disputed. A kingdom's or a settler republic's land never shows as moving.
+- **The year.** It meets between 1870 and 1890. Never by 1900, or before 1860, means `te_bc_ripe` is off.
+- **Split regions.** About 8 states move and 2 regions go to the host. A kingdom's or a settler republic's land never moves.
 - **Stakes.** No power takes more than about 7, and a weak navy doesn't win a region next to a strong one's colony.
+- **Walkouts and the vote.** One or two walk out at most, and the signatories hold well over 50%. A failed conference in an ordinary game means the worth figures are off.
 - **The neutral.** A name a player would believe, and one that isn't always the same country.
+
+## Look at in saves
+
+- **A year on**: the winner's own colony, not its homeland, holds what passed where it has one, and no reserved region has a new colony of anybody else.
+- **Ten years on**: the reservations end, and the `te_bc_reserved_modifier` is gone from every state.
+- **Money**: the payers' treasuries fall for twelve months and then stop.

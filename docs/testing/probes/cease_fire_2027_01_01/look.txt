@@ -1,0 +1,57 @@
+debug_log = "QA ran: look [TimeKeeper.GetCurrentDate.GetString]"
+every_diplomatic_play = {
+	limit = { any_scope_play_involved = { OR = { this = c:SAR this = c:PER this = c:GRE this = c:LUX } } }
+	save_scope_as = qa_play
+	if = {
+		limit = { is_war = yes }
+		debug_log = "QA play: war"
+	}
+	else = { debug_log = "QA play: no war yet" }
+	initiator ?= { debug_log = "QA play   initiator [THIS.GetCountry.GetNameNoFormatting]" }
+	target ?= { debug_log = "QA play   target [THIS.GetCountry.GetNameNoFormatting]" }
+	every_scope_play_involved = { debug_log = "QA play   in it [THIS.GetCountry.GetNameNoFormatting]" }
+}
+every_country = {
+	limit = { OR = { this = c:SAR this = c:PER this = c:GRE this = c:TUR } }
+	save_scope_as = qa_owner
+	every_scope_state = {
+		limit = { controller ?= { NOT = { this = scope:qa_owner } } }
+		debug_log = "QA held: [THIS.GetState.GetNameNoFormatting] of [SCOPE.sCountry('qa_owner').GetNameNoFormatting]"
+		controller = {
+			debug_log = "QA held   by [THIS.GetCountry.GetNameNoFormatting]"
+			save_scope_as = qa_holder
+		}
+		if = {
+			limit = { te_cfl_state_would_go = { OWNER = scope:qa_owner } }
+			debug_log = "QA held   would go"
+		}
+		if = {
+			limit = { te_cfl_wanted_by_third = { OWNER = scope:qa_owner TAKER = scope:qa_holder } }
+			debug_log = "QA held   stays: another war's goal"
+		}
+		if = {
+			limit = { te_cfl_goal_paid_for = { OWNER = scope:qa_owner TAKER = scope:qa_holder } }
+			debug_log = "QA held   the holder's own goal covers it"
+		}
+	}
+}
+if = {
+	limit = { c:SAR.capital = { is_target_of_wargoal = c:AUS } }
+	debug_log = "QA goal: Austria's reads on Sardinia's capital"
+}
+c:SAR = {
+	every_scope_state = {
+		if = { limit = { is_target_of_wargoal = c:AUS } debug_log = "QA goal: Austria's on [THIS.GetState.GetNameNoFormatting]" }
+		if = { limit = { is_target_of_wargoal = c:FRA } debug_log = "QA goal: France's on [THIS.GetState.GetNameNoFormatting]" }
+	}
+}
+every_country = {
+	limit = { OR = { this = c:FRA this = c:SAR this = c:TUS this = c:AUS this = c:RUS this = c:PER this = c:GRE this = c:TUR this = c:GBR } }
+	debug_log = "QA country [THIS.GetCountry.GetNameNoFormatting] infamy=[THIS.GetCountry.MakeScope.ScriptValue('te_cfl_infamy_now')|2]"
+	if = {
+		limit = { has_variable = te_cfl_other }
+		var:te_cfl_other ?= { debug_log = "QA country   has a line with [THIS.GetCountry.GetNameNoFormatting]" }
+		if = { limit = { te_cfl_stands = yes } debug_log = "QA country   it stands" }
+	}
+	if = { limit = { has_variable = te_cfl_pending } debug_log = "QA country   an armistice is pending" }
+}

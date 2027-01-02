@@ -262,6 +262,7 @@ PUMPED, OIL_INCOME = 0.9, 0.35           # a country pumps at least this part of
                             # Saudi Arabia pumped under half of its own, since other work earned more
 OLD_FIELD = 1.5             # the room a nearly empty oil field has, for each rig in it
 FRESH_FIELD = 1.2           # the same for a field that the map has too small for what is really pumped there
+SMALL_PART = 0.1            # a country with less of a state region than this gets no field made to fit: room for Brunei's 3 rigs would give Malaysia 126
 
 
 def body(entry):
@@ -1279,10 +1280,12 @@ def wider_fields() -> dict[str, float]:
 
 
 def widen(zone: Territory, state: str, sites: list[Site]) -> list[str]:
-    """What an oil field needs on top of the map's, for the rigs that stand there and a few more"""
+    """What an oil field needs on top of the map's, for the rigs that stand there and a few more. The game adds it to the whole state
+    region and gives each owner its share: 24 more for Kuwait, a sixth of Basra, left room for 15 of its 28 rigs in the thirty-ninth test game."""
     building = "building_oil_rig"
     rigs = sum(b.levels for b in sites if b.building == building)
-    more = math.ceil(rigs * FRESH_FIELD - zone.share[state] * regions()[state]["caps"].get(building, 0)) if rigs else 0
+    share, field = zone.share[state], regions()[state]["caps"].get(building, 0)
+    more = math.ceil((rigs * FRESH_FIELD - share * field) / (share if share >= SMALL_PART else 1)) if rigs else 0
     return [f"\t\t\tchange_resource_potential = {{ type = {building} amount = {more} }}"] if more > 0 else []
 
 

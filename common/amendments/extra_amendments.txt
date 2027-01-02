@@ -353,8 +353,10 @@ amendment_cooperative_preference = {
 		}
 	}
 
+	# Not the parent, which the Trade Unions themselves dislike: whoever is
+	# against worker-owned firms.
 	ai_will_revoke = {
-		te_ai_government_is_against = { LAW = law_command_cooperative_economy }
+		te_ai_government_is_against = { LAW = law_cooperative_ownership }
 	}
 
 	can_repeal = {
@@ -691,10 +693,11 @@ amendment_cb_inflation_targeting = {
 		}
 	}
 
-	# Each repeal is a mandate change lenders price, and te_mandate.1 then
-	# asks again.
+	# Not the parent: a union government dislikes the gold standard, and most
+	# of them keep their bank's target. Each repeal is a mandate change
+	# lenders price, so the AI's reason is the bank's independence.
 	ai_will_revoke = {
-		te_ai_government_is_against = { LAW = law_gold_standard }
+		te_ai_government_is_against = { LAW = law_central_bank_independence }
 	}
 
 	can_repeal = {
@@ -727,10 +730,9 @@ amendment_cb_dual_mandate = {
 		}
 	}
 
-	# Each repeal is a mandate change lenders price, and te_mandate.1 then
-	# asks again.
+	# As above: the bank's independence, not the parent.
 	ai_will_revoke = {
-		te_ai_government_is_against = { LAW = law_directed_credit_development_banks }
+		te_ai_government_is_against = { LAW = law_central_bank_independence }
 	}
 
 	can_repeal = {

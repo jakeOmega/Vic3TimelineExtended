@@ -23,13 +23,14 @@ te_company_monthly_on_action = {
 		# BUILDING_DEFAULT_MIN_EARNINGS_TO_HIRE_EMPLOYEES. A subsidy only tops a
 		# building up to SUBSIDIES_MIN_GAIN (0), so a profitable flagship costs nothing.
 		#
-		# Country scope, AI only. In default it stops: the AI never drops a subsidy on
-		# its own (in default it still paid for 60 of 61 railways), so this does. A
-		# player's subsidies are the player's.
+		# Country scope, AI only. In default te_law_subsidies_monthly (te_subsidy_effects.txt)
+		# drops every subsidy of the AI's, and they come back once its debt is under half its
+		# credit limit (te_subsidies_suspended). A player's subsidies are the player's.
 		if = {
 			limit = {
 				is_ai = yes
 				in_default = no
+				NOT = { has_variable = te_subsidies_suspended }
 			}
 			every_scope_state = {
 				limit = {
@@ -41,24 +42,6 @@ te_company_monthly_on_action = {
 						is_subsidized = no
 					}
 					set_subsidized = yes
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				is_ai = yes
-				in_default = yes
-			}
-			every_scope_state = {
-				limit = {
-					state_has_building_group_levels = { type = bg_company_buildings value >= 1 }
-				}
-				every_scope_building = {
-					limit = {
-						is_building_group = bg_company_buildings
-						is_subsidized = yes
-					}
-					set_subsidized = no
 				}
 			}
 		}

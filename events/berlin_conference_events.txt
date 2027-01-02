@@ -1,0 +1,274 @@
+﻿# ============================================================================
+# THE BERLIN CONFERENCE: events (docs/systems/mod_systems/congresses.md)
+# ============================================================================
+# 1 a player is asked to host, 2 the delegations meet, 3 a month to the signing,
+# 4 the act, 5 a player is asked to be the neutral, 6 it failed, 7 the week-on check,
+# 90 from the console: calls the conference today, ripe or not, with te_bc_on set.
+# te_bc_click is the click-only marker (te_congress_sguis.txt).
+# .2, .4 and .6 report what te_bc_convene, te_bc_enact and te_bc_fail have done: their
+# one option runs nothing.
+
+namespace = berlin_conference
+
+berlin_conference.1 = {
+	type = country_event
+	placement = root
+
+	title = berlin_conference.1.t
+	desc = berlin_conference.1.d
+	flavor = berlin_conference.1.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 2
+
+	option = {
+		name = berlin_conference.1.a
+		default_option = yes
+		trigger = { te_bc_is_asked = yes }
+		ai_chance = { base = 9 }
+		custom_tooltip = berlin_conference.1.a.tt
+		hidden_effect = {
+			set_variable = te_bc_click
+			if = {
+				limit = { has_variable = te_bc_click }
+				te_bc_convene = yes
+			}
+			remove_variable = te_bc_click
+		}
+	}
+	option = {
+		name = berlin_conference.1.b
+		trigger = { te_bc_is_asked = yes }
+		ai_chance = { base = 1 }
+		custom_tooltip = berlin_conference.1.b.tt
+		hidden_effect = {
+			set_variable = te_bc_click
+			if = {
+				limit = { has_variable = te_bc_click }
+				te_bc_decline = yes
+			}
+			remove_variable = te_bc_click
+		}
+	}
+	# Answered too late: another host was asked, or the system was switched off
+	option = { # REVIEWED 2027-01-01 (no_effect_option): only shown once there is nothing left to answer
+		name = berlin_conference.1.c
+		trigger = { te_bc_is_asked = no }
+	}
+}
+
+berlin_conference.2 = {
+	type = country_event
+	placement = root
+
+	title = berlin_conference.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { global_var:te_cong_host ?= root }
+				desc = berlin_conference.2.d_host
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = berlin_conference.2.d
+			}
+		}
+	}
+	flavor = berlin_conference.2.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 1
+
+	option = {
+		name = berlin_conference.2.a
+		default_option = yes
+		custom_tooltip = berlin_conference.2.a.tt
+	}
+}
+
+# The answer can be changed in the window until the day. A host always signs.
+berlin_conference.3 = {
+	type = country_event
+	placement = root
+
+	title = berlin_conference.3.t
+	desc = berlin_conference.3.d
+	flavor = berlin_conference.3.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 1
+
+	option = {
+		name = berlin_conference.3.a
+		default_option = yes
+		ai_chance = { base = 9 }
+		custom_tooltip = berlin_conference.3.a.tt
+		hidden_effect = { te_bc_answer = { WALK = no } }
+	}
+	option = {
+		name = berlin_conference.3.b
+		trigger = { NOT = { global_var:te_cong_host ?= root } }
+		ai_chance = { base = 1 }
+		custom_tooltip = berlin_conference.3.b.tt
+		hidden_effect = { te_bc_answer = { WALK = yes } }
+	}
+}
+
+berlin_conference.4 = {
+	type = country_event
+	placement = root
+
+	title = berlin_conference.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { has_variable = te_cong_standing } }
+				desc = berlin_conference.4.d_subject
+			}
+			triggered_desc = {
+				trigger = { has_variable = te_cong_walked }
+				desc = berlin_conference.4.d_walked
+			}
+			triggered_desc = {
+				trigger = { te_cong_seated = no }
+				desc = berlin_conference.4.d_away
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = berlin_conference.4.d
+			}
+		}
+	}
+	flavor = berlin_conference.4.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 1
+
+	option = {
+		name = berlin_conference.4.a
+		default_option = yes
+		if = {
+			limit = { global_var:te_cong_host ?= root }
+			show_as_tooltip = {
+				add_modifier = { name = te_bc_host_modifier days = 3650 } # REVIEWED 2027-01-01: a flat 50, once a game and before 1900
+			}
+		}
+		else = { custom_tooltip = berlin_conference.4.a.tt }
+	}
+}
+
+# scope:te_bc_m the matter, scope:te_bc_neutral_state a state of the region.
+berlin_conference.5 = {
+	type = country_event
+	placement = root
+
+	title = berlin_conference.5.t
+	desc = berlin_conference.5.d
+	flavor = berlin_conference.5.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 2
+
+	option = {
+		name = berlin_conference.5.a
+		trigger = { te_bc_is_offered = yes }
+		ai_chance = { base = 9 }
+		custom_tooltip = berlin_conference.5.a.tt
+		hidden_effect = {
+			set_variable = te_bc_click
+			if = {
+				limit = { has_variable = te_bc_click }
+				root = { save_scope_as = te_bc_nn }
+				scope:te_bc_m = {
+					remove_variable = te_bc_m_asked
+					te_bc_free_state = yes
+					te_bc_drop_done = yes
+				}
+			}
+			remove_variable = te_bc_click
+		}
+	}
+	option = {
+		name = berlin_conference.5.b
+		default_option = yes
+		trigger = { te_bc_is_offered = yes }
+		ai_chance = { base = 1 }
+		custom_tooltip = berlin_conference.5.b.tt
+		hidden_effect = {
+			set_variable = te_bc_click
+			if = {
+				limit = { has_variable = te_bc_click }
+				root = { save_scope_as = te_bc_nn }
+				scope:te_bc_m = { te_bc_offer_next = yes }
+			}
+			remove_variable = te_bc_click
+		}
+	}
+	option = { # REVIEWED 2027-01-01 (no_effect_option): only shown once the offer is gone
+		name = berlin_conference.5.c
+		trigger = { te_bc_is_offered = no }
+	}
+}
+
+berlin_conference.6 = {
+	type = country_event
+	placement = root
+
+	title = berlin_conference.6.t
+	desc = berlin_conference.6.d
+	flavor = berlin_conference.6.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 1
+
+	option = {
+		name = berlin_conference.6.a
+		default_option = yes
+		if = {
+			limit = { has_modifier = te_bc_failed_modifier }
+			show_as_tooltip = {
+				add_modifier = { name = te_bc_failed_modifier days = 1825 } # REVIEWED 2027-01-01: a flat 25, once a game and before 1900
+			}
+		}
+		else = { custom_tooltip = berlin_conference.6.a.tt }
+	}
+}
+
+# A week after the act: did the land change hands? te_bc_pass keeps the last state passed
+# while still being colonized (young) and the last that was finished (old).
+berlin_conference.7 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_bc_check_passed = { WHICH = young }
+		te_bc_check_passed = { WHICH = old }
+	}
+}
+
+berlin_conference.90 = { # REVIEWED 2027-01-01: a console event for test games
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				te_bc_on = yes
+				NOT = { has_global_variable = te_cong_phase }
+			}
+			te_bc_call = yes
+		}
+	}
+}

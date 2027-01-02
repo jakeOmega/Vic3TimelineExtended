@@ -16,7 +16,7 @@ Files: `common/on_actions/te_first_days_on_actions.txt`, `events/te_first_days_e
 | Day | Who | What |
 |---|---|---|
 | 0 | Players | Private Actors' records for their firms; Strategic Air War's default orders and page, and its journal entry if at war; the journal maps' viewer |
-| 2 | Every country | Judicial independence and its effects; a United Nations member's standing; the mark below comes off |
+| 2 | Every country | The airport and highway subsidies Interventionism and Command Economy force; judicial independence and its effects; a United Nations member's standing; the mark below comes off |
 | 2 | The world | The nuclear taboo and the United Nations' figures, in a start that opens with either; the cultural census, if living standards read |
 | 2 and 10 | The world | The pages of a United Nations that is already founded: its budget, the Development Fund's line and grants, the Food Reserve's grain, the headquarters and the permanent members' flags |
 | 2 | Players | Day 0 again, and Cultural Hegemony's figures once the census exists |

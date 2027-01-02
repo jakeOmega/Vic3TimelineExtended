@@ -40,6 +40,8 @@ ALERTS = {
     "ch_soft_power_in_debt": (SYSTEM_ALERTS, "has_journal_entry", "red", "journal"),
     "te_we_bids_open": (SYSTEM_ALERTS, "has_journal_entry", "yellow", "politics|default"),
     "te_io_vote_open": (SYSTEM_ALERTS, "te_io_on", "yellow", "politics|default"),
+    "te_io_invitation": (SYSTEM_ALERTS, "te_io_on", "yellow", "politics|default"),
+    "te_bc_claims_unspent": (SYSTEM_ALERTS, "te_bc_on", "yellow", "politics|default"),
     "sr_rival_may_lead": (SPACE_ALERTS, "sr_space_race_on", "yellow", "journal"),
     "sr_colony_demand_ahead": (SPACE_ALERTS, "sr_colonies_contested_enabled", "yellow", "journal"),
     "sr_colony_break_ahead": (SPACE_ALERTS, "sr_colonies_contested_enabled", "red", "journal"),

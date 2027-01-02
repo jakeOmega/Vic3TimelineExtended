@@ -84,12 +84,21 @@ te_cfl_world_war_pair = {
 
 # Scope: country. An armistice between $SIGNER$, which it fights beside, and $ENEMY$
 # needs its consent: it rules $SIGNER$, or it has the larger army of the two, or it is no
-# lesser a power and has a war goal of its own there or holds land of $ENEMY$.
+# lesser a power and has a war goal of its own there or holds land of $ENEMY$. A subject whose
+# overlord fights there too is not asked: the overlord speaks for it (test game, 2027-01-01:
+# Britain was asked, and so were fourteen of its colonies).
 te_cfl_must_agree = {
 	NOT = { this = $SIGNER$ }
 	has_war_with = $ENEMY$
 	NOT = { has_war_with = $SIGNER$ }
 	NOT = { is_subject_of = $SIGNER$ }
+	trigger_if = {
+		limit = {
+			is_subject = yes
+			exists = overlord
+		}
+		overlord = { NOT = { has_war_with = $ENEMY$ } }
+	}
 	save_temporary_scope_as = te_cfl_t_ally
 	any_scope_war = {
 		is_war_participant = $SIGNER$
