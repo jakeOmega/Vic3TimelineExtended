@@ -46,11 +46,23 @@ je_morphological_freedom = {
 		# re-activate: a completed debate would end again at once and replay its
 		# outcome event, and a timed-out one would run its twenty years again.
 		NOT = { has_variable = morphological_freedom_resolved }
+		# Not while a law in force would end it at once (a start, or a country founded
+		# with its parent's laws); it opens if those laws change later.
+		NOR = {
+			has_law = law_type:law_morphological_freedom
+			has_law = law_type:law_clade_citizenship
+			has_law = law_type:law_prescribed_form
+		}
 	}
 
 	possible = {
 		NOT = { has_variable = morphological_freedom_resolved }
 		has_technology_researched = morphological_freedom
+		NOR = {
+			has_law = law_type:law_morphological_freedom
+			has_law = law_type:law_clade_citizenship
+			has_law = law_type:law_prescribed_form
+		}
 	}
 
 	# About one month in five while all six can fire. The events share a two-year

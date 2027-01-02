@@ -132,16 +132,18 @@ that was open on January 2 ended before July.
 
 | Entry | Countries | Why it ended | Now |
 |---|---|---|---|
-| Mental Health Crisis, completed | 19: Australia, Belgium, Britain, Canada, Denmark, Estonia, Finland, France, Germany, Israel, Latvia, Lithuania, the Netherlands, New Zealand, Norway, Portugal, Slovakia, Slovenia, Sweden | They open with Rehabilitation-Focused Criminal Justice and Social Security at 4, which is all it asks | Settled before the first day |
-| Digital Rights, failed | 7: Bahrain, China, Iran, Russia, Saudi Arabia, Turkey, the United Arab Emirates | They open with Intrusive Surveillance and a Ministry of Intelligence, which is how it is lost | Settled before the first day |
+| Mental Health Crisis, completed | 19: Australia, Belgium, Britain, Canada, Denmark, Estonia, Finland, France, Germany, Israel, Latvia, Lithuania, the Netherlands, New Zealand, Norway, Portugal, Slovakia, Slovenia, Sweden | They open with Rehabilitation-Focused Criminal Justice and Social Security at 4, which is all it asks | Doesn't open while those laws hold |
+| Digital Rights, failed | 7: Bahrain, China, Iran, Russia, Saudi Arabia, Turkey, the United Arab Emirates | They open with Intrusive Surveillance and a Ministry of Intelligence, which is how it is lost | Doesn't open while those laws hold |
 | State Collapse, opened and gone again | 20, from Afghanistan to Yemen | Living standards read far too low until the first wages are paid: Yemen 1.8 on January 1 | Held back for 60 days |
 | Poverty Crisis, completed | East Congo | The same: 8.4 by January 26, and the entry asks for three points more than it opened with | Held back for 60 days |
 
 The laws and institutions are right, so they stay. What goes is the news and its effects, for something nobody had done: ten years of
--3% mortality and +5% prestige, with loyalists, for the nineteen, and ten years of +150 authority with less prestige and innovation, or radicals, for
-the seven. `te_modern_start_settled_entries` marks them by the entries' own conditions, not by name, so the list follows the laws and
-institutions of the data. A settled debate doesn't open later, as after any ending. The other 23 and 58 countries with the two debates
-open have them as before.
+-3% mortality and +5% prestige, with loyalists, for the nineteen, and ten years of +150 authority with less prestige and innovation, or
+radicals, for the seven. The main mod does this in every start, with Civil Rights, Human Augmentation and Morphological Freedom: an
+entry stays closed while the laws it ends on hold, and can open if they change later. The other 23 and 58 countries with the two
+debates open have them as before.
+
+State Collapse and the Poverty Crisis are held back here, by `te_modern_start_hold_entries`.
 
 ## Left open
 

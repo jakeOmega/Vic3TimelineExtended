@@ -12,7 +12,7 @@ te_modern_start_revolution_over = {
 }
 
 # Country scope. The outcomes of je_mental_health_crisis and je_digital_rights that a country can open with: the same conditions as
-# there (test_modern_start_events.py compares them)
+# there (test_modern_start_events.py compares them). For te_modern_start_settled_entries_selfcheck
 te_modern_start_mental_health_won = {
 	has_law = law_type:law_rehabilitation_focused_criminal_justice
 	institution_investment_level = {

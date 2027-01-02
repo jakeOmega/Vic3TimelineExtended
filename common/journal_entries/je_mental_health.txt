@@ -36,11 +36,27 @@
 		# one would run its twenty years again. In normal play a finished record
 		# never re-activates, so this changes nothing there.
 		NOT = { has_variable = mental_health_crisis_resolved }
+		# Not while a law in force would end it at once (a start, or a country founded
+		# with its parent's laws); it opens if those laws change later.
+		NAND = {
+			has_law = law_type:law_rehabilitation_focused_criminal_justice
+			institution_investment_level = {
+				institution = institution_social_security
+				value >= 4
+			}
+		}
 	}
 
 	possible = {
 		NOT = { has_variable = mental_health_crisis_resolved }
 		has_technology_researched = mental_health_awareness
+		NAND = {
+			has_law = law_type:law_rehabilitation_focused_criminal_justice
+			institution_investment_level = {
+				institution = institution_social_security
+				value >= 4
+			}
+		}
 	}
 
 	immediate = {

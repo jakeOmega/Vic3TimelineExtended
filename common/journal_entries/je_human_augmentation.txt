@@ -36,11 +36,25 @@
 		# one would run its twenty years again. In normal play a finished record
 		# never re-activates, so this changes nothing there.
 		NOT = { has_variable = human_augmentation_resolved }
+		# Not while a law in force would end it at once (a start, or a country founded
+		# with its parent's laws); it opens if those laws change later.
+		NOR = {
+			has_law = law_type:law_regulated_augmentation_market
+			has_law = law_type:law_mandatory_augmentation
+			has_law = law_type:law_unrestricted_augmentation
+			has_law = law_type:law_human_purity
+		}
 	}
 
 	possible = {
 		NOT = { has_variable = human_augmentation_resolved }
 		has_augmentation_tech = yes
+		NOR = {
+			has_law = law_type:law_regulated_augmentation_market
+			has_law = law_type:law_mandatory_augmentation
+			has_law = law_type:law_unrestricted_augmentation
+			has_law = law_type:law_human_purity
+		}
 	}
 
 	immediate = {
