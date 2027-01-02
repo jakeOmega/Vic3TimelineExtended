@@ -82,6 +82,16 @@ Duplicated event ID 'formation.17' found. New Location: 'events/00_te_formation_
 
 `events/te_formation_overrides.txt` deliberately redefines vanilla `formation.17`. The notice was taken for proof that the override works; since 2026-12-24 it looks like proof that it doesn't, because the engine keeps `New` (vanilla). Signature pinned to the specific event ID so a *different* duplicated-ID collision still surfaces in triage. Tracked at `docs/audits/open_issues.md#l13-mod-event-override-duplicate-event-id-notices`.
 
+### `jomini_eventmanager.cpp:440` — the election rigging override's duplicate notice
+- source: `jomini_eventmanager.cpp:440`
+- tracked: `docs/systems/mod_systems/election_rigging.md`
+
+```
+Duplicated event ID 'caciquismo.2' found. New Location: 'events/00_te_election_rigging_overrides.txt
+```
+
+`events/00_te_election_rigging_overrides.txt` restates vanilla `caciquismo.2` with other AI weights. With the mod's file as the New Location the override works; the other way round the notice stays visible, because vanilla's copy won.
+
 ### `jomini_effect.cpp:1139` — GUI-injected scopes flagged never-set
 - source: `jomini_effect.cpp:1139`
 - source: `jomini_effect.cpp:1144`

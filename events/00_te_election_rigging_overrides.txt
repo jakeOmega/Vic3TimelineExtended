@@ -1,0 +1,551 @@
+﻿namespace = caciquismo
+
+# ============================================================================
+# VANILLA OVERRIDE: caciquismo.2 ("The Right Result", rigging an election)
+#
+# Vanilla asks every country without a Tradition of Free Elections, as each
+# campaign opens, whether to rig it: +1.5 momentum for one party, -0.5 for every
+# other. The AI weighed each party at 5 and an honest vote at 12 to 20, whatever
+# the country's laws and whoever the party, so it rigged about 6 elections in 10:
+# of 52 campaigns read from a 2026 game's saves 31 were rigged (Canada and the
+# United States among them), often for the opposition. A rigged result landed 35
+# points from the voters' support, an honest one 8 (2027-01-02).
+#
+# Verbatim copy but for the AI's weights, each marked # TE: it rigs only for a
+# party in government, and rarely under Right of Assembly (x0.3) or Protected
+# Speech (x0.1). A player's choices, their cost and their size are vanilla's.
+# caciquismo.1, the same event under the Electoral Clientelism amendment, is left
+# to vanilla: there the bosses pick the winner.
+#
+# THE FILE NAME MATTERS: it has to come before vanilla's
+# events/iberia_events/ip4_election_rigging.txt (see 00_te_formation_overrides.txt).
+# Re-sync on every vanilla bump (docs/guides/vanilla_patch_runbook.md). Last
+# compared: vanilla 1.15.3. System doc: docs/systems/mod_systems/election_rigging.md
+# ============================================================================
+
+caciquismo.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = caciquismo.2.t
+	desc = caciquismo.2.d
+	flavor = caciquismo.2.f
+
+	event_image = {
+		video = "southamerica_election"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = {
+		# triggered by on_action - on_election_campaign_start
+		NOT = { has_journal_entry = je_coffee_with_milk }
+		in_election_campaign = yes
+		NOT = { has_law_or_variant = law_type:law_single_party_state }
+		any_active_party = {
+			party_has_members = yes
+			count > 1
+		}
+		modifier:country_forbid_electoral_fraud_bool = no
+		NOT = {
+			owner.active_law:lawgroup_distribution_of_power ?= {
+				has_amendment = amendment_type:amendment_electoral_clientelism
+			}
+		}
+	}
+
+	immediate = {
+		handle_possible_absent_caciquismo_variables = yes
+		active_law:lawgroup_distribution_of_power ?= {
+			save_scope_as = election_law_scope
+		}
+		ordered_active_party = {
+			limit = {
+				party_has_members = yes
+				any_member = {
+					is_in_government = yes
+				}
+			}
+			order_by = momentum
+			position = 0
+			save_scope_as = party_1_scope
+		}
+		ordered_active_party = {
+			limit = {
+				party_has_members = yes
+				NOT = {
+					scope:party_1_scope ?= this
+				}
+			}
+			order_by = momentum
+			position = 0
+			check_range_bounds = no
+			save_scope_as = party_2_scope
+		}
+		ordered_active_party = {
+			limit = {
+				party_has_members = yes
+				NOT = {
+					any_member = {
+						is_in_government = yes
+					}
+				}
+				NOR = {
+					scope:party_1_scope ?= this
+					scope:party_2_scope ?= this
+				}
+			}
+			order_by = momentum
+			position = 0
+			save_scope_as = party_3_scope
+		}
+		ordered_active_party = {
+			limit = {
+				party_has_members = yes
+				NOR = {
+					scope:party_1_scope ?= this
+					scope:party_2_scope ?= this
+					scope:party_3_scope ?= this
+				}
+			}
+			order_by = momentum
+			position = 0
+			check_range_bounds = no
+			save_scope_as = party_4_scope
+		}
+		ordered_active_party = {
+			limit = {
+				party_has_members = yes
+				NOR = {
+					scope:party_1_scope ?= this
+					scope:party_2_scope ?= this
+					scope:party_3_scope ?= this
+					scope:party_4_scope ?= this
+				}
+			}
+			order_by = momentum
+			position = 0
+			check_range_bounds = no
+			save_scope_as = party_5_scope
+		}
+		ordered_scope_state = {
+			limit = {
+				is_incorporated = yes
+			}
+			order_by = "pop_type_percent_state(pop_type:peasants)"
+			position = 0
+			check_range_bounds = no
+			save_scope_as = rural_state
+		}
+	}
+
+	cancellation_trigger = {
+		OR = {
+			in_election_campaign = no
+			NOT = {
+				modifier:country_forbid_electoral_fraud_bool = no
+			}
+		}
+	}
+
+	option = {
+		name = caciquismo.2.a
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.50
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.40
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.30
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.20
+				}
+				add = -1
+			}
+			# TE: the three that follow
+			modifier = {
+				trigger = { NOT = { scope:party_1_scope ?= { any_member = { is_in_government = yes } } } }
+				factor = 0
+			}
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_right_of_assembly }
+				factor = 0.3
+			}
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_protected_speech }
+				factor = 0.1
+			}
+		}
+		trigger = {
+			exists = scope:party_1_scope
+		}
+		scope:party_1_scope ?= {
+			add_momentum = momentum_utterly_fraudulent
+		}
+		every_active_party = {
+			limit = {
+				party_has_members = yes
+				NOT = {
+					scope:party_1_scope ?= this
+				}
+			}
+			add_momentum = momentum_very_large_decrease
+		}
+		add_caciquismo_effect = yes
+		custom_tooltip = {
+			text = mutes_all_election_events_tt
+			set_variable = {
+				name = mute_election_events
+				months = 12
+			}
+		}
+	}
+
+	option = {
+		name = caciquismo.2.b
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.50
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.40
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.30
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.20
+				}
+				add = -1
+			}
+			# TE: the three that follow
+			modifier = {
+				trigger = { NOT = { scope:party_2_scope ?= { any_member = { is_in_government = yes } } } }
+				factor = 0
+			}
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_right_of_assembly }
+				factor = 0.3
+			}
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_protected_speech }
+				factor = 0.1
+			}
+		}
+		trigger = {
+			exists = scope:party_2_scope
+		}
+		scope:party_2_scope ?= {
+			add_momentum = momentum_utterly_fraudulent
+		}
+		every_active_party = {
+			limit = {
+				party_has_members = yes
+				NOT = {
+					scope:party_2_scope ?= this
+				}
+			}
+			add_momentum = momentum_very_large_decrease
+		}
+		add_caciquismo_effect = yes
+		custom_tooltip = {
+			text = mutes_all_election_events_tt
+			set_variable = {
+				name = mute_election_events
+				months = 12
+			}
+		}
+	}
+
+	option = {
+		name = caciquismo.2.c
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.50
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.40
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.30
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.20
+				}
+				add = -1
+			}
+			# TE: the three that follow
+			modifier = {
+				trigger = { NOT = { scope:party_3_scope ?= { any_member = { is_in_government = yes } } } }
+				factor = 0
+			}
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_right_of_assembly }
+				factor = 0.3
+			}
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_protected_speech }
+				factor = 0.1
+			}
+		}
+		trigger = {
+			exists = scope:party_3_scope
+		}
+		scope:party_3_scope ?= {
+			add_momentum = momentum_utterly_fraudulent
+		}
+		every_active_party = {
+			limit = {
+				party_has_members = yes
+				NOT = {
+					scope:party_3_scope ?= this
+				}
+			}
+			add_momentum = momentum_very_large_decrease
+		}
+		add_caciquismo_effect = yes
+		custom_tooltip = {
+			text = mutes_all_election_events_tt
+			set_variable = {
+				name = mute_election_events
+				months = 12
+			}
+		}
+	}
+
+	option = {
+		name = caciquismo.2.e
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.50
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.40
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.30
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.20
+				}
+				add = -1
+			}
+			# TE: the three that follow
+			modifier = {
+				trigger = { NOT = { scope:party_4_scope ?= { any_member = { is_in_government = yes } } } }
+				factor = 0
+			}
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_right_of_assembly }
+				factor = 0.3
+			}
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_protected_speech }
+				factor = 0.1
+			}
+		}
+		trigger = {
+			exists = scope:party_4_scope
+		}
+		scope:party_4_scope ?= {
+			add_momentum = momentum_utterly_fraudulent
+		}
+		every_active_party = {
+			limit = {
+				party_has_members = yes
+				NOT = {
+					scope:party_4_scope ?= this
+				}
+			}
+			add_momentum = momentum_very_large_decrease
+		}
+		add_caciquismo_effect = yes
+		custom_tooltip = {
+			text = mutes_all_election_events_tt
+			set_variable = {
+				name = mute_election_events
+				months = 12
+			}
+		}
+	}
+
+	option = {
+		name = caciquismo.2.g
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.50
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.40
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.30
+				}
+				add = -1
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence < 0.20
+				}
+				add = -1
+			}
+			# TE: the three that follow
+			modifier = {
+				trigger = { NOT = { scope:party_5_scope ?= { any_member = { is_in_government = yes } } } }
+				factor = 0
+			}
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_right_of_assembly }
+				factor = 0.3
+			}
+			modifier = {
+				trigger = { has_law_or_variant = law_type:law_protected_speech }
+				factor = 0.1
+			}
+		}
+		trigger = {
+			exists = scope:party_5_scope
+		}
+		scope:party_5_scope ?= {
+			add_momentum = momentum_utterly_fraudulent
+		}
+		every_active_party = {
+			limit = {
+				party_has_members = yes
+				NOT = {
+					scope:party_5_scope ?= this
+				}
+			}
+			add_momentum = momentum_very_large_decrease
+		}
+		add_caciquismo_effect = yes
+		custom_tooltip = {
+			text = mutes_all_election_events_tt
+			set_variable = {
+				name = mute_election_events
+				months = 12
+			}
+		}
+	}
+
+	option = { # Let's not do this
+		name = caciquismo.2.h
+		ai_chance = { # The AI will try to avoid a legitimacy death spiral
+			base = 20
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence > 0.90
+				}
+				add = -2
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence > 0.70
+				}
+				add = -2
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence > 0.50
+				}
+				add = -2
+			}
+			modifier = {
+				trigger = {
+					ROOT.electoral_confidence > 0.30
+				}
+				add = -2
+			}
+		}
+		trigger = {
+			custom_tooltip = {
+				text = caciquismo_cannot_be_abolished_tt
+				var:electoral_fraud_abolish_var < 5
+			}
+		}
+		highlighted_option = yes
+		default_option = yes
+		if = {
+			limit = {
+				var:electoral_fraud_abolish_var = 4
+			}
+			custom_tooltip = can_abolish_caciquismo_next_election_tt
+		}
+		subtract_caciquismo_effect = yes
+	}
+
+	option = { # Let's not do this - abolish
+		name = caciquismo.2.i
+		ai_chance = {
+			base = 20
+		}
+		trigger = {
+			custom_tooltip = {
+				text = caciquismo_can_be_abolished_tt
+				var:electoral_fraud_abolish_var >= 5
+			}
+		}
+		highlighted_option = yes
+		default_option = yes
+		remove_electoral_fraud_effect = yes
+	}
+}
