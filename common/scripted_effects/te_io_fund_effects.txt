@@ -833,8 +833,12 @@ te_io_rf_ai_saving = {
 					te_io_rf_can_1 = yes
 				}
 				modifier = {
-					te_io_rf_rules_with = { IG = ig_intelligentsia }
-					add = -15
+					if = {
+						limit = {
+							te_io_rf_rules_with = { IG = ig_intelligentsia }
+						}
+						add = -15
+					}
 				}
 				set_variable = { name = te_io_rf_x1 value = 1 }
 			}
@@ -844,8 +848,12 @@ te_io_rf_ai_saving = {
 					te_io_rf_can_2 = yes
 				}
 				modifier = {
-					te_io_rf_rules_with = { IG = ig_industrialists }
-					add = -15
+					if = {
+						limit = {
+							te_io_rf_rules_with = { IG = ig_industrialists }
+						}
+						add = -15
+					}
 				}
 				set_variable = { name = te_io_rf_x2 value = 1 }
 			}
@@ -855,8 +863,12 @@ te_io_rf_ai_saving = {
 					te_io_rf_can_3 = yes
 				}
 				modifier = {
-					te_io_rf_rules_with = { IG = ig_trade_unions }
-					add = -18
+					if = {
+						limit = {
+							te_io_rf_rules_with = { IG = ig_trade_unions }
+						}
+						add = -18
+					}
 				}
 				set_variable = { name = te_io_rf_x3 value = 1 }
 			}
@@ -866,11 +878,15 @@ te_io_rf_ai_saving = {
 					te_io_rf_can_4 = yes
 				}
 				modifier = {
-					OR = {
-						is_at_war = yes
-						te_io_rf_rules_with = { IG = ig_armed_forces }
+					if = {
+						limit = {
+							OR = {
+								is_at_war = yes
+								te_io_rf_rules_with = { IG = ig_armed_forces }
+							}
+						}
+						add = -18
 					}
-					add = -18
 				}
 				set_variable = { name = te_io_rf_x4 value = 1 }
 			}
