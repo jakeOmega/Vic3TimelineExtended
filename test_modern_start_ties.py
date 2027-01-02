@@ -62,6 +62,30 @@ class ModernStartTiesTest(unittest.TestCase):
             for victim in victims:
                 self.assertIn(f"\tc:{attacker} ?= {{ te_sx_attacked = {{ WHOM = c:{victim} }} }}\n", text)
 
+    def test_members_ask_for_the_sanctions_their_union_holds(self):
+        asking = self.tool.asking()
+        self.assertEqual({"RUS"}, {target for _, target in asking})
+        self.assertEqual({"HUN", "SLV"}, set(self.tool.eu_juniors()) - {member for member, _ in asking})
+        text = self.tool.EMBARGO_CHECK.read_text(encoding="utf-8-sig")
+        self.assertEqual(asking, re.findall(r"^\tte_modern_start_union_ask = \{ MEMBER = (\w+) TARGET = (\w+) \}", text, re.M))
+        # Outside a customs union the same call would lay an embargo of its own, so not while history loads
+        ask = text.split("\nte_modern_start_union_ask = {\n")[1].split("\n}")[0]
+        self.assertLess(ask.index("te_sx_union_member = yes"), ask.index("te_sx_lay"))
+        history = "".join(path.read_text(encoding="utf-8-sig") for path in (MOD / "common" / "history").rglob("*.txt"))
+        self.assertNotIn("te_modern_start_union_asks", history)
+        events = (MOD / "events" / "te_modern_start_forces_events.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("te_modern_start_union_asks = yes", events.split("\nte_modern_start_forces.5 = {")[1])
+        setup = (MOD / "common" / "scripted_effects" / "te_modern_start_forces.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("trigger_event = { id = te_modern_start_forces.5 days = 5 }", setup)
+
+    def test_wrong_members_ask_is_reported(self):
+        rows = self.tool.build_map.read_table(self.tool.EMBARGO_TABLE)
+        for maker, target, value in (("GER", "RUS", "all but GBR"), ("GER", "RUS", "FRA"), ("GER", "PER", "all but"), ("GBR", "RUS", "all but")):
+            changed = [{**row, "members_ask": value} if (row["maker"], row["target"]) == (maker, target) else row for row in rows]
+            real = self.tool.build_map.read_table
+            with mock.patch.object(self.tool.build_map, "read_table", lambda path, real=real, changed=changed: changed if path == self.tool.EMBARGO_TABLE else real(path)):
+                self.assertTrue(self.tool.embargo_problems(), f"{maker} on {target}: {value}")
+
     def test_ai_keeps_each_embargo_without_a_cause(self):
         text = self.tool.EMBARGO_TRIGGER.read_text(encoding="utf-8-sig")
         kept = {}
