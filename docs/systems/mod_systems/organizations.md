@@ -110,7 +110,7 @@ is 12, and its names 1400; the next motion is 12, and the next code of motion 11
 
 Give it the next free number. `NewPurposeTest` lists the purposes and fails for each place that leaves one out:
 
-- **Script:** `te_io_tech_for_<k>`, `te_io_kind_open`, `te_io_shares_purpose`, `te_io_outdone`, `te_io_pick_open`; `te_io_power_<k>`,
+- **Script:** `te_io_tech_for_<k>`, `te_io_kind_open`, `te_io_btn_tech` (the Found button's line), `te_io_shares_purpose`, `te_io_outdone`, `te_io_pick_open`; `te_io_power_<k>`,
   `te_io_pk_<k>_now`, `te_io_pk_count`, `te_io_purposes`; `te_io_draft`, `te_io_pick_kind`, `te_io_ai_found`; its
   modifier's part in `te_io_refresh` and in `gen_nation_tab.py`; op 10 + k in `te_io_pick_sgui`.
 - **What it asks of a member:** a line in `te_io_price` (none: the seat is free, `te_io_seat_free`), a reason to join
