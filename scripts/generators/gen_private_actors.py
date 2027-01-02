@@ -1260,7 +1260,7 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
     for s in sectors:
         if not s.company.startswith("company_"):
             raise ValueError(f"{s.company}: organize_loc files the trust's modifier names by te_pa_*_company_")
-    igs = tuple(sorted(data.interest_groups or {}))
+    igs = tuple(sorted(set(data.interest_groups or {}) - set(cfg.IGS_LEFT_OUT)))
     for ig in igs:
         if not ig.startswith("ig_"):
             raise ValueError(f"{ig}: organize_loc files the patronage modifiers' names by {PATRONAGE_PREFIX}ig_")
