@@ -1,5 +1,7 @@
 # Election Rigging
 
+Part of the [mod systems reference](../mod_systems.md), which indexes every system.
+
 The mod changes one thing about vanilla's rigged elections: when the AI chooses to rig one. The override is `events/00_te_election_rigging_overrides.txt`, held to its rules by `test_election_rigging_override.py`.
 
 ## How a result is counted
