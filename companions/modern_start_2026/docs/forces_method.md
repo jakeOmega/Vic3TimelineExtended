@@ -155,8 +155,8 @@ The check `modern_start_supply_ships` in April and September says whether the po
   North Korea three quarters. The dates are the first two-stage tests. Each opens with less plutonium in store than a warhead takes.
 - **Former nuclear countries:** South Africa, Kazakhstan, Ukraine and Belarus count toward the nuclear taboo.
 
-The main mod's AI wants a few dozen warheads and would dismantle the rest. Six of its script values are therefore replaced: an AI
-country never cuts below its start arsenal, builds only what it wants, up to a twentieth of its start arsenal more a year and half as many again before 2036, the nine do not disarm before 2046, and other AI countries run no program before 2036.
+The main mod's AI wants a few dozen warheads and would dismantle the rest. Seven of its script values are therefore replaced: an AI
+country never cuts below its start arsenal, signs no arms limit below it before 2036 (in the long game to 2031 France, with 10, signed a limit of 8 with Britain in early 2026, while the real France announced more), builds only what it wants, up to a twentieth of its start arsenal more a year and half as many again before 2036, the nine do not disarm before 2046, and other AI countries run no program before 2036.
 Players are not held back.
 
 **How rarely the AI strikes first** is the main mod's rule since December 31, 2026, the same for every country: about 1% a year that
