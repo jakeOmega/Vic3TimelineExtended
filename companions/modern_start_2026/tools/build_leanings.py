@@ -7,8 +7,9 @@
     build_leanings.py review SAVE...  how far the game alone is from 2024 in each state, and what leaning would be left to fit.
                                       Changes nothing
 
-All three want saves of a game without leanings. "review --leanings SAVE..." takes ones from the first year of a game that had the
-table's, and takes those out first: good for a rough look only (docs/leanings_method.md).
+All three want saves of a game without leanings. "fit --leanings" and "review --leanings" take ones from the first year of a game that had
+the table's, and take those out first: good for a small correction or a rough look (docs/leanings_method.md). So fit --leanings once
+only on the same saves: the table it writes is no longer the one they were played with.
 """
 from __future__ import annotations
 
@@ -26,7 +27,8 @@ WEIGHTS = "common/interest_groups/zz_te_ig_attraction.txt"      # the main mod's
 EFFECTS = "common/scripted_effects/te_modern_start_leanings_table.txt"
 VARIABLE = "te_modern_start_leaning"
 LIMIT = 6               # No leaning is stronger, or weaker than one part in this
-# A save lists a pop's support by the groups' numbers, which follow the alphabet
+# A save lists a pop's support by the groups' numbers, their `index` in common/interest_groups, which for these eight is the
+# alphabet. The main mod's Service Workers are number 8 (seen in a save of March 2027), so support() leaves them out
 GROUPS = ("ig_armed_forces", "ig_devout", "ig_industrialists", "ig_intelligentsia", "ig_landowners", "ig_petty_bourgeoisie",
           "ig_rural_folk", "ig_trade_unions")
 DEMOCRATS = (3, 7)      # Their groups in data/parties.csv
@@ -160,10 +162,10 @@ def fitted(row: dict[str, str], games: list[Game], leanings: bool = False) -> fl
     return middle
 
 
-def fit(saves: list[str]) -> None:
+def fit(saves: list[str], leanings: bool = False) -> None:
     games, rows = [support(save) for save in saves], table()
     for row in rows:
-        row["leaning"] = f"{fitted(row, games):.2f}"
+        row["leaning"] = f"{fitted(row, games, leanings):.2f}"
     with TABLE.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, rows[0].keys(), lineterminator="\n")
         writer.writeheader()
@@ -205,8 +207,8 @@ def review(saves: list[str], leanings: bool = False) -> None:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) > 2 and argv[:2] == ["review", "--leanings"]:
-        review(argv[2:], leanings=True)
+    if len(argv) > 2 and argv[0] in ("fit", "review") and argv[1] == "--leanings":
+        {"fit": fit, "review": review}[argv[0]](argv[2:], leanings=True)
         return 0
     if len(argv) > 1 and argv[0] in ("fit", "show", "review") and not argv[1].startswith("--"):
         {"fit": fit, "show": show, "review": review}[argv[0]](argv[1:])
