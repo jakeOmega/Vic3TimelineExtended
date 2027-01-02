@@ -24,6 +24,7 @@ te_sw_party_people = {
 
 # Party scope, scope:te_sw_joiner the group. Which party it would rather join, by its leader: a radical the Radicals, a
 # reformer the Liberals, anyone else the Socialists. The two others follow, so that it always finds one.
+# The party it asked last without getting in (te_sw_party_asked, on the country) comes after the others.
 te_sw_party_fit = {
 	value = 1
 	if = {
@@ -43,5 +44,35 @@ te_sw_party_fit = {
 			scope:te_sw_joiner = { leader ?= { has_ideology = ideology:ideology_radical } }
 		}
 		add = 3
+	}
+	if = {
+		limit = {
+			is_party_type = socialist_party
+			scope:te_sw_joiner.owner = {
+				has_variable = te_sw_party_asked
+				var:te_sw_party_asked = 1
+			}
+		}
+		subtract = 5
+	}
+	if = {
+		limit = {
+			is_party_type = liberal_party
+			scope:te_sw_joiner.owner = {
+				has_variable = te_sw_party_asked
+				var:te_sw_party_asked = 2
+			}
+		}
+		subtract = 5
+	}
+	if = {
+		limit = {
+			is_party_type = radical_party
+			scope:te_sw_joiner.owner = {
+				has_variable = te_sw_party_asked
+				var:te_sw_party_asked = 3
+			}
+		}
+		subtract = 5
 	}
 }

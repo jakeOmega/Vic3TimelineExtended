@@ -1,5 +1,0 @@
-# ROOT: the played country. Germany, France and Poland vote in two months, so their campaigns open at once.
-debug_log = "QA ran: sw_vote"
-c:GER ?= { call_election = { months = 2 } }
-c:FRA ?= { call_election = { months = 2 } }
-c:POL ?= { call_election = { months = 2 } }

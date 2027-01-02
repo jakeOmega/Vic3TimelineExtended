@@ -50,8 +50,9 @@ te_service_workers_check = {
 				remove_global_variable = te_sw_checked_off
 			}
 			every_country = {
-				limit = { ig:ig_te_service_workers ?= { has_party = no } }
+				limit = { any_interest_group = { is_interest_group_type = ig_te_service_workers } }
 				te_service_workers_join_party = yes
+				te_service_workers_follow_party = yes
 			}
 			# A group that joins in this pulse is read in a later one. Until some country has people enough there is nothing to say.
 			if = {

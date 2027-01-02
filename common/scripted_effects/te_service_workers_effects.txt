@@ -1,39 +1,70 @@
 ﻿# Service Workers (docs/systems/mod_systems/service_workers.md).
 
-# Country scope, monthly with the rule on (te_service_workers_monthly). The engine lets groups choose a party only as a
+# Country scope, monthly with the rule on (te_service_workers_check). The engine lets groups choose a party only as a
 # campaign opens, and a group without one gets no votes, which keeps its clout and so its pull on every party low: in the
 # first test (2026-12-07) 3.6 million Germans backed the group and it had 0.5% of the clout. So a group with no party and
 # people enough for one joins the party that suits it best now. At the next campaign the engine judges it like any other.
+#
+# The engine doesn't always join at once: in the second test (to 2027-03-23) 11 countries of 27 only queued it (party_to_join
+# in the save, no party), and asking again each month never finished one. Script can't see the queue, so it asks once and
+# waits three months, then asks the next best party (te_sw_party_fit marks down the last one asked).
 te_service_workers_join_party = {
 	if = {
 		limit = {
 			te_service_workers_can_have_party = yes
 			ig:ig_te_service_workers ?= { has_party = no }
 		}
-		ig:ig_te_service_workers = { save_scope_as = te_sw_joiner }
-		ordered_active_party = {
-			limit = { te_service_workers_party = yes }
-			order_by = te_sw_party_fit
-			position = 0
-			check_range_bounds = no
-			add_ig_to_party = scope:te_sw_joiner
-			# A party governs whole
+		if = {
+			limit = { has_variable = te_sw_party_wait }
+			debug_log = "TE_SERVICE_WORKERS [THIS.GetCountry.GetTagName] waits for the party it asked"
+		}
+		else = {
+			ig:ig_te_service_workers = { save_scope_as = te_sw_joiner }
+			ordered_active_party = {
+				limit = { te_service_workers_party = yes }
+				order_by = te_sw_party_fit
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_sw_asked
+				add_ig_to_party = scope:te_sw_joiner
+			}
+			# Gone a little before the third pulse from now
+			set_variable = { name = te_sw_party_wait days = 80 }
 			if = {
-				limit = {
+				limit = { scope:te_sw_asked ?= { is_party_type = socialist_party } }
+				set_variable = { name = te_sw_party_asked value = 1 }
+				debug_log = "TE_SERVICE_WORKERS [THIS.GetCountry.GetTagName] asks the socialist_party"
+			}
+			else_if = {
+				limit = { scope:te_sw_asked ?= { is_party_type = liberal_party } }
+				set_variable = { name = te_sw_party_asked value = 2 }
+				debug_log = "TE_SERVICE_WORKERS [THIS.GetCountry.GetTagName] asks the liberal_party"
+			}
+			else = {
+				set_variable = { name = te_sw_party_asked value = 3 }
+				debug_log = "TE_SERVICE_WORKERS [THIS.GetCountry.GetTagName] asks the radical_party"
+			}
+		}
+	}
+}
+
+# Country scope, monthly, after the join. A party governs whole: a group that is in a governing party, and not merely waiting
+# for it, enters the government with it. In the second test the group was let in while it waited, and governed without a party.
+te_service_workers_follow_party = {
+	ig:ig_te_service_workers ?= {
+		if = {
+			limit = {
+				is_in_government = no
+				party ?= {
 					any_member = {
 						is_in_government = yes
 						NOT = { is_interest_group_type = ig_te_service_workers }
 					}
 				}
-				scope:te_sw_joiner = {
-					if = {
-						limit = { is_in_government = no }
-						add_ruling_interest_group = yes
-					}
-				}
 			}
+			add_ruling_interest_group = yes
+			debug_log = "TE_SERVICE_WORKERS [THIS.GetInterestGroup.GetCountry.GetTagName] enters the government with its party"
 		}
-		debug_log = "TE_SERVICE_WORKERS [THIS.GetCountry.GetTagName] joins a party"
 	}
 }
 
