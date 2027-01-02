@@ -160,16 +160,6 @@ te_bc_sphere_calc = {
 		}
 	}
 }
-# Regions it holds land in
-te_bc_regions_calc = {
-	value = 0
-	every_state_region_in_subsaharan_africa = {
-		limit = {
-			any_scope_state = { te_bc_of = { POWER = scope:te_bc_c } }
-		}
-		add = 1
-	}
-}
 # 0 to 100: the average of its shares of land, people, buildings and standing
 te_bc_hold_calc = {
 	value = 0
@@ -451,14 +441,12 @@ te_bc_sign_share = {
 	}
 	multiply = 100
 }
-# Scope: country, scope:te_bc_c the same. Provinces it or its subjects hold
-te_bc_all_calc = {
+# Scope: state region, scope:te_bc_c: the provinces it or its subjects hold there
+te_bc_reach_calc = {
 	value = 0
-	every_state_region_in_subsaharan_africa = {
-		every_scope_state = {
-			limit = { te_bc_of = { POWER = scope:te_bc_c } }
-			add = num_provinces
-		}
+	every_scope_state = {
+		limit = { te_bc_of = { POWER = scope:te_bc_c } }
+		add = num_provinces
 	}
 }
 # A reserved region is kept for this many months

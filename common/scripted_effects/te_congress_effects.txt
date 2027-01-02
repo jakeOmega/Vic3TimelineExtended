@@ -368,9 +368,10 @@ te_bc_call = {
 		limit = { te_bc_invited = yes }
 		save_scope_as = te_bc_c
 		add_to_global_variable_list = { name = te_cong_seats target = this }
+		set_variable = { name = te_bc_all value = 0 }
 		if = {
 			limit = { te_bc_in_regions = { COUNT = 1 } }
-			set_variable = { name = te_cong_stake value = te_bc_regions_calc }
+			te_bc_read_reach = yes
 		}
 	}
 	te_cong_open = yes
@@ -380,7 +381,6 @@ te_bc_call = {
 		save_scope_as = te_bc_c
 		set_variable = { name = te_cong_claims value = te_bc_claims_calc }
 		set_variable = { name = te_cong_claims_all value = var:te_cong_claims }
-		set_variable = { name = te_bc_all value = te_bc_all_calc }
 		change_global_variable = { name = te_bc_all_sum add = var:te_bc_all }
 	}
 	set_global_variable = { name = te_bc_n_regions value = 0 }
@@ -410,6 +410,23 @@ te_bc_call = {
 		debug_log = "TE_BC: nobody to host, or too few matters. Nothing is called"
 		te_bc_clear = yes
 		set_global_variable = { name = te_bc_rest value = yes days = 730 }
+	}
+}
+
+# Scope: country, scope:te_bc_c this same country. The regions it holds land in (its
+# stake) and the land it holds. An effect, because a script value can't walk Africa's
+# regions: there the iterator gives nothing and says nothing (test game, 2027-01-02).
+te_bc_read_reach = {
+	set_variable = { name = te_cong_stake value = 0 }
+	every_state_region_in_subsaharan_africa = {
+		limit = {
+			any_scope_state = { te_bc_of = { POWER = scope:te_bc_c } }
+		}
+		save_scope_as = te_bc_r
+		scope:te_bc_c = {
+			change_variable = { name = te_cong_stake add = 1 }
+			change_variable = { name = te_bc_all add = scope:te_bc_r.te_bc_reach_calc }
+		}
 	}
 }
 
@@ -467,6 +484,7 @@ te_bc_check_read = {
 				global_var:te_bc_n_regions > 0
 				global_var:te_bc_n_links > 0
 				global_var:te_cong_navy_top > 0
+				global_var:te_bc_all_sum > 0
 			}
 			debug_log = "TE_SELF_CHECK OK berlin_draft regions=[THIS.ScriptValue('te_bc_log_g_regions')|0] links=[THIS.ScriptValue('te_bc_log_g_links')|0] navy=[THIS.ScriptValue('te_bc_log_g_navy')|0] matters=[THIS.ScriptValue('te_bc_log_g_matters')|0]"
 		}
