@@ -17,7 +17,8 @@ What is in it:
   country is recognized.
 - **Research under way:** `data/research.csv`, 30 head starts of twelve countries, most on technologies they lead in, such as AI Agents
   for the United States ([docs/research_method.md](docs/research_method.md)).
-- **Leaders:** `data/leaders/`, the 369 people who were head of state, head of government or heir that day, by one written rule
+- **Leaders:** `data/leaders/`, the 369 people who were head of state, head of government or heir that day, and 130 who lead the
+  interest groups of 29 countries, by one written rule
   ([docs/leaders_method.md](docs/leaders_method.md)). No event says or does anything in their name.
 - **Commanders and luminaries:** the head of the armed forces of 174 countries (`data/leaders/`), and 81 scientists, artists, stars
   and astronauts (`data/luminaries.csv`, written by `tools/build_luminaries.py`), by the rules in the same file.
