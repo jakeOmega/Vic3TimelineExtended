@@ -161,6 +161,32 @@ class TestReach(unittest.TestCase):
             self.assertRegex(EFFECTS["te_bc_read_reach"], r"change_variable = \{ name = %s add" % name)
 
 
+class TestAfterTheAct(unittest.TestCase):
+    """The owner's rules of 2027-01-02, after the first test game."""
+
+    def test_it_waits_for_malaria_prevention(self):
+        self.assertRegex(TRIGGERS["te_bc_ripe"],
+                         r"has_technology_researched = malaria_prevention\s+te_cong_sovereign = yes\s+te_bc_colonizes = yes")
+
+    def test_only_the_two_colonial_laws_give_claims(self):
+        self.assertEqual(re.findall(r"law_type:(\w+)", TRIGGERS["te_bc_colonizes"]),
+                         ["law_colonial_resettlement", "law_colonial_exploitation"])
+        self.assertIn("te_bc_colonizes = yes", TRIGGERS["te_bc_can_object"])
+
+    def test_an_unsettled_region_lapses_early(self):
+        self.assertIn("te_bc_unsettled = yes", EFFECTS["te_bc_after_month"])
+        months = {name: int(re.search(r"^%s = (\d+)" % name, VALUES_TEXT, re.M).group(1))
+                  for name in ("te_bc_settle_months", "te_bc_reserve_months")}
+        self.assertEqual(months, {"te_bc_settle_months": 36, "te_bc_reserve_months": 120})
+
+    def test_the_text_gives_the_speed(self):
+        speed = float(re.search(r"state_colony_growth_speed_mult = ([\d.]+)", MODIFIERS["te_bc_reserved_modifier"]).group(1))
+        self.assertIn("#P %d%%#!" % (speed * 100), _read("localization", "english", "te_miscellaneous_l_english.yml"))
+
+    def test_the_ten_years_outlast_lapsed_regions(self):
+        self.assertRegex(EFFECTS["te_bc_after_month"], r"NOT = \{ has_global_variable = te_bc_left \}")
+
+
 class TestWiring(unittest.TestCase):
     def test_every_event_is_fired_and_every_notice_posted(self):
         for name in EVENTS:

@@ -1380,8 +1380,22 @@ te_bc_enact = {
 				te_bc_reserve = yes
 			}
 			else = { te_bc_enact_corner = yes }
+			scope:te_bc_r = { set_variable = { name = te_bc_holder value = scope:te_bc_out } }
 		}
+		# Left split, or waiting for a neutral
+		else = { scope:te_bc_r = { remove_variable = te_bc_holder } }
 	}
+	# Every region that is now one signatory's: its colonies there grow faster for ten years
+	set_global_variable = { name = te_bc_left value = te_bc_reserve_months }
+	every_state_region_in_subsaharan_africa = {
+		limit = { has_variable = te_bc_holder }
+		if = {
+			limit = { var:te_bc_holder ?= { te_cong_seated = yes } }
+			set_variable = { name = te_bc_holder_id value = var:te_bc_holder.var:te_cong_id }
+		}
+		else = { remove_variable = te_bc_holder }
+	}
+	te_bc_speed_all = yes
 	global_var:te_cong_host ?= {
 		add_modifier = { name = te_bc_host_modifier days = 3650 }
 	}
@@ -1519,11 +1533,14 @@ te_bc_enact_corner = {
 }
 
 # Scope: matter, scope:te_bc_r, scope:te_bc_out and scope:te_bc_to. Theirs alone to
-# colonize for ten years.
+# colonize for ten years, if they hold land there within three.
 te_bc_reserve = {
 	set_variable = { name = te_bc_m_left value = te_bc_reserve_months }
 	set_variable = { name = te_bc_m_holder_id value = scope:te_bc_out.var:te_cong_id }
 	scope:te_bc_r = {
+		# For a neutral's, which comes after the rest is done
+		set_variable = { name = te_bc_holder value = scope:te_bc_out }
+		set_variable = { name = te_bc_holder_id value = scope:te_bc_out.var:te_cong_id }
 		every_in_global_list = {
 			variable = te_cong_seats
 			limit = { NOT = { this = scope:te_bc_out } }
@@ -1544,21 +1561,51 @@ te_bc_reserve = {
 		debug_log = "TE_BC:     for [THIS.GetCountry.GetTagName]"
 		add_involvement = { strategic_region = scope:te_bc_sr value = te_bc_involvement }
 	}
-	te_bc_speed = yes
+	te_bc_read_land = yes
+	scope:te_bc_r = { te_bc_speed = yes }
 }
 
-# Scope: matter, reserved. Colonies there grow faster, those begun since last month too.
-te_bc_speed = {
+# Scope: matter, reserved. How much of it its holder has, for the window.
+te_bc_read_land = {
 	var:te_cong_out = { save_scope_as = te_bc_out }
 	var:te_bc_m_r = { save_scope_as = te_bc_r }
 	set_variable = { name = te_bc_m_land value = te_bc_held_land_calc }
-	var:te_bc_m_r = {
-		every_scope_state = {
-			limit = {
-				te_bc_of = { POWER = scope:te_bc_out }
-				NOT = { has_modifier = te_bc_reserved_modifier }
+}
+
+# Scope: state region, scope:te_bc_out its holder. Colonies there grow faster, those begun
+# since last month too.
+te_bc_speed = {
+	every_scope_state = {
+		limit = {
+			is_under_colonization = yes
+			te_bc_of = { POWER = scope:te_bc_out }
+			NOT = { has_modifier = te_bc_reserved_modifier }
+		}
+		add_modifier = { name = te_bc_reserved_modifier }
+	}
+}
+
+# Scope: none. Every region the act left in one power's hands. A revolution's winner has
+# its loser's number.
+te_bc_speed_all = {
+	every_state_region_in_subsaharan_africa = {
+		limit = { has_variable = te_bc_holder_id }
+		save_scope_as = te_bc_r
+		if = {
+			limit = { NOT = { var:te_bc_holder ?= { is_country_alive = yes } } }
+			random_country = {
+				limit = {
+					is_country_alive = yes
+					var:te_cong_id ?= scope:te_bc_r.var:te_bc_holder_id
+				}
+				save_scope_as = te_bc_k
+				scope:te_bc_r = { set_variable = { name = te_bc_holder value = scope:te_bc_k } }
 			}
-			add_modifier = { name = te_bc_reserved_modifier }
+		}
+		if = {
+			limit = { var:te_bc_holder ?= { is_country_alive = yes } }
+			var:te_bc_holder = { save_scope_as = te_bc_out }
+			te_bc_speed = yes
 		}
 	}
 }
@@ -1750,13 +1797,23 @@ te_bc_after_month = {
 				OR = {
 					var:te_bc_m_left <= 0
 					NOT = { var:te_cong_out ?= { is_country_alive = yes } }
+					te_bc_unsettled = yes
 				}
 			}
 			te_bc_release = yes
 		}
-		else = { te_bc_speed = yes }
+		else = { te_bc_read_land = yes }
 	}
 	te_bc_drop_done = yes
+	if = {
+		limit = { has_global_variable = te_bc_left }
+		change_global_variable = { name = te_bc_left add = -1 }
+		if = {
+			limit = { global_var:te_bc_left > 0 }
+			te_bc_speed_all = yes
+		}
+		else = { remove_global_variable = te_bc_left }
+	}
 	every_country = {
 		limit = {
 			is_player = yes
@@ -1766,6 +1823,7 @@ te_bc_after_month = {
 	}
 	if = {
 		limit = {
+			NOT = { has_global_variable = te_bc_left }
 			NOT = {
 				any_in_global_list = {
 					variable = te_cong_table
@@ -1810,10 +1868,13 @@ te_bc_find_heir = {
 	}
 }
 
-# Scope: matter, its time up. Without land there the claim goes, and anyone may colonize.
+# Scope: matter, its time up, or its holder without land there after three years. Without
+# land the claim goes, and anyone may colonize.
 te_bc_release = {
 	remove_variable = te_bc_m_left
 	var:te_bc_m_r = {
+		remove_variable = te_bc_holder
+		remove_variable = te_bc_holder_id
 		every_scope_state = {
 			limit = { has_modifier = te_bc_reserved_modifier }
 			remove_modifier = te_bc_reserved_modifier
@@ -1823,15 +1884,15 @@ te_bc_release = {
 		limit = { var:te_cong_out ?= { is_country_alive = yes } }
 		var:te_cong_out = { save_scope_as = te_bc_out }
 		if = {
-			limit = {
-				NOT = {
-					var:te_bc_m_r = {
-						any_scope_state = { te_bc_of = { POWER = scope:te_bc_out } }
-					}
-				}
-			}
+			limit = { te_bc_no_land = yes }
 			var:te_bc_m_r = { remove_claim = scope:te_bc_out }
-			var:te_bc_m_st = { save_scope_as = te_bc_lapsed_state }
+			var:te_bc_m_st = {
+				save_scope_as = te_bc_lapsed_state
+				debug_log = "TE_BC: lapsed [THIS.GetState.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			scope:te_bc_out = {
+				debug_log = "TE_BC:     held for [THIS.GetCountry.GetTagName]"
+			}
 			scope:te_bc_out = { post_notification = te_bc_region_lapsed }
 		}
 	}
@@ -1948,6 +2009,7 @@ te_bc_clear = {
 	}
 	every_state_region_in_subsaharan_africa = {
 		remove_variable = te_bc_holder
+		remove_variable = te_bc_holder_id
 		remove_variable = te_bc_foot
 		clear_variable_list = te_bc_neighbors
 		every_scope_state = {
@@ -1958,6 +2020,7 @@ te_bc_clear = {
 	clear_global_variable_list = te_cong_seats
 	clear_global_variable_list = te_cong_sides
 	remove_global_variable = te_bc_all_sum
+	remove_global_variable = te_bc_left
 	remove_global_variable = te_bc_n_links
 	remove_global_variable = te_bc_n_matters
 	remove_global_variable = te_bc_n_open

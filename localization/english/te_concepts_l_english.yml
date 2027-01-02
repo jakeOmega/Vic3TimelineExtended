@@ -3890,7 +3890,7 @@
  te_bc_press:0 "Press: 1 Claim"
  te_bc_pressed:0 "Pressed"
  te_bc_region:0 "[ScriptContainer.MakeScope.Var('te_bc_m_st').GetState.GetStateRegion.GetName]"
- te_bc_reserved_modifier_desc:0 "No other power may colonize this region until the reservation ends."
+ te_bc_reserved_modifier_desc:0 "The powers have left this region to one of them. Its colonies here grow much faster for ten years after the signing."
  te_bc_sign:0 "Sign"
  te_bc_stake:0 "Stake: 1 Claim"
  te_bc_staked:0 "Staked"

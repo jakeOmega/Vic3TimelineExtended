@@ -118,12 +118,12 @@ te_bc_stateless = {
 
 # ---- the agenda for Africa ----------------------------------------------------
 
-# Scope: country. It may colonize, so it can stake a region.
+# Scope: country. Its law is for colonies overseas, so it has claims and may object. Any
+# other power with land in Africa sits only to settle what it holds (owner, 2027-01-02).
 te_bc_colonizes = {
 	OR = {
 		has_law_or_variant = law_type:law_colonial_resettlement
 		has_law_or_variant = law_type:law_colonial_exploitation
-		has_law_or_variant = law_type:law_colonial_slavery
 	}
 	institution_investment_level = { institution = institution_colonial_affairs value >= 1 }
 }
@@ -150,15 +150,17 @@ te_bc_invited = {
 }
 
 # Scope: none. Is it time? No date: half the regions have a foothold, two powers hold
-# land in three or more, and one of them knows Civilizing Mission.
+# land in three or more, and one that colonizes knows Malaria Prevention, since without
+# it nobody could settle what the act gives them (owner, 2027-01-02).
 te_bc_ripe = {
 	NOT = { has_global_variable = te_bc_held }
 	NOT = { has_global_variable = te_bc_rest }
 	NOT = { has_global_variable = te_cong_phase }
 	NOT = { has_global_variable = un_founded }
 	any_country = {
-		has_technology_researched = civilizing_mission
+		has_technology_researched = malaria_prevention
 		te_cong_sovereign = yes
+		te_bc_colonizes = yes
 		te_bc_in_regions = { COUNT = 3 }
 	}
 	any_country = {
@@ -305,6 +307,10 @@ te_bc_can_object = {
 	te_bc_at_table = yes
 	save_temporary_scope_as = te_bc_c
 	custom_tooltip = {
+		text = te_bc_object_law_tt
+		te_bc_colonizes = yes
+	}
+	custom_tooltip = {
 		text = te_bc_object_winner_tt
 		scope:te_bc_m = {
 			var:te_bc_m_k = 2
@@ -373,6 +379,24 @@ te_bc_ai_minds = {
 			}
 		}
 	}
+}
+
+# ---- after the signing. Scope: matter, reserved ----------------------------------
+te_bc_no_land = {
+	var:te_cong_out = { save_temporary_scope_as = te_bc_f }
+	NOT = {
+		var:te_bc_m_r = {
+			any_scope_state = { te_bc_of = { POWER = scope:te_bc_f } }
+		}
+	}
+}
+# Its holder has had three years and holds nothing there
+te_bc_unsettled = {
+	var:te_bc_m_left <= {
+		value = te_bc_reserve_months
+		subtract = te_bc_settle_months
+	}
+	te_bc_no_land = yes
 }
 
 # ---- for the events. Scope: country -------------------------------------------
