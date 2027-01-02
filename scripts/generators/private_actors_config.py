@@ -2552,6 +2552,11 @@ NEUTRAL_IDEOLOGIES = {
     "ideology_child": "A child holds no executive post.",
 }
 
+# Interest groups the firms don't deal with. Service Workers is a trial, off by default (docs/systems/mod_systems/
+# service_workers.md). A save holds a group's number, its place in the sorted list, so if firms are ever to know this one
+# it has to be numbered after the other eight, not sorted in before the Trade Unions.
+IGS_LEFT_OUT: tuple = ("ig_te_service_workers",)
+
 # ---------------------------------------------------------------------------
 # Standing's political climate (second pass § 6.7; the owner's, 2026-11-29)
 # ---------------------------------------------------------------------------

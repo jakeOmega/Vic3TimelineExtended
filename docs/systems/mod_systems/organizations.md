@@ -46,7 +46,7 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
 - **One purpose or several** (the owner, 2026-12-28). `te_io_k` is the first, which names it, and `te_io_k_1` to `te_io_k_4` mark
   the rest: ask `te_io_does = { K = n }`, never `te_io_k`. Each gives its own bonus at its own strength and adds its price; one
   strength serves all. About 30% of the AI's pacts and markets are a council too.
-- **Strength** (`te_io_strength`, 0.5 to 3) comes from the rules (below); a bonus is `te_io_power_1` to `te_io_power_4`. Trade and standards multiply it by share / (share + 0.1) of world GDP,
+- **Strength** (`te_io_strength`, 0.5 to 3.62) comes from the rules (below); a bonus is `te_io_power_1` to `te_io_power_4`. Trade and standards multiply it by share / (share + 0.1) of world GDP,
   consultation by members / (members + 6).
 - **Only the best organization of each purpose counts** (`te_io_refresh`), so a second one adds a price and
   duties, and a bonus only where it is the better one.
@@ -154,7 +154,10 @@ gets the defaults (`te_io_rules_fill`).
 | 18 Canal tolls | The owner decides (**an older canal**), **members pass free**, nobody pays. The same |
 
 **Strength is the sum of the rules** (the owner, 2026-12-28; `te_io_strength_raw`). The charter and its three levels are gone. The usual
-rules make 100%, and the sum is held between 50% and 300%:
+rules make 100%. The sum counts in full up to 200% and never below 50%. Past 200% each further rule adds less than the one before
+(the owner, 2027-01-02, in place of a cutoff at 300%): 5 - 9 / (1 + sum), so a sum of 250% gives 243%, 300% gives 275%, 350% gives 300%
+and 550%, every rule at its strictest, 362%. The founding page and the organization's hover show both figures (`te_io_show_sum`,
+`te_io_show_strength`), and a motion's gain is the change in the second:
 
 | Rule | Takes away | Adds |
 |---|---|---|
@@ -604,7 +607,7 @@ scroll apart. Each of the page's three lists opens on its first rows (12, 12 and
 (`te_io_more_sgui`). The script makes the rest only while it is on: a row weighs its country against every member, so all
 of a council of 99 is about 10,000 readings of relations.
 The founding page lists every willing country, each asked unless the player leaves it out (`te_io_invite_sgui`; kept in
-`te_io_dx` until another purpose or circle is picked), then up to eighteen that it is for but that wouldn't come, whose hover
+`te_io_dx` until another purpose or circle is picked; Invite All empties that list and Invite None puts every country on it, `te_io_invite_all_sgui`), then up to eighteen that it is for but that wouldn't come, whose hover
 says why (`te_io_draft_choose`). AI founders ask everyone willing.
 A page is the one item of a list on the player (`te_io_view`, `te_io_dl`), because a container becomes a data context only
 as a list's item. Its rows are containers drawn again by `te_io_show` each month and after each press. The members that an embargo stands between the player and are listed under the buttons (`te_io_embargoes`). Notices and events

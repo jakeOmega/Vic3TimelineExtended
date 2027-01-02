@@ -4397,7 +4397,6 @@ te_io_ev_set = {
 	te_io_ev_copy = { N = mr }
 	te_io_ev_copy = { N = mv }
 	te_io_ev_copy = { N = ms }
-	te_io_ev_copy = { N = lg }
 	te_io_ev_copy = { N = lg_f }
 	te_io_ev_copy = { N = rck }
 	te_io_ev_copy = { N = ch }

@@ -429,12 +429,7 @@ nd_crisis_classify_dispute = {
 				limit = {
 					has_type = nuclear_guarantee
 					source_country = scope:nd_issuer
-					target_country = {
-						OR = {
-							has_war_with = scope:nd_target
-							is_diplomatic_play_enemy_of = scope:nd_target
-						}
-					}
+					target_country = { nd_beneficiary_threatened_by = { TARGET = scope:nd_target } }
 				}
 				target_country = { save_scope_as = nd_crisis_ben }
 			}
@@ -581,7 +576,10 @@ nd_crisis_ai_review = {
 
 # scope:nd_issuer and scope:nd_target saved. Every armed guarantor of the
 # target other than the issuer is asked (nuclear_crisis.20), under the same
-# scope names nd_record_nuclear_use uses for a strike.
+# scope names nd_record_nuclear_use uses for a strike. A treaty or the umbrella
+# doesn't cover a quarrel with the issuer the target chose
+# (nd_chose_quarrel_with), so such a guarantor is asked only as a
+# co-belligerent.
 nd_crisis_notify_guarantors = {
 	scope:nd_issuer = { save_scope_as = nd_guarantee_attacker }
 	scope:nd_target = { save_scope_as = nd_guarantee_beneficiary }
@@ -595,6 +593,7 @@ nd_crisis_notify_guarantors = {
 						NOT = { this = scope:nd_issuer }
 						nd_believed_armed = yes
 					}
+					scope:nd_target = { NOT = { nd_chose_quarrel_with = { ENEMY = scope:nd_issuer } } }
 				}
 				source_country = {
 					save_scope_as = nd_guarantor
@@ -611,6 +610,7 @@ nd_crisis_notify_guarantors = {
 			limit = {
 				nd_under_an_umbrella = yes
 				overlord = { NOT = { this = scope:nd_issuer } }
+				NOT = { nd_chose_quarrel_with = { ENEMY = scope:nd_issuer } }
 			}
 			overlord = { save_scope_as = nd_umb_guarantor }
 			if = {
@@ -633,8 +633,13 @@ nd_crisis_notify_guarantors = {
 					has_war_with = scope:nd_issuer
 					NOT = { this = scope:nd_issuer }
 					save_temporary_scope_as = nd_cb_guarantor
-					NOT = { scope:nd_target = { nd_is_guaranteed_by_treaty = { GUARANTOR = scope:nd_cb_guarantor } } }
-					NOT = { scope:nd_target = { nd_under_umbrella_of = { OVERLORD = scope:nd_cb_guarantor } } }
+					OR = {
+						scope:nd_target = { nd_chose_quarrel_with = { ENEMY = scope:nd_issuer } }
+						AND = {
+							NOT = { scope:nd_target = { nd_is_guaranteed_by_treaty = { GUARANTOR = scope:nd_cb_guarantor } } }
+							NOT = { scope:nd_target = { nd_under_umbrella_of = { OVERLORD = scope:nd_cb_guarantor } } }
+						}
+					}
 				}
 				save_scope_as = nd_guarantor
 				set_variable = { name = nd_guarantee_context value = 1 }
@@ -1339,6 +1344,7 @@ nd_crisis_revalidate_dispute = {
 								has_war_with = scope:nd_target
 								is_diplomatic_play_enemy_of = scope:nd_target
 							}
+							NOT = { nd_chose_quarrel_with = { ENEMY = scope:nd_target } }
 						}
 					}
 				}

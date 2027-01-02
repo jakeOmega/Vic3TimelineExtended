@@ -7160,13 +7160,16 @@ covert_ideological_subversion_resist = {
 # movement fields reach every political movement from the country, as vanilla's
 # home-affairs institution modifiers do. Until 2026-09-25 they were split
 # across two more modifiers, one on the country (+0.05 each) and one on every
-# movement (+0.15 each); these values are that sum.
+# movement (+0.15 each). Weakened 2027-01-02 (owner): the strongest operation
+# (fully operational, priority 3: x4) now adds 20 points of activism, where it
+# added 80, and could start a civil war from a movement few people backed.
+# Backing one cause hard is Fund a Foreign Organization's work.
 covert_destabilization_resist = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_support_separatism_resistance_mult = -0.15
-	country_colonial_stability_drift_add = -0.35
-	political_movement_radicalism_add = 0.20
-	political_movement_pop_attraction_mult = 0.20
+	country_support_separatism_resistance_mult = -0.10
+	country_colonial_stability_drift_add = -0.20
+	political_movement_radicalism_add = 0.05
+	political_movement_pop_attraction_mult = 0.05
 }
 
 # Applied to TARGET when industrial espionage operation is detected against them.

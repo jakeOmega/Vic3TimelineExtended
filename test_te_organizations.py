@@ -627,7 +627,7 @@ class NamesTest(unittest.TestCase):
 
     def test_a_notice_is_told_every_part(self):
         told = set(re.findall(r"te_io_ev_copy = \{ N = (\w+) \}", block(EFFECTS, "te_io_ev_set")))
-        self.assertEqual(told, {"np", "nb", "nl", "ns", "nu", "mr", "mv", "ms", "lg", "lg_f", "rck", "ch", "vt"})
+        self.assertEqual(told, {"np", "nb", "nl", "ns", "nu", "mr", "mv", "ms", "lg_f", "rck", "ch", "vt"})
 
     def test_a_text_that_stays_open_reads_the_same_names(self):
         """te_io_told_*: te_io_ev_*'s rows, read from the organization in the country's te_io_told."""
@@ -867,6 +867,25 @@ class StrengthTest(unittest.TestCase):
                 self.assertEqual(int(said.group(2)) * (1 if said.group(1) == "Adds" else -1) if said else 0, STRENGTH.get((n, i), 0), (n, i))
         gain = block(EFFECTS, "te_io_rule_gain")
         self.assertEqual({int(n) for n in re.findall(r"N = (\d+)", gain)}, {n for n, _ in STRENGTH} | {16})  # 16 says whether 15 pays for it
+
+    def test_past_two_hundred_each_rule_adds_less(self):
+        """No cutoff (the owner, 2027-01-02): the sum counts in full to 200%, then by less and less."""
+        bodies = [" ".join(block(VALUES, name).split()) for name in ("te_io_strength", "te_io_strength_next")]
+        self.assertEqual(bodies[1].replace("te_io_strength_next_raw", "te_io_strength_raw"), bodies[0])  # a motion's gain by the same curve
+        self.assertNotIn("max", bodies[0])
+        low, knee, top, over, add = map(float, re.search(
+            r"min = ([\d.]+) if = \{ limit = \{ te_io_strength_raw > ([\d.]+) \} value = ([\d.]+) subtract = \{ value = ([\d.]+) "
+            r"divide = \{ value = te_io_strength_raw add = ([\d.]+) \}", bodies[0]).groups())
+
+        def strength(total):
+            return round(100 * (top - over / (total / 100 + add))) if total > 100 * knee else max(total, 100 * low)
+
+        self.assertEqual([strength(x) for x in (0, 50, 100, 200, 250, 300, 350, 550)], [50, 50, 100, 200, 243, 275, 300, 362])
+        steps = [strength(x + 25) - strength(x) for x in range(200, 550, 25)]
+        self.assertEqual(steps, sorted(steps, reverse=True))
+        self.assertGreater(steps[-1], 0)
+        self.assertIn("te_io_show_strength", LOC["te_io_fact_strength_v"])
+        self.assertIn('text = "te_io_draft_strength"', GUI)
 
     def test_the_usual_rules_are_a_hundred(self):
         usual = {int(n): int(d) for n, d in re.findall(r"N = (\d+) D = (\d)", block(EFFECTS, "te_io_rules_usual"))}
@@ -1539,6 +1558,12 @@ class FoundingTest(unittest.TestCase):
             self.assertNotIn("te_io_wx", block(VALUES, name))
         for name in ("te_io_found_sgui", "te_io_pick_sgui"):
             self.assertIn("clear_variable_list = te_io_dx", block(SGUIS, name), name)
+
+    def test_invite_all_and_none(self):
+        """Jake, 2027-01-02. None writes down every country: were it the willing alone, those put off by them would say yes instead."""
+        self.assertEqual(set(re.findall(r"AddScope\( 'te_io_all', MakeScopeValue\( '\(CFixedPoint\)(\d)'", GUI)), {"1", "2"})
+        press = " ".join(block(SGUIS, "te_io_invite_all_sgui").split("effect =")[1].split())
+        self.assertRegex(press, r"clear_variable_list = te_io_dx .*limit = \{ scope:te_io_all = 2 \} every_country = \{ limit = \{ is_player = no \} .*te_io_draft_show = yes")
 
     def test_nobody_sits_down_where_it_would_want_out(self):
         """Others may have joined the draft since it was asked, and an AI member leaves below 0."""

@@ -1,0 +1,21 @@
+# Every group of Germany, France and Poland: clout, people and whether it has a party. The Service Workers' own party is in the
+# monthly TE_SERVICE_WORKERS lines: a log line can't read a group's party by name.
+debug_log = "QA ran: sw_list"
+every_country = {
+	limit = { OR = { this = c:GER this = c:FRA this = c:POL } }
+	if = {
+		limit = { in_election_campaign = yes }
+		debug_log = "QA SW [THIS.GetCountry.GetTagName] is in a campaign"
+	}
+	every_interest_group = {
+		debug_log = "QA SW [THIS.GetInterestGroup.GetCountry.GetTagName] [THIS.GetInterestGroup.GetNameNoFormatting] clout=[THIS.GetInterestGroup.GetClout|%1] people=[THIS.GetInterestGroup.GetPopulation|D]"
+		if = {
+			limit = { has_party = no }
+			debug_log = "QA SW [THIS.GetInterestGroup.GetCountry.GetTagName] [THIS.GetInterestGroup.GetNameNoFormatting] has no party"
+		}
+		if = {
+			limit = { is_in_government = yes }
+			debug_log = "QA SW [THIS.GetInterestGroup.GetCountry.GetTagName] [THIS.GetInterestGroup.GetNameNoFormatting] governs"
+		}
+	}
+}

@@ -942,9 +942,10 @@ with the setting it has, the one proposed and the change in strength.
 
 ### Strength of an organization
 
-The rules set how strong an organization is, from 50% to 300%, and its bonuses
-grow with it. The usual rules give 100%. Hover a choice to see what it adds or
-takes away.
+The rules set how strong an organization is, and its bonuses grow with it. The
+usual rules give 100%, and it never falls below 50%. Hover a choice to see what
+it adds or takes away. Past 200% each addition counts for less: rules that add
+up to 300% give 275%, and 350% gives 300%. The founding page shows the result.
 
 | Rule | Weaker | Stronger |
 |---|---|---|

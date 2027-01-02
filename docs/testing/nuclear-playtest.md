@@ -99,6 +99,8 @@ From a taboo of 30 the AI strikes an enemy able to answer first only to disarm i
 
 152. **Who still fights a nuclear power.** In a long observer run, each `TE_NUCLEAR: type=armed_war` line names a country believed armed entering a war with another on the far side. Most should be bound by a pact, a subject or their own land; a handful a century. Read also that nuclear powers still join for their allies, and that no play against one ends with both sides deserted. None of this shows in play: an AI that stays out leaves no trace.
 
+153. **A guarantee and a war of choice.** As an armed guarantor of a country that is the target of a war, the two threats against its attacker are open; of one that joined a war on the attacking side, neither is, unless another dispute exists. A war is where it could fail unseen: if `target_is` didn't answer once a play is a war, no guarantee would cover any war.
+
 ## Self-checks
 
 | Line | What it tests | If BROKEN |

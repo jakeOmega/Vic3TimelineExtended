@@ -25,6 +25,9 @@ laws](06-politics.md#the-mods-new-laws).
 | Mental Health Crisis | Mental Health Awareness (era 10) | Rehabilitation-Focused Criminal Justice and the Social Security institution at level 4 or higher | Punishment-Focused Criminal Justice or Penal Labor Camps still in force 10 years after the entry opens | 20 years |
 | Post-Scarcity Transition | Post-Work Society (era 12) | Post-Scarcity Economy law | Never | 30 years |
 
+No entry opens while the laws that would end it are already in force. If you
+replace them later, it can open then.
+
 ## The Civil Rights Movement journal entry
 
 The Civil Rights Movement has no timer. A support bar rises or falls, you set

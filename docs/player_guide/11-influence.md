@@ -823,7 +823,7 @@ have agencies of their own.
 | Military Espionage | You: [stolen military technology](#stealing-technology). Target: −3 authority | Target has researched a military technology that you could research now | 25 |
 | Influence Campaign | Target −15% leverage resistance | Mass Media; you lead a power bloc the target is not in | 50 |
 | Ideological Subversion | Target −10% separatism resistance; movements there matching your political model grow more active and attract more pops | Pop Culture; target has a political movement | 100 |
-| Destabilization | Target −15% separatism resistance, worse colonial stability; every movement there grows more active and attracts more pops | Social Media; target has a political movement | 100 |
+| Destabilization | Target −10% separatism resistance, worse colonial stability; every movement there gains 5 activism and attracts 5% more pops | Social Media; target has a political movement | 100 |
 | Regime Change | Target −5 legitimacy, −1 coup resistance, more radical movements; once fully operational, a coup under way there gains 5 progress a month | Satellite Communications; a rivalry; target not your subject; Seasoned [Tradecraft](#tradecraft) | 100 |
 | Nuclear Program Sabotage | Target's nuclear program and Plutonium Works 20% slower | Target runs a funded program or is adding to its arsenal; Seasoned Tradecraft | 100 |
 | Space Program Espionage | You: space race milestones 10% faster and 10% less risky. Target: −3 authority | Target has completed a milestone you have not | 25 |

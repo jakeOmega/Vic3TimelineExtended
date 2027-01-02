@@ -1,0 +1,257 @@
+﻿# Service Workers, the ninth interest group: people who work in services and small firms, outside the unions.
+# docs/systems/mod_systems/service_workers.md. OFF unless the game rule te_service_workers_rule is on.
+#
+# Two locks keep it out of a game without the rule. `enable` is asked each month, and a group it refuses is not in the
+# country at all; `pop_potential` admits nobody either, in case some country holds the group anyway.
+#
+# A first step, to learn whether a ninth group votes and shows in the politics panel: its ideologies are the Trade Unions'
+# without Proletarian, its traits, its map layer and its picture are borrowed, and no country has a party for it.
+# `index` orders the groups and has to be unique: vanilla's eight are 0 to 7.
+ig_te_service_workers = {
+	color = hsv{ 0.47 0.65 0.68 }
+	texture = "gfx/interface/icons/ig_icons/politically_unaligned.dds"
+	layer = "revolution_dynamic_trade_unions"
+	index = 8
+
+	ideologies = {
+		ideology_egalitarian
+		ideology_populist
+		ideology_anti_slavery
+	}
+
+	character_ideologies = {
+		ideology_moderate
+		ideology_reformer
+		ideology_radical
+	}
+
+	enable = {
+		te_service_workers_on = yes
+	}
+
+	on_enable = {
+		ig:ig_te_service_workers ?= {
+			set_ig_trait = ig_trait:ig_trait_work_to_rule
+			set_ig_trait = ig_trait:ig_trait_middle_managers
+			set_ig_trait = ig_trait:ig_trait_solidarity
+			# As vanilla's Trade Unions do when they are enabled after Feminism
+			if = {
+				limit = {
+					owner = { has_technology_researched = feminism }
+					has_ideology = ideology:ideology_egalitarian
+				}
+				remove_ideology = ideology_egalitarian
+				add_ideology = ideology_egalitarian_modern
+			}
+		}
+	}
+
+	on_disable = {}
+	priority_cultures = {}
+	on_character_ig_membership = {}
+
+	pop_potential = {
+		owner = { te_service_workers_on = yes }
+		OR = {
+			is_pop_type = laborers
+			is_pop_type = machinists
+			is_pop_type = clerks
+		}
+		NOR = {
+			pop_employment_building_group = bg_agriculture
+			pop_employment_building_group = bg_ranching
+			pop_employment_building_group = bg_plantations
+		}
+	}
+
+	pop_weight = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					pop_employment_building_group = bg_service
+					pop_employment_building_group = bg_urban_facilities
+					pop_employment_building_group = bg_trade
+				}
+			}
+			add = {
+				desc = "te_sw_attraction_service_jobs"
+				value = te_sw_attraction_service_jobs
+			}
+		}
+		else = {
+			add = {
+				desc = "te_sw_attraction_small_firms"
+				value = te_sw_attraction_small_firms
+			}
+		}
+		# The more the unions organize, the fewer are left outside them.
+		if = {
+			limit = { owner = { has_law = law_type:law_factory_councils } }
+			multiply = {
+				desc = "te_sw_attraction_unions"
+				value = te_sw_attraction_factory_councils
+			}
+		}
+		else_if = {
+			limit = { owner = { has_law = law_type:law_sectoral_bargaining } }
+			multiply = {
+				desc = "te_sw_attraction_unions"
+				value = te_sw_attraction_sectoral_bargaining
+			}
+		}
+		else_if = {
+			limit = { owner = { has_law = law_type:law_corporatized_unions } }
+			multiply = {
+				desc = "te_sw_attraction_unions"
+				value = te_sw_attraction_state_unions
+			}
+		}
+		else_if = {
+			limit = { owner = { has_law = law_type:law_right_to_associate } }
+			multiply = {
+				desc = "te_sw_attraction_unions"
+				value = te_sw_attraction_free_unions
+			}
+		}
+		# From here on, the lines every group has (zz_te_ig_attraction.txt).
+		multiply = {
+			desc = "LEADER_POPULARITY"
+			scope:interest_group ?= {
+				leader ?= {
+					value = popularity
+					multiply = 0.0025
+					add = 1
+					max = 1.25
+					min = 0.75
+				}
+			}
+		}
+		multiply = {
+			desc = "decentralized_power"
+			value = 1.0
+			if = {
+				limit = { owner = { is_country_type = decentralized } }
+				value = 0.0
+			}
+		}
+		if = {
+			limit = { scope:interest_group ?= { is_in_government = yes } }
+			multiply = {
+				desc = "IN_GOVERNMENT_ATTRACTION"
+				value = 1
+				add = scope:interest_group.modifier:interest_group_in_government_attraction_mult
+				min = 0
+			}
+			multiply = {
+				desc = "POP_LOYALISTS"
+				value = pop_loyalist_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		if = {
+			limit = { scope:interest_group ?= { is_in_government = no } }
+			multiply = {
+				desc = "POP_RADICALS"
+				value = pop_radical_fraction
+				divide = 4
+				add = 1
+			}
+		}
+		# The less accepted look to a group that would protect them.
+		if = {
+			limit = {
+				pop_acceptance < 100
+				owner = { has_technology_researched = human_rights }
+				scope:interest_group ?= {
+					law_stance = {
+						law = law_type:law_minority_rights_protection
+						value > neutral
+					}
+				}
+			}
+			multiply = {
+				desc = "te_ig_attraction_equal_rights"
+				value = 100
+				subtract = pop_acceptance
+				divide = 100
+				multiply = literacy_rate
+				multiply = te_ig_attraction_minority_weight
+				max = te_ig_attraction_minority_cap
+				add = 1
+			}
+		}
+	}
+
+	monarch_weight = {
+		value = 0
+	}
+
+	agitator_weight = {
+		value = 1.0
+		# Never from a marginal group, as with the Trade Unions
+		if = {
+			limit = {
+				owner.ig:ig_te_service_workers ?= { ig_counts_as_marginal = yes }
+			}
+			multiply = { value = 0 }
+		}
+	}
+
+	commander_weight = {
+		value = 0
+	}
+
+	magnate_weight = {
+		value = 0
+	}
+
+	executive_weight = {
+		value = 0
+	}
+
+	noble_chance = {
+		value = 0
+	}
+
+	female_commander_chance = {
+		value = 0
+	}
+
+	female_executive_chance = {
+		value = 0
+	}
+
+	female_monarch_chance = {
+		value = 0
+	}
+
+	female_politician_chance = {
+		value = 0
+		if = {
+			limit = { owner = { has_law_or_variant = law_type:law_womens_suffrage } }
+			add = { value = 0.3 }
+		}
+	}
+
+	female_agitator_chance = {
+		value = 0.05
+		if = {
+			limit = { owner = { has_law_or_variant = law_type:law_womens_suffrage } }
+			add = { value = 0.3 }
+		}
+	}
+
+	commander_leader_weight = {
+		value = 0
+	}
+
+	magnate_leader_weight = {
+		value = 0
+	}
+
+	executive_leader_weight = {
+		value = 0
+	}
+}
