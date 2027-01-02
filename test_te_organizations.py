@@ -868,6 +868,25 @@ class StrengthTest(unittest.TestCase):
         gain = block(EFFECTS, "te_io_rule_gain")
         self.assertEqual({int(n) for n in re.findall(r"N = (\d+)", gain)}, {n for n, _ in STRENGTH} | {16})  # 16 says whether 15 pays for it
 
+    def test_past_two_hundred_each_rule_adds_less(self):
+        """No cutoff (the owner, 2027-01-02): the sum counts in full to 200%, then by less and less."""
+        bodies = [" ".join(block(VALUES, name).split()) for name in ("te_io_strength", "te_io_strength_next")]
+        self.assertEqual(bodies[1].replace("te_io_strength_next_raw", "te_io_strength_raw"), bodies[0])  # a motion's gain by the same curve
+        self.assertNotIn("max", bodies[0])
+        low, knee, top, over, add = map(float, re.search(
+            r"min = ([\d.]+) if = \{ limit = \{ te_io_strength_raw > ([\d.]+) \} value = ([\d.]+) subtract = \{ value = ([\d.]+) "
+            r"divide = \{ value = te_io_strength_raw add = ([\d.]+) \}", bodies[0]).groups())
+
+        def strength(total):
+            return round(100 * (top - over / (total / 100 + add))) if total > 100 * knee else max(total, 100 * low)
+
+        self.assertEqual([strength(x) for x in (0, 50, 100, 200, 250, 300, 350, 550)], [50, 50, 100, 200, 243, 275, 300, 362])
+        steps = [strength(x + 25) - strength(x) for x in range(200, 550, 25)]
+        self.assertEqual(steps, sorted(steps, reverse=True))
+        self.assertGreater(steps[-1], 0)
+        self.assertIn("te_io_show_strength", LOC["te_io_fact_strength_v"])
+        self.assertIn('text = "te_io_draft_strength"', GUI)
+
     def test_the_usual_rules_are_a_hundred(self):
         usual = {int(n): int(d) for n, d in re.findall(r"N = (\d+) D = (\d)", block(EFFECTS, "te_io_rules_usual"))}
         self.assertEqual(sum(STRENGTH.get(c, 0) for c in usual.items() if c != (6, 2)), 0)

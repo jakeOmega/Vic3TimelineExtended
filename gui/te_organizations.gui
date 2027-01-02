@@ -7992,6 +7992,14 @@ types te_organizations_types
 							}
 						}
 					}
+					### What the rules picked make of it, as it applies (te_io_strength).
+					textbox = {
+						autoresize = yes
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						tooltip = "te_io_draft_strength_tt"
+						text = "te_io_draft_strength"
+					}
 					### Each rule by itself, folded until asked for.
 					te_lum_view_button = {
 						blockoverride "view_size" {
