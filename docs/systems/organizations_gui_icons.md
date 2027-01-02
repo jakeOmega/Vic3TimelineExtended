@@ -1,8 +1,8 @@
 # International Organizations: Emblems
 
-**Status (2027-01-01): prepared, not rendered.** 84 subjects wait in `scripts/image_pipeline/icon_prompts.py` (`org_defense` to `org_fund`, seed None). The game still draws the 21 borrowed emblems of `te_io_emblem` in `gui/te_organizations.gui`.
+**Status (2027-01-02): rendered and in the game files, not seen in game.** 75 of 84 subjects have art. Nine emblems and one borrowed icon need another try (§ Still to Draw).
 
-**Why.** An organization's emblem defaults to its purpose's, so nearly every defense has the same swords, and the discs are the United Nations panel's blue ones. The owner asked (2027-01-01) for emblems that read very clearly, with enough of them that repeats are rare.
+**Why.** An organization's emblem defaulted to its purpose's, so nearly every defense had the same swords, and the discs were the United Nations panel's blue ones. The owner asked (2027-01-01) for emblems that read very clearly, with enough of them that repeats are rare.
 
 ## The set
 
@@ -11,13 +11,13 @@ One painted symbol on an enamel disc, shown at 40 and 48 px. The disc's color sa
 | Category | Disc | Symbols |
 |---|---|---|
 | `org_defense` | red | 12 |
-| `org_trade` | green | 12 |
+| `org_trade` | green | 11 |
 | `org_council` (consultation) | violet | 12 |
-| `org_standards` | teal | 8 |
+| `org_standards` | teal | 7 |
 | `org_region` (any purpose, by part of the world) | burnt orange | 10 |
-| `org_league` | plum | 11 |
+| `org_league` | plum | 7 |
 | `org_relief` | cream | 2 |
-| `org_joint` | slate | 7, one for each work and a general one |
+| `org_joint` | slate | 4: tunnel, station, collider and a general one |
 | `org_intel` | charcoal | 3 |
 | `org_space` | midnight blue | 4 |
 | `org_fund` (the rescue fund) | olive | 3 |
@@ -26,9 +26,9 @@ One painted symbol on an enamel disc, shown at 40 and 48 px. The disc's color sa
 - No subject copies a real body's emblem. The red cross itself is protected by law, so the Red Cross gets a nurse's lamp or a doctor's bag.
 - **Another look from the same renders:** `subject_tint="gold"` in the categories' spec turns every symbol into gold relief. Move the category's finals aside and compose again; nothing is rendered twice. With no disc, use `mode="cutout"`. Flat one-color symbols, as on the base game's power bloc emblems, need `SILHOUETTE` prompts and a new render.
 
-## The render session
+## A render session
 
-Needs the owner's yes, the game closed and the graphics card free. About 190 images with the borrowed icons below (two candidates each), some 90 minutes; the emblems alone are 152.
+Needs the owner's yes, the game closed and the graphics card free. The command renders every subject that has no seed.
 
 ```
 CATS="$(for c in defense trade council standards region league relief joint intel space fund; do echo --category org_$c; done) \
@@ -41,18 +41,22 @@ FLUX_MODEL_DIR=~/models/FLUX.1-schnell HF_HUB_OFFLINE=1 VIC3_BASE_GAME=<game ins
 
 `--only` keeps the four shared categories from rendering the icons they already have. Then `--stage compose`, `--stage sheet`, a look at every pick at 40 px, seeds into the registry, `--stage write`, and `--stage wire` for the four categories with entity files.
 
-## Wiring the emblems (after the render)
+## How the game uses them
 
-1. Codes 1 to 21 are in players' saves: keep each meaning what it shows, pointed at the nearest new symbol. New ones start at 23 (the rescue fund takes 22).
-2. `te_io_emblem` gets one `icon` a code, and the founding page's picker shows the symbols of the chosen purpose and `org_region`'s, not all 84.
-3. **Repeats.** `te_io_name_parts` picks at random among the purpose's symbols that no living organization has, and any of them once all are taken. A founder's own pick (`te_io_qe`) still wins. So a repeat needs a thirteenth defense.
-4. Leagues by cause: crown (monarchs), urn (republics), candle (a faith), book (free conscience), three crowns (Holy Alliance), plow (peace), cogwheel and wheat (socialism), market stall (free enterprise), open padlock (abolition), raised hand (the vote), open gate (free trade). Joint projects by work.
-5. The starts set `te_io_em` themselves (`companions/`): give each of theirs its own.
-6. `test_te_organizations.py` holds the emblem list to its art. In `te_io_name_sgui` every op above 50 is an emblem, 50 + its code, so new codes need no new op.
+1. **Codes** (`te_io_em`) are 100 times the purpose (`te_io_k`) and the emblem's place in its group: 101 swords, 1101 lifebuoy. 501 to 510 are the parts of the world, since purpose 5, the Church, needs no group. They are in players' saves: a new emblem goes at its group's end.
+2. **Adding one:** an icon in `te_io_emblem` and a button in `te_io_name_picker` (`gui/te_organizations.gui`, op 50 + code), the group's count in `te_io_em_room`, a `te_io_emblem_<code>_tt` text. `test_te_organizations.py` holds them together.
+3. **Repeats.** `te_io_em_first` picks one that no living organization has: an AI's by lot (sometimes its region's, for a regional one), a player's the first free, because the page is drawn again at each press. A founder's own pick wins. So a repeat needs a thirteenth defense.
+4. **Leagues** go by cause: crown (the old order), urn (the republic), candle (a faith, so two faiths share it), book (separation), dove (peace), cogwheel and wheat (socialism), market stall (free enterprise), open gate (free trade). Joint projects go by work.
+5. **Codes below 100** are the art borrowed before. `te_io_em_renew` changes them in older saves within a month. Still in use: 6 (abolition), 14 (the vote), 11 (fusion) and 17 (the Church).
+6. **The starts** set their own (`companions/`), no two the same; 2026's are `EMBLEMS` in `build_systems.py`.
 
-## Borrowed icons for the same session
+## Still to Draw
 
-These have a subject waiting in their own category, seed None. All but the vote are for systems that show a base game stand-in.
+New subjects wait with seed None: `trade_bridge`, `standards_telegraph`, `league_three_crowns` (the Holy Alliance, which shows the crown until then), `league_plow` (peace), `league_open_lock` (abolition), `league_raised_hand` (the vote), `joint_canal`, `joint_lock`, `joint_fusion`, and the diplomatic action `te_io_ask_vote_against_action`. Abolition and the vote matter most. Weak but used: `defense_helmet`, `defense_knight`, `standards_wheel`, `te_arms_shipment`, `te_war_aid`, `je_te_occ_power`, `je_te_superpowers`.
+
+## Borrowed icons, drawn in the same session
+
+All but the vote against are done.
 
 | Category | Entries |
 |---|---|

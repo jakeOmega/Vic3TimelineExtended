@@ -9,7 +9,7 @@ it picks itself: purpose 11, with no other beside it, for any circle a founder p
 `te_io_is_fund = yes` asks an organization, `te_io_rf_sits = yes` a country. The owner's idea (2027-01-01); the investment rights are the
 owner's too, and every figure is a first proposal. Not yet seen in a game.
 
-Founding takes International Exchange Standards, and a seat no influence. Names 1301 to 1305, 1309 and 1310, emblem 22, and motion 11's code 18
+Founding takes International Exchange Standards, and a seat no influence. Names 1301 to 1305, 1309 and 1310, and motion 11's code 18
 are its own.
 
 **Not built:** loans for building (a development bank), a later rule of the same purpose rather than another one.

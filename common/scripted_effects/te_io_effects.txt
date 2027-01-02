@@ -18,7 +18,7 @@
 #   te_io_np, te_io_nb, te_io_nl   its pattern (1 to 4), body (1 to 13) and place (1 the founder,
 #              2 its capital, 3 its continent, 4 its culture, 5 the world), with te_io_ns and
 #              te_io_nu the capital and the culture it had (te_io_name_parts)
-#   te_io_em   its emblem, 1 to 16
+#   te_io_em   its emblem (te_io_emblem_effects.txt)
 #   te_io_d    the charter's level of older saves, 1 to 3; a start may still set it (te_io_charter_end)
 #   te_io_m    list: the members, the one record of who sits where
 #   te_io_n, te_io_sh   members, share of world GDP; te_io_sn, the subjects that came in with a
@@ -236,6 +236,7 @@ te_io_month = {
 # One organization's month. Scope: organization, saved as te_io_o.
 te_io_org_month = {
 	te_io_rules_fill = yes
+	te_io_em_renew = yes
 	if = {
 		limit = { var:te_io_nm = 1000 }
 		te_io_name_capital = yes
@@ -1151,7 +1152,7 @@ te_io_name_check = {
 # player's picks replace them (te_io_name_picked). Scope: organization, a draft.
 te_io_name_parts = {
 	set_variable = { name = te_io_np value = 1 }
-	set_variable = { name = te_io_em value = var:te_io_k }
+	te_io_em_first = yes
 	set_variable = { name = te_io_nb value = 1 }
 	if = {
 		limit = { var:te_io_k = 1 }
@@ -1164,34 +1165,18 @@ te_io_name_parts = {
 	else_if = {
 		limit = { var:te_io_k = 4 }
 		set_variable = { name = te_io_nb value = 2 }
-		set_variable = { name = te_io_em value = 16 }
-	}
-	else_if = {
-		limit = { te_io_is_league = yes }
-		te_io_lg_emblem = yes
-	}
-	else_if = {
-		limit = { te_io_is_relief = yes }
-		set_variable = { name = te_io_em value = 18 }
-	}
-	else_if = {
-		limit = { te_io_is_joint = yes }
-		set_variable = { name = te_io_em value = 19 }
 	}
 	else_if = {
 		limit = { te_io_is_intel = yes }
 		set_variable = { name = te_io_nb value = 5 }
-		set_variable = { name = te_io_em value = 20 }
 	}
 	else_if = {
 		limit = { te_io_is_agency = yes }
 		set_variable = { name = te_io_nb value = 2 }
-		set_variable = { name = te_io_em value = 21 }
 	}
 	else_if = {
 		limit = { te_io_is_fund = yes }
 		set_variable = { name = te_io_nb value = 6 }
-		set_variable = { name = te_io_em value = 22 }
 	}
 	set_variable = { name = te_io_nl value = 1 }
 	if = {
@@ -1272,19 +1257,6 @@ te_io_name_build = {
 			set_variable = { name = te_io_nl value = 2 }
 		}
 	}
-	random_list = {
-		60 = { }
-		4 = { set_variable = { name = te_io_em value = 4 } }
-		4 = { set_variable = { name = te_io_em value = 5 } }
-		4 = { set_variable = { name = te_io_em value = 6 } }
-		4 = { set_variable = { name = te_io_em value = 8 } }
-		4 = { set_variable = { name = te_io_em value = 9 } }
-		4 = { set_variable = { name = te_io_em value = 10 } }
-		4 = { set_variable = { name = te_io_em value = 11 } }
-		4 = { set_variable = { name = te_io_em value = 13 } }
-		4 = { set_variable = { name = te_io_em value = 14 } }
-		4 = { set_variable = { name = te_io_em value = 16 } }
-	}
 }
 # The player's picks on the founding page, over what fits by itself.
 # Scope: organization, a draft, with scope:te_io_fo.
@@ -1322,6 +1294,7 @@ te_io_name_picked = {
 	if = {
 		limit = {
 			scope:te_io_fo = { has_variable = te_io_qe }
+			te_io_em_offered = yes
 		}
 		set_variable = { name = te_io_em value = scope:te_io_fo.var:te_io_qe }
 	}

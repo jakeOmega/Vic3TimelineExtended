@@ -1,0 +1,83 @@
+﻿# The emblems of organizations (te_io_emblem_effects.txt).
+
+# How many emblems the group of this one has. Scope: organization, its te_io_em set.
+te_io_em_room = {
+	value = 12
+	if = {
+		limit = {
+			var:te_io_em > 200
+			var:te_io_em < 300
+		}
+		value = 11
+	}
+	else_if = {
+		limit = {
+			var:te_io_em > 400
+			var:te_io_em < 500
+		}
+		value = 7
+	}
+	else_if = {
+		limit = {
+			var:te_io_em > 500
+			var:te_io_em < 600
+		}
+		value = 10
+	}
+	else_if = {
+		limit = {
+			var:te_io_em > 600
+			var:te_io_em < 700
+		}
+		value = 7
+	}
+	else_if = {
+		limit = {
+			var:te_io_em > 700
+			var:te_io_em < 800
+		}
+		value = 2
+	}
+	else_if = {
+		limit = {
+			var:te_io_em > 800
+			var:te_io_em < 900
+		}
+		value = 4
+	}
+	else_if = {
+		limit = {
+			var:te_io_em > 900
+			var:te_io_em < 1000
+		}
+		value = 3
+	}
+	else_if = {
+		limit = {
+			var:te_io_em > 1000
+			var:te_io_em < 1100
+		}
+		value = 4
+	}
+	else_if = {
+		limit = {
+			var:te_io_em > 1100
+			var:te_io_em < 1200
+		}
+		value = 3
+	}
+}
+# Its place in its group: 5 for 105.
+te_io_em_place = {
+	value = var:te_io_em
+	modulo = 100
+}
+# The codes its purpose's emblems lie between.
+te_io_em_base = {
+	value = var:te_io_k
+	multiply = 100
+}
+te_io_em_end = {
+	value = te_io_em_base
+	add = 100
+}
