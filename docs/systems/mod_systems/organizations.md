@@ -604,7 +604,7 @@ scroll apart. Each of the page's three lists opens on its first rows (12, 12 and
 (`te_io_more_sgui`). The script makes the rest only while it is on: a row weighs its country against every member, so all
 of a council of 99 is about 10,000 readings of relations.
 The founding page lists every willing country, each asked unless the player leaves it out (`te_io_invite_sgui`; kept in
-`te_io_dx` until another purpose or circle is picked), then up to eighteen that it is for but that wouldn't come, whose hover
+`te_io_dx` until another purpose or circle is picked; Invite All empties that list and Invite None puts every country on it, `te_io_invite_all_sgui`), then up to eighteen that it is for but that wouldn't come, whose hover
 says why (`te_io_draft_choose`). AI founders ask everyone willing.
 A page is the one item of a list on the player (`te_io_view`, `te_io_dl`), because a container becomes a data context only
 as a list's item. Its rows are containers drawn again by `te_io_show` each month and after each press. The members that an embargo stands between the player and are listed under the buttons (`te_io_embargoes`). Notices and events

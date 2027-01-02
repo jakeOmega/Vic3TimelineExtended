@@ -701,11 +701,7 @@ decolonization_events.4 = {
 		has_variable = recently_decolonized
 		# Once per independence (owner, 2026-11-10): see decol_young_state_seen.
 		NOT = { has_variable = decol_young_state_seen_4 }
-		NOT = {
-			any_scope_state = {
-				is_homeland_of_country_cultures = ROOT
-			}
-		}
+		te_rules_only_other_peoples_land = yes
 		# Option A drops every primary culture and adopts the cultures present
 		# in the capital that have it as a homeland; with none, it would leave
 		# the country with no primary culture at all.

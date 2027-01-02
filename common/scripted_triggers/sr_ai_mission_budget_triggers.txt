@@ -26,7 +26,7 @@ sr_ai_space_budget_in_trouble = {
 # In deficit before construction, and either owing sr_ai_space_debt_line of the
 # credit limit or more, or short by sr_ai_space_deficit_limit of its fixed
 # income or more: nothing new is taken on (sr_ai_mission_budget_up is 0), and
-# what runs is held. A country in surplus is paying its debt down.
+# the mission that runs is held. A country in surplus is paying its debt down.
 sr_ai_space_overstretched = {
 	net_fixed_income < 0
 	OR = {
@@ -46,14 +46,27 @@ sr_ai_space_fund_up_blocked = {
 	}
 }
 
+# In deficit and owing sr_ai_space_debt_line of the credit limit or more: the
+# debt half of sr_ai_space_overstretched. Funding is shed, whatever its share
+# of income. A deficit alone, however deep, sheds none: reserves may cover it.
+sr_ai_space_sinking_in_debt = {
+	net_fixed_income < 0
+	scaled_debt >= sr_ai_space_debt_line
+}
+
 # An AI's decrease-funding buttons get +100: the program's bill with its
-# funding is over the step-down share, or the country is in trouble.
+# funding is over the step-down share, the country is in trouble, or it is in
+# deficit past half its credit limit. Until 2027-01-02 the last only stopped
+# new funding: in a 2026 game a country born of an uprising in China paid 10%
+# of its income for a program with two funding levels at 83% of its credit
+# limit.
 sr_ai_space_fund_down_due = {
 	is_ai = yes
 	sr_has_space_program = yes
 	OR = {
 		sr_ai_space_budget_in_trouble = yes
 		sr_ai_mission_funded_overrun > 0
+		sr_ai_space_sinking_in_debt = yes
 	}
 }
 
