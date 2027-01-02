@@ -79,13 +79,15 @@ A host considers notice once a year, from pressure 50 up and only on one of the 
 
 | Occasion | A year | Over its five years |
 |---|---|---|
-| A change in the host | half of the pressure above 40, at most 30% | 23% at 50, 41% at 60, 67% at 80 |
+| A change in the host | the pressure above 40, at most 30% | 41% at 50, 67% at 60, 83% from 70 |
 | Its largest owner in trouble | a third of the pressure above 40, at most 10% | |
 | An angry public | 3% | |
 
 Each is halved against an owner it is on friendly terms with, and halved again against one still investing: an owner with at least 2% more levels here than a year ago, and at least one more (`te_nz_measure`, which counts the levels of the owner it would pick, once a year, from pressure 35 up; an owner not counted last year is taken to be investing). A country that answered the Nationalization Question by protecting foreign property gives no notice while that modifier lasts.
 
- It decides in `.3` by weight: a share first, full value or a third only where a month's payment is under 15% of its income (as it pays a claim), a third of the price more often when the owner would sell and the full price is out of reach, seizure mostly under a Command Economy, Council Republic or Cooperative Ownership. `te_nz_hold` (ten years) puts its `nationalization_desire` between vanilla's thresholds for nationalizing and privatizing, so it doesn't sell what it took, nor (while an agreement to share profits runs, even under a Command Economy) buy out an owner that was promised its property, nor buy out the railways, whose own desire is 0.5 (`edited_default_strategy.txt`).
+Measured in an AI game from 1836 (2027-01-02, at half today's chance after a change): no notice to 1860, when only Denmark and Natalia wanted it at 50 or more; five from 1860 to 1890, two ending in a deal, three apparently withdrawn, no takeover. About 25 countries were at 50 with an occasion open in those thirty years. At today's chance the same years would give about seven notices for an occasion of the country's own, rather than four. Countries under Traditionalism hardly ever get there (−15).
+
+ It decides in `.3` by weight: a share first, full value or a third only where a month's payment is under 15% of its income (as it pays a claim), a third of the price more often when the owner would sell and the full price is out of reach, seizure mostly under a Command Economy, Council Republic or Cooperative Ownership. It withdraws the notice less readily (×0.4) at a pressure of 65 or within five years of a change of its own. `te_nz_hold` (ten years) puts its `nationalization_desire` between vanilla's thresholds for nationalizing and privatizing, so it doesn't sell what it took, nor (while an agreement to share profits runs, even under a Command Economy) buy out an owner that was promised its property, nor buy out the railways, whose own desire is 0.5 (`edited_default_strategy.txt`).
 
 As a claimant (`.10`), it organizes no boycott without 50 influence to spare, since a country short of influence leaves its organizations, and sends no ultimatum to a country it shares an organization with (`te_nz_shares_seat`), which would expel it. An ultimatum is half as likely against a member of a defense organization.
 
