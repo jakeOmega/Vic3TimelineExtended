@@ -1,0 +1,414 @@
+﻿# Poland, October 1956 (docs/after_1955_method.md). It comes five days before Hungary's rising, and what Moscow does here decides whether that one
+# happens. The first answer is what happened. Like Hungary, Poland may have parties and no Communist government by then. Jake asked for it on January 1, 2027
+
+namespace = te_thaw46
+
+# Poland, October 18, 1956: whose man governs, and a plane nobody invited
+te_thaw46.60 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.60.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_thaw46.60.d
+				trigger = { te_ecw_is_communist = yes }
+			}
+			desc = te_thaw46.60.d_parties
+		}
+	}
+	flavor = te_thaw46.60.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		te_thaw46_poland_can_turn = yes
+	}
+
+	option = {
+		name = te_thaw46.60.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_poland_own_man
+			te_thaw46_poland_goes_its_way = yes
+			te_thaw46_ask_moscow_about_poland = yes
+		}
+		add_loyalists = { value = 0.05 }
+		te_meaf46_relations = { TAG = RUS VALUE = -20 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_thaw46.60.b
+		custom_tooltip = {
+			text = te_thaw46_tt_poland_asks_first
+			set_global_variable = { name = te_thaw46_poland value = 2 }
+		}
+		add_modifier = { name = te_thaw46_names_approved months = 36 }
+		add_radicals = { value = 0.08 }
+		te_meaf46_relations = { TAG = RUS VALUE = 25 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_thaw46.60.c
+		# Only Moscow stands behind the border on the Oder
+		custom_tooltip = {
+			text = te_thaw46_tt_poland_leaves
+			set_global_variable = { name = te_thaw46_poland value = 3 }
+			te_thaw46_ask_moscow_about_poland = yes
+		}
+		add_loyalists = { value = 0.08 }
+		te_meaf46_relations = { TAG = RUS VALUE = -45 }
+		te_meaf46_relations = { TAG = USA VALUE = 15 }
+		te_meaf46_relations = { TAG = GSV VALUE = -20 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = {
+					OR = {
+						"relations(c:RUS)" < relations_threshold:poor
+						AND = {
+							exists = c:USA
+							"relations(c:USA)" >= relations_threshold:cordial
+						}
+					}
+				}
+				add = 5
+			}
+		}
+	}
+}
+
+# The Soviet Union, the next day: two armored divisions are on the road to Warsaw
+te_thaw46.61 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.61.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_thaw46.61.d_leaves
+				trigger = { global_var:te_thaw46_poland ?= 3 }
+			}
+			desc = te_thaw46.61.d
+		}
+	}
+	flavor = te_thaw46.61.f
+
+	event_image = { texture = "gfx/event_pictures/war_intervention_decision.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		te_thaw46_moscow_can_answer_poland = yes
+	}
+
+	option = {
+		name = te_thaw46.61.a
+		trigger = {
+			global_var:te_thaw46_poland ?= 1
+		}
+		custom_tooltip = {
+			text = te_thaw46_tt_divisions_turn
+			te_thaw46_poland_gets_its_way = yes
+		}
+		add_modifier = { name = te_thaw46_let_poland_be months = 48 }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = -3 }
+		}
+		te_meaf46_relations = { TAG = POL VALUE = 20 }
+		te_meaf46_relations = { TAG = YUG VALUE = 10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = HUN NOTE = poland_settled }
+		te_ls_notice = { TAG = CZH NOTE = poland_settled }
+		te_ls_notice = { TAG = ROM NOTE = poland_settled }
+		te_ls_notice = { TAG = GSV NOTE = poland_settled }
+		ai_chance = {
+			base = 16
+		}
+	}
+
+	option = {
+		name = te_thaw46.61.b
+		default_option = yes # the only answer that is always open
+		custom_tooltip = {
+			text = te_thaw46_tt_tanks_in_warsaw
+			te_thaw46_tanks_in_warsaw = yes
+		}
+		change_infamy = 12
+		add_modifier = { name = te_thaw46_after_warsaw months = 60 }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = 5 }
+		}
+		te_meaf46_relations = { TAG = USA VALUE = -20 }
+		te_meaf46_relations = { TAG = GBR VALUE = -20 }
+		te_meaf46_relations = { TAG = FRA VALUE = -20 }
+		te_meaf46_relations = { TAG = YUG VALUE = -20 }
+		# China's Communists told Moscow to leave Poland alone
+		te_meaf46_relations = { TAG = PCN VALUE = -20 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = HUN NOTE = poland_tanks }
+		te_ls_notice = { TAG = CZH NOTE = poland_tanks }
+		te_ls_notice = { TAG = ROM NOTE = poland_tanks }
+		te_ls_notice = { TAG = GSV NOTE = poland_tanks }
+		te_ls_notice = { TAG = YUG NOTE = poland_tanks }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { global_var:te_thaw46_poland ?= 3 }
+				add = 11
+			}
+			modifier = {
+				trigger = { global_var:te_ecw_heir ?= 3 }
+				add = -3
+			}
+		}
+	}
+
+	option = {
+		name = te_thaw46.61.c
+		trigger = {
+			global_var:te_thaw46_poland ?= 1
+		}
+		custom_tooltip = {
+			text = te_thaw46_tt_debts_off
+			te_thaw46_poland_gets_its_way = yes
+			te_asia46_grant = { FROM = RUS TO = POL SHARE = 0.03 }
+		}
+		te_meaf46_relations = { TAG = POL VALUE = 40 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = -1 }
+		}
+		te_ls_notice = { TAG = HUN NOTE = poland_settled }
+		te_ls_notice = { TAG = CZH NOTE = poland_settled }
+		te_ls_notice = { TAG = ROM NOTE = poland_settled }
+		te_ls_notice = { TAG = GSV NOTE = poland_settled }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_thaw46.61.e
+		trigger = {
+			global_var:te_thaw46_poland ?= 3
+		}
+		custom_tooltip = {
+			text = te_thaw46_tt_poland_goes
+			te_thaw46_poland_is_let_go = yes
+		}
+		add_modifier = { name = te_thaw46_let_poland_go months = 60 }
+		if = {
+			limit = { is_power_bloc_leader = yes }
+			power_bloc = { add_cohesion_number = -15 }
+		}
+		te_meaf46_relations = { TAG = POL VALUE = 25 }
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		te_meaf46_relations = { TAG = YUG VALUE = 25 }
+		te_meaf46_relations = { TAG = GSV VALUE = -25 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = HUN NOTE = poland_free }
+		te_ls_notice = { TAG = CZH NOTE = poland_free }
+		te_ls_notice = { TAG = ROM NOTE = poland_free }
+		te_ls_notice = { TAG = GSV NOTE = poland_free }
+		te_ls_notice = { TAG = YUG NOTE = poland_free }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { global_var:te_ecw_heir ?= 3 }
+				add = 7
+			}
+		}
+	}
+}
+
+# Poland, two weeks after the tanks
+te_thaw46.62 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.62.t
+	desc = te_thaw46.62.d
+	flavor = te_thaw46.62.f
+
+	event_image = { texture = "gfx/event_pictures/movement_crushed_aftermath.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:POL ?= this
+		is_revolutionary = no
+		global_var:te_thaw46_poland ?= 5
+	}
+
+	option = {
+		name = te_thaw46.62.a
+		default_option = yes
+		add_modifier = { name = te_thaw46_trials_in_warsaw months = 60 }
+		add_radicals = { value = 0.06 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = 25 }
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_thaw46.62.b
+		add_modifier = { name = te_thaw46_wages_and_silence months = 60 }
+		add_treasury = { value = gdp multiply = -0.015 }
+		add_loyalists = { value = 0.03 }
+		te_meaf46_relations = { TAG = RUS VALUE = -10 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_thaw46.62.c
+		add_modifier = { name = te_thaw46_cardinal_speaks months = 60 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = -25 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Poland, ten days after Moscow gave way
+te_thaw46.63 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.63.t
+	desc = te_thaw46.63.d
+	flavor = te_thaw46.63.f
+
+	event_image = { texture = "gfx/event_pictures/independence_celebration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:POL ?= this
+		is_revolutionary = no
+		global_var:te_thaw46_poland ?= 4
+	}
+
+	option = {
+		name = te_thaw46.63.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_farms_back
+			te_thaw46_farms_go_back = yes
+		}
+		add_modifier = { name = te_thaw46_farms_and_cardinal months = 60 }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_very_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = -10 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_thaw46.63.b
+		add_modifier = { name = te_thaw46_councils_in_zeran months = 60 }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_very_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = YUG VALUE = 20 }
+		te_meaf46_relations = { TAG = RUS VALUE = -20 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_thaw46.63.c
+		add_modifier = { name = te_thaw46_october_is_over months = 48 }
+		add_radicals = { value = 0.04 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = RUS VALUE = 30 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Poland, November 1956: Hungary has been put down. Poles queued to give blood for Budapest
+te_thaw46.64 = {
+	# REVIEWED 2027-01-01 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.64.t
+	desc = te_thaw46.64.d
+	flavor = te_thaw46.64.f
+
+	event_image = { texture = "gfx/event_pictures/humanitarian_crisis.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:POL ?= this
+		is_revolutionary = no
+		exists = c:HUN
+		global_var:te_thaw46_hungary ?= 5
+		NOT = { global_var:te_thaw46_poland ?= 5 }
+	}
+
+	option = {
+		name = te_thaw46.64.a
+		default_option = yes
+		add_treasury = { value = gdp multiply = -0.0005 }
+		add_loyalists = { value = 0.02 }
+		add_modifier = { name = te_thaw46_blood_for_budapest months = 24 }
+		te_meaf46_relations = { TAG = HUN VALUE = 25 }
+		te_meaf46_relations = { TAG = RUS VALUE = -15 }
+		te_ls_notice = { TAG = HUN NOTE = polish_blood }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_thaw46.64.b
+		add_modifier = { name = te_thaw46_with_moscow_on_budapest months = 24 }
+		add_radicals = { value = 0.04 }
+		te_meaf46_relations = { TAG = RUS VALUE = 25 }
+		te_meaf46_relations = { TAG = HUN VALUE = -10 }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_thaw46.64.c
+		trigger = {
+			exists = c:RUS
+		}
+		add_loyalists = { value = 0.05 }
+		add_modifier = { name = te_thaw46_spoke_for_budapest months = 36 }
+		te_meaf46_relations = { TAG = RUS VALUE = -50 }
+		te_meaf46_relations = { TAG = USA VALUE = 25 }
+		te_meaf46_relations = { TAG = YUG VALUE = 15 }
+		te_meaf46_relations = { TAG = GSV VALUE = -20 }
+		te_ls_notice = { TAG = RUS NOTE = poland_accuses }
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { "relations(c:RUS)" < relations_threshold:poor }
+				add = 6
+			}
+		}
+	}
+}

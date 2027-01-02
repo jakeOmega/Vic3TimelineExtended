@@ -2,6 +2,7 @@
 #   te_thaw46_speech	what was said about Stalin in February 1956: 1 read out, 2 half said, 3 burned
 #   te_thaw46_hungary	1 a new government, 2 it asked for Soviet tanks, 3 it left the bloc, 4 reform inside the bloc, 5 put down,
 #						6 let be, 7 the crowds went home
+#   te_thaw46_poland	1 its own man, 2 it asked first, 3 it wants out, 4 Moscow gave way, 5 tanks, 6 it left
 #   te_thaw46_berlin	1 six months' notice, 2 talks, 3 a bigger garrison, 4 a free city, 5 the wall, 6 full shops, 7 arrests, 8 left alone
 #   te_thaw46_wall		the wall stands
 #   te_thaw46_cuba		1 war in the mountains, 2 Castro, 3 Castro with Moscow, 4 Cuba on neither side, 5 a vote, 6 Batista stays, 7 Castro
@@ -83,6 +84,15 @@ te_thaw46_tanks_in_budapest = {
 		}
 		c:USA ?= { trigger_event = { id = te_thaw46.5 days = 5 popup = yes } }
 		c:AUS ?= { trigger_event = { id = te_thaw46.6 days = 8 popup = yes } }
+		c:POL ?= {
+			if = {
+				limit = {
+					te_ecw_in_moscows_camp = yes
+					NOT = { global_var:te_thaw46_poland ?= 5 }
+				}
+				trigger_event = { id = te_thaw46.64 days = 10 popup = yes }
+			}
+		}
 		debug_log = "TE_LATE_START Hungary: put down [TimeKeeper.GetCurrentDate.GetString]"
 	}
 	te_ls_world_note = { NOTE = budapest KNOWS = te_ls_knows_of_budapest }
@@ -183,6 +193,11 @@ te_thaw46_refugees = {
 te_thaw46_send_hungary = {
 	set_global_variable = te_thaw46_sent_2
 	c:HUN ?= { trigger_event = { id = te_thaw46.2 days = 22 popup = yes } }
+}
+
+te_thaw46_send_poland = {
+	set_global_variable = te_thaw46_sent_60
+	c:POL ?= { trigger_event = { id = te_thaw46.60 days = 17 popup = yes } }
 }
 
 # Scope: East Germany, or in an option of its own
@@ -392,4 +407,131 @@ te_thaw46_runs_the_line = {
 		}
 	}
 	te_ls_notice = { TAG = USA NOTE = line_run }
+}
+
+# ---- Poland (events/te_thaw46_poland_events.txt) ----
+
+# Scope: Poland. Where the Communists govern, the man whom Stalin's people locked up takes office
+te_thaw46_poland_goes_its_way = {
+	set_global_variable = { name = te_thaw46_poland value = 1 }
+	hidden_effect = {
+		if = {
+			limit = { te_ecw_is_communist = yes }
+			te_ecw_seat_heir = { WHO = te_thaw46_POL_wladyslaw_gomulka }
+		}
+	}
+}
+
+# Any scope
+te_thaw46_ask_moscow_about_poland = {
+	hidden_effect = {
+		c:RUS ?= { trigger_event = { id = te_thaw46.61 days = 1 popup = yes } }
+	}
+}
+
+# Scope: the Soviet Union
+te_thaw46_poland_gets_its_way = {
+	set_global_variable = { name = te_thaw46_poland value = 4 }
+	hidden_effect = {
+		c:POL ?= { trigger_event = { id = te_thaw46.63 days = 10 popup = yes } }
+		debug_log = "TE_LATE_START Poland: Moscow gives way [TimeKeeper.GetCurrentDate.GetString]"
+	}
+	te_ls_world_note = { NOTE = warsaw_settled KNOWS = te_ls_knows_of_warsaws_october }
+}
+
+# Scope: the Soviet Union. Poland hasn't left the bloc yet, so nothing has to bring it back
+te_thaw46_tanks_in_warsaw = {
+	set_global_variable = { name = te_thaw46_poland value = 5 }
+	set_global_variable = { name = te_thaw46_warsaw_is_held value = yes days = 365 }
+	c:POL ?= {
+		te_thaw46_party_returns = yes
+		capital ?= { add_devastation = 12 }
+		add_radicals = { value = 0.2 }
+		add_modifier = { name = te_thaw46_under_the_marshal months = 60 }
+	}
+	hidden_effect = {
+		c:POL ?= {
+			te_crown46_goes_abroad = { WHO = te_thaw46_POL_wladyslaw_gomulka }
+			te_meaf46_relations = { TAG = RUS VALUE = -40 }
+			trigger_event = { id = te_thaw46.62 days = 14 popup = yes }
+		}
+		debug_log = "TE_LATE_START Poland: tanks in Warsaw [TimeKeeper.GetCurrentDate.GetString]"
+	}
+	te_ls_world_note = { NOTE = warsaw_tanks KNOWS = te_ls_knows_of_warsaws_end }
+}
+
+# Scope: the Soviet Union
+te_thaw46_poland_is_let_go = {
+	set_global_variable = { name = te_thaw46_poland value = 6 }
+	c:POL ?= {
+		te_thaw46_poland_leaves = yes
+		create_bidirectional_truce = { country = c:RUS months = 60 }
+	}
+	hidden_effect = { debug_log = "TE_LATE_START Poland: let go [TimeKeeper.GetCurrentDate.GetString]" }
+	te_ls_notice = { TAG = POL NOTE = poland_is_free }
+	te_ls_world_note = { NOTE = warsaw_free KNOWS = te_ls_knows_of_warsaws_end }
+}
+
+# Scope: Poland. Out of Moscow's bloc, as te_thaw46_hungary_leaves does for Hungary
+te_thaw46_poland_leaves = {
+	if = {
+		limit = { is_subject_of = c:RUS }
+		make_independent = yes
+	}
+	else_if = {
+		limit = {
+			is_in_power_bloc = yes
+			is_power_bloc_leader = no
+			is_subject = no
+		}
+		leave_power_bloc = yes
+	}
+	hidden_effect = {
+		te_ls_leave_treaties = { WITH = c:RUS ARTICLE = defensive_pact }
+		if = {
+			limit = { te_ecw_is_communist = yes }
+			te_ecw_seat_heir = { WHO = te_thaw46_POL_wladyslaw_gomulka }
+		}
+	}
+	add_modifier = { name = te_thaw46_neutral_poland months = 120 }
+}
+
+# Scope: Poland
+te_thaw46_farms_go_back = {
+	if = {
+		limit = { has_law_or_variant = law_type:law_collectivized_agriculture }
+		te_enact_law_checked = { LAW = law_type:law_homesteading AS = te_enact_law }
+	}
+}
+
+# ---- Turkey (te_thaw46.56 and .57) ----
+
+# Scope: Turkey
+te_thaw46_turkey_leaves = {
+	if = {
+		limit = {
+			is_in_power_bloc = yes
+			is_power_bloc_leader = no
+			is_in_same_power_bloc = c:USA
+		}
+		leave_power_bloc = yes
+	}
+	hidden_effect = { te_ls_leave_treaties = { WITH = c:USA ARTICLE = defensive_pact } }
+	te_ls_notice = { TAG = USA NOTE = turkey_leaves }
+	te_ls_world_note = { NOTE = turkey_leaves KNOWS = te_ls_knows_of_turkeys_rockets }
+}
+
+# Scope: the United States. The main mod's own article, as for Cuba
+te_thaw46_bombs_to_turkey = {
+	create_treaty = {
+		name = te_thaw46_treaty_turkey
+		first_country = c:USA
+		second_country = c:TUR
+		is_draft = no
+		binding_period = { years = 1 }
+		articles_to_create = {
+			{ article = nuclear_basing source_country = c:USA target_country = c:TUR }
+		}
+	}
+	hidden_effect = { debug_log = "TE_LATE_START Turkey: American bombs by treaty [TimeKeeper.GetCurrentDate.GetString]" }
 }

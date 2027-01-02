@@ -185,6 +185,21 @@ Americans signed a pact with the south. So war comes in most games, and not alwa
   nothing. It then leaves the bloc and loses Moscow's tanks and pilots. Moscow doesn't count on such a China when it weighs the attack.
   Yugoslavia had been cast out of Moscow's camp in 1948. It [accused Moscow at the United Nations of starting the
   war](https://en.wikipedia.org/wiki/North_Korea%E2%80%93Yugoslavia_relations). The offer of guns is invented.
+- **The Nationalists on Formosa** (`.99` to `.101`, from Jake's yes of January 1, 2027) are asked five days into the war, or in the month after they reach the
+  island if the war is already on. They offer three divisions 16, keep them 4, raid the coast 3 (6 if relations with the United States are below 20), or call it America's
+  war and take Moscow's money. The last needs what `.96` asks of a China that helps the north, and the AI takes it only on the strong form of that (14).
+  The United States answers if it is at war with the north, otherwise South Korea. Washington: no 14, guns and officers for the island 5, yes 2 (8 if the south has lost 60%). Seoul: no 6,
+  yes 6 (12). If they come, Communist China's weight for volunteers rises by 6. Raids lower it by 6. Joining a war ends any
+  truce between the joiner and those on the other side (`te_ecw_join_korean_war`), because the two Chinas may have one.
+  Self-check: `late_start_taiwan_in_korea`.
+  History: on [June 29, 1950](https://history.state.gov/historicaldocuments/frus1950v07/d159) their ambassador offered about 33,000 men in three divisions, without ships or aircraft. Washington
+  [thanked them](https://history.state.gov/historicaldocuments/frus1950v07/d193), pointed to the threat of a landing on the island, and never took them. From memory: American officers and arms went to the island
+  from 1951, and Truman had told the Nationalists to stop their raids. The turn to Moscow is invented.
+- **Japan** (`.102`, `.103`) is asked for minesweepers in the fourth month of an American war. Secret 18, open 3, no 3. Two answers need a Japan that is no longer
+  a subject. It can fight for the south with relations of 20 or more with the United States (weight 1), or close its ports on the terms of `.96` (0, or 14 on the strong form).
+  Of the boats sent in secret one is always lost: hidden 14 (found out 35 times in 100), admitted 3, the rest called home 4. Orders from Korea are `te_asia46.10`.
+  History: [eight Japanese sweepers](https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-055/h-055-1.html) were at Wonsan from October 10, 1950, at double pay. MS-14 struck a mine on October 17, with one man
+  killed and 18 wounded, and MacArthur kept it out of the news. The volunteers and the closed ports are invented.
 - After a year, or six months if a side has lost 35% of its land, somebody is offered an armistice, and again every 200
   days. A player can offer one from the entry after six months. Each side keeps the states that it holds.
 - Whoever wins takes in the other and becomes Korea (`KOR`). A player of the loser carries on as Korea.

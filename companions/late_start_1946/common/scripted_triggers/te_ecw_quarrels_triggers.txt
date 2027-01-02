@@ -105,7 +105,7 @@ te_ecw_other_china_can_join = {
 	is_adjacent_to_country = c:NKO
 }
 
-# Country scope: such a China has a reason to side with the north, whatever its laws say: a quarrel with the south or with the United
+# Country scope, and Japan's too (te_ecw.102): such a China has a reason to side with the north, whatever its laws say: a quarrel with the south or with the United
 # States, or friends in Pyongyang or Moscow. Poor is -20, cordial 20 and amicable 50
 te_ecw_china_may_help_north = {
 	OR = {
@@ -216,6 +216,43 @@ te_ecw_split_china_leans_west = {
 		"relations(c:RUS)" < relations_threshold:cold
 		has_diplomatic_pact = { who = c:RUS type = rivalry }
 	}
+}
+
+# Country scope: the Nationalists on Formosa, with no war of their own (te_ecw.99)
+te_ecw_taiwan_can_offer = {
+	c:CHI ?= this
+	has_variable = te_china_1946_on_the_island
+	capital ?= { state_region = s:STATE_FORMOSA }
+	te_ecw_is_communist = no
+	is_subject = no
+	is_at_war = no
+	is_revolutionary = no
+}
+
+# Country scope, the one that answers them: the offer still stands
+te_ecw_taiwan_can_offer_still = {
+	OR = {
+		c:USA ?= this
+		c:SKO ?= this
+	}
+	c:CHI ?= { te_ecw_taiwan_can_offer = yes }
+}
+
+# Country scope: Japan while the Americans fight in Korea (te_ecw.102)
+te_ecw_japan_is_asked_for_boats = {
+	c:JAP ?= this
+	te_asia46_america_fights_in_korea = yes
+	is_revolutionary = no
+	te_ecw_is_communist = no
+	te_ecw_in_moscows_camp = no
+	NOT = { has_war_with = c:USA }
+}
+
+# Country scope: a Japan that the Americans no longer govern
+te_ecw_japan_may_choose = {
+	is_subject = no
+	exists = c:USA
+	exists = c:NKO
 }
 
 # Any scope: a Communist China next to North Korea that is still on terms with Moscow, busy elsewhere or not
