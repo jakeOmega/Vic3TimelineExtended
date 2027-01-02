@@ -1,4 +1,6 @@
-﻿# The wars under way on January 1, 2026. Ukraine's goal is the land it claims back; Sudan's two governments each want the other gone.
+﻿# The wars under way on January 1, 2026. Ukraine's goal is the land it claims back; Sudan's two each want
+# the other's part of Kordofan, where the front runs: each claims the whole country, but a peace signed by an exhausted government hands over
+# only what is fought over (the second long game gave all of Sudan to the RSF, which held none of it)
 DIPLOMATIC_PLAYS = {
 	c:RUS ?= {
 		create_diplomatic_play = {
@@ -15,13 +17,13 @@ DIPLOMATIC_PLAYS = {
 	}
 	c:SUD ?= {
 		create_diplomatic_play = {
-			target_state = c:RSF.capital
+			target_state = s:STATE_KORDOFAN.region_state:RSF
 			war = yes
-			type = dp_annex_war
+			type = dp_conquer_state
 			add_war_goal = {
 				holder = c:RSF
-				type = annex_country
-				target_country = c:SUD
+				type = return_state
+				target_state = s:STATE_KORDOFAN.region_state:SUD
 				primary_demand = yes
 			}
 		}

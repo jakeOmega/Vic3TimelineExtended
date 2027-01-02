@@ -56,6 +56,12 @@ August. None of what follows has been played.
 - **Losses.** One battle takes in most of an army, and the game kills at least five men in each battalion every six hours. The battle for
   Taurida in January 2026 of the fifth game lasted 54 days, and none of the 133,000 Ukrainians in it was fit to fight at the end. Lethality is now a
   fifth of vanilla's, for every war in this start (`common/defines/`).
+- **What Sudan's two can win.** Until January 2, 2027 each had the other's annexation as its goal, and a goal is handed over when the other side is
+  worn out, wherever the front stands. In the second long game the capital's government ran out of war support in January 2030 and the RSF annexed
+  all 35 million people without holding their land; the next day most of them seceded. Now the army wants the RSF's part of Kordofan (3.4 million
+  people) and the RSF the army's (4.5 million). That is where the real front is: El Obeid and the road to Khartoum for the RSF, the oil fields and
+  the way to Darfur for the army. Each says it wants the whole country, but neither is near that by force. The loser keeps its capital and its
+  core, Khartoum or Darfur, and its claims for another war. Not played.
 - **Goals that enforce themselves.** Vanilla hands over what a goal asks for after 20 weeks of holding half of it. In the sixth game the RSF
   was at 90 of 100 when Sudan's government signed a peace that ended it, and Russia at 20 on September 1. It now takes about two years, for
   every goal that names no pace of its own.
@@ -155,8 +161,8 @@ The check `modern_start_supply_ships` in April and September says whether the po
   North Korea three quarters. The dates are the first two-stage tests. Each opens with less plutonium in store than a warhead takes.
 - **Former nuclear countries:** South Africa, Kazakhstan, Ukraine and Belarus count toward the nuclear taboo.
 
-The main mod's AI wants a few dozen warheads and would dismantle the rest. Six of its script values are therefore replaced: an AI
-country never cuts below its start arsenal, builds only what it wants, up to a twentieth of its start arsenal more a year and half as many again before 2036, the nine do not disarm before 2046, and other AI countries run no program before 2036.
+The main mod's AI wants a few dozen warheads and would dismantle the rest. Seven of its script values are therefore replaced: an AI
+country never cuts below its start arsenal, signs no arms limit below it before 2036 (in the long game to 2031 France, with 10, signed a limit of 8 with Britain in early 2026, while the real France announced more), builds only what it wants, up to a twentieth of its start arsenal more a year and half as many again before 2036, the nine do not disarm before 2046, and other AI countries run no program before 2036.
 Players are not held back.
 
 **How rarely the AI strikes first** is the main mod's rule since December 31, 2026, the same for every country: about 1% a year that

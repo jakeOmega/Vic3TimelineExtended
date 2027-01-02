@@ -63,7 +63,7 @@ nobody disputes.
 ### The wars
 
 Two wars are being fought as the campaign opens: Russia against Ukraine, and Sudan's government against the Rapid Support Forces.
-Their armies start at the front. Sudan's two sides hold their ground better than usual until peace or drones of their own. An AI in either war doesn't lose heart
+Their armies start at the front. Sudan's two sides fight over Kordofan, so whoever loses gives up its part of it, not the country. Both hold their ground better than usual until peace or drones of their own. An AI in either war doesn't lose heart
 while it has a cause to fight: from 2028 that ends when half its country is lost, or when Russia can't pay. So neither war should be over in months. Russia and Ukraine have
 called up their men already, and can't call a General Mobilization until their war ends. In every war of this start, battles kill far fewer people than in 1836, and a war goal takes
 about two years of holding the land to be enforced instead of 20 weeks.
@@ -135,7 +135,7 @@ rising for half a year below 75.
 Nine countries open with their arsenals. One warhead stands for about 30 real ones, since a single strike in this mod does the damage
 of many: Russia has 147, the United States 123, China 21, France 10, Britain 8, India and Pakistan 6 each, Israel 3 and North Korea 2.
 
-Until 2036 the AI keeps them, adds at most half as many again and threatens nobody over a war unless its own existence is at stake,
+Until 2036 the AI keeps them, signs no arms limit below them, adds at most half as many again and threatens nobody over a war unless its own existence is at stake,
 and no other AI country builds a bomb. None of that binds a player. An AI may strike first, as in the main mod, but very rarely.
 
 ### Research under way
