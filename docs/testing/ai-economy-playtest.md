@@ -477,6 +477,15 @@ The test build of § AI law cadence's second read (`bdc33ca56`, with this change
 - **Construction in the 1840s**, the 20 largest of each year, yearly means, against the two games on earlier builds (`dab9335f1` / `81b947368` / `bdc33ca56`): government points used a week 203 / 251 / 277, private 348 / 354 / 399; buying any construction 54 / 87 / 83% of readings; GDP in 1849 436 / 445 / 450 million, building levels 37,614 / 37,382 / 38,249. The third build differs from the second by this change, #1867's law cadence and the rest of the test build's PRs, so no single one is read here.
 - **Not evidence for or against this change yet.** No version-1 field reads the sector's staffing, so neither earlier game can be set beside the table, and this is one game of fourteen years, all of it on Wooden and Iron-Frame Buildings: the middle tiers' row is unread.
 
+## Investors and empty Construction Sectors (2027-01-02)
+
+The sector's `ai_value` now falls with the share of the country's sector jobs filled, and twice as fast as before below base price (`construction.md`, "No sectors nobody works in"). Read it from any long AI run with the probe on: world totals of `bt_construction_sector` and `cs_staffed`, and `cs_price`. The game to compare with is the 2026 start's, January 2027 / 2029 / 2031: 7,016 / 14,315 / 17,965 levels, 87 / 63 / 54% staffed, price 0.92 / 0.84 / 0.83.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **No more empty sectors.** Levels and staffing by year in the largest economies. | A country under 70% staffed adds few levels; the world's staffing settles around 80% or higher. | Levels still climb at 60% staffed: the engine's profit terms outweigh a score of 0, so let the value go negative there. |
+| **Construction still grows.** `con_used` against the same game. | No lower than before, since the levels missing are the empty ones. | Construction falls and the price stays above base: start the fall lower (`TE_CONSTRUCTION_SECTOR_STAFFING_FULL`, `_NONE`). |
+
 ## The Construction Sector's method (2026-12-25)
 
 The AI now picks the sector's method by profit, not output (`construction.md`, "The AI picks the sector's method by profit"). No self-check: a method group's rule can't be read from script.

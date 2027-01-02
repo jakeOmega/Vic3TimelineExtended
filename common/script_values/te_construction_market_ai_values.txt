@@ -656,20 +656,90 @@ te_construction_market_building_queued_levels = {
 # state's market, not from the queue. The government's purchase and the
 # investors' are both divided by the price, so a queue lengthens as the price
 # rises and already follows it, and a count of queued levels also follows the
-# country's size. The base at base price; above it, up
+# country's size. Above base price it adds
 # TE_CONSTRUCTION_SECTOR_AI_VALUE_PER_PRICIER per 100% (about 15,000 at the
-# ceiling, above the base game's monuments at 10,000); below it, the base times
-# price ÷ base price, so about 0 at the floor (0.1% of base), where sell orders
-# are four times buy orders and more sectors would only deepen the glut. Floored
-# at 0, so the war and banking brakes can't take it negative. Which of
-# market_goods_pricier and market_goods_cheaper is clamped at 0 is undocumented,
-# so each is floored at 0 (scripting_best_practices.md, "Is it signed below base
-# price?").
+# ceiling, above the base game's monuments at 10,000). Below it, it takes
+# TE_CONSTRUCTION_SECTOR_AI_VALUE_PER_CHEAPER per 100% off the base: 4,000 at 10%
+# under, 3,000 at 20%, nothing at half price. Mild on purpose: cheap
+# construction feeds growth (owner, 2027-01-02). Which of market_goods_pricier
+# and market_goods_cheaper is clamped at 0 is undocumented, so each is floored
+# at 0 (scripting_best_practices.md, "Is it signed below base price?").
+#
+# What stops the building is staffing: the base is multiplied by
+# te_construction_sector_staffing_factor, since a sector nobody works in makes
+# nothing (owner, 2027-01-02). It reads the whole country's sectors. The engine
+# already expands no building under 80% staffed (NAI
+# PRODUCTION_BUILDING_LOW_EMPLOYMENT_THRESHOLD), but that looks at one building
+# at a time, so a country with two sectors in three staffed went on adding to
+# the full ones: China from 1,980 levels to 3,478 in 2028 of the 2026 start. The
+# part for a price above base is not multiplied: a shortage is a reason to
+# build where a state's own sector is full.
+#
+# The total is floored at 0, so the war and banking brakes can't take it
+# negative. The engine adds its own profit terms to whatever this gives.
 TE_CONSTRUCTION_SECTOR_AI_VALUE_BASE = 5000
 TE_CONSTRUCTION_SECTOR_AI_VALUE_PER_PRICIER = 10000
+TE_CONSTRUCTION_SECTOR_AI_VALUE_PER_CHEAPER = 10000
+# The share of the country's sector jobs filled at which the base is whole, and
+# the share at which nothing of it is left; a straight line between.
+TE_CONSTRUCTION_SECTOR_STAFFING_FULL = 0.9
+TE_CONSTRUCTION_SECTOR_STAFFING_NONE = 0.7
+
+# Country scope: its Construction Sector levels, and those levels times their
+# staffing. Read once a week by te_construction_sector_update_staffing, never
+# from the ai_value, which the engine reads for every state.
+te_construction_sector_country_levels = {
+	value = 0
+	every_scope_state = {
+		limit = { has_building = building_construction_sector }
+		add = b:building_construction_sector.level
+	}
+}
+
+te_construction_sector_country_staffed_levels = {
+	value = 0
+	every_scope_state = {
+		limit = { has_building = building_construction_sector }
+		add = {
+			value = b:building_construction_sector.level
+			multiply = b:building_construction_sector.occupancy
+		}
+	}
+}
+
+# State scope: 1 at 90% or more of the country's sector jobs filled, 0 at 70% or
+# less. 1 for a country with no sector, or not yet measured.
+te_construction_sector_staffing_factor = {
+	value = 1
+	if = {
+		limit = {
+			owner ?= { has_variable = te_cm_sector_staffing }
+		}
+		value = owner.var:te_cm_sector_staffing
+		subtract = TE_CONSTRUCTION_SECTOR_STAFFING_NONE
+		divide = {
+			value = TE_CONSTRUCTION_SECTOR_STAFFING_FULL
+			subtract = TE_CONSTRUCTION_SECTOR_STAFFING_NONE
+		}
+	}
+	min = 0
+	max = 1
+}
 
 te_construction_sector_ai_value = {
 	value = TE_CONSTRUCTION_SECTOR_AI_VALUE_BASE
+	subtract = {
+		value = 0
+		market = {
+			mg:construction = {
+				add = market_goods_cheaper
+			}
+		}
+		min = 0
+		multiply = TE_CONSTRUCTION_SECTOR_AI_VALUE_PER_CHEAPER
+	}
+	min = 0
+	multiply = te_construction_sector_staffing_factor
 	add = {
 		value = 0
 		market = {
@@ -679,16 +749,6 @@ te_construction_sector_ai_value = {
 		}
 		min = 0
 		multiply = TE_CONSTRUCTION_SECTOR_AI_VALUE_PER_PRICIER
-	}
-	subtract = {
-		value = 0
-		market = {
-			mg:construction = {
-				add = market_goods_cheaper
-			}
-		}
-		min = 0
-		multiply = TE_CONSTRUCTION_SECTOR_AI_VALUE_BASE
 	}
 	# At war: deprioritize construction expansion (focus existing capacity on war effort)
 	if = {

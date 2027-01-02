@@ -12,3 +12,24 @@
 		value = te_construction_market_ai_purchase_target
 	}
 }
+
+# Country scope, weekly: the share of the jobs in its Construction Sectors that
+# are filled, which te_construction_sector_ai_value reads through the state's
+# owner. Removed with the last sector, so a country starting over is not held
+# to an old reading.
+te_construction_sector_update_staffing = {
+	if = {
+		limit = { te_construction_sector_country_levels > 0 }
+		set_variable = {
+			name = te_cm_sector_staffing
+			value = {
+				value = te_construction_sector_country_staffed_levels
+				divide = te_construction_sector_country_levels
+			}
+		}
+	}
+	else_if = {
+		limit = { has_variable = te_cm_sector_staffing }
+		remove_variable = te_cm_sector_staffing
+	}
+}
