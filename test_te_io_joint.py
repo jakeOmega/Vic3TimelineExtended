@@ -70,7 +70,7 @@ class WorkTest(unittest.TestCase):
 
     def test_every_part_of_an_account_is_forgotten(self):
         forget = block(EFFECTS, "te_io_jp_forget")
-        for name in set(re.findall(r"\bte_io_jp[lkyq]_\$P\$", EFFECTS)):
+        for name in set(re.findall(r"\bte_io_jp[lkyqoi]_\$P\$", EFFECTS)):
             self.assertIn(f"te_io_var_forget = {{ N = {name} }}", forget)
         for name in ("te_io_jp_drop", "te_io_jp_teardown"):
             self.assertTrue(set(re.findall(r"P = (\d)", block(EFFECTS, name))) == set("123456"), name)
@@ -144,7 +144,7 @@ class EarlyTest(unittest.TestCase):
 class SeatTest(unittest.TestCase):
     def test_multipliers_and_calls_match_the_modifiers(self):
         zero, put = block(EFFECTS, "te_io_jp_zero"), block(EFFECTS, "te_io_jp_put")
-        for part in ("jpd", *(f"jp{p}" for p in WORKS)):
+        for part in ("jpd", "jpg", *(f"jp{p}" for p in WORKS)):
             with self.subTest(part=part):
                 block(MODIFIERS, f"te_io_mod_{part}")
                 self.assertIn(f"te_io_mult_{part} = {{ value = var:te_io_v_{part} }}", MODIFIER_VALUES)
@@ -236,9 +236,91 @@ class MoneyTest(unittest.TestCase):
 
     def test_a_lone_payer_is_quoted_what_it_would_pay(self):
         share, double = (flat(block(VALUES, f"te_io_jp_{n}_now")) for n in ("share", "double"))
-        self.assertIn("te_io_jp_idle = yes } } value = gdp divide = 52000 multiply = te_io_jp_most max = te_io_jp_alone_now", share)
-        self.assertIn("max = te_io_jp_alone_now", double)
+        self.assertIn("te_io_jp_idle = yes } } value = gdp divide = 52000 multiply = te_io_jp_most divide = te_io_jp_tip_now max = te_io_jp_alone_now", share)
+        self.assertIn("max = { value = te_io_jp_alone_now multiply = te_io_jp_tip_now }", double)
         self.assertIn("divide = var:te_io_vo.te_io_jp_span", block(VALUES, "te_io_jp_alone_now"))
+
+
+class TermsTest(unittest.TestCase):
+    """Rules 17 and 18: what the owner of a canal's land gets, and what it accepts on tolls."""
+
+    def test_only_a_new_canal_has_them(self):
+        draft = flat(block(EFFECTS, "te_io_jp_draft_terms"))
+        for rule in (17, 18):
+            self.assertIn(f"name = te_io_u_{rule} value = 2", draft)
+            self.assertIn(f"te_io_rule_fill = {{ N = {rule} D = 1 }}", block(IO_EFFECTS, "te_io_rules_late"))
+        self.assertIn("te_io_jp_terms = yes", draft)
+        self.assertIn("te_io_jp_canal = yes", block(TRIGGERS, "te_io_jp_terms"))
+
+    def test_the_owner_pays_nothing_unless_it_chooses_to_and_has_all_of_the_reward(self):
+        self.assertIn("if = { limit = { te_io_jp_spared = yes te_io_jp_chose = no } value = 0 }", flat(block(VALUES, "te_io_jp_level")))
+        self.assertIn("if = { limit = { te_io_jp_spared = yes } min = 1 }", flat(block(VALUES, "te_io_jp_won")))
+        self.assertIn("te_io_jp_paid > 0", block(VALUES, "te_io_jp_wealth"))
+        self.assertIn("te_io_brought = no", block(TRIGGERS, "te_io_jp_spared"))  # somebody else can pay
+
+    def test_the_payment_and_the_rent_are_what_the_texts_say_and_pass_no_cap(self):
+        tip, rent, most = number("te_io_jp_tip"), number("te_io_jp_rent_part"), number("te_io_jp_most")
+        self.assertIn(f"{(tip - 1) * 100:.0f}%", LOC["te_io_u_17_3_tt"])
+        self.assertIn(f"{rent * 100:.0f}%", LOC["te_io_u_17_4_tt"])
+        # A payer at the cap: its share and the part on top are 0.5% of its GDP together.
+        gdp = 10e6
+        self.assertAlmostEqual(gdp / 52000 * (most / tip) * tip * 52 / gdp, 0.005)
+        self.assertIn("divide = te_io_jp_tip", block(VALUES, "te_io_jp_rate_most"))
+        self.assertIn("max = te_io_jp_most", block(VALUES, "te_io_jp_rent_rate"))
+        # Five million, by 400 million of GDP: 100,000 a year.
+        payers, bill = [300e6, 100e6], 5e6
+        rate = bill * rent / (sum(payers) / 1000)
+        self.assertAlmostEqual(sum(g / 52000 * rate for g in payers) * 52, 100000)
+
+    def test_an_ai_owner_joins_at_the_relations_the_design_gives(self):
+        """Joining takes te_io_join_at; the stance is half the relations, 20 for the fit and 25 for the project, and the terms' worth."""
+        join = float(re.search(r"^te_io_join_at = (\d+)", IO_VALUES, re.M).group(1))
+        worth = flat(block(VALUES, "te_io_jp_worth"))
+        gets = [float(n) for n in re.findall(r"value = (-?\d+)\b", worth)]
+        self.assertEqual(gets, [-30, -10, 10])
+        self.assertIn("multiply = 10", block(VALUES, "te_io_jp_worth_tolls"))
+        need = {(g, c): (join - 20 - 25 - w + 10 * c) * 2 for g, w in enumerate(gets) for c in range(3)}
+        self.assertEqual([need[0, c] for c in range(3)], [30, 50, 70])
+        self.assertEqual([need[1, c] for c in range(3)], [-10, 10, 30])
+        self.assertEqual([need[2, c] for c in range(3)], [-50, -30, -10])
+        why = flat(block(IO_VALUES, "te_io_why_joint"))
+        self.assertIn("add = scope:te_io_o.te_io_jp_worth } else_if = { limit = { te_io_jp_holds = yes } add = 40 }", why)
+        self.assertIn("te_io_jp_spared = no", why)  # its debt doesn't count
+
+    def test_a_player_that_owns_the_land_is_asked_once_for_each_offer(self):
+        welcome = flat(block(EFFECTS, "te_io_jp_welcome"))
+        asked = welcome[:welcome.index("te_io_jp_invite = yes")]
+        self.assertIn("te_io_jp_told = no", asked)
+        self.assertIn("is_player = yes", asked)
+        self.assertNotIn("te_io_u_1 ", asked)
+        for kept in ("te_io_jpa value = var:te_io_jps.owner", "te_io_jpao value = te_io_jp_offer"):
+            self.assertIn(kept, asked)
+        self.assertEqual(block(EFFECTS, "te_io_jp_month").count("te_io_jp_welcome = yes"), 2)
+
+    def test_only_the_seated_owner_asks_for_other_terms(self):
+        rule = flat(block(SGUIS, "te_io_rule_sgui"))
+        self.assertRegex(rule, r"scope:op >= 171 .{0,120}te_io_jp_hosted = yes \} \} custom_tooltip = \{ text = te_io_jp_need_owner te_io_jp_holds = yes")
+
+    def test_the_toll_article_is_scripts_own_and_carries_the_base_games_flag(self):
+        articles = code("common/treaty_articles/137_canal_tolls.txt")
+        body = block(articles, "te_io_canal_passage")
+        self.assertIn("is_toll_exemption", body)
+        self.assertEqual(body.count("has_variable = te_io_jptc"), 2)
+        tolls = block(EFFECTS, "te_io_jp_tolls")
+        self.assertLess(tolls.index("te_io_jp_tolls_end"), tolls.index("te_io_jp_toll_sign"))
+        self.assertIn("te_io_jp_tolls = yes", block(IO_EFFECTS, "te_io_month"))
+        self.assertIn("te_io_jp_tolls = yes", block(EFFECTS, "te_io_jp_teardown"))
+
+    def test_a_canal_nobody_pays_for_has_no_fortifications(self):
+        self.assertIn("state_building_naval_fortification_max_level_add = -1000", block(MODIFIERS, "te_io_mod_canal_open"))
+        forts = flat(block(EFFECTS, "te_io_jp_forts"))
+        for step in ("add_modifier = { name = te_io_mod_canal_open }", "remove_building = building_naval_fortification",
+                     "post_notification = te_io_msg_forts", "else_if = { limit = { has_modifier = te_io_mod_canal_open } remove_modifier"):
+            self.assertIn(step, forts)
+        self.assertIn("var:te_io_u_18 ?= 3", block(TRIGGERS, "te_io_jp_state_open"))
+        tolls = block(EFFECTS, "te_io_jp_tolls")
+        for p, region in ((1, "STATE_SINAI"), (2, "STATE_PANAMA")):
+            self.assertIn(f"te_io_jp_forts = {{ P = {p} R = {region} }}", tolls)
 
 
 class WordsTest(unittest.TestCase):

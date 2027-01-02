@@ -12,6 +12,14 @@ te_io_msg_invited = {
 	color = neutral
 }
 
+# The same for a player that owns the land a canal needs.
+te_io_msg_land = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = toast
+	color = neutral
+}
+
 # Another country has founded one we were not asked to join.
 te_io_msg_founded = {
 	type = country
@@ -218,6 +226,14 @@ te_io_msg_work_lost = {
 	color = bad
 }
 
+# The host of a canal that nobody pays for has lost its Naval Fortifications there.
+te_io_msg_forts = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = bad
+}
+
 # The members have given up a project.
 te_io_msg_work_over = {
 	type = country
@@ -312,4 +328,92 @@ te_io_msg_congress_failed = {
 	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
 	notification_type = feed
 	color = bad
+}
+
+# We are in default, and our fund could help.
+te_io_msg_rf_open = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = toast
+	color = bad
+}
+
+# A fellow member has been given the first part of a rescue.
+te_io_msg_rf_asked = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# The members have refused us the rest of our rescue.
+te_io_msg_rf_refused = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = toast
+	color = bad
+}
+
+# A part of our rescue has come.
+te_io_msg_rf_part = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# We borrowed too much, and a part of our rescue is put off.
+te_io_msg_rf_late = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = toast
+	color = bad
+}
+
+# A program ended early: ours, or a fellow member's.
+te_io_msg_rf_ended = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = toast
+	color = bad
+}
+
+# The last part of our rescue has come.
+te_io_msg_rf_done = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = toast
+	color = good
+}
+
+# A debt to the fund has been repaid.
+te_io_msg_rf_repaid = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+# A borrower is no more, and its debt is lost.
+te_io_msg_rf_lost = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+# We may invest in a country that our fund rescued.
+te_io_msg_rf_rights = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = toast
+	color = good
+}
+
+# It has repaid the fund, and those rights have ended.
+te_io_msg_rf_rights_over = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
 }

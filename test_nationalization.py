@@ -33,6 +33,15 @@ def body(text, name):
 	return text[match.end():index - 1]
 
 
+class FractionTriggerTest(unittest.TestCase):
+	def test_radical_and_loyalist_fraction_take_a_block(self):
+		"""The game rejects `radical_fraction >= x` at load and wants `radical_fraction = { value >= x }` (2027-01-02)."""
+		for folder in ("common", "events"):
+			for path in (ROOT / folder).rglob("*.txt"):
+				bare = re.search(rb"(?<!\w)(?:radical|loyalist)_fraction\s*[<>]", path.read_bytes())
+				self.assertIsNone(bare, path)
+
+
 class SwitchTest(unittest.TestCase):
 	def test_the_rule_is_off_by_default(self):
 		rule = body(code("common/game_rules/extra_game_rules.txt"), RULE)
@@ -102,7 +111,7 @@ class OrderTest(unittest.TestCase):
 		"""The engine drops a delayed event whose trigger is false on the day it is queued."""
 		effects, events = code(EFFECTS), code(EVENTS)
 		delayed = set(re.findall(r"trigger_event = \{ id = (te_nationalization\.\d+) days", effects))
-		self.assertEqual(delayed, {f"te_nationalization.{n}" for n in (2, 3, 10, 11, 12, 90, 91, 92, 93)})
+		self.assertEqual(delayed, {f"te_nationalization.{n}" for n in (3, 4, 5, 11, 12, 90, 91, 92, 93)})
 		for event in delayed:
 			self.assertNotRegex(body(events, event), r"(?m)^\ttrigger = \{")
 
@@ -234,8 +243,9 @@ class WatchTest(unittest.TestCase):
 		self.assertTrue(self.claims(5, 5 + 10))  # why it has to be taken out
 		refusal = body(code(EVENTS), "te_nationalization.2").split("name = te_nationalization.2.c")[1]
 		self.assertIn("change_relations = { country = scope:te_nz_host value = -10 }", refusal)
+		self.assertIn("te_nz_refuse = yes", refusal)
 		for n in (1, 2, 3):
-			self.assertIn(f"te_nz_watch_allow = {{ N = {n} }}", refusal)
+			self.assertIn(f"te_nz_watch_allow = {{ N = {n} }}", body(code(EFFECTS), "te_nz_refuse"))
 
 	def test_property_paid_for_never_brings_a_claim(self):
 		for levels in range(5, 200):
@@ -323,6 +333,69 @@ class BrokenWordTest(unittest.TestCase):
 		self.assertIn("has_war_with = prev", body(code(TRIGGERS), "te_nz_payee_is_enemy"))
 
 
+class OccasionTest(unittest.TestCase):
+	"""An AI takes property on an occasion, not year after year (owner, 2027-01-01)."""
+
+	def test_an_ai_needs_an_occasion(self):
+		chance = body(code("common/script_values/te_nz_values.txt"), "te_nz_ai_chance")
+		self.assertTrue(chance.strip().startswith("value = 0"))
+		for reason in ("has_variable = te_nz_why", "te_nz_owner_in_trouble = yes", "te_nz_public_angry = yes"):
+			self.assertIn(reason, chance)
+		self.assertRegex(chance, r"te_nz_public_angry = yes\s*NOT = \{ var:te_nz_inv_up \?= 1 \}")
+		year = body(code(EFFECTS), "te_nz_year")
+		self.assertLess(year.index("te_nz_measure = yes"), year.index("chance = te_nz_ai_chance"))
+
+	def test_every_end_without_a_takeover_is_logged_while_the_owner_is_known(self):
+		for name, how in (("te_nz_make_deal", "deal"), ("te_nz_withdraw_notice", "withdrawn"), ("te_nz_matter_month", "dropped")):
+			text = body(code(EFFECTS), name)
+			self.assertLess(text.index(f"TE_NZ_END how={how} "), text.index("te_nz_clear_matter = yes"), name)
+
+	def test_every_road_to_independence_opens_it(self):
+		pulses = code("common/on_actions/te_nz_on_actions.txt")
+		for name in ("te_nz_on_independence", "te_nz_on_release", "te_nz_on_secession_end"):
+			self.assertIn("te_nz_independent = yes", body(pulses, name))
+		for rel in ("decolonization", "decolonization_war_effects"):
+			text = code(f"common/scripted_effects/{rel}.txt")
+			self.assertEqual(text.count("te_nz_independent = yes"), text.count("te_nct_begin = yes"))
+
+	def test_a_revolution_opens_it(self):
+		self.assertIn("te_nz_open_window = { WHY = 1 }", body(code(EFFECTS), "te_nz_repair_after_civil_war"))
+
+	def test_the_first_reading_of_the_laws_is_no_change(self):
+		watch = body(code(EFFECTS), "te_nz_law_watch")
+		self.assertLess(watch.index("has_variable = te_nz_gov_was"), watch.index("te_nz_open_window"))
+		self.assertIn("te_nz_forget_laws = yes", body(code("common/on_actions/te_nz_on_actions.txt"), "te_nz_monthly_rule_off"))
+
+	def test_every_cause_has_its_words(self):
+		loc = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("te_*.yml"))
+		lines = code("common/customizable_localization/te_nz_custom_loc.txt")
+		for key in re.findall(r"localization_key = (\w+)", lines):
+			self.assertRegex(loc, rf"(?m)^ {key}:0 ")
+		self.assertEqual(set(re.findall(r"te_nz_cause \?= (\d+)", lines)), {str(n) for n in range(1, 11)})
+		written = set(re.findall(r"WHY = (\d+)|name = te_nz_cause value = (\d+)", code(EFFECTS)))
+		self.assertEqual({a or b for a, b in written}, {str(n) for n in range(11)})
+		for event in ("2", "10"):
+			self.assertRegex(loc, rf"(?m)^ te_nationalization\.{event}\.d:0 [^\n]*te_nz_why_line")
+
+
+class StandingAnswerTest(unittest.TestCase):
+	def test_every_letter_asks_for_a_standing_answer_first(self):
+		script = code(EFFECTS) + code(EVENTS)
+		for letter, relay in (("2", "4"), ("10", "5")):
+			self.assertEqual(len(re.findall(rf"id = te_nationalization\.{letter}\b", script)), 1)
+			self.assertIn(f"id = te_nationalization.{letter} }}", body(code(EVENTS), f"te_nationalization.{relay}"))
+
+	def test_only_a_player_has_one(self):
+		self.assertIn("is_player = yes", body(code(TRIGGERS), "te_nz_answers_alone"))
+
+	def test_it_costs_what_the_option_costs(self):
+		events, effects = code(EVENTS), code(EFFECTS)
+		for event, option, effect in (("2", "c", "te_nz_answer_notice"), ("10", "a", "te_nz_answer_claim")):
+			choice = body(events, f"te_nationalization.{event}").split(f"name = te_nationalization.{event}.{option}\n")[1].split("\n\toption = {")[0]
+			for cost in re.findall(r"(?:change_relations|ig_approval_effect) = \{[^}]*\}", choice):
+				self.assertIn(cost, body(effects, effect))
+
+
 class SeatsTest(unittest.TestCase):
 	def test_an_ai_claimant_keeps_its_seats(self):
 		"""Short of influence it would leave its organizations; attacking a fellow member, it would be expelled."""
@@ -345,14 +418,16 @@ class TeardownTest(unittest.TestCase):
 		for name in ("te_nz_last value = scope:te_nz_winner years = 5", "te_nz_squared value = scope:te_nz_winner days = 100"):
 			self.assertIn(name, repair)
 
-	# Timers that run out by themselves.
-	KEPT = {"te_nz_rest", "te_nz_hold", "te_nz_demanded", "te_nz_squared", "te_nz_promised"}
+	# Timers that run out by themselves, and a figure on the owner.
+	KEPT = {"te_nz_rest", "te_nz_hold", "te_nz_demanded", "te_nz_squared", "te_nz_promised",
+		"te_nz_auto_sum"}  # read by the feed
 
 	def test_the_entry_ends_with_its_debts_and_claims(self):
 		effects = code(EFFECTS)
 		cleared = set()
-		for name in ("te_nz_close", "te_nz_clear_matter", "te_nz_end_claim", "te_nz_end_debt", "te_nz_button_end", "te_nz_button_check_after"):
+		for name in ("te_nz_close", "te_nz_clear_matter", "te_nz_end_claim", "te_nz_end_debt", "te_nz_button_end", "te_nz_button_check_after", "te_nz_forget_laws"):
 			cleared |= set(re.findall(r"te_pa_drop = \{ VAR = (te_nz_\w+) \}", body(effects, name)))
+		cleared |= set(re.findall(r"te_pa_drop = \{ VAR = (te_nz_\w+) \}", code("common/on_actions/te_nz_on_actions.txt")))
 		removed = set(re.findall(r"remove_variable = (te_nz_\w+)", effects))
 		written = set(re.findall(r"set_variable = \{\s*name = (te_nz_\w+)(?![\w$])", effects))
 		numbered = {"te_nz_o", "te_nz_g", "te_nz_w", "te_nz_wr", "te_nz_wc"}  # te_nz_clear_owner, each survey

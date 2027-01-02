@@ -24,5 +24,30 @@ te_cfl_monthly_country = {
 			}
 			te_cfl_check_controller = yes
 		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_cfl_still
+					AND = {
+						te_cease_fire_on = yes
+						is_at_war = yes
+					}
+				}
+			}
+			te_cfl_watch_front = yes
+		}
+		# Every three months, what each side of a war would say to an armistice, and what stops one.
+		if = {
+			limit = {
+				te_cease_fire_on = yes
+				is_at_war = yes
+				NOT = { has_variable = te_cfl_log_done }
+				any_diplomatic_play = {
+					is_war = yes
+					initiator_is = ROOT
+				}
+			}
+			te_cfl_log_wishes = yes
+		}
 	}
 }

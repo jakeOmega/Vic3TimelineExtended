@@ -384,6 +384,11 @@ te_jmap_note_viewer = {
 		limit = { global_var:te_jmap_sel ?= 121 }
 		root = { te_el_world = yes }
 	}
+	# The Berlin Conference (122; te_congress_effects.txt).
+	if = {
+		limit = { global_var:te_jmap_sel ?= 122 }
+		te_bc_map_store = yes
+	}
 	# And so is Bomber Range (116), which the Air War's own entry draws too, whatever the pick.
 	if = {
 		limit = {

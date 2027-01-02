@@ -1,0 +1,89 @@
+﻿# The emblems of organizations (te_io_emblem_effects.txt).
+
+# Another living organization has its emblem. Scope: organization, saved as te_io_o.
+te_io_em_taken = {
+	global_var:te_io_store ?= {
+		has_variable_list = te_io_all
+		any_in_list = {
+			variable = te_io_all
+			NOT = { this = scope:te_io_o }
+			var:te_io_em ?= scope:te_io_o.var:te_io_em
+		}
+	}
+}
+# No other one has emblem $N$. Scope: any, with scope:te_io_o.
+te_io_em_free = {
+	NOT = {
+		global_var:te_io_store ?= {
+			has_variable_list = te_io_all
+			any_in_list = {
+				variable = te_io_all
+				NOT = { this = scope:te_io_o }
+				var:te_io_em ?= $N$
+			}
+		}
+	}
+}
+# The founder's pick is one that the page still offers: one of its purposes', or a part of the world's. It may have changed the
+# purpose since. Scope: organization, a draft, with scope:te_io_fo.
+te_io_em_offered = {
+	OR = {
+		scope:te_io_fo = {
+			var:te_io_qe > 500
+			var:te_io_qe < 600
+		}
+		AND = {
+			scope:te_io_fo.var:te_io_qe > te_io_em_base
+			scope:te_io_fo.var:te_io_qe < te_io_em_end
+		}
+		te_io_em_also = { K = 2 LOW = 200 HIGH = 300 }
+		te_io_em_also = { K = 3 LOW = 300 HIGH = 400 }
+		te_io_em_also = { K = 4 LOW = 400 HIGH = 500 }
+	}
+}
+# It serves purpose $K$ beside its first, and the pick is one of that one's. Scope: as above.
+te_io_em_also = {
+	has_variable = te_io_k_$K$
+	scope:te_io_fo = {
+		var:te_io_qe > $LOW$
+		var:te_io_qe < $HIGH$
+	}
+}
+# The part of the world it is for (te_io_rg). Scope: organization.
+te_io_em_europe = {
+	OR = {
+		var:te_io_rg ?= 1
+		var:te_io_rg ?= {
+			this >= 11
+			this <= 16
+		}
+	}
+}
+te_io_em_americas = {
+	OR = {
+		var:te_io_rg ?= 2
+		var:te_io_rg ?= {
+			this >= 21
+			this <= 23
+		}
+	}
+}
+te_io_em_africa = {
+	OR = {
+		var:te_io_rg ?= 3
+		var:te_io_rg ?= {
+			this >= 31
+			this <= 35
+		}
+	}
+}
+te_io_em_asia = {
+	OR = {
+		var:te_io_rg ?= 4
+		var:te_io_rg ?= {
+			this >= 41
+			this <= 45
+		}
+	}
+}
+te_io_em_oceania = { var:te_io_rg ?= 5 }

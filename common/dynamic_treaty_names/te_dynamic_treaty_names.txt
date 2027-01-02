@@ -686,3 +686,14 @@ treaty_name_te_war_aid_payment = {
 		value = 120
 	}
 }
+
+treaty_name_te_io_canal_passage = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_io_canal_passage
+		}
+	}
+	weight = {
+		value = 120
+	}
+}

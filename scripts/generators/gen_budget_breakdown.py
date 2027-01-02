@@ -123,7 +123,7 @@ SOURCES = {
         "war_tax": ("War Profit Tax", ("war_profit_tax_modifier",)),
         "tax_code": ("Spectrum Auctions", ("te_tax_spectrum_auction_proceeds",)),
         # What dues bring a poorer member, and one under attack.
-        "organizations": ("International Organizations", ("te_io_mod_dug",)),
+        "organizations": ("International Organizations", ("te_io_mod_dug", "te_io_mod_jpg")),
         "space_agency": ("Space Agency Repayments", ("te_io_mod_sah",)),
         "colony_exports": ("Colony Exports", ("sr_offworld_exports",)),
         "pension_reform": ("Pension Reform", ("te_demog_wave_pension_cut_income", "te_demog_wave_contributions_income")),

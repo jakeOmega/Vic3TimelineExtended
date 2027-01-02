@@ -177,7 +177,13 @@ te_thaw46.3 = {
 		te_meaf46_relations = { TAG = RUS VALUE = -40 }
 		te_meaf46_relations = { TAG = AUS VALUE = 15 }
 		te_meaf46_relations = { TAG = YUG VALUE = -10 }
-		ai_chance = { base = 12 }
+		ai_chance = {
+			base = 12
+			modifier = {
+				trigger = { global_var:te_thaw46_poland ?= 6 } # Poland was let go
+				add = 6
+			}
+		}
 	}
 
 	option = {
@@ -301,6 +307,10 @@ te_thaw46.4 = {
 			modifier = {
 				trigger = { global_var:te_ecw_heir ?= 3 }
 				add = 7
+			}
+			modifier = {
+				trigger = { global_var:te_thaw46_poland ?= 6 } # as Poland was
+				add = 6
 			}
 		}
 	}

@@ -78,6 +78,14 @@ te_io_is_member = {
 	}
 }
 
+# Its influence is below 0, and was at the last three monthly looks (te_io_dry_count): it can't pay for its
+# seats. One month below isn't enough. Scope: country.
+te_io_dry_long = {
+	influence < 0
+	has_variable = te_io_dry
+	var:te_io_dry >= 3
+}
+
 # scope:te_io_o has invited it, and it has yet to answer (te_io_invite). Scope: country.
 te_io_invited = {
 	has_variable_list = te_io_iv
@@ -391,6 +399,10 @@ te_io_shares_purpose = {
 			te_io_does = { K = 10 }
 			scope:te_io_o = { te_io_does = { K = 10 } }
 		}
+		AND = {
+			te_io_does = { K = 11 }
+			scope:te_io_o = { te_io_does = { K = 11 } }
+		}
 		te_io_lg_same = yes
 	}
 }
@@ -406,16 +418,120 @@ te_io_kind_open = {
 	te_io_kind_open_for = { K = 8 }
 	te_io_kind_open_for = { K = 9 }
 	te_io_kind_open_for = { K = 10 }
+	te_io_kind_open_for = { K = 11 }
 }
 te_io_kind_open_for = {
 	trigger_if = {
 		limit = {
-			OR = {
-				var:te_io_pk = $K$
-				has_variable = te_io_pk_$K$
-			}
+			te_io_picks_kind = { K = $K$ }
 		}
 		te_io_tech_for = { K = $K$ }
+	}
+}
+# The same as the Found button's tooltip says it: a line for each technology the chosen purposes take, and for nothing else.
+# Defense and consultation take one technology, so they share a line. Scope: country.
+te_io_btn_tech = {
+	trigger_if = {
+		limit = {
+			OR = {
+				te_io_picks_kind = { K = 1 }
+				te_io_picks_kind = { K = 3 }
+			}
+		}
+		te_io_btn_tech_line = { T = multilateral_alliances }
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 2 } }
+		te_io_btn_tech_line = { T = international_exchange_standards }
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 4 } }
+		te_io_btn_tech_line = { T = railways }
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 6 } }
+		trigger_if = {
+			limit = { var:te_io_lg_k ?= 2 }
+			te_io_btn_tech_line = { T = democracy }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_lg_k ?= 4 }
+			te_io_btn_tech_line = { T = rationalism }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_lg_k ?= 6 }
+			te_io_btn_tech_line = { T = socialism }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_lg_k ?= 7 }
+			te_io_btn_tech_line = { T = international_trade }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_lg_k ?= 10 }
+			te_io_btn_tech_line = { T = international_trade }
+		}
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 7 } }
+		te_io_btn_tech_line = { T = modern_nursing }
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 8 } }
+		trigger_if = {
+			limit = { var:te_io_jp_k ?= 1 }
+			te_io_btn_tech_line = { T = colonization }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_jp_k ?= 2 }
+			te_io_btn_tech_line = { T = civilizing_mission }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_jp_k ?= 3 }
+			te_io_btn_tech_line = { T = globalization }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_jp_k ?= 4 }
+			te_io_btn_tech_line = { T = satellite_communications }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_jp_k ?= 5 }
+			custom_tooltip = {
+				text = te_io_need_tech_collider
+				te_io_jp_begins_5 = yes
+			}
+		}
+		trigger_else_if = {
+			limit = { var:te_io_jp_k ?= 6 }
+			custom_tooltip = {
+				text = te_io_need_tech_reactor
+				te_io_jp_begins_6 = yes
+			}
+		}
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 9 } }
+		te_io_btn_tech_line = { T = intergovernmental_organizations }
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 10 } }
+		te_io_btn_tech_line = { T = guided_missiles }
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 11 } }
+		te_io_btn_tech_line = { T = international_exchange_standards }
+	}
+}
+te_io_btn_tech_line = {
+	custom_tooltip = {
+		text = te_io_need_tech_$T$
+		has_technology_researched = $T$
+	}
+}
+# The purpose $K$ is among those chosen on the founding page. Scope: country.
+te_io_picks_kind = {
+	OR = {
+		var:te_io_pk ?= $K$
+		has_variable = te_io_pk_$K$
 	}
 }
 # It has the technology that founding one for the purpose $K$ takes. Scope: country.
@@ -429,6 +545,7 @@ te_io_tech_for_7 = { has_technology_researched = modern_nursing }
 te_io_tech_for_8 = { te_io_jp_tech = yes }
 te_io_tech_for_9 = { has_technology_researched = intergovernmental_organizations }
 te_io_tech_for_10 = { has_technology_researched = guided_missiles }
+te_io_tech_for_11 = { has_technology_researched = international_exchange_standards }
 
 # ---- standards (te_io_standard_move) ----------------------------------------
 # What a country needs to have a standard of its own of each kind.
@@ -603,6 +720,11 @@ te_io_clashes = {
 			te_io_is_agency = yes
 			scope:te_io_o = { te_io_is_agency = yes }
 		}
+		# And one fund to turn to.
+		AND = {
+			te_io_is_fund = yes
+			scope:te_io_o = { te_io_is_fund = yes }
+		}
 		AND = {
 			te_io_does = { K = 1 }
 			scope:te_io_o = { te_io_does = { K = 1 } }
@@ -736,6 +858,10 @@ te_io_pick_open = {
 		limit = { var:te_io_pk = 10 }
 		te_io_free_for = { K = 10 }
 	}
+	trigger_else_if = {
+		limit = { var:te_io_pk = 11 }
+		te_io_free_for = { K = 11 }
+	}
 	trigger_else = {
 		te_io_free_for = { K = 4 }
 	}
@@ -751,13 +877,24 @@ te_io_may_move = {
 	save_temporary_scope_as = te_io_tc
 	scope:te_io_o = { te_io_proposes = { C = te_io_tc } }
 }
-# scope:te_io_subj takes its seat with no vote: whom it is for walks in at an open door, and
-# its founder's guest is a member.
+# It was put out of scope:te_io_o in the last ten years and not voted back in (te_io_put_out_mark). Scope: country.
+te_io_put_out = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = {
+		has_variable_list = te_io_po
+		is_target_in_variable_list = { name = te_io_po target = scope:te_io_tc }
+	}
+}
+# scope:te_io_subj takes its seat with no vote: whom it is for walks in at an open door, unless it
+# was put out lately, and its founder's guest is a member.
 te_io_walks_in = {
 	OR = {
 		AND = {
 			scope:te_io_o.var:te_io_u_1 = 1
-			scope:te_io_subj = { te_io_fits = yes }
+			scope:te_io_subj = {
+				te_io_fits = yes
+				te_io_put_out = no
+			}
 		}
 		AND = {
 			scope:te_io_o.var:te_io_u_1 = 5
@@ -978,7 +1115,7 @@ te_io_seat_clear = {
 
 # A member of scope:te_io_o has the country in scope as a rival, or is at war with it. For the
 # Church, it attacked a Catholic country in the last two years (te_io_ch_ag). For a league, it
-# lacks the law (te_io_lg_target). For the Red Cross, a joint project and a space agency, nobody is.
+# lacks the law (te_io_lg_target). For the Red Cross, a joint project, a space agency and a fund, nobody is.
 te_io_threat = {
 	trigger_if = {
 		limit = { scope:te_io_o = { te_io_is_church = yes } }
@@ -990,7 +1127,7 @@ te_io_threat = {
 		limit = { scope:te_io_o = { te_io_is_league = yes } }
 		te_io_lg_target = yes
 	}
-	# The Red Cross stands against nobody, nor does a joint project or a space agency.
+	# The Red Cross stands against nobody, nor does a joint project, a space agency or a fund.
 	trigger_else_if = {
 		limit = {
 			scope:te_io_o = {
@@ -998,6 +1135,7 @@ te_io_threat = {
 					te_io_is_relief = yes
 					te_io_is_joint = yes
 					te_io_is_agency = yes
+					te_io_is_fund = yes
 				}
 			}
 		}
@@ -1806,6 +1944,8 @@ te_io_rule_stands = {
 		te_io_rule_is = { N = 14 }
 		te_io_rule_is = { N = 15 }
 		te_io_rule_is = { N = 16 }
+		te_io_rule_is = { N = 17 }
+		te_io_rule_is = { N = 18 }
 	}
 }
 te_io_rule_is = {

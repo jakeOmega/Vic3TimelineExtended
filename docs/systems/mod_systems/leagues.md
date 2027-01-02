@@ -26,7 +26,7 @@ A godly league is for one faith, its founder's (`te_io_lg_f`), and counts and sp
 Peace goes by conduct, and has a section of its own below; the sections before it are about the others.
 
 **Free enterprise is a score** (`te_io_fe_points`; the owner asked on 2027-01-01 that Interventionism can qualify): Laissez-Faire 2, and 1 each for Interventionism, Free Trade, Commercialized Agriculture, Freedom of Contract
-or Trust Busting, and Private Health Insurance; 3 are needed (`te_io_fe_need`), and a socialist law leaves none. By the starts' laws that is 6 small trading states in 1836 (Britain joins them with Free Trade), 20 countries in
+or Trust Busting, and Private Health Insurance; 3 are needed (`te_io_fe_need`), and a socialist law leaves none. The list is the concept `concept_te_free_enterprise_points`, which the texts link. By the starts' laws that is 6 small trading states in 1836 (Britain joins them with Free Trade), 20 countries in
 1946 with the United States, Britain and the Low Countries among them, and 56 in 2026. Its campaigns and tide push five of the laws: not Interventionism, which would undo Laissez-Faire, nor Trust Busting.
 
 **Abolition starts ahead.** Slavery Banned holds over about 61% of the world's people in 1836 (China, Russia and most of Europe), so it wins at 95% if it began at 80% or less. Once it has won (`te_io_lg_freed`), or with under ten

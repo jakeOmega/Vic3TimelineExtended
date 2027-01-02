@@ -25,6 +25,12 @@
 # Compensation: te_nz_payee, te_nz_due, te_nz_pay (a month's).
 # The claim: te_nz_claimant, te_nz_claim, te_nz_claim_age (months), te_nz_answer (2 pressed, 3 a boycott, 4 an
 #   ultimatum), te_nz_boycott_str (its strength at first), te_nz_threat (1 a play was opened against us, 2 it was seen running).
+# What set it off: te_nz_why, timed, five years from a change in the country itself: 1 a revolution, 2 independence, 3 a
+#   Command Economy, 4 Cooperative Ownership, 5 another form of government, 6 a coup (te_nz_open_window). te_nz_cause, the matter's
+#   own, for the texts: one of these, or 7 its largest owner in default, 8 that owner in a civil war, 9 losing a war, 10 an
+#   angry public, 0 nothing of the kind. It stays after the matter, for the claim's first letter.
+#   te_nz_econ_was, te_nz_gov_was, te_nz_coup_seen: what te_nz_law_watch compares with.
+# The AI's look at whether an owner is still investing: te_nz_inv_o, te_nz_inv_l (its levels a year ago), te_nz_inv_up (1 yes).
 # And te_nz_distrust (0 to 1), te_nz_pressure (0 to 100), the timers te_nz_rest and te_nz_demanded, te_nz_hold, which
 # keeps an AI from selling what it took (edited_default_strategy.txt), and te_nz_squared (timed), the owner we have
 # settled with, which Private Actors' pledges read (te_pa_gp_avenge_month).
@@ -92,6 +98,119 @@ te_nz_place_owner = {
 	set_variable = { name = te_nz_g$N$ value = var:te_nz_g }
 }
 
+# ---- What sets a nationalization off ------------------------------------------------------------------------------
+
+# Country scope: something has changed in the country that puts foreign property in question for five years. WHY as in the
+# header. What was settled before it no longer holds the country back.
+te_nz_open_window = {
+	if = {
+		limit = {
+			te_nz_on = yes
+			NOT = { is_country_type = decentralized }
+		}
+		set_variable = { name = te_nz_why value = $WHY$ years = 5 }
+		debug_log = "TE_NZ_WINDOW country=[THIS.GetCountry.GetNameNoFormatting] why=[THIS.Var('te_nz_why').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+# Country scope: a country that has just become independent, by any road. Its laws may be rewritten in the same weeks, which is
+# part of the same change: the record starts afresh next month.
+te_nz_independent = {
+	te_nz_open_window = { WHY = 2 }
+	te_nz_forget_laws = yes
+	te_pa_drop = { VAR = te_nz_rest }
+}
+te_nz_forget_laws = {
+	te_pa_drop = { VAR = te_nz_econ_was }
+	te_pa_drop = { VAR = te_nz_gov_was }
+}
+# Country scope, every month: a new economic system or form of government, however it came, and a coup that won.
+te_nz_law_watch = {
+	if = {
+		limit = {
+			has_variable = te_nz_econ_was
+			has_variable = te_nz_gov_was
+		}
+		if = {
+			limit = {
+				NOT = { var:te_nz_econ_was = te_nz_econ_now }
+				te_nz_econ_now >= 1
+			}
+			if = {
+				limit = { te_nz_econ_now = 1 }
+				te_nz_open_window = { WHY = 3 }
+			}
+			else = {
+				te_nz_open_window = { WHY = 4 }
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { var:te_nz_gov_was = te_nz_gov_now }
+				var:te_nz_gov_was >= 1
+				te_nz_gov_now >= 1
+			}
+			te_nz_open_window = { WHY = 5 }
+		}
+	}
+	set_variable = { name = te_nz_econ_was value = te_nz_econ_now }
+	set_variable = { name = te_nz_gov_was value = te_nz_gov_now }
+	# The base game's modifier on a government a coup brought in. Last, since such a government rewrites laws at once.
+	if = {
+		limit = { has_modifier = modifier_government_recently_couped }
+		if = {
+			limit = { NOT = { has_variable = te_nz_coup_seen } }
+			set_variable = te_nz_coup_seen
+			te_nz_open_window = { WHY = 6 }
+		}
+	}
+	else = {
+		te_pa_drop = { VAR = te_nz_coup_seen }
+	}
+}
+# Country scope (scope:te_nz_who the owner), as a matter begins: what the texts give as its reason.
+te_nz_find_cause = {
+	set_variable = { name = te_nz_cause value = 0 }
+	if = {
+		limit = { has_variable = te_nz_why }
+		set_variable = { name = te_nz_cause value = var:te_nz_why }
+	}
+	else_if = {
+		limit = { te_nz_owner_in_trouble = yes }
+		if = {
+			limit = { scope:te_nz_who = { in_default = yes } }
+			set_variable = { name = te_nz_cause value = 7 }
+		}
+		else_if = {
+			limit = { scope:te_nz_who = { nd_in_civil_war = yes } }
+			set_variable = { name = te_nz_cause value = 8 }
+		}
+		else = {
+			set_variable = { name = te_nz_cause value = 9 }
+		}
+	}
+	else_if = {
+		limit = { te_nz_public_angry = yes }
+		set_variable = { name = te_nz_cause value = 10 }
+	}
+}
+# Country scope, an AI's, once a year (scope:te_nz_who an owner): whether that owner owns more here than a year ago. One we have
+# no count of is taken to be investing.
+te_nz_measure = {
+	set_variable = { name = te_nz_inv_now value = te_nz_who_levels }
+	set_variable = { name = te_nz_inv_up value = 1 }
+	if = {
+		limit = {
+			has_variable = te_nz_inv_l
+			var:te_nz_inv_o ?= scope:te_nz_who
+			var:te_nz_inv_now < { value = var:te_nz_inv_l add = te_nz_inv_least }
+		}
+		set_variable = { name = te_nz_inv_up value = 0 }
+	}
+	set_variable = { name = te_nz_inv_o value = scope:te_nz_who years = 2 }
+	set_variable = { name = te_nz_inv_l value = var:te_nz_inv_now }
+	remove_variable = te_nz_inv_now
+}
+
 # ---- The month and the year --------------------------------------------------------------------------------------
 
 # Country scope, every month while the switch is on (te_nz_on_actions.txt).
@@ -111,6 +230,7 @@ te_nz_month = {
 		}
 		remove_modifier = te_nz_boycott_kept
 	}
+	te_nz_law_watch = yes
 	if = {
 		limit = {
 			te_nz_is_host = yes
@@ -289,6 +409,7 @@ te_nz_matter_month = {
 			limit = { has_variable = te_nz_broke }
 			change_infamy = 5
 		}
+		debug_log = "TE_NZ_END how=dropped country=[THIS.GetCountry.GetNameNoFormatting] owner=[THIS.Var('te_nz_who').GetCountry.GetNameNoFormatting] reply=[THIS.Var('te_nz_reply').GetValue|0] cause=[THIS.Var('te_nz_cause').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		post_notification = te_nz_matter_over
 		te_nz_clear_matter = yes
 		te_nz_look = yes
@@ -330,23 +451,33 @@ te_nz_year = {
 			is_ai = yes
 			has_journal_entry = je_te_foreign_property
 			has_variable = te_nz_pressure
-			var:te_nz_pressure >= te_nz_ai_from
-			te_nz_can_give_notice = yes
-			is_at_war = no
+			var:te_nz_pressure >= te_nz_inv_from
+			te_nz_has_any_owner = yes
 		}
-		random = {
-			chance = te_nz_ai_chance
-			if = {
-				limit = { te_nz_has_owner = { N = 1 } }
-				te_nz_give_notice = { OWNER = var:te_nz_o1 }
+		# The largest that can be given notice
+		if = {
+			limit = { te_nz_has_owner = { N = 1 } }
+			var:te_nz_o1 = { save_scope_as = te_nz_who }
+		}
+		else_if = {
+			limit = { te_nz_has_owner = { N = 2 } }
+			var:te_nz_o2 = { save_scope_as = te_nz_who }
+		}
+		else = {
+			var:te_nz_o3 = { save_scope_as = te_nz_who }
+		}
+		te_nz_measure = yes
+		if = {
+			limit = {
+				var:te_nz_pressure >= te_nz_ai_from
+				te_nz_can_give_notice = yes
+				is_at_war = no
+				# It answered the Nationalization Question by protecting them
+				NOT = { has_modifier = foreign_property_protected_modifier }
 			}
-			else_if = {
-				limit = { te_nz_has_owner = { N = 2 } }
-				te_nz_give_notice = { OWNER = var:te_nz_o2 }
-			}
-			else_if = {
-				limit = { te_nz_has_owner = { N = 3 } }
-				te_nz_give_notice = { OWNER = var:te_nz_o3 }
+			random = {
+				chance = te_nz_ai_chance
+				te_nz_give_notice = { OWNER = scope:te_nz_who }
 			}
 		}
 	}
@@ -366,10 +497,12 @@ te_nz_give_notice = {
 		set_variable = { name = te_nz_notice value = 1 days = 100 }
 		save_scope_as = te_nz_host
 		te_nz_distrust_at_least = { AMOUNT = 0.2 }
-		$OWNER$ = {
-			save_scope_as = te_nz_who
+		$OWNER$ = { save_scope_as = te_nz_who }
+		te_nz_find_cause = yes
+		debug_log = "TE_NZ_NOTICE country=[THIS.GetCountry.GetNameNoFormatting] owner=[THIS.Var('te_nz_who').GetCountry.GetNameNoFormatting] cause=[THIS.Var('te_nz_cause').GetValue|0] investing=[THIS.Var('te_nz_inv_up').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		scope:te_nz_who = {
 			change_relations = { country = scope:te_nz_host value = -10 }
-			trigger_event = { id = te_nationalization.2 days = 5 }
+			trigger_event = { id = te_nationalization.4 days = 5 }
 		}
 		te_nz_watch_allow = { N = 1 }
 		te_nz_watch_allow = { N = 2 }
@@ -399,6 +532,62 @@ te_nz_reply_with = {
 			# An owner may take its three months to answer, and we ours to decide.
 			set_variable = { name = te_nz_notice value = 1 days = 100 }
 			trigger_event = { id = te_nationalization.3 days = 2 }
+		}
+	}
+}
+# Owner scope (scope:te_nz_host the country that gave notice): the refusal, without what the option shows (te_nationalization.2).
+te_nz_refuse = {
+	te_nz_reply_with = { REPLY = 3 }
+	# Or the button, pressed and paid for in the same month, would look unpaid (te_nz_watch)
+	scope:te_nz_host = {
+		te_nz_watch_allow = { N = 1 }
+		te_nz_watch_allow = { N = 2 }
+		te_nz_watch_allow = { N = 3 }
+	}
+}
+# Owner scope, a player's (ROOT; scope:te_nz_host), te_nationalization.4: the answer it gave for every notice.
+te_nz_answer_notice = {
+	# The feed may read the figure long after the matter is over
+	set_variable = { name = te_nz_auto_sum value = scope:te_nz_host.te_nz_v_cost }
+	if = {
+		limit = { te_pop_now_nz_notice = 1 }
+		te_nz_reply_with = { REPLY = 1 }
+		post_notification = te_nz_auto_sold
+	}
+	else_if = {
+		limit = { te_pop_now_nz_notice = 2 }
+		te_nz_reply_with = { REPLY = 2 }
+		post_notification = te_nz_auto_shared
+	}
+	else = {
+		change_relations = { country = scope:te_nz_host value = -10 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		te_nz_refuse = yes
+		post_notification = te_nz_auto_refused
+	}
+}
+# Claimant scope, a player's (ROOT; scope:te_nz_host), te_nationalization.5: the same for its claims.
+te_nz_answer_claim = {
+	set_variable = { name = te_nz_auto_sum value = scope:te_nz_host.te_nz_v_claim }
+	if = {
+		limit = { te_pop_now_nz_claim = 1 }
+		te_nz_answer_with = { ANSWER = 2 }
+		post_notification = te_nz_auto_pressed
+	}
+	else = {
+		post_notification = te_nz_auto_dropped
+		change_relations = { country = scope:te_nz_host value = 20 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_nz_let_go = yes
+	}
+}
+# Claimant scope (ROOT; scope:te_nz_host): the claim is given up, if it still stands.
+te_nz_let_go = {
+	scope:te_nz_host = {
+		if = {
+			limit = { var:te_nz_claimant ?= root }
+			te_nz_end_claim = yes
+			post_notification = te_nz_claim_dropped
 		}
 	}
 }
@@ -485,6 +674,7 @@ te_nz_make_deal = {
 	if = {
 		limit = { has_variable = te_nz_who }
 		set_variable = { name = te_nz_deal value = var:te_nz_who years = 10 }
+		debug_log = "TE_NZ_END how=deal country=[THIS.GetCountry.GetNameNoFormatting] owner=[THIS.Var('te_nz_who').GetCountry.GetNameNoFormatting] reply=[THIS.Var('te_nz_reply').GetValue|0] cause=[THIS.Var('te_nz_cause').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		var:te_nz_who ?= { save_scope_as = te_nz_who }
 		scope:te_nz_who = { post_notification = te_nz_deal_made }
 		te_nz_clear_matter = yes
@@ -531,6 +721,7 @@ te_nz_withdraw_notice = {
 			limit = { has_variable = te_nz_broke }
 			change_infamy = 5
 		}
+		debug_log = "TE_NZ_END how=withdrawn country=[THIS.GetCountry.GetNameNoFormatting] owner=[THIS.Var('te_nz_who').GetCountry.GetNameNoFormatting] reply=[THIS.Var('te_nz_reply').GetValue|0] cause=[THIS.Var('te_nz_cause').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		set_variable = { name = te_nz_rest value = 1 years = 2 }
 		te_nz_clear_matter = yes
 		te_nz_look = yes
@@ -788,7 +979,7 @@ te_nz_open_claim = {
 	set_variable = { name = te_nz_claim_age value = 0 }
 	set_variable = { name = te_nz_answer value = 0 }
 	scope:te_nz_who = {
-		trigger_event = { id = te_nationalization.10 days = 5 }
+		trigger_event = { id = te_nationalization.5 days = 5 }
 	}
 }
 te_nz_hurt_owner = {
@@ -928,6 +1119,7 @@ te_nz_watch = {
 					set_variable = { name = te_nz_who value = scope:te_nz_who }
 					set_variable = { name = te_nz_terms value = 3 }
 					set_variable = { name = te_nz_quiet value = 1 }
+					te_nz_find_cause = yes
 					set_variable = { name = te_nz_lv0 value = te_nz_seen_lost }
 					set_variable = {
 						name = te_nz_cost
@@ -992,6 +1184,8 @@ te_nz_question_seize = {
 	te_nz_forget_watch = yes
 	set_variable = { name = te_nz_who value = scope:biggest_foreign_owner }
 	set_variable = { name = te_nz_quiet value = 1 }
+	scope:biggest_foreign_owner = { save_scope_as = te_nz_who }
+	te_nz_find_cause = yes
 	te_nz_order = { TERMS = 3 }
 }
 te_nz_question_notice = {
@@ -1096,7 +1290,7 @@ te_nz_claim_month = {
 				NOT = { var:te_nz_claim_age = 36 }
 				NOT = { var:te_nz_claim_age = 72 }
 			}
-			var:te_nz_claimant = { trigger_event = { id = te_nationalization.10 } }
+			var:te_nz_claimant = { trigger_event = { id = te_nationalization.5 } }
 		}
 	}
 	if = {
@@ -1127,7 +1321,7 @@ te_nz_claim_month = {
 					var:te_nz_claim_age = 72
 				}
 			}
-			scope:te_nz_who = { trigger_event = { id = te_nationalization.10 } }
+			scope:te_nz_who = { trigger_event = { id = te_nationalization.5 } }
 		}
 	}
 }
@@ -1232,6 +1426,10 @@ te_nz_close = {
 	te_pa_drop = { VAR = te_nz_deal_now }
 	te_pa_drop = { VAR = te_nz_distrust }
 	te_pa_drop = { VAR = te_nz_pressure }
+	te_pa_drop = { VAR = te_nz_cause }
+	te_pa_drop = { VAR = te_nz_inv_o }
+	te_pa_drop = { VAR = te_nz_inv_l }
+	te_pa_drop = { VAR = te_nz_inv_up }
 	# Kept while the rule is on: an AI's hold on what it took, the owner it took it from, and the price of a law broken.
 	if = {
 		limit = { te_nz_on = no }
@@ -1264,6 +1462,8 @@ te_nz_repair_after_civil_war = {
 			exists = scope:te_cw_loser
 		}
 		save_scope_as = te_nz_winner
+		te_nz_open_window = { WHY = 1 }
+		te_nz_forget_laws = yes
 		te_pa_drop = { VAR = te_nz_rest }
 		te_pa_drop = { VAR = te_nz_demanded }
 		te_pa_drop = { VAR = te_nz_promised }

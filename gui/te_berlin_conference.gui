@@ -1,6 +1,6 @@
 ﻿### The Berlin Conference window (docs/systems/mod_systems/congresses.md): while the
 ### delegations bargain, three columns, where we stand, what is on the table and the region
-### clicked on; for the ten years after, the reserved regions. Instanced by gui/te_popups.gui
+### clicked on; for the ten years after, the reserved regions and the states to offer protection. Instanced by gui/te_popups.gui
 ### (te_popup = berlin_conference); opened from the alert Claims Unspent, the Nation tab and
 ### the diplomacy panel. The mock-up it follows is linked in the system doc.
 ###
@@ -1102,6 +1102,18 @@ types te_berlin_conference_types
 					text = "te_bc_if_3"
 				}
 			}
+			widget = {
+				size = { 410 26 }
+				textbox = {
+					position = { 12 2 }
+					size = { 386 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_if_4"
+				}
+			}
 		}
 	}
 
@@ -1154,6 +1166,120 @@ types te_berlin_conference_types
 			elide = right
 			tooltip = "te_bc_after_left_tt"
 			text = "te_bc_after_left"
+		}
+	}
+
+	### After the signing: a state left to us, its likely answer and the offer, and below it, once
+	### it has refused, the other way.
+	type te_bc_offer_row = flowcontainer {
+		visible = "[Country.IsValid]"
+		direction = vertical
+		ignoreinvisible = yes
+
+		widget = {
+			size = { 420 42 }
+			widget = {
+				position = { 8 11 }
+				size = { 32 22 }
+				tiny_flag = {
+				}
+			}
+			textbox = {
+				position = { 46 10 }
+				size = { 124 22 }
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_bc_seat_name"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'te_bc_po', GetPlayer.MakeScope ).ScriptValue('te_bc_pr_v_answer'), '(CFixedPoint)0' )]"
+				position = { 174 10 }
+				size = { 118 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_bc_pr_answer_own"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'te_bc_po', GetPlayer.MakeScope ).ScriptValue('te_bc_pr_v_answer'), '(CFixedPoint)1' )]"
+				position = { 174 10 }
+				size = { 118 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				tooltip = "te_bc_pr_will_tt"
+				text = "te_bc_pr_answer_yes"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'te_bc_po', GetPlayer.MakeScope ).ScriptValue('te_bc_pr_v_answer'), '(CFixedPoint)2' )]"
+				position = { 174 10 }
+				size = { 118 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				tooltip = "te_bc_pr_will_tt"
+				text = "te_bc_pr_answer_no"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'te_bc_po', GetPlayer.MakeScope ).ScriptValue('te_bc_pr_v_answer'), '(CFixedPoint)3' )]"
+				position = { 174 10 }
+				size = { 118 22 }
+				align = right|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				tooltip = "te_bc_pr_will_tt"
+				text = "te_bc_pr_answer_refused"
+			}
+			te_bc_button = {
+				position = { 300 5 }
+				datacontext = "[GetScriptedGui('te_bc_offer_sgui')]"
+				blockoverride "button_size" {
+					size = { 112 32 }
+				}
+				blockoverride "button_click" {
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_ps', Country.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_ps', Country.MakeScope ).End )]"
+					tooltip = "[Concatenate( Localize('te_bc_pr_offer_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_ps', Country.MakeScope ).End ) ) )]"
+				}
+				blockoverride "button_text" {
+					text = "te_bc_pr_offer_b"
+				}
+			}
+		}
+		widget = {
+			visible = "[EqualTo_CFixedPoint( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'te_bc_po', GetPlayer.MakeScope ).ScriptValue('te_bc_pr_v_answer'), '(CFixedPoint)3' )]"
+			size = { 420 42 }
+			textbox = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_bc_pr_v_wait'), '(CFixedPoint)0' )]"
+				position = { 46 10 }
+				size = { 246 22 }
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				text = "te_bc_pr_wait_row"
+			}
+			te_bc_button = {
+				position = { 300 5 }
+				datacontext = "[GetScriptedGui('te_bc_force_sgui')]"
+				blockoverride "button_size" {
+					size = { 112 32 }
+				}
+				blockoverride "button_click" {
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_ps', Country.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_ps', Country.MakeScope ).End )]"
+					tooltip = "[Concatenate( Localize('te_bc_pr_force_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_bc_ps', Country.MakeScope ).End ) ) )]"
+				}
+				blockoverride "button_text" {
+					text = "te_bc_pr_force_b"
+				}
+			}
 		}
 	}
 
@@ -2152,6 +2278,54 @@ types te_berlin_conference_types
 				}
 			}
 		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 0
+			minimumsize = { 420 -1 }
+			widget = {
+				size = { 420 34 }
+				tooltip = "te_bc_sec_states_tt"
+				background = {
+					using = entry_bg_simple
+				}
+				textbox = {
+					position = { 12 5 }
+					size = { 396 26 }
+					align = left|nobaseline
+					using = te_nation_fontsize_heading
+					fontsize_min = 13
+					elide = right
+					default_format = "#title"
+					text = "te_bc_sec_states"
+				}
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				max_update_rate = 10
+				datamodel = "[GetPlayer.MakeScope.GetList('te_bc_l_states')]"
+
+				item = {
+					te_bc_offer_row = {
+						datacontext = "[Scope.GetCountry]"
+					}
+				}
+			}
+			widget = {
+				visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_bc_l_states') )]"
+				size = { 420 30 }
+				textbox = {
+					position = { 12 4 }
+					size = { 396 22 }
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					elide = right
+					text = "te_bc_none_states"
+				}
+			}
+		}
 	}
 
 	### The way in, on the Nation tab, while there is something to see (te_bc_v_phase).
@@ -2199,12 +2373,20 @@ types te_berlin_conference_types
 					size = { 1576 34 }
 					textbox = {
 						position = { 0 5 }
-						size = { 1380 22 }
+						size = { 1330 22 }
 						align = left|nobaseline
 						using = te_nation_fontsize_row
 						fontsize_min = 13
 						elide = right
 						text = "[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_bc_v_phase'), '(CFixedPoint)3' ), 'te_bc_sub_after', SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_bc_v_phase'), '(CFixedPoint)2' ), 'te_bc_sub_bargain', 'te_bc_sub_none' ) )]"
+					}
+
+					widget = {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_bc_v_phase'), '(CFixedPoint)2' )]"
+						position = { 1362 1 }
+						size = { 29 29 }
+
+						te_jmap_bc_map_button = {}
 					}
 
 					### A hover, not a Help page: te_popup holds one popup, so a page would close this window.

@@ -16,10 +16,13 @@
 #   te_io_jpv   list: who has asked to host it
 #   te_io_jpx   the members have given it up, or the finished work is gone (te_io_jp_over)
 #   te_io_jpf   the year it was finished; te_io_jph, the host it serves its members under
+#   te_io_u_17, te_io_u_18   a canal's two rules of its own: what the owner of its land gets, and what it accepts on tolls
+#   te_io_jpa, te_io_jpao   the last owner the members asked to join, and the terms they offered (te_io_jp_offer)
 #   te_io_jpz   the host that gave up its seat of its own will since, until te_io_jp_watch has seen it
 # On a country, for work <p>: te_io_jpl_<p>, what the player pays (te_io_jp_level); te_io_jpk_<p>, what this month takes from it a week (te_io_jp_ask);
 #   te_io_jpy_<p>, paid in; te_io_jpq_<p>, its part
-#   of the reward; te_io_jpe_<p>, the steps of research it has ever had from it, which outlives the project; te_io_jp_k, the work picked on the founding page; te_io_v_jpd and te_io_v_jp<p> with their te_io_a_ (te_io_apply).
+#   of the reward; te_io_jpe_<p>, the steps of research it has ever had from it, which outlives the project; te_io_jpo_<p>, what it pays a canal's owner a week beside that, and te_io_jpi_<p>, what it has as the owner; te_io_jpt, it has signed
+#   away tolls for a canal (te_io_jp_tolls); te_io_jp_k, the work picked on the founding page; te_io_v_jpd, te_io_v_jpg and te_io_v_jp<p> with their te_io_a_ (te_io_apply).
 # Global: te_io_jpw_<p>, the work stands somewhere.
 # ============================================================================
 
@@ -37,6 +40,34 @@ te_io_jp_draft = {
 		else = {
 			scope:te_io_fo = { save_scope_as = te_io_jp_host }
 			te_io_jp_settle = yes
+		}
+		te_io_jp_draft_terms = yes
+	}
+}
+# The terms a canal's owner is offered: its land as its share, and members free of its tolls. An AI founder offers more to one that
+# likes it less. A canal older than these rules keeps none (te_io_rules_late).
+te_io_jp_draft_terms = {
+	if = {
+		limit = { te_io_jp_terms = yes }
+		set_variable = { name = te_io_u_17 value = 2 }
+		set_variable = { name = te_io_u_18 value = 2 }
+		if = {
+			limit = {
+				scope:te_io_fo = { is_player = no }
+				var:te_io_jps ?= {
+					owner ?= {
+						NOT = { this = scope:te_io_fo }
+						"relations(scope:te_io_fo)" < 10
+					}
+				}
+			}
+			set_variable = { name = te_io_u_17 value = 3 }
+			if = {
+				limit = {
+					var:te_io_jps.owner = { "relations(scope:te_io_fo)" < -30 }  # REVIEWED 2027-01-02 (tooltip_walk_new): the limit above tests it
+				}
+				set_variable = { name = te_io_u_18 value = 1 }
+			}
 		}
 	}
 }
@@ -70,6 +101,7 @@ te_io_jp_pick = {
 	te_io_var_forget = { N = te_io_pk_4 }
 	te_io_var_forget = { N = te_io_pk_9 }
 	te_io_var_forget = { N = te_io_pk_10 }
+	te_io_var_forget = { N = te_io_pk_11 }
 	te_io_var_forget = { N = te_io_pk_6 }
 	te_io_var_forget = { N = te_io_pk_7 }
 	set_variable = { name = te_io_pk_8 value = 1 }
@@ -180,6 +212,7 @@ te_io_jp_month = {
 		if = {
 			limit = { te_io_jp_done = yes }
 			te_io_jp_watch = yes
+			te_io_jp_welcome = yes
 		}
 		else = {
 			te_io_jp_collect = yes
@@ -224,6 +257,31 @@ te_io_jp_month = {
 				te_io_jp_ask = { P = 4 }
 				te_io_jp_ask = { P = 5 }
 				te_io_jp_ask = { P = 6 }
+			}
+		}
+		te_io_jp_terms_month = yes
+	}
+}
+# What the owner's terms take from the members and bring it, for the month to come. Scope: organization, saved as te_io_o.
+te_io_jp_terms_month = {
+	if = {
+		limit = { te_io_jp_terms = yes }
+		te_io_jp_terms_one = { P = 1 }
+		te_io_jp_terms_one = { P = 2 }
+	}
+}
+te_io_jp_terms_one = {
+	if = {
+		limit = { var:te_io_jp = $P$ }
+		every_in_list = {
+			variable = te_io_m
+			te_io_var_forget = { N = te_io_jpi_$P$ }
+			set_variable = { name = te_io_jpo_$P$ value = te_io_jp_extra }
+		}
+		if = {
+			limit = { te_io_jp_hosted = yes }
+			var:te_io_jps.owner = {  # REVIEWED 2027-01-02 (tooltip_walk_new): the limit tests it
+				set_variable = { name = te_io_jpi_$P$ value = scope:te_io_o.te_io_jp_extras }
 			}
 		}
 	}
@@ -466,8 +524,21 @@ te_io_jp_place_in = {
 		}
 	}
 }
-# An AI country that holds the site asks for a seat: without it nothing can begin.
+# The country that holds the site is wanted: without it nothing can begin. An AI asks for a seat if it likes the terms. A player is
+# asked, once for each time the land or the terms change, whoever else the rules let in.
 te_io_jp_welcome = {
+	if = {
+		limit = {
+			te_io_jp_terms = yes
+			te_io_jp_hosted = no
+			te_io_jp_owner_out = yes
+			te_io_jp_told = no
+			var:te_io_jps.owner = { is_player = yes }  # REVIEWED 2027-01-02 (tooltip_walk_new): te_io_jp_owner_out tests it
+		}
+		set_variable = { name = te_io_jpa value = var:te_io_jps.owner }  # REVIEWED 2027-01-02 (tooltip_walk_new): te_io_jp_owner_out tests it
+		set_variable = { name = te_io_jpao value = te_io_jp_offer }
+		var:te_io_jps.owner = { te_io_jp_invite = yes }  # REVIEWED 2027-01-02 (tooltip_walk_new): te_io_jp_owner_out tests it
+	}
 	if = {
 		limit = {
 			te_io_idle = yes
@@ -489,6 +560,47 @@ te_io_jp_welcome = {
 				limit = { te_io_stance >= te_io_join_at }
 				te_io_ask_in = yes
 			}
+		}
+	}
+}
+# te_io_invite, with words on the land. Scope: country, with scope:te_io_o.
+te_io_jp_invite = {
+	te_io_invite_forget = yes
+	add_to_variable_list = { name = te_io_iv target = scope:te_io_o days = 92 }
+	set_variable = { name = te_io_ivd value = 1 days = 92 }
+	te_io_tell = { MSG = te_io_msg_land }
+	debug_log = "TE_ORGANIZATIONS project_owner_asked country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+# scope:te_io_mover, an AI member, moves that the land's owner be offered more if that would help (te_io_jp_should_offer): a payment, and then tolls of
+# its own. Scope: organization, idle, saved as te_io_o.
+te_io_jp_ai_offer = {
+	var:te_io_jps.owner = { save_scope_as = te_io_c }  # REVIEWED 2027-01-02 (tooltip_walk_new): te_io_jp_could_offer tests it
+	if = {
+		limit = { te_io_jp_should_offer = yes }
+		save_scope_value_as = {
+			name = te_io_rn
+			value = {
+				value = 18
+				if = {
+					limit = { var:te_io_u_17 < 3 }  # REVIEWED 2027-01-02 (tooltip_walk_new): te_io_jp_could_offer reads it
+					value = 17
+				}
+			}
+		}
+		save_scope_value_as = {
+			name = te_io_rc
+			value = {
+				value = 1
+				if = {
+					limit = { scope:te_io_rn = 17 }
+					value = 3
+				}
+			}
+		}
+		scope:te_io_mover = {
+			save_scope_as = te_io_c
+			save_scope_as = te_io_subj
+			te_io_ai_rule_move = yes
 		}
 	}
 }
@@ -533,7 +645,7 @@ te_io_jp_finish = {
 te_io_jp_weigh = {
 	if = {
 		limit = { scope:te_io_o.var:te_io_jp = $P$ }
-		set_variable = { name = te_io_jpq_$P$ value = te_io_jp_effort }
+		set_variable = { name = te_io_jpq_$P$ value = te_io_jp_won }
 	}
 }
 # A host that lacks the technology is taught it by the others: create_building builds nothing without it.
@@ -568,10 +680,31 @@ te_io_jp_walk_out = {
 # A finished work serves its members only while its host sits with them. A host that walks out answers to every one of them; one that
 # has lost the land or was put out doesn't.
 te_io_jp_watch = {
+	# One that no longer owns a canal's land keeps what it paid for, and the next one has the land for its share.
+	var:te_io_jph ?= {
+		if = {
+			limit = {
+				te_io_jp_holds = no
+				scope:te_io_o = { te_io_jp_terms = yes }
+			}
+			te_io_jp_weigh = { P = 1 }
+			te_io_jp_weigh = { P = 2 }
+		}
+	}
 	if = {
 		limit = { te_io_jp_hosted = yes }
 		var:te_io_jps.owner = { save_scope_as = te_io_c }  # REVIEWED 2026-12-31 (tooltip_walk_new): te_io_jp_hosted holds
 		set_variable = { name = te_io_jph value = scope:te_io_c }
+		scope:te_io_c = {
+			if = {
+				limit = {
+					te_io_jp_spared = yes
+					te_io_jp_reward < 1
+				}
+				te_io_jp_weigh = { P = 1 }
+				te_io_jp_weigh = { P = 2 }
+			}
+		}
 	}
 	else_if = {
 		limit = { has_variable = te_io_jph }
@@ -708,6 +841,8 @@ te_io_jp_forget = {
 	te_io_var_forget = { N = te_io_jpk_$P$ }
 	te_io_var_forget = { N = te_io_jpy_$P$ }
 	te_io_var_forget = { N = te_io_jpq_$P$ }
+	te_io_var_forget = { N = te_io_jpo_$P$ }
+	te_io_var_forget = { N = te_io_jpi_$P$ }
 }
 # The player's choice of what to pay (te_io_jp_sgui). Scope: country, with scope:te_io_o.
 te_io_jp_choose = {
@@ -727,6 +862,7 @@ te_io_jp_choose = {
 # From te_io_refresh, whose scope and scopes they share. A country can pay for several works at once, so the bills add up.
 te_io_jp_zero = {
 	set_variable = { name = te_io_v_jpd value = 0 }
+	set_variable = { name = te_io_v_jpg value = 0 }
 	set_variable = { name = te_io_v_jp1 value = 0 }
 	set_variable = { name = te_io_v_jp2 value = 0 }
 	set_variable = { name = te_io_v_jp3 value = 0 }
@@ -743,6 +879,8 @@ te_io_jp_seat = {
 		te_io_jp_charge = { P = 4 }
 		te_io_jp_charge = { P = 5 }
 		te_io_jp_charge = { P = 6 }
+		te_io_jp_settle_up = { P = 1 }
+		te_io_jp_settle_up = { P = 2 }
 		te_io_jp_reap = { P = 1 }
 		te_io_jp_reap = { P = 2 }
 		te_io_jp_reap = { P = 3 }
@@ -761,6 +899,24 @@ te_io_jp_charge = {
 		change_variable = { name = te_io_v_jpd add = var:te_io_jpk_$P$ }
 	}
 }
+# A canal's owner has what the others pay it.
+te_io_jp_settle_up = {
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = $P$
+			has_variable = te_io_jpo_$P$
+		}
+		change_variable = { name = te_io_v_jpd add = var:te_io_jpo_$P$ }
+	}
+	if = {
+		limit = {
+			scope:te_io_o.var:te_io_jp = $P$
+			has_variable = te_io_jpi_$P$
+			te_io_jp_holds = yes
+		}
+		change_variable = { name = te_io_v_jpg add = var:te_io_jpi_$P$ }
+	}
+}
 te_io_jp_reap = {
 	if = {
 		limit = {
@@ -773,6 +929,7 @@ te_io_jp_reap = {
 }
 te_io_jp_put = {
 	te_io_apply = { N = jpd }
+	te_io_apply = { N = jpg }
 	te_io_apply = { N = jp1 }
 	te_io_apply = { N = jp2 }
 	te_io_apply = { N = jp3 }
@@ -781,9 +938,187 @@ te_io_jp_put = {
 	te_io_apply = { N = jp6 }
 }
 
+# ---- the tolls ------------------------------------------------------------------------
+# Rule 18 of a finished canal. Choice 2, members pass free: a treaty that script signs and ends between its host and each member
+# (te_io_canal_passage). It covers every strait the host controls, for the base game exempts a country from a country and not from a
+# strait. Choice 3, nobody pays: the host may have no Naval Fortification at the canal, without which the base game has no tolls and no
+# closing of a strait (the owner's idea, 2027-01-02). Its other straits stay as they are. Once a month, after the organizations' own month, and as
+# the rule is switched off, when there are no organizations. Scope: none.
+te_io_jp_tolls = {
+	te_io_jp_forts = { P = 1 R = STATE_SINAI }
+	te_io_jp_forts = { P = 2 R = STATE_PANAMA }
+	every_country = {
+		limit = { has_variable = te_io_jpt }
+		save_scope_as = te_io_jp_th
+		te_io_jp_tolls_look = yes
+		te_io_jp_tolls_end = yes
+		if = {
+			limit = {
+				NOT = {
+					any_scope_treaty = { te_io_jp_toll_act = yes }
+				}
+			}
+			remove_variable = te_io_jpt
+		}
+	}
+	global_var:te_io_store ?= {
+		if = {
+			limit = { has_variable_list = te_io_all }
+			every_in_list = {
+				variable = te_io_all
+				limit = {
+					te_io_jp_terms = yes
+					te_io_jp_runs = yes
+					var:te_io_u_18 ?= 2
+				}
+				save_scope_as = te_io_o
+				var:te_io_jps.owner = { save_scope_as = te_io_jp_th }  # REVIEWED 2027-01-02 (tooltip_walk_new): te_io_jp_runs tests it
+				every_in_list = {
+					variable = te_io_m
+					limit = { NOT = { this = scope:te_io_jp_th } }
+					save_scope_as = te_io_jp_tc
+					te_io_jp_toll_sign = yes
+				}
+			}
+		}
+	}
+}
+# Canal $P$ in region $R$: its host's states there lose what fortifications they have and get no others, and a state that is no longer
+# such a host's may build them again. Scope: any.
+te_io_jp_forts = {
+	s:$R$ = {
+		every_scope_state = {
+			if = {
+				limit = { te_io_jp_state_open = { P = $P$ } }
+				if = {
+					limit = { NOT = { has_modifier = te_io_mod_canal_open } }
+					add_modifier = { name = te_io_mod_canal_open }
+				}
+				if = {
+					limit = { has_building = building_naval_fortification }
+					remove_building = building_naval_fortification
+					owner = {
+						if = {
+							limit = { is_player = yes }
+							post_notification = te_io_msg_forts
+						}
+						debug_log = "TE_ORGANIZATIONS canal_tolls forts removed host=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+				}
+			}
+			else_if = {
+				limit = { has_modifier = te_io_mod_canal_open }
+				remove_modifier = te_io_mod_canal_open
+			}
+		}
+	}
+}
+# Treaties that no canal asks for any more. Scope: scope:te_io_jp_th.
+te_io_jp_tolls_end = {
+	every_scope_treaty = {
+		limit = { te_io_jp_toll_act = yes }
+		save_scope_as = te_io_jp_tr
+		every_scope_article = {
+			limit = { has_type = te_io_canal_passage }
+			target_country = { save_scope_as = te_io_jp_tc }
+		}
+		if = {
+			limit = { te_io_jp_passes = no }
+			scope:te_io_jp_tr = { withdraw = { country = scope:te_io_jp_th } }
+		}
+	}
+}
+# The one place that signs. can_create_treaty is never true without a binding period (te_sh_sign). One the engine refuses, as between
+# countries at war, is tried again the next month. Scope: any, with scope:te_io_jp_th and scope:te_io_jp_tc.
+te_io_jp_toll_sign = {
+	if = {
+		limit = {
+			scope:te_io_jp_th = {
+				NOT = {
+					any_scope_treaty = {
+						binds = scope:te_io_jp_tc
+						te_io_jp_toll_act = yes
+					}
+				}
+			}
+		}
+		scope:te_io_jp_th = { set_variable = { name = te_io_jptc value = scope:te_io_jp_tc } }
+		if = {
+			limit = {
+				can_create_treaty = {
+					first_country = scope:te_io_jp_th
+					second_country = scope:te_io_jp_tc
+					is_draft = no
+					binding_period = { months = 1 }
+					articles_to_create = {
+						{
+							article = te_io_canal_passage
+							source_country = scope:te_io_jp_th
+							target_country = scope:te_io_jp_tc
+						}
+					}
+				}
+			}
+			create_treaty = {
+				name = treaty_name_te_io_canal_passage
+				first_country = scope:te_io_jp_th
+				second_country = scope:te_io_jp_tc
+				is_draft = no
+				articles_to_create = {
+					{
+						article = te_io_canal_passage
+						source_country = scope:te_io_jp_th
+						target_country = scope:te_io_jp_tc
+					}
+				}
+			}
+			scope:te_io_jp_th = {
+				set_variable = { name = te_io_jpt value = 1 }
+				debug_log = "TE_ORGANIZATIONS canal_tolls signed host=[THIS.GetCountry.GetTagName] with=[THIS.Var('te_io_jptc').GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_global_variable = te_io_jp_toll_no } }
+			set_global_variable = te_io_jp_toll_no
+			scope:te_io_jp_th = {
+				debug_log = "TE_ORGANIZATIONS canal_tolls refused by the engine host=[THIS.GetCountry.GetTagName] with=[THIS.Var('te_io_jptc').GetCountry.GetTagName] (logged once a game) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		scope:te_io_jp_th = { remove_variable = te_io_jptc }
+	}
+}
+# Once a game, a month or more after the first was signed: does the base game read our article as its own exemption from tolls? Scope:
+# scope:te_io_jp_th.
+te_io_jp_tolls_look = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_selfcheck_canal_tolls }
+			any_scope_treaty = { te_io_jp_toll_act = yes }
+		}
+		set_global_variable = te_selfcheck_canal_tolls
+		random_scope_treaty = {
+			limit = { te_io_jp_toll_act = yes }
+			every_scope_article = {
+				limit = { has_type = te_io_canal_passage }
+				target_country = { save_scope_as = te_io_jp_tc }
+			}
+		}
+		if = {
+			limit = {
+				scope:te_io_jp_tc ?= { has_strait_toll_exemption_from = scope:te_io_jp_th }
+			}
+			debug_log = "TE_SELF_CHECK OK canal_tolls host=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN canal_tolls host=[THIS.GetCountry.GetNameNoFormatting] (a toll treaty stands and the base game doesn't read it: docs/testing/organizations-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
 # ---- the rule switched off ---------------------------------------------------------
 # te_io_teardown destroys them and refreshes whoever has a seat. What is built stays. Scope: none.
 te_io_jp_teardown = {
+	te_io_jp_tolls = yes
 	every_country = {
 		te_io_jp_forget = { P = 1 }
 		te_io_jp_forget = { P = 2 }

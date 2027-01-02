@@ -262,3 +262,43 @@ te_nz_can_afford = {
 	in_default = no
 	$MONTH$ <= te_nz_afford_month
 }
+
+# Country scope (scope:te_nz_who the owner): it is our largest, and can't look after its investors now: in default, in a
+# civil war, or losing a war.
+te_nz_owner_in_trouble = {
+	var:te_nz_o1 ?= scope:te_nz_who
+	scope:te_nz_who = {
+		OR = {
+			in_default = yes
+			nd_in_civil_war = yes
+			te_nz_losing_war = yes
+		}
+	}
+}
+# Country scope: losing a war, whoever it is with (nd_is_losing_war_to asks about one enemy).
+te_nz_losing_war = {
+	is_at_war = yes
+	save_temporary_scope_as = te_nz_loser
+	OR = {
+		enemy_occupation >= 0.25
+		any_scope_war = {
+			enemy_pressure = { target = scope:te_nz_loser value >= 0.5 }
+		}
+	}
+}
+# Country scope: foreigners own so much, and so many people are radicals, that the government may act on that alone.
+te_nz_public_angry = {
+	te_nz_v_share >= te_nz_anger_share
+	radical_fraction = { value >= te_nz_anger_radicals }
+}
+
+# Country scope, a player's as an owner: our standing answer KEY (nz_notice or nz_claim, common/script_values/
+# te_popup_setting_values.txt) settles a matter worth SUM without asking us.
+te_nz_answers_alone = {
+	is_player = yes
+	te_pop_now_$KEY$ >= 1
+	OR = {
+		te_pop_now_nz_large = 1
+		te_nz_large_sum > $SUM$
+	}
+}

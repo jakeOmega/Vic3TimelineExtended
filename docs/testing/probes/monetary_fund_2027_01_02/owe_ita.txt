@@ -1,0 +1,11 @@
+debug_log = "QA ran: owe_ita"
+c:ITA = {
+	set_variable = { name = te_qa_x value = te_credit_limit }
+	change_variable = { name = te_qa_x multiply = 1.05 }
+	change_variable = { name = te_qa_x add = gold_reserves }
+	change_variable = { name = te_qa_x subtract = principal }
+	change_variable = { name = te_qa_x multiply = -1 }
+	add_treasury = var:te_qa_x
+	debug_log = "QA owe_ita took [THIS.Var('te_qa_x').GetValue|0]"
+	remove_variable = te_qa_x
+}

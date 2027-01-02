@@ -25,7 +25,7 @@ class RuleChangeTest(unittest.TestCase):
     def test_an_agencys_members_keep_their_satellites(self):
         trigger = flat(block(code(TRIGGERS + "te_orbital_debris_triggers.txt"), "te_sat_has_program"))
         self.assertIn("te_io_sa_shares = yes", trigger)
-        self.assertIn("te_io_is_agency = yes te_io_sa_hosted = yes", flat(block(code(TRIGGERS + "te_io_agency_triggers.txt"), "te_io_sa_shares")))
+        self.assertIn("te_io_is_agency = yes save_temporary_scope_as = te_io_o te_io_sa_hosted = yes", flat(block(code(TRIGGERS + "te_io_agency_triggers.txt"), "te_io_sa_shares")))
         month = block(code(EFFECTS + "te_satellite_effects.txt"), "te_sat_monthly")
         self.assertIn("te_sat_has_program = yes", month)
         self.assertNotIn("sr_has_space_program", month)

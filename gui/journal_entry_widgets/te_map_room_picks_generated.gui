@@ -1063,11 +1063,12 @@ types te_map_room_picks_generated
 		}
 
 		# Politics: turmoil, the loyalists against the radicals, and the people short of full acceptance; the viewer's
-		# elections by state and each country's strongest party; the newcomers' cultural distance, the organizations'
-		# locals, the stage each has reached, the criminal networks' rackets, political violence and one international
-		# organization; then the political models the world follows, one organization, the United Nations and the
-		# colonial empires, each while its system's rule is on; and each country's Regional Blocs, what they put on
-		# their states and how far each state stands from its country, while Private Actors runs.
+		# elections by state and each country's strongest party; the Berlin Conference's regions; the newcomers'
+		# cultural distance, the organizations' locals, the stage each has reached, the criminal networks' rackets,
+		# political violence and one international organization; then the political models the world follows, one
+		# organization, the United Nations and the colonial empires, each while its system's rule is on; and each
+		# country's Regional Blocs, what they put on their states and how far each state stands from its country,
+		# while Private Actors runs.
 		te_jmap_category_header = {
 			blockoverride "left_text" {
 				text = "te_jmap_cat_politics"
@@ -1140,6 +1141,16 @@ types te_map_room_picks_generated
 					visible = "[GetScriptedGui('te_jmap_pick_leading_parties_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					down = "[Not( GetScriptedGui('te_jmap_pick_leading_parties_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					onclick = "[GetScriptedGui('te_jmap_pick_leading_parties_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_berlin_conference"
+					tooltip = "te_jmap_pick_berlin_conference_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_berlin_conference_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_selector'), '(CFixedPoint)122' )]"
+					enabled = "[Or( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_selector'), '(CFixedPoint)122' ), GetScriptedGui('te_jmap_pick_berlin_conference_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" # REVIEWED 2026-12-07 (missing_reason): greyed only until its map's choice is made elsewhere, which the description's last sentence names; the pick's is_valid would print the selector raw
+					onclick = "[GetScriptedGui('te_jmap_pick_berlin_conference_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
 			}

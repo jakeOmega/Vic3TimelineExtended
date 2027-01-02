@@ -128,7 +128,8 @@ class MembersDealsTest(unittest.TestCase):
             self.assertIn(f"has_type = {old}", block(TRIGGERS, trigger))
         for folder in ("common", "events"):
             for path in (ROOT / folder).rglob("*.txt"):
-                if path.name in ("te_members_deals_triggers.txt", "134_ordinary_deals.txt"):
+                # The fund withdraws the very treaty it made, and no members' deal.
+                if path.name in ("te_members_deals_triggers.txt", "134_ordinary_deals.txt", "te_io_fund_effects.txt"):
                     continue
                 found = re.search(r"has_type = (trade_privilege|foreign_investment_rights|guarantee_independence)\b",
                                   re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig")))

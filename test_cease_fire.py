@@ -340,14 +340,29 @@ class ArmisticeTests(unittest.TestCase):
         # the wish is read from both chairs, so it names neither
         self.assertNotIn("scope:target_country", _block(VALUES, "te_cfl_ai_wish"))
 
-    def test_two_years_of_deadlock_are_enough_but_not_for_a_quarter_of_the_country(self):
+    def test_a_year_of_deadlock_is_enough_for_little_land_but_never_for_a_quarter_of_the_country(self):
         def wish(years, lost):
             return (_value("te_cfl_w_base") + _value("te_cfl_w_stalemate") + years * _value("te_cfl_w_year")
                     - lost - 2 * max(lost - 10, 0))
-        self.assertLessEqual(wish(1, 0), 0)
-        self.assertGreater(wish(2, 5), 0)
+        self.assertLessEqual(wish(0, 0), 0)
+        self.assertGreater(wish(1, 3), 0)
+        self.assertLess(wish(1, 10), 0)
+        self.assertGreater(wish(2, 10), 0)
         self.assertLess(wish(4, 25), 0)
         self.assertLess(wish(2, 0) + _value("te_cfl_w_ahead"), 0)
+
+    def test_the_side_that_holds_its_goal_can_call_the_front_dead(self):
+        """Its goal is occupied, so has_stalled_wargoal_held_by is false for it, and no armistice came in 24 years."""
+        for text in (_block(VALUES, "te_cfl_ai_wish"), ACTION[ACTION.index("accept_score = {"):]):
+            self.assertRegex(text, r"OR = \{\s*te_cfl_war_stalled = \{[^}]*\}\s*te_cfl_war_still = \{[^}]*\}\s*\}")
+        still = _block(TRIGGERS, "te_cfl_war_still")
+        self.assertEqual(still.count("var:te_cfl_still >= te_cfl_still_months"), 2)  # both sides' fronts
+        self.assertIn("te_cfl_watch_front = yes", _read("common/on_actions/te_cease_fire_on_actions.txt"))
+
+    def test_the_log_leaves_no_variable(self):
+        log = _block(_read("common/scripted_effects/te_cease_fire_log_effects.txt"), "te_cfl_log_wish")
+        self.assertEqual(set(re.findall(r"name = (te_cfl_log_\w+)", log)),
+                         set(re.findall(r"remove_variable = (te_cfl_log_\w+)", log)))
 
     def test_every_notice_has_its_texts(self):
         for key in set(re.findall(r"post_notification = (te_cfl_\w+)", EFFECTS)):

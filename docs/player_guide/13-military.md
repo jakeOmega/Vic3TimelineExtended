@@ -103,6 +103,11 @@ can't call another for a year.
 doesn't close barracks to save money, as it does in other wars, until peace or
 until it goes bankrupt. Running it out of money is one way to shrink its army.
 
+**AI armies shrink to what they can pay for.** An AI country that is deep in
+debt and at peace closes the barracks it can't equip with its newest units. AI
+countries also stop training early infantry, cannons and cavalry once they have
+types three or more eras newer.
+
 ## New combat units
 
 Every unit line runs past the base game's last tier, and the new units appear

@@ -1,0 +1,1105 @@
+﻿# ============================================================================
+# MONETARY FUND: effects
+# (docs/systems/mod_systems/monetary_fund.md)
+# ============================================================================
+# An organization like the others (te_io_effects.txt), with purpose 11 and no other beside it: its members' dues (rule 15) are its
+# capital, and it lends from that to a member in debt, which accepts terms of its own choosing.
+#
+# On the organization:
+#   te_io_rf_k    its cash, in pounds; te_io_rf_ln, what it is owed
+#   te_io_rf_dl   list: whoever owes it, a member or not
+#   te_io_rf_st to te_io_rf_sr   what its page shows the player that looks (te_io_rf_show)
+# On a member:
+#   te_io_rf_c    its account: what it has paid in, with its part of the interest and the losses since
+#   te_io_rf_r    its place by that, among the first five
+# On a borrower. A revolution's winner has all of them, so it owes what the nation owed, under the same terms:
+#   te_io_rf_o    the fund; te_io_rf_d what it owes; te_io_rf_d0 what it was lent
+#   te_io_rf_p    parts still to come, while the program runs; te_io_rf_ag, the members have agreed to them
+#   te_io_rf_w    months to the next one; te_io_rf_bm, how many since the last it borrowed in; te_io_rf_mi, reviews failed
+#   te_io_rf_m    months left to repay in, once the program is over
+#   te_io_rf_x1 to te_io_rf_x7   the terms the player has picked and not yet asked with
+#   te_io_rf_t1 to te_io_rf_t7   the terms in force: 1 cut government pay, 2 end subsidies, 3 cut welfare, 4 cut military pay,
+#                 5 sell state firms, 6 foreign officials at the customs house, 7 investment rights for the three that paid in most.
+#                 The seventh stands until the debt is repaid, the others while the program runs.
+#   te_io_rf_l1 to te_io_rf_l3   who got investment rights by it
+#   te_io_rf_y1, te_io_rf_y2     the years of its last two rescues
+# Dues, repayments and what is paid back go through the month's sums (te_io_dues_add), a part of a rescue straight into the treasury.
+# ============================================================================
+
+# ---- founding ----------------------------------------------------------------
+# What makes the draft a fund. Scope: organization, a draft.
+te_io_rf_draft = {
+	if = {
+		limit = { te_io_is_fund = yes }
+		te_io_rf_ready = yes
+	}
+}
+te_io_rf_ready = {
+	if = {
+		limit = { NOT = { has_variable = te_io_rf_k } }
+		set_variable = { name = te_io_rf_k value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_io_rf_ln } }
+		set_variable = { name = te_io_rf_ln value = 0 }
+	}
+}
+# A fund lives on dues, and its votes go by contribution unless somebody rules otherwise. Before the usual rules, and after any choice.
+te_io_rf_rules = {
+	if = {
+		limit = { te_io_is_fund = yes }
+		te_io_rule_fill = { N = 3 D = 4 }
+		te_io_rule_fill = { N = 15 D = 2 }
+		if = {
+			limit = { var:te_io_u_15 = 1 }  # REVIEWED 2027-01-01 (tooltip_walk_new): the line above sets it
+			set_variable = { name = te_io_u_15 value = 2 }
+		}
+	}
+}
+# The founding page. Scope: the player.
+te_io_rf_pick = {
+	# Those were for everyone, or for whoever has a law.
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_io_pk_6
+				has_variable = te_io_pk_7
+				has_variable = te_io_pk_8
+			}
+		}
+		set_variable = { name = te_io_pb value = 1 }
+	}
+	te_io_var_forget = { N = te_io_pk_1 }
+	te_io_var_forget = { N = te_io_pk_2 }
+	te_io_var_forget = { N = te_io_pk_3 }
+	te_io_var_forget = { N = te_io_pk_4 }
+	te_io_var_forget = { N = te_io_pk_6 }
+	te_io_var_forget = { N = te_io_pk_7 }
+	te_io_var_forget = { N = te_io_pk_8 }
+	te_io_var_forget = { N = te_io_pk_9 }
+	te_io_var_forget = { N = te_io_pk_10 }
+	set_variable = { name = te_io_pk_11 value = 1 }
+	set_variable = { name = te_io_pk value = 11 }
+}
+
+# ---- a seat --------------------------------------------------------------------
+# Scope: none, with scope:te_io_c and scope:te_io_o.
+te_io_rf_enter = {
+	if = {
+		limit = {
+			scope:te_io_o = { te_io_is_fund = yes }
+			scope:te_io_c = { NOT = { has_variable = te_io_rf_c } }
+		}
+		scope:te_io_c = { set_variable = { name = te_io_rf_c value = 0 } }
+	}
+}
+# It takes its account with it, as far as there is cash, against what it owes first. The rest of its debt
+# stays, and its program ends.
+te_io_rf_exit = {
+	if = {
+		limit = {
+			scope:te_io_o = {
+				te_io_is_fund = yes
+				has_variable = te_io_rf_k
+			}
+			scope:te_io_c = { has_variable = te_io_rf_c }
+		}
+		scope:te_io_c = {
+			save_scope_value_as = { name = te_io_rf_sum value = te_io_rf_refund }
+			if = {
+				limit = {
+					te_io_rf_owes = yes
+					var:te_io_rf_o ?= scope:te_io_o
+				}
+				# The cash stays in the fund, and the debt falls by it.
+				change_variable = { name = te_io_rf_d subtract = scope:te_io_rf_sum }
+				if = {
+					limit = { var:te_io_rf_d < 0 }  # REVIEWED 2027-01-01 (tooltip_walk_new): a debtor has it
+					scope:te_io_o = {
+						change_variable = { name = te_io_rf_k add = scope:te_io_c.var:te_io_rf_d }
+					}
+					add_treasury = {
+						value = var:te_io_rf_d
+						multiply = -1
+					}
+					set_variable = { name = te_io_rf_d value = 0 }
+				}
+				if = {
+					limit = { te_io_rf_runs = yes }
+					te_io_rf_end = yes
+				}
+			}
+			else = {
+				add_treasury = scope:te_io_rf_sum
+				scope:te_io_o = { change_variable = { name = te_io_rf_k subtract = scope:te_io_rf_sum } }
+			}
+			te_io_var_forget = { N = te_io_rf_c }
+			te_io_var_forget = { N = te_io_rf_r }
+		}
+	}
+}
+# The fund ends: the cash goes back to the members, and what it is owed is written off. Scope: organization, saved as te_io_o.
+te_io_rf_drop = {
+	if = {
+		limit = {
+			te_io_is_fund = yes
+			has_variable = te_io_rf_k
+		}
+		if = {
+			limit = { has_variable_list = te_io_m }
+			every_in_list = {
+				variable = te_io_m
+				limit = { has_variable = te_io_rf_c }
+				if = {
+					limit = { is_country_alive = yes }
+					add_treasury = te_io_rf_refund
+				}
+			}
+			# After all of them: each is paid by its part of the same sum.
+			every_in_list = {
+				variable = te_io_m
+				te_io_var_forget = { N = te_io_rf_c }
+				te_io_var_forget = { N = te_io_rf_r }
+			}
+		}
+		if = {
+			limit = { has_variable_list = te_io_rf_dl }
+			every_in_list = {
+				variable = te_io_rf_dl
+				limit = { is_country_alive = yes }
+				te_io_rf_free = yes
+			}
+			clear_variable_list = te_io_rf_dl
+		}
+		set_variable = { name = te_io_rf_k value = 0 }
+		set_variable = { name = te_io_rf_ln value = 0 }
+	}
+}
+
+# ---- its month -----------------------------------------------------------------
+# From te_io_org_month. Scope: organization, saved as te_io_o.
+te_io_rf_month = {
+	if = {
+		limit = { te_io_is_fund = yes }
+		te_io_rf_ready = yes
+		every_in_list = {
+			variable = te_io_m
+			save_scope_as = te_io_c
+			te_io_rf_enter = yes
+		}
+		te_io_rf_tidy = yes
+		if = {
+			limit = { has_variable_list = te_io_rf_dl }
+			every_in_list = {
+				variable = te_io_rf_dl
+				save_scope_as = te_io_rf_b
+				te_io_rf_debtor_month = yes
+			}
+			te_io_rf_tidy = yes
+		}
+		te_io_rf_collect = yes
+		te_io_rf_share = yes
+		te_io_rf_rank = yes
+		te_io_rf_ai_month = yes
+	}
+}
+# Whoever is no more, or owes nothing, comes off the list. It is copied and refilled: a dead entry can't be named to remove it.
+# Scope: organization, saved as te_io_o.
+te_io_rf_tidy = {
+	if = {
+		limit = { has_variable_list = te_io_rf_dl }
+		every_in_list = {
+			variable = te_io_rf_dl
+			if = {
+				limit = { is_country_alive = no }
+				scope:te_io_o = {
+					te_io_rf_tell_members = { MSG = te_io_msg_rf_lost }
+					debug_log = "TE_ORGANIZATIONS fund_lost date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+			else_if = {
+				limit = {
+					has_variable = te_io_rf_d
+					var:te_io_rf_o ?= scope:te_io_o
+				}
+				save_scope_as = te_io_rf_x
+				scope:te_io_o = { add_to_variable_list = { name = te_io_rf_dm target = scope:te_io_rf_x } }
+			}
+		}
+		clear_variable_list = te_io_rf_dl
+	}
+	if = {
+		limit = { has_variable_list = te_io_rf_dm }
+		every_in_list = {
+			variable = te_io_rf_dm
+			save_scope_as = te_io_rf_x
+			scope:te_io_o = { add_to_variable_list = { name = te_io_rf_dl target = scope:te_io_rf_x } }
+		}
+		clear_variable_list = te_io_rf_dm
+	}
+	set_variable = { name = te_io_rf_ln value = te_io_rf_loans }
+}
+# The month's dues, as much of them as the fund has room for.
+te_io_rf_collect = {
+	te_io_dues_reckon = yes
+	if = {
+		limit = { var:te_io_dq > 0 }  # REVIEWED 2027-01-01 (tooltip_walk_new): te_io_dues_reckon has just set it
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				te_io_pays_dues = yes
+				has_variable = te_io_rf_c
+			}
+			save_scope_value_as = { name = te_io_rf_sum value = te_io_due_now }
+			te_io_dues_add = { N = te_io_wd V = scope:te_io_rf_sum }
+			change_variable = { name = te_io_rf_c add = scope:te_io_rf_sum }
+			scope:te_io_o = { change_variable = { name = te_io_rf_k add = scope:te_io_rf_sum } }
+		}
+	}
+}
+# The accounts come to what the fund has, and what it has too much of is paid back.
+te_io_rf_share = {
+	if = {
+		limit = { te_io_rf_paid_sum >= 1 }
+		# Before they are made to fit: in a month only interest and a small repayment come between them.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_selfcheck_io_fund }
+				te_io_rf_value >= 1000
+				te_io_rf_debtors >= 1
+			}
+			set_global_variable = { name = te_selfcheck_io_fund value = yes }
+			if = {
+				limit = {
+					te_io_rf_scale >= 0.9
+					te_io_rf_scale <= 1.1
+				}
+				debug_log = "TE_SELF_CHECK OK io_fund_accounts has=[THIS.ScriptValue('te_io_rf_value')|0] accounts=[THIS.ScriptValue('te_io_rf_paid_sum')|0] lent=[THIS.Var('te_io_rf_ln').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN io_fund_accounts has=[THIS.ScriptValue('te_io_rf_value')|0] accounts=[THIS.ScriptValue('te_io_rf_paid_sum')|0] lent=[THIS.Var('te_io_rf_ln').GetValue|0] (the members' accounts don't add up to the fund's cash and loans: votes and refunds are off) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		save_scope_value_as = { name = te_io_rf_by value = te_io_rf_scale }
+		every_in_list = {
+			variable = te_io_m
+			limit = { has_variable = te_io_rf_c }
+			change_variable = { name = te_io_rf_c multiply = scope:te_io_rf_by }
+		}
+		save_scope_value_as = { name = te_io_rf_sum value = te_io_rf_over }
+		if = {
+			limit = { scope:te_io_rf_sum >= 1 }
+			every_in_list = {
+				variable = te_io_m
+				limit = {
+					te_io_brought = no
+					has_variable = te_io_rf_c
+				}
+				te_io_dues_add = { N = te_io_wg V = te_io_rf_back }
+			}
+			# After all of them: each is paid by its part of the same sum. The next month's scale takes it off the accounts.
+			change_variable = { name = te_io_rf_k subtract = scope:te_io_rf_sum }
+		}
+	}
+}
+# Who has paid in most.
+te_io_rf_rank = {
+	every_in_list = {
+		variable = te_io_m
+		te_io_var_forget = { N = te_io_rf_r }
+	}
+	set_variable = { name = te_io_rf_n value = 0 }
+	ordered_in_list = {
+		variable = te_io_m
+		limit = {
+			te_io_brought = no
+			te_io_rf_account > 0
+		}
+		order_by = te_io_rf_account
+		max = 5
+		check_range_bounds = no
+		scope:te_io_o = { change_variable = { name = te_io_rf_n add = 1 } }
+		set_variable = { name = te_io_rf_r value = scope:te_io_o.var:te_io_rf_n }
+	}
+	te_io_var_forget = { N = te_io_rf_n }
+}
+
+# ---- a debtor's month ------------------------------------------------------------
+# Scope: country, saved as te_io_rf_b, with scope:te_io_o.
+te_io_rf_debtor_month = {
+	change_variable = {
+		name = te_io_rf_d
+		multiply = {
+			value = 1
+			add = te_io_rf_interest
+		}
+	}
+	if = {
+		limit = { var:te_io_rf_d > te_io_rf_debt_cap }  # REVIEWED 2027-01-01 (tooltip_walk_new): a debtor has it
+		set_variable = { name = te_io_rf_d value = te_io_rf_debt_cap }
+	}
+	if = {
+		limit = { te_io_rf_runs = yes }
+		if = {
+			limit = { taking_loans = yes }
+			change_variable = { name = te_io_rf_bm add = 1 }
+		}
+		if = {
+			limit = { var:te_io_rf_w > 0 }  # REVIEWED 2027-01-01 (tooltip_walk_new): a running program has it
+			change_variable = { name = te_io_rf_w subtract = 1 }
+		}
+		if = {
+			limit = {
+				var:te_io_rf_w <= 0  # REVIEWED 2027-01-01 (tooltip_walk_new): a running program has it
+				has_variable = te_io_rf_ag
+			}
+			te_io_rf_review = yes
+		}
+	}
+	# In default it pays nothing, and the time it has to repay in waits.
+	else_if = {
+		limit = {
+			in_default = no
+			has_variable = te_io_rf_m
+		}
+		te_io_rf_repay = yes
+	}
+	te_io_rf_sync = yes
+	if = {
+		limit = {
+			te_io_rf_gave = yes
+			NOT = { has_global_variable = te_selfcheck_io_fund_rights }
+			var:te_io_rf_l1 ?= { is_country_alive = yes }
+		}
+		set_global_variable = { name = te_selfcheck_io_fund_rights value = yes }
+		if = {
+			limit = {
+				any_scope_treaty = {
+					binds = scope:te_io_rf_b.var:te_io_rf_l1
+					any_scope_article = {
+						te_md_is_investment_rights = yes
+						source_country = scope:te_io_rf_b
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK io_fund_rights borrower=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN io_fund_rights borrower=[THIS.GetCountry.GetNameNoFormatting] (a lender was noted, and no treaty gives it investment rights) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+# Half a year is over: the next part comes, or not. Scope: country, saved as te_io_rf_b, with scope:te_io_o.
+te_io_rf_review = {
+	if = {
+		limit = { te_io_rf_kept = yes }
+		# Short of cash, the fund pays a month later, and that is not the borrower's doing.
+		if = {
+			limit = { te_io_rf_part_now >= te_io_rf_part_least }
+			change_variable = { name = te_io_rf_p subtract = 1 }
+			te_io_rf_pay_part = yes
+			set_variable = { name = te_io_rf_w value = te_io_rf_part_months }
+			set_variable = { name = te_io_rf_bm value = 0 }
+			if = {
+				limit = { var:te_io_rf_p <= 0 }  # REVIEWED 2027-01-01 (tooltip_walk_new): a running program has it
+				te_io_rf_end = yes
+				te_io_rf_tell = { MSG = te_io_msg_rf_done }
+				te_io_rf_log = { WHAT = fund_done }
+			}
+			else = { te_io_rf_tell = { MSG = te_io_msg_rf_part } }
+		}
+		else = { set_variable = { name = te_io_rf_w value = 1 } }
+	}
+	else = {
+		change_variable = { name = te_io_rf_mi add = 1 }
+		if = {
+			limit = { var:te_io_rf_mi >= 2 }  # REVIEWED 2027-01-01 (tooltip_walk_new): a running program has it
+			te_io_rf_fail = yes
+			te_io_rf_log = { WHAT = fund_failed }
+		}
+		else = {
+			te_io_rf_tell = { MSG = te_io_msg_rf_late }
+			te_io_rf_log = { WHAT = fund_late }
+			set_variable = { name = te_io_rf_w value = te_io_rf_part_months }
+			set_variable = { name = te_io_rf_bm value = 0 }
+		}
+	}
+}
+# One part, straight into the treasury.
+te_io_rf_pay_part = {
+	save_scope_value_as = { name = te_io_rf_sum value = te_io_rf_part_now }
+	add_treasury = scope:te_io_rf_sum
+	change_variable = { name = te_io_rf_d add = scope:te_io_rf_sum }
+	change_variable = { name = te_io_rf_d0 add = scope:te_io_rf_sum }
+	scope:te_io_o = { change_variable = { name = te_io_rf_k subtract = scope:te_io_rf_sum } }
+}
+te_io_rf_repay = {
+	save_scope_value_as = { name = te_io_rf_sum value = te_io_rf_installment }
+	te_io_dues_add = { N = te_io_wd V = scope:te_io_rf_sum }
+	change_variable = { name = te_io_rf_d subtract = scope:te_io_rf_sum }
+	change_variable = { name = te_io_rf_m subtract = 1 }
+	scope:te_io_o = { change_variable = { name = te_io_rf_k add = scope:te_io_rf_sum } }
+	if = {
+		limit = {
+			OR = {
+				var:te_io_rf_m <= 0  # REVIEWED 2027-01-01 (tooltip_walk_new): a debtor has it
+				var:te_io_rf_d < 1  # REVIEWED 2027-01-01 (tooltip_walk_new): a debtor has it
+			}
+		}
+		te_io_rf_tell = { MSG = te_io_msg_rf_repaid }
+		te_io_rf_tell_lenders = { MSG = te_io_msg_rf_repaid }
+		te_io_rf_log = { WHAT = fund_repaid }
+		te_io_rf_free = yes
+	}
+}
+# It has asked and the terms are picked: the first part comes at once, before any vote, since a country in default has a month.
+# Scope: country, saved as te_io_c, with scope:te_io_o.
+te_io_rf_start = {
+	save_scope_as = te_io_rf_b
+	if = {
+		limit = { has_variable = te_io_rf_y1 }
+		set_variable = { name = te_io_rf_y2 value = var:te_io_rf_y1 }
+	}
+	set_variable = { name = te_io_rf_y1 value = year }
+	set_variable = { name = te_io_rf_o value = scope:te_io_o }
+	if = {
+		limit = { NOT = { has_variable = te_io_rf_d } }
+		set_variable = { name = te_io_rf_d value = 0 }
+		set_variable = { name = te_io_rf_d0 value = 0 }
+	}
+	# What it still owes counts as lent with the new loan.
+	else = { set_variable = { name = te_io_rf_d0 value = var:te_io_rf_d } }
+	te_io_var_forget = { N = te_io_rf_m }
+	te_io_var_forget = { N = te_io_rf_ag }
+	set_variable = { name = te_io_rf_p value = te_io_rf_parts }
+	set_variable = { name = te_io_rf_w value = te_io_rf_part_months }
+	set_variable = { name = te_io_rf_bm value = 0 }
+	set_variable = { name = te_io_rf_mi value = 0 }
+	te_io_rf_term_take = { N = 1 }
+	te_io_rf_term_take = { N = 2 }
+	te_io_rf_term_take = { N = 3 }
+	te_io_rf_term_take = { N = 4 }
+	te_io_rf_term_take = { N = 5 }
+	te_io_rf_term_take = { N = 6 }
+	te_io_rf_term_take = { N = 7 }
+	te_io_rf_pay_part = yes
+	scope:te_io_o = {
+		if = {
+			limit = {
+				NOT = {
+					has_variable_list = te_io_rf_dl
+					is_target_in_variable_list = { name = te_io_rf_dl target = scope:te_io_rf_b }
+				}
+			}
+			add_to_variable_list = { name = te_io_rf_dl target = scope:te_io_rf_b }
+		}
+		set_variable = { name = te_io_rf_ln value = te_io_rf_loans }
+	}
+	te_io_rf_sync = yes
+	te_io_rf_tell_lenders = { MSG = te_io_msg_rf_asked }
+	te_io_rf_log = { WHAT = fund_rescue }
+	# The members are asked about the rest at once, or after what they are voting on.
+	if = {
+		limit = { scope:te_io_o.var:te_io_mt = 0 }
+		te_io_rf_put = yes
+	}
+}
+te_io_rf_term_take = {
+	if = {
+		limit = { has_variable = te_io_rf_x$N$ }
+		set_variable = { name = te_io_rf_t$N$ value = 1 }
+		remove_variable = te_io_rf_x$N$
+	}
+}
+# scope:te_io_rf_b's rescue is put to the members: motion 11, with code 18 in te_io_ms. Scope: none, with scope:te_io_o.
+te_io_rf_put = {
+	scope:te_io_rf_b = {
+		save_scope_as = te_io_mover
+		save_scope_as = te_io_subj
+	}
+	te_io_sa_move = { C = 18 }
+}
+# The next that waits for a vote. Scope: organization, with no motion before it, saved as te_io_o.
+te_io_rf_put_next = {
+	random_in_list = {
+		variable = te_io_rf_dl
+		limit = { te_io_rf_unvoted = yes }
+		save_scope_as = te_io_rf_b
+	}
+	if = {
+		limit = { exists = scope:te_io_rf_b }
+		te_io_rf_put = yes
+	}
+}
+# The members have agreed, or refused. Scope: organization, saved as te_io_o, with scope:te_io_c the borrower.
+te_io_rf_adopt = {
+	scope:te_io_c = {
+		save_scope_as = te_io_rf_b
+		if = {
+			limit = { te_io_rf_unvoted = yes }
+			set_variable = { name = te_io_rf_ag value = 1 }
+			te_io_rf_rights_give = yes
+			te_io_rf_log = { WHAT = fund_agreed }
+		}
+	}
+}
+te_io_rf_refuse = {
+	scope:te_io_c = {
+		save_scope_as = te_io_rf_b
+		if = {
+			limit = { te_io_rf_unvoted = yes }
+			te_io_rf_end = yes
+			te_io_rf_tell = { MSG = te_io_msg_rf_refused }
+			te_io_rf_log = { WHAT = fund_refused }
+		}
+	}
+}
+
+# ---- how a program ends ------------------------------------------------------------
+# No more parts come, the terms lapse but for investment rights, and repayment begins. Scope: country.
+te_io_rf_end = {
+	te_io_var_forget = { N = te_io_rf_p }
+	te_io_var_forget = { N = te_io_rf_ag }
+	te_io_var_forget = { N = te_io_rf_w }
+	te_io_var_forget = { N = te_io_rf_bm }
+	te_io_var_forget = { N = te_io_rf_mi }
+	te_io_var_forget = { N = te_io_rf_t1 }
+	te_io_var_forget = { N = te_io_rf_t2 }
+	te_io_var_forget = { N = te_io_rf_t3 }
+	te_io_var_forget = { N = te_io_rf_t4 }
+	te_io_var_forget = { N = te_io_rf_t5 }
+	te_io_var_forget = { N = te_io_rf_t6 }
+	# Never given: the members hadn't agreed.
+	if = {
+		limit = { te_io_rf_gave = no }
+		te_io_var_forget = { N = te_io_rf_t7 }
+	}
+	set_variable = { name = te_io_rf_m value = te_io_rf_repay_months }
+	te_io_rf_sync = yes
+}
+# It broke the terms, or off. Scope: country, saved as te_io_rf_b.
+te_io_rf_fail = {
+	te_io_rf_end = yes
+	if = {
+		limit = { has_modifier = te_io_mod_rfb }
+		remove_modifier = te_io_mod_rfb
+	}
+	add_modifier = { name = te_io_mod_rfb years = 5 }
+	te_io_rf_tell = { MSG = te_io_msg_rf_ended }
+	te_io_rf_tell_lenders = { MSG = te_io_msg_rf_ended }
+}
+# It owes nothing any more. Scope: country.
+te_io_rf_free = {
+	te_io_rf_end = yes
+	te_io_rf_rights_end = { N = 1 }
+	te_io_rf_rights_end = { N = 2 }
+	te_io_rf_rights_end = { N = 3 }
+	te_io_var_forget = { N = te_io_rf_t7 }
+	te_io_var_forget = { N = te_io_rf_m }
+	te_io_var_forget = { N = te_io_rf_d }
+	te_io_var_forget = { N = te_io_rf_d0 }
+	te_io_var_forget = { N = te_io_rf_o }
+}
+
+# ---- the terms -----------------------------------------------------------------
+# The modifiers follow the variables, so a revolution's winner has them within a month. Scope: country.
+te_io_rf_sync = {
+	te_io_rf_sync_one = { N = 1 }
+	te_io_rf_sync_one = { N = 2 }
+	te_io_rf_sync_one = { N = 3 }
+	te_io_rf_sync_one = { N = 4 }
+	te_io_rf_sync_one = { N = 5 }
+	te_io_rf_sync_one = { N = 6 }
+}
+te_io_rf_sync_one = {
+	if = {
+		limit = { has_variable = te_io_rf_t$N$ }
+		if = {
+			limit = { NOT = { has_modifier = te_io_mod_rf$N$ } }
+			add_modifier = { name = te_io_mod_rf$N$ }
+		}
+	}
+	else_if = {
+		limit = { has_modifier = te_io_mod_rf$N$ }
+		remove_modifier = te_io_mod_rf$N$
+	}
+}
+# Term 7: a treaty for each of the three that paid in most, where one can be made. Scope: country, saved as te_io_rf_b, with scope:te_io_o.
+te_io_rf_rights_give = {
+	if = {
+		limit = { has_variable = te_io_rf_t7 }
+		scope:te_io_o = {
+			every_in_list = {
+				variable = te_io_m
+				limit = {
+					scope:te_io_rf_b = { NOT = { has_variable = te_io_rf_l3 } }
+					te_io_rf_rights_fit = yes
+				}
+				add_to_temporary_list = te_io_rf_investors
+			}
+		}
+		every_in_list = {
+			list = te_io_rf_investors
+			save_scope_as = te_io_rf_l
+			scope:te_io_rf_b = {
+				# Keep identical to te_io_rf_rights_fit.
+				create_treaty = {
+					first_country = scope:te_io_rf_b
+					second_country = scope:te_io_rf_l
+					is_draft = no
+					binding_period = { years = 13 }
+					articles_to_create = {
+						{
+							article = foreign_investment_rights
+							source_country = scope:te_io_rf_b
+							target_country = scope:te_io_rf_l
+						}
+					}
+				}
+				te_io_rf_rights_note = yes
+			}
+			if = {
+				limit = { is_player = yes }
+				te_io_rf_notice = { MSG = te_io_msg_rf_rights }
+			}
+		}
+		if = {
+			limit = { te_io_rf_gave = no }
+			debug_log = "TE_ORGANIZATIONS fund_no_rights borrower=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+te_io_rf_rights_note = {
+	if = {
+		limit = { NOT = { has_variable = te_io_rf_l1 } }
+		set_variable = { name = te_io_rf_l1 value = scope:te_io_rf_l }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = te_io_rf_l2 } }
+		set_variable = { name = te_io_rf_l2 value = scope:te_io_rf_l }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = te_io_rf_l3 } }
+		set_variable = { name = te_io_rf_l3 value = scope:te_io_rf_l }
+	}
+}
+# Only the treaty the fund made, and only while it holds nothing else. Scope: country, the borrower.
+te_io_rf_rights_end = {
+	if = {
+		limit = { has_variable = te_io_rf_l$N$ }
+		save_scope_as = te_io_rf_b
+		if = {
+			limit = { var:te_io_rf_l$N$ ?= { is_country_alive = yes } }
+			var:te_io_rf_l$N$ = { save_scope_as = te_io_rf_l }  # REVIEWED 2027-01-01 (tooltip_walk_new): the limit above tests it
+			random_scope_treaty = {
+				limit = {
+					binds = scope:te_io_rf_l
+					any_scope_article = {
+						has_type = foreign_investment_rights
+						source_country = scope:te_io_rf_b
+						target_country = scope:te_io_rf_l
+					}
+					NOT = {
+						any_scope_article = { NOT = { has_type = foreign_investment_rights } }
+					}
+				}
+				withdraw = { country = scope:te_io_rf_b }
+			}
+			scope:te_io_rf_l = {
+				if = {
+					limit = { is_player = yes }
+					te_io_rf_notice = { MSG = te_io_msg_rf_rights_over }
+				}
+			}
+		}
+		remove_variable = te_io_rf_l$N$
+	}
+}
+
+# ---- buttons -------------------------------------------------------------------
+# Scope: the player.
+te_io_rf_toggle = {
+	if = {
+		limit = { has_variable = te_io_rf_x$N$ }
+		remove_variable = te_io_rf_x$N$
+	}
+	else = { set_variable = { name = te_io_rf_x$N$ value = 1 } }
+}
+# Which terms are open, te_io_rf_q1 to te_io_rf_q7, and a term picked while it was still open, and shut since. Scope: country, with scope:te_io_o.
+te_io_rf_picks_check = {
+	te_io_rf_pick_check = { N = 1 }
+	te_io_rf_pick_check = { N = 2 }
+	te_io_rf_pick_check = { N = 3 }
+	te_io_rf_pick_check = { N = 4 }
+	te_io_rf_pick_check = { N = 5 }
+	te_io_rf_pick_check = { N = 6 }
+	te_io_rf_pick_check = { N = 7 }
+}
+te_io_rf_pick_check = {
+	if = {
+		limit = { te_io_rf_can_$N$ = yes }
+		set_variable = { name = te_io_rf_q$N$ value = 1 }
+	}
+	else = {
+		te_io_var_forget = { N = te_io_rf_q$N$ }
+		te_io_var_forget = { N = te_io_rf_x$N$ }
+	}
+}
+
+# ---- the AI --------------------------------------------------------------------
+# Scope: organization, saved as te_io_o.
+te_io_rf_ai_month = {
+	every_in_list = {
+		variable = te_io_m
+		limit = {
+			is_player = no
+			scaled_debt >= te_io_rf_debt_line
+		}
+		add_to_temporary_list = te_io_rf_needy
+	}
+	every_in_list = {
+		list = te_io_rf_needy
+		save_scope_as = te_io_c
+		te_io_rf_ai_ask = yes
+	}
+}
+# It asks, on the terms that cost its government least. Scope: country, saved as te_io_c, with scope:te_io_o.
+te_io_rf_ai_ask = {
+	if = {
+		limit = { te_io_rf_ai_asks = yes }
+		random = {
+			chance = te_io_rf_ai_chance
+			te_io_rf_ai_pick = yes
+			if = {
+				limit = { te_io_rf_terms_ok = yes }
+				te_io_rf_start = yes
+			}
+		}
+	}
+}
+te_io_rf_ai_pick = {
+	te_io_var_forget = { N = te_io_rf_x1 }
+	te_io_var_forget = { N = te_io_rf_x2 }
+	te_io_var_forget = { N = te_io_rf_x3 }
+	te_io_var_forget = { N = te_io_rf_x4 }
+	te_io_var_forget = { N = te_io_rf_x5 }
+	te_io_var_forget = { N = te_io_rf_x6 }
+	te_io_var_forget = { N = te_io_rf_x7 }
+	# One that saves money first.
+	if = {
+		limit = { te_io_rf_savings_open >= 1 }
+		te_io_rf_ai_saving = yes
+	}
+	te_io_rf_ai_next = yes
+	te_io_rf_ai_next = yes
+	te_io_rf_ai_next = yes
+	te_io_rf_ai_next = yes
+	# Nothing else was left to it.
+	if = {
+		limit = {
+			te_io_rf_terms_picked < te_io_rf_terms_due
+			NOT = { has_variable = te_io_rf_x6 }
+		}
+		set_variable = { name = te_io_rf_x6 value = 1 }
+	}
+}
+# One more, while it has too few.
+te_io_rf_ai_next = {
+	if = {
+		limit = { te_io_rf_terms_picked < te_io_rf_terms_due }
+		random_list = {
+			60 = { te_io_rf_ai_saving = yes }
+			20 = {
+				trigger = {
+					NOT = { has_variable = te_io_rf_x7 }
+					te_io_rf_ai_opens = yes
+				}
+				set_variable = { name = te_io_rf_x7 value = 1 }
+			}
+			10 = {
+				trigger = { NOT = { has_variable = te_io_rf_x6 } }
+				set_variable = { name = te_io_rf_x6 value = 1 }
+			}
+		}
+	}
+}
+te_io_rf_ai_saving = {
+	if = {
+		limit = { te_io_rf_savings_picked < te_io_rf_savings_open }
+		random_list = {
+			20 = {
+				trigger = {
+					NOT = { has_variable = te_io_rf_x1 }
+					te_io_rf_can_1 = yes
+				}
+				modifier = {
+					if = {
+						limit = {
+							te_io_rf_rules_with = { IG = ig_intelligentsia }
+						}
+						add = -15
+					}
+				}
+				set_variable = { name = te_io_rf_x1 value = 1 }
+			}
+			25 = {
+				trigger = {
+					NOT = { has_variable = te_io_rf_x2 }
+					te_io_rf_can_2 = yes
+				}
+				modifier = {
+					if = {
+						limit = {
+							te_io_rf_rules_with = { IG = ig_industrialists }
+						}
+						add = -15
+					}
+				}
+				set_variable = { name = te_io_rf_x2 value = 1 }
+			}
+			20 = {
+				trigger = {
+					NOT = { has_variable = te_io_rf_x3 }
+					te_io_rf_can_3 = yes
+				}
+				modifier = {
+					if = {
+						limit = {
+							te_io_rf_rules_with = { IG = ig_trade_unions }
+						}
+						add = -18
+					}
+				}
+				set_variable = { name = te_io_rf_x3 value = 1 }
+			}
+			20 = {
+				trigger = {
+					NOT = { has_variable = te_io_rf_x4 }
+					te_io_rf_can_4 = yes
+				}
+				modifier = {
+					if = {
+						limit = {
+							OR = {
+								is_at_war = yes
+								te_io_rf_rules_with = { IG = ig_armed_forces }
+							}
+						}
+						add = -18
+					}
+				}
+				set_variable = { name = te_io_rf_x4 value = 1 }
+			}
+			20 = {
+				trigger = {
+					NOT = { has_variable = te_io_rf_x5 }
+					te_io_rf_can_5 = yes
+				}
+				set_variable = { name = te_io_rf_x5 value = 1 }
+			}
+		}
+	}
+}
+# A country has just defaulted (te_io_events.17, five days later: a guarantor, a Creditors' Consortium or a monetary union's leader answers
+# first). An AI asks at once, since it may declare bankruptcy within a month; a player is told that it can. Scope: country, ROOT.
+te_io_rf_defaulted = {
+	save_scope_as = te_io_c
+	random_in_list = {
+		variable = te_io_in
+		limit = { te_io_is_fund = yes }
+		save_scope_as = te_io_o
+	}
+	if = {
+		limit = { is_player = no }
+		te_io_rf_ai_ask = yes
+	}
+	else_if = {
+		limit = { te_io_rf_may_ask = yes }
+		save_scope_as = te_io_rf_b
+		te_io_rf_tell = { MSG = te_io_msg_rf_open }
+	}
+}
+
+# ---- what a seat does ------------------------------------------------------------
+# From te_io_refresh, whose scope and scopes they share.
+te_io_rf_zero = {
+	set_variable = { name = te_io_v_rfm value = 0 }
+	set_variable = { name = te_io_v_rfl value = 0 }
+}
+te_io_rf_seat = {
+	if = {
+		limit = {
+			scope:te_io_o = { te_io_is_fund = yes }
+			te_io_brought = no
+			te_io_rf_owes = no
+		}
+		set_variable = { name = te_io_v_rfm value = te_io_rf_gain }
+		if = {
+			limit = { var:te_io_rf_r ?= 1 }
+			set_variable = { name = te_io_v_rfl value = 1 }
+		}
+	}
+}
+te_io_rf_put_on = {
+	te_io_apply = { N = rfm }
+	te_io_apply = { N = rfl }
+}
+
+# ---- telling -----------------------------------------------------------------------
+# A notice about scope:te_io_rf_b, with the sum scope:te_io_rf_sum where there is one. Scope: country, a player.
+te_io_rf_notice = {
+	te_io_ev_set = yes
+	set_variable = { name = te_io_ev_s value = scope:te_io_rf_b }
+	if = {
+		limit = { exists = scope:te_io_rf_sum }
+		set_variable = { name = te_io_ev_rfs value = scope:te_io_rf_sum }
+	}
+	set_variable = { name = te_io_ev_rfp value = 0 }
+	if = {
+		limit = { scope:te_io_rf_b = { te_io_rf_runs = yes } }
+		set_variable = { name = te_io_ev_rfp value = scope:te_io_rf_b.var:te_io_rf_p }
+	}
+	post_notification = $MSG$
+}
+# The borrower. Scope: country, saved as te_io_rf_b.
+te_io_rf_tell = {
+	if = {
+		limit = { is_player = yes }
+		te_io_rf_notice = { MSG = $MSG$ }
+	}
+}
+# The other members. Scope: any, with scope:te_io_o and scope:te_io_rf_b.
+te_io_rf_tell_lenders = {
+	scope:te_io_o = {
+		every_in_list = {
+			variable = te_io_m
+			limit = {
+				is_player = yes
+				NOT = { this = scope:te_io_rf_b }
+			}
+			te_io_rf_notice = { MSG = $MSG$ }
+		}
+	}
+}
+# The members, about nobody that could be named. Scope: organization, saved as te_io_o.
+te_io_rf_tell_members = {
+	every_in_list = {
+		variable = te_io_m
+		limit = { is_player = yes }
+		te_io_tell = { MSG = $MSG$ }
+	}
+}
+# Scope: the borrower.
+te_io_rf_log = {
+	debug_log = "TE_ORGANIZATIONS $WHAT$ borrower=[THIS.GetCountry.GetNameNoFormatting] debt=[THIS.Var('te_io_rf_d').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# ---- the page ------------------------------------------------------------------------
+# For the page of scope:te_io_o: what the player scope:te_io_pl has there. Scope: the organization shown, saved as te_io_o.
+#   te_io_rf_st   0 no rescue, 1 one that waits for the vote, 2 a program, 3 repaying, 4 in default, so not
+#   te_io_rf_sc   its account; te_io_rf_sd its debt; te_io_rf_sp parts to come; te_io_rf_sw months to the next, or to repay in
+#   te_io_rf_sb   months it borrowed in since the last; te_io_rf_sf a part today; te_io_rf_sr what it repays a month
+#   te_io_rf_ss   those it has picked will do
+#   te_io_rf_sn   terms it has to accept; te_io_rf_sm, those it has picked; te_io_rf_sl, debtors; te_io_rf_sx, the most it holds; te_io_rf_sv, votes
+te_io_rf_show = {
+	if = {
+		limit = { te_io_is_fund = yes }
+		te_io_rf_ready = yes
+		te_io_dues_reckon = yes
+		set_variable = { name = te_io_rf_sl value = te_io_rf_debtors }
+		set_variable = { name = te_io_rf_sx value = te_io_rf_most }
+		set_variable = { name = te_io_rf_st value = 0 }
+		set_variable = { name = te_io_rf_sc value = scope:te_io_pl.te_io_rf_account }
+		set_variable = { name = te_io_rf_sf value = scope:te_io_pl.te_io_rf_part_now }
+		set_variable = { name = te_io_rf_sd value = 0 }
+		set_variable = { name = te_io_rf_sp value = 0 }
+		set_variable = { name = te_io_rf_sw value = 0 }
+		set_variable = { name = te_io_rf_sb value = 0 }
+		set_variable = { name = te_io_rf_sr value = 0 }
+		set_variable = { name = te_io_rf_sn value = 2 }
+		set_variable = { name = te_io_rf_sm value = 0 }
+		set_variable = { name = te_io_rf_sv value = 0 }
+		set_variable = { name = te_io_rf_ss value = 0 }
+		scope:te_io_pl = { save_scope_as = te_io_c }
+		if = {
+			limit = { is_target_in_variable_list = { name = te_io_m target = scope:te_io_pl } }
+			set_variable = { name = te_io_rf_sv value = scope:te_io_pl.te_io_weight }
+			scope:te_io_pl = {
+				if = {
+					limit = { te_io_rf_runs = no }
+					te_io_rf_picks_check = yes
+				}
+			}
+			# The buttons read these: asked afresh each frame, they would walk every building we have.
+			if = {
+				limit = { scope:te_io_pl = { te_io_rf_terms_ok = yes } }
+				set_variable = { name = te_io_rf_ss value = 1 }
+			}
+			set_variable = { name = te_io_rf_sn value = scope:te_io_pl.te_io_rf_terms_due }
+			set_variable = { name = te_io_rf_sm value = scope:te_io_pl.te_io_rf_terms_picked }
+		}
+		if = {
+			limit = {
+				scope:te_io_pl = {
+					te_io_rf_owes = yes
+					var:te_io_rf_o ?= scope:te_io_o
+				}
+			}
+			set_variable = { name = te_io_rf_sd value = scope:te_io_pl.var:te_io_rf_d }
+			if = {
+				limit = { scope:te_io_pl = { te_io_rf_runs = yes } }
+				set_variable = { name = te_io_rf_st value = 2 }
+				set_variable = { name = te_io_rf_sp value = scope:te_io_pl.var:te_io_rf_p }
+				set_variable = { name = te_io_rf_sw value = scope:te_io_pl.var:te_io_rf_w }
+				set_variable = { name = te_io_rf_sb value = scope:te_io_pl.var:te_io_rf_bm }
+				if = {
+					limit = {
+						scope:te_io_pl = { NOT = { has_variable = te_io_rf_ag } }
+					}
+					set_variable = { name = te_io_rf_st value = 1 }
+				}
+			}
+			else = {
+				set_variable = { name = te_io_rf_st value = 3 }
+				if = {
+					limit = { scope:te_io_pl = { has_variable = te_io_rf_m } }
+					set_variable = { name = te_io_rf_sw value = scope:te_io_pl.var:te_io_rf_m }
+					set_variable = { name = te_io_rf_sr value = scope:te_io_pl.te_io_rf_installment }
+				}
+				if = {
+					limit = { scope:te_io_pl = { in_default = yes } }
+					set_variable = { name = te_io_rf_st value = 4 }
+				}
+			}
+		}
+	}
+}
+
+# ---- the rule switched off --------------------------------------------------------------
+# Each fund has dropped its own (te_io_teardown). Scope: none.
+te_io_rf_teardown = {
+	every_country = {
+		te_io_var_forget = { N = te_io_rf_x1 }
+		te_io_var_forget = { N = te_io_rf_x2 }
+		te_io_var_forget = { N = te_io_rf_x3 }
+		te_io_var_forget = { N = te_io_rf_x4 }
+		te_io_var_forget = { N = te_io_rf_x5 }
+		te_io_var_forget = { N = te_io_rf_x6 }
+		te_io_var_forget = { N = te_io_rf_x7 }
+		te_io_var_forget = { N = te_io_rf_q1 }
+		te_io_var_forget = { N = te_io_rf_q2 }
+		te_io_var_forget = { N = te_io_rf_q3 }
+		te_io_var_forget = { N = te_io_rf_q4 }
+		te_io_var_forget = { N = te_io_rf_q5 }
+		te_io_var_forget = { N = te_io_rf_q6 }
+		te_io_var_forget = { N = te_io_rf_q7 }
+		te_io_var_forget = { N = te_io_rf_c }
+		te_io_var_forget = { N = te_io_rf_r }
+		te_io_var_forget = { N = te_io_rf_y1 }
+		te_io_var_forget = { N = te_io_rf_y2 }
+		if = {
+			limit = { has_modifier = te_io_mod_rfb }
+			remove_modifier = te_io_mod_rfb
+		}
+	}
+}

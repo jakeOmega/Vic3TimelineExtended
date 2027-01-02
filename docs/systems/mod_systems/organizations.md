@@ -41,6 +41,7 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
 | A joint project | the work's own | none, but a share of the bill | the work's reward, by the part paid ([joint_projects.md](joint_projects.md)) |
 | Shared intelligence | Intergovernmental Organizations | 60, and the ministry | up to +12 intelligence capacity, by what the others know ([shared_intelligence.md](shared_intelligence.md)) |
 | A space agency | Guided Missiles | none, but a share of the bill | a part of what one Space Program gives, by what each paid ([space_agency.md](space_agency.md)) |
+| A monetary fund | International Exchange Standards | none, but dues | a rescue when deep in debt, and credit 0.25 percentage points cheaper ([monetary_fund.md](monetary_fund.md)) |
 
 - **One purpose or several** (the owner, 2026-12-28). `te_io_k` is the first, which names it, and `te_io_k_1` to `te_io_k_4` mark
   the rest: ask `te_io_does = { K = n }`, never `te_io_k`. Each gives its own bonus at its own strength and adds its price; one
@@ -61,6 +62,8 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
   An organization's seats already take influence for good, so its founding fades over five years instead, as the UN's does (`un_founding_cost_modifier`): `te_io_founding` or `te_io_founding_small`,
   one for each founding, kept if the organization ends. The founder needs that much available and its seat's price too (`te_io_can_found`). `te_io_found_charge` is called
   by the page's button and by `te_io_ai_found`, not by `te_io_activate`, so what a start date has, or a companion mod opens later, costs nothing.
+- **The founding page says what the seat's figure is made of** (the owner, 2027-01-02: 220 looked arbitrary). `te_io_price` is a sum of parts (`te_io_price_1`, `_2`, `_3`, `_9`, `_subjects`),
+  times `te_io_price_rank` and `te_io_crowding`; `te_io_price_show` copies each to the draft and the cost line's tooltip has a line for each that counts. The 220: a great power's consultation with 20 members, (50 + 5) x 4.
 - **A seat's price** (`te_io_price`) is doubled for a major power and four times for a great one (the owner, 2026-12-28: the
   top power makes about 12,000 influence in 1953, so 200 was nothing to it). It grows with what makes the seat worth more:
   members to defend, a deeper common market, a bigger council. That is the soft cap on size.
@@ -73,13 +76,15 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
   the founder's adjective where that one is taken. Names that belong to a date (the Council of Europe, the OAS) are left out.
   A player can build one instead (code 1000, `te_io_name_sgui`): a form (`te_io_np`: "European Union", "Council of Europe", "European
   Economic Community", "Organization of American States"), one of thirteen bodies (`te_io_nb`; Alliance, Pact and Treaty
-  Organization for defense alone) and a place (`te_io_nl`: country, capital, continent, culture, world). An AI founder builds one
+  Organization for defense alone) and a place (`te_io_nl`: country, capital, continent, culture, world, or a joint project's work). An AI founder builds one
   where no proper name is free. The capital and culture are kept as they were at the founding (`te_io_ns`, `te_io_nu`). No text can reach a
   container by name, so `te_io_ev_copy` gives a notice's reader every part, and a text that stays open reads `te_io_told_name` (§ The Window). There is no typed name (the owner, 2026-12-28).
 - **Names the world knows** (European Economic Community, Arab League and four more) take five members and, for the European ones and the
   Pan-American Union, major powers (`te_io_name_earned`, asked by `te_io_draft` once the willing are known). In a 1946 game Poland had
   founded the first.
-- **The emblem** (`te_io_em`, 1 to 16) is art of the United Nations panel. Its default is the first purpose's: swords, scales, dove, globe.
+- **The emblem** (`te_io_em`, [organizations_gui_icons.md](../organizations_gui_icons.md)) is one of 75 painted discs, colored by purpose. Its code is 100 times the
+  purpose and its place among that purpose's; 501 to 510, the parts of the world, suit any. `te_io_em_first` picks one no living organization
+  has, an AI's by lot. The founding page offers those of every purpose picked and the parts of the world's. A start sets its own.
 
 **Purpose 5 is the Catholic Church's** ([catholic_church.md](catholic_church.md)): one body, which nobody founds. Name 501, emblem 17
 and basis 7 are its own.
@@ -87,24 +92,27 @@ and basis 7 are its own.
 **Purpose 6 is a league for a cause** ([leagues.md](leagues.md)), founded with no other purpose beside it. Names 601 to 605 and 610 and
 basis 8 are its own.
 
-**Purpose 7 is the Red Cross** ([red_cross.md](red_cross.md)): one body, for anyone, with no other purpose beside it. Names 701 and 710,
-emblem 18 and motion 10 are its own.
+**Purpose 7 is the Red Cross** ([red_cross.md](red_cross.md)): one body, for anyone, with no other purpose beside it. Names 701 and 710
+and motion 10 are its own.
 
 **Purpose 8 is a joint project** ([joint_projects.md](joint_projects.md)): one for each work, for anyone, with no other purpose beside it.
-Names 801 to 806 and 810 and emblem 19 are its own.
+Names 801 to 806 and 810 are its own.
 
 **Purpose 9 is shared intelligence** ([shared_intelligence.md](shared_intelligence.md)), for whoever has an intelligence ministry, with no other
 purpose beside it. Its names start at 1100 (`te_io_name_base`), since the nine hundreds are a companion mod's: 1101 to 1105, 1109 and 1110.
-Emblem 20 is its own.
 
 **Purpose 10 is a space agency** ([space_agency.md](space_agency.md)), for any circle, one to a country, with no other purpose beside it. Names
-1201 to 1205, 1209 and 1210, emblem 21 and motion 11 are its own. The next purpose is 11, and its names 1300; the next motion is 12.
+1201 to 1205, 1209 and 1210 and motion 11 are its own.
+
+**Purpose 11 is a monetary fund** ([monetary_fund.md](monetary_fund.md)), for any circle, with no other purpose beside it. Names 1301 to 1305,
+1309 and 1310 and motion 11's code 18 are its own, and its button on the founding page is op 41, since 21 was taken. The next purpose
+is 12, and its names 1400; the next motion is 12, and the next code of motion 11 is 19.
 
 ### Adding a purpose
 
 Give it the next free number. `NewPurposeTest` lists the purposes and fails for each place that leaves one out:
 
-- **Script:** `te_io_tech_for_<k>`, `te_io_kind_open`, `te_io_shares_purpose`, `te_io_outdone`, `te_io_pick_open`; `te_io_power_<k>`,
+- **Script:** `te_io_tech_for_<k>`, `te_io_kind_open`, `te_io_btn_tech` (the Found button's line), `te_io_shares_purpose`, `te_io_outdone`, `te_io_pick_open`; `te_io_power_<k>`,
   `te_io_pk_<k>_now`, `te_io_pk_count`, `te_io_purposes`; `te_io_draft`, `te_io_pick_kind`, `te_io_ai_found`; its
   modifier's part in `te_io_refresh` and in `gen_nation_tab.py`; op 10 + k in `te_io_pick_sgui`.
 - **What it asks of a member:** a line in `te_io_price` (none: the seat is free, `te_io_seat_free`), a reason to join
@@ -119,8 +127,8 @@ a bonus.
 
 ## Rules
 
-The founder picks sixteen rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
-An organization holds them as `te_io_u_1` to `te_io_u_16`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_16`,
+The founder picks eighteen rules on the founding page, and any change later is a motion (type 6) that counts as a big decision.
+An organization holds them as `te_io_u_1` to `te_io_u_18`, a founder's picks wait on the player as `te_io_p_1` to `te_io_p_18`,
 and both sets of buttons are `te_io_rule_sgui` (rule × 10 + choice). The default is in bold. An organization from an older save
 gets the defaults (`te_io_rules_fill`).
 
@@ -142,6 +150,8 @@ gets the defaults (`te_io_rules_fill`).
 | 14 Embargoing a member | **Nothing**, a vote on expelling it, the seat |
 | 15 Dues | **None**, 0.1% of GDP a year, 0.25% |
 | 16 Dues pay for | **Poorer members**, members under attack (**the default for one that has defense among its purposes**), strength. Shown while there are dues |
+| 17 Canal owner gets | Nothing extra (**an older canal**), **its land as its share**, a payment on top, a rent on top. A joint project's canal only ([joint_projects.md](joint_projects.md)) |
+| 18 Canal tolls | The owner decides (**an older canal**), **members pass free**, nobody pays. The same |
 
 **Strength is the sum of the rules** (the owner, 2026-12-28; `te_io_strength_raw`). The charter and its three levels are gone. The usual
 rules make 100%, and the sum is held between 50% and 300%:
@@ -347,6 +357,12 @@ not it carries, and a player's country is told who moved it. Each other member t
 - **No snowball.** Worse relations make the next motion likelier, so after a refusal the AI doesn't move to expel the same member from that
   organization for five years (`te_io_spared_lately`, `te_io_ask_years`). Only the last refusal is remembered.
 
+**Put out, and the open door** (`te_io_put_out`; the owner, 2027-01-02). Where admission is open, a country put out could take its seat again
+with no vote: at once after an attack, and after a vote as soon as the members were ready for a motion. Now `te_io_part`, which every seat taken away goes
+through (a vote, rules 6 and 14, a spy), puts it on the list `te_io_po` for ten years, and until then `te_io_walks_in` sends it
+to a motion, which needs a majority under that rule. A vote that lets it in clears it. Leaving by choice marks nobody, nor are subjects marked
+that go out with their overlord. A revolution's winner starts the ten years afresh, since a timed entry can't be read.
+
 **Acting against a country** (`te_io_act_start`) is the motion that gives a group something to do. The target is an outsider
 that some member has as a rival or is at war with (`te_io_threat`). For five years a common defense's members answer
 its attacks 30 points more readily and it has -5 maneuvers a point of strength; a common market takes 10% of its trade
@@ -466,8 +482,10 @@ What holds an organization together and brings its members to each other's defen
   and a start's founding members are held. The UN's arms embargo is no such pact and doesn't count. The Red Cross and a joint
   project that is research (the collider, the reactor) take no notice of embargoes (`te_io_heeds_embargoes`), as ITER kept Russia.
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
-  stance of 0, and a member whose influence has run out counts 100 against each seat and is looked at first. One whose
-  authority has run out proposes to share no more, and counts 60 against it.
+  stance of 0, and a member whose influence has been below 0 for three months running (`te_io_dry`, `te_io_dry_long`) counts 100
+  against each seat and is looked at first. Until 2027-01-02 a single month was enough: in a 2026 game Germany left NATO in November,
+  most likely over a short shortage, where the AI usually ends a few pacts and is above 0 again. `TE_ORGANIZATIONS left` and
+  `left_embargoed` log the member's `influence` and `stance`. One whose authority has run out proposes to share no more, and counts 60 against it.
 - **Refused once, not asked again soon.** After the members vote down a rule that asks more of them (11 to 13), no AI member proposes one there for five years (`te_io_ask_years`). In the overnight
   game of 2026-12-31 Shared Authority was moved five times in 16 months and never carried. `TE_ORGANIZATIONS rule_refused` logs the votes.
 - One with a single member left ends.

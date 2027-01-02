@@ -807,6 +807,7 @@ te_io_pick_sgui = {
 				te_io_jp_unpick = yes
 				te_io_var_forget = { N = te_io_pk_9 }
 				te_io_var_forget = { N = te_io_pk_10 }
+				te_io_var_forget = { N = te_io_pk_11 }
 			}
 			if = {
 				limit = { scope:op = 11 }
@@ -843,6 +844,10 @@ te_io_pick_sgui = {
 			else_if = {
 				limit = { scope:op = 20 }
 				te_io_sa_pick = yes
+			}
+			else_if = {
+				limit = { scope:op = 41 }
+				te_io_rf_pick = yes
 			}
 			else_if = {
 				limit = { scope:op = 81 }
@@ -1018,7 +1023,7 @@ te_io_pick_sgui = {
 }
 
 # The founding page's name and emblem. op: 10 the name that fits by itself, 11 to 14 a
-# pattern, 21 to 33 the body, 41 to 45 the place, 51 to 66 the emblem. te_io_o is the draft,
+# pattern, 21 to 33 the body, 41 to 46 the place (46 a joint project's work), 51 to 66 the emblem. te_io_o is the draft,
 # told without being drawn up again.
 te_io_name_sgui = {
 	scope = country
@@ -1115,6 +1120,22 @@ te_io_rule_sgui = {
 			te_io_btn_may_move = yes
 		}
 		trigger_if = {
+			limit = {
+				OR = {
+					scope:op = 151
+					# A fund's dues are its capital, so it has no choice of what they pay for.
+					AND = {
+						scope:op >= 161
+						scope:op <= 163
+					}
+				}
+			}
+			custom_tooltip = {
+				text = te_io_rf_need_dues
+				scope:te_io_o = { te_io_is_fund = no }
+			}
+		}
+		trigger_else_if = {
 			limit = { scope:op = 112 }
 			custom_tooltip = {
 				text = te_io_need_share_tech
@@ -1126,6 +1147,18 @@ te_io_rule_sgui = {
 			custom_tooltip = {
 				text = te_io_need_share_more_tech
 				te_io_share_more_open = yes
+			}
+		}
+		# A canal's owner agreed to its terms: while it has its seat, only it may ask for others.
+		trigger_else_if = {
+			limit = {
+				scope:op >= 171
+				NOT = { var:te_io_dr ?= scope:te_io_o }
+				scope:te_io_o = { te_io_jp_hosted = yes }
+			}
+			custom_tooltip = {
+				text = te_io_jp_need_owner
+				te_io_jp_holds = yes
 			}
 		}
 	}
@@ -1242,10 +1275,7 @@ te_io_found_sgui = {
 			text = te_io_need_may_sit
 			te_io_may_sit = yes
 		}
-		custom_tooltip = {
-			text = te_io_need_tech
-			te_io_kind_open = yes
-		}
+		te_io_btn_tech = yes
 		custom_tooltip = {
 			text = te_io_need_fit
 			te_io_fits = yes

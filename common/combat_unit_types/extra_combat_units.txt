@@ -20,6 +20,12 @@
 ### Infantry
 
 INJECT:combat_unit_type_irregular_infantry = {
+	# An AI with types three eras newer trains none (te_ai_army_means_triggers.txt).
+	can_build = {
+		hidden_trigger = {
+			NOT = { te_ai_outgrew_line_infantry = yes }
+		}
+	}
 	upgrades = {
 		combat_unit_type_armored_infantry
 		combat_unit_type_robotic_soldiers
@@ -29,6 +35,12 @@ INJECT:combat_unit_type_irregular_infantry = {
 }
 
 INJECT:combat_unit_type_line_infantry = {
+	# An AI with types three eras newer trains none (te_ai_army_means_triggers.txt).
+	can_build = {
+		hidden_trigger = {
+			NOT = { te_ai_outgrew_line_infantry = yes }
+		}
+	}
 	upgrades = {
 		combat_unit_type_armored_infantry
 		combat_unit_type_robotic_soldiers
@@ -38,6 +50,12 @@ INJECT:combat_unit_type_line_infantry = {
 }
 
 INJECT:combat_unit_type_skirmish_infantry = {
+	# An AI with types three eras newer trains none (te_ai_army_means_triggers.txt).
+	can_build = {
+		hidden_trigger = {
+			NOT = { te_ai_outgrew_skirmish_infantry = yes }
+		}
+	}
 	upgrades = {
 		combat_unit_type_armored_infantry
 		combat_unit_type_robotic_soldiers
@@ -229,6 +247,12 @@ combat_unit_type_grey_goo = {
 ### Artillery
 
 INJECT:combat_unit_type_cannon_artillery = {
+	# An AI with types three eras newer trains none (te_ai_army_means_triggers.txt).
+	can_build = {
+		hidden_trigger = {
+			NOT = { te_ai_outgrew_field_guns = yes }
+		}
+	}
 	upgrades = {
 		combat_unit_type_motorized_artillery
 		combat_unit_type_guided_artillery_projectiles
@@ -239,6 +263,12 @@ INJECT:combat_unit_type_cannon_artillery = {
 }
 
 INJECT:combat_unit_type_mobile_artillery = {
+	# An AI with types three eras newer trains none (te_ai_army_means_triggers.txt).
+	can_build = {
+		hidden_trigger = {
+			NOT = { te_ai_outgrew_field_guns = yes }
+		}
+	}
 	upgrades = {
 		combat_unit_type_motorized_artillery
 		combat_unit_type_guided_artillery_projectiles
@@ -491,6 +521,42 @@ combat_unit_type_orbital_precision_antimatter_strikes = {
 
 ### Cavalry
 
+
+INJECT:combat_unit_type_hussars = {
+	# An AI with types three eras newer trains none (te_ai_army_means_triggers.txt).
+	can_build = {
+		hidden_trigger = {
+			NOT = { te_ai_outgrew_horses = yes }
+		}
+	}
+}
+
+INJECT:combat_unit_type_dragoons = {
+	# An AI with types three eras newer trains none (te_ai_army_means_triggers.txt).
+	can_build = {
+		hidden_trigger = {
+			NOT = { te_ai_outgrew_horses = yes }
+		}
+	}
+}
+
+INJECT:combat_unit_type_cuirassiers = {
+	# An AI with types three eras newer trains none (te_ai_army_means_triggers.txt).
+	can_build = {
+		hidden_trigger = {
+			NOT = { te_ai_outgrew_horses = yes }
+		}
+	}
+}
+
+INJECT:combat_unit_type_lancers = {
+	# An AI with types three eras newer trains none (te_ai_army_means_triggers.txt).
+	can_build = {
+		hidden_trigger = {
+			NOT = { te_ai_outgrew_horses = yes }
+		}
+	}
+}
 
 INJECT:combat_unit_type_light_tanks = {
 	upgrades = {
@@ -1071,6 +1137,12 @@ combat_unit_type_orbital_weapons_platforms = {
 
 ### Wire mod tiers into vanilla marine upgrade chains.
 INJECT:combat_unit_type_low_tier_marines = {
+	# An AI with types three eras newer trains none (te_ai_army_means_triggers.txt).
+	can_build = {
+		hidden_trigger = {
+			NOT = { te_ai_outgrew_low_tier_marines = yes }
+		}
+	}
 	upgrades = {
 		combat_unit_type_combined_arms_marines
 		combat_unit_type_stealth_marines
@@ -1080,6 +1152,12 @@ INJECT:combat_unit_type_low_tier_marines = {
 }
 
 INJECT:combat_unit_type_mid_tier_marines = {
+	# An AI with types three eras newer trains none (te_ai_army_means_triggers.txt).
+	can_build = {
+		hidden_trigger = {
+			NOT = { te_ai_outgrew_mid_tier_marines = yes }
+		}
+	}
 	upgrades = {
 		combat_unit_type_combined_arms_marines
 		combat_unit_type_stealth_marines
