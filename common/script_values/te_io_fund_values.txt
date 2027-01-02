@@ -348,6 +348,11 @@ te_io_is_lender = {
 		value = 1
 	}
 }
+# Picked on the founding page. Scope: country.
+te_io_pk_11_now = {
+	value = 0
+	if = { limit = { has_variable = te_io_pk_11 } value = 1 }
+}
 # It has dues and a rule on what they pay for: a fund's are its capital.
 te_io_has_uses = {
 	value = te_io_has_dues

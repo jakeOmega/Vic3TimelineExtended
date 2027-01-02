@@ -335,7 +335,7 @@ te_io_veto_settle = {
 			}
 			save_scope_as = te_io_c
 			random = {
-				chance = te_io_veto_chance
+				chance = te_io_veto_chance  # REVIEWED 2027-01-02 (tooltip_walk_new): a fund has its cash from the day it is founded
 				scope:te_io_o = {
 					add_to_variable_list = { name = te_io_vl target = scope:te_io_c }
 				}

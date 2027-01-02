@@ -2,9 +2,11 @@
 
 import re
 import unittest
+from pathlib import Path
 
 from test_te_io_league import CUSTOM, GUI, IO_EFFECTS, LOC, MODIFIERS, block, code, flat
 
+ROOT = Path(__file__).resolve().parent
 TRIGGERS = code("common/scripted_triggers/te_io_fund_triggers.txt")
 VALUES = code("common/script_values/te_io_fund_values.txt")
 EFFECTS = code("common/scripted_effects/te_io_fund_effects.txt")
@@ -143,6 +145,20 @@ class HookTest(unittest.TestCase):
         self.assertIn("te_io_rule_fill = { N = 15 D = 2 }", block(EFFECTS, "te_io_rf_rules"))
         for name in re.findall(r"^(te_io_rf_\w+_t) = \{", CUSTOM, re.M):
             self.assertNotIn("scope:", block(CUSTOM, name), name)
+
+    def test_its_button_on_the_founding_page_stays_pressed(self):
+        self.assertIn("has_variable = te_io_pk_11", block(VALUES, "te_io_pk_11_now"))
+        self.assertIn("te_io_pk_11_now", GUI)
+
+    def test_every_name_it_calls_exists(self):
+        """An unknown value reads 0 and an unknown trigger is skipped, both without a word."""
+        defined = set()
+        for path in (ROOT / "common").rglob("te_*.txt"):
+            defined |= set(re.findall(r"^(\w+) = ", path.read_text(encoding="utf-8-sig"), re.M))
+        text = TRIGGERS + VALUES + EFFECTS + BUTTONS
+        named = set(re.findall(r"(?<![:\w])(te_io_\w+) = (?:yes|no|\{ [A-Z]+ =)", text)) | set(re.findall(r"\tvalue = (te_io_\w+)", VALUES))
+        named |= set(re.findall(r"\b(?:add|subtract|multiply|divide|max) = (te_io_\w+)(?![\w:])", text))
+        self.assertEqual(sorted(named - defined), [])
 
     def test_its_self_checks_run_once(self):
         for name in ("te_selfcheck_io_fund", "te_selfcheck_io_fund_rights"):
