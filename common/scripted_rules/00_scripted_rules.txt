@@ -125,6 +125,11 @@ can_join_side_in_diplomatic_play = {
 			is_subject_of = scope:target_country
 		}
 	}
+	# TE: the Berlin Act's signatories leave each other's refused offers of protection alone
+	custom_tooltip = {
+		text = te_bc_stay_out_tt
+		te_bc_pr_stays_out = no
+	}
 	# Might be disallowed by power bloc
 	NOT = {
 		custom_tooltip = {

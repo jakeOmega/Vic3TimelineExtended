@@ -45,7 +45,7 @@ STAYS = {"te_bc_held", "te_bc_rest", "te_bc_read_once", "te_bc_chk_young_r", "te
 # is handed over, removed in the effect that sets it.
 WITH_THE_MATTER = re.compile(r"te_bc_m_\w*|te_bc_from|te_cong_(|a|b|ca|cb|win|objector|case_open|neutral|lean|ruling|"
                              r"said|out|to_neutral|bids|keep|press|refused)")
-IN_HAND = {"te_bc_go", "te_bc_cede", "te_bc_price", "te_bc_founded"}
+IN_HAND = {"te_bc_go", "te_bc_cede", "te_bc_price", "te_bc_founded", "te_bc_pr_said"}
 
 
 class TestSwitch(unittest.TestCase):
@@ -108,7 +108,7 @@ class TestMeeting(unittest.TestCase):
 
 class TestClearing(unittest.TestCase):
     def test_all_it_sets_is_cleared(self):
-        cleared = EFFECTS["te_bc_clear"] + EFFECTS["te_bc_forget"]
+        cleared = EFFECTS["te_bc_clear"] + EFFECTS["te_bc_forget"] + EFFECTS["te_bc_pr_forget"]
         self.assertIn("destroy_container = yes", cleared)
         for kind in ("variable", "global_variable"):
             names = set(re.findall(r"\bset_%s = (?:\{ name = )?(\w+)" % kind, ALL_EFFECTS)) - STAYS
@@ -220,6 +220,36 @@ class TestAfterTheAct(unittest.TestCase):
         self.assertRegex(EFFECTS["te_bc_after_month"], r"NOT = \{ has_global_variable = te_bc_left \}")
 
 
+class TestProtection(unittest.TestCase):
+    """Offers of protection to the African states (owner, 2027-01-02)."""
+
+    def test_a_region_of_independent_states_is_open_too(self):
+        self.assertIn("te_bc_free_land >= {", EFFECTS["te_bc_read_region"])
+
+    def test_the_player_and_the_ai_go_by_one_rule(self):
+        for button, rule in {"te_bc_offer_sgui": "te_bc_pr_can_offer", "te_bc_force_sgui": "te_bc_pr_can_press"}.items():
+            self.assertIn("%s = yes" % rule, SGUIS[button])
+            self.assertIn("%s = yes" % rule, EFFECTS["te_bc_pr_ai"])
+
+    def test_a_players_state_answers_for_itself(self):
+        self.assertRegex(EFFECTS["te_bc_pr_offer"], r"is_player = yes \} \}\s+scope:te_bc_ps = \{\s+set_variable = "
+                                                    r"\{ name = te_bc_pr_asked[^}]*\}\s+trigger_event = \{ id = "
+                                                    r"berlin_conference\.8 ")
+
+    def test_signatories_stay_out(self):
+        rule = _blocks(_read("common", "scripted_rules", "00_scripted_rules.txt"))["can_join_side_in_diplomatic_play"]
+        self.assertIn("te_bc_pr_stays_out = no", rule)
+
+    def test_the_texts_give_the_figures(self):
+        figure = lambda name: re.search(r"^%s = (-?\d+)" % name, VALUES_TEXT, re.M).group(1).lstrip("-")
+        misc = _read("localization", "english", "te_miscellaneous_l_english.yml")
+        offer = re.search(r"^ te_bc_pr_offer_tt:0 .*$", misc, re.M).group(0)
+        for name in ("te_bc_pr_yes_relations", "te_bc_pr_no_relations", "te_bc_pr_wait_months"):
+            self.assertIn("#v %s#!" % figure(name), offer, name)
+        self.assertIn("#v %s#!" % figure("te_bc_pr_influence"),
+                      re.search(r"^ te_bc_pr_influence_tt:0 .*$", misc, re.M).group(0))
+
+
 class TestWiring(unittest.TestCase):
     def test_every_event_is_fired_and_every_notice_posted(self):
         for name in EVENTS:
@@ -239,7 +269,7 @@ class TestWiring(unittest.TestCase):
 
     def test_a_players_change_is_worked_out_at_once(self):
         for name, body in SGUIS.items():
-            if name not in ("te_bc_select_sgui", "te_bc_answer_sgui"):
+            if name not in ("te_bc_select_sgui", "te_bc_answer_sgui", "te_bc_offer_sgui", "te_bc_force_sgui"):
                 self.assertIn("te_bc_settle = yes", body, name)
 
     def test_the_windows_lists_are_ones_the_script_fills(self):

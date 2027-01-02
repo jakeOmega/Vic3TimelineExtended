@@ -33,6 +33,10 @@
 #   pays or is paid by the month); lists te_bc_l_out, _rule, _open, _corner, _seats and
 #   te_bc_sel, te_bc_sel_states
 #   and te_bc_spend for the window and its alert
+#   on a state offered protection: te_bc_pr_by (the power it is left to), te_bc_pr_no (the power it
+#   refused), te_bc_pr_wait (months until it may be asked again), te_bc_pr_asked (a player is
+#   thinking about that power's offer); on a power te_bc_pr_did (an AI has made its move this
+#   month) and te_bc_l_states, the window's list
 #   on a state: te_bc_go, te_bc_cede, te_bc_price
 # TE_BC lines in debug.log tell the story. A region is named from inside one of its
 # states, the form known to print.
@@ -590,7 +594,7 @@ te_bc_read_region = {
 		}
 		else_if = {
 			limit = {
-				te_bc_stateless_land >= {
+				te_bc_free_land >= {
 					value = num_provinces
 					multiply = te_bc_open_share
 				}
@@ -1404,6 +1408,7 @@ te_bc_enact = {
 		else = { remove_variable = te_bc_holder }
 	}
 	te_bc_speed_all = yes
+	te_bc_pr_read = yes
 	global_var:te_cong_host ?= {
 		add_modifier = { name = te_bc_host_modifier days = 3650 }
 	}
@@ -1844,6 +1849,7 @@ te_bc_after_month = {
 		}
 		else = { remove_global_variable = te_bc_left }
 	}
+	te_bc_pr_month = yes
 	every_country = {
 		limit = {
 			is_player = yes
@@ -1937,6 +1943,7 @@ te_bc_rows_after = {
 	save_scope_as = te_bc_c
 	clear_variable_list = te_bc_l_out
 	clear_variable_list = te_bc_l_open
+	te_bc_pr_rows = yes
 	every_in_global_list = {
 		variable = te_cong_table
 		limit = { has_variable = te_bc_m_left }
@@ -1948,6 +1955,209 @@ te_bc_rows_after = {
 		else = {
 			scope:te_bc_c = { add_to_variable_list = { name = te_bc_l_open target = scope:te_bc_m } }
 		}
+	}
+}
+
+# ---- protection for the states there (te_bc_pr_) ----------------------------------------
+
+# Scope: none. Which power each state is left to: whoever has the region of its capital, else of
+# its largest state in anybody's hands. Read again every month, as a revolution's winner takes over.
+te_bc_pr_read = {
+	every_country = {
+		limit = {
+			te_bc_pr_open = yes
+			te_bc_pr_native = yes
+		}
+		save_scope_as = te_bc_ps
+		clear_saved_scope = te_bc_po
+		ordered_scope_state = {
+			limit = {
+				state_region = {
+					var:te_bc_holder ?= {
+						is_country_alive = yes
+						is_subject = no
+					}
+				}
+			}
+			order_by = te_bc_pr_weight
+			max = 1
+			state_region.var:te_bc_holder = { save_scope_as = te_bc_po }
+		}
+		if = {
+			limit = { exists = scope:te_bc_po }
+			set_variable = { name = te_bc_pr_by value = scope:te_bc_po }
+		}
+		else = { te_bc_pr_forget = yes }
+	}
+	# The time is up, or it is somebody's subject by now. One under attack for its refusal keeps
+	# the mark until that is over (te_bc_pr_stays_out).
+	every_country = {
+		limit = {
+			has_variable = te_bc_pr_by
+			is_diplomatic_play_committed_participant = no
+			OR = {
+				te_bc_pr_open = no
+				te_bc_pr_native = no
+			}
+		}
+		te_bc_pr_forget = yes
+	}
+}
+# Scope: country, a state.
+te_bc_pr_forget = {
+	remove_variable = te_bc_pr_by
+	remove_variable = te_bc_pr_no
+	remove_variable = te_bc_pr_wait
+	remove_variable = te_bc_pr_asked
+}
+
+# Scope: none. The month: the waits run down, and each AI power makes at most one move.
+te_bc_pr_month = {
+	te_bc_pr_read = yes
+	every_country = {
+		limit = { has_variable = te_bc_pr_wait }
+		change_variable = { name = te_bc_pr_wait add = -1 }
+		if = {
+			limit = { var:te_bc_pr_wait <= 0 }
+			remove_variable = te_bc_pr_wait
+		}
+	}
+	every_country = {
+		limit = {
+			te_bc_pr_open = yes
+			var:te_bc_pr_by ?= {
+				is_player = no
+				NOT = { has_variable = te_bc_pr_did }
+			}
+		}
+		save_scope_as = te_bc_ps
+		var:te_bc_pr_by = { save_scope_as = te_bc_po }
+		scope:te_bc_po = { te_bc_pr_ai = yes }
+	}
+	every_country = {
+		limit = { has_variable = te_bc_pr_did }
+		remove_variable = te_bc_pr_did
+	}
+}
+# Scope: country, an AI power, scope:te_bc_po the same, scope:te_bc_ps. It asks a state that would
+# accept, one it would fight for, or a player's; and it presses a refusal within a few months.
+te_bc_pr_ai = {
+	if = {
+		limit = {
+			te_bc_pr_can_offer = yes
+			OR = {
+				scope:te_bc_ps = { is_player = yes }
+				scope:te_bc_ps = { te_bc_pr_will >= 0 }
+				te_bc_pr_ai_bold = yes
+			}
+		}
+		set_variable = te_bc_pr_did
+		te_bc_pr_offer = yes
+	}
+	else_if = {
+		limit = {
+			te_bc_pr_can_press = yes
+			te_bc_pr_ai_bold = yes
+		}
+		random = {
+			chance = 25
+			set_variable = te_bc_pr_did
+			te_bc_pr_press = yes
+		}
+	}
+}
+
+# Scope: country, a power, scope:te_bc_ps. A player's state is asked (berlin_conference.8).
+te_bc_pr_offer = {
+	save_scope_as = te_bc_po
+	if = {
+		limit = { scope:te_bc_ps = { is_player = yes } }
+		scope:te_bc_ps = {
+			set_variable = { name = te_bc_pr_asked value = scope:te_bc_po }
+			trigger_event = { id = berlin_conference.8 days = 1 popup = yes }
+		}
+	}
+	else_if = {
+		limit = { scope:te_bc_ps = { te_bc_pr_will >= 0 } }
+		te_bc_pr_accept = yes
+	}
+	else = { te_bc_pr_refuse = yes }
+}
+
+# Scope: any, scope:te_bc_po and scope:te_bc_ps. It becomes a protectorate the same day.
+te_bc_pr_accept = {
+	scope:te_bc_ps = {
+		te_bc_pr_forget = yes
+		set_variable = { name = te_bc_pr_said value = te_bc_pr_will }
+		debug_log = "TE_BC: [THIS.GetCountry.GetTagName] accepts protection, its will [THIS.ScriptValue('te_bc_log_will')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		remove_variable = te_bc_pr_said
+	}
+	scope:te_bc_po = {
+		debug_log = "TE_BC:     from [THIS.GetCountry.GetTagName]"
+		create_diplomatic_pact = {
+			country = scope:te_bc_ps
+			type = protectorate
+		}
+		change_relations = { country = scope:te_bc_ps value = te_bc_pr_yes_relations }
+		post_notification = te_bc_pr_accepted
+		if = {
+			limit = { scope:te_bc_ps = { is_subject_of = scope:te_bc_po } }
+			debug_log = "TE_SELF_CHECK OK berlin_protectorate date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN berlin_protectorate date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+# Scope: any, as above. A player's power is told, and may press it or not (berlin_conference.9).
+te_bc_pr_refuse = {
+	scope:te_bc_ps = {
+		remove_variable = te_bc_pr_asked
+		set_variable = { name = te_bc_pr_no value = scope:te_bc_po }
+		set_variable = { name = te_bc_pr_wait value = te_bc_pr_wait_months }
+		set_variable = { name = te_bc_pr_said value = te_bc_pr_will }
+		debug_log = "TE_BC: [THIS.GetCountry.GetTagName] refuses protection, its will [THIS.ScriptValue('te_bc_log_will')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		remove_variable = te_bc_pr_said
+	}
+	scope:te_bc_po = {
+		debug_log = "TE_BC:     from [THIS.GetCountry.GetTagName]"
+		change_relations = { country = scope:te_bc_ps value = te_bc_pr_no_relations }
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = berlin_conference.9 popup = yes }
+		}
+	}
+}
+# Scope: country, a power, scope:te_bc_ps. The signatories stay out (te_bc_pr_stays_out).
+te_bc_pr_press = {
+	save_scope_as = te_bc_po
+	debug_log = "TE_BC: [THIS.GetCountry.GetTagName] presses its offer by force date=[TimeKeeper.GetCurrentDate.GetString]"
+	create_diplomatic_play = {
+		target_country = scope:te_bc_ps
+		type = dp_make_protectorate
+	}
+	if = {
+		limit = { is_diplomatic_play_enemy_of = scope:te_bc_ps }
+		debug_log = "TE_SELF_CHECK OK berlin_press date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN berlin_press date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	scope:te_bc_ps = {
+		debug_log = "TE_BC:     against [THIS.GetCountry.GetTagName]"
+	}
+}
+# Scope: country, a player's, scope:te_bc_c the same. The states left to us, largest army first.
+te_bc_pr_rows = {
+	clear_variable_list = te_bc_l_states
+	# Every element
+	ordered_country = {
+		limit = { var:te_bc_pr_by ?= scope:te_bc_c }
+		order_by = army_size
+		max = 40
+		check_range_bounds = no
+		save_scope_as = te_bc_ps
+		scope:te_bc_c = { add_to_variable_list = { name = te_bc_l_states target = scope:te_bc_ps } }
 	}
 }
 
@@ -1983,6 +2193,7 @@ te_bc_forget = {
 	clear_variable_list = te_bc_l_rule
 	clear_variable_list = te_bc_l_open
 	clear_variable_list = te_bc_l_corner
+	clear_variable_list = te_bc_l_states
 	clear_variable_list = te_bc_sel
 	clear_variable_list = te_bc_sel_states
 }
@@ -2024,6 +2235,8 @@ te_bc_clear = {
 		remove_variable = te_bc_offered_people
 		remove_variable = te_bc_pay
 		remove_variable = te_bc_people
+		remove_variable = te_bc_pr_did
+		te_bc_pr_forget = yes
 		remove_variable = te_bc_rn
 		remove_variable = te_bc_spend
 		remove_variable = te_bc_sphere

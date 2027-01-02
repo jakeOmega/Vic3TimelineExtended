@@ -118,6 +118,14 @@ te_bc_stateless = {
 	owner = { is_country_type = decentralized }
 }
 
+# Scope: state. Held by a kingdom or other unrecognized state that answers to nobody.
+te_bc_native_land = {
+	owner = {
+		is_country_type = unrecognized
+		is_subject = no
+	}
+}
+
 # ---- the agenda for Africa ----------------------------------------------------
 
 # Scope: country. Its law is for colonies overseas, so it has claims and may object. Any
@@ -457,6 +465,109 @@ te_bc_unsettled = {
 		subtract = te_bc_settle_months
 	}
 	te_bc_no_land = yes
+}
+
+# ---- protection for the states there ---------------------------------------------
+# For three years after the signing whoever a region was left to may offer its states protection.
+# scope:te_bc_po the power, scope:te_bc_ps the state (Country.MakeScope in the window).
+te_bc_pr_open = {
+	global_var:te_cong_phase ?= 3
+	has_global_variable = te_bc_left
+	global_var:te_bc_left > {
+		value = te_bc_reserve_months
+		subtract = te_bc_settle_months
+	}
+}
+# Scope: country. A state that could be offered protection.
+te_bc_pr_native = {
+	is_country_alive = yes
+	is_country_type = unrecognized
+	is_subject = no
+	is_revolutionary = no
+	capital ?= { is_in_geographic_region = geographic_region_subsaharan_africa }
+}
+# Scope: country, scope:te_bc_ps. The state is this power's to ask.
+te_bc_pr_ours = {
+	custom_tooltip = {
+		text = te_bc_pr_ours_tt
+		te_bc_pr_open = yes
+		scope:te_bc_ps = {
+			te_bc_pr_native = yes
+			var:te_bc_pr_by ?= prev
+		}
+	}
+	custom_tooltip = {
+		text = te_bc_pr_rank_tt
+		can_have_as_subject = { who = scope:te_bc_ps type = subject_type_protectorate }
+	}
+	custom_tooltip = {
+		text = te_bc_pr_peace_tt
+		NOT = { is_diplomatic_play_enemy_of = scope:te_bc_ps }
+	}
+}
+te_bc_pr_can_offer = {
+	te_bc_pr_ours = yes
+	custom_tooltip = {
+		text = te_bc_pr_influence_tt
+		influence >= te_bc_pr_influence
+	}
+	custom_tooltip = {
+		text = te_bc_pr_wait_tt
+		scope:te_bc_ps = {
+			NOT = { has_variable = te_bc_pr_wait }
+			NOT = { has_variable = te_bc_pr_asked }
+		}
+	}
+}
+# It refused, and the power may make it a protectorate by a diplomatic play.
+te_bc_pr_can_press = {
+	te_bc_pr_ours = yes
+	custom_tooltip = {
+		text = te_bc_pr_refused_tt
+		scope:te_bc_ps = { var:te_bc_pr_no ?= prev }
+	}
+	custom_tooltip = {
+		text = te_bc_pr_free_tt
+		aggressive_diplomatic_plays_permitted = yes
+		te_has_renounced_plays = no
+		is_diplomatic_play_committed_participant = no
+		scope:te_bc_ps = { is_diplomatic_play_committed_participant = no }
+		NOT = { has_truce_with = scope:te_bc_ps }
+	}
+}
+# Scope: country, an AI power. It would go to war over a refusal.
+te_bc_pr_ai_bold = {
+	is_at_war = no
+	in_default = no
+	infamy < 15
+	"relations(scope:te_bc_ps)" < 40
+	army_power_projection > {
+		value = scope:te_bc_ps.army_power_projection
+		multiply = 4
+	}
+}
+# Scope: country, a player's state, scope:te_bc_po. The offer still stands.
+te_bc_pr_is_offered = {
+	te_bc_pr_open = yes
+	te_bc_pr_native = yes
+	var:te_bc_pr_asked ?= scope:te_bc_po
+	scope:te_bc_po ?= { can_have_as_subject = { who = root type = subject_type_protectorate } }
+}
+# Scope: country, for the rule can_join_side_in_diplomatic_play. A signatory takes neither side
+# where the power a state was left to presses it after a refusal.
+te_bc_pr_stays_out = {
+	has_global_variable = te_bc_left
+	te_cong_seated = yes
+	OR = {
+		AND = {
+			scope:initiator ?= scope:enemy_country
+			scope:target_country ?= { var:te_bc_pr_no ?= scope:enemy_country }
+		}
+		AND = {
+			scope:initiator ?= scope:target_country
+			scope:enemy_country ?= { var:te_bc_pr_no ?= scope:target_country }
+		}
+	}
 }
 
 # ---- for the events. Scope: country -------------------------------------------
