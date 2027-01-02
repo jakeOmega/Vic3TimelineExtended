@@ -91,6 +91,20 @@ the pair.
   **On Cuba:** the United States alone; 165 countries voted in October 2025 for ending it.
 - **Germany holds the EU's.** The game allows no embargo to a member of a customs union other than its leader. The union shares one
   market, so Germany's should cover all of it.
+- **The members ask for those on Russia** (not played yet). In test game 39 Germany lost them on November 7, 2026, and didn't have them back by January 2027.
+  So on January 6 the members call the main mod's `te_sx_lay`, which for a member is
+  [a request to the union's leader](../../../docs/systems/mod_systems/sanctions.md#in-a-customs-union). With half the union's economy behind it, an AI leader
+  that loses them lays them again when it has the influence, a new leader takes them over, and the members pay their part. They last as long as their cause.
+  - Who asks is `members_ask` in the table: all but Hungary and Slovakia, 24 members with about 75% of the EU's economy in game 39.
+    The EU prolongs its sanctions unanimously, last before the start [until July 31, 2026](https://www.eeas.europa.eu/delegations/ukraine/russia%E2%80%99s-war-aggression-against-ukraine-council-extends-economic-sanctions-further-6-months_en).
+    But those two [opposed prolonging them in 2025](https://www.kyivpost.com/post/55256) and
+    [blocked the next package in February 2026](https://www.rferl.org/a/hungary-slovakia-block-eu-sanctions-russia/33685525.html), against the other 25. Austria
+    [held one up in October 2025](https://www.portfolio.hu/en/eu-funds/20251016/not-hungary-but-two-other-countries-torpedo-the-new-eu-sanctions-against-russia-793642) over
+    a bank's loss, not over the sanctions, so it asks.
+  - Not while history loads: before the customs union is there, `te_sx_lay` would give each member an embargo of its own.
+  - A player in the EU isn't signed up, since nobody can take the request back.
+  - Germany's on Iran has no cause by the rules, so no member can ask for it.
+  - To read: the self-check `modern_start_union_asks` in February and September 2026. A repair shows as `TE_SANCTIONS for_members`, and `TE_SANCTIONS lost_why` says what was lost and why.
 - **Left out:** Switzerland, New Zealand, South Korea, Taiwan and Singapore, whose measures against Russia are narrower; Ukraine, whose
   war already costs trade three quarters as much; and everyone but the three neighbors and rivals on North Korea, though the UN's
   sanctions bind all. China, India and Turkey keep trading with Russia.
