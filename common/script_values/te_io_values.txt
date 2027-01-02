@@ -2043,9 +2043,12 @@ te_io_op_need = {
 			}
 			add = 15
 		}
-		# The league for peace campaigns only in a country at war by its own doing.
+		# The league for peace, in a country at war by its own doing. Warheads alone don't count for more.
 		else_if = {
-			limit = { scope:te_io_o = { te_io_is_peace = yes } }
+			limit = {
+				scope:te_io_o = { te_io_is_peace = yes }
+				scope:te_io_subj = { has_variable = te_io_pm_w }
+			}
 			add = 15
 		}
 	}
@@ -2588,6 +2591,7 @@ te_io_lg_bar_on = {
 te_io_lg_mark_on = {
 	value = 0
 	if = { limit = { te_io_lg_can_win = yes } value = 1 }
+	if = { limit = { te_io_lg_can_win = yes var:te_io_lg = 8 } value = 2 }
 }
 te_io_jp_bar_on = {
 	value = 0

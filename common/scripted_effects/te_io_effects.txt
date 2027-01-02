@@ -1066,10 +1066,17 @@ te_io_name_pick = {
 	else_if = {
 		limit = { te_io_is_league = yes }
 		set_variable = { name = te_io_nm value = var:te_io_lg }
-		# 605 is the Holy Alliance's.
+		# 605 is the Holy Alliance's, and 610 the name for where another is taken.
 		if = {
-			limit = { var:te_io_lg = 5 }
-			set_variable = { name = te_io_nm value = 6 }
+			limit = {
+				var:te_io_lg >= 5
+				var:te_io_lg <= 8
+			}
+			change_variable = { name = te_io_nm add = 1 }
+		}
+		else_if = {
+			limit = { var:te_io_lg >= 9 }
+			change_variable = { name = te_io_nm add = 2 }
 		}
 	}
 	else_if = {
@@ -2906,12 +2913,16 @@ te_io_act_start = {
 			limit = { is_player = yes }
 			te_io_tell = { MSG = te_io_msg_against }
 		}
+		debug_log = "TE_ORGANIZATIONS act_begun against=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 te_io_act_end = {
 	if = {
 		limit = { has_variable = te_io_ad }
-		var:te_io_ad ?= { trigger_event = { id = te_io_events.4 days = 1 } }
+		var:te_io_ad ?= {
+			trigger_event = { id = te_io_events.4 days = 1 }
+			debug_log = "TE_ORGANIZATIONS act_over against=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
 		remove_variable = te_io_ad
 	}
 	set_variable = { name = te_io_am value = 0 }

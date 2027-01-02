@@ -197,6 +197,11 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     `te_io_founding_small`, `te_io_found_cost` and `te_io_ai_can_found`.
 80. Automatic votes (2027-01-01), as a member with a player's seat in an organization that votes on entry: Newcomers set to All but Foes, still asked about great powers. A minor power's motion
     lights no alert, and its result says we voted automatically; a great power's lights it. An AI's request for our vote on the first says what the choice would do with it.
-83. A monetary fund (2027-01-01), a 1936 or later game run by the AI for twenty years: funds are founded (`census`, purpose 11), and each `TE_ORGANIZATIONS fund_rescue` ends in `fund_done`, `fund_failed` or `fund_refused`.
+81. The new causes (2027-01-01), a new 1836 game run by the AI for 60 years: the yearly `TE_ORGANIZATIONS cause=` lines show one for abolition (8) within about twenty years, with `share` rising from some 65, and in time free
+    trade (10) and free enterprise (7); socialism (6) only once some country has one of its laws. None for abolition: its government test (`te_io_lg_liked_8`) is too narrow. Over 100 members in any: too wide.
+82. The abolition league wins (`cause_won cause=8`, at 95): no AI founds another one afterward.
+83. The League for Peace against warheads (2027-01-01), an AI game past 1950 with such a league: the monthly `TE_TABOO: score` line has `league` above 0 and never above 5. `act_begun` lines name armed countries
+    too, and the `act_over` for one at peace comes five years later, not within the month.
+84. A monetary fund (2027-01-01), a 1936 or later game run by the AI for twenty years: funds are founded (`census`, purpose 11), and each `TE_ORGANIZATIONS fund_rescue` ends in `fund_done`, `fund_failed` or `fund_refused`.
     Fewer than half `fund_done`: read `debt` in those lines, and raise `te_io_rf_borrow_most` or the part. No rescue though members default: a guarantor or the five days of `te_io_events.17` come first, or the cash was short.
-84. Investment rights from a rescue, once the debt is repaid (ten years on, or leave a fund whose cash covers it): the treaty is gone from both countries' lists, neither lost relations or infamy by it, and a treaty of our own with the same lender stands.
+85. Investment rights from a rescue, once the debt is repaid (ten years on, or leave a fund whose cash covers it): the treaty is gone from both countries' lists, neither lost relations or infamy by it, and a treaty of our own with the same lender stands.
