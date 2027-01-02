@@ -800,3 +800,8 @@ concept_te_shared_threat = {
 concept_te_union_consent = {
 	texture = "gfx/interface/icons/notification_icons/power_bloc.dds"
 }
+
+# Leagues for a cause (docs/systems/mod_systems/leagues.md)
+concept_te_free_enterprise_points = {
+	texture = "gfx/interface/icons/notification_icons/power_bloc.dds"
+}
