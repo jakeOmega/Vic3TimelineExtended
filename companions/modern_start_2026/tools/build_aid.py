@@ -81,8 +81,8 @@ def outputs() -> dict[Path, str]:
                   f"\t\t\t{{ article = money_transfer source_country = c:{tag} target_country = c:{TARGET} inputs = {{ {{ quantity = {money} }} }} }}",
                   "\t\t}", "\t}"]
     count = len(signed())
-    upkeep = [STAMP, f"# {TARGET} pays 25 influence for each treaty, and gets it back for two years", "DIPLOMACY = {", f"\tc:{TARGET} ?= {{",
-              f"\t\tadd_modifier = {{ name = te_modern_start_aid_upkeep days = 730 multiplier = {count} }}", "\t}", "}"]
+    upkeep = [STAMP, f"# {TARGET} pays 25 influence for each treaty, and gets it back while it stands (te_modern_start_aid_follows_war)", "DIPLOMACY = {", f"\tc:{TARGET} ?= {{",
+              f"\t\tadd_modifier = {{ name = te_modern_start_aid_upkeep multiplier = {count} }}", "\t}", "}"]
     # A line in debug.log for each treaty that is gone, then the verdict
     effects = [STAMP, "# No scope. Do the treaties still send their money?", "te_modern_start_aid_check = {",
                "\tremove_global_variable = te_modern_start_aid_gone"]

@@ -64,7 +64,7 @@ te_modern_start_CHI_qiang_li = {
 	interest_group = ig_intelligentsia
 	ideology = ideology_communist_leader
 	home_region = STATE_ZHEJIANG
-	traits = { basic_political_operator }
+	traits = { experienced_political_operator }
 }
 te_modern_start_CHI_zhenli_liu = {
 	first_name = te_modern_start_zhenli
@@ -145,7 +145,7 @@ te_modern_start_LAO_thongloun_sisoulith = {
 	interest_group = ig_trade_unions
 	ideology = ideology_vanguardist
 	home_region = STATE_LAOS
-	traits = { experienced_political_operator experienced_diplomat }
+	traits = { expert_political_operator experienced_diplomat }
 }
 te_modern_start_LAO_sonexay_siphandone = {
 	first_name = te_modern_start_sonexay
@@ -184,7 +184,7 @@ te_modern_start_MGL_khurelsukh_ukhnaagiin = {
 	interest_group = ig_trade_unions
 	ideology = ideology_reformer
 	home_region = STATE_URGA
-	traits = { experienced_political_operator }
+	traits = { expert_political_operator }
 }
 te_modern_start_MGL_zandanshatar_gombojavyn = {
 	first_name = te_modern_start_zandanshatar
@@ -399,7 +399,7 @@ te_modern_start_VNM_lam_to = {
 	interest_group = ig_trade_unions
 	ideology = ideology_vanguardist
 	home_region = STATE_TONKIN
-	traits = { basic_political_operator }
+	traits = { experienced_political_operator }
 }
 te_modern_start_VNM_minh_chinh_pham = {
 	first_name = te_modern_start_minh_chinh
@@ -412,7 +412,7 @@ te_modern_start_VNM_minh_chinh_pham = {
 	interest_group = ig_intelligentsia
 	ideology = ideology_communist_leader
 	home_region = STATE_TONKIN
-	traits = { basic_political_operator master_bureaucrat }
+	traits = { experienced_political_operator master_bureaucrat }
 }
 te_modern_start_VNM_cuong_luong = {
 	first_name = te_modern_start_cuong

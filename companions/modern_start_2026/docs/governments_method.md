@@ -23,7 +23,7 @@ an oligarchy.
 | Law | Rule |
 |---|---|
 | Republic or monarchy | As the constitution says. Parliamentary republics follow Wikipedia's list, plus those whose president is chosen by parliament (Botswana, Kiribati and South Africa among them). Semi-presidential states count as presidential |
-| Religion | Secular state: total separation. State atheism: China, Vietnam, North Korea. Official Islam under a monarchy that isn't Free: People of the Book. Theocracies: state religion. Otherwise freedom of conscience |
+| Religion | Secular state by its constitution and on Wikipedia's list: total separation, Russia, Turkey, Kazakhstan and Azerbaijan included. State atheism: China, Vietnam, North Korea. Official Islam under a monarchy that isn't Free: People of the Book. Theocracies: state religion. Otherwise freedom of conscience |
 | State religion | The largest faith among the country's people, those with none left out. `data/state_religions.csv` holds the exceptions: Bahrain and Oman go by their rulers' faith, and the Houthis' government by its movement's. State atheism sets its own. It is the game's label, so secular states have one too |
 | Regions | Federations are federal; Spain and the United Kingdom are devolved |
 | Army | Conscription in force: mass conscription. Otherwise a professional army |
@@ -34,9 +34,44 @@ an oligarchy.
 | Citizenship | See below |
 | Navy | The Todd and Lindberg ranks: 1 to 3, Capital Fleet; 4, Diplomatic Fleet; the rest, Littoral Defense. Landlocked countries hold the last, which the game doesn't show them |
 | Courts | Constitutional Review in a democracy, but Statutory Courts in the United Kingdom, New Zealand and the Netherlands, where no court can strike down an act of parliament |
+| Language | Several languages official by region or state: Multilingual Federalism. Done so far for Belgium, Switzerland, Canada, Ethiopia, India, South Africa, Spain and Iraq; the others weren't compared |
 | Internet | Net neutrality only where a rule is in force. The United States' was struck down on January 2, 2025 |
-| Hungary | EU law binds it, so it shares the other members' laws on trade, data, the internet and competition |
+| Hungary | EU law binds it, so it shares the other members' laws on trade, data and the internet |
 | Next election | The next national vote that decides who governs, on its real date. A date known only by month is set to the 15th. Where Wikipedia's list has no date fixed yet it gives the latest one the law allows, and so do we. The law is that of January 1, 2026: Zimbabwe's vote is due in 2028, though an amendment of July 2026 moved it to 2030. Blank where no vote is due; a one-party state without one (Eritrea, Nicaragua, Venezuela, Western Sahara) gets January 1, 2036, because its law calls a vote after three months, and all four voted on April 1 in test games 36 and 37 |
+
+### Laws from facts
+
+`data/law_facts.csv` holds one published fact a country for each law below, and `build_nations.py` turns it into the law
+(`fact_laws`). The order is profile, then facts, then the `laws` column, which is for exceptions. Armed movements and unrecognized
+governments that publish none of this have no row and keep their profile's laws.
+
+| Law | Fact | Rule |
+|---|---|---|
+| School-leaving age | UNESCO's entrance age plus the years of compulsory schooling, 2025 or the latest before it | The game has two laws: several years of primary school (so leaving at about 12) and school until 17. The nearer one: 15 and over, secondary; under 15, primary. Blank where UNESCO has no figure, and the profile decides |
+| Competition | Is there a competition authority? A member of the International Competition Network or on Wikipedia's list; for Cameroon, Mozambique and Uganda, Bowmans' guide | Yes: Trust Busting. No: Freedom of Contract. Dirigisme and planned economies keep theirs: there the state picks the champions, and having an authority as well (China, Russia) doesn't change that |
+| Ministries of the environment, science, culture, labor and religion | A minister whose title names the subject on January 1, 2026; for labor, "employment", "manpower" and "human resources" count. So does a body that answers to the head of government, such as the EPA (the `note` names each) | It has that ministry. A secular state can't have one of religion, whatever it's called, so its entry has no effect. Labor is pro-labor where unions are free and pro-capital elsewhere |
+| Taxes | The top rate of personal income tax, regional and surtaxes included where the source gives them, without social contributions | None: Consumption-Based Taxation. Under 35%: Proportional Taxation, as a flat tax or a low top rate is close to an equal share for all. 35% and over: Graduated Taxation |
+| Farmland | Do farms of 100 hectares or more hold at least half of the farmland? Eurostat's farm survey of 2020 (2010 or 2013 for Britain, Iceland, Montenegro and Switzerland), otherwise the FAO's farm censuses, or an average farm of 50 hectares and over where a census lumps its large farms together | Yes: Commercialized Agriculture. No: smallholders, which is Homesteading in the New World and Peasant Proprietorship in the Old. Planned economies keep Collectivized Agriculture |
+
+Nobody is on Tenant Farmers, because the game describes its land as held by hereditary elites. China, Vietnam and Laos, where the village
+or the state owns land that households farm, are smallholders: that is the nearest law. Belarus' large farms are mostly the state's, but
+Collectivized Agriculture needs a planned economy.
+
+How sure each is:
+
+- School and competition come straight from the sources.
+- Ministries were put together from Wikidata's and Wikipedia's lists and Wikipedia's cabinet pages, which miss ministries and keep
+  abolished ones, and from what was known of each cabinet. The CIA's World Leaders list for December 2025 was read for only about 15
+  countries, because its site could be read only a few pages at a time. It is the list to check the rest against. Least certain: the
+  agencies in the `note` column, small island states, and countries that changed government late in 2025 (Bolivia, Czechia, Madagascar,
+  Guinea-Bissau, Saint Vincent).
+- Tax rates are PwC's (most countries), then Trading Economics', then Wikipedia's. Twelve African and Pacific countries rest on a
+  weaker site and seven on memory (see `tax_source` and `note`). The line at 35% is a choice, and 22 countries sit exactly on it, such as
+  Mexico, Indonesia and Vietnam. Benin and Burundi are the ones most likely to be wrong: other sources say 30%.
+- Farmland is firm for Europe. Most censuses elsewhere date from 1990 to 2004. Where no figure was found (the `note` says so), small farms are assumed, which
+  is most likely to be wrong for Uzbekistan, Turkmenistan, Israel, Saudi Arabia and Mauritius. Kazakhstan and Malaysia are taken to
+  have large farms without a figure.
+- Afghanistan keeps Restricted Child Labor: UNESCO gives 16, but girls may not attend after primary school.
 
 ### Choose a law by what the player reads
 

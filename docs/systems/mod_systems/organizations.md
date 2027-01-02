@@ -225,13 +225,16 @@ proposal, not yet seen in game.
 
 ### Dues and the common fund
 
-- **Money moves between treasuries** each month (`te_io_dues_month`) by `add_treasury` and is never rounded, so what members pay is what members get. Only dues that pay for strength are spent.
+- **Money is in the weekly budget** (owner, 2027-01-01; `add_treasury` once a month before, which no budget showed). `te_io_dues_month` adds up on each country what all its organizations ask and pay
+  (`te_io_wd`, `te_io_wg`), and `te_io_dues_bill` has `te_io_events.16` put 84/365 of each on as a week's `te_io_mod_dud` (expense) and `te_io_mod_dug` (income) until next month: the Breakdown's
+  International Organizations rows, where missions, campaigns, Red Cross gifts and joint projects are too. Nothing is rounded, so what members pay is what members get, unless one is annexed
+  within the month. A member that leaves pays and gets until the month is out. Only dues that pay for strength are spent.
   A member in default pays nothing, and neither does a subject that came in with its overlord.
 - **Poorer members:** shared by people times how far GDP per person falls short of the members' together (`te_io_lag`), at most 2% of a member's own GDP a year. If
   they can't take it all, everyone's dues fall (`te_io_dq`).
   An unrecognized member gets a tenth of its share (`te_io_unrec_part`), and the recognized ones divide the rest; if there are none, the dues fall to what the unrecognized get.
   Otherwise China took more than half the pot in 1836 (owner, 2026-12-31). It still pays its dues in full.
-- **Members under attack:** a fund (`te_io_fu`) of at most five years of dues pays one that is attacked (`te_io_pa`) 5% of its GDP a year. It goes back by
+- **Members under attack:** a fund (`te_io_fu`) of at most five years of dues pays one that is attacked (`te_io_pa`) 5% of its GDP a year, on the same line. It goes back, in one payment to the treasury, by
   the size of the members' economies when the dues or their use change, or the organization ends.
 - **Strength** was the owner's idea (2026-12-30).
 - **The AI** weighs what it gets against what it pays (`te_io_dues_view`), both in its stance (`te_io_why_dues`) and, doubled, in its vote.
@@ -305,6 +308,21 @@ the sum of five parts (`te_io_op_rel`, `_need`, `_ties`, `_cost`, `_base`), read
 against carries it, or two for each one against to expel, act against, embargo or change a rule, unless rules 1 and
 2 say otherwise (`te_io_needed`). The next
 motion waits one month after an admission, six after anything else carried, three after a defeat. A motion about a country that is gone, or has left or joined meanwhile, lapses, and so does a league's campaign against one that no longer gives it cause (`te_io_lapses`). No veto is used on a motion that lapses.
+
+**Automatic votes** (the owner, 2027-01-01) are a player's standing choice on motions to admit, and on no other kind. `te_io_av` on the
+player is the choice for every organization (absent: asked; 1 Friends In, Foes Out: for at Cordial, against a foe, asked between; 2 All but
+Foes), the lists `te_io_aa_0` to `te_io_aa_2` on an organization hold those with another choice there, and `te_io_ag` is whom the player is
+still asked about, everywhere (1 great powers, 2 major powers too). A foe (`te_io_auto_foe`) is Poor or worse, a rival or at war.
+
+- **When.** `te_io_auto_cast` casts them in `te_io_ballot`, beside the AI members, by the relations of that day. A vote cast stands, and only
+  a member that hasn't voted is asked for its vote, so casting it as the motion opens would cost the player both. Until then a vote by hand or a
+  promise goes first, and a choice that no longer has an answer leaves the last month to vote.
+- **Asked anyway** (`te_io_auto_on`): where our vote alone decides (rule 3 choice 5), and in a defense when under 10 influence is left.
+- **What shows it.** The alert and its click ask `te_io_wants_us`, not `te_io_waits`. A notice comes as the vote opens (`te_io_auto_tell`,
+  by the same Popups row as the result's), the motion box says how we will vote (`te_io_auto_now`), and the result says it was automatic (`te_io_va`).
+- **A request for our vote** still comes, and its deal says what our choice would do (`te_io_ask_auto`), only to one asked by an AI.
+  The AI and the forecast never read the choice: a player counts as undecided.
+- **Where.** Newcomers at the top of the window's list, and a row on each organization's page (`te_io_auto_sgui`). A revolution's winner keeps all of it.
 
 **The forecast** (`te_io_forecast`) counts who leans for (10 or more: at least a 70% chance of that vote), against (-10 or
 less) and neither, a player among the last. Where every member must agree, whoever leans for votes for it (`te_io_yes_chance`; 2026-12-31): at 98% each, 31 members that all

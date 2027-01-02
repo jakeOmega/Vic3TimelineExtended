@@ -6,6 +6,8 @@
 # te_nationalization.1   a player: which owner is given notice (the Give Notice button, .20)
 # te_nationalization.2   to the owner: it has been given notice, and answers
 # te_nationalization.3   to the host: the owner's answer, and the decision
+# te_nationalization.4   hidden, to the owner: .2, unless a player's standing answer settles it (the Popups window)
+# te_nationalization.5   hidden, to the claimant: .10, the same way
 # te_nationalization.10  to the claimant: property was taken and not paid for in full (again after three and six years)
 # te_nationalization.11  to the host: the claimant's move
 # te_nationalization.12  to the claimant: half its claim is offered
@@ -112,6 +114,7 @@ te_nationalization.2 = {
 			text = te_nationalization.2.a_tt
 			hidden_effect = { te_nz_reply_with = { REPLY = 1 } }
 		}
+		custom_tooltip = te_nz_auto_hint_tt
 		ai_chance = {
 			base = 20
 			modifier = {
@@ -147,15 +150,7 @@ te_nationalization.2 = {
 		name = te_nationalization.2.c
 		custom_tooltip = {
 			text = te_nationalization.2.c_tt
-			hidden_effect = {
-				te_nz_reply_with = { REPLY = 3 }
-				# Or the button, pressed and paid for in the same month, would look unpaid (te_nz_watch)
-				scope:te_nz_host = {
-					te_nz_watch_allow = { N = 1 }
-					te_nz_watch_allow = { N = 2 }
-					te_nz_watch_allow = { N = 3 }
-				}
-			}
+			hidden_effect = { te_nz_refuse = yes }
 		}
 		change_relations = { country = scope:te_nz_host value = -10 }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
@@ -352,6 +347,50 @@ te_nationalization.3 = {
 	}
 }
 
+te_nationalization.4 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		save_scope_as = te_nz_who
+		if = {
+			limit = {
+				is_player = yes
+				te_pop_now_nz_notice >= 1
+			}
+			scope:te_nz_host = { te_nz_price_up = yes }
+		}
+		if = {
+			limit = { te_nz_answers_alone = { KEY = nz_notice SUM = scope:te_nz_host.te_nz_v_cost } }
+			te_nz_answer_notice = yes
+		}
+		else = {
+			trigger_event = { id = te_nationalization.2 }
+		}
+	}
+}
+
+te_nationalization.5 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		# Settled, or passed to another, while the letter was on its way
+		if = {
+			limit = { te_nz_claim_stands = no }
+		}
+		else_if = {
+			limit = {
+				te_nz_answers_alone = { KEY = nz_claim SUM = scope:te_nz_host.te_nz_v_claim }
+			}
+			te_nz_answer_claim = yes
+		}
+		else = {
+			trigger_event = { id = te_nationalization.10 }
+		}
+	}
+}
+
 te_nationalization.10 = {
 	type = country_event
 	placement = scope:te_nz_host
@@ -397,15 +436,7 @@ te_nationalization.10 = {
 		trigger = { te_nz_claim_stands = yes }
 		custom_tooltip = {
 			text = te_nationalization.10.a_tt
-			hidden_effect = {
-				scope:te_nz_host = {
-					if = {
-						limit = { var:te_nz_claimant ?= root }
-						te_nz_end_claim = yes
-						post_notification = te_nz_claim_dropped
-					}
-				}
-			}
+			hidden_effect = { te_nz_let_go = yes }
 		}
 		change_relations = { country = scope:te_nz_host value = 20 }
 		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
@@ -431,6 +462,7 @@ te_nationalization.10 = {
 			text = te_nationalization.10.b_tt
 			hidden_effect = { te_nz_answer_with = { ANSWER = 2 } }
 		}
+		custom_tooltip = te_nz_auto_hint_tt
 		ai_chance = { base = 40 }
 	}
 

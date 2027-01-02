@@ -43,6 +43,9 @@
 #   te_io_vy, te_io_vn   lists: who voted for and against; te_io_y, te_io_x
 #              their counts
 #   te_io_mo   set while the AI members have yet to vote
+#   te_io_va   list: the players whose vote was cast for them by their own standing choice (te_io_auto_cast)
+#   te_io_aa_0, te_io_aa_1, te_io_aa_2   lists: the players with a choice of their own here on votes
+#              to admit a country: ask, friends in and foes out, all but foes (te_io_auto_set)
 #   te_io_hl, te_io_hq   list: the last motions settled, containers tagged te_io_past
 #              (te_io_record), and the number of the newest
 #   te_io_pq   what a seat takes, or would, from the player looking at its page
@@ -104,7 +107,7 @@
 # bonus it has, which the rest of the mod asks after (te_io_triggers.txt); the list te_io_in, the
 # organizations it sits in, for its panel (te_io_country_list); te_io_jn
 # for the month after it takes a seat (a player: three days, and only if the seat takes influence). Those with te_io_v_seat are looked at each
-# month. On a player's: te_io_due (a vote waits), te_io_vo and the list te_io_view (the
+# month. On a player's: te_io_av and te_io_ag (its choice on votes to admit, everywhere, and about whom it is still asked: te_io_auto_on), te_io_due (a vote waits), te_io_vo and the list te_io_view (the
 # organization shown), te_io_mine (ours), te_io_iv (list: those that invite us, each for three months) with te_io_ivd while there is one, te_io_rm, te_io_rc and te_io_rh (the page's rows,
 # containers tagged te_io_row), te_io_xm, te_io_xc and te_io_xh (each shown whole), te_io_nc and
 # te_io_nh (how many the last two would hold), te_io_qn, te_io_qb, te_io_qp, te_io_qe and te_io_qu (the
@@ -201,6 +204,7 @@ te_io_month = {
 			}
 		}
 	}
+	te_io_dues_bill = yes
 	every_country = {
 		limit = { has_variable = te_io_sao }
 		te_io_sa_collect = yes
@@ -1046,10 +1050,17 @@ te_io_name_pick = {
 	else_if = {
 		limit = { te_io_is_league = yes }
 		set_variable = { name = te_io_nm value = var:te_io_lg }
-		# 605 is the Holy Alliance's.
+		# 605 is the Holy Alliance's, and 610 the name for where another is taken.
 		if = {
-			limit = { var:te_io_lg = 5 }
-			set_variable = { name = te_io_nm value = 6 }
+			limit = {
+				var:te_io_lg >= 5
+				var:te_io_lg <= 8
+			}
+			change_variable = { name = te_io_nm add = 1 }
+		}
+		else_if = {
+			limit = { var:te_io_lg >= 9 }
+			change_variable = { name = te_io_nm add = 2 }
 		}
 	}
 	else_if = {
@@ -2005,6 +2016,7 @@ te_io_motion_open = {
 			}
 			set_variable = { name = te_io_mo value = 1 }
 			te_io_ask_all = yes
+			te_io_auto_tell = yes
 		}
 		else = {
 			te_io_ballot = yes
@@ -2073,9 +2085,78 @@ te_io_pledges_cast = {
 		}
 	}
 }
+# scope:te_io_c has no more choice $K$ of its own here (te_io_auto_sgui). Scope: organization.
+te_io_auto_drop = {
+	if = {
+		limit = { te_io_auto_own = { C = te_io_c K = $K$ } }
+		remove_list_variable = { name = te_io_aa_$K$ target = scope:te_io_c }
+	}
+}
+# A player that leaves votes to admit a country to its standing choice is told as one opens which way it
+# goes (te_io_auto_for), unless Popups say not. Scope: organization, saved as te_io_o, with scope:te_io_subj.
+te_io_auto_tell = {
+	every_in_list = {
+		variable = te_io_m
+		limit = { is_player = yes }
+		save_scope_as = te_io_c
+		if = {
+			limit = {
+				scope:te_io_o = {
+					te_io_waits = { C = te_io_c }
+					te_io_auto_for = { C = te_io_c }
+				}
+			}
+			set_variable = { name = te_io_ev_av value = 1 }
+			set_variable = { name = te_io_ev_ar value = te_io_auto_relations }
+			te_io_tell_vote = { HOW = auto }
+		}
+		else_if = {
+			limit = {
+				scope:te_io_o = {
+					te_io_waits = { C = te_io_c }
+					te_io_auto_against = { C = te_io_c }
+				}
+			}
+			set_variable = { name = te_io_ev_av value = 2 }
+			te_io_tell_vote = { HOW = auto }
+		}
+	}
+}
+# Those votes are cast beside the AI members', not as the motion opens: a vote cast stands, and only a
+# member that hasn't voted is asked for its vote. Relations count as they are now. Whoever has no
+# answer is asked for the month that is left. Scope: as te_io_ballot.
+te_io_auto_cast = {
+	every_in_list = {
+		variable = te_io_m
+		limit = { is_player = yes }
+		save_scope_as = te_io_c
+		if = {
+			limit = {
+				scope:te_io_o = {
+					te_io_waits = { C = te_io_c }
+					te_io_auto_for = { C = te_io_c }
+				}
+			}
+			te_io_vote = { L = te_io_vy N = te_io_y }
+			scope:te_io_o = { add_to_variable_list = { name = te_io_va target = scope:te_io_c } }
+		}
+		else_if = {
+			limit = {
+				scope:te_io_o = {
+					te_io_waits = { C = te_io_c }
+					te_io_auto_against = { C = te_io_c }
+				}
+			}
+			te_io_vote = { L = te_io_vn N = te_io_x }
+			scope:te_io_o = { add_to_variable_list = { name = te_io_va target = scope:te_io_c } }
+		}
+	}
+}
 # The AI members vote, by te_io_opinion. Scope: organization, saved as te_io_o, with
 # scope:te_io_subj the country the motion is about.
 te_io_ballot = {
+	# Before te_io_mo goes: it is what holds these votes back.
+	te_io_auto_cast = yes
 	remove_variable = te_io_mo
 	every_in_list = {
 		variable = te_io_m
@@ -2144,6 +2225,7 @@ te_io_votes_clear = {
 		clear_variable_list = te_io_kd
 	}
 	te_io_list_forget = { L = te_io_vl }
+	te_io_list_forget = { L = te_io_va }
 	te_io_var_forget = { N = te_io_vt }
 }
 
@@ -2793,12 +2875,16 @@ te_io_act_start = {
 			limit = { is_player = yes }
 			te_io_tell = { MSG = te_io_msg_against }
 		}
+		debug_log = "TE_ORGANIZATIONS act_begun against=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 te_io_act_end = {
 	if = {
 		limit = { has_variable = te_io_ad }
-		var:te_io_ad ?= { trigger_event = { id = te_io_events.4 days = 1 } }
+		var:te_io_ad ?= {
+			trigger_event = { id = te_io_events.4 days = 1 }
+			debug_log = "TE_ORGANIZATIONS act_over against=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
 		remove_variable = te_io_ad
 	}
 	set_variable = { name = te_io_am value = 0 }
@@ -3009,7 +3095,7 @@ te_io_joint_month = {
 	}
 }
 
-# Whether a vote waits for the player anywhere. Scope: country.
+# Whether a vote waits for the player anywhere, one its standing choice won't cast. Scope: country.
 te_io_votes_due = {
 	save_scope_as = te_io_c
 	set_variable = { name = te_io_due value = 0 }
@@ -3019,7 +3105,7 @@ te_io_votes_due = {
 				has_variable_list = te_io_all
 				any_in_list = {
 					variable = te_io_all
-					te_io_waits = { C = te_io_c }
+					te_io_wants_us = { C = te_io_c }
 				}
 			}
 		}
@@ -3961,6 +4047,9 @@ te_io_repair_after_civil_war = {
 				te_io_heir = { L = te_io_tq }
 				te_io_heir = { L = te_io_cd }
 				te_io_heir = { L = te_io_cl }
+				te_io_heir = { L = te_io_aa_0 }
+				te_io_heir = { L = te_io_aa_1 }
+				te_io_heir = { L = te_io_aa_2 }
 				if = {
 					limit = { var:te_io_ch ?= scope:te_cw_loser }
 					set_variable = { name = te_io_ch value = scope:te_io_c }
@@ -4063,6 +4152,7 @@ te_io_teardown = {
 	te_io_jp_teardown = yes
 	te_io_si_teardown = yes
 	te_io_sa_teardown = yes
+	te_io_dues_bill = yes
 	every_country = {
 		limit = { has_variable = te_io_v_seat }
 		te_io_refresh = yes
@@ -4142,6 +4232,8 @@ te_io_teardown = {
 		}
 		te_io_list_forget = { L = te_io_iv }
 		te_io_var_forget = { N = te_io_ivd }
+		te_io_var_forget = { N = te_io_av }
+		te_io_var_forget = { N = te_io_ag }
 		if = {
 			limit = { has_variable = te_io_vo }
 			remove_variable = te_io_vo
@@ -4227,11 +4319,36 @@ te_io_tell_vote = {
 		te_io_tell = { MSG = te_io_msg_$HOW$ }
 	}
 }
+# For the notice of how a vote ended: whether our standing choice cast our vote, and which way (te_io_ev_av,
+# as te_io_auto_tell has it). Scope: country, a player, with scope:te_io_o.
+te_io_auto_mark = {
+	te_io_var_forget = { N = te_io_ev_av }
+	save_scope_as = te_io_ap
+	if = {
+		limit = {
+			scope:te_io_o = {
+				has_variable_list = te_io_va
+				is_target_in_variable_list = { name = te_io_va target = scope:te_io_ap }
+			}
+		}
+		set_variable = { name = te_io_ev_av value = 2 }
+		if = {
+			limit = {
+				scope:te_io_o = {
+					has_variable_list = te_io_vy
+					is_target_in_variable_list = { name = te_io_vy target = scope:te_io_ap }
+				}
+			}
+			set_variable = { name = te_io_ev_av value = 1 }
+		}
+	}
+}
 te_io_tell_vote_members = {
 	scope:te_io_o = {
 		every_in_list = {
 			variable = te_io_m
 			limit = { is_player = yes }
+			te_io_auto_mark = yes
 			te_io_tell_vote = { HOW = $HOW$ }
 		}
 	}
@@ -4240,6 +4357,7 @@ te_io_tell_vote_applicant = {
 	scope:te_io_c = {
 		if = {
 			limit = { is_player = yes }
+			te_io_auto_mark = yes
 			te_io_tell_vote = { HOW = $HOW$ }
 		}
 	}

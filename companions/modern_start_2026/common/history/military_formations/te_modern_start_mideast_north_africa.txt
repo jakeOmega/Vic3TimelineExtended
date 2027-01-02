@@ -524,7 +524,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GREATER_CAUCASUS count = 1 }
 			save_scope_as = te_modern_start_ABK_35
 		}
-		create_character = { template = te_modern_start_ABK_vasily_lunev save_scope_as = te_modern_start_ABK_35_commander }
+		create_character = { template = te_modern_start_ABK_vladimir_savchenko save_scope_as = te_modern_start_ABK_35_commander }
 		scope:te_modern_start_ABK_35_commander = { transfer_to_formation = scope:te_modern_start_ABK_35 }
 	}
 	c:TNC ?= {

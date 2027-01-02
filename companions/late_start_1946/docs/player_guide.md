@@ -250,10 +250,12 @@ SFIO, the Popular Republican Movement and others. Interest groups stay in the
 party they belonged to until January 1, 1956, and choose for themselves
 afterward. A party governs whole: to bring in one of its interest groups, you
 take them all. Some groups belong to no party, such as the armed forces in most
-countries. In a one-party state, such as the Soviet Union, China or the Dominican
-Republic, only the ruler's party is legal. Groups outside it have none until they join it,
+countries.
+
+In a one-party state, such as the Soviet Union, China or the Dominican Republic, only the ruler's party is legal. Groups outside it have none until they join it,
 and then they govern too. Turkey is the exception: it had begun to allow other parties,
-so they stand beside the ruling one.
+so they stand beside the ruling one. Turkey in February 1946 and China in December 1946
+choose whether to open up: Universal Suffrage and a date for the vote, or one party.
 
 The older leaders of 1946 don't die of old age before they did in fact, whoever plays
 their country. Adenauer, for example, can govern into the 1960s. Wars, coups and events
@@ -545,6 +547,13 @@ that is losing whether it wants an armistice. It can also arm the north or fight
 has a reason to: relations below -20 with the United States or South Korea, a rivalry
 with either, relations of 50 or more with North Korea or Moscow while those with the
 United States are below 50, or a defensive pact or a power bloc with Moscow.
+
+A Communist China that has fallen out with Moscow is asked at that time too, with other
+answers. It has fallen out if its relations with Moscow are below -20 or the two are rivals, and it
+is outside Moscow's bloc and has no defensive pact with it. It can fight for the north, stay out, or offer
+the north guns if it breaks with Moscow. It can even fight for the south, unless its relations
+with the United States or South Korea are below -20, it is a rival of either, or a pact or
+a truce ties it to the north.
 
 After six months you can Offer an Armistice, once every 200 days. Each side
 then keeps the land it holds, with a truce of five years. Whoever wins outright
@@ -972,6 +981,8 @@ Meanwhile the empire asks its questions one after another.
 | May 1949 | An Assembly at Strasbourg | Whether to found the Council of Europe, or leave it to the others and stay with the Commonwealth |
 | November 1949 | Half a Vote from Haiti | One free Libya, a divided one, or none |
 | December 1949 | A Letter from Ottawa | Independence for Canada, if it asks: now, in two years, or never |
+| When Communists hold the coast around Hong Kong, late 1949 at the real pace | The Other Bank of the River | Recognize them and stay, send every battalion, offer it back, or a dominion |
+| If China demands it | The Note About Hong Kong | Keep it, which gives China a claim, or give it up |
 | April 1950 | General Briggs's Plan | Guarded villages or more patrols in Malaya |
 | May 1950 | The French Plan | Whether to join the coal and steel pool |
 | If the Americans fight in Korea | A Brigade for Korea | Soldiers, a hospital, or nothing |
@@ -1153,6 +1164,7 @@ Egypt. The war of 1948 and the canal have [journal entries](#the-war-for-palesti
 | Country | When | Event | What you decide |
 |---|---|---|---|
 | Transjordan | May 1946 | A Crown in Amman | What sort of king the emir will be |
+| Turkey | February 1946 | A Second Party in Ankara | Let other parties stand with a free vote in 1950, in five months, or never |
 | Turkey | August 1946 | A Note from Moscow | Refuse Soviet bases, accept them, or offer talks |
 | Iran | December 1946 | The Road to Tabriz | Retake the northwest, or let it govern itself |
 | Iran | October 1947 | Fifty-One Shares in a Hundred | Whether the Soviet Union gets the northern oil it was promised for leaving |
@@ -1236,12 +1248,17 @@ China's story is in [its own section](#china-the-truce-and-the-war), and Korea's
 | China | May 1946 | North of Siping | How far to push into the Northeast |
 | Communist China | May 1946 | Settling Accounts | Whether to divide the land now |
 | China | June 1946 | The Term Runs Out | War, another year, a line, or one government |
+| China | December 1946 | The End of Tutelage | Adopt the constitution and vote 13 months later, or keep one-party rule. While the truce holds, a third answer takes in the Communists' clauses and eases the strain |
 | China and Communist China | During their war | What Can Still Be Held, or At the River | Whether to offer or accept a line |
 | North Korea | August 1946 | What the Japanese Left | Nothing: Moscow gives you Command Economy, unless you have left it |
 | South Korea | February 1949 | Whose Rice Fields | Land reform |
 | North Korea | April, 1950 to 1953 | South of the Parallel, then Four in the Morning | Whether to attack |
 | Communist China | When the Americans fight in Korea | Across the Yalu | Volunteers for the north, guns, or nothing |
+| Communist China, fallen out with Moscow | Three months into the war in Korea | Another Party's War | Fight for the north, stay out, offer it guns if it leaves Moscow, or fight for the south |
+| North Korea | If that China offers guns | Guns From the Other Neighbor | Whether to leave Moscow's camp for them |
 | China, if it isn't Communist | Three months into the war in Korea | The Far Bank of the Yalu | Fight for the south, stay out, ask for an armistice, or help the north |
+| A Communist China | When it holds the coast around Hong Kong | The Lights Across the River | Leave Hong Kong alone, close the border, or demand it back |
+| A Communist China | If Britain offers Hong Kong | London's Offer | Take it, or leave it British for now |
 | Japan | February 1946 | The Garden of the Foreign Minister | Take the American constitution, bargain, or refuse |
 | Japan | March 1949 | The Banker from Detroit | A harsh budget, if the Americans chose to rebuild |
 | Japan | July 1950 | Seventy-Five Thousand Policemen | A police reserve, an army or neither, in a tense world |

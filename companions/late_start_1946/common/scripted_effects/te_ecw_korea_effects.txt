@@ -292,6 +292,7 @@ te_ecw_korea_war_month = {
 		else_if = {
 			limit = {
 				NOT = { has_global_variable = te_ecw_sent_57 }
+				NOT = { has_global_variable = te_ecw_sent_97 }
 				c:USA ?= { has_war_with = c:NKO }
 				te_ecw_china_borders_korea = yes
 				OR = {
@@ -301,8 +302,29 @@ te_ecw_korea_war_month = {
 			}
 			set_global_variable = te_ecw_sent_57
 			random_country = {
-				limit = { te_ecw_china_can_join = yes }
+				limit = {
+					te_ecw_china_can_join = yes
+					te_ecw_has_left_moscow = no
+				}
 				trigger_event = { id = te_ecw.57 days = 5 popup = yes }
+			}
+		}
+		# A Communist China that has fallen out with Moscow is asked whether or not the Americans came: the north is Moscow's friend, not its own
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_ecw_sent_57 }
+				NOT = { has_global_variable = te_ecw_sent_97 }
+				any_country = { te_ecw_split_china_can_join = yes }
+				OR = {
+					te_ecw_korea_months_now >= 3
+					c:NKO ?= { enemy_occupation >= 0.3 }
+					c:SKO ?= { enemy_occupation >= 0.5 }
+				}
+			}
+			set_global_variable = te_ecw_sent_97
+			random_country = {
+				limit = { te_ecw_split_china_can_join = yes }
+				trigger_event = { id = te_ecw.97 days = 5 popup = yes }
 			}
 		}
 		# Any other China is asked whether or not the Americans came, since the war may reach the river from either side
@@ -359,6 +381,39 @@ te_ecw_korea_ask_the_loser = {
 	else = {
 		c:NKO ?= { trigger_event = { id = te_ecw.58 days = 5 popup = yes } }
 	}
+}
+
+# ROOT, a China that has fallen out with Moscow: asks the north to do the same (te_ecw.98)
+te_ecw_ask_the_north_to_turn = {
+	hidden_effect = {
+		set_global_variable = { name = te_ecw_asking_china value = ROOT days = 90 }
+		c:NKO ?= { trigger_event = { id = te_ecw.98 days = 5 popup = yes } }
+	}
+}
+
+# Scope: North Korea. It leaves Moscow's camp, whose pilots and guns go home, and the China that asked sends its own
+te_ecw_north_leaves_moscow = {
+	if = {
+		limit = {
+			is_in_power_bloc = yes
+			is_power_bloc_leader = no
+			is_in_same_power_bloc = c:RUS
+		}
+		leave_power_bloc = yes
+	}
+	te_ecw_drop_modifier = { NAME = te_ecw_soviet_pilots }
+	te_ecw_drop_modifier = { NAME = te_ecw_soviet_arms }
+	add_modifier = { name = te_ecw_chinese_guns months = 24 }
+	hidden_effect = {
+		global_var:te_ecw_asking_china ?= {
+			add_treasury = {
+				value = gdp
+				multiply = -0.001
+			}
+		}
+	}
+	te_ls_world_note = { NOTE = north_turns KNOWS = te_ls_knows_of_the_north_turning }
+	debug_log = "TE_LATE_START Korea: the north leaves Moscow's camp for Chinese guns date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
 te_ecw_korea_ask_brigade = {

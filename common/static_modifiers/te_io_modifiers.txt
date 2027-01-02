@@ -137,7 +137,7 @@ te_io_mod_poor = {
 te_io_mod_gift = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_expenses_add = 1
-	country_te_budget_expense_culture_add = 1
+	country_te_budget_expense_organizations_add = 1
 }
 # Condemned by the Church.
 te_io_mod_xfth = {
@@ -150,27 +150,61 @@ te_io_mod_xfth = {
 # A member's, times the league's strength (te_io_power_6): its law sits firmer, and its rival's comes harder.
 te_io_mod_lg1 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	country_legitimacy_base_add = 3
 	country_enactment_success_chance_law_presidential_republic_add = -0.1
 	country_enactment_success_chance_law_parliamentary_republic_add = -0.1
 }
 te_io_mod_lg2 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	country_legitimacy_base_add = 3
 	country_enactment_success_chance_law_monarchy_add = -0.1
 }
 te_io_mod_lg3 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	country_legitimacy_base_add = 3
 	country_enactment_success_chance_law_freedom_of_conscience_add = -0.1
 	country_enactment_success_chance_law_total_separation_add = -0.1
 }
 te_io_mod_lg4 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	country_legitimacy_base_add = 3
 	country_enactment_success_chance_law_theocracy_add = -0.1
 	country_enactment_success_chance_law_state_religion_add = -0.1
 	country_enactment_success_chance_law_religious_schools_add = -0.1
+}
+te_io_mod_lg6 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_laissez_faire_add = -0.1
+	country_enactment_success_chance_law_free_trade_add = -0.1
+	country_enactment_success_chance_law_commercialized_agriculture_add = -0.1
+	country_enactment_success_chance_law_freedom_of_contract_add = -0.1
+	country_enactment_success_chance_law_private_health_insurance_add = -0.1
+}
+te_io_mod_lg7 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_council_republic_add = -0.1
+	country_enactment_success_chance_law_command_economy_add = -0.1
+	country_enactment_success_chance_law_cooperative_ownership_add = -0.1
+}
+te_io_mod_lg8 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_debt_slavery_add = -0.1
+	country_enactment_success_chance_law_slave_trade_add = -0.1
+	country_enactment_success_chance_law_legacy_slavery_add = -0.1
+	country_enactment_success_chance_law_colonial_slavery_add = -0.1
+}
+te_io_mod_lg9 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_autocracy_add = -0.1
+	country_enactment_success_chance_law_oligarchy_add = -0.1
+	country_enactment_success_chance_law_single_party_state_add = -0.1
+}
+te_io_mod_lg10 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_protectionism_add = -0.1
+	country_enactment_success_chance_law_mercantilism_add = -0.1
+	country_enactment_success_chance_law_isolationism_add = -0.1
+}
+# The legitimacy of a seat, from the strongest of its leagues alone.
+te_io_mod_lgl = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 3
 }
 # A league campaigns in us, times its push (te_io_lg_push).
 te_io_mod_xlg1 = {
@@ -205,11 +239,54 @@ te_io_mod_xlg4 = {
 	country_enactment_success_chance_law_freedom_of_conscience_add = 0.1
 	country_enactment_success_chance_law_total_separation_add = 0.1
 }
+te_io_mod_xlg6 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+	state_pop_support_movement_socialist_mult = 0.25
+	state_pop_support_movement_communist_mult = 0.25
+	state_pop_support_movement_labor_mult = 0.25
+	country_enactment_success_chance_law_council_republic_add = 0.1
+	country_enactment_success_chance_law_command_economy_add = 0.1
+	country_enactment_success_chance_law_cooperative_ownership_add = 0.1
+}
+te_io_mod_xlg7 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+	state_pop_support_movement_liberal_mult = 0.25
+	state_pop_support_movement_orleanist_mult = 0.25
+	country_enactment_success_chance_law_laissez_faire_add = 0.1
+	country_enactment_success_chance_law_free_trade_add = 0.1
+	country_enactment_success_chance_law_commercialized_agriculture_add = 0.1
+	country_enactment_success_chance_law_freedom_of_contract_add = 0.1
+	country_enactment_success_chance_law_private_health_insurance_add = 0.1
+}
+te_io_mod_xlg8 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+	state_pop_support_movement_anti_slavery_mult = 0.25
+	country_enactment_success_chance_law_slavery_banned_add = 0.1
+}
+te_io_mod_xlg9 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+	state_pop_support_movement_liberal_mult = 0.25
+	state_pop_support_movement_radical_mult = 0.25
+	state_pop_support_movement_labor_mult = 0.25
+	state_pop_support_movement_feminist_mult = 0.25
+	country_enactment_success_chance_law_universal_suffrage_add = 0.1
+	country_enactment_success_chance_law_womens_suffrage_add = 0.1
+}
+te_io_mod_xlg10 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+	state_pop_support_movement_liberal_mult = 0.25
+	state_pop_support_movement_orleanist_mult = 0.25
+	country_enactment_success_chance_law_free_trade_add = 0.1
+}
 # The league for peace: a member's seat, a campaign in a country that opened a war (te_io_pm_tire takes its war support
 # as well), the bond every member is under, and the honor of a long peace, a hundredth for each year (te_io_pm_honor).
 te_io_mod_lg5 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	country_legitimacy_base_add = 3
 	state_pop_support_movement_anti_war_mult = 0.25
 	interest_group_ig_intelligentsia_approval_add = 1
 	interest_group_ig_armed_forces_approval_add = -2
@@ -253,7 +330,7 @@ te_io_pm_failed = {
 te_io_mod_lgc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_expenses_add = 1
-	country_te_budget_expense_culture_add = 1
+	country_te_budget_expense_organizations_add = 1
 }
 # The tide: how much of the world has each cause's law, a point for each 5% (te_io_lg_tide).
 te_io_mod_t1 = {
@@ -275,6 +352,33 @@ te_io_mod_t4 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_enactment_success_chance_law_freedom_of_conscience_add = 0.01
 	country_enactment_success_chance_law_total_separation_add = 0.01
+}
+te_io_mod_t6 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_council_republic_add = 0.01
+	country_enactment_success_chance_law_command_economy_add = 0.01
+	country_enactment_success_chance_law_cooperative_ownership_add = 0.01
+}
+te_io_mod_t7 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_laissez_faire_add = 0.01
+	country_enactment_success_chance_law_free_trade_add = 0.01
+	country_enactment_success_chance_law_commercialized_agriculture_add = 0.01
+	country_enactment_success_chance_law_freedom_of_contract_add = 0.01
+	country_enactment_success_chance_law_private_health_insurance_add = 0.01
+}
+te_io_mod_t8 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_slavery_banned_add = 0.01
+}
+te_io_mod_t9 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_universal_suffrage_add = 0.01
+	country_enactment_success_chance_law_womens_suffrage_add = 0.01
+}
+te_io_mod_t10 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_enactment_success_chance_law_free_trade_add = 0.01
 }
 # A member of a league that won its cause, for ten years: once, twice or three times by how long it sat.
 te_io_lg_victor = {
@@ -302,7 +406,7 @@ te_io_mod_rch = {
 te_io_mod_rcd = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_expenses_add = 1
-	country_te_budget_expense_culture_add = 1
+	country_te_budget_expense_organizations_add = 1
 }
 # For giving: once for a share, twice for double, and twice that with all three conventions kept.
 te_io_mod_rcg = {
@@ -357,7 +461,7 @@ te_io_rc_relief = {
 te_io_mod_jpd = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_expenses_add = 1
-	country_te_budget_expense_culture_add = 1
+	country_te_budget_expense_organizations_add = 1
 }
 # Each finished work, times how well the member paid its part (te_io_jp_effort).
 te_io_mod_jp1 = {
@@ -389,6 +493,19 @@ te_io_mod_jp6 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_weekly_innovation_mult = 0.05
 	country_prestige_mult = 0.02
+}
+
+# ---- dues (te_io_dues_bill) ----
+# What it pays its organizations, and what they pay it: pounds a week, all of them together.
+te_io_mod_dud = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_organizations_add = 1
+}
+te_io_mod_dug = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_tax_income_add = 1
+	country_te_budget_income_organizations_add = 1
 }
 
 # ---- shared intelligence (te_io_intel_effects.txt) ----

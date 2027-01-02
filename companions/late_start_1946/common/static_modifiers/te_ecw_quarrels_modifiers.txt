@@ -254,6 +254,13 @@ te_ecw_divisions_in_korea = {
 	country_influence_mult = -0.05
 }
 
+# North Korea, which left Moscow's camp for them (te_ecw.98)
+te_ecw_chinese_guns = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.1
+	building_training_rate_mult = 0.1
+}
+
 te_ecw_brigade_abroad = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	country_prestige_mult = 0.05

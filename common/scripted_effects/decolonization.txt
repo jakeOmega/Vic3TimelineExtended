@@ -96,6 +96,7 @@ apply_decolonization_path = {
 		trigger_event = { id = decolonization_events.81 days = 7 }
 		# Trade Centers for its new market (te_new_trade_effects.txt).
 		te_nct_begin = yes
+		te_nz_independent = yes # Foreign property is in question (te_nz_effects.txt)
 	}
 }
 

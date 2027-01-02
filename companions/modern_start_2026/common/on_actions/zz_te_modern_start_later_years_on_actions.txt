@@ -1,0 +1,66 @@
+﻿# The 2026 start after its first year: the lines other files print each month of 2026 go on once a quarter, so that a game of several years
+# can be read from debug.log. And the cut in the draft of the opening wars ends with its war
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_later_quarters
+		te_modern_start_draft_follows_war
+		te_modern_start_fronts_go_on
+		te_modern_start_aid_follows_the_war
+		te_modern_start_static_fronts
+		te_modern_start_euro_ties_month
+	}
+}
+
+# January, April, July and October. `month` counts from 0. January 1, 2027 still belongs to the first year
+te_modern_start_later_quarters = {
+	trigger = {
+		game_date >= 2027.1.15
+		OR = {
+			month = 0
+			month = 3
+			month = 6
+			month = 9
+		}
+	}
+	effect = {
+		te_modern_start_log_later_quarter = yes
+	}
+}
+
+te_modern_start_draft_follows_war = {
+	effect = {
+		te_modern_start_draft_follows_one = { TAG = RUS ENEMY = UKR SHARE = 0.125 }
+		te_modern_start_draft_follows_one = { TAG = UKR ENEMY = RUS SHARE = 0.125 }
+		te_modern_start_draft_follows_one = { TAG = SUD ENEMY = RSF SHARE = 1 }
+		te_modern_start_draft_follows_one = { TAG = RSF ENEMY = SUD SHARE = 1 }
+	}
+}
+
+te_modern_start_fronts_go_on = {
+	trigger = { game_date >= 2028.1.1 }
+	effect = {
+		te_modern_start_front_goes_on = { TAG = RUS ENEMY = UKR }
+		te_modern_start_front_goes_on = { TAG = UKR ENEMY = RUS }
+		te_modern_start_front_goes_on = { TAG = SUD ENEMY = RSF }
+		te_modern_start_front_goes_on = { TAG = RSF ENEMY = SUD }
+	}
+}
+
+te_modern_start_aid_follows_the_war = {
+	effect = {
+		te_modern_start_aid_follows_war = yes
+	}
+}
+
+te_modern_start_static_fronts = {
+	effect = {
+		te_modern_start_static_front_follows = { TAG = SUD ENEMY = RSF }
+		te_modern_start_static_front_follows = { TAG = RSF ENEMY = SUD }
+	}
+}
+
+te_modern_start_euro_ties_month = {
+	effect = {
+		te_modern_start_euro_ties = yes
+	}
+}
