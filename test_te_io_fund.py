@@ -73,6 +73,12 @@ class RightsTest(unittest.TestCase):
         years = int(re.search(r"binding_period = \{ years = (\d+) \}", TRIGGERS).group(1))
         self.assertGreaterEqual(years * 12 + 12, months)
 
+    def test_the_borrower_takes_no_lenders_place(self):
+        """France, second by what it had paid in, left Belgium without rights in the first game (2027-01-02)."""
+        self.assertIn("te_io_rf_top_lender = { B = te_io_rf_b }", block(TRIGGERS, "te_io_rf_rights_fit"))
+        self.assertIn("te_io_rf_top_lender = { B = te_io_subj }", block(VALUES, "te_io_rf_view"))
+        self.assertEqual((TRIGGERS + VALUES).count("this <= 3"), 2)
+
     def test_it_waits_for_the_vote_and_ends_with_the_debt(self):
         self.assertIn("te_io_rf_rights_give = yes", block(EFFECTS, "te_io_rf_adopt"))
         self.assertNotIn("te_io_rf_rights_give", block(EFFECTS, "te_io_rf_start"))

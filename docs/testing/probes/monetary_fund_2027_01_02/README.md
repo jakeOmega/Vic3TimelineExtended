@@ -1,7 +1,14 @@
 # Laptop game: the monetary fund (PR 3614), one game, about 25 minutes
 
 Play-test items 84 and 85 of `docs/testing/organizations-playtest.md`; the system is `docs/systems/mod_systems/monetary_fund.md`.
-Not run yet.
+
+## Result (run 2027-01-02, commit 1ef975fa, the laptop)
+Loaded in 7 min 24 s, 50.6 GB at most. All nine steps were right but for the first line below, no script error named `te_io_`, and both self-checks were OK.
+- The borrower took one of the three lenders' places (France had paid in second most), so Belgium, fourth, got no rights. Mended since: `te_io_rf_top_lender`.
+- France got 1% of its GDP at once, the vote came seven weeks later, the second part half a year after the first. Two treaties were made and both were gone in the month the debt was cleared.
+- Italy, put in default by script with a debt of 1.05 of its limit, was rescued five days later, was in default again two weeks on, and restructured its debt. It didn't go bankrupt.
+- Britain's relations with France fell from 85 to 78 around the repayment and Italy's stayed at 55, so the treaty's end is probably not why.
+- Not seen: ten years of repayment (the debt was cleared by script), the review from the third part on, breaking off, and the button that opens the window (the console covers it).
 
 **Permission, Never, Before launching, and what counts as hung:** as in `../space_agency_2027_01_01/README.md`, but its "ORDER", its branch and its launch without debug mode don't apply. Write nothing to the installed mod. Read `.claude/skills/game-qa/SKILL.md` first.
 
