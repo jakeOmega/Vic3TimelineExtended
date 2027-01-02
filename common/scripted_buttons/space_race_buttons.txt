@@ -42,7 +42,8 @@
 # weigh 0 while one more level would take the program's bill past 10% of
 # the government's fixed income, or in default or under the bankruptcy
 # modifier (sr_ai_space_fund_up_blocked), and its decrease-funding buttons
-# get +100 while the bill is over 20%, or in trouble
+# get +100 while the bill is over 20%, in trouble, or in deficit with debt
+# past half the credit limit
 # (sr_ai_space_fund_down_due). Funding goes first, so the monthly budget
 # pass steps a mission down only when the mission itself is too dear
 # (sr_ai_mission_budget_effects.txt; ai.md § Space Program Mission Budget).

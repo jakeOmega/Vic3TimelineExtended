@@ -345,6 +345,11 @@ class OccasionTest(unittest.TestCase):
 		year = body(code(EFFECTS), "te_nz_year")
 		self.assertLess(year.index("te_nz_measure = yes"), year.index("chance = te_nz_ai_chance"))
 
+	def test_every_end_without_a_takeover_is_logged_while_the_owner_is_known(self):
+		for name, how in (("te_nz_make_deal", "deal"), ("te_nz_withdraw_notice", "withdrawn"), ("te_nz_matter_month", "dropped")):
+			text = body(code(EFFECTS), name)
+			self.assertLess(text.index(f"TE_NZ_END how={how} "), text.index("te_nz_clear_matter = yes"), name)
+
 	def test_every_road_to_independence_opens_it(self):
 		pulses = code("common/on_actions/te_nz_on_actions.txt")
 		for name in ("te_nz_on_independence", "te_nz_on_release", "te_nz_on_secession_end"):

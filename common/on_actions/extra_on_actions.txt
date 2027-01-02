@@ -2574,7 +2574,7 @@ decolonization_events_on_action = {
 						NOT = { has_variable = decol_young_state_seen_4 }
 						is_subject = no
 						has_variable = recently_decolonized
-						NOT = { any_scope_state = { is_homeland_of_country_cultures = ROOT } }
+						te_rules_only_other_peoples_land = yes
 						# The event's own guard: its option A needs a homeland
 						# culture in the capital to adopt.
 						capital = {

@@ -42,6 +42,7 @@ until the next month, and three of four conclaves ended on the first ballot. Not
 |---|---|---|
 | `te_io_pope_rules` | A week after a conclave the pope's country is ruled by him, a character script made (`te_io_po_make`). `create_character` might refuse `age`, or the seat go to another | In `te_io_po_born`, leave out `age`; if the seat is lost, create him with `ruler = yes` |
 | `te_io_joint_built` | Two days after a joint project is finished, the building stands in the host's land. `create_building` might honor a building's `possible`, which the organizations rule closes | In `te_io_jp_alone`, let a host with `te_io_jpc` through and set that before `te_io_jp_raise` |
+| `canal_tolls` | A month or more after a finished canal's first toll treaty was signed, the base game reads it: the member is exempt. The engine might heed only its own articles | In `te_io_jp_tolls`, sign the base game's `toll_exemption` instead, which asks that the host control a strait |
 | `te_io_agency_repaid` | A month after members first pay a space agency, its host's repayments are what they were billed, within 5% | `te_io_apply` rounds or drops the sum: read `ratio`, and set the modifier from `te_io_sa_split` instead |
 | `io_fund_accounts` | The first month a monetary fund has lent, its members' accounts come to its cash and loans, within 10% | Money is paid twice or not at all: compare `has`, `accounts` and `lent` with the `fund_rescue` line before it |
 | `io_fund_rights` | The month after a rescue with investment rights is agreed, the treaty stands | `create_treaty` refused it: have the borrower propose it, or give the term a modifier on foreign investment instead |
@@ -188,7 +189,7 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     `debug.log` has a few `congress_called` with both `congress_kept` and `congress_refused` after them. More than half kept means the AI comes too readily: lower the 50 in `te_io_pm_yes`.
 76. A campaign of the league for peace in an attacker: its war support breakdown has a line The League for Peace in the war it opened and not in others, and both are gone the month after the war. Not seen on 2027-01-01: the members voted the
     campaign down, most for want of gold in reserve (#3489 has them go by debt), and now lean 15 more toward one.
-77. Embargoes between fellow members (2027-01-01), a 2026 game run by the AI for a year: `debug.log` has `TE_ORGANIZATIONS left country=` for each AI member that gives a seat up, or
+77. Embargoes between fellow members (2027-01-01), a 2026 game run by the AI for a year: `debug.log` has `TE_ORGANIZATIONS left country=` for each AI member that gives a seat up, with its influence and stance, or
     `left_embargoed` where a member's embargo stands against it. China is still in the RCEP in January 2027, whoever embargoes it. Many `left_embargoed` lines: lower `te_io_embargo_most` (100).
 78. Sanctions in a customs union (2027-01-01), a 2026 game run by the AI: each `TE_SANCTIONS lost` is followed by `lost_why`. Where members with half the union want them, `for_members` names the leader, which then keeps them, and the members'
     influence shows Share of the Union’s Sanctions. An AI with `union=0` has `laid` again within months, unless its influence stays short. `lost` and `laid` for one pair every month: raise what `te_sx_ai_can` asks.
@@ -205,3 +206,6 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
 84. A monetary fund (2027-01-01), a 1936 or later game run by the AI for twenty years: funds are founded (`census`, purpose 11), and each `TE_ORGANIZATIONS fund_rescue` ends in `fund_done`, `fund_failed` or `fund_refused`.
     Fewer than half `fund_done`: read `debt` in those lines, and raise `te_io_rf_borrow_most` or the part. No rescue though members default: a guarantor or the five days of `te_io_events.17` come first, or the cash was short.
 85. A rescue repaid in full by an AI, ten years after its program (2027-01-02; the rest was seen on the laptop): `fund_repaid`, and no treaty of investment rights from it is left.
+86. A canal's owner (2027-01-02), an 1836 game run by the AI for 40 years, or Suez founded as Britain: `debug.log` has `canal_tolls signed` the month after `project_done`, and no `canal_tolls refused`. With Payment on Top, what the members pay
+    beside their share comes to what the owner has (Payments for a Canal’s Land in its budget). With Nobody Pays and an AI host, `forts removed` comes at most once,
+    not every month, so the AI doesn't keep building them. The organizations rule switched off: the treaties are gone within a month, and the region can have Naval Fortifications again.

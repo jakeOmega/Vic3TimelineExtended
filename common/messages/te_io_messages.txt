@@ -12,6 +12,14 @@ te_io_msg_invited = {
 	color = neutral
 }
 
+# The same for a player that owns the land a canal needs.
+te_io_msg_land = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = toast
+	color = neutral
+}
+
 # Another country has founded one we were not asked to join.
 te_io_msg_founded = {
 	type = country
@@ -212,6 +220,14 @@ te_io_msg_work_done = {
 
 # The host of a finished project has left its members, or lost the land.
 te_io_msg_work_lost = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = bad
+}
+
+# The host of a canal that nobody pays for has lost its Naval Fortifications there.
+te_io_msg_forts = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
 	notification_type = feed

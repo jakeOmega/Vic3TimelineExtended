@@ -14,7 +14,7 @@ EVENTS = code("events/te_io_events.txt")
 PO_VALUES = code("common/script_values/te_io_pope_values.txt")
 QU_VALUES = code("common/script_values/te_io_question_values.txt")
 PARTS = ("grace", "gall", "pact", "gift")
-RULES = {1: 6, 2: 4, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 4, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 3}
+RULES = {1: 6, 2: 4, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 4, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 3, 17: 4, 18: 3}
 
 
 def flat(text):

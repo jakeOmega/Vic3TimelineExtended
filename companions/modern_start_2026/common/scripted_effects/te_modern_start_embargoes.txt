@@ -109,6 +109,177 @@ te_modern_start_sanctions_causes = {
 	c:SKO ?= { te_sx_lay = { ON = c:NKO } }
 }
 
+# No scope, on January 6, once the customs union is there: who in the EU stands behind the sanctions its leader lays for all. A member
+# can hold none, so te_sx_lay only asks the leader, who lays them again if they are lost. Outside a union it would lay an embargo.
+# A player in the EU isn't signed up: the members pay a part, and nobody can take the request back
+te_modern_start_union_asks = {
+	te_modern_start_union_ask = { MEMBER = FRA TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = AUS TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = BEL TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = BUL TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = CRO TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = CYP TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = CZE TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = DEN TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = EST TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = FIN TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = GRE TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = IRE TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = ITA TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = LAT TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = LIT TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = LUX TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = MLT TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = NET TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = POL TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = POR TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = ROM TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = SLO TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = SPA TARGET = RUS }
+	te_modern_start_union_ask = { MEMBER = SWE TARGET = RUS }
+}
+
+te_modern_start_union_ask = {
+	if = {
+		limit = {
+			exists = c:$TARGET$
+			c:$MEMBER$ ?= { is_ai = yes te_sx_union_member = yes }
+		}
+		c:$MEMBER$ = { te_sx_lay = { ON = c:$TARGET$ } }
+	}
+}
+
+# No scope, in February and September 2026: do they all still ask, and has none an embargo of its own?
+te_modern_start_union_asks_check = {
+	if = {
+		limit = {
+			c:FRA ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:AUS ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:BEL ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:BUL ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:CRO ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:CYP ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:CZE ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:DEN ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:EST ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:FIN ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:GRE ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:IRE ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:ITA ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:LAT ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:LIT ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:LUX ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:MLT ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:NET ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:POL ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:POR ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:ROM ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:SLO ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:SPA ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+			c:SWE ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_union_asks (all 24)"
+	}
+	else = {
+		if = {
+			limit = { NOT = { c:FRA ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (FRA on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:AUS ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (AUS on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:BEL ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (BEL on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:BUL ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (BUL on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:CRO ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (CRO on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:CYP ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (CYP on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:CZE ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (CZE on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:DEN ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (DEN on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:EST ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (EST on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:FIN ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (FIN on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:GRE ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (GRE on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:IRE ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (IRE on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:ITA ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (ITA on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:LAT ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (LAT on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:LIT ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (LIT on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:LUX ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (LUX on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:MLT ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (MLT on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:NET ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (NET on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:POL ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (POL on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:POR ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (POR on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:ROM ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (ROM on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:SLO ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (SLO on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:SPA ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (SPA on RUS: does not ask, or has an embargo of its own)"
+		}
+		if = {
+			limit = { NOT = { c:SWE ?= { OR = { is_player = yes AND = { te_sx_wishes = { ON = c:RUS } NOT = { has_diplomatic_pact = { who = c:RUS type = embargo is_initiator = yes } } } } } } }
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_union_asks (SWE on RUS: does not ask, or has an embargo of its own)"
+		}
+	}
+}
+
 # No scope, each month. An AI short of influence ends pacts whatever their will_break says; in the twelfth test game the
 # United States gave up three embargoes in February 2026. Each without a cause comes back, with the influence it costs. The
 # main mod's AI may lay the others again (te_sx_ai_year)

@@ -163,7 +163,7 @@ class ModifierTest(unittest.TestCase):
                          | {f"{part}{cause}" for part in ("lg", "xlg", "t") for cause in (1, 2, 3, 4, 6, 7, 8, 9, 10)} | {"lgl"}  # test_te_io_league.py
                          | {"lg5", "xlg5", "pmb", "pmh"}  # test_te_io_peace.py
                          | {f"rc{part}" for part in ("w", "p", "h", "d", "g", "f", "s", "t", "e1", "e2", "e3")}  # test_te_io_relief.py
-                         | {"jpd", *(f"jp{work}" for work in range(1, 7))}  # test_te_io_joint.py
+                         | {"jpd", "jpg", "canal_open", *(f"jp{work}" for work in range(1, 7))}  # test_te_io_joint.py
                          | {"int"}  # test_te_io_intel.py
                          | {"dud", "dug"}  # DuesTest
                          | {"sam", "sah", "sai", "saj", "sag", "sap", "sagx", "sapx", "sr_moon_landing", "sr_probe", "sr_mars_landing"}
@@ -192,11 +192,11 @@ class ModifierTest(unittest.TestCase):
 
     def test_the_texts_figures_are_the_scripts(self):
         self.assertEqual(float(LOC["te_io_join_at_n"]), number(VALUES, "te_io_join_at"))
-        price = " ".join(block(VALUES, "te_io_price").split())
+        price = " ".join(" ".join(block(VALUES, f"te_io_price_{part}").split()) for part in ("1", "2", "3", "rank"))
         self.assertIn("K = 3 } } } add = { value = scope:te_io_o.var:te_io_n subtract = 10 divide = 2 min = 0 max = 25 add = 50", price)  # consultation
         self.assertIn("K = 1 } } } add = { value = scope:te_io_o.var:te_io_n subtract = 3 multiply = 5 min = 0 add = 100", price)  # defense
         self.assertIn("K = 2 } } } add = { value = scope:te_io_o.te_io_strength multiply = 25 add = 50", price)  # trade, 75 at the usual strength
-        self.assertRegex(price, r"rank_value:great_power \} multiply = 4 .*rank_value:major_power \} multiply = 2")
+        self.assertRegex(price, r"rank_value:great_power \} value = 4 .*rank_value:major_power \} value = 2")
         self.assertIn("GetCustom('te_io_seat_t')", LOC["te_io_page_gives_tt"])
         # Accept names the page's own figure for us.
         self.assertIn("GetVariableValue('te_io_pq')", LOC["te_io_btn_accept_tt"])
@@ -279,7 +279,7 @@ class WordsTest(unittest.TestCase):
         for how in re.findall(r"HOW = (\w+)", EFFECTS):  # te_io_tell_vote, in the feed or on screen
             sent |= {f"te_io_msg_{how}", f"te_io_msg_{how}_toast"}
         sent |= {"te_io_msg_appeal", "te_io_msg_host"}  # te_io_relief_effects.txt
-        sent |= {f"te_io_msg_work_{name}" for name in ("done", "lost", "over", "gone")}  # te_io_joint_effects.txt
+        sent |= {f"te_io_msg_work_{name}" for name in ("done", "lost", "over", "gone")} | {"te_io_msg_land", "te_io_msg_forts"}  # te_io_joint_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("spy", "alarm", "leak", "leak_ours")}  # te_io_intel_effects.txt
         sent |= {"te_io_msg_question", "te_io_msg_council"}  # te_io_question_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("war_over", "great_war", "long_peace", "congress", "congress_kept", "congress_failed")}  # te_io_peace_effects.txt
@@ -290,7 +290,7 @@ class WordsTest(unittest.TestCase):
                 self.assertIn(f"notification_{name}_{part}", LOC)
 
     def test_every_refusal_has_words(self):
-        for key in set(re.findall(r"text = (te_io_\w+)", TRIGGERS + SGUIS)):
+        for key in set(re.findall(r"text = (te_io_\w+)(?![\w$])", TRIGGERS + SGUIS)):
             self.assertIn(key, LOC)
 
 
@@ -327,7 +327,7 @@ class ButtonsTest(unittest.TestCase):
         self.assertEqual(SGUIS.count("ai_is_valid = { always = no }"), len(re.findall(r"^te_io_\w+ = \{", SGUIS, re.M)))
 
 
-RULES = {1: 6, 2: 4, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 4, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 3}
+RULES = {1: 6, 2: 4, 3: 5, 4: 3, 5: 5, 6: 4, 7: 3, 8: 4, 9: 4, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3, 15: 3, 16: 3, 17: 4, 18: 3}
 # What each choice adds to an organization's strength, in percent; those of 4 and 5 for defense, of 12
 # for trade and of 13 for consultation alone, and of 15 while the dues pay for strength.
 STRENGTH = {(4, 2): -25, (4, 3): -25, (5, 1): -25, (5, 2): 10, (5, 3): 25, (5, 4): 50, (6, 2): 25, (6, 3): 25, (6, 4): 50,
@@ -379,13 +379,46 @@ class NewPurposeTest(unittest.TestCase):
             with self.subTest(purpose=k):
                 self.assertIn(f"te_io_pk_{k}_now", GUI)
                 self.assertIn(f"te_io_pick_kind_{k}_tt", GUI)
-                self.assertIn(f"GetTechnology('{tech}')", LOC["te_io_need_tech"])
                 self.assertIn(f"te_io_kind_{k}_t", LOC["te_io_kinds"])
                 self.assertIn(f"te_io_gives_{k}_t", LOC["te_io_page_gives"])
                 self.assertIn(f"te_io_offers_{k}_t", read("localization/english/te_miscellaneous_l_english.yml"))
                 self.assertIn(f"te_io_seat_{k}", block(CUSTOM, "te_io_seat_t"))
                 self.assertIn(f"te_io_word_{k}", block(CUSTOM, "te_io_word_t"))
                 self.assertIn(f"te_io_word_{k}", block(CUSTOM, "te_io_ev_word_t"))
+
+    def test_the_found_button_names_the_chosen_purposes_technology(self):
+        """A line for each technology asked, each the one te_io_tech_for_<k> tests (Jake, 2027-01-02: it listed them all)."""
+        self.assertIn("te_io_btn_tech = yes", block(SGUIS, "te_io_found_sgui"))
+        flat = " ".join(block(TRIGGERS, "te_io_btn_tech").split())
+        asked = [int(k) for k in re.findall(r"te_io_kind_open_for = \{ K = (\d+) \}", block(TRIGGERS, "te_io_kind_open"))]
+        self.assertEqual(sorted(asked), sorted(int(k) for k in re.findall(r"te_io_picks_kind = \{ K = (\d+) \}", flat)))
+        parts = re.split(r"(?=trigger_if = \{ limit = \{ (?:OR = \{ )?te_io_picks_kind)", flat)[1:]
+        pairs = r"var:{} \?= (\d+) \}} (?:te_io_btn_tech_line = \{{ T = (\w+)|custom_tooltip = \{{ text = \w+ (\w+ = yes))"
+        tests = {6: ("te_io_lg_tech", "te_io_lg_k"), 8: ("te_io_jp_tech", "te_io_jp_k")}
+        sources = {6: code("common/scripted_triggers/te_io_league_triggers.txt"),
+                   8: code("common/scripted_triggers/te_io_joint_triggers.txt")}
+        for part in parts:
+            for k in map(int, re.findall(r"te_io_picks_kind = \{ K = (\d+) \}", part)):
+                with self.subTest(purpose=k):
+                    if k in tests:
+                        name, var = tests[k]
+                        told = {(n, t or own) for n, t, own in re.findall(pairs.format(var), part)}
+                        real = " ".join(block(sources[k], name).split())
+                        wants = set(re.findall(rf"var:{var} \??= (\d+) (?:\}} )?(?:has_technology_researched = (\w+)|(?=te_io_jp_begins))", real))
+                        wants = {(n, t or f"te_io_jp_begins_{n} = yes") for n, t in wants}
+                        self.assertTrue(wants)
+                        self.assertEqual(told, wants)
+                    else:
+                        tech = re.search(r"te_io_btn_tech_line = \{ T = (\w+) \}", part).group(1)
+                        self.assertIn(f"has_technology_researched = {tech} ", block(TRIGGERS, f"te_io_tech_for_{k}") + " ")
+        for tech in re.findall(r"te_io_btn_tech_line = \{ T = (\w+) \}", flat):
+            self.assertEqual(LOC[f"te_io_need_tech_{tech}"], f"We have [GetTechnology('{tech}').GetName]")
+        for key, n in (("collider", 5), ("reactor", 6)):
+            self.assertIn(f"te_io_need_tech_{key}", flat)
+            joint = sources[8]
+            techs = re.findall(r"has_technology_researched = (\w+)", block(joint, f"te_io_jp_begins_{n}"))
+            techs += re.findall(r"has_technology_researched = (\w+)", re.search(rf"^te_io_jp_leads_{n} = \{{.*?\}}", joint, re.M | re.S).group(0))
+            self.assertEqual(re.findall(r"GetTechnology\('(\w+)'\)", LOC[f"te_io_need_tech_{key}"]), techs)
 
     def test_the_purposes_read_as_a_list(self):
         """Every mix of purposes, put together as the custom loc does."""
@@ -470,7 +503,7 @@ class StandardsTest(unittest.TestCase):
             self.assertRegex(body, rf"while = \{{\s*count = \d+\s*limit = \{{ has_modifier = {name} \}}\s*remove_modifier = {name}")
 
     def test_a_seat_for_standards_alone_is_free_and_opposes_nobody(self):
-        self.assertNotIn("K = 4", block(VALUES, "te_io_price"))
+        self.assertNotIn("te_io_price_4", block(VALUES, "te_io_price"))
         self.assertNotIn("K = 4", block(TRIGGERS, "te_io_opposes"))
         self.assertIn("te_io_opposes = yes", block(SGUIS, "te_io_row_sgui"))
         self.assertIn("te_io_opposes = yes", block(EFFECTS, "te_io_ai_move"))
@@ -578,6 +611,19 @@ class NamesTest(unittest.TestCase):
                 for body in range(1, 14):
                     for place in range(1, 6):
                         self.assertNotRegex(say(form, body, place), r"[\[$]|  ")
+            self.assertEqual(say(1, 1, 11, k=8), "Suez Canal Council")
+            self.assertEqual(say(2, 6, 13, k=8), "Organization of the Channel Tunnel")
+            self.assertEqual(say(3, 1, 12, k=8), "Panama Canal Works Council")
+            for work in range(1, 7):
+                self.assertIn(LOC[f"te_io_jp_c_{work}"], say(1, 1, 10 + work, k=8))
+                self.assertIn(LOC[f"te_io_jp_c_{work}"], say(2, 1, 10 + work, k=8))
+
+    def test_a_joint_project_is_named_for_its_work_and_never_for_its_states(self):
+        self.assertRegex(block(EFFECTS, "te_io_name_parts"),
+                         r"te_io_is_joint = yes \}\s+set_variable = \{\s+name = te_io_nl\s+value = \{\s+value = var:te_io_jp\s+add = 10")
+        picked = block(EFFECTS, "te_io_name_picked")
+        self.assertIn("NOT = { var:te_io_qp = 6 }", picked)
+        self.assertRegex(picked, r"var:te_io_nl > 10\s+var:te_io_np = 4\s+\}\s+set_variable = \{ name = te_io_np value = 1 \}")
 
     def test_a_notice_is_told_every_part(self):
         told = set(re.findall(r"te_io_ev_copy = \{ N = (\w+) \}", block(EFFECTS, "te_io_ev_set")))
@@ -610,7 +656,7 @@ class NamesTest(unittest.TestCase):
                                           r"\.AddScope\( 'op', MakeScopeValue\( '\(CFixedPoint\)(\d+)' \) \)\.AddScope\( 'te_io_o', "
                                           r"ScriptContainer\.MakeScope \)\.End \)", GUI)}
         ops -= {20}  # te_io_auto_sgui's As Elsewhere
-        self.assertEqual(ops, {10, *range(11, 15), *range(21, 34), *range(41, 46), *(50 + code for code in emblems(GUI[GUI.index("type te_io_name_button ="):], "down"))})
+        self.assertEqual(ops, {10, *range(11, 15), *range(21, 34), *range(41, 47), *(50 + code for code in emblems(GUI[GUI.index("type te_io_name_button ="):], "down"))})
 
     def test_every_emblem_is_drawn_offered_named_and_counted(self):
         """The same codes and art on the page, in the picker, in the texts and in te_io_em_room."""
@@ -624,6 +670,14 @@ class NamesTest(unittest.TestCase):
             group = sorted(code for code in own if code // 100 * 100 == base)
             self.assertEqual(group, list(range(base + 1, base + 1 + rooms.get(base, 12))))
             self.assertEqual(len({own[code].rsplit("/", 1)[1].split("_")[0] for code in group}), 1)
+
+    def test_an_organization_for_several_purposes_has_the_emblems_of_each(self):
+        """The page shows them, and the pick stands (te_io_em_offered). Purpose 1 is always the first where it is one."""
+        offered = (ROOT / "common/scripted_triggers/te_io_emblem_triggers.txt").read_text(encoding="utf-8-sig")
+        picker = GUI[GUI.index("### The emblems of each purpose"):]
+        for k in (2, 3, 4):
+            self.assertIn(f"te_io_em_also = {{ K = {k} LOW = {k}00 HIGH = {k + 1}00 }}", offered)
+            self.assertIn(f"'(CFixedPoint){k}' ), ScriptContainer.HasVariable('te_io_k_{k}') )]", picker)
 
     def test_whatever_sets_an_emblem_sets_one_that_is_drawn(self):
         drawn = emblems(GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")], "visible")
@@ -647,7 +701,7 @@ class NamesTest(unittest.TestCase):
 
 
 class RulesTest(unittest.TestCase):
-    """The sixteen rules of an organization, te_io_u_1 to te_io_u_16."""
+    """The eighteen rules of an organization, te_io_u_1 to te_io_u_18."""
 
     def test_every_option_is_named_and_told(self):
         for n, count in RULES.items():
@@ -813,6 +867,25 @@ class StrengthTest(unittest.TestCase):
                 self.assertEqual(int(said.group(2)) * (1 if said.group(1) == "Adds" else -1) if said else 0, STRENGTH.get((n, i), 0), (n, i))
         gain = block(EFFECTS, "te_io_rule_gain")
         self.assertEqual({int(n) for n in re.findall(r"N = (\d+)", gain)}, {n for n, _ in STRENGTH} | {16})  # 16 says whether 15 pays for it
+
+    def test_past_two_hundred_each_rule_adds_less(self):
+        """No cutoff (the owner, 2027-01-02): the sum counts in full to 200%, then by less and less."""
+        bodies = [" ".join(block(VALUES, name).split()) for name in ("te_io_strength", "te_io_strength_next")]
+        self.assertEqual(bodies[1].replace("te_io_strength_next_raw", "te_io_strength_raw"), bodies[0])  # a motion's gain by the same curve
+        self.assertNotIn("max", bodies[0])
+        low, knee, top, over, add = map(float, re.search(
+            r"min = ([\d.]+) if = \{ limit = \{ te_io_strength_raw > ([\d.]+) \} value = ([\d.]+) subtract = \{ value = ([\d.]+) "
+            r"divide = \{ value = te_io_strength_raw add = ([\d.]+) \}", bodies[0]).groups())
+
+        def strength(total):
+            return round(100 * (top - over / (total / 100 + add))) if total > 100 * knee else max(total, 100 * low)
+
+        self.assertEqual([strength(x) for x in (0, 50, 100, 200, 250, 300, 350, 550)], [50, 50, 100, 200, 243, 275, 300, 362])
+        steps = [strength(x + 25) - strength(x) for x in range(200, 550, 25)]
+        self.assertEqual(steps, sorted(steps, reverse=True))
+        self.assertGreater(steps[-1], 0)
+        self.assertIn("te_io_show_strength", LOC["te_io_fact_strength_v"])
+        self.assertIn('text = "te_io_draft_strength"', GUI)
 
     def test_the_usual_rules_are_a_hundred(self):
         usual = {int(n): int(d) for n, d in re.findall(r"N = (\d+) D = (\d)", block(EFFECTS, "te_io_rules_usual"))}
@@ -1300,6 +1373,35 @@ class JointEmbargoTest(unittest.TestCase):
         self.assertGreaterEqual(60 - 0.3 * 50 - 30, number(VALUES, "te_io_lean_at"))
 
 
+class PutOutTest(unittest.TestCase):
+    """An open door stays shut for ten years to whom it put out (the owner, 2027-01-02)."""
+
+    def test_an_open_door_asks_whether_it_was_put_out(self):
+        walks = " ".join(block(TRIGGERS, "te_io_walks_in").split())
+        self.assertIn("scope:te_io_o.var:te_io_u_1 = 1 scope:te_io_subj = { te_io_fits = yes te_io_put_out = no }", walks)
+        self.assertEqual(walks.count("te_io_put_out"), 1)  # the founder's own guest comes in all the same
+
+    def test_every_seat_taken_away_is_marked_and_none_given_up(self):
+        self.assertIn("te_io_put_out_mark = yes", block(EFFECTS, "te_io_part"))
+        for name in ("te_io_leave", "te_io_seat_empty"):
+            self.assertNotIn("te_io_put_out_mark", block(EFFECTS, name))
+        self.assertIn("te_io_part = yes", block(EFFECTS, "te_io_motion_close"))
+        self.assertIn("te_io_part = yes", block(EFFECTS, "te_io_attacked_fellow"))
+        self.assertIn("te_io_part = yes", block(EFFECTS, "te_io_turned_month"))
+
+    def test_the_mark_lasts_ten_years_and_a_seat_ends_it(self):
+        mark = block(EFFECTS, "te_io_put_out_mark")
+        self.assertIn("name = te_io_po target = scope:te_io_c days = 3650", mark)
+        self.assertLess(mark.index("te_io_put_out_forget"), mark.index("days = 3650"))
+        self.assertIn("te_io_put_out_forget = yes", block(EFFECTS, "te_io_join"))
+
+    def test_a_revolutions_winner_is_kept_out_too(self):
+        # Not te_io_heir: that adds the winner with no end date.
+        body = block(EFFECTS, "te_io_repair_after_civil_war")
+        self.assertIn("te_io_put_out_mark = yes", body)
+        self.assertNotIn("L = te_io_po", body)
+
+
 class PromisedVotesTest(unittest.TestCase):
     """Support for Entry and Ask for a Vote (the owner, 2026-12-28)."""
     ARTICLE = code("common/treaty_articles/130_support_for_entry.txt")
@@ -1425,6 +1527,19 @@ class FoundingTest(unittest.TestCase):
         self.assertEqual(dear, ["1", "2", "3"])
         self.assertEqual(re.findall(r"var:te_io_pk = (\d+)", ai), dear)
 
+    def test_the_page_names_every_part_of_the_seats_price(self):
+        """Jake, 2027-01-02: 220 looked arbitrary. A part added to te_io_price needs its line."""
+        price, show = block(VALUES, "te_io_price"), block(EFFECTS, "te_io_price_show")
+        parts = re.findall(r"te_io_price_\w+", price)
+        self.assertEqual(parts, [f"te_io_price_{p}" for p in ("1", "2", "3", "9", "subjects", "rank")])
+        self.assertIn("te_io_crowding", block(VALUES, "te_io_price_others"))
+        for part in (*parts, "te_io_price_others"):
+            var = re.search(rf"name = te_io_pp_(\w) value = scope:te_io_pl\.{part} ", show).group(1)
+            self.assertIn(f"GetCustom('te_io_price_{var}_t')", LOC["te_io_draft_cost_seat_tt"])
+            for key in re.findall(r"te_io_price_line_\w+", block(CUSTOM, f"te_io_price_{var}_t")):
+                self.assertIn(key, LOC)
+        self.assertIn("'te_io_draft_cost_seat_tt'", GUI)
+
     def test_only_a_founding_in_play_is_charged(self):
         """A start's organizations open through te_io_activate, which charges nobody."""
         self.assertNotIn("te_io_found_charge", block(EFFECTS, "te_io_activate"))
@@ -1444,11 +1559,42 @@ class FoundingTest(unittest.TestCase):
         for name in ("te_io_found_sgui", "te_io_pick_sgui"):
             self.assertIn("clear_variable_list = te_io_dx", block(SGUIS, name), name)
 
+    def test_invite_all_and_none(self):
+        """Jake, 2027-01-02. None writes down every country: were it the willing alone, those put off by them would say yes instead."""
+        self.assertEqual(set(re.findall(r"AddScope\( 'te_io_all', MakeScopeValue\( '\(CFixedPoint\)(\d)'", GUI)), {"1", "2"})
+        press = " ".join(block(SGUIS, "te_io_invite_all_sgui").split("effect =")[1].split())
+        self.assertRegex(press, r"clear_variable_list = te_io_dx .*limit = \{ scope:te_io_all = 2 \} every_country = \{ limit = \{ is_player = no \} .*te_io_draft_show = yes")
+
     def test_nobody_sits_down_where_it_would_want_out(self):
         """Others may have joined the draft since it was asked, and an AI member leaves below 0."""
         text = code("common/scripted_effects/te_io_effects.txt")
         self.assertRegex(block(text, "te_io_activate"), r"te_io_stance >= 0\s*\}\s*te_io_join = yes")
         self.assertRegex(block(text, "te_io_org_month"), r"te_io_stance < 0")
+
+    def test_a_seat_is_unpaid_only_after_three_months_below_zero(self):
+        """Germany left NATO in a 2026 game, most likely over one month's shortage."""
+        flat = {n: " ".join(t.split()) for n, t in {
+            "long": block(TRIGGERS, "te_io_dry_long"), "why": block(VALUES, "te_io_why_influence"),
+            "count": block(EFFECTS, "te_io_dry_count"), "month": block(EFFECTS, "te_io_month"),
+            "org": block(EFFECTS, "te_io_org_month")}.items()}
+        self.assertEqual(flat["long"], "influence < 0 has_variable = te_io_dry var:te_io_dry >= 3")
+        self.assertIn("te_io_is_member = yes te_io_dry_long = yes } add = -100", flat["why"])
+        self.assertNotIn("influence < 0", flat["why"])
+        self.assertIn("te_io_held = no te_io_dry_long = yes } save_scope_as = te_io_c", flat["org"])
+        self.assertNotIn("influence < 0", flat["org"])
+        # Once a month, before any organization looks; a month at 0 or above, or without a seat, starts it over.
+        self.assertEqual(EFFECTS.count("te_io_dry_count = yes"), 1)
+        self.assertLess(flat["month"].index("te_io_dry_count = yes"), flat["month"].index("te_io_org_month = yes"))
+        self.assertTrue(flat["count"].endswith("else = { te_io_var_forget = { N = te_io_dry } }"))
+        self.assertIn("te_io_var_forget = { N = te_io_dry }", block(EFFECTS, "te_io_teardown"))
+
+    def test_who_leaves_is_logged_with_its_influence_and_stance(self):
+        month = block(code("common/scripted_effects/te_io_effects.txt"), "te_io_org_month")
+        lines = re.findall(r'debug_log = "(TE_ORGANIZATIONS left\w* [^"]*)"', month)
+        self.assertEqual(len(lines), 2)
+        for line in lines:
+            self.assertIn("influence=[THIS.Var('te_io_li').GetValue|0] stance=[THIS.Var('te_io_lt').GetValue|0]", line)
+        self.assertLess(month.index("name = te_io_lt"), month.index("TE_ORGANIZATIONS left"))
 
 
 class KnownNamesTest(unittest.TestCase):
@@ -1516,7 +1662,7 @@ class StartDateOrganizationsTest(unittest.TestCase):
 
     def test_a_price_of_its_own_is_the_same_for_all(self):
         price = " ".join(block(VALUES, "te_io_price").split())
-        self.assertTrue(price.endswith("multiply = 2 } multiply = te_io_crowding round = yes if = { limit = { scope:te_io_o = { has_variable = te_io_sp } } "
+        self.assertTrue(price.endswith("multiply = te_io_price_rank multiply = te_io_crowding round = yes if = { limit = { scope:te_io_o = { has_variable = te_io_sp } } "
                                        "value = scope:te_io_o.var:te_io_sp }"), price)
 
     def test_readiness_comes_before_the_limits(self):

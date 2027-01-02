@@ -1,6 +1,7 @@
 """The 2026 start's leanings of the American states: the table holds together, and the interest groups' pull is the main mod's with
 one term more. No game install needed."""
 
+import tempfile
 import unittest
 
 import conftest  # noqa: F401  (stands in for the game's paths)
@@ -44,6 +45,15 @@ class ModernStartLeanings(unittest.TestCase):
         self.assertAlmostEqual(0.6, self.tool.democratic(pops, left), places=3)
         led = [(500, 500, 1000, 1000, 0, 1500, 1000, 6000)]     # the same people, had the table's leaning of 2 pulled them
         self.assertAlmostEqual(left, self.tool.fitted(row, [{"UTAH": led}], leanings=True), places=2)
+
+    def test_service_workers_are_left_out_of_a_save(self):
+        head = 'pops={\n1={\n\tlocation=7\n'
+        tail = '}\ncountry_manager={\n3={\n\tdefinition="USA"\n}\nstates={\n7={\n\tcountry=3\n\tregion="STATE_UTAH"\n}\n'
+        for line in ("{ 5=20 7=30 }", "{ 5=20 7=30 8=4 }"):
+            with tempfile.NamedTemporaryFile("w", suffix=".v3") as save:
+                save.write(f"{head}\tinterest_group_support_array={line}\n{tail}")
+                save.flush()
+                self.assertEqual({"UTAH": [(0, 0, 0, 0, 0, 20, 0, 30)]}, self.tool.support(save.name), line)
 
     def test_history_sets_the_leanings(self):
         self.assertIn("te_modern_start_us_leanings = yes", read("common/history/extra_history.txt"))

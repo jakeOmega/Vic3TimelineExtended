@@ -38,6 +38,8 @@ GUI = (ROOT / "gui/te_organizations.gui").read_text(encoding="utf-8-sig")
 LOC = {}
 for name in ("te_miscellaneous", "te_events", "te_modifiers", "te_notifications"):
     LOC.update(re.findall(r'^ ([\w.]+):\d* "(.*)"$', (ROOT / f"localization/english/{name}_l_english.yml").read_text(encoding="utf-8-sig"), re.M))
+CONCEPT = re.search(r' concept_te_free_enterprise_points_desc:\d* "(.*)"',
+                    (ROOT / "localization/english/te_concepts_l_english.yml").read_text(encoding="utf-8-sig")).group(1)
 
 CAUSES = (1, 2, 3, 4, 6, 7, 8, 9, 10)
 RIVAL = {1: 2, 2: 1, 3: 4, 4: 3, 6: 7, 7: 6}
@@ -105,14 +107,15 @@ class CauseTest(unittest.TestCase):
     def test_the_words_give_the_real_points(self):
         need = re.search(r"te_io_fe_need = (\d+)", VALUES).group(1)
         for key in ("te_io_lg_c_7_tt", "te_io_lg_laws_7", "te_io_need_fe"):
-            self.assertIn(f"{need} points or more", LOC[key])
-        two, one = LOC["te_io_fe_list"].split("1 each for")
-        points = dict.fromkeys(re.findall(r"'law_(\w+)'", two), 2) | dict.fromkeys(re.findall(r"'law_(\w+)'", one.split(". A country")[0]), 1)
+            self.assertIn(f"{need} [concept_te_free_enterprise_points] or more", LOC[key])
+        words, none = CONCEPT.split("A country has no points at all")
+        self.assertIn(f"needs {need} to join", words)
+        points = {law: int(n) for line, n in re.findall(r"• (.*?): (\d)", words) for law in re.findall(r"'law_(\w+)'", line)}
         script = {}
         for laws_in, add in re.findall(r"limit = \{((?:(?!limit).)*?)\} add = (\d)", flat(block(VALUES, "te_io_fe_points")).split("= no }", 1)[1]):
             script.update(dict.fromkeys(re.findall(r"law_type:law_(\w+)", laws_in), int(add)))
         self.assertEqual(points, script)
-        self.assertEqual(set(re.findall(r"'law_(\w+)'", one.split(". A country")[1])), laws(6))
+        self.assertEqual(set(re.findall(r"'law_(\w+)'", none)), laws(6))
 
     def test_a_league_for_one_faith_counts_its_countries_alone(self):
         for value in ("te_io_lg_people_all", "te_io_lg_wealth_all"):
@@ -145,6 +148,13 @@ class SeatTest(unittest.TestCase):
                 self.assertIn(f"te_io_mod_{part}", LOC)
                 self.assertIn(f"te_io_apply = {{ N = {part} }}", put if part in seats else feel)
                 self.assertIn(f"set_variable = {{ name = te_io_v_{part} value = 0 }}", zero if part in seats else feel)
+
+    def test_a_campaigns_target_is_looked_at_until_every_campaign_is_over(self):
+        """The country's monthly look stops with te_io_v_seat: causes 6 to 10 were missing from the list until 2027-01-02."""
+        causes = set(re.findall(r"set_variable = \{ name = te_io_v_xlg(\d+) value = 0 \}", EFFECTS))
+        self.assertEqual(causes, {str(n) for n in range(1, 11)})
+        held = re.search(r"var:te_io_v_seat <= 0((?:\s+var:\w+ <= 0)+)\s*\}\s*remove_variable = te_io_v_seat", IO_EFFECTS).group(1)
+        self.assertEqual(set(re.findall(r"te_io_v_xlg(\d+)", held)), causes)
 
     def test_the_windows_figures_are_the_modifiers(self):
         shown = {name: float(re.search(r"multiply = ([\d.]+)(?: \})?$", flat(block(VALUES, f"te_io_show_{name}"))).group(1))

@@ -1003,7 +1003,7 @@ and are set anew each month. What dues do depends on what the members chose:
 The founding page suggests a name. To build your own, pick a form (the buttons
 show the name each gives), a body such as Union or League, and a place: your
 country, capital, region, culture or the world. Then pick an emblem: the
-page offers those of the organization's purpose and of the parts of the
+page offers those of the organization's purposes and of the parts of the
 world, and suggests one that no other organization has.
 
 ### Votes in an organization
@@ -1042,6 +1042,9 @@ that voted its way, 5 worse with the rest. Expelling a member costs more: whoeve
 proposes it loses 25 relations with that member at once, even if the motion
 fails, and each other member that votes for it loses 10. A vote that the rules
 call for has no proposer.
+
+A country that loses its seat against its will can't use an open door for ten
+years. It can still apply, but needs more votes for than against.
 
 You can also buy votes. Ask for a Vote, in a fellow member's diplomatic actions
 or on its row of the page, has it vote your way at once, and you owe it an
@@ -1250,6 +1253,26 @@ pay more and you have up to 150%. A country that joins later gets nothing.
 The host keeps the building, but the members have their rewards only while it is
 a member. A host that walks out loses 50 relations with each of them and gains
 10 infamy.
+
+**A canal's owner** is asked to join on terms that are among the founding rules,
+and until it joins, the members can vote to offer it more. You can build on a
+rival's land if the offer is good enough, and if the land is yours you are asked
+whoever founds the project.
+
+| Canal Owner Gets | What it means |
+|---|---|
+| Nothing Extra | It pays its share and is rewarded like any member |
+| Land as Its Share (default) | It pays nothing and has the full reward; the others pay the whole bill |
+| Payment on Top | As above, and the others pay it 15% of the bill during the building |
+| Rent on Top | As above, and the others pay it 2% of the bill a year once the canal is open |
+
+The second rule, Canal Tolls, lets the owner charge what it likes, lets members
+pass free (the default), or frees everybody. Members pass free through every
+strait the owner controls, the canal among them. Where nobody pays, the owner
+can have no Naval Fortification beside the canal once it opens, and loses any
+that stands there, so it can neither charge tolls nor close it. An AI owner weighs both against its relations with
+the members: on the default terms it joins at about +10, with a payment or rent
+at about -30. Once it is a member, only the owner can ask to change either rule.
 
 **The collider and the reactor can begin early**, once you have every technology
 that leads to theirs: Fiber Optics and Computer Networks for the collider,

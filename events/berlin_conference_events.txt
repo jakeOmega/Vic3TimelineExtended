@@ -3,6 +3,7 @@
 # ============================================================================
 # 1 a player is asked to host, 2 the delegations meet, 3 a month to the signing,
 # 4 the act, 5 a player is asked to be the neutral, 6 it failed, 7 the week-on check,
+# 8 a player's African state is offered protection, 9 a state refused a player's offer,
 # 90 from the console: calls the conference today, ripe or not, with te_bc_on set.
 # te_bc_click is the click-only marker (te_congress_sguis.txt).
 # .2, .4 and .6 report what te_bc_convene, te_bc_enact and te_bc_fail have done: their
@@ -255,6 +256,91 @@ berlin_conference.7 = {
 	immediate = {
 		te_bc_check_passed = { WHICH = young }
 		te_bc_check_passed = { WHICH = old }
+	}
+}
+
+# scope:te_bc_po the power that offers, scope:te_bc_ps us.
+berlin_conference.8 = {
+	type = country_event
+	placement = root
+
+	title = berlin_conference.8.t
+	desc = berlin_conference.8.d
+	flavor = berlin_conference.8.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 2
+
+	option = {
+		name = berlin_conference.8.a
+		trigger = { te_bc_pr_is_offered = yes }
+		ai_chance = { base = 1 }
+		custom_tooltip = berlin_conference.8.a.tt
+		hidden_effect = {
+			set_variable = te_bc_click
+			if = {
+				limit = { has_variable = te_bc_click }
+				te_bc_pr_accept = yes
+			}
+			remove_variable = te_bc_click
+		}
+	}
+	option = {
+		name = berlin_conference.8.b
+		default_option = yes
+		trigger = { te_bc_pr_is_offered = yes }
+		ai_chance = { base = 1 }
+		custom_tooltip = berlin_conference.8.b.tt
+		hidden_effect = {
+			set_variable = te_bc_click
+			if = {
+				limit = { has_variable = te_bc_click }
+				te_bc_pr_refuse = yes
+			}
+			remove_variable = te_bc_click
+		}
+	}
+	option = { # REVIEWED 2027-01-02 (no_effect_option): only shown once the offer is gone
+		name = berlin_conference.8.c
+		trigger = { te_bc_pr_is_offered = no }
+	}
+}
+
+# scope:te_bc_ps the state that refused us.
+berlin_conference.9 = {
+	type = country_event
+	placement = root
+
+	title = berlin_conference.9.t
+	desc = berlin_conference.9.d
+	flavor = berlin_conference.9.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 2
+
+	option = {
+		name = berlin_conference.9.a
+		trigger = { te_bc_pr_can_press = yes }
+		ai_chance = { base = 1 }
+		custom_tooltip = berlin_conference.9.a.tt
+		hidden_effect = {
+			set_variable = te_bc_click
+			if = {
+				limit = { has_variable = te_bc_click }
+				te_bc_pr_press = yes
+			}
+			remove_variable = te_bc_click
+		}
+	}
+	option = { # REVIEWED 2027-01-02 (no_effect_option): backing down; the window still offers both later
+		name = berlin_conference.9.b
+		default_option = yes
+		ai_chance = { base = 1 }
+		custom_tooltip = berlin_conference.9.b.tt
 	}
 }
 

@@ -26,7 +26,8 @@ WEIGHTS = "common/interest_groups/zz_te_ig_attraction.txt"      # the main mod's
 EFFECTS = "common/scripted_effects/te_modern_start_leanings_table.txt"
 VARIABLE = "te_modern_start_leaning"
 LIMIT = 6               # No leaning is stronger, or weaker than one part in this
-# A save lists a pop's support by the groups' numbers, which follow the alphabet
+# A save lists a pop's support by the groups' numbers, their `index` in common/interest_groups, which for these eight is the
+# alphabet. The main mod's Service Workers are number 8 (seen in a save of March 2027), so support() leaves them out
 GROUPS = ("ig_armed_forces", "ig_devout", "ig_industrialists", "ig_intelligentsia", "ig_landowners", "ig_petty_bourgeoisie",
           "ig_rural_folk", "ig_trade_unions")
 DEMOCRATS = (3, 7)      # Their groups in data/parties.csv

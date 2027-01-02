@@ -7,11 +7,20 @@ CHARACTERS = {
 	c:CHI ?= {
 		create_character = { template = te_modern_start_CHI_jinping_xi }
 		create_character = { template = te_modern_start_CHI_qiang_li }
+		create_character = { template = te_modern_start_CHI_yunlong_gao }
+		create_character = { template = te_modern_start_CHI_mingjin_hao }
+		create_character = { template = te_modern_start_CHI_yuyan_wang }
+		create_character = { template = te_modern_start_CHI_yanjue }
 	}
 	c:JAP ?= {
 		create_character = { template = te_modern_start_JAP_naruhito_emperor }
 		create_character = { template = te_modern_start_JAP_sanae_takaichi }
 		create_character = { template = te_modern_start_JAP_fumihito_crown_prince }
+		create_character = { template = te_modern_start_JAP_yoshihiko_noda }
+		create_character = { template = te_modern_start_JAP_tetsuo_saito }
+		create_character = { template = te_modern_start_JAP_tomoko_yoshino }
+		create_character = { template = te_modern_start_JAP_yoshinobu_tsutsui }
+		create_character = { template = te_modern_start_JAP_toru_yamano }
 	}
 	c:LAO ?= {
 		create_character = { template = te_modern_start_LAO_thongloun_sisoulith }
@@ -33,11 +42,19 @@ CHARACTERS = {
 	c:SKO ?= {
 		create_character = { template = te_modern_start_SKO_jae_myung_lee }
 		create_character = { template = te_modern_start_SKO_min_seok_kim }
+		create_character = { template = te_modern_start_SKO_dong_hyuk_jang }
+		create_character = { template = te_modern_start_SKO_dong_myeong_kim }
+		create_character = { template = te_modern_start_SKO_jin_ryu }
+		create_character = { template = te_modern_start_SKO_ho_dong_kang }
+		create_character = { template = te_modern_start_SKO_jinwoo }
 	}
 	c:TWN ?= {
 		create_character = { template = te_modern_start_TWN_ching_te_lai }
 		create_character = { template = te_modern_start_TWN_jung_tai_cho }
 		create_character = { template = te_modern_start_TWN_chia_shu_mei }
+		create_character = { template = te_modern_start_TWN_bi_khim_hsiao }
+		create_character = { template = te_modern_start_TWN_li_wun_cheng }
+		create_character = { template = te_modern_start_TWN_chun_jung_pan }
 	}
 	c:VNM ?= {
 		create_character = { template = te_modern_start_VNM_lam_to }

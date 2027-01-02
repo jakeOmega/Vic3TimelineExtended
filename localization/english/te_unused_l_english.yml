@@ -374,6 +374,7 @@
  government_service_need:0 "Government Service Need: [State.MakeScope.ScriptValue('government_service_net')|D+=] ([State.MakeScope.ScriptValue('government_service_have')]/[State.MakeScope.ScriptValue('government_service_need')|0])"
  green_jobs_interest:0 "Green jobs and worker safety"
  humanitarian_interest:0 "Humanitarian interest"
+ ig_te_service_workers_only_icon:0 "@te_service_workers!"
  imperialist_ideology:0 "Imperialist ideology"
  iw_cancel_comms_disruption_button:0 "Cancel Comms Disruption"
  iw_cancel_comms_disruption_button_desc:0 "Terminate the communications disruption operation. This will also happen automatically when peace is signed."

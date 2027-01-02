@@ -72,6 +72,21 @@ named these files.
 - **A play against a puppet names the overlord as its target** (Prussia's on Luxembourg: the Netherlands).
 - The wishes: Sardinia toward France -20, France -120, Persia toward Russia -61, Russia -53.
 
+## The game from 1836 to 1890 (2027-01-02)
+
+Main cf91e975 with the switch on. `cfl_controller_read` OK in January 1837, and nothing of the system's read BROKEN.
+
+- **1836 to 1860, the old wish, no log line: no armistice.** Five wars between two countries lasted over two years, by the yearly saves. Who held what in them wasn't read.
+- **1860 to July 1878, the old wish with `TE_CFL wish`: none in 30 wars.** Most were over within a year and one-sided, and in most neither side held a state
+  of the other outside its capital (`block=` with 2 in it). Persia and Bukhara, and Peru and Bolivia, both wished for an end and had no land to draw a line
+  through. Turkey, a third occupied, wished for one in 1874, and Greece, winning, didn't. In no war did the wish alone stop an armistice that should have come.
+- **July 1878 to 1890, the wish as it is now: one.** Britain and the Ottomans signed on February 12, 1888, a year into the war; the Ottomans kept Nejd and Hail. At the
+  old figures both would have stood at about -5 and waited another year (worked out, not seen). `cfl_land_moved` OK, 22 countries beside them and none with a say, and the line
+  still stood in January 1890, its Tension at 49.
+- France and Britain (1879) and Jaipur and the Mughals (1885 to 1887) stood still for two years or more with nobody holding anything. An
+  armistice has nothing to offer there: such a war is vanilla's to end.
+- One armistice in under twelve years is too few to tune by. The figures stay.
+
 ## Questions for the next game
 
 1. **Does an AI offer now, and how often?** Offers, answers and lines in each decade from 1836. The aim is under "What the AI does" below.
@@ -96,7 +111,7 @@ named these files.
    question comes to us. Refuse once: the war goes on. In another game, leave the war while it is open: the question goes, and the
    armistice is signed within three days.
 8. **What the AI does.** In an unattended run, count armistices each decade. A few in a century of long wars is the aim. None in
-   fifty years, or one in every war, means `te_cfl_w_base` needs tuning. If allies refuse nearly every one, it is
+   fifty years, or one in every war, means `te_cfl_w_base` needs tuning: `TE_CFL wish` lines show by how much, and `block=` what else stood in the way. If allies refuse nearly every one, it is
    `te_cfl_w_ally`. Then count extended truces, pretexts and recognitions.
 9. **The switch, turned off mid-game**: both entries, the bar and both modifiers are gone within a month.
 10. **Breaking a line, with International Organizations on.** The other side has fellow members in an organization for defense that

@@ -3,6 +3,9 @@ CHARACTERS = {
 	c:ARG ?= {
 		create_character = { template = te_modern_start_ARG_javier_milei }
 		create_character = { template = te_modern_start_ARG_marcelo_dalle_nogare }
+		create_character = { template = te_modern_start_ARG_victoria_villarruel }
+		create_character = { template = te_modern_start_ARG_jorge_sola }
+		create_character = { template = te_modern_start_ARG_andrea_sarnari }
 	}
 	c:ATG ?= {
 		create_character = { template = te_modern_start_ATG_sir_rodney_williams }
@@ -30,10 +33,21 @@ CHARACTERS = {
 	c:BRZ ?= {
 		create_character = { template = te_modern_start_BRZ_luiz_inacio_lula_da_silva }
 		create_character = { template = te_modern_start_BRZ_renato_freire }
+		create_character = { template = te_modern_start_BRZ_geraldo_alckmin }
+		create_character = { template = te_modern_start_BRZ_valdemar_costa_neto }
+		create_character = { template = te_modern_start_BRZ_baleia_rossi }
+		create_character = { template = te_modern_start_BRZ_marcos_pereira }
+		create_character = { template = te_modern_start_BRZ_vania_marques_pinto }
+		create_character = { template = te_modern_start_BRZ_joao_martins_da_silva }
 	}
 	c:CAN ?= {
 		create_character = { template = te_modern_start_CAN_mary_simon }
 		create_character = { template = te_modern_start_CAN_mark_carney }
+		create_character = { template = te_modern_start_CAN_pierre_poilievre }
+		create_character = { template = te_modern_start_CAN_bea_bruske }
+		create_character = { template = te_modern_start_CAN_candace_laing }
+		create_character = { template = te_modern_start_CAN_keith_currie }
+		create_character = { template = te_modern_start_CAN_pierre_goudreault }
 	}
 	c:CHL ?= {
 		create_character = { template = te_modern_start_CHL_gabriel_boric }
@@ -94,6 +108,9 @@ CHARACTERS = {
 	}
 	c:MEX ?= {
 		create_character = { template = te_modern_start_MEX_claudia_sheinbaum }
+		create_character = { template = te_modern_start_MEX_jorge_romero_herrera }
+		create_character = { template = te_modern_start_MEX_jose_medina_mora }
+		create_character = { template = te_modern_start_MEX_jose_seade }
 	}
 	c:NIC ?= {
 		create_character = { template = te_modern_start_NIC_daniel_ortega }
@@ -123,6 +140,12 @@ CHARACTERS = {
 	}
 	c:USA ?= {
 		create_character = { template = te_modern_start_USA_donald_trump }
+		create_character = { template = te_modern_start_USA_jd_vance }
+		create_character = { template = te_modern_start_USA_hakeem_jeffries }
+		create_character = { template = te_modern_start_USA_liz_shuler }
+		create_character = { template = te_modern_start_USA_suzanne_clark }
+		create_character = { template = te_modern_start_USA_zippy_duvall }
+		create_character = { template = te_modern_start_USA_paul_coakley }
 	}
 	c:VCT ?= {
 		create_character = { template = te_modern_start_VCT_dame_susan_dougan }

@@ -205,11 +205,11 @@ te_nz_ai_chance = {
 		multiply = 0.5
 	}
 }
-# Over the five years, about 23% at a pressure of 50, 41% at 60, 67% at 80.
+# Over the five years, about 41% at a pressure of 50, 67% at 60, 83% from 70. Half that until 2027-01-02: of 25 countries with an
+# occasion in a game from 1860 to 1890, two or three gave notice for it.
 te_nz_ai_upheaval = {
 	value = var:te_nz_pressure
 	subtract = 40
-	divide = 2
 	min = 0
 	max = 30
 }

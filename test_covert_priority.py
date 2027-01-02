@@ -168,8 +168,20 @@ class ScaledApplicationTests(unittest.TestCase):
             self.assertNotIn(retired, _text(ROOT / "common/diplomatic_actions/covert_operations.txt"))
         block = _top_level_block(_text(ROOT / "common/static_modifiers/extra_modifiers.txt"),
                                  "covert_destabilization_resist = {")
-        self.assertIn("political_movement_radicalism_add = 0.20", block)
-        self.assertIn("political_movement_pop_attraction_mult = 0.20", block)
+        self.assertIn("political_movement_radicalism_add = 0.05", block)
+        self.assertIn("political_movement_pop_attraction_mult = 0.05", block)
+
+    def test_destabilization_alone_cannot_bring_a_civil_war(self):
+        # Activism 1.0 starts a civil war and 0.75 begins the build-up. The
+        # strongest operation (x4) may add a fifth of the way (owner, 2027-01-02).
+        block = _top_level_block(_text(ROOT / "common/static_modifiers/extra_modifiers.txt"),
+                                 "covert_destabilization_resist = {")
+        base = float(re.search(r"political_movement_radicalism_add = ([\d.]+)", block).group(1))
+        values = _text(ROOT / "common/script_values/covert_warfare_script_values.txt")
+        mult = 1.0
+        for name in ("covert_op_phase_full_mult", "covert_op_priority_3_effect_mult"):
+            mult *= float(re.search(r"(?m)^%s = ([\d.]+)" % name, values).group(1))
+        self.assertLessEqual(base * mult, 0.2 + 1e-9)
 
     def test_ideological_pressure_scales_with_priority(self):
         block = _top_level_block(_text(EFFECTS), "covert_ops_apply_all_phase_effects = {")

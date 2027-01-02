@@ -1023,7 +1023,7 @@ te_io_pick_sgui = {
 }
 
 # The founding page's name and emblem. op: 10 the name that fits by itself, 11 to 14 a
-# pattern, 21 to 33 the body, 41 to 45 the place, 51 to 66 the emblem. te_io_o is the draft,
+# pattern, 21 to 33 the body, 41 to 46 the place (46 a joint project's work), 51 to 66 the emblem. te_io_o is the draft,
 # told without being drawn up again.
 te_io_name_sgui = {
 	scope = country
@@ -1149,6 +1149,18 @@ te_io_rule_sgui = {
 				te_io_share_more_open = yes
 			}
 		}
+		# A canal's owner agreed to its terms: while it has its seat, only it may ask for others.
+		trigger_else_if = {
+			limit = {
+				scope:op >= 171
+				NOT = { var:te_io_dr ?= scope:te_io_o }
+				scope:te_io_o = { te_io_jp_hosted = yes }
+			}
+			custom_tooltip = {
+				text = te_io_jp_need_owner
+				te_io_jp_holds = yes
+			}
+		}
 	}
 
 	effect = {
@@ -1238,6 +1250,59 @@ te_io_invite_sgui = {
 	}
 }
 
+# Every country at once: te_io_all 1 asks all the willing, 2 leaves all out. te_io_o is the draft. Leaving all out
+# writes down every country, not the willing alone: with those gone, others would say yes in their place.
+te_io_invite_all_sgui = {
+	scope = country
+	saved_scopes = { te_io_all te_io_o }
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:te_io_all
+		exists = scope:te_io_o
+		trigger_if = {
+			limit = { scope:te_io_all = 1 }
+			custom_tooltip = {
+				text = te_io_need_left_out
+				scope:te_io_o = { has_variable_list = te_io_wx }
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = te_io_need_asked
+				scope:te_io_o = { has_variable_list = te_io_w }
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:te_io_all
+				exists = scope:te_io_o
+			}
+			if = {
+				limit = { has_variable_list = te_io_dx }
+				clear_variable_list = te_io_dx
+			}
+			if = {
+				limit = { scope:te_io_all = 2 }
+				every_country = {
+					limit = { is_player = no }
+					save_scope_as = te_io_c
+					root = {
+						add_to_variable_list = { name = te_io_dx target = scope:te_io_c }
+					}
+				}
+			}
+			te_io_draft_show = yes
+		}
+	}
+}
+
 # Founds the draft on the page.
 te_io_found_sgui = {
 	scope = country
@@ -1263,10 +1328,7 @@ te_io_found_sgui = {
 			text = te_io_need_may_sit
 			te_io_may_sit = yes
 		}
-		custom_tooltip = {
-			text = te_io_need_tech
-			te_io_kind_open = yes
-		}
+		te_io_btn_tech = yes
 		custom_tooltip = {
 			text = te_io_need_fit
 			te_io_fits = yes

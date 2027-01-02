@@ -1,0 +1,78 @@
+﻿# What draws people to the Service Workers (common/interest_groups/zz_te_service_workers.txt). First guesses, none seen in a
+# game. For scale: the Trade Unions draw a laborer off the farms with 150 and a clerk with about 65, and the Petite
+# Bourgeoisie a clerk with about 115.
+
+# Laborers, machinists and clerks in shops, offices, tourism, the arts, trade centers and company offices.
+te_sw_attraction_service_jobs = 150
+
+# The same people anywhere else off the farms, out of work included: small firms, and those no union has reached.
+te_sw_attraction_small_firms = 40
+
+# What is left of the pull where unions are free to organize, where they are organized from above, where they bargain for a
+# whole industry, and where councils run the works.
+te_sw_attraction_free_unions = 0.9
+te_sw_attraction_state_unions = 0.7
+te_sw_attraction_sectoral_bargaining = 0.6
+te_sw_attraction_factory_councils = 0.5
+
+# Interest group scope. The people a marginal group needs before the engine lets it into a party: 3% of the country's
+# (MARGINAL_IG_JOIN_PARTY_POPULATION_THRESHOLD, 00_defines.txt). Below 2% it is put out again.
+te_sw_party_people = {
+	value = owner.total_population
+	multiply = 0.03
+}
+
+# Party scope, scope:te_sw_joiner the group. Which party it would rather join, by its leader: a radical the Radicals, a
+# reformer the Liberals, anyone else the Socialists. The two others follow, so that it always finds one.
+# The party that has just refused it (te_sw_party_asked, on the country) comes after the others.
+te_sw_party_fit = {
+	value = 1
+	if = {
+		limit = { is_party_type = socialist_party }
+		add = 1
+	}
+	if = {
+		limit = {
+			is_party_type = liberal_party
+			scope:te_sw_joiner = { leader ?= { OR = { has_ideology = ideology:ideology_reformer has_ideology = ideology:ideology_radical } } }
+		}
+		add = 2
+	}
+	if = {
+		limit = {
+			is_party_type = radical_party
+			scope:te_sw_joiner = { leader ?= { has_ideology = ideology:ideology_radical } }
+		}
+		add = 3
+	}
+	if = {
+		limit = {
+			is_party_type = socialist_party
+			scope:te_sw_joiner.owner = {
+				has_variable = te_sw_party_asked
+				var:te_sw_party_asked = 1
+			}
+		}
+		subtract = 5
+	}
+	if = {
+		limit = {
+			is_party_type = liberal_party
+			scope:te_sw_joiner.owner = {
+				has_variable = te_sw_party_asked
+				var:te_sw_party_asked = 2
+			}
+		}
+		subtract = 5
+	}
+	if = {
+		limit = {
+			is_party_type = radical_party
+			scope:te_sw_joiner.owner = {
+				has_variable = te_sw_party_asked
+				var:te_sw_party_asked = 3
+			}
+		}
+		subtract = 5
+	}
+}

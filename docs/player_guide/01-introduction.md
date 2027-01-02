@@ -105,7 +105,7 @@ theme or the year.
 
 ### Game rules
 
-The mod adds thirty-two game rules to the game setup screen. Each one turns a
+The mod adds thirty-three game rules to the game setup screen. Each one turns a
 system on or off, and a few offer a reduced version of the system. You choose
 them when you start a campaign, and outside Ironman you can change them later.
 
@@ -173,6 +173,7 @@ turn a default system off.
 | Universal Aptitude Traits | Disabled | Gives aptitude traits to every adult character, with or without Heir Education. | [Government, laws and characters](06-politics.md) |
 | Legislated Tax Code | Tax Code Disabled | Experimental. *Tax Code Enabled*: the five taxation laws can't be enacted; every country holds the Legislated Tax Code instead, and each tax rate changes only through a bill that enough interest groups commit to, taking effect on the 1st of its month. AI countries legislate their taxes the same way. *Tax Code and Customs Enabled*: as Enabled, and a country that owns its market sets its tariffs and subsidies by bill too. *Light Tax Code*: the taxation laws stay and set each tax's range; within it you set each tax directly from the Tax Code tab, your heaviest tax sets the tax level, and interest groups react to each change. AI countries keep choosing their tax level. *Tax Code Disabled*: base-game taxes. | [Taxation (experimental)](05-tax-code.md) |
 | Nationalization of Foreign Property | Basic Nationalization | Untested. *Expanded Nationalization*: a country where foreigners own much of the economy can give one owner notice, hear its answer, and take its property at a price it chooses; an owner who isn't paid in full may press a claim, organize a boycott or threaten war. *Basic Nationalization*: nationalization as in the base game. | [Economy and construction](03-economy.md#foreign-property) |
+| Service Workers | Service Workers Disabled | Untested. A ninth interest group for people who work in services and small firms outside the unions. It grows with services and is weaker where labor law favors the unions. Events and laws that name interest groups do not know it yet. | |
 | Custom Religion Allowed | Not allowed | A journal entry that lets you design a religion of your own. | [Government, laws and characters](06-politics.md) |
 
 The base game's Base Construction Capacity rule shows one setting, No Effect.
@@ -195,8 +196,9 @@ the Timeline Extended window, which gathers every system in one place:
 Four buttons run along the window's top. Full Screen spreads it across the
 screen, each tab in columns, and Side Panel brings it back to the width of the
 other panels; the tab you chose stays chosen. Map Room opens the
-[Map Room](#the-map-room). Popups sets whether two events, Whose War Is It? and
-The Rising, come as a popup, as a notification or not at all, and turns
+[Map Room](#the-map-room). Popups sets whether three events, Whose War Is It?,
+The Rising and the opening of a [joint project](09-diplomacy.md#joint-projects)
+you belong to, come as a popup, as a notification or not at all, and turns
 notifications of orbital debris on or off. It also sets whether the end of a vote
 in one of your organizations shows on the screen, only in the feed or not at all,
 and takes a standing answer to countries that want to
