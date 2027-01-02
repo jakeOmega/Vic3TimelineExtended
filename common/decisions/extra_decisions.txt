@@ -11,6 +11,15 @@
 				is_homeland_of_country_cultures = ROOT
 			}
 		}
+		# It is for a country that rules other peoples' land, such as a colony
+		# that outlived its empire. Without this, a country whose own people
+		# fill it but whose culture has no homeland there lost that culture:
+		# the AI takes the decision as soon as it can (Israel, Comoros and
+		# Nauru, January 2026).
+		primary_cultures_percent_country = {
+			target_country = ROOT
+			value < 0.5
+		}
 	}
 
 	possible = {
