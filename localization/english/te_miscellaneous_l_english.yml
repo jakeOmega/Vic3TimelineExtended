@@ -22882,6 +22882,8 @@
  te_pop_name_debris_tt:0 "A notification when a country begins to destroy another's satellites, and when [concept_orbital_debris] climbs by ten points or reaches a new tier."
  te_pop_name_io_votes:0 "Votes in our organizations"
  te_pop_name_io_votes_tt:0 "A notification when a vote ends in an organization we belong to or have asked to join, with what was decided. Another comes when a vote opens that we will cast automatically."
+ te_pop_name_io_works:0 "Joint projects we belong to"
+ te_pop_name_io_works_tt:0 "\"$te_io_events.18.t$\" comes when one is finished, and shows our part of the reward. We have the reward whichever we choose."
  te_pop_name_nz_claim:0 "Property taken and not paid for"
  te_pop_name_nz_claim_tt:0 "\"$te_nationalization.10.t$\" asks what we do about the rest of the price. It comes when the property is taken, and again after three and six years."
  te_pop_name_nz_large:0 "Ask us anyway about large sums"

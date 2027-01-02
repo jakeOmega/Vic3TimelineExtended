@@ -14,7 +14,7 @@ TRIGGERS = _read("common/scripted_triggers/te_popup_setting_triggers.txt")
 VALUES = _read("common/script_values/te_popup_setting_values.txt")
 SGUIS = _read("common/scripted_guis/te_popup_setting_sguis.txt")
 WINDOW = _read("gui/te_popup_settings.gui")
-MESSAGES = _read("common/messages/extra_messages.txt")
+MESSAGES = _read("common/messages/extra_messages.txt") + _read("common/messages/te_io_messages.txt")
 LOC = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("te_*.yml"))
 
 

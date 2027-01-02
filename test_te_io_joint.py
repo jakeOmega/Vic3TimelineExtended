@@ -76,6 +76,30 @@ class WorkTest(unittest.TestCase):
             self.assertTrue(set(re.findall(r"P = (\d)", block(EFFECTS, name))) == set("123456"), name)
 
 
+class FinishedTest(unittest.TestCase):
+    """te_io_events.18 tells the members that are players, as they chose under Popups."""
+
+    def test_every_work_has_its_words_and_its_part(self):
+        event = flat(block(EVENTS, "te_io_events.18"))
+        words = (ROOT / "localization/english/te_events_l_english.yml").read_text(encoding="utf-8-sig")
+        for p in WORKS:
+            with self.subTest(work=p):
+                for kind in "df":
+                    self.assertIn(f"var:te_io_jp ?= {p} }} }} desc = te_io_events.18.{kind}_{p} }}", event)
+                self.assertIn(f"var:te_io_jpq_{p} > 0 }} custom_tooltip = te_io_events.18.a_{p} }}", event)
+                line = re.search(rf"^ te_io_events\.18\.a_{p}:0 (.*)$", words, re.M).group(1)
+                self.assertIn(f"Var('te_io_jpq_{p}')", line)
+                self.assertIn(f"$te_io_jp_gift_{p}$", line)
+                self.assertIn(f"+{figure(f'te_io_mod_jp{p}', 'country_prestige_mult') * 100:g}%", line)
+
+    def test_it_comes_after_the_parts_are_weighed(self):
+        finish = flat(block(EFFECTS, "te_io_jp_finish"))
+        tell = finish.index("te_pop_tell = { KEY = io_works EVENT = te_io_events.18 NOTICE = te_io_msg_work_done }")
+        self.assertLess(finish.index("te_io_jp_weigh = { P = 6 }"), tell)
+        self.assertLess(finish.index("save_scope_as = te_io_c"), tell)
+        self.assertLess(finish.index("te_io_ev_carry = yes"), tell)
+
+
 class EarlyTest(unittest.TestCase):
     """The collider and the reactor begin before their technology is known, and bring research toward it."""
 
