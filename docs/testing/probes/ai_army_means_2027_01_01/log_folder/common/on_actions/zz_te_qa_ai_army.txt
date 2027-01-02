@@ -1,0 +1,14 @@
+﻿# Test games only: one line a month for each AI country with an army (../../../README.md).
+on_monthly_pulse_country = {
+	on_actions = { te_qa_ai_army }
+}
+te_qa_ai_army = {
+	trigger = {
+		is_ai = yes
+		NOT = { is_country_type = decentralized }
+		te_ai_army_barracks >= 1
+	}
+	effect = {
+		debug_log = "QA_ARMY [THIS.GetCountry.GetTagName] [TimeKeeper.GetCurrentDate.GetString]; army=[THIS.ScriptValue('te_aip_army')|0] conscripts=[THIS.ScriptValue('te_aip_army_conscripts')|0] barracks=[THIS.ScriptValue('te_ai_army_barracks')|0] wish=[THIS.ScriptValue('wanted_army_size_script_value')|0] bill=[THIS.ScriptValue('te_ai_army_newest_bill')|0] affordable=[THIS.ScriptValue('te_ai_army_affordable')|0] goods=[THIS.GetCountry.GetMilitaryGoodsExpenses|0] income=[THIS.ScriptValue('te_aip_income')|0] expenses=[THIS.ScriptValue('te_aip_expenses')|0] default=[THIS.ScriptValue('te_aip_default')|0] war=[THIS.ScriptValue('te_aip_war')|0] irregular=[THIS.ScriptValue('te_aip_u_irregular_infantry')|2] line=[THIS.ScriptValue('te_aip_u_line_infantry')|2] skirmish=[THIS.ScriptValue('te_aip_u_skirmish_infantry')|2] trench=[THIS.ScriptValue('te_aip_u_trench_infantry')|2] squad=[THIS.ScriptValue('te_aip_u_squad_infantry')|2] mechanized=[THIS.ScriptValue('te_aip_u_mechanized_infantry')|2] armored=[THIS.ScriptValue('te_aip_u_armored_infantry')|2] cannon_artillery=[THIS.ScriptValue('te_aip_u_cannon_artillery')|2] mobile_artillery=[THIS.ScriptValue('te_aip_u_mobile_artillery')|2] hussars=[THIS.ScriptValue('te_aip_u_hussars')|2] dragoons=[THIS.ScriptValue('te_aip_u_dragoons')|2] cuirassiers=[THIS.ScriptValue('te_aip_u_cuirassiers')|2] lancers=[THIS.ScriptValue('te_aip_u_lancers')|2]"
+	}
+}

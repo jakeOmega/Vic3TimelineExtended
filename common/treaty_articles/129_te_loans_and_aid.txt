@@ -14,7 +14,7 @@
 # the Debt Receivership (114) for a bankrupt.
 # ============================================================================
 te_government_loan = {  # REVIEWED 2026-12-25 (involvement): a one-off payment, like vanilla's money transfer and take on debt, which build none
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/take_on_debt_treaties.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_government_loan.dds"
 	kind = directed
 	cost = 0
 
@@ -287,7 +287,7 @@ te_government_loan = {  # REVIEWED 2026-12-25 (involvement): a one-off payment, 
 # A plain gift to a treasury is vanilla's money_transfer.
 # ============================================================================
 te_economic_aid = {
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/bankroll_treaties.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_economic_aid.dds"
 	kind = directed
 	# The money is the cost. A great power's AI keeps its influence spent, and at 10 each only the first three of ten
 	# accepted offers became treaties (1946 test game F; influence is the likely cause, not a proven one).

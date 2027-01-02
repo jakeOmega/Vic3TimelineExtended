@@ -75,6 +75,16 @@ def number(text, name):
     return float(re.search(rf"^{name} = ([\d.]+)$", text, re.M).group(1))
 
 
+EMBLEM_VALUES = (ROOT / "common/script_values/te_io_emblem_values.txt").read_text(encoding="utf-8-sig")
+
+
+def emblems(text: str, key: str) -> dict[int, str]:
+    """Each emblem's code and its art, from the icons (key visible) or the picker's buttons (key down)."""
+    found = re.findall(key + r" = \"\[EqualTo_CFixedPoint\( ScriptContainer\.GetVariableValue\('te_io_em'\), '\(CFixedPoint\)(\d+)' \)\]\""
+                       r"(?:(?!EqualTo_CFixedPoint).)*?texture = \"(gfx/[^\"]+)\"", text, re.S)
+    return {int(code): path for code, path in found}
+
+
 class SwitchTest(unittest.TestCase):
     """On by default, in an older save too (the owner, 2026-12-30); switched off, nothing runs."""
 
@@ -91,7 +101,7 @@ class SwitchTest(unittest.TestCase):
 
     def test_every_hook_asks_the_switch_first(self):
         hooks = re.findall(r"^(te_io_\w+) = \{", ON_ACTIONS, re.M)
-        self.assertEqual(len(hooks), 7)
+        self.assertEqual(len(hooks), 8)
         for name in hooks:
             with self.subTest(hook=name):
                 first = block(block(ON_ACTIONS, name), "trigger").split()[:3]
@@ -156,7 +166,8 @@ class ModifierTest(unittest.TestCase):
                          | {"jpd", *(f"jp{work}" for work in range(1, 7))}  # test_te_io_joint.py
                          | {"int"}  # test_te_io_intel.py
                          | {"dud", "dug"}  # DuesTest
-                         | {"sam", "sah", "sai", "saj", "sag", "sap", "sagx", "sapx", "sr_moon_landing", "sr_probe", "sr_mars_landing"})  # test_te_io_agency.py
+                         | {"sam", "sah", "sai", "saj", "sag", "sap", "sagx", "sapx", "sr_moon_landing", "sr_probe", "sr_mars_landing"}
+                         | {"rfm", "rfl", "rfb", *(f"rf{term}" for term in range(1, 7))})  # test_te_io_agency.py
 
     def test_the_windows_figures_are_the_modifiers(self):
         def figure(part, field):
@@ -241,7 +252,7 @@ class WordsTest(unittest.TestCase):
         world's standards, 10 in general. From 901
         on, the names of real organizations, which only a companion mod's start gives."""
         want = {100 * k + rg for k in PURPOSES for rg in PLACES} | {100 * k + 10 for k in PURPOSES}
-        want |= {306, 307, 308, 409, 501, *range(601, 613), 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110, *range(1201, 1206), 1209, 1210} | set(range(901, 918)) | {1000}
+        want |= {306, 307, 308, 409, 501, *range(601, 613), 701, 710, *range(801, 807), 810, *range(1101, 1106), 1109, 1110, *range(1201, 1206), 1209, 1210, *range(1301, 1306), 1309, 1310} | set(range(901, 918)) | {1000}
         self.assertEqual(self.codes("te_io_name", "te_io_nm"), want)
         self.assertEqual(self.codes("te_io_ev_name", "te_io_ev_nm"), want)
         self.assertEqual(self.codes("te_io_told_name", "te_io_nm"), want)
@@ -272,6 +283,7 @@ class WordsTest(unittest.TestCase):
         sent |= {f"te_io_msg_{name}" for name in ("spy", "alarm", "leak", "leak_ours")}  # te_io_intel_effects.txt
         sent |= {"te_io_msg_question", "te_io_msg_council"}  # te_io_question_effects.txt
         sent |= {f"te_io_msg_{name}" for name in ("war_over", "great_war", "long_peace", "congress", "congress_kept", "congress_failed")}  # te_io_peace_effects.txt
+        sent |= set(re.findall(r"MSG = (te_io_msg_rf_\w+)", code("common/scripted_effects/te_io_fund_effects.txt")))  # test_te_io_fund.py
         self.assertEqual(sent, set(re.findall(r"^(te_io_msg_\w+) =", MESSAGES, re.M)))
         for name in sent:
             for part in ("name", "desc", "tooltip"):
@@ -304,7 +316,7 @@ class ButtonsTest(unittest.TestCase):
         self.assertEqual(self.ops("te_io_rule_sgui"), {n * 10 + i for n, count in RULES.items() for i in range(1, count + 1)})
 
     def test_the_founding_pages_choices(self):
-        want = {1, 16, 17, 18, 19, 20, *range(61, 71), *range(71, 77), 81, 82} | {10 + k for k in PURPOSES} | set(range(21, 26)) | set(range(31, 36)) | {100 + n for n in PARTS}
+        want = {1, 16, 17, 18, 19, 20, 41, *range(61, 71), *range(71, 77), 81, 82} | {10 + k for k in PURPOSES} | set(range(21, 26)) | set(range(31, 36)) | {100 + n for n in PARTS}
         self.assertEqual(self.ops("te_io_pick_sgui"), want)
 
     def test_the_window_never_previews_an_effect(self):
@@ -598,17 +610,40 @@ class NamesTest(unittest.TestCase):
                                           r"\.AddScope\( 'op', MakeScopeValue\( '\(CFixedPoint\)(\d+)' \) \)\.AddScope\( 'te_io_o', "
                                           r"ScriptContainer\.MakeScope \)\.End \)", GUI)}
         ops -= {20}  # te_io_auto_sgui's As Elsewhere
-        self.assertEqual(ops, {10, *range(11, 15), *range(21, 34), *range(41, 46), *range(51, 67)})
-        emblem = GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")]
-        art = re.findall(r"texture = \"(gfx/[^\"]+)\"", emblem)
-        self.assertEqual(len(set(art)), 21)  # the last five are the Catholic Church's, vanilla's, the Red Cross's, a joint project's, shared intelligence's and a space agency's: no founder's
+        self.assertEqual(ops, {10, *range(11, 15), *range(21, 34), *range(41, 46), *(50 + code for code in emblems(GUI[GUI.index("type te_io_name_button ="):], "down"))})
+
+    def test_every_emblem_is_drawn_offered_named_and_counted(self):
+        """The same codes and art on the page, in the picker, in the texts and in te_io_em_room."""
+        drawn = emblems(GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")], "visible")
+        own = {code: path for code, path in drawn.items() if code > 100}
+        self.assertEqual(emblems(GUI[GUI.index("type te_io_name_button ="):], "down"), own)
+        self.assertEqual(len(set(own.values())), len(own))
+        self.assertEqual({int(n) for n in re.findall(r"te_io_emblem_(\d+)_tt", " ".join(LOC))}, set(own))
+        rooms = {int(n): int(room) for n, room in re.findall(r"var:te_io_em > (\d+)\s+var:te_io_em < \d+\s+\}\s+value = (\d+)", EMBLEM_VALUES)}
+        for base in {code // 100 * 100 for code in own}:
+            group = sorted(code for code in own if code // 100 * 100 == base)
+            self.assertEqual(group, list(range(base + 1, base + 1 + rooms.get(base, 12))))
+            self.assertEqual(len({own[code].rsplit("/", 1)[1].split("_")[0] for code in group}), 1)
+
+    def test_whatever_sets_an_emblem_sets_one_that_is_drawn(self):
+        drawn = emblems(GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")], "visible")
+        for folder in ("common", "companions"):
+            for path in (ROOT / folder).rglob("scripted_effects/*.txt"):
+                for code in re.findall(r"name = te_io_em value = (\d+)", path.read_text(encoding="utf-8-sig")):
+                    self.assertIn(int(code), drawn, path.name)
+
+    def test_no_start_gives_two_organizations_one_emblem(self):
+        for start in ("late_start_1946", "modern_start_2026"):
+            text = "".join(p.read_text(encoding="utf-8-sig") for p in sorted((ROOT / "companions" / start).rglob("scripted_effects/*.txt")))
+            codes = re.findall(r"name = te_io_em value = (\d+)", text)
+            self.assertGreater(len(codes), 5)
+            self.assertEqual(len(codes), len(set(codes)), start)
 
     @unittest.skipUnless((ROOT / "gfx/interface/icons").is_dir(), "checkout has no gfx/ (CI's main job)")
     def test_every_emblem_has_its_art(self):
-        art = set(re.findall(r'texture = "(gfx/interface/icons/(?:un|luminaries)_icons/[^"]+)"', GUI))
-        self.assertEqual(len(art), 18)
-        for path in art:
-            self.assertTrue((ROOT / path).exists(), path)
+        for path in emblems(GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")], "visible").values():
+            if "organization_icons" in path or "un_icons" in path or "luminaries_icons" in path:
+                self.assertTrue((ROOT / path).exists(), path)
 
 
 class RulesTest(unittest.TestCase):
@@ -744,6 +779,8 @@ class RulesReadTest(unittest.TestCase):
             for suffix in ("", "_tt"):
                 self.assertIn(f"GetCustom('te_io_now_{n}{suffix}_t')", LOC["te_io_now_%d_tt" % n] if suffix else read)
                 found = re.findall(r"\?= (\d) \}\s+localization_key = (\w+)", block(CUSTOM, f"te_io_now_{n}{suffix}_t"))
+                if n == 3:  # a fund's votes go by contribution (test_te_io_fund.py)
+                    self.assertEqual(found.pop(0), ("4", f"te_io_rf_votes{suffix}"))
                 self.assertEqual(found, [(str(i), f"te_io_u_{n}_{i}{suffix}") for i in range(1, count + 1)])
         self.assertEqual({int(n) for n in re.findall(r"te_io_rule_is = \{ N = (\d+) \}", TRIGGERS)}, set(RULES))
 

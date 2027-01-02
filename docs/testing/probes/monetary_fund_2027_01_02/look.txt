@@ -1,0 +1,67 @@
+debug_log = "QA ran: look"
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			te_io_is_fund = yes
+			var:te_io_f ?= c:GBR
+		}
+		save_scope_as = te_io_o
+		set_variable = { name = te_qa_a value = te_io_rf_value }
+		set_variable = { name = te_qa_b value = te_io_rf_paid_sum }
+		set_variable = { name = te_qa_d value = te_io_rf_most }
+		debug_log = "QA look fund cash=[THIS.Var('te_io_rf_k').GetValue|0] lent=[THIS.Var('te_io_rf_ln').GetValue|0] has=[THIS.Var('te_qa_a').GetValue|0] accounts=[THIS.Var('te_qa_b').GetValue|0] full=[THIS.Var('te_qa_d').GetValue|0] motion=[THIS.Var('te_io_mt').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		remove_variable = te_qa_a
+		remove_variable = te_qa_b
+		remove_variable = te_qa_d
+		every_in_list = {
+			variable = te_io_m
+			save_scope_as = te_io_c
+			set_variable = { name = te_qa_a value = gdp }
+			set_variable = { name = te_qa_b value = scaled_debt }
+			set_variable = { name = te_qa_d value = te_io_weight }
+			set_variable = { name = te_qa_e value = te_io_rf_account }
+			debug_log = "QA look member=[THIS.GetCountry.GetNameNoFormatting] gdp=[THIS.Var('te_qa_a').GetValue|0] debt=[THIS.Var('te_qa_b').GetValue|3] votes=[THIS.Var('te_qa_d').GetValue|1] account=[THIS.Var('te_qa_e').GetValue|0]"
+			remove_variable = te_qa_a
+			remove_variable = te_qa_b
+			remove_variable = te_qa_d
+			remove_variable = te_qa_e
+			if = { limit = { has_variable = te_io_rf_r } debug_log = "QA look   place=[THIS.Var('te_io_rf_r').GetValue|0]" }
+			if = { limit = { in_default = yes } debug_log = "QA look   in default" }
+			if = { limit = { has_modifier = te_io_mod_rfm } debug_log = "QA look   cheaper credit" }
+			if = { limit = { has_modifier = te_io_mod_rfl } debug_log = "QA look   largest contributor" }
+			if = { limit = { te_io_rf_owes = yes } debug_log = "QA look   owes=[THIS.Var('te_io_rf_d').GetValue|0] lent=[THIS.Var('te_io_rf_d0').GetValue|0]" }
+			if = { limit = { te_io_rf_runs = yes } debug_log = "QA look   parts=[THIS.Var('te_io_rf_p').GetValue|0] months=[THIS.Var('te_io_rf_w').GetValue|0] borrowed=[THIS.Var('te_io_rf_bm').GetValue|0]" }
+			if = { limit = { has_variable = te_io_rf_ag } debug_log = "QA look   agreed" }
+			if = { limit = { has_modifier = te_io_mod_rf1 } debug_log = "QA look   term 1" }
+			if = { limit = { has_modifier = te_io_mod_rf2 } debug_log = "QA look   term 2" }
+			if = { limit = { has_modifier = te_io_mod_rf3 } debug_log = "QA look   term 3" }
+			if = { limit = { has_modifier = te_io_mod_rf4 } debug_log = "QA look   term 4" }
+			if = { limit = { has_modifier = te_io_mod_rf5 } debug_log = "QA look   term 5" }
+			if = { limit = { has_modifier = te_io_mod_rf6 } debug_log = "QA look   term 6" }
+			if = { limit = { has_variable = te_io_rf_t7 } debug_log = "QA look   term 7" }
+			if = { limit = { has_variable = te_io_rf_l1 } debug_log = "QA look   rights 1 to [THIS.Var('te_io_rf_l1').GetCountry.GetNameNoFormatting]" }
+			if = { limit = { has_variable = te_io_rf_l2 } debug_log = "QA look   rights 2 to [THIS.Var('te_io_rf_l2').GetCountry.GetNameNoFormatting]" }
+			if = { limit = { has_variable = te_io_rf_l3 } debug_log = "QA look   rights 3 to [THIS.Var('te_io_rf_l3').GetCountry.GetNameNoFormatting]" }
+		}
+	}
+}
+c:FRA = {
+	save_scope_as = te_qa_f
+	every_scope_treaty = {
+		limit = {
+			any_scope_article = {
+				te_md_is_investment_rights = yes
+				source_country = scope:te_qa_f
+			}
+		}
+		debug_log = "QA look TREATY of France gives investment rights"
+	}
+	every_country = {
+		limit = { OR = { this = c:GBR this = c:ITA this = c:BEL } }
+		save_scope_as = te_qa_c
+		set_variable = { name = te_qa_a value = "relations(scope:te_qa_f)" }
+		debug_log = "QA look relations of [THIS.GetCountry.GetNameNoFormatting] with France=[THIS.Var('te_qa_a').GetValue|0]"
+		remove_variable = te_qa_a
+	}
+}

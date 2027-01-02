@@ -1,0 +1,238 @@
+﻿# ============================================================================
+# MONETARY FUND: triggers
+# (docs/systems/mod_systems/monetary_fund.md)
+# ============================================================================
+
+# The organization lends to members in debt (purpose 11). Scope: organization.
+te_io_is_fund = {
+	te_io_does = { K = 11 }
+}
+
+# ---- a borrower --------------------------------------------------------------
+# A program runs: parts are still to come. Scope: country.
+te_io_rf_runs = { has_variable = te_io_rf_p }
+# It owes a fund, perhaps one it has left. Scope: country.
+te_io_rf_owes = { has_variable = te_io_rf_d }
+# It sits in one (te_io_refresh). Scope: country.
+te_io_rf_sits = {
+	te_io_on = yes
+	has_variable_list = te_io_in
+	any_in_list = {
+		variable = te_io_in
+		te_io_is_fund = yes
+	}
+}
+# It has given investment rights for its debt. Scope: country.
+te_io_rf_gave = {
+	OR = {
+		has_variable = te_io_rf_l1
+		has_variable = te_io_rf_l2
+		has_variable = te_io_rf_l3
+	}
+}
+# It pays no dues to the fund while a program runs. Scope: country, with scope:te_io_o.
+te_io_rf_exempt = {
+	scope:te_io_o = { te_io_is_fund = yes }
+	te_io_rf_runs = yes
+}
+
+# ---- the terms ---------------------------------------------------------------
+# Each is open only where it would change something. Scope: country; the last with scope:te_io_o.
+te_io_rf_can_1 = {
+	any_scope_building = { is_building_type = building_government_administration }
+}
+te_io_rf_can_2 = {
+	any_scope_building = {
+		is_subsidized = yes
+		NOT = { is_building_type = building_grid_transfer_station }
+	}
+}
+te_io_rf_can_3 = { has_institution = institution_social_security }
+te_io_rf_can_4 = {
+	OR = {
+		army_size >= 5
+		navy_size >= 5
+	}
+}
+# Laissez-Faire sells them anyway, and under a command economy nobody but companies could buy.
+te_io_rf_can_5 = {
+	NOT = { modifier:country_force_privatization_bool = yes }
+	NOT = { modifier:country_disable_non_company_privatization_bool = yes }
+	any_scope_building = {
+		is_government_funded = no
+		country_ownership_fraction > 0
+	}
+}
+te_io_rf_can_6 = { always = yes }
+te_io_rf_can_7 = {
+	save_temporary_scope_as = te_io_rf_b
+	scope:te_io_o = {
+		any_in_list = {
+			variable = te_io_m
+			te_io_rf_rights_fit = yes
+		}
+	}
+}
+# One of the three that paid in most beside scope:$B$, the borrower, which may be among them itself. Scope: country.
+te_io_rf_top_lender = {
+	OR = {
+		var:te_io_rf_r ?= { this <= 3 }
+		AND = {
+			var:te_io_rf_r ?= 4
+			scope:$B$ = {
+				var:te_io_rf_r ?= { this <= 3 }
+			}
+		}
+	}
+}
+# One of the three that paid in most could be given investment rights in scope:te_io_rf_b. Scope: country.
+te_io_rf_rights_fit = {
+	NOT = { this = scope:te_io_rf_b }
+	is_country_alive = yes
+	te_io_brought = no
+	te_io_rf_top_lender = { B = te_io_rf_b }
+	influence >= 25
+	NOT = { has_war_with = scope:te_io_rf_b }
+	NOT = { has_diplomatic_pact = { who = scope:te_io_rf_b type = rivalry } }
+	save_temporary_scope_as = te_io_rf_l
+	# It has them by another treaty.
+	NOT = {
+		scope:te_io_rf_b = {
+			any_scope_treaty = {
+				any_scope_article = {
+					te_md_is_investment_rights = yes
+					source_country = scope:te_io_rf_b
+					target_country = scope:te_io_rf_l
+				}
+			}
+		}
+	}
+	can_create_treaty = {
+		first_country = scope:te_io_rf_b
+		second_country = scope:te_io_rf_l
+		is_draft = no
+		binding_period = { years = 13 }
+		articles_to_create = {
+			{
+				article = foreign_investment_rights
+				source_country = scope:te_io_rf_b
+				target_country = scope:te_io_rf_l
+			}
+		}
+	}
+}
+# Enough are picked, one of them a saving where any is open.
+te_io_rf_terms_ok = {
+	te_io_rf_terms_picked >= te_io_rf_terms_due
+	trigger_if = {
+		limit = { te_io_rf_savings_open >= 1 }
+		te_io_rf_savings_picked >= 1
+	}
+}
+
+# ---- asking --------------------------------------------------------------------
+# Everything but the terms. Scope: country, saved as te_io_c, with scope:te_io_o.
+te_io_rf_may_ask = {
+	te_io_btn_own_seat = yes
+	custom_tooltip = {
+		text = te_io_rf_need_year
+		te_io_sat >= 1
+	}
+	custom_tooltip = {
+		text = te_io_rf_need_debt
+		OR = {
+			in_default = yes
+			scaled_debt >= te_io_rf_debt_line
+		}
+	}
+	custom_tooltip = {
+		text = te_io_rf_need_none
+		te_io_rf_runs = no
+		banking_rescue_programme_running = no
+		te_mon_is_under_receivership = no
+		# It may still owe another fund, which it has left.
+		trigger_if = {
+			limit = { te_io_rf_owes = yes }
+			var:te_io_rf_o ?= scope:te_io_o
+		}
+	}
+	custom_tooltip = {
+		text = te_io_rf_need_cash
+		scope:te_io_o = { has_variable = te_io_rf_k }
+		scope:te_io_o.var:te_io_rf_k >= te_io_rf_part_least
+	}
+	custom_tooltip = {
+		text = te_io_rf_need_settled
+		OR = {
+			te_io_rf_lately < 2
+			has_variable = banking_debt_restructured
+		}
+	}
+}
+# A rescue waits for the members' vote. Scope: organization.
+te_io_rf_waits = {
+	te_io_is_fund = yes
+	has_variable_list = te_io_rf_dl
+	any_in_list = {
+		variable = te_io_rf_dl
+		te_io_rf_unvoted = yes
+	}
+}
+te_io_rf_unvoted = {
+	is_country_alive = yes
+	te_io_rf_runs = yes
+	NOT = { has_variable = te_io_rf_ag }
+	te_io_outsider = no
+	te_io_brought = no
+}
+# The review before the next part: none for the first two. Scope: country.
+te_io_rf_kept = {
+	OR = {
+		var:te_io_rf_p > 4  # REVIEWED 2027-01-01 (tooltip_walk_new): a running program has all of them
+		var:te_io_rf_bm <= te_io_rf_borrow_most  # REVIEWED 2027-01-01 (tooltip_walk_new): a running program has all of them
+	}
+}
+
+# ---- the AI --------------------------------------------------------------------
+# It founds one from strength. Scope: country.
+te_io_rf_ai_would = {
+	country_rank >= rank_value:major_power
+	in_default = no
+	scaled_debt < 0.3
+	te_io_tech_for = { K = 11 }
+	te_io_free_for = { K = 11 }
+}
+# It asks while its debt still grows. Scope: country, saved as te_io_c, with scope:te_io_o.
+te_io_rf_ai_asks = {
+	is_player = no
+	te_io_brought = no
+	te_io_rf_runs = no
+	OR = {
+		in_default = yes
+		AND = {
+			scaled_debt >= 0.85
+			taking_loans = yes
+		}
+	}
+	te_io_rf_may_ask = yes
+}
+# It lets lenders invest only where it is open to them. Scope: country, with scope:te_io_o.
+te_io_rf_ai_opens = {
+	te_io_rf_can_7 = yes
+	NOT = { has_law_or_variant = law_type:law_isolationism }
+	save_temporary_scope_as = te_io_rf_b
+	scope:te_io_o = {
+		NOT = {
+			any_in_list = {
+				variable = te_io_m
+				NOT = { this = scope:te_io_rf_b }
+				te_io_rf_top_lender = { B = te_io_rf_b }
+				"relations(scope:te_io_rf_b)" < 0
+			}
+		}
+	}
+}
+# That group is in the government. Scope: country.
+te_io_rf_rules_with = {
+	ig:$IG$ ?= { is_in_government = yes }
+}
