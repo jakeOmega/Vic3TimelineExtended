@@ -1153,7 +1153,7 @@
  je_nuclear_ov_doctrine_word:0 "[Country.GetCustom('nd_doctrine_short')]"
  je_nuclear_ov_guarantees_caption:0 "Guarantees"
  je_nuclear_ov_guarantees_figure:0 "[Country.GetCustom('nd_public_guarantee_figure')]"
- je_nuclear_ov_guarantees_tt:0 "#tooltip_header Nuclear Guarantees#!\n$TOOLTIP_DELIMITER$\n[Country.GetCustom('nd_public_guarantee_line')]\n\nA nuclear guarantee is a treaty article: an armed guarantor promises to answer a nuclear threat or strike against the country it covers. An overlord the world believes armed covers its direct subjects the same way, without a treaty, under its nuclear umbrella."
+ je_nuclear_ov_guarantees_tt:0 "#tooltip_header Nuclear Guarantees#!\n$TOOLTIP_DELIMITER$\n[Country.GetCustom('nd_public_guarantee_line')]\n\nA nuclear guarantee is a treaty article: an armed guarantor promises to answer a nuclear threat or strike against the country it covers. An overlord the world believes armed covers its direct subjects the same way, without a treaty, under its nuclear umbrella. Neither covers a war or diplomatic play the country chose to begin or join."
  je_nuclear_ov_guarantees_umbrella:0 "#lore Umbrella: [Country.MakeScope.ScriptValue('nd_display_umbrella_count')|0]#!"
  je_nuclear_ov_guarantees_word:0 "[Country.GetCustom('nd_public_guarantee_word')]"
  je_nuclear_ov_prog_0:0 "Unfunded"
