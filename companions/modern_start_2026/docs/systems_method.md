@@ -65,6 +65,8 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
   electricity here. The thirty-seventh test game's April save gave 22%, 11%, 8%, 9% and 5% of 326: China makes 16% of the world's electricity
   there and about a third really, which is nearly all of its gap. `scripts/analysis/emissions_report.py` prints the table from any plain-text
   save; the main mod's `docs/systems/mod_systems/global_warming.md` has the comparison by sector.
+  Since then the flat 15% cut for countries with Renewable Investment has gone, and the rare earth, nickel and lithium mines burn more oil. By the same opening
+  buildings that is about 11% and 4% more from the world's industry. China's share of that stays the largest (16%, America 13.5%).
 - **The capture law's cost:** the same count estimates it as a share of GDP, and the AI loses 4 points for each percent, 30 at
   most. Worked out by hand from that save, it is about 4 to 5% in China, 4 to 9% in India, 5 to 7% in the United States and 3 to
   5% in Germany. With the shares above, the score for the law moves by -2 to +5, -10 to +2, -13 to -8 and -16 to -10 points.

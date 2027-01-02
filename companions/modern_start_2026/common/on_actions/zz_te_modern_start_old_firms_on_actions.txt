@@ -1,0 +1,32 @@
+﻿# Large old companies with what prosperity gives, from the first day (te_modern_start_old_firms.txt)
+on_game_started_after_lobby = {
+	on_actions = {
+		te_modern_start_old_firms_opening
+	}
+}
+
+on_monthly_pulse_country = {
+	on_actions = {
+		te_modern_start_old_firms_monthly
+	}
+}
+
+te_modern_start_old_firms_opening = {
+	effect = {
+		te_modern_start_old_firms_open = yes
+		if = {
+			limit = { NOT = { has_global_variable = te_modern_start_old_firm_missing } }
+			debug_log = "TE_SELF_CHECK OK modern_start_old_firms: each has its country"
+		}
+		else = { remove_global_variable = te_modern_start_old_firm_missing }
+	}
+}
+
+te_modern_start_old_firms_monthly = {
+	trigger = {
+		has_variable = te_modern_start_old_firms
+	}
+	effect = {
+		te_modern_start_old_firms_month = yes
+	}
+}

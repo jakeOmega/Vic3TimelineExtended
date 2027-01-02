@@ -63,7 +63,7 @@ te_modern_start_men_already_called = {
 	state_conscription_rate_mult = -1.6
 }
 
-# On Sudan's two governments for two years: fronts that drones watch hardly move, and neither knows the technology that does this in
+# On Sudan's two governments until their peace or the technology (te_modern_start_static_front_follows): fronts that drones watch hardly move, and neither knows the technology that does this in
 # the main mod (unmanned_aerial_vehicles), which Russia and Ukraine have
 te_modern_start_static_front = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
@@ -83,7 +83,7 @@ te_modern_start_sanctions_upkeep = {
 	country_influence_add = 100
 }
 
-# On Ukraine, times the number of treaties that send it money, for two years: it pays 25 influence for each
+# On Ukraine, times the number of the start's treaties that still send it money: it pays 25 influence for each
 te_modern_start_aid_upkeep = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_influence_add = 25

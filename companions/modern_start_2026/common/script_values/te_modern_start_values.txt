@@ -50,13 +50,13 @@ te_modern_start_census_wealth = {
 	}
 }
 
-# About the share of workers with no workplace: the engine's rate is over all people, a quarter of whom work
-# (te_unemployment_values.txt in the main mod)
+# About the share of workers with no workplace. The engine's rate is over all people; the main mod divides it by each state's own
+# share of workers (te_unemployment_values.txt)
 te_modern_start_census_idle = {
 	value = 0
 	every_scope_state = {
 		add = {
-			value = state_unemployment_rate
+			value = te_state_unemployment_share
 			multiply = state_population
 		}
 	}
@@ -64,13 +64,11 @@ te_modern_start_census_idle = {
 		value = total_population
 		min = 1
 	}
-	multiply = 4
 }
 
 # State scope: for te_modern_start_log_idle
 te_modern_start_state_idle = {
-	value = state_unemployment_rate
-	multiply = 4
+	value = te_state_unemployment_share
 }
 te_modern_start_state_people = {
 	value = state_population
@@ -130,6 +128,18 @@ te_modern_start_money_cycle = {
 	if = {
 		limit = { has_variable = finance_cycle_value }
 		add = var:finance_cycle_value
+	}
+}
+
+# Any scope: how many countries have goods prices that take over a point off their inflation (te_modern_start_prices_selfcheck)
+te_modern_start_falling_prices = {
+	value = 0
+	every_country = {
+		limit = {
+			has_variable = te_cost_push
+			var:te_cost_push < -1
+		}
+		add = 1
 	}
 }
 

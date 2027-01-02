@@ -34,9 +34,10 @@ DOLLARS = "dollars"             # in `peg`: the country uses the dollar itself
 INDEPENDENT = "law_central_bank_independence"
 # {act in mandates.csv: the effect that passes it}. "none" leaves the question to a country that starts running its own money
 ACTS = {"prices": "te_modern_start_inflation_targeting", "jobs": "te_modern_start_dual_mandate", "none": ""}
-# {anchor: (the treaty's name, the day it dates from, how many years it binds)}. All run out about 2031
+# {anchor: (the treaty's name, the day it dates from, how many years it binds)}. The euro's ties have long
+# run out of theirs, so each ends for a reason of its own (docs/later_years.md). The others run out about 2031
 AREAS = {"USA": ("te_modern_start_treaty_dollar_peg", "1986.6.1", 45),
-         "GER": ("te_modern_start_treaty_euro_peg", "1999.1.1", 32),
+         "GER": ("te_modern_start_treaty_euro_peg", "1999.1.1", 5),
          "BHT": ("te_modern_start_treaty_rupee_peg", "1993.2.12", 38),
          "SAF": ("te_modern_start_treaty_rand_area", "1986.7.1", 45),
          "SGP": ("te_modern_start_treaty_brunei_dollar", "1967.6.12", 64),
