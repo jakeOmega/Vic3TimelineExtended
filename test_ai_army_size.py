@@ -24,6 +24,10 @@ ROOT = Path(__file__).resolve().parent
 SCRIPT_VALUES = ROOT / "common/script_values"
 OURS = SCRIPT_VALUES / "zz_te_ai_army_size.txt"
 NAME = "wanted_army_size_script_value"
+MEANS = ["=", {
+    "limit": ["=", {"has_variable": ["=", "te_ai_army_means"], "is_at_war": ["=", "no"]}],
+    "max": ["=", "te_ai_army_means_wish"],
+}]
 FLOOR = ["=", {
     "limit": ["=", {"has_variable": ["=", "te_ai_army_floor"]}],
     "min": ["=", "var:te_ai_army_floor"],
@@ -55,6 +59,7 @@ class AiArmySizeTest(unittest.TestCase):
         self.assertEqual(value[1]["if"].pop(), CEILING, "a script's own ceiling comes before it")
         self.assertEqual(value[1]["if"].pop(), HOLD, "an invaded country's barracks before that")
         self.assertEqual(value[1]["if"].pop(), FLOOR, "and a script's own floor before that")
+        self.assertEqual(value[1]["if"].pop(), MEANS, "what a country short of money can pay for comes first")
         vanilla = json.loads((ROOT / "vanilla_parsed/common/script_values.json").read_text(encoding="utf-8"))
         self.assertEqual(value, vanilla[NAME], "vanilla's value changed: restate it")
 

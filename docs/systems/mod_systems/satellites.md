@@ -19,6 +19,9 @@ every figure is a first proposal.**
   era 13), less 0.5% a point of the debris index. A program's first month starts full; after that it regains 5% of the ceiling
   a month plus the launches ordered. With no Space Program, or the space race rule off, the variables, the lists and the
   modifier go.
+- **Through an agency.** `te_io_sa_shares` walks the country's seats (`te_io_in`) and saves each organization as `te_io_o`, which the
+  check of the host reads. It didn't until January 1, 2027, so no member but the host had a network, and `error.log` said
+  "Undefined event target 'te_io_o'" once a month for each of them.
 - **What our forces use.** `te_sat_use`: our own network, or half the best among the countries beside us in a war, if that is
   more. `te_sat_refresh` works it out and is the one site of the modifier `te_sat_network` (armies +0.2% a point, electronics
   industries' throughput +0.2%). It runs monthly, and on the target when a campaign opens.

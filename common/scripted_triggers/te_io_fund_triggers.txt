@@ -73,12 +73,24 @@ te_io_rf_can_7 = {
 		}
 	}
 }
+# One of the three that paid in most beside scope:$B$, the borrower, which may be among them itself. Scope: country.
+te_io_rf_top_lender = {
+	OR = {
+		var:te_io_rf_r ?= { this <= 3 }
+		AND = {
+			var:te_io_rf_r ?= 4
+			scope:$B$ = {
+				var:te_io_rf_r ?= { this <= 3 }
+			}
+		}
+	}
+}
 # One of the three that paid in most could be given investment rights in scope:te_io_rf_b. Scope: country.
 te_io_rf_rights_fit = {
 	NOT = { this = scope:te_io_rf_b }
 	is_country_alive = yes
 	te_io_brought = no
-	var:te_io_rf_r ?= { this <= 3 }
+	te_io_rf_top_lender = { B = te_io_rf_b }
 	influence >= 25
 	NOT = { has_war_with = scope:te_io_rf_b }
 	NOT = { has_diplomatic_pact = { who = scope:te_io_rf_b type = rivalry } }
@@ -214,7 +226,7 @@ te_io_rf_ai_opens = {
 			any_in_list = {
 				variable = te_io_m
 				NOT = { this = scope:te_io_rf_b }
-				var:te_io_rf_r ?= { this <= 3 }
+				te_io_rf_top_lender = { B = te_io_rf_b }
 				"relations(scope:te_io_rf_b)" < 0
 			}
 		}

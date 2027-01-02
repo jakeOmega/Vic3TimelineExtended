@@ -148,6 +148,19 @@ class TestFreeState(unittest.TestCase):
         self.assertRegex(EFFECTS["te_bc_free_state"], r"on_created = \{\s*set_country_type = colonial")
 
 
+class TestReach(unittest.TestCase):
+    def test_no_script_value_walks_a_geographic_region(self):
+        """There the iterator gives nothing, without a word: every seat read "regions 0" (test game, 2027-01-02)."""
+        folder = os.path.join(REPO, "common", "script_values")
+        for name in os.listdir(folder):
+            self.assertNotRegex(_read(folder, name), r"(?:every|ordered|random)_state_region_in_\w+\s*=", name)
+
+    def test_the_stake_and_the_land_are_counted_by_an_effect(self):
+        self.assertRegex(EFFECTS["te_bc_call"], r"te_bc_in_regions = \{ COUNT = 1 \} \}\s*te_bc_read_reach = yes")
+        for name in ("te_cong_stake", "te_bc_all"):
+            self.assertRegex(EFFECTS["te_bc_read_reach"], r"change_variable = \{ name = %s add" % name)
+
+
 class TestWiring(unittest.TestCase):
     def test_every_event_is_fired_and_every_notice_posted(self):
         for name in EVENTS:

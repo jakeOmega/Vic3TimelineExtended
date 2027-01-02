@@ -204,4 +204,4 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     too, and the `act_over` for one at peace comes five years later, not within the month.
 84. A monetary fund (2027-01-01), a 1936 or later game run by the AI for twenty years: funds are founded (`census`, purpose 11), and each `TE_ORGANIZATIONS fund_rescue` ends in `fund_done`, `fund_failed` or `fund_refused`.
     Fewer than half `fund_done`: read `debt` in those lines, and raise `te_io_rf_borrow_most` or the part. No rescue though members default: a guarantor or the five days of `te_io_events.17` come first, or the cash was short.
-85. Investment rights from a rescue, once the debt is repaid (ten years on, or leave a fund whose cash covers it): the treaty is gone from both countries' lists, neither lost relations or infamy by it, and a treaty of our own with the same lender stands.
+85. A rescue repaid in full by an AI, ten years after its program (2027-01-02; the rest was seen on the laptop): `fund_repaid`, and no treaty of investment rights from it is left.

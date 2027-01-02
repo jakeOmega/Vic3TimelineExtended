@@ -7,7 +7,8 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 An international organization ([organizations.md](organizations.md)) whose members save together and lend to one that is deep in debt, on terms
 it picks itself: purpose 11, with no other beside it, for any circle a founder picks. It uses the same container, window, rules, votes and AI.
 `te_io_is_fund = yes` asks an organization, `te_io_rf_sits = yes` a country. The owner's idea (2027-01-01); the investment rights are the
-owner's too, and every figure is a first proposal. Not yet seen in a game.
+owner's too, and every figure is a first proposal. Seen in a game of ten months from 1957 (2027-01-02,
+`docs/testing/probes/monetary_fund_2027_01_02/README.md`): founding, a rescue, the vote, the rights given and ended, an AI rescued from default.
 
 Founding takes International Exchange Standards, and a seat no influence. Names 1301 to 1305, 1309 and 1310, and motion 11's code 18
 are its own.
@@ -61,7 +62,7 @@ only where it would change something (`te_io_rf_can_<n>`).
 | 4 | Cut Military Pay | military wages -25%, Armed Forces -2 |
 | 5 | Sell State Firms | government buildings are sold, as under Laissez-Faire |
 | 6 | Foreign Officials | legitimacy -10, authority -100, prestige -5% |
-| 7 | Investment Rights | a `foreign_investment_rights` treaty with each of the three largest contributors |
+| 7 | Investment Rights | a `foreign_investment_rights` treaty with each of the three largest contributors beside the borrower |
 
 The seventh waits for the vote and stands until the debt is repaid. It is a real treaty of its own, bound for 13 years, which script withdraws
 (`te_io_rf_rights_end`) where the debt ends first. `te_io_rf_rights_fit` and `te_io_rf_rights_give` must describe the same treaty. A rival, an

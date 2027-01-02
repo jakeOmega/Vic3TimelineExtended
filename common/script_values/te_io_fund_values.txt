@@ -306,7 +306,7 @@ te_io_rf_view = {
 		# It would get rights to invest there.
 		if = {
 			limit = {
-				var:te_io_rf_r ?= { this <= 3 }
+				te_io_rf_top_lender = { B = te_io_subj }
 				scope:te_io_subj = { has_variable = te_io_rf_t7 }
 			}
 			add = 10
