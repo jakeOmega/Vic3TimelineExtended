@@ -582,6 +582,21 @@ te_io_crowding = {
 # more a seat gives and the more it costs. Several purposes cost their sum. One a start date has may set
 # a price of its own (te_io_sp), the same for all: 32 members would pay 245 each.
 te_io_price = {
+	value = te_io_price_1
+	add = te_io_price_2
+	add = te_io_price_3
+	add = te_io_price_9
+	add = te_io_price_subjects
+	multiply = te_io_price_rank
+	multiply = te_io_crowding
+	round = yes
+	if = {
+		limit = { scope:te_io_o = { has_variable = te_io_sp } }
+		value = scope:te_io_o.var:te_io_sp
+	}
+}
+# Its parts, which the founding page names one by one (te_io_price_show): by purpose, 0 where it hasn't that one.
+te_io_price_1 = {
 	value = 0
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
@@ -593,6 +608,9 @@ te_io_price = {
 			add = 100
 		}
 	}
+}
+te_io_price_2 = {
+	value = 0
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 2 } } }
 		add = {
@@ -601,6 +619,9 @@ te_io_price = {
 			add = 50
 		}
 	}
+}
+te_io_price_3 = {
+	value = 0
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 3 } } }
 		add = {
@@ -612,11 +633,17 @@ te_io_price = {
 			add = 50
 		}
 	}
+}
+te_io_price_9 = {
+	value = 0
 	if = {
 		limit = { scope:te_io_o = { te_io_is_intel = yes } }
 		add = 60
 	}
-	# Its subjects come in with it, and it pays for them (rule 9).
+}
+# Its subjects come in with it, and it pays for them (rule 9).
+te_io_price_subjects = {
+	value = 0
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_9 = 4 }
 		save_temporary_scope_as = te_io_tp
@@ -625,20 +652,23 @@ te_io_price = {
 			add = 5
 		}
 	}
+}
+te_io_price_rank = {
+	value = 1
 	if = {
 		limit = { country_rank >= rank_value:great_power }
-		multiply = 4
+		value = 4
 	}
 	else_if = {
 		limit = { country_rank >= rank_value:major_power }
-		multiply = 2
+		value = 2
 	}
-	multiply = te_io_crowding
-	round = yes
-	if = {
-		limit = { scope:te_io_o = { has_variable = te_io_sp } }
-		value = scope:te_io_o.var:te_io_sp
-	}
+}
+# What its other seats for the same purposes add, in percent.
+te_io_price_others = {
+	value = te_io_crowding
+	subtract = 1
+	multiply = 100
 }
 
 # What founding scope:te_io_o takes, by its dearest purpose: te_io_founding or te_io_founding_small, which fade over
