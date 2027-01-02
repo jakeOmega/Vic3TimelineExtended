@@ -323,3 +323,11 @@ te_io_events.15 = {
 		custom_tooltip = te_io_events.15.a_tt
 	}
 }
+
+# A month's dues go into the country's budget (te_io_dues_bill). ROOT must be the country (te_io_apply).
+te_io_events.16 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_io_dues_apply = yes }
+}

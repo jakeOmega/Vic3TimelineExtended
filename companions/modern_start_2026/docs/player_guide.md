@@ -63,8 +63,9 @@ nobody disputes.
 ### The wars
 
 Two wars are being fought as the campaign opens: Russia against Ukraine, and Sudan's government against the Rapid Support Forces.
-Their armies start at the front. For the first two years both sides hold their ground better than usual and an AI at war there doesn't
-lose heart, so neither war should be over in months. Russia and Ukraine have called up their men already, and can't call a General Mobilization before 2031. In every war of this start, battles kill far fewer people than in 1836, and a war goal takes
+Their armies start at the front. Sudan's two sides hold their ground better than usual until peace or drones of their own. An AI in either war doesn't lose heart
+while it has a cause to fight: from 2028 that ends when half its country is lost, or when Russia can't pay. So neither war should be over in months. Russia and Ukraine have
+called up their men already, and can't call a General Mobilization until their war ends. In every war of this start, battles kill far fewer people than in 1836, and a war goal takes
 about two years of holding the land to be enforced instead of 20 weeks.
 
 Every navy opens with enough supply ships for its fleets to put to sea at once, the United States with 4,100. An army overseas needs far
@@ -82,6 +83,14 @@ The world's famous buildings stand from the first day under whoever holds them: 
 the Hoover Dam, CERN's Large Hadron Collider, the Svalbard Global Seed Vault and about seventy more. Most are one in the world, so
 nobody can build them again. The World Trade Center is today's One World Trade Center. With the main mod's Grand Monuments on, the great
 monuments stand too, the famous digs are done, and museums abroad hold what they hold today, the Parthenon's marbles among it.
+
+Sixty companies open with their flagship building already standing, among them Apple Park, TSMC's Fab 18 and the Jamnagar refinery.
+Where the real site has closed, moved or lies in another country, the flagship is still yours to build, as in the main mod.
+
+62 large old companies, such as Google, Toyota and Saudi Aramco, are treated as prosperous from the first day: their country has their
+prosperity bonus as a modifier called "A Firm of Long Standing". Their own prosperity still starts at 0 and takes about two years to
+reach 100. Then the real bonus takes over and the modifier goes. A country loses it sooner if the company closes, or if its prosperity stops
+rising for half a year below 75.
 
 ### Blocs, organizations and treaties
 
@@ -139,6 +148,8 @@ The game shows a smaller share while you lack earlier technologies in the same c
 ### Money, climate and space
 
 - Inflation, interest rates, currency pegs and public debts are those of the day. Many rich countries open deep in debt.
+- The 23 currencies tied to the euro can leave it at any time without a penalty. An AI leaves for a reason, such as a currency crisis, a
+  quarrel with Germany, or a new government that wants its own money.
 - An independent central bank opens with the act it answers to in life. Most follow the Inflation Targeting Act, which leaves booms and slumps
   alone. The United States, Australia and Argentina are among the nine with the Dual Mandate Act. No act can be repealed before 2031.
 - Schools open with what they offer in life. 51 countries, among them Germany, Brazil and Iran, have Tuition-Free Higher Education, and 51,
@@ -152,7 +163,7 @@ The game shows a smaller share while you lack earlier technologies in the same c
 ### Prizes and Games
 
 The Nobel Prize stands in Sweden with its past winners. The next hosts are those chosen in reality: the United States for the World Cup
-of June 2026 and the Olympic Games of July 2028, and Saudi Arabia for the World's Fair of October 2030. After those, countries bid.
+of June 2026 (Canada and Mexico share it in life, but the game has one host) and the Olympic Games of July 2028, and Saudi Arabia for the World's Fair of October 2030. After those, countries bid.
 
 ### What the AI may not do
 
@@ -199,17 +210,20 @@ what they do in the game's systems. No event puts words in their mouths.
 
 ## What is still rough
 
-- **The economy grows too fast.** In our latest test game the world's output rose about 10% from April 2026 to April 2027, where 3 to
-  6% is the aim. The United States, China and Germany make most of the difference: without them it was about 5%.
+- **The economy grows a little too fast.** In our latest test game the world's output rose about 7% from February 2026 to January 2027, where
+  3 to 6% is the aim.
+- **Some countries are the wrong size.** Japan and Iraq open too small and Taiwan too large. The smallest countries, such as
+  Barbados and Samoa, are much too poor, and some go bankrupt in the first year.
 - **Ukraine can't pay for its war for long.** Fifteen partners send it money by treaty, sized from real aid, but the AI spends far more
-  than it takes in, most of it on the army. In our latest test game its loans ran out in March 2027. By April it had closed all its
-  Military Bases, its air defense, and over a third of its barracks.
-- **Some goods are short**, above all rare earths and other tech metals, lead and sulfur, so their prices open high.
+  than it takes in, most of it on the army. In our latest test game its debt had grown by half by January 2027, to a third of what it can borrow.
+  In the longest one, which ran to 2031, Russia ended the war in March 2027 with a peace that gave it the rest of Taurida.
 - **China burns too little coal**, so its share of the world's emissions is too low, about a fifth instead of nearly a third.
 - **Natural gas isn't a good.** Gas plants burn coal in a cleaner way of their own.
+- **Most of the main mod's pages are ready on the first day**, among them your air war, your companies under Private Actors, Grand Monuments
+  and Nuclear Program. Cultural Hegemony's figures come within ten days, and companies choose their aims over the first year.
 - **The first weeks are busy.** Governments, markets and prices need a month or two to settle. Give the world until March before you
   judge it.
-- **Hardly anyone has played it past April 2027**, the end of our longest test game. Expect surprises.
+- **Hardly anyone has played it.** One test game without a player ran to February 2031, and the others ended within the first 16 months. Expect surprises.
 - **English only**, and most countries outside the fifteen have no events of their own.
 
 If something looks wrong, say which country and which month, and whether you had other mods on. That is usually enough for us to find it.

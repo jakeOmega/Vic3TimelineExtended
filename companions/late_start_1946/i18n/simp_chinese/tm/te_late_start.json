@@ -1156,8 +1156,8 @@
   "zh": "物价与信贷管制"
  },
  "te_late_start_price_controls_desc": {
-  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending. An AI country's bank also keeps its rate where it was in 1946.",
-  "zh": "战时机构仍在定价、分配物资、审批贷款。在此期间，低于通胀的利率不会刺激放贷。AI国家的银行也会将利率维持在1946年的水平。"
+  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending, and a central bank left to itself keeps its 1946 rate. When they end, inflation settles at 6% or less, unless the government sets the rate itself or prices are in hyperinflation.",
+  "zh": "战时机构仍在定价、分配物资、审批贷款。在此期间，低于通胀的利率不会刺激放贷，自主运作的中央银行也会维持1946年的利率。管制结束后，通胀率会稳定在6%或以下，除非政府自行设定利率，或物价正处于恶性通胀之中。"
  },
  "te_late_start_red_army": {
   "en": "The Red Army Stays",

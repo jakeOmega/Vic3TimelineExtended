@@ -12,8 +12,11 @@
 #   te_io_dg   how far the poorer members fall short of te_io_ga, together, in thousands
 #   te_io_dh   the part of that which is the recognized members'
 #   te_io_fu   the fund for members under attack
-# The money goes from treasury to treasury, so no sum is rounded. What dues pay for strength is
-# spent. Every effect here reads scope:te_io_o.
+# The money is in each country's budget, by the week (te_io_dues_bill): what every organization asks
+# and pays in a month is added up on the country, te_io_wd and te_io_wg, and a week's part of each,
+# te_io_v_dud and te_io_v_dug, is what te_io_mod_dud and te_io_mod_dug take and give until next month. No sum is rounded, so what is asked of members is
+# what members get. What dues pay for strength is spent. A fund given back is one payment from treasury
+# to treasury. Every effect here but te_io_dues_bill reads scope:te_io_o.
 
 # What the members' economies come to. Scope: organization, saved as te_io_o.
 te_io_dues_mean = {
@@ -58,10 +61,7 @@ te_io_dues_collect = {
 	every_in_list = {
 		variable = te_io_m
 		limit = { te_io_pays_dues = yes }
-		add_treasury = {
-			value = te_io_due_now
-			multiply = -1
-		}
+		te_io_dues_add = { N = te_io_wd V = te_io_due_now }
 	}
 	if = {
 		limit = { var:te_io_u_16 = 1 }  # REVIEWED 2026-12-30 (tooltip_walk_new): no button previews its effect, and te_io_rules_fill has run
@@ -71,7 +71,7 @@ te_io_dues_collect = {
 				te_io_brought = no
 				te_io_aid_now > 0
 			}
-			add_treasury = te_io_aid_now
+			te_io_dues_add = { N = te_io_wg V = te_io_aid_now }
 		}
 	}
 	else_if = {
@@ -89,6 +89,62 @@ te_io_dues_collect = {
 		}
 	}
 }
+# $V$ more in the month's sum $N$. Scope: country.
+te_io_dues_add = {
+	if = {
+		limit = { NOT = { has_variable = $N$ } }
+		set_variable = { name = $N$ value = 0 }
+	}
+	change_variable = { name = $N$ add = $V$ }
+}
+# The month's sums of all its organizations go into each country's budget, until next month's do. Once a
+# month, after every organization's dues, and as the rule is switched off, when there are no sums. Scope: none.
+te_io_dues_bill = {
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = te_io_wd
+				has_variable = te_io_wg
+				has_variable = te_io_v_dud
+				has_variable = te_io_v_dug
+			}
+		}
+		te_io_dues_week = { M = te_io_wd N = dud }
+		te_io_dues_week = { M = te_io_wg N = dug }
+		trigger_event = { id = te_io_events.16 }
+	}
+}
+# A week's part of the month's sum $M$: twelve months are 365 days. Scope: country.
+te_io_dues_week = {
+	set_variable = { name = te_io_v_$N$ value = 0 }
+	if = {
+		limit = { has_variable = $M$ }
+		set_variable = {
+			name = te_io_v_$N$
+			value = {
+				value = var:$M$
+				multiply = 84
+				divide = 365
+			}
+		}
+		remove_variable = $M$
+	}
+}
+# Only from te_io_events.16: te_io_apply's multipliers are read against ROOT, which a month's pulse has not.
+te_io_dues_apply = {
+	te_io_apply = { N = dud }
+	te_io_apply = { N = dug }
+	if = {
+		limit = {
+			var:te_io_v_dud = 0
+			var:te_io_v_dug = 0
+		}
+		te_io_var_forget = { N = te_io_v_dud }
+		te_io_var_forget = { N = te_io_v_dug }
+		te_io_var_forget = { N = te_io_a_dud }
+		te_io_var_forget = { N = te_io_a_dug }
+	}
+}
 # The fund pays each member that is being attacked, as far as it goes. Scope: organization, saved
 # as te_io_o.
 te_io_fund_pay = {
@@ -101,7 +157,7 @@ te_io_fund_pay = {
 				has_variable = te_io_pa
 			}
 			save_scope_value_as = { name = te_io_paid value = te_io_relief_now }
-			add_treasury = scope:te_io_paid
+			te_io_dues_add = { N = te_io_wg V = scope:te_io_paid }
 			scope:te_io_o = {
 				change_variable = { name = te_io_fu subtract = scope:te_io_paid }
 			}

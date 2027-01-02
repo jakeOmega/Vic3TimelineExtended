@@ -668,6 +668,8 @@ te_ecw.55 = {
 		c:RUS ?= this
 		te_ecw_korea_fights = yes
 		c:USA ?= { has_war_with = c:NKO }
+		# The north hasn't left our camp for Chinese guns (te_ecw.98)
+		c:NKO ?= { NOT = { has_modifier = te_ecw_chinese_guns } }
 	}
 
 	option = {
@@ -874,6 +876,15 @@ te_ecw.57 = {
 			}
 			modifier = {
 				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
+				add = -6
+			}
+			# The Nationalists are in Korea, or at our own coast (te_ecw.99)
+			modifier = {
+				trigger = { c:CHI ?= { NOT = { this = ROOT } has_war_with = c:NKO } }
+				add = 6
+			}
+			modifier = {
+				trigger = { c:CHI ?= { has_modifier = te_ecw_raids_on_the_coast } }
 				add = -6
 			}
 		}
@@ -1167,5 +1178,866 @@ te_ecw.95 = {
 		te_ecw_zone_gets_a_plan = yes
 		te_ls_notice = { TAG = RUS NOTE = north_plan }
 		ai_chance = { base = 10 }
+	}
+}
+
+# A China on the Yalu that isn't Communist: three months into the war, or sooner if one side is losing. Chiang offered the Americans three
+# divisions in June 1950, from Taiwan, and they declined. The north's friends are a question of relations here, not of laws (Jake,
+# January 1, 2027): te_ecw_china_may_help_north
+te_ecw.96 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.96.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.96.d_both
+				trigger = { te_ecw_china_may_help_north = yes }
+			}
+			triggered_desc = {
+				desc = te_ecw.96.d_americans
+				trigger = { c:USA ?= { has_war_with = c:NKO } }
+			}
+			desc = te_ecw.96.d
+		}
+	}
+	flavor = te_ecw.96.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		te_ecw_korea_fights = yes
+		te_ecw_other_china_can_join = yes
+	}
+
+	option = {
+		name = te_ecw.96.a
+		trigger = {
+			te_ecw_in_moscows_camp = no
+			NOT = { has_truce_with = c:NKO }
+			NOT = { has_treaty_defensive_pact_with = { TARGET = c:NKO } }
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_korea_china_south
+			te_ecw_join_korean_war = { SIDE = SKO OTHER = NKO N = 2 }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = 50 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 30 }
+		}
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = -60 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -40 }
+		}
+		# The Communists sit in this government
+		if = {
+			limit = { global_var:te_china_1946_ending ?= 1 }
+			ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		}
+		add_modifier = { name = te_ecw_divisions_in_korea months = 24 }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { te_ecw_china_is_against_the_south = yes }
+				add = -5
+			}
+			modifier = {
+				trigger = { c:SKO ?= { enemy_occupation >= 0.5 } }
+				add = 5
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.96.b
+		default_option = yes # the only answer that is always open
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = -20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -15 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 24 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_ecw.96.c
+		trigger = { NOT = { has_global_variable = te_ecw_korea_asked } }
+		custom_tooltip = {
+			text = te_ecw_tt_korea_china_asks
+			hidden_effect = { te_ecw_korea_ask_the_loser = yes }
+		}
+		te_ecw_lower_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = -10 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = 10 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_treasury = {
+			value = gdp
+			multiply = -0.0002
+		}
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ecw.96.e
+		trigger = { te_ecw_china_may_help_north = yes }
+		custom_tooltip = {
+			text = te_ecw_tt_korea_china_arms
+			c:NKO ?= { add_modifier = { name = te_ecw_soviet_pilots months = 24 } }
+		}
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = 30 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = -40 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		add_treasury = {
+			value = gdp
+			multiply = -0.0005
+		}
+		te_ls_notice = { TAG = NKO NOTE = china_guns }
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { te_ecw_china_is_against_the_south = yes }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.96.g
+		trigger = {
+			te_ecw_china_may_help_north = yes
+			NOT = { has_truce_with = c:SKO }
+			NOT = { has_treaty_defensive_pact_with = { TARGET = c:SKO } }
+			NOT = {
+				AND = {
+					exists = c:USA
+					OR = {
+						has_treaty_defensive_pact_with = { TARGET = c:USA }
+						AND = {
+							c:USA = { is_power_bloc_leader = yes }
+							is_in_same_power_bloc = c:USA
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_korea_china_joins
+			te_ecw_join_korean_war = { SIDE = NKO OTHER = SKO N = 1 }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = 50 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 30 }
+		}
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = -80 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -60 }
+		}
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_ecw_divisions_in_korea months = 24 }
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { te_ecw_china_is_against_the_south = yes }
+				add = 6
+			}
+			modifier = {
+				trigger = {
+					te_ecw_china_is_against_the_south = yes
+					c:NKO ?= { enemy_occupation >= 0.5 }
+				}
+				add = 6
+			}
+		}
+	}
+}
+
+# A Communist China on the Yalu that has fallen out with Moscow (te_ecw_has_left_moscow): three months into the war, or sooner if one side is
+# losing. Yugoslavia, which had broken with Moscow too, accused it at the United Nations of having begun the war. Jake asked for this on January 1, 2027
+te_ecw.97 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.97.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.97.d_americans
+				trigger = { c:USA ?= { has_war_with = c:NKO } }
+			}
+			desc = te_ecw.97.d
+		}
+	}
+	flavor = te_ecw.97.f
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		te_ecw_korea_fights = yes
+		te_ecw_split_china_can_join = yes
+	}
+
+	option = {
+		name = te_ecw.97.a
+		trigger = {
+			NOT = { has_truce_with = c:SKO }
+			NOT = { has_treaty_defensive_pact_with = { TARGET = c:SKO } }
+			NOT = {
+				AND = {
+					exists = c:USA
+					OR = {
+						has_treaty_defensive_pact_with = { TARGET = c:USA }
+						AND = {
+							c:USA = { is_power_bloc_leader = yes }
+							is_in_same_power_bloc = c:USA
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_korea_china_joins
+			te_ecw_join_korean_war = { SIDE = NKO OTHER = SKO N = 1 }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = 50 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = -60 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -50 }
+		}
+		# Nobody else pays for the guns
+		add_treasury = {
+			value = gdp
+			multiply = -0.0005
+		}
+		add_modifier = { name = te_ecw_volunteers months = 24 }
+		ai_chance = {
+			base = 6
+			modifier = {
+				trigger = { te_ecw_split_china_leans_west = yes }
+				add = -6
+			}
+			modifier = {
+				trigger = {
+					te_ecw_split_china_leans_west = no
+					c:NKO ?= { enemy_occupation >= 0.5 }
+				}
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.97.b
+		default_option = yes # the only answer that is always open
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = -30 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 24 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_ecw.97.c
+		trigger = {
+			c:NKO ?= {
+				is_subject = no
+				te_ecw_in_moscows_camp = yes
+			}
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_korea_china_bids
+			te_ecw_ask_the_north_to_turn = yes
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -30 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -15 }
+		}
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ecw.97.e
+		trigger = { te_ecw_split_china_may_help_south = yes }
+		custom_tooltip = {
+			text = te_ecw_tt_korea_china_south
+			te_ecw_join_korean_war = { SIDE = SKO OTHER = NKO N = 2 }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = 50 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 40 }
+		}
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = -80 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -50 }
+		}
+		# The party had taught them that the north was in the right
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.05 }
+		add_modifier = { name = te_ecw_divisions_in_korea months = 24 }
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { te_ecw_split_china_leans_west = yes }
+				add = 6
+			}
+			modifier = {
+				trigger = {
+					te_ecw_split_china_leans_west = yes
+					c:SKO ?= { enemy_occupation >= 0.5 }
+				}
+				add = 6
+			}
+		}
+	}
+}
+
+# North Korea, in the war: Chinese guns, if it breaks with Moscow
+te_ecw.98 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.98.t
+	desc = te_ecw.98.d
+	flavor = te_ecw.98.f
+
+	event_image = { texture = "gfx/event_pictures/reconstruction_aid_delivery.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:NKO ?= this
+		is_subject = no
+		te_ecw_korea_fights = yes
+		te_ecw_in_moscows_camp = yes
+		exists = global_var:te_ecw_asking_china
+	}
+
+	option = {
+		name = te_ecw.98.a
+		default_option = yes
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		if = {
+			limit = { exists = global_var:te_ecw_asking_china }
+			change_relations = { country = global_var:te_ecw_asking_china value = -20 }
+		}
+		te_ls_notice_to = { WHO = global_var:te_ecw_asking_china NOTE = north_stays }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_ecw.98.b
+		custom_tooltip = {
+			text = te_ecw_tt_north_turns
+			te_ecw_north_leaves_moscow = yes
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -60 }
+		}
+		if = {
+			limit = { exists = global_var:te_ecw_asking_china }
+			change_relations = { country = global_var:te_ecw_asking_china value = 60 }
+		}
+		te_ls_notice_to = { WHO = global_var:te_ecw_asking_china NOTE = north_turned_to_us }
+		te_ls_notice = { TAG = RUS NOTE = north_left_us }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { enemy_occupation >= 0.4 }
+				add = 8
+			}
+			# Moscow has sent nothing
+			modifier = {
+				trigger = {
+					NOT = { has_modifier = te_ecw_soviet_arms }
+					NOT = { has_modifier = te_ecw_soviet_pilots }
+				}
+				add = 6
+			}
+		}
+	}
+}
+
+# The Nationalists on Formosa, four days into the war: three divisions for Korea
+te_ecw.99 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.99.t
+	desc = te_ecw.99.d
+	flavor = te_ecw.99.f
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		te_ecw_korea_fights = yes
+		te_ecw_taiwan_can_offer = yes
+	}
+
+	option = {
+		name = te_ecw.99.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_taiwan_offers
+			te_ecw_taiwan_asks = yes
+		}
+		te_meaf46_relations = { TAG = SKO VALUE = 15 }
+		te_meaf46_relations = { TAG = PCN VALUE = -20 }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_ecw.99.b
+		add_modifier = { name = te_ecw_every_man_on_the_island months = 24 }
+		te_meaf46_relations = { TAG = USA VALUE = -5 }
+		te_meaf46_relations = { TAG = SKO VALUE = -15 }
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ecw.99.c
+		trigger = {
+			c:PCN ?= { te_ecw_is_communist = yes }
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_taiwan_raids
+			te_ecw_taiwan_raids = yes
+		}
+		add_modifier = { name = te_ecw_raids_on_the_coast months = 24 }
+		te_meaf46_relations = { TAG = PCN VALUE = -40 }
+		te_meaf46_relations = { TAG = USA VALUE = -20 }
+		te_ecw_raise_tension = { BY = 5 }
+		add_treasury = { value = gdp multiply = -0.002 }
+		te_ls_notice = { TAG = PCN NOTE = coast_raided }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = {
+					exists = c:USA
+					"relations(c:USA)" < relations_threshold:cordial
+				}
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.99.e
+		trigger = {
+			te_ecw_china_may_help_north = yes
+			exists = c:RUS
+		}
+		# As with the China on the Yalu: a quarrel with Washington or Seoul, or friends in Moscow or Pyongyang
+		te_asia46_grant = { FROM = RUS TO = CHI SHARE = 0.01 }
+		add_modifier = { name = te_ecw_americas_war months = 24 }
+		te_meaf46_relations = { TAG = RUS VALUE = 40 }
+		te_meaf46_relations = { TAG = NKO VALUE = 30 }
+		te_meaf46_relations = { TAG = USA VALUE = -40 }
+		te_meaf46_relations = { TAG = SKO VALUE = -50 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = USA NOTE = taiwan_blames_us }
+		te_ls_notice = { TAG = RUS NOTE = taiwan_writes }
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { te_ecw_china_is_against_the_south = yes }
+				add = 14
+			}
+		}
+	}
+}
+
+# The United States if it fights in Korea, and South Korea if it doesn't: the Nationalists' offer
+te_ecw.100 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.100.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.100.d
+				trigger = { c:USA ?= this }
+			}
+			desc = te_ecw.100.d_seoul
+		}
+	}
+	flavor = te_ecw.100.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+		te_ecw_korea_fights = yes
+		te_ecw_taiwan_can_offer_still = yes
+		NOT = { has_war_with = c:CHI }
+	}
+
+	option = {
+		name = te_ecw.100.a
+		default_option = yes
+		te_meaf46_relations = { TAG = CHI VALUE = -15 }
+		te_meaf46_relations = { TAG = PCN VALUE = 10 }
+		te_ls_notice = { TAG = CHI NOTE = taiwan_declined }
+		ai_chance = {
+			base = 14
+			modifier = {
+				trigger = { c:SKO ?= this }
+				add = -8
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.100.b
+		trigger = {
+			NOT = { c:CHI ?= { has_truce_with = c:NKO } }
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_taiwan_comes
+			hidden_effect = { c:CHI ?= { trigger_event = { id = te_ecw.101 days = 1 } } }
+		}
+		te_meaf46_relations = { TAG = CHI VALUE = 40 }
+		te_meaf46_relations = { TAG = PCN VALUE = -50 }
+		te_meaf46_relations = { TAG = RUS VALUE = -15 }
+		te_ecw_raise_tension = { BY = 10 }
+		te_ls_notice = { TAG = CHI NOTE = taiwan_accepted }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { c:SKO ?= this }
+				add = 4
+			}
+			modifier = {
+				trigger = { c:SKO ?= { enemy_occupation >= 0.6 } }
+				add = 6
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.100.c
+		trigger = {
+			c:USA ?= this
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_taiwan_armed
+			c:CHI ?= {
+				add_treasury = { value = gdp multiply = 0.02 }
+				add_modifier = { name = te_ecw_american_advisers months = 60 }
+			}
+		}
+		add_treasury = { value = gdp multiply = -0.0003 }
+		te_meaf46_relations = { TAG = CHI VALUE = 25 }
+		te_meaf46_relations = { TAG = PCN VALUE = -30 }
+		te_ls_notice = { TAG = CHI NOTE = taiwan_armed }
+		ai_chance = { base = 5 }
+	}
+}
+
+# The Nationalists: their divisions land. An effect that joins a war joins ROOT
+te_ecw.101 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				te_ecw_korea_fights = yes
+				te_ecw_taiwan_can_offer = yes
+			}
+			te_ecw_join_korean_war = { SIDE = SKO OTHER = NKO N = 2 }
+			add_modifier = { name = te_ecw_divisions_in_korea months = 24 }
+			te_meaf46_relations = { TAG = SKO VALUE = 30 }
+			te_meaf46_relations = { TAG = NKO VALUE = -60 }
+			trigger_event = { id = te_ecw.105 days = 2 }
+		}
+	}
+}
+
+# Japan, four months into the war: the harbors of Korea are mined, and nobody has as many sweepers. Eight went to Wonsan on October 10, 1950, in secret
+te_ecw.102 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.102.t
+	desc = te_ecw.102.d
+	flavor = te_ecw.102.f
+
+	event_image = { texture = "gfx/event_pictures/law_of_sea_maritime.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		te_ecw_japan_is_asked_for_boats = yes
+	}
+
+	option = {
+		name = te_ecw.102.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_boats_secret
+			hidden_effect = { trigger_event = { id = te_ecw.103 days = 9 popup = yes } }
+		}
+		add_treasury = { value = gdp multiply = 0.0005 }
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		te_meaf46_relations = { TAG = SKO VALUE = 5 }
+		te_meaf46_relations = { TAG = NKO VALUE = -20 }
+		te_ls_notice = { TAG = USA NOTE = boats_sent }
+		ai_chance = {
+			base = 18
+			modifier = {
+				trigger = { te_ecw_china_is_against_the_south = yes }
+				add = -12
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.102.b
+		add_treasury = { value = gdp multiply = 0.0005 }
+		add_modifier = { name = te_ecw_sweepers_at_sea months = 24 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.02 }
+		te_meaf46_relations = { TAG = USA VALUE = 15 }
+		te_meaf46_relations = { TAG = NKO VALUE = -20 }
+		te_meaf46_relations = { TAG = RUS VALUE = -20 }
+		te_ls_notice = { TAG = USA NOTE = boats_sent }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_ecw.102.c
+		add_modifier = { name = te_ecw_boats_stay_home months = 24 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = USA VALUE = -20 }
+		te_ls_notice = { TAG = USA NOTE = boats_refused }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_ecw.102.e
+		trigger = {
+			te_ecw_japan_may_choose = yes
+			is_at_war = no
+			NOT = { has_truce_with = c:NKO }
+			c:USA ?= { has_war_with = c:NKO }
+			"relations(c:USA)" >= relations_threshold:cordial
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_korea_china_south
+			te_ecw_join_korean_war = { SIDE = SKO OTHER = NKO N = 2 }
+		}
+		add_modifier = { name = te_ecw_divisions_in_korea months = 24 }
+		te_meaf46_relations = { TAG = USA VALUE = 40 }
+		# The south was a Japanese colony until 1945
+		te_meaf46_relations = { TAG = SKO VALUE = -20 }
+		te_meaf46_relations = { TAG = NKO VALUE = -80 }
+		te_meaf46_relations = { TAG = RUS VALUE = -40 }
+		te_meaf46_relations = { TAG = PCN VALUE = -40 }
+		add_radicals = { value = 0.06 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ecw.102.g
+		trigger = {
+			te_ecw_japan_may_choose = yes
+			te_ecw_china_may_help_north = yes
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_ports_closed
+			te_ecw_japan_closes_ports = yes
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = USA VALUE = -60 }
+		te_meaf46_relations = { TAG = SKO VALUE = -40 }
+		te_meaf46_relations = { TAG = RUS VALUE = 30 }
+		te_meaf46_relations = { TAG = NKO VALUE = 40 }
+		te_ls_notice = { TAG = USA NOTE = ports_closed }
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { te_ecw_china_is_against_the_south = yes }
+				add = 14
+			}
+		}
+	}
+}
+
+# Japan, nine days later. The MS-14 struck a mine off Wonsan on October 17, 1950: one man dead, eighteen hurt
+te_ecw.103 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.103.t
+	desc = te_ecw.103.d
+	flavor = te_ecw.103.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_espionage_scandal.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:JAP ?= this
+		exists = c:USA
+		NOT = { has_war_with = c:USA }
+	}
+
+	option = {
+		name = te_ecw.103.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_mine_secret
+			te_ecw_japan_keeps_quiet = yes
+		}
+		add_treasury = { value = gdp multiply = -0.00002 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_ecw.103.b
+		add_modifier = { name = te_ecw_told_the_diet months = 24 }
+		add_radicals = { value = 0.03 }
+		te_meaf46_relations = { TAG = USA VALUE = -15 }
+		te_meaf46_relations = { TAG = RUS VALUE = -15 }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_ecw.103.c
+		add_modifier = { name = te_ecw_boats_stay_home months = 24 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = USA VALUE = -25 }
+		te_ls_notice = { TAG = USA NOTE = boats_home }
+		ai_chance = { base = 4 }
+	}
+}
+
+# The Nationalists, two days after their divisions landed
+te_ecw.105 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { c:CHI ?= { has_war_with = c:NKO } }
+			debug_log = "TE_SELF_CHECK OK late_start_taiwan_in_korea date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else_if = {
+			limit = { te_ecw_korea_fights = yes }
+			debug_log = "TE_SELF_CHECK BROKEN late_start_taiwan_in_korea (the Nationalists were to join the south and aren't at war with the north) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
 	}
 }

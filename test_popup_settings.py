@@ -22,6 +22,9 @@ class PopupSettingTests(unittest.TestCase):
     # Notifications: one in the feed unless changed (te_satellite_effects.txt, te_io_effects.txt).
     NO_POPUP = {"debris": (1, 2), "io_votes": (0, 1, 2)}
 
+    # Standing answers in place of an event (te_nz_answers_alone): one button a code.
+    ANSWERS = {"nz_notice": (0, 1, 2, 3), "nz_claim": (0, 1, 2), "nz_large": (0, 1)}
+
     def test_every_call_names_its_kind(self):
         self.assertEqual(len(CALLS), SCRIPT.count("te_pop_tell = { KEY"))
         self.assertTrue(CALLS)
@@ -50,7 +53,7 @@ class PopupSettingTests(unittest.TestCase):
             r"GetPlayer\.MakeScope\.ScriptValue\('te_pop_now_(\w+)'\), '\(CFixedPoint\)(\d)'", WINDOW)}
         self.assertEqual(writes, shows)
         self.assertEqual(sorted(writes.values()), sorted([(key, n) for key in {call[0] for call in CALLS} for n in range(3)]
-                                                         + [(key, n) for key, codes in self.NO_POPUP.items() for n in codes]))
+                                                         + [(key, n) for key, codes in (self.NO_POPUP | self.ANSWERS).items() for n in codes]))
 
     def test_the_end_of_a_vote_comes_as_chosen(self):
         tell = _block(_read("common/scripted_effects/te_io_effects.txt"), "te_io_tell_vote")

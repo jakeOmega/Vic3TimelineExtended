@@ -52,6 +52,15 @@ te_io_ask_vote_for_action = {
 	}
 
 	accept_effect = {
+		# The player asked learns what its standing choice would do with the vote.
+		if = {
+			limit = { te_io_ask_auto = { D = for } }
+			custom_tooltip = { text = te_io_ask_auto_same_tt }
+		}
+		else_if = {
+			limit = { te_io_ask_auto = { D = against } }
+			custom_tooltip = { text = te_io_ask_auto_against_tt }
+		}
 		custom_tooltip = {
 			text = te_io_ask_struck_for_tt
 			te_io_ask_struck = { L = te_io_vy N = te_io_y }
@@ -157,6 +166,15 @@ te_io_ask_vote_against_action = {
 	}
 
 	accept_effect = {
+		# The player asked learns what its standing choice would do with the vote.
+		if = {
+			limit = { te_io_ask_auto = { D = against } }
+			custom_tooltip = { text = te_io_ask_auto_same_tt }
+		}
+		else_if = {
+			limit = { te_io_ask_auto = { D = for } }
+			custom_tooltip = { text = te_io_ask_auto_for_tt }
+		}
 		custom_tooltip = {
 			text = te_io_ask_struck_against_tt
 			te_io_ask_struck = { L = te_io_vn N = te_io_x }

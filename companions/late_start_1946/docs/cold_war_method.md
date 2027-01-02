@@ -67,6 +67,23 @@ them and have no event of their own.
 
 ## The figures
 
+**Who hears of it.** Moscow and London are told when the war in Greece begins (`te_ls_told.31`), London and Paris when Berlin is cut
+off (`te_ls_told.32`), since all of them hear how it ends (`.11`, `.27`).
+
+Every other player hears of the largest events too, wherever they play. Jake asked for this on January 1, 2027, after playing a
+China that was never told of Korea's war: better to tell a country that isn't concerned than to leave out one that is. The wars in
+China, Greece, Palestine, Vietnam and Korea, the blockade of Berlin and the rockets on Cuba send an event when they begin and
+another when they end (`te_ls_world.1` to `.11`, and `te_ls_told.30` to `.32` for three of the beginnings). Partitions, new
+countries, risings, pacts, the Soviet bomb and Stalin's death send a notice in the feed (`te_ls_note_world_...`). None of them asks
+or changes anything. AI countries get none, since nobody would read them.
+
+- The helpers are `te_ls_world_tell`, `te_ls_world_note` and `te_ls_world_new_country` in `common/scripted_effects/te_ls_world.txt`.
+- Each names a trigger from `common/scripted_triggers/te_ls_world.txt` that lists who has heard already: whoever decided it, and
+  whoever gets an event or notice of their own. A new notice to one country has to be added there. `test_late_start_event_sets.py`
+  checks this.
+- What is secret stays secret. If Washington offers Moscow a quiet trade over Cuba, the world hears neither of the crisis nor of its end.
+- A war in Vietnam that is overtaken by something else, and one in Palestine that ends without a result, send no news of their end.
+
 **Greece.** The government's hold starts at 50 and moves each month by -1, +1.5 for Britain, +4 for America (+6 after a
 year), +1 if Greece pays alone, -1.5 for Yugoslav arms and -0.5 each for Albanian and Bulgarian, and +2 when none of the
 three sends any, so that a cut-off war runs down. After
@@ -149,6 +166,40 @@ Americans signed a pact with the south. So war comes in most games, and not alwa
   (`.60`), with France and Turkey if they were asked for a brigade.
 - The United States is asked three days in, Moscow, Britain, France and Turkey once the Americans fight, and a Communist
   China on the Yalu after four months or once the north has lost 30% of its land. Each may join, send help or stay out.
+- A China on the Yalu that isn't Communist is asked after three months, or once the north has lost 30% of its land or the south 50%,
+  with the Americans in or not (`.96`). Jake asked for this on January 1, 2027, and for a way to side with the north too: a China can
+  quarrel with Washington without being Communist, as Beijing did with Moscow. So the north's side opens on relations and ties, not laws
+  (`te_ecw_china_may_help_north`): relations below -20 with the United States or the south, a rivalry with either, relations of 50 or more
+  with the north or Moscow while those with Washington are below 50, Moscow's bloc, or a defensive pact with Moscow or Pyongyang.
+  The AI takes it only on the strongest of these (`te_ecw_china_is_against_the_south`): Moscow's bloc, such a pact, a rivalry with the
+  United States, or relations with it below -50. Then it arms the north 10, fights for it 6 (12 once half of it is lost) and stays out 12.
+  Otherwise it stays out 12, fights for the south 5 (10 once half of it is lost) or asks for an armistice 4. Chiang offered the Americans
+  [33,000 men for Korea](https://www.taipeitimes.com/News/editorials/archives/2010/06/30/2003476734) in June 1950, and they declined.
+- A Communist China that has fallen out with Moscow gets another event in place of `.57`, at the same time as `.96` (`.97`, from Jake's yes of
+  January 1, 2027). It has fallen out (`te_ecw_has_left_moscow`) when its relations with Moscow are below -20 or the two are rivals, it is
+  outside Moscow's bloc and it has no defensive pact with Moscow. It can fight for the north, stay out, offer the north guns if it breaks with Moscow, or
+  fight for the south. The south's side needs relations of -20 or better with the United States and the south, no rivalry with either, and no
+  pact or truce with the north. The AI fights for the south only if its relations with the United States are 20 or more and those with Moscow below -50, or a rivalry
+  (`te_ecw_split_china_leans_west`). The weights: stay out 12, the offer 4, the north 6 (14 once half of it is lost) or, if it leans west, the south 6 (12).
+- The north answers the offer (`.98`): it stays with Moscow 12, or takes the guns 3, with 8 more once 40% of it is lost and 6 more if Moscow sent
+  nothing. It then leaves the bloc and loses Moscow's tanks and pilots. Moscow doesn't count on such a China when it weighs the attack.
+  Yugoslavia had been cast out of Moscow's camp in 1948. It [accused Moscow at the United Nations of starting the
+  war](https://en.wikipedia.org/wiki/North_Korea%E2%80%93Yugoslavia_relations). The offer of guns is invented.
+- **The Nationalists on Formosa** (`.99` to `.101`, from Jake's yes of January 1, 2027) are asked five days into the war, or in the month after they reach the
+  island if the war is already on. They offer three divisions 16, keep them 4, raid the coast 3 (6 if relations with the United States are below 20), or call it America's
+  war and take Moscow's money. The last needs what `.96` asks of a China that helps the north, and the AI takes it only on the strong form of that (14).
+  The United States answers if it is at war with the north, otherwise South Korea. Washington: no 14, guns and officers for the island 5, yes 2 (8 if the south has lost 60%). Seoul: no 6,
+  yes 6 (12). If they come, Communist China's weight for volunteers rises by 6. Raids lower it by 6. Joining a war ends any
+  truce between the joiner and those on the other side (`te_ecw_join_korean_war`), because the two Chinas may have one.
+  Self-check: `late_start_taiwan_in_korea`.
+  History: on [June 29, 1950](https://history.state.gov/historicaldocuments/frus1950v07/d159) their ambassador offered about 33,000 men in three divisions, without ships or aircraft. Washington
+  [thanked them](https://history.state.gov/historicaldocuments/frus1950v07/d193), pointed to the threat of a landing on the island, and never took them. From memory: American officers and arms went to the island
+  from 1951, and Truman had told the Nationalists to stop their raids. The turn to Moscow is invented.
+- **Japan** (`.102`, `.103`) is asked for minesweepers in the fourth month of an American war. Secret 18, open 3, no 3. Two answers need a Japan that is no longer
+  a subject. It can fight for the south with relations of 20 or more with the United States (weight 1), or close its ports on the terms of `.96` (0, or 14 on the strong form).
+  Of the boats sent in secret one is always lost: hidden 14 (found out 35 times in 100), admitted 3, the rest called home 4. Orders from Korea are `te_asia46.10`.
+  History: [eight Japanese sweepers](https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-055/h-055-1.html) were at Wonsan from October 10, 1950, at double pay. MS-14 struck a mine on October 17, with one man
+  killed and 18 wounded, and MacArthur kept it out of the news. The volunteers and the closed ports are invented.
 - After a year, or six months if a side has lost 35% of its land, somebody is offered an armistice, and again every 200
   days. A player can offer one from the entry after six months. Each side keeps the states that it holds.
 - Whoever wins takes in the other and becomes Korea (`KOR`). A player of the loser carries on as Korea.

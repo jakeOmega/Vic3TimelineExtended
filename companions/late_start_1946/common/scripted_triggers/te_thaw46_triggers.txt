@@ -21,6 +21,34 @@ te_thaw46_hungary_can_rise = {
 	}
 	te_ecw_powers_at_war = no
 	NOT = { has_global_variable = te_thaw46_hungary }
+	# Nobody marches in Budapest for a year after tanks in Warsaw
+	NOT = { has_global_variable = te_thaw46_warsaw_is_held }
+}
+
+# Country scope: Poland in Moscow's bloc, whoever governs it
+te_thaw46_poland_can_turn = {
+	c:POL ?= this
+	is_revolutionary = no
+	is_at_war = no
+	te_ecw_in_moscows_camp = yes
+	c:RUS ?= {
+		te_ecw_is_communist = yes
+		is_revolutionary = no
+	}
+	te_ecw_powers_at_war = no
+	NOT = { has_global_variable = te_thaw46_poland }
+}
+
+# Country scope: the Soviet Union, asked about Poland
+te_thaw46_moscow_can_answer_poland = {
+	c:RUS ?= this
+	is_revolutionary = no
+	te_ecw_is_communist = yes
+	c:POL ?= { te_ecw_in_moscows_camp = yes }
+	OR = {
+		global_var:te_thaw46_poland ?= 1
+		global_var:te_thaw46_poland ?= 3
+	}
 }
 
 # Country scope: the Soviet Union, asked about Hungary

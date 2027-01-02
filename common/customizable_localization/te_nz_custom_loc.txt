@@ -1,0 +1,71 @@
+﻿# Nationalization of foreign property (docs/systems/mod_systems/nationalization.md): what set it off (te_nz_cause), as the rest of a
+# sentence that begins with the country's name. Read on the country that takes the property, by its owner: "our" is the owner's.
+# The keys read no data: a key a custom loc picks has none to read here.
+te_nz_why_line = {
+	type = country
+	random_valid = no
+
+	text = {
+		localization_key = te_nz_why_revolution
+		trigger = { var:te_nz_cause ?= 1 }
+	}
+	text = {
+		localization_key = te_nz_why_independence
+		trigger = { var:te_nz_cause ?= 2 }
+	}
+	text = {
+		localization_key = te_nz_why_command
+		trigger = { var:te_nz_cause ?= 3 }
+	}
+	text = {
+		localization_key = te_nz_why_cooperative
+		trigger = { var:te_nz_cause ?= 4 }
+	}
+	text = {
+		localization_key = te_nz_why_monarchy
+		trigger = { var:te_nz_cause ?= 5 te_nz_gov_now = 1 }
+	}
+	text = {
+		localization_key = te_nz_why_republic
+		trigger = { var:te_nz_cause ?= 5 te_nz_gov_now = 2 }
+	}
+	text = {
+		localization_key = te_nz_why_theocracy
+		trigger = { var:te_nz_cause ?= 5 te_nz_gov_now = 3 }
+	}
+	text = {
+		localization_key = te_nz_why_council
+		trigger = { var:te_nz_cause ?= 5 te_nz_gov_now = 4 }
+	}
+	text = {
+		localization_key = te_nz_why_corporate
+		trigger = { var:te_nz_cause ?= 5 te_nz_gov_now = 5 }
+	}
+	text = {
+		localization_key = te_nz_why_government
+		trigger = { var:te_nz_cause ?= 5 }
+	}
+	text = {
+		localization_key = te_nz_why_coup
+		trigger = { var:te_nz_cause ?= 6 }
+	}
+	text = {
+		localization_key = te_nz_why_default
+		trigger = { var:te_nz_cause ?= 7 }
+	}
+	text = {
+		localization_key = te_nz_why_civil_war
+		trigger = { var:te_nz_cause ?= 8 }
+	}
+	text = {
+		localization_key = te_nz_why_losing
+		trigger = { var:te_nz_cause ?= 9 }
+	}
+	text = {
+		localization_key = te_nz_why_anger
+		trigger = { var:te_nz_cause ?= 10 }
+	}
+	text = {
+		localization_key = te_nz_why_none
+	}
+}

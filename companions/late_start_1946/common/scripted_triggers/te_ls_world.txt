@@ -1,0 +1,492 @@
+﻿# Who has heard already: countries that decided the matter, or that get an event or a notice of their own about it. te_ls_world_tell and
+# te_ls_world_note (common/scripted_effects/te_ls_world.txt) tell every other player. All in country scope
+
+# Korea's war begins: the two at war, the United States (te_ecw.54) and those of te_ls_told.30
+te_ls_knows_of_korea = {
+	OR = {
+		c:NKO ?= this
+		c:SKO ?= this
+		c:USA ?= this
+		c:RUS ?= this
+		c:GBR ?= this
+		c:JAP ?= this
+		c:CHI ?= this
+		c:PCN ?= this
+	}
+}
+
+# and ends: te_ecw.60, and te_ls_told.15 for Korea itself
+te_ls_knows_of_korea_end = {
+	OR = {
+		c:KOR ?= this
+		c:NKO ?= this
+		c:SKO ?= this
+		c:USA ?= this
+		c:RUS ?= this
+		c:GBR ?= this
+		c:JAP ?= this
+		c:CHI ?= this
+		c:PCN ?= this
+		# They were asked for a brigade
+		AND = {
+			has_global_variable = te_ecw_sent_55
+			OR = {
+				c:FRA ?= this
+				c:TUR ?= this
+			}
+		}
+	}
+}
+
+# A country that has just joined Korea's war (te_ecw_join_korean_war)
+te_ls_knows_of_joining = {
+	scope:te_ls_joined ?= this
+}
+
+# Japan closes its ports to Korea's war: te_ecw.102, te_ls_note_ports_closed
+te_ls_knows_of_japans_ports = {
+	OR = {
+		c:JAP ?= this
+		c:USA ?= this
+	}
+}
+
+# North Korea leaves Moscow's camp: te_ecw.98, te_ls_note_north_left_us, te_ls_note_north_turned_to_us
+te_ls_knows_of_the_north_turning = {
+	OR = {
+		c:NKO ?= this
+		c:RUS ?= this
+		global_var:te_ecw_asking_china ?= this
+	}
+}
+
+# Hong Kong changes hands or governs itself: te_ls_hongkong.1 to .4 and the notices there
+te_ls_knows_of_hong_kong = {
+	OR = {
+		c:GBR ?= this
+		c:HKG ?= this
+		global_var:te_ls_hk_china ?= this
+	}
+}
+
+# Greece's war: te_ls_told.31
+te_ls_knows_of_greece = {
+	OR = {
+		c:GRE ?= this
+		c:RUS ?= this
+		c:GBR ?= this
+	}
+}
+
+# te_ecw.11
+te_ls_knows_of_greece_end = {
+	OR = {
+		c:GRE ?= this
+		c:USA ?= this
+		c:GBR ?= this
+		c:RUS ?= this
+		c:YUG ?= this
+	}
+}
+
+# The Berlin blockade: te_ecw.20, te_ecw.21, te_ls_told.32
+te_ls_knows_of_blockade = {
+	OR = {
+		c:RUS ?= this
+		c:USA ?= this
+		c:GBR ?= this
+		c:FRA ?= this
+	}
+}
+
+# China: both governments
+te_ls_knows_of_china = {
+	OR = {
+		c:CHI ?= this
+		c:PCN ?= this
+	}
+}
+
+# The same, and the United States is asked about the island once the Communists have won (te_china_1946.34)
+te_ls_knows_of_china_end = {
+	OR = {
+		c:CHI ?= this
+		c:PCN ?= this
+		AND = {
+			c:USA ?= this
+			global_var:te_china_1946_ending ?= 4
+			exists = c:CHI
+		}
+	}
+}
+
+# Palestine's war: the two at war and those who are asked to join it (te_meaf46.2 and .3)
+te_ls_knows_of_palestine = {
+	OR = {
+		c:EGY ?= this
+		c:ISR ?= this
+		c:SYR ?= this
+		c:LEB ?= this
+		c:IRQ ?= this
+		c:ARA ?= this
+		c:EOT ?= this
+	}
+}
+
+# Vietnam's war
+te_ls_knows_of_indochina = {
+	OR = {
+		c:FRA ?= this
+		c:VNM ?= this
+		c:DAI ?= this
+	}
+}
+
+# The rockets on Cuba: te_thaw46.48, te_thaw46.49, te_ls_note_quarantine
+te_ls_knows_of_rockets = {
+	OR = {
+		c:USA ?= this
+		c:RUS ?= this
+		c:CUB ?= this
+	}
+}
+
+# te_thaw46.49, te_thaw46.50. Washington hears of it with everybody else, and so does Turkey, which learns of its own rockets in January
+te_ls_knows_of_rockets_home = {
+	OR = {
+		c:RUS ?= this
+		c:CUB ?= this
+	}
+}
+
+# te_thaw46.56, te_ls_note_turkey_prints
+te_ls_knows_of_turkeys_rockets = {
+	OR = {
+		c:TUR ?= this
+		c:USA ?= this
+	}
+}
+
+# Poland in October 1956: te_thaw46.60 to .63 and the notices there
+te_ls_knows_of_warsaws_october = {
+	OR = {
+		c:RUS ?= this
+		c:POL ?= this
+		c:HUN ?= this
+		c:CZH ?= this
+		c:ROM ?= this
+		c:GSV ?= this
+	}
+}
+
+# The same, and Yugoslavia
+te_ls_knows_of_warsaws_end = {
+	OR = {
+		te_ls_knows_of_warsaws_october = yes
+		c:YUG ?= this
+	}
+}
+
+# te_ls_note_rockets_kept, te_ls_note_line_run
+te_ls_knows_of_rockets_kept = {
+	OR = {
+		c:RUS ?= this
+		c:USA ?= this
+	}
+}
+
+# India: te_late_start.4, te_ls_told.7
+te_ls_knows_of_partition = {
+	OR = {
+		c:GBR ?= this
+		c:HND ?= this
+	}
+}
+
+# Kashmir
+te_ls_knows_of_kashmir = {
+	OR = {
+		c:HND ?= this
+		c:PAK ?= this
+	}
+}
+
+# The German republics: te_ls_germany.5 to .11
+te_ls_knows_of_germany = {
+	OR = {
+		c:GUS ?= this
+		c:GUK ?= this
+		c:GFR ?= this
+		c:GSV ?= this
+		c:GER ?= this
+		c:USA ?= this
+		c:RUS ?= this
+		c:GBR ?= this
+		c:FRA ?= this
+	}
+}
+
+# te_late_start.6 and its neighbors in te_ecw_korea_events.txt, te_ls_told.13
+te_ls_knows_of_south_korea = {
+	OR = {
+		c:SKO ?= this
+		c:USA ?= this
+	}
+}
+
+# te_ls_told.14
+te_ls_knows_of_north_korea = {
+	OR = {
+		c:NKO ?= this
+		c:RUS ?= this
+	}
+}
+
+# te_late_start.9, te_ls_told.9 and .10
+te_ls_knows_of_indies = {
+	OR = {
+		c:NET ?= this
+		c:IDN ?= this
+		c:DEI ?= this
+	}
+}
+
+# te_ecw.32 and .34
+te_ls_knows_of_prague = {
+	OR = {
+		c:CZH ?= this
+		c:USA ?= this
+	}
+}
+
+# te_ecw.42, te_ls_note_trade and te_ls_note_border
+te_ls_knows_of_belgrade = {
+	OR = {
+		c:RUS ?= this
+		c:YUG ?= this
+	}
+}
+
+# te_ecw.64 and .65
+te_ls_knows_of_soviet_bomb = {
+	OR = {
+		c:RUS ?= this
+		c:USA ?= this
+	}
+}
+
+# te_ecw.12, and Moscow where it is invited (te_ecw.13)
+te_ls_knows_of_plan = {
+	OR = {
+		c:USA ?= this
+		AND = {
+			c:RUS ?= this
+			global_var:te_ecw_plan ?= 1
+		}
+	}
+}
+
+# te_late_start.10
+te_ls_knows_of_nato = {
+	OR = {
+		c:USA ?= this
+	}
+}
+
+# te_ecw.72 and .73
+te_ls_knows_of_abadan = {
+	OR = {
+		c:PER ?= this
+		c:GBR ?= this
+	}
+}
+
+# te_ecw.72 to .77 and the notices there
+te_ls_knows_of_abadan_settled = {
+	OR = {
+		c:PER ?= this
+		c:GBR ?= this
+	}
+}
+
+# te_ecw.75 and .76
+te_ls_knows_of_tehran = {
+	OR = {
+		c:PER ?= this
+		c:USA ?= this
+	}
+}
+
+# te_ecw.79 and .80
+te_ls_knows_of_stalin = {
+	OR = {
+		c:RUS ?= this
+		c:USA ?= this
+	}
+}
+
+# te_ecw.81 and .82, te_ls_told.24
+te_ls_knows_of_east_berlin = {
+	OR = {
+		c:RUS ?= this
+		c:USA ?= this
+		c:GSV ?= this
+	}
+}
+
+# te_ecw.86, te_ls_note_army_east
+te_ls_knows_of_warsaw = {
+	OR = {
+		c:RUS ?= this
+		c:GSV ?= this
+	}
+}
+
+# te_ecw.87 and .88
+te_ls_knows_of_austria = {
+	OR = {
+		c:AUS ?= this
+		c:RUS ?= this
+	}
+}
+
+# te_meaf46.43, te_ls_note_canal_taken
+te_ls_knows_of_canal = {
+	OR = {
+		c:EGY ?= this
+		c:GBR ?= this
+		c:FRA ?= this
+	}
+}
+
+# te_meaf46.46 to .48 and .150, te_ls_note_suez_landing
+te_ls_knows_of_landing = {
+	OR = {
+		c:GBR ?= this
+		c:FRA ?= this
+		c:ISR ?= this
+		c:EGY ?= this
+		c:USA ?= this
+		c:RUS ?= this
+	}
+}
+
+# te_meaf46.49, te_ls_told.29, te_ls_note_suez_left_alone, te_ls_note_suez_held
+te_ls_knows_of_suez_end = {
+	OR = {
+		c:GBR ?= this
+		c:FRA ?= this
+		c:ISR ?= this
+		c:EGY ?= this
+	}
+}
+
+# te_thaw46.4 to .7, te_ls_note_hungary_tanks
+te_ls_knows_of_budapest = {
+	OR = {
+		c:RUS ?= this
+		c:HUN ?= this
+		c:USA ?= this
+		c:AUS ?= this
+		c:POL ?= this
+		c:CZH ?= this
+		c:ROM ?= this
+		c:YUG ?= this
+	}
+}
+
+# te_thaw46.4 and .8, te_ls_note_hungary_free
+te_ls_knows_of_budapest_free = {
+	OR = {
+		c:RUS ?= this
+		c:HUN ?= this
+		c:POL ?= this
+		c:CZH ?= this
+		c:ROM ?= this
+		c:YUG ?= this
+		c:AUS ?= this
+	}
+}
+
+# te_thaw46.22 to .25
+te_ls_knows_of_the_wall = {
+	OR = {
+		c:GSV ?= this
+		c:RUS ?= this
+		c:USA ?= this
+		te_ecw_is_west_german = yes
+	}
+}
+
+# te_thaw46.26
+te_ls_knows_of_the_gate = {
+	OR = {
+		c:GSV ?= this
+	}
+}
+
+# te_thaw46.42, te_ls_note_castro
+te_ls_knows_of_havana = {
+	OR = {
+		c:CUB ?= this
+		c:USA ?= this
+	}
+}
+
+# te_thaw46.45 and .46
+te_ls_knows_of_the_landing_lost = {
+	OR = {
+		c:USA ?= this
+		c:CUB ?= this
+	}
+}
+
+# te_thaw46.45 and .54, te_ls_note_landing_won_far
+te_ls_knows_of_the_landing_won = {
+	OR = {
+		c:USA ?= this
+		c:CUB ?= this
+		c:RUS ?= this
+	}
+}
+
+# te_meaf46.120 and after
+te_ls_knows_of_algeria = {
+	OR = {
+		c:FRA ?= this
+		c:ALD ?= this
+	}
+}
+
+# te_asia46.13 to .16
+te_ls_knows_of_japan = {
+	OR = {
+		c:JAP ?= this
+		c:USA ?= this
+	}
+}
+
+# te_late_start.5
+te_ls_knows_of_israel = {
+	OR = {
+		c:GBR ?= this
+		c:ISR ?= this
+		c:PAL ?= this
+	}
+}
+
+# TAG is the Sudan, and this is Egypt
+te_ls_knows_of_the_sudan = {
+	c:EGY ?= this
+	exists = c:SUD
+	c:$TAG$ ?= { this = c:SUD }
+}
+
+# te_votes46.1 and .2
+te_ls_knows_of_turkeys_vote = {
+	c:TUR ?= this
+}
+
+te_ls_knows_of_chinas_vote = {
+	c:CHI ?= this
+}

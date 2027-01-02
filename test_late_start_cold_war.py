@@ -174,6 +174,59 @@ class ColdWarTest(unittest.TestCase):
         asked = set(re.findall(r"te_ecw_korea_ask_brigade = \{ TAG = (\w+)", self.body("te_ecw_korea_war_month")))
         self.assertEqual(asked - told, set(re.findall(heard, brigades)))
 
+    def test_a_china_that_is_not_communist_has_a_say_in_korea(self):
+        """te_ecw.96: the north's side is open to a China that gets on badly with the south's friends, and the AI takes it only then."""
+        event = self.body(r"te_ecw\.96")
+        options = dict(re.findall(r"^\toption = \{\n\t\tname = te_ecw\.96\.(\w)\n(.*?)^\t\}", event, re.M | re.S))
+        self.assertEqual(set("abceg"), set(options))
+        self.assertNotIn("trigger = {", options["b"], "one answer is always open")
+        for letter in "eg":
+            self.assertIn("te_ecw_china_may_help_north = yes", options[letter])
+            chance = options[letter].split("ai_chance = {")[1]
+            self.assertIn("base = 0\n", chance)
+            self.assertEqual(chance.count("modifier = {"), chance.count("te_ecw_china_is_against_the_south = yes"))
+        self.assertIn("SIDE = SKO OTHER = NKO N = 2", options["a"])
+        self.assertIn("SIDE = NKO OTHER = SKO N = 1", options["g"])
+        # One China never gets both events
+        self.assertIn("te_ecw_is_communist = no", self.body("te_ecw_other_china_can_join"))
+        self.assertIn("te_ecw_is_communist = yes", self.body("te_ecw_china_can_join"))
+
+    def test_a_communist_china_that_broke_with_moscow_has_its_own_say(self):
+        """te_ecw.97 takes the place of .57, never comes beside it, and the AI fights for the south only if it leans west."""
+        event = self.body(r"te_ecw\.97")
+        options = dict(re.findall(r"^\toption = \{\n\t\tname = te_ecw\.97\.(\w)\n(.*?)^\t\}", event, re.M | re.S))
+        self.assertEqual(set("abce"), set(options))
+        self.assertNotIn("trigger = {", options["b"], "one answer is always open")
+        self.assertIn("te_ecw_split_china_may_help_south = yes", options["e"])
+        chance = options["e"].split("ai_chance = {")[1]
+        self.assertIn("base = 0\n", chance)
+        self.assertEqual(chance.count("modifier = {"), chance.count("te_ecw_split_china_leans_west = yes"))
+        month = self.body("te_ecw_korea_war_month")
+        self.assertEqual(2, month.count("NOT = { has_global_variable = te_ecw_sent_57 }\n\t\t\t\tNOT = { has_global_variable = te_ecw_sent_97 }"))
+        asked = month.split("set_global_variable = te_ecw_sent_57")[1].split("id = te_ecw.57")[0]
+        for block in (asked, self.body("te_ecw_china_borders_korea"), self.body("te_ecw_communist_china_on_yalu")):
+            self.assertIn("te_ecw_has_left_moscow = no", block)
+
+    def test_formosa_offers_and_whoever_leads_the_war_answers(self):
+        """An effect joins ROOT to a war, so the Nationalists join in an event of their own, and a truce with the other China ends first."""
+        asks = self.body("te_ecw_taiwan_asks")
+        self.assertEqual(2, asks.count("id = te_ecw.100 "))
+        self.assertNotIn("te_ecw_join_korean_war", self.body(r"te_ecw\.100"))
+        self.assertIn("te_ecw_join_korean_war = { SIDE = SKO OTHER = NKO N = 2 }", self.body(r"te_ecw\.101"))
+        join = self.body("te_ecw_join_korean_war")
+        self.assertLess(join.index("end_truce = root"), join.index("join_war = {"))
+
+    def test_an_occupied_japan_sends_boats_and_nothing_more(self):
+        event = self.body(r"te_ecw\.102")
+        self.assertEqual(2, event.count("te_ecw_japan_may_choose = yes"))
+        self.assertIn("is_subject = no", self.body("te_ecw_japan_may_choose"))
+
+    def test_whoever_hears_how_greece_and_berlin_ended_heard_them_begin(self):
+        """Except those who are asked what to do about it, `asked`."""
+        for begins, ends, event, start, asked in (("te_ecw_begin_greek_war", "te_ecw_greek_news", 11, 31, {"USA", "YUG"}), ("te_ecw_lay_blockade", "te_ecw_end_blockade", 27, 32, {"USA", "RUS"})):
+            told = set(re.findall(rf"te_ls_tell = \{{ TAG = (\w+) EVENT = te_ls_told\.{start} ", self.body(begins)))
+            self.assertEqual(told | asked, set(re.findall(rf"c:(\w+) \?= \{{ trigger_event = \{{ id = te_ecw\.{event} ", self.body(ends))))
+
     def test_the_soviet_zones_get_a_planned_economy(self):
         """A subject without one, under an overlord with one, gains 1 liberty desire a week: North Korea fought the Soviet Union over it."""
         zone = re.search(r"^te_ecw_zone_without_a_plan = \{(.*?)^\}", self.all, re.M | re.S)[1]

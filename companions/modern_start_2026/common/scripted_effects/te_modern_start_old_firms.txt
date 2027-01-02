@@ -1,0 +1,84 @@
+﻿# Large old companies have what prosperity gives from the first day (docs/old_firms_method.md). The game opens every company at a
+# prosperity of 0 and raises it by 1 a week at most, and no effect can set it: in the long test game of January 2027 36 of them
+# prospered in the same week of November 2027, and America's output rose 17% in a month. Each has a modifier equal to its own bonus
+# instead (te_modern_start_old_firms_table.txt lists them), until the real one takes over or the company is gone or fails.
+# Each end is logged, and how long the country then went without the real one
+
+# Any scope, as the campaign opens. $C$: a company's key without company_
+te_modern_start_old_firm_opens = {
+	every_country = {
+		limit = { has_company = company_type:company_$C$ }
+		add_modifier = { name = te_modern_start_old_firm_$C$ }
+		set_variable = te_modern_start_old_firms
+	}
+	if = {
+		limit = { NOT = { any_country = { has_company = company_type:company_$C$ } } }
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_old_firms $C$ (no country has this company as the campaign opens)"
+		set_global_variable = te_modern_start_old_firm_missing
+	}
+}
+
+# Country scope and root, each month
+te_modern_start_old_firm_month = {
+	if = {
+		limit = { has_modifier = te_modern_start_old_firm_$C$ }
+		if = {
+			limit = { NOT = { has_company = company_type:company_$C$ } }
+			remove_modifier = te_modern_start_old_firm_$C$
+			debug_log = "TE_MODERN_START old firm gone $C$ of [THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			company:company_$C$ = {
+				if = {
+					limit = {
+						OR = {
+							NOT = { has_variable = te_modern_start_best_prosperity }
+							te_modern_start_prosperity > te_modern_start_prosperity_to_beat
+						}
+					}
+					set_variable = { name = te_modern_start_best_prosperity value = te_modern_start_prosperity }
+					set_variable = { name = te_modern_start_months_stuck value = 0 }
+				}
+				else = {
+					change_variable = { name = te_modern_start_months_stuck add = 1 }
+				}
+				set_global_variable = { name = te_modern_start_prosperity_shown value = te_modern_start_prosperity }
+			}
+			if = {
+				limit = { company:company_$C$ = { company_is_prosperous = yes } }
+				remove_modifier = te_modern_start_old_firm_$C$
+				debug_log = "TE_MODERN_START old firm handover $C$ of [THIS.GetCountry.GetNameNoFormatting] prosperity=[GetGlobalVariable('te_modern_start_prosperity_shown').GetValue|1] real=yes, so both counted for up to a month date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			# It rises by 1 a week, so the real one comes before the next check
+			else_if = {
+				limit = { company:company_$C$ = { company_prosperity >= 98 weekly_prosperity_change > 0 } }
+				remove_modifier = te_modern_start_old_firm_$C$
+				company:company_$C$ = { set_variable = { name = te_modern_start_awaits_prosperity value = 0 } }
+				debug_log = "TE_MODERN_START old firm handover $C$ of [THIS.GetCountry.GetNameNoFormatting] prosperity=[GetGlobalVariable('te_modern_start_prosperity_shown').GetValue|1] real=soon date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			# Failing: under the 75 at which the game takes the bonus away again, and no higher for half a year. One that stays between 75 and
+			# 100 keeps the modifier, as a prosperous company keeps its bonus there
+			else_if = {
+				limit = { company:company_$C$ = { company_prosperity < 75 var:te_modern_start_months_stuck >= 6 } }
+				remove_modifier = te_modern_start_old_firm_$C$
+				debug_log = "TE_MODERN_START old firm failing $C$ of [THIS.GetCountry.GetNameNoFormatting] prosperity=[GetGlobalVariable('te_modern_start_prosperity_shown').GetValue|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_modern_start_prosperity_shown
+		}
+	}
+	else_if = {
+		limit = { company:company_$C$ ?= { has_variable = te_modern_start_awaits_prosperity } }
+		company:company_$C$ = {
+			if = {
+				limit = { company_is_prosperous = yes }
+				set_global_variable = { name = te_modern_start_months_shown value = var:te_modern_start_awaits_prosperity }
+				remove_variable = te_modern_start_awaits_prosperity
+				debug_log = "TE_MODERN_START old firm real bonus $C$ months_without=[GetGlobalVariable('te_modern_start_months_shown').GetValue|0] (0: less than one) date=[TimeKeeper.GetCurrentDate.GetString]"
+				remove_global_variable = te_modern_start_months_shown
+			}
+			else = {
+				change_variable = { name = te_modern_start_awaits_prosperity add = 1 }
+			}
+		}
+	}
+}

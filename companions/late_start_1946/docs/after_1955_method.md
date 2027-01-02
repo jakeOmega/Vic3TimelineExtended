@@ -4,6 +4,26 @@ The events of the first ten years end with the Warsaw Treaty and [Suez](middle_e
 largest of the questions that came next. Its namespace is `te_thaw46`, and `common/on_actions/zz_te_thaw46_on_actions.txt` sends each event
 in the month of its date. Every option's first answer is what happened. The test is `test_late_start_thaw.py`.
 
+## Poland, October 1956
+
+`te_thaw46.60` to `.64`, `events/te_thaw46_poland_events.txt`, from Jake's yes of January 1, 2027. It has Hungary's conditions and comes five days before: Poland in Moscow's bloc, at peace, whoever
+governs it, and the speech read, or else 2% a month until the end of 1959.
+
+| Event | To | When | The AI's weights |
+|---|---|---|---|
+| An Uninvited Plane | Poland | October 18, 1956 | its own government 16, ask Moscow first 3, leave the bloc 1 (6 with relations below -20 with Moscow or 20 and more with Washington) |
+| The Road to Warsaw | Soviet Union | the next day | turn around 16, turn around and cancel the debts 4, tanks 3 (none under Beria). If Poland leaves: tanks 14 (11 under Beria), let it go 3 (10 under Beria) |
+| Warsaw Is Quiet | Poland | two weeks after the tanks | trials 10, wages 6, the cardinal 4 |
+| What October Was For | Poland | ten days after Moscow gave way | farms and the cardinal 14, workers' councils 5, close the paper 4 |
+| Blood for Budapest | Poland | ten days after the tanks in Budapest, if Warsaw was spared | abstain 14, vote with Moscow 5, condemn it 0 (6 with relations below -20 with Moscow) |
+
+**What it does to Hungary.** Tanks in Warsaw keep Budapest quiet for a year (`te_thaw46_warsaw_is_held`), and Hungary's October passes. If Moscow lets Poland go, a neutral Hungary is likelier by 6, and so is
+Moscow's leave for it. Otherwise nothing changes. Poland leaves the bloc only when Moscow allows it, so no tanks have to bring it back. Władysław Gomułka takes office only where the
+Communists govern. Every size is a guess, and so is a quiet Budapest: tanks in Warsaw might as well have brought it out.
+
+Sources, read on January 1, 2027: [Polish October](https://en.wikipedia.org/wiki/Polish_thaw) (the delegation, two armored divisions halted about 100 km from Warsaw, Rokossovsky and the Soviet
+officers, the debts, the end of collectivization, Cardinal Wyszyński, the word from China's Communists). From general knowledge, not looked up: the plane circling over Okęcie, the workers at Żerań, the crowd
+before the palace, the queues to give blood, and that Poland's delegate abstained over Hungary.
 ## Hungary, 1956
 
 `te_thaw46.1` to `.10`, `events/te_thaw46_hungary_events.txt`.
@@ -83,6 +103,8 @@ barracks have to have been attacked. From 1960 every event needs Castro in offic
 | Two Photographs of a Field | United States | October 16, 1962 | quarantine 18, a private offer over Turkey 3, ultimatum 1, live with it 1 |
 | The Ships in Mid-Ocean | Soviet Union | four or six days later | take them home 18, keep them 2, run the line 1 |
 | Nobody Asked Havana | Cuba | four days later | five demands 14, a price for sugar 5, a letter to Washington 2 |
+| Fifteen Rockets at Izmir | Turkey | January 1963, 80 days after the rockets went home, if it is in the American bloc | aircraft and a submarine 14, something better first 5, the newspapers 1 (4), a letter to Moscow 2 (7), leave the bloc 0 (10 below -20). The figures in brackets are for relations with the United States below 20 |
+| Something They Can See | United States | four days later, if Turkey asks for more | fighters 14, nothing 4, bombs by treaty 1 |
 
 By these weights, in a game where Batista rules in 1956, Castro comes to power about seven times in ten, Cuba turns to Moscow six times in ten, and there are
 rockets on the island in a little over a third. Each step is mostly the historical one, and there are six of them.
@@ -97,6 +119,11 @@ Nothing is found in October if the treaty isn't there. Turkey's rockets are in t
 **The two laws** of 1960 pass at once. A law that changes the government can take the ruler with it, so `te_thaw46.51` puts Castro back three days later, and
 `TE_SELF_CHECK late_start_cuba_turns` looks a month on. `late_start_cuba_rockets` looks whether the treaty is gone after the rockets are called home.
 
+**Turkey's rockets** (`.56`, `.57`, from Jake's yes of January 1, 2027). They are still no treaty of the main mod, so nothing has to end when they go. Turkey hears in October only if Washington offered them
+first. Writing to Moscow needs relations of -50 or better and no rivalry, and leaving needs relations with the United States below 20. Bombs under Turkish aircraft are a treaty of `nuclear_basing`. History, from the
+[National Security Archive](https://nsarchive.gwu.edu/briefing-book/cuban-missile-crisis-nuclear-vault/2023-04-20/jupiter-missiles-and-cuban-missile), read on January 1, 2027: Turkey agreed in January 1963 to submarine
+patrols in place of the rockets, its defense minister asked for weapons of its own first, fighters were brought forward and cuts in aid reversed, and the last rocket came down on April 24. The newspapers, the letter
+of that winter and the way out of the bloc are invented, though Turkey and Moscow did draw closer from 1964 (from memory).
 **What is a guess.** Every size and every chance: one in ten for the brigade and four in five with the marines, one in five and three in four for Batista, and even odds for
 ships that run the line. The rockets are put in place by October whatever else happens.
 

@@ -26,6 +26,7 @@ te_ecw_found_south_korea = {
 		te_ecw_seat_ruler = { WHO = te_late_start_SKO_syngman_rhee }
 		set_global_variable = { name = te_ecw_korea value = 2 }
 		te_ls_hear = { EVENT = te_ls_told.13 WHAT = news }
+		te_ls_world_note = { NOTE = south_korea KNOWS = te_ls_knows_of_south_korea }
 		trigger_event = { id = te_ecw.48 days = 220 popup = yes }
 		c:USA ?= { trigger_event = { id = te_ecw.50 days = 300 popup = yes } }
 	}
@@ -50,6 +51,7 @@ te_ecw_found_north_korea = {
 		trigger_event = { id = te_ls_north.2 days = 60 }
 		trigger_event = { id = te_ls_north.3 days = 365 }
 		te_ls_hear = { EVENT = te_ls_told.14 WHAT = news }
+		te_ls_world_note = { NOTE = north_korea KNOWS = te_ls_knows_of_north_korea }
 	}
 }
 
@@ -150,6 +152,16 @@ te_ecw_korea_take_side = {
 
 # ROOT, a country at peace with both, joins the war on SIDE's side. N as in te_ecw_korea_take_side
 te_ecw_join_korean_war = {
+	# A truce with somebody on the other side ends here: the Nationalists on Formosa and the Communists may have one
+	hidden_effect = {
+		every_country = {
+			limit = {
+				has_truce_with = root
+				has_war_with = c:$SIDE$
+			}
+			end_truce = root
+		}
+	}
 	c:$SIDE$ ?= {
 		every_scope_war = {
 			limit = { is_war_participant = c:$OTHER$ }
@@ -159,7 +171,11 @@ te_ecw_join_korean_war = {
 			}
 		}
 	}
-	root = { te_ecw_korea_take_side = { SIDE = $N$ } }
+	root = {
+		te_ecw_korea_take_side = { SIDE = $N$ }
+		save_scope_as = te_ls_joined
+	}
+	te_ls_world_note = { NOTE = joins_$SIDE$ KNOWS = te_ls_knows_of_joining }
 }
 
 # Any scope; called by the play as its war begins and by the monthly pulse
@@ -183,6 +199,8 @@ te_ecw_korea_war_begins = {
 		c:JAP ?= { te_ls_hear = { EVENT = te_ls_told.30 WHAT = japan } }
 		te_ecw_korea_tell_china = { TAG = CHI }
 		te_ecw_korea_tell_china = { TAG = PCN }
+		te_ecw_korea_ask_taiwan = yes
+		te_ls_world_tell = { EVENT = te_ls_told.30 KNOWS = te_ls_knows_of_korea }
 		debug_log = "TE_SELF_CHECK OK late_start_korea_war date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
@@ -265,6 +283,17 @@ te_ecw_korea_war_month = {
 				te_ecw_korea_take_side = { SIDE = 1 }
 			}
 		}
+		# They may have come to the island since the war began
+		te_ecw_korea_ask_taiwan = yes
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_ecw_sent_102 }
+				te_ecw_korea_months_now >= 3
+				c:JAP ?= { te_ecw_japan_is_asked_for_boats = yes }
+			}
+			set_global_variable = te_ecw_sent_102
+			c:JAP = { trigger_event = { id = te_ecw.102 days = 10 popup = yes } }
+		}
 		if = {
 			limit = {
 				NOT = { has_global_variable = te_ecw_sent_55 }
@@ -285,6 +314,7 @@ te_ecw_korea_war_month = {
 		else_if = {
 			limit = {
 				NOT = { has_global_variable = te_ecw_sent_57 }
+				NOT = { has_global_variable = te_ecw_sent_97 }
 				c:USA ?= { has_war_with = c:NKO }
 				te_ecw_china_borders_korea = yes
 				OR = {
@@ -294,8 +324,46 @@ te_ecw_korea_war_month = {
 			}
 			set_global_variable = te_ecw_sent_57
 			random_country = {
-				limit = { te_ecw_china_can_join = yes }
+				limit = {
+					te_ecw_china_can_join = yes
+					te_ecw_has_left_moscow = no
+				}
 				trigger_event = { id = te_ecw.57 days = 5 popup = yes }
+			}
+		}
+		# A Communist China that has fallen out with Moscow is asked whether or not the Americans came: the north is Moscow's friend, not its own
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_ecw_sent_57 }
+				NOT = { has_global_variable = te_ecw_sent_97 }
+				any_country = { te_ecw_split_china_can_join = yes }
+				OR = {
+					te_ecw_korea_months_now >= 3
+					c:NKO ?= { enemy_occupation >= 0.3 }
+					c:SKO ?= { enemy_occupation >= 0.5 }
+				}
+			}
+			set_global_variable = te_ecw_sent_97
+			random_country = {
+				limit = { te_ecw_split_china_can_join = yes }
+				trigger_event = { id = te_ecw.97 days = 5 popup = yes }
+			}
+		}
+		# Any other China is asked whether or not the Americans came, since the war may reach the river from either side
+		else_if = {
+			limit = {
+				NOT = { has_global_variable = te_ecw_sent_96 }
+				any_country = { te_ecw_other_china_can_join = yes }
+				OR = {
+					te_ecw_korea_months_now >= 3
+					c:NKO ?= { enemy_occupation >= 0.3 }
+					c:SKO ?= { enemy_occupation >= 0.5 }
+				}
+			}
+			set_global_variable = te_ecw_sent_96
+			random_country = {
+				limit = { te_ecw_other_china_can_join = yes }
+				trigger_event = { id = te_ecw.96 days = 5 popup = yes }
 			}
 		}
 		else_if = {
@@ -312,14 +380,7 @@ te_ecw_korea_war_month = {
 					}
 				}
 			}
-			set_global_variable = { name = te_ecw_korea_asked value = 1 days = 200 }
-			if = {
-				limit = { c:SKO ?= { enemy_occupation > c:NKO.enemy_occupation } }
-				c:SKO = { trigger_event = { id = te_ecw.58 days = 5 popup = yes } }
-			}
-			else = {
-				c:NKO ?= { trigger_event = { id = te_ecw.58 days = 5 popup = yes } }
-			}
+			te_ecw_korea_ask_the_loser = yes
 		}
 	}
 	# The two made peace, or one of them is gone, and none of our settlements did it
@@ -329,6 +390,103 @@ te_ecw_korea_war_month = {
 	}
 	else = {
 		set_global_variable = { name = te_ecw_korea value = 5 }
+	}
+}
+
+# Any scope, during the war: the Korea that has lost more of its land is asked whether it wants an armistice, and te_ecw.59 asks the other side
+te_ecw_korea_ask_the_loser = {
+	set_global_variable = { name = te_ecw_korea_asked value = 1 days = 200 }
+	if = {
+		limit = { c:SKO ?= { enemy_occupation > c:NKO.enemy_occupation } }
+		c:SKO = { trigger_event = { id = te_ecw.58 days = 5 popup = yes } }
+	}
+	else = {
+		c:NKO ?= { trigger_event = { id = te_ecw.58 days = 5 popup = yes } }
+	}
+}
+
+# ROOT, a China that has fallen out with Moscow: asks the north to do the same (te_ecw.98)
+te_ecw_ask_the_north_to_turn = {
+	hidden_effect = {
+		set_global_variable = { name = te_ecw_asking_china value = ROOT days = 90 }
+		c:NKO ?= { trigger_event = { id = te_ecw.98 days = 5 popup = yes } }
+	}
+}
+
+# Scope: North Korea. It leaves Moscow's camp, whose pilots and guns go home, and the China that asked sends its own
+te_ecw_north_leaves_moscow = {
+	if = {
+		limit = {
+			is_in_power_bloc = yes
+			is_power_bloc_leader = no
+			is_in_same_power_bloc = c:RUS
+		}
+		leave_power_bloc = yes
+	}
+	te_ecw_drop_modifier = { NAME = te_ecw_soviet_pilots }
+	te_ecw_drop_modifier = { NAME = te_ecw_soviet_arms }
+	add_modifier = { name = te_ecw_chinese_guns months = 24 }
+	hidden_effect = {
+		global_var:te_ecw_asking_china ?= {
+			add_treasury = {
+				value = gdp
+				multiply = -0.001
+			}
+		}
+	}
+	te_ls_world_note = { NOTE = north_turns KNOWS = te_ls_knows_of_the_north_turning }
+	debug_log = "TE_LATE_START Korea: the north leaves Moscow's camp for Chinese guns date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope, during the war: the Nationalists on Formosa. They offered three divisions on June 29, 1950, four days into it
+te_ecw_korea_ask_taiwan = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_ecw_sent_99 }
+			c:CHI ?= { te_ecw_taiwan_can_offer = yes }
+		}
+		set_global_variable = te_ecw_sent_99
+		c:CHI = { trigger_event = { id = te_ecw.99 days = 5 popup = yes } }
+	}
+}
+
+# Scope: the Nationalists. Whoever leads the south's war answers them
+te_ecw_taiwan_asks = {
+	hidden_effect = {
+		if = {
+			limit = { c:USA ?= { has_war_with = c:NKO } }
+			c:USA = { trigger_event = { id = te_ecw.100 days = 3 popup = yes } }
+		}
+		else = {
+			c:SKO ?= { trigger_event = { id = te_ecw.100 days = 3 popup = yes } }
+		}
+	}
+}
+
+# Scope: the Nationalists
+te_ecw_taiwan_raids = {
+	s:STATE_FUJIAN.region_state:PCN ?= { add_devastation = 8 }
+	s:STATE_ZHEJIANG.region_state:PCN ?= { add_devastation = 4 }
+}
+
+# Scope: Japan
+te_ecw_japan_closes_ports = {
+	te_ecw_drop_modifier = { NAME = te_asia46_special_orders }
+	te_ecw_drop_modifier = { NAME = te_asia46_orders_shared_out }
+	te_ecw_drop_modifier = { NAME = te_asia46_trucks_and_blankets }
+	c:USA ?= { add_modifier = { name = te_ecw_far_from_any_port months = 24 } }
+	te_ls_world_note = { NOTE = japan_closes KNOWS = te_ls_knows_of_japans_ports }
+}
+
+# Scope: Japan. One time in three somebody prints it
+te_ecw_japan_keeps_quiet = {
+	random_list = {
+		65 = {
+		}
+		35 = {
+			add_radicals = { value = 0.04 }
+			add_modifier = { name = te_ecw_found_out months = 24 }
+		}
 	}
 }
 
@@ -494,5 +652,6 @@ te_ecw_korea_close = {
 		c:FRA ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
 		c:TUR ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
 	}
+	te_ls_world_tell = { EVENT = te_ls_world.7 KNOWS = te_ls_knows_of_korea_end }
 	debug_log = "TE_LATE_START Korea closed result=$RESULT$ months=[GetGlobalVariable('te_ecw_korea_months').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 }

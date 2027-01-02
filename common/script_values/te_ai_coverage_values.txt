@@ -40,17 +40,18 @@ te_megaproject_ai_value = {
 
 # ---- Institution laws (country scope) ----
 
-# The bureaucracy level 1 of a new institution takes: 1 for each 100,000 people in incorporated states, at least 10
+# The bureaucracy level 1 of a new institution takes: 1 for each 100,000 people in incorporated states, at least 1,
+# the mod's MINIMUM_INVESTMENT_COST
 # (a new institution starts at level 1, MIN_INSTITUTION_INVESTMENT). cached_ai_incorporated_population is the
 # engine's own figure for an AI country, the one vanilla's AI strategy reads (game/common/script_values/
 # ai_script_values.txt, wanted_army_size and its kin), so no state walk is needed. It leaves out the cost modifiers
 # (country_bureaucracy_investment_cost_factor_mult and the per-institution ones). Unread: that the cached figure is
 # filled when a law's ai_enact_weight_modifier is weighed; if it read 0 there, the check would only ask for the
-# minimum of 10, which fails open (docs/testing/ai-economy-playtest.md § AI coverage of the mod's content).
+# minimum of 1, which fails open (docs/testing/ai-economy-playtest.md § AI coverage of the mod's content).
 te_ai_new_institution_bureaucracy = {
 	value = cached_ai_incorporated_population
 	divide = 100000
-	min = 10
+	min = 1
 }
 
 # Added to a law's AI weight while enacting it would found an institution the bureaucracy can't carry
