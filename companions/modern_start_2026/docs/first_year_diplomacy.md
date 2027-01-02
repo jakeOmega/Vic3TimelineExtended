@@ -71,6 +71,26 @@ four years. "Stopped" says what the rule would do by the relations and claims in
   `TE_SANCTIONS lost`, so the cause still stood. Too little influence is the likely reason, not recorded. About 30 countries ended theirs on North Korea in
   October 2029 (`cause_gone`).
 
+## The second long game, 2026 to February 2031
+
+Main of January 2, 2027 with this branch's aftermath for southern Yemen (the log and saves `2026_long2_*`).
+
+- **China's rising of June 2030** (four southwestern provinces, 146 million people) was an anti-communist movement with about 5% support, in a
+  country with full legitimacy and almost no radicals. Its activism was 0.72 in January 2028, of which 0.30 comes from China's laws as they are
+  (council republic, single party, cooperative ownership, secret police, cultural exclusion). On October 3, 2028 the United States began a covert
+  destabilization, whose `covert_destabilization_resist` adds 0.20 to every movement's activism, times 1.65 and, from the second phase, 3.3: 0.66.
+  Activism reached 1.0, where civil wars start, by January 2030. The modifier ran out on May 2, a month too late. China's own earlier war was a side
+  in a civil war (Palestine, then South Sudan), not its rising.
+- **How a war ends.** War support falls by 2 a week for every time the casualties equal today's army (`war_support_from_casualties`; this reads
+  `military_size` as battalions of 1,000), and the casualties count from the war's first day. So an army that shrinks makes old losses weigh more, and the monthly 20 of our hold no longer keeps up. By
+  estimate that is most of Ukraine's fall from 65 to 25 in autumn 2027; occupation (9%), the length and loans together are under 2 a week.
+- **Sudan** reached 0 first, with no land lost. The Nyala government's war goal is all of Sudan, so it annexed a country twice its size, and the day after
+  nearly all of that broke away as Kordofan with 39 million people.
+- **France's two warheads** went by a treaty with Britain in February or March 2026 that limits both to 8: three quarters of the larger arsenal is what
+  the AI asks for. The 2026 copies of the AI's values guard its own ceilings, not a treaty's.
+- **Britain's nuclear crisis of January 2030** was a threat to Kordofan, because Britain guarantees Turkey and Turkey had joined the war against
+  Kordofan. It lapsed when that war ended.
+
 ## The first year with the quarrel rule
 
 Game 38 (dab9284c9, January 1, 2026 to January 2, 2027) is the first with the rule. It also drafts infantry only (#3536).
