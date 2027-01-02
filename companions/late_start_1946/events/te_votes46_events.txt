@@ -1,0 +1,166 @@
+﻿namespace = te_votes46
+
+# Turkey and China choose whether other parties may stand (docs/parties_method.md, "Turkey and China open up"). Sent from
+# common/on_actions/zz_te_votes46_on_actions.txt. The first option is what happened
+
+# Turkey, February 1946: the Democrats have registered. They won 64 seats of 465 in July, with the boxes opened behind closed doors,
+# and the country in May 1950
+te_votes46.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_votes46.1.t
+	desc = te_votes46.1.d
+	flavor = te_votes46.1.f
+
+	event_image = { texture = "gfx/event_pictures/voter_registration_queue.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): te_votes46_month tests the same when it queues this; cancels if it changed in the days between
+		te_votes46_turkey_may_open = yes
+	}
+
+	option = {
+		name = te_votes46.1.a
+		default_option = yes
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		custom_tooltip = {
+			text = te_votes46_vote_in_1950_tt
+			set_next_election_date = 1950.5.14
+		}
+		add_modifier = { name = te_votes46_closed_count months = 48 }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		te_ls_world_note = { NOTE = turkey_votes KNOWS = te_ls_knows_of_turkeys_vote }
+		hidden_effect = { debug_log = "TE_LATE_START Turkey: other parties may stand, with a free vote in 1950 [TimeKeeper.GetCurrentDate.GetString]" }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_votes46.1.b
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		custom_tooltip = {
+			text = te_votes46_vote_in_5_months_tt
+			call_election = { months = 5 }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = USA VALUE = 20 }
+		te_ls_world_note = { NOTE = turkey_votes KNOWS = te_ls_knows_of_turkeys_vote }
+		hidden_effect = { debug_log = "TE_LATE_START Turkey: other parties may stand, with a free vote at once [TimeKeeper.GetCurrentDate.GetString]" }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_votes46.1.c
+		if = {
+			limit = { ruler ?= { interest_group ?= { has_party = yes } } }
+			custom_tooltip = {
+				text = te_votes46_one_party_tt
+				te_late_start_name_only_party = yes
+			}
+		}
+		add_radicals = { value = 0.03 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_rural_folk MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = USA VALUE = -20 }
+		hidden_effect = { debug_log = "TE_LATE_START Turkey: one party [TimeKeeper.GetCurrentDate.GetString]" }
+		ai_chance = { base = 2 }
+	}
+}
+
+# China, December 1946: the constitution is adopted. It took effect a year later, and the country voted in November 1947 and January 1948
+te_votes46.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_votes46.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_votes46.2.d_war
+				trigger = { te_china_1946_both_fight = yes }
+			}
+			triggered_desc = {
+				desc = te_votes46.2.d_truce
+				trigger = { te_china_1946_truce_open = yes }
+			}
+			desc = te_votes46.2.d
+		}
+	}
+	flavor = te_votes46.2.f
+
+	event_image = { video = "asia_politician_parliament_motion" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): te_votes46_month tests the same when it queues this; cancels if it changed in the days between
+		te_votes46_china_may_open = yes
+	}
+
+	option = {
+		name = te_votes46.2.a
+		default_option = yes
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_womens_suffrage AS = te_enact_law_2 }
+		custom_tooltip = {
+			text = te_votes46_vote_in_13_months_tt
+			call_election = { months = 13 }
+		}
+		if = {
+			limit = { te_china_1946_truce_open = yes }
+			te_china_1946_strain = { WAY = add N = 10 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = USA VALUE = 15 }
+		te_ls_world_note = { NOTE = china_votes KNOWS = te_ls_knows_of_chinas_vote }
+		hidden_effect = { debug_log = "TE_LATE_START China: the constitution, as the party wrote it [TimeKeeper.GetCurrentDate.GetString]" }
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_votes46.2.b
+		trigger = { te_china_1946_truce_open = yes }
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_womens_suffrage AS = te_enact_law_2 }
+		custom_tooltip = {
+			text = te_votes46_vote_in_13_months_tt
+			call_election = { months = 13 }
+		}
+		if = {
+			limit = { te_china_1946_truce_open = yes }
+			te_china_1946_strain = { WAY = subtract N = 15 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = PCN VALUE = 15 }
+		te_meaf46_relations = { TAG = USA VALUE = 15 }
+		te_ls_world_note = { NOTE = china_votes KNOWS = te_ls_knows_of_chinas_vote }
+		hidden_effect = { debug_log = "TE_LATE_START China: the constitution, with the Communists' clauses [TimeKeeper.GetCurrentDate.GetString]" }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_votes46.2.c
+		add_modifier = { name = te_votes46_tutelage months = 60 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_petty_bourgeoisie MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		te_meaf46_relations = { TAG = USA VALUE = -20 }
+		hidden_effect = { debug_log = "TE_LATE_START China: one party [TimeKeeper.GetCurrentDate.GetString]" }
+		ai_chance = { base = 3 }
+	}
+}

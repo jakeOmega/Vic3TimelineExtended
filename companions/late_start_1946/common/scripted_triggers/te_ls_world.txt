@@ -449,3 +449,12 @@ te_ls_knows_of_the_sudan = {
 	exists = c:SUD
 	c:$TAG$ ?= { this = c:SUD }
 }
+
+# te_votes46.1 and .2
+te_ls_knows_of_turkeys_vote = {
+	c:TUR ?= this
+}
+
+te_ls_knows_of_chinas_vote = {
+	c:CHI ?= this
+}

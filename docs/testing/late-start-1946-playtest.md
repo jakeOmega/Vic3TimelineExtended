@@ -760,3 +760,6 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   about forty days later? Fourth option: self-check `late_start_hong_kong_dominion`, and does the city keep a market and food? After a return (`late_start_hong_kong_returned`): does Jardine Matheson survive without its seat?
 - **A China that broke with Moscow, in Korea** (from January 1, 2027, unplayed). As Communist China with relations below -20 with Moscow: does Another Party's War come in place of Across the Yalu? Offer the
   guns: if the log says `the north leaves Moscow's camp`, is North Korea out of the bloc the next day?
+- **Turkey and China open up** (from January 2, 2027, unplayed; `TE_LATE_START Turkey:` and `TE_LATE_START China: the constitution` lines, February and December 1946). Has Turkey no vote before
+  May 14, 1950, and does China vote in January 1948? Who rules each afterward: a party that wins may pick another of its leaders than İnönü or Chiang. Does a China that opened up during the
+  war lose it more often (`TE_LATE_START China ending=` lines of several games)? As Turkey, `event te_votes46.1`, third option: do the Democrats go?

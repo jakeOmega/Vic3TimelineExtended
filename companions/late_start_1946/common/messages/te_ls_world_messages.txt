@@ -329,6 +329,13 @@ te_ls_note_world_north_turns = {
 	color = neutral
 }
 
+te_ls_note_world_turkey_votes = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
 te_ls_note_world_hong_kong_returned = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"
@@ -337,6 +344,13 @@ te_ls_note_world_hong_kong_returned = {
 }
 
 te_ls_note_world_hong_kong_self = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_ls_note_world_china_votes = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"
 	notification_type = feed
