@@ -1002,8 +1002,9 @@ and are set anew each month. What dues do depends on what the members chose:
 
 The founding page suggests a name. To build your own, pick a form (the buttons
 show the name each gives), a body such as Union or League, and a place: your
-country, capital, region, culture or the world. Then pick one of sixteen
-emblems.
+country, capital, region, culture or the world. Then pick an emblem: the
+page offers those of the organization's purpose and of the parts of the
+world, and suggests one that no other organization has.
 
 ### Votes in an organization
 
