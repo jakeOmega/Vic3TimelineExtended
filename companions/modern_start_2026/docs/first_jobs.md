@@ -128,9 +128,9 @@ because of who the migrants are, and no figure was found for most countries, so 
 
 ## How the tool shares them out
 
-1. `data/jobs.csv` has the part of each state's people who live off each profession, measured on February 1 of test game 39 (`first_jobs.py --measure SAVE`). A save
+1. `data/jobs.csv` has the part of each state's people who live off each profession, measured on February 1 of the long test game of 53eaf1041 (#3618's economy; `first_jobs.py --measure SAVE`). A save
    of January 2 or February 1 will do: in test game 37 the two differ by 0.4% of a state's people on average. **Measure it again when the buildings
-   change much,** or the largest group gets what is missing.
+   change much,** or the largest group gets what is missing. A state that the save no longer has keeps its old row: in that game South Yemen had lost its last piece of Yemen by February.
 2. `targets()` works out how many of each group should have work, by the rule above.
 3. Each group gets the state's mix. A profession with under 1% of the jobs goes to the largest group alone, which keeps the files short.
 4. With more than six groups, laborers and clerks go to six: the largest faith of each of the largest cultures, on behalf of its whole culture. Then the numbers are evened out until every group has
@@ -141,7 +141,7 @@ States with one culture, or without jobs in `jobs.csv`, name no professions, as 
 **Played** in a game of e00e2b22, January 1 to July 2, 2026. On January 2, 85% of Americans, 80% of African Americans and 84% of Mexicans had work, and the three hold the same kinds of
 jobs: 35 to 37% are laborers and 15 to 16% engineers. It lasts, with a slow drift: in July 85, 77 and 82% have work.
 
-**What it gives,** as opened: American 84% with work, African American 80, Mexican 83; German 85, Turkish 85; British 85, Anglo-Canadian 75, French Canadian 73. Engineers are within six points and laborers
+**What it gives,** as opened on #3618's economy: American 85% with work, African American 80, Mexican 83; German 84, Turkish 84; British 85, Anglo-Canadian 71, French Canadian 70. Engineers are within six points and laborers
 within twelve between the groups of a country named here. **Judgment, and a weakness:** the smallest groups of mixed states have hardly any laborers. New York's Chinese are mostly clerks and engineers.
 
 ## Not known

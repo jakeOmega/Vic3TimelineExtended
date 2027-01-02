@@ -168,9 +168,16 @@ def measure(path: str) -> str:
     return "\n".join([",".join(["state", "country", *PROFESSIONS]), *rows]) + "\n"
 
 
+def with_lost(new: str, old: str) -> str:
+    """The new table with the old rows of the states that aren't in it: one may have changed hands by February."""
+    (head, *rows), olds = new.splitlines(), old.splitlines()[1:]
+    have = {tuple(row.split(",")[:2]) for row in rows}
+    return "\n".join([head, *sorted(rows + [row for row in olds if tuple(row.split(",")[:2]) not in have], key=lambda row: row.split(",")[:2])]) + "\n"
+
+
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--measure"]:
-        JOBS.write_text(measure(argv[1]), encoding="utf-8", newline="\n")
+        JOBS.write_text(with_lost(measure(argv[1]), JOBS.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
         return 0
     old, jobs = [], jobs_by_state()
     for path in sorted(POPS.glob("*.txt")):

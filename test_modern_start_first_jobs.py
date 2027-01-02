@@ -83,6 +83,10 @@ class FirstJobs(unittest.TestCase):
             {("cm_american", "protestant"): {"job": 100}, ("cm_american", "catholic"): {"peasants": 50}}, tool.groups(save, "USA", "GEORGIA")
         )
 
+    def test_a_state_lost_by_february_keeps_its_old_row(self):
+        new, old = "state,country,laborers\nAB,B,0.5\nAB_C,A,0.4\n", "state,country,laborers\nAB,A,0.1\nAB,B,0.2\n"
+        self.assertEqual("state,country,laborers\nAB,A,0.1\nAB,B,0.5\nAB_C,A,0.4\n", load_tool("first_jobs").with_lost(new, old))
+
     def test_a_minority_has_work_nearly_as_often(self):
         tool = load_tool("first_jobs")
         want = tool.targets(GROUPS[:3], 0.2)
