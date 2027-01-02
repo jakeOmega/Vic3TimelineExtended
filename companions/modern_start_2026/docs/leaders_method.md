@@ -41,7 +41,8 @@ of every country, in this order:
   After that, leaders' views count: by `scripts/analysis/party_model.py modern`, which leaves our tie out, 73 of 147 groups would pick the same party
   with these leaders, and 76 would with moderates in their place.
 - `TE_SELF_CHECK OK|BROKEN modern_start_group_leaders` on February 1 counts the groups under someone else, and a `TE_LATE_START leader lost` line
-  names each. Not seen in a game yet.
+  names each. In the long game of January 2, 2027 all 585 were in place on February 1, 574 a year later and 514 in February 2031,
+  where most of the others had died. Parties and governments opened as in the games before.
 
 ## Titles
 
