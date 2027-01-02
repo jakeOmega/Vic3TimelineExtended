@@ -102,10 +102,11 @@ the second choice of each. A canal begun before them keeps the first, as it alwa
   share with the payment on it, or the rent alone, is at most 0.5% of GDP a year. Rent falls on the members with a reward, by GDP. An owner
   with no other voting member pays like any founder.
 - **A new owner** of a finished canal's land has the same terms from the month it joins; the old one keeps what it paid for (`te_io_jp_watch`).
-- **Tolls** are kept by treaties that script signs and ends (`te_io_jp_tolls`, once a month; articles in `137_canal_tolls.txt`): `te_io_canal_passage` with each member,
-  or one `te_io_canal_free` with any of them. The base game has no toll of one strait alone, so they cover every strait the host controls.
-  That our articles work by the base game's `is_toll_exemption` and `is_no_tolls` flags is unproven: the self-check `canal_tolls` asks, a month after the first is signed. Fallback: sign the base game's
-  own `toll_exemption` and `no_tolls`, which ask that the host control a strait.
+- **Tolls**, once a month by `te_io_jp_tolls`. *Members pass free*: a treaty that script signs and ends with each member (`te_io_canal_passage`, `137_canal_tolls.txt`). The base game exempts a country
+  from a country, not from one strait, so it covers every strait the host controls. That our article works by the base game's `is_toll_exemption` flag is unproven: the self-check
+  `canal_tolls` asks, a month after the first is signed. Fallback: sign the base game's own `toll_exemption`, which asks that the host control a strait.
+  *Nobody pays*: the host may have no Naval Fortification in its states at the canal (`te_io_mod_canal_open`, as the demilitarized zone does it), and one that stands is removed, with a notice to a player (`te_io_jp_forts`).
+  The base game has no tolls and no closing of a strait without one (the owner's idea, 2027-01-02). Its other straits keep theirs. Another country that holds a shore there is not bound.
 - **Changing them.** Votes like the other rules, but while the owner is a member only it may ask (`te_io_rule_sgui`). While it isn't, AI members raise the offer if that would
   win it over, or once a player has let a year go by (`te_io_jp_should_offer`): first the payment, then tolls of its own. An AI founder starts there if the owner
   likes it less than 10 (the payment) or -30 (tolls too).

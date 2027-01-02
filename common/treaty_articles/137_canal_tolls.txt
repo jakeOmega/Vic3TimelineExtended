@@ -2,10 +2,10 @@
 # TREATY ARTICLES: the tolls of a joint project's canal (docs/systems/mod_systems/joint_projects.md)
 #
 # te_io_canal_passage  the host charges this member no tolls. SOURCE = the host, TARGET = the member.
-# te_io_canal_free     the host charges nobody any. SOURCE = the host, TARGET = the member it is signed with.
 #
-# The base game's toll_exemption and no_tolls under names of our own, free, and with no demand that the host control a strait already:
-# what the engine reads is the flag. te_io_jp_tolls signs and ends them.
+# The base game's toll_exemption under a name of our own, free, and with no demand that the host control a strait already: what the
+# engine reads is the flag. te_io_jp_tolls signs and ends it. A canal that nobody pays for needs no article: its host may have no
+# Naval Fortification there (te_io_mod_canal_open).
 # ============================================================================
 te_io_canal_passage = {  # REVIEWED 2027-01-02 (involvement): script's own; the organization behind it carries the involvement
 	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/toll_exemption_treaties.dds"
@@ -33,59 +33,6 @@ te_io_canal_passage = {  # REVIEWED 2027-01-02 (involvement): script's own; the 
 
 	on_entry_into_force = {
 		custom_tooltip_no_bullet = te_io_canal_passage_effects_desc
-	}
-
-	on_withdrawal = {}
-	on_break = {}
-
-	# Only script makes it and ends it (te_io_jp_tolls), whatever each side thinks of it. Not in a renegotiation, where the score
-	# could buy something else.
-	ai = {
-		treaty_categories = { economy }
-		article_ai_usage = { offer }
-		evaluation_chance = { value = 0 }
-		inherent_accept_score = {
-			value = 0
-			if = {
-				limit = {
-					exists = scope:is_treaty_active
-					NOT = { exists = scope:is_renegotiation }
-				}
-				add = {
-					desc = "te_io_ai_canal_tolls"
-					value = 1000
-				}
-			}
-		}
-	}
-}
-
-te_io_canal_free = {  # REVIEWED 2027-01-02 (involvement): script's own; the organization behind it carries the involvement
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/no_tolls_treaties.dds"
-	kind = directed
-	cost = 0
-
-	flags = {
-		is_no_tolls
-		friendly
-	}
-
-	maintenance_paid_by = source_country
-	usage_limit = once_per_side
-
-	# Never draftable: only while te_io_jp_toll_sign is making one, toward that country (te_arms_shipment's pattern)
-	visible = {
-		has_variable = te_io_jptc
-		var:te_io_jptc ?= scope:other_country
-	}
-
-	possible = {
-		has_variable = te_io_jptc
-		var:te_io_jptc ?= scope:other_country
-	}
-
-	on_entry_into_force = {
-		custom_tooltip_no_bullet = te_io_canal_free_effects_desc
 	}
 
 	on_withdrawal = {}

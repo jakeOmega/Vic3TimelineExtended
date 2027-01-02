@@ -939,26 +939,23 @@ te_io_jp_put = {
 }
 
 # ---- the tolls ------------------------------------------------------------------------
-# Rule 18 of a finished canal, kept by treaties that script signs and ends (137_canal_tolls.txt): te_io_canal_passage between its
-# host and each member (choice 2), or one te_io_canal_free with any of them, which frees the whole world (choice 3). They cover every
-# strait the host controls, for the base game has no toll of one strait alone. Once a month, after the organizations' own month, and
-# as the rule is switched off, when there are no organizations. Scope: none.
+# Rule 18 of a finished canal. Choice 2, members pass free: a treaty that script signs and ends between its host and each member
+# (te_io_canal_passage). It covers every strait the host controls, for the base game exempts a country from a country and not from a
+# strait. Choice 3, nobody pays: the host may have no Naval Fortification at the canal, without which the base game has no tolls and no
+# closing of a strait (the owner's idea, 2027-01-02). Its other straits stay as they are. Once a month, after the organizations' own month, and as
+# the rule is switched off, when there are no organizations. Scope: none.
 te_io_jp_tolls = {
+	te_io_jp_forts = { P = 1 R = STATE_SINAI }
+	te_io_jp_forts = { P = 2 R = STATE_PANAMA }
 	every_country = {
 		limit = { has_variable = te_io_jpt }
 		save_scope_as = te_io_jp_th
 		te_io_jp_tolls_look = yes
-		te_io_jp_tolls_end = { A = te_io_canal_passage C = 2 }
-		te_io_jp_tolls_end = { A = te_io_canal_free C = 3 }
+		te_io_jp_tolls_end = yes
 		if = {
 			limit = {
 				NOT = {
-					any_scope_treaty = {
-						OR = {
-							te_io_jp_toll_act = { A = te_io_canal_passage }
-							te_io_jp_toll_act = { A = te_io_canal_free }
-						}
-					}
+					any_scope_treaty = { te_io_jp_toll_act = yes }
 				}
 			}
 			remove_variable = te_io_jpt
@@ -972,55 +969,61 @@ te_io_jp_tolls = {
 				limit = {
 					te_io_jp_terms = yes
 					te_io_jp_runs = yes
+					var:te_io_u_18 ?= 2
 				}
 				save_scope_as = te_io_o
 				var:te_io_jps.owner = { save_scope_as = te_io_jp_th }  # REVIEWED 2027-01-02 (tooltip_walk_new): te_io_jp_runs tests it
-				if = {
-					limit = { var:te_io_u_18 ?= 2 }
-					every_in_list = {
-						variable = te_io_m
-						limit = { NOT = { this = scope:te_io_jp_th } }
-						save_scope_as = te_io_jp_tc
-						te_io_jp_toll_sign = { A = te_io_canal_passage }
-					}
-				}
-				else_if = {
-					limit = {
-						var:te_io_u_18 ?= 3
-						scope:te_io_jp_th = {
-							NOT = {
-								any_scope_treaty = { te_io_jp_toll_act = { A = te_io_canal_free } }
-							}
-						}
-						any_in_list = {
-							variable = te_io_m
-							NOT = { this = scope:te_io_jp_th }
-						}
-					}
-					random_in_list = {
-						variable = te_io_m
-						limit = { NOT = { this = scope:te_io_jp_th } }
-						save_scope_as = te_io_jp_tc
-						te_io_jp_toll_sign = { A = te_io_canal_free }
-					}
+				every_in_list = {
+					variable = te_io_m
+					limit = { NOT = { this = scope:te_io_jp_th } }
+					save_scope_as = te_io_jp_tc
+					te_io_jp_toll_sign = yes
 				}
 			}
 		}
 	}
 }
-# Treaties with the mark $A$ that no canal under choice $C$ asks for any more. Scope: scope:te_io_jp_th.
+# Canal $P$ in region $R$: its host's states there lose what fortifications they have and get no others, and a state that is no longer
+# such a host's may build them again. Scope: any.
+te_io_jp_forts = {
+	s:$R$ = {
+		every_scope_state = {
+			if = {
+				limit = { te_io_jp_state_open = { P = $P$ } }
+				if = {
+					limit = { NOT = { has_modifier = te_io_mod_canal_open } }
+					add_modifier = { name = te_io_mod_canal_open }
+				}
+				if = {
+					limit = { has_building = building_naval_fortification }
+					remove_building = building_naval_fortification
+					owner = {
+						if = {
+							limit = { is_player = yes }
+							post_notification = te_io_msg_forts
+						}
+						debug_log = "TE_ORGANIZATIONS canal_tolls forts removed host=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+				}
+			}
+			else_if = {
+				limit = { has_modifier = te_io_mod_canal_open }
+				remove_modifier = te_io_mod_canal_open
+			}
+		}
+	}
+}
+# Treaties that no canal asks for any more. Scope: scope:te_io_jp_th.
 te_io_jp_tolls_end = {
 	every_scope_treaty = {
-		limit = { te_io_jp_toll_act = { A = $A$ } }
+		limit = { te_io_jp_toll_act = yes }
 		save_scope_as = te_io_jp_tr
 		every_scope_article = {
-			limit = { has_type = $A$ }
+			limit = { has_type = te_io_canal_passage }
 			target_country = { save_scope_as = te_io_jp_tc }
 		}
 		if = {
-			limit = {
-				NOT = { te_io_jp_passes = { C = $C$ } }
-			}
+			limit = { te_io_jp_passes = no }
 			scope:te_io_jp_tr = { withdraw = { country = scope:te_io_jp_th } }
 		}
 	}
@@ -1034,7 +1037,7 @@ te_io_jp_toll_sign = {
 				NOT = {
 					any_scope_treaty = {
 						binds = scope:te_io_jp_tc
-						te_io_jp_toll_act = { A = $A$ }
+						te_io_jp_toll_act = yes
 					}
 				}
 			}
@@ -1049,7 +1052,7 @@ te_io_jp_toll_sign = {
 					binding_period = { months = 1 }
 					articles_to_create = {
 						{
-							article = $A$
+							article = te_io_canal_passage
 							source_country = scope:te_io_jp_th
 							target_country = scope:te_io_jp_tc
 						}
@@ -1057,13 +1060,13 @@ te_io_jp_toll_sign = {
 				}
 			}
 			create_treaty = {
-				name = treaty_name_$A$
+				name = treaty_name_te_io_canal_passage
 				first_country = scope:te_io_jp_th
 				second_country = scope:te_io_jp_tc
 				is_draft = no
 				articles_to_create = {
 					{
-						article = $A$
+						article = te_io_canal_passage
 						source_country = scope:te_io_jp_th
 						target_country = scope:te_io_jp_tc
 					}
@@ -1084,43 +1087,25 @@ te_io_jp_toll_sign = {
 		scope:te_io_jp_th = { remove_variable = te_io_jptc }
 	}
 }
-# Once a game, a month or more after the first was signed: does the base game read our articles as its own toll articles? Scope:
+# Once a game, a month or more after the first was signed: does the base game read our article as its own exemption from tolls? Scope:
 # scope:te_io_jp_th.
 te_io_jp_tolls_look = {
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_selfcheck_canal_tolls }
-			any_scope_treaty = {
-				OR = {
-					te_io_jp_toll_act = { A = te_io_canal_passage }
-					te_io_jp_toll_act = { A = te_io_canal_free }
-				}
-			}
+			any_scope_treaty = { te_io_jp_toll_act = yes }
 		}
 		set_global_variable = te_selfcheck_canal_tolls
 		random_scope_treaty = {
-			limit = {
-				OR = {
-					te_io_jp_toll_act = { A = te_io_canal_passage }
-					te_io_jp_toll_act = { A = te_io_canal_free }
-				}
-			}
+			limit = { te_io_jp_toll_act = yes }
 			every_scope_article = {
-				limit = {
-					OR = {
-						has_type = te_io_canal_passage
-						has_type = te_io_canal_free
-					}
-				}
+				limit = { has_type = te_io_canal_passage }
 				target_country = { save_scope_as = te_io_jp_tc }
 			}
 		}
 		if = {
 			limit = {
-				OR = {
-					can_toll_straits = no
-					scope:te_io_jp_tc ?= { has_strait_toll_exemption_from = scope:te_io_jp_th }
-				}
+				scope:te_io_jp_tc ?= { has_strait_toll_exemption_from = scope:te_io_jp_th }
 			}
 			debug_log = "TE_SELF_CHECK OK canal_tolls host=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}

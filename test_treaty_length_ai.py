@@ -132,7 +132,6 @@ PATTERNS = {
     "te_war_aid": ("A", "the giver (source) commits its money"),
     "te_war_aid_payment": ("none", "the mark beside a payment script makes and ends; no one proposes it"),
     "te_io_canal_passage": ("none", "a joint project's canal: script signs and ends it; no one proposes it"),
-    "te_io_canal_free": ("none", "a joint project's canal: script signs and ends it; no one proposes it"),
     "te_arms_shipment": ("none", "the mark beside a shipment script makes and ends; no one proposes it"),
     "disband_company": ("none", ONE_OFF),
     "seize_company": ("none", ONE_OFF),

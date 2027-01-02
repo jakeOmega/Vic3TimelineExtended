@@ -70,7 +70,7 @@ class ProposeAndLensTests(unittest.TestCase):
         missing = []
         for name, body in self.articles.items():
             if field(body, 'required_inputs') is not None or name in ('te_reparations', 'te_arms_shipment', 'te_war_aid_payment',
-                                                                                 'te_io_canal_passage', 'te_io_canal_free'):  # script's own
+                                                                                 'te_io_canal_passage'):  # script's own
                 continue
             if 'show_in_lens' not in (field(body, 'flags') or '').split():
                 missing.append(name)

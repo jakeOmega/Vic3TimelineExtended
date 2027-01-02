@@ -226,6 +226,14 @@ te_io_msg_work_lost = {
 	color = bad
 }
 
+# The host of a canal that nobody pays for has lost its Naval Fortifications there.
+te_io_msg_forts = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = bad
+}
+
 # The members have given up a project.
 te_io_msg_work_over = {
 	type = country

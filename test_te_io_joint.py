@@ -301,16 +301,26 @@ class TermsTest(unittest.TestCase):
         rule = flat(block(SGUIS, "te_io_rule_sgui"))
         self.assertRegex(rule, r"scope:op >= 171 .{0,120}te_io_jp_hosted = yes \} \} custom_tooltip = \{ text = te_io_jp_need_owner te_io_jp_holds = yes")
 
-    def test_the_toll_articles_are_scripts_own_and_carry_the_base_games_flags(self):
+    def test_the_toll_article_is_scripts_own_and_carries_the_base_games_flag(self):
         articles = code("common/treaty_articles/137_canal_tolls.txt")
-        for name, flag in (("te_io_canal_passage", "is_toll_exemption"), ("te_io_canal_free", "is_no_tolls")):
-            body = block(articles, name)
-            self.assertIn(flag, body)
-            self.assertEqual(body.count("has_variable = te_io_jptc"), 2)
+        body = block(articles, "te_io_canal_passage")
+        self.assertIn("is_toll_exemption", body)
+        self.assertEqual(body.count("has_variable = te_io_jptc"), 2)
         tolls = block(EFFECTS, "te_io_jp_tolls")
         self.assertLess(tolls.index("te_io_jp_tolls_end"), tolls.index("te_io_jp_toll_sign"))
         self.assertIn("te_io_jp_tolls = yes", block(IO_EFFECTS, "te_io_month"))
         self.assertIn("te_io_jp_tolls = yes", block(EFFECTS, "te_io_jp_teardown"))
+
+    def test_a_canal_nobody_pays_for_has_no_fortifications(self):
+        self.assertIn("state_building_naval_fortification_max_level_add = -1000", block(MODIFIERS, "te_io_mod_canal_open"))
+        forts = flat(block(EFFECTS, "te_io_jp_forts"))
+        for step in ("add_modifier = { name = te_io_mod_canal_open }", "remove_building = building_naval_fortification",
+                     "post_notification = te_io_msg_forts", "else_if = { limit = { has_modifier = te_io_mod_canal_open } remove_modifier"):
+            self.assertIn(step, forts)
+        self.assertIn("var:te_io_u_18 ?= 3", block(TRIGGERS, "te_io_jp_state_open"))
+        tolls = block(EFFECTS, "te_io_jp_tolls")
+        for p, region in ((1, "STATE_SINAI"), (2, "STATE_PANAMA")):
+            self.assertIn(f"te_io_jp_forts = {{ P = {p} R = {region} }}", tolls)
 
 
 class WordsTest(unittest.TestCase):

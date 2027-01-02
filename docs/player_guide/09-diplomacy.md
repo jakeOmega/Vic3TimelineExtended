@@ -1267,8 +1267,10 @@ whoever founds the project.
 | Rent on Top | As above, and the others pay it 2% of the bill a year once the canal is open |
 
 The second rule, Canal Tolls, lets the owner charge what it likes, lets members
-pass free (the default), or frees everybody. It covers every strait the owner
-controls, the canal among them. An AI owner weighs both against its relations with
+pass free (the default), or frees everybody. Members pass free through every
+strait the owner controls, the canal among them. Where nobody pays, the owner
+can have no Naval Fortification beside the canal once it opens, and loses any
+that stands there, so it can neither charge tolls nor close it. An AI owner weighs both against its relations with
 the members: on the default terms it joins at about +10, with a payment or rent
 at about -30. Once it is a member, only the owner can ask to change either rule.
 
