@@ -77,7 +77,7 @@ The AI's top-three rule is gone: every AI running a milestone moves it, held onl
 
 | Name | What it checks | Where | If BROKEN |
 |---|---|---|---|
-| `sr_ai_space_solvency` | Yearly, every AI with a Space Program milestone funded: BROKEN once a game per country when it is in default or its debt is past 75% of its credit limit (`scaled_debt`), with its funding levels, mission, fixed income and bill share; OK once a game after 50 funded AI program-years with no BROKEN. A deficit alone doesn't count. | `TE_SELF_CHECK OK|BROKEN sr_ai_space_solvency` in `debug.log` | Since 2026-12-31 a country in deficit past half its credit limit, or short by a quarter of its income, climbs no further and adds no funding (`sr_ai_space_overstretched`), but keeps what it runs. If it still reads BROKEN with `share_now_pct` large, shed there too: read `sr_ai_space_overstretched` in `sr_ai_space_fund_down_due`. With a small share the debt comes from elsewhere. |
+| `sr_ai_space_solvency` | Yearly, every AI with a Space Program milestone funded: BROKEN once a game per country when it is in default, or in deficit with its debt past 75% of its credit limit (`scaled_debt`), with its funding levels, mission, fixed income and bill share; OK once a game after 50 funded AI program-years with no BROKEN. A deficit alone doesn't count. | `TE_SELF_CHECK OK|BROKEN sr_ai_space_solvency` in `debug.log` | Since 2027-01-02 the decrease-funding buttons weigh +100 in deficit past half the credit limit (`sr_ai_space_sinking_in_debt`), after a 2026 game read BROKEN for a country born of an uprising in China. Still BROKEN: the AI isn't pressing those buttons, so shed the funding in the monthly pass (`sr_ai_mission_budget_review`) instead. |
 
 
 ### Checklist
