@@ -37,8 +37,11 @@ start's: 1 is a service that barely runs, 2 one that reaches part of the country
 | Religion and Urban Planning | all who have it | by hand | by hand | |
 
 - **A police state** has the secret police law, a rule of law under 0.15, and control of 90% of its land.
-- **Small countries** stop at 1 under 200,000 people and at 2 under a million, schools and levels set by hand aside. A level
-  costs them as much as a country of a million, and Tuvalu couldn't staff the offices.
+- **Small countries** stop at 1 under 200,000 people and at 2 under a million, schools and levels set by hand aside. Until January 2027
+  a level cost them as much as a country of a million. Now the floor is 100,000 people (#3596), and the limits stay, or the saving would be spent again.
+- **Offices for small countries:** none where the states' own work covers the need, as in Tonga and Tuvalu. Where one office is enough, it runs the
+  oldest method that does the job (`lone_office`): drawers in São Tomé, teletype in Barbados and Belize. An office can't run in part, so the newest would cost
+  them the computers of a far larger country.
 - **A missing figure** counts as the bottom of the scale, except land, murders and deaths at work, which count as average.
 - **Environment and Culture have no good measure**, so their figures only stand in for one.
 - The figures are each source's latest, mostly 2023 to 2025; a few small countries' are older. Sources are in
