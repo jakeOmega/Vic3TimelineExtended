@@ -26,6 +26,20 @@ te_thaw46_HUN_janos_kadar = {
 	traits = { cautious experienced_political_operator }
 }
 
+# In power from October 1956 (events/te_thaw46_poland_events.txt)
+te_thaw46_POL_wladyslaw_gomulka = {
+	first_name = te_thaw46_name_wladyslaw
+	last_name = te_thaw46_name_gomulka
+	historical = yes
+	birth_date = 1905.2.6
+	culture = cu:polish
+	religion = rel:atheist
+	interest_group = ig_trade_unions
+	ideology = ideology_vanguardist
+	home_region = STATE_WEST_GALICIA
+	traits = { honorable experienced_political_operator }
+}
+
 # In power from January 1959 (events/te_thaw46_cuba_events.txt). He turns to Moscow's ideas with the break of 1960
 te_thaw46_CUB_fidel_castro = {
 	first_name = te_thaw46_name_fidel

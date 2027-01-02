@@ -7037,12 +7037,15 @@ that way for `sr_bt_$DO$`). A name built from
 a parameter (`sr_bt_$DO$`) hides such a loop from a text search. `scripts/analysis/template_reentry.py` follows each
 call with its arguments in place, and preflight's `template-reentry` fails on a loop.
 
-**What it may explain (inferred, not shown).** Most builds with the loop loaded. If the copies `engaged` needs happen to
-be built first, nothing waits, so the order of building would decide, and any effect added anywhere could change it.
-This was the only loop from copy to copy in the mod, its two starts and vanilla, and it came in on 2026-11-25 (#2069), five days
-before the first of the hangs in the next section and the ones after it. So the line at 8,190 effects, the
-expanded-size theory and the corporate colonies may all be this one fault. Keep those budgets until a build past one
-of them has loaded several times without the loop.
+**Tested with one file changed.** A build that froze in new 1836 games (#3447's head, `-scripted_tests`) froze in 2 of 2
+more tries and loaded in 3 of 3 with #3580's change; a 1946 build that had frozen twice loaded once with it. All three
+stuck processes read were at the same place in the exe (`docs/testing/probes/load_freeze_2027_01_01/README.md`).
+
+**What else it may explain (inferred).** Most builds with the loop loaded. If the copies `engaged` needs happen to be built
+first, nothing waits, so the order of building would decide, and any effect added anywhere could change it. This was the
+only loop from copy to copy in the mod, its two starts and vanilla, and it came in on 2026-11-25 (#2069), five days
+before the first of the hangs in the next section. So the line at 8,190 effects, the expanded-size theory and the
+corporate colonies may all be this one fault. Keep those budgets until a build past one of them has loaded several times.
 
 **A loop through an effect without parameters is not known to hang.** The stuck process doesn't say either way. Three stood
 in the mod, and are written out as well, to be safe: `sr_fl_each_slot` by way of `sr_loc_rebuild`, `sr_site_by_key` by way
@@ -7256,10 +7259,9 @@ by a launch without `-debug_mode` (the part-1 launch above) before it merges, si
 `start` all pass a build that hangs here. When the owner's load hangs, revert the last merge first, then bisect by
 overlaying its files on the commit before it.
 
-**A third case, 2026-12-31: only under `-scripted_tests`.** #3447 and #3449 hung at the same line in every launch with
-that flag and in none without it. The QA harness passes it to make a fresh save; a player's game never has it. The
-facts, and the launch to use instead, are in `.claude/skills/game-qa/SKILL.md`, "A load that hangs only when `start`
-makes a fresh save".
+**A third case, 2026-12-31: solved.** #3447 and #3449 hung at the same line in every launch with `-scripted_tests` and in
+none without it. It was `sr_bt_each_unit` leading back to itself (§ "An Effect or Trigger With Parameters Must Not Lead
+Back to Itself"), gone since #3580. The flag was not the cause: a 1946 build hung without it.
 
 ## Comparing Two Scopes of Different Types Logs a Script Error Each Time; Test the Kind First (Read in Game, 2026-12-01)
 

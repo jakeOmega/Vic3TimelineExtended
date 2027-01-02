@@ -64,6 +64,7 @@ MODERN_SERVICES = {f"building_{b}" for b in "software_industry network_infrastru
 TRAFFIC = 0.8               # the part of a state's highway transportation that it has to buy, or a highway goes: every economic law subsidizes highways, and
                             # in the long test game 284 of 2,192 sold theirs for nothing
 ROADS = {"building_highway", "building_airport"}        # a few in each state, as technology allows
+ROADS_SCALE = 5             # the levels that count for economies of scale a highway or an airport adds in its state (building_economy_of_scale_level_cap_add)
 HIGHWAYS = 0.5              # the least part of the highways its technology allows that a country opens with. Railways do the same work at nearly the
                             # same cost, so a plan took all of them or none: America had 264 in one and none in the next
 FLIES = 10000               # the income from which a country has all the airports its technology allows, and below it a part. An airport never pays for itself, and
@@ -116,7 +117,8 @@ CARS = "building_automotive_industry"
 GRAINS = tuple(f"building_{b}" for b in "rye_farm wheat_farm rice_farm maize_farm millet_farm".split())
 GRAIN_SHARE = 0.6           # the least part of a grain's real share of the harvest (data/crops.csv) that a plan keeps
 PLANTATIONS = {b for b in FARMS if b.endswith("plantation")}
-AMERICAN = 4.1              # sets what an income is worth in the game's money, so that America reaches its own at full employment
+AMERICAN = 4.3              # sets what an income is worth in the game's money, so that America reaches its own at full employment. 4.1 until the plan
+                            # counted what companies and highways add, 4.8% of the world's output
 SPREAD = 0.95               # the power by which incomes in the game follow the real ones
 SPENT = 0.75                # the part of what a country's buildings add that its people spend: 0.44 to 0.79 in the fourth test game
 # The average wealth people settled at by October 2026 in the fifth test game, against the output of a head: 11 at 0.7, 13 at
@@ -246,6 +248,7 @@ ART = 5.0                   # how much more art to make than people buy at its b
                             # test game the AI made nearly four times as much by December, at 1.06 of the base price in February and 0.80 then.
                             # At 2, with 6 academies for ten million people, it made 2.3 times as much in the twenty-sixth, at 0.94 and 0.70.
                             # At 4, with 12 academies, half as much again in the thirty-seventh, at 0.79 and 0.67
+ALONE = (0.82, 1.12)        # what a small country's works get for their goods and pay for what they use, over base prices: 36 countries' in February of game 39
 ROUNDED = 0.1               # the part of its output that a country may lose as its levels are rounded to whole ones
 TOGETHER = 10                # the levels of a factory a country puts in a state before it opens one in another
 TRADING = 3e4               # and those a country needs to run a trade center: Nauru and Tuvalu can't
@@ -871,9 +874,10 @@ def at_scale(t: Territory) -> None:
             here[site.building] += site.levels
             towns[state] += site.levels * urbanization(site.building) / town_size(t.owner)
         here["building_urban_center"] = towns[state]
+        roads = sum(here[b] for b in ROADS if b in here)
         for building, n in here.items():
             levels[building] += n
-            bonus[building] += n * (scale(t.owner, building, n, state) + flagship(t.owner, state, building))
+            bonus[building] += n * (scale(t.owner, building, n, state, roads) + flagship(t.owner, state, building))
             for good in method_goods(building):
                 mults[building, good] += n * (flagship_mult(t.owner, state, good) + old_firms_mult(t.owner, good))
     for i, r in enumerate(t.recipes):
@@ -920,6 +924,17 @@ def needs(wealth: float) -> dict[str, float]:
 
 @cache
 @cache
+@cache
+def lone_office(tag: str) -> str:
+    """The method of a small country's only office, by the same count of its levels as officials()."""
+    own = [t for t in territories() if t.owner == tag]
+    income = sum(t.population * t.gdp for t in own) / 1e9
+    inside = sum(n for t in own for s, n in t.people.items() if s in build_services.incorporated()[tag])
+    command = "law_command_economy" in build_nations.nation_laws(build_services.nations()[tag]).values()
+    return build_services.lone_office(tag, round(income * (7 if command else 1.5)), inside)
+
+
+@cache
 def officials(tag: str, one: float) -> tuple[float, float]:
     """(The offices per million people that carry a country's services when each level makes `one` bureaucracy, what
     economies of scale add to each). It counts the levels the state owns from the country's income, since they are not set
@@ -948,8 +963,13 @@ def offices(t: Territory) -> list[tuple[str, float, Recipe]]:
     if schools := ways("building_university", t.techs, t.laws, t.income):
         found.append(("building_university", min(1.5, t.gdp / 4000) * t.population / 1e6, schools[-1]))
     if desks := ways(build_services.OFFICE, t.techs, t.laws, t.income):
-        makes = next(n for m, n in build_services.OFFICE_METHODS.items() if m in desks[-1].methods)
-        each, more = officials(t.owner, makes)
+        older = lone_office(t.owner)
+        if older and (known := ways(build_services.OFFICE, t.techs, t.laws, t.income, base=older)):
+            desks = known
+            each, more = 1e6 / sum(z.population for z in territories() if z.owner == t.owner), 0.0
+        else:
+            makes = next(n for m, n in build_services.OFFICE_METHODS.items() if m in desks[-1].methods)
+            each, more = officials(t.owner, makes)
         goods = {good: n * (1 + more) for good, n in desks[-1].goods.items()}
         found.append((build_services.OFFICE, each * t.population / 1e6, replace(desks[-1], goods=goods)))
     return found
@@ -1741,9 +1761,9 @@ def most_scale(tag: str) -> float:
     return 20 + sum(n for tech, n in growth("building_economy_of_scale_level_cap_add").items() if tech in known)
 
 
-def scale(tag: str, building: str, levels: float, state: str = "") -> float:
-    """What economies of scale add to each level's output and inputs, where this many stand in one state."""
-    most = most_scale(tag) + flagships().get((tag, state), {}).get("building_economy_of_scale_level_cap_add", 0.0)
+def scale(tag: str, building: str, levels: float, state: str = "", roads: float = 0) -> float:
+    """What economies of scale add to each level's output and inputs, where this many stand in one state with so many highways and airports."""
+    most = most_scale(tag) + ROADS_SCALE * roads + flagships().get((tag, state), {}).get("building_economy_of_scale_level_cap_add", 0.0)
     return SCALE * max(0.0, min(levels - 1, most)) if scales(building) else 0.0
 
 
@@ -1839,8 +1859,36 @@ def town_size(tag: str) -> float:
 
 
 @cache
+def company_bonus(tag: str) -> float:
+    """What a country's companies add to the output of the buildings they own: the game's 10%, up to 20% more by the country's rank, and what
+    its laws and technologies say. In the thirty-ninth test game it came to 57% in America and 30% in Russia."""
+    size: dict[str, float] = defaultdict(float)
+    for t in territories():
+        size[t.owner] += t.population * t.gdp
+    rank = sorted(size, key=size.__getitem__, reverse=True).index(tag) + 1
+    renown = 0.1 * (2 - (rank - 1) / 9 if rank <= 10 else max(0.0, 1 - rank / 100))
+    return max(0.0, 0.1 + renown + build_services.modifiers(tag)["country_company_throughput_bonus_add"])
+
+
+@cache
+def company_shares() -> dict[tuple[str, str], dict[str, float]]:
+    """{(country, building): {the company's country: the part of them it owns}}, from data/companies.csv."""
+    found: dict[tuple[str, str], dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    for c in build_companies.picks():
+        for tag, building, percent in c.holdings:
+            if build_companies.ABROAD or not build_companies.foreign(c.country, tag):
+                found[tag, f"building_{building}"][c.country] += percent / 100
+    return found
+
+
+def owned_by_companies(tag: str, building: str) -> float:
+    """What companies add to the average level of a building in a country, by the part of them they own."""
+    return sum(part * company_bonus(home) for home, part in company_shares().get((tag, building), {}).items())
+
+
+@cache
 def extra(tag: str, building: str) -> float:
-    """What a country's technology, climate policy, large old companies and trade unions add to a building's output and inputs. Without these
+    """What a country's technology, climate policy, companies, large old companies and trade unions add to a building's output and inputs. Without these
     the seventh test game's power plants made half as much again as planned, and most factories a fifth more."""
     known = build_nations.nation_techs(build_services.nations()[tag])
     kinds = [building, *(f"building_group_{g}" for g in groups_of(building))]
@@ -1851,6 +1899,7 @@ def extra(tag: str, building: str) -> float:
         given = build_services.modifiers(tag)
         found = (sum(given[f"{kind}_throughput_add"] for kind in kinds) + BIG_CITY
                  + planners(tag)["building_urban_center_throughput_add"])
+    found += owned_by_companies(tag, building)
     found += sum(build_old_firms.given().get(tag, {}).get(f"{kind}_throughput_add", 0.0) for kind in kinds)
     return found + (unions().get(tag, 0.0) if "bg_manufacturing" in groups_of(building) else 0.0)
 
@@ -1895,8 +1944,9 @@ def spare_hands(zone: Territory, busy: dict[str, float], farms: dict[str, float]
 
 def whole_works(zone: Territory) -> tuple[list[float], float]:
     """A zone's levels, and the goods it has to trade for them a week. A small country's plan has a third of a factory of nearly every kind, and
-    nearly all of those would be rounded to none: Barbados lost three fifths of its output. So it gets whole ones of the kinds
-    it has most of, until they make what rounding takes away, and sells what it can't use itself."""
+    nearly all of those would be rounded to none: Barbados lost three fifths of its output. So it gets whole ones until they make what rounding takes away, and sells what it can't use itself. First
+    come the kinds that earn the most at the prices of a small market, by how much of one it would have. Until the thirty-ninth test game it was the kinds it had most of:
+    their textile mills and engine works lost money in February, and the smallest countries kept 16% of their real size by December."""
     levels = [float(x) for x in zone.levels]
     kinds: dict[str, list[int]] = defaultdict(list)
     for i, r in enumerate(zone.recipes):
@@ -1910,9 +1960,10 @@ def whole_works(zone: Territory) -> tuple[list[float], float]:
     carried_goods = 0.0
     if lost < ROUNDED * zone.output:
         return levels, carried_goods
-    for b in sorted((b for b in kinds if b in FACTORIES and round(total[b]) == 0), key=lambda b: (-total[b], b)):
+    earns = {b: sum(amount * price(good) * ALONE[amount < 0] for good, amount in zone.recipes[i].goods.items()) for b, i in lead.items()}
+    for b in sorted((b for b in kinds if b in FACTORIES | MODERN_SERVICES and round(total[b]) == 0), key=lambda b: (-total[b] * earns[b], b)):
         r = zone.recipes[lead[b]]
-        if worth[b] <= 0 or lost < worth[b] / 2 or hands < r.jobs / 2:
+        if earns[b] <= 0 or lost < worth[b] / 2 or hands < r.jobs / 2:
             continue
         for i in kinds[b]:
             levels[i] = float(i == lead[b])

@@ -45,6 +45,10 @@ te_nz_pressure_bar = {
 			value = owner.te_nz_t_empires
 		}
 		add = {
+			desc = "te_nz_t_upheaval_tt"
+			value = owner.te_nz_t_upheaval
+		}
+		add = {
 			desc = "te_nz_t_rest_tt"
 			value = owner.te_nz_t_rest
 		}

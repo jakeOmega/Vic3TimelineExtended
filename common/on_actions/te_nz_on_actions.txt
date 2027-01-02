@@ -10,10 +10,17 @@ on_monthly_pulse_country = {
 te_nz_monthly_rule_off = {
 	trigger = {
 		te_nz_on = no
-		has_modifier = te_nz_button_price
+		OR = {
+			has_modifier = te_nz_button_price
+			# A law changed meanwhile would count on the day the rule comes back
+			has_variable = te_nz_gov_was
+		}
 	}
 	effect = {
 		te_nz_button_end = yes
+		te_nz_forget_laws = yes
+		te_pa_drop = { VAR = te_nz_why }
+		te_pa_drop = { VAR = te_nz_coup_seen }
 	}
 }
 te_nz_monthly_country = {
@@ -36,5 +43,38 @@ te_nz_yearly_country = {
 	}
 	effect = {
 		te_nz_year = yes
+	}
+}
+
+# Independence puts foreign property in question (te_nz_open_window), by any road. Decolonization's own two call it
+# themselves (apply_decolonization_path, decol_iw_aftermath_bloody). A revolution does in te_nz_repair_after_civil_war.
+# Root = the newly independent country. After a transfer between overlords it means nothing: a subject is no host.
+on_become_independent = {
+	on_actions = { te_nz_on_independence }
+}
+te_nz_on_independence = {
+	effect = { te_nz_independent = yes }
+}
+# Root = the releaser, scope:target = the released
+on_country_released_as_independent = {
+	on_actions = { te_nz_on_release }
+}
+te_nz_on_release = {
+	effect = {
+		scope:target ?= { te_nz_independent = yes }
+	}
+}
+# Root = the original country, scope:target = the secession, alive if it won
+on_secession_end = {
+	on_actions = { te_nz_on_secession_end }
+}
+te_nz_on_secession_end = {
+	effect = {
+		scope:target ?= {
+			if = {
+				limit = { is_country_alive = yes }
+				te_nz_independent = yes
+			}
+		}
 	}
 }

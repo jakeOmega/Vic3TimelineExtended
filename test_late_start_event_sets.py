@@ -18,6 +18,27 @@ APART = {
 # The answer that had no price, or no reason to give it, before the review of December 27, 2026, and what it brings now.
 # docs/*_method.md say why
 WEIGHED = {
+    "te_ecw.97": {"a": ["add_treasury", "te_ecw_volunteers", "c:USA value = -50"], "b": ["c:NKO value = -30"], "c": ["c:RUS value = -30", "c:USA value = -15"],
+                  "e": ["ig_trade_unions", "add_radicals", "c:NKO value = -80"]},
+    "te_ecw.99": {"a": ["TAG = PCN VALUE = -20"], "b": ["te_ecw_every_man_on_the_island", "TAG = SKO VALUE = -15"], "c": ["add_treasury", "TAG = USA VALUE = -20"],
+                  "e": ["TAG = USA VALUE = -40", "ig_armed_forces"]},
+    "te_ecw.100": {"a": ["TAG = CHI VALUE = -15"], "b": ["TAG = PCN VALUE = -50", "te_ecw_raise_tension"], "c": ["add_treasury", "TAG = PCN VALUE = -30"]},
+    "te_ecw.102": {"a": ["id = te_ecw.103"], "b": ["ig_intelligentsia", "add_radicals"], "c": ["ig_armed_forces", "TAG = USA VALUE = -20"],
+                   "e": ["add_radicals", "ig_intelligentsia"], "g": ["ig_industrialists", "TAG = USA VALUE = -60"]},
+    "te_ecw.103": {"a": ["te_ecw_japan_keeps_quiet"], "b": ["add_radicals", "TAG = USA VALUE = -15"], "c": ["ig_armed_forces", "TAG = USA VALUE = -25"]},
+    "te_thaw46.60": {"a": ["TAG = RUS VALUE = -20", "ig_armed_forces"], "b": ["te_thaw46_names_approved", "add_radicals"], "c": ["TAG = RUS VALUE = -45", "ig_trade_unions"]},
+    "te_thaw46.61": {"a": ["add_cohesion_number = -3", "ig_armed_forces"], "b": ["change_infamy = 12", "te_thaw46_after_warsaw"], "c": ["te_asia46_grant", "ig_armed_forces"],
+                     "e": ["add_cohesion_number = -15", "ig_armed_forces"]},
+    "te_thaw46.62": {"a": ["add_radicals"], "b": ["add_treasury"], "c": ["ig_trade_unions", "TAG = RUS VALUE = -25"]},
+    "te_thaw46.63": {"a": ["ig_trade_unions"], "b": ["ig_industrialists", "TAG = RUS VALUE = -20"], "c": ["add_radicals", "ig_intelligentsia"]},
+    "te_thaw46.64": {"a": ["add_treasury", "TAG = RUS VALUE = -15"], "b": ["add_radicals"], "c": ["TAG = RUS VALUE = -50"]},
+    "te_thaw46.56": {"a": ["ig_armed_forces"], "b": ["TAG = USA VALUE = -10"], "c": ["TAG = USA VALUE = -40"], "e": ["ig_devout", "TAG = USA VALUE = -25"], "g": ["ig_armed_forces", "ig_industrialists"]},
+    "te_thaw46.57": {"a": ["te_asia46_grant"], "b": ["TAG = RUS VALUE = -45", "te_ecw_raise_tension"], "c": ["TAG = TUR VALUE = -35"]},
+    "te_ls_hongkong.1": {"a": ["te_ls_hk_garrison", "c:USA value = -10"], "b": ["te_ls_hk_fortress", "VALUE = -30"], "c": ["ig_armed_forces", "ig_industrialists"],
+                         "e": ["VALUE = -20", "ig_industrialists"]},
+    "te_ls_hongkong.2": {"a": ["ig_armed_forces"], "b": ["te_ls_hk_border_shut", "VALUE = -25"], "c": ["VALUE = -40", "change_infamy = 5"]},
+    "te_ls_hongkong.3": {"a": ["te_ls_hk_london_terms"], "b": ["ig_armed_forces"]},
+    "te_ls_hongkong.4": {"a": ["add_claim", "te_ls_hk_garrison"], "b": ["te_ls_hk_given_up", "ig_armed_forces"]},
     "te_ecw.96": {"a": ["te_ecw_divisions_in_korea", "ig_trade_unions", "c:NKO value = -60"], "b": ["c:SKO value = -20", "c:USA value = -15"],
                   "c": ["ig_armed_forces", "add_treasury"], "e": ["add_treasury", "c:SKO value = -40"],
                   "g": ["te_ecw_divisions_in_korea", "ig_landowners", "c:USA value = -60"]},
@@ -407,6 +428,13 @@ class EventSetsTest(unittest.TestCase):
                 checked += bool(told)
         self.assertGreater(checked, 15)
 
+    def test_hong_kong_is_asked_about_once_and_answered(self):
+        """Each of Britain's four answers sends China the event that fits it, and only a demand comes back to London."""
+        self.assertEqual([("1", "2"), ("2", "2"), ("3", "3"), ("4", "2")],
+                         re.findall(r"te_ls_hk_answer = \{ ANSWER = (\d) EVENT = te_ls_hongkong\.(\d) \}", self.events["te_ls_hongkong.1"]))
+        self.assertEqual(["te_ls_hongkong.2"], [name for name, body in self.events.items() if "id = te_ls_hongkong.4 " in body])
+        self.assertIn("NOT = { has_global_variable = te_ls_hk_sent }", read(MOD / "common/scripted_effects/te_ls_hongkong.txt").split("te_ls_hk_month = {")[1].split("\n}")[0])
+
     def test_every_war_that_the_world_hears_of_ends(self):
         """A player who was told that a war began is told how it ended."""
         every = "\n".join(read(p) for p in sorted((MOD / "common/scripted_effects").glob("*.txt")))
@@ -424,7 +452,7 @@ class EventSetsTest(unittest.TestCase):
                 if found[1] in ("GUK", "GFR", "GSV"):  # te_ls_told_zones_join and te_ls_told_east_joins, tested above
                     continue
                 before = text[max(0, found.start() - 1200):found.start()]
-                self.assertRegex(before, r"play_as = c:|te_ls_play_on_as(?:_told)? = ", f"{path.name}: {found[0]}")
+                self.assertRegex(before, r"play_as = (?:c|scope):|te_ls_play_on_as(?:_told)? = ", f"{path.name}: {found[0]}")
 
     def test_a_sorted_pick_says_how_many(self):
         """Without `max`, an `ordered_` effect runs for every match, and a scope saved in it is the last one, not the first."""

@@ -105,7 +105,7 @@ te_ecw_other_china_can_join = {
 	is_adjacent_to_country = c:NKO
 }
 
-# Country scope: such a China has a reason to side with the north, whatever its laws say: a quarrel with the south or with the United
+# Country scope, and Japan's too (te_ecw.102): such a China has a reason to side with the north, whatever its laws say: a quarrel with the south or with the United
 # States, or friends in Pyongyang or Moscow. Poor is -20, cordial 20 and amicable 50
 te_ecw_china_may_help_north = {
 	OR = {
@@ -169,9 +169,96 @@ te_ecw_china_is_against_the_south = {
 	}
 }
 
-# Any scope: a Communist China next to North Korea, busy elsewhere or not
+# Country scope: a Communist country that has fallen out with Moscow, as Yugoslavia did in 1948 and China after 1960
+te_ecw_has_left_moscow = {
+	exists = c:RUS
+	NOT = { c:RUS = this }
+	te_ecw_is_communist = yes
+	te_ecw_in_moscows_camp = no
+	NOT = { has_treaty_defensive_pact_with = { TARGET = c:RUS } }
+	OR = {
+		"relations(c:RUS)" < relations_threshold:poor
+		has_diplomatic_pact = { who = c:RUS type = rivalry }
+		c:RUS = { has_diplomatic_pact = { who = prev type = rivalry } }
+	}
+}
+
+# Country scope: such a China on the Yalu, with no war of its own (te_ecw.97)
+te_ecw_split_china_can_join = {
+	OR = {
+		c:PCN ?= this
+		c:CHI ?= this
+	}
+	te_ecw_has_left_moscow = yes
+	is_subject = no
+	is_at_war = no
+	exists = c:NKO
+	is_adjacent_to_country = c:NKO
+}
+
+# Country scope: nothing binds such a China to the north, and it isn't on bad terms with the south's friends
+te_ecw_split_china_may_help_south = {
+	exists = c:USA
+	exists = c:SKO
+	NOT = { has_truce_with = c:NKO }
+	NOT = { has_treaty_defensive_pact_with = { TARGET = c:NKO } }
+	"relations(c:USA)" >= relations_threshold:poor
+	"relations(c:SKO)" >= relations_threshold:poor
+	NOT = { has_diplomatic_pact = { who = c:USA type = rivalry } }
+	NOT = { has_diplomatic_pact = { who = c:SKO type = rivalry } }
+}
+
+# Country scope: the same, and strongly enough for the AI to act on it. Cordial is 20 and cold -50
+te_ecw_split_china_leans_west = {
+	exists = c:USA
+	"relations(c:USA)" >= relations_threshold:cordial
+	OR = {
+		"relations(c:RUS)" < relations_threshold:cold
+		has_diplomatic_pact = { who = c:RUS type = rivalry }
+	}
+}
+
+# Country scope: the Nationalists on Formosa, with no war of their own (te_ecw.99)
+te_ecw_taiwan_can_offer = {
+	c:CHI ?= this
+	has_variable = te_china_1946_on_the_island
+	capital ?= { state_region = s:STATE_FORMOSA }
+	te_ecw_is_communist = no
+	is_subject = no
+	is_at_war = no
+	is_revolutionary = no
+}
+
+# Country scope, the one that answers them: the offer still stands
+te_ecw_taiwan_can_offer_still = {
+	OR = {
+		c:USA ?= this
+		c:SKO ?= this
+	}
+	c:CHI ?= { te_ecw_taiwan_can_offer = yes }
+}
+
+# Country scope: Japan while the Americans fight in Korea (te_ecw.102)
+te_ecw_japan_is_asked_for_boats = {
+	c:JAP ?= this
+	te_asia46_america_fights_in_korea = yes
+	is_revolutionary = no
+	te_ecw_is_communist = no
+	te_ecw_in_moscows_camp = no
+	NOT = { has_war_with = c:USA }
+}
+
+# Country scope: a Japan that the Americans no longer govern
+te_ecw_japan_may_choose = {
+	is_subject = no
+	exists = c:USA
+	exists = c:NKO
+}
+
+# Any scope: a Communist China next to North Korea that is still on terms with Moscow, busy elsewhere or not
 te_ecw_communist_china_on_yalu = {
 	any_country = {
+		te_ecw_has_left_moscow = no
 		OR = {
 			c:PCN ?= this
 			AND = {
@@ -187,6 +274,7 @@ te_ecw_communist_china_on_yalu = {
 # Any scope, after the north is gone: a Communist China next to the one Korea, where its government could go
 te_ecw_communist_china_by_korea = {
 	any_country = {
+		NOT = { var:te_ecw_korea_side ?= 2 }
 		OR = {
 			c:PCN ?= this
 			AND = {
@@ -205,8 +293,12 @@ te_ecw_china_has_fought = {
 	global_var:te_china_1946_war_months > 0
 }
 
+# Any scope: a Communist China on the Yalu that Moscow can count on
 te_ecw_china_borders_korea = {
-	any_country = { te_ecw_china_can_join = yes }
+	any_country = {
+		te_ecw_china_can_join = yes
+		te_ecw_has_left_moscow = no
+	}
 }
 
 # Country scope, a party to the war: the other Korea has lost more of its land than ours
