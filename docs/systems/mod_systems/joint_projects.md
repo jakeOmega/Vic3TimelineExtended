@@ -8,6 +8,9 @@ An international organization ([organizations.md](organizations.md)) whose membe
 gives: purpose 8, with no other beside it, for anyone (basis 5), and one for each work in the world (`te_io_jp_open`). It uses the same
 container, window, rules, votes and AI. `te_io_is_joint = yes` asks an organization; `te_io_jp` on it says which work.
 
+A name built from parts takes the work as its place at first ("Suez Canal Council", the owner's idea, 2027-01-02): `te_io_nl` is then 11 to 16,
+ten and `te_io_jp`. The form "Council of ... States" is hidden beside it.
+
 The founder may build alone: the two-willing minimum and the end of one-member organizations don't apply (owner, 2026-12-30). While the
 organizations rule is on, the four wonders can be built no other way (`te_io_jp_alone` in their `possible`, the owner's idea too).
 
