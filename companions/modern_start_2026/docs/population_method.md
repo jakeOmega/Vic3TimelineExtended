@@ -49,6 +49,14 @@ wherever they live, such as Turks in Germany.
 **Primary cultures** follow the same figures: `data/countries/` for this mod's own countries, two hand-written files in
 `common/country_definitions/`, and `te_modern_start_people_setup` for vanilla's tags, whose definitions can't be read here.
 
+- **South America:** vanilla's Argentina, Chile, Colombia, Ecuador, Paraguay, Peru, Uruguay and Venezuela have only the Platinean or Andean people of
+  1836 (and Paraguay the Guarani). The start makes their people of today primary too. Before January 2, 2027 it didn't, and most of their people weren't of a primary culture.
+- **Lost in January:** the main mod's decision `adopt_local_culture` gives a country whose own peoples have no homeland on its land the
+  peoples of its capital instead, and the AI always takes it. In the long games Israel turned Mashriqi, the Comoros Malagasy, Nauru
+  Melanesian and the M23's area Luba, all in January 2026. Mauritius, São Tomé, the Seychelles and Tuvalu have no such homeland either.
+- `TE_SELF_CHECK OK|BROKEN modern_start_primary_cultures` at the opening and on February 1 covers every country but the United Arab Emirates and Qatar, where
+  citizens are a minority. `build_population.py` writes it: the peoples named here, and each country's largest.
+
 **African Americans** are not a primary culture of the United States. Its laws already give them nearly the full acceptance of
 one (Multicultural citizenship and minority protection; worked out at 85 to 90 of 100), and primary status would leave nothing of the
 discrimination that remains. So their communities open 20 points lower (`te_modern_start_community_start`), with the game's own
