@@ -75,6 +75,8 @@ te_construction_market_on_weekly_pulse = {
 		set_variable = { name = te_cm_cal_public value = te_construction_market_public_use_target }
 		set_variable = { name = te_cm_cal_private value = te_construction_market_private_use_target }
 		set_variable = { name = te_cm_cal_private_levels value = te_construction_market_private_queue_levels }
+		# A player's country too: its investors read it.
+		te_construction_sector_update_staffing = yes
 		if = {
 			limit = {
 				is_ai = yes

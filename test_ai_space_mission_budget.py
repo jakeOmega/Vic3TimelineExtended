@@ -1083,18 +1083,29 @@ class PassTest(unittest.TestCase):
                 self.assertFalse(self.founds(Country(income_for(0.0001, self.units(1)), program=False, **{kind: True})))
 
     def test_an_overstretched_country_holds_the_mission_and_climbs_no_further(self):
-        for net, debt, expect in ((-1, 0.5, 2), (-1, 0.49, 6), (1, 0.9, 6), (-0.26, 0, 2), (-0.24, 0, 6)):
+        for net, debt, expect, shed in ((-1, 0.5, 2, True), (-1, 0.49, 6, False), (1, 0.9, 6, False),
+                                        (-0.26, 0, 2, False), (-0.24, 0, 6, False)):
             with self.subTest(net=net, debt=debt):
                 income = income_for(0.001, self.units(6))
                 net = net * income if abs(net) < 1 else net
                 c = Country(income, mission=2, net=net, debt=debt)
                 self.assertEqual(self.script.holds("sr_ai_space_fund_up_blocked", c), expect == 2)
-                self.assertFalse(self.script.holds("sr_ai_space_fund_down_due", c))
+                self.assertEqual(self.script.holds("sr_ai_space_fund_down_due", c), shed)
                 self.script.month(c, 12)
                 self.assertEqual((c.mission, c.ceiling), (expect, expect))
         # The engine's own construction can't build one there either.
         c = Country(income_for(0.001, self.units(1)), program=False, net=-1, debt=0.5)
         self.assertFalse(self.script.holds("sr_ai_may_build_space_program", c))
+
+    def test_funding_is_shed_past_half_the_credit_limit(self):
+        # D01, born of an uprising in China, in a 2026 game: July 1 and October 1, 2030 and January 1, 2031.
+        for income, expenses, debt in ((3_727_471, 5_522_680, 0.69), (3_496_729, 6_704_913, 0.75), (3_142_336, 6_837_353, 0.94)):
+            with self.subTest(debt=debt):
+                c = Country(income, mission=1, funding={"suborbital": 1, "orbital": 1}, net=income - expenses, debt=debt)
+                self.assertLess(self.script.value("sr_ai_mission_funded_overrun", c), 0, "its share alone sheds nothing")
+                self.assertTrue(self.script.holds("sr_ai_space_fund_down_due", c))
+                self.script.month(c, 12)
+                self.assertEqual(c.mission, 1, "the program stays")
 
     def test_founding_asks_earth_orbit_within_the_climbing_share(self):
         units = self.units(1)
