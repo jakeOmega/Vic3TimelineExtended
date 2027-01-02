@@ -59,7 +59,7 @@ are not in the table, such as Spain and Portugal, keep the main mod's names, whi
   [September 1945](https://en.wikipedia.org/wiki/National_Development_Party_(Turkey)), and the Democrats ran in July 1946. Its AI took
   Universal Suffrage in September 1951 (game Q) and November 1950 (S), and kept the law to 1957 in T. China's small parties were allowed
   too until the League was [banned in October 1947](https://en.wikipedia.org/wiki/China_Democratic_League), but they had no vote before the
-  constitution, so China has one party here.
+  constitution, so China has one party here until its event of December 1946 (below).
 - **The Communist ruling parties stay in government.** `te_late_start_hold_parties` keeps the lock `te_late_start_party_governs`
   (`country_block_government_reform_bool`, as in the 2026 start) on the AI's Communist one-party states of 1946 until 1966 while the law stands, and
   puts the ruler's party back within a month if it goes some other way. An AI without elections looks at its government every 30 months and
@@ -69,6 +69,33 @@ are not in the table, such as Spain and Portugal, keep the main mod's names, whi
   Legal Party"), and then they govern with it. In the next long game the Soviet rural folk were in the Communist Party, and so in
   the government, by January 28. That is right for 1946: no other party could exist, and Andreyev, who leads them here, sat in
   the Politburo.
+
+## Turkey and China open up
+
+Both were asked for by Jake on January 1, 2027. `te_votes46_month` (`common/on_actions/zz_te_votes46_on_actions.txt`) asks each once
+while it still has Single-Party State, runs its own affairs, isn't in a civil war and isn't Communist. China is asked only while the
+Nationalists are the China of the day, whether the truce holds, the war is on or it has been settled. The windows stay open to the end of 1948 and
+1949, so a campaign begun before the events existed is asked on the first of the next month. Every player elsewhere reads a notice.
+
+| Event | Asked | Answers, the first as in history | AI |
+|---|---|---|---|
+| `te_votes46.1` A Second Party in Ankara | February 1946 | Universal Suffrage with the vote of May 14, 1950, and a count behind closed doors until then; a free vote in five months; the Republican People's Party alone | 14, 3, 2 |
+| `te_votes46.2` The End of Tutelage | December 1946 | Universal Suffrage and women's suffrage, and a vote in 13 months; the same with the Communists' clauses, while the truce holds; one party as before | 10, 3, 3 |
+
+- **Turkey voted in 1946 too**, [on July 21](https://en.wikipedia.org/wiki/1946_Turkish_general_election): an open ballot, a secret count, 395 seats of 465 for
+  the ruling party and 64 for the Democrats. The game can't hold a vote that is counted that way, and in two test games a campaign in 1946
+  cost İnönü his office. So the first answer leaves that vote to a modifier (legitimacy -10 for four years) and dates the free one
+  [May 14, 1950](https://en.wikipedia.org/wiki/1950_Turkish_general_election), which the Democrats won. İnönü had
+  [told the Assembly](https://en.wikipedia.org/wiki/%C4%B0smet_%C4%B0n%C3%B6n%C3%BC) on November 1, 1945 that an opposition was lacking.
+- **China's constitution** was [adopted on December 25, 1946](https://en.wikipedia.org/wiki/Constitution_of_the_Republic_of_China) and in force a year later. The
+  country voted for a [National Assembly in November 1947](https://en.wikipedia.org/wiki/1947_Chinese_National_Assembly_election) and for a
+  [legislature on January 21 to 23, 1948](https://en.wikipedia.org/wiki/1948_Chinese_legislative_election), without the Communists and without the Democratic League, which
+  was banned that October. 13 months is the legislature's date. The ban has no event. Women voted, hence the second law. That the party's branch secretaries and generals
+  were against it, and who gains or loses approval, are this mod's reading.
+- **The dates hold.** Saves of games Q, S and U show that a voting law passed in play leaves the date of the next election as it was: China's AI
+  had Universal Suffrage from March 1948 in game U and would still not have voted before March 1954.
+- **What it costs.** Opening up ends Single-Party State's 250 authority and risks the next vote. Staying closed costs approval, relations with the United States
+  and, in China, legitimacy. In Turkey it makes the ruler's party the only legal one (`te_late_start_name_only_party`), which nothing did before.
 
 ## What was checked, December 24, 2026
 

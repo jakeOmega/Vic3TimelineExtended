@@ -1,0 +1,23 @@
+﻿# Turkey and China choose whether other parties may stand (docs/parties_method.md, "Turkey and China open up")
+
+# Country scope: a one-party state that runs its own affairs, and no side of a civil war
+te_votes46_one_party_rules = {
+	has_law_or_variant = law_type:law_single_party_state
+	is_subject = no
+	te_enact_law_in_civil_war = no
+	te_ecw_is_communist = no
+}
+
+# Country scope
+te_votes46_turkey_may_open = {
+	c:TUR ?= this
+	te_votes46_one_party_rules = yes
+}
+
+# Country scope: the Nationalists, while they are the China of the day and no settlement is being carried out
+te_votes46_china_may_open = {
+	c:CHI ?= this
+	te_ls_is_china = yes
+	te_votes46_one_party_rules = yes
+	NOT = { has_global_variable = te_china_1946_settling }
+}
