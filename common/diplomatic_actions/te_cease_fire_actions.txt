@@ -5,7 +5,7 @@
 # allies that must agree, and .90 to .92 end the war, move the land and open the line (te_cease_fire_effects.txt).
 # ============================================================================
 te_cfl_armistice_action = {
-	texture = "gfx/interface/icons/diplomatic_action_icons/diplomatic_alignment.dds"
+	texture = "gfx/interface/icons/diplomatic_action_icons/te_cfl_armistice_action.dds"
 	groups = {
 		general
 	}

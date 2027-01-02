@@ -5,7 +5,7 @@
 # entry (te_ln_entry), and add_journal_entry brings a concluded one back.
 # ============================================================================
 je_te_government_loans = {
-	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	icon = "gfx/interface/icons/event_icons/je_te_government_loans.dds"
 
 	group = je_group_te_systems
 

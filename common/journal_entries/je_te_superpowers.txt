@@ -6,7 +6,7 @@
 # it, and brings it back.
 # ============================================================================
 je_te_superpowers = {
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/event_icons/je_te_superpowers.dds"
 
 	group = je_group_te_systems
 
