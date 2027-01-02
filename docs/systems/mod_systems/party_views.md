@@ -33,7 +33,7 @@ By the offline model with random leaders, about one large group in four is split
 
 ### The offline model
 
-`scripts/analysis/party_model.py` scores every group against every party from the script itself. `leaders` prints each group's party by its leader's ideology, before and after; `modern` holds the 2026 start's countries against the parties its table names; `splits` lists the 2026 groups whose members would lend another party momentum; `explain TAG GROUP` prints every line of a score. It is a model: it doesn't know the engine's order of choosing, journal entries or modifiers.
+`scripts/analysis/party_model.py` scores every group against every party from the script itself. `leaders` prints each group's party by its leader's ideology, before and after; `modern` holds the 2026 start's countries against the parties its table names; `splits` lists the 2026 groups whose members would lend another party momentum; `ties` shows how far the 2026 start's own weight holds each group in its party; `explain TAG GROUP` prints every line of a score. It is a model: it doesn't know the engine's order of choosing, journal entries or modifiers.
 
 What it gave on 2026-12-31, with random leaders and clout, 60 countries a row:
 

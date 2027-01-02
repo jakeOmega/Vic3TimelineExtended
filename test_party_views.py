@@ -1,6 +1,7 @@
 """The parties' positions: the files the generator wrote, the terms in every join_weight, and who goes where by the offline model."""
 
 import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -129,6 +130,13 @@ class RefreshTest(unittest.TestCase):
                                                                  "remove_variable = te_party_split_open"))
         self.assertTrue(opened < refresh < closed)
         self.assertRegex(text, r"NOT = \{ has_variable = te_party_split_done \}")
+
+    def test_the_2026_starts_weight_holds_every_group_in_its_party(self):
+        """Its leaders are real people, and none may take a group out of the party it is in. In a process of its own: the tools of
+        the two starts have modules of the same names."""
+        out = subprocess.run([sys.executable, "scripts/analysis/party_model.py", "ties"], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+        who, spare = re.match(r"(\w+ \w+): (-?[\d.]+) to spare", out).groups()
+        self.assertGreater(float(spare), 10, f"{who}: raise TIE in companions/modern_start_2026/tools/build_parties.py")
 
 
 if __name__ == "__main__":
