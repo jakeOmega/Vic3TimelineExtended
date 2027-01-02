@@ -58,7 +58,7 @@ te_late_start_add_farmland = {
 	s:STATE_CROATIA = { add_arable_land = 3 }
 	s:STATE_DAHOMEY = { add_arable_land = 6 }
 	s:STATE_DARFUR = { add_arable_land = 27 }
-	s:STATE_DISTRICT_OF_COLUMBIA = { add_arable_land = 11 }
+	s:STATE_DISTRICT_OF_COLUMBIA = { add_arable_land = 18 }
 	s:STATE_DIYARBAKIR = { add_arable_land = 11 }
 	s:STATE_DOBRUDJA = { add_arable_land = 17 }
 	s:STATE_DONGOLA = { add_arable_land = 1 }
@@ -136,6 +136,7 @@ te_late_start_add_farmland = {
 	s:STATE_MALWA = { add_arable_land = 202 }
 	s:STATE_MANDALAY = { add_arable_land = 37 }
 	s:STATE_MARRAKECH = { add_arable_land = 51 }
+	s:STATE_MARYLAND = { add_arable_land = 1 }
 	s:STATE_MAZOVIA = { add_arable_land = 12 }
 	s:STATE_MECKLENBURG = { add_arable_land = 27 }
 	s:STATE_MEKONG = { add_arable_land = 88 }
@@ -173,7 +174,7 @@ te_late_start_add_farmland = {
 	s:STATE_PELOPONNESE = { add_arable_land = 15 }
 	s:STATE_PERNAMBUCO = { add_arable_land = 78 }
 	s:STATE_POMERANIA = { add_arable_land = 42 }
-	s:STATE_PUERTO_RICO = { add_arable_land = 5 }
+	s:STATE_PUERTO_RICO = { add_arable_land = 9 }
 	s:STATE_PUNJAB = { add_arable_land = 160 }
 	s:STATE_RAJPUTANA = { add_arable_land = 51 }
 	s:STATE_RIFT_VALLEY = { add_arable_land = 17 }
@@ -235,6 +236,7 @@ te_late_start_add_farmland = {
 	s:STATE_WESTERN_NORWAY = { add_arable_land = 1 }
 	s:STATE_WESTERN_SERBIA = { add_arable_land = 9 }
 	s:STATE_WESTPHALIA = { add_arable_land = 21 }
+	s:STATE_WEST_INDIES = { add_arable_land = 1 }
 	s:STATE_WEST_JAVA = { add_arable_land = 156 }
 	s:STATE_WEST_PRUSSIA = { add_arable_land = 9 }
 	s:STATE_WURTTEMBERG = { add_arable_land = 1 }

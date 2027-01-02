@@ -1480,203 +1480,205 @@ te_late_start_power_on = {
 		te_late_start_run_on = { BUILDING = building_art_academy PM = pm_sound_film }
 		te_late_start_run_on = { BUILDING = building_artillery_foundry PM = pm_assembly_lines_building_arms_industry }
 		te_late_start_run_on = { BUILDING = building_automotive_industry PM = pm_assembly_lines_building_automotive_industry }
-		te_late_start_run_on = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
 		te_late_start_run_on = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
+		te_late_start_run_on = { BUILDING = building_electrics_industry PM = pm_twisted_pair_copper_cables }
 		te_late_start_run_on = { BUILDING = building_explosives_factory PM = pm_continuous_processing }
-		te_late_start_run_on = { BUILDING = building_explosives_factory PM = pm_brine_electrolysis }
+		te_late_start_run_on = { BUILDING = building_explosives_factory PM = pm_ammonium_nitrate_explosives }
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_late_start_run_on = { BUILDING = building_furniture_manufactory PM = pm_assembly_lines_building_furniture_manufactory }
 		te_late_start_run_on = { BUILDING = building_furniture_manufactory PM = pm_tubular_steel_furniture }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_late_start_run_on = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 		te_late_start_run_on = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
-		te_late_start_run_on = { BUILDING = building_munition_plant PM = pm_assembly_lines_building_munition_plant }
+		te_late_start_run_on = { BUILDING = building_oil_rig PM = pm_electrified_rotary_drilling_rigs }
 		te_late_start_run_on = { BUILDING = building_shipyard PM = pm_arc_welding_shipbuilding }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant PM = pm_continuous_processing }
 		te_late_start_run_on = { BUILDING = building_synthetics_plant_rubber PM = pm_styrene_butadiene_rubber }
 		te_late_start_run_on = { BUILDING = building_textile_mill PM = pm_automatic_power_looms }
 		te_late_start_run_on = { BUILDING = building_textile_mill PM = pm_electric_sewing_machines }
 		te_late_start_run_on = { BUILDING = building_tobacco_plantation PM = electric_rollers }
+		te_late_start_run_on = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_ALABAMA.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
-		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
 	}
 	s:STATE_ARKANSAS.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
-		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
 	}
 	s:STATE_CALIFORNIA.region_state:USA ?= {
-		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_catalytic_cracking }
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
+		te_late_start_run_on_here = { BUILDING = building_munition_plant PM = pm_assembly_lines_building_munition_plant }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
-	}
-	s:STATE_COLORADO.region_state:USA ?= {
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_CONNECTICUT.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_catalytic_cracking }
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
-	}
-	s:STATE_DELAWARE.region_state:USA ?= {
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_FLORIDA.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_GEORGIA.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_ILLINOIS.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_catalytic_cracking }
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_INDIANA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_catalytic_cracking }
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_IOWA.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
-	}
-	s:STATE_KANSAS.region_state:USA ?= {
-		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_KENTUCKY.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_LOUISIANA.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MAINE.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MARYLAND.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_catalytic_cracking }
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MASSACHUSETTS.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_catalytic_cracking }
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MICHIGAN.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_catalytic_cracking }
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MINNESOTA.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_MISSISSIPPI.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
 	}
 	s:STATE_MISSOURI.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
-	}
-	s:STATE_NEBRASKA.region_state:USA ?= {
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_NEW_HAMPSHIRE.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_NEW_JERSEY.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_catalytic_cracking }
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
-	}
-	s:STATE_NEW_MEXICO.region_state:USA ?= {
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_NEW_YORK.region_state:USA ?= {
-		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_catalytic_cracking }
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
+		te_late_start_run_on_here = { BUILDING = building_munition_plant PM = pm_assembly_lines_building_munition_plant }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
 	}
 	s:STATE_NORTH_CAROLINA.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_OHIO.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_catalytic_cracking }
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_OKLAHOMA.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
-	}
-	s:STATE_OREGON.region_state:USA ?= {
-		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_PENNSYLVANIA.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_catalytic_cracking }
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
+		te_late_start_run_on_here = { BUILDING = building_munition_plant PM = pm_assembly_lines_building_munition_plant }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_PUERTO_RICO.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
 	}
 	s:STATE_RHODE_ISLAND.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_SOUTH_CAROLINA.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_electric_engines }
-		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_polyisoprene_rubber }
 	}
 	s:STATE_TENNESSEE.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_TEXAS.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_VIRGINIA.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_WASHINGTON.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_WEST_VIRGINIA.region_state:USA ?= {
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	s:STATE_WISCONSIN.region_state:USA ?= {
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_continuous_processing }
+		te_late_start_run_on_here = { BUILDING = building_chemical_plant PM = pm_catalytic_cracking }
+		te_late_start_run_on_here = { BUILDING = building_electrics_industry_radio PM = pm_vhf_and_uhf_transmission }
+		te_late_start_run_on_here = { BUILDING = building_food_industry PM = pm_food_additives }
 		te_late_start_run_on_here = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_rubber PM = pm_continuous_processing }
 		te_late_start_run_on_here = { BUILDING = building_synthetics_plant_silk PM = pm_continuous_processing }
-		te_late_start_run_on_here = { BUILDING = building_tooling_workshop PM = pm_assembly_lines_building_tooling_workshop }
 	}
 	c:VNZ ?= {
 		te_late_start_run_on = { BUILDING = building_fishing_wharf PM = pm_refrigerated_rail_cars_building_fishing_wharf }

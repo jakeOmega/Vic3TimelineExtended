@@ -508,10 +508,20 @@ class EconomyTest(unittest.TestCase):
 
     def test_factories_run_on_methods_of_1946(self):
         """The first four test games had steel, mines and power on methods of the 1950s, which mostly fed each other."""
-        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common" / "history" / "buildings").glob("*.txt"))
+        owned = defaultdict(str)
+        for _, owner, text in blocks("buildings"):
+            owned[owner] += text
         for late in ("pm_oil-fired_plant", "pm_electric_arc_process", "pm_chromium_substitution", "pm_continuous_casting",
-                     "pm_high_pressure_hydraulic_pump", "pm_catalytic_cracking"):
-            self.assertNotIn(late, text)
+                     "pm_high_pressure_hydraulic_pump", "pm_permanent_press"):
+            self.assertEqual([], [owner for owner, text in owned.items() if late in text], late)
+        # America was a step ahead (AHEAD in tools/build_economy.py), so its AI has less to gain by switching
+        for new, old in (("pm_catalytic_cracking", ""), ("pm_modern_automobile_production", "pm_mass_automobile_production"),
+                         ("pm_centralized_traffic_control", "pm_diesel_trains"), ("pm_kraft_pulping", "pm_bleached_paper"),
+                         ("pm_electrified_rotary_drilling_rigs", "pm_combustion_derricks"),
+                         ("pm_dragline_excavators_iron_mine", "")):
+            self.assertEqual(["USA"], [owner for owner, text in owned.items() if f'"{new}"' in text], new)
+            if old:
+                self.assertNotIn(f'"{old}"', owned["USA"])
 
     def test_methods_that_need_electricity_come_back(self):
         """The game turns them off as a campaign opens, so te_late_start_power_on names each one the files use."""
@@ -571,8 +581,9 @@ class EconomyTest(unittest.TestCase):
         levels = Counter()
         for _, owner, text in blocks("buildings"):
             for part in text.split("create_building")[1:]:
-                if "building_oil_rig" in part:
-                    levels[owner] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+                if "building_oil_rig" in part:      # an electrified rig drills as much as 1.6 with combustion derricks
+                    each = 1.6 if "pm_electrified_rotary_drilling_rigs" in part else 1
+                    levels[owner] += each * sum(int(n) for n in re.findall(r"levels = (\d+)", part))
         rows = {r["tag"]: r for r in self.build.read_table(MOD / "data" / "oil.csv")}
         keys = {r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "oil.csv")}
         self.assertEqual(set(), {k for r in rows.values() for k in self.build.tags(r["sources"])} - keys)
@@ -659,7 +670,8 @@ class EconomyTest(unittest.TestCase):
         for _, owner, text in blocks("buildings"):
             for part in text.split("create_building")[1:]:
                 if '"building_automotive_industry"' in part:
-                    levels[owner] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+                    each = 1.5 if "pm_modern_automobile_production" in part else 1
+                    levels[owner] += each * sum(int(n) for n in re.findall(r"levels = (\d+)", part))
         self.assertGreater(levels["USA"], 0.55 * sum(levels.values()))
 
     @unittest.skipUnless(importlib.util.find_spec("scipy"), "build_economy.py needs SciPy, which CI does not have")

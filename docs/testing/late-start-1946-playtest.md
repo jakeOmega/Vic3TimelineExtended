@@ -472,6 +472,11 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 
 ## Look for
 
+- **America on the methods it really used** (from January 1, 2027, unplayed). America starts on about twenty methods of the newest era
+  (`AHEAD` in `tools/build_economy.py`) with 8% fewer buildings. Its GDP in April 1946 should be near the 826 million of game S, and its growth from there to
+  January 1951 clearly under that game's 84% (about 20% in fact). Compare its GDP per person with Canada's, Britain's and West Germany's too. Look
+  for trouble in the first weeks: idle workers (the calculator has none), peasants (19% planned), oil, power or engines dear, and
+  factories losing their staff.
 - **Oil on its real fields** (from January 1, 2027, unplayed). America, Canada and Britain start with rigs only in the states of
   `data/oil_fields.csv`. In a save from January 1951, Canada should pump 1 to 3% of the world's oil (15.4% in game T), none of it in
   Ontario unless the game found oil there since. Canada's GDP per person, 1.65 to 2.19 times its real place among the countries in games S and T, should
