@@ -13,7 +13,8 @@ public static class Dbg { [DllImport("dbghelp.dll", SetLastError=true)] public s
 '@
 function Tail($name) {
   $path = Join-Path $Logs $name
-  if (-not (Test-Path $path)) { return @{ size = -1; text = '' } }
+  # A log older than the game is the last session's: it would read as loaded.
+  if (-not (Test-Path $path) -or (Get-Item $path).LastWriteTime -lt $p.StartTime) { return @{ size = -1; text = '' } }
   $fs = [IO.File]::Open($path, 'Open', 'Read', 'ReadWrite,Delete')
   try { $n = [Math]::Min(200000, $fs.Length); [void]$fs.Seek(-$n, 'End'); $b = New-Object byte[] $n
         [void]$fs.Read($b, 0, $n); return @{ size = $fs.Length; text = [Text.Encoding]::UTF8.GetString($b) } }

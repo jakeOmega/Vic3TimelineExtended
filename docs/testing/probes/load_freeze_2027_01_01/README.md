@@ -4,6 +4,11 @@ On 2026-12-31 two builds (#3447, #3449) froze in four of four harness fresh-save
 led back to itself. This compares one of those builds, `14aed67de` (#3447's head), with the same build plus #3580's one file.
 On the owner's laptop, nothing deployed, about 10 to 15 minutes a try.
 
+**Result (2027-01-01):** without the fix it froze in 2 of 2 tries, with it it loaded in 3 of 3 (417 to 442 s to the fresh save). Both
+dumps show the known fault in one thread, at the same place in the exe (+0x357c154, 1.15.3) as the 1946 start's stuck process.
+Three or four cores stayed busy. The two scripts were mended during the run; the copies here have been mended the same way since, and
+have not been run again. Not tested: current `main`, #3449's build, a start from the launcher.
+
 **Before:** the coordinator's word; no game open, nobody using it, wall charger, Steam signed in; 6 GB of RAM free or more and
 under about 15 GB committed. Read `.claude/skills/game-qa/SKILL.md` first. A `held`, or a refusal its `next` does not settle: stop
 and report. Leave alone Modern Day's folders `main_mod` and `main_mod_2026Start`, its April 1 and October 1 saves, and every

@@ -33,13 +33,15 @@ def text_at(addr, n=200):
 
 rva = dump.streams[3][0][1]
 for i in range(struct.unpack_from("<I", dump.b, rva)[0]):
-    tid, _s, _c, _p, _teb, start, size, at, _csize, ctx = struct.unpack_from("<IIIIQQIIII", dump.b, rva + 4 + 48 * i)
+    tid, _s, _c, _p, _teb, _start, _size, _at, _csize, ctx = struct.unpack_from("<IIIIQQIIII", dump.b, rva + 4 + 48 * i)
     if busy and tid not in busy:
         continue
     rsp = struct.unpack_from("<Q", dump.b, ctx + 0x98)[0]
     rip = struct.unpack_from("<Q", dump.b, ctx + 0xF8)[0]
     where = dump.module_at(rip)
-    stack = dump.b[at + max(0, rsp - start):at + size]
+    # By its address: the game's dump leaves the stack's own file offset in the thread's entry at 0.
+    region = next((m for m in dump.memory if m[0] <= rsp < m[0] + m[1]), None)
+    stack = dump.b[region[2] + rsp - region[0]:region[2] + region[1]] if region else b""
     print(f"thread {tid}, {busy.get(tid, '?')} cores, at {where[1]}+{rip - where[0]:#x}" if where else f"thread {tid}, at {rip:#x}")
     previous = None
     for o in range(0, len(stack) - 7, 8):
