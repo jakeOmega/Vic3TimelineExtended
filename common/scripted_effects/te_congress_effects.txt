@@ -388,7 +388,9 @@ te_bc_call = {
 	set_global_variable = { name = te_bc_n_matters value = 0 }
 	set_global_variable = { name = te_bc_n_split value = 0 }
 	set_global_variable = { name = te_bc_n_open value = 0 }
+	# Mauritius and Reunion, settled long before: a neutral was given both (test game, 2027-01-02)
 	every_state_region_in_subsaharan_africa = {
+		limit = { NOT = { this = s:STATE_INDIAN_OCEAN_TERRITORY } }
 		save_scope_as = te_bc_r
 		change_global_variable = { name = te_bc_n_regions add = 1 }
 		te_bc_read_region = yes
@@ -1018,6 +1020,8 @@ te_bc_rows = {
 	}
 	# The alert: a claim left and something in reach to spend it on
 	remove_variable = te_bc_spend
+	# A limit can't save a matter of its own while the last one is saved
+	clear_saved_scope = te_bc_m
 	if = {
 		limit = {
 			var:te_cong_claims >= 1
@@ -1129,6 +1133,7 @@ te_bc_ai_bid = {
 		save_scope_as = te_bc_m
 		scope:te_bc_c = { te_bc_toggle = { LIST = bids } }
 	}
+	clear_saved_scope = te_bc_m
 	if = {
 		limit = { var:te_cong_claims >= 1 }
 		ordered_in_global_list = {
@@ -1164,6 +1169,7 @@ te_bc_ai_objects = {
 		max = 30
 		check_range_bounds = no
 		save_scope_as = te_bc_c
+		clear_saved_scope = te_bc_m
 		ordered_in_global_list = {
 			variable = te_cong_table
 			limit = {
@@ -1192,6 +1198,7 @@ te_bc_ai_leftovers = {
 		}
 		save_scope_as = te_bc_c
 		clear_saved_scope = te_bc_pick
+		clear_saved_scope = te_bc_m
 		ordered_in_global_list = {
 			variable = te_cong_table
 			limit = {
@@ -1209,6 +1216,7 @@ te_bc_ai_leftovers = {
 		}
 		if = {
 			limit = { NOT = { exists = scope:te_bc_pick } }
+			clear_saved_scope = te_bc_m
 			ordered_in_global_list = {
 				variable = te_cong_table
 				limit = {
@@ -1559,7 +1567,12 @@ te_bc_reserve = {
 	}
 	scope:te_bc_to = {
 		debug_log = "TE_BC:     for [THIS.GetCountry.GetTagName]"
-		add_involvement = { strategic_region = scope:te_bc_sr value = te_bc_involvement }
+		if = {
+			limit = {
+				NOT = { has_strategic_region_interest_tier = { strategic_region = scope:te_bc_sr value >= 2 } }
+			}
+			add_involvement = { strategic_region = scope:te_bc_sr value = te_bc_involvement }
+		}
 	}
 	te_bc_read_land = yes
 	scope:te_bc_r = { te_bc_speed = yes }
