@@ -396,3 +396,151 @@ te_thaw46_letters_both_ways = {
 	country_influence_mult = 0.1
 	country_legitimacy_base_add = -5
 }
+
+# Poland, October 1956
+te_thaw46_names_approved = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -8
+	state_turmoil_effects_mult = 0.05
+}
+
+te_thaw46_let_poland_be = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_prestige_mult = -0.02
+}
+
+te_thaw46_after_warsaw = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.08
+	country_influence_mult = -0.15
+	country_military_goods_cost_mult = 0.05
+}
+
+te_thaw46_let_poland_go = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.1
+	country_prestige_mult = -0.1
+	country_military_goods_cost_mult = -0.03
+}
+
+te_thaw46_under_the_marshal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = -20
+	state_construction_mult = -0.05
+	country_leverage_resistance_add = -100
+}
+
+te_thaw46_neutral_poland = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_cannot_join_power_bloc_bool = yes
+	country_leverage_resistance_add = 1000
+}
+
+te_thaw46_trials_in_warsaw = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_turmoil_effects_mult = -0.2
+	country_influence_mult = -0.05
+	country_weekly_innovation_mult = -0.03
+}
+
+te_thaw46_wages_and_silence = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_legitimacy_base_add = 8
+	state_standard_of_living_add = 1
+	state_construction_mult = -0.03
+}
+
+te_thaw46_cardinal_speaks = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.1
+	country_legitimacy_base_add = 5
+	country_influence_mult = -0.05
+}
+
+te_thaw46_farms_and_cardinal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_legitimacy_base_add = 8
+	building_group_bg_agriculture_throughput_add = 0.05
+	state_construction_mult = -0.03
+}
+
+te_thaw46_councils_in_zeran = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 10
+	building_group_bg_manufacturing_throughput_add = -0.03
+}
+
+te_thaw46_october_is_over = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_turmoil_effects_mult = -0.1
+	country_legitimacy_base_add = -5
+	building_group_bg_manufacturing_throughput_add = 0.03
+}
+
+te_thaw46_blood_for_budapest = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 3
+	country_influence_mult = -0.03
+}
+
+te_thaw46_with_moscow_on_budapest = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+	country_influence_mult = 0.05
+}
+
+te_thaw46_spoke_for_budapest = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_legitimacy_base_add = 5
+	state_trade_capacity_mult = -0.05
+}
+
+# Turkey, 1963
+te_thaw46_submarine_offshore = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_prestige_mult = -0.03
+}
+
+te_thaw46_deal_came_out = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.05
+	country_influence_mult = -0.05
+}
+
+te_thaw46_told_the_papers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_legitimacy_base_add = 5
+	country_influence_mult = -0.05
+}
+
+te_thaw46_two_neighbors = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_influence_mult = 0.05
+	state_trade_capacity_mult = 0.05
+	country_prestige_mult = -0.03
+}
+
+te_thaw46_on_nobodys_list = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_influence_mult = 0.1
+	country_legitimacy_base_add = 5
+	country_military_goods_cost_mult = 0.08
+}
+
+te_thaw46_fighters_for_turkey = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.05
+	country_military_goods_cost_mult = 0.03
+	building_training_rate_mult = 0.05
+}
+
+te_thaw46_a_promise_is_a_promise = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.03
+	country_prestige_mult = -0.02
+}
