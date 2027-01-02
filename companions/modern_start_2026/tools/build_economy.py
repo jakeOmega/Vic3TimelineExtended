@@ -34,6 +34,7 @@ DATA = ROOT / "data"
 sys.path[:0] = [str(REPO), str(Path(__file__).resolve().parent)]
 
 import build_companies  # noqa: E402
+import build_foreign_owners  # noqa: E402
 import build_flagships  # noqa: E402
 import build_old_firms  # noqa: E402
 import build_map  # noqa: E402
@@ -2418,7 +2419,7 @@ def outputs() -> dict[Path, str]:
     found[ROOT / "common" / "production_methods" / "zz_te_modern_start_free_methods.txt"] = "\n".join(
         [STAMP, "# The main mod's methods without required_input_goods, so that the opening day is worked out with them (free_methods)",
          *free_methods(places, everything), ""])
-    return build_companies.hand_over(found)
+    return build_foreign_owners.hand_over(build_companies.hand_over(found))
 
 
 def main_report() -> None:
