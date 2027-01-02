@@ -1,0 +1,2 @@
+debug_log = "QA ran: pay_off"
+c:FRA = { add_treasury = { value = principal multiply = 1.2 } }

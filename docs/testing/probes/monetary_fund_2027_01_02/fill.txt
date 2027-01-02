@@ -1,0 +1,24 @@
+debug_log = "QA ran: fill"
+global_var:te_io_store = {
+	every_in_list = {
+		variable = te_io_all
+		limit = {
+			te_io_is_fund = yes
+			var:te_io_f ?= c:GBR
+		}
+		save_scope_as = te_io_o
+		set_variable = { name = te_io_rf_k value = 0 }
+		every_in_list = {
+			variable = te_io_m
+			save_scope_as = te_io_c
+			# Four years of dues, and a seat two years old.
+			set_variable = { name = te_io_rf_c value = te_io_due_full }
+			change_variable = { name = te_io_rf_c multiply = 48 }
+			scope:te_io_o = { change_variable = { name = te_io_rf_k add = scope:te_io_c.var:te_io_rf_c } }
+		}
+		every_in_list = {
+			variable = te_io_se
+			change_variable = { name = te_io_sy subtract = 2 }
+		}
+	}
+}
