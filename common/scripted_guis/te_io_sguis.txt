@@ -807,6 +807,7 @@ te_io_pick_sgui = {
 				te_io_jp_unpick = yes
 				te_io_var_forget = { N = te_io_pk_9 }
 				te_io_var_forget = { N = te_io_pk_10 }
+				te_io_var_forget = { N = te_io_pk_11 }
 			}
 			if = {
 				limit = { scope:op = 11 }
@@ -843,6 +844,10 @@ te_io_pick_sgui = {
 			else_if = {
 				limit = { scope:op = 20 }
 				te_io_sa_pick = yes
+			}
+			else_if = {
+				limit = { scope:op = 41 }
+				te_io_rf_pick = yes
 			}
 			else_if = {
 				limit = { scope:op = 81 }
@@ -1115,6 +1120,22 @@ te_io_rule_sgui = {
 			te_io_btn_may_move = yes
 		}
 		trigger_if = {
+			limit = {
+				OR = {
+					scope:op = 151
+					# A fund's dues are its capital, so it has no choice of what they pay for.
+					AND = {
+						scope:op >= 161
+						scope:op <= 163
+					}
+				}
+			}
+			custom_tooltip = {
+				text = te_io_rf_need_dues
+				scope:te_io_o = { te_io_is_fund = no }
+			}
+		}
+		trigger_else_if = {
 			limit = { scope:op = 112 }
 			custom_tooltip = {
 				text = te_io_need_share_tech

@@ -331,3 +331,16 @@ te_io_events.16 = {
 
 	immediate = { te_io_dues_apply = yes }
 }
+
+# A country in a monetary fund defaulted five days ago (te_io_fund_on_country_default).
+te_io_events.17 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		te_io_rf_sits = yes
+		in_default = yes
+	}
+
+	immediate = { te_io_rf_defaulted = yes }
+}

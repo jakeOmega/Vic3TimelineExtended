@@ -391,6 +391,10 @@ te_io_shares_purpose = {
 			te_io_does = { K = 10 }
 			scope:te_io_o = { te_io_does = { K = 10 } }
 		}
+		AND = {
+			te_io_does = { K = 11 }
+			scope:te_io_o = { te_io_does = { K = 11 } }
+		}
 		te_io_lg_same = yes
 	}
 }
@@ -406,6 +410,7 @@ te_io_kind_open = {
 	te_io_kind_open_for = { K = 8 }
 	te_io_kind_open_for = { K = 9 }
 	te_io_kind_open_for = { K = 10 }
+	te_io_kind_open_for = { K = 11 }
 }
 te_io_kind_open_for = {
 	trigger_if = {
@@ -429,6 +434,7 @@ te_io_tech_for_7 = { has_technology_researched = modern_nursing }
 te_io_tech_for_8 = { te_io_jp_tech = yes }
 te_io_tech_for_9 = { has_technology_researched = intergovernmental_organizations }
 te_io_tech_for_10 = { has_technology_researched = guided_missiles }
+te_io_tech_for_11 = { has_technology_researched = international_exchange_standards }
 
 # ---- standards (te_io_standard_move) ----------------------------------------
 # What a country needs to have a standard of its own of each kind.
@@ -603,6 +609,11 @@ te_io_clashes = {
 			te_io_is_agency = yes
 			scope:te_io_o = { te_io_is_agency = yes }
 		}
+		# And one fund to turn to.
+		AND = {
+			te_io_is_fund = yes
+			scope:te_io_o = { te_io_is_fund = yes }
+		}
 		AND = {
 			te_io_does = { K = 1 }
 			scope:te_io_o = { te_io_does = { K = 1 } }
@@ -735,6 +746,10 @@ te_io_pick_open = {
 	trigger_else_if = {
 		limit = { var:te_io_pk = 10 }
 		te_io_free_for = { K = 10 }
+	}
+	trigger_else_if = {
+		limit = { var:te_io_pk = 11 }
+		te_io_free_for = { K = 11 }
 	}
 	trigger_else = {
 		te_io_free_for = { K = 4 }
@@ -978,7 +993,7 @@ te_io_seat_clear = {
 
 # A member of scope:te_io_o has the country in scope as a rival, or is at war with it. For the
 # Church, it attacked a Catholic country in the last two years (te_io_ch_ag). For a league, it
-# lacks the law (te_io_lg_target). For the Red Cross, a joint project and a space agency, nobody is.
+# lacks the law (te_io_lg_target). For the Red Cross, a joint project, a space agency and a fund, nobody is.
 te_io_threat = {
 	trigger_if = {
 		limit = { scope:te_io_o = { te_io_is_church = yes } }
@@ -990,7 +1005,7 @@ te_io_threat = {
 		limit = { scope:te_io_o = { te_io_is_league = yes } }
 		te_io_lg_target = yes
 	}
-	# The Red Cross stands against nobody, nor does a joint project or a space agency.
+	# The Red Cross stands against nobody, nor does a joint project, a space agency or a fund.
 	trigger_else_if = {
 		limit = {
 			scope:te_io_o = {
@@ -998,6 +1013,7 @@ te_io_threat = {
 					te_io_is_relief = yes
 					te_io_is_joint = yes
 					te_io_is_agency = yes
+					te_io_is_fund = yes
 				}
 			}
 		}
