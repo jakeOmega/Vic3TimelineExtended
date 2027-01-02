@@ -30,6 +30,10 @@ as everyone's by then (`te_modern_start_thrift`).
 - **"is missing an activation_description trigger"** and **"will make every country in the world involved"** mean that a replaced entry lacks
   `activation_description = { always = yes }`, or `should_be_involved = { always = no }` where its group belongs to no single country. They
   did nothing in play, since such an entry never opens. Every replaced entry has them now, so a new line is a new entry without them.
+- **"Country X is not permitted to retain law Single-Party State"**, for 8 or 9 of the 36 one-party states (Eritrea in some games and not in
+  others). The law asks for a party in government, and the line comes as the game loads, when some governing groups have no party yet;
+  `te_modern_start_join_parties` gives them theirs as the campaign opens. That this is the reason is inferred from the law's conditions.
+  Harmless: the February save of test game 42 has the law in force in all 36.
 
 ## What the setup itself set off
 
