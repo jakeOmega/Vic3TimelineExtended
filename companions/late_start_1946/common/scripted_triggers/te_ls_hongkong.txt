@@ -1,0 +1,39 @@
+﻿# Hong Kong once the Communists govern China (docs/china_method.md, "Hong Kong")
+
+# Any scope
+te_ls_hk_is_british = {
+	c:GBR ?= {
+		is_subject = no
+		any_scope_state = { state_region = s:STATE_SHAOZHOU }
+	}
+}
+
+# Any scope: the city is Britain's, or a dominion of Britain's
+te_ls_hk_answers_to_london = {
+	OR = {
+		te_ls_hk_is_british = yes
+		AND = {
+			exists = c:GBR
+			c:HKG ?= { is_subject_of = c:GBR }
+		}
+	}
+}
+
+# Country scope: a Communist China that governs the rest of eastern Guangdong, and isn't at war with Britain
+te_ls_hk_is_the_china_over_the_river = {
+	OR = {
+		c:PCN ?= this
+		c:CHI ?= this
+	}
+	te_ecw_is_communist = yes
+	is_subject = no
+	is_revolutionary = no
+	any_scope_state = { state_region = s:STATE_SHAOZHOU }
+	c:GBR ?= { NOT = { has_war_with = prev } }
+}
+
+# Any scope: the two that the question is about are still there, and at peace
+te_ls_hk_question_stands = {
+	te_ls_hk_answers_to_london = yes
+	global_var:te_ls_hk_china ?= { te_ls_hk_is_the_china_over_the_river = yes }
+}

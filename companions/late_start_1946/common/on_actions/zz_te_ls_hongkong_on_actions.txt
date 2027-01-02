@@ -1,0 +1,16 @@
+﻿# Hong Kong once the Communists govern China (common/scripted_effects/te_ls_hongkong.txt)
+on_monthly_pulse = {
+	on_actions = {
+		te_ls_hk_monthly
+	}
+}
+
+te_ls_hk_monthly = {
+	trigger = {
+		game_date < 1966.1.1
+		NOT = { has_global_variable = te_ls_hk_sent }
+	}
+	effect = {
+		te_ls_hk_month = yes
+	}
+}
