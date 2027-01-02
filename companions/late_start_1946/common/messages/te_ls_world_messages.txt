@@ -350,6 +350,50 @@ te_ls_note_world_hong_kong_self = {
 	color = neutral
 }
 
+# te_ecw.102
+te_ls_note_world_japan_closes = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# te_thaw46.56, .61
+te_ls_note_world_warsaw_settled = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_ls_note_world_warsaw_tanks = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_ls_note_world_warsaw_free = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_ls_note_world_turkey_prints = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_ls_note_world_turkey_leaves = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
 te_ls_note_world_china_votes = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"

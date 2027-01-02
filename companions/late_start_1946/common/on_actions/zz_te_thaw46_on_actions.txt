@@ -24,6 +24,24 @@ te_thaw46_hungary_month = {
 			set_global_variable = te_thaw46_sent_1
 			c:RUS = { trigger_event = { id = te_thaw46.1 days = 24 popup = yes } }
 		}
+		# October 18, 1956, on the same terms as Hungary's
+		if = {
+			limit = {
+				game_date >= 1956.10.1
+				NOT = { has_global_variable = te_thaw46_sent_60 }
+				c:POL ?= { te_thaw46_poland_can_turn = yes }
+			}
+			if = {
+				limit = { global_var:te_thaw46_speech ?= 1 }
+				te_thaw46_send_poland = yes
+			}
+			else = {
+				random = {
+					chance = 2
+					te_thaw46_send_poland = yes
+				}
+			}
+		}
 		# October 23, 1956, if the speech was read. Otherwise about one chance in two by the end of 1959
 		if = {
 			limit = {
