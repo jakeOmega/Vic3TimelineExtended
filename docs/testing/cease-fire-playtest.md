@@ -72,6 +72,14 @@ named these files.
 - **A play against a puppet names the overlord as its target** (Prussia's on Luxembourg: the Netherlands).
 - The wishes: Sardinia toward France -20, France -120, Persia toward Russia -61, Russia -53.
 
+## The game from 1836, part 1 (January 1836 to January 1860, 2027-01-02)
+
+- No armistice in 24 years, on main cf91e975 with the switch on. `cfl_controller_read` OK (Bolivia, January 1837), so the system was running.
+- Only five wars between two countries lasted over two years, by the yearly saves: Britain and China (1836), Britain and Siam (1848), Shewa and Gaza (1852), the United
+  States and Mexico (1855), Persia and Bukhara (1857). Who held what in them wasn't read.
+- The wish asked for about two years of a dead front, from both sides at once, and never counted the front as dead for the side that held its own war goal. Changed the same day:
+  `te_cfl_w_base` -40 to -30, `te_cfl_war_still`, and an AI at war looks at the action five times as often. Not yet played.
+
 ## Questions for the next game
 
 1. **Does an AI offer now, and how often?** Offers, answers and lines in each decade from 1836. The aim is under "What the AI does" below.
@@ -96,7 +104,7 @@ named these files.
    question comes to us. Refuse once: the war goes on. In another game, leave the war while it is open: the question goes, and the
    armistice is signed within three days.
 8. **What the AI does.** In an unattended run, count armistices each decade. A few in a century of long wars is the aim. None in
-   fifty years, or one in every war, means `te_cfl_w_base` needs tuning. If allies refuse nearly every one, it is
+   fifty years, or one in every war, means `te_cfl_w_base` needs tuning: `TE_CFL wish` lines show by how much, and `block=` what else stood in the way. If allies refuse nearly every one, it is
    `te_cfl_w_ally`. Then count extended truces, pretexts and recognitions.
 9. **The switch, turned off mid-game**: both entries, the bar and both modifiers are gone within a month.
 10. **Breaking a line, with International Organizations on.** The other side has fellow members in an organization for defense that
