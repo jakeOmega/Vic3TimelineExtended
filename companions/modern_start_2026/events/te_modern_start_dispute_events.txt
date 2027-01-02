@@ -1154,6 +1154,7 @@ te_dispute.32 = {
 			text = te_dispute_tt_autonomy
 			set_variable = te_modern_start_home_rule
 		}
+		debug_log = "TE_MODERN_START southern Yemen runs itself date=[TimeKeeper.GetCurrentDate.GetString]"
 		ai_chance = { base = 12 }
 	}
 
@@ -1165,6 +1166,7 @@ te_dispute.32 = {
 			text = te_dispute_tt_home_rule
 			te_dispute_home_rule_begins = yes
 		}
+		debug_log = "TE_MODERN_START southern Yemen ruled directly date=[TimeKeeper.GetCurrentDate.GetString]"
 		ai_chance = {
 			base = 6
 			modifier = {

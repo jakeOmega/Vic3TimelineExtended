@@ -164,6 +164,7 @@ te_dispute_yemen_joins = {
 			trigger_event = { id = te_dispute.32 days = 5 popup = yes }
 			annex = c:SYE
 		}
+		debug_log = "TE_MODERN_START southern Yemen dissolved itself, no war date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 

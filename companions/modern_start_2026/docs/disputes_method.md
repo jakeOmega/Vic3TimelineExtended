@@ -66,7 +66,11 @@ Afterwards came protests, at least two deaths in Mukalla in April and an armed r
 sources read. By November some southern factions refused to fight for the north [14].
 
 Limits: southerners share the government's culture and faith here, so the movement draws on people of every part of Yemen, soldiers, officers and civil servants
-first. Yemen is one state once the south is in it, so a rebellion stands on all its land. Unplayed: watch `TE_MODERN_START southern Yemen taken`,
+first. Yemen is one state once the south is in it, so a rebellion stands on all its land.
+
+In a test game without this aftermath (main at 266efbc40), the south dissolved itself on about January 4 and Yemen granted autonomy on January 9. No
+war was fought, so the lines about wars ending had nothing to report. Yemen's part of the region went from 6.9 to 15.0 million people, well past the half
+more that marks a conquest. Unplayed: watch the lines `TE_MODERN_START southern Yemen` (dissolved itself, taken in a war, runs itself, ruled directly),
 `TE_MODERN_START home rule movement` (activism and support each month until 2029) and `TE_REB start`.
 
 ## Back to the Moon
