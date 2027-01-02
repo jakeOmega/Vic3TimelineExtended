@@ -756,3 +756,6 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Berlin, 1961** (`TE_LATE_START Berlin: the wall`, August 1961). Does East Germany then lose no more people by migration, and does the modifier go when it leaves Moscow's camp?
 - **Cuba, 1958 to 1962** (`TE_LATE_START Cuba:` lines). After `rockets sent` (June 1962), does `te_thaw46.48` come to the United States in October? If not, `create_treaty` was refused. Do the rockets
   raise false alarms while America and the Soviet Union are at peace? Does `event te_thaw46.48`, third option, open a crisis that asks for the rockets to go (Cuba has to count as next to the United States)?
+- **Turkey and China open up** (from January 2, 2027, unplayed; `TE_LATE_START Turkey:` and `TE_LATE_START China: the constitution` lines, February and December 1946). Has Turkey no vote before
+  May 14, 1950, and does China vote in January 1948? Who rules each afterward: a party that wins may pick another of its leaders than İnönü or Chiang. Does a China that opened up during the
+  war lose it more often (`TE_LATE_START China ending=` lines of several games)? As Turkey, `event te_votes46.1`, third option: do the Democrats go?
