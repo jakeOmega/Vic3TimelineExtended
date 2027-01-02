@@ -212,6 +212,16 @@ class TestAfterTheAct(unittest.TestCase):
                   for name in ("te_bc_settle_months", "te_bc_reserve_months")}
         self.assertEqual(months, {"te_bc_settle_months": 36, "te_bc_reserve_months": 120})
 
+    def test_a_region_once_settled_does_not_lapse_early(self):
+        self.assertIn("NOT = { has_variable = te_bc_m_settled }", TRIGGERS["te_bc_unsettled"])
+        self.assertRegex(EFFECTS["te_bc_read_land"], r"te_bc_no_land = no\s+\}\s+set_variable = te_bc_m_settled")
+
+    def test_a_colony_that_changes_hands_loses_the_speed(self):
+        for modifier in ("te_bc_reserved_modifier", "te_bc_malaria_modifier"):
+            self.assertRegex(EFFECTS["te_bc_speed"],
+                             r"has_modifier = %s\s+NOT = \{ te_bc_of = \{ POWER = scope:te_bc_out \} \}\s+\}\s+remove_modifier = %s"
+                             % (modifier, modifier))
+
     def test_the_text_gives_the_speed(self):
         speed = float(re.search(r"state_colony_growth_speed_mult = ([\d.]+)", MODIFIERS["te_bc_reserved_modifier"]).group(1))
         self.assertIn("#P %d%%#!" % (speed * 100), _read("localization", "english", "te_miscellaneous_l_english.yml"))
@@ -261,7 +271,8 @@ class TestWiring(unittest.TestCase):
     def test_every_modifier_ends(self):
         for name in MODIFIERS:
             self.assertTrue(re.search(r"name = %s days = \d+" % name, ALL_EFFECTS)
-                            or "remove_modifier = %s" % name in EFFECTS["te_bc_clear"], name)
+                            or "remove_modifier = %s" % name in EFFECTS["te_bc_clear"] + EFFECTS["te_bc_speed_off"], name)
+        self.assertIn("te_bc_speed_off = yes", EFFECTS["te_bc_clear"])
 
     def test_the_window_uses_every_button(self):
         used = set(re.findall(r"GetScriptedGui\('(\w+)'\)", WINDOW))

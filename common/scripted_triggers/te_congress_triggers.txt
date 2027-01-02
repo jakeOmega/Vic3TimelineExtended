@@ -458,8 +458,10 @@ te_bc_no_land = {
 		}
 	}
 }
-# Its holder has had three years and holds nothing there
+# Its holder has had three years and never held anything there. One that did and lost it keeps
+# its right, to return to.
 te_bc_unsettled = {
+	NOT = { has_variable = te_bc_m_settled }
 	var:te_bc_m_left <= {
 		value = te_bc_reserve_months
 		subtract = te_bc_settle_months
