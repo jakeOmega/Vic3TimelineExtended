@@ -353,6 +353,12 @@ not it carries, and a player's country is told who moved it. Each other member t
 - **No snowball.** Worse relations make the next motion likelier, so after a refusal the AI doesn't move to expel the same member from that
   organization for five years (`te_io_spared_lately`, `te_io_ask_years`). Only the last refusal is remembered.
 
+**Put out, and the open door** (`te_io_put_out`; the owner, 2027-01-02). Where admission is open, a country put out could take its seat again
+with no vote: at once after an attack, and after a vote as soon as the members were ready for a motion. Now `te_io_part`, which every seat taken away goes
+through (a vote, rules 6 and 14, a spy), puts it on the list `te_io_po` for ten years, and until then `te_io_walks_in` sends it
+to a motion, which needs a majority under that rule. A vote that lets it in clears it. Leaving by choice marks nobody, nor are subjects marked
+that go out with their overlord. A revolution's winner starts the ten years afresh, since a timed entry can't be read.
+
 **Acting against a country** (`te_io_act_start`) is the motion that gives a group something to do. The target is an outsider
 that some member has as a rival or is at war with (`te_io_threat`). For five years a common defense's members answer
 its attacks 30 points more readily and it has -5 maneuvers a point of strength; a common market takes 10% of its trade

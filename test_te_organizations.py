@@ -1300,6 +1300,35 @@ class JointEmbargoTest(unittest.TestCase):
         self.assertGreaterEqual(60 - 0.3 * 50 - 30, number(VALUES, "te_io_lean_at"))
 
 
+class PutOutTest(unittest.TestCase):
+    """An open door stays shut for ten years to whom it put out (the owner, 2027-01-02)."""
+
+    def test_an_open_door_asks_whether_it_was_put_out(self):
+        walks = " ".join(block(TRIGGERS, "te_io_walks_in").split())
+        self.assertIn("scope:te_io_o.var:te_io_u_1 = 1 scope:te_io_subj = { te_io_fits = yes te_io_put_out = no }", walks)
+        self.assertEqual(walks.count("te_io_put_out"), 1)  # the founder's own guest comes in all the same
+
+    def test_every_seat_taken_away_is_marked_and_none_given_up(self):
+        self.assertIn("te_io_put_out_mark = yes", block(EFFECTS, "te_io_part"))
+        for name in ("te_io_leave", "te_io_seat_empty"):
+            self.assertNotIn("te_io_put_out_mark", block(EFFECTS, name))
+        self.assertIn("te_io_part = yes", block(EFFECTS, "te_io_motion_close"))
+        self.assertIn("te_io_part = yes", block(EFFECTS, "te_io_attacked_fellow"))
+        self.assertIn("te_io_part = yes", block(EFFECTS, "te_io_turned_month"))
+
+    def test_the_mark_lasts_ten_years_and_a_seat_ends_it(self):
+        mark = block(EFFECTS, "te_io_put_out_mark")
+        self.assertIn("name = te_io_po target = scope:te_io_c days = 3650", mark)
+        self.assertLess(mark.index("te_io_put_out_forget"), mark.index("days = 3650"))
+        self.assertIn("te_io_put_out_forget = yes", block(EFFECTS, "te_io_join"))
+
+    def test_a_revolutions_winner_is_kept_out_too(self):
+        # Not te_io_heir: that adds the winner with no end date.
+        body = block(EFFECTS, "te_io_repair_after_civil_war")
+        self.assertIn("te_io_put_out_mark = yes", body)
+        self.assertNotIn("L = te_io_po", body)
+
+
 class PromisedVotesTest(unittest.TestCase):
     """Support for Entry and Ask for a Vote (the owner, 2026-12-28)."""
     ARTICLE = code("common/treaty_articles/130_support_for_entry.txt")
