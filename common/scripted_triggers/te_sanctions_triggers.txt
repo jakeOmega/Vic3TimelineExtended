@@ -283,6 +283,11 @@ te_sx_ai_can = {
 	influence >= te_sx_net_one
 	te_sx_can_lay = yes
 }
+# The same for the leader of a customs union: what its members will pay is taken off first. Also needs scope:te_sx_l.
+te_sx_ai_leader_can = {
+	influence >= te_sx_leader_net
+	te_sx_can_lay = yes
+}
 # The same country can lay them.
 te_sx_can_lay = {
 	NOT = { has_war_with = scope:te_sx_t }

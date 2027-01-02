@@ -60,7 +60,7 @@ Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it ha
 
 Before the UN that leaves an annexation in 1836 to friends and to neighbors with a quarrel. Only recognized countries' land is a cause in any era, and a friend of the taker never acts. A claim on the country makes no difference here: it excuses a border war in part, not the end of a country.
 
-An AI deep in influence deficit still drops pacts by a rule script can't reach. Sanctions lost that way become a wish (`te_sx_uw`), and it lays them again in the first month it can pay what they really cost, a quarter of an embargo (`te_sx_ai_can`). Lost for good, they left the whole EU without sanctions on Russia (Germany, August 2028).
+An AI short of influence drops pacts by a rule of the engine's, which goes by the pact's price and not by the refund. So its sanctions can't be broken by choice while they stand (`actor_can_break`; not played yet: a `TE_SANCTIONS lost_why` with `union=0` at peace means the engine doesn't ask). Those lost all the same become a wish (`te_sx_uw`), and it lays them again in the first month it can pay what they really cost, a quarter of an embargo (`te_sx_ai_can`), or for a customs union's leader what its members leave of that (`te_sx_ai_leader_can`). Lost for good, they left the whole EU without sanctions on Russia (Germany, August 2028).
 
 ## Organizations
 

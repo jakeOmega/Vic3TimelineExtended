@@ -89,6 +89,11 @@ te_sx_members_pay = {
 		multiply = te_sx_net_one
 	}
 }
+# What is left for the leader to pay itself.
+te_sx_leader_net = {
+	value = te_sx_net_one
+	subtract = te_sx_members_pay
+}
 # One member's part. Scope: the member.
 te_sx_due_one = {
 	value = gdp
