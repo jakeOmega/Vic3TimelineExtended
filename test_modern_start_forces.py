@@ -61,7 +61,7 @@ class ModernStartForcesTest(unittest.TestCase):
     def test_replaced_script_values_exist_in_the_main_mod_and_sort_after_it(self):
         main = {path.name: read(path) for path in (REPO / "common" / "script_values").glob("*.txt")}
         replaced = [name for name in re.findall(r"^(\w+) = \{", self.values, flags=re.M) if not name.startswith("te_modern_start_")]
-        self.assertEqual(6, len(replaced))
+        self.assertEqual(7, len(replaced))
         for name in replaced:
             files = [file for file, text in main.items() if re.search(rf"^{name} = ", text, flags=re.M)]
             self.assertEqual(1, len(files), name)
@@ -96,6 +96,19 @@ class ModernStartForcesTest(unittest.TestCase):
         for name in ("nd_taboo_ai_dismantle_burden", "nd_taboo_ai_dismantle_line"):
             number = re.search(rf"^{name} = ([\d.]+)", taboo, flags=re.M)[1]
             self.assertRegex(self.values, rf"{name} = \{{\n\tvalue = {re.escape(number)}\n")
+
+    def test_no_arms_limit_below_the_start_arsenal_before_2036(self):
+        """France signed a limit of 8 with Britain in early 2026 of the long game to 2031, from 10."""
+        name = "nd_taboo_ai_arms_growth_value"
+        ours = re.search(rf"^{name} = \{{\n(.*?)^\}}", self.values, flags=re.M | re.S)[1]
+        taboo = read(REPO / "common" / "script_values" / "nuclear_taboo_values.txt")
+        main = re.search(rf"^{name} = \{{\n(.*?)^\}}", taboo, flags=re.M | re.S)[1]
+        self.assertTrue(ours.startswith(main), "the main mod's part changed: copy it again")
+        self.assertRegex(ours[len(main):], r"has_variable = te_modern_start_arsenal\s+game_date < 2036\.1\.1\s+"
+                                           r"exists = scope:article\.input_quantity\s+"
+                                           r"scope:article\.input_quantity < var:te_modern_start_arsenal\s+\}\s+value = -1000")
+        article = read(REPO / "common" / "treaty_articles" / "117_nuclear_arms_limitation.txt")
+        self.assertIn(f"value = {name}", article.split("inherent_accept_score = {")[1])
 
     def test_first_strikes_are_left_to_the_main_mods_rare_decision(self):
         """No hold of ours is left, and the Monopoly Window can neither strike nor threaten past the main mod's rule and our hold on threats."""
