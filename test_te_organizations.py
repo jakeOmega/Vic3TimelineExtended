@@ -578,6 +578,19 @@ class NamesTest(unittest.TestCase):
                 for body in range(1, 14):
                     for place in range(1, 6):
                         self.assertNotRegex(say(form, body, place), r"[\[$]|  ")
+            self.assertEqual(say(1, 1, 11, k=8), "Suez Canal Council")
+            self.assertEqual(say(2, 6, 13, k=8), "Organization of the Channel Tunnel")
+            self.assertEqual(say(3, 1, 12, k=8), "Panama Canal Works Council")
+            for work in range(1, 7):
+                self.assertIn(LOC[f"te_io_jp_c_{work}"], say(1, 1, 10 + work, k=8))
+                self.assertIn(LOC[f"te_io_jp_c_{work}"], say(2, 1, 10 + work, k=8))
+
+    def test_a_joint_project_is_named_for_its_work_and_never_for_its_states(self):
+        self.assertRegex(block(EFFECTS, "te_io_name_parts"),
+                         r"te_io_is_joint = yes \}\s+set_variable = \{\s+name = te_io_nl\s+value = \{\s+value = var:te_io_jp\s+add = 10")
+        picked = block(EFFECTS, "te_io_name_picked")
+        self.assertIn("NOT = { var:te_io_qp = 6 }", picked)
+        self.assertRegex(picked, r"var:te_io_nl > 10\s+var:te_io_np = 4\s+\}\s+set_variable = \{ name = te_io_np value = 1 \}")
 
     def test_a_notice_is_told_every_part(self):
         told = set(re.findall(r"te_io_ev_copy = \{ N = (\w+) \}", block(EFFECTS, "te_io_ev_set")))
@@ -610,7 +623,7 @@ class NamesTest(unittest.TestCase):
                                           r"\.AddScope\( 'op', MakeScopeValue\( '\(CFixedPoint\)(\d+)' \) \)\.AddScope\( 'te_io_o', "
                                           r"ScriptContainer\.MakeScope \)\.End \)", GUI)}
         ops -= {20}  # te_io_auto_sgui's As Elsewhere
-        self.assertEqual(ops, {10, *range(11, 15), *range(21, 34), *range(41, 46), *(50 + code for code in emblems(GUI[GUI.index("type te_io_name_button ="):], "down"))})
+        self.assertEqual(ops, {10, *range(11, 15), *range(21, 34), *range(41, 47), *(50 + code for code in emblems(GUI[GUI.index("type te_io_name_button ="):], "down"))})
 
     def test_every_emblem_is_drawn_offered_named_and_counted(self):
         """The same codes and art on the page, in the picker, in the texts and in te_io_em_room."""

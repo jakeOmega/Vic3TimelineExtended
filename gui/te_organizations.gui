@@ -742,6 +742,7 @@ types te_organizations_types
 				}
 			}
 			te_io_name_button = {
+				visible = "[LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nl'), '(CFixedPoint)10' )]"
 				blockoverride "view_size" {
 					size = { 285 30 }
 				}
@@ -1010,6 +1011,19 @@ types te_organizations_types
 				}
 				blockoverride "view_text" {
 					text = "te_io_place_5"
+				}
+			}
+			te_io_name_button = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_k'), '(CFixedPoint)8' )]"
+				blockoverride "view_size" {
+					size = { 150 30 }
+				}
+				blockoverride "view_click" {
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)46' ) ).AddScope( 'te_io_o', ScriptContainer.MakeScope ).End )]"
+					down = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_io_nl'), '(CFixedPoint)10' )]"
+				}
+				blockoverride "view_text" {
+					text = "te_io_place_6"
 				}
 			}
 		}

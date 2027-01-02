@@ -16,7 +16,8 @@
 #   te_io_f    the founder, whose heritage or empire it is
 #   te_io_nm   its name's code (te_io_name_pick); 1000 is one built from parts:
 #   te_io_np, te_io_nb, te_io_nl   its pattern (1 to 4), body (1 to 13) and place (1 the founder,
-#              2 its capital, 3 its continent, 4 its culture, 5 the world), with te_io_ns and
+#              2 its capital, 3 its continent, 4 its culture, 5 the world,
+#              11 to 16 a joint project's work, ten and te_io_jp), with te_io_ns and
 #              te_io_nu the capital and the culture it had (te_io_name_parts)
 #   te_io_em   its emblem (te_io_emblem_effects.txt)
 #   te_io_d    the charter's level of older saves, 1 to 3; a start may still set it (te_io_charter_end)
@@ -1187,6 +1188,17 @@ te_io_name_parts = {
 		limit = { var:te_io_b = 2 }
 		set_variable = { name = te_io_nl value = 4 }
 	}
+	# A joint project's place is its work: 11 to 16.
+	else_if = {
+		limit = { te_io_is_joint = yes }
+		set_variable = {
+			name = te_io_nl
+			value = {
+				value = var:te_io_jp
+				add = 10
+			}
+		}
+	}
 	te_io_name_capital = yes
 	if = {
 		limit = {
@@ -1287,9 +1299,21 @@ te_io_name_picked = {
 	}
 	if = {
 		limit = {
-			scope:te_io_fo = { has_variable = te_io_qp }
+			scope:te_io_fo = {
+				has_variable = te_io_qp
+				# 6 is the work, which te_io_name_parts has set for a joint project.
+				NOT = { var:te_io_qp = 6 }
+			}
 		}
 		set_variable = { name = te_io_nl value = scope:te_io_fo.var:te_io_qp }
+	}
+	# A work has no states: the window hides the fourth form beside it.
+	if = {
+		limit = {
+			var:te_io_nl > 10
+			var:te_io_np = 4
+		}
+		set_variable = { name = te_io_np value = 1 }
 	}
 	if = {
 		limit = {
