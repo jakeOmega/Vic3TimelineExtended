@@ -14,3 +14,10 @@ te_bc_region_lapsed = {
 	notification_type = feed
 	color = neutral
 }
+# scope:te_bc_ps took the protection we offered.
+te_bc_pr_accepted = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}

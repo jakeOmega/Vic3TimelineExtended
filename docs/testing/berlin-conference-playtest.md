@@ -10,6 +10,8 @@ The conference (`docs/systems/mod_systems/congresses.md`). Ships off: set `te_bc
 | `TE_SELF_CHECK … berlin_passed_young` | OK, a week after the act: a state still being colonized changed hands | BROKEN | leave states under colonization out of the act until they are finished |
 | `TE_SELF_CHECK … berlin_passed_old` | OK, the same for a finished state | BROKEN | hand land over by `create_dynamic_country` and annexation |
 | `TE_SELF_CHECK … berlin_free_state` | OK: the neutral's colony exists and is a colonial country. Absent if no case went to a neutral | BROKEN | pass the land to the neutral itself |
+| `TE_SELF_CHECK … berlin_protectorate` | OK at each acceptance: the state is the power's protectorate the same day | BROKEN | make the pact a day later from a hidden event |
+| `TE_SELF_CHECK … berlin_press` | OK: the diplomatic play against a state that refused has begun | BROKEN | open the play from an event a day later, or leave the player vanilla's own button |
 
 ## Read in the `TE_BC` lines
 
@@ -17,6 +19,8 @@ The conference (`docs/systems/mod_systems/congresses.md`). Ships off: set `te_bc
 - **Split regions.** About 8 states move and 2 regions go to the host. A kingdom's or a settler republic's land never moves.
 - **Stakes.** No power takes more than about 7, and a weak navy doesn't win a region next to a strong one's colony.
 - **Walkouts and the vote.** One or two walk out at most, and the signatories hold well over 50%. A failed conference in an ordinary game means the worth figures are off.
+- **Protection.** `accepts protection` and `refuses protection` with each state's will. About half the states accept within three years; Ethiopia and Sokoto refuse. All accepting, or none, means the figures of `te_bc_pr_will` are off.
+- **After a refusal.** No signatory joins a play that `presses its offer by force`, on either side.
 - **The neutral.** A name a player would believe, and one that isn't always the same country.
 
 ## Look at in saves
