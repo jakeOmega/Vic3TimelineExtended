@@ -1,12 +1,12 @@
 # Berlin Conference: play-test
 
-The conference (`docs/systems/mod_systems/congresses.md`). Ships off: set `te_bc_on` to `always = yes` in the test copy first. Not yet seen in game. One observed game from 1836 to about 1890 covers the AI's half; a player's half takes a save from the 1870s or later and `event berlin_conference.90` in the console, which calls it that day.
+The conference (`docs/systems/mod_systems/congresses.md`). Ships off: set `te_bc_on` to `always = yes` in the test copy first. The AI's half was seen once, on January 2, 2027, with all four self-checks OK; the rules added that day (era 4, the 400%, severe malaria, three years, colonial laws) have not been. One observed game from 1836 to about 1890 covers the AI's half; a player's half takes a save from the 1870s or later and `event berlin_conference.90` in the console, which calls it that day.
 
 ## Self-checks
 
 | Line in `debug.log` | Good | Bad | Fallback |
 |---|---|---|---|
-| `TE_SELF_CHECK … berlin_draft` | OK, with regions=68 or close, links over 20 and a navy above 0 | BROKEN, or links=0: the script can't list a region's neighbors | give each region its neighbors by hand |
+| `TE_SELF_CHECK … berlin_draft` | OK, with regions=73 or close, links over 20 and a navy above 0 | BROKEN, or links=0: the script can't list a region's neighbors | give each region its neighbors by hand |
 | `TE_SELF_CHECK … berlin_passed_young` | OK, a week after the act: a state still being colonized changed hands | BROKEN | leave states under colonization out of the act until they are finished |
 | `TE_SELF_CHECK … berlin_passed_old` | OK, the same for a finished state | BROKEN | hand land over by `create_dynamic_country` and annexation |
 | `TE_SELF_CHECK … berlin_free_state` | OK: the neutral's colony exists and is a colonial country. Absent if no case went to a neutral | BROKEN | pass the land to the neutral itself |
@@ -31,4 +31,4 @@ The conference (`docs/systems/mod_systems/congresses.md`). Ships off: set `te_bc
 
 | Game | Met | Outcome |
 |---|---|---|
-| AI only, January 2, 2027 (`cf91e975` plus PR 3624) | August 1, 1860 | signed November 1, 1860 by powers with 67% of the land |
+| AI only, January 2, 2027 (`cf91e975` plus PR 3624) | August 1, 1860 | signed November 1, 1860 by powers with 67% of the land; 9 states passed, 11 regions reserved (5 never settled), 2 Free States under Belgium |
