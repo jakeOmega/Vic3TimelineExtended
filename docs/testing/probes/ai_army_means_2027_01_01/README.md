@@ -3,6 +3,25 @@
 Answers whether the gates and the smaller wish do what `docs/systems/mod_systems/ai.md`, "An AI Army Within Its Means", says. Nobody
 plays: each game starts by itself and quits on its date. Read `.claude/skills/game-qa/SKILL.md` first.
 
+## Result (2027-01-02, commit f45e9798, the laptop; peaks 48.9, 49.1 and about 52 GB)
+- **1946, January, without and with the change:** 2,716 and 2,724 battalions in 103 countries, no country without its army, eras 0 to 2
+  at 4.5% and 3.9%. (`--old` compares the last month of the logs, which was February with 12 countries; January was compared by hand.)
+- **2026, January to February 2027.** The rule began in March for four countries, the only ones well over their means, at peace and in debt:
+
+  | Barracks | January 2026 | March | July | January 2027 | Can pay for at the end |
+  |---|---|---|---|---|---|
+  | Yemen (19 for five years without the change) | 9 (at war, half its land) | 18 | 9 | 8 | 7 |
+  | Houthis (26 for years without it) | 68 | 44 | 14 | 13 | 19 |
+  | South Sudan (11 for years without it) | 18 | 11 | 5 | 5 | 6 |
+  | North Korea (115 after a year without it) | 249 | 226 | 166 | 114 | 14 |
+
+- North Korea is no faster than before: the engine closes about 12 of its barracks a month whatever the wish, and had begun before the
+  rule did. Its income fell from 148K to 54K meanwhile. What differs is the end it is heading for, not reached in this game.
+- Ukraine kept 180, Russia 253 and Sudan 40, all at war.
+- Eras 0 to 2 were 0.0% of every month's battalions, so the conscript refresh had nothing to clear and gave no verdict.
+- The two-year self-check `ai_army_means` can't have run in 14 months. No script error was reported.
+- This start's tags: NKO, QTR, SDS, HOU.
+
 **Wait for the coordinator's word before launching.** Jake's word for the 14-month game: 2027-01-01 23:05Z, "I'm fine with that
 longer laptop run". The short ones: the standing yes for short laptop checks. Laptop only; no deploy; leave other threads' variant
 folders and saves alone; a hold is reported, not resolved.

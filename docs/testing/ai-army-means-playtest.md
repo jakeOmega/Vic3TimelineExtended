@@ -9,7 +9,4 @@ An AI short of money at peace wants only the barracks it can equip, and an AI ca
 |---|---|---|---|---|
 | `ai_army_means` | once a game, for the first AI country with 10 barracks or more that was well over its means and has been short of money at peace for two years | it has closed what it can't pay for | the budget AI doesn't follow the lower wish | remove the surplus by script, as the Naval Administration trim does (`te_mil_naval_trim`) |
 
-## Look for
-
-- **`ai_conscript_refresh` should now read OK in a 2026 game.** It read NO_VERDICT `stale` three times and then BROKEN's road there, because rebuilt conscripts came back as Irregular Infantry.
-- **A start's AI armies written with old types** (the 1946 start's Irregular and Line Infantry): still there on the first day.
+The rest was seen on 2027-01-02: `docs/testing/probes/ai_army_means_2027_01_01/README.md`.
