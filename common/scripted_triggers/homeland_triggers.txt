@@ -105,3 +105,27 @@ te_homeland_none_left = {
 		}
 	}
 }
+
+# Country scope, and ROOT the same country. A state that rules other peoples' land, such as a colony or settler state
+# that outlived its empire. Read wherever a country would drop its primary cultures for its capital's: adopt_local_culture
+# (the AI takes it as soon as it can) and decolonization_events.4 with its pool entry.
+te_rules_only_other_peoples_land = {
+	# A country that has lost its last state but is still at war stays in the game: the NOT below is true for it, and its old
+	# capital still resolves, so the AI took the decision every month while add/remove_primary_culture refused it
+	# ("non existing country"; AHU and GRE, 2026-10-10 observer run).
+	is_country_alive = yes
+	NOT = {
+		any_scope_state = {
+			is_homeland_of_country_cultures = ROOT
+		}
+	}
+	# Its own people don't fill it. Israel, Comoros and Nauru have no homeland of their own on their land and are mostly their
+	# own people; they lost their cultures to the decision in January 2026.
+	primary_cultures_percent_country = {
+		target_country = ROOT
+		value < 0.5
+	}
+	# Its own culture is at home somewhere else, as a colony's is in the mother country. A people with no homeland anywhere
+	# founded the country to have one: Israel, 31% Jewish when it is founded in the 1946 start.
+	any_scope_homeland_state = { exists = owner }
+}

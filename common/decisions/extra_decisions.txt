@@ -1,25 +1,6 @@
 ﻿adopt_local_culture = {
-	# A country that has lost its last state but is still at war stays in the
-	# game: the NOT below is true for it (it has no states), and its old
-	# capital still resolves, so the AI took this every month while
-	# add/remove_primary_culture refused it ("non existing country"; AHU and
-	# GRE, 2026-10-10 observer run).
 	is_shown = {
-		is_country_alive = yes
-		NOT = {
-			any_scope_state = {
-				is_homeland_of_country_cultures = ROOT
-			}
-		}
-		# It is for a country that rules other peoples' land, such as a colony
-		# that outlived its empire. Without this, a country whose own people
-		# fill it but whose culture has no homeland there lost that culture:
-		# the AI takes the decision as soon as it can (Israel, Comoros and
-		# Nauru, January 2026).
-		primary_cultures_percent_country = {
-			target_country = ROOT
-			value < 0.5
-		}
+		te_rules_only_other_peoples_land = yes
 	}
 
 	possible = {
@@ -33,6 +14,7 @@
 	}
 
 	when_taken = {
+		debug_log = "TE_ADOPT_LOCAL_CULTURE country=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 		every_primary_culture = {
 			ROOT = {
 				remove_primary_culture = PREV
