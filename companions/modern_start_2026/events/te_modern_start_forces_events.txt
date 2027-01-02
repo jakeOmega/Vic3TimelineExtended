@@ -54,3 +54,12 @@ te_modern_start_forces.4 = {
 		te_modern_start_to_front = { TAG = RSF HOW = deploy_to_front }
 	}
 }
+
+te_modern_start_forces.5 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_modern_start_union_asks = yes
+	}
+}

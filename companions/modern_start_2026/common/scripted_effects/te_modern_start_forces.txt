@@ -217,11 +217,13 @@ te_modern_start_forces_opening = {
 	}
 	te_modern_start_supply_ships = yes
 	# Russia's and Ukraine's armies stand at the front from the day before (common/history/military_deployments). Sudan's two go on
-	# January 2, when the fronts have their length. On January 4 whoever isn't there yet marches, and on January 6 comes a check
+	# January 2, when the fronts have their length. On January 4 whoever isn't there yet marches, and on January 6 comes a check.
+	# The EU's members ask for its sanctions that day too (forces.5)
 	c:RUS ?= {
 		trigger_event = { id = te_modern_start_forces.1 days = 1 }
 		trigger_event = { id = te_modern_start_forces.4 days = 3 }
 		trigger_event = { id = te_modern_start_forces.2 days = 5 }
+		trigger_event = { id = te_modern_start_forces.5 days = 5 }
 	}
 }
 
