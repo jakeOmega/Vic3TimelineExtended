@@ -19,7 +19,7 @@ the plans, ties to luminaries or the World Prize, closing a canal to an enemy. E
 proposal, and none of it has been seen in game (2026-12-31).
 
 **Files:** `te_io_joint_*` in `common/` (`script_values`, `scripted_triggers`, `scripted_effects`, `scripted_guis`), the modifiers at the
-end of `te_io_modifiers.txt`, `te_io_events.12` and `test_te_io_joint.py`.
+end of `te_io_modifiers.txt`, `te_io_events.12` and `.18`, and `test_te_io_joint.py`.
 
 ## The Works
 
@@ -84,6 +84,8 @@ An AI country that holds the site asks for a seat by itself (`te_io_jp_welcome`)
   host the technology if it lacks it, since `create_building` builds nothing without it, and raises the building. The self-check
   `te_io_joint_built` reads the result two days later.
 - The part is fixed then (`te_io_jpq_<p>`). A later member has none.
+- **Telling the members.** A player has an event, `te_io_events.18`, with its own words and picture for each work and its part of the reward. Under Popups it can be a
+  notification or nothing (`te_pop_io_works`, [popup_settings.md](popup_settings.md)). A new work needs its lines there.
 - The rewards run while the host has a seat (`te_io_jp_runs`). A host that walks out has -50 relations with every member and +10
   infamy; one that lost the land, was expelled or lost its seat as a subject has neither (`te_io_jp_watch`; `te_io_leave` marks the first, `te_io_jpz`). When the land's holder joins, the rewards are back.
 

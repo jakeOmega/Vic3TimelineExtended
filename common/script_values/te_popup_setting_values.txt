@@ -54,3 +54,10 @@ te_pop_now_reb_start = {
 		add = var:te_pop_reb_start
 	}
 }
+te_pop_now_io_works = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pop_io_works }
+		add = var:te_pop_io_works
+	}
+}

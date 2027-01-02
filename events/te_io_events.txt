@@ -10,6 +10,7 @@
 # .6  hidden: the day after an attack, when its demand can be read, asks again which
 #     organizations answer it (te_io_call_again); the monthly pulse does the same later
 # .11  an election for the chair is a month away: whom we back
+# .18  a joint project we belong to is finished
 # .1 and .5 are no more: an invitation is a notice and two buttons on the page (te_io_invite), since 2027-01-01.
 # .2 and .11 go to players alone, from te_io_call and te_io_chair_call
 # (common/scripted_effects/te_io_effects.txt and te_io_chair_effects.txt). The AI decides in the effect.
@@ -346,5 +347,118 @@ te_io_events.17 = {
 			}
 			te_io_rf_defaulted = yes
 		}
+	}
+}
+
+# A joint project is finished: for its members, when players, unless they chose a notice or nothing (te_pop_tell, te_io_jp_finish).
+# scope:te_io_o is the organization, scope:te_io_c the host.
+te_io_events.18 = {
+	type = country_event
+	placement = root
+
+	title = te_io_events.18.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { scope:te_io_o ?= { var:te_io_jp ?= 1 } } desc = te_io_events.18.d_1 }
+			triggered_desc = { trigger = { scope:te_io_o ?= { var:te_io_jp ?= 2 } } desc = te_io_events.18.d_2 }
+			triggered_desc = { trigger = { scope:te_io_o ?= { var:te_io_jp ?= 3 } } desc = te_io_events.18.d_3 }
+			triggered_desc = { trigger = { scope:te_io_o ?= { var:te_io_jp ?= 4 } } desc = te_io_events.18.d_4 }
+			triggered_desc = { trigger = { scope:te_io_o ?= { var:te_io_jp ?= 5 } } desc = te_io_events.18.d_5 }
+			triggered_desc = { trigger = { scope:te_io_o ?= { var:te_io_jp ?= 6 } } desc = te_io_events.18.d_6 }
+			triggered_desc = { trigger = { always = yes } desc = te_io_events.18.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { scope:te_io_o ?= { var:te_io_jp ?= 1 } } desc = te_io_events.18.f_1 }
+			triggered_desc = { trigger = { scope:te_io_o ?= { var:te_io_jp ?= 2 } } desc = te_io_events.18.f_2 }
+			triggered_desc = { trigger = { scope:te_io_o ?= { var:te_io_jp ?= 3 } } desc = te_io_events.18.f_3 }
+			triggered_desc = { trigger = { scope:te_io_o ?= { var:te_io_jp ?= 4 } } desc = te_io_events.18.f_4 }
+			triggered_desc = { trigger = { scope:te_io_o ?= { var:te_io_jp ?= 5 } } desc = te_io_events.18.f_5 }
+			triggered_desc = { trigger = { scope:te_io_o ?= { var:te_io_jp ?= 6 } } desc = te_io_events.18.f_6 }
+			triggered_desc = { trigger = { always = yes } desc = te_io_events.18.f }
+		}
+	}
+
+	event_image = {
+		trigger = { scope:te_io_o ?= { te_io_jp_canal = yes } }
+		video = "unspecific_steam_ship"
+	}
+	event_image = {
+		trigger = { scope:te_io_o ?= { var:te_io_jp ?= 4 } }
+		texture = "gfx/event_pictures/international_station_construction.dds"
+	}
+	event_image = {
+		trigger = { scope:te_io_o ?= { var:te_io_jp ?= 5 } }
+		texture = "gfx/event_pictures/engineering_breakthrough_lab.dds"
+	}
+	event_image = {
+		trigger = { scope:te_io_o ?= { var:te_io_jp ?= 6 } }
+		texture = "gfx/event_pictures/antimatter_containment_glow.dds"
+	}
+	event_image = { texture = "gfx/event_pictures/international_development_project.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+	is_popup = yes
+
+	option = {
+		name = te_io_events.18.a
+		default_option = yes
+		if = {
+			limit = {
+				scope:te_io_o ?= { var:te_io_jp ?= 1 }
+				has_variable = te_io_jpq_1
+				var:te_io_jpq_1 > 0
+			}
+			custom_tooltip = te_io_events.18.a_1
+		}
+		else_if = {
+			limit = {
+				scope:te_io_o ?= { var:te_io_jp ?= 2 }
+				has_variable = te_io_jpq_2
+				var:te_io_jpq_2 > 0
+			}
+			custom_tooltip = te_io_events.18.a_2
+		}
+		else_if = {
+			limit = {
+				scope:te_io_o ?= { var:te_io_jp ?= 3 }
+				has_variable = te_io_jpq_3
+				var:te_io_jpq_3 > 0
+			}
+			custom_tooltip = te_io_events.18.a_3
+		}
+		else_if = {
+			limit = {
+				scope:te_io_o ?= { var:te_io_jp ?= 4 }
+				has_variable = te_io_jpq_4
+				var:te_io_jpq_4 > 0
+			}
+			custom_tooltip = te_io_events.18.a_4
+		}
+		else_if = {
+			limit = {
+				scope:te_io_o ?= { var:te_io_jp ?= 5 }
+				has_variable = te_io_jpq_5
+				var:te_io_jpq_5 > 0
+			}
+			custom_tooltip = te_io_events.18.a_5
+		}
+		else_if = {
+			limit = {
+				scope:te_io_o ?= { var:te_io_jp ?= 6 }
+				has_variable = te_io_jpq_6
+				var:te_io_jpq_6 > 0
+			}
+			custom_tooltip = te_io_events.18.a_6
+		}
+		else = { custom_tooltip = te_io_events.18.a_none }
+		if = {
+			limit = { scope:te_io_c ?= { this = root } }
+			custom_tooltip = te_io_events.18.a_host
+		}
+		else = { custom_tooltip = te_io_events.18.a_guest }
+		custom_tooltip = te_pop_hint_tt
 	}
 }

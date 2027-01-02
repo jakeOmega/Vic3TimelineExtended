@@ -1264,7 +1264,7 @@ IMAGES = {
     "international_development_project": {
         "prompt": "Engineers from multiple countries collaborating on infrastructure.",
         "style": "oil painting, social realism, warm light",
-        "events": ["decolonization_events.202"],
+        "events": ["decolonization_events.202", "te_io_events.18"],
     },
 
     # =========================================================================
@@ -2112,7 +2112,7 @@ IMAGES = {
     "international_station_construction": {
         "prompt": "An international space station under construction: modules from different nations being connected by astronauts from multiple countries. Each nation's flag visible on their module. Cooperation in orbit even as tensions simmer on Earth.",
         "style": "digital painting, cinematic light, hard sci-fi",
-        "events": ["space_race_events.52", "space_race_events.53"],
+        "events": ["space_race_events.52", "space_race_events.53", "te_io_events.18"],
     },
     "reentry_fireball": {
         "prompt": "A spacecraft re-entering Earth's atmosphere: surrounded by a sheath of superheated plasma, glowing orange-white against the black of space. The heat shield ablating. The most dangerous phase of any space mission — the burning road home.",
@@ -2133,7 +2133,7 @@ IMAGES = {
     "engineering_breakthrough_lab": {
         "prompt": "Engineers celebrating a breakthrough in a lab: a new engine design, a lighter material, a more efficient solar cell. Whiteboards covered in equations, prototypes on benches, the eureka moment that suddenly makes the impossible possible.",
         "style": "digital painting, cinematic light, hard sci-fi",
-        "events": ["agricultural_diffusion_events.1", "space_race_events.74", "te_fai_events.11"],
+        "events": ["agricultural_diffusion_events.1", "space_race_events.74", "te_fai_events.11", "te_io_events.18"],
     },
     "program_cancelled_empty": {
         "prompt": "An empty space program facility: lights off, equipment covered in dust sheets, a partially built rocket standing alone in a cavernous assembly hall. The dream abandoned, the budget redirected, the engineers scattered.",
@@ -2458,7 +2458,7 @@ IMAGES = {
     "antimatter_containment_glow": {
         "prompt": "An antimatter containment facility: a gleaming, impossibly clean chamber with a tiny glowing speck of antimatter suspended in magnetic fields at the center. The most expensive and dangerous substance ever created. Scientists watch through reinforced windows.",
         "style": "digital painting, cinematic light, hard sci-fi",
-        "events": ["wonder_events.30"],
+        "events": ["wonder_events.30", "te_io_events.18"],
         "reframed": "shift 0.2",
     },
     "antimatter_containment_breach": {

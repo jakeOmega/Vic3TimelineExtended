@@ -524,7 +524,15 @@ te_io_jp_finish = {
 		limit = { var:te_io_jp = 2 }
 		set_global_variable = panama_canal_complete
 	}
-	te_io_rc_tell = { MSG = te_io_msg_work_done }
+	# Each player among the members is told as it chose under Popups.
+	every_in_list = {
+		variable = te_io_m
+		limit = { is_player = yes }
+		te_io_ev_set = yes
+		set_variable = { name = te_io_ev_s value = scope:te_io_c }
+		te_io_ev_carry = yes
+		te_pop_tell = { KEY = io_works EVENT = te_io_events.18 NOTICE = te_io_msg_work_done }
+	}
 	scope:te_io_c = {
 		set_variable = { name = te_io_jpc value = scope:te_io_o.var:te_io_jp }
 		trigger_event = { id = te_io_events.12 days = 2 }
