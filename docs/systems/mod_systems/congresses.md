@@ -90,6 +90,9 @@ Everything is worked out again after every change (`te_bc_settle`), so the windo
   would have moved (`te_bc_free_state`), and the region is reserved for it.
 - **Relations**: the host +20 and -20 with the sides of a ruling, +10 with a neutral and -5 with each side; an objection -15.
 
+**The map** is the Map Room's Berlin Conference (122; [`journal_map_modes.md`](journal_map_modes.md) § The Systems' Maps), opened from the
+window's top line: who gets or was left each region, who else has a case, and where colonies grow faster (`te_bc_map_store`).
+
 A revolution's winner inherits `te_cong_id`, by which `te_bc_find_heir` hands it the reservation. Region by region `te_bc_holder_id` does the same for the
 faster colonies. When the ten years are over, the last reservation has run out and the last
 bill is paid, `te_bc_clear` removes everything but `te_bc_held`. Switching the system off does the same at once.

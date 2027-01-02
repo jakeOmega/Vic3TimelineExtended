@@ -38,7 +38,10 @@
 #   refused), te_bc_pr_wait (months until it may be asked again), te_bc_pr_asked (a player is
 #   thinking about that power's offer); on a power te_bc_pr_did (an AI has made its move this
 #   month) and te_bc_l_states, the window's list
-#   on a state: te_bc_go, te_bc_cede, te_bc_price
+#   on a state: te_bc_go, te_bc_cede, te_bc_price; while the Map Room shows the Conference te_bc_map_k (the kind:
+#   te_journal_map_triggers.txt), te_bc_map_by (the region's power), te_bc_map_c (its color), te_bc_map_vs and _vs2
+#   (others with a case), te_bc_map_vc (the first one's color), te_bc_map_left (months reserved); on a country
+#   te_bc_map_num, its color, the last one given in the global te_bc_map_last
 # TE_BC lines in debug.log tell the story. A region is named from inside one of its
 # states, the form known to print.
 # ============================================================================
@@ -697,6 +700,7 @@ te_bc_settle = {
 		limit = { is_player = yes }
 		te_bc_rows = yes
 	}
+	te_bc_map_if_picked = yes
 }
 
 # Scope: matter of kind 1. Each colonizer's hold; at two thirds it wins. Below that a
@@ -1434,6 +1438,7 @@ te_bc_enact = {
 		variable = te_cong_seats
 		trigger_event = { id = berlin_conference.7 days = 7 }
 	}
+	te_bc_map_if_picked = yes
 }
 
 # Scope: none. Saves scope:te_bc_to: scope:te_bc_out's colony in scope:te_bc_r, else itself.
@@ -1681,6 +1686,194 @@ te_bc_speed_all = {
 	}
 }
 
+# ---- the Map Room's map (122) ----------------------------------------------------------
+
+# Scope: any. After every change, while the map is the pick.
+te_bc_map_if_picked = {
+	if = {
+		limit = { global_var:te_jmap_sel ?= 122 }
+		te_bc_map_store = yes
+	}
+}
+
+# Scope: any. Writes on every state south of the Sahara what the map shows of its region, since a hover can read a
+# state's variables and not a region's. From a pick (te_jmap_note_viewer) and after every change.
+te_bc_map_store = {
+	# The click-only marker, as te_jmap_store_reach's: a button's tooltip walks this writing nothing
+	set_global_variable = te_bc_map_running
+	if = {
+		limit = { has_global_variable = te_bc_map_running }
+		remove_global_variable = te_bc_map_running
+		every_state_region_in_subsaharan_africa = {
+			every_scope_state = { te_bc_map_forget = yes }
+		}
+		if = {
+			limit = {
+				OR = {
+					global_var:te_cong_phase ?= 2
+					global_var:te_cong_phase ?= 3
+				}
+			}
+			# The seats first, so that a power keeps its color whatever it holds
+			every_in_global_list = {
+				variable = te_cong_seats
+				te_bc_map_number = yes
+			}
+			every_state_region_in_subsaharan_africa = {
+				limit = { var:te_bc_holder ?= { is_country_alive = yes } }
+				var:te_bc_holder = {
+					te_bc_map_number = yes
+					save_scope_as = te_bc_map_a
+				}
+				every_scope_state = {
+					if = {
+						limit = { global_var:te_cong_phase = 3 }
+						set_variable = { name = te_bc_map_k value = 6 }
+					}
+					else = { set_variable = { name = te_bc_map_k value = 1 } }
+					te_bc_map_power = yes
+				}
+			}
+			every_in_global_list = {
+				variable = te_cong_table
+				save_scope_as = te_bc_map_m
+				if = {
+					limit = { global_var:te_cong_phase = 2 }
+					te_bc_map_matter = yes
+				}
+				else_if = {
+					limit = { has_variable = te_bc_m_left }
+					var:te_bc_m_r = {
+						every_scope_state = {
+							set_variable = { name = te_bc_map_k value = 7 }
+							set_variable = { name = te_bc_map_left value = scope:te_bc_map_m.var:te_bc_m_left }
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_variable = te_bc_m_asked
+						var:te_cong_neutral ?= { is_country_alive = yes }
+					}
+					var:te_cong_neutral = {
+						te_bc_map_number = yes
+						save_scope_as = te_bc_map_a
+					}
+					var:te_bc_m_r = {
+						every_scope_state = {
+							set_variable = { name = te_bc_map_k value = 8 }
+							te_bc_map_power = yes
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Scope: matter, scope:te_bc_map_m, while the delegations bargain. Who gets its region as things stand and up to two
+# others with a case.
+te_bc_map_matter = {
+	clear_saved_scope = te_bc_map_a
+	clear_saved_scope = te_bc_map_v
+	clear_saved_scope = te_bc_map_w
+	if = {
+		limit = { var:te_cong_out ?= { is_country_alive = yes } }
+		var:te_cong_out = {
+			te_bc_map_number = yes
+			save_scope_as = te_bc_map_a
+		}
+	}
+	te_bc_map_other = { SIDE = a }
+	te_bc_map_other = { SIDE = b }
+	var:te_bc_m_r = {
+		every_scope_state = {
+			te_bc_map_forget = yes
+			if = {
+				limit = { exists = scope:te_bc_map_a }
+				if = {
+					limit = { scope:te_bc_map_m = { has_variable = te_cong_case_open } }
+					set_variable = { name = te_bc_map_k value = 3 }
+				}
+				else = { set_variable = { name = te_bc_map_k value = 2 } }
+				te_bc_map_power = yes
+			}
+			else_if = {
+				limit = {
+					scope:te_bc_map_m = { var:te_bc_m_k = 2 }
+					NOT = { exists = scope:te_bc_map_v }
+				}
+				set_variable = { name = te_bc_map_k value = 4 }
+			}
+			else = { set_variable = { name = te_bc_map_k value = 5 } }
+			if = {
+				limit = { exists = scope:te_bc_map_v }
+				set_variable = { name = te_bc_map_vs value = scope:te_bc_map_v }
+				set_variable = { name = te_bc_map_vc value = scope:te_bc_map_v.var:te_bc_map_num }
+			}
+			if = {
+				limit = { exists = scope:te_bc_map_w }
+				set_variable = { name = te_bc_map_vs2 value = scope:te_bc_map_w }
+			}
+		}
+	}
+}
+
+# Scope: matter. Side $SIDE$ of its case, unless the region goes to it: the first such is scope:te_bc_map_v, the
+# second scope:te_bc_map_w.
+te_bc_map_other = {
+	if = {
+		limit = {
+			var:te_cong_$SIDE$ ?= { is_country_alive = yes }
+			trigger_if = {
+				limit = { exists = scope:te_bc_map_a }
+				NOT = { var:te_cong_$SIDE$ ?= scope:te_bc_map_a }
+			}
+		}
+		var:te_cong_$SIDE$ = { te_bc_map_number = yes }
+		if = {
+			limit = { exists = scope:te_bc_map_v }
+			var:te_cong_$SIDE$ = { save_scope_as = te_bc_map_w }
+		}
+		else = {
+			var:te_cong_$SIDE$ = { save_scope_as = te_bc_map_v }
+		}
+	}
+}
+
+# Scope: state, scope:te_bc_map_a its region's power.
+te_bc_map_power = {
+	set_variable = { name = te_bc_map_by value = scope:te_bc_map_a }
+	set_variable = { name = te_bc_map_c value = scope:te_bc_map_a.var:te_bc_map_num }
+}
+
+# Scope: country. Its color on the map, 1 to 12, kept until the conference is over; any more share 13.
+te_bc_map_number = {
+	if = {
+		limit = { NOT = { has_variable = te_bc_map_num } }
+		if = {
+			limit = { NOT = { has_global_variable = te_bc_map_last } }
+			set_global_variable = { name = te_bc_map_last value = 0 }
+		}
+		if = {
+			limit = { global_var:te_bc_map_last < 13 }
+			change_global_variable = { name = te_bc_map_last add = 1 }
+		}
+		set_variable = { name = te_bc_map_num value = global_var:te_bc_map_last }
+	}
+}
+
+# Scope: state.
+te_bc_map_forget = {
+	remove_variable = te_bc_map_k
+	remove_variable = te_bc_map_by
+	remove_variable = te_bc_map_c
+	remove_variable = te_bc_map_vs
+	remove_variable = te_bc_map_vs2
+	remove_variable = te_bc_map_vc
+	remove_variable = te_bc_map_left
+}
+
 # ---- the neutral -----------------------------------------------------------------------
 
 # Scope: matter. Asks te_cong_neutral. An AI accepts; a player is asked (berlin_conference.5).
@@ -1893,6 +2086,7 @@ te_bc_after_month = {
 		}
 		te_bc_rows_after = yes
 	}
+	te_bc_map_if_picked = yes
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_bc_left }
@@ -2260,6 +2454,7 @@ te_bc_clear = {
 		remove_variable = te_bc_ln
 		remove_variable = te_bc_lost
 		remove_variable = te_bc_lp
+		remove_variable = te_bc_map_num
 		remove_variable = te_bc_offered_pay
 		remove_variable = te_bc_offered_people
 		remove_variable = te_bc_pay
@@ -2289,11 +2484,13 @@ te_bc_clear = {
 		remove_variable = te_bc_foot
 		clear_variable_list = te_bc_neighbors
 		te_bc_speed_off = yes
+		every_scope_state = { te_bc_map_forget = yes }
 	}
 	clear_global_variable_list = te_cong_seats
 	clear_global_variable_list = te_cong_sides
 	remove_global_variable = te_bc_all_sum
 	remove_global_variable = te_bc_left
+	remove_global_variable = te_bc_map_last
 	remove_global_variable = te_bc_n_links
 	remove_global_variable = te_bc_n_matters
 	remove_global_variable = te_bc_n_open
