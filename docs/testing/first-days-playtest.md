@@ -16,3 +16,4 @@ run it two weeks and search `debug.log` for `first_days`. Once in 1836 and once 
 | Check | Expect | If it fails |
 |---|---|---|
 | A player's firms on day 1 and day 11 (a country with companies) | Listed on day 1, perhaps with Funds of 0; Funds above 0 by day 11 and not doubled at the first monthly pulse | Funds of 0 for good: a year's retained earnings still read 0 on day 10; move the step later |
+| Any save of day 2 to 10 in 1836: which countries have `je_state_collapse` open (`scripts/analysis/save_country_probe.py --je je_state_collapse`) | None, or only countries still under 4 living standards in February | Living standards read too low before the first wages, as in the 2026 start. Harmless, since the entry closes itself; to stop it, hold the entry back for 60 days |
