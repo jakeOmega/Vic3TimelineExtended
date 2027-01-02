@@ -803,6 +803,22 @@
   "en": "The Guns Stop in Korea",
   "ru": "Орудия в Корее смолкли"
  },
+ "te_ecw.95.a": {
+  "en": "The works are the state's.",
+  "ru": "Заводы теперь государственные."
+ },
+ "te_ecw.95.d": {
+  "en": "Most of the big works in North Korea were built by Japanese companies, and their owners went home last year. Soviet officers have been running them with whoever knew the machines. A law read out today makes the state the owner of these mines, mills and power stations, and of the railroads and the banks too. From now on a plan will say how much each of them makes. Small shops and workshops stay with the people who have them.",
+  "ru": "Большинство крупных заводов Северной Кореи построили японские компании, а их хозяева в прошлом году уехали домой. С тех пор ими управляют советские офицеры вместе с теми, кто разбирался в машинах. Зачитанный сегодня закон делает государство владельцем этих рудников, заводов и электростанций, а заодно железных дорог и банков. Отныне план будет определять, сколько производит каждый из них. Мелкие лавки и мастерские остаются у тех, кто ими владеет."
+ },
+ "te_ecw.95.f": {
+  "en": "\\\"I am to count everything, so I am counting. Eleven lathes, of which nine turn. One crane. Four hundred and six tins of grease, and I have opened every one, because last time some of them were sand. The foreman follows me with the lamp. He worked here for the Japanese for fourteen years and was never let into the drawing office, so we went in there first, and he sat down in the chief engineer's chair and got up again. The drawings are all in Japanese. He can read them. He had never told anybody.\\\"",
+  "ru": "«Мне велено всё пересчитать, вот я и считаю. Токарных станков одиннадцать, из них крутятся девять. Кран один. Четыреста шесть банок смазки, и я вскрыл каждую, потому что в прошлый раз в некоторых был песок. Мастер ходит за мной с лампой. Он четырнадцать лет работал здесь на японцев, и в чертёжную его ни разу не пускали, так что туда мы пошли первым делом, и он сел в кресло главного инженера и снова встал. Чертежи все на японском. Он умеет их читать. Он никому об этом не говорил»."
+ },
+ "te_ecw.95.t": {
+  "en": "What the Japanese Left",
+  "ru": "Что оставили японцы"
+ },
  "te_ecw_advisers_gone": {
   "en": "The Advisers Have Gone Home",
   "ru": "Советники уехали домой"
@@ -1336,8 +1352,8 @@
   "ru": "В этом году нападения не будет."
  },
  "te_ecw_tt_north_founded": {
-  "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one.",
-  "ru": "Северная Корея становится независимой страной во главе со своей коммунистической партией и вступает в наш силовой блок, если мы его возглавляем."
+  "en": "North Korea becomes an independent country under its Communist party, and joins our power bloc if we lead one. It leaves our market, and sells us its spare raw goods by treaty.",
+  "ru": "Северная Корея становится независимой страной во главе со своей коммунистической партией и вступает в наш блок государств, если мы его возглавляем. Она покидает наш рынок и по договору продаёт нам излишки своего сырья."
  },
  "te_ecw_tt_north_holds": {
   "en": "There is no attack this year.",
@@ -1425,7 +1441,7 @@
  },
  "te_ecw_tt_tito_expelled": {
   "en": "Moscow loses patience and puts us out of its power bloc. It then decides what else to do about us.",
-  "ru": "Москва теряет терпение и исключает нас из своего силового блока. Затем она решает, что ещё с нами сделать."
+  "ru": "Москва теряет терпение и исключает нас из своего блока государств. Затем она решает, что ещё с нами сделать."
  },
  "te_ecw_tt_tito_letters": {
   "en": "Yugoslavia receives our letter, and decides how to answer.",

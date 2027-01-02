@@ -78,6 +78,14 @@ te_vietnam_add_war_entry = {
 # Any scope: the question is closed. The journal entries read te_vietnam_end and end themselves
 te_vietnam_close = {
 	set_global_variable = { name = te_vietnam_end value = $REASON$ }
+	# 6 is a war that something else overtook, with one of the two gone
+	if = {
+		limit = {
+			global_var:te_vietnam_stage ?= 3
+			NOT = { global_var:te_vietnam_end ?= 6 }
+		}
+		te_ls_world_tell = { EVENT = te_ls_world.6 KNOWS = te_ls_knows_of_indochina }
+	}
 	set_global_variable = { name = te_vietnam_stage value = 0 }
 	set_global_variable = { name = te_vietnam_count value = 0 }
 	if = {
@@ -491,6 +499,7 @@ te_vietnam_war_begins = {
 	te_vietnam_tell = { NEWS = 20 }
 	te_vietnam_add_war_entry = yes
 	c:VNM = { trigger_event = { id = te_vietnam.11 popup = yes } }
+	te_ls_world_tell = { EVENT = te_ls_world.5 KNOWS = te_ls_knows_of_indochina }
 	debug_log = "TE_SELF_CHECK OK late_start_vietnam_war [TimeKeeper.GetCurrentDate.GetString]"
 }
 
@@ -717,6 +726,7 @@ te_vietnam_war_month = {
 	else = {
 		te_vietnam_add_war_entry = yes
 		te_vietnam_hills_hold = yes
+		te_vietnam_paris_holds = yes
 		te_vietnam_war_events = yes
 	}
 }
@@ -743,6 +753,41 @@ te_vietnam_hills_hold = {
 				}
 				add_war_war_support = { target = c:VNM value = 10 }
 			}
+		}
+	}
+}
+
+# Any scope, monthly: nor does Paris for the first four years, or six on American money, while it holds the south. In six test games
+# France was driven out after 20 to 29 months without a front that moved, because war support drains by itself, so most of what is
+# due later never came: the arms from abroad, the American bill, the conference. It is only kept near 40, so a France that is
+# beaten in the field still falls to 25 and is asked whether to go on
+te_vietnam_paris_holds = {
+	if = {
+		limit = {
+			exists = c:FRA
+			exists = c:VNM
+			te_vietnam_south_is_french = yes
+			OR = {
+				global_var:te_vietnam_months < 48
+				AND = {
+					global_var:te_vietnam_months < 72
+					c:FRA = { has_modifier = te_vietnam_american_arms }
+				}
+			}
+			NOT = { c:INC ?= { enemy_occupation >= 0.25 } }
+			NOT = { c:DAI ?= { enemy_occupation >= 0.25 } }
+		}
+		every_scope_war = {
+			limit = {
+				is_war_participant = c:FRA
+				is_war_participant = c:VNM
+				has_war_support = {
+					target = c:FRA
+					value <= 40
+				}
+			}
+			add_war_war_support = { target = c:FRA value = 15 }
+			debug_log = "TE_LATE_START Vietnam: Paris holds on month=[GetGlobalVariable('te_vietnam_months').GetValue|0]"
 		}
 	}
 }

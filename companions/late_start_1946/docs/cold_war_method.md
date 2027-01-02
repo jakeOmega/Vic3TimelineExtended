@@ -40,6 +40,7 @@ option reads `te_has_renounced_plays`. China's and Vietnam's wars don't, being o
 | The Italian vote (`.35` to `.39`) | March 1948, Italy independent, voting and not Communist | Italy stops voting before April 18 |
 | Tito and Stalin (`.40` to `.44`) | March 1948 to 1952, Yugoslavia in the Soviet bloc, **both men alive and ruling** | Yugoslavia or the bloc is gone |
 | North Korea's works (`.95`) | August 1946 to July 1947, the north a Soviet subject without a planned economy | sent once |
+| The zones of 1949 (`te_ls_terms.1` to `.5`) | April 1949, the British or French zone still theirs, before America is asked about West Germany | The zone changes hands. West Germany is asked about its industry from November 1949 to 1952, if anybody watches it |
 | Korea (`.45` to `.63`) | April 1948 to 1950, the south an American subject and the north a Soviet one | either Korea is gone, or a subject again |
 | The Soviet bomb (`.64` to `.66`) | **the month after the Soviet program's first device**, on no date at all, if the Americans have one and the two are at peace. The AI may not threaten the program below a nuclear taboo of 50 (`nd_ai_upholds_nonproliferation`), decades away | each answer |
 | Coal and steel (`.67` to `.71`) | May 1950 to 1953, France free and West Germany (or one Germany) in the west | West Germany says no |
@@ -49,11 +50,13 @@ option reads `te_has_renounced_plays`. China's and Vietnam's wars don't, being o
 | West Germany's army (`.84` to `.86`, `.91`) | October 1954 to 1957, West Germany still under the Occupation Statute. Without NATO the choice is an American pact or an unarmed Germany | The statute has ended, or there is one Germany |
 | Austria (`.87`, `.88`, `.94`) | April 1955 or later, or any time from June 1947 while tension is below 25; Austria occupied, and the powers at peace | the treaty; or, without one, Austria is a subject, gone or Communist, is at war with either power, or either power is a subject or gone |
 
-**Asked once more.** Four refusals come back once, two years on, if the same checks still hold: Palestine
-(`te_late_start.5`), the German zones (`.6`), a South Korean state (`te_ecw.45`) and West Germany's sovereignty (`.84`). The second refusal is final, and the option says which of the two it is. `te_late_start_ask_once_more` in
+**Asked once more.** Six refusals come back once, two years on, if the same checks still hold: Palestine
+(`te_late_start.5`), the German zones (`.6`), a South Korean state (`te_ecw.45`), a North Korean one (`te_ecw.49`), NATO
+(`te_late_start.10`) and West Germany's sovereignty (`.84`). The second refusal is final, and the option says which of the two it is. `te_late_start_ask_once_more` in
 `te_late_start_settlements.txt` does it, and the second question ignores the last date in the table above. Two years is a
 choice, as is asking only twice. Austria (`.87`) comes back every two years for as long as Moscow stays, since a final no
-would leave an occupation that nothing could end.
+would leave an occupation that nothing could end. The north and NATO were added on January 1, 2027: in three of twelve test games North
+Korea stayed Moscow's puppet, so no Korean War could come, and America kept out of NATO in four of thirteen.
 
 A country is never told it did something it didn't choose: Britain, Yugoslavia, Albania, Bulgaria, Turkey, Czechoslovakia
 and each member of the program all answer for themselves. A neighbor arms the partisans only while it stays in Moscow's
@@ -63,6 +66,23 @@ Spain is invited only if it has left Franco's laws or is on fair terms with the 
 them and have no event of their own.
 
 ## The figures
+
+**Who hears of it.** Moscow and London are told when the war in Greece begins (`te_ls_told.31`), London and Paris when Berlin is cut
+off (`te_ls_told.32`), since all of them hear how it ends (`.11`, `.27`).
+
+Every other player hears of the largest events too, wherever they play. Jake asked for this on January 1, 2027, after playing a
+China that was never told of Korea's war: better to tell a country that isn't concerned than to leave out one that is. The wars in
+China, Greece, Palestine, Vietnam and Korea, the blockade of Berlin and the rockets on Cuba send an event when they begin and
+another when they end (`te_ls_world.1` to `.11`, and `te_ls_told.30` to `.32` for three of the beginnings). Partitions, new
+countries, risings, pacts, the Soviet bomb and Stalin's death send a notice in the feed (`te_ls_note_world_...`). None of them asks
+or changes anything. AI countries get none, since nobody would read them.
+
+- The helpers are `te_ls_world_tell`, `te_ls_world_note` and `te_ls_world_new_country` in `common/scripted_effects/te_ls_world.txt`.
+- Each names a trigger from `common/scripted_triggers/te_ls_world.txt` that lists who has heard already: whoever decided it, and
+  whoever gets an event or notice of their own. A new notice to one country has to be added there. `test_late_start_event_sets.py`
+  checks this.
+- What is secret stays secret. If Washington offers Moscow a quiet trade over Cuba, the world hears neither of the crisis nor of its end.
+- A war in Vietnam that is overtaken by something else, and one in Palestine that ends without a result, send no news of their end.
 
 **Greece.** The government's hold starts at 50 and moves each month by -1, +1.5 for Britain, +4 for America (+6 after a
 year), +1 if Greece pays alone, -1.5 for Yugoslav arms and -0.5 each for Albanian and Bulgarian, and +2 when none of the
@@ -142,8 +162,19 @@ about two times in three, more often with the bomb and a Communist China next do
 Americans signed a pact with the south. So war comes in most games, and not always in 1950. It is a real war on the map:
 
 - The north opens a play that becomes a war the next day, as China's chain does, with one goal on each side: all of Korea.
+- Moscow, Britain, Japan and both Chinas are told the next day that it has begun (`te_ls_told.30`), and all of them how it ends
+  (`.60`), with France and Turkey if they were asked for a brigade.
 - The United States is asked three days in, Moscow, Britain, France and Turkey once the Americans fight, and a Communist
   China on the Yalu after four months or once the north has lost 30% of its land. Each may join, send help or stay out.
+- A China on the Yalu that isn't Communist is asked after three months, or once the north has lost 30% of its land or the south 50%,
+  with the Americans in or not (`.96`). Jake asked for this on January 1, 2027, and for a way to side with the north too: a China can
+  quarrel with Washington without being Communist, as Beijing did with Moscow. So the north's side opens on relations and ties, not laws
+  (`te_ecw_china_may_help_north`): relations below -20 with the United States or the south, a rivalry with either, relations of 50 or more
+  with the north or Moscow while those with Washington are below 50, Moscow's bloc, or a defensive pact with Moscow or Pyongyang.
+  The AI takes it only on the strongest of these (`te_ecw_china_is_against_the_south`): Moscow's bloc, such a pact, a rivalry with the
+  United States, or relations with it below -50. Then it arms the north 10, fights for it 6 (12 once half of it is lost) and stays out 12.
+  Otherwise it stays out 12, fights for the south 5 (10 once half of it is lost) or asks for an armistice 4. Chiang offered the Americans
+  [33,000 men for Korea](https://www.taipeitimes.com/News/editorials/archives/2010/06/30/2003476734) in June 1950, and they declined.
 - After a year, or six months if a side has lost 35% of its land, somebody is offered an armistice, and again every 200
   days. A player can offer one from the entry after six months. Each side keeps the states that it holds.
 - Whoever wins takes in the other and becomes Korea (`KOR`). A player of the loser carries on as Korea.
@@ -199,7 +230,7 @@ size is a judgment.
 
 ## Three crowns
 
-`te_crown46.1` to `.33` (events, effects, triggers, modifiers and on-action in files of that name). Each is sent in its own month of 1946 and
+`te_crown46.1` to `.42` (events, effects, triggers, modifiers and on-action in files of that name). Each is sent in its own month of 1946 and
 only while the country is still a monarchy and not Communist.
 
 | Country | What happened | What the game does |
@@ -210,7 +241,7 @@ only while the country is still a monarchy and not Communist.
 
 - **Waiting in Greece** is the promise of November 1945, when London and the government of Sofoulis put the vote off to 1948. The question
   comes once more in March 1948, with no third way out. Paul comes home if George II has died by then.
-- **The war in Greece** reads two answers, the fair vote and the open prisons: the government's hold rises by 0.5 more a month
+- **The war in Greece** reads two answers, the fair vote and the open prisons: the government's hold rises by 0.5 more a month for each
   (`te_ecw_front_change`). The real course changes nothing, so the war still ends near its date.
 - **Hungary can have a king** (Jake, January 1, 2027; `.40` to `.42`): from July 1946, while it is a kingdom at peace, not Communist, nobody's
   subject and outside Moscow's camp, and again five years after a refusal, up to 1966. Otto comes in two months with his brother Robert as
@@ -218,6 +249,9 @@ only while the country is still a monarchy and not Communist.
   game names, costs the Church's approval and some legitimacy. The AI leaves the throne empty 14 times in 19.
 - **The ruler of Hungary is called Prime Minister until `te_crown46_has_king` is set**, by either king or by any month as a republic, so that
   a monarchy brought back by law has a king too.
+- **George II dies on April 1, 1947** (`.23`), if he reigns with Paul as his heir, as George VI does in 1952. If he never came home he dies
+  unseen that month, so a vote in 1948 brings Paul. The date is his own: `lives_on` only keeps people from dying earlier, and in the test
+  game of January 1, 2027 he still reigned in 1955. The funeral's 0.06% of a year's output is a guess.
 - **Changing the ruler takes three days.** The law goes first, the game picks a head of government of its own, and `te_crown46.30` seats ours and sends
   the king abroad when he no longer rules.
 
@@ -342,3 +376,31 @@ hold it now:
   (`te_ls_germany.1`). In the Moscow Declaration of November 1, 1943 the three Allies called the union of 1938 null and
   void; France's committee joined on November 16. The State Treaty of May 15, 1955 forbade another union (article 4). If
   any of them wants Austria free, Germany answers (`te_ls_germany.2`): let it go, keep it as a protectorate, or refuse.
+
+### What the two allies want
+
+Since December 30, 2026 Britain and France hear what America decided about their zones. Now they are asked first (`te_ls_terms_events.txt`).
+In April 1949 each is asked what it wants for its zone, and America's question of May (`te_late_start.6`) waits for both answers, up to 100 days.
+
+| Who | Answers, with the AI's weights | What it costs |
+|---|---|---|
+| France (`.1`) | the zone for an authority over the Ruhr (40), for nothing (6), or not at all (1) | the authority: 15 relations with West Germany. Nothing asked: the army and the petite bourgeoisie. Kept: 30 relations with America, 15 with Britain, and two years of paying for it |
+| Britain (`.2`) | the zone with the list of plants cut short (40), after the plants are taken (6), or not at all (1) | cut short: the industrialists. The plants: 25 relations with West Germany. Kept: as France |
+| America (`te_late_start.6`) | West Germany on those terms (20), or on none (2), beside the two answers it had | on none: 25 relations with each ally that set any |
+| West Germany (`.5`, November 22, 1949) | sign on the Petersberg (20) or refuse (3) | sign: legitimacy and the unions. Refuse: the controls stay, and relations with both |
+
+- **The terms are requests.** America may turn them down, and the zone joins all the same. Only keeping the zone holds it back.
+- **A zone kept out** leaves a smaller West Germany, or none if both are kept. Its holder is asked once more after two years (`.3`; 20 to 1 for letting go),
+  and the zone then joins at once. While one is kept nobody can agree on one neutral Germany, since that took all four powers.
+- **The Ruhr authority** ends with the coal and steel pool, as it did in 1952. If France takes the firmer hold of `te_ecw.67` instead, that replaces it.
+- With the AI on both sides the zones all join in 96 games of 100, and the authority stands in about 76 (the weights above; America's other answers left out).
+
+Left out: the Saar, which France joined to its economy; the High Commission; the Military Security Board. The size of every modifier is a guess.
+
+Sources, read on January 1, 2027: the ministers' agreements of April 8, 1949
+([FRUS 1949, III, 66](https://history.state.gov/historicaldocuments/frus1949v03/d66)), which confirm the accords on the plants and the Ruhr Authority;
+Wikipedia on the [London Six-Power Conference](https://en.wikipedia.org/wiki/London_6-Power_Conference) (France's conditions), the
+[International Authority for the Ruhr](https://en.wikipedia.org/wiki/International_Authority_for_the_Ruhr), the
+[Petersberg Agreement](https://en.wikipedia.org/wiki/Petersberg_Agreement) (three votes of fifteen, "Chancellor of the Allies") and the
+[plans for German industry](https://en.wikipedia.org/wiki/Allied_plans_for_German_industry_after_World_War_II) (706 plants by 1950). The
+people in the flavor texts are invented.

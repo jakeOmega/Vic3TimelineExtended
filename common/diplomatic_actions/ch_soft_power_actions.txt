@@ -121,6 +121,7 @@ ch_cultural_institute_action = {
 
 		will_propose = {
 			has_variable = ch_soft_power
+			ch_ai_saves_for_accord = no
 			var:ch_soft_power >= {
 				value = ch_soft_power_cap
 				multiply = 0.6
@@ -220,6 +221,7 @@ ch_charm_offensive_action = {
 
 		will_propose = {
 			has_variable = ch_soft_power
+			ch_ai_saves_for_accord = no
 			var:ch_soft_power >= {
 				value = ch_soft_power_cap
 				multiply = 0.6
@@ -294,6 +296,7 @@ ch_champion_movement_action = {
 
 		will_propose = {
 			has_variable = ch_soft_power
+			ch_ai_saves_for_accord = no
 			var:ch_soft_power >= {
 				value = ch_soft_power_cap
 				multiply = 0.6
@@ -367,6 +370,7 @@ ch_scholarships_action = {
 
 		will_propose = {
 			has_variable = ch_soft_power
+			ch_ai_saves_for_accord = no
 			var:ch_soft_power >= {
 				value = ch_soft_power_cap
 				multiply = 0.6
@@ -448,6 +452,7 @@ ch_court_bloc_member_action = {
 
 		will_propose = {
 			has_variable = ch_soft_power
+			ch_ai_saves_for_accord = no
 			var:ch_soft_power >= {
 				value = ch_soft_power_cap
 				multiply = 0.6
@@ -510,6 +515,7 @@ ch_institute_cover_action = {
 
 		will_propose = {
 			has_variable = ch_soft_power
+			ch_ai_saves_for_accord = no
 			var:ch_soft_power >= {
 				value = ch_soft_power_cap
 				multiply = 0.6
@@ -597,6 +603,7 @@ ch_offer_mediation_action = {
 
 		will_propose = {
 			has_variable = ch_soft_power
+			ch_ai_saves_for_accord = no
 			var:ch_soft_power >= {
 				value = ch_soft_power_cap
 				multiply = 0.6

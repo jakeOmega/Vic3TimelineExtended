@@ -626,7 +626,7 @@ Few sites: the mod's player-facing conditions are mostly variables and `custom_t
 
 1. **Forming the United Nations of Earth** (`common/country_formation/te_formable_countries.txt:154`, `:164`): `une_formation_supermajority` (`formable_gating_triggers.txt:272-282`, at most one great power outside the bloc), `une_formation_bloc_aligned`, `une_formation_no_internal_rivalry` and the bloc-unanimity branch of `une_formation_world_order`. Listing the great powers that fail tells the player whom to bring in. The best case.
 2. **Turtle Island** (`te_vanilla_turtle_island.txt:82-85`, five homeland states): vanilla's condition; take whatever 1.15's vanilla entry does.
-3. **The seven covert diplomatic actions** (`covert_operations.txt`, via `covert_ops_type_below_cap`), wrapped in `custom_tooltip`, so C10 decides.
+3. **The seven covert diplomatic actions** (`covert_operations.txt`, via `covert_ops_type_below_cap`), wrapped in `custom_tooltip`, so C10 decides. **Done without `list_scopes`**: the line's loc draws a scripted GUI that lists the countries (`covert_op_type_running_sgui`).
 4. **The Imperial Federation decisions** (`extra_decisions.txt:140`, `:206`) test `colonial_state_count >= 4`, a script value. Rewritten as `any_scope_state = { is_overseas_colonial_state = yes count >= 4 }`, the tooltip could name the colonies.
 
 New content with "all of these" conditions should use it from the start.

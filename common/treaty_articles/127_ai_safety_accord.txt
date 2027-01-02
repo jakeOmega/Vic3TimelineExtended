@@ -4,7 +4,8 @@
 # their AI systems under control (docs/systems/mod_systems/frontier_ai.md).
 #
 # No modifier: each side's monthly count reads the article
-# (te_fai_has_accord), once however many accords the country holds. It
+# (te_fai_has_accord), once however many accords the country holds, and only
+# while a partner is at least half as capable (te_fai_accord_counts_for). It
 # ends in war and when the system's switch is off.
 # =================================================================
 te_fai_safety_accord = {
@@ -140,14 +141,20 @@ te_fai_safety_accord = {
 				}
 			}
 			if = {
-				limit = { te_fai_gap >= 10 }
+				limit = {
+					te_fai_gap >= 10
+					scope:te_treaty_partner = { te_fai_accord_counts_for = { SELF = ROOT } }
+				}
 				add = {
 					desc = "te_fai_ai_accord_gap"
 					value = te_fai_accord_ai_gap
 				}
 			}
 			if = {
-				limit = { te_fai_alarm_value > 0 }
+				limit = {
+					te_fai_alarm_value > 0
+					scope:te_treaty_partner = { te_fai_accord_counts_for = { SELF = ROOT } }
+				}
 				add = {
 					desc = "te_fai_ai_accord_alarm"
 					value = te_fai_accord_ai_alarm

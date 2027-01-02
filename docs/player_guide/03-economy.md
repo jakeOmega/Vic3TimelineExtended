@@ -523,6 +523,12 @@ Railways and ports add infrastructure for every level, whether or not the
 level is staffed. The AI doesn't subsidize either: a state that needs more of
 them has expensive Transportation, and they pay their way there.
 
+Interventionism and Command Economy make the government subsidize every airport
+and highway. In default the requirement lapses, and it returns once you are out
+with debt under half your credit limit; you can switch off those still
+subsidized yourself. An AI country in default drops all its other subsidies too,
+except for its Grid Transfer Stations.
+
 Because Transportation can't be imported from another state, a state that buys
 a lot of it needs railways or highways of its own. The largest buyer is
 construction: a state with a large Construction Sector needs railways beside
@@ -1081,7 +1087,7 @@ it.
 
 The bureaucracy a grant takes grows with your country, as an institution's
 does. An institution level costs 1 bureaucracy for each 100,000 people in your
-incorporated states, at least 10, and a grant takes its share of that. A
+incorporated states, at least 1, and a grant takes its share of that. A
 larger actor takes more, up to double, and a smaller one as little as half: a
 firm by its share of your buildings, an organization by its movement's
 support. The popup gives the figure for the actor you are looking at.
@@ -1148,8 +1154,9 @@ price of imposing it.
 
 An AI government never lets an actor's privileges weigh more than 3 in all, less
 for a large actor (3 divided by its size), so none of its actors reaches 50%
-Entitlement. It never revokes a privilege by choice, and makes one grant a
-quarter: up to two National Champions, its largest Favored firms with a cartel
+Entitlement. It makes one grant a quarter, only where its free authority covers
+the upkeep with 50 to spare, and revokes one only when its authority has stood
+below zero for about half a year, its newest first. Its order is up to two National Champions, its largest Favored firms with a cartel
 and no charter; failing that, a council seat for a Favored firm whose group
 governs, a contract for a Favored arms or shipbuilding firm while at war or
 under Ministry of War, or patronage for a Favored, Militant organization whose
@@ -1420,7 +1427,7 @@ of the last.
 |---|---|---|
 | A monopoly charter | A firm with a cartel, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, which it keeps if the firm later moves to another type; its cartel is legal and no longer ends when its Market Power falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years. If its cartel has ended by then, or a law now bans cartels or forbids monopolies, nothing is granted or paid |
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a proven cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
-| A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections; a law only once it would probably pass (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law in force within five years |
+| A law or a tariff | A firm whose goal scores 50 or more, with 30 Connections; a law only once it would probably pass (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law in force within five years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
 | Investment rights | A firm seeking Cheaper Inputs or Dominance whose best site abroad has no legal basis (see [Concessions abroad](#concessions-abroad)) | A pledge to hold a legal basis in that host within three years: kept, the firm's Connections rise 10 and it opens its concession at once if it has the Funds; broken, it counts as a refusal; it lapses if the state changes hands. A journal entry tracks it. An AI government takes it up only where it can sign Investment Rights with the host itself, or with the overlord that grants a puppet's rights, which it then does: never with a player's country |
 | Protection abroad | A firm seeking Security of Its Assets Abroad whose concession reaches Trouble 60 or faces expulsion (see [Pulled abroad](#pulled-abroad)) | Your Involvement in the region rises, and you pledge the firm a Corporate Concessions treaty from the host within five years, or on a frontier stake a claim to the land and take colonization rights over its people |
@@ -1445,8 +1452,8 @@ Moving against a firm costs approval with its executive's interest group, up to
 an Inquiry or an audit costs half. Censorship makes both 15% smaller, Outlawed
 Dissent 25%, and leading a Rule of Experts bloc up to 15%. A firm with Standing
 under 30 is unpopular enough that moving against it costs no approval and wins
-loyalists in its seat. So it pays to act while a firm's Standing is low, or
-after an exposure has cut it.
+loyalists in its seat, at most once in 12 months for each firm. So it pays to
+act while a firm's Standing is low, or after an exposure has cut it.
 
 #### Domestic investigation
 
@@ -1554,7 +1561,8 @@ ledger line of each answer gives the reason in parentheses.
 
 They also sue, levy, audit or inquire into a firm at Market Power 40 or more
 while its good sells well above its base price, a Favored one only when its good
-sells far higher, and never with the levy. They press their suits as hard as
+sells far higher, and never with the levy. A firm in a cartel they act on at
+half those prices. They press their suits as hard as
 their free authority allows, and not at all where the courts cannot be swayed or
 the case is already sure. With the game rule on, a known cartel can also bring
 Too Large to Break, the petition for National Champion Exemption, in good times
@@ -1844,7 +1852,7 @@ the firm.
 
 ### Petitions for a law or a tariff
 
-A firm whose goal scores 70 or more and that holds 40 Connections may petition
+A firm whose goal scores 50 or more and that holds 30 Connections may petition
 you for what would serve that goal:
 
 | Goal | It asks for |
@@ -2051,7 +2059,8 @@ militancy](07-social-movements.md#organizations-and-militancy)).
 A firm whose goal is Survival retrenches: it stops paying for what it can live
 without, in a fixed order, one a quarter: its press, its foundations, its
 laboratories (the weakest of a kind first), its weakest concession. Each decays while unpaid, the ledger says so, and its page shows
-how far it has cut. It founds nothing new meanwhile. Once Survival is no longer
+how far it has cut. It founds nothing new meanwhile but an offshore subsidiary,
+which it never cuts. Once Survival is no longer
 its goal it pays again, and buys strength for what is left.
 
 A failing firm that matters (5% of your building levels, or Favored) and has
@@ -2716,6 +2725,7 @@ An owner is likely to refuse when the bar is below 50. Then you decide:
 
 A takeover covers everything that country owns in yours. It ends the treaty that
 gave its investors rights, with 5 more infamy unless the owner agreed to sell.
+Within the treaty's binding period you also pay the penalties for breaking it.
 The decree waits while you are at war or either of you is in a diplomatic play,
 for two years at most. Laissez-Faire bars any takeover. Most other market laws
 forbid taking property for less than the full value. You can do it anyway, for up
@@ -2737,8 +2747,10 @@ charge you more.
 The base game's Nationalize button still works once an owner has no investment
 rights, and charges the same construction price for property owned from outside
 your power bloc, without the interest. Taking several of its levels without
-compensation brings the same claim. You can give the next notice five years
-after a takeover, once the claim is closed and the compensation is paid.
+compensation brings the same claim, or 5 to 15 infamy and wary lenders while an
+earlier claim is open or its compensation unpaid. You can give the next notice
+five years after a takeover, once the claim is closed and the compensation is
+paid. No compensation is due while you are at war with the country it goes to.
 
 ## Tariffs for all goods at once
 
@@ -3010,7 +3022,8 @@ An AI reserve runs grain, chemicals and conductive metals on Stabilize Prices
 with the Conservative preset: it buys below −20% and releases above +30%. Its
 ammunition, oil, small arms, artillery, aeroplanes and tanks go on Stockpile
 with the Stockpile preset while its treasury allows: it must not be borrowing or
-in default, and it needs a quarter of its gold reserve limit in hand to start.
+in default, and to start it needs a weekly surplus and a tenth of its gold
+reserve limit in hand.
 It then buys them at about base price in peacetime and sells into a war's price
 spike. Once it borrows, those goods go back to Stabilize Prices on Conservative.
 The AI reviews this every week. It follows the same rules, limits and costs as

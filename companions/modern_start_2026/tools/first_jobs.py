@@ -3,7 +3,7 @@ how the game hires on the first day: docs/first_jobs.md.
 
     first_jobs.py                  write the pop files again from their own groups and data/jobs.csv
     first_jobs.py --check          say which pop file is out of date
-    first_jobs.py --measure SAVE   write data/jobs.csv from a plain-text save of January 2
+    first_jobs.py --measure SAVE   write data/jobs.csv from a plain-text save of January 2 or February 1
 
 build_economy.py writes its pop files through share_out() too.
 """

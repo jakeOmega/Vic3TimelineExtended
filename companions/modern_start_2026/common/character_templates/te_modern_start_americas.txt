@@ -81,7 +81,7 @@ te_modern_start_BAH_dame_cynthia_pratt = {
 	interest_group = ig_landowners
 	ideology = ideology_moderate
 	home_region = STATE_BAHAMAS
-	traits = { experienced_political_operator }
+	traits = { expert_political_operator }
 }
 te_modern_start_BAH_philip_davis = {
 	first_name = te_modern_start_philip
@@ -94,7 +94,7 @@ te_modern_start_BAH_philip_davis = {
 	interest_group = ig_intelligentsia
 	ideology = ideology_liberal_leader
 	home_region = STATE_BAHAMAS
-	traits = { experienced_political_operator }
+	traits = { expert_political_operator }
 }
 te_modern_start_BAH_floyd_moxey = {
 	first_name = te_modern_start_floyd
@@ -109,8 +109,8 @@ te_modern_start_BAH_floyd_moxey = {
 	interest_group = ig_armed_forces
 	ideology = ideology_moderate
 }
-te_modern_start_BLZ_froyla_tzalam = {
-	first_name = te_modern_start_froyla
+te_modern_start_BLZ_dame_froyla_tzalam = {
+	first_name = te_modern_start_dame_froyla
 	last_name = te_modern_start_tzalam
 	historical = yes
 	birth_date = 1971.7.27
@@ -160,7 +160,7 @@ te_modern_start_BOL_rodrigo_paz = {
 	religion = rel:catholic
 	interest_group = ig_industrialists
 	ideology = ideology_market_liberal
-	traits = { basic_political_operator }
+	traits = { experienced_political_operator }
 }
 te_modern_start_BOL_victor_hugo_balderrama_quezada = {
 	first_name = te_modern_start_victor_hugo
@@ -408,7 +408,7 @@ te_modern_start_DMA_roosevelt_skerrit = {
 	interest_group = ig_trade_unions
 	ideology = ideology_reformer
 	home_region = STATE_WEST_INDIES
-	traits = { experienced_political_operator experienced_diplomat }
+	traits = { expert_political_operator experienced_diplomat }
 }
 te_modern_start_DMA_sylvanie_burton = {
 	first_name = te_modern_start_sylvanie
@@ -572,7 +572,7 @@ te_modern_start_GUY_irfaan_ali = {
 	interest_group = ig_trade_unions
 	ideology = ideology_reformer
 	home_region = STATE_GUAYANA
-	traits = { basic_political_operator master_bureaucrat }
+	traits = { experienced_political_operator master_bureaucrat }
 }
 te_modern_start_GUY_mark_phillips = {
 	first_name = te_modern_start_mark
@@ -707,7 +707,7 @@ te_modern_start_KNA_dame_marcella_liburd = {
 	interest_group = ig_landowners
 	ideology = ideology_moderate
 	home_region = STATE_WEST_INDIES
-	traits = { basic_political_operator }
+	traits = { experienced_political_operator }
 }
 te_modern_start_KNA_terrance_drew = {
 	first_name = te_modern_start_terrance
@@ -722,8 +722,8 @@ te_modern_start_KNA_terrance_drew = {
 	home_region = STATE_WEST_INDIES
 	traits = { basic_political_operator }
 }
-te_modern_start_LCA_errol_charles = {
-	first_name = te_modern_start_errol
+te_modern_start_LCA_sir_errol_charles = {
+	first_name = te_modern_start_sir_errol
 	last_name = te_modern_start_charles
 	historical = yes
 	birth_date = 1941.12.10
@@ -747,7 +747,7 @@ te_modern_start_LCA_philip_j_pierre = {
 	interest_group = ig_trade_unions
 	ideology = ideology_reformer
 	home_region = STATE_WEST_INDIES
-	traits = { basic_political_operator master_bureaucrat }
+	traits = { expert_political_operator master_bureaucrat }
 }
 te_modern_start_MEX_claudia_sheinbaum = {
 	first_name = te_modern_start_claudia
@@ -762,7 +762,7 @@ te_modern_start_MEX_claudia_sheinbaum = {
 	interest_group = ig_trade_unions
 	ideology = ideology_reformer
 	home_region = STATE_MEXICO
-	traits = { experienced_political_operator engineer }
+	traits = { expert_political_operator engineer }
 }
 te_modern_start_MEX_ricardo_trevilla_trejo = {
 	first_name = te_modern_start_ricardo
@@ -913,7 +913,7 @@ te_modern_start_SRN_jennifer_geerlings_simons = {
 	interest_group = ig_trade_unions
 	ideology = ideology_reformer
 	home_region = STATE_GUAYANA
-	traits = { experienced_political_operator }
+	traits = { expert_political_operator }
 }
 te_modern_start_SRN_werner_kioe_a_sen = {
 	first_name = te_modern_start_werner
@@ -941,7 +941,7 @@ te_modern_start_TTO_kamla_persad_bissessar = {
 	interest_group = ig_trade_unions
 	ideology = ideology_reformer
 	home_region = STATE_WEST_INDIES
-	traits = { experienced_political_operator }
+	traits = { expert_political_operator }
 }
 te_modern_start_TTO_christine_kangaloo = {
 	first_name = te_modern_start_christine
@@ -1052,7 +1052,7 @@ te_modern_start_VCT_godwin_friday = {
 	interest_group = ig_industrialists
 	ideology = ideology_market_liberal
 	home_region = STATE_WEST_INDIES
-	traits = { basic_political_operator }
+	traits = { experienced_political_operator }
 }
 te_modern_start_VNZ_nicolas_maduro = {
 	first_name = te_modern_start_nicolas

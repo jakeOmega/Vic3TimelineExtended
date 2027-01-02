@@ -213,11 +213,16 @@ ch_we_cup_sets = {
 	}
 }
 
-# All of them: what the Seat of Government buys (te_seat_event_refresh).
+# All of them: what the Seat of Government buys (te_seat_event_refresh). None
+# while the rule is off: nothing moves the build on then, so nothing would end it.
 ch_we_sets_now = {
-	value = ch_we_fair_sets
-	add = ch_we_games_sets
-	add = ch_we_cup_sets
+	value = 0
+	if = {
+		limit = { te_cultural_hegemony_on = yes }
+		add = ch_we_fair_sets
+		add = ch_we_games_sets
+		add = ch_we_cup_sets
+	}
 }
 
 ch_we_incident_cost = {

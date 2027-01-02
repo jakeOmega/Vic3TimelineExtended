@@ -8,6 +8,11 @@
 # at its founding for that to be a win.
 te_io_lg_close_at = 90
 te_io_lg_close_from = 60
+# Abolition starts ahead: slavery is banned over some 65% of the world in 1836.
+te_io_lg_close_at_8 = 95
+te_io_lg_close_from_8 = 80
+# The points a country needs to stand for free enterprise, of six (te_io_fe_points).
+te_io_fe_need = 3
 
 # ---- the league ----------------------------------------------------------------
 # What it gives its members: its rules' strength, less with few of them. Scope: organization.
@@ -44,6 +49,57 @@ te_io_lg_push = {
 	round = yes
 	divide = 10
 	min = 0.1
+}
+# The two shares for its cause. Scope: organization.
+te_io_lg_at = {
+	value = te_io_lg_close_at
+	if = {
+		limit = { var:te_io_lg ?= 8 }
+		value = te_io_lg_close_at_8
+	}
+}
+te_io_lg_from = {
+	value = te_io_lg_close_from
+	if = {
+		limit = { var:te_io_lg ?= 8 }
+		value = te_io_lg_close_from_8
+	}
+}
+# How far a country's laws go for free enterprise, none for one that is socialist (te_io_lg_holds_6). Scope: country.
+te_io_fe_points = {
+	value = 0
+	if = {
+		limit = { te_io_lg_holds_6 = no }
+		if = {
+			limit = { has_law_or_variant = law_type:law_laissez_faire }
+			add = 2
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_interventionism }
+			add = 1
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_free_trade }
+			add = 1
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_commercialized_agriculture }
+			add = 1
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_freedom_of_contract
+					has_law_or_variant = law_type:law_trust_busting
+				}
+			}
+			add = 1
+		}
+		if = {
+			limit = { has_law_or_variant = law_type:law_private_health_insurance }
+			add = 1
+		}
+	}
 }
 # The people and the economies, in thousands, of the countries that have its law, and of all it speaks to.
 # Scope: organization, saved as te_io_o.
@@ -106,7 +162,10 @@ te_io_lg_wealth_all = {
 te_io_lg_tide = {
 	value = 0
 	if = {
-		limit = { has_variable = te_io_lg_w }
+		limit = {
+			has_variable = te_io_lg_w
+			te_io_is_peace = no
+		}
 		value = var:te_io_lg_w
 		divide = 5
 		floor = yes
@@ -200,6 +259,26 @@ te_io_lg_first = {
 		limit = { te_io_lg_holds_4 = yes }
 		value = 4
 	}
+	else_if = {
+		limit = { te_io_lg_holds_6 = yes }
+		value = 6
+	}
+	else_if = {
+		limit = { te_io_lg_holds_7 = yes }
+		value = 7
+	}
+	else_if = {
+		limit = { te_io_lg_holds_8 = yes }
+		value = 8
+	}
+	else_if = {
+		limit = { te_io_lg_holds_9 = yes }
+		value = 9
+	}
+	else_if = {
+		limit = { te_io_lg_holds_10 = yes }
+		value = 10
+	}
 }
 
 # ---- why a country wants in ------------------------------------------------------
@@ -213,6 +292,10 @@ te_io_lg_view = {
 	if = {
 		limit = { te_io_lg_disliked = yes }
 		add = -30
+	}
+	if = {
+		limit = { scope:te_io_o = { te_io_is_peace = yes } }
+		add = te_io_pm_view
 	}
 }
 # What Rome thinks of its government, for a league of Catholic states: a tenth of its Standing over or under 50, doubled.
@@ -239,12 +322,28 @@ te_io_mult_lg1 = { value = var:te_io_v_lg1 }
 te_io_mult_lg2 = { value = var:te_io_v_lg2 }
 te_io_mult_lg3 = { value = var:te_io_v_lg3 }
 te_io_mult_lg4 = { value = var:te_io_v_lg4 }
+te_io_mult_lg6 = { value = var:te_io_v_lg6 }
+te_io_mult_lg7 = { value = var:te_io_v_lg7 }
+te_io_mult_lg8 = { value = var:te_io_v_lg8 }
+te_io_mult_lg9 = { value = var:te_io_v_lg9 }
+te_io_mult_lg10 = { value = var:te_io_v_lg10 }
 te_io_mult_xlg1 = { value = var:te_io_v_xlg1 }
 te_io_mult_xlg2 = { value = var:te_io_v_xlg2 }
 te_io_mult_xlg3 = { value = var:te_io_v_xlg3 }
 te_io_mult_xlg4 = { value = var:te_io_v_xlg4 }
+te_io_mult_xlg6 = { value = var:te_io_v_xlg6 }
+te_io_mult_xlg7 = { value = var:te_io_v_xlg7 }
+te_io_mult_xlg8 = { value = var:te_io_v_xlg8 }
+te_io_mult_xlg9 = { value = var:te_io_v_xlg9 }
+te_io_mult_xlg10 = { value = var:te_io_v_xlg10 }
+te_io_mult_lgl = { value = var:te_io_v_lgl }
 te_io_mult_lgc = { value = var:te_io_v_lgc }
 te_io_mult_t1 = { value = var:te_io_v_t1 }
 te_io_mult_t2 = { value = var:te_io_v_t2 }
 te_io_mult_t3 = { value = var:te_io_v_t3 }
 te_io_mult_t4 = { value = var:te_io_v_t4 }
+te_io_mult_t6 = { value = var:te_io_v_t6 }
+te_io_mult_t7 = { value = var:te_io_v_t7 }
+te_io_mult_t8 = { value = var:te_io_v_t8 }
+te_io_mult_t9 = { value = var:te_io_v_t9 }
+te_io_mult_t10 = { value = var:te_io_v_t10 }

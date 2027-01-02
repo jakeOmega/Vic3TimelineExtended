@@ -15,7 +15,7 @@ What is in it:
   ratings, by one rule for every country ([docs/governments_method.md](docs/governments_method.md)), with technology by income.
   The game's "unrecognized" type goes to eleven governments that few others recognize or that fight for the capital; every other
   country is recognized.
-- **Research under way:** `data/research.csv`, 25 head starts of eleven countries on technologies they lead in, such as AI Agents
+- **Research under way:** `data/research.csv`, 30 head starts of twelve countries, most on technologies they lead in, such as AI Agents
   for the United States ([docs/research_method.md](docs/research_method.md)).
 - **Leaders:** `data/leaders/`, the 369 people who were head of state, head of government or heir that day, by one written rule
   ([docs/leaders_method.md](docs/leaders_method.md)). No event says or does anything in their name.
@@ -29,6 +29,8 @@ What is in it:
   ([docs/leanings_method.md](docs/leanings_method.md)).
 - **Whose towns keep their clergy:** `data/religious_practice.csv`, from how many people worship every week, written by
   `tools/build_town_faith.py` ([docs/town_faith_method.md](docs/town_faith_method.md)).
+- **Workforce:** one worker stands for about 1.6 people at work, so the jobs planned for the opening stay enough
+  ([docs/workforce_method.md](docs/workforce_method.md)).
 - Who gets the first jobs as the game starts, and why some minorities open without work: [docs/first_jobs.md](docs/first_jobs.md).
 - **What the American states' people have learned:** `data/graduates.csv`, from how many have a degree, written by `tools/build_graduates.py`
   ([docs/graduates_method.md](docs/graduates_method.md)).
@@ -39,7 +41,11 @@ What is in it:
 - **Buildings:** `data/economy/`, from those people and the IMF's incomes. Oil, gold and other minerals are those of 2025
   ([docs/resources_method.md](docs/resources_method.md)). What each country makes, from power to phones, is in
   `data/industry.csv` ([docs/industry_method.md](docs/industry_method.md)), for placing them
-  ([docs/economy_method.md](docs/economy_method.md)).
+  ([docs/economy_method.md](docs/economy_method.md)). Why China makes half its real part of the world's electricity:
+  [docs/china_electricity.md](docs/china_electricity.md).
+- Why many countries' GDP falls while the world's grows: [docs/growth_by_country.md](docs/growth_by_country.md),
+  and why output jumps in December 2027: [docs/company_prosperity.md](docs/company_prosperity.md).
+- What drives growth from 2027 to 2031, and why so many people are out of work by then: [docs/long_run_growth.md](docs/long_run_growth.md).
 - **Landmarks:** the 74 monuments and wonders that stood that day, from the Eiffel Tower to CERN, with the main mod's Grand Monuments
   and what museums abroad hold (`data/landmarks/`, written by `tools/build_landmarks.py`, which runs at any time
   without game files; [docs/landmarks_method.md](docs/landmarks_method.md)).
@@ -48,7 +54,12 @@ What is in it:
 - **Government services:** health, pensions, police, ministries and the rest, from published figures
   ([docs/services_method.md](docs/services_method.md)).
 - **Companies:** 85 in `data/companies.csv`, handed their buildings by `build_economy.py` ([docs/companies_method.md](docs/companies_method.md)).
-- **Armies and navies:** `data/forces/`, 168 countries with an army and about 45 with a navy, from published counts
+- **Company flagships:** the 60 that stand, such as Apple Park and TSMC's Fab 18 (`data/flagships.csv`, written by
+  `tools/build_flagships.py`; run it after `build_economy.py`; [docs/flagships_method.md](docs/flagships_method.md)).
+- **Old companies:** 62 large ones, such as Google and Toyota, give their country the bonus of a prosperous company from the first day, until
+  their own prosperity reaches 100 (`data/old_firms.csv`, written by `tools/build_old_firms.py`, counted by `build_economy.py`;
+  [docs/old_firms_method.md](docs/old_firms_method.md)).
+- **Armies and navies:** `data/forces/`, 168 countries with an army and 54 with a navy, from published counts
   ([docs/forces_method.md](docs/forces_method.md)). The armies fighting in Ukraine and Sudan start at the front. Each navy
   opens with the supply ships to put to sea (`data/supply_ships.csv`).
 - **Air forces:** 131 wings in 44 countries, one for each 100 combat aircraft (`data/air_forces.csv`), Military Bases for
@@ -61,16 +72,19 @@ What is in it:
 - **EU and NATO:** a union by treaty of 27 (the main mod's Diplomatic Framework) led by Germany, with a shared market and no new members before 2028.
   Leverage and the European Treaties modifier still hold it for 20 years, until a test game shows it can do without,
   whose euro members adopt the shared currency on the first day, and a
-  defense treaty between the United States and each NATO ally, Japan, South Korea, Australia and the Philippines.
+  defense treaty between the United States and each NATO ally, Japan, South Korea, Australia, the Philippines and Thailand.
 - **Wars:** Russia and Ukraine, and Sudan's two governments, are at war as the campaign opens.
 - **UN, climate, space and expectations:** the UN with its members, permanent five and conventions, 1.4 °C of warming, who did what
   in space, no collapse of today's overseas territories, and people who expect the living standards they have. Defense treaties
   outside NATO, Russia's alliance among them ([docs/systems_method.md](docs/systems_method.md)).
-- **Organizations:** NATO, the CSTO, ASEAN and the African Union in the main mod's International Organizations, which this start
+- **Organizations:** NATO, the CSTO, ASEAN, the African Union, ANZUS, Five Eyes, the Gulf Cooperation Council, Mercosur, RCEP, the
+  Red Cross, the European Space Agency and ITER in the main mod's International Organizations, which this start
   switches on whatever the game rule says ([docs/organizations_method.md](docs/organizations_method.md)).
 - **Disputes in motion** as events: Venezuela's claim on Guyana, the Nile dam, the treaty of Armenia and Azerbaijan,
   southern Yemen, the return to the Moon, and Bougainville
   ([docs/disputes_method.md](docs/disputes_method.md)).
+- **Ready on the first day:** the main mod fills its pages in the first ten days of any start; this one adds who owns monuments
+  ([docs/day_one_method.md](docs/day_one_method.md)).
 - **Opening briefings:** a window on the first day that says where the player's country stands, for 15 countries and a general one
   ([docs/briefings_method.md](docs/briefings_method.md)).
 - **Country selection screen:** a paragraph about each of the 202 countries as it stood that day. A country new to the map needs one
@@ -94,8 +108,8 @@ What is in it:
   content of the 1800s, with `common/journal_entries/` and `events/00_te_modern_start_retired_events.txt`
   ([docs/old_events_method.md](docs/old_events_method.md)).
 
-`common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (nine
-as the campaign opens, five in February, three in April 2026) and a census of every country each month of the first year
+`common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (eight
+as the campaign opens, three in February and eight in April 2026, one in January 2027) and a census of every country each month of the first year
 (`TE_MODERN_START census`). The forces' own file and event add one line as the campaign opens (the arsenals), one on January 6
 (the armies at the front) and four in April (arsenals kept, no nuclear use, no new nuclear countries, missile fields). The supply ships add one in April and in
 September, and the air forces and the rebellions one each in February, when the main mod has those systems on.

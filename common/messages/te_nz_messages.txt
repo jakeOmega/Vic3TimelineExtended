@@ -17,6 +17,12 @@ te_nz_paid_off = {
 	notification_type = feed
 	color = good
 }
+te_nz_seized_again = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = bad
+}
 te_nz_claim_dropped = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"
@@ -54,6 +60,12 @@ te_nz_deal_made = {
 	color = good
 }
 te_nz_decree_lapsed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+te_nz_matter_over = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"
 	notification_type = feed

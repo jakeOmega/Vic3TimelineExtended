@@ -22,6 +22,8 @@ te_io_lean_against = -10
 # point short takes one off how much it wants in (te_io_why_worst), down to the second.
 te_io_worst_at = 30
 te_io_worst_most = -80
+# With every other member embargoing it, outside a common defense (te_io_embargo_weight).
+te_io_embargo_most = 100
 # Relations a consultation's members grow toward.
 te_io_calm_to = 50
 
@@ -279,6 +281,103 @@ te_io_show_3_10 = {
 te_io_show_4_2 = {
 	value = te_io_power_4
 	multiply = 2
+}
+# The vote we cast on the motion of the organization on the page: 1 for, 2 against, 0 none yet. Only
+# the page reads it. Scope: country.
+te_io_cast_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_vo
+			save_temporary_scope_as = te_io_cst
+			var:te_io_vo = {
+				has_variable_list = te_io_vy
+				is_target_in_variable_list = { name = te_io_vy target = scope:te_io_cst }
+			}
+		}
+		value = 1
+	}
+	else_if = {
+		limit = {
+			has_variable = te_io_vo
+			save_temporary_scope_as = te_io_cst
+			var:te_io_vo = {
+				has_variable_list = te_io_vn
+				is_target_in_variable_list = { name = te_io_vn target = scope:te_io_cst }
+			}
+		}
+		value = 2
+	}
+}
+# ---- a player's standing choice on votes to admit (te_io_auto_set), for the window. Scope: country.
+te_io_auto_relations = { value = "relations(scope:te_io_subj)" }
+te_io_auto_all = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_av }
+		value = var:te_io_av
+	}
+}
+te_io_auto_asks = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_ag }
+		value = var:te_io_ag
+	}
+}
+# In the organization on the page: 0 as elsewhere, 1 ask, 2 friends in and foes out, 3 all but foes.
+te_io_auto_here = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_vo
+			save_temporary_scope_as = te_io_cst
+			var:te_io_vo = { te_io_auto_own = { C = te_io_cst K = 0 } }
+		}
+		value = 1
+	}
+	else_if = {
+		limit = {
+			has_variable = te_io_vo
+			save_temporary_scope_as = te_io_cst
+			var:te_io_vo = { te_io_auto_own = { C = te_io_cst K = 1 } }
+		}
+		value = 2
+	}
+	else_if = {
+		limit = {
+			has_variable = te_io_vo
+			save_temporary_scope_as = te_io_cst
+			var:te_io_vo = { te_io_auto_own = { C = te_io_cst K = 2 } }
+		}
+		value = 3
+	}
+}
+# How it will vote on the motion there: 1 for, 2 against, 0 where we are asked, or have voted.
+te_io_auto_now = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_io_vo
+			save_temporary_scope_as = te_io_cst
+			var:te_io_vo = {
+				te_io_waits = { C = te_io_cst }
+				te_io_auto_for = { C = te_io_cst }
+			}
+		}
+		value = 1
+	}
+	else_if = {
+		limit = {
+			has_variable = te_io_vo
+			save_temporary_scope_as = te_io_cst
+			var:te_io_vo = {
+				te_io_waits = { C = te_io_cst }
+				te_io_auto_against = { C = te_io_cst }
+			}
+		}
+		value = 2
+	}
 }
 te_io_show_share = {
 	value = var:te_io_sh
@@ -539,6 +638,20 @@ te_io_price = {
 		limit = { scope:te_io_o = { has_variable = te_io_sp } }
 		value = scope:te_io_o.var:te_io_sp
 	}
+}
+
+# What founding scope:te_io_o takes, by its dearest purpose: te_io_founding or te_io_founding_small, which fade over
+# five years. The seat comes on top. Scope: country.
+te_io_found_cost = {
+	value = 250
+	if = {
+		limit = { scope:te_io_o = { te_io_founds_dear = yes } }
+		value = 500
+	}
+}
+te_io_found_price = {
+	value = te_io_found_cost
+	add = te_io_price
 }
 
 # What the seat takes in the end: a member that keeps up the organization's embargo has half
@@ -862,7 +975,7 @@ te_io_why_agency = {
 			}
 		}
 		else_if = {
-			limit = { te_io_sa_next_room < 0 }
+			limit = { te_io_sa_next_room_with < 0 }
 			add = 20
 		}
 		else_if = {
@@ -994,11 +1107,47 @@ te_io_why_war = {
 		add = -200
 	}
 }
+# What embargoes by fellow members take off its wish to stay, outside a common defense: the part of the others' economy that
+# those who laid them make up, of te_io_embargo_most. Scope: country, saved as te_io_c, with scope:te_io_o.
+te_io_embargo_weight = {
+	value = 0
+	scope:te_io_o = {
+		every_in_list = {
+			variable = te_io_m
+			limit = { has_diplomatic_pact = { who = scope:te_io_c type = embargo is_initiator = yes } }
+			add = gdp
+		}
+	}
+	divide = {
+		value = 0
+		scope:te_io_o = {
+			every_in_list = {
+				variable = te_io_m
+				limit = { NOT = { this = scope:te_io_c } }
+				add = gdp
+			}
+		}
+		min = 1
+	}
+	multiply = te_io_embargo_most
+	multiply = -1
+	round = yes
+}
 # An embargo keeps an outsider out whichever side laid it. Of two members, the one
-# it was laid on wants to leave, not the one that laid it.
+# it was laid on wants to leave, not the one that laid it: surely where they defend each
+# other, and elsewhere by how much of the group it has against it. Japan's alone drove
+# China out of the RCEP (the 2026 start's long game, 2027-01-01).
 te_io_why_embargo = {
 	value = 0
 	if = {
+		limit = {
+			te_io_is_member = yes
+			scope:te_io_o = { NOT = { te_io_does = { K = 1 } } }
+			te_io_embargo_on = yes
+		}
+		add = te_io_embargo_weight
+	}
+	else_if = {
 		limit = {
 			OR = {
 				te_io_embargo_on = yes
@@ -1575,7 +1724,12 @@ te_io_duty = {
 # What it adds to the chance of an answer. Scope: country, with scope:te_io_o.
 te_io_duty_chance = {
 	value = 0
+	# No rule moves one that has suspended its duty: what it thinks of the two decides.
 	if = {
+		limit = { te_io_unsworn = yes }
+		value = 0
+	}
+	else_if = {
 		limit = { scope:te_io_o.var:te_io_u_5 = 1 }
 		value = -10
 	}
@@ -1830,6 +1984,14 @@ te_io_op_need = {
 		if = {
 			limit = {
 				scope:te_io_subj = { te_io_lg_holds_rival = yes }
+			}
+			add = 15
+		}
+		# The league for peace, in a country at war by its own doing. Warheads alone don't count for more.
+		else_if = {
+			limit = {
+				scope:te_io_o = { te_io_is_peace = yes }
+				scope:te_io_subj = { has_variable = te_io_pm_w }
 			}
 			add = 15
 		}
@@ -2265,6 +2427,115 @@ te_io_needed = {
 		add = 1
 	}
 	min = 1
+}
+# The bar of a motion's vote (te_io_vote_bar): every vote, cast or leaning or undecided, then how far
+# each layer reaches from the left as a part of it. Before a forecast is made the votes cast are all.
+# Scope: organization with a motion.
+te_io_bar_all = {
+	value = var:te_io_y
+	add = var:te_io_x
+	if = {
+		limit = { has_variable = te_io_fy }
+		value = var:te_io_fy
+		add = var:te_io_fn
+		add = var:te_io_fz
+	}
+}
+te_io_bar_leans_for = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_fy }
+		value = var:te_io_fy
+		subtract = var:te_io_y
+		min = 0
+	}
+}
+te_io_bar_leans_against = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_fn }
+		value = var:te_io_fn
+		subtract = var:te_io_x
+		min = 0
+	}
+}
+te_io_bar_undecided = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_fz }
+		value = var:te_io_fz
+	}
+}
+te_io_bar_for = {
+	value = 0
+	if = {
+		limit = { te_io_bar_all > 0 }
+		value = var:te_io_y
+		divide = te_io_bar_all
+		min = 0
+		max = 1
+	}
+}
+te_io_bar_lean_for = {
+	value = 0
+	if = {
+		limit = { te_io_bar_all > 0 }
+		value = var:te_io_y
+		add = te_io_bar_leans_for
+		divide = te_io_bar_all
+		min = 0
+		max = 1
+	}
+}
+te_io_bar_open = {
+	value = 0
+	if = {
+		limit = { te_io_bar_all > 0 }
+		value = var:te_io_y
+		add = te_io_bar_leans_for
+		add = te_io_bar_undecided
+		divide = te_io_bar_all
+		min = 0
+		max = 1
+	}
+}
+te_io_bar_lean_against = {
+	value = 0
+	if = {
+		limit = { te_io_bar_all > 0 }
+		value = te_io_bar_all
+		subtract = var:te_io_x
+		divide = te_io_bar_all
+		min = 0
+		max = 1
+	}
+}
+te_io_bar_against = {
+	value = 0
+	if = {
+		limit = { te_io_bar_all > 0 }
+		value = 1
+	}
+}
+# When its page draws a league's bar (the league for peace has no share to win), its mark, and a
+# joint project's. Scope: organization.
+te_io_lg_bar_on = {
+	value = 0
+	if = { limit = { te_io_is_league = yes te_io_is_peace = no has_variable = te_io_lg_w } value = 1 }
+}
+te_io_lg_mark_on = {
+	value = 0
+	if = { limit = { te_io_lg_can_win = yes } value = 1 }
+	if = { limit = { te_io_lg_can_win = yes var:te_io_lg = 8 } value = 2 }
+}
+te_io_jp_bar_on = {
+	value = 0
+	if = { limit = { has_variable = te_io_jpb te_io_jp_done = no } value = 1 }
+}
+# Our seat in the Church, which is what its Standing gives us something for. Scope: country.
+te_io_ch_sits = {
+	value = 0
+	if = { limit = { has_variable = te_io_ch_st te_io_ch_faithful = yes } value = 1 }
 }
 # How a forecast (te_io_fy, te_io_fn, te_io_fz) clears the votes needed, if every undecided
 # member is against, and if every one is for: at 0 or more it carries. Scope: organization or
@@ -2975,4 +3246,11 @@ te_io_support_given = {
 	}
 	max = 25
 	round = yes
+}
+
+# Higher the sooner the motion is settled, for the alert's click (te_io_open_vote_sgui).
+# Scope: organization.
+te_io_vote_urgency = {
+	value = 0
+	subtract = var:te_io_ml  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
 }

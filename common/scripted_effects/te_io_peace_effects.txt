@@ -1,0 +1,292 @@
+﻿# ============================================================================
+# THE LEAGUE FOR PEACE: effects
+# (docs/systems/mod_systems/leagues.md, "The League for Peace")
+# ============================================================================
+# A league for a cause (te_io_league_effects.txt), the fifth, whose members have opened no war for ten years and open none.
+#
+# On the league:
+#   te_io_pm_q     months without a war between great powers
+#   te_io_pm_a, te_io_pm_b, te_io_pm_h   the congress in hand: who opened the crisis, whom it is against, the host
+#   te_io_pm_sa, te_io_pm_sb   they have said they will come
+#   te_io_pm_z     for a year after a congress, none can be called
+# On a country:
+#   te_io_pm_y     the year it last opened a war; te_io_pm_w, on whom, while that war lasts (the
+#                  first, while it fights several it opened)
+#   te_io_v_lg5, te_io_v_xlg5, te_io_v_pmb, te_io_v_pmh   (te_io_apply) a seat, a campaign, the bond, the honor of a long peace
+#   te_io_ev_pa, te_io_ev_pb   what a notice names
+# ============================================================================
+
+# A war has begun: who opened it has opened one. Scope: play.
+te_io_pm_war_note = {
+	target = { save_scope_as = te_io_pm_on }
+	initiator = {
+		save_scope_as = te_io_pm_us
+		set_variable = { name = te_io_pm_y value = year }
+		if = {
+			limit = {
+				NOT = {
+					var:te_io_pm_w ?= { has_war_with = scope:te_io_pm_us }
+				}
+			}
+			set_variable = { name = te_io_pm_w value = scope:te_io_pm_on }
+		}
+	}
+}
+# The month of every country that opened a war: is it over, and does it fight another that it opened? Scope: none.
+te_io_pm_wars_over = {
+	every_country = {
+		limit = { has_variable = te_io_pm_w }
+		save_scope_as = te_io_pm_us
+		if = {
+			limit = {
+				NOT = {
+					var:te_io_pm_w ?= { has_war_with = scope:te_io_pm_us }
+				}
+			}
+			remove_variable = te_io_pm_w
+			random_diplomatic_play = {
+				limit = {
+					is_war = yes
+					initiator ?= { this = scope:te_io_pm_us }
+					target ?= { has_war_with = scope:te_io_pm_us }
+					te_io_pm_attack = yes
+				}
+				target = { save_scope_as = te_io_pm_on }
+				scope:te_io_pm_us = {
+					set_variable = { name = te_io_pm_w value = scope:te_io_pm_on }
+				}
+			}
+			# Ten years from the end of the last.
+			if = {
+				limit = { NOT = { has_variable = te_io_pm_w } }
+				set_variable = { name = te_io_pm_y value = year }
+			}
+		}
+	}
+}
+
+# The league's month. Scope: organization, saved as te_io_o.
+te_io_pm_month = {
+	if = {
+		limit = { te_io_is_peace = yes }
+		if = {
+			limit = { NOT = { has_variable = te_io_pm_q } }
+			set_variable = { name = te_io_pm_q value = 0 }
+		}
+		if = {
+			limit = { te_io_pm_great_war = yes }
+			if = {
+				limit = { te_io_pm_honor > 0 }
+				te_io_tell_members = { MSG = te_io_msg_great_war }
+			}
+			set_variable = { name = te_io_pm_q value = 0 }
+		}
+		else = {
+			change_variable = { name = te_io_pm_q add = 1 }
+			if = {
+				limit = { var:te_io_pm_q = 120 }
+				te_io_tell_members = { MSG = te_io_msg_long_peace }
+				debug_log = "TE_ORGANIZATIONS long_peace members=[THIS.Var('te_io_n').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		# The war it campaigns against is over, and no warheads are left to campaign against.
+		if = {
+			limit = {
+				var:te_io_ad ?= { te_io_pm_cause = no }
+			}
+			var:te_io_ad = { save_scope_as = te_io_c }  # REVIEWED 2027-01-01 (tooltip_walk_new): the limit above tests it
+			every_in_list = {
+				variable = te_io_m
+				limit = { is_player = yes }
+				te_io_ev_set = yes
+				set_variable = { name = te_io_ev_s value = scope:te_io_c }
+				post_notification = te_io_msg_war_over
+			}
+			te_io_act_end = yes
+		}
+		# War came before both had answered, or the crisis ended by itself.
+		if = {
+			limit = { has_variable = te_io_pm_a }
+			var:te_io_pm_a ?= { save_scope_as = te_io_att }
+			var:te_io_pm_b ?= { save_scope_as = te_io_target }
+			if = {
+				limit = { te_io_pm_sits = no }
+				te_io_pm_clear = yes
+			}
+		}
+	}
+}
+
+# ---- a congress ------------------------------------------------------------------
+# A crisis has begun: one league for peace may try to settle it. A player with a seat is asked to host, else the leader,
+# else any member. Scopes: te_io_play, te_io_att, te_io_target.
+te_io_pm_crisis = {
+	global_var:te_io_store = {
+		random_in_list = {
+			variable = te_io_all
+			limit = { te_io_pm_ready = yes }
+			save_scope_as = te_io_o
+		}
+	}
+	if = {
+		limit = { exists = scope:te_io_o }
+		scope:te_io_o = {
+			random_in_list = {
+				variable = te_io_m
+				limit = {
+					is_player = yes
+					te_io_pm_can_host = yes
+				}
+				save_scope_as = te_io_pm_host
+			}
+			if = {
+				limit = {
+					NOT = { exists = scope:te_io_pm_host }
+					var:te_io_ld ?= { te_io_pm_can_host = yes }
+				}
+				var:te_io_ld = { save_scope_as = te_io_pm_host }  # REVIEWED 2027-01-01 (tooltip_walk_new): the limit above tests it
+			}
+			if = {
+				limit = { NOT = { exists = scope:te_io_pm_host } }
+				random_in_list = {
+					variable = te_io_m
+					limit = { te_io_pm_can_host = yes }
+					save_scope_as = te_io_pm_host
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:te_io_pm_host }
+			scope:te_io_pm_host = { trigger_event = { id = te_io_peace_events.5 days = 3 } }
+		}
+	}
+}
+# ROOT calls it. Each side answers two weeks later, when it is known who stands with whom.
+# Scopes: te_io_o, te_io_play, te_io_att, te_io_target.
+te_io_pm_call = {
+	if = {
+		limit = {
+			te_io_pm_open_still = yes
+			scope:te_io_o ?= {
+				has_tag = te_io_org
+				te_io_pm_ready = yes
+			}
+		}
+		scope:te_io_o = {
+			set_variable = { name = te_io_pm_a value = scope:te_io_att }
+			set_variable = { name = te_io_pm_b value = scope:te_io_target }
+			set_variable = { name = te_io_pm_h value = ROOT }
+			set_variable = { name = te_io_pm_z value = 1 months = 12 }
+			te_io_pm_tell = { MSG = te_io_msg_congress }
+		}
+		scope:te_io_att = { trigger_event = { id = te_io_peace_events.2 days = 14 } }
+		scope:te_io_target = { trigger_event = { id = te_io_peace_events.2 days = 14 } }
+		debug_log = "TE_ORGANIZATIONS congress_called host=[THIS.GetCountry.GetNameNoFormatting] attacker=[SCOPE.sCountry('te_io_att').GetNameNoFormatting] target=[SCOPE.sCountry('te_io_target').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+# ROOT, one of the two, comes. With both there the play ends and neither side gains by it.
+te_io_pm_come = {
+	if = {
+		limit = { te_io_pm_sits = yes }
+		if = {
+			limit = { this = scope:te_io_att }
+			scope:te_io_o = { set_variable = { name = te_io_pm_sa value = 1 } }
+		}
+		else = {
+			scope:te_io_o = { set_variable = { name = te_io_pm_sb value = 1 } }
+		}
+		if = {
+			limit = {
+				scope:te_io_o = {
+					has_variable = te_io_pm_sa
+					has_variable = te_io_pm_sb
+				}
+			}
+			random_diplomatic_play = {
+				limit = {
+					is_war = no
+					initiator ?= { this = scope:te_io_att }
+					target ?= { this = scope:te_io_target }
+				}
+				end_play = yes
+			}
+			scope:te_io_att = {
+				if = {
+					limit = { NOT = { has_truce_with = scope:te_io_target } }
+					create_bidirectional_truce = { country = scope:te_io_target months = 60 }
+				}
+				change_relations = { country = scope:te_io_target value = 20 }
+			}
+			te_io_pm_mark = { C = te_io_att M = te_io_pm_kept T = 60 }
+			te_io_pm_mark = { C = te_io_target M = te_io_pm_kept T = 60 }
+			scope:te_io_o = {
+				var:te_io_pm_h ?= { save_scope_as = te_io_pm_host }
+				te_io_pm_tell = { MSG = te_io_msg_congress_kept }
+			}
+			te_io_pm_mark = { C = te_io_pm_host M = te_io_pm_hosted T = 24 }
+			te_io_pm_report = yes
+			trigger_event = { id = te_io_peace_events.4 days = 2 }
+			debug_log = "TE_ORGANIZATIONS congress_kept attacker=[SCOPE.sCountry('te_io_att').GetNameNoFormatting] target=[SCOPE.sCountry('te_io_target').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+			scope:te_io_o = { te_io_pm_clear = yes }
+		}
+	}
+}
+# ROOT, one of the two, stays away: the congress is over.
+te_io_pm_stay_away = {
+	if = {
+		limit = { te_io_pm_sits = yes }
+		save_scope_as = te_io_pm_away
+		te_io_pm_mark = { C = te_io_pm_away M = te_io_pm_refused T = 24 }
+		scope:te_io_o = {
+			var:te_io_pm_h ?= { save_scope_as = te_io_pm_host }
+			te_io_pm_tell = { MSG = te_io_msg_congress_failed }
+		}
+		te_io_pm_mark = { C = te_io_pm_host M = te_io_pm_failed T = 12 }
+		te_io_pm_report = yes
+		debug_log = "TE_ORGANIZATIONS congress_refused by=[THIS.GetCountry.GetNameNoFormatting] attacker=[SCOPE.sCountry('te_io_att').GetNameNoFormatting] target=[SCOPE.sCountry('te_io_target').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		scope:te_io_o = { te_io_pm_clear = yes }
+	}
+}
+# One at a time: a second one begins the months again.
+te_io_pm_mark = {
+	scope:$C$ ?= {
+		if = {
+			limit = { has_modifier = $M$ }
+			remove_modifier = $M$
+		}
+		add_modifier = { name = $M$ months = $T$ }
+	}
+}
+# How it ended, for the players on either side who didn't just decide it.
+te_io_pm_report = {
+	every_country = {
+		limit = {
+			is_player = yes
+			NOT = { this = ROOT }
+			OR = {
+				this = scope:te_io_att
+				this = scope:te_io_target
+			}
+		}
+		trigger_event = { id = te_io_peace_events.3 }
+	}
+}
+# Scope: organization, saved as te_io_o.
+te_io_pm_tell = {
+	every_in_list = {
+		variable = te_io_m
+		limit = { is_player = yes }
+		te_io_ev_set = yes
+		set_variable = { name = te_io_ev_pa value = scope:te_io_att }
+		set_variable = { name = te_io_ev_pb value = scope:te_io_target }
+		post_notification = $MSG$
+	}
+}
+# Scope: organization.
+te_io_pm_clear = {
+	te_io_var_forget = { N = te_io_pm_a }
+	te_io_var_forget = { N = te_io_pm_b }
+	te_io_var_forget = { N = te_io_pm_h }
+	te_io_var_forget = { N = te_io_pm_sa }
+	te_io_var_forget = { N = te_io_pm_sb }
+}

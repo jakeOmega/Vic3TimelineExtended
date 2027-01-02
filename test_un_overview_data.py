@@ -107,7 +107,8 @@ class SeatRefreshTest(unittest.TestCase):
         display reads; a refresh there is a wasted sweep (every holder, monthly)."""
         for path, _ in _seat_files():
             for name, body in _top_blocks(_read(path)):
-                if REFRESH in body and name != "un_p5_display_refresh":
+                # te_first_days_world: history seated the members, and a game's players have no flags until it runs (twice a game).
+                if REFRESH in body and name not in ("un_p5_display_refresh", "te_first_days_world"):
                     self.assertRegex(body, SEAT_CHANGE, f"{os.path.basename(path)}: {name} refreshes "
                                      "the council display but changes no seat")
 

@@ -1068,20 +1068,20 @@
   "ko": "고정 수입이 고정 지출보다 많은 상태를 유지하겠다고 공약합니다."
  },
  "te_tax_offer_prom_health": {
-  "en": "Promise $institution_health_system$ one level higher than it stands.",
-  "ko": "$institution_health_system$ 레벨을 지금보다 한 단계 높이겠다고 공약합니다."
+  "en": "Promise [GetPlayer.GetCustom('te_institution_name_health_system')] one level higher than it stands.",
+  "ko": "[GetPlayer.GetCustom('te_institution_name_health_system')] 레벨을 지금보다 한 단계 높이겠다고 공약합니다."
  },
  "te_tax_offer_prom_health_maint": {
-  "en": "Promise to keep $institution_health_system$ at the level it has reached.",
-  "ko": "$institution_health_system$의 현재 도달한 레벨을 유지하겠다고 공약합니다."
+  "en": "Promise to keep [GetPlayer.GetCustom('te_institution_name_health_system')] at the level it has reached.",
+  "ko": "[GetPlayer.GetCustom('te_institution_name_health_system')]의 현재 도달한 레벨을 유지하겠다고 공약합니다."
  },
  "te_tax_offer_prom_schools": {
-  "en": "Promise $institution_schools$ one level higher than it stands.",
-  "ko": "$institution_schools$ 레벨을 지금보다 한 단계 높이겠다고 공약합니다."
+  "en": "Promise [GetPlayer.GetCustom('te_institution_name_schools')] one level higher than it stands.",
+  "ko": "[GetPlayer.GetCustom('te_institution_name_schools')] 레벨을 지금보다 한 단계 높이겠다고 공약합니다."
  },
  "te_tax_offer_prom_schools_maint": {
-  "en": "Promise to keep $institution_schools$ at the level it has reached.",
-  "ko": "$institution_schools$의 현재 도달한 레벨을 유지하겠다고 공약합니다."
+  "en": "Promise to keep [GetPlayer.GetCustom('te_institution_name_schools')] at the level it has reached.",
+  "ko": "[GetPlayer.GetCustom('te_institution_name_schools')]의 현재 도달한 레벨을 유지하겠다고 공약합니다."
  },
  "te_tax_open_budget": {
   "en": "Open Budget",

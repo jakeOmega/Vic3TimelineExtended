@@ -93,6 +93,7 @@ te_late_start_partition_india = {
 	te_late_start_trading_houses = { STATE = STATE_SINDH TAG = PAK LEVELS = 10 }
 	te_late_start_trading_houses = { STATE = STATE_EAST_BENGAL TAG = PAK LEVELS = 10 }
 	debug_log = "TE_LATE_START India partitioned [TimeKeeper.GetCurrentDate.GetString]"
+	te_ls_world_note = { NOTE = india_split KNOWS = te_ls_knows_of_partition }
 }
 
 # Global scope, monthly (te_late_start_punjab_people in the on_actions file), once, the month after the partition: the
@@ -262,6 +263,7 @@ te_late_start_partition_palestine = {
 	te_late_start_hostile_to_israel = { TAG = EOT }
 	te_late_start_hostile_to_israel = { TAG = IRQ }
 	te_late_start_hostile_to_israel = { TAG = ARA }
+	te_ls_world_note = { NOTE = israel KNOWS = te_ls_knows_of_israel }
 }
 
 te_late_start_hostile_to_israel = {
@@ -297,13 +299,14 @@ te_late_start_one_palestine = {
 		te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
 		trigger_event = { id = te_late_start.34 days = 1 }
 	}
+	te_ls_world_note = { NOTE = palestine KNOWS = te_ls_knows_of_israel }
 }
 
-# Any scope: the American zone takes in the British and French ones, or the one of them that is still in those hands
+# Any scope: the American zone takes in the British and French ones, or the one of them that is still in those hands and may go
 te_late_start_join_western_zones = {
 	c:GUS ?= {
 		if = {
-			limit = { te_late_start_zone_is_held = { TAG = GUK BY = GBR } }
+			limit = { te_ls_zone_will_join = { TAG = GUK BY = GBR } }
 			hidden_effect = { te_ls_british_zone_firms_before = yes }
 			annex = c:GUK
 			hidden_effect = { te_ls_british_zone_firms_after = yes }
@@ -311,7 +314,7 @@ te_late_start_join_western_zones = {
 			hidden_effect = { te_ls_leave_treaties = { WITH = c:GBR ARTICLE = transit_rights } }
 		}
 		if = {
-			limit = { te_late_start_zone_is_held = { TAG = GFR BY = FRA } }
+			limit = { te_ls_zone_will_join = { TAG = GFR BY = FRA } }
 			annex = c:GFR
 		}
 	}
@@ -329,7 +332,11 @@ te_late_start_two_germanies = {
 		}
 	}
 	c:GSV ?= { set_variable = te_late_start_divided_germany }
-	hidden_effect = { te_ls_told_two_germanies = yes }
+	hidden_effect = {
+		te_ls_carry_out_terms = yes
+		te_ls_told_two_germanies = yes
+		te_ls_world_note = { NOTE = west_germany KNOWS = te_ls_knows_of_germany }
+	}
 }
 
 te_late_start_one_germany = {
@@ -350,6 +357,9 @@ te_late_start_one_germany = {
 		hidden_effect = {
 			te_ls_statute_ends = yes
 			te_ls_may_have_army = yes
+			te_ls_forget_terms = yes
+			te_ls_end_ruhr_authority = yes
+			te_ls_end_dismantling = yes
 			te_ls_leave_treaties = { WITH = c:USA ARTICLE = guarantee_independence }
 			te_ls_leave_treaties = { WITH = c:GBR ARTICLE = guarantee_independence }
 			te_ls_leave_treaties = { WITH = c:FRA ARTICLE = guarantee_independence }
@@ -359,6 +369,7 @@ te_late_start_one_germany = {
 		}
 		change_tag = GER
 		hidden_effect = { te_ls_told_one_germany = yes }
+		te_ls_world_note = { NOTE = one_germany KNOWS = te_ls_knows_of_germany }
 	}
 }
 
@@ -633,7 +644,7 @@ te_late_start_unrest_in_newfoundland = {
 }
 
 # Any scope: a refusal that isn't final yet. The question SENT was the sent flag of comes back once, after two years, and
-# the pulse that sends it tests the same things again. WHAT: palestine, zones, korea, bonn or austria. Globals:
+# the pulse that sends it tests the same things again. WHAT: palestine, zones, korea, north, nato, bonn, canal_base, gold or indies. Globals:
 #   te_late_start_refused_WHAT  it was refused once, so the next refusal is final; the events' second texts read it too
 #   te_late_start_later_WHAT    the two years
 te_late_start_ask_once_more = {

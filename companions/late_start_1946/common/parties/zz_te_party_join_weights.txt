@@ -1643,30 +1643,35 @@ REPLACE:communist_party = {
 				desc = te_ls_party_rus_communist
 				trigger = {
 					c:RUS ?= THIS
+					NOT = { py:socialist_party ?= { party_has_members = yes } }
 				}
 			}
 			triggered_desc = {
 				desc = te_ls_party_yug_communist
 				trigger = {
 					c:YUG ?= THIS
+					NOT = { py:socialist_party ?= { party_has_members = yes } }
 				}
 			}
 			triggered_desc = {
 				desc = te_ls_party_alb_communist
 				trigger = {
 					c:ALB ?= THIS
+					NOT = { py:socialist_party ?= { party_has_members = yes } }
 				}
 			}
 			triggered_desc = {
 				desc = te_ls_party_mgl_communist
 				trigger = {
 					c:MGL ?= THIS
+					NOT = { py:socialist_party ?= { party_has_members = yes } }
 				}
 			}
 			triggered_desc = {
 				desc = te_ls_party_pcn_communist
 				trigger = {
 					c:PCN ?= THIS
+					NOT = { py:socialist_party ?= { party_has_members = yes } }
 				}
 			}
 			triggered_desc = {
@@ -1823,6 +1828,7 @@ REPLACE:communist_party = {
 				desc = party_communist
 				trigger = {
 					OR = {
+						c:ALB ?= THIS
 						c:BOL ?= THIS
 						c:CLM ?= THIS
 						c:DOM ?= THIS
@@ -1830,13 +1836,17 @@ REPLACE:communist_party = {
 						c:GUA ?= THIS
 						c:IRE ?= THIS
 						c:LIB ?= THIS
+						c:MGL ?= THIS
 						c:NZL ?= THIS
+						c:PCN ?= THIS
 						c:PEU ?= THIS
 						c:PNM ?= THIS
 						c:RHS ?= THIS
+						c:RUS ?= THIS
 						c:SIA ?= THIS
 						c:SUD ?= THIS
 						c:TUR ?= THIS
+						c:YUG ?= THIS
 					}
 				}
 			}
@@ -2842,6 +2852,7 @@ REPLACE:conservative_party = {
 				desc = te_ls_party_dom_conservative
 				trigger = {
 					c:DOM ?= THIS
+					NOT = { py:military_party ?= { party_has_members = yes } }
 				}
 			}
 			triggered_desc = {
@@ -3020,6 +3031,7 @@ REPLACE:conservative_party = {
 						c:AST ?= THIS
 						c:BEL ?= THIS
 						c:BUL ?= THIS
+						c:DOM ?= THIS
 						c:GUA ?= THIS
 						c:HUN ?= THIS
 						c:IDN ?= THIS
@@ -4891,6 +4903,7 @@ REPLACE:fascist_party = {
 				desc = te_ls_party_chi_fascist
 				trigger = {
 					c:CHI ?= THIS
+					NOT = { py:military_party ?= { party_has_members = yes } }
 				}
 			}
 			triggered_desc = {
@@ -4925,6 +4938,7 @@ REPLACE:fascist_party = {
 						c:BUR ?= THIS
 						c:CAN ?= THIS
 						c:CEY ?= THIS
+						c:CHI ?= THIS
 						c:CHL ?= THIS
 						c:CLM ?= THIS
 						c:COS ?= THIS
@@ -5867,6 +5881,7 @@ REPLACE:free_trade_party = {
 				desc = te_ls_party_tur_free_trade
 				trigger = {
 					c:TUR ?= THIS
+					NOT = { py:liberal_party ?= { party_has_members = yes } }
 				}
 			}
 			triggered_desc = {
@@ -5943,6 +5958,7 @@ REPLACE:free_trade_party = {
 						c:SWE ?= THIS
 						c:SWI ?= THIS
 						c:SYR ?= THIS
+						c:TUR ?= THIS
 						c:URU ?= THIS
 						c:USA ?= THIS
 						c:VNM ?= THIS
@@ -11890,6 +11906,7 @@ REPLACE:socialist_party = {
 				desc = te_ls_party_nko_socialist
 				trigger = {
 					c:NKO ?= THIS
+					NOT = { py:communist_party ?= { party_has_members = yes } }
 				}
 			}
 			triggered_desc = {
@@ -11962,6 +11979,7 @@ REPLACE:socialist_party = {
 				desc = te_ls_party_per_socialist
 				trigger = {
 					c:PER ?= THIS
+					NOT = { py:communist_party ?= { party_has_members = yes } }
 				}
 			}
 			triggered_desc = {
@@ -12036,7 +12054,9 @@ REPLACE:socialist_party = {
 						c:GUA ?= THIS
 						c:LIB ?= THIS
 						c:MEX ?= THIS
+						c:NKO ?= THIS
 						c:PAK ?= THIS
+						c:PER ?= THIS
 						c:PHI ?= THIS
 						c:SUD ?= THIS
 						c:SYR ?= THIS

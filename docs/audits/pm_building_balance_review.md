@@ -81,7 +81,7 @@ Single biggest outliers:
 | `pm_solar_receiver` | 285,614% | 29,989,500 | metric artifact (input ≈ 0) |
 | `pm_space_elevator` | 854% | 179,036,000 | wonder-tier, hosted on `building_space_elevator` (`construction_cost_canal` = 5000 → matches output magnitude) |
 | `pm_base_building_hydro_power` | 650% | 19,500 | hosted on `building_hydro_plant`: `construction_cost_very_high`, `has_max_level = yes`, `possible = { on_river = yes }`. Slot- and terrain-limited — intentional |
-| `pm_diesel_pump_building_tech_metals_mine` | 500% | 4,000 | sits in `pmg_mining_equipment_building_tech_metals_mine` (different group from earth-mover PMs); margin earned by offsetting heavier inputs in the substitution chain |
+| `pm_diesel_pump_building_tech_metals_mine` | 500% | 4,000 | sits in `pmg_mining_equipment_building_tech_metals_mine` (different group from earth-mover PMs); margin earned by offsetting heavier inputs in the substitution chain. Since 2026-12-31 these mines buy their processing, and it earns 2,500 (109%) |
 
 `pm_solar_receiver` at 285,614% is a divide-by-near-zero metric break
 (sunlight is a free input), not a balance bug. The other named

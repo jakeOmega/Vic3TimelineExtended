@@ -1,0 +1,196 @@
+﻿# Britain and France say what they want for their zones before America founds West Germany (events/te_ls_terms_events.txt,
+# docs/cold_war_method.md, "What the two allies want"). Global variables:
+#   te_ls_allies_asked        both have been asked, once a game
+#   te_ls_petersberg_sent     West Germany has been asked about the Ruhr and the plants
+# On Britain and France:
+#   te_ls_zone_answering      the question is on its desk. America isn't asked before it is answered (100 days at most)
+#   te_ls_wants_ruhr          France: an authority over the Ruhr. te_ls_wants_plants, Britain: the plants on the list
+#   te_ls_keeps_zone          it keeps its zone. te_ls_keeps_zone_new, two years: it isn't asked again yet
+#   te_ls_asked_for_zone      it has been asked again, for the last time
+#   te_ls_terms_met, te_ls_terms_refused   30 days, for te_ls_germany.7
+
+# Any scope, monthly. The three foreign ministers agreed on all of it in Washington on April 8, 1949
+te_ls_terms_month = {
+	if = {
+		limit = {
+			game_date >= 1949.3.20
+			NOT = { has_global_variable = te_ls_allies_asked }
+			NOT = { has_global_variable = te_late_start_sent_6 }
+			NOT = { c:RUS ?= { has_war_with = c:USA } }
+			te_late_start_zones_can_join = yes
+		}
+		set_global_variable = te_ls_allies_asked
+		te_ls_ask_ally = { TAG = FRA ZONE = GFR EVENT = te_ls_terms.1 }
+		te_ls_ask_ally = { TAG = GBR ZONE = GUK EVENT = te_ls_terms.2 }
+	}
+	te_ls_ask_for_zone_again = { TAG = FRA ZONE = GFR }
+	te_ls_ask_for_zone_again = { TAG = GBR ZONE = GUK }
+	# The Petersberg Agreement was signed on November 22, 1949
+	if = {
+		limit = {
+			game_date >= 1949.11.1
+			game_date < 1953.1.1
+			NOT = { has_global_variable = te_ls_petersberg_sent }
+			c:GUS ?= {
+				has_variable = te_late_start_divided_germany
+				is_subject = no
+				te_ls_industry_is_watched = yes
+			}
+		}
+		set_global_variable = te_ls_petersberg_sent
+		c:GUS = { trigger_event = { id = te_ls_terms.5 days = 21 popup = yes } }
+	}
+}
+
+te_ls_ask_ally = {
+	if = {
+		limit = { te_late_start_zone_is_held = { TAG = $ZONE$ BY = $TAG$ } }
+		c:$TAG$ = {
+			set_variable = { name = te_ls_zone_answering value = yes days = 100 }
+			trigger_event = { id = $EVENT$ days = 4 popup = yes }
+		}
+	}
+}
+
+te_ls_ask_for_zone_again = {
+	if = {
+		limit = {
+			exists = c:GUS
+			te_ls_keeps_zone = { TAG = $ZONE$ BY = $TAG$ }
+			c:$TAG$ ?= {
+				NOT = { has_variable = te_ls_keeps_zone_new }
+				NOT = { has_variable = te_ls_asked_for_zone }
+			}
+		}
+		c:$TAG$ = {
+			set_variable = te_ls_asked_for_zone
+			trigger_event = { id = te_ls_terms.3 days = 3 popup = yes }
+		}
+	}
+}
+
+# Country scope, Britain or France, in an option of te_ls_terms.1 or .2
+te_ls_has_answered = {
+	if = {
+		limit = { has_variable = te_ls_zone_answering }
+		remove_variable = te_ls_zone_answering
+	}
+	debug_log = "TE_LATE_START [THIS.GetCountry.GetNameNoFormatting] about its zone: $ANSWER$ date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Country scope, Britain or France
+te_ls_keep_the_zone = {
+	set_variable = te_ls_keeps_zone
+	set_variable = { name = te_ls_keeps_zone_new value = yes days = 730 }
+}
+
+# ROOT: Britain or France, which had kept its zone. If West Germany has been founded without it, it joins today. Otherwise
+# the month's pulse puts the question to America
+te_ls_let_zone_go = {
+	if = {
+		limit = { has_variable = te_ls_keeps_zone }
+		remove_variable = te_ls_keeps_zone
+	}
+	te_ecw_drop_modifier = { NAME = te_ls_zone_to_govern }
+	if = {
+		limit = {
+			c:GUS ?= {
+				has_variable = te_late_start_divided_germany
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		te_ls_told_zones_join = yes
+		te_late_start_join_western_zones = yes
+		te_late_start_trading_houses = { STATE = STATE_ELBE TAG = GUS LEVELS = 14 }
+		c:GUS = { trigger_event = { id = te_ls_terms.4 days = 1 popup = yes } }
+		debug_log = "TE_LATE_START a last western zone joins West Germany date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Any scope, as West Germany is founded, after the zones have joined: what the two asked for. The Ruhr is in the British zone
+te_ls_carry_out_terms = {
+	if = {
+		limit = {
+			c:FRA ?= { has_variable = te_ls_wants_ruhr }
+			c:GUS ?= { any_scope_state = { state_region = s:STATE_RUHR } }
+		}
+		c:FRA = {
+			add_modifier = { name = te_ls_ruhr_seat months = 60 }
+			set_variable = { name = te_ls_terms_met value = yes days = 30 }
+		}
+		c:GUS = {
+			add_modifier = { name = te_ls_ruhr_authority months = 60 }
+			change_relations = { country = c:FRA value = -15 }
+		}
+		debug_log = "TE_LATE_START the Ruhr has an authority"
+	}
+	if = {
+		limit = {
+			c:GBR ?= { has_variable = te_ls_wants_plants }
+			c:GUS ?= { any_scope_state = { state_region = s:STATE_RUHR } }
+		}
+		c:GBR = {
+			add_modifier = { name = te_ls_plants_taken months = 36 }
+			set_variable = { name = te_ls_terms_met value = yes days = 30 }
+		}
+		c:GUS = {
+			add_modifier = { name = te_ls_plants_gone months = 36 }
+			change_relations = { country = c:GBR value = -25 }
+			every_scope_state = {
+				limit = { state_region = s:STATE_RUHR }
+				add_radicals_in_state = { value = 0.1 }
+			}
+		}
+		debug_log = "TE_LATE_START Britain takes the plants on its list"
+	}
+	te_ls_forget_terms = yes
+}
+
+# ROOT: the United States. The zones join all the same
+te_ls_refuse_terms = {
+	if = {
+		limit = { c:FRA ?= { has_variable = te_ls_wants_ruhr } }
+		c:FRA = { set_variable = { name = te_ls_terms_refused value = yes days = 30 } }
+	}
+	if = {
+		limit = { c:GBR ?= { has_variable = te_ls_wants_plants } }
+		c:GBR = { set_variable = { name = te_ls_terms_refused value = yes days = 30 } }
+	}
+	te_ls_forget_terms = yes
+	debug_log = "TE_LATE_START America turns down its allies' terms"
+}
+
+te_ls_forget_terms = {
+	c:FRA ?= {
+		if = {
+			limit = { has_variable = te_ls_wants_ruhr }
+			remove_variable = te_ls_wants_ruhr
+		}
+	}
+	c:GBR ?= {
+		if = {
+			limit = { has_variable = te_ls_wants_plants }
+			remove_variable = te_ls_wants_plants
+		}
+	}
+}
+
+# Any scope: the coal and steel pool opens, France takes a firmer hold (te_ecw.67), or there is one Germany
+te_ls_end_ruhr_authority = {
+	c:FRA ?= { te_ecw_drop_modifier = { NAME = te_ls_ruhr_seat } }
+	te_ls_end_ruhr_authority_in = { TAG = GUS }
+	te_ls_end_ruhr_authority_in = { TAG = GER }
+}
+
+te_ls_end_ruhr_authority_in = {
+	c:$TAG$ ?= {
+		te_ecw_drop_modifier = { NAME = te_ls_ruhr_authority }
+		te_ecw_drop_modifier = { NAME = te_ls_ruhr_own_votes }
+	}
+}
+
+# Any scope: no more plants are taken
+te_ls_end_dismantling = {
+	c:GBR ?= { te_ecw_drop_modifier = { NAME = te_ls_plants_taken } }
+	c:GUS ?= { te_ecw_drop_modifier = { NAME = te_ls_plants_gone } }
+}

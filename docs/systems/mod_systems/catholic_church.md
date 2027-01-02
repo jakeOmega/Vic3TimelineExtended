@@ -30,7 +30,7 @@ figure is a first proposal. Seen in game on 2026-12-30 (February 1836): the page
 ## Standing with Rome
 
 `te_io_ch_st`, 0 to 100, on every member and on any other country with at least a tenth of its people Catholic (`te_io_ch_mn`, once a
-year). It starts at its target and moves toward it by a point a month. The target is a sum, each part a line on hover:
+year). A Catholic country that turns to State Atheism or another faith keeps its Standing and what is held against it if that many of its people are Catholic. It starts at its target and moves toward it by a point a month. The target is a sum, each part a line on hover:
 
 | Part (`te_io_why_ch*`) | Catholic country | Another faith's |
 |---|---|---|
@@ -55,7 +55,7 @@ stops the day the Papal States fall; it stays for a country without a Standing.
   costs 20, ending it early 15. Once a council has said that a state can be separate from the Church (`te_io_ch_hold_council`, a global flag, until another says otherwise) it stands under any law but State Atheism, as after the
   Second Vatican Council, and takes 10 authority and gives 5 Standing instead of 50 and 10 (`te_io_ch_pact_cost`, `te_io_ch_pact_gain`); 50 is still the least. A later start calls the effect in its set-up.
 - **Missions** (`te_io_ch_gf`): a thousandth of GDP a year, until stopped. In the budget's Breakdown
-  it is part of Cultural Hegemony's spending.
+  it is part of International Organizations.
 - **The AI** signs where its Standing is below 45 or it holds Rome, with 100 authority free (2% a month), and gives to the missions with two years'
   cost in reserve (1% a month), stopping when its reserves run out. A gift out of
   savings, so it asks for gold, where a member's share of a bill goes by debt (`te_io_sa_means`).
@@ -128,8 +128,8 @@ A council settles one question, and the answer, yes or no, holds in every Cathol
 - **Calling one** (`te_io_qu_month`): 3% a month, two years after the start at the earliest and eight after the last council. Six times in ten the pope takes the question his temper holds dear, if it is open
   (`te_io_qu_row_dear`). He doesn't call one to hear the answer there already is. A player whom the pope rules calls them himself, from the question's line on the page.
 - **The vote** takes a year. A cardinal says yes with a chance of 25, 50 or 75 by his camp (turned round for question 5), moved by his country's laws (`te_io_qu_home_<q>`) and 15 by the pope's word.
-  Three in four of a country's cardinals follow it; Soft Power wins 15% of the others. An empty chair stops the clock. A tie goes to the pope.
-- **Starts:** answers are globals, so a start sets `te_io_qu_a_<q>` (1 yes, 2 no) and, if it likes, `te_io_qu_y_<q>` (the year) before there is a Church. Without a year any pope may reopen it.
+  Three in four of a country's cardinals follow it; the pope's own country, if no player has it, says what he thinks; Soft Power wins 15% of the others. A country tells its cardinals once a month, in councils and conclaves alike, and the pope's change of answer sways others once a council (owner, 2027-01-01). An empty chair stops the clock. A tie goes to the pope.
+- **Starts:** answers are globals, so a start sets `te_io_qu_a_<q>` (1 yes, 2 no) and, if it likes, `te_io_qu_y_<q>` (the year) before there is a Church. Without a year any pope may reopen it, and with one any pope elected in a later year; after a council it goes by the pope himself (`te_io_qu_rp`).
   `te_io_ch_hold_council` sets the answer to question 2.
 
 **Adding a question:** give it the next number, add `te_io_qu_watch = { Q = 7 }` to `te_io_qu_month`, and run `test_te_io_questions.py`. It names each piece still missing: when the question comes up, what countries

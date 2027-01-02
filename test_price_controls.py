@@ -45,11 +45,30 @@ class SwitchTests(unittest.TestCase):
             valid = SGUIS.split(f"limit = {{ scope:op = {op} }}")[1].split("trigger_else")[0]
             self.assertIn("te_prc_runs = yes", valid)
         impose = _block(WAR_BUTTONS, "ww_wartime_rationing_button").split("effect = {")[1]
-        self.assertLess(impose.index("te_prc_runs = yes"), impose.index("te_prc_choose_stage"))
+        self.assertLess(impose.index("te_prc_sets_war_rationing = yes"), impose.index("te_prc_choose_stage"))
+        self.assertIn("te_prc_runs = yes", _block(TRIGGERS, "te_prc_sets_war_rationing"))
 
     def test_rebels_keep_no_record(self):
         """So that a rebel winner inherits the old government's variables."""
-        self.assertIn("is_revolutionary = no", _block(TRIGGERS, "te_prc_runs"))
+        for line in ("is_revolutionary = no", "is_secessionist = no"):
+            self.assertIn(line, _block(TRIGGERS, "te_prc_runs"))
+
+    def test_controls_can_be_lifted_before_the_cycle_starts(self):
+        valid = _block(SGUIS, "banking_mon_control_sgui").split("\tis_valid = {")[1]
+        self.assertRegex(valid, r"^(?:\s*#[^\n]*)*\s*trigger_if = \{\s*limit = \{\s*NOT = \{\s*AND = \{\s*exists = scope:op\s*scope:op = 15\s")
+
+    def test_the_war_entrys_own_rationing_gives_way(self):
+        self.assertIn("remove_modifier = ww_wartime_rationing_modifier", _block(EFFECTS, "te_prc_set_stage"))
+
+    def test_only_controls_lifted_in_peace_return_for_a_war(self):
+        self.assertRegex(_block(TRIGGERS, "te_prc_unlocked"),
+                         r"te_prc_controlled = no\s+has_variable = te_prc_lifted_in_peace\s+te_prc_great_war = yes")
+        for name in ("te_prc_set_stage", "te_prc_end"):
+            self.assertRegex(_block(EFFECTS, name), r"te_prc_great_war = no \}\s+set_variable = \{ name = te_prc_lifted_in_peace")
+
+    def test_controls_ended_from_outside_cannot_return_at_once(self):
+        end = _block(EFFECTS, "te_prc_end")
+        self.assertLess(end.index("te_prc_lock days = te_prc_return_days"), end.index("remove_variable = te_prc_stage"))
 
 
 class InflationTests(unittest.TestCase):
@@ -84,6 +103,7 @@ class InflationTests(unittest.TestCase):
         self.assertIn("te_prc_paid_at_1 >=", peace)
         self.assertIn("add = te_prc_ai_falling", peace)
         self.assertGreater(_value("te_prc_ai_falling"), 0)
+        self.assertIn("te_prc_paid_at_0 >= te_mon_band_edge_very_high", peace)
 
     def test_letting_pent_up_prices_out_costs_something(self):
         """At the High band's rate a point, or switching controls off and on would beat holding them."""

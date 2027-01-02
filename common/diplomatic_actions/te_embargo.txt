@@ -1,6 +1,7 @@
 ﻿# The game's own embargo, with room for sanctions that have a cause (docs/systems/mod_systems/sanctions.md). What differs
 # from vanilla: te_sx_stands in the rules on relevance, relations and investment rights and in the AI's will_break,
-# te_sx_sanctions in possible (sanctions on record outlive both treaties), te_sx_accept, and actor_can_break.
+# te_sx_sanctions in possible (sanctions on record outlive both treaties), te_sx_accept, actor_can_break, the poor
+# relations and relevance will_propose asks for itself, and te_io_fellow there.
 # test_te_sanctions.py holds the rest to vanilla_parsed/.
 REPLACE:embargo = {
 	groups = { general }
@@ -270,6 +271,10 @@ REPLACE:embargo = {
 		}
 		will_propose = {
 			"scope:target_country.mutual_trade_value_with_country(root)" > 0
+			# The AI's everyday embargoes keep the two rules the pact waives for a cause (te_sx_stands). Without them it
+			# embargoed a communist ally. Its sanctions go through te_sx_ai_year, which doesn't ask here.
+			scope:target_country.relations:root <= relations_threshold:poor
+			has_diplomatic_relevance = scope:target_country
 			NOT = {
 				has_attitude = {
 					who = scope:target_country
@@ -285,11 +290,15 @@ REPLACE:embargo = {
 						type = embargo
 					}
 				}
-				scope:target_country = {
-					OR = {
-						has_radical_leftist_economy = yes
-						has_radical_leftist_government = yes
+				# Not a fellow member for its laws alone: Japan embargoed China within the RCEP (2027-01-01).
+				AND = {
+					scope:target_country = {
+						OR = {
+							has_radical_leftist_economy = yes
+							has_radical_leftist_government = yes
+						}
 					}
+					NOT = { te_io_fellow = { C = scope:target_country } }
 				}
 			}
 		}

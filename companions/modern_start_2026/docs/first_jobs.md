@@ -128,7 +128,8 @@ because of who the migrants are, and no figure was found for most countries, so 
 
 ## How the tool shares them out
 
-1. `data/jobs.csv` has the part of each state's people who live off each profession, measured on January 2 of test game 36 (`first_jobs.py --measure SAVE`). **Measure it again when the buildings
+1. `data/jobs.csv` has the part of each state's people who live off each profession, measured on February 1 of test game 39 (`first_jobs.py --measure SAVE`). A save
+   of January 2 or February 1 will do: in test game 37 the two differ by 0.4% of a state's people on average. **Measure it again when the buildings
    change much,** or the largest group gets what is missing.
 2. `targets()` works out how many of each group should have work, by the rule above.
 3. Each group gets the state's mix. A profession with under 1% of the jobs goes to the largest group alone, which keeps the files short.
@@ -137,8 +138,8 @@ because of who the migrants are, and no figure was found for most countries, so 
 
 States with one culture, or without jobs in `jobs.csv`, name no professions, as before.
 
-**What it gives,** as opened (unplayed): American 89% with work, African American 85, Mexican 88; German 90, Turkish 85; British 84, Punjabi 80. Engineers are within eight points and laborers within
-fourteen between the groups of a country in the table above. **Judgment, and a weakness:** the smallest groups of mixed states have hardly any laborers. New York's Chinese are mostly clerks and engineers.
+**What it gives,** as opened (unplayed): American 84% with work, African American 80, Mexican 83; German 85, Turkish 85; British 85, Anglo-Canadian 75, French Canadian 73. Engineers are within six points and laborers
+within twelve between the groups of a country named here. **Judgment, and a weakness:** the smallest groups of mixed states have hardly any laborers. New York's Chinese are mostly clerks and engineers.
 
 ## Not known
 

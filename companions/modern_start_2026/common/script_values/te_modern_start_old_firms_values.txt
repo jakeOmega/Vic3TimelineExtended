@@ -1,0 +1,8 @@
+﻿# Company scope (te_modern_start_old_firm_month)
+te_modern_start_prosperity = { value = prosperity }
+
+# A rise this small is the target wavering, not growth
+te_modern_start_prosperity_to_beat = {
+	value = var:te_modern_start_best_prosperity
+	add = 0.5
+}

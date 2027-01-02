@@ -58,6 +58,11 @@ te_modern_start_forces_setup = {
 	te_modern_start_missile_field = { TAG = CHI STATE = DZUNGARIA LEVELS = 1 }
 	te_modern_start_missile_field = { TAG = CHI STATE = GANSU LEVELS = 1 }
 	te_modern_start_missile_field = { TAG = NKO STATE = PYONGYANG LEVELS = 1 }
+	# What they hold, which the main mod first adds up a week later: until then the silos would not count among what survives a first strike
+	c:USA ?= { set_variable = { name = nd_mf_cap value = 10 } }
+	c:RUS ?= { set_variable = { name = nd_mf_cap value = 10 } }
+	c:CHI ?= { set_variable = { name = nd_mf_cap value = 20 } }
+	c:NKO ?= { set_variable = { name = nd_mf_cap value = 10 } }
 	# Warheads that no missile field holds, for zz_te_modern_start_forces_values.txt. North Korea's field holds all it has
 	c:USA ?= { set_variable = { name = te_modern_start_unfielded value = 113 } }
 	c:RUS ?= { set_variable = { name = te_modern_start_unfielded value = 137 } }
@@ -100,7 +105,10 @@ te_modern_start_arsenal = {
 		set_variable = { name = nd_readiness_transition value = 0 }
 		set_variable = { name = nd_hardening value = $HARDENING$ }
 		set_variable = { name = nd_reliability value = $RELIABILITY$ }
-		add_modifier = { name = nuclear_power }
+		if = {
+			limit = { has_game_rule = nuclear_weapons_enabled }
+			add_modifier = { name = nuclear_power }
+		}
 	}
 }
 
@@ -127,19 +135,51 @@ te_modern_start_plutonium = {
 	}
 }
 
+# No scope. Do barracks and financial districts stand on the methods they are given? "before" says whether history was enough
+te_modern_start_log_training = {
+	if = {
+		limit = {
+			any_state = { b:building_barrack ?= { NOT = { has_active_production_method = pm_officer_academies } } }
+		}
+		debug_log = "TE_MODERN_START barracks $WHEN$ some without officer academies"
+	}
+	else = { debug_log = "TE_MODERN_START barracks $WHEN$ all on officer academies" }
+	if = {
+		limit = {
+			any_state = { b:building_financial_district ?= { NOT = { has_active_production_method = pm_financial_district_publicly_traded } } }
+		}
+		debug_log = "TE_MODERN_START districts $WHEN$ some not publicly traded"
+	}
+	else = { debug_log = "TE_MODERN_START districts $WHEN$ all publicly traded" }
+}
+
 # No scope. Runs once when the campaign opens, at the end of te_modern_start_opening. What needs the finished world goes here
 te_modern_start_forces_opening = {
 	debug_log = "TE_MODERN_START opening forces"
+	# Those that history did not find yet (common/history/production_methods/te_modern_start_barracks.txt)
+	te_modern_start_log_training = { WHEN = before }
+	every_country = {
+		limit = { has_technology_researched = combined_arms }
+		te_modern_start_switch_on = { BUILDING = building_barrack PM = pm_officer_academies }
+	}
+	every_country = {
+		limit = { has_technology_researched = mutual_funds }
+		te_modern_start_switch_on = { BUILDING = building_financial_district PM = pm_financial_district_publicly_traded }
+	}
+	te_modern_start_log_training = { WHEN = after }
 	# The Works that keep the nine arsenals: Savannah River, Mayak, Sellafield, Marcoule, Jiuquan, Trombay, Dimona, Khushab, Yongbyon
-	te_modern_start_plutonium = { TAG = USA STATE = SOUTH_CAROLINA PM = pm_te_automated_reprocessing STORE = 0.3 }
-	te_modern_start_plutonium = { TAG = RUS STATE = CHELYABINSK PM = pm_te_automated_reprocessing STORE = 0.3 }
-	te_modern_start_plutonium = { TAG = GBR STATE = LANCASHIRE PM = pm_te_automated_reprocessing STORE = 0.3 }
-	te_modern_start_plutonium = { TAG = FRA STATE = LANGUEDOC PM = pm_te_automated_reprocessing STORE = 0.3 }
-	te_modern_start_plutonium = { TAG = CHI STATE = GANSU PM = pm_te_automated_reprocessing STORE = 0.3 }
-	te_modern_start_plutonium = { TAG = BHT STATE = BOMBAY PM = pm_te_production_piles STORE = 0.9 }
-	te_modern_start_plutonium = { TAG = ISR STATE = PALESTINE PM = pm_te_production_piles STORE = 0.9 }
-	te_modern_start_plutonium = { TAG = PAK STATE = PUNJAB PM = pm_te_production_piles STORE = 0.9 }
-	te_modern_start_plutonium = { TAG = NKO STATE = PYONGYANG PM = pm_te_production_piles STORE = 0.9 }
+	if = {
+		limit = { has_game_rule = nuclear_weapons_enabled }
+		te_modern_start_plutonium = { TAG = USA STATE = SOUTH_CAROLINA PM = pm_te_automated_reprocessing STORE = 0.3 }
+		te_modern_start_plutonium = { TAG = RUS STATE = CHELYABINSK PM = pm_te_automated_reprocessing STORE = 0.3 }
+		te_modern_start_plutonium = { TAG = GBR STATE = LANCASHIRE PM = pm_te_automated_reprocessing STORE = 0.3 }
+		te_modern_start_plutonium = { TAG = FRA STATE = LANGUEDOC PM = pm_te_automated_reprocessing STORE = 0.3 }
+		te_modern_start_plutonium = { TAG = CHI STATE = GANSU PM = pm_te_automated_reprocessing STORE = 0.3 }
+		te_modern_start_plutonium = { TAG = BHT STATE = BOMBAY PM = pm_te_production_piles STORE = 0.9 }
+		te_modern_start_plutonium = { TAG = ISR STATE = PALESTINE PM = pm_te_production_piles STORE = 0.9 }
+		te_modern_start_plutonium = { TAG = PAK STATE = PUNJAB PM = pm_te_production_piles STORE = 0.9 }
+		te_modern_start_plutonium = { TAG = NKO STATE = PYONGYANG PM = pm_te_production_piles STORE = 0.9 }
+	}
 	# As safe from a first strike as their silos, submarines and shelters can make them
 	every_country = {
 		limit = { has_variable = te_modern_start_arsenal }
@@ -155,6 +195,10 @@ te_modern_start_forces_opening = {
 		set_variable = { name = nd_doctrine_months value = 0 }
 	}
 	if = {
+		limit = { NOT = { has_game_rule = nuclear_weapons_enabled } }
+		debug_log = "TE_MODERN_START forces: the Nuclear Weapons rule is off"
+	}
+	else_if = {
 		limit = {
 			c:USA ?= { var:nuclear_weapon_stockpile = 123 has_modifier = nuclear_power }
 			c:RUS ?= { var:nuclear_weapon_stockpile = 147 has_modifier = nuclear_power }
@@ -172,11 +216,11 @@ te_modern_start_forces_opening = {
 		debug_log = "TE_SELF_CHECK BROKEN modern_start_arsenals (a country does not have the warheads te_modern_start_forces_setup gave it)"
 	}
 	te_modern_start_supply_ships = yes
-	# The armies at war stand at the front from the day before (common/history/military_deployments). Two later tries, in case the
-	# fronts were not there yet, and a check
+	# Russia's and Ukraine's armies stand at the front from the day before (common/history/military_deployments). Sudan's two go on
+	# January 2, when the fronts have their length. On January 4 whoever isn't there yet marches, and on January 6 comes a check
 	c:RUS ?= {
 		trigger_event = { id = te_modern_start_forces.1 days = 1 }
-		trigger_event = { id = te_modern_start_forces.1 days = 3 }
+		trigger_event = { id = te_modern_start_forces.4 days = 3 }
 		trigger_event = { id = te_modern_start_forces.2 days = 5 }
 	}
 }
@@ -243,24 +287,66 @@ te_modern_start_supply_ships_check = {
 	}
 }
 
-# No scope. Mobilizes TAG's army of the war (data/forces, column front) and puts it on a front of that war, unless it stands on one
+# No scope. Mobilizes TAG's army of the war (data/forces, column front) and puts it on that war's longest front, unless it stands there.
+# HOW is teleport_to_front or deploy_to_front. Sudan's war has two fronts, and the AI may leave an army where it opens: in test game 36 a
+# random one sent all of Sudan's to the pocket in Darfur, and the RSF walked to Port Sudan unopposed. The history files
+# send only Russia's and Ukraine's, whose war has one. A log line can't read a front's script value itself (SCOPE.ScriptValue reads root, which
+# printed 0 in two games), so the length goes through a global variable
 te_modern_start_to_front = {
 	c:$TAG$ ?= {
+		var:te_modern_start_front_army ?= { save_temporary_scope_as = te_modern_start_army_$TAG$ }
 		random_scope_war = {
-			random_scope_front = {
+			ordered_scope_front = {
+				order_by = te_modern_start_front_length
+				position = 0
 				save_temporary_scope_as = te_modern_start_front
-				c:$TAG$ = {
-					var:te_modern_start_front_army ?= {
-						if = {
-							limit = { NOT = { is_on_front = yes } }
-							fully_mobilize_army = yes
-							teleport_to_front = scope:te_modern_start_front
-						}
+				if = {
+					limit = {
+						exists = scope:te_modern_start_army_$TAG$
+						NOT = { any_scope_army = { this = scope:te_modern_start_army_$TAG$ } }
+					}
+					set_global_variable = { name = te_modern_start_front_length_shown value = te_modern_start_front_length }
+					debug_log = "TE_MODERN_START $HOW$ $TAG$ length=[GetGlobalVariable('te_modern_start_front_length_shown').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+					scope:te_modern_start_army_$TAG$ = {
+						fully_mobilize_army = yes
+						$HOW$ = scope:te_modern_start_front
 					}
 				}
 			}
 		}
 	}
+}
+
+# No scope, on January 6, after which nothing needs the length shown: does TAG's army stand on its war's longest front? Lists every front of
+# the war first
+te_modern_start_main_front_check = {
+	c:$TAG$ ?= {
+		var:te_modern_start_front_army ?= { save_temporary_scope_as = te_modern_start_army_$TAG$ }
+		random_scope_war = {
+			every_scope_front = {
+				set_global_variable = { name = te_modern_start_front_length_shown value = te_modern_start_front_length }
+				debug_log = "TE_MODERN_START front of $TAG$'s war length=[GetGlobalVariable('te_modern_start_front_length_shown').GetValue|0]"
+			}
+			ordered_scope_front = {
+				order_by = te_modern_start_front_length
+				position = 0
+				set_global_variable = { name = te_modern_start_front_length_shown value = te_modern_start_front_length }
+				if = {
+					limit = {
+						te_modern_start_front_length > 0
+						NOT = { te_modern_start_front_length <= 0 }	# the game takes a question it can't answer as true, so ask both ways
+						exists = scope:te_modern_start_army_$TAG$
+						any_scope_army = { this = scope:te_modern_start_army_$TAG$ }
+					}
+					debug_log = "TE_SELF_CHECK OK modern_start_main_front $TAG$ length=[GetGlobalVariable('te_modern_start_front_length_shown').GetValue|0]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN modern_start_main_front $TAG$ length=[GetGlobalVariable('te_modern_start_front_length_shown').GetValue|0] (its army is not on its war's longest front, so the enemy may walk in there: te_modern_start_to_front)"
+				}
+			}
+		}
+	}
+	remove_global_variable = te_modern_start_front_length_shown
 }
 
 # Country scope and root, by te_modern_start_forces.3, each month until 2036 for each AI with a start arsenal at war: the chance, in
@@ -334,6 +420,10 @@ te_modern_start_forces_check = {
 		debug_log = "TE_SELF_CHECK BROKEN modern_start_nuclear_nine (an AI country beyond the nine has warheads, missiles or a funded program)"
 	}
 	if = {
+		limit = { NOT = { has_game_rule = nuclear_weapons_enabled } }
+		debug_log = "TE_MODERN_START forces: no missile fields, the Nuclear Weapons rule is off"
+	}
+	else_if = {
 		limit = {
 			c:USA ?= { nd_mf_capacity = 10 }
 			c:RUS ?= { nd_mf_capacity = 10 }

@@ -135,6 +135,14 @@
   "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Strategic Reserve Sales.",
   "de": "Keine zweite Zahlung: Die Zeile $country_tax_income_add$ enthält diesen Betrag bereits. Er wird wiederholt, damit der Reiter „Aufschlüsselung“ der Etat-Tafel ihn unter Verkäufe der Strategischen Reserve aufführen kann."
  },
+ "country_te_budget_income_space_agency_add": {
+  "en": "Breakdown: Space Agency Repayments",
+  "de": "Aufschlüsselung: Rückzahlungen der Weltraumorganisation"
+ },
+ "country_te_budget_income_space_agency_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Space Agency Repayments.",
+  "de": "Keine zweite Zahlung: Die Zeile $country_tax_income_add$ enthält diesen Betrag bereits. Er wird wiederholt, damit der Reiter Aufschlüsselung der Etat-Tafel ihn unter Rückzahlungen der Weltraumorganisation aufführen kann."
+ },
  "country_te_budget_income_tax_code_add": {
   "en": "Breakdown: Spectrum Auctions",
   "de": "Aufschlüsselung: Frequenzversteigerungen"
@@ -208,8 +216,8 @@
   "de": "Übrige Zivilgebäude"
  },
  "te_budget_chart_civil_tt": {
-  "en": "Wages and goods of universities, ports and other civil buildings. Government Administration is split among your institutions under Administration, and the Space Program is under Program Costs.",
-  "de": "Gehälter und Waren von Universitäten, Häfen und anderen Zivilgebäuden. Die Regierungsverwaltung wird unter Verwaltung auf die Institutionen aufgeteilt, das Raumfahrtprogramm steht unter Programmkosten."
+  "en": "Wages and goods of universities, ports and other civil buildings. Government Administration is split among your institutions under Administration, and the Space Program and the goods the Seat of Government buys are under Program Costs.",
+  "de": "Gehälter und Waren von Universitäten, Häfen und anderen Zivilgebäuden. Die Regierungsverwaltung wird unter Verwaltung auf die Institutionen aufgeteilt, das Raumfahrtprogramm und die Waren, die der Regierungssitz kauft, stehen unter Programmkosten."
  },
  "te_budget_chart_construction_tt": {
   "en": "Goods for the government's construction. The Investment Pool Transfer, which funds private construction, is left out.",
@@ -248,8 +256,8 @@
   "de": "Die Summen von Einnahmen und Ausgaben lassen die Investitionsfonds-Übertragung außen vor. Ein Anteil zählt nur positive Beträge: Eine Erstattung bleibt mit ihrem Vorzeichen und einem Anteil von null in der Liste, sodass das Aufklappen einer Gruppe das Ganze nie verändert und eine Gruppe, deren Kosten und Erstattungen sich aufheben, trotzdem aufgeklappt werden kann. Übrige Einnahmen und Übrige Ausgaben gleichen die aufgeführten Zeilen mit den Summen des Etats ab, einschließlich befristeter Flüsse und nicht kategorisierter Posten."
  },
  "te_budget_chart_how_civil": {
-  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program and Air Bases. The Space Program's weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, and that of Air Bases under Military. Both are capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
-  "de": "Universitäten, Häfen und andere Zivilgebäude bleiben unter Übrige Zivilgebäude, mit Ausnahme des Raumfahrtprogramms und der Luftstützpunkte. Das wöchentliche Betriebsdefizit des Raumfahrtprogramms aus Gehältern und Startkapazität erscheint unter Programmkosten als Teil des Wettlaufs ins All, das der Luftstützpunkte unter Militär. Beide sind auf das begrenzt, was die zivile Summe nach der Verwaltung enthält. Bauwaren schließt die Investitionsfonds-Übertragung aus, die den Privatbau finanziert."
+  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program, Air Bases and the goods the Seat of Government buys. The Space Program's weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, and that of Air Bases under Military. What the Seat of Government buys appears under the system it buys for, such as Nuclear Program, at its state's prices. All are capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
+  "de": "Universitäten, Häfen und andere Zivilgebäude bleiben unter Übrige Zivilgebäude, mit Ausnahme des Raumfahrtprogramms, der Luftstützpunkte und der Waren, die der Regierungssitz kauft. Das wöchentliche Betriebsdefizit des Raumfahrtprogramms aus Gehältern und Startkapazität erscheint unter Programmkosten als Teil des Wettlaufs ins All, das der Luftstützpunkte unter Militär. Was der Regierungssitz kauft, erscheint unter dem System, für das er es kauft, etwa Nuklearprogramm, zu den Preisen seines Staates. Alle sind auf das begrenzt, was die zivile Summe nach der Verwaltung enthält. Bauwaren schließt die Investitionsfonds-Übertragung aus, die den Privatbau finanziert."
  },
  "te_budget_chart_how_journal": {
   "en": "Banking, Covert Actions, Cultural Hegemony, the United Nations and other systems have rows of their own, each listing the sources applied now, with their multipliers and any decay. Their amounts are taken out of Additional Expenses or Income once, and only the unattributed remainder stays there. One-time treasury payments and costs in other resources are outside the weekly budget.",
@@ -288,92 +296,92 @@
   "de": "#b $institution_colonial_affairs$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_colonial_affairs')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_colonial_affairs')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_health_system_tt": {
-  "en": "#b $institution_health_system$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_health_system')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_health_system')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_health_system$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_health_system')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_health_system')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_health_system')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_health_system')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_health_system')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_health_system')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_health_system')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_health_system')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_home_affairs_tt": {
   "en": "#b $institution_home_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
   "de": "#b $institution_home_affairs$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_commerce_tt": {
-  "en": "#b $institution_ministry_of_commerce$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_commerce$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_commerce')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_commerce')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_consumer_protection_tt": {
-  "en": "#b $institution_ministry_of_consumer_protection$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_consumer_protection')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_consumer_protection$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_consumer_protection')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_consumer_protection')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_consumer_protection')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_consumer_protection')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_consumer_protection')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_culture_tt": {
-  "en": "#b $institution_ministry_of_culture$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_culture')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_culture$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_culture')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_culture')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_culture')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_culture')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_culture')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_foreign_affairs_tt": {
-  "en": "#b $institution_ministry_of_foreign_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_foreign_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_foreign_affairs$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_foreign_affairs')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_foreign_affairs')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_foreign_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_foreign_affairs')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_foreign_affairs')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_intelligence_and_security_tt": {
-  "en": "#b $institution_ministry_of_intelligence_and_security$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_intelligence_and_security')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_intelligence_and_security$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_intelligence_and_security')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_intelligence_and_security')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_intelligence_and_security')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_intelligence_and_security')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_intelligence_and_security')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_international_aid_tt": {
-  "en": "#b $institution_ministry_of_international_aid$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_international_aid')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_international_aid$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_international_aid')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_international_aid')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_international_aid')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_international_aid')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_international_aid')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_labor_tt": {
-  "en": "#b $institution_ministry_of_labor$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_labor')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_labor$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_labor')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_labor')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_labor')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_labor')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_labor')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_propaganda_tt": {
-  "en": "#b $institution_ministry_of_propaganda$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_propaganda')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_propaganda$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_propaganda')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_propaganda')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_propaganda')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_propaganda')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_propaganda')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_refugee_affairs_tt": {
-  "en": "#b $institution_ministry_of_refugee_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_refugee_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_refugee_affairs$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_refugee_affairs')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_refugee_affairs')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_refugee_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_refugee_affairs')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_refugee_affairs')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_religion_tt": {
-  "en": "#b $institution_ministry_of_religion$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_religion')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_religion$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_religion')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_religion')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_religion')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_religion')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_religion')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_science_tt": {
-  "en": "#b $institution_ministry_of_science$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_science')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_science$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_science')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_science')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_science')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_science')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_science')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_the_environment_tt": {
-  "en": "#b $institution_ministry_of_the_environment$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_the_environment')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_the_environment$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_the_environment')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_the_environment')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_the_environment')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_the_environment')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_the_environment')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_thought_control_tt": {
-  "en": "#b $institution_ministry_of_thought_control$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_thought_control')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_thought_control$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_thought_control')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_thought_control')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_thought_control')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_thought_control')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_thought_control')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_urban_planning_tt": {
-  "en": "#b $institution_ministry_of_urban_planning$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_urban_planning')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_urban_planning$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_urban_planning')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_urban_planning')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_urban_planning')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_urban_planning')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_urban_planning')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_ministry_of_war_tt": {
-  "en": "#b $institution_ministry_of_war$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_war')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_ministry_of_war$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_war')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_war')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_war')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_war')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_ministry_of_war')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_national_bank_tt": {
-  "en": "#b $institution_national_bank$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_national_bank')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_national_bank')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_national_bank$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_national_bank')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_national_bank')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_national_bank')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_national_bank')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_national_bank')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_national_bank')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_national_bank')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_national_bank')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_police_tt": {
   "en": "#b $institution_police$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_police')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_police')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
   "de": "#b $institution_police$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_police')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_police')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_schools_tt": {
-  "en": "#b $institution_schools$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_schools')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_schools')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_schools$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_schools')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_schools')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_schools')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_schools')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_schools')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_schools')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_schools')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_schools')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_social_security_tt": {
   "en": "#b $institution_social_security$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_social_security')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_social_security')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
   "de": "#b $institution_social_security$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_social_security')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_social_security')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_institution_workplace_safety_tt": {
-  "en": "#b $institution_workplace_safety$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_workplace_safety')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "de": "#b $institution_workplace_safety$#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_workplace_safety')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_workplace_safety')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_workplace_safety')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "de": "#b [GetPlayer.GetCustom('te_institution_name_workplace_safety')]#!\\nStufe [TopScope.ScriptValue('te_budget_level_institution_workplace_safety')|0] von [TopScope.ScriptValue('te_budget_institution_levels')|0] Institutionsstufen: @money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety')|D] des Institutionspools von @money![TopScope.ScriptValue('te_budget_institution_pool')|D]."
  },
  "te_budget_chart_materials": {
   "en": "Materials and Support",
@@ -443,6 +451,38 @@
   "en": "Program Costs",
   "de": "Programmkosten"
  },
+ "te_budget_chart_seat_art_line": {
+  "en": "\\nFine art for cultural programs: @money![TopScope.ScriptValue('te_budget_seat_art_cost')|D]",
+  "de": "\\nKunst für Kulturprogramme: @money![TopScope.ScriptValue('te_budget_seat_art_cost')|D]"
+ },
+ "te_budget_chart_seat_deterrent_line": {
+  "en": "\\nGoods for the nuclear deterrent: @money![TopScope.ScriptValue('te_budget_seat_deterrent_cost')|D]",
+  "de": "\\nGüter für die nukleare Abschreckung: @money![TopScope.ScriptValue('te_budget_seat_deterrent_cost')|D]"
+ },
+ "te_budget_chart_seat_event_line": {
+  "en": "\\nGoods for hosting world events: @money![TopScope.ScriptValue('te_budget_seat_event_cost')|D]",
+  "de": "\\nGüter für die Ausrichtung von Weltereignissen: @money![TopScope.ScriptValue('te_budget_seat_event_cost')|D]"
+ },
+ "te_budget_chart_seat_haze_line": {
+  "en": "\\nGoods for Aerosol Injection: @money![TopScope.ScriptValue('te_budget_seat_haze_cost')|D]",
+  "de": "\\nGüter für die Aerosolinjektion: @money![TopScope.ScriptValue('te_budget_seat_haze_cost')|D]"
+ },
+ "te_budget_chart_seat_launches_line": {
+  "en": "\\nLaunch Capacity for satellites: @money![TopScope.ScriptValue('te_budget_seat_launches_cost')|D]",
+  "de": "\\nStartkapazität für Satelliten: @money![TopScope.ScriptValue('te_budget_seat_launches_cost')|D]"
+ },
+ "te_budget_chart_seat_program_line": {
+  "en": "\\nGoods for the nuclear program: @money![TopScope.ScriptValue('te_budget_seat_program_cost')|D]",
+  "de": "\\nGüter für das Nuklearprogramm: @money![TopScope.ScriptValue('te_budget_seat_program_cost')|D]"
+ },
+ "te_budget_chart_seat_shelters_line": {
+  "en": "\\nGoods for bomb shelters: @money![TopScope.ScriptValue('te_budget_seat_shelters_cost')|D]",
+  "de": "\\nGüter für Bombenschutzräume: @money![TopScope.ScriptValue('te_budget_seat_shelters_cost')|D]"
+ },
+ "te_budget_chart_seat_station_line": {
+  "en": "\\nGoods for the Antarctic station: @money![TopScope.ScriptValue('te_budget_seat_station_cost')|D]",
+  "de": "\\nGüter für die Antarktisstation: @money![TopScope.ScriptValue('te_budget_seat_station_cost')|D]"
+ },
  "te_budget_chart_shipping": {
   "en": "Shipping and Connections",
   "de": "Schifffahrt und Verbindungen"
@@ -460,8 +500,8 @@
   "de": "Klimapolitik"
  },
  "te_budget_chart_source_expense_climate_tt": {
-  "en": "#b Climate Policy#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_climate')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_climate_add')]",
-  "de": "#b Klimapolitik#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_expense_climate')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_climate_add')]"
+  "en": "#b Climate Policy#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_climate')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_haze_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_haze_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_climate_add')]",
+  "de": "#b Klimapolitik#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_expense_climate')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_haze_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_haze_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_climate_add')]"
  },
  "te_budget_chart_source_expense_colonial": {
   "en": "Colonial Development",
@@ -484,8 +524,8 @@
   "de": "Kulturelle Hegemonie"
  },
  "te_budget_chart_source_expense_culture_tt": {
-  "en": "#b Cultural Hegemony#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_culture')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_culture_add')]",
-  "de": "#b Kulturelle Hegemonie#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_expense_culture')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_culture_add')]"
+  "en": "#b Cultural Hegemony#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_culture')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_art_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_art_line', 'te_pa_empty' )][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_event_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_event_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_culture_add')]",
+  "de": "#b Kulturelle Hegemonie#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_expense_culture')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_art_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_art_line', 'te_pa_empty' )][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_event_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_event_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_culture_add')]"
  },
  "te_budget_chart_source_expense_drugs": {
   "en": "Drug Shortage Response",
@@ -520,12 +560,12 @@
   "de": "Nuklearer Zivilschutz"
  },
  "te_budget_chart_source_expense_nuclear_taboo_tt": {
-  "en": "#b Nuclear Civil Defense#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_nuclear_taboo')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_taboo_add')]",
-  "de": "#b Nuklearer Zivilschutz#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_expense_nuclear_taboo')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_taboo_add')]"
+  "en": "#b Nuclear Civil Defense#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_nuclear_taboo')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_shelters_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_shelters_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_taboo_add')]",
+  "de": "#b Nuklearer Zivilschutz#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_expense_nuclear_taboo')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_shelters_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_shelters_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_taboo_add')]"
  },
  "te_budget_chart_source_expense_nuclear_tt": {
-  "en": "#b Nuclear Program#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_nuclear')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_add')]",
-  "de": "#b Nuklearprogramm#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_expense_nuclear')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_add')]"
+  "en": "#b Nuclear Program#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_nuclear')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_deterrent_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_deterrent_line', 'te_pa_empty' )][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_program_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_program_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_add')]",
+  "de": "#b Nuklearprogramm#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_expense_nuclear')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_deterrent_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_deterrent_line', 'te_pa_empty' )][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_program_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_program_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_add')]"
  },
  "te_budget_chart_source_expense_pensions": {
   "en": "Old-Age Pensions",
@@ -548,8 +588,8 @@
   "de": "Wettlauf ins All"
  },
  "te_budget_chart_source_expense_space_tt": {
-  "en": "#b Space Race#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_space')|D]\\nSpace Program: @money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\nThe Space Program's wages and input goods, moved here from Other Civil Buildings.\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]",
-  "de": "#b Wettlauf ins All#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_expense_space')|D]\\nRaumfahrtprogramm: @money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\nGehälter und Warenzufuhr des Raumfahrtprogramms, aus den Übrigen Zivilgebäuden hierher verschoben.\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]"
+  "en": "#b Space Race#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_space')|D]\\nSpace Program: @money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\nThe Space Program's wages and input goods, moved here from Other Civil Buildings.[SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_station_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_station_line', 'te_pa_empty' )][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_launches_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_launches_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]",
+  "de": "#b Wettlauf ins All#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_expense_space')|D]\\nRaumfahrtprogramm: @money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\nGehälter und Warenzufuhr des Raumfahrtprogramms, aus den Übrigen Zivilgebäuden hierher verschoben.[SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_station_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_station_line', 'te_pa_empty' )][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_launches_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_launches_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]"
  },
  "te_budget_chart_source_expense_un": {
   "en": "United Nations",
@@ -582,6 +622,14 @@
  "te_budget_chart_source_income_reserve_tt": {
   "en": "#b Strategic Reserve Sales#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_reserve')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_reserve_add')]",
   "de": "#b Verkäufe der Strategischen Reserve#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_income_reserve')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_reserve_add')]"
+ },
+ "te_budget_chart_source_income_space_agency": {
+  "en": "Space Agency Repayments",
+  "de": "Rückzahlungen der Weltraumorganisation"
+ },
+ "te_budget_chart_source_income_space_agency_tt": {
+  "en": "#b Space Agency Repayments#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_space_agency')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_space_agency_add')]",
+  "de": "#b Rückzahlungen der Weltraumorganisation#!\\nWöchentlicher Betrag: @money![TopScope.ScriptValue('te_budget_income_space_agency')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_space_agency_add')]"
  },
  "te_budget_chart_source_income_tax_code": {
   "en": "Spectrum Auctions",

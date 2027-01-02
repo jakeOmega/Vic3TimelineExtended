@@ -135,6 +135,14 @@
   "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Strategic Reserve Sales.",
   "ja": "二重の収入ではありません。$country_tax_income_add$の行にはすでにこの金額が含まれています。予算パネルの内訳タブで戦略備蓄の売却の項目に表示できるよう、重複して記載しています。"
  },
+ "country_te_budget_income_space_agency_add": {
+  "en": "Breakdown: Space Agency Repayments",
+  "ja": "内訳：宇宙機関からの返済"
+ },
+ "country_te_budget_income_space_agency_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Space Agency Repayments.",
+  "ja": "二重の支払いではありません。この金額はすでに$country_tax_income_add$の行に含まれています。予算パネルの内訳タブで「宇宙機関からの返済」に表示できるように、ここでも繰り返して示しています。"
+ },
  "country_te_budget_income_tax_code_add": {
   "en": "Breakdown: Spectrum Auctions",
   "ja": "内訳：周波数オークション"
@@ -208,8 +216,8 @@
   "ja": "その他の民間施設"
  },
  "te_budget_chart_civil_tt": {
-  "en": "Wages and goods of universities, ports and other civil buildings. Government Administration is split among your institutions under Administration, and the Space Program is under Program Costs.",
-  "ja": "大学、港、その他の民間施設の賃金と商品。政府行政は「一般行政」の項目で各制度に配分され、宇宙計画は「計画費用」の項目に含まれます。"
+  "en": "Wages and goods of universities, ports and other civil buildings. Government Administration is split among your institutions under Administration, and the Space Program and the goods the Seat of Government buys are under Program Costs.",
+  "ja": "大学、港、その他の民間施設の賃金と商品。政府行政は「一般行政」の項目で各制度に配分され、宇宙計画と、政庁が購入する商品は「計画費用」の項目に含まれます。"
  },
  "te_budget_chart_construction_tt": {
   "en": "Goods for the government's construction. The Investment Pool Transfer, which funds private construction, is left out.",
@@ -248,8 +256,8 @@
   "ja": "収入と支出の合計には、投資プールの移動を含みません。割合には正の金額だけを数えます。払い戻しは符号と割合ゼロのまま一覧に残るため、グループを展開しても全体は変わらず、費用と払い戻しが相殺されるグループも展開できます。その他の収入とその他の支出は、一覧の行を予算の合計に合わせて調整するもので、一時的な流れや未分類の項目を含みます。"
  },
  "te_budget_chart_how_civil": {
-  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program and Air Bases. The Space Program's weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, and that of Air Bases under Military. Both are capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
-  "ja": "大学、港、その他の民間施設は、宇宙計画と空軍基地を除いて「その他の民間施設」にとどまります。宇宙計画の週あたりの運営赤字、つまり賃金と打ち上げ能力は、宇宙開発競争の一部として「計画費用」に表示され、空軍基地の運営赤字は軍事に表示されます。どちらも、行政の配分後に民間の合計が保持する額を上限とします。建設資材には、民間の建設に資金を出す投資プールの移動を含みません。"
+  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program, Air Bases and the goods the Seat of Government buys. The Space Program's weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, and that of Air Bases under Military. What the Seat of Government buys appears under the system it buys for, such as Nuclear Program, at its state's prices. All are capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
+  "ja": "大学、港、その他の民間施設は、宇宙計画、空軍基地、政庁が購入する商品を除いて「その他の民間施設」にとどまります。宇宙計画の週あたりの運営赤字、つまり賃金と打ち上げ能力は、宇宙開発競争の一部として「計画費用」に表示され、空軍基地の運営赤字は軍事に表示されます。政庁が購入するものは、核開発計画など、購入の対象となる制度の下に、政庁がある州の価格で表示されます。いずれも、行政の配分後に民間の合計が保持する額を上限とします。建設資材には、民間の建設に資金を出す投資プールの移動を含みません。"
  },
  "te_budget_chart_how_journal": {
   "en": "Banking, Covert Actions, Cultural Hegemony, the United Nations and other systems have rows of their own, each listing the sources applied now, with their multipliers and any decay. Their amounts are taken out of Additional Expenses or Income once, and only the unattributed remainder stays there. One-time treasury payments and costs in other resources are outside the weekly budget.",
@@ -288,92 +296,92 @@
   "ja": "#b $institution_colonial_affairs$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_colonial_affairs')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_colonial_affairs')|D]。"
  },
  "te_budget_chart_institution_health_system_tt": {
-  "en": "#b $institution_health_system$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_health_system')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_health_system')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_health_system$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_health_system')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_health_system')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_health_system')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_health_system')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_health_system')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_health_system')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_health_system')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_health_system')|D]。"
  },
  "te_budget_chart_institution_home_affairs_tt": {
   "en": "#b $institution_home_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
   "ja": "#b $institution_home_affairs$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D]。"
  },
  "te_budget_chart_institution_ministry_of_commerce_tt": {
-  "en": "#b $institution_ministry_of_commerce$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_commerce$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_commerce')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_commerce')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D]。"
  },
  "te_budget_chart_institution_ministry_of_consumer_protection_tt": {
-  "en": "#b $institution_ministry_of_consumer_protection$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_consumer_protection')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_consumer_protection$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_consumer_protection')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_consumer_protection')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_consumer_protection')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_consumer_protection')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_consumer_protection')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection')|D]。"
  },
  "te_budget_chart_institution_ministry_of_culture_tt": {
-  "en": "#b $institution_ministry_of_culture$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_culture')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_culture$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_culture')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_culture')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_culture')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_culture')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_culture')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture')|D]。"
  },
  "te_budget_chart_institution_ministry_of_foreign_affairs_tt": {
-  "en": "#b $institution_ministry_of_foreign_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_foreign_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_foreign_affairs$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_foreign_affairs')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_foreign_affairs')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_foreign_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_foreign_affairs')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_foreign_affairs')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs')|D]。"
  },
  "te_budget_chart_institution_ministry_of_intelligence_and_security_tt": {
-  "en": "#b $institution_ministry_of_intelligence_and_security$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_intelligence_and_security')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_intelligence_and_security$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_intelligence_and_security')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_intelligence_and_security')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_intelligence_and_security')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_intelligence_and_security')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_intelligence_and_security')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security')|D]。"
  },
  "te_budget_chart_institution_ministry_of_international_aid_tt": {
-  "en": "#b $institution_ministry_of_international_aid$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_international_aid')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_international_aid$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_international_aid')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_international_aid')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_international_aid')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_international_aid')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_international_aid')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid')|D]。"
  },
  "te_budget_chart_institution_ministry_of_labor_tt": {
-  "en": "#b $institution_ministry_of_labor$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_labor')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_labor$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_labor')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_labor')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_labor')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_labor')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_labor')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor')|D]。"
  },
  "te_budget_chart_institution_ministry_of_propaganda_tt": {
-  "en": "#b $institution_ministry_of_propaganda$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_propaganda')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_propaganda$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_propaganda')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_propaganda')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_propaganda')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_propaganda')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_propaganda')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda')|D]。"
  },
  "te_budget_chart_institution_ministry_of_refugee_affairs_tt": {
-  "en": "#b $institution_ministry_of_refugee_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_refugee_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_refugee_affairs$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_refugee_affairs')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_refugee_affairs')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_refugee_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_refugee_affairs')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_refugee_affairs')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs')|D]。"
  },
  "te_budget_chart_institution_ministry_of_religion_tt": {
-  "en": "#b $institution_ministry_of_religion$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_religion')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_religion$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_religion')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_religion')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_religion')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_religion')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_religion')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion')|D]。"
  },
  "te_budget_chart_institution_ministry_of_science_tt": {
-  "en": "#b $institution_ministry_of_science$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_science')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_science$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_science')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_science')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_science')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_science')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_science')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science')|D]。"
  },
  "te_budget_chart_institution_ministry_of_the_environment_tt": {
-  "en": "#b $institution_ministry_of_the_environment$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_the_environment')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_the_environment$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_the_environment')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_the_environment')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_the_environment')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_the_environment')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_the_environment')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment')|D]。"
  },
  "te_budget_chart_institution_ministry_of_thought_control_tt": {
-  "en": "#b $institution_ministry_of_thought_control$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_thought_control')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_thought_control$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_thought_control')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_thought_control')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_thought_control')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_thought_control')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_thought_control')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control')|D]。"
  },
  "te_budget_chart_institution_ministry_of_urban_planning_tt": {
-  "en": "#b $institution_ministry_of_urban_planning$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_urban_planning')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_urban_planning$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_urban_planning')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_urban_planning')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_urban_planning')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_urban_planning')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_urban_planning')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning')|D]。"
  },
  "te_budget_chart_institution_ministry_of_war_tt": {
-  "en": "#b $institution_ministry_of_war$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_war')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_ministry_of_war$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_war')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_war')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_war')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_ministry_of_war')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_ministry_of_war')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war')|D]。"
  },
  "te_budget_chart_institution_national_bank_tt": {
-  "en": "#b $institution_national_bank$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_national_bank')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_national_bank')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_national_bank$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_national_bank')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_national_bank')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_national_bank')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_national_bank')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_national_bank')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_national_bank')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_national_bank')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_national_bank')|D]。"
  },
  "te_budget_chart_institution_police_tt": {
   "en": "#b $institution_police$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_police')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_police')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
   "ja": "#b $institution_police$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_police')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_police')|D]。"
  },
  "te_budget_chart_institution_schools_tt": {
-  "en": "#b $institution_schools$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_schools')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_schools')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_schools$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_schools')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_schools')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_schools')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_schools')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_schools')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_schools')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_schools')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_schools')|D]。"
  },
  "te_budget_chart_institution_social_security_tt": {
   "en": "#b $institution_social_security$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_social_security')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_social_security')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
   "ja": "#b $institution_social_security$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_social_security')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_social_security')|D]。"
  },
  "te_budget_chart_institution_workplace_safety_tt": {
-  "en": "#b $institution_workplace_safety$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_workplace_safety')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
-  "ja": "#b $institution_workplace_safety$#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_workplace_safety')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety')|D]。"
+  "en": "#b [GetPlayer.GetCustom('te_institution_name_workplace_safety')]#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_workplace_safety')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "ja": "#b [GetPlayer.GetCustom('te_institution_name_workplace_safety')]#!\\n制度レベル[TopScope.ScriptValue('te_budget_institution_levels')|0]のうちレベル[TopScope.ScriptValue('te_budget_level_institution_workplace_safety')|0]：制度プール@money![TopScope.ScriptValue('te_budget_institution_pool')|D]のうち@money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety')|D]。"
  },
  "te_budget_chart_materials": {
   "en": "Materials and Support",
@@ -443,6 +451,38 @@
   "en": "Program Costs",
   "ja": "計画費用"
  },
+ "te_budget_chart_seat_art_line": {
+  "en": "\\nFine art for cultural programs: @money![TopScope.ScriptValue('te_budget_seat_art_cost')|D]",
+  "ja": "\\n文化事業向けの芸術品：@money![TopScope.ScriptValue('te_budget_seat_art_cost')|D]"
+ },
+ "te_budget_chart_seat_deterrent_line": {
+  "en": "\\nGoods for the nuclear deterrent: @money![TopScope.ScriptValue('te_budget_seat_deterrent_cost')|D]",
+  "ja": "\\n核抑止力向け物資：@money![TopScope.ScriptValue('te_budget_seat_deterrent_cost')|D]"
+ },
+ "te_budget_chart_seat_event_line": {
+  "en": "\\nGoods for hosting world events: @money![TopScope.ScriptValue('te_budget_seat_event_cost')|D]",
+  "ja": "\\n世界的イベントの開催向け物資：@money![TopScope.ScriptValue('te_budget_seat_event_cost')|D]"
+ },
+ "te_budget_chart_seat_haze_line": {
+  "en": "\\nGoods for Aerosol Injection: @money![TopScope.ScriptValue('te_budget_seat_haze_cost')|D]",
+  "ja": "\\nエアロゾル散布向け物資：@money![TopScope.ScriptValue('te_budget_seat_haze_cost')|D]"
+ },
+ "te_budget_chart_seat_launches_line": {
+  "en": "\\nLaunch Capacity for satellites: @money![TopScope.ScriptValue('te_budget_seat_launches_cost')|D]",
+  "ja": "\\n衛星向けの打ち上げ能力：@money![TopScope.ScriptValue('te_budget_seat_launches_cost')|D]"
+ },
+ "te_budget_chart_seat_program_line": {
+  "en": "\\nGoods for the nuclear program: @money![TopScope.ScriptValue('te_budget_seat_program_cost')|D]",
+  "ja": "\\n核開発計画向け物資：@money![TopScope.ScriptValue('te_budget_seat_program_cost')|D]"
+ },
+ "te_budget_chart_seat_shelters_line": {
+  "en": "\\nGoods for bomb shelters: @money![TopScope.ScriptValue('te_budget_seat_shelters_cost')|D]",
+  "ja": "\\n核シェルター向け物資：@money![TopScope.ScriptValue('te_budget_seat_shelters_cost')|D]"
+ },
+ "te_budget_chart_seat_station_line": {
+  "en": "\\nGoods for the Antarctic station: @money![TopScope.ScriptValue('te_budget_seat_station_cost')|D]",
+  "ja": "\\n南極観測基地向け物資：@money![TopScope.ScriptValue('te_budget_seat_station_cost')|D]"
+ },
  "te_budget_chart_shipping": {
   "en": "Shipping and Connections",
   "ja": "輸送と接続"
@@ -460,8 +500,8 @@
   "ja": "気候政策"
  },
  "te_budget_chart_source_expense_climate_tt": {
-  "en": "#b Climate Policy#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_climate')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_climate_add')]",
-  "ja": "#b 気候政策#!\\n週あたりの金額：@money![TopScope.ScriptValue('te_budget_expense_climate')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_climate_add')]"
+  "en": "#b Climate Policy#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_climate')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_haze_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_haze_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_climate_add')]",
+  "ja": "#b 気候政策#!\\n週あたりの金額：@money![TopScope.ScriptValue('te_budget_expense_climate')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_haze_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_haze_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_climate_add')]"
  },
  "te_budget_chart_source_expense_colonial": {
   "en": "Colonial Development",
@@ -484,8 +524,8 @@
   "ja": "文化的覇権"
  },
  "te_budget_chart_source_expense_culture_tt": {
-  "en": "#b Cultural Hegemony#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_culture')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_culture_add')]",
-  "ja": "#b 文化的覇権#!\\n週あたりの金額：@money![TopScope.ScriptValue('te_budget_expense_culture')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_culture_add')]"
+  "en": "#b Cultural Hegemony#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_culture')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_art_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_art_line', 'te_pa_empty' )][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_event_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_event_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_culture_add')]",
+  "ja": "#b 文化的覇権#!\\n週あたりの金額：@money![TopScope.ScriptValue('te_budget_expense_culture')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_art_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_art_line', 'te_pa_empty' )][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_event_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_event_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_culture_add')]"
  },
  "te_budget_chart_source_expense_drugs": {
   "en": "Drug Shortage Response",
@@ -520,12 +560,12 @@
   "ja": "核民間防衛"
  },
  "te_budget_chart_source_expense_nuclear_taboo_tt": {
-  "en": "#b Nuclear Civil Defense#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_nuclear_taboo')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_taboo_add')]",
-  "ja": "#b 核民間防衛#!\\n週あたりの金額：@money![TopScope.ScriptValue('te_budget_expense_nuclear_taboo')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_taboo_add')]"
+  "en": "#b Nuclear Civil Defense#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_nuclear_taboo')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_shelters_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_shelters_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_taboo_add')]",
+  "ja": "#b 核民間防衛#!\\n週あたりの金額：@money![TopScope.ScriptValue('te_budget_expense_nuclear_taboo')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_shelters_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_shelters_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_taboo_add')]"
  },
  "te_budget_chart_source_expense_nuclear_tt": {
-  "en": "#b Nuclear Program#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_nuclear')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_add')]",
-  "ja": "#b 核開発計画#!\\n週あたりの金額：@money![TopScope.ScriptValue('te_budget_expense_nuclear')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_add')]"
+  "en": "#b Nuclear Program#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_nuclear')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_deterrent_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_deterrent_line', 'te_pa_empty' )][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_program_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_program_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_add')]",
+  "ja": "#b 核開発計画#!\\n週あたりの金額：@money![TopScope.ScriptValue('te_budget_expense_nuclear')|D][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_deterrent_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_deterrent_line', 'te_pa_empty' )][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_program_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_program_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_add')]"
  },
  "te_budget_chart_source_expense_pensions": {
   "en": "Old-Age Pensions",
@@ -548,8 +588,8 @@
   "ja": "宇宙開発競争"
  },
  "te_budget_chart_source_expense_space_tt": {
-  "en": "#b Space Race#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_space')|D]\\nSpace Program: @money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\nThe Space Program's wages and input goods, moved here from Other Civil Buildings.\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]",
-  "ja": "#b 宇宙開発競争#!\\n週あたりの金額：@money![TopScope.ScriptValue('te_budget_expense_space')|D]\\n宇宙計画：@money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\n宇宙計画の賃金と投入商品で、「その他の民間施設」からここに移されたもの。\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]"
+  "en": "#b Space Race#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_space')|D]\\nSpace Program: @money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\nThe Space Program's wages and input goods, moved here from Other Civil Buildings.[SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_station_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_station_line', 'te_pa_empty' )][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_launches_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_launches_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]",
+  "ja": "#b 宇宙開発競争#!\\n週あたりの金額：@money![TopScope.ScriptValue('te_budget_expense_space')|D]\\n宇宙計画：@money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\n宇宙計画の賃金と投入商品で、「その他の民間施設」からここに移されたもの。[SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_station_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_station_line', 'te_pa_empty' )][SelectLocalization( GreaterThan_CFixedPoint( TopScope.ScriptValue('te_budget_seat_launches_cost'), '(CFixedPoint)0' ), 'te_budget_chart_seat_launches_line', 'te_pa_empty' )]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]"
  },
  "te_budget_chart_source_expense_un": {
   "en": "United Nations",
@@ -582,6 +622,14 @@
  "te_budget_chart_source_income_reserve_tt": {
   "en": "#b Strategic Reserve Sales#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_reserve')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_reserve_add')]",
   "ja": "#b 戦略備蓄の売却#!\\n週あたりの金額：@money![TopScope.ScriptValue('te_budget_income_reserve')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_reserve_add')]"
+ },
+ "te_budget_chart_source_income_space_agency": {
+  "en": "Space Agency Repayments",
+  "ja": "宇宙機関からの返済"
+ },
+ "te_budget_chart_source_income_space_agency_tt": {
+  "en": "#b Space Agency Repayments#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_space_agency')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_space_agency_add')]",
+  "ja": "#b 宇宙機関からの返済#!\\n週あたりの金額：@money![TopScope.ScriptValue('te_budget_income_space_agency')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_space_agency_add')]"
  },
  "te_budget_chart_source_income_tax_code": {
   "en": "Spectrum Auctions",

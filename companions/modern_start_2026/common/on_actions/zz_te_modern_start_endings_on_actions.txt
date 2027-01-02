@@ -1,0 +1,81 @@
+﻿# Log lines only: the war support of every country at war, each month until 2036, and how a war ends. In the long test game Ukraine's war
+# ended in March 2027 and neither the log nor the saves said whether by a peace deal or by giving up (docs/first_year_diplomacy.md)
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_endings_month
+	}
+}
+
+te_modern_start_endings_month = {
+	trigger = { game_date < 2036.1.1 }
+	effect = {
+		every_country = {
+			limit = { is_at_war = yes }
+			debug_log = "TE_MODERN_START war_support [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_modern_start_war_support')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			if = {
+				limit = { any_scope_war = { war_has_active_peace_deal = yes } }
+				debug_log = "TE_MODERN_START war_support [THIS.GetCountry.GetTagName] has a peace deal on the table"
+			}
+		}
+	}
+}
+
+# Root = a war leader, when a peace deal is signed
+on_peace_agreement_signed_war_leader = {
+	on_actions = {
+		te_modern_start_endings_peace
+	}
+}
+
+te_modern_start_endings_peace = {
+	trigger = { game_date < 2036.1.1 }
+	effect = {
+		debug_log = "TE_MODERN_START war_ending peace deal signed by=[THIS.GetCountry.GetTagName] war_support=[THIS.ScriptValue('te_modern_start_war_support')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Root = the country that gives up
+on_capitulation = {
+	on_actions = {
+		te_modern_start_endings_capitulation
+	}
+}
+
+te_modern_start_endings_capitulation = {
+	trigger = { game_date < 2036.1.1 }
+	effect = {
+		debug_log = "TE_MODERN_START war_ending capitulation by=[THIS.GetCountry.GetTagName] war_support=[THIS.ScriptValue('te_modern_start_war_support')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Root = the country whose goal is enforced, scope:target = the one it is enforced on. A line for each goal, so none means that nobody got anything
+on_wargoal_enforced = {
+	on_actions = {
+		te_modern_start_endings_goal
+	}
+}
+
+te_modern_start_endings_goal = {
+	trigger = { game_date < 2036.1.1 }
+	effect = {
+		debug_log = "TE_MODERN_START war_ending goal enforced for=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		if = {
+			limit = { exists = scope:target }
+			scope:target = { debug_log = "TE_MODERN_START war_ending goal enforced on=[THIS.GetCountry.GetTagName]" }
+		}
+	}
+}
+
+# Root = the play, scope:actor and scope:target = its two sides
+on_war_end = {
+	on_actions = {
+		te_modern_start_endings_over
+	}
+}
+
+te_modern_start_endings_over = {
+	trigger = { game_date < 2036.1.1 }
+	effect = {
+		debug_log = "TE_MODERN_START war_ending over [SCOPE.sCountry('actor').GetNameNoFormatting] against [SCOPE.sCountry('target').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}

@@ -10,6 +10,7 @@ te_ai_mod_law_group_offset = {
 		limit = { te_ai_social_laws_unreformed = yes }
 		value = TE_AI_MOD_LAW_GROUP_CUT
 	}
+	add = te_ai_ig_bonus_law_weight
 	if = {
 		limit = {
 			game_date < 2031.1.1

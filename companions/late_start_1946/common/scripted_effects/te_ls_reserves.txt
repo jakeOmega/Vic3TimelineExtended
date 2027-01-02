@@ -1,0 +1,76 @@
+﻿# Reserves called up for a war and never sent home (docs/systems_method.md, "Standing"). In game U the Soviet Union called up
+# 1,488 battalions for Iran's revolution, over by July 1950, and still paid 1,404 of them in January 1955, at peace with everybody.
+# No effect sends them home. Taking away a state's conscription center does, and an AI at peace builds it again within a month
+# (measured for the main mod's te_ai_conscript_refresh_effects.txt, docs/guides/scripting_best_practices.md).
+# Country: te_ls_reserves_months (months called up at peace), te_ls_reserves_rest (none sent home for two years after the last time)
+# Global: te_ls_reserves_watch (the first country that sent some home), te_ls_reserves_wait, te_ls_reserves_read (the self-check's)
+
+# Scope: an AI country with reserves called up, each month
+te_ls_reserves_month = {
+	if = {
+		limit = { te_ai_conscript_refresh_may = yes }
+		if = {
+			limit = { NOT = { has_variable = te_ls_reserves_months } }
+			set_variable = { name = te_ls_reserves_months value = 0 }
+		}
+		change_variable = { name = te_ls_reserves_months add = 1 }
+		if = {
+			limit = {
+				var:te_ls_reserves_months >= 6
+				NOT = { has_variable = te_ls_reserves_rest }
+			}
+			te_ls_reserves_home = yes
+		}
+	}
+	# At war, in a play or with an army still mobilized: the count starts again
+	else = {
+		set_variable = { name = te_ls_reserves_months value = 0 }
+	}
+}
+
+te_ls_reserves_home = {
+	debug_log = "TE_LATE_START reserves: [THIS.GetCountry.GetNameNoFormatting] sends its reserves home after six months of peace, date=[TimeKeeper.GetCurrentDate.GetString]"
+	every_scope_state = {
+		limit = {
+			has_building = building_conscription_center
+			b:building_conscription_center = { occupancy > 0.05 }
+		}
+		remove_building = building_conscription_center
+	}
+	remove_variable = te_ls_reserves_months
+	set_variable = { name = te_ls_reserves_rest years = 2 }
+	if = {
+		limit = { NOT = { has_global_variable = te_ls_reserves_watch } }
+		set_global_variable = { name = te_ls_reserves_watch value = this }
+		set_global_variable = { name = te_ls_reserves_wait days = 100 }
+	}
+}
+
+# No scope, each month until it is read: three months on, are the reserves still at home, and are there centers again?
+te_ls_reserves_check = {
+	if = {
+		limit = {
+			has_global_variable = te_ls_reserves_watch
+			NOT = { has_global_variable = te_ls_reserves_wait }
+			NOT = { has_global_variable = te_ls_reserves_read }
+		}
+		set_global_variable = te_ls_reserves_read
+		global_var:te_ls_reserves_watch ?= {
+			if = {
+				limit = { te_ai_conscript_refresh_may = no }
+				debug_log = "TE_SELF_CHECK NO_VERDICT late_start_reserves_home (at war, in a play or mobilized again) country=[THIS.GetCountry.GetNameNoFormatting] [TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else_if = {
+				limit = { te_ls_reserves_out = yes }
+				debug_log = "TE_SELF_CHECK BROKEN late_start_reserves_home (called up again at peace) country=[THIS.GetCountry.GetNameNoFormatting] [TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else_if = {
+				limit = { any_scope_state = { has_building = building_conscription_center } }
+				debug_log = "TE_SELF_CHECK OK late_start_reserves_home country=[THIS.GetCountry.GetNameNoFormatting] [TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_reserves_home (no conscription center was built again) country=[THIS.GetCountry.GetNameNoFormatting] [TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}

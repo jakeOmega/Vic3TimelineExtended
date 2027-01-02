@@ -25,9 +25,13 @@ the 1946 companion).
 
 - **Not in a world war** (`te_cfl_is_world_war`; owner, 2026-12-25): a war in which the World War system's two sides fight each
   other, whoever began it, one of them perhaps no longer a great power. Its peace has winners and terms, and an armistice would leave it with neither.
-- **Allies that must agree** (`te_cfl_must_agree`; owner, 2026-12-25): on either side, one that has a war goal of its own in the war
-  and is at least of the rank of the country that signs for that side, unless it is that country's subject. The offer lists them, and
-  what an AI one would say today. Once the other signer has accepted, each gets `te_cfl.13` (`te_cfl_ask_side`) with a month to
+- **Nor while the two fight each other in a second war** (`te_cfl_two_wars`): an armistice ends one war, and land can't change hands
+  between countries still at war.
+- **Allies that must agree** (`te_cfl_must_agree`): on either side, never a subject of the country that signs for it, nor one whose own overlord fights there too. Its overlord; an ally with the
+  larger army; and one of at least its rank that has a war goal of its own in the war or occupies land of the enemy. The owner's rule of 2026-12-25 was the rank and the
+  war goal alone. The rest was added on 2027-01-01 (not yet confirmed by the owner): the ally that did most of the fighting for a small country could
+  be sent home with nothing, unasked, and a puppet could end its overlord's war. The offer lists them, and
+  what an AI one would say today. It also names every ally that would hand land back. Once the other signer has accepted, each gets `te_cfl.13` (`te_cfl_ask_side`) with a month to
   answer, and silence is a refusal. One refusal ends it, and the two can't offer each other an armistice for six months
   (`te_cfl_vetoed`). `te_cfl.90` looks every three days whether anyone is still waited for, so an ally that made its own peace, lost
   its war goal or is gone holds nothing up, and one that has only now come to qualify is asked.
@@ -39,7 +43,8 @@ the 1946 companion).
 - **An AI ally** (`te_cfl_ally_wish`) starts at -20 and agrees at 0: +20 for a war goal that is stalled once the war is a
   year old (`te_cfl_goal_months`; the engine calls a goal stalled from the first month if nobody has marched on it), war support of 25 or less, being 30%
   occupied, or a signer of its own side 40% occupied, +15 in default, +10 for an anti-war movement, -60 while the other signer is 40%
-  occupied. The length of the war is no reason by itself. An AI country makes no offer that an AI ally on either side would refuse.
+  occupied. +20 if it has no war goal of its own (it fights for the signer, which has agreed), and -1 for each percent of the enemy's people it holds and
+  would hand back. The length of the war is no reason by itself. An AI country makes no offer that an AI ally on either side would refuse.
 - **Signing takes four days**, in three hidden events, because the occupation goes with the war and a state can merge as it changes
   hands: `te_cfl_sign` runs `end_play`, `.91` hands the
   states over, `.92` draws the line.
@@ -48,7 +53,10 @@ the 1946 companion).
 - **The offer lists what it trades**, state by state, with the infamy each side takes on (`te_cfl_show_trade`). One trigger,
   `te_cfl_state_would_go`, decides what is shown, what the AI weighs and what moves. In a region where each holds the other's
   part, both parts go back.
-- **The loser keeps a claim** on each state. **The taker pays the full infamy** of a conquest (`state_infamy_value`). States come
+- **Land a third country is fighting for stays** (`te_cfl_wanted_by_third`): a state on which a country has a war goal in another war with its owner, one the
+  taker isn't in. Moving it would void that goal, since a goal for a state needs its owner to be the target. The offer says so.
+- **The loser keeps a claim** on each state. **The taker pays the full infamy** of a conquest (`state_infamy_value`), except for what a war goal of its own
+  (on the state, or to annex the country) has paid for already (`te_cfl_goal_paid_for`, noted as `te_cfl_paid` just before the war ends). States come
   unincorporated, as after any conquest.
 - **Under a UN cease-fire order**, the country the order names gives back what it holds of the victim, or of a
   country that defends beside it in the same war (`te_cfl_ordered_out_of`), so
@@ -56,9 +64,14 @@ the 1946 companion).
   peace and no line.
 - **The AI** offers (`te_cfl_ai_wish`) and answers (`accept_score`) from the same weights: -40, +20 when the war is not moving
   (the stalemate countdown, or a war goal of its own that is stalled, which is nearly always while its army stands still), +20 at war support of 25 or less, +10 for an anti-war
-  movement, +10 for each year up to four, +25 when a UN order tells it to stop attacking this enemy, +15 in default, +20 at 30%
-  occupied, -60 when it holds 40% of the enemy, -1 for each percent of its people behind the line, and -1 for each point of
-  the land's infamy that would put it past 50.
+  movement, +15 for each year up to four, +25 when a UN order tells it to stop attacking this enemy, +15 in default, +20 at 30%
+  occupied, -60 when it holds 40% of the enemy, -20 when the enemy's war support is that low and its own isn't, -20 when its side has twice the army
+  (`te_mw_odds_for`), -1 for each percent of its people behind the line and -3 for each past ten, +1 for each two percent of the enemy's people it gains (at
+  most 20), -1 for each percent its allies would hand back, and -1 for each point of the land's infamy that would put it past 50.
+  So a war that only stands still is worth ending to both sides after two years.
+- **An AI offers an AI only what it would accept** (`te_cfl_ai_would_offer` weighs the same wish from both chairs). `NAI` has
+  `DIPLO_PROPOSAL_LIKELY_NON_ACCEPTED_COOLDOWN_MONTHS = 120`, which by its comment keeps an AI from repeating for ten years an offer it expected to be
+  refused. A player is asked whatever the answer may be.
 
 ## The line
 
@@ -90,7 +103,8 @@ So two rivals at -60 stand at 70 in the first year and 50 in the tenth, and two 
 - **Breaking a line frees the victim's allies** (Jake, 2026-12-25). `te_cfl_break` also ends every truce between the breaker and the
   members of the victim's organization for defense, before the play opens, since an organization asks no member that has one with the
   attacker (`te_io_callable`) and the armistice gave one to all who fought. A truce such a member had from another war ends with it.
-  The AI counts half of those members' armies before it breaks a line (`te_cfl_ai_army_needed`), as they may stay out.
+  The AI counts half of those members' armies before it breaks a line (`te_cfl_ai_army_needed`), as they may stay out, and half of any country's that has
+  an alliance, a defensive pact or a guarantee with the victim.
 - **An armistice that cost a side more people than it brought** counts as half a defeat for a one-party leader (`te_ops_land_given_up`).
 - **At 20 or less for 60 months in all**, the line is an ordinary border.
 - **`je_te_cease_fire_line`** shows it and holds the buttons, which the AI presses too: Offer to Extend the Truce, Fortify the
@@ -98,8 +112,12 @@ So two rivals at -60 stand at 70 in the first year and 50 in the tenth, and two 
   months, while a truce stands). One offer a year for the pair.
 - **Land taken** (`te_cfl_held` on the state) pays 20% less tax and feels turmoil 20% more while the line lasts. That is what
   recognition buys off. A state that merged with land the taker had before (`te_cfl_mixed`) is spared.
-- **One line a country.** A new one shelves the old: the border and the claims stay, the entry goes, and the other side is told.
+- **One line a country.** A new one shelves the old: the border and the claims stay, the entry goes, and the other side is told. The offer warns of it. But a
+  line that divides a people stays when the new one wouldn't (`te_cfl_keeps_older_line`): that armistice brings the land, the claims and the truce, and no line
+  (`te_cfl_sign_without_line`).
+- **Land given to a subject** still counts as held (`te_cfl_subject_holds_land`), for the line and for the settlement, though it pays full tax.
 - **Fortify covers all our own land**, since the engine gives an army defense by country and not by state.
+  It needs somebody to dig in against: an army across the line, its protector's with it, of a quarter of ours or more (`te_cfl_worth_fortifying`).
 
 ## Two governments, one people
 
@@ -122,7 +140,7 @@ So two rivals at -60 stand at 70 in the first year and 50 in the tenth, and two 
 | Recognized (`te_cfl.10`) | claims across the line go, the side that took more people pays 0.5% of its GDP (at most 2% of the other's), ten years' truce |
 | The halves join | one country, by `te_cfl.12` or through Irredentism |
 | Five quiet years in all, or nothing held and nobody divided | an ordinary border |
-| War between the two, by any route | the line ends |
+| War between the two, by any route | the line ends, and both are told (`te_cfl_war_notice`) |
 
 A revolution's winner inherits the variables. `te_cfl_repair_after_civil_war` (`te_civil_war_on_won`) points the other side's record at
 it and removes the timed locks, and its own pulse brings the entry back.
@@ -159,6 +177,16 @@ What was rejected:
 - *Drop Fortify, or limit it to the line.* It is the one cost and choice between crises, and the engine has no army defense by state.
 - *Let every ally ratify.* A veto for each would mean no armistice in a large war. They get their land and a truce. (The owner has
   since given a say to allies of the signer's rank or higher that have war goals of their own.)
+
+## What the search for edge cases changed (2027-01-01)
+
+By reading the script and the base game's files, at the owner's request. Fixed: allies and overlords without a say, an AI that ignored who was winning, a third country's
+war goal voided by someone else's armistice, a divided people's line lost to a small border war, infamy paid twice, and five smaller ones. Left as they are:
+
+- *Two wars at once, each ended by its own armistice*: the order in which they are signed decides which line stands. Rare, and the offer says it.
+- *A play against a puppet* names its overlord as the target (seen in game), so the overlord signs. Only the signers trade land, so an armistice leaves the
+  puppet's own states with it.
+- *The 1946 companion's own lines* keep their own rules.
 
 ## Before switching it on
 

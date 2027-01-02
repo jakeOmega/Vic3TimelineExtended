@@ -81,6 +81,7 @@ te_ls_canada_free = {
 		}
 		debug_log = "TE_LATE_START CAN independent [TimeKeeper.GetCurrentDate.GetString]"
 	}
+	te_ls_world_new_country = { TAG = CAN FROM = GBR }
 }
 
 # Any scope: the government's trade centers in STATE, unless it has some. In the second long game of December 31, 2026 Canada had one level

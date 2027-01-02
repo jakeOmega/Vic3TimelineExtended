@@ -894,6 +894,28 @@ class BreakdownTooltipTest(unittest.TestCase):
         self.assertIn("banking_external_sterilization_charge", gen.SOURCES["expense"]["banking"][1])
         self.assertIn("banking_external_import_charge", gen.SOURCES["expense"]["banking"][1])
 
+    def test_an_institution_goes_by_its_own_countrys_name(self):
+        """The row and its tooltip read the institution's dynamic name (owner, 2027-01-01: "e.g. OSHA for USA")."""
+        names = gen.institution_names()
+        self.assertGreaterEqual(len(names), 19)
+        path = ROOT / "common/customizable_localization/te_institution_names_generated_custom_loc.txt"
+        self.assertEqual(path.read_text(encoding="utf-8-sig"), gen.generated_names())
+        gui = (ROOT / "gui/te_budget_generated_charts.gui").read_text(encoding="utf-8-sig")
+        loc = (ROOT / "localization/english/te_budget_l_english.yml").read_text(encoding="utf-8-sig")
+        for key in names:
+            with self.subTest(institution=key):
+                name = f"[GetPlayer.GetCustom('{gen.name_loc(key)}')]"
+                self.assertIn(f'raw_text = "{name}"', gui)
+                self.assertNotIn(f'text = "{key}"', gui)
+                self.assertIn(f'te_budget_chart_{key}_tt:0 "#b {name}#!', loc)
+
+    def test_every_institution_name_read_exists(self):
+        """GetCustom of a name that isn't there shows nothing and logs nothing."""
+        known = {gen.name_loc(key) for key in gen.institution_names()}
+        for path in (ROOT / "localization/english").glob("*.yml"):
+            used = set(re.findall(r"GetCustom\('(te_institution_name_\w+)'\)", path.read_text(encoding="utf-8-sig")))
+            self.assertEqual(used - known, set(), path.name)
+
     def test_institution_rows_give_their_share_and_the_group_the_pool(self):
         for key in gen.institutions():
             tip = self.loc[f"te_budget_chart_{key}_tt"]

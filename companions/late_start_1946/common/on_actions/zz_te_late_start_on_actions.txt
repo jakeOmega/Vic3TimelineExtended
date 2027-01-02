@@ -24,14 +24,20 @@ on_monthly_pulse = {
 		te_late_start_flu_may_come
 		te_late_start_soviet_war_law
 		te_late_start_party_rule_ends
+		te_late_start_party_holds
 		te_ls_germany_monthly
 		te_ls_standing_monthly
+		te_ls_licenses_monthly
+		te_ls_reserves_read_back
 		te_late_start_appointments
 	}
 }
 
 te_late_start_appointments = {
-	effect = { te_late_start_governors_general = yes }
+	effect = {
+		te_late_start_stand_ins_leave = yes
+		te_late_start_governors_general = yes
+	}
 }
 
 on_yearly_pulse = {
@@ -108,9 +114,18 @@ te_ls_standing_country = {
 	}
 }
 
+te_ls_licenses_monthly = {
+	effect = { te_ls_licenses_month = yes }
+}
+
+te_ls_reserves_read_back = {
+	effect = { te_ls_reserves_check = yes }
+}
+
 te_ls_germany_monthly = {
 	effect = {
 		te_ls_germany_month = yes
+		te_ls_terms_month = yes
 	}
 }
 
@@ -168,6 +183,15 @@ te_late_start_party_appoints = {
 			15 = { set_ideology = ideology:ideology_communist_leader }
 		}
 		debug_log = "TE_LATE_START party appoints [THIS.GetCharacter.GetFullNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# A one-party state has one party, and that of each Communist one stays in government while the AI plays it
+# (te_late_start_cabinets.txt)
+te_late_start_party_holds = {
+	effect = {
+		te_late_start_end_second_parties = yes
+		te_late_start_hold_parties = yes
 	}
 }
 
@@ -266,7 +290,30 @@ on_monthly_pulse_country = {
 		te_late_start_new_country
 		te_late_start_caudillos_again
 		te_ls_standing_country
+		te_ls_plan_orders
+		te_ls_plan_checked
+		te_ls_reserves_called_up
 	}
+}
+
+# Reserves don't stay called up for years of peace (docs/systems_method.md, "Standing")
+te_ls_reserves_called_up = {
+	trigger = {
+		is_player = no
+		te_ls_reserves_out = yes
+	}
+	effect = { te_ls_reserves_month = yes }
+}
+
+# A planned economy under the AI builds with what it can't spend otherwise (docs/economy_method.md, "The plan")
+te_ls_plan_orders = {
+	trigger = { te_ls_plan_has_money = yes }
+	effect = { te_ls_plan_month = yes }
+}
+
+te_ls_plan_checked = {
+	trigger = { c:RUS ?= this }
+	effect = { te_ls_plan_check = yes }
 }
 
 # A Latin American country founded during play, or the winner of a revolution there, gets vanilla's caudillos anew
@@ -516,7 +563,7 @@ te_late_start_selfcheck_month = {
 						c:FRA ?= {
 							var:te_inflation > 20
 							OR = {
-								is_player = yes
+								te_late_start_rate_by_hand = yes
 								var:te_policy_rate < 3
 							}
 						}
@@ -929,10 +976,19 @@ te_late_start_settlements = {
 			set_global_variable = te_late_start_sent_1
 			c:RUS = { trigger_event = { id = te_late_start.1 popup = yes } }
 		}
+		# The truce was signed on October 14, 1946, and the talks at Linggadjati began on November 11
+		if = {
+			limit = {
+				game_date >= 1946.9.20
+				te_ls_indonesia_to_be_asked = yes
+			}
+			te_ls_ask_indonesia = { WHICH = indonesia EVENT = te_ls_indonesia.1 DAYS = 13 }
+		}
 		if = {
 			limit = {
 				game_date >= 1946.10.20
 				NOT = { has_global_variable = te_late_start_sent_8 }
+				NOT = { has_global_variable = te_ls_indonesia_answering }
 				exists = c:NET
 				NOT = { c:IDN ?= { has_war_with = c:NET } }
 				NOT = { c:DEI ?= { has_war_with = c:NET } }
@@ -974,11 +1030,20 @@ te_late_start_settlements = {
 			set_global_variable = te_late_start_sent_3
 			c:GBR = { trigger_event = { id = te_late_start.3 popup = yes } }
 		}
+		# India's leaders met the viceroy at Simla in the second week of May 1947
+		if = {
+			limit = {
+				game_date >= 1947.4.20
+				te_ls_india_to_be_asked = yes
+			}
+			te_ls_ask_india = yes
+		}
 		if = {
 			limit = {
 				game_date >= 1947.5.20
 				NOT = { has_global_variable = te_late_start_sent_4 }
 				NOT = { has_global_variable = te_late_start_india_put_off }
+				NOT = { has_global_variable = te_ls_india_answering }
 				exists = c:GBR
 				NOT = { c:HND ?= { has_war_with = c:GBR } }
 			}
@@ -1009,15 +1074,26 @@ te_late_start_settlements = {
 				NOT = { has_global_variable = te_late_start_sent_6 }
 				NOT = { has_global_variable = te_late_start_later_zones }
 				NOT = { c:RUS ?= { has_war_with = c:USA } }
+				te_ls_allies_have_answered = yes
 				te_late_start_zones_can_join = yes
 			}
 			set_global_variable = te_late_start_sent_6
 			c:USA = { trigger_event = { id = te_late_start.6 popup = yes } }
 		}
+		# The conference at The Hague sat from August 23 to November 2, 1949
+		if = {
+			limit = {
+				game_date >= 1949.7.20
+				te_ls_the_hague_to_be_asked = yes
+			}
+			te_ls_ask_indonesia = { WHICH = the_hague EVENT = te_ls_indonesia.2 DAYS = 22 }
+		}
 		if = {
 			limit = {
 				game_date >= 1949.10.20
 				NOT = { has_global_variable = te_late_start_sent_9 }
+				NOT = { has_global_variable = te_late_start_later_indies }
+				NOT = { has_global_variable = te_ls_indonesia_answering }
 				exists = c:NET
 				NOT = { c:IDN ?= { has_war_with = c:NET } }
 				NOT = { c:DEI ?= { has_war_with = c:NET } }
@@ -1126,11 +1202,15 @@ te_late_start_settlements = {
 			limit = {
 				game_date >= 1949.3.20
 				NOT = { has_global_variable = te_late_start_sent_10 }
+				NOT = { has_global_variable = te_late_start_later_nato }
 				has_dlc_feature = power_bloc_features
 				# Nobody founds it against a friend, and after ten years the world has gone its own way
 				# In a world as calm as this it waits until the two powers fall out (te_ecw_effects.txt)
 				te_ecw_is_calm = no
-				game_date < 1956.1.1
+				OR = {
+					game_date < 1956.1.1
+					has_global_variable = te_late_start_refused_nato
+				}
 				c:USA ?= {
 					is_subject = no
 					c:RUS ?= {

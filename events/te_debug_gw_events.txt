@@ -14,9 +14,11 @@
 #        (environmentalism_events.22). Threshold events fire on the monthly
 #        pulse, so let a month pass; e then fires .23 and the rest of the
 #        cooling ladder together on the next one
-#   f/g  set or clear the emissions-reduction treaty lock, which must grey the
+#   f/g  sign an Emissions Reduction treaty with a great power as the country that
+#        cuts, or withdraw from every one we hold: the lock must grey the
 #        Repeal controls of the emissions policies while leaving Climate
-#        Adaptation's Repeal enabled
+#        Adaptation's Repeal enabled. A treaty made by script may not run its
+#        entry hook, so adopt the policies first (j), or the treaty freezes
 #   h    become a market member under a great power that has imposed a carbon
 #        tax -- the state the old button grid showed nothing for
 #   i    recompute the yearly snapshots now instead of waiting for January
@@ -84,17 +86,52 @@ te_debug_gw.1 = { # REVIEWED 2026-09-18: console-only test event (`event te_debu
 	option = {
 		name = te_debug_gw.1.f
 		trigger = {
-			NOT = { has_variable = has_emissions_reduction_treaty }
+			NOT = { gw_bound_by_emissions_treaty = yes }
+			any_country = {
+				NOT = { this = root }
+				country_rank >= rank_value:great_power
+				NOT = { has_war_with = root }
+			}
 		}
-		set_variable = has_emissions_reduction_treaty
+		random_country = {
+			limit = {
+				NOT = { this = root }
+				country_rank >= rank_value:great_power
+				NOT = { has_war_with = root }
+			}
+			save_scope_as = te_debug_gw_demander
+		}
+		if = {
+			limit = { exists = scope:te_debug_gw_demander }
+			create_treaty = {
+				first_country = root
+				second_country = scope:te_debug_gw_demander
+				is_draft = no
+				articles_to_create = {
+					{
+						article = enforce_emissions_reduction
+						source_country = root
+						target_country = scope:te_debug_gw_demander
+					}
+				}
+			}
+		}
 	}
 
 	option = {
 		name = te_debug_gw.1.g
 		trigger = {
-			has_variable = has_emissions_reduction_treaty
+			gw_bound_by_emissions_treaty = yes
 		}
-		remove_variable = has_emissions_reduction_treaty # REVIEWED 2026-09-18: console-only treaty-lock toggle, not a modifier multiplier
+		every_scope_treaty = {
+			limit = {
+				any_scope_article = {
+					has_type = enforce_emissions_reduction
+					source_country = root
+				}
+			}
+			withdraw = { country = root }
+		}
 	}
 
 	# ---- Market membership ------------------------------------------------

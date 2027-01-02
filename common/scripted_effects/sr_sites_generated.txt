@@ -2282,7 +2282,8 @@ sr_check_colony_stage_effect = {
 # with the world's key (and index).
 
 # The world KEY's projection: the country that shows it and no longer holds it
-# unmirrors it, and its holder shows it (sr_site_mirror_on, through sr_site_by_key).
+# unmirrors it, and its holder shows it: what sr_site_by_key does, written out, since it
+# runs this itself and a load can hang on an effect that leads back to itself.
 sr_site_sync = {
 	# The country that shows the site and no longer holds it loses it.
 	if = {
@@ -2297,7 +2298,8 @@ sr_site_sync = {
 		global_var:sr_site_mirror_$KEY$ ?= {
 			if = {
 				limit = { is_country_alive = yes }
-				sr_site_by_key = { DO = unmirror KEY = $KEY$ }
+				set_local_variable = { name = sr_site_key_now value = sr_site_index_$KEY$ }
+				sr_site_unmirror_by_index = yes
 			}
 		}
 		remove_global_variable = sr_site_mirror_$KEY$
@@ -2309,7 +2311,7 @@ sr_site_sync = {
 			global_var:sr_site_holder_$KEY$ ?= { is_country_alive = yes }
 			NOT = { has_global_variable = sr_site_occupier_$KEY$ }
 		}
-		global_var:sr_site_holder_$KEY$ = { sr_site_by_key = { DO = mirror_on KEY = $KEY$ } }
+		global_var:sr_site_holder_$KEY$ = { set_local_variable = { name = sr_site_key_now value = sr_site_index_$KEY$ } sr_site_mirror_on_by_index = yes }
 		set_global_variable = { name = sr_site_mirror_$KEY$ value = global_var:sr_site_holder_$KEY$ }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 	}
 }
@@ -4021,8 +4023,7 @@ sr_site_monthly_on_moon = {
 # The family DO's effect for the world KEY, for a call that has only the key: the
 # world's index (sr_site_index_<key>) into local_var:sr_site_key_now, then the family's
 # chain by index, sr_site_<DO>_by_index (one effect with no arguments, so this
-# compiles nothing per world). DO one of set_free, rejoin, release, found, install,
-# mirror_on, unmirror.
+# compiles nothing per world). DO one of set_free, rejoin, release, found, install.
 sr_site_by_key = {
 	set_local_variable = { name = sr_site_key_now value = sr_site_index_$KEY$ }
 	sr_site_$DO$_by_index = yes

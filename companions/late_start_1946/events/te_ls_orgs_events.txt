@@ -1,7 +1,7 @@
 ﻿namespace = te_ls_orgs
 
-# The agreement on intelligence of 1946 and GATT (common/scripted_effects/te_ls_orgs.txt; docs/organizations_method.md). The Arab League and the
-# Red Cross stand from day one and need no event.
+# The agreement on intelligence of 1946, GATT, the Organization of American States and the Council of Europe (common/scripted_effects/te_ls_orgs.txt;
+# docs/organizations_method.md). The Arab League, the Red Cross and the standards union stand from day one and need no event.
 
 # The United States, March 5, 1946
 te_ls_orgs.1 = {
@@ -154,6 +154,8 @@ te_ls_orgs.5 = {
 		custom_tooltip = te_ls_orgs_stay_out_tt
 		change_relations = { country = c:USA value = -5 }
 		change_relations = { country = c:GBR value = -5 }
+		te_ls_notice = { TAG = USA NOTE = ukusa_refused }
+		te_ls_notice = { TAG = GBR NOTE = ukusa_refused }
 		ai_chance = { base = 1 }
 	}
 }
@@ -220,5 +222,187 @@ te_ls_orgs.8 = {
 
 	immediate = {
 		te_ls_orgs_found_gatt = yes
+	}
+}
+
+# The United States, April 30, 1948
+te_ls_orgs.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_orgs.9.t
+	desc = te_ls_orgs.9.d
+	flavor = te_ls_orgs.9.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests all of it some days before; cancels if it changed since
+		c:USA ?= this
+		te_ls_orgs_may_found = { FIRST = te_ls_orgs_oas_first }
+	}
+
+	option = {
+		name = te_ls_orgs.9.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_orgs_oas_tt
+			trigger_event = { id = te_ls_orgs.10 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_orgs.9.b
+		custom_tooltip = {
+			text = te_ls_orgs_oas_tt
+			trigger_event = { id = te_ls_orgs.10 }
+		}
+		custom_tooltip = {
+			text = te_ls_orgs_lend_south_tt
+			te_ls_orgs_lend_south = yes
+		}
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ls_orgs.9.c
+		add_modifier = { name = te_ls_orgs_free_hand months = 60 }
+		custom_tooltip = {
+			text = te_ls_orgs_no_oas_tt
+			every_country = {
+				limit = { te_ls_orgs_oas_first = yes }
+				change_relations = { country = ROOT value = -10 }
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Hidden, the United States, the same day, for the same reason as the third
+te_ls_orgs.10 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ls_orgs_found_oas = yes
+	}
+}
+
+# Britain, May 5, 1949
+te_ls_orgs.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_orgs.11.t
+	desc = te_ls_orgs.11.d
+	flavor = te_ls_orgs.11.f
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): its sender tests all of it some days before; cancels if it changed since
+		c:GBR ?= this
+		te_ls_orgs_may_found = { FIRST = te_ls_orgs_council_first }
+	}
+
+	option = {
+		name = te_ls_orgs.11.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_orgs_council_tt
+			trigger_event = { id = te_ls_orgs.12 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ls_orgs.11.b
+		custom_tooltip = {
+			text = te_ls_orgs_no_council_tt
+			every_country = {
+				limit = { te_ls_orgs_council_first = yes }
+				change_relations = { country = ROOT value = -10 }
+			}
+			every_country = {
+				limit = { te_ls_orgs_old_dominion = yes }
+				change_relations = { country = ROOT value = 10 }
+			}
+			c:FRA ?= { trigger_event = { id = te_ls_orgs.13 popup = yes } }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Hidden, Britain, the same day
+te_ls_orgs.12 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ls_orgs_found_council = yes
+	}
+}
+
+# France, if Britain has declined
+te_ls_orgs.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_orgs.13.t
+	desc = te_ls_orgs.13.d
+	flavor = te_ls_orgs.13.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:FRA ?= this
+		te_ls_orgs_may_found = { FIRST = te_ls_orgs_council_first }
+	}
+
+	option = {
+		name = te_ls_orgs.13.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_orgs_council_without_tt
+			trigger_event = { id = te_ls_orgs.14 }
+		}
+		ai_chance = { base = 10 }
+	}
+
+	option = {
+		name = te_ls_orgs.13.b
+		custom_tooltip = {
+			text = te_ls_orgs_wait_for_london_tt
+			every_country = {
+				limit = {
+					te_ls_orgs_council_first = yes
+					NOT = { this = ROOT }
+				}
+				change_relations = { country = ROOT value = -5 }
+			}
+		}
+		change_relations = { country = c:GBR value = 10 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# Hidden, France, the same day
+te_ls_orgs.14 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_ls_orgs_found_council = yes
 	}
 }

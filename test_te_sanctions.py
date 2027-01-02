@@ -58,6 +58,15 @@ class EmbargoTest(unittest.TestCase):
         pact, theirs = ours["pact"][1], vanilla["pact"][1]
         self.assertIn("te_sx_act_holds", json.dumps(pact.pop("actor_can_break")))
         self.assertIn("te_sx_stands", json.dumps(ours["ai"][1]["will_break"][1].pop("NOT")))
+        # What the pact waives for a cause, the AI's everyday proposal still asks: it embargoed a communist ally (2026-12-31).
+        propose = ours["ai"][1]["will_propose"][1]
+        self.assertEqual(propose.pop("scope:target_country.relations:root"), ["<=", "relations_threshold:poor"])
+        self.assertEqual(propose.pop("has_diplomatic_relevance"), ["=", "scope:target_country"])
+        # Nor is a fellow member of an organization embargoed for its laws alone.
+        reasons = propose["OR"][1]
+        for_laws = reasons.pop("AND")[1]
+        self.assertEqual(for_laws.pop("NOT"), ["=", {"te_io_fellow": ["=", {"C": ["=", "scope:target_country"]}]}])
+        reasons["scope:target_country"] = [reasons["scope:target_country"], for_laws["scope:target_country"]]
         need, need_vanilla = pact.pop("requirement_to_maintain"), theirs["requirement_to_maintain"]
         self.assertEqual(len(need), len(need_vanilla))
         changed = [json.dumps(b) for a, b in zip(need, need_vanilla) if a != b]
@@ -119,6 +128,26 @@ class CausesTest(unittest.TestCase):
         for body in (block(EFFECTS, "te_sx_ai_year"), block(IO_EFFECTS, "te_io_ai_move")):
             self.assertRegex(body, r"te_sx_ai_cares_fully = yes[^¤]*chance = te_sx_ai_claim_share")
 
+    def test_a_country_taken_whole_is_minded_by_the_order_that_stands(self):
+        """Israel took Palestine and only Iran answered (2026 start, 2027-01-01). Without the UN only friends and quarreling
+        neighbors mind; the friends are noted while there is a country to be a friend of."""
+        minds, fully = block(TRIGGERS, "te_sx_ai_cares_for_swallowed"), block(TRIGGERS, "te_sx_ai_cares_fully_for_swallowed")
+        self.assertIn("te_sx_ai_cares_for_swallowed", block(TRIGGERS, "te_sx_ai_cares"))
+        self.assertIn("te_sx_ai_cares_fully_for_swallowed", block(TRIGGERS, "te_sx_ai_cares_fully"))
+        for body in (minds, fully):
+            self.assertIn("scope:te_sx_t = { has_variable = te_sx_gone }", body)
+        self.assertRegex(minds, r'AND = \{\s*is_adjacent_to_country = scope:te_sx_t\s*"relations\(scope:te_sx_t\)" <= relations_threshold:poor')
+        self.assertRegex(fully, r"AND = \{\s*te_sx_upholds_order = yes")
+        taken = block(EFFECTS, "te_sx_land_taken")
+        self.assertLess(taken.index("te_sx_play_swallows"), taken.index("te_sx_mourned_by"))
+        self.assertLess(taken.index("te_sx_mourned_by"), taken.index("te_sx_events.3"))
+
+    def test_a_won_civil_war_or_a_unification_swallows_nobody(self):
+        excused = block(TRIGGERS, "te_sx_play_swallows")
+        for name in ("te_io_play_no_attack", "dp_revolution", "dp_taiping_rebellion", "dp_sepoy_mutiny",
+                     "dp_hungarian_revolution", "dp_polish_uprising", "dp_native_uprising"):
+            self.assertIn(name, excused)
+
     def test_a_war_of_aggression_outlasts_the_war_by_a_set_time(self):
         """te_sx_c5 is only ever set for a time, and set anew only while the war is on."""
         for name in ("te_sx_attacked", "te_sx_causes"):
@@ -152,6 +181,13 @@ class UpkeepTest(unittest.TestCase):
             body = block(EFFECTS, home)
             self.assertLess(body.index(f"remove_modifier = {name}"), body.index(f"name = {name} multiplier"))
 
+    def test_the_refund_runs_once_in_an_effect(self):
+        """Two in one effect leave two copies, since has_modifier doesn't see the first."""
+        calls = {name for name in re.findall(r"(?m)^(te_sx_\w+) = \{", EFFECTS) if "te_sx_refund = yes" in block(EFFECTS, name)}
+        self.assertEqual(calls, {"te_sx_maker_month"})
+        self.assertEqual(block(EFFECTS, "te_sx_maker_month").count("te_sx_refund = yes"), 1)
+        self.assertIn("id = te_sx_events.5 days = 1", block(EFFECTS, "te_sx_record"))
+
     def test_a_quarter_is_left_to_pay(self):
         """The pact costs twice te_io_joint_cover (JointEmbargoTest)."""
         shares = [float(x) for x in re.findall(r"multiply = ([\d.]+)", block(VALUES, "te_sx_back_one"))]
@@ -166,6 +202,37 @@ class UpkeepTest(unittest.TestCase):
     def test_a_joint_embargo_ends_with_its_cause(self):
         self.assertIn("has_variable = te_io_jc", block(IO_EFFECTS, "te_io_joint_month"))
         self.assertIn("te_io_jc", block(IO_EFFECTS, "te_io_joint_end"))
+
+
+class CustomsUnionTest(unittest.TestCase):
+    """A junior in a customs union can hold no embargo. Britain's ended as it joined the EU in the long 2026 game."""
+
+    def test_what_is_lost_with_its_cause_standing_is_wished_for(self):
+        body = block(EFFECTS, "te_sx_maker_month")
+        self.assertRegex(body, r"WHAT = lost \}[^¤]*lost_why[^¤]*te_sx_wish = yes")
+        self.assertLess(body.index("te_sx_wish_month = yes"), body.index("te_sx_refund = yes"))
+
+    def test_a_lifting_by_others_is_not_read_as_lost(self):
+        for text, name in ((IO_EFFECTS, "te_io_joint_unlay"),
+                           (code("common/scripted_effects/un_teeth_effects.txt"), "un_teeth_lift_embargoes")):
+            body = block(text, name)
+            self.assertLess(body.index("te_sx_release"), body.index("remove_diplomatic_pact"), name)
+
+    def test_the_leader_acts_for_half_the_union(self):
+        self.assertIn("te_sx_wanted_by_members >= te_sx_union_half", block(EFFECTS, "te_sx_wish_month"))
+        self.assertRegex(block(VALUES, "te_sx_union_half"), r"^\s*value = gdp[^¤]*multiply = 0\.5\s*$")
+
+    def test_leader_and_members_split_one_price(self):
+        """The leader's extra refund and the members' dues are parts of the same sum over the same payers."""
+        pay, due = block(VALUES, "te_sx_members_pay"), block(VALUES, "te_sx_due_one")
+        for body in (pay, due):
+            self.assertRegex(body, r"divide = (scope:te_sx_l\.)?te_sx_payers_gdp\s*multiply = (scope:te_sx_l\.)?te_sx_net_one")
+        self.assertIn("add = te_sx_members_pay", block(EFFECTS, "te_sx_refund"))
+        self.assertIn("add = te_sx_due_one", block(EFFECTS, "te_sx_wish_month"))
+
+    def test_the_ai_pays_the_real_price(self):
+        self.assertIn("influence >= te_sx_net_one", block(TRIGGERS, "te_sx_ai_can"))
+        self.assertRegex(block(VALUES, "te_sx_net_one"), r"value = te_io_joint_cover\s*multiply = 0\.5")
 
 
 if __name__ == "__main__":

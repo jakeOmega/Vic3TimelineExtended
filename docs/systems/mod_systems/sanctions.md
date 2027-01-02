@@ -12,7 +12,7 @@ An embargo in the base game is a mood. The AI ends it once relations aren't host
 
 | Variable | Cause | Stands until |
 |---|---|---|
-| `te_sx_c1` | It took land by war from a recognized country (`te_sx_from`): a war goal enforced in a play about conquest, annexation, a treaty port or a strait | It holds no state that country claims, or that country is gone. One taken whole counts for ten years (`te_sx_gone`) |
+| `te_sx_c1` | It took land by war from a recognized country (`te_sx_from`): a war goal enforced in a play about conquest, annexation, a treaty port or a strait | It holds no state that country claims, or that country is gone. One taken whole counts for ten years (`te_sx_gone`), unless a unification or a civil war took it (`te_sx_play_swallows`) |
 | `te_sx_c2` | Its nuclear program runs (`nuclear_program_is_proliferating`), or it holds a bomb in breach of the Non-Proliferation Treaty (`te_sx_bomb_breach`). Never an armed party to the treaty that broke nothing (`te_sx_bomb_lawful`) | A freeze or a disarmament, at once, or a year without funding. A breach: a year after it gives the bomb up or, if it built it outside, joins |
 | `te_sx_c3` | It owes a claimant for property it seized ([Nationalization](nationalization.md)). For the claimant alone | The claim is settled or lapses |
 | `te_sx_c4` | Its infamy reached Pariah | Infamy falls below Infamous |
@@ -30,16 +30,37 @@ An embargo in the base game is a mood. The AI ends it once relations aren't host
 Any embargo does, however it was laid: the diplomatic action, an organization's vote, the UN, an event. `te_sx_accept` records it at once and `te_sx_maker_month` finds the rest within a month, also one whose target gives cause later. On record (`te_sx_on` on the one side, `te_sx_by` on the other):
 
 - **It stands** (`te_sx_stands`, in the replaced action): neither diplomatic relevance nor poor relations are needed, to lay it or to keep it, and the AI's `will_break` is off. The other rules still end it: a treaty port, a customs union, war.
+- **The AI's everyday embargoes** (`will_propose`) still ask for both. Vanilla leaves them to the pact's own rules, so once a cause waived those, China and Russia embargoed North Korea, their ally, for having a radical leftist government (three 2026 test games). The AI's sanctions are laid by `te_sx_lay` and don't pass through `will_propose`. Of vanilla's reasons (hostile relations, a pariah's infamy, an embargo in return, a radical leftist government or economy) the last doesn't count against a fellow member of an organization that heeds embargoes (`te_io_fellow`, 2027-01-01).
 - **No deal beside it.** While either of two countries sanctions the other, neither trade privileges nor investment rights can be signed or renewed between them, nor the members' versions (`te_sx_may_deal` in the articles' `can_ratify`). A treaty of the two that already stands no longer ends sanctions on record, but does keep a government from laying new ones; a start's `te_sx_lay` isn't stopped by it.
-- **It costs a quarter** of an embargo's influence. The pact's own price can't depend on a cause, so `te_sx_upkeep` gives the rest back, by rank (`te_sx_back_one`, from `te_io_joint_cover`). In a joint embargo the seat already gives half back.
+- **It costs a quarter** of an embargo's influence. The pact's own price can't depend on a cause, so `te_sx_upkeep` gives the rest back, by rank (`te_sx_back_one`, from `te_io_joint_cover`). In a joint embargo the seat already gives half back. It is worked out monthly and a day after sanctions are recorded (`te_sx_events.5`), never twice in one effect, which would leave two copies.
 - **It bites by degree**: `te_sx_bite` on the target, times the share of the world's economy, its own left out, that keeps the sanctions (`te_sx_share`; a customs union's leader counts for its juniors, who can lay none). At 50%: -30% trade advantage, -15% trade capacity, +20% interest. This is beside what the engine's embargo does.
 - **When the cause is gone** (`te_sx_end`) the AI lifts it, unless relations are hostile, and a player is asked (`te_sx_events.2`). Nothing ends within two months of being recorded (`te_sx_fresh`).
+
+## In a Customs Union
+
+An embargo ends when the country holding it becomes the junior of a customs union, which is vanilla's rule and the market's: juniors trade in the leader's. Britain lost three as it joined the EU in the long 2026 game, with 5,500 influence to spare, and North Macedonia, Albania, Montenegro and Switzerland lost theirs the same way (2027-01-01). So the leader lays them for the members (the owner, 2027-01-01):
+
+- **A wish** (`te_sx_uw`) is a country it would sanction and doesn't. A member gets one when its sanctions end by joining (a player is asked, `te_sx_events.7`), when its AI would lay some (`te_sx_ai_year`), or from a start's `te_sx_lay`. It lasts as long as the cause, and no longer than it stays unfriendly, at peace with that country and no subject.
+- **The leader lays them** (`te_sx_wish_month`) once members with half the union's economy, its own counted in the whole, wish for the same country. One a month, and never on its own friend. A player who leads is asked (`te_sx_events.6`) at most every five years for each country; refusing costs 10 relations with each member that asked. The leader's are then sanctions like any other: they stay while the cause does, also if the members lose interest.
+- **The members pay.** What the sanctions cost the leader after its refund (`te_sx_net_one`) is split between it and the members that wish for them, by GDP: `te_sx_members_pay` joins the leader's refund, and `te_sx_dues` is each member's part.
+- **Subjects** in their overlord's market are left out of all of it.
 
 **The target is told** by `te_sx_events.1`, once a year at most: how many keep them, why, and that they last as long as the reason. It defies them (legitimacy, relations -10 with each) or asks for terms (prestige, relations +15). A notification says when the last is gone.
 
 ## The AI
 
-Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it has cause against **and cares about** (`te_sx_ai_cares`): land taken from itself, an ally or a friend; the bomb of a rival or an enemy; its own unpaid claim; a pariah it is on poor terms with; a war of aggression on itself, an ally or a friend. A war on an ally or a friend opened to take land the attacker claims (a return play, `te_sx_ac`) moves it a third as often (`te_sx_ai_claim_share`), unless something else does too (`te_sx_ai_cares_fully`; the owner, 2026-12-31: a cause still, but with a lower chance). Never on a friend, and only with half an embargo's influence to spare. An AI deep in influence deficit still drops pacts by a rule script can't reach; the log says so (`TE_SANCTIONS lost`), and it may lay them again a year later.
+Once a year, with a chance of 30% (`te_sx_ai_yearly`), a country picks one it has cause against **and cares about** (`te_sx_ai_cares`): land taken from itself, an ally or a friend; the bomb of a rival or an enemy; its own unpaid claim; a pariah it is on poor terms with; a war of aggression on itself, an ally or a friend. A war on an ally or a friend opened to take land the attacker claims (a return play, `te_sx_ac`) moves it a third as often (`te_sx_ai_claim_share`), unless something else does too (`te_sx_ai_cares_fully`; the owner, 2026-12-31: a cause still, but with a lower chance). Never on a friend, and only with the influence to pay for them (`te_sx_net_one`), laid in its next month. **A country taken whole** (`te_sx_gone`, 2027-01-01) has nobody left to be a friend of, so Israel took all of Palestine in a 2026 test game and only Iran answered. Who minds depends on the order that stands, with no dates:
+
+| Who | Minds | How often it acts |
+|---|---|---|
+| A friend, ally or bloc partner of what was taken, noted as the goal is enforced (`te_sx_gw`) | Always | In full, 30% a year |
+| A UN member that champions the order, or borders the taker | While the UN stands | In full |
+| Any other UN member that doesn't undermine the order (`te_sx_upholds_order`) | While the UN stands | A third as often |
+| A neighbor of the taker outside such an order | On Poor terms with it or worse | A third as often |
+
+Before the UN that leaves an annexation in 1836 to friends and to neighbors with a quarrel. Only recognized countries' land is a cause in any era, and a friend of the taker never acts. A claim on the country makes no difference here: it excuses a border war in part, not the end of a country.
+
+An AI deep in influence deficit still drops pacts by a rule script can't reach. Sanctions lost that way become a wish (`te_sx_uw`), and it lays them again in the first month it can pay what they really cost, a quarter of an embargo (`te_sx_ai_can`). Lost for good, they left the whole EU without sanctions on Russia (Germany, August 2028).
 
 ## Organizations
 
@@ -80,8 +101,8 @@ c:DDD = {						# DDD's sanctions stand in law, cause or no cause
 
 ## Civil Wars
 
-A revolution's winner inherits no lists, so `te_sx_repair_after_civil_war` writes the land the nation took, and the land taken from it, on the winner, and makes the winner whom the nation's attacker attacked. The nation's own attack is in variables, which are inherited. Its embargoes are found again by the monthly pass. The Act goes with the trade law if the winner's lacks it.
+A revolution's winner inherits no lists, so `te_sx_repair_after_civil_war` writes the land the nation took, the land taken from it, and who mourns or is mourned (`te_sx_gw`), on the winner, and makes the winner whom the nation's attacker attacked. The nation's own attack is in variables, which are inherited. Its embargoes are found again by the monthly pass. The Act goes with the trade law if the winner's lacks it.
 
 ## Reading the Log
 
-`TE_SANCTIONS laid | cause_gone | lost | land_taken | attacked` with the countries and the date. Play-test: `docs/testing/organizations-playtest.md`, items 60 to 63 and 66.
+`TE_SANCTIONS laid | cause_gone | lost | lost_why | for_members | land_taken | swallowed | attacked` with the countries and the date. `lost_why` follows each `lost`: `union=1` where it had joined a customs union, and the influence it has left, the lost embargo's price included. Play-test: `docs/testing/organizations-playtest.md`, items 60 to 63, 66 and 71.

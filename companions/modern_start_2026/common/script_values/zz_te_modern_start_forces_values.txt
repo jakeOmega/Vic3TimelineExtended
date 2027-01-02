@@ -178,3 +178,8 @@ te_modern_start_strength_rsf = {
 		add = c:RSF.te_modern_start_strength_now
 	}
 }
+
+# Front scope: how many provinces it runs through
+te_modern_start_front_length = {
+	value = front_length
+}

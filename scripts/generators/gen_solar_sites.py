@@ -1152,7 +1152,7 @@ def render_stage_check() -> list[str]:
 # arguments its callee's body names (script_argument_audit). A hand-written
 # helper with no more than the key reaches its world's shape through
 # `sr_site_by_key = { DO = <family> KEY = $KEY$ }` (set_free, rejoin, release,
-# found, install, mirror_on, unmirror): the world's index, then the family's
+# found, install): the world's index, then the family's
 # chain by index, one effect with no parameters, so compiled once.
 KEY_ARG = "$KEY$"
 INDEX_ARG = "$INDEX$"
@@ -1400,6 +1400,12 @@ def by_key_call(do: str, k: str) -> str:
     return _call("sr_site_by_key", DO=do, KEY=k)
 
 
+def by_key_lines(do: str, k: str) -> list[str]:
+    """What `by_key_call` does, written out, for an effect that sr_site_by_key itself runs: an effect with parameters
+    that leads back to itself can hang a load (scripts/analysis/template_reentry.py)."""
+    return [f"set_local_variable = {{ name = {BY_KEY_VAR} value = {site_index_value(k)} }}", f"sr_site_{do}_by_index = yes"]
+
+
 def _mates_args(mates: "list[Site]") -> dict[str, object]:
     """The other colonies on a world, or of a launch body, as arguments: Mn its key
     and In its index, in table order."""
@@ -1506,8 +1512,7 @@ def render_by_key() -> list[str]:
     return ["# The family DO's effect for the world KEY, for a call that has only the key: the",
             f"# world's index (sr_site_index_<key>) into local_var:{BY_KEY_VAR}, then the family's",
             "# chain by index, sr_site_<DO>_by_index (one effect with no arguments, so this",
-            "# compiles nothing per world). DO one of set_free, rejoin, release, found, install,",
-            "# mirror_on, unmirror.",
+            "# compiles nothing per world). DO one of set_free, rejoin, release, found, install.",
             "sr_site_by_key = {",
             f"\tset_local_variable = {{ name = {BY_KEY_VAR} value = {site_index_value('$KEY$')} }}",
             "\tsr_site_$DO$_by_index = yes",
@@ -1610,7 +1615,8 @@ def _sync() -> list[str]:
     k = KEY_ARG
     return [
         "# The world KEY's projection: the country that shows it and no longer holds it",
-        "# unmirrors it, and its holder shows it (sr_site_mirror_on, through sr_site_by_key).",
+        "# unmirrors it, and its holder shows it: what sr_site_by_key does, written out, since it",
+        "# runs this itself and a load can hang on an effect that leads back to itself.",
         "sr_site_sync = {",
         "\t# The country that shows the site and no longer holds it loses it.",
         "\tif = {",
@@ -1625,7 +1631,7 @@ def _sync() -> list[str]:
         f"\t\tglobal_var:sr_site_mirror_{k} ?= {{",
         "\t\t\tif = {",
         "\t\t\t\tlimit = { is_country_alive = yes }",
-        f"\t\t\t\t{by_key_call('unmirror', k)}",
+        *(f"\t\t\t\t{line}" for line in by_key_lines("unmirror", k)),
         "\t\t\t}",
         "\t\t}",
         f"\t\tremove_global_variable = sr_site_mirror_{k}",
@@ -1637,7 +1643,7 @@ def _sync() -> list[str]:
         f"\t\t\tglobal_var:sr_site_holder_{k} ?= {{ is_country_alive = yes }}",
         f"\t\t\tNOT = {{ has_global_variable = sr_site_occupier_{k} }}",
         "\t\t}",
-        f"\t\tglobal_var:sr_site_holder_{k} = {{ {by_key_call('mirror_on', k)} }}",
+        f"\t\tglobal_var:sr_site_holder_{k} = {{ {' '.join(by_key_lines('mirror_on', k))} }}",
         f"\t\tset_global_variable = {{ name = sr_site_mirror_{k} value = global_var:sr_site_holder_{k} }}{CLAIMED_ONLY}",
         "\t}",
         "}",

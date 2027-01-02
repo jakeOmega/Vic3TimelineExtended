@@ -14,7 +14,7 @@ IO_VALUES = code("common/script_values/te_io_values.txt")
 AIR_VALUES = code("common/script_values/te_air_war_values.txt")
 AIR_EFFECTS = code("common/scripted_effects/te_air_war_effects.txt")
 
-PARTS = ("rcw", "rcp", "rch", "rcd", "rcg", "rcs", "rct", "rce1", "rce2", "rce3")
+PARTS = ("rcw", "rcp", "rch", "rcd", "rcg", "rcf", "rcs", "rct", "rce1", "rce2", "rce3")
 KEPT = {"traditional_rules_of_war": 1, "war_crimes_forbidden": 2, "humanitarian_regulations": 3, "limited_war": 3}
 
 
@@ -50,11 +50,41 @@ class SeatTest(unittest.TestCase):
 
     def test_rivals_and_enemies_sit_side_by_side(self):
         for trigger in ("te_io_embargo_on", "te_io_embargoed"):
-            self.assertIn("scope:te_io_o = { te_io_is_relief = no }", block(IO_TRIGGERS, trigger))
+            self.assertIn("scope:te_io_o = { te_io_heeds_embargoes = yes }", block(IO_TRIGGERS, trigger))
+        self.assertIn("te_io_is_relief = no", block(IO_TRIGGERS, "te_io_heeds_embargoes"))
         self.assertIn("te_io_is_relief = no", block(IO_VALUES, "te_io_why_war"))
         # A vote on a seat asks how a member fights before it asks whom.
         ties = block(IO_VALUES, "te_io_op_ties")
         self.assertLess(ties.index("te_io_is_relief = yes"), ties.index("any_in_list = { variable = te_io_m has_war_with"))
+
+
+class ForgivenessTest(unittest.TestCase):
+    def test_it_needs_no_open_appeal(self):
+        seat = flat(block(EFFECTS, "te_io_rc_seat"))
+        self.assertIn("if = { limit = { te_io_brought = no } set_variable = { name = te_io_v_rcf value = te_io_rc_mercy } }", seat)
+
+    def test_double_between_appeals_and_nothing_during_them_earns_nothing(self):
+        mercy = flat(block(VALUES, "te_io_rc_mercy"))
+        self.assertTrue(mercy.startswith("value = te_io_rc_giving "))    # an AI's cut for debt is in it
+        self.assertIn("limit = { has_variable = te_io_rcj te_io_rc_gives = no } max = te_io_rc_record", mercy)
+        # Each month of an appeal is noted once the AI has chosen, a month of nothing too.
+        send = flat(block(EFFECTS, "te_io_rc_send"))
+        self.assertLess(send.index("te_io_rc_ai_gives = yes"), send.index("te_io_rc_note = yes"))
+        self.assertIn("limit = { te_io_brought = no NOT = { this = scope:te_io_rc_to } } te_io_rc_note = yes", send)
+        # A new appeal starts a new record, before its first month is noted.
+        appeal, gone = flat(block(EFFECTS, "te_io_rc_appeal")), block(EFFECTS, "te_io_rc_teardown")
+        for part in ("rcq", "rcj"):
+            self.assertLess(appeal.index(f"te_io_var_forget = {{ N = te_io_{part} }}"), appeal.index("te_io_rc_send = yes"))
+            self.assertIn(f"te_io_var_forget = {{ N = te_io_{part} }}", gone)
+
+    def test_the_words_give_the_real_figures(self):
+        unit = figure("te_io_mod_rcf", "country_infamy_decay_mult") * 100
+        self.assertIn("limit = { te_io_rc_level <= 0 } multiply = 0.5", flat(block(VALUES, "te_io_rc_mercy")))
+        self.assertIn(f"multiply = {unit:g}", block(VALUES, "te_io_rc_show_mercy"))
+        for button, times in (("share", 1), ("double", 2)):
+            full = unit * times
+            self.assertIn(f"decays #positive_value {full:g}%#! faster, or #positive_value {full / 2:g}%#! under", LOC[f"te_io_rc_btn_{button}_tt"])
+            self.assertIn(f"{full:g}%#!", LOC["te_io_gives_7"])
 
 
 class ConventionTest(unittest.TestCase):
@@ -125,6 +155,18 @@ class AppealTest(unittest.TestCase):
         need = block(IO_VALUES, "te_io_op_cost")    # a league's campaign
         self.assertIn("value = te_io_sa_means subtract = 1 multiply = 60", flat(need))
         self.assertNotIn("gold_reserves", EFFECTS + VALUES + need)
+
+    def test_an_ai_looks_again_each_month_at_whom_it_helps(self):
+        send = block(EFFECTS, "te_io_rc_send")
+        self.assertLess(send.index("te_io_rc_ai_gives = yes"), send.index("name = te_io_rcm"))
+
+    def test_the_page_asks_nothing_of_who_pays_nothing(self):
+        self.assertIn("te_io_rc_asked_now = yes", block(VALUES, "te_io_rc_share_now"))
+        # The sentence on what we give is gone: the pressed button says it, so the value behind it has the seat test.
+        self.assertIn("limit = { te_io_rc_own_seat_now = yes }", flat(block(VALUES, "te_io_rc_giving_pressed")))
+        gui = code("gui/te_organizations.gui")
+        self.assertEqual(gui.count("ScriptValue('te_io_rc_giving_pressed')"), 3)
+        self.assertNotIn("ScriptValue('te_io_rc_giving')", gui)
 
     def test_the_share_and_the_need_add_up(self):
         """A flood of a million among half a billion is met in full by a fifth of the cap; a famine of 100 million isn't."""

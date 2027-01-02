@@ -161,6 +161,42 @@ class ColdWarTest(unittest.TestCase):
 
     # ---- The Italian vote ----
 
+    def test_whoever_hears_how_korea_ended_heard_it_begin(self):
+        """A player of China read The Guns Stop in Korea and had never been told of a war (January 1, 2027)."""
+        begins, ends = self.body("te_ecw_korea_war_begins"), self.body("te_ecw_korea_close")
+        ends, brigades = ends.split("has_global_variable = te_ecw_sent_55")
+        told = set(re.findall(r"c:(\w+) \?= \{ te_ls_hear = \{ EVENT = te_ls_told\.30", begins)) | set(re.findall(r"te_ecw_korea_tell_china = \{ TAG = (\w+)", begins))
+        self.assertEqual({"USA"}, set(re.findall(r"c:(\w+) \?= \{ trigger_event = \{ id = te_ecw\.54 ", begins)))
+        heard = r"c:(\w+) \?= \{ trigger_event = \{ id = te_ecw\.60 "
+        self.assertEqual(told | {"USA"}, set(re.findall(heard, ends)))
+        self.assertIn("CHI", told)
+        # The others who are asked for a brigade (te_ecw.56) hear the end if they were
+        asked = set(re.findall(r"te_ecw_korea_ask_brigade = \{ TAG = (\w+)", self.body("te_ecw_korea_war_month")))
+        self.assertEqual(asked - told, set(re.findall(heard, brigades)))
+
+    def test_a_china_that_is_not_communist_has_a_say_in_korea(self):
+        """te_ecw.96: the north's side is open to a China that gets on badly with the south's friends, and the AI takes it only then."""
+        event = self.body(r"te_ecw\.96")
+        options = dict(re.findall(r"^\toption = \{\n\t\tname = te_ecw\.96\.(\w)\n(.*?)^\t\}", event, re.M | re.S))
+        self.assertEqual(set("abceg"), set(options))
+        self.assertNotIn("trigger = {", options["b"], "one answer is always open")
+        for letter in "eg":
+            self.assertIn("te_ecw_china_may_help_north = yes", options[letter])
+            chance = options[letter].split("ai_chance = {")[1]
+            self.assertIn("base = 0\n", chance)
+            self.assertEqual(chance.count("modifier = {"), chance.count("te_ecw_china_is_against_the_south = yes"))
+        self.assertIn("SIDE = SKO OTHER = NKO N = 2", options["a"])
+        self.assertIn("SIDE = NKO OTHER = SKO N = 1", options["g"])
+        # One China never gets both events
+        self.assertIn("te_ecw_is_communist = no", self.body("te_ecw_other_china_can_join"))
+        self.assertIn("te_ecw_is_communist = yes", self.body("te_ecw_china_can_join"))
+
+    def test_whoever_hears_how_greece_and_berlin_ended_heard_them_begin(self):
+        """Except those who are asked what to do about it, `asked`."""
+        for begins, ends, event, start, asked in (("te_ecw_begin_greek_war", "te_ecw_greek_news", 11, 31, {"USA", "YUG"}), ("te_ecw_lay_blockade", "te_ecw_end_blockade", 27, 32, {"USA", "RUS"})):
+            told = set(re.findall(rf"te_ls_tell = \{{ TAG = (\w+) EVENT = te_ls_told\.{start} ", self.body(begins)))
+            self.assertEqual(told | asked, set(re.findall(rf"c:(\w+) \?= \{{ trigger_event = \{{ id = te_ecw\.{event} ", self.body(ends))))
+
     def test_the_soviet_zones_get_a_planned_economy(self):
         """A subject without one, under an overlord with one, gains 1 liberty desire a week: North Korea fought the Soviet Union over it."""
         zone = re.search(r"^te_ecw_zone_without_a_plan = \{(.*?)^\}", self.all, re.M | re.S)[1]
@@ -192,7 +228,7 @@ class ColdWarTest(unittest.TestCase):
                 for law in re.finditer(given % radical, body):
                     found.append(name)
                     self.assertRegex(body[:law.start()], safe, f"{name}: {law[0]}")
-        self.assertEqual({"te_ecw_found_north_korea", "te_ecw_prague_turns", "te_ecw_zone_gets_a_plan"}, set(found))
+        self.assertEqual({"te_ecw_found_north_korea", "te_ecw_prague_turns", "te_ecw_zone_gets_a_plan", "te_thaw46_seat_kadar", "te_thaw46_cuba_turns"}, set(found))
 
     def front_wins(self, *facts: str) -> float:
         """The Popular Front's chance in te_ecw_italy_counts when each of `facts` holds."""

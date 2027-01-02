@@ -46,13 +46,7 @@ amendment_minority_script_preservation = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_multilingual_federalism
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_multilingual_federalism }
 	}
 
 	can_repeal = {
@@ -112,13 +106,7 @@ amendment_language_naturalization_requirement = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_civic_monolingualism
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_civic_monolingualism }
 	}
 
 	can_repeal = {
@@ -161,13 +149,7 @@ amendment_naturalization_by_residence = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_cultural_exclusion
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_cultural_exclusion }
 	}
 
 	can_repeal = {
@@ -210,13 +192,7 @@ amendment_citizenship_through_service = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_service_citizenship
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_service_citizenship }
 	}
 
 	can_repeal = {
@@ -255,13 +231,7 @@ amendment_citizenship_by_investment = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_proprietary_citizenship
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_proprietary_citizenship }
 	}
 
 	can_repeal = {
@@ -300,13 +270,7 @@ amendment_official_bilingualism = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_multilingual_federalism
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_multilingual_federalism }
 	}
 
 	can_repeal = {
@@ -351,13 +315,7 @@ amendment_national_champion_exemption = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_freedom_of_contract
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_freedom_of_contract }
 	}
 
 	can_repeal = {
@@ -395,11 +353,10 @@ amendment_cooperative_preference = {
 		}
 	}
 
+	# Not the parent, which the Trade Unions themselves dislike: whoever is
+	# against worker-owned firms.
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			is_interest_group_type = ig_industrialists
-		}
+		te_ai_government_is_against = { LAW = law_cooperative_ownership }
 	}
 
 	can_repeal = {
@@ -446,13 +403,7 @@ amendment_mandatory_minimums = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_punishment_focused_criminal_justice
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_punishment_focused_criminal_justice }
 	}
 
 	can_repeal = {
@@ -493,13 +444,7 @@ amendment_community_service = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_restorative_justice
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_restorative_justice }
 	}
 
 	can_repeal = {
@@ -544,13 +489,7 @@ amendment_corporate_data_exemption = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_minimal_privacy_protection
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_minimal_privacy_protection }
 	}
 
 	can_repeal = {
@@ -592,13 +531,7 @@ amendment_whistleblower_shield = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_strong_privacy_rights
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_strong_privacy_rights }
 	}
 
 	can_repeal = {
@@ -696,13 +629,7 @@ amendment_military_necessity_clause = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_total_war
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_total_war }
 	}
 
 	can_repeal = {
@@ -766,17 +693,11 @@ amendment_cb_inflation_targeting = {
 		}
 	}
 
-	# Only a powerful opponent in government repeals it: each repeal is a
-	# mandate change lenders price, and te_mandate.1 then asks again.
+	# Not the parent: a union government dislikes the gold standard, and most
+	# of them keep their bank's target. Each repeal is a mandate change
+	# lenders price, so the AI's reason is the bank's independence.
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			is_powerful = yes
-			law_stance = {
-				law = law_type:law_gold_standard
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_central_bank_independence }
 	}
 
 	can_repeal = {
@@ -809,17 +730,9 @@ amendment_cb_dual_mandate = {
 		}
 	}
 
-	# Only a powerful opponent in government repeals it: each repeal is a
-	# mandate change lenders price, and te_mandate.1 then asks again.
+	# As above: the bank's independence, not the parent.
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			is_powerful = yes
-			law_stance = {
-				law = law_type:law_directed_credit_development_banks
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_central_bank_independence }
 	}
 
 	can_repeal = {
@@ -866,13 +779,7 @@ amendment_small_donor_matching = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			OR = {
-				is_interest_group_type = ig_industrialists
-				is_interest_group_type = ig_landowners
-			}
-		}
+		te_ai_government_is_against = { LAW = law_publicly_funded_elections }
 	}
 
 	can_repeal = {
@@ -917,13 +824,7 @@ amendment_religious_exemption = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_active_persecution
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_active_persecution }
 	}
 
 	can_repeal = {
@@ -1039,13 +940,7 @@ amendment_worker_board_seats = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_sectoral_bargaining
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_sectoral_bargaining }
 	}
 
 	can_repeal = {
@@ -1088,13 +983,7 @@ amendment_party_led_unions = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_single_party_state
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_single_party_state }
 	}
 
 	can_repeal = {
@@ -1160,13 +1049,7 @@ amendment_corporate_security_powers = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_private_policing
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_private_policing }
 	}
 
 	can_repeal = {
@@ -1230,13 +1113,7 @@ amendment_civilian_police_oversight = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_guaranteed_liberties
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_guaranteed_liberties }
 	}
 
 	can_repeal = {
@@ -1284,13 +1161,7 @@ amendment_env_grandfather_clause = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_no_ministry_of_the_environment
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_no_ministry_of_the_environment }
 	}
 
 	can_repeal = {
@@ -1735,7 +1606,7 @@ amendment_langreform_constructed = {
 		country_bureaucracy_investment_cost_factor_mult = -0.1
 		state_homeland_creation_threshold_add = 0.1
 		country_primary_culture_fervor_from_laws_add = -5
-		country_institution_cost_institution_schools_mult = -0.2
+		country_institution_cost_institution_schools_mult = -0.1
 	}
 	possible = { always = yes }
 	would_sponsor = { always = no }
@@ -1768,7 +1639,7 @@ amendment_langreform_national_script = {
 	parent = law_state_led_language_reform
 	allowed_laws = { law_state_led_language_reform }
 	modifier = {
-		country_institution_cost_institution_schools_mult = -0.2
+		country_institution_cost_institution_schools_mult = -0.1
 		state_education_access_add = 0.05
 		state_assimilation_mult = 0.05
 		country_primary_culture_fervor_from_laws_add = 10
@@ -2252,13 +2123,7 @@ amendment_estate_duties = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_graduated_taxation
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_graduated_taxation }
 	}
 
 	can_repeal = {
@@ -2304,13 +2169,7 @@ amendment_perpetual_trusts = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_laissez_faire
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_laissez_faire }
 	}
 
 	can_repeal = {
@@ -2373,13 +2232,7 @@ amendment_birthright_endowment = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_old_age_pension
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_old_age_pension }
 	}
 
 	can_repeal = {
@@ -2427,13 +2280,7 @@ amendment_undivided_farm_succession = {
 	}
 
 	ai_will_revoke = {
-		any_interest_group = {
-			is_in_government = yes
-			law_stance = {
-				law = law_type:law_peasant_proprietorship
-				value < neutral
-			}
-		}
+		te_ai_government_is_against = { LAW = law_peasant_proprietorship }
 	}
 
 	can_repeal = {

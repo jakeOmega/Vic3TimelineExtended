@@ -2,3 +2,12 @@
  building_wonder_world_trade_center: "One World Trade Center"
  pm_wonder_world_trade_center: "One World Trade Center"
  pmg_wonder_world_trade_center: "One World Trade Center"
+ # Landmarks whose main mod text speaks of 1836 as the present. The main mod's stays as it is for the 1836 start
+ gm_landmark_mont_saint_michel_desc: "An abbey on a tidal island off the coast of Normandy, its Gothic Merveille raised from 1211 above the walled village. After the Revolution it was made a prison."
+ gm_landmark_old_city_of_sanaa_desc: "A walled city of tower houses of rammed earth and fired brick, their windows framed in white gypsum, on a plateau in the Yemeni highlands: long the seat of the Zaydi imams."
+ gm_landmark_palais_des_papes_desc: "The fortress-palace the popes built at Avignon in the fourteenth century, the largest Gothic palace in Europe. After the Revolution it was made a barracks and a prison."
+ gm_landmark_palmyra_desc: "Queen Zenobia's caravan city, whose colonnaded street stands in the desert between Homs and the Euphrates. A village grew up inside the walls of its temple of Bel."
+ gm_landmark_red_fort_desc: "Shah Jahan's fortress-palace at Delhi, finished in 1648 as the seat of the Mughal emperors."
+ gm_landmark_stelae_of_aksum_desc: "Raised by the kings of Aksum by the fourth century, in the city where, by tradition, Ethiopia's emperors were crowned."
+ gm_landmark_temple_of_heaven_desc: "Raised in 1420 for the Yongle Emperor. Here the emperors sacrificed to Heaven at the winter solstice and prayed for good harvests."
+ gm_landmark_tipus_tiger_desc: "A wooden tiger mauling a European soldier, made for Tipu Sultan of Mysore and taken when Seringapatam fell in 1799. It was put on show in the East India Company's museum in London."

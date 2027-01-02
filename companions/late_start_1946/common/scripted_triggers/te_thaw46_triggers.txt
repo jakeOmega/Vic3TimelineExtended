@@ -1,0 +1,123 @@
+﻿# 1956 to 1963 (docs/after_1955_method.md)
+
+# Country scope: the Soviet Union, once Stalin is dead
+te_thaw46_can_speak = {
+	c:RUS ?= this
+	is_revolutionary = no
+	te_ecw_is_communist = yes
+	has_global_variable = te_ecw_stalin_gone
+	NOT = { has_global_variable = te_thaw46_speech }
+}
+
+# Country scope: Hungary in Moscow's bloc, whoever governs it
+te_thaw46_hungary_can_rise = {
+	c:HUN ?= this
+	is_revolutionary = no
+	is_at_war = no
+	te_ecw_in_moscows_camp = yes
+	c:RUS ?= {
+		te_ecw_is_communist = yes
+		is_revolutionary = no
+	}
+	te_ecw_powers_at_war = no
+	NOT = { has_global_variable = te_thaw46_hungary }
+}
+
+# Country scope: the Soviet Union, asked about Hungary
+te_thaw46_moscow_can_answer = {
+	c:RUS ?= this
+	is_revolutionary = no
+	te_ecw_is_communist = yes
+	exists = c:HUN
+	OR = {
+		global_var:te_thaw46_hungary ?= 2
+		global_var:te_thaw46_hungary ?= 3
+		global_var:te_thaw46_hungary ?= 4
+	}
+}
+
+# Country scope
+te_thaw46_has_a_crown = {
+	OR = {
+		has_law_or_variant = law_type:law_monarchy
+		has_law_or_variant = law_type:law_theocracy
+	}
+}
+
+# Any scope: two camps in Germany, the western powers still in Berlin, and no wall
+te_thaw46_berlin_is_open = {
+	exists = c:USA
+	c:RUS ?= {
+		te_ecw_is_communist = yes
+		is_revolutionary = no
+	}
+	te_ecw_powers_at_war = no
+	NOR = {
+		has_global_variable = te_ecw_neutral_germany
+		has_global_variable = te_thaw46_wall
+		global_var:te_ecw_berlin_result ?= 2
+	}
+	c:GSV ?= {
+		te_ecw_in_moscows_camp = yes
+		te_ecw_is_communist = yes
+		is_revolutionary = no
+	}
+	any_country = { te_ecw_is_west_german = yes }
+}
+
+# Country scope: Cuba with Castro in office. What comes after 1959 is written about him
+te_thaw46_castro_rules = {
+	is_subject = no
+	is_revolutionary = no
+	ruler ?= { has_template = te_thaw46_CUB_fidel_castro }
+}
+
+# Any scope: American rockets stand in Turkey if it is America's ally, as from 1961
+te_thaw46_rockets_in_turkey = {
+	c:USA ?= { nd_believed_armed = yes }
+	c:TUR ?= {
+		is_in_power_bloc = yes
+		is_in_same_power_bloc = c:USA
+	}
+}
+
+# Country scope: Batista's Cuba, after the attack on the Moncada barracks
+te_thaw46_batista_holds = {
+	c:CUB ?= this
+	is_subject = no
+	is_revolutionary = no
+	has_law = law_type:law_autocracy
+	global_var:te_amer46_cub ?= 3
+	has_global_variable = te_amer46_cub_rebels
+	any_scope_character = { has_template = te_amer46_CUB_fulgencio_batista }
+}
+
+# Country scope: the Soviet Union. Rockets need something to carry, and a neighbor that it would matter to
+te_thaw46_can_send_rockets = {
+	c:RUS ?= this
+	is_revolutionary = no
+	te_ecw_is_communist = yes
+	te_ecw_powers_at_war = no
+	nd_is_armed = yes
+	c:USA ?= { nd_believed_armed = yes }
+	global_var:te_thaw46_cuba ?= 3
+	NOT = { has_global_variable = te_thaw46_rockets }
+	c:CUB ?= {
+		te_thaw46_castro_rules = yes
+		NOT = { has_war_with = c:RUS }
+	}
+}
+
+# Any scope: the treaty about the rockets is still in force
+te_thaw46_rockets_stand = {
+	has_global_variable = te_thaw46_rockets
+	c:RUS ?= {
+		any_scope_treaty = {
+			any_scope_article = {
+				has_type = nuclear_basing
+				source_country = c:RUS
+				target_country = c:CUB
+			}
+		}
+	}
+}

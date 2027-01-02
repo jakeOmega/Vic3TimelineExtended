@@ -70,6 +70,7 @@ class TestSwitch(unittest.TestCase):
 
     def test_other_systems_use_only_the_guarded_ways_in(self):
         allowed = {"te_spr_detente_with", "te_spr_can_declare", "te_spr_declare", "te_spr_hasten",
+                   "te_spr_na",  # a variable only a running rivalry sets
                    "te_spr_repair_after_civil_war"}
         ours = re.compile(r"(te_superpower_\w+|je_te_superpowers)\.txt$")
         for folder in ("common", "events"):
@@ -144,7 +145,7 @@ class TestFigures(unittest.TestCase):
         text = LOC["concept_te_spr_strain_desc"]
         shocks = self.shocks()
         for words, kind in (("A nuclear crisis between them", "crisis"), ("War with a member of the other's bloc", "war"),
-                            ("Arms for an enemy of the other's friends", "arms"), ("A covert operation caught", "spying")):
+                            ("Arms for enemies or rebels of the other or its friends", "arms"), ("A covert operation caught", "spying")):
             self.assertIn(f"{words}: {shocks[kind]}", text)
         self.assertIn(f"starts at {VALUES['te_spr_level_base']}.", text)
         self.assertIn(f"At {VALUES['te_spr_detente_line']} or less", text)
@@ -169,12 +170,40 @@ class TestFigures(unittest.TestCase):
     def test_leaving_has_one_price(self):
         self.assertIn("te_spr_barred days = 3650", EFFECTS["te_spr_go_over"])
         self.assertIn("#R 10#! years", LOC["te_spr_go_over_tt"])
-        self.assertEqual(ALL_SCRIPT.count("te_spr_went_over months"), 1)
+        self.assertEqual("".join(EFFECTS.values()).count("te_spr_went_over months"), 1)
+        # te_spr.6 shows the same terms after the fact
+        term = re.search(r"te_spr_went_over months = \d+", EFFECTS["te_spr_go_over"]).group(0)
+        self.assertRegex(EVENTS["te_spr.6"], r"show_as_tooltip = \{\s*add_modifier = \{ name = " + term)
 
     def test_a_war_between_them_is_no_calm(self):
         rise = re.search(r"else = \{\s*te_spr_add_strain = \{ N = (\d+)", EFFECTS["te_spr_drift"]).group(1)
         self.assertIn(f"raises it by {rise} a month", LOC["concept_te_spr_strain_desc"])
-        self.assertRegex(EFFECTS["te_spr_drift"], r"te_spr_calm_line\s*te_spr_at_peace = yes")
+        self.assertRegex(EFFECTS["te_spr_drift"], r"te_spr_at_peace = yes\s*OR = \{\s*global_var:te_spr_strain <= te_spr_calm_line")
+
+    def test_a_pair_no_longer_hostile_settles_in_detente(self):
+        self.assertRegex(EFFECTS["te_spr_drift"],
+                         r"te_spr_detente_line\s*scope:te_spr_a = \{\s*NOT = \{ te_spr_facing = \{ TARGET = scope:te_spr_b")
+
+    def test_a_summit_holds(self):
+        self.assertIn("name = te_spr_thaw days = 730", EFFECTS["te_spr_summit_held"])
+        upward = EFFECTS["te_spr_drift"].split("te_spr_add_strain = { N = 1 }")[0]
+        self.assertIn("NOT = { has_global_variable = te_spr_thaw }", upward)
+        self.assertNotIn("te_spr_thaw", EFFECTS["te_spr_drift"].split("te_spr_add_strain = { N = 1 }")[1])
+
+    def test_courting_goes_round(self):
+        court = EFFECTS["te_spr_court"]
+        self.assertIn("NOT = { global_var:te_spr_last_asked ?= this }", court)
+        wait, rest = (int(re.search(rf"name = {n}\b.* days = (\d+)", court).group(1)) for n in ("te_spr_courting", "te_spr_last_asked"))
+        # Longer than one turn, so that it covers the next pick, and shorter than two.
+        self.assertTrue(wait + 31 < rest < 2 * wait)
+        for name in ("te_spr_last_asked", "te_spr_thaw"):
+            self.assertRegex(EFFECTS["te_spr_clear"], rf"remove_global_variable = {name}\b")
+
+    def test_forced_into_a_bloc_is_free(self):
+        self.assertIn("te_spr_runs = yes", ON_ACTIONS["te_spr_wargoal_on_action"])
+        self.assertIn("name = te_spr_enforcer value = scope:te_spr_winner days = 62", ON_ACTIONS["te_spr_wargoal_on_action"])
+        free = EFFECTS["te_spr_neutrals"].split("te_spr_go_over")[0]
+        self.assertIn("te_spr_forced_in = yes", free)
         self.assertIn("te_spr_at_peace = yes", VALUES["te_spr_dividend_now"])
 
     def test_leaning_on_a_neutral(self):
@@ -183,6 +212,64 @@ class TestFigures(unittest.TestCase):
         text = LOC["te_spr_lean_on_tt"]
         for figure in ("#G 20#!", "#G 15#!", "#R 25#!"):
             self.assertIn(figure, text)
+
+
+class TestEdgeCases(unittest.TestCase):
+    """What the edge-case reading of 2027-01-01 found."""
+
+    def test_courting_passes_over_a_war_and_a_refused_government(self):
+        body = TRIGGERS["te_spr_courtable"]
+        for side in "ab":
+            self.assertIn(f"has_war_with = global_var:te_spr_{side}", body)
+        self.assertRegex(body, r"NOT = \{ te_rec_refused_by = \{ WHO = \$BY\$ \} \}")
+        # The one that is behind is asked, so it is the one whose refusal counts
+        court = EFFECTS["te_spr_court"]
+        self.assertRegex(court, r">= te_spr_lean_line\s+te_spr_courtable = \{ BY = scope:te_spr_b \}")
+        self.assertRegex(court, r"<= te_spr_lean_line_b\s+te_spr_courtable = \{ BY = scope:te_spr_a \}")
+
+    def test_an_event_that_no_longer_holds_closes(self):
+        for event, trigger in (("te_spr.3", "te_spr_court_stands"), ("te_spr.4", "te_spr_press_stands")):
+            self.assertRegex(EVENTS[event], rf"\ttrigger = \{{\s*{trigger} = yes\s*\}}")
+            self.assertRegex(EVENTS[event], rf"cancellation_trigger = \{{\s*{trigger} = no\s*\}}")
+            self.assertRegex(EVENTS[event], rf"limit = \{{ {trigger} = yes \}}")
+            self.assertIn("te_spr_runs = yes", TRIGGERS[trigger])
+            self.assertIn("te_spr_courtable", TRIGGERS[trigger])
+            self.assertIn("var:te_spr_foe ?= scope:te_spr_ahead", TRIGGERS[trigger])
+        self.assertIn("NOT = { var:te_spr_foe ?= scope:te_spr_host }", EVENTS["te_spr.2"])
+
+    def test_the_last_event_gives_nothing_with_the_switch_off(self):
+        self.assertRegex(EVENTS["te_spr.5"], r"cancellation_trigger = \{\s*te_spr_on = no")
+        self.assertEqual(len(re.findall(r"te_spr_on = yes\s+var:te_spr_out \?= [12]", EVENTS["te_spr.5"])), 2)
+
+    def test_what_ties_a_country_to_one_of_the_two(self):
+        for side in "ab":
+            self.assertIn(f"te_io_defends_with = {{ TARGET = global_var:te_spr_{side} }}", TRIGGERS["te_spr_no_pact"])
+        self.assertIn("te_spr_occupied = no", TRIGGERS["te_spr_free"])
+        self.assertIn("te_occ_stands = yes", TRIGGERS["te_spr_occupied"])  # reads te_occ_on first
+        free = EFFECTS["te_spr_neutrals"].split("else_if")[1].split("te_spr_go_over")[0]
+        self.assertIn("te_spr_occupied = yes", free)
+        self.assertIn("te_spr_clear_neutral = yes", free)
+
+    def test_arming_rebels_counts(self):
+        body = TRIGGERS["te_spr_does_arms"]
+        self.assertIn("var:te_px_rb_against ?= { te_spr_foe_or_friend = yes }", body)
+        self.assertIn("var:te_px_enemy ?= { te_spr_foe_or_friend = yes }", body)
+
+    def test_a_country_outside_the_blocs_is_told(self):
+        for effect, call in (("te_spr_begin", "post_notification = te_spr_open_notice"),
+                             ("te_spr_neutrals", "trigger_event = { id = te_spr.6 }"),
+                             ("te_spr_neutrals", "post_notification = te_spr_lapsed_notice"),
+                             ("te_spr_tell_end", "post_notification = te_spr_neutral_over_notice")):
+            self.assertIn(call, EFFECTS[effect])
+            self.assertIn("is_player = yes", EFFECTS[effect])
+        self.assertIn("post_notification = te_spr_help_notice", EVENTS["te_spr.3"])
+        # The notice at the end reads the stance, so it goes out before the teardown
+        for effect in ("te_spr_settle", "te_spr_fell"):
+            self.assertLess(EFFECTS[effect].index("te_spr_tell_end"), EFFECTS[effect].index("te_spr_clear"))
+
+    def test_the_non_aligned_path_passes_over_a_non_aligned_country(self):
+        event = _blocks(_read("events", "decolonization_events.txt"))["decolonization_events.21"]
+        self.assertIn("NOT = { has_variable = te_spr_na }", event)
 
 
 class TestDesign(unittest.TestCase):

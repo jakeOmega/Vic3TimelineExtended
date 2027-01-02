@@ -28,7 +28,8 @@
 # gm_regime_last, gm_com_faith_last, gm_com_seen_great_power,
 # gm_com_seen_space_<m>, gm_com_seen_tech_<key>, gm_com_centenary_<n>,
 # gm_founded_year, gm_com_opp_tracked); the boons (gm_boon_<source>, months
-# left).
+# left); and the player's two standing choices, gm_com_auto_dedicate and
+# gm_com_auto_build (gm_com_monthly).
 #
 # Seized and completed, an opportunity pays three ways (spec §3): the monument
 # that completed it gains five grandeur (monument_events.26), the
@@ -55,6 +56,8 @@ gm_com_clear = {
 	gm_remove_state_var = { VAR = gm_com_offer_watch }
 	gm_remove_state_var = { VAR = gm_com_build_where }
 	gm_remove_state_var = { VAR = gm_com_raise_pending }
+	gm_remove_state_var = { VAR = gm_com_dedicating }
+	gm_remove_state_var = { VAR = gm_com_short_told }
 	# A historical opportunity's landmark and holder condition (signatures spec §6).
 	gm_remove_state_var = { VAR = gm_com_landmark }
 	gm_remove_state_var = { VAR = gm_com_hist_cond }
@@ -476,9 +479,77 @@ gm_com_check_progress = {
 }
 
 # Country scope. From gm_country_monthly, after gm_com_check_progress and
-# before the refresh: the clock, then a lapse before a run-out. Neither costs
-# anything.
+# before the refresh: the player's two standing choices, then the clock, with a
+# lapse before a run-out. Neither costs anything.
 gm_com_monthly = {
+	# Dedicate When Ready and Build Missing Levels (Workshop request, 2027-01-01):
+	# players only, the AI's own ceremony and queue do both. The grandest site
+	# that can answer the opportunity and could be dedicated now: dedicated if it
+	# completes the opportunity; if it stopped short (the world's wealth grew, so
+	# each level added less), the missing levels are queued on it, or the player
+	# is told once for each size it stops at. Before the clock, so work finished
+	# in the last month still counts.
+	if = {
+		limit = {
+			has_variable = gm_com_open
+			is_ai = no
+			OR = {
+				has_variable = gm_com_auto_dedicate
+				has_variable = gm_com_auto_build
+			}
+			any_scope_state = { gm_state_com_site_ready = yes }
+		}
+		clear_saved_scope = gm_com_auto_site
+		ordered_scope_state = {
+			limit = { gm_state_com_site_ready = yes }
+			order_by = gm_state_site_grandeur_now
+			position = 0
+			check_range_bounds = no
+			save_scope_as = gm_com_auto_site
+		}
+		if = {
+			limit = {
+				scope:gm_com_auto_site = { gm_state_com_site_short <= 0 }
+			}
+			if = {
+				limit = { has_variable = gm_com_auto_dedicate }
+				# The finished building may not read back before the next pulse:
+				# the clock below waits for it. Gone again by then (20 days).
+				set_variable = { name = gm_com_dedicating value = yes days = 20 }
+				scope:gm_com_auto_site = { trigger_event = { id = monument_events.37 } }
+			}
+		}
+		# Short. Not while another site is being built, which may yet complete
+		# it, nor in hard times, when a finished level costs legitimacy.
+		else_if = {
+			limit = {
+				has_variable = gm_com_auto_build
+				gm_new_monuments_allowed = yes
+				gm_country_hard_times = no
+				gm_com_monument_under_construction = no
+				NOT = { has_variable = gm_com_raise_pending }
+				scope:gm_com_auto_site = { gm_state_can_build_site = yes }
+			}
+			scope:gm_com_auto_site = { save_scope_as = gm_com_build_state }
+			set_variable = { name = gm_com_raise_levels value = scope:gm_com_auto_site.gm_state_com_site_levels_short }
+			gm_com_queue_levels = yes
+			remove_variable = gm_com_raise_levels
+			set_variable = { name = gm_com_raise_pending value = yes days = 7 }
+			post_notification = gm_com_topped_up_notice
+		}
+		else_if = {
+			limit = {
+				gm_com_monument_under_construction = no
+				NOT = { has_variable = gm_com_raise_pending }
+				trigger_if = {
+					limit = { has_variable = gm_com_short_told }
+					NOT = { var:gm_com_short_told = scope:gm_com_auto_site.gm_state_site_level }
+				}
+			}
+			set_variable = { name = gm_com_short_told value = scope:gm_com_auto_site.gm_state_site_level }
+			post_notification = gm_com_short_notice
+		}
+	}
 	if = {
 		limit = { has_variable = gm_com_open }
 		change_variable = { name = gm_com_months_left add = -1 }
@@ -487,7 +558,10 @@ gm_com_monthly = {
 			gm_com_lapse = yes
 		}
 		else_if = {
-			limit = { var:gm_com_months_left <= 0 }
+			limit = {
+				var:gm_com_months_left <= 0
+				NOT = { has_variable = gm_com_dedicating }
+			}
 			# Country scope. Time ran out: the moment passes, at no cost.
 			if = {
 				limit = { is_ai = no }
@@ -507,8 +581,8 @@ gm_com_monthly = {
 	# The AI's next levels: one queue (on seizing, gm_com_ai_queue) takes at
 	# most 100, which past twenty times 1836's wealth is short of the target,
 	# so once its last site is dedicated and counted it queues what is still
-	# missing. A player presses Raise It again. Not at war, in hard times or in
-	# debt, where it would not have accepted (gm_com_ai_declines): it asks again
+	# missing. A player presses Raise It again. Not at war, in hard times or
+	# deep in debt, where it would not have accepted (gm_com_ai_declines): it asks again
 	# next month.
 	if = {
 		limit = {
@@ -517,7 +591,7 @@ gm_com_monthly = {
 			gm_com_levels_to_go > 0
 			is_at_war = no
 			gm_country_hard_times = no
-			NOT = { scaled_debt > 0 }
+			NOT = { scaled_debt > gm_com_ai_debt_max }
 			NOT = { any_scope_state = { has_building = building_grand_monument_site } }
 		}
 		gm_com_ai_queue = yes

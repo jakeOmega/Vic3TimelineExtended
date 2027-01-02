@@ -30,6 +30,7 @@ CATEGORIES = ("production", "military", "society")
 INTEREST_GROUPS = ("armed_forces", "devout", "industrialists", "intelligentsia", "landowners", "petty_bourgeoisie",
                    "rural_folk", "trade_unions")
 # Groups only one culture's countries use
+NO_VOTE_DUE = "2036.1.1"     # the next election of a one-party state without one in the table
 SPECIAL_LAWGROUPS = {"lawgroup_edo_social_system", "lawgroup_caste_hegemony"}
 
 
@@ -101,16 +102,74 @@ def profiles() -> dict[str, dict[str, str]]:
 # What a country holds in place of a profile's law whose technology it lacks. The first test game warned of each
 WITHOUT_TECH = {"law_intrusive_surveillance": "law_minimal_privacy_protection", "law_state_controlled_internet": "law_no_internet_policy",
                 "law_unregulated_internet": "law_no_internet_policy",
-                "law_state_sponsored_family_planning": "law_traditional_family_structure"}
+                "law_state_sponsored_family_planning": "law_traditional_family_structure",
+                "law_ministry_of_the_environment": "law_no_ministry_of_the_environment",
+                "law_ministry_of_science": "law_no_ministry_of_science"}
+MINISTRIES = {"environment": "ministry_of_the_environment", "science": "ministry_of_science", "culture": "ministry_of_culture",
+              "religion": "ministry_of_religion"}
+
+
+@cache
+def law_facts() -> dict[str, dict[str, str]]:
+    """{country: what data/law_facts.csv found out about it}. Breakaway governments publish none of this and have no row."""
+    return {row["tag"]: row for row in build_map.read_table(DATA / "law_facts.csv")}
+
+
+def fact_laws(tag: str, held: dict[str, str]) -> set[str]:
+    """The laws a country's facts decide, by the rules in docs/governments_method.md ("Laws from facts")."""
+    fact = law_facts().get(tag)
+    if fact is None:
+        return set()
+    found = set()
+    if fact["leaving_age"]:     # the two laws stand for leaving at about 12 and at 17
+        found.add("law_compulsory_secondary_education" if int(fact["leaving_age"]) >= 15 else "law_compulsory_primary_school")
+    if held["lawgroup_antitrust"] in ("law_trust_busting", "law_freedom_of_contract"):
+        found.add("law_trust_busting" if fact["competition"] == "yes" else "law_freedom_of_contract")
+    top = float(fact["top_tax"])
+    found.add("law_graduated_taxation" if top >= 35 else "law_proportional_taxation" if top else "law_consumption_based_taxation")
+    if held["lawgroup_land_reform"] != "law_collectivized_agriculture":
+        small = "law_homesteading" if capitals().get(tag) in new_world() else "law_peasant_proprietorship"
+        large = fact["large_farms"] == "yes" or fact["large_farms"] != "no" and float(fact["large_farms"]) >= 50
+        found.add("law_commercialized_agriculture" if large else small)
+    ministries = set(build_map.tags(fact["ministries"]))
+    if held["lawgroup_church_and_state"] in ("law_total_separation", "law_state_atheism"):
+        ministries.discard("religion")      # those laws bar it
+    found |= {f"law_{name}" if key in ministries else f"law_no_{name}" for key, name in MINISTRIES.items()}
+    side = "labor" if held["lawgroup_labour_associations"] == "law_right_to_associate" else "capital"
+    found.add(f"law_pro_{side}_ministry_of_labor" if "labor" in ministries else "law_no_ministry_of_labor")
+    return found
+
+
+def fact_problems(tags: set[str]) -> list[str]:
+    rows = build_map.read_table(DATA / "law_facts.csv")
+    sources = {row["key"] for row in build_map.read_table(DATA / "sources" / "laws.csv")}
+    seen = [row["tag"] for row in rows]
+    found = [f"law_facts: {t} has two rows" for t in sorted({t for t in seen if seen.count(t) > 1})]
+    found += [f"law_facts: {t} is no country" for t in sorted(set(seen) - tags)]
+    for row in rows:
+        if row["leaving_age"] and not row["leaving_age"].isdigit():
+            found.append(f"law_facts: {row['tag']}'s leaving_age {row['leaving_age']!r} isn't a whole number")
+        if not re.fullmatch(r"\d+(\.\d+)?", row["top_tax"]):
+            found.append(f"law_facts: {row['tag']}'s top_tax {row['top_tax']!r} isn't a number (0 for no income tax)")
+        if not re.fullmatch(r"yes|no|\d+(\.\d+)?", row["large_farms"]):
+            found.append(f"law_facts: {row['tag']}'s large_farms {row['large_farms']!r} isn't yes, no or a percentage")
+        found += [f"law_facts: {row['tag']} cites {row[c]}, not in sources/laws" for c in ("tax_source", "farm_source")
+                  if row[c] and row[c] not in sources]
+        if row["competition"] not in ("yes", "no"):
+            found.append(f"law_facts: {row['tag']}'s competition is neither yes nor no")
+        if unknown := set(build_map.tags(row["ministries"])) - {*MINISTRIES, "labor"}:
+            found.append(f"law_facts: {row['tag']} has no such ministry: {', '.join(sorted(unknown))}")
+    return found
 
 
 def nation_laws(row: dict[str, str]) -> dict[str, str]:
+    """Its profile's laws, then those its facts decide, then the exceptions its own row names."""
     known = nation_techs(row)
-    held = {g: law if set(laws()[law]["unlocking_technologies"]) <= known else WITHOUT_TECH.get(law, law)
-            for g, law in profiles()[row["profile"]].items()}
-    for name in build_map.tags(row["laws"]):
-        held[laws()[f"law_{name}"]["group"]] = f"law_{name}"
-    return held
+    named = {laws()[f"law_{name}"]["group"]: f"law_{name}" for name in build_map.tags(row["laws"])}
+    held = profiles()[row["profile"]] | named
+    held |= {laws()[law]["group"]: law for law in fact_laws(row["tag"], held)}
+    return {g: law if set(laws()[law]["unlocking_technologies"]) <= known else WITHOUT_TECH.get(law, law)
+            for g, law in held.items()} | named
 
 
 @cache
@@ -289,6 +348,7 @@ def problems() -> list[str]:
                 missing = [k for k in build_map.tags(row["sources"]) if k not in keys]
                 if missing:
                     found.append(f"{kind}/{group}: {next(iter(row.values()))} cites {missing}, not in sources/{group}")
+    found += fact_problems(set(seen))
     return found + [f"nations: {t} has two rows" for t in sorted({t for t in seen if seen.count(t) > 1})]
 
 
@@ -322,6 +382,10 @@ def render(group: str) -> str:
             lines.append(f"\t\tset_state_religion = rel:{state_religions()[row['tag']]}")
         if row["election"]:
             lines.append(f"\t\tset_next_election_date = {row['election']}")
+        elif "law_single_party_state" in nation_laws(row).values():
+            # The law calls a vote three months on when it passes, so these four voted on April 1, 2026 in the test games, and their
+            # governments lost the lock that keeps them
+            lines.append(f"\t\tset_next_election_date = {NO_VOTE_DUE}")
         lines += [f"\t\tig:ig_{i} ?= {{ add_ruling_interest_group = yes }}" for i in build_map.tags(row["ruling"])]
         # The engine forms other governments as the game opens: te_modern_start_seat_governments puts these back
         lines += [f"\t\tadd_to_variable_list = {{ name = te_modern_start_government target = ig:ig_{i} }}"

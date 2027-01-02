@@ -2,7 +2,7 @@
 # Global variables: te_crown46_sent_N (an event went out), te_crown46_hungary_asks (the people vote in June),
 # te_crown46_italy_vote (1 the government kept out of it, 2 spoke for the republic, 3 for the king),
 # te_crown46_greek_vote (1 the vote of September 1946 as it was, 2 one without the bands), te_crown46_greece_waits (until March 1948),
-# te_crown46_greeks_trust (read by te_ecw_front_change).
+# te_crown46_greeks_trust (the fair vote) and te_crown46_greeks_freed (the open prisons), both read by te_ecw_front_change.
 # Variables of Hungary: te_crown46_has_king, te_crown46_king_waits (no question about a king for now), te_crown46_king_refused (1 once, 2 for good)
 
 # Country scope, in an option. te_crown46.30 seats the one who led the republic three days later
@@ -15,6 +15,10 @@ te_crown46_becomes_republic = {
 
 te_crown46_hungary_becomes_republic = {
 	custom_tooltip = te_crown46_tt_tildy_is_president
+	# He goes from prime minister to president without leaving office (see te_ecw_seat_ruler)
+	hidden_effect = {
+		set_variable = { name = keep_current_ruler_var days = 7 }
+	}
 	te_crown46_becomes_republic = yes
 }
 
@@ -64,6 +68,8 @@ te_crown46_goes_abroad = {
 te_crown46_king_comes_home = {
 	custom_tooltip = te_crown46_tt_king_comes_home
 	hidden_effect = {
+		# Ends the title of regent
+		set_variable = te_late_start_stand_in_gone
 		if = {
 			limit = { any_scope_character = { has_template = te_late_start_GRE_king_george_ii } }
 			te_ecw_seat_ruler = { WHO = te_late_start_GRE_king_george_ii }
@@ -85,12 +91,23 @@ te_crown46_king_comes_home = {
 	}
 }
 
+# Scope: Greece. Paul follows as his heir
+te_crown46_george_dies = {
+	custom_tooltip = {
+		text = te_crown46_tt_george_dies
+		te_amer46_dies = { WHO = te_late_start_GRE_king_george_ii }
+	}
+	hidden_effect = {
+		trigger_event = { id = te_crown46.33 days = 30 }
+	}
+}
+
 # Country scope, three days after KING took the throne: his brother is next in line. An heir the game made up gives way first, and the place
 # is empty the next day
 te_crown46_brother_is_heir = {
 	if = {
 		limit = {
-			has_law = law_type:law_monarchy
+			country_has_monarchy_law = yes
 			ruler ?= { has_template = $KING$ }
 			NOT = { any_scope_character = { has_template = $BROTHER$ } }
 		}
@@ -284,7 +301,7 @@ te_crown46_check = {
 				}
 				AND = {
 					c:HUN ?= this
-					has_law = law_type:law_monarchy
+					country_has_monarchy_law = yes
 					has_variable = te_crown46_has_king
 					NOT = { has_government_type = gov_te_late_start_premiership }
 					trigger_if = {
@@ -305,6 +322,7 @@ te_crown46_check = {
 				AND = {
 					c:GRE ?= this
 					has_law = law_type:law_monarchy
+					NOT = { has_government_type = gov_te_late_start_regency_greece }
 					OR = {
 						ruler ?= { has_template = te_crown46_GRE_paul }
 						AND = {

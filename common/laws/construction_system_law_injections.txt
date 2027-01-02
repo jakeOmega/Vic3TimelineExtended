@@ -4,6 +4,9 @@
 # Injects country_private_construction_allocation_mult into each economic law
 # to counteract vanilla law effects and replace them with the dynamic system.
 # These values cancel out vanilla allocation effects so the dynamic ratio controls everything.
+#
+# country_law_subsidizes_<building>_bool is a marker: a law's own line can't lapse while the law stands, and these
+# subsidies lapse in default. te_law_subsidies_monthly (te_subsidy_effects.txt) reads it and applies the engine's forcing.
 
 INJECT:law_traditionalism = {
 	modifier = {
@@ -14,8 +17,8 @@ INJECT:law_traditionalism = {
 INJECT:law_interventionism = {
 	modifier = {
 		country_private_construction_allocation_mult = -0.50
-		country_building_airport_require_subsidies_bool = yes
-		country_building_highway_require_subsidies_bool = yes
+		country_law_subsidizes_airport_bool = yes
+		country_law_subsidizes_highway_bool = yes
 	}
 }
 
@@ -53,8 +56,8 @@ INJECT:law_cooperative_ownership = {
 INJECT:law_command_economy = {
 	modifier = {
 		country_private_construction_allocation_mult = -0.10
-		country_building_airport_require_subsidies_bool = yes
-		country_building_highway_require_subsidies_bool = yes
+		country_law_subsidizes_airport_bool = yes
+		country_law_subsidizes_highway_bool = yes
 		country_banking_random_momentum_mult = -0.5
 	}
 }

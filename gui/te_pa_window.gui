@@ -2361,7 +2361,7 @@ types te_pa_window_types
 		### What the three lines on the Total's bar are, in words (the GUI pass
 		### of 2026-12-18: the lines had hovers only).
 		te_pa_note = {
-			tooltip = "te_pa_det_bold_tt"
+			tooltip = "te_pa_aw_bd_marks_tt"
 			text = "te_pa_aw_bd_marks"
 		}
 	}
@@ -3210,8 +3210,9 @@ types te_pa_window_types
 					text = "te_pa_pz_none"
 				}
 				### All: every building picked, or none where every one is (the owner, 2026-12-15).
+				### Hidden while no building listed can be offered: nothing to choose or clear.
 				te_pa_pz_tier_button = {
-					visible = "[Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_pa_pz_rows') ) )]"
+					visible = "[Or( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_n_off'), '(CFixedPoint)0' ), GetPlayer.MakeScope.Var('te_pa_pz_sel').IsSet )]"
 					datacontext = "[GetScriptedGui('te_pa_pz_all_sgui')]"
 					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					tooltip = "te_pa_pz_all_btn_tt"
@@ -3234,7 +3235,7 @@ types te_pa_window_types
 				}
 				te_pa_note = {
 					visible = "[And( Not( IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_pa_pz_rows') ) ), Not( GetPlayer.MakeScope.Var('te_pa_pz_sel').IsSet ) )]"
-					text = "te_pa_pz_pop_pick_hint"
+					text = "[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_n_off'), '(CFixedPoint)0' ), 'te_pa_pz_pop_pick_hint', 'te_pa_pz_all_blocked' )]"
 				}
 				flowcontainer = {
 					visible = "[GetPlayer.MakeScope.Var('te_pa_pz_sel').IsSet]"
@@ -3256,6 +3257,9 @@ types te_pa_window_types
 							enabled = "[GetScriptedGui('te_pa_pz_tier_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 							onclick = "[GetScriptedGui('te_pa_pz_tier_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 							tooltip = "te_pa_pz_tier_1_tt"
+							blockoverride "tier_down" {
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)1' )]"
+							}
 							blockoverride "tier_on" {
 								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)1' )]"
 							}
@@ -3267,6 +3271,9 @@ types te_pa_window_types
 							enabled = "[GetScriptedGui('te_pa_pz_tier_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
 							onclick = "[GetScriptedGui('te_pa_pz_tier_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
 							tooltip = "te_pa_pz_tier_2_tt"
+							blockoverride "tier_down" {
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)2' )]"
+							}
 							blockoverride "tier_on" {
 								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)2' )]"
 							}
@@ -3278,6 +3285,9 @@ types te_pa_window_types
 							enabled = "[GetScriptedGui('te_pa_pz_tier_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
 							onclick = "[GetScriptedGui('te_pa_pz_tier_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
 							tooltip = "te_pa_pz_tier_3_tt"
+							blockoverride "tier_down" {
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)3' )]"
+							}
 							blockoverride "tier_on" {
 								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pa_pz_tier_now'), '(CFixedPoint)3' )]"
 							}
@@ -3333,8 +3343,8 @@ types te_pa_window_types
 	}
 
 	### A government building in the popup's list (its container the datacontext,
-	### the list's item): the building type's icon, the building and state, and
-	### the government's levels of the whole and, once picked, the levels
+	### the list's item): the building type's icon, the building, and under it
+	### the state (what tells two rows of one type apart) with the government's levels of the whole and, once picked, the levels
 	### Confirm hands over there; lit while picked (te_pa_pz_on on the line),
 	### and a click picks it or drops it. A site that can't be offered
 	### (te_pa_pz_why) is grayed, its reason on the row and in the tooltip.
@@ -3361,7 +3371,8 @@ types te_pa_window_types
 		}
 		textbox = {
 			position = { 62 7 }
-			size = { 320 22 }
+			size = { 336 22 }
+			fontsize_min = 13
 			align = left|nobaseline
 			using = te_pa_fontsize_row
 			elide = right
@@ -3370,7 +3381,7 @@ types te_pa_window_types
 		textbox = {
 			position = { -10 7 }
 			parentanchor = right
-			size = { 150 22 }
+			size = { 132 22 }
 			align = right|nobaseline
 			using = te_pa_fontsize_row
 			default_format = "#weak"
@@ -3380,6 +3391,7 @@ types te_pa_window_types
 		textbox = {
 			position = { 62 29 }
 			size = { 470 20 }
+			fontsize_min = 14
 			align = left|nobaseline
 			using = te_pa_fontsize_row
 			default_format = "#weak"
@@ -3412,10 +3424,11 @@ types te_pa_window_types
 	}
 
 	### One of the popup's three terms (Sell, Discount, Grant): lit while
-	### chosen ("tier_on"); the instance gives the click and the hover.
+	### chosen ("tier_on") and pressed ("tier_down"); the instance gives the click and the hover.
 	type te_pa_pz_tier_button = button {
 		using = default_button
 		size = { 176 32 }
+		block "tier_down" {}
 
 		icon = {
 			size = { 100% 100% }
@@ -3978,6 +3991,7 @@ types te_pa_window_types
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
 				default_format = "#title"
+				tooltip = "te_pa_mk_title_tt"
 				text = "te_pa_mk_title"
 			}
 			button = {
@@ -3997,16 +4011,6 @@ types te_pa_window_types
 					text = "te_pa_mk_refresh_btn"
 				}
 			}
-		}
-		textbox = {
-			autoresize = yes
-			multiline = yes
-			maximumsize = { 1500 -1 }
-			minimumsize = { 1500 -1 }
-			align = left|nobaseline
-			using = te_pa_fontsize_row
-			default_format = "#lore"
-			text = "te_pa_mk_intro"
 		}
 		textbox = {
 			visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('te_pa_mk_rows') )]"
@@ -4034,8 +4038,9 @@ types te_pa_window_types
 		}
 	}
 
-	### One building type's card, 480 wide: its icon and name, the country's
-	### levels and the government's, its Cartel Control and the cut, then a
+	### One building type's card, 480 wide: its icon and name (the row's width,
+	### shrinking before it is cut), the country's levels and the government's
+	### under it, its Cartel Control and the cut, then a
 	### line a firm that may run it.
 	type te_pa_mk_card = flowcontainer {
 		direction = vertical
@@ -4055,24 +4060,19 @@ types te_pa_window_types
 			textbox = {
 				position = { 38 0 }
 				parentanchor = left|vcenter
-				autoresize = yes
-				max_width = 250
+				size = { 442 36 }
+				fontsize_min = 14
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
 				default_format = "#title"
+				tooltip = "te_pa_mk_card_name"
 				text = "te_pa_mk_card_name"
 			}
-			textbox = {
-				parentanchor = right|vcenter
-				autoresize = yes
-				max_width = 186
-				elide = right
-				align = right|nobaseline
-				using = te_pa_fontsize_row
-				tooltip = "te_pa_mk_card_levels_tt"
-				text = "te_pa_mk_card_levels"
-			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_mk_card_levels_tt"
+			text = "te_pa_mk_card_levels"
 		}
 		textbox = {
 			autoresize = yes
@@ -4143,17 +4143,17 @@ types te_pa_window_types
 		elide = right
 	}
 
-	### A firm under a card, 480 x 30: its icon and name (a click opens its
-	### page), its share of the type's levels, its Market Power on the type,
+	### A firm under a card, 480 x 44: its icon and name (up to two lines; a
+	### click opens its page), its share of the type's levels, its Market Power on the type,
 	### its Market Power (red at the line its cartel forms at), its cartel's
 	### strength, and Grant (the privatize popup, only this building type).
 	type te_pa_mk_entry = widget {
-		size = { 480 30 }
+		size = { 480 44 }
 		tooltip = "te_pa_mk_entry_tt"
 
 		button = {
 			using = clean_button
-			size = { 176 30 }
+			size = { 176 44 }
 			onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_mke_firm').GetCompany.GetNameNoFormatting )]"
 			onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 			tooltip = "te_pa_mk_open_firm_tt"
@@ -4167,8 +4167,10 @@ types te_pa_window_types
 			textbox = {
 				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_mke_firm').GetCompany]"
 				position = { 28 0 }
-				size = { 148 30 }
 				parentanchor = left|vcenter
+				autoresize = yes
+				multiline = yes
+				maximumsize = { 148 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				elide = right
@@ -4193,7 +4195,7 @@ types te_pa_window_types
 		}
 		button = {
 			using = default_button_action
-			position = { 396 1 }
+			position = { 396 8 }
 			size = { 84 28 }
 			datacontext = "[GetScriptedGui('te_pa_mk_grant_sgui')]"
 			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_mk_entry', ScriptContainer.MakeScope ).End )]"
@@ -4213,7 +4215,7 @@ types te_pa_window_types
 	}
 
 	type te_pa_mk_cell = textbox {
-		size = { 50 30 }
+		size = { 50 44 }
 		parentanchor = left|vcenter
 		align = right|nobaseline
 		using = te_pa_fontsize_row

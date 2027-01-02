@@ -1,6 +1,6 @@
 ﻿# A country that somebody else's decision changes hears of it. The merger of the German zones was told to nobody but the power that
 # decided it: the player of the American zone found new laws and a new map (Jake, 2026-12-30), and the player of the British or
-# the French one would have lost the game with the zone. Text and events: te_ls_germany.5 to .11 for Germany, te_ls_told.1 to .28 for the rest.
+# the French one would have lost the game with the zone. Text and events: te_ls_germany.5 to .11 for Germany, te_ls_told.1 to .32 for the rest.
 # The events have no trigger: one that is false on the day it is sent would be dropped. ROOT, who decided, is not told.
 # On a country, for 30 days: te_ls_gave_zone (Britain, France), te_ls_lost_treaty (the same two, one Germany),
 # te_ls_zones_were_whole (the American zone).
@@ -121,7 +121,7 @@ te_ls_told_zone_given = {
 	if = {
 		limit = {
 			exists = c:GUS
-			te_late_start_zone_is_held = { TAG = $TAG$ BY = $BY$ }
+			te_ls_zone_will_join = { TAG = $TAG$ BY = $BY$ }
 		}
 		c:$BY$ = { set_variable = { name = te_ls_gave_zone value = yes days = 30 } }
 		c:$TAG$ = { te_ls_play_on_as = { TAG = GUS } }

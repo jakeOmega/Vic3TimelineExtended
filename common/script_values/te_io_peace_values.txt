@@ -1,0 +1,140 @@
+﻿# ============================================================================
+# THE LEAGUE FOR PEACE: values
+# (docs/systems/mod_systems/leagues.md, "The League for Peace")
+# ============================================================================
+
+# What the game at large makes of a seat that forbids wars: the strong have more to give up.
+# At +10 for the weak, 102 countries sat in it within three months (seen in game, 2027-01-01).
+# Scope: country.
+te_io_pm_view = {
+	value = 0
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		value = -20
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:major_power }
+		value = -10
+	}
+}
+# The years without a war between great powers, counted from the founding or the last such war. Scope: organization.
+te_io_pm_years = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_pm_q }
+		value = var:te_io_pm_q
+		divide = 12
+		floor = yes
+	}
+}
+# The prestige that earns each member, in percent: 1 at ten years and 1 more for each year after, 15 at most.
+te_io_pm_honor = {
+	value = te_io_pm_years
+	subtract = 9
+	min = 0
+	max = 15
+}
+
+# ---- a congress ------------------------------------------------------------------
+# The armies on each side of scope:te_io_play. Scope: any.
+te_io_pm_army_a = {
+	value = scope:te_io_att.army_power_projection
+	scope:te_io_play = {
+		every_scope_initiator_ally = {
+			limit = { NOT = { this = scope:te_io_att } }
+			add = army_power_projection
+		}
+	}
+	min = 1
+}
+te_io_pm_army_b = {
+	value = scope:te_io_target.army_power_projection
+	scope:te_io_play = {
+		every_scope_target_ally = {
+			limit = { NOT = { this = scope:te_io_target } }
+			add = army_power_projection
+		}
+	}
+	min = 1
+}
+# How likely an AI country is to come, of 100: 50 between equals, 10 or less for the far stronger and 90 or more for the
+# far weaker, 20 more for the one attacked. Scope: country, one of the two.
+te_io_pm_yes = {
+	value = 50
+	if = {
+		limit = {
+			exists = scope:te_io_play
+			exists = scope:te_io_att
+			exists = scope:te_io_target
+		}
+		if = {
+			limit = { this = scope:te_io_att }
+			add = {
+				value = te_io_pm_army_b
+				subtract = te_io_pm_army_a
+				divide = {
+					value = te_io_pm_army_a
+					add = te_io_pm_army_b
+				}
+				multiply = 45
+			}
+		}
+		else = {
+			add = {
+				value = te_io_pm_army_a
+				subtract = te_io_pm_army_b
+				divide = {
+					value = te_io_pm_army_a
+					add = te_io_pm_army_b
+				}
+				multiply = 45
+			}
+			add = 20
+		}
+	}
+	if = {
+		limit = { te_io_lg_liked_5 = yes }
+		add = 15
+	}
+	if = {
+		limit = { te_io_lg_disliked_5 = yes }
+		add = -15
+	}
+	min = 5
+	max = 95
+}
+
+# ---- a campaign ------------------------------------------------------------------
+# What it takes from the attacker's war support at each step, in every war it opened (zz_te_war_support_injections.txt).
+# Scope: country.
+te_io_pm_tire = {
+	value = var:te_io_v_xlg5
+	multiply = -0.5
+}
+
+# ---- multipliers, read against ROOT ------------------------------------------------
+te_io_mult_lg5 = { value = var:te_io_v_lg5 }
+te_io_mult_xlg5 = { value = var:te_io_v_xlg5 }
+te_io_mult_pmb = { value = var:te_io_v_pmb }
+te_io_mult_pmh = { value = var:te_io_v_pmh }
+
+# What the League for Peace adds to the nuclear taboo (nd_taboo_part_league_value): the weight of its members that have
+# no warheads of their own. Scope: any.
+te_io_pm_taboo = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_io_store }
+		global_var:te_io_store = {
+			every_in_list = {
+				variable = te_io_all
+				limit = { te_io_is_peace = yes }
+				every_in_list = {
+					variable = te_io_m
+					limit = { nd_is_armed = no }
+					add = nd_taboo_rank_weight
+				}
+			}
+		}
+		max = nd_taboo_league_cap
+	}
+}

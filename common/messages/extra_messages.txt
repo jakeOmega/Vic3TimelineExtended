@@ -288,6 +288,28 @@ colonial_independence_granted_notice = {
 	color = good
 }
 
+# The road to self-government, to the subject it is about
+te_sg_promised_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_sg_put_off_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_sg_broken_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
 colonial_neocolonial_terms_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
@@ -524,6 +546,20 @@ te_cfl_faded_notice = {
 	color = good
 }
 
+te_cfl_war_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_cfl_no_line_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
 te_cfl_recognized_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
@@ -585,6 +621,13 @@ te_occ_begun_notice = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/military.dds"
 	notification_type = feed
+	color = bad
+}
+
+te_occ_overthrown_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = toast
 	color = bad
 }
 
@@ -3257,4 +3300,63 @@ te_party_split_notice = {
 	texture = "gfx/interface/icons/notification_icons/journal.dds"
 	notification_type = feed
 	color = neutral
+}
+
+# War Aid (te_wa_effects.txt)
+te_wa_stopping_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_wa_over_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_wa_enemy_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_wa_thanks_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_wa_owed_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_wa_debt_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# Grand Monuments: Build Missing Levels queued more on the opportunity's site, and the
+# same site stopped short with nothing queued (gm_com_monthly; scope:gm_com_auto_site).
+gm_com_topped_up_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = toast
+	color = neutral
+}
+
+gm_com_short_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/buildings.dds"
+	notification_type = toast
+	color = bad
 }

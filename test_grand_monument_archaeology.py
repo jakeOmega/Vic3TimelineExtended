@@ -995,6 +995,10 @@ class PanelTests(unittest.TestCase):
             self.assertIn(f"ScriptValue('gm_arch_disp_terms'), '(CFixedPoint){n}' )]\"\n\t\t\ttext = \"{key}\"",
                           self.gui, key)
             self.assertIn("Var('gm_site_view_state').GetState.GetOwner.GetName", L[key])
+        # How far it has come is a bar (2027-01-01 review).
+        self.assertIn("ScriptValue('gm_arch_disp_frac')", self.gui)
+        self.assertEqual(squash(block(read(VALUES), "gm_arch_disp_frac")),
+                         "value = gm_arch_disp_progress divide = 100 min = 0 max = 1")
 
     def test_every_rendered_key_exists(self):
         L = loc()

@@ -1068,20 +1068,20 @@
   "ja": "固定収入を固定支出より多く保つと公約する。"
  },
  "te_tax_offer_prom_health": {
-  "en": "Promise $institution_health_system$ one level higher than it stands.",
-  "ja": "$institution_health_system$を現在より1レベル高めると公約する。"
+  "en": "Promise [GetPlayer.GetCustom('te_institution_name_health_system')] one level higher than it stands.",
+  "ja": "[GetPlayer.GetCustom('te_institution_name_health_system')]を現在より1レベル高めると公約する。"
  },
  "te_tax_offer_prom_health_maint": {
-  "en": "Promise to keep $institution_health_system$ at the level it has reached.",
-  "ja": "$institution_health_system$を到達済みのレベルに保つと公約する。"
+  "en": "Promise to keep [GetPlayer.GetCustom('te_institution_name_health_system')] at the level it has reached.",
+  "ja": "[GetPlayer.GetCustom('te_institution_name_health_system')]を到達済みのレベルに保つと公約する。"
  },
  "te_tax_offer_prom_schools": {
-  "en": "Promise $institution_schools$ one level higher than it stands.",
-  "ja": "$institution_schools$を現在より1レベル高めると公約する。"
+  "en": "Promise [GetPlayer.GetCustom('te_institution_name_schools')] one level higher than it stands.",
+  "ja": "[GetPlayer.GetCustom('te_institution_name_schools')]を現在より1レベル高めると公約する。"
  },
  "te_tax_offer_prom_schools_maint": {
-  "en": "Promise to keep $institution_schools$ at the level it has reached.",
-  "ja": "$institution_schools$を到達済みのレベルに保つと公約する。"
+  "en": "Promise to keep [GetPlayer.GetCustom('te_institution_name_schools')] at the level it has reached.",
+  "ja": "[GetPlayer.GetCustom('te_institution_name_schools')]を到達済みのレベルに保つと公約する。"
  },
  "te_tax_open_budget": {
   "en": "Open Budget",

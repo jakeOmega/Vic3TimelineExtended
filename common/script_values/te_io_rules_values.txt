@@ -194,6 +194,9 @@ te_io_due_now = {
 	value = te_io_due_full
 	multiply = scope:te_io_o.var:te_io_dq
 }
+# What its budget takes and gets a week for all its organizations (te_io_dues_bill). Scope: country.
+te_io_mult_dud = { value = var:te_io_v_dud }
+te_io_mult_dug = { value = var:te_io_v_dug }
 # Scope: organization, saved as te_io_o.
 te_io_dues_sum = {
 	value = 0
@@ -374,6 +377,20 @@ te_io_dues_good_2 = {
 	if = {
 		limit = { country_rank < rank_value:major_power }
 		add = 5
+	}
+	# A country it and another member both stand against: without an attack in progress nothing else
+	# brought the fund near what an AI asks before it moves one (te_io_order_at).
+	if = {
+		limit = {
+			any_rival_country = {
+				te_io_outsider = yes
+				any_rivaling_country = {
+					te_io_outsider = no
+					NOT = { this = scope:te_io_c }
+				}
+			}
+		}
+		add = 20
 	}
 	if = {
 		limit = { has_variable = te_io_pa }

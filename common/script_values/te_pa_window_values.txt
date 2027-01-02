@@ -683,6 +683,11 @@ te_pa_page_case_sway = {
 	value = 0
 	var:te_pa_r_firm ?= { add = te_pa_case_sway_value }
 }
+# The level of pressure in force, 0 to 2, which the card draws pressed (read by the GUI alone).
+te_pa_page_case_press_level = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_press_level_value }
+}
 # 1 while a cartel suit of the state's runs against the row's firm: the card's line and the three pressure buttons.
 te_pa_page_case_pressable = {
 	value = 0

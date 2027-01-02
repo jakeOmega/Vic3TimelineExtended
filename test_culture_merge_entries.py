@@ -814,9 +814,10 @@ class StatusTextTest(unittest.TestCase):
                 self.assertIn("#tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: "
                               "[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|+%0]#!", row)
         self.assertIn("GetValueWithBreakdownFor('country_culture_merge_speed_mult')", self.loc["te_cm_speed_tt"])
-        for source in ("law_public_schools", "institution_ministry_of_culture", "radio", "film", "mass_propaganda",
+        for source in ("law_public_schools", "radio", "film", "mass_propaganda",
                        "law_federal_system", "law_devolution", "law_multilingual_federalism"):
             self.assertIn("$%s$" % source, self.loc["te_cm_speed_tt"])
+        self.assertIn("GetCustom('te_institution_name_ministry_of_culture')", self.loc["te_cm_speed_tt"])
         values = text_of(DISPLAY_VALUES)
         self.assertEqual(squash(block(values, "te_cm_speed_display")), "value = modifier:country_culture_merge_speed_mult")
 

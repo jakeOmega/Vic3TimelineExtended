@@ -770,9 +770,12 @@ def compose_backdrop(raw: Image.Image, spec: dict) -> Image.Image:
 
 
 def compose_backed(raw: Image.Image, spec: dict, target, backdrop: Image.Image) -> Image.Image:
-    """The graded cut-out subject, smaller than a plain cutout, over the shared disc."""
+    """The graded cut-out subject, smaller than a plain cutout, over the shared disc.
+
+    `subject_tint` recasts the subject in one metal (TINTS), from the same render: a relief on the disc."""
     size = spec["size"]
     subject = grade(fit_square(cut(raw, spec), size, spec["fill"]), target, spec.get("grade_strength", 0.7))
+    subject = tint(subject, spec.get("subject_tint"))
     icon = backdrop.copy()
     icon.alpha_composite(drop_shadow(subject, max(1, size // 100), size / 90, 0.45))
     return icon

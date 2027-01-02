@@ -1,0 +1,89 @@
+﻿# News for everybody. A war in Korea, China or Palestine was told only to the countries the script had a part for, and a player of
+# unified China learned that Korea's war was over without having heard of it (Jake, January 1, 2027: better to tell a country
+# that isn't concerned than to leave out one that is). So the largest events from 1946 to 1962 reach whoever is playing, wherever they
+# play: the wars and the crisis over Cuba by an event (te_ls_world.1 to .11), the rest by a notice in the feed (te_ls_note_world_...).
+# Only players are told, because an AI has nothing to read. KNOWS is a trigger in common/scripted_triggers/te_ls_world.txt: true for
+# the countries that decided the matter or get an event or a notice of their own about it. docs/cold_war_method.md, "Who hears of it"
+# Global: te_ls_world_crisis, the world knows of the rockets on Cuba
+
+# Any scope: the event, a day later
+te_ls_world_tell = {
+	hidden_effect = {
+		every_country = {
+			limit = {
+				is_player = yes
+				NOT = { $KNOWS$ = yes }
+			}
+			te_ls_hear = { EVENT = $EVENT$ WHAT = world }
+		}
+	}
+}
+
+# Any scope: the notice
+te_ls_world_note = {
+	hidden_effect = {
+		every_country = {
+			limit = {
+				is_player = yes
+				NOT = { $KNOWS$ = yes }
+			}
+			post_notification = te_ls_note_world_$NOTE$
+		}
+	}
+}
+
+# Any scope, once TAG is a country of its own: a colony that is free, and who let it go
+te_ls_world_new_country = {
+	hidden_effect = {
+		if = {
+			limit = {
+				exists = c:$TAG$
+				exists = c:$FROM$
+			}
+			c:$TAG$ = { save_scope_as = te_ls_new_country }
+			c:$FROM$ = { save_scope_as = te_ls_old_ruler }
+			every_country = {
+				limit = {
+					is_player = yes
+					NOT = { this = scope:te_ls_new_country }
+					NOT = { this = scope:te_ls_old_ruler }
+					# Egypt is told about the Sudan (te_ls_note_sudan_free)
+					NOT = { te_ls_knows_of_the_sudan = { TAG = $TAG$ } }
+				}
+				post_notification = te_ls_note_world_new_country
+			}
+		}
+	}
+}
+
+# Any scope, when China's war or truce is over. ENDING as in te_china_1946_end
+te_ls_world_china_ends = {
+	if = {
+		limit = { has_global_variable = te_china_1946_war_months }
+		te_ls_world_tell = { EVENT = te_ls_world.2 KNOWS = te_ls_knows_of_china_end }
+	}
+	else_if = {
+		limit = { global_var:te_china_1946_ending ?= 1 }
+		te_ls_world_note = { NOTE = china_one KNOWS = te_ls_knows_of_china }
+	}
+	else_if = {
+		limit = { global_var:te_china_1946_ending ?= 2 }
+		te_ls_world_note = { NOTE = china_two KNOWS = te_ls_knows_of_china }
+	}
+}
+
+# Any scope: the rockets on Cuba are public
+te_ls_world_crisis_begins = {
+	hidden_effect = { set_global_variable = te_ls_world_crisis }
+	te_ls_world_tell = { EVENT = te_ls_world.10 KNOWS = $KNOWS$ }
+}
+
+# Any scope: nobody heard of a crisis that was settled in secret
+te_ls_world_crisis_ends = {
+	hidden_effect = {
+		if = {
+			limit = { has_global_variable = te_ls_world_crisis }
+			te_ls_world_tell = { EVENT = te_ls_world.11 KNOWS = $KNOWS$ }
+		}
+	}
+}

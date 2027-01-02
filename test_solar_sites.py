@@ -273,8 +273,8 @@ class RecordTest(unittest.TestCase):
         for site in gss.SITES:
             body = gss.effect_body(self.effects, gss.sync_call(site.key))
             with self.subTest(site=site.key):
-                self.assertLess(body.index(gss.by_key_call("unmirror", site.key)),
-                                body.index(gss.by_key_call("mirror_on", site.key)))
+                self.assertLess(body.index(gss.by_key_lines("unmirror", site.key)[1]),
+                                body.index(gss.by_key_lines("mirror_on", site.key)[1]))
                 self.assertIn("is_country_alive = yes", body)
 
     def test_the_shared_helpers_remove_only_what_is_there(self):
@@ -531,7 +531,7 @@ class LunarMoonByChoiceTest(unittest.TestCase):
                                     r"has_variable = sr_colonization_resumed\s*\}\s*\}\s*"
                                     r"set_variable = \{ name = sr_active_solar_colonization")
         expire = _block(self.shared, "sr_colonization_resumed_expire")
-        self.assertIn("NOT = { sr_sites_late_open = yes }", expire)
+        self.assertIn("NOT = { sr_sites_late_reach = yes }", expire)
         self.assertIn("remove_variable = sr_colonization_resumed", expire)
         self.assertIn("sr_colonization_resumed_expire = yes", _block(self.on_actions, "space_race_on_action"))
         decisions = _strip(_raw("common", "decisions", "extra_decisions.txt"))
@@ -540,8 +540,11 @@ class LunarMoonByChoiceTest(unittest.TestCase):
         self.assertEqual(_block(decision, "is_shown").split(),
                          "sr_space_race_on = yes modifier:country_sr_solar_colonization_program_bool = yes "
                          "sr_race_over_moon_free = yes NOT = { has_variable = sr_colonization_resumed } "
-                         # a site it can reach: the solar expansion's need what Begin Solar Colonization asks
-                         "OR = { sr_sites_lunar_open = yes AND = { sr_colonization_beyond_moon = yes OR = { "
+                         "sr_sites_late_reach = yes".split())
+        # a site it can reach: the solar expansion's need what Begin Solar Colonization asks
+        self.assertEqual(_block(_strip(_raw("common", "scripted_triggers", "sr_site_triggers.txt")),
+                                "sr_sites_late_reach").split(),
+                         "sr_sites_late_open = yes OR = { sr_sites_lunar_open = yes AND = { sr_colonization_beyond_moon = yes OR = { "
                          "sr_has_colony_beyond_moon = yes sr_colonization_inner_open = yes "
                          "modifier:country_sr_deep_space_exploration_program_bool = yes } } }".split())
         self.assertIn("sr_resume_solar_colonization = yes", _block(decision, "when_taken"))
@@ -563,7 +566,7 @@ class LunarMoonByChoiceTest(unittest.TestCase):
         done = pulse[pulse.index("has_global_variable = sr_all_colonies_complete"):]
         done = done[:done.index("sr_refresh_milestone_statuses = yes")]
         self.assertRegex(done, r"OR = \{\s*NOT = \{ has_variable = sr_colonization_resumed \}\s*"
-                               r"NOT = \{ sr_sites_late_open = yes \}\s*\}")
+                               r"NOT = \{ sr_sites_late_reach = yes \}\s*\}")
         # The record alone: the entry declares Interplanetary Trade Networks from
         # it, once however often the programme finishes (1.15 scaling modifiers).
         self.assertIn("set_variable = { name = sr_completed_solar_colonization value = yes }", done)

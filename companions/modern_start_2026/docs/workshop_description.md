@@ -39,7 +39,7 @@ This is a companion to Vic3TimelineExtended. Enable both and a new campaign open
 [*]202 countries, by who controlled the land that day, with claims for those who dispute it
 [*]Governments, laws, technology, leaders, armies, fleets and debts for the whole world, and today's parties in 25 countries
 [*]People, farms and industry sized from published figures: who makes the steel, digs the copper and assembles the phones
-[*]The European Union as a power bloc with the euro, and NATO, the CSTO, ASEAN and the African Union as organizations of their own
+[*]The European Union as a power bloc with the euro, and NATO, the CSTO, ASEAN, the African Union, ANZUS, Five Eyes, the Gulf Cooperation Council, Mercosur, RCEP, the Red Cross, the European Space Agency and ITER as organizations of their own
 [*]Russia and Ukraine, and the two sides in Sudan, at war as the campaign opens, with money for Ukraine from fifteen partners
 [*]Nine nuclear arsenals, 14 embargoes, the United Nations, and a world already 1.4 °C warmer
 [/list]
@@ -50,11 +50,12 @@ Fifteen countries open with a briefing on where they stand: the United States, C
 The setup is historical but afterward is dynamic. After those stories the main mod's systems carry the game: the United Nations, climate change, nuclear weapons, banking, the space race and the rest.
 
 [h1]What to expect from an alpha[/h1]
-The longest test games ran to April 2027 without a crash, but the game's AI played them. Later years are untested from this start. Known problems:
+The longest test game ran to February 2031 and the others up to 16 months, but the game's AI played them all. Known problems:
 [list]
-[*]The world economy grows too fast in the first years, above all in the United States, China and Germany
-[*]Ukraine spends more on the war than its income and its partners' aid cover. In the AI's hands it runs out of loans and closes its air defenses within about 15 months
-[*]Rare earths, lead, sulfur and some other goods are short at the start, so their prices open high
+[*]The world economy grows a little too fast, about 7% in the first year
+[*]Ukraine spends more on the war than its income and its partners' aid cover, so its debt keeps growing
+[*]The smallest countries are much too poor, and some go bankrupt in the first year
+[*]Japan and Iraq open too small, and Taiwan too large
 [*]China's share of the world's emissions is too low
 [*]Most countries have no events of their own
 [/list]

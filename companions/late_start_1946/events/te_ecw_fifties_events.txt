@@ -107,6 +107,10 @@ te_ecw.65 = {
 		exists = c:RUS
 	}
 
+	immediate = {
+		te_ls_world_note = { NOTE = soviet_bomb KNOWS = te_ls_knows_of_soviet_bomb }
+	}
+
 	option = {
 		name = te_ecw.65.a
 		default_option = yes
@@ -595,6 +599,7 @@ te_ecw.72 = {
 			text = te_ecw_tt_oil_half
 			te_ecw_settle_oil = { RESULT = 2 }
 		}
+		te_ls_notice = { TAG = GBR NOTE = iran_half }
 		if = {
 			limit = { exists = c:GBR }
 			change_relations = { country = c:GBR value = 15 }
@@ -750,12 +755,19 @@ te_ecw.74 = {
 			limit = { exists = c:GBR }
 			change_relations = { country = c:GBR value = -10 }
 		}
+		# This question can come three times
+		hidden_effect = { te_ecw_drop_modifier = { NAME = te_ecw_economy_without_oil } }
 		add_modifier = { name = te_ecw_economy_without_oil months = 36 }
 		ai_chance = { base = 16 }
 	}
 
 	option = {
 		name = te_ecw.74.b
+		# With the boycott on, the entry tells Britain
+		if = {
+			limit = { NOT = { global_var:te_ecw_oil ?= 1 } }
+			te_ls_notice = { TAG = GBR NOTE = iran_half }
+		}
 		custom_tooltip = {
 			text = te_ecw_tt_oil_half
 			te_ecw_settle_oil = { RESULT = 2 }
@@ -789,6 +801,8 @@ te_ecw.74 = {
 		}
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		# This question can come three times
+		hidden_effect = { te_ecw_drop_modifier = { NAME = te_ecw_full_powers } }
 		add_modifier = { name = te_ecw_full_powers months = 24 }
 		ai_chance = {
 			base = 4
@@ -921,6 +935,10 @@ te_ecw.76 = {
 	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
 		c:PER ?= this
 		te_ecw_oil_coup_is_possible = yes
+	}
+
+	immediate = {
+		te_ls_world_note = { NOTE = tehran KNOWS = te_ls_knows_of_tehran }
 	}
 
 	option = {
@@ -1276,6 +1294,7 @@ te_ecw.81 = {
 			power_bloc = { add_cohesion_number = 3 }
 		}
 		te_ls_tell = { TAG = GSV EVENT = te_ls_told.24 WHAT = tanks }
+		te_ls_world_note = { NOTE = east_berlin KNOWS = te_ls_knows_of_east_berlin }
 		ai_chance = {
 			base = 20
 			modifier = {
@@ -1755,6 +1774,7 @@ te_ecw.86 = {
 			limit = { c:GSV ?= { is_subject_of = c:RUS } }
 			te_ls_notice = { TAG = GSV NOTE = army_east }
 		}
+		te_ls_world_note = { NOTE = warsaw KNOWS = te_ls_knows_of_warsaw }
 		ai_chance = { base = 20 }
 	}
 
@@ -1929,6 +1949,10 @@ te_ecw.88 = {
 	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
 		c:AUS ?= this
 		te_ecw_austria_waits = yes
+	}
+
+	immediate = {
+		te_ls_world_note = { NOTE = austria KNOWS = te_ls_knows_of_austria }
 	}
 
 	option = {

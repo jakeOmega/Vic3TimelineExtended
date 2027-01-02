@@ -63,8 +63,9 @@ nobody disputes.
 ### The wars
 
 Two wars are being fought as the campaign opens: Russia against Ukraine, and Sudan's government against the Rapid Support Forces.
-Their armies start at the front. For the first two years both sides hold their ground better than usual and an AI at war there doesn't
-lose heart, so neither war should be over in months. Russia and Ukraine have called up their men already, and can't call a General Mobilization before 2031. In every war of this start, battles kill far fewer people than in 1836, and a war goal takes
+Their armies start at the front. Sudan's two sides hold their ground better than usual until peace or drones of their own. An AI in either war doesn't lose heart
+while it has a cause to fight: from 2028 that ends when half its country is lost, or when Russia can't pay. So neither war should be over in months. Russia and Ukraine have
+called up their men already, and can't call a General Mobilization until their war ends. In every war of this start, battles kill far fewer people than in 1836, and a war goal takes
 about two years of holding the land to be enforced instead of 20 weeks.
 
 Every navy opens with enough supply ships for its fleets to put to sea at once, the United States with 4,100. An army overseas needs far
@@ -83,6 +84,14 @@ the Hoover Dam, CERN's Large Hadron Collider, the Svalbard Global Seed Vault and
 nobody can build them again. The World Trade Center is today's One World Trade Center. With the main mod's Grand Monuments on, the great
 monuments stand too, the famous digs are done, and museums abroad hold what they hold today, the Parthenon's marbles among it.
 
+Sixty companies open with their flagship building already standing, among them Apple Park, TSMC's Fab 18 and the Jamnagar refinery.
+Where the real site has closed, moved or lies in another country, the flagship is still yours to build, as in the main mod.
+
+62 large old companies, such as Google, Toyota and Saudi Aramco, are treated as prosperous from the first day: their country has their
+prosperity bonus as a modifier called "A Firm of Long Standing". Their own prosperity still starts at 0 and takes about two years to
+reach 100. Then the real bonus takes over and the modifier goes. A country loses it sooner if the company closes, or if its prosperity stops
+rising for half a year below 75.
+
 ### Blocs, organizations and treaties
 
 - **The European Union** is a power bloc of 27 members led by Germany, its largest economy. It is a
@@ -96,6 +105,21 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
   In all but the African Union, one vote against stops an admission or a big decision. Ukraine, Georgia and Bosnia and Herzegovina are welcome in NATO
   if every member agrees. Attacking a fellow member costs your seat in NATO or the CSTO, and 10 infamy in the other two.
   NATO calls its members for an attack on home soil in Europe, North America or Turkey. An attack on the Falklands calls nobody.
+- **ANZUS** is a second defense organization, of Australia, New Zealand and the United States. It calls them for an attack on home soil in
+  Oceania, Hawaii or North America. The United States suspended its duty to New Zealand in 1986, so it is asked when New Zealand is attacked, and may
+  stay out at no cost. As either of the two you can restore the duty by bringing your relations to 80; they open at 50.
+- **Five Eyes** is [shared intelligence](../../../docs/player_guide/09-diplomacy.md#shared-intelligence) between the United States, Britain, Canada, Australia and New Zealand. A member caught
+  spying on another loses its seat. It isn't there with Covert Warfare off.
+- **The Gulf Cooperation Council** is for trade and defense: Saudi Arabia, the Emirates, Bahrain, Kuwait, Oman and Qatar. A member that stays out of
+  a call loses 5 relations.
+- **Mercosur** (Brazil, Argentina, Bolivia, Paraguay, Uruguay) and **RCEP** (China, Japan, South Korea, nine countries of Southeast Asia, Australia and New Zealand) are for trade.
+- **The Red Cross** seats the whole world for free, with Switzerland as [host](../../../docs/player_guide/09-diplomacy.md#the-red-cross). All three conventions are in force, and no country's law keeps the third yet:
+  each convention you fall short of costs 2% prestige.
+- **The European Space Agency** is a [shared space agency](../../../docs/player_guide/09-diplomacy.md#space-agencies) of 23 countries, with France as host. Its Space Program flies in Earth orbit, and
+  each member has a part, by the size of its economy, of the reward for the deep-space probes it has sent. Going on to the Moon takes a vote. An AI member deep in debt
+  pays less of the bill, and France covers most of what is missing. It isn't there with the Space Race off.
+- **ITER** is a [joint project](../../../docs/player_guide/09-diplomacy.md#joint-projects) under way in Provence: the European Union's 27 countries, the United States, China, Russia, Japan, South Korea, India and Switzerland,
+  with France as host. Three fifths are paid, and its members have some of the research for Fusion Power. Sanctions don't keep Russia out. It opens once it is paid for and France has the technology.
 - **The Catholic Church** has Leo XIV as its pope, a Reformer. Thirty-eight countries, Italy, Germany and Brazil among them, open with a concordat.
 - **The United States** also has a defense treaty with each NATO ally, and with Japan, South Korea, Australia, the Philippines
   and Thailand.
@@ -103,7 +127,8 @@ monuments stand too, the famous digs are done, and museums abroad hold what they
   those on Russia, for the land it took from Ukraine, last while Ukraine claims it, Japan's and South Korea's on North Korea last while it keeps
   its bombs, and the four American ones stand by the Sanctions Act, so as the United States you must repeal it first. The AI keeps the other two,
   Germany's and Britain's on Iran, for five years. You may end yours.
-- **The United Nations** opens with its members, five permanent seats and the conventions in force.
+- **The United Nations** opens with its members, five permanent seats and the conventions in force. The
+  [World Food Reserve](../../../docs/player_guide/10-united-nations.md) stands from the first day, in the place of the World Food Programme.
 
 ### Nuclear weapons
 
@@ -115,7 +140,7 @@ and no other AI country builds a bomb. None of that binds a player. An AI may st
 
 ### Research under way
 
-Eleven countries open partway through technologies they lead in. The United States has 40% of AI Agents and of Autonomous Vehicles
+Twelve countries open partway through technologies, most of them ones they lead in. The United States has 40% of AI Agents and of Autonomous Vehicles
 and a start on six more, and China has begun six. The rest have one to three each: Russia, for example, has 40% of Advanced
 Fission, Estonia 40% of Universal Digital Identity and Singapore 30% of Lab-Grown Food. The progress waits until you research the technology.
 The game shows a smaller share while you lack earlier technologies in the same category, because they make it cost more: Russia sees about 27%.
@@ -123,6 +148,8 @@ The game shows a smaller share while you lack earlier technologies in the same c
 ### Money, climate and space
 
 - Inflation, interest rates, currency pegs and public debts are those of the day. Many rich countries open deep in debt.
+- The 23 currencies tied to the euro can leave it at any time without a penalty. An AI leaves for a reason, such as a currency crisis, a
+  quarrel with Germany, or a new government that wants its own money.
 - An independent central bank opens with the act it answers to in life. Most follow the Inflation Targeting Act, which leaves booms and slumps
   alone. The United States, Australia and Argentina are among the nine with the Dual Mandate Act. No act can be repealed before 2031.
 - Schools open with what they offer in life. 51 countries, among them Germany, Brazil and Iran, have Tuition-Free Higher Education, and 51,
@@ -136,7 +163,7 @@ The game shows a smaller share while you lack earlier technologies in the same c
 ### Prizes and Games
 
 The Nobel Prize stands in Sweden with its past winners. The next hosts are those chosen in reality: the United States for the World Cup
-of June 2026 and the Olympic Games of July 2028, and Saudi Arabia for the World's Fair of October 2030. After those, countries bid.
+of June 2026 (Canada and Mexico share it in life, but the game has one host) and the Olympic Games of July 2028, and Saudi Arabia for the World's Fair of October 2030. After those, countries bid.
 
 ### What the AI may not do
 
@@ -183,17 +210,20 @@ what they do in the game's systems. No event puts words in their mouths.
 
 ## What is still rough
 
-- **The economy grows too fast.** In our latest test game the world's output rose about 10% from April 2026 to April 2027, where 3 to
-  6% is the aim. The United States, China and Germany make most of the difference: without them it was about 5%.
+- **The economy grows a little too fast.** In our latest test game the world's output rose about 7% from February 2026 to January 2027, where
+  3 to 6% is the aim.
+- **Some countries are the wrong size.** Japan and Iraq open too small and Taiwan too large. The smallest countries, such as
+  Barbados and Samoa, are much too poor, and some go bankrupt in the first year.
 - **Ukraine can't pay for its war for long.** Fifteen partners send it money by treaty, sized from real aid, but the AI spends far more
-  than it takes in, most of it on the army. In our latest test game its loans ran out in March 2027. By April it had closed all its
-  Military Bases, its air defense, and over a third of its barracks.
-- **Some goods are short**, above all rare earths and other tech metals, lead and sulfur, so their prices open high.
+  than it takes in, most of it on the army. In our latest test game its debt had grown by half by January 2027, to a third of what it can borrow.
+  In the longest one, which ran to 2031, Russia ended the war in March 2027 with a peace that gave it the rest of Taurida.
 - **China burns too little coal**, so its share of the world's emissions is too low, about a fifth instead of nearly a third.
 - **Natural gas isn't a good.** Gas plants burn coal in a cleaner way of their own.
+- **Most of the main mod's pages are ready on the first day**, among them your air war, your companies under Private Actors, Grand Monuments
+  and Nuclear Program. Cultural Hegemony's figures come within ten days, and companies choose their aims over the first year.
 - **The first weeks are busy.** Governments, markets and prices need a month or two to settle. Give the world until March before you
   judge it.
-- **Hardly anyone has played it past April 2027**, the end of our longest test game. Expect surprises.
+- **Hardly anyone has played it.** One test game without a player ran to February 2031, and the others ended within the first 16 months. Expect surprises.
 - **English only**, and most countries outside the fifteen have no events of their own.
 
 If something looks wrong, say which country and which month, and whether you had other mods on. That is usually enough for us to find it.

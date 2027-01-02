@@ -304,8 +304,8 @@
   "ko": "외교적 틀"
  },
  "identity_diplomatic_desc": {
-  "en": "This Identity is founded on [Concept('concept_power_bloc_principle', 'principles')] of collective security, shared prosperity, and respect for international law.",
-  "ko": "이 정체성은 집단 안보, 공동 번영, 국제법 존중의 [Concept('concept_power_bloc_principle', '원칙')]을 토대로 합니다."
+  "en": "A union by treaty. Countries join by the [concept_te_union_consent], and may leave. [concept_power_bloc_cohesion] starts low and grows with the years the members spend together, a common currency and the [concept_legitimacy] of every member's government. A [concept_te_shared_threat] raises it further. The bloc stands for as long as the combined [concept_prestige] of its members is that of a major power, even if its [concept_power_bloc_leader] is weaker.",
+  "ko": "조약으로 맺은 연합입니다. 국가는 [concept_te_union_consent]를 얻어 가입하며, 탈퇴할 수 있습니다. [concept_power_bloc_cohesion]은 낮게 시작하여 회원국이 함께한 기간, 공동 통화, 모든 회원국 정부의 [concept_legitimacy]에 따라 커집니다. [concept_te_shared_threat]이 있으면 더 높아집니다. 블록은 [concept_power_bloc_leader]가 더 약해지더라도 회원국의 [concept_prestige] 합계가 강대국 수준인 한 존속합니다."
  },
  "intelligence_sharing_pact": {
   "en": "Intelligence Sharing Pact",
@@ -631,6 +631,22 @@
   "en": "Asked for Our Vote",
   "ko": "표를 요청받음"
  },
+ "te_io_ch_pact": {
+  "en": "We have had a concordat since [GetPlayer.MakeScope.Var('te_io_ch_co').GetValue|0].",
+  "ko": "[GetPlayer.MakeScope.Var('te_io_ch_co').GetValue|0]년부터 정교 협약을 맺고 있습니다."
+ },
+ "te_io_ch_pact_none": {
+  "en": "We have no concordat.",
+  "ko": "정교 협약이 없습니다."
+ },
+ "te_io_mod_pact": {
+  "en": "Concordat with Rome",
+  "ko": "로마와의 정교 협약"
+ },
+ "te_io_si_pact_closed": {
+  "en": "Agencies share intelligence through an international organization now. A pact in force lasts until its treaty ends.",
+  "ko": "이제 정보기관은 국제 기구를 통해 정보를 공유합니다. 적용 중인 조약은 만료될 때까지 유지됩니다."
+ },
  "te_jmap_tt_reach_bombers_subject_next": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
   "ko": "#b [THIS.GetState.GetName]#!\\n우리 폭격기 사정권: 우리의 종속국 #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!에 인접해 있습니다."
@@ -688,8 +704,8 @@
   "ko": "[INITIATOR_COUNTRY.GetName](이)가 우리의 전쟁을 위해 무기와 자금을 제안합니다."
  },
  "te_px_offer_action_proposal_notification_effects_desc": {
-  "en": "If we accept, our army fights with Foreign Arms and our [concept_treasury] receives money each month. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [INITIATOR_COUNTRY.GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
-  "ko": "수락하면 우리 육군은 외국산 무기로 싸우고 우리 [concept_treasury]는 매달 자금을 받습니다. 무기와 자금은 우리의 전쟁이 이어지는 동안 지원되며, 언제든 돌려보낼 수 있습니다. 전쟁이 끝날 때 우리가 여전히 적에게서 독립해 있으면 [INITIATOR_COUNTRY.GetName]와(과)의 관계가 개선되고, 무기를 [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]개월 동안 받은 후에는 그 국가에 [concept_obligation]을 지게 됩니다."
+  "en": "If we accept, our army fights with Foreign Arms and our [concept_treasury] receives money each month. Weapons are shipped to our [concept_market] where goods can reach it. The arms and the money last as long as our war, and we can send them back at any time. If we are still independent of the enemy when the war ends, our relations with [INITIATOR_COUNTRY.GetName] improve, and after [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months of arms we owe it an [concept_obligation].",
+  "ko": "수락하면 우리 육군은 외국산 무기로 싸우고 우리 [concept_treasury]는 매달 자금을 받습니다. 상품이 닿을 수 있는 곳에는 무기가 우리 [concept_market]으로 실려 옵니다. 무기와 자금은 우리의 전쟁이 이어지는 동안 지원되며, 언제든 돌려보낼 수 있습니다. 전쟁이 끝날 때 우리가 여전히 적에게서 독립해 있으면 [INITIATOR_COUNTRY.GetName](와)과의 관계가 개선되고, 무기를 [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]개월 동안 받은 후에는 그 국가에 [concept_obligation]을 지게 됩니다."
  },
  "te_px_offer_action_proposal_notification_name": {
   "en": "Arms Offered",

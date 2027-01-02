@@ -337,7 +337,7 @@ Orbit gathers your satellites, strikes on them and debris:
 | Extra Launches | Your order for replacements, with buttons to change it and one to halt or resume your strikes. |
 | Anti-Satellite Strikes So Far | The strikes since the game began. Hover it for who struck whom last, and when. |
 | Anti-Satellite Moratorium | Not Adopted, Bound or Not Bound (see [The anti-satellite moratorium](10-united-nations.md#the-anti-satellite-moratorium)). |
-| Our Anti-Satellite Strike | Ready once you have Guided Missiles and a Space Program. Hover it for what is missing, or for the countries at war with you that have satellites, and how strong their networks are. |
+| Our Anti-Satellite Strike | Ready once you have Guided Missiles and a Space Program, your own or your space agency's. Hover it for what is missing, or for the countries at war with you that have satellites, and how strong their networks are. |
 
 Another country's National Info shows its Space Race tab too, less its
 approach, setback risk, Mission Control, Rivals and strike row. Its progress
@@ -1475,7 +1475,9 @@ Marineris Colony. The colony moves when the treaty comes into force and stays
 moved when the treaty ends, with its specialization and its discoveries. The
 article costs no influence, and a treaty can carry it once for each colony, in
 either direction, so two countries can swap colonies, or sell one for a Money
-Transfer. It can also be demanded as a war goal, for 5 maneuvers and 10 infamy.
+Transfer. A receiver that breaks the treaty inside its binding period pays 25 to
+50 infamy and up to 100 relations. The article can also be demanded as a war
+goal, for 5 maneuvers and 10 infamy.
 
 AI powers in the race ask for colonies; an AI that holds a colony with no space
 program of its own offers it. Any AI accepts a cession when the rest of the
@@ -2479,8 +2481,8 @@ surplus covers the method's Launch Capacity.
 
 ### The Satellite Network
 
-A country with a Space Program has a Satellite Network, with a strength from 0 to
-100. Technology sets its ceiling:
+A country with a Space Program, its own or its space agency's, has a Satellite
+Network, with a strength from 0 to 100. Technology sets its ceiling:
 
 | Technology | Era | Ceiling |
 |---|---|---|

@@ -727,7 +727,8 @@ cooldown.
 
 You start with the dial delegated: the central bank sets the target every month
 from its mandate. Take Control and Delegate switch between you and the bank,
-free of charge.
+free of charge. Command Economy has no dial; when you leave it, the rate goes back
+to whoever held it before.
 
 | Mandate | What the bank does |
 |---|---|
@@ -837,6 +838,10 @@ Tight against what your economy can bear. The loose bands add momentum and
 bubble pressure every month, and the tight bands drain them. What the economy
 can bear is hidden even from your bank, and the band is the bank's estimate, so
 stepping the dial will not find the exact turning point.
+
+An old population lowers the rate your economy can bear, so the same rate is
+tighter in an old country than in a young one. The effect starts once a tenth of
+your people are 65 or over and reaches its full 2 points at about 27%.
 
 The push is capped unevenly. On the loose side it tops out at about +0.25
 momentum and +1.5 bubble pressure a month, so loosening much further adds
@@ -1097,8 +1102,8 @@ Each side signs for its own reasons:
 | Article | Why the weaker side takes it | Why the stronger side agrees |
 |---|---|---|
 | Currency Peg | A small economy that trades mostly inside a bigger country's market, or a fiat currency whose bank commands little trust (a rate set by hand, State-Owned Banking, inflation running high). It borrows more cheaply and takes on the anchor's credibility, but gives up its dial and money printing, and suffers when its inflation outruns the anchor's. | A great or major power, or a market leader, drawing trading partners into its monetary orbit at no risk to itself: up to +10% prestige, by the share of world GDP pegged to it (half at 10%), better relations, and cheaper borrowing as more of the world's GDP pegs to it, in credit standing or, once its standing is at the floor, in risk premium. A bloc leader also gains 200 leverage generation over the pegger. It pays the article's upkeep. |
-| Swap Line | A country with high borrowing costs, a shaky gold peg or a habit of financial crises: −1 point of risk premium at once, +2 Peg Confidence a month, and credit in a crisis, repaid afterwards, up to the line's size: 0.5% to 5% of its GDP, set in the draft (2% unless changed). | A larger economy backing a partner cheaply: +1% prestige and better relations, and as a bloc leader 150 leverage generation over the partner, for extra risk premium in proportion to the partner's size (a sliver when a great power backs a minor) and to the line's size against 2%, and loans in a crisis. It pays the upkeep. |
-| Lender of Last Resort | A heavily indebted country: its debt-load premium halves, imported panics start shallower, and a default brings a payout unless the guarantor refuses. Each payout makes the guarantee worth less. | A rich power sure of its ward: +2% prestige and better relations, and as a bloc leader 300 leverage generation over the ward, for extra risk premium in proportion to the ward's size. On a default it pays 5% to 15% of the ward's GDP, or refuses at a cost in infamy, prestige, relations and its own borrowing costs. A cover of 25% to 100%, set in the draft, scales the ward's relief, the extra risk premium and the payment alike. |
+| Swap Line | A country with high borrowing costs, a shaky gold peg or a habit of financial crises: −1 point of risk premium at once, +2 Peg Confidence a month, and credit in a crisis, repaid afterwards, up to the line's size: 0.5% to 5% of its GDP, set in the draft (2% unless changed). | A larger economy backing a partner cheaply: prestige by the partner's share of world GDP, up to +15% from all its lines and guarantees together (a line counts half), better relations, and as a bloc leader 150 leverage generation over the partner, for extra risk premium in proportion to the partner's size (a sliver when a great power backs a minor) and to the line's size against 2%, and loans in a crisis. It pays the upkeep. |
+| Lender of Last Resort | A heavily indebted country: its debt-load premium halves, imported panics start shallower, and a default brings a payout unless the guarantor refuses. Each payout makes the guarantee worth less. | A rich power sure of its ward: prestige by the ward's share of world GDP (about +2% for a ward with 1.5% of it), better relations, and as a bloc leader 300 leverage generation over the ward, for extra risk premium in proportion to the ward's size. On a default it pays 5% to 15% of the ward's GDP, or refuses at a cost in infamy, prestige, relations and its own borrowing costs. A cover of 25% to 100%, set in the draft, scales the ward's relief, the extra risk premium and the payment alike. |
 | Imposed Currency Peg | Nothing it would choose: it is forced on a country in default. | A major power or better that wants a defaulted country's money tied to its own for good; a bloc leader also gains 400 leverage generation over it. |
 | Debt Receivership | A defaulted country that needs cheaper credit more than it needs legitimacy, though it is usually forced. | A larger financial power facing a defaulted country: it collects the agreed share of the debtor's GDP each month until the debtor recovers, and takes on a little of its risk. A heavier payment slows the debtor's recovery and costs more infamy as a war goal. A bloc leader also gains 500 leverage generation over the debtor. |
 

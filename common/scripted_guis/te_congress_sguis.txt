@@ -1,0 +1,329 @@
+﻿# ============================================================================
+# THE BERLIN CONFERENCE'S WINDOW: buttons (docs/systems/mod_systems/congresses.md)
+# ============================================================================
+# scope = the player's country, scope:te_bc_m the matter of the row. Each is the same rule
+# an AI plays by, and each works everything out again (te_bc_settle).
+# te_bc_click is the click-only marker: a hovered tooltip walks the effect and writes
+# nothing, so without it te_bc_settle would read what it has just failed to set.
+
+# Stake an open region, or take the claim back.
+te_bc_stake_sgui = {
+	scope = country
+	saved_scopes = { te_bc_m }
+
+	is_shown = {
+		te_bc_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_bc_can_stake = yes
+	}
+
+	effect = {
+		set_variable = te_bc_click
+		if = {
+			limit = {
+				has_variable = te_bc_click
+				exists = scope:te_bc_m
+			}
+			te_bc_toggle = { LIST = bids }
+			te_bc_settle = yes
+		}
+		remove_variable = te_bc_click
+	}
+}
+
+# Keep our outpost in a region that goes to another.
+te_bc_keep_sgui = {
+	scope = country
+	saved_scopes = { te_bc_m }
+
+	is_shown = {
+		te_bc_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_bc_can_keep = yes
+	}
+
+	effect = {
+		set_variable = te_bc_click
+		if = {
+			limit = {
+				has_variable = te_bc_click
+				exists = scope:te_bc_m
+			}
+			te_bc_toggle = { LIST = keep }
+			te_bc_settle = yes
+		}
+		remove_variable = te_bc_click
+	}
+}
+
+# Press our side of a dispute.
+te_bc_press_sgui = {
+	scope = country
+	saved_scopes = { te_bc_m }
+
+	is_shown = {
+		te_bc_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_bc_can_press = yes
+	}
+
+	effect = {
+		set_variable = te_bc_click
+		if = {
+			limit = {
+				has_variable = te_bc_click
+				exists = scope:te_bc_m
+			}
+			te_bc_toggle = { LIST = press }
+			te_bc_settle = yes
+		}
+		remove_variable = te_bc_click
+	}
+}
+
+# Object to another power's stake. It can't be taken back.
+te_bc_object_sgui = {
+	scope = country
+	saved_scopes = { te_bc_m }
+
+	is_shown = {
+		te_bc_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_bc_can_object = yes
+	}
+
+	effect = {
+		set_variable = te_bc_click
+		if = {
+			limit = {
+				has_variable = te_bc_click
+				exists = scope:te_bc_m
+			}
+			te_bc_object = yes
+			te_bc_settle = yes
+		}
+		remove_variable = te_bc_click
+	}
+}
+
+# Show a region in the right-hand column.
+te_bc_select_sgui = {
+	scope = country
+	saved_scopes = { te_bc_m }
+
+	is_shown = {
+		te_bc_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		exists = scope:te_bc_m
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:te_bc_m }
+			te_bc_select = yes
+		}
+	}
+}
+
+# Our ruling as host: for the stronger side.
+te_bc_rule_1_sgui = {
+	scope = country
+	saved_scopes = { te_bc_m }
+
+	is_shown = {
+		te_bc_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_bc_can_rule = yes
+	}
+
+	effect = {
+		set_variable = te_bc_click
+		if = {
+			limit = {
+				has_variable = te_bc_click
+				exists = scope:te_bc_m
+			}
+			scope:te_bc_m = { set_variable = { name = te_cong_ruling value = 1 } }
+			te_bc_settle = yes
+		}
+		remove_variable = te_bc_click
+	}
+}
+
+# Our ruling as host: for the other side.
+te_bc_rule_2_sgui = {
+	scope = country
+	saved_scopes = { te_bc_m }
+
+	is_shown = {
+		te_bc_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_bc_can_rule = yes
+		custom_tooltip = {
+			text = te_bc_rule_open_tt
+			scope:te_bc_m = { NOT = { has_variable = te_cong_objector } }
+		}
+	}
+
+	effect = {
+		set_variable = te_bc_click
+		if = {
+			limit = {
+				has_variable = te_bc_click
+				exists = scope:te_bc_m
+			}
+			scope:te_bc_m = { set_variable = { name = te_cong_ruling value = 2 } }
+			te_bc_settle = yes
+		}
+		remove_variable = te_bc_click
+	}
+}
+
+# Our ruling as host: for the neutral.
+te_bc_rule_3_sgui = {
+	scope = country
+	saved_scopes = { te_bc_m }
+
+	is_shown = {
+		te_bc_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_bc_can_rule = yes
+		custom_tooltip = {
+			text = te_bc_rule_has_neutral_tt
+			scope:te_bc_m = { has_variable = te_cong_neutral }
+		}
+	}
+
+	effect = {
+		set_variable = te_bc_click
+		if = {
+			limit = {
+				has_variable = te_bc_click
+				exists = scope:te_bc_m
+			}
+			scope:te_bc_m = { set_variable = { name = te_cong_ruling value = 3 } }
+			te_bc_settle = yes
+		}
+		remove_variable = te_bc_click
+	}
+}
+
+# Our ruling as host: leave it as it is.
+te_bc_rule_4_sgui = {
+	scope = country
+	saved_scopes = { te_bc_m }
+
+	is_shown = {
+		te_bc_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_bc_can_rule = yes
+		custom_tooltip = {
+			text = te_bc_rule_open_tt
+			scope:te_bc_m = { NOT = { has_variable = te_cong_objector } }
+		}
+	}
+
+	effect = {
+		set_variable = te_bc_click
+		if = {
+			limit = {
+				has_variable = te_bc_click
+				exists = scope:te_bc_m
+			}
+			scope:te_bc_m = { set_variable = { name = te_cong_ruling value = 4 } }
+			te_bc_settle = yes
+		}
+		remove_variable = te_bc_click
+	}
+}
+
+# Our answer at the signing: op 0 sign, 1 walk out.
+te_bc_answer_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		te_bc_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = te_bc_at_table_tt
+			global_var:te_cong_phase ?= 2
+			te_cong_seated = yes
+		}
+		custom_tooltip = {
+			text = te_bc_host_signs_tt
+			NOT = { this = global_var:te_cong_host }
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:op }
+			if = {
+				limit = { scope:op = 1 }
+				te_bc_answer = { WALK = yes }
+			}
+			else = { te_bc_answer = { WALK = no } }
+		}
+	}
+}

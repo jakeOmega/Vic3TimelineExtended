@@ -73,18 +73,18 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_northeast_asia
 			name = te_modern_start_armed_forces
-			combat_unit = { type = unit_type:combat_unit_type_guided_artillery_projectiles state_region = s:STATE_PYONGYANG count = 9 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_PYONGYANG count = 6 }
 			combat_unit = { type = unit_type:combat_unit_type_jet_powered_fighters state_region = s:STATE_PYONGYANG count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_PYONGYANG count = 6 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PYONGYANG count = 135 }
-			combat_unit = { type = unit_type:combat_unit_type_guided_artillery_projectiles state_region = s:STATE_SARIWON count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_PYONGYANG count = 9 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_PYONGYANG count = 135 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_SARIWON count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_jet_powered_fighters state_region = s:STATE_SARIWON count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_SARIWON count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SARIWON count = 68 }
-			combat_unit = { type = unit_type:combat_unit_type_guided_artillery_projectiles state_region = s:STATE_SEOUL count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_SARIWON count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_SARIWON count = 68 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_SEOUL count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_jet_powered_fighters state_region = s:STATE_SEOUL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_main_battle_tank state_region = s:STATE_SEOUL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SEOUL count = 27 }
+			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_SEOUL count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_SEOUL count = 27 }
 			save_scope_as = te_modern_start_NKO_1
 		}
 		create_character = { template = te_modern_start_NKO_yong_gil_ri save_scope_as = te_modern_start_NKO_1_commander }
@@ -211,7 +211,7 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_URGA count = 2 }
 			save_scope_as = te_modern_start_MGL_9
 		}
-		create_character = { template = te_modern_start_MGL_sunreviin_ganbyamba save_scope_as = te_modern_start_MGL_9_commander }
+		create_character = { template = te_modern_start_MGL_ganbyamba_sunreviin save_scope_as = te_modern_start_MGL_9_commander }
 		scope:te_modern_start_MGL_9_commander = { transfer_to_formation = scope:te_modern_start_MGL_9 }
 	}
 	c:CHI ?= {

@@ -1713,11 +1713,11 @@ te_tax_obl_inst_1 = {
 	random_valid = no
 	text = {
 		trigger = { te_tax_view_o1_arg = 1 }
-		localization_key = institution_schools
+		localization_key = te_tax_obl_inst_name_1
 	}
 	text = {
 		trigger = { te_tax_view_o1_arg = 2 }
-		localization_key = institution_health_system
+		localization_key = te_tax_obl_inst_name_2
 	}
 	text = {
 		trigger = { te_tax_view_o1_arg = 3 }
@@ -1857,11 +1857,11 @@ te_tax_obl_inst_2 = {
 	random_valid = no
 	text = {
 		trigger = { te_tax_view_o2_arg = 1 }
-		localization_key = institution_schools
+		localization_key = te_tax_obl_inst_name_1
 	}
 	text = {
 		trigger = { te_tax_view_o2_arg = 2 }
-		localization_key = institution_health_system
+		localization_key = te_tax_obl_inst_name_2
 	}
 	text = {
 		trigger = { te_tax_view_o2_arg = 3 }
@@ -2001,11 +2001,11 @@ te_tax_obl_inst_3 = {
 	random_valid = no
 	text = {
 		trigger = { te_tax_view_o3_arg = 1 }
-		localization_key = institution_schools
+		localization_key = te_tax_obl_inst_name_1
 	}
 	text = {
 		trigger = { te_tax_view_o3_arg = 2 }
-		localization_key = institution_health_system
+		localization_key = te_tax_obl_inst_name_2
 	}
 	text = {
 		trigger = { te_tax_view_o3_arg = 3 }
@@ -2145,11 +2145,11 @@ te_tax_obl_inst_4 = {
 	random_valid = no
 	text = {
 		trigger = { te_tax_view_o4_arg = 1 }
-		localization_key = institution_schools
+		localization_key = te_tax_obl_inst_name_1
 	}
 	text = {
 		trigger = { te_tax_view_o4_arg = 2 }
-		localization_key = institution_health_system
+		localization_key = te_tax_obl_inst_name_2
 	}
 	text = {
 		trigger = { te_tax_view_o4_arg = 3 }

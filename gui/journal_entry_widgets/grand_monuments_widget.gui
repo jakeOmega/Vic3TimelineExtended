@@ -187,7 +187,8 @@ types grand_monuments_widget_types
 	### gives the full modifier name, the grandeur behind it and where the next
 	### step completes. 4 + 240 + 8 + 130 + 8 + 86 + 4 = 480: the label column
 	### holds 25 characters of the row size, 17 (play-test round 3; the budget
-	### is test_grand_monuments_layout.LabelBudgetTest).
+	### is test_grand_monuments_layout.LabelBudgetTest). A unique dedication's
+	### label is two lines, its name and what it raises.
 	type gm_step_row = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
@@ -201,7 +202,7 @@ types grand_monuments_widget_types
 			parentanchor = vcenter
 			align = left|nobaseline
 			using = gm_fontsize_row
-			elide = right
+			multiline = yes
 			block "row_label" {}
 		}
 		default_progressbar_horizontal = {
@@ -1542,7 +1543,8 @@ types grand_monuments_widget_types
 	### A monument's status over its picture: a badge at the picture's
 	### top-left corner, the status word beneath the picture. The instance sets
 	### the texture, the `visible` (one status code each) and a tooltip that
-	### reads nothing (gotcha #24); the state card widens it to its picture.
+	### reads nothing (gotcha #24); the state card widens it to its picture. A
+	### monument beside another (gm_mon_row_site) has no State: it gives its word.
 	### 108 wide, a little more than the 96 picture centred over it, so the
 	### longest word, "Undedicated", fits at the overview's size.
 	type gm_row_status = widget {
@@ -1563,7 +1565,9 @@ types grand_monuments_widget_types
 			elide = right
 			align = hcenter|nobaseline
 			using = gm_fontsize_overview
-			text = "gm_row_status"
+			block "status_word" {
+				text = "gm_row_status"
+			}
 		}
 	}
 
@@ -1726,8 +1730,9 @@ types grand_monuments_widget_types
 	}
 
 	### One of the four monument policies (v2 §5), in National Effects. Two to a
-	### row (2 x 230 + 8 + 4 margins = 480). The current policy's button is
-	### disabled: its scripted GUI is invalid for the policy already in force.
+	### row (2 x 230 + 8 + 4 margins = 480). The policy in force hides its
+	### button and shows gm_policy_mark in its place. Raise It and Let It Pass
+	### use the type too, with no mark.
 	type gm_policy_button = button {
 		using = default_button_action
 		size = { 230 28 }
@@ -1747,6 +1752,35 @@ types grand_monuments_widget_types
 			max_width = 220
 			elide = right
 			using = gm_fontsize_row
+			block "policy_text" {}
+		}
+	}
+
+	### The policy in force, drawn pressed under the selection frame, as
+	### te_pa_current_mark (te_pa_widgets.gui): its real button would be
+	### disabled, which grays everything in it. No click. The instance gives the
+	### real button's datacontext and hover, and a visible that tests
+	### gm_disp_policy_code, on whose opposite the real button shows.
+	type gm_policy_mark = button {
+		using = default_button_action
+		size = { 230 28 }
+		margin_top = 2
+		down = yes
+
+		block "policy_context" {}
+		block "policy_tooltip" {}
+
+		icon = {
+			using = highlighted_square_selection
+		}
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			max_width = 220
+			elide = right
+			using = gm_fontsize_row
+			default_format = "#v"
 			block "policy_text" {}
 		}
 	}
@@ -1785,10 +1819,12 @@ types grand_monuments_widget_types
 			}
 			gm_row_line = {
 				visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('gm_state_disp_site_building'), '(CFixedPoint)1' )]"
+				tooltip = "gm_site_row_building_tt"
 				text = "gm_site_row_building"
 			}
 			gm_row_line = {
 				visible = "[EqualTo_CFixedPoint( State.MakeScope.ScriptValue('gm_state_disp_site_building'), '(CFixedPoint)0' )]"
+				tooltip = "gm_site_row_ready_tt"
 				text = "gm_site_row_ready"
 			}
 		}
@@ -2393,6 +2429,7 @@ types grand_monuments_widget_types
 				# being built, so the bar's standstill reads right (usability §4).
 				gm_text = {
 					visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_com_building'), '(CFixedPoint)1' )]"
+					tooltip = "gm_je_com_building_tt"
 					text = "gm_je_com_building"
 				}
 				gm_text = {
@@ -2422,6 +2459,49 @@ types grand_monuments_widget_types
 							blockoverride "policy_context" { datacontext = "[GetScriptedGui('gm_com_let_pass_sgui')]" }
 							blockoverride "policy_tooltip" { tooltip = "gm_button_com_let_pass_tooltip" }
 							blockoverride "policy_text" { text = "gm_button_com_let_pass" }
+						}
+					}
+
+					# The two standing choices, vanilla's checkbox as on the Seabed
+					# tab (te_seabed_widgets.gui). Each hover is what the click does.
+					widget = {
+						size = { 480 30 }
+
+						button_checkbox_label = {
+							parentanchor = center
+							datacontext = "[GetScriptedGui('gm_com_auto_dedicate_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+
+							blockoverride "checkbox" {
+								checked = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_com_auto_dedicate'), '(CFixedPoint)0' )]"
+							}
+							blockoverride "text" {
+								text = "gm_je_com_auto_dedicate"
+								max_width = 440
+								using = gm_fontsize_row
+							}
+						}
+					}
+					widget = {
+						size = { 480 30 }
+
+						button_checkbox_label = {
+							parentanchor = center
+							datacontext = "[GetScriptedGui('gm_com_auto_build_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End )]"
+
+							blockoverride "checkbox" {
+								checked = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_com_auto_build'), '(CFixedPoint)0' )]"
+							}
+							blockoverride "text" {
+								text = "gm_je_com_auto_build"
+								max_width = 440
+								using = gm_fontsize_row
+							}
 						}
 					}
 				}
@@ -2482,15 +2562,30 @@ types grand_monuments_widget_types
 				}
 				flowcontainer = {
 					direction = horizontal
+					ignoreinvisible = yes
 					spacing = 8
 					parentanchor = hcenter
 
 					gm_policy_button = {
+						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_policy_code'), '(CFixedPoint)2' )]"
+						blockoverride "policy_context" { datacontext = "[GetScriptedGui('gm_policy_open_sgui')]" }
+						blockoverride "policy_tooltip" { tooltip = "gm_button_policy_open_tooltip" }
+						blockoverride "policy_text" { text = "gm_button_policy_open" }
+					}
+					gm_policy_mark = {
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_policy_code'), '(CFixedPoint)2' )]"
 						blockoverride "policy_context" { datacontext = "[GetScriptedGui('gm_policy_open_sgui')]" }
 						blockoverride "policy_tooltip" { tooltip = "gm_button_policy_open_tooltip" }
 						blockoverride "policy_text" { text = "gm_button_policy_open" }
 					}
 					gm_policy_button = {
+						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_policy_code'), '(CFixedPoint)3' )]"
+						blockoverride "policy_context" { datacontext = "[GetScriptedGui('gm_policy_ceremonial_sgui')]" }
+						blockoverride "policy_tooltip" { tooltip = "gm_button_policy_ceremonial_tooltip" }
+						blockoverride "policy_text" { text = "gm_button_policy_ceremonial" }
+					}
+					gm_policy_mark = {
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_policy_code'), '(CFixedPoint)3' )]"
 						blockoverride "policy_context" { datacontext = "[GetScriptedGui('gm_policy_ceremonial_sgui')]" }
 						blockoverride "policy_tooltip" { tooltip = "gm_button_policy_ceremonial_tooltip" }
 						blockoverride "policy_text" { text = "gm_button_policy_ceremonial" }
@@ -2498,15 +2593,30 @@ types grand_monuments_widget_types
 				}
 				flowcontainer = {
 					direction = horizontal
+					ignoreinvisible = yes
 					spacing = 8
 					parentanchor = hcenter
 
 					gm_policy_button = {
+						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_policy_code'), '(CFixedPoint)1' )]"
+						blockoverride "policy_context" { datacontext = "[GetScriptedGui('gm_policy_culture_sgui')]" }
+						blockoverride "policy_tooltip" { tooltip = "gm_button_policy_culture_tooltip" }
+						blockoverride "policy_text" { text = "gm_button_policy_culture" }
+					}
+					gm_policy_mark = {
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_policy_code'), '(CFixedPoint)1' )]"
 						blockoverride "policy_context" { datacontext = "[GetScriptedGui('gm_policy_culture_sgui')]" }
 						blockoverride "policy_tooltip" { tooltip = "gm_button_policy_culture_tooltip" }
 						blockoverride "policy_text" { text = "gm_button_policy_culture" }
 					}
 					gm_policy_button = {
+						visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_policy_code'), '(CFixedPoint)4' )]"
+						blockoverride "policy_context" { datacontext = "[GetScriptedGui('gm_policy_education_sgui')]" }
+						blockoverride "policy_tooltip" { tooltip = "gm_button_policy_education_tooltip" }
+						blockoverride "policy_text" { text = "gm_button_policy_education" }
+					}
+					gm_policy_mark = {
+						visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_policy_code'), '(CFixedPoint)4' )]"
 						blockoverride "policy_context" { datacontext = "[GetScriptedGui('gm_policy_education_sgui')]" }
 						blockoverride "policy_tooltip" { tooltip = "gm_button_policy_education_tooltip" }
 						blockoverride "policy_text" { text = "gm_button_policy_education" }
@@ -2674,6 +2784,12 @@ types grand_monuments_widget_types
 
 			# ---- Unique dedications (signatures spec §8): one row per signature in force,
 			# after the dedications' and before approval; a one-off's flourish its own ----
+			gm_subheader = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_sig_any'), '(CFixedPoint)1' )]"
+				blockoverride "subheader_text" {
+					text = "gm_je_sub_signatures"
+				}
+			}
 			gm_step_row = {
 				visible = "[NotEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_display_sig_antiquity'), '(CFixedPoint)0' )]"
 				tooltip = "gm_je_tt_sig_antiquity"
@@ -3262,7 +3378,7 @@ types grand_monuments_widget_types
 						datacontext = "[Scope.GetScriptContainer]"
 						visible = "[EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_status_code'), '(CFixedPoint)4' )]"
 						blockoverride "mon_where" {
-							gm_tr_line = {
+							gm_row_line = {
 								text = "gm_mon_row_where"
 							}
 						}
@@ -3406,7 +3522,7 @@ types grand_monuments_widget_types
 				datacontext = "[Scope.GetScriptContainer]"
 				visible = "[NotEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_status_code'), '(CFixedPoint)4' )]"
 				blockoverride "mon_where" {
-					gm_tr_line = {
+					gm_row_line = {
 						text = "gm_mon_row_where"
 					}
 				}
@@ -3481,9 +3597,11 @@ types grand_monuments_widget_types
 
 			gm_text = {
 				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_display_count'), '(CFixedPoint)0' )]"
+				tooltip = "gm_je_monuments_none_tt"
 				text = "gm_je_monuments_none"
 			}
-			# Every monument we have is contested, in Awaiting a Decision above.
+			# Every monument we have is contested, in Awaiting a Decision (above, or to
+			# the left in full screen).
 			gm_text = {
 				visible = "[And( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('gm_display_count'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gm_disp_count_listed_rest'), '(CFixedPoint)0' ) )]"
 				text = "gm_je_monuments_all_awaiting"

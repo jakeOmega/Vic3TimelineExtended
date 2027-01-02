@@ -5,7 +5,9 @@
 
 # The organization is a league for a cause (purpose 6): only countries that have the law may sit, and it works to spread it.
 # Its cause is te_io_lg: 1 the old order, 2 the republic, 3 a godly state (of the faith te_io_lg_f), 4 separation of faith
-# and state. 1 and 2 are rivals, and so are 3 and 4. Scope: organization.
+# and state, 5 peace, which goes by conduct and not by a law (te_io_peace_triggers.txt), 6 socialism, 7 free enterprise, which
+# goes by a score of laws (te_io_fe_points), 8 abolition, 9 the vote, 10 free trade. 1 and 2 are rivals, and so are 3 and 4, and 6 and 7.
+# Scope: organization.
 te_io_is_league = { te_io_does = { K = 6 } }
 
 # ---- the causes --------------------------------------------------------------
@@ -32,6 +34,28 @@ te_io_lg_holds_4 = {
 		has_law_or_variant = law_type:law_total_separation
 	}
 }
+te_io_lg_holds_6 = {
+	OR = {
+		has_law_or_variant = law_type:law_council_republic
+		has_law_or_variant = law_type:law_command_economy
+		has_law_or_variant = law_type:law_cooperative_ownership
+	}
+}
+# Points for free enterprise (te_io_fe_points): Interventionism can do where the other laws are free enough.
+te_io_lg_holds_7 = { te_io_fe_points >= te_io_fe_need }
+te_io_lg_holds_8 = { has_law_or_variant = law_type:law_slavery_banned }
+# Everyone votes: the men and the women.
+te_io_lg_holds_9 = {
+	OR = {
+		has_law_or_variant = law_type:law_universal_suffrage
+		has_law_or_variant = law_type:law_liquid_democracy
+	}
+	OR = {
+		has_law_or_variant = law_type:law_womens_suffrage
+		has_law_or_variant = law_type:law_protected_class
+	}
+}
+te_io_lg_holds_10 = { has_law_or_variant = law_type:law_free_trade }
 # Its state religion is that of scope:te_io_o, where the league is for one faith. Scope: country.
 te_io_lg_kin = {
 	trigger_if = {
@@ -59,6 +83,30 @@ te_io_lg_holds = {
 			scope:te_io_o = { var:te_io_lg ?= 4 }
 			te_io_lg_holds_4 = yes
 		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 5 }
+			te_io_lg_holds_5 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 6 }
+			te_io_lg_holds_6 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 7 }
+			te_io_lg_holds_7 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 8 }
+			te_io_lg_holds_8 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 9 }
+			te_io_lg_holds_9 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 10 }
+			te_io_lg_holds_10 = yes
+		}
 	}
 }
 # It has the law of the rival cause. Scope: country, with scope:te_io_o.
@@ -80,7 +128,21 @@ te_io_lg_holds_rival = {
 			scope:te_io_o = { var:te_io_lg ?= 4 }
 			te_io_lg_holds_3 = yes
 		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 6 }
+			te_io_lg_holds_7 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 7 }
+			te_io_lg_holds_6 = yes
+		}
 	}
+}
+# Its cause has no rival, only laws that stand against it: abolition, the vote, free trade. Scope: organization.
+te_io_lg_no_rival = {
+	te_io_is_league = yes
+	has_variable = te_io_lg
+	var:te_io_lg >= 8
 }
 # A country the league could campaign in: one that lacks the law and is of some size. A league for one faith speaks to
 # the countries of that faith alone. Scope: country, with scope:te_io_o.
@@ -90,8 +152,13 @@ te_io_lg_target = {
 	is_revolutionary = no
 	is_secessionist = no
 	country_rank >= rank_value:unrecognized_regional_power
-	te_io_lg_holds = no
 	te_io_lg_kin = yes
+	# A league for peace: one fighting a war it opened, or one with nuclear warheads, however peaceful.
+	trigger_if = {
+		limit = { scope:te_io_o = { var:te_io_lg ?= 5 } }
+		te_io_pm_cause = yes
+	}
+	trigger_else = { te_io_lg_holds = no }
 }
 
 # ---- what a government thinks of it --------------------------------------------
@@ -268,6 +335,175 @@ te_io_lg_disliked_4 = {
 		}
 	}
 }
+te_io_lg_liked_6 = {
+	OR = {
+		AND = {
+			has_law_or_variant = law_type:law_council_republic
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_council_republic
+					value > neutral
+				}
+			}
+		}
+		AND = {
+			has_law_or_variant = law_type:law_command_economy
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_command_economy
+					value > neutral
+				}
+			}
+		}
+		AND = {
+			has_law_or_variant = law_type:law_cooperative_ownership
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_cooperative_ownership
+					value > neutral
+				}
+			}
+		}
+	}
+}
+te_io_lg_disliked_6 = {
+	OR = {
+		AND = {
+			has_law_or_variant = law_type:law_council_republic
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_council_republic
+					value < neutral
+				}
+			}
+		}
+		AND = {
+			has_law_or_variant = law_type:law_command_economy
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_command_economy
+					value < neutral
+				}
+			}
+		}
+		AND = {
+			has_law_or_variant = law_type:law_cooperative_ownership
+			any_interest_group = {
+				is_in_government = yes
+				law_stance = {
+					law = law_type:law_cooperative_ownership
+					value < neutral
+				}
+			}
+		}
+	}
+}
+# Free enterprise is many laws, so a group is asked about the two that stand for it and its rival, whichever the country has.
+te_io_lg_liked_7 = {
+	any_interest_group = {
+		is_in_government = yes
+		law_stance = {
+			law = law_type:law_laissez_faire
+			value > neutral
+		}
+	}
+}
+te_io_lg_disliked_7 = {
+	any_interest_group = {
+		is_in_government = yes
+		law_stance = {
+			law = law_type:law_command_economy
+			value > neutral
+		}
+	}
+}
+# The foes of slavery in the base game dislike the slave trade and think nothing of its ban.
+te_io_lg_liked_8 = {
+	OR = {
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_slavery_banned
+				value > neutral
+			}
+		}
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_slave_trade
+				value < neutral
+			}
+		}
+	}
+}
+te_io_lg_disliked_8 = {
+	any_interest_group = {
+		is_in_government = yes
+		law_stance = {
+			law = law_type:law_slavery_banned
+			value < neutral
+		}
+	}
+}
+te_io_lg_liked_9 = {
+	OR = {
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_universal_suffrage
+				value > neutral
+			}
+		}
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_womens_suffrage
+				value > neutral
+			}
+		}
+	}
+}
+te_io_lg_disliked_9 = {
+	OR = {
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_universal_suffrage
+				value < neutral
+			}
+		}
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_womens_suffrage
+				value < neutral
+			}
+		}
+	}
+}
+te_io_lg_liked_10 = {
+	any_interest_group = {
+		is_in_government = yes
+		law_stance = {
+			law = law_type:law_free_trade
+			value > neutral
+		}
+	}
+}
+te_io_lg_disliked_10 = {
+	any_interest_group = {
+		is_in_government = yes
+		law_stance = {
+			law = law_type:law_free_trade
+			value < neutral
+		}
+	}
+}
 # Scope: country, with scope:te_io_o.
 te_io_lg_liked = {
 	OR = {
@@ -286,6 +522,30 @@ te_io_lg_liked = {
 		AND = {
 			scope:te_io_o = { var:te_io_lg ?= 4 }
 			te_io_lg_liked_4 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 5 }
+			te_io_lg_liked_5 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 6 }
+			te_io_lg_liked_6 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 7 }
+			te_io_lg_liked_7 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 8 }
+			te_io_lg_liked_8 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 9 }
+			te_io_lg_liked_9 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 10 }
+			te_io_lg_liked_10 = yes
 		}
 	}
 }
@@ -308,11 +568,36 @@ te_io_lg_disliked = {
 			scope:te_io_o = { var:te_io_lg ?= 4 }
 			te_io_lg_disliked_4 = yes
 		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 5 }
+			te_io_lg_disliked_5 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 6 }
+			te_io_lg_disliked_6 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 7 }
+			te_io_lg_disliked_7 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 8 }
+			te_io_lg_disliked_8 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 9 }
+			te_io_lg_disliked_9 = yes
+		}
+		AND = {
+			scope:te_io_o = { var:te_io_lg ?= 10 }
+			te_io_lg_disliked_10 = yes
+		}
 	}
 }
 
 # ---- founding one ------------------------------------------------------------
-# The technology the cause picked (te_io_lg_k) takes: none for the two that are older than the game. Scope: country.
+# The technology the cause picked (te_io_lg_k) takes: none for those that are older than the game, and none for the vote,
+# whose two laws take theirs. Scope: country.
 te_io_lg_tech = {
 	trigger_if = {
 		limit = { var:te_io_lg_k ?= 2 }
@@ -321,6 +606,18 @@ te_io_lg_tech = {
 	trigger_else_if = {
 		limit = { var:te_io_lg_k ?= 4 }
 		has_technology_researched = rationalism
+	}
+	trigger_else_if = {
+		limit = { var:te_io_lg_k ?= 6 }
+		has_technology_researched = socialism
+	}
+	trigger_else_if = {
+		limit = { var:te_io_lg_k ?= 7 }
+		has_technology_researched = international_trade
+	}
+	trigger_else_if = {
+		limit = { var:te_io_lg_k ?= 10 }
+		has_technology_researched = international_trade
 	}
 }
 # The league is for the cause that scope:te_io_tl has picked, and where that is a godly state for its faith too.
@@ -373,6 +670,16 @@ te_io_lg_ai_open = {
 	te_io_lg_absent = { C = $C$ }
 	te_io_lg_liked_$C$ = yes
 }
+# Slavery is still about, and no league has ended it yet: without this, the AI would found a league against it in a world that
+# has none left. Scope: any.
+te_io_lg_slaves_left = {
+	NOT = { has_global_variable = te_io_lg_freed }
+	any_country = {
+		count >= 10
+		NOT = { is_country_type = decentralized }
+		te_io_lg_holds_8 = no
+	}
+}
 te_io_lg_ai_any = {
 	OR = {
 		te_io_lg_ai_open = { C = 1 }
@@ -384,6 +691,24 @@ te_io_lg_ai_any = {
 		AND = {
 			has_technology_researched = rationalism
 			te_io_lg_ai_open = { C = 4 }
+		}
+		te_io_lg_ai_open = { C = 5 }
+		AND = {
+			has_technology_researched = socialism
+			te_io_lg_ai_open = { C = 6 }
+		}
+		AND = {
+			has_technology_researched = international_trade
+			te_io_lg_ai_open = { C = 7 }
+		}
+		AND = {
+			te_io_lg_slaves_left = yes
+			te_io_lg_ai_open = { C = 8 }
+		}
+		te_io_lg_ai_open = { C = 9 }
+		AND = {
+			has_technology_researched = international_trade
+			te_io_lg_ai_open = { C = 10 }
 		}
 	}
 }
@@ -406,11 +731,12 @@ te_io_lg_other_faith = {
 	scope:te_io_o = { var:te_io_lg ?= 3 }
 	NOT = { var:te_io_lg_f ?= scope:te_io_o.var:te_io_lg_f }
 }
-# It began with its cause short of te_io_lg_close_from, so it can win it and close. One that began with most of the world
+# It began with its cause short of te_io_lg_from, so it can win it and close. One that began with most of the world
 # already guards what it has. Scope: organization.
 te_io_lg_can_win = {
+	te_io_is_peace = no
 	has_variable = te_io_lg_0
-	var:te_io_lg_0 <= te_io_lg_close_from
+	var:te_io_lg_0 <= te_io_lg_from
 }
 # Some league stands. Scope: any.
 te_io_lg_any = {
@@ -426,9 +752,25 @@ te_io_lg_any = {
 te_io_btn_cause = {
 	trigger_if = {
 		limit = { scope:te_io_o = { te_io_is_league = yes } }
-		custom_tooltip = {
-			text = te_io_need_cause
-			te_io_lg_holds = yes
+		trigger_if = {
+			limit = { scope:te_io_o = { te_io_is_peace = yes } }
+			custom_tooltip = {
+				text = te_io_need_peace
+				te_io_lg_holds = yes
+			}
+		}
+		trigger_else_if = {
+			limit = { scope:te_io_o = { var:te_io_lg ?= 7 } }
+			custom_tooltip = {
+				text = te_io_need_fe
+				te_io_lg_holds = yes
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = te_io_need_cause
+				te_io_lg_holds = yes
+			}
 		}
 	}
 }

@@ -1,0 +1,8 @@
+debug_log = "QA ran: sign_gre [TimeKeeper.GetCurrentDate.GetString]"
+# what accept_effect of the action writes, past the offer
+c:GRE = {
+	save_scope_as = qa_a
+	set_variable = { name = te_cfl_pending value = c:TUR days = 60 }
+	c:TUR = { set_variable = { name = te_cfl_pending value = scope:qa_a days = 60 } }
+	trigger_event = { id = te_cfl.89 days = 1 }
+}

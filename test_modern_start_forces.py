@@ -36,6 +36,11 @@ class ModernStartForcesTest(unittest.TestCase):
         checked = re.findall(r"c:(\w+) \?= \{ var:nuclear_weapon_stockpile = (\d+) ", self.script)
         self.assertEqual(WARHEADS, {tag: int(warheads) for tag, warheads in checked})
 
+    def test_an_army_has_no_newer_types_than_its_row_says(self):
+        row = next(r for r in self.rows if r["tag"] == "NKO" and r["kind"] == "army")
+        kinds = {unit.removeprefix("combat_unit_type_") for _, unit in self.tools["build_people"].battalions(row)}
+        self.assertEqual({"squad_infantry", "heavy_tank", "siege_artillery", "jet_powered_fighters"}, kinds)
+
     def test_missile_fields_stand_on_their_countrys_land(self):
         owners = self.tools["build_map"].ownership()
         total = dict.fromkeys(MISSILES, 0)
@@ -45,6 +50,8 @@ class ModernStartForcesTest(unittest.TestCase):
         self.assertEqual(MISSILES, total)
         checked = re.findall(r"c:(\w+) \?= \{ nd_mf_capacity = (\d+) \}", self.script)
         self.assertEqual(MISSILES, {tag: int(n) for tag, n in checked})
+        opening = re.findall(r"c:(\w+) \?= \{ set_variable = \{ name = nd_mf_cap value = (\d+) \} \}", self.script)
+        self.assertEqual(MISSILES, {tag: int(n) for tag, n in opening})
         self.assertEqual(len(self.fields), len({(tag, state) for tag, state, _ in self.fields}))
 
     def test_unfielded_warheads_are_the_rest(self):
@@ -68,6 +75,14 @@ class ModernStartForcesTest(unittest.TestCase):
         # The review never trims below what the cap lets it build.
         line = re.search(r"^nd_taboo_ai_reduce_line_value = \{\n(.*?)^\}", self.values, flags=re.M | re.S)[1]
         self.assertIn("min = nuclear_ai_stockpile_cap", line)
+
+    def test_the_works_the_modifier_and_the_checks_ask_the_nuclear_weapons_rule(self):
+        opening = self.script.split("te_modern_start_forces_opening = {")[1]
+        self.assertRegex(opening, r"limit = \{ has_game_rule = nuclear_weapons_enabled \}\n(\t\tte_modern_start_plutonium = .*\n){9}\t\}")
+        self.assertRegex(self.script, r"limit = \{ has_game_rule = nuclear_weapons_enabled \}\n\t*add_modifier = \{ name = nuclear_power \}")
+        for first in ("var:nuclear_weapon_stockpile = 123", "nd_mf_capacity = 10"):
+            self.assertRegex(self.script, r"limit = \{ NOT = \{ has_game_rule = nuclear_weapons_enabled \} \}\n.*\n\t\}\n"
+                                          r"\telse_if = \{\n\t\tlimit = \{\n\t\t\tc:USA \?= \{ " + first)
 
     def test_nobody_opens_with_a_warhead_s_plutonium(self):
         hydrogen = set(re.findall(r"c:(\w+) \?= \{ set_variable = \{ name = nd_hydrogen_fielded", self.script))
@@ -149,8 +164,12 @@ class ModernStartForcesTest(unittest.TestCase):
 
     def test_armies_at_war_start_at_the_front(self):
         self.assertEqual(AT_WAR, {row["tag"] for row in self.rows if row["front"]})
-        for path in ("common/history/military_deployments/te_modern_start_forces.txt", "events/te_modern_start_forces_events.txt"):
-            self.assertEqual(AT_WAR, set(re.findall(r"te_modern_start_to_front = \{ TAG = (\w+) \}", read(MOD / path))), path)
+        sent = {
+            path: set(re.findall(r"te_modern_start_to_front = \{ TAG = (\w+) HOW = (?:teleport|deploy)_to_front \}", read(MOD / path)))
+            for path in ("common/history/military_deployments/te_modern_start_forces.txt", "events/te_modern_start_forces_events.txt")
+        }
+        # Sudan's war has two fronts, and no front has a length while the history files run
+        self.assertEqual([{"RUS", "UKR"}, AT_WAR], list(sent.values()))
 
     def test_every_navy_opens_with_supply_ships_and_a_shipyard(self):
         tool = self.tools["build_supply_ships"]

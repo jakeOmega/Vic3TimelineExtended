@@ -51,7 +51,7 @@ ch_increase_program_funding_button = {
 			}
 			if = {
 				# not where the button below steps it down
-				limit = { has_variable = ch_total var:ch_total >= 2 var:ch_total < 5 }
+				limit = { has_variable = ch_total var:ch_total >= 2 var:ch_total < 10 }
 				add = 10
 			}
 		}

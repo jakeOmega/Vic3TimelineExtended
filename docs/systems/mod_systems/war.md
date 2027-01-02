@@ -110,7 +110,7 @@ Warfare) make a won battle take 25% more ground each (`unit_occupation_mult`).
 
 **Overwhelming odds.** Each month `te_mw_weigh_sides` compares the army power projection of a country's side in its wars with its
 enemies'. From five times the strength up to ten, home soil's war support fades to nothing for the weaker side, and a country with
-Precision-Guided Munitions on the stronger one gets `te_mw_breakthrough_modifier`, up to +300% occupation: at full odds one won battle takes a state. Every enemy counts, so a
+Precision-Guided Munitions on the stronger one gets `te_mw_breakthrough_modifier`, up to +300% occupation: at full odds one won battle takes a state. Every enemy counts, once however many wars we share, so a
 country with one weak enemy and one strong gets nothing. Once the enemy holds any of its land, the weaker side is routed: up to −10
 war support a week (`te_mw_rout_support`).
 
@@ -158,6 +158,34 @@ weeks reaches it in the eighth, where vanilla's take ten. An even war's attacker
 **What the player sees:** both shares above the unit groups in the army panel, from the live counts, red with vanilla's warning icon when short (`te_infantry_minimum_widgets.gui`); vanilla's "too many" tooltips and the Default Unit and Special Unit concepts restated with all six groups (`localization/english/replace/`); and an important action, `te_infantry_short_alert`, that opens the army and reads the modifier on its general, since an army holds no variables.
 
 **The AI** doesn't know the minimum. Its `combat_unit_group_weights` aim at about 53% infantry and marines at the least, inside both rules, and it doesn't use the extra room. Play-test list: `docs/testing/infantry-minimum-playtest.md`. Pins: `test_infantry_minimum.py`.
+
+## Infantry Draft
+
+**From Guided Missiles on, drafted men serve as infantry only** (owner, 2027-01-01), under every army law and in every start. The technology carries `country_can_only_conscript_peasants_bool`, the base game's rule for Peasant Levies and the Warrior Caste. It is the technology of Main Battle Tanks and Guided Artillery, the first equipment too specialized for a drafted crew. Earlier years are unchanged; to widen the rule, move the line to the army laws. Barracks are untouched.
+
+**Why.** Conscripts took the AI's full mix of arms. In the 2026 start's test game 37 they were 89% of Ukraine's base supply and 87% of Russia's in December, and army supply came to cost 211% of Ukraine's GDP. A railgun tank battalion needs 508 base supply a week, Armored Infantry 15.
+
+**What they get.** The engine limits such conscripts to types marked `conscript_peasant_levies`: in the base game the infantry from Irregular to Squad and the three marine types, here Combined Arms Marines and, since this rule, Armored Infantry. Without that mark a draft of 2026 would be Squad Infantry of the 1930s. The robots and nanomachines of era 11 on stay unmarked, as does vanilla's Mechanized Infantry.
+
+What an average battalion costs a week in equipment at base prices, before mobilization, and its strength (offense and defense by men), at the AI's mix of arms (`scripts/analysis/infantry_draft_model.py`):
+
+| Era | Drafted battalion, every arm: cost, strength | As infantry: cost, strength | Army, one drafted to one regular, before | With the rule | With the rule and leaner AI weights |
+|---|---|---|---|---|---|
+| 7 | 3,875, 126 | 1,100, 63 | 7,750, 252 | 4,975 (-36%), 189 (-25%) | 3,498 (-55%), 163 (-35%) |
+| 8 | 5,627, 156 | 1,100, 63 | 11,254, 311 | 6,727 (-40%), 219 (-30%) | 3,994 (-65%), 171 (-45%) |
+| 9 | 8,017, 216 | 1,100, 63 | 16,035, 433 | 9,117 (-43%), 279 (-35%) | 5,712 (-64%), 230 (-47%) |
+| 10 | 11,997, 320 | 1,100, 63 | 23,994, 639 | 13,097 (-45%), 383 (-40%) | 6,931 (-71%), 258 (-60%) |
+| 11 | 23,718, 568 | 1,100, 63 | 47,435, 1,136 | 24,818 (-48%), 631 (-44%) | 17,449 (-63%), 458 (-60%) |
+| 12 | 32,701, 705 | 1,100, 63 | 65,401, 1,411 | 33,801 (-48%), 768 (-46%) | 20,034 (-69%), 494 (-65%) |
+| 13 | 41,516, 893 | 1,100, 63 | 83,032, 1,786 | 42,616 (-49%), 956 (-46%) | 33,297 (-60%), 720 (-60%) |
+
+The rule weakens every drafted army alike, a player's too, so wars lean on the barracks more. The AI conscript refresh (ai.md) leaves drafted Armored Infantry and Combined Arms Marines alone, since nothing newer would come back.
+
+**The AI asks for infantry while it drafts** (`te_ai_drafts_infantry_only`, `common/scripted_triggers/te_infantry_draft_triggers.txt`). It adds the unit group a formation is shortest of against its weights, and doesn't move on to the next when the draft can't supply it. In the first one-month 2026 game with the rule, Ukraine had drafted 1 battalion by February 1 and Russia 7, against 99 and 121 without it; countries with Guided Missiles had drafted 4,157 battalions in all, against 13,013, all of them infantry, while those without the technology (Sudan and the RSF among them) drafted as before. The 55 countries that had drafted only infantry without the rule kept almost all of it. So at war or in a diplomatic play the other groups' weights are 0; The cost: in a long war the AI adds no new regular artillery, tanks, reconnaissance, aircraft or marines. Those it has stay and refill with men. In peace the weights are whole: an AI then drafts few battalions, which stand empty in peace anyway.
+
+**Leaner AI weights, weighed and not built.** The AI aims at infantry 100, artillery 25, reconnaissance 30, tanks 20, aircraft 10 and marines 10 in every formation, regulars too (`combat_unit_group_weights`), in all eras from Mobile Armor on. The last columns show 100, 40, 3, 5, 2, 2, the mix found to lose the least strength for the money. With drafted men as infantry the weights reach only the barracks, in peace and war. Armies a start date sets up keep their own mix; China's 407 regulars of 2026 cost about £1.3 million a week, which it can pay. Look again if a long game shows AI countries going bankrupt on their barracks.
+
+Seen in game 2027-01-01: the one-month 2026 check with the AI's part. On February 1 Ukraine had drafted 106 battalions and Russia 126, all Armored Infantry, and their regulars were unchanged. They held 6,720 and 9,009 men, against 5,458 and 8,650 a month in without the rule, so the draft fills as fast. Still open: `docs/testing/infantry-draft-playtest.md`. Pins: `test_infantry_draft.py`.
 
 ## Seize Strait War Goal
 

@@ -31,7 +31,8 @@ class ModernStartOldEvents(unittest.TestCase):
                 cls.countries[m[1]] = cls.countries.get(m[1], "") + m[2]
         cls.extra = read("common/history/extra_history.txt")
         cls.effects = read("common/scripted_effects/te_modern_start_old_events.txt")
-        cls.entries = read("common/journal_entries/te_modern_start_retired_entries.txt")
+        cls.entries = read("common/journal_entries/te_modern_start_retired_entries.txt") + read(
+            "common/journal_entries/zz_te_modern_start_entries_read_last.txt")
         cls.events = read("events/00_te_modern_start_retired_events.txt")
 
     def having(self, law: str) -> set[str]:
@@ -46,10 +47,12 @@ class ModernStartOldEvents(unittest.TestCase):
                                   self.countries[tag])
         self.assertGreater(len(self.having("law_presidential_republic")), 90)
 
-    def test_council_republics_keep_state_and_revolution(self):
-        """Only the event held back would have brought it, and only it leads to the Five-Year Plans."""
-        settled = set(re.findall(r"te_modern_start_settled_revolution = \{ TAG = (\w+) \}", self.effects))
-        self.assertEqual(self.having("law_council_republic"), settled)
+    def test_council_republics_open_with_their_revolutions_over(self):
+        """State and Revolution is for a revolution that has just won. In the long test game it drove Vietnam and Laos into civil war."""
+        over = set(re.findall(r"te_modern_start_concluded_revolution = \{ TAG = (\w+) \}", self.effects))
+        self.assertEqual(self.having("law_council_republic"), over)
+        self.assertEqual(set(re.findall(r"te_modern_start_revolution_over = \{ TAG = (\w+) \}", self.effects)), over)
+        self.assertNotIn("type = je_state_and_revolution", self.effects)
 
     def test_the_opening_runs_them(self):
         opening = block(self.effects, "te_modern_start_old_events_opening")
@@ -92,20 +95,44 @@ class ModernStartOldEvents(unittest.TestCase):
         self.assertLessEqual({"je_scotland_yard", "je_urbanization_events_2", "je_the_red_scare", "je_communism_1", "je_gran_colombia",
                               "je_la_plata", "je_south_america_migration", "je_central_america_migration", "je_sagrada_familia"}, set(bodies))
 
+    def test_an_entry_the_main_mod_replaces_too_is_read_after_it(self):
+        """Of two REPLACEs the game is taken to keep the one in the file whose name sorts last."""
+        last = {}
+        for folder in (REPO, MOD):
+            for path in (folder / "common/journal_entries").glob("*.txt"):
+                for name in re.findall(r"^REPLACE:(\w+) = \{", path.read_text(encoding="utf-8-sig"), re.M):
+                    last[name] = max(last.get(name, ("", "")), (path.name, str(folder)))
+        for name in re.findall(r"^REPLACE:(\w+) = \{", self.entries, re.M):
+            self.assertEqual(str(MOD), last[name][1], name)
+
+    def test_a_one_party_state_without_a_vote_due_is_not_sent_to_the_polls(self):
+        """The law calls an election three months on as it passes, and history runs what a law does."""
+        for tag in self.having("law_single_party_state"):
+            body = self.countries[tag]
+            self.assertIn("set_next_election_date = ", body.split("law_type:law_single_party_state")[1], tag)
+
+    def test_state_atheism_starts_no_campaign(self):
+        self.assertRegex(block(self.effects, "te_modern_start_old_events_opening"), r"\tremove_modifier = antireligious_policies")
+
     def test_the_law_of_monarchy_waits_for_the_first_day_to_end(self):
-        """Every country holds it for a moment as the game loads. Otherwise it is vanilla's, with the main mod's line."""
+        """Every country holds it for a moment as the game loads. Otherwise it is vanilla's, with the main mod's two lines."""
         ours = read("common/laws/te_modern_start_monarchy.txt")
         self.assertEqual(ours.count("te_past_start_date = yes"), 3)
         injected = [m for path in sorted((REPO / "common/laws").glob("*.txt")) for m in re.findall(
             r"^\w+:law_monarchy = \{\n(.*?)^\}", path.read_text(encoding="utf-8-sig"), re.M | re.S)]
-        self.assertEqual([re.sub(r"\s+", " ", i).strip() for i in injected],
+        injected = [re.sub(r"\s+", " ", i).strip() for i in injected]
+        weight = [i for i in injected if i.startswith("ai_enact_weight_modifier = { value = 0 ")]
+        self.assertEqual([i for i in injected if i not in weight],
                          ["modifier = { country_legislative_override_capacity_add = 1 }"], "copy the main mod's change into our law")
+        self.assertEqual(len(weight), 1)
+        self.assertIn(weight[0], re.sub(r"\s+", " ", ours), "copy the main mod's AI weight into our law")
         line = "\t\tcountry_legislative_override_capacity_add = 1\n"
-        self.assertEqual(ours.count(line), 1)
+        union = "\t\tadd = te_ai_ig_bonus_law_weight\n"
+        self.assertEqual((ours.count(line), ours.count(union)), (1, 1))
         parser = ParadoxFileParser()
         with tempfile.TemporaryDirectory() as folder:
             law = Path(folder) / "law.txt"
-            law.write_text(ours.replace(line, "").replace("te_past_start_date = yes", "game_date > 1836.1.1").replace("REPLACE:", ""),
+            law.write_text(ours.replace(line, "").replace(union, "").replace("te_past_start_date = yes", "game_date > 1836.1.1").replace("REPLACE:", ""),
                            encoding="utf-8")
             parser.parse_file(str(law))
         vanilla = json.loads((REPO / "vanilla_parsed/common/laws.json").read_text(encoding="utf-8"))["law_monarchy"]

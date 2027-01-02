@@ -18,7 +18,7 @@ One launch, about 20 minutes, Great Britain in January 1836. Not run yet. It ans
       --setup org_attack=$P/org_attack.txt --setup org_side=$P/org_side.txt
     python3 -m game_qa enter-game
     python3 -m game_qa run-setup org_make
-    python3 -m game_qa events                        # an invitation (te_io_events.1) here is a fault
+    python3 -m game_qa events                        # the alert Invitation to Join here is a fault
     python3 -m game_qa advance 2
     python3 -m game_qa run-setup org_list
     python3 -m game_qa run-setup org_months

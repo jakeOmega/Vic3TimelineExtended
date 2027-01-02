@@ -396,8 +396,6 @@ te_jud_docket_events.5 = { # seizure
 		NOT = { has_variable = te_jud_lc_side_seizure }
 		te_jud_lc_subject_seizure = yes
 		is_at_war = yes
-		NOT = { has_law = law_type:law_command_economy }
-		NOT = { has_law = law_type:law_cooperative_ownership }
 		any_scope_building = { is_building_type = building_steel_mill }
 	}
 
@@ -502,7 +500,6 @@ te_jud_docket_events.6 = { # schools
 		te_jud_lc_subject_schools = yes
 		te_jud_court_can_strike_laws = yes
 		has_technology_researched = civil_rights_movement
-		has_law = law_type:law_public_schools
 	}
 
 	immediate = {
@@ -1764,6 +1761,7 @@ te_jud_docket_events.20 = {
 	option = { # Change the law the court applied
 		name = te_jud_docket_events.20.b
 		trigger = {
+			NOT = { te_jud_lc_subject_gone = yes }
 			OR = {
 				NOT = { te_jud_lc_state_case = yes }
 				NOT = { te_jud_court_can_strike_laws = yes }
@@ -1792,12 +1790,18 @@ te_jud_docket_events.20 = {
 				}
 				add = 4
 			}
+			# Not a government that argued for this ruling.
+			modifier = {
+				trigger = { var:te_jud_lc_brief ?= 2 }
+				factor = 0
+			}
 		}
 	}
 
 	option = { # Defy the court
 		name = te_jud_docket_events.20.c
 		trigger = {
+			NOT = { te_jud_lc_subject_gone = yes }
 			te_jud_lc_state_case = yes
 			te_jud_court_can_strike_laws = yes
 		}
@@ -1826,12 +1830,20 @@ te_jud_docket_events.20 = {
 				trigger = { te_jud_display >= 80 }
 				factor = 0.5
 			}
+			# Not a government that argued for this ruling.
+			modifier = {
+				trigger = { var:te_jud_lc_brief ?= 2 }
+				factor = 0
+			}
 		}
 	}
 
 	option = { # Pack the court
 		name = te_jud_docket_events.20.e
-		trigger = { te_jud_court_can_strike_laws = yes }
+		trigger = {
+			te_jud_court_can_strike_laws = yes
+			NOT = { te_jud_lc_subject_gone = yes }
+		}
 		custom_tooltip = te_jud_lc_packed_tt
 		custom_tooltip = {
 			text = te_jud_spend_pack_tt
@@ -1847,6 +1859,11 @@ te_jud_docket_events.20 = {
 			modifier = {
 				trigger = { authority > 1000 }
 				add = 1
+			}
+			# Not a government that argued for this ruling.
+			modifier = {
+				trigger = { var:te_jud_lc_brief ?= 2 }
+				factor = 0
 			}
 		}
 	}
@@ -1964,6 +1981,9 @@ te_jud_docket_events.21 = {
 
 	option = { # Grant by statute what the court refused
 		name = te_jud_docket_events.21.b
+		trigger = {
+			NOT = { te_jud_lc_subject_gone = yes }
+		}
 		custom_tooltip = te_jud_lc_granted_tt
 		te_jud_lc_preview = { SIDE = up }
 		if = {
@@ -1985,6 +2005,16 @@ te_jud_docket_events.21 = {
 					scope:te_jud_lc_for ?= { is_in_government = yes }
 				}
 				add = 4
+			}
+			# Not a government that argued for this ruling.
+			modifier = {
+				trigger = {
+					OR = {
+						var:te_jud_lc_brief ?= 1
+						var:te_jud_lc_brief ?= 3
+					}
+				}
+				factor = 0
 			}
 		}
 	}

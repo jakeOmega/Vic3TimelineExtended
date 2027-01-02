@@ -114,6 +114,11 @@ annex_subject_peaceful = {
 	}
 
 	accept_effect = {
+		# An AI overlord takes one subject in five years (will_propose below).
+		if = {
+			limit = { is_ai = yes }
+			hidden_effect = { set_variable = { name = te_ai_integrated_lately days = 1825 } }
+		}
 		annex = scope:target_country
 		# An armed country annexed: its arsenal settles to us (nuclear_custody_effects.txt).
 		hidden_effect = { nd_custody_reconcile_soon = yes }
@@ -127,7 +132,28 @@ annex_subject_peaceful = {
 		}
 
 		evaluation_chance = {
-			value = 100
+			value = 0.1
+		}
+
+		# The AI absorbs its loyal subjects slowly, and never a player's country: the
+		# action asks no consent (owner, 2027-01-01).
+		will_propose = {
+			NOT = { has_variable = te_ai_integrated_lately }
+			is_at_war = no
+			in_default = no
+			scope:target_country = {
+				is_player = no
+				is_at_war = no
+				in_default = no
+			}
+			NOT = { # Don't break Canadian unification
+				scope:target_country = { c:HBC ?= THIS }
+				ROOT = { c:GBR ?= THIS }
+			}
+		}
+
+		propose_score = {
+			value = 10
 		}
 	}
 }

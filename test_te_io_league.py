@@ -1,5 +1,6 @@
 """Leagues for a Cause: international organizations with purpose 6 (docs/systems/mod_systems/leagues.md)."""
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -38,12 +39,28 @@ LOC = {}
 for name in ("te_miscellaneous", "te_events", "te_modifiers", "te_notifications"):
     LOC.update(re.findall(r'^ ([\w.]+):\d* "(.*)"$', (ROOT / f"localization/english/{name}_l_english.yml").read_text(encoding="utf-8-sig"), re.M))
 
-CAUSES = (1, 2, 3, 4)
-RIVAL = {1: 2, 2: 1, 3: 4, 4: 3}
+CAUSES = (1, 2, 3, 4, 6, 7, 8, 9, 10)
+RIVAL = {1: 2, 2: 1, 3: 4, 4: 3, 6: 7, 7: 6}
+# Laws that count for a cause and that it doesn't push: a country that leaves Laissez-Faire for Interventionism is no gain.
+NOT_PUSHED = {7: {"interventionism", "trust_busting"}, 9: {"liquid_democracy", "protected_class"}}
+# What a cause without a rival stands against.
+AGAINST = {8: {"debt_slavery", "slave_trade", "legacy_slavery", "colonial_slavery"}, 9: {"autocracy", "oligarchy", "single_party_state"},
+           10: {"protectionism", "mercantilism", "isolationism"}}
+NAMES = {**{cause: 600 + cause for cause in (1, 2, 3, 4)}, 6: 607, 7: 608, 8: 609, 9: 611, 10: 612}
 
 
 def laws(cause):
-    return set(re.findall(r"law_type:law_(\w+)", block(TRIGGERS, f"te_io_lg_holds_{cause}")))
+    """Those that make a seat; for free enterprise, those that give it points."""
+    text = block(VALUES, "te_io_fe_points") if cause == 7 else block(TRIGGERS, f"te_io_lg_holds_{cause}")
+    return set(re.findall(r"law_type:law_(\w+)", text))
+
+
+def pushed(cause):
+    return laws(cause) - NOT_PUSHED.get(cause, set())
+
+
+def against(cause):
+    return pushed(RIVAL[cause]) if cause in RIVAL else AGAINST[cause]
 
 
 def chance(modifier):
@@ -56,25 +73,46 @@ class CauseTest(unittest.TestCase):
         """A seat guards against the rival's laws; a campaign and the tide help the cause's own."""
         for cause in CAUSES:
             with self.subTest(cause=cause):
-                self.assertEqual(chance(f"te_io_mod_lg{cause}"), dict.fromkeys(laws(RIVAL[cause]), -0.1))
-                self.assertEqual(chance(f"te_io_mod_xlg{cause}"), dict.fromkeys(laws(cause), 0.1))
-                self.assertEqual(chance(f"te_io_mod_t{cause}"), dict.fromkeys(laws(cause), 0.01))
+                self.assertEqual(chance(f"te_io_mod_lg{cause}"), dict.fromkeys(against(cause), -0.1))
+                self.assertEqual(chance(f"te_io_mod_xlg{cause}"), dict.fromkeys(pushed(cause), 0.1))
+                self.assertEqual(chance(f"te_io_mod_t{cause}"), dict.fromkeys(pushed(cause), 0.01))
 
     def test_every_law_is_registered_and_worded(self):
         types = code("common/modifier_type_definitions/mod_entity_modifier_types.txt")
-        for law in set().union(*map(laws, CAUSES)):
+        vanilla = json.loads((ROOT / "vanilla_parsed/common/modifier_types.json").read_text(encoding="utf-8"))
+        for law in set().union(*map(pushed, CAUSES), *map(against, CAUSES)):
             name = f"country_enactment_success_chance_law_{law}_add"
+            if name in vanilla:
+                continue
             self.assertIn(f"{name} = {{", types)
             self.assertIn(name, LOC)
             self.assertIn(f"{name}_desc", LOC)
 
     def test_rivals_are_rivals_both_ways(self):
-        pairs = re.findall(r"var:te_io_lg \?= (\d) \}\s+te_io_lg_holds_(\d) = yes", block(TRIGGERS, "te_io_lg_holds_rival"))
+        pairs = re.findall(r"var:te_io_lg \?= (\d+) \}\s+te_io_lg_holds_(\d+) = yes", block(TRIGGERS, "te_io_lg_holds_rival"))
         self.assertEqual({int(a): int(b) for a, b in pairs}, RIVAL)
 
     def test_no_law_serves_two_rivals(self):
-        for cause in CAUSES:
+        for cause in RIVAL:
             self.assertFalse(laws(cause) & laws(RIVAL[cause]))
+
+    def test_a_socialist_country_has_no_points_for_free_enterprise(self):
+        """Without it, Cooperative Ownership with Free Trade and two more would sit in both."""
+        points = flat(block(VALUES, "te_io_fe_points"))
+        self.assertTrue(points.startswith("value = 0 if = { limit = { te_io_lg_holds_6 = no }"), points)
+        self.assertIn("te_io_fe_points >= te_io_fe_need", block(TRIGGERS, "te_io_lg_holds_7"))
+
+    def test_the_words_give_the_real_points(self):
+        need = re.search(r"te_io_fe_need = (\d+)", VALUES).group(1)
+        for key in ("te_io_lg_c_7_tt", "te_io_lg_laws_7", "te_io_need_fe"):
+            self.assertIn(f"{need} points or more", LOC[key])
+        two, one = LOC["te_io_fe_list"].split("1 each for")
+        points = dict.fromkeys(re.findall(r"'law_(\w+)'", two), 2) | dict.fromkeys(re.findall(r"'law_(\w+)'", one.split(". A country")[0]), 1)
+        script = {}
+        for laws_in, add in re.findall(r"limit = \{((?:(?!limit).)*?)\} add = (\d)", flat(block(VALUES, "te_io_fe_points")).split("= no }", 1)[1]):
+            script.update(dict.fromkeys(re.findall(r"law_type:law_(\w+)", laws_in), int(add)))
+        self.assertEqual(points, script)
+        self.assertEqual(set(re.findall(r"'law_(\w+)'", one.split(". A country")[1])), laws(6))
 
     def test_a_league_for_one_faith_counts_its_countries_alone(self):
         for value in ("te_io_lg_people_all", "te_io_lg_wealth_all"):
@@ -99,7 +137,7 @@ class SeatTest(unittest.TestCase):
         """Each figure a refresh or the tide's event sets has its value, its modifier, its zero and its words."""
         put, zero = block(EFFECTS, "te_io_lg_put"), block(EFFECTS, "te_io_lg_zero")
         feel = block(EFFECTS, "te_io_lg_tides_feel")
-        seats = [f"{part}{cause}" for part in ("lg", "xlg") for cause in CAUSES] + ["lgc"]
+        seats = [f"{part}{cause}" for part in ("lg", "xlg") for cause in CAUSES] + ["lgc", "lgl"]
         for part in seats + [f"t{cause}" for cause in CAUSES]:
             with self.subTest(part=part):
                 block(MODIFIERS, f"te_io_mod_{part}")
@@ -113,11 +151,17 @@ class SeatTest(unittest.TestCase):
                  for name in ("6_3", "6_10", "push_3", "push_10", "push_25")}
         for cause in CAUSES:
             seat, campaign = (block(MODIFIERS, f"te_io_mod_{part}{cause}") for part in ("lg", "xlg"))
-            self.assertIn(f"country_legitimacy_base_add = {shown['6_3']:g}\n", seat)
+            self.assertNotIn("country_legitimacy_base_add", seat)  # the strongest league alone gives it (te_io_mod_lgl)
             self.assertIn(f"_add = -{shown['6_10'] / 100:g}\n", seat)
             self.assertIn(f"country_prestige_mult = -{shown['push_3'] / 100:g}\n", campaign)
             self.assertIn(f"_add = {shown['push_10'] / 100:g}\n", campaign)
             self.assertEqual(set(re.findall(r"state_pop_support_movement_\w+ = ([\d.]+)", campaign)), {f"{shown['push_25'] / 100:g}"})
+        self.assertIn(f"country_legitimacy_base_add = {shown['6_3']:g}\n", block(MODIFIERS, "te_io_mod_lgl"))
+
+    def test_only_the_strongest_league_gives_legitimacy(self):
+        """A country can sit in six at once."""
+        self.assertIn("limit = { var:te_io_v_lgl < scope:te_io_o.te_io_power_6 } set_variable = { name = te_io_v_lgl value = scope:te_io_o.te_io_power_6 }",
+                      flat(block(EFFECTS, "te_io_lg_seat")))
 
 
 class TideAndWinTest(unittest.TestCase):
@@ -136,10 +180,13 @@ class TideAndWinTest(unittest.TestCase):
         for words in (f"Each {step}% of the world", f"up to {most}%", f"at {start}% or less closes at {end}%"):
             self.assertIn(words, text)
         self.assertIn("country_prestige_mult = 0.1\n", block(MODIFIERS, "te_io_lg_victor"))
+        start, end = (re.search(rf"te_io_lg_close_{part}_8 = (\d+)", VALUES).group(1) for part in ("from", "at"))
+        self.assertIn(f"at {start}% or less closes at {end}%", LOC["te_io_lg_line_ab_tt"])
+        self.assertIn(f"{{ {664 * int(end) // 100 - 1} 0 }}", GUI)  # the mark on its bar
 
     def test_a_league_that_began_ahead_never_wins(self):
         self.assertIn("te_io_lg_can_win = yes", block(EFFECTS, "te_io_lg_year"))
-        self.assertIn("var:te_io_lg_0 <= te_io_lg_close_from", block(TRIGGERS, "te_io_lg_can_win"))
+        self.assertIn("var:te_io_lg_0 <= te_io_lg_from", block(TRIGGERS, "te_io_lg_can_win"))
 
     def test_the_teardown_takes_everything_off(self):
         self.assertIn("te_io_lg_teardown = yes", block(IO_EFFECTS, "te_io_teardown"))
@@ -164,12 +211,21 @@ class HolyAllianceTest(unittest.TestCase):
 class WordsTest(unittest.TestCase):
     def test_each_cause_has_its_words_and_its_button(self):
         for cause in CAUSES:
-            for key in (f"te_io_lg_c_{cause}", f"te_io_lg_c_{cause}_tt", f"te_io_lg_laws_{cause}", f"te_io_nm_60{cause}"):
+            for key in (f"te_io_lg_c_{cause}", f"te_io_lg_c_{cause}_tt", f"te_io_lg_laws_{cause}", f"te_io_nm_{NAMES[cause]}"):
                 self.assertIn(key, LOC)
-            self.assertIn(f"'(CFixedPoint)6{cause}'", GUI)
+            self.assertIn(f"'(CFixedPoint){60 + cause}'", GUI)
+            self.assertIn(f"te_io_lg_pick_cause = {{ C = {cause} }}", SGUIS)
+            if cause == 7:
+                continue  # a score (test_the_words_give_the_real_points)
             for law in laws(cause):
                 self.assertIn(f"'law_{law}'", LOC[f"te_io_lg_c_{cause}_tt"])
                 self.assertIn(f"'law_{law}'", LOC[f"te_io_lg_laws_{cause}"])
+
+    def test_each_cause_gets_its_own_name(self):
+        """605 is the Holy Alliance's and 610 the one for where a name is taken."""
+        name = flat(block(IO_EFFECTS, "te_io_name_pick"))
+        self.assertIn("var:te_io_lg >= 5 var:te_io_lg <= 8 } change_variable = { name = te_io_nm add = 1 }", name)
+        self.assertIn("var:te_io_lg >= 9 } change_variable = { name = te_io_nm add = 2 }", name)
 
     def test_a_league_campaigns_where_others_act(self):
         """One button or the other: op 3 acts against a country, op 5 campaigns in it."""

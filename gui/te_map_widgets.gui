@@ -974,6 +974,7 @@ types te_map_widgets
 				margin_top = 2
 				visible = "[And( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_pick_fitted'), '(CFixedPoint)1' ), NotEqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)3' ) )]"
 				text = "te_jmap_options_measured"
+				tooltip = "te_jmap_options_measured_tt"
 			}
 			textbox = {
 				parentanchor = hcenter
@@ -984,6 +985,7 @@ types te_map_widgets
 				margin_top = 2
 				visible = "[And( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_pick_fitted'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)3' ) )]"
 				text = "te_jmap_options_measured_ranked"
+				tooltip = "te_jmap_options_measured_ranked_tt"
 			}
 			textbox = {
 				parentanchor = hcenter

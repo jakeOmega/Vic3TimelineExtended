@@ -331,6 +331,19 @@ GLOBAL = {
 	# What the war had destroyed (data/war_damage.csv), and what the two atomic bombs left
 	te_late_start_war_damage = yes
 	te_late_start_atomic_aftermath = yes
+	# The war ended in 1945, for the question of who pays for the ruins (te_annals.2, which asks for two ruined states itself). The German
+	# zones have their own in 1952 (te_annals46.9)
+	every_country = {
+		limit = {
+			NOR = {
+				c:GUS ?= this
+				c:GUK ?= this
+				c:GFR ?= this
+				c:GSV ?= this
+			}
+		}
+		set_variable = { name = te_annals_war_recent value = yes days = 1600 }
+	}
 	# Grand Monuments: founding years, and every country standing at the start marked
 	gm_com_seed = yes
 	# Demographics: the countries where most couples already limited their families

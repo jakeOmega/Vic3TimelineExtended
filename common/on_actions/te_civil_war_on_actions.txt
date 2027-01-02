@@ -44,7 +44,7 @@ te_civil_war_on_start = {
 			te_civil_war_record_start = yes
 			# ROOT = the original country, scope:target = the uprising country
 			# (on_revolution_start / on_secession_start, through te_civil_war_on_start).
-			# Both sides get a stockpile variable and a record of their own before anything
+			# Both sides get a stockpile variable, a plutonium store and a record of their own before anything
 			# else (the invariant above); the rebel remembers the original's record, which
 			# its new regime will read if it wins. Then the original decides.
 			if = {
@@ -61,6 +61,10 @@ te_civil_war_on_start = {
 					if = {
 						limit = { NOT = { has_variable = nuclear_weapon_stockpile } }
 						set_variable = { name = nuclear_weapon_stockpile value = 0 }
+					}
+					if = {
+						limit = { NOT = { has_variable = nd_plutonium } }
+						set_variable = { name = nd_plutonium value = 0 }
 					}
 					nd_ledger_refresh = yes
 					set_variable = { name = nd_cw_origin_record value = ROOT.var:nd_arsenal_record }
@@ -304,6 +308,7 @@ te_civil_war_on_won = {
 		un_hq_adopt_as_successor = yes			# #461
 		te_monetary_repair_after_civil_war = yes	# #462
 		te_prc_repair_after_civil_war = yes		# Price controls: the inherited timers
+		te_leg_repair_after_civil_war = yes		# Legislature: the old government's bill
 		te_ops_repair_after_civil_war = yes		# One-party leadership: the inherited timers
 		cr_repair_after_civil_war = yes			# #463
 		sr_repair_after_civil_war = yes			# #464
@@ -311,9 +316,28 @@ te_civil_war_on_won = {
 		gm_repair_after_civil_war = yes			# Grand Monuments: adopt the loser's monuments
 		te_tax_repair_after_civil_war = yes		# Legislated tax code: the winner's code applies
 		te_nz_repair_after_civil_war = yes		# Nationalization: claims, debts and agreements that name the loser
-		# Coups and recognition: a revolution's government may be refused abroad.
+		# Coups and recognition: a revolution's government may be refused abroad. The coups
+		# tried against the old one are over: their entry and modifiers aren't inherited, and
+		# nothing shows that an inherited timed variable still runs out, so none is left to hold
+		# off every coup for good. recently_lost_war stays, for the base game's entries:
+		# te_rec_open marks that war as the old government's.
 		if = {
-			limit = { var:te_cw_rebels_won ?= 1 }
+			limit = {
+				te_coup_on = yes
+				var:te_cw_rebels_won ?= 1
+			}
+			remove_variable = te_coup_paid
+			remove_variable = te_coup_reason
+			remove_variable = te_coup_war_ending
+			remove_variable = te_rec_vote_gone
+			remove_variable = te_rec_coup_seen
+			remove_variable = te_rec_ruler_before
+			remove_variable = coup_event_active
+			remove_variable = coup_cooldown_var
+			remove_variable = coup_sponsor
+			remove_variable = coup_reason_var
+			remove_variable = coup_aftermath_var
+			remove_variable = coup_ended_democracy_var
 			te_rec_open = yes
 		}
 		te_ln_repair_after_civil_war = yes		# Loans between governments: what is owed to the loser
@@ -421,11 +445,29 @@ te_civil_war_on_won = {
 			te_cr_refresh_standing = yes
 		}	# Custom religion: the founding's lasting modifiers
 		te_io_repair_after_civil_war = yes		# Organizations: the old government's seats
+		te_io_si_repair_after_civil_war = yes		# Shared intelligence: the watch on the old government
 		te_cfl_repair_after_civil_war = yes		# Cease-fire lines: the other side's record names the winner
 		te_sx_repair_after_civil_war = yes		# Sanctions: the land taken from the nation, and by it
 		te_spr_repair_after_civil_war = yes		# Superpower rivalry: the old government's place among the two
 		te_reb_repair_after_civil_war = yes		# Rebellions: the waits and rests start afresh
 		te_occ_repair_after_civil_war = yes		# Occupation: thrown over with the government, or passed on with the occupier's
+		# Party views: the merge can leave a winner both sides' issue of the day, each party then reading its own first.
+		# None is kept, whoever won: the next refresh picks one (te_party_views_refresh).
+		remove_variable = te_party_issue_suffrage
+		remove_variable = te_party_issue_crown
+		remove_variable = te_party_issue_church
+		remove_variable = te_party_issue_markets
+		remove_variable = te_party_issue_labor
+		remove_variable = te_party_issue_welfare
+		remove_variable = te_party_issue_trade
+		remove_variable = te_party_issue_land
+		remove_variable = te_party_issue_liberties
+		remove_variable = te_party_issue_women
+		remove_variable = te_party_issue_minorities
+		remove_variable = te_party_issue_migration
+		remove_variable = te_party_issue_environment
+		remove_variable = te_party_issue_army
+		remove_variable = te_party_issue_machines
 		te_civil_war_repoint_uprisings = yes
 		te_civil_war_clear = yes
 	}

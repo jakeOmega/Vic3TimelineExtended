@@ -1232,6 +1232,12 @@ class WidthBudgetTest(unittest.TestCase):
         self.fits("te_tax_ig_score", self.cell(card, '"te_tax_ig_score"'))
         for n in range(1, 6):
             self.fits(f"te_tax_ig_stance_{n}", self.cell(card, "'te_tax_ig_stance_1'"))
+        # The heads over the cards sit in the card's cells.
+        head = type_body(self.files[POLITICS], "te_tax_ig_head")
+        for col, cell in (("clout", '"te_tax_ig_clout"'), ("stance", "'te_tax_ig_stance_1'"), ("score", '"te_tax_ig_score"')):
+            with self.subTest(head=col):
+                self.assertEqual(self.cell(head, f'"te_tax_ig_col_{col}"'), self.cell(card, cell))
+                self.fits(f"te_tax_ig_col_{col}", self.cell(head, f'"te_tax_ig_col_{col}"'))
         # A promise's group, in its row (the rest wraps).
         row = type_body(self.files[POLITICS], "te_tax_obligation_row")
         for ig in gen.IGS:
@@ -1247,6 +1253,12 @@ class WidthBudgetTest(unittest.TestCase):
         for key in ("te_tax_wb_relief_state_named", "te_tax_wb_relief_state_dropped"):
             self.fits(key, self.cell(row, 'block "state_status"'))
         self.assertIn('tooltip = "te_tax_wb_relief_state_name"', row)
+        head = type_body(self.files[WORKBENCH], "te_tax_relief_state_head")
+        for col in ("pop", "tax"):
+            with self.subTest(head=col):
+                self.assertEqual(self.cell(head, f'text = "te_tax_wb_relief_col_{col}"'),
+                                 self.cell(row, f'text = "te_tax_wb_relief_state_{col}"'))
+                self.fits(f"te_tax_wb_relief_col_{col}", self.cell(head, f'text = "te_tax_wb_relief_col_{col}"'))
         history = type_body(self.files[OVERVIEW], "te_tax_history_row")
         for i in range(1, HISTORY_SIZE + 1):
             self.fits(f"te_tax_hist_version_{i}", self.cell(history, 'block "row_version"'))
@@ -1390,8 +1402,9 @@ class FlagTest(unittest.TestCase):
         self.assertIn(f"text = \"[SelectLocalization( {gate}, 'te_tax_how_replaces_monthly_customs', "
                       "'te_tax_how_replaces_monthly' )]\"", body)
         customs = body[body.index('text = "te_tax_how_sub_customs"') - 300:]
-        self.assertEqual(customs.count(f'visible = "[{gate}]"'), 3)
-        for key in ("te_tax_how_customs", "te_tax_how_customs_sync"):
+        # The heading, the two explanations and the steppers' clicks.
+        self.assertEqual(customs.count(f'visible = "[{gate}]"'), 4)
+        for key in ("te_tax_how_customs", "te_tax_wb_customs_intro", "te_tax_how_customs_sync"):
             self.assertIn(f'text = "{key}"', customs)
         sgui = block(script(TAX_SGUIS), "te_tax_show_customs_option_sgui")
         self.assertIn("te_tax_customs_on = yes", brace_block(sgui, sgui.index("is_shown")))

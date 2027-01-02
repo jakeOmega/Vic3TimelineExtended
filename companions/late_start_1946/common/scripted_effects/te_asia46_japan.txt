@@ -86,6 +86,7 @@ te_asia46_free_japan = {
 	te_late_start_trading_houses = { STATE = STATE_KANTO TAG = JAP LEVELS = 8 }
 	te_late_start_trading_houses = { STATE = STATE_KANSAI TAG = JAP LEVELS = 7 }
 	debug_log = "TE_SELF_CHECK OK late_start_japan_peace terms=[GetGlobalVariable('te_asia46_japan_signed').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	te_ls_world_note = { NOTE = japan KNOWS = te_ls_knows_of_japan }
 }
 
 # Any scope (te_asia46.16)

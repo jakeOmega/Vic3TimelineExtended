@@ -1,0 +1,442 @@
+{
+ "te_crown46.1.a": {
+  "en": "Proclaim it today, with Tildy as president.",
+  "zh": "今天就宣布，由蒂尔迪出任总统。"
+ },
+ "te_crown46.1.b": {
+  "en": "Ask the people, in June.",
+  "zh": "六月问问人民。"
+ },
+ "te_crown46.1.c": {
+  "en": "We have been a kingdom for a thousand years. Leave it.",
+  "zh": "我们做了一千年王国。就这样吧。"
+ },
+ "te_crown46.1.d": {
+  "en": "Hungary has been a kingdom without a king since 1918. A regent governed it for 24 years in the name of nobody, and he is abroad now. The National Assembly has a bill in front of it that makes the country a republic, with Zoltán Tildy as president. The parties in the government want it, and so does the Soviet marshal on the Control Commission. Cardinal Mindszenty says that the voters were never asked.",
+  "zh": "自1918年起，匈牙利一直是个没有国王的王国。一位摄政以无人的名义统治了它24年，如今他人在国外。国民议会面前摆着一项议案，要把国家改为共和国，由蒂尔迪·佐尔坦出任总统。执政各党想要它，盟国管制委员会里的苏联元帅也想要。明曾蒂枢机则说，从来没有人问过选民。"
+ },
+ "te_crown46.1.f": {
+  "en": "To the head porter, for Friday.\\n\\nThe lamps in the domed hall are to be lit by nine.\\nThere is no coal for the boilers. Members will keep their coats on, so one man is enough for the cloakroom.\\nSweep under the dome again. Plaster is still coming down.\\nThe arms over the platform stay as they are. We have no order about the crown on them.\\nBread for the guard, if there is any. If there isn't, soup.\\nThe gallery opens at ten. They won't all fit. Let them stand on the stairs.",
+  "zh": "致门房总管，周五用。\\n\\n圆顶大厅的灯须在九点前点亮。\\n锅炉没有煤。议员们不脱大衣，所以衣帽间一个人就够了。\\n圆顶下面再扫一遍。灰泥还在往下掉。\\n讲台上方的国徽保持原样。关于上面那顶王冠，我们没有接到指示。\\n给卫兵备面包，如果有的话。没有就备汤。\\n旁听席十点开放。人坐不下的。让他们站在楼梯上。"
+ },
+ "te_crown46.1.t": {
+  "en": "The Empty Throne",
+  "zh": "空悬的王位"
+ },
+ "te_crown46.10.a": {
+  "en": "Say nothing. This one is for the voters.",
+  "zh": "什么也不说。这事由选民决定。"
+ },
+ "te_crown46.10.b": {
+  "en": "The government is for the republic, and will say so.",
+  "zh": "政府支持共和国，并且会公开表态。"
+ },
+ "te_crown46.10.c": {
+  "en": "The government stands by the king.",
+  "zh": "政府站在国王一边。"
+ },
+ "te_crown46.10.d": {
+  "en": "Victor Emmanuel III gave up the throne yesterday and sailed for Egypt. He had made Mussolini prime minister, and in 1943 he had left Rome to the Germans. His son is King Umberto II, for three weeks at least. On June 2 Italians choose between the monarchy and a republic, and women will vote in a national election for the first time. The north wants a republic, and the south wants the king.",
+  "zh": "维克托·伊曼纽尔三世昨天放弃王位，乘船前往埃及。是他让墨索里尼当上了首相，1943年也是他丢下罗马给德国人。他的儿子现在是翁贝托二世国王，至少能当三个星期。6月2日，意大利人将在君主国和共和国之间作出选择，妇女将第一次在全国选举中投票。北方想要共和国，南方想要国王。"
+ },
+ "te_crown46.10.f": {
+  "en": "The schoolmistress at Matera was to show the women how it was done. She had drawn the ballot on the blackboard, the woman's head for the republic and the shield with the crown for the king, and a square beside each. Nobody was to make any other mark. Nobody was to wear lipstick either, because the paper had to be licked and lipstick would count as a mark. Signora Lisanti asked who the woman was. The schoolmistress said that she was Italy. Signora Lisanti asked if she was married.",
+  "zh": "马泰拉的女教师要教妇女们怎么投票。她在黑板上画了选票，代表共和国的女人头像，代表国王的带王冠盾牌，旁边各画一个方格。谁也不得做任何别的记号。谁也不许涂口红，因为选票要用舌头舔了封口，口红会算作记号。利桑蒂太太问那个女人是谁。女教师说她是意大利。利桑蒂太太问她结婚了没有。"
+ },
+ "te_crown46.10.t": {
+  "en": "The May King",
+  "zh": "五月国王"
+ },
+ "te_crown46.11.a": {
+  "en": "The people have answered. We take over tonight.",
+  "zh": "人民已经回答了。我们今晚接管。"
+ },
+ "te_crown46.11.b": {
+  "en": "Wait for the judges. Eight days won't hurt us.",
+  "zh": "等法官裁决。八天伤不了我们。"
+ },
+ "te_crown46.11.c": {
+  "en": "The count can't be trusted. The king stays.",
+  "zh": "计票结果不可信。国王留下。"
+ },
+ "te_crown46.11.d": {
+  "en": "In a hall at Montecitorio, beside a bronze wolf, the judges of the high court have read out the count. The republic is ahead by about two million votes. Naples voted for the king by nearly four to one. The judges meet again in eight days to rule on the complaints, and the king's lawyers say that blank ballots count too. Umberto is still in the Quirinal. The ministers can take over his powers tonight, or wait.",
+  "zh": "在蒙特奇托里奥宫的一间大厅里，一尊青铜母狼旁，最高法院的法官们宣读了计票结果。共和国领先约两百万票。那不勒斯以将近四比一投给了国王。法官们八天后再次开会裁决申诉，国王的律师说空白票也应计入。翁贝托还在奎里纳莱宫。大臣们可以今晚就接管他的权力，也可以再等等。"
+ },
+ "te_crown46.11.f": {
+  "en": "Prefecture of Naples, telephone log.\\n\\n1805. The radio has read out the figures. People are coming out of doors.\\n1840. About two thousand in Piazza del Plebiscito with the king's flag. They are singing.\\n1915. Asked Rome if we are still the Kingdom of Italy, for the letterhead. Rome will call back.\\n2030. A tram is on its side in Via Medina. Nobody hurt.\\n2110. Rome has not called back.\\n2200. Sent to Caserta for more men.",
+  "zh": "那不勒斯省政府，电话记录。\\n\\n18:05。广播宣读了数字。人们正走出家门。\\n18:40。约两千人打着王旗聚在平民表决广场。他们在唱歌。\\n19:15。询问罗马我们是否仍是意大利王国，以便确定公文信头。罗马说稍后回电。\\n20:30。梅迪纳街一辆电车翻倒。无人受伤。\\n21:10。罗马没有回电。\\n22:00。派人去卡塞塔请求增援。"
+ },
+ "te_crown46.11.t": {
+  "en": "The Hall of the Wolf",
+  "zh": "母狼厅"
+ },
+ "te_crown46.12.a": {
+  "en": "Then long live the king.",
+  "zh": "那么，国王万岁。"
+ },
+ "te_crown46.12.b": {
+  "en": "He can reign. The assembly will rule.",
+  "zh": "他可以在位。治国归议会。"
+ },
+ "te_crown46.12.d": {
+  "en": "The judges have read out the count, and the monarchy has won by a few hundred thousand votes. The south did it. In Milan, Turin and Bologna, where partisans fought the Germans, people are out in the squares and some factories have stopped. Umberto II has said that he will work with whatever the new assembly decides. The Socialists want the crown's powers taken away now, while he is still saying it.",
+  "zh": "法官们宣读了计票结果，君主国以几十万票胜出。是南方决定的。在米兰、都灵和博洛尼亚——游击队与德国人战斗过的地方——人们涌上广场，一些工厂停了工。翁贝托二世表示，新议会决定什么，他就照办什么。社会党人想趁他还在这么说的时候，现在就收走王室的权力。"
+ },
+ "te_crown46.12.f": {
+  "en": "\\\"Dear Nino,\\nWe heard it at the works. Somebody turned the machines off, and nobody had told him to. Ferri got out the flag from behind the lockers and then we stood there with it. I keep thinking of that September and the road full of boys throwing their uniforms in the ditch. The two of them were in a car by then, the father and the son. Your mother voted for him. She says that he is very tall and that he was only doing as he was told. If you find my blue jacket, send it with Piero.\\\"",
+  "zh": "“亲爱的尼诺：\\n我们是在厂里听到的。有人把机器关了，并没有人叫他这么做。费里从储物柜后面拿出旗子，我们就举着它站在那儿。我总想起那年九月，满路的小伙子把军装扔进沟里。那时那父子俩已经坐在汽车里了。你母亲投给了他。她说他个子很高，他只是照吩咐办事。要是找到我的蓝外套，让皮耶罗带来。”"
+ },
+ "te_crown46.12.t": {
+  "en": "The House of Savoy Stays",
+  "zh": "萨伏依王室留下"
+ },
+ "te_crown46.2.a": {
+  "en": "Kossuth's arms, with no crown on anything.",
+  "zh": "用科苏特国徽，哪里都不要王冠。"
+ },
+ "te_crown46.2.b": {
+  "en": "Keep the crown on the arms. It belongs to all of us.",
+  "zh": "国徽上保留王冠。它属于我们所有人。"
+ },
+ "te_crown46.2.d": {
+  "en": "The votes are counted, and the republic has won. Budapest was for it, and so were the factory towns and the villages on the plain that were given land last year. The west of the country voted for the crown. The Assembly passes the bill this week. That leaves the arms of the state, which have Saint Stephen's crown above the shield. The left wants the arms that Kossuth used in 1849, which have none.",
+  "zh": "选票数完了，共和国胜了。布达佩斯投给它，工业城镇和去年分到土地的平原村庄也是。国家西部投给了王冠。议会本周就要通过议案。剩下的是国徽问题：现在的国徽在盾牌上方有圣伊什特万的王冠。左翼想要科苏特在1849年用过的国徽，上面没有王冠。"
+ },
+ "te_crown46.2.f": {
+  "en": "\\\"With the crown or without?\\\"\\n\\\"They're still talking.\\\"\\n\\\"The new money is meant to be out on the first of August. I have to cut the die.\\\"\\n\\\"Leave the top empty, and put it in after.\\\"\\nThe engraver looked at him.\\n\\\"It doesn't go in after. I cut it backward and it goes in first, and the rest goes around it.\\\"\\n\\\"Then what do you need?\\\"\\n\\\"Somebody to tell me by Monday.\\\"",
+  "zh": "“带王冠还是不带？”\\n“他们还在谈。”\\n“新钱定在八月一日发行。我得刻钢模了。”\\n“顶上先空着，以后再加。”\\n雕刻师看了他一眼。\\n“不能以后再加。我是反着刻的，它先刻上去，其余的围着它刻。”\\n“那你需要什么？”\\n“星期一之前有人告诉我。”"
+ },
+ "te_crown46.2.t": {
+  "en": "The Republic Has It",
+  "zh": "共和国胜出"
+ },
+ "te_crown46.20.a": {
+  "en": "Hold it now, as things are.",
+  "zh": "就按现状，现在投。"
+ },
+ "te_crown46.20.b": {
+  "en": "Send the bands home first, and let foreigners watch the boxes.",
+  "zh": "先把匪帮打发回家，请外国人监督票箱。"
+ },
+ "te_crown46.20.c": {
+  "en": "We told London 1948. It can wait until then.",
+  "zh": "我们跟伦敦说的是1948年。到时候再说。"
+ },
+ "te_crown46.20.d": {
+  "en": "George II has been out of Greece since 1941. He promised to stay away until Greeks had voted on him, and Archbishop Damaskinos has been regent since. Last November the government agreed with London to leave the vote until 1948. Then the royalists won the election in March, which the left stayed away from, and they want the vote on September 1. Armed royalist bands go around the villages with the gendarmes.",
+  "zh": "乔治二世自1941年起就离开了希腊。他答应在希腊人就他的去留投票之前不回来，此后由大主教达马斯基诺斯摄政。去年11月，政府与伦敦商定把公投推迟到1948年。后来保王党赢得了三月的选举——左翼抵制了那次选举——如今他们要求在9月1日投票。武装的保王党匪帮和宪兵一起在各村游荡。"
+ },
+ "te_crown46.20.d_again": {
+  "en": "In 1946 we put off the vote on the king until March 1948, and it is March 1948. The crown is still abroad and the archbishop is still regent. The royalists say that they won't wait for a third year. The ministry has printed the ballots. It also writes that in some villages the gendarmes and the armed royalists are the same people, and that the voters there know it.",
+  "zh": "1946年我们把关于国王的公投推迟到1948年3月，现在正是1948年3月。王冠仍在国外，大主教仍在摄政。保王党说他们不会再等第三年。内政部已经印好了选票。内政部还报告说，在一些村子里，宪兵和武装保王党是同一批人，当地选民心里清楚。"
+ },
+ "te_crown46.20.f": {
+  "en": "\\\"The sergeant came about the register. He sat in my kitchen and read out the names, and when he came to Stavros he asked where he was. I said with his uncle in Volos. He said that Stavros should come home and vote, or else stay in Volos. He was friendly about it. There were two at the gate with rifles who aren't gendarmes. One is the miller's son. The sergeant said that there would be two kinds of paper on the table, and he would be standing next to it. I said I can read. He said good.\\\"",
+  "zh": "“警长为了选民册来过。他坐在我家厨房里念名字，念到斯塔夫罗斯时问他人在哪儿。我说在沃洛斯他叔叔那儿。他说斯塔夫罗斯应该回家投票，要不就留在沃洛斯。他说得挺和气。门口站着两个带步枪的，不是宪兵。一个是磨坊主的儿子。警长说桌上会有两种票，他会站在旁边。我说我识字。他说很好。”"
+ },
+ "te_crown46.20.t": {
+  "en": "The King in London",
+  "zh": "伦敦的国王"
+ },
+ "te_crown46.21.a": {
+  "en": "Send the destroyer. We want our king back.",
+  "zh": "派驱逐舰去。我们要国王回来。"
+ },
+ "te_crown46.21.b": {
+  "en": "Bring him home, and open the prisons that day.",
+  "zh": "接他回来，当天打开监狱。"
+ },
+ "te_crown46.21.d": {
+  "en": "The king has won by about two to one. The left says that in some villages more people voted for him than live there. The foreign observers write that he would have won without them. A destroyer can have him home within the month. Some ministers want the prisons opened on the day he lands. Several thousand people are on the islands for what they did with the partisans. The generals say that they would go straight back to the hills.",
+  "zh": "国王以约二比一胜出。左翼说有些村子投给他的人比住在那里的人还多。外国观察员写道，没有这些人他也会赢。一艘驱逐舰可以在一个月内把他接回来。一些大臣希望在他登岸当天打开监狱。有几千人因为和游击队做过的事被关在海岛上。将军们说他们出来就会直接回山里去。"
+ },
+ "te_crown46.21.f": {
+  "en": "The gardener at Tatoi took the two men from the ministry through the house. The doors had gone for firewood, and so had most of the park. Somebody had kept a mule in the library. One of the men counted windows. The gardener had saved a clock and a box of door handles by burying them under the vines, and he had a list of what was in the box. He asked when the family was expected. In four weeks, the man said, and was there any water? There was water in the kitchen on most days.",
+  "zh": "塔托伊的园丁带着内政部来的两个人看了一遍宫殿。门都拆去当柴烧了，园子里的树也砍得差不多了。有人在书房里养过一头骡子。其中一人在数窗户。园丁把一座钟和一箱门把手埋在葡萄藤下保住了，他还列了一张箱内物品清单。他问王室什么时候回来。那人说四个星期后，还问有没有水。厨房里大多数日子有水。"
+ },
+ "te_crown46.21.t": {
+  "en": "The King Comes Home",
+  "zh": "国王回家"
+ },
+ "te_crown46.22.a": {
+  "en": "Greece is a republic. Tell London.",
+  "zh": "希腊是共和国了。通知伦敦。"
+ },
+ "te_crown46.22.b": {
+  "en": "Those registers were rotten. He comes home anyway.",
+  "zh": "那些选民册是烂账。他照样回来。"
+ },
+ "te_crown46.22.d": {
+  "en": "Greece has voted for a republic. Crete, Salonika and the islands were against this king, as they had been against his father, and this time enough of the mainland went with them. The royalists say that the registers are full of the wrong names. The palace has a statement ready that accepts the vote, and another that doesn't. Three generals have asked to see the prime minister together. They wish to remind him of the oath that they took.",
+  "zh": "希腊投票选择了共和国。克里特岛、萨洛尼卡和各岛屿反对这位国王，当年也反对过他父亲，而这一次本土也有足够多的地方站到了他们一边。保王党说选民册上全是冒名。王宫备好了一份接受投票结果的声明，又备好了一份不接受的。三位将军要求一起面见首相。他们想提醒他他们宣过的誓。"
+ },
+ "te_crown46.22.f": {
+  "en": "Cipher office, Athens. Drafts for the embassy in London.\\n\\n0055. \\\"Please inform His Majesty that the Greek people.\\\" Stopped there by the minister.\\n0110. \\\"Please inform the King.\\\" The permanent secretary asks what he is king of.\\n0135. \\\"Please inform the gentleman at Claridge's.\\\" Nobody will sign it.\\n0240. \\\"Result attached.\\\" Sent.",
+  "zh": "雅典密码室。发往驻伦敦大使馆的电文草稿。\\n\\n00:55。“请禀告陛下，希腊人民。”大臣叫停于此。\\n01:10。“请禀告国王。”常务次官问他是哪里的国王。\\n01:35。“请转告克拉里奇饭店的那位先生。”无人肯签。\\n02:40。“附上结果。”已发。"
+ },
+ "te_crown46.22.t": {
+  "en": "No King for Athens",
+  "zh": "雅典不要国王"
+ },
+ "te_crown46.3.a": {
+  "en": "They have answered. The throne stays empty.",
+  "zh": "人民已经回答了。王位继续空着。"
+ },
+ "te_crown46.3.b": {
+  "en": "Pass the republic all the same. Moscow is waiting.",
+  "zh": "照样通过共和国。莫斯科在等着。"
+ },
+ "te_crown46.3.d": {
+  "en": "The votes are counted, and Hungary stays a kingdom. The villages west of the Danube decided it. Nobody has proposed a king. Otto of Habsburg is the only one who is ever named, and Moscow and all our neighbors would object. The Communists say that the bishops frightened the voters, and they want the Assembly to pass the republic all the same. Marshal Voroshilov has asked what the government means to do.",
+  "zh": "选票数完了，匈牙利仍是王国。是多瑙河以西的村庄决定了结果。没有人提出过国王人选。唯一被提到的只有奥托·冯·哈布斯堡，而莫斯科和我们所有的邻国都会反对。共产党人说主教们吓住了选民，要议会照样通过共和国。伏罗希洛夫元帅问政府打算怎么办。"
+ },
+ "te_crown46.3.f": {
+  "en": "\\\"I voted for it. I don't know who he would be. My father had Franz Joseph over the bed, and then it was the regent, and now there's only the nail. The young man from the Party asked what I wanted a king for. I said that the nail was there. He wrote something down. We were given eight acres of the count's land last spring, and no king is having that back either. I told him that as well, and he didn't write it down.\\\"",
+  "zh": "“我投了它。我不知道他会是谁。我父亲在床头挂过弗朗茨·约瑟夫，后来是摄政，现在只剩一颗钉子。党里那个年轻人问我要国王干什么。我说钉子还在那儿。他记了点什么。去年春天我们分到了伯爵的八英亩地，哪个国王也别想要回去。这话我也跟他说了，他没记。”"
+ },
+ "te_crown46.3.t": {
+  "en": "The Crown Has It",
+  "zh": "王冠胜出"
+ },
+ "te_crown46.40.a": {
+  "en": "Leave it empty. We have managed since 1918.",
+  "zh": "空着吧。1918年以来我们不也过来了。"
+ },
+ "te_crown46.40.b": {
+  "en": "Write to Otto, and ask him home.",
+  "zh": "写信给奥托，请他回国。"
+ },
+ "te_crown46.40.c": {
+  "en": "Ask among the small northern houses.",
+  "zh": "到北方小王室里打听打听。"
+ },
+ "te_crown46.40.d": {
+  "en": "Hungary is a kingdom, and nobody has sat on its throne since 1918. The last king tried twice to take it back in 1921, and the second time our own army stopped him outside Budapest. His son Otto is a grown man now and lives abroad. He would come if he were asked, and the cardinal would crown him tomorrow. A committee of the Assembly would sooner have a prince of some small northern house, whom none of our neighbors is afraid of.",
+  "zh": "匈牙利是个王国，自1918年以来王位上一直无人。末代国王在1921年两次试图复位，第二次是我们自己的军队在布达佩斯城外拦住了他。他的儿子奥托如今已长大成人，住在国外。只要有人请，他就会来，枢机明天就会为他加冕。议会的一个委员会则宁愿找一位北方小王室的亲王，我们的邻国谁都不怕这样的人。"
+ },
+ "te_crown46.40.f": {
+  "en": "\\\"I was the boy with the lamp at Komárom when his father came through. It was October, and the train was full of officers who hadn't slept. The king put his head out and asked me what time it was. I told him, and he said thank you. Two days later they were turned around at Budaörs, and they went out of the country on a British boat. People used to ask me what he had said. I told them, and they thought that I was keeping something back.\\\"",
+  "zh": "“他父亲路过科马罗姆时，我就是那个提灯的男孩。那是十月，车上挤满了没睡觉的军官。国王探出头来问我几点了。我告诉了他，他说谢谢。两天后他们在布达厄尔什被逼回头，乘一艘英国船离开了这个国家。后来人们常问我他说了什么。我告诉他们，他们却认为我有所保留。”"
+ },
+ "te_crown46.40.t": {
+  "en": "The Last King's Son",
+  "zh": "末代国王之子"
+ },
+ "te_crown46.41.a": {
+  "en": "Ask the Americans for the crown, and wait for it.",
+  "zh": "向美国人索要王冠，并等它送来。"
+ },
+ "te_crown46.41.b": {
+  "en": "He can swear the oath bareheaded.",
+  "zh": "他可以不戴王冠宣誓。"
+ },
+ "te_crown46.41.d": {
+  "en": "Otto has come in on the night train with his brother and two suitcases. The streets from the station were full. The cardinal has everything ready except the crown. Our own guards carried it west in 1945, and it has been in an American vault ever since. By the old law nobody is king of Hungary until it has been on his head. The Americans say that they are keeping it for the Hungarian people. The lawyers of the Assembly say that an oath would do.",
+  "zh": "奥托带着弟弟和两只手提箱，乘夜车到了。从车站出来，沿街挤满了人。枢机把一切都备好了，只缺王冠。我们自己的卫队1945年把它带到了西边，此后它一直放在美国人的金库里。按照古法，王冠没有戴到头上，谁也不算匈牙利国王。美国人说他们是替匈牙利人民保管。议会的律师说宣个誓就行。"
+ },
+ "te_crown46.41.f": {
+  "en": "Receipt, for the file.\\n\\nOne iron chest, black, with three locks.\\nKeys to the same, none. The colonel of the crown guard says that he hasn't got them.\\nContents according to the colonel, one crown, one scepter, one orb.\\nContents according to us, one chest. Something moves in it when it is lifted.\\nLater. The colonel has remembered the keys.\\nSigned for by a captain of the Seventh Army, who asks to be told what he is signing for.",
+  "zh": "收据，存档。\\n\\n黑色铁箱一只，三把锁。\\n上述之钥匙，无。王冠卫队上校称钥匙不在他手上。\\n据上校称，内装王冠一顶、权杖一根、王权宝球一个。\\n据我方所见，内装箱子一只。抬起时里面有东西晃动。\\n稍后。上校想起钥匙了。\\n由第七集团军一名上尉签收，该上尉要求告知他签收的是什么。"
+ },
+ "te_crown46.41.t": {
+  "en": "A King Without a Crown",
+  "zh": "没有王冠的国王"
+ },
+ "te_crown46.42.a": {
+  "en": "Crown him. He will learn.",
+  "zh": "给他加冕。他会学的。"
+ },
+ "te_crown46.42.b": {
+  "en": "Thank him, and write to Otto after all.",
+  "zh": "谢过他，还是写信给奥托吧。"
+ },
+ "te_crown46.42.d": {
+  "en": "Our envoy has been to four courts. Three of them were polite. At the fourth he found a younger son of 34, a naval officer, who asked sensible questions about the harvest and would like to be of use. He speaks no Hungarian. He is a Lutheran and wishes to stay one. Prague and Belgrade have nothing against him, and Moscow wants to know only what he thinks of land reform. The cardinal says that somebody else will have to crown him.",
+  "zh": "我国使节走访了四个宫廷。其中三家很客气。在第四家，他找到一位34岁的小王子，是一名海军军官，问了几个关于收成的得体问题，愿意出一份力。他不会说匈牙利语。他是路德宗信徒，并且希望继续当下去。布拉格和贝尔格莱德对他没有意见，莫斯科只想知道他怎么看土地改革。枢机说得另找人给他加冕。"
+ },
+ "te_crown46.42.f": {
+  "en": "\\\"Jó napot kívánok.\\\"\\n\\\"Again. The o is longer.\\\"\\n\\\"Jó napot kívánok. What have I said?\\\"\\n\\\"You have wished me a good day.\\\"\\n\\\"And how do I wish them a good harvest?\\\"\\n\\\"We come to that in the third week.\\\"\\nThe prince wrote something on his cuff. Outside the window the ferry was late, and a man was telling everybody so.\\n\\\"They will want to hear about the harvest,\\\" he said. \\\"Could we do it second?\\\"",
+  "zh": "“Jó napot kívánok.”\\n“再来一遍。那个o要拖长。”\\n“Jó napot kívánok.我说了什么？”\\n“您祝我日安。”\\n“那怎么祝他们丰收呢？”\\n“第三个星期学到那儿。”\\n亲王在袖口上写了点什么。窗外渡船晚点了，一个男人正逢人便说。\\n“他们会想听收成的事，”他说，“能不能排在第二课？”"
+ },
+ "te_crown46.42.t": {
+  "en": "A Prince From the North",
+  "zh": "北方来的亲王"
+ },
+ "te_crown46_against_the_vote": {
+  "en": "Against the Vote",
+  "zh": "违背公投"
+ },
+ "te_crown46_against_the_vote_desc": {
+  "en": "The people were asked, and the government did the other thing.",
+  "zh": "问过了人民，政府却反着做。"
+ },
+ "te_crown46_bands_at_the_polls": {
+  "en": "Rifles at the Polls",
+  "zh": "投票站的步枪"
+ },
+ "te_crown46_bands_at_the_polls_desc": {
+  "en": "Armed royalists stood by the ballot boxes in many villages.",
+  "zh": "在许多村庄，武装保王党守在票箱旁。"
+ },
+ "te_crown46_court_agreed": {
+  "en": "Confirmed by the Judges",
+  "zh": "法官确认"
+ },
+ "te_crown46_court_agreed_desc": {
+  "en": "The high court heard every complaint before the crown gave up its powers.",
+  "zh": "在王室交出权力之前，最高法院审理了每一项申诉。"
+ },
+ "te_crown46_crown_without_powers": {
+  "en": "A Crown Without Powers",
+  "zh": "无权的王冠"
+ },
+ "te_crown46_crown_without_powers_desc": {
+  "en": "The king opens parliament and signs what it sends him.",
+  "zh": "国王主持议会开幕，议会送来什么他就签什么。"
+ },
+ "te_crown46_holy_crown": {
+  "en": "Crowned With the Holy Crown",
+  "zh": "以圣冠加冕"
+ },
+ "te_crown46_holy_crown_desc": {
+  "en": "The crown came home under guard, and the king was crowned with it in the old way.",
+  "zh": "王冠在护卫下归国，国王依古礼戴上它加冕。"
+ },
+ "te_crown46_king_is_back": {
+  "en": "The King Is Back",
+  "zh": "国王归来"
+ },
+ "te_crown46_king_is_back_desc": {
+  "en": "Foreign courts and governments deal with a crowned king in Athens again.",
+  "zh": "外国宫廷和政府又同雅典一位加冕的国王打交道了。"
+ },
+ "te_crown46_name_habsburg": {
+  "en": "von Habsburg",
+  "zh": "冯·哈布斯堡"
+ },
+ "te_crown46_name_otto": {
+  "en": "Otto",
+  "zh": "奥托"
+ },
+ "te_crown46_name_paul": {
+  "en": "Paul",
+  "zh": "保罗"
+ },
+ "te_crown46_name_robert": {
+  "en": "Robert",
+  "zh": "罗伯特"
+ },
+ "te_crown46_nobody_decides": {
+  "en": "Kingdom or Republic?",
+  "zh": "王国还是共和国？"
+ },
+ "te_crown46_nobody_decides_desc": {
+  "en": "The ministries put off what they can until the people have voted on the crown.",
+  "zh": "在人民就王冠问题投票之前，各部能拖的事都拖着。"
+ },
+ "te_crown46_oath_of_office": {
+  "en": "A King by Oath",
+  "zh": "宣誓为王"
+ },
+ "te_crown46_oath_of_office_desc": {
+  "en": "The king swore to keep the laws in front of the National Assembly.",
+  "zh": "国王在国民议会面前宣誓遵守法律。"
+ },
+ "te_crown46_open_campaign": {
+  "en": "An Open Campaign",
+  "zh": "公开的竞选"
+ },
+ "te_crown46_open_campaign_desc": {
+  "en": "The government kept out of the vote on the king, and both sides held their rallies.",
+  "zh": "政府没有插手关于国王的公投，双方都举行了集会。"
+ },
+ "te_crown46_stranger_king": {
+  "en": "A Stranger on the Throne",
+  "zh": "王位上的外人"
+ },
+ "te_crown46_stranger_king_desc": {
+  "en": "The king reads his speeches from a card that spells out how the words sound.",
+  "zh": "国王照着一张注明读音的卡片念演讲稿。"
+ },
+ "te_crown46_tt_asked_in_five_years": {
+  "en": "If the throne is still empty in five years, you are asked again.",
+  "zh": "如果五年后王位仍然空着，会再次询问你。"
+ },
+ "te_crown46_tt_envoy_goes_north": {
+  "en": "An envoy comes back with a name in four months, if Hungary is still at peace and outside Moscow's camp.",
+  "zh": "如果匈牙利仍处于和平且不在莫斯科阵营内，使节将在四个月后带回一个人选。"
+ },
+ "te_crown46_tt_greece_waits": {
+  "en": "The regent stays, and you are asked again in March 1948.",
+  "zh": "摄政留任，1948年3月会再次询问你。"
+ },
+ "te_crown46_tt_greek_vote_1": {
+  "en": "Greece votes within the month. The king wins about 19 times in 20.",
+  "zh": "希腊在一个月内投票。国王约有19/20的胜算。"
+ },
+ "te_crown46_tt_greek_vote_2": {
+  "en": "Greece votes within the month. The king wins about seven times in ten.",
+  "zh": "希腊在一个月内投票。国王约有七成胜算。"
+ },
+ "te_crown46_tt_greeks_trust": {
+  "en": "While there is war in the mountains, the government's hold on the country rises by 0.5 more each month.",
+  "zh": "在山地战争持续期间，政府对国家的控制每月额外上升0.5。"
+ },
+ "te_crown46_tt_hungary_asks": {
+  "en": "Hungary votes in June. The republic wins about six times in ten.",
+  "zh": "匈牙利将于六月投票。共和国约有六成胜算。"
+ },
+ "te_crown46_tt_italy_vote_1": {
+  "en": "The republic wins the vote on June 2 about seven times in ten.",
+  "zh": "共和国在6月2日的公投中约有七成胜算。"
+ },
+ "te_crown46_tt_italy_vote_2": {
+  "en": "The republic wins the vote on June 2 about nine times in ten.",
+  "zh": "共和国在6月2日的公投中约有九成胜算。"
+ },
+ "te_crown46_tt_italy_vote_3": {
+  "en": "The republic wins the vote on June 2 about 45 times in a hundred.",
+  "zh": "共和国在6月2日的公投中约有45%的胜算。"
+ },
+ "te_crown46_tt_italy_waits": {
+  "en": "On June 18 the judges confirm the count. Italy becomes a parliamentary republic, and Umberto II and his son leave the country.",
+  "zh": "6月18日，法官确认计票结果。意大利成为议会共和国，翁贝托二世和他的儿子离开这个国家。"
+ },
+ "te_crown46_tt_king_comes_home": {
+  "en": "The king returns to Athens and takes over from the regent. His brother Paul is next in line.",
+  "zh": "国王返回雅典，从摄政手中接过权力。他的弟弟保罗是下一顺位继承人。"
+ },
+ "te_crown46_tt_northern_king": {
+  "en": "The prince becomes king of Hungary.",
+  "zh": "该亲王成为匈牙利国王。"
+ },
+ "te_crown46_tt_otto_comes": {
+  "en": "Otto von Habsburg arrives in two months, if Hungary is still at peace and outside Moscow's camp.",
+  "zh": "如果匈牙利仍处于和平且不在莫斯科阵营内，奥托·冯·哈布斯堡将在两个月后抵达。"
+ },
+ "te_crown46_tt_otto_is_king": {
+  "en": "Otto von Habsburg becomes king of Hungary, and his brother Robert is next in line.",
+  "zh": "奥托·冯·哈布斯堡成为匈牙利国王，他的弟弟罗伯特是下一顺位继承人。"
+ },
+ "te_crown46_tt_regent_steps_down": {
+  "en": "The regent steps down, and the king stays abroad.",
+  "zh": "摄政卸任，国王留在国外。"
+ },
+ "te_crown46_tt_tildy_is_president": {
+  "en": "Zoltán Tildy becomes president of the republic.",
+  "zh": "蒂尔迪·佐尔坦出任共和国总统。"
+ },
+ "te_crown46_tt_umberto_leaves": {
+  "en": "Umberto II and his son leave the country.",
+  "zh": "翁贝托二世和他的儿子离开这个国家。"
+ },
+ "te_crown46_voted_for": {
+  "en": "Settled by a Vote",
+  "zh": "公投裁定"
+ },
+ "te_crown46_voted_for_desc": {
+  "en": "The people were asked what kind of state they wanted, and they answered.",
+  "zh": "人民被问过想要什么样的国家，他们给出了回答。"
+ }
+}

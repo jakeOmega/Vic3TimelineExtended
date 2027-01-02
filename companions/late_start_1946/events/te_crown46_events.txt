@@ -438,7 +438,7 @@ te_crown46.21 = {
 		te_crown46_king_comes_home = yes
 		custom_tooltip = {
 			text = te_crown46_tt_greeks_trust
-			set_global_variable = te_crown46_greeks_trust
+			set_global_variable = te_crown46_greeks_freed
 		}
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
@@ -492,6 +492,47 @@ te_crown46.22 = {
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		add_radicals = { value = large_radicals }
 		add_modifier = { name = te_crown46_against_the_vote months = 36 }
+		ai_chance = { base = 4 }
+	}
+}
+
+# April 1947, if George II reigns with Paul as his heir
+te_crown46.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_crown46.23.t
+	desc = te_crown46.23.d
+	flavor = te_crown46.23.f
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		te_crown46_george_reigns = yes
+	}
+
+	option = {
+		name = te_crown46.23.a
+		default_option = yes
+		te_crown46_george_dies = yes
+		add_treasury = {
+			value = gdp
+			multiply = -0.0006
+		}
+		add_loyalists = { value = 0.01 }
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 16 }
+	}
+
+	option = {
+		name = te_crown46.23.b
+		te_crown46_george_dies = yes
+		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 		ai_chance = { base = 4 }
 	}
 }
@@ -586,6 +627,7 @@ te_crown46.40 = {
 	option = {
 		name = te_crown46.40.b
 		te_crown46_write_to_otto = yes
+		te_ls_notice = { TAG = RUS NOTE = habsburg_moscow }
 		te_ls_notice = { TAG = CZH NOTE = habsburg }
 		te_ls_notice = { TAG = YUG NOTE = habsburg }
 		te_ls_notice = { TAG = ROM NOTE = habsburg }
@@ -682,6 +724,7 @@ te_crown46.42 = {
 	option = {
 		name = te_crown46.42.b
 		te_crown46_write_to_otto = yes
+		te_ls_notice = { TAG = RUS NOTE = habsburg_moscow }
 		te_ls_notice = { TAG = CZH NOTE = habsburg }
 		te_ls_notice = { TAG = YUG NOTE = habsburg }
 		te_ls_notice = { TAG = ROM NOTE = habsburg }

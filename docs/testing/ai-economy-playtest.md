@@ -161,7 +161,7 @@ technologies already grant, and the tile's breakdown shows it.
 
 | Check | Expect | If it fails |
 |---|---|---|
-| **The AI builds it.** Observer run to about 1900; count AI Public Housing levels in the states with the highest crowding ratio (`building="building_public_housing"` records under `building_manager` in a plain-text save). | Some levels in the most crowded states, none in states below their threshold. | None anywhere: the construction AI ignores the value (`scripting_best_practices.md` § AI and Cost-Only Buildings); add a monthly AI pass that queues a level in the most crowded state with `start_building_construction`, as the Grid Transfer Station's does. |
+| **The AI builds it.** Observer run to about 1900; count AI Public Housing levels in the states with the highest crowding ratio (`building="building_public_housing"` records under `building_manager` in a plain-text save). | Some levels in the most crowded states, none in states below their threshold. | None anywhere: the construction pass (`te_ai_build_pass_queue_public_housing`, since 2027-01-01) never reaches its last entry; move Public Housing up its order. |
 
 ## Harness run, 2026-11-11 (1.15.1)
 
@@ -568,6 +568,7 @@ With Kuromi's AI (Workshop) in the playset, that mod's Public Schools weight sta
 |---|---|---|
 | **The mod's groups.** The TOP20's law starts by group (the probe's `law_start` events, as #1877's trap 4 read them), and the `TE_INFO ai_mod_law_groups` line. | The mod's share of starts well under 92 of 193 (48%) while No Workers' Rights, Child Labor Allowed or No Health System hold, about a third; the freed starts in labour rights, health, welfare and children's rights. | Still near half: the engine's part of those laws' weight is larger than the offline count says, so lower `TE_AI_MOD_LAW_GROUP_CUT` to −150 or −200. Under a sixth: too strong, raise it to −50. The freed starts in other vanilla groups (taxation, trade, land reform) and not the social ones: the halving works and the social laws have no backers; that is a weight of their own, the owner's call. |
 | **What the halving costs.** The TOP20's holdings of the mod's institution laws (a National Bank, the ministries) and of the Rules of War laws; AI countries at peace still holding Total War, and for how long after a war. | Fewer and later than before, none gone. Total War left after a war a little later than before. | A mod system the AI no longer takes up at all (no National Bank among the TOP20 by 1900, no ministry by 1950): exempt that group, two lines out of each of its laws and a line in the test. AI countries holding Total War for years at peace: exempt the Rules of War group the same way. |
+| **Interest groups' bonuses** (2027-01-01, `ai.md` § AI Law Weights: Interest Groups' Bonuses). Over an AI-only year, above all from the 2026 start: laws AI countries start while a group that opposes them, the Trade Unions above all, stands at 5 or more, and how many lose the bonus that way (run 37 of the 2026 start: Germany, France, the Netherlands and Czechia, over inheritance laws). | Fewer than in run 37, not none: governments should still anger a group fairly often. | As many as before: lower `TE_AI_UNION_BONUS_LAW_CUT` (−40) and `TE_AI_IG_BONUS_LAW_FLOOR` (−80), but keep the floor above −100. Approval falls by more than the forecast: raise the two `SAFE_APPROVAL` values. None at all: raise the cut. |
 
 ## The AI electrification pass (#1877, 2026-11-28)
 
@@ -606,3 +607,38 @@ The AI's enactment weight for the two laws never reads the welfare bill: welfare
 |---|---|---|
 | **The defines bite.** AI industry and mines on No Automation, and plantations and mines on Road Carts, within a year of loading. | Rising at once: in the 1925 run half the automation-capable levels of 16 large AI economies were off after five years, against 22%. | Unchanged: the two lines aren't read (another mod's NAI block, a typo). |
 | **The labor-short late game.** The same from era 6 on; AI states with no unemployed or peasants; AI use of the mod's own automation methods and Consumer Robotics. | Automation back wherever wages are high, since profit counts them. | Rich AI economies short of workers with automation off: restore part of the employment factor. |
+
+## AI governments keep acts most of them don't oppose (2027-01-01)
+
+An AI repeals an amendment only when most of its government, by clout, dislikes the parent law (`docs/systems/mod_systems/amendments.md`,
+"When the AI Repeals an Amendment"). In the long 2026 game before it, 60 of 203 acts on central banks and schools went in one month. Nothing in
+the log or the panels shows a rule that never lets go, or one that still lets go too easily.
+
+| Measure | What to look for |
+|---|---|
+| Amendments of one kind in two AI-only saves ten years apart | most still there, and some gone: none gone at all means the clout sums read 0 (`te_ai_gov_against_<law>`) |
+| A government that dropped one | its groups against the act's law hold over half of the government's clout |
+
+## No subsidies in default (2027-01-01)
+
+Airport and highway subsidies forced by law lapse in default, and the AI drops its others (`docs/systems/mod_systems/ai.md`,
+"No subsidies in default").
+
+| Self-check | When | BROKEN means | Fallback |
+|---|---|---|---|
+| `default_subsidies` | Once a game: an AI country that has been in default a month or more and owns an airport or highway | One is still subsidized: taking `te_law_transport_subsidies` off didn't end the forcing, or the AI put the subsidy back within the month | If the modifier: take the two lines out of the static modifier and set the subsidies per building. If the AI: drop them every week |
+
+| Measure | What to look for |
+|---|---|
+| Countries bankrupt three times or more in five years, in a long 2026 game | well under the 47 of the game before it. About as many: the rest of their spending is the cause |
+
+## Service costs under a million people (2027-01-01)
+
+A level of an institution costs at least 1 bureaucracy, not vanilla's 10 (`NPolitics.MINIMUM_INVESTMENT_COST`;
+`docs/systems/mod_systems/ai.md`, "Service costs follow the population under a million"). No self-check: script can't read
+what a level costs.
+
+| Measure | What to look for |
+|---|---|
+| Government Administration levels and bureaucracy balance of AI countries under 500,000 people after a year (2026: Tonga, Seychelles, Antigua, St. Lucia, Tuvalu) | Offices they no longer need are gone, and they are out of default. Offices kept with a large surplus: the budget AI doesn't close them, so an AI pass should |
+| Their institution levels | About where they started. Raised until they need the offices again: the AI spends the saving, so consider 2 |

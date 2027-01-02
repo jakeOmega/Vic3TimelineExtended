@@ -48,7 +48,9 @@ start's: 1 is a service that barely runs, 2 one that reaches part of the country
 ## Free universities, guaranteed places and adult education
 
 The main mod asks every country about these three in its first months (`te_schooling_events.1` to `.3`). In 2026 each had settled them long
-ago, so all three count as asked everywhere (`te_modern_start_schooling`). Each can come back from 2031, at the main mod's 2.5% a year.
+ago, so all three count as asked everywhere (`te_modern_start_schooling`). Each can come back from 2031, at the main mod's 2.5% a year
+(`te_edu_again_waits`). Interest groups may petition for other amendments from April 2026: each country rolls once a year on a day of its own, and
+one petition keeps the next away for five years, so they don't come in a wave.
 `data/schooling.csv` has the countries that open with an amendment, each with a source:
 
 - **`tuition`, Tuition-Free Higher Education (51 countries)**: public universities charge their own citizens no tuition for a first degree.
@@ -68,6 +70,8 @@ ago, so all three count as asked everywhere (`te_modern_start_schooling`). Each 
 
 Tuition-Free Higher Education adds 15% to what universities do and to what the schools cost, Adult Education 10% to the schools' cost, and
 Guaranteed Places 30%.
+
+From 2031 the AI may repeal one, when most of its government is against it: see `later_years.md`, "Acts on banks and schools".
 
 China, Vietnam and Laos have State-Led Language Reform, where the main mod also asks who keeps the standard and how to treat minority
 languages. China has a law on the standard language that the state enforces, and since January 1, 2026 no longer allows schooling in a

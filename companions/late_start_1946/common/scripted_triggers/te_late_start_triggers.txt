@@ -128,6 +128,15 @@ te_late_start_under_controls = {
 	}
 }
 
+# Country scope: does a player steer our interest rate? No for an AI, for a player whose bank is delegated or independent, and
+# for one without a rate of their own, whose money follows another's.
+te_late_start_rate_by_hand = {
+	is_player = yes
+	te_mon_has_dial = yes
+	has_variable = te_mon_delegated
+	te_mon_mandate_runs_bank = no
+}
+
 # Country scope: is our money tied to TAG's?
 te_late_start_tied_to = {
 	te_mon_is_anchored = yes
@@ -176,7 +185,8 @@ te_late_start_both_among = {
 	}
 }
 
-# Any scope: the three western zones are still held by the three western powers, and those are at peace with each other
+# Any scope: the three western zones are still held by the three western powers, those are at peace with each other, and at least
+# one of America's allies lets its zone go (te_ls_terms.1 and .2)
 te_late_start_zones_can_join = {
 	c:USA ?= {
 		NOT = { c:GBR ?= { has_war_with = c:USA } }
@@ -184,8 +194,8 @@ te_late_start_zones_can_join = {
 	}
 	c:GUS ?= { is_subject_of = c:USA }
 	OR = {
-		te_late_start_zone_is_held = { TAG = GUK BY = GBR }
-		te_late_start_zone_is_held = { TAG = GFR BY = FRA }
+		te_ls_zone_will_join = { TAG = GUK BY = GBR }
+		te_ls_zone_will_join = { TAG = GFR BY = FRA }
 	}
 }
 
@@ -195,10 +205,11 @@ te_late_start_zone_is_held = {
 	c:$TAG$ ?= { is_subject_of = c:$BY$ }
 }
 
-# Any scope: none of the four zones has changed hands, besides the American one that te_late_start_zones_can_join tests
+# Any scope: none of the four zones has changed hands, besides the American one that te_late_start_zones_can_join tests, and
+# neither ally keeps its own
 te_late_start_zones_are_whole = {
-	te_late_start_zone_is_held = { TAG = GUK BY = GBR }
-	te_late_start_zone_is_held = { TAG = GFR BY = FRA }
+	te_ls_zone_will_join = { TAG = GUK BY = GBR }
+	te_ls_zone_will_join = { TAG = GFR BY = FRA }
 	te_late_start_zone_is_held = { TAG = GSV BY = RUS }
 }
 
@@ -266,5 +277,30 @@ te_late_start_keeps_the_plan = {
 			game_date >= 1950.6.1
 			global_var:te_ecw_tito ?= 1
 		}
+	}
+}
+
+# Country scope: does a one-party state of 1946 really keep other parties out? Turkey had let them in since September 1945, when the
+# National Development Party was approved. The Democrats followed on January 7, 1946 and ran in July
+te_late_start_bans_other_parties = {
+	NOT = { c:TUR ?= this }
+}
+
+# Country scope: a one-party state has a party beside its ruler's, so the law never named the only legal one. Rebels have a party of
+# their own, and that one doesn't count
+te_late_start_has_second_party = {
+	has_law_or_variant = law_type:law_single_party_state
+	te_late_start_bans_other_parties = yes
+	is_revolutionary = no
+	ruler ?= {
+		interest_group ?= {
+			has_party = yes
+			is_insurrectionary = no
+			save_temporary_scope_as = te_late_start_rulers_group
+		}
+	}
+	any_interest_group = {
+		is_insurrectionary = no
+		party ?= { NOT = { has_party_member = scope:te_late_start_rulers_group } }
 	}
 }

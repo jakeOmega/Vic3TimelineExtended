@@ -743,6 +743,18 @@ class StartTest(SessionTestCase):
         self.start()                                    # the refusals left the session as it was
         self.assertTrue(self.game.awake)
 
+    def test_a_start_that_may_wake_the_screen_ends_a_screen_saver_but_not_a_lock(self):
+        self.game.desk_is = Desk("scrnsave.scr", True, None)
+        self.assertEqual(self.session_error(lambda: self.start(wake_screen=True)).code, "screen_away")
+        self.game.desk_is = Desk("scrnsave.scr", True, "Default")
+        self.assertTrue(self.start(wake_screen=True)["wake_screen"])
+        self.assertTrue(self.game.wakes)
+
+    def test_a_start_with_a_screen_saver_that_stays_is_refused(self):
+        self.game.desk_is, self.game.saver_ends = Desk("OLEDCare.exe", True, "Default"), False
+        self.assertEqual(self.session_error(lambda: self.start(wake_screen=True)).code, "screen_away")
+        self.assertNotIn("snapshot", self.cli.verbs)
+
     def test_someone_at_the_machine_while_the_save_loads_is_not_retried(self):
         self.game.foreground = False
 

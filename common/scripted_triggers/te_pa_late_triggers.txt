@@ -29,8 +29,18 @@ te_pa_can_found_lob_but_money = { te_pa_late_can_found_but_money = { H = lob } }
 te_pa_can_found_lob = { te_pa_late_can_found = { H = lob } }
 te_pa_can_found_dat_but_money = { te_pa_late_can_found_but_money = { H = dat } }
 te_pa_can_found_dat = { te_pa_late_can_found = { H = dat } }
-te_pa_can_found_off_but_money = { te_pa_late_can_found_but_money = { H = off } }
-te_pa_can_found_off = { te_pa_late_can_found = { H = off } }
+# The Offshore Subsidiary is Survival's, so a retrenching firm may found one too: the goal only leads where a firm is
+# failing, and while this asked for no retrenchment nobody founded one for it. Retrenchment never cuts it.
+te_pa_can_found_off_but_money = {
+	te_pa_v_off <= 0
+	owner = { te_pa_private_ownership_ended = no }
+	te_pa_wait_over = { VAR = te_pa_off_again }
+	te_pa_late_open_off = yes
+}
+te_pa_can_found_off = {
+	te_pa_can_found_off_but_money = yes
+	te_pa_v_funds >= te_pa_late_spare_value
+}
 
 # Diversifying (te_pa_trust_triggers.txt § Diversifying): a first of the kind once every holding at home is full.
 te_pa_dv_can_lch = {

@@ -63,6 +63,13 @@ NPolitics = {
 	INCOHERENCE_FACTOR = 2								# The amount to multiply the approval value with to get an incoherence score for legitimacy
 	MAX_INSTITUTION_INVESTMENT = 9
 
+	# The least bureaucracy a level of an institution costs (owner, 2027-01-01). A level takes 1 for each 100,000 people in
+	# incorporated states, so vanilla's 10 charges every country under a million as if it had a million: in the 2026 start
+	# Tonga and seven like it were in default within a year, paying for government offices worth several times their income.
+	# At 1 the cost follows the population down to 100,000. The mod's own copies of the figure go with it:
+	# te_pa_pv_bur_unit_min and te_ai_new_institution_bureaucracy (test_institution_cost_floor.py).
+	MINIMUM_INVESTMENT_COST = 1							# vanilla 10
+
 	MOVEMENT_DEFAULT_MIN_SUPPORT_TO_CREATE = 0.025	# Default support (as calculated value) required to create a political movement, can be overriden in database
 	MOVEMENT_DEFAULT_MIN_SUPPORT_TO_MAINTAIN = 0.02	# Default support (as actual value) required to maintain a political movement, can be overriden in database
 

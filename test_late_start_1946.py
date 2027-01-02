@@ -27,7 +27,7 @@ MOD = REPO / "companions" / "late_start_1946"
 ECONOMY = ("pops", "population", "buildings", "production_methods")
 # Written by hand, unlike everything else in the history and localization folders
 BY_HAND = (
-    "common/history/countries/zz_te_late_start_standing.txt", "common/history/extra_history.txt",
+    "common/history/countries/zz_te_late_start_licenses.txt", "common/history/countries/zz_te_late_start_standing.txt", "common/history/extra_history.txt",
     "common/history/countries/zz_te_late_start_war_memories.txt",
     "common/history/diplomacy/te_late_start_relations.txt",
     "common/history/diplomacy/te_late_start_truces.txt",
@@ -45,7 +45,9 @@ BY_HAND = (
     "localization/english/te_late_start_china_l_english.yml",
     "localization/english/te_ecw_l_english.yml",
     "localization/english/te_ls_germany_l_english.yml", "localization/english/te_ls_indep_l_english.yml", "localization/english/te_ls_notes_l_english.yml",
+    "localization/english/te_ls_world_l_english.yml",
     "localization/english/te_late_start_titles_l_english.yml", "localization/english/te_ls_told_l_english.yml", "localization/english/te_ls_canada_l_english.yml",
+    "localization/english/te_ls_terms_l_english.yml", "localization/english/te_ls_india_l_english.yml", "localization/english/te_ls_indonesia_l_english.yml",
     "localization/english/te_ls_comecon_l_english.yml", "localization/english/te_ls_orgs_l_english.yml",
     "localization/english/te_ecw_quarrels_l_english.yml",
     "localization/english/te_ecw_fifties_l_english.yml",
@@ -55,6 +57,8 @@ BY_HAND = (
     "localization/english/te_annals46_l_english.yml",
     "common/character_templates/zz_te_crown46_people.txt",
     "localization/english/te_crown46_l_english.yml",
+    "common/character_templates/zz_te_thaw46_people.txt",
+    "localization/english/te_thaw46_l_english.yml", "localization/english/te_votes46_l_english.yml",
     "localization/english/te_meaf46_l_english.yml",
     "common/character_templates/te_asia46_characters.txt",
     "common/country_definitions/te_asia46_countries.txt",
@@ -519,6 +523,30 @@ class EconomyTest(unittest.TestCase):
         self.assertIn("pm_electric_sewing_machines", electric)
         self.assertEqual(set(), electric - set(re.findall(r"PM = ([\w-]+)", power)))
 
+    def test_electricity_goes_only_where_the_plan_has_it(self):
+        """te_late_start_power_on gives a whole country a method only if all its buildings of the kind are to run on electricity."""
+        text = (MOD / "common" / "scripted_effects" / "te_late_start_power.txt").read_text(encoding="utf-8-sig")
+        text = text.partition("te_late_start_power_on = {")[2]
+        wide, here = defaultdict(set), defaultdict(set)
+        for state, tag, inner in re.findall(r"\n\t(?:s:STATE_(\w+)\.region_state|c):(\w+) \?= \{(.*?)\n\t\}", text, re.S):
+            pairs = set(re.findall(r"BUILDING = (\w+) PM = ([\w-]+)", inner))
+            (here[tag, state] if state else wide[tag]).update(pairs)
+        groups = {}
+        for group in self.game.get_data("PM Groups").values():
+            names = set(group[1]["production_methods"][1])
+            groups |= dict.fromkeys(names, names)
+        checked, wrong = 0, []
+        for state, tag, inner in blocks("buildings"):
+            for part in inner.split("create_building")[1:]:
+                building = re.search(r'building = "(\w+)"', part)[1]
+                own = set(re.findall(r'"([\w-]+)"', part.partition("activate_production_methods")[2].partition("}")[0]))
+                for name in (pm for b, pm in wide[tag] if b == building):
+                    checked += 1
+                    if name not in own and not any((building, pm) in here[tag, state] for pm in own & groups[name]):
+                        wrong.append((tag, state, building, name))
+        self.assertGreater(checked, 500)
+        self.assertEqual([], wrong)
+
     def test_no_building_is_given_a_method_twice(self):
         """A method given to a building that runs it is listed twice, and the building works and employs twice over. So every
         switch goes through te_late_start_run_on_here, which asks first, and no history file makes one."""
@@ -552,6 +580,27 @@ class EconomyTest(unittest.TestCase):
         for tag in ("VNZ", "PER", "ARA", "MEX"):
             self.assertGreater(levels[tag], 0, tag)
         self.assertGreater(levels["USA"], sum(levels.values()) / 2)
+
+    def test_oil_rigs_stand_on_the_fields_of_1946(self):
+        """data/oil_fields.csv: its countries have rigs, and oil found, in those states and nowhere else."""
+        rows = self.build.read_table(MOD / "data" / "oil_fields.csv")
+        keys = {r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "oil.csv")}
+        self.assertEqual(set(), {k for r in rows for k in self.build.tags(r["sources"])} - keys)
+        fields = {(r["tag"], r["state"]): float(r["thousand_barrels"]) for r in rows}
+        tags = {tag for tag, _ in fields}
+        built, found = Counter(), set()
+        for state, owner, text in blocks("buildings"):
+            if owner in tags:
+                if "force_resource_discovery = building_oil_rig" in text:
+                    found.add((owner, state))
+                for part in text.split("create_building")[1:]:
+                    if "building_oil_rig" in part:
+                        built[owner, state] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        self.assertEqual(set(fields), set(built))
+        self.assertEqual(set(fields), found)
+        most = {tag: max((s for t, s in fields if t == tag), key=lambda s: fields[tag, s]) for tag in tags}
+        for tag, state in most.items():
+            self.assertEqual(built[tag, state], max(n for (t, _), n in built.items() if t == tag), tag)
 
     def test_the_known_works_stand(self):
         """data/works.csv: each names a real country, state, building and source, and is in the files."""
@@ -1437,12 +1486,45 @@ class SystemsTest(unittest.TestCase):
         for name in ("te_late_start_empire_lost", "te_late_start_after_suez"):
             self.assertRegex(modifiers, rf"(?m)^{name} = \{{\n\ticon = \S+\n\tcountry_prestige_mult = -0\.01\n\}}")
 
+    def test_the_plan_knows_what_each_building_costs(self):
+        """Every building the plan can weigh it can also order, at the cost its definition has (docs/economy_method.md, "The plan")."""
+        effects = (MOD / "common/scripted_effects/te_ls_plan.txt").read_text(encoding="utf-8-sig")
+        values = (MOD / "common/script_values/te_ls_plan.txt").read_text(encoding="utf-8-sig")
+        weighed = re.findall(r"te_ls_plan_weigh = \{ BUILDING = (\w+) \}", effects)
+        self.assertEqual(weighed, re.findall(r"te_ls_plan_order_level = \{ BUILDING = (\w+) \}", effects))
+        self.assertEqual(len(set(weighed)), len(weighed))
+        said = {name: int(cost) for names, cost in re.findall(r"limit = \{\n((?:(?!limit).)*?)\n\t\t\}\n\t\tvalue = (\d+)", values, re.S)
+                for name in re.findall(r"is_building_type = (\w+)", names)}
+        self.assertLessEqual(set(said), set(weighed))
+        classes = {"low": 200, "medium": 400, "high": 600, "very_high": 800, "super_high": 2000}
+        vanilla = json.loads((REPO / "vanilla_parsed/common/buildings.json").read_text(encoding="utf-8"))
+        mod = "\n".join(p.read_text(encoding="utf-8-sig") for p in sorted((REPO / "common/buildings").glob("*.txt")))
+        for name in weighed:
+            blocks = re.findall(rf"^(?:\w+:)?{name} = \{{\n(.*?)^\}}", mod, re.M | re.S)
+            ours = re.search(r"^\trequired_construction = construction_cost_(\w+)", "".join(blocks), re.M)
+            cost = ours[1] if ours else vanilla[name][1]["required_construction"][1].removeprefix("construction_cost_")
+            with self.subTest(name):
+                self.assertEqual(classes[cost], said.get(name, 600))
+
     def test_the_soviet_bonus_fades_before_it_would_end(self):
         """Given for 120 months on January 1, 1946, it must still be there on the pulse that puts the fading one in its place."""
         effects = (MOD / "common/scripted_effects/te_ls_standing.txt").read_text(encoding="utf-8-sig")
         self.assertIn("game_date >= 1955.12.1\n", effects)
         self.assertLess(effects.index("remove_modifier = te_late_start_took_berlin"),
                         effects.index("add_modifier = { name = te_late_start_took_berlin months = 120 is_decaying = yes }"))
+
+    def test_british_building_licenses_end_in_november_1954(self):
+        """Whole to 1951, then fading over what is left of their months (docs/economy_method.md, "British building licenses")."""
+        history = (MOD / "common/history/countries/zz_te_late_start_licenses.txt").read_text(encoding="utf-8-sig")
+        effects = (MOD / "common/scripted_effects/te_ls_licenses.txt").read_text(encoding="utf-8-sig")
+        whole = int(re.search(r"te_late_start_building_licenses months = (\d+) \}", history)[1])
+        fading = int(re.search(r"te_late_start_building_licenses months = (\d+) is_decaying = yes", effects)[1])
+        november_1954 = (1954 - 1946) * 12 + 10
+        self.assertEqual(whole, november_1954)
+        self.assertIn("game_date >= 1951.1.1\n", effects)
+        self.assertEqual((1951 - 1946) * 12 + fading, november_1954)
+        self.assertLess(effects.rindex("remove_modifier = te_late_start_building_licenses"),
+                        effects.index("add_modifier = { name = te_late_start_building_licenses"))
 
     def test_rebellions_under_way_have_their_movement_and_land(self):
         """Each rebel movement is made on day one and seated in February, on land the country holds."""
@@ -1486,6 +1568,18 @@ class SystemsTest(unittest.TestCase):
         self.assertIn("var:te_mon_stance_gap > 0", hold)
         self.assertIn("name = te_basket_avg value = var:te_basket_index", hold)
         self.assertIn("var:te_inflation_core < 0", end)
+
+    def test_a_players_bank_is_held_and_settled_like_an_ais(self):
+        """Players opened with the rate in hand: one left at its low 1946 figure brings crash after crash."""
+        text = re.sub(r"#.*", "", (MOD / "common/scripted_effects/te_late_start_money.txt").read_text(encoding="utf-8-sig"))
+        self.assertNotIn("te_mon_delegated", text)
+        hold, end = (text.split(f"\n{name} = {{")[1].split("\n}")[0]
+                     for name in ("te_late_start_hold_money", "te_late_start_end_controls"))
+        self.assertNotIn("is_player", hold)
+        self.assertEqual(2, hold.count("te_late_start_rate_by_hand = no"))
+        self.assertEqual(2, end.count("var:te_late_start_controls_end = 1\n\t\t\tte_late_start_rate_by_hand = no"))
+        main = (REPO / "common/scripted_effects/te_monetary_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(main, r"NOT = \{ has_variable = te_mon_delegated \} \}\s+set_variable = \{ name = te_mon_delegated value = 1 \}")
 
     def test_one_party_rulers_stand_no_early_vote(self):
         """A campaign seated another ruler in place of each of these in the long test games."""
@@ -1728,7 +1822,7 @@ class ScriptTest(unittest.TestCase):
         """Each caller of te_late_start_ask_once_more names a flag and a wait that the question's own pulse reads."""
         script = "\n".join(self.text.values())
         calls = re.findall(r"te_late_start_ask_once_more = \{ WHAT = (\w+) SENT = (\w+) \}", script)
-        self.assertEqual(["bonn", "canal_base", "gold", "korea", "palestine", "zones"], sorted(what for what, _ in calls))
+        self.assertEqual(["bonn", "canal_base", "gold", "korea", "nato", "north", "palestine", "zones"], sorted(what for what, _ in calls))
         # A button may bring a question back sooner (te_meaf46_raid_button)
         pulses = "\n".join(text for name, text in self.text.items() if "_buttons" not in str(name))
         for what, sent in calls:
@@ -1740,6 +1834,20 @@ class ScriptTest(unittest.TestCase):
                 self.assertIn(f"NOT = {{ has_global_variable = te_late_start_later_{what} }}", before)
                 # The event has a second text
                 self.assertIn(f"trigger = {{ has_global_variable = te_late_start_refused_{what} }}", script)
+
+    def test_a_still_front_ends_no_war(self):
+        """War support drains by itself, so each of these sides wins some back in its war's own month."""
+        effects = MOD / "common" / "scripted_effects"
+        for name, month, hold in (
+            ("te_vietnam_effects.txt", "te_vietnam_war_month", "te_vietnam_hills_hold"),
+            ("te_vietnam_effects.txt", "te_vietnam_war_month", "te_vietnam_paris_holds"),
+            ("te_meaf46_effects.txt", "te_meaf46_war_month", "te_meaf46_israel_holds"),
+        ):
+            with self.subTest(hold):
+                text = (effects / name).read_text(encoding="utf-8-sig")
+                body = text.split(f"\n{month} = {{")[1].split("\n}")[0]
+                self.assertIn(f"{hold} = yes", body)
+                self.assertIn("add_war_war_support", text.split(f"\n{hold} = {{")[1].split("\n}")[0])
 
     def test_relations_are_not_read_through_a_tag(self):
         for name, text in self.text.items():

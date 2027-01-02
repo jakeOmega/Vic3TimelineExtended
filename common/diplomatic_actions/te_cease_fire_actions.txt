@@ -51,6 +51,13 @@ te_cfl_armistice_action = {
 			}
 		}
 		custom_tooltip = {
+			text = te_cfl_need_one_war_tt
+			save_temporary_scope_as = te_cfl_t_actor
+			NOT = {
+				te_cfl_two_wars = { A = scope:te_cfl_t_actor B = scope:target_country }
+			}
+		}
+		custom_tooltip = {
 			text = te_cfl_need_months_tt
 			te_cfl_war_lasts = { OTHER = scope:target_country MONTHS = te_cfl_min_months }
 		}
@@ -88,11 +95,15 @@ te_cfl_armistice_action = {
 		custom_tooltip = te_cfl_armistice_effect_land_tt
 		te_cfl_show_trade = { OWNER = scope:target_country HOLDER = ROOT }
 		te_cfl_show_trade = { OWNER = ROOT HOLDER = scope:target_country }
-		custom_tooltip = te_cfl_armistice_effect_line_tt
+		te_cfl_show_handed_back = { SIGNER = ROOT ENEMY = scope:target_country }
+		te_cfl_show_handed_back = { SIGNER = scope:target_country ENEMY = ROOT }
+		te_cfl_show_line = { A = ROOT B = scope:target_country }
 		if = {
 			limit = {
 				NOT = { te_cfl_un_orders_it = { A = ROOT B = scope:target_country } }
+				te_cfl_some_ally_has_a_say = { A = ROOT B = scope:target_country }
 			}
+			custom_tooltip = te_cfl_ally_rule_tt
 			te_cfl_show_allies = { SIGNER = ROOT ENEMY = scope:target_country }
 			te_cfl_show_allies = { SIGNER = scope:target_country ENEMY = ROOT }
 		}
@@ -119,7 +130,7 @@ te_cfl_armistice_action = {
 		}
 
 		will_propose = {
-			te_cfl_ai_wish > 0
+			te_cfl_ai_would_offer = yes
 			te_cfl_ally_in_the_way = no
 		}
 
@@ -232,9 +243,35 @@ te_cfl_armistice_action = {
 					value = te_cfl_w_winning
 				}
 			}
+			if = {
+				limit = {
+					te_cfl_war_ahead = { OTHER = scope:actor }
+				}
+				add = {
+					desc = "TE_CFL_ACCEPT_AHEAD"
+					value = te_cfl_w_ahead
+				}
+			}
+			if = {
+				limit = {
+					te_cfl_far_stronger = { OTHER = scope:actor }
+				}
+				add = {
+					desc = "TE_CFL_ACCEPT_STRONGER"
+					value = te_cfl_w_stronger
+				}
+			}
 			add = {
 				desc = "TE_CFL_ACCEPT_LAND_LOST"
 				value = te_cfl_w_lost
+			}
+			add = {
+				desc = "TE_CFL_ACCEPT_LAND_GAINED"
+				value = te_cfl_w_gained
+			}
+			add = {
+				desc = "TE_CFL_ACCEPT_HANDED_BACK"
+				value = te_cfl_w_handed_back
 			}
 			add = {
 				desc = "TE_CFL_ACCEPT_INFAMY"

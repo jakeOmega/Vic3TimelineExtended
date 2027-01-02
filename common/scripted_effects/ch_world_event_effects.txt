@@ -125,6 +125,7 @@ ch_we_tick = {
 					is_at_war = no
 					in_default = no
 					scaled_debt < 0.5
+					ch_ai_saves_for_accord = no
 				}
 				if = {
 					limit = {

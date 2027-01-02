@@ -11,7 +11,8 @@
 #   te_io_rca, te_io_rct, te_io_rck, te_io_rcn   the appeal in hand: for whom, months left, what struck it (te_io_rc_struck_<n>),
 #               how many people; te_io_rcw, a member's share, and te_io_rcm, how much of the need is met, each month
 #   te_io_rcg   months until the next appeal may open
-# On a country: te_io_rcl, what it gives (te_io_rc_giving); te_io_rcc, no new appeal for it yet; te_io_rcx, its conduct was put
+# On a country: te_io_rcl, what it gives (te_io_rc_giving); te_io_rcq and te_io_rcj, what it gave to the last appeal in all, and
+#   over how many months (te_io_rc_record); te_io_rcc, no new appeal for it yet; te_io_rcx, its conduct was put
 #   to a vote this year; te_io_v_rcm, the appeal for it; te_io_v_rcw to te_io_v_rce3 with their te_io_a_ (te_io_apply).
 # On a state: te_io_rcs, the appeal is for it; te_io_v_rcm, the relief's size, while it has any.
 # ============================================================================
@@ -201,10 +202,12 @@ te_io_rc_appeal = {
 		}
 		save_scope_as = te_io_c
 	}
+	# What they gave to the last one no longer counts, but for the country helped, which isn't asked this time.
 	every_in_list = {
 		variable = te_io_m
-		limit = { is_player = no }
-		te_io_rc_ai_gives = yes
+		limit = { NOT = { this = scope:te_io_rc_to } }
+		te_io_var_forget = { N = te_io_rcq }
+		te_io_var_forget = { N = te_io_rcj }
 	}
 	te_io_rc_send = yes
 	te_io_rc_tell = { MSG = te_io_msg_appeal }
@@ -236,9 +239,23 @@ te_io_rc_kind = {
 # A month of it: what comes in, and what that does. Each giver and the country helped think better of each other.
 # Scope: organization with an appeal, saved as te_io_o.
 te_io_rc_send = {
+	var:te_io_rca = { save_scope_as = te_io_rc_to }  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_rc_month and te_io_rc_appeal test it first
+	# Every month: a war may have begun since the last, or an enemy joined.
+	every_in_list = {
+		variable = te_io_m
+		limit = { is_player = no }
+		te_io_rc_ai_gives = yes
+	}
+	every_in_list = {
+		variable = te_io_m
+		limit = {
+			te_io_brought = no
+			NOT = { this = scope:te_io_rc_to }
+		}
+		te_io_rc_note = yes
+	}
 	set_variable = { name = te_io_rcw value = te_io_rc_share }
 	set_variable = { name = te_io_rcm value = te_io_rc_met }
-	var:te_io_rca = { save_scope_as = te_io_rc_to }  # REVIEWED 2026-12-30 (tooltip_walk_new): te_io_rc_month and te_io_rc_appeal test it first
 	every_in_list = {
 		variable = te_io_m
 		limit = { te_io_rc_gives = yes }
@@ -254,6 +271,16 @@ te_io_rc_send = {
 		set_variable = { name = te_io_v_rcm value = scope:te_io_o.var:te_io_rcm }
 		trigger_event = { id = te_io_events.10 }
 	}
+}
+# One more month of what it gives to this appeal, nothing included. Scope: member.
+te_io_rc_note = {
+	if = {
+		limit = { NOT = { has_variable = te_io_rcj } }
+		set_variable = { name = te_io_rcq value = 0 }
+		set_variable = { name = te_io_rcj value = 0 }
+	}
+	change_variable = { name = te_io_rcq add = te_io_rc_giving }
+	change_variable = { name = te_io_rcj add = 1 }
 }
 te_io_rc_close = {
 	var:te_io_rca ?= { te_io_rc_unfeel = yes }
@@ -400,6 +427,7 @@ te_io_rc_zero = {
 	set_variable = { name = te_io_v_rch value = 0 }
 	set_variable = { name = te_io_v_rcd value = 0 }
 	set_variable = { name = te_io_v_rcg value = 0 }
+	set_variable = { name = te_io_v_rcf value = 0 }
 	set_variable = { name = te_io_v_rcs value = 0 }
 	set_variable = { name = te_io_v_rct value = 0 }
 	set_variable = { name = te_io_v_rce1 value = 0 }
@@ -433,6 +461,11 @@ te_io_rc_seat = {
 				change_variable = { name = te_io_v_rcg multiply = 2 }
 			}
 		}
+		# Also with no appeal open.
+		if = {
+			limit = { te_io_brought = no }
+			set_variable = { name = te_io_v_rcf value = te_io_rc_mercy }
+		}
 		if = {
 			limit = { te_io_rc_level <= 0 }
 			set_variable = { name = te_io_v_rct value = 1 }
@@ -459,6 +492,7 @@ te_io_rc_put = {
 	te_io_apply = { N = rch }
 	te_io_apply = { N = rcd }
 	te_io_apply = { N = rcg }
+	te_io_apply = { N = rcf }
 	te_io_apply = { N = rcs }
 	te_io_apply = { N = rct }
 	te_io_apply = { N = rce1 }
@@ -471,6 +505,8 @@ te_io_rc_put = {
 te_io_rc_teardown = {
 	every_country = {
 		te_io_var_forget = { N = te_io_rcl }
+		te_io_var_forget = { N = te_io_rcq }
+		te_io_var_forget = { N = te_io_rcj }
 		te_io_var_forget = { N = te_io_rcc }
 		te_io_var_forget = { N = te_io_rcx }
 		te_io_rc_unfeel = yes

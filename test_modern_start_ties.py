@@ -70,14 +70,23 @@ class ModernStartTiesTest(unittest.TestCase):
         self.assertEqual(self.tool.embargoes("kept"), kept)
 
     def test_no_treaty_ends_an_embargo_while_the_sanctions_last(self):
-        # The two articles the game's own embargo and te_modern_start_embargo_keep give way to
-        parsed = ParadoxFileParser()
-        parsed.parse_file(str(MOD / "common" / "treaty_articles" / "zz_te_modern_start_treaty_articles.txt"))
-        text = (MOD / "common" / "treaty_articles" / "zz_te_modern_start_treaty_articles.txt").read_text(encoding="utf-8-sig")
-        self.assertEqual(["trade_privilege", "foreign_investment_rights"], re.findall(r"^INJECT:(\w+) = \{", text, re.M))
+        # The main mod's two articles ask te_sx_may_deal. It replaces both, so an INJECT of ours into them would be lost
+        main = MOD.parent.parent / "common"
+        articles = (main / "treaty_articles" / "134_ordinary_deals.txt").read_text(encoding="utf-8-sig")
+        for name in ("trade_privilege", "foreign_investment_rights"):
+            self.assertIn("te_sx_may_deal = yes", articles.split(f"\nREPLACE:{name} = {{")[1].split("\n}")[0])
+        # Of two triggers of one name the game keeps the first it reads
+        self.assertLess(self.tool.EMBARGO_TRIGGER.name, "te_sanctions_triggers.txt")
+        body = self.tool.EMBARGO_TRIGGER.read_text(encoding="utf-8-sig").split("\nte_sx_may_deal = {\n")[1].split("\n}")[0]
         for ours, other in (("source", "target"), ("target", "source")):
-            check = rf"scope:{ours}_country = \{{\s+NOT = \{{ te_modern_start_sanctions_on = \{{ OTHER = scope:{other}_country \}} \}}"
-            self.assertEqual(2, len(re.findall(check, text)))
+            part = body.split(f"\tscope:{ours}_country = {{\n")[1].split("\n\t}")[0]
+            self.assertIn(f"NOT = {{ te_sx_sanctions = {{ ON = scope:{other}_country }} }}", part)
+            self.assertIn(f"NOT = {{ te_modern_start_sanctions_on = {{ OTHER = scope:{other}_country }} }}", part)
+
+    def test_an_embargo_put_back_leaves_one_modifier_and_waits_for_peace(self):
+        body = self.tool.EMBARGO_CHECK.read_text(encoding="utf-8-sig").split("\nte_modern_start_embargo_keep = {\n")[1]
+        self.assertIn("NOT = { has_war_with = c:$TARGET$ }", body)
+        self.assertLess(body.index("remove_modifier = te_modern_start_sanctions_upkeep"), body.index("add_modifier = { name = te_modern_start_sanctions_upkeep"))
 
     def test_every_embargo_without_a_cause_is_put_back(self):
         text = self.tool.EMBARGO_CHECK.read_text(encoding="utf-8-sig")

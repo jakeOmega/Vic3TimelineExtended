@@ -150,6 +150,17 @@ types gm_archaeology_widget_types
 		gm_arch_line = {
 			text = "gm_arch_row_dig_detail"
 		}
+		gm_step_row = {
+			blockoverride "row_label" {
+				text = "gm_arch_row_dig_progress_lbl"
+			}
+			blockoverride "row_frac" {
+				value = "[FixedPointToFloat( ScriptContainer.MakeScope.ScriptValue('gm_arch_disp_frac') )]"
+			}
+			blockoverride "row_value" {
+				text = "gm_arch_row_dig_progress_val"
+			}
+		}
 		gm_arch_line = {
 			text = "gm_arch_row_dig_innovation"
 		}

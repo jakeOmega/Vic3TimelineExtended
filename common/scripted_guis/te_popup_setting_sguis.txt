@@ -25,8 +25,14 @@ te_pop_row_debris_sgui = {
 	ai_is_valid = { always = no }
 }
 
+te_pop_row_io_votes_sgui = {
+	scope = country
+	is_shown = { te_pop_shows_io_votes = yes }
+	ai_is_valid = { always = no }
+}
+
 # scope:op is the row (its tens) and the choice (its units): 0 the popup, 1 a notification,
-# 2 neither.
+# 2 neither. 40 is a notification on screen.
 te_pop_set_sgui = {
 	scope = country
 	saved_scopes = { op }
@@ -65,6 +71,18 @@ te_pop_set_sgui = {
 		else_if = {
 			limit = { scope:op = 32 }
 			set_variable = { name = te_pop_debris value = 2 }
+		}
+		else_if = {
+			limit = { scope:op = 40 }
+			set_variable = { name = te_pop_io_votes value = 0 }
+		}
+		else_if = {
+			limit = { scope:op = 41 }
+			remove_variable = te_pop_io_votes
+		}
+		else_if = {
+			limit = { scope:op = 42 }
+			set_variable = { name = te_pop_io_votes value = 2 }
 		}
 	}
 }

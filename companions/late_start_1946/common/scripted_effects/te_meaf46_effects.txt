@@ -7,7 +7,7 @@
 #   palestine_runs          the war or its first year after: refugees go on moving
 #   flight                  how many Arabs of Israel's part leave: 1 as they did, 2 more, 3 fewer
 #   airlift                 months of flights from Iraq left
-#   british_left, abrogated, ismailia, command, base_ends       the British army in Egypt
+#   british_left, left_in_1946, abrogated, ismailia, command, base_ends    the British army in Egypt; left_in_1946 makes Suez harder for it
 #   officers                1 the king has gone, 2 a republic, 3 they were caught, 4 a bargain, 5 they left office
 #   suez                    1 Egypt has taken the canal, 2 the British are landing, 3 closed
 #   suez_result             1 Britain withdrew, 2 no nationalization, 3 Britain holds the canal, 4 Britain let Egypt keep it
@@ -85,6 +85,7 @@ te_meaf46_free = {
 						decol_record_chosen_release = yes
 					}
 				}
+				te_ls_world_new_country = { TAG = $TAG$ FROM = $FROM$ }
 				debug_log = "TE_LATE_START $TAG$ independent [TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
@@ -177,6 +178,7 @@ te_meaf46_war_begins = {
 		c:IRQ ?= { trigger_event = { id = te_meaf46.2 days = 1 popup = yes } }
 		c:ARA ?= { trigger_event = { id = te_meaf46.2 days = 2 popup = yes } }
 		c:EOT ?= { trigger_event = { id = te_meaf46.3 days = 1 popup = yes } }
+		te_ls_world_tell = { EVENT = te_ls_world.3 KNOWS = te_ls_knows_of_palestine }
 		debug_log = "TE_SELF_CHECK OK late_start_palestine_war date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
@@ -241,6 +243,7 @@ te_meaf46_war_month = {
 		set_global_variable = { name = te_meaf46_israel_army value = c:ISR.army_size }
 		set_global_variable = { name = te_meaf46_egypt_army value = c:EGY.army_size }
 		debug_log = "TE_LATE_START Palestine month=[GetGlobalVariable('te_meaf46_palestine_months').GetValue|0] Israel occupied=[GetGlobalVariable('te_meaf46_israel_lost').GetValue|2] battalions=[GetGlobalVariable('te_meaf46_israel_army').GetValue|0] Egypt occupied=[GetGlobalVariable('te_meaf46_egypt_lost').GetValue|2] battalions=[GetGlobalVariable('te_meaf46_egypt_army').GetValue|0]"
+		te_meaf46_israel_holds = yes
 		if = {
 			limit = {
 				NOT = { has_global_variable = te_meaf46_sent_5 }
@@ -289,6 +292,26 @@ te_meaf46_war_month = {
 	else = {
 		set_global_variable = { name = te_meaf46_palestine_settling value = 4 }
 		te_meaf46_do_settle = yes
+	}
+}
+
+# Any scope, monthly: Israel doesn't lose heart while less than a quarter of its land is occupied. In game S it lost the whole country
+# after seven months in which no enemy held any of it, because war support drains by itself. The same as te_china_1946_villages_hold
+te_meaf46_israel_holds = {
+	c:ISR ?= {
+		if = {
+			limit = {
+				exists = c:EGY
+				enemy_occupation < 0.25
+			}
+			every_scope_war = {
+				limit = {
+					is_war_participant = c:EGY
+					is_war_participant = c:ISR
+				}
+				add_war_war_support = { target = c:ISR value = 20 }
+			}
+		}
 	}
 }
 
@@ -377,6 +400,7 @@ te_meaf46_do_settle = {
 	if = {
 		limit = { global_var:te_meaf46_palestine_settling <= 3 }
 		set_global_variable = { name = te_meaf46_palestine_result value = global_var:te_meaf46_palestine_settling }
+		te_ls_world_tell = { EVENT = te_ls_world.4 KNOWS = te_ls_knows_of_palestine }
 	}
 	set_global_variable = { name = te_meaf46_palestine_runs value = 1 days = 330 }
 	every_country = {
@@ -1056,6 +1080,7 @@ te_meaf46_take_canal = {
 		}
 		debug_log = "TE_LATE_START Suez: Egypt takes the canal [TimeKeeper.GetCurrentDate.GetString]"
 	}
+	te_ls_world_note = { NOTE = canal KNOWS = te_ls_knows_of_canal }
 }
 
 # Scope: France
@@ -1123,6 +1148,7 @@ te_meaf46_land_at_port_said = {
 		}
 		debug_log = "TE_LATE_START Suez: Britain lands [TimeKeeper.GetCurrentDate.GetString]"
 	}
+	te_ls_world_note = { NOTE = landing KNOWS = te_ls_knows_of_landing }
 }
 
 # Scope: Britain
@@ -1146,6 +1172,7 @@ te_meaf46_leave_suez = {
 	te_meaf46_british_leave = yes
 	create_bidirectional_truce = { country = c:EGY months = 60 }
 	debug_log = "TE_LATE_START Suez: Britain withdraws us=[GetGlobalVariable('te_meaf46_suez_us').GetValue|0] [TimeKeeper.GetCurrentDate.GetString]"
+	te_ls_world_note = { NOTE = suez_left KNOWS = te_ls_knows_of_suez_end }
 }
 
 # Scope: Britain. France hears of the cease-fire on the telephone, Egypt has won, and Israel gives Sinai back for a way to the sea
@@ -1173,6 +1200,7 @@ te_meaf46_hold_suez = {
 		add_modifier = { name = te_meaf46_canal_taken_back months = 60 }
 	}
 	debug_log = "TE_LATE_START Suez: Britain holds the canal us=[GetGlobalVariable('te_meaf46_suez_us').GetValue|0] [TimeKeeper.GetCurrentDate.GetString]"
+	te_ls_world_note = { NOTE = suez_held KNOWS = te_ls_knows_of_suez_end }
 }
 
 # Scope: Egypt. Fuad II was six months old, and three regents signed for him
@@ -1360,6 +1388,7 @@ te_meaf46_found_libya = {
 			trigger_event = { id = te_meaf46.53 days = 2 popup = yes }
 		}
 		te_meaf46_houses = { STATE = STATE_TRIPOLI TAG = LBY LEVELS = 1 }
+		te_ls_world_new_country = { TAG = LBY FROM = GBR }
 		debug_log = "TE_LATE_START LBY independent [TimeKeeper.GetCurrentDate.GetString]"
 	}
 	# The first grant comes with the flag
@@ -2256,11 +2285,29 @@ te_meaf46_begin_algeria = {
 		limit = { te_meaf46_is_algeria = yes }
 		add_modifier = { name = te_meaf46_war_without_a_name }
 	}
+	te_ls_world_note = { NOTE = algeria KNOWS = te_ls_knows_of_algeria }
 }
 
 # Any scope. RESULT 1 independent, 2 divided, 3 the FLN beaten, 4 home rule, 5 another way, 6 independent without a war
 te_meaf46_end_algeria = {
 	set_global_variable = { name = te_meaf46_algeria_result value = $RESULT$ }
+	# A country that went without a war, or some other way, is no news here
+	if = {
+		limit = { global_var:te_meaf46_algeria_result ?= 1 }
+		te_ls_world_note = { NOTE = algeria_free KNOWS = te_ls_knows_of_algeria }
+	}
+	else_if = {
+		limit = { global_var:te_meaf46_algeria_result ?= 2 }
+		te_ls_world_note = { NOTE = algeria_divided KNOWS = te_ls_knows_of_algeria }
+	}
+	else_if = {
+		limit = { global_var:te_meaf46_algeria_result ?= 3 }
+		te_ls_world_note = { NOTE = algeria_french KNOWS = te_ls_knows_of_algeria }
+	}
+	else_if = {
+		limit = { global_var:te_meaf46_algeria_result ?= 4 }
+		te_ls_world_note = { NOTE = algeria_home_rule KNOWS = te_ls_knows_of_algeria }
+	}
 	s:STATE_ALGIERS = {
 		every_scope_state = { te_ecw_drop_modifier = { NAME = te_meaf46_war_without_a_name } }
 	}

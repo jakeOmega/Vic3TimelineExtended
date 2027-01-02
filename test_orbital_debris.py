@@ -249,7 +249,7 @@ class StrikeTest(unittest.TestCase):
         self.assertIn("sr_space_race_on = yes", potential)
         self.assertIn("has_technology_researched = guided_missiles", potential)
         possible = block(body, "possible")
-        for test in ("has_war_with = scope:target_country", "sr_has_space_program = yes",
+        for test in ("has_war_with = scope:target_country", "te_sat_has_program = yes",
                      "te_asat_has_orbital_assets = yes", "name = te_sat_campaigns target = scope:target_country"):
             self.assertIn(test, possible, test)
 

@@ -780,6 +780,7 @@ TERM_CUTS = {
     "te_pa_det_bold_tt": "It rises with",
     "te_pa_det_griev_tt": "fading by",
     "te_pa_row_posture_tt": "How the state treats",
+    "te_pa_roster_posture_tt": "How the state treats",
     "te_pa_box_header_tt": "may petition again",
     "te_pa_box_default_tt": "grants the petition",
     "te_pa_aw_price_tt": "climbs steeply",
@@ -1059,7 +1060,9 @@ class RowTest(unittest.TestCase):
             self.assertNotIn(f"ScriptContainer.GetVariableValue('{field}')", self.row)
         self.assertIn('text = "te_pa_rx_fv_cell"', self.row)
         self.assertIn('tooltip = "te_pa_row_fv_tt"', self.row)
-        self.assertIn('tooltip = "te_pa_row_posture_tt"', self.row)
+        # the roster's own hover: the window's key names the buttons beside it, which the roster has not
+        self.assertIn('tooltip = "te_pa_roster_posture_tt"', self.row)
+        self.assertNotIn("buttons", self.loc["te_pa_roster_posture_tt"])
         card = _type_body(self.gui, "te_pa_firm_row_expanded")
         for key in ("te_pa_row_bar_funds_tt", "te_pa_row_bar_conn_tt", "te_pa_row_bar_stand_tt"):
             self.assertIn(f'"{key}"', card)
@@ -1862,7 +1865,8 @@ class WindowWidthTest(unittest.TestCase):
         self.assertEqual(2 * 140 + 4, 284)
         for key in ("te_pa_ord_follow_btn", "te_pa_ord_exempt_btn"):
             self.fits(key, 132)
-        for key in ("te_pa_page_ord_follow", "te_pa_page_ord_exempt"):
+        # all three: with the posture set by hand neither button is pressed, so the label alone says what is in force
+        for key in ("te_pa_page_ord_follow", "te_pa_page_ord_exempt", "te_pa_page_ord_hand"):
             with self.subTest(key=key):
                 shown = self.budget.shown(key)
                 # at its smallest, 15 of the row's 17

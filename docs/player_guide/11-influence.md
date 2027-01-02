@@ -555,8 +555,7 @@ list](19-appendix-events.md#cultural-hegemony-event-list).
 AI countries use the same programs. Those with a share of 10% or more begin
 outreach and launch media campaigns, each only with 200 influence to spare
 beyond its cost, and they end either when their influence runs into deficit. An
-AI raises funding at a share of 10% or more, or from 2% to 5%, but only while it
-is out of default, its weekly surplus covers one more step and it has 200
+AI raises funding at a share of 2% or more, but only while it is out of default, its weekly surplus covers one more step and it has 200
 influence to spare beyond the step's; below 2%, or in an influence deficit, it
 tends to cut funding.
 
@@ -570,7 +569,8 @@ it loses first place or goes into default.
 
 Luminaries are named scientists, artists, stars and pioneers. Each scientist who
 lives in your country gives +5% Technology Research Speed, and each artist +5%
-throughput for arts buildings. Each star gives +3% Mass Migration Attraction and
+throughput for arts buildings. Past the first two, each further scientist in a
+country, or in one field, adds less: ten give about +25%. Each star gives +3% Mass Migration Attraction and
 +3% Cultural Pull. A pioneer gives +5% prestige, which fades to +1% over ten
 years. Each also has a trait for their field, with a smaller bonus for the
 country they live in: a chemist helps chemical plants, a physician lowers
