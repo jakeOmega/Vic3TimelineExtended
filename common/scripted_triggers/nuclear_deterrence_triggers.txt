@@ -2325,7 +2325,8 @@ nd_dispute_war_with = {
 # Dispute 3: $TARGET$ leads a play, or fights a war, against a country we
 # guarantee — by treaty or by umbrella — and we are not a party to it
 # ourselves. Not a war or play that country chose (nd_chose_quarrel_with,
-# through nd_beneficiary_threatened_by). Walks OUR treaties and subjects (a handful), not every country.
+# through nd_beneficiary_threatened_by). Walks OUR treaties and subjects (a
+# handful), not every country.
 nd_dispute_guarantee_against = {
 	NOT = { is_diplomatic_play_enemy_of = $TARGET$ }
 	NOT = { has_war_with = $TARGET$ }
