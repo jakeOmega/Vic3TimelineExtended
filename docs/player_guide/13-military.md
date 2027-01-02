@@ -364,7 +364,7 @@ The mod adds weekly lines to the war support breakdown.
 | Rebuked by the United Nations | The UN rebuked you and did not condemn you | −0.25 |
 | Fighting a UN-condemned enemy | An enemy in this war is condemned | +0.25 |
 | Enemy communications disruption | An enemy in this war runs a communications-disruption operation against you | −0.25 |
-| Enemy nuclear arsenal | An enemy has nuclear weapons, you don't, and neither a nuclear-armed guarantor nor your overlord's nuclear umbrella covers you | −0.25 |
+| Enemy nuclear arsenal | An enemy has nuclear weapons, you don't, and neither a nuclear-armed guarantor nor your overlord's nuclear umbrella covers you (neither does in a war you chose) | −0.25 |
 | Shelters and civil defense | Enemy nuclear arsenal applies and you have Civil Defense, from a [nuclear taboo event](14-nuclear.md#nuclear-taboo-events) | +0.125 |
 | Defending our own soil | You know War Propaganda, an enemy who attacked you wants your incorporated land or your country, and less than half of it is occupied | +1.5, falling to 0 as half the country is lost, or as the enemies' armies grow from five to ten times as strong as your side's |
 | Most of the country is lost | You know War Propaganda and more than half your country is occupied | Up to −4 |
