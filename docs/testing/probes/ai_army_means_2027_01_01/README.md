@@ -3,7 +3,7 @@
 Answers whether the gates and the smaller wish do what `docs/systems/mod_systems/ai.md`, "An AI Army Within Its Means", says. Nobody
 plays: each game starts by itself and quits on its date. Read `.claude/skills/game-qa/SKILL.md` first.
 
-## Result (2027-01-02, commit f45e9798, the laptop; peaks 48.9, 49.1 and about 52 GB)
+## Result (2027-01-02, commit f45e9798, the laptop; peaks 48.9, 49.1 and 52.5 GB)
 - **1946, January, without and with the change:** 2,716 and 2,724 battalions in 103 countries, no country without its army, eras 0 to 2
   at 4.5% and 3.9%. (`--old` compares the last month of the logs, which was February with 12 countries; January was compared by hand.)
 - **2026, January to February 2027.** The rule began in March for four countries, the only ones well over their means, at peace and in debt:
@@ -18,7 +18,8 @@ plays: each game starts by itself and quits on its date. Read `.claude/skills/ga
 - North Korea is no faster than before: the engine closes about 12 of its barracks a month whatever the wish, and had begun before the
   rule did. Its income fell from 148K to 54K meanwhile. What differs is the end it is heading for, not reached in this game.
 - Ukraine kept 180, Russia 253 and Sudan 40, all at war.
-- Eras 0 to 2 were 0.0% of every month's battalions, so the conscript refresh had nothing to clear and gave no verdict.
+- Eras 0 to 2 were 0.0% of battalions in every month, the first included, so this game can't show old types going away; the conscript
+  refresh gave no verdict. What a longer game should show: they don't come back (70 countries held more than a tenth of their army in them by 2030 without the gates).
 - The two-year self-check `ai_army_means` can't have run in 14 months. No script error was reported.
 - This start's tags: NKO, QTR, SDS, HOU.
 
