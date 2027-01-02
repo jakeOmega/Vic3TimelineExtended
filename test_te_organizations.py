@@ -192,11 +192,11 @@ class ModifierTest(unittest.TestCase):
 
     def test_the_texts_figures_are_the_scripts(self):
         self.assertEqual(float(LOC["te_io_join_at_n"]), number(VALUES, "te_io_join_at"))
-        price = " ".join(block(VALUES, "te_io_price").split())
+        price = " ".join(" ".join(block(VALUES, f"te_io_price_{part}").split()) for part in ("1", "2", "3", "rank"))
         self.assertIn("K = 3 } } } add = { value = scope:te_io_o.var:te_io_n subtract = 10 divide = 2 min = 0 max = 25 add = 50", price)  # consultation
         self.assertIn("K = 1 } } } add = { value = scope:te_io_o.var:te_io_n subtract = 3 multiply = 5 min = 0 add = 100", price)  # defense
         self.assertIn("K = 2 } } } add = { value = scope:te_io_o.te_io_strength multiply = 25 add = 50", price)  # trade, 75 at the usual strength
-        self.assertRegex(price, r"rank_value:great_power \} multiply = 4 .*rank_value:major_power \} multiply = 2")
+        self.assertRegex(price, r"rank_value:great_power \} value = 4 .*rank_value:major_power \} value = 2")
         self.assertIn("GetCustom('te_io_seat_t')", LOC["te_io_page_gives_tt"])
         # Accept names the page's own figure for us.
         self.assertIn("GetVariableValue('te_io_pq')", LOC["te_io_btn_accept_tt"])
@@ -470,7 +470,7 @@ class StandardsTest(unittest.TestCase):
             self.assertRegex(body, rf"while = \{{\s*count = \d+\s*limit = \{{ has_modifier = {name} \}}\s*remove_modifier = {name}")
 
     def test_a_seat_for_standards_alone_is_free_and_opposes_nobody(self):
-        self.assertNotIn("K = 4", block(VALUES, "te_io_price"))
+        self.assertNotIn("te_io_price_4", block(VALUES, "te_io_price"))
         self.assertNotIn("K = 4", block(TRIGGERS, "te_io_opposes"))
         self.assertIn("te_io_opposes = yes", block(SGUIS, "te_io_row_sgui"))
         self.assertIn("te_io_opposes = yes", block(EFFECTS, "te_io_ai_move"))
@@ -1446,6 +1446,19 @@ class FoundingTest(unittest.TestCase):
         self.assertEqual(dear, ["1", "2", "3"])
         self.assertEqual(re.findall(r"var:te_io_pk = (\d+)", ai), dear)
 
+    def test_the_page_names_every_part_of_the_seats_price(self):
+        """Jake, 2027-01-02: 220 looked arbitrary. A part added to te_io_price needs its line."""
+        price, show = block(VALUES, "te_io_price"), block(EFFECTS, "te_io_price_show")
+        parts = re.findall(r"te_io_price_\w+", price)
+        self.assertEqual(parts, [f"te_io_price_{p}" for p in ("1", "2", "3", "9", "subjects", "rank")])
+        self.assertIn("te_io_crowding", block(VALUES, "te_io_price_others"))
+        for part in (*parts, "te_io_price_others"):
+            var = re.search(rf"name = te_io_pp_(\w) value = scope:te_io_pl\.{part} ", show).group(1)
+            self.assertIn(f"GetCustom('te_io_price_{var}_t')", LOC["te_io_draft_cost_seat_tt"])
+            for key in re.findall(r"te_io_price_line_\w+", block(CUSTOM, f"te_io_price_{var}_t")):
+                self.assertIn(key, LOC)
+        self.assertIn("'te_io_draft_cost_seat_tt'", GUI)
+
     def test_only_a_founding_in_play_is_charged(self):
         """A start's organizations open through te_io_activate, which charges nobody."""
         self.assertNotIn("te_io_found_charge", block(EFFECTS, "te_io_activate"))
@@ -1562,7 +1575,7 @@ class StartDateOrganizationsTest(unittest.TestCase):
 
     def test_a_price_of_its_own_is_the_same_for_all(self):
         price = " ".join(block(VALUES, "te_io_price").split())
-        self.assertTrue(price.endswith("multiply = 2 } multiply = te_io_crowding round = yes if = { limit = { scope:te_io_o = { has_variable = te_io_sp } } "
+        self.assertTrue(price.endswith("multiply = te_io_price_rank multiply = te_io_crowding round = yes if = { limit = { scope:te_io_o = { has_variable = te_io_sp } } "
                                        "value = scope:te_io_o.var:te_io_sp }"), price)
 
     def test_readiness_comes_before_the_limits(self):

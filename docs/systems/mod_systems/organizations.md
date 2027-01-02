@@ -62,6 +62,8 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
   An organization's seats already take influence for good, so its founding fades over five years instead, as the UN's does (`un_founding_cost_modifier`): `te_io_founding` or `te_io_founding_small`,
   one for each founding, kept if the organization ends. The founder needs that much available and its seat's price too (`te_io_can_found`). `te_io_found_charge` is called
   by the page's button and by `te_io_ai_found`, not by `te_io_activate`, so what a start date has, or a companion mod opens later, costs nothing.
+- **The founding page says what the seat's figure is made of** (the owner, 2027-01-02: 220 looked arbitrary). `te_io_price` is a sum of parts (`te_io_price_1`, `_2`, `_3`, `_9`, `_subjects`),
+  times `te_io_price_rank` and `te_io_crowding`; `te_io_price_show` copies each to the draft and the cost line's tooltip has a line for each that counts. The 220: a great power's consultation with 20 members, (50 + 5) x 4.
 - **A seat's price** (`te_io_price`) is doubled for a major power and four times for a great one (the owner, 2026-12-28: the
   top power makes about 12,000 influence in 1953, so 200 was nothing to it). It grows with what makes the seat worth more:
   members to defend, a deeper common market, a bigger council. That is the soft cap on size.

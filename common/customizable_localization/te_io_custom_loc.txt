@@ -4366,6 +4366,120 @@ te_io_offers_4_t = {
 	}
 }
 
+# The parts of what the founder's seat takes, one line for each that counts (te_io_price_show).
+te_io_price_1_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_io_pp_1
+			var:te_io_pp_1 > 0
+		}
+		localization_key = te_io_price_line_1
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_price_2_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_io_pp_2
+			var:te_io_pp_2 > 0
+		}
+		localization_key = te_io_price_line_2
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_price_3_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_io_pp_3
+			var:te_io_pp_3 > 0
+		}
+		localization_key = te_io_price_line_3
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_price_9_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_io_pp_9
+			var:te_io_pp_9 > 0
+		}
+		localization_key = te_io_price_line_9
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_price_s_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_io_pp_s
+			var:te_io_pp_s > 0
+		}
+		localization_key = te_io_price_line_s
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_price_o_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_io_pp_o
+			var:te_io_pp_o > 0
+		}
+		localization_key = te_io_price_line_o
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+te_io_price_r_t = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_io_pp_r
+			var:te_io_pp_r = 4
+		}
+		localization_key = te_io_price_line_r4
+	}
+	text = {
+		trigger = {
+			has_variable = te_io_pp_r
+			var:te_io_pp_r = 2
+		}
+		localization_key = te_io_price_line_r2
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_io_blank
+	}
+}
+
 # What a seat takes: a price of its own, or by purpose.
 te_io_seat_t = {
 	type = container

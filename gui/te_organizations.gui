@@ -7833,7 +7833,7 @@ types te_organizations_types
 						maximumsize = { 1396 -1 }
 						align = left|nobaseline
 						using = te_nation_fontsize_row
-						tooltip = "te_io_draft_cost_tt"
+						tooltip = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_io_pq'), '(CFixedPoint)0' ), 'te_io_draft_cost_seat_tt', 'te_io_draft_cost_tt' )]"
 						text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_io_pq'), '(CFixedPoint)0' ), 'te_io_draft_cost_seat', 'te_io_draft_cost' )]"
 					}
 					te_lum_view_button = {

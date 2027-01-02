@@ -51,6 +51,7 @@
 #              (te_io_record), and the number of the newest
 #   te_io_pq   what a seat takes, or would, from the player looking at its page
 #   te_io_fc   on a draft: what founding it takes from the player (te_io_found_cost)
+#   te_io_pp_<x>   on a draft: the parts of what the founder's seat takes (te_io_price_show)
 #   te_io_fy, te_io_fn, te_io_fz   while its page is drawn: how many lean for, against, neither
 #   te_io_mx   votes for that each vote against takes, by the motion (te_io_mul_for)
 #   te_io_mr, te_io_mv, te_io_mg   a motion to change a rule: which, to what, and what that does to
@@ -5048,9 +5049,23 @@ te_io_draft_show = {
 		te_io_draft_choose = yes
 		scope:te_io_o = { set_variable = { name = te_io_pq value = scope:te_io_pl.te_io_price } }
 		scope:te_io_o = { set_variable = { name = te_io_fc value = scope:te_io_pl.te_io_found_cost } }
+		te_io_price_show = yes
 		# The page's buttons read scope:te_io_o, which is this one's.
 		set_variable = { name = te_io_dr value = scope:te_io_o }
 		add_to_variable_list = { name = te_io_dl target = scope:te_io_o }
+	}
+}
+# The parts of te_io_price, for the founding page's tooltip (te_io_price_<x>_t): a text can't read them from the
+# country with scope:te_io_o. Scope: the player, saved as te_io_pl, with scope:te_io_o.
+te_io_price_show = {
+	scope:te_io_o = {
+		set_variable = { name = te_io_pp_1 value = scope:te_io_pl.te_io_price_1 }
+		set_variable = { name = te_io_pp_2 value = scope:te_io_pl.te_io_price_2 }
+		set_variable = { name = te_io_pp_3 value = scope:te_io_pl.te_io_price_3 }
+		set_variable = { name = te_io_pp_9 value = scope:te_io_pl.te_io_price_9 }
+		set_variable = { name = te_io_pp_s value = scope:te_io_pl.te_io_price_subjects }
+		set_variable = { name = te_io_pp_r value = scope:te_io_pl.te_io_price_rank }
+		set_variable = { name = te_io_pp_o value = scope:te_io_pl.te_io_price_others }
 	}
 }
 # Lists every country the draft is for with how much it wants in (te_io_dc), a row each: the
