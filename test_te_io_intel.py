@@ -72,7 +72,7 @@ class SeatTest(unittest.TestCase):
         self.assertIn("te_io_var_forget = { N = te_io_pk_9 }", block(SGUIS, "te_io_pick_sgui"))
 
     def test_the_price_is_the_texts(self):
-        price = flat(block(IO_VALUES, "te_io_price"))
+        price = flat(block(IO_VALUES, "te_io_price_9"))
         self.assertIn("te_io_is_intel = yes } } add = 60 }", price)
         self.assertIn("60#! [concept_influence]", LOC["te_io_seat_9"])
 

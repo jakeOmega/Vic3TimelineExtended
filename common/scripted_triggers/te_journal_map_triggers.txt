@@ -832,3 +832,30 @@ te_jmap_elw_led_by = {
 te_jmap_elw_here = {
 	owner ?= { has_variable = te_el_w_code }
 }
+
+# Berlin Conference (122, 2027-01-02): what te_bc_map_store (te_congress_effects.txt) wrote on the state. State scope.
+# te_bc_map_k: 1 held, 2 goes to a clear case, 3 goes as the host rules, 4 open, 5 left divided; after the act 6 left to
+# one power, 7 reserved for one, 8 offered to a neutral.
+te_jmap_bc_kind = {
+	var:te_bc_map_k ?= $K$
+}
+te_jmap_bc_color = {
+	var:te_bc_map_c ?= $N$
+}
+te_jmap_bc_rival = {
+	var:te_bc_map_vc ?= $N$
+}
+# The region's power, or a subject of it, owns this state now
+te_jmap_bc_theirs = {
+	var:te_bc_map_by ?= { save_temporary_scope_as = te_jmap_bc_by }
+	te_bc_of = { POWER = scope:te_jmap_bc_by }
+}
+te_jmap_bc_one_rival = {
+	has_variable = te_bc_map_vs
+}
+te_jmap_bc_two_rivals = {
+	has_variable = te_bc_map_vs2
+}
+te_jmap_bc_fast = {
+	has_modifier = te_bc_reserved_modifier
+}

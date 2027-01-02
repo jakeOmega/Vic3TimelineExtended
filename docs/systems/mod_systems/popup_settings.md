@@ -12,6 +12,7 @@ The player chooses, for each kind of event that has a row, whether it comes as i
 |---|---|---|
 | `px_stake` | `te_px.1`, Whose War Is It? | we arm neither; Send Arms stays in the diplomatic actions |
 | `reb_start` | `te_reb.1`, The Rising | Hold the Towns; the entry's four answers |
+| `io_works` | `te_io_events.18`, Opening Day | a joint project is finished all the same; the notice, or the organization's page, says so (Jake, 2027-01-02; `joint_projects.md`) |
 | `debris` | none: `te_sat_campaign_notice` and `te_debris_climb_notice` | Orbital debris: a notification or neither, so no `te_pop_tell` (`satellites.md`) |
 | `io_votes` | none: `te_io_tell_vote` | How an organization's vote ended: 0 a toast, absent the feed, 2 neither (Jake, 2027-01-01; `organizations.md`). No event, since its text would be overwritten by the next notice. The notice of an automatic vote as it opens follows it too |
 
@@ -22,7 +23,7 @@ The player chooses, for each kind of event that has a row, whether it comes as i
 Only an event that can be left out: its default option changes nothing, or what it would do is also a standing setting in a panel. A choice with a price or a deadline stays a popup.
 
 1. Call `te_pop_tell` where the event was fired. It fires with no delay; a delayed one goes in a hidden event that calls it.
-2. A message in `extra_messages.txt` with its three `notification_` keys, saying where to act.
+2. A message in `extra_messages.txt` or `te_io_messages.txt` with its three `notification_` keys, saying where to act.
 3. `te_pop_shows_<key>` and its line in `te_pop_any`; `te_pop_now_<key>`; `te_pop_row_<key>_sgui`; three branches in `te_pop_set_sgui`, on the next ten.
 4. A `te_pop_row` in the window, `te_pop_name_<key>` and `te_pop_name_<key>_tt`, and `te_pop_hint_tt` on the event's default option.
 

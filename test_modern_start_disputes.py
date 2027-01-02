@@ -41,8 +41,10 @@ class ModernStartDisputesTest(unittest.TestCase):
 
     def test_every_text_exists_and_is_used(self):
         used = set(re.findall(r"\b(?:title|desc|flavor|name|text) = (te_dispute[\w.]+)", self.events_text + self.effects))
-        used -= set(re.findall(r"variable = \{ name = (\w+)", self.all))
+        used -= set(re.findall(r"variable = \{\s*name = (\w+)", self.all))
         used |= self.modifiers | {f"{name}_desc" for name in self.modifiers} | {"BGV", "BGV_ADJ"}
+        used |= {"movement_home_rule", "movement_home_rule_name", "movement_home_rule_short"}
+        used |= {"ideology_home_rule_movement", "ideology_home_rule_movement_desc"}
         used |= {f"notification_{name}_{part}" for name in self.messages for part in ("name", "desc", "tooltip")}
         self.assertEqual(used, set(self.loc))
 
@@ -67,6 +69,24 @@ class ModernStartDisputesTest(unittest.TestCase):
         opening, month = self.pulse.split("te_modern_start_disputes_opening = {")[1].split("te_modern_start_disputes_month = {")
         self.assertIn("id = te_dispute.30 days = 1", opening)
         self.assertNotIn("te_dispute.30 ", month)
+
+    def test_both_endings_in_yemen_ask_who_runs_the_south(self):
+        self.assertIn("id = te_dispute.32", self.pulse)
+        self.assertIn("id = te_dispute.32", self.effects)
+        self.assertIn("name = te_dispute_yemen_people", self.events["te_dispute.30"])
+        autonomy, command = self.events["te_dispute.32"].split("\toption = {")[1:]
+        self.assertIn("activate_law = law_type:law_devolution", autonomy)
+        self.assertIn("te_dispute_home_rule_begins = yes", command)
+
+    def test_the_home_rule_movement_may_fight_and_can_be_satisfied(self):
+        movement = script("common/political_movements/te_modern_start_home_rule_movement.txt")
+        laws = {"law_type:law_federal_system", "law_type:law_devolution"}
+        for block in ("creation_trigger", "disband_trigger"):
+            self.assertEqual(laws, set(re.findall(r"law_type:\w+", movement.split(f"\t{block} = {{")[1].split("\n\t}")[0])), block)
+        self.assertIn("has_variable = te_modern_start_home_rule", movement)
+        self.assertIn("set_variable = te_reb_may_fight", self.effects)
+        kinds = (REPO / "common/scripted_triggers/te_rebellion_triggers.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("has_variable = te_reb_may_fight", kinds.split("\nte_reb_kind_fights = {")[1].split("\n}")[0])
 
     def test_the_country_an_event_founds_has_a_definition_and_a_flag(self):
         for path in ("country_definitions/zz_te_modern_start_disputes.txt",

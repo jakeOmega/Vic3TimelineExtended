@@ -582,6 +582,21 @@ te_io_crowding = {
 # more a seat gives and the more it costs. Several purposes cost their sum. One a start date has may set
 # a price of its own (te_io_sp), the same for all: 32 members would pay 245 each.
 te_io_price = {
+	value = te_io_price_1
+	add = te_io_price_2
+	add = te_io_price_3
+	add = te_io_price_9
+	add = te_io_price_subjects
+	multiply = te_io_price_rank
+	multiply = te_io_crowding
+	round = yes
+	if = {
+		limit = { scope:te_io_o = { has_variable = te_io_sp } }
+		value = scope:te_io_o.var:te_io_sp
+	}
+}
+# Its parts, which the founding page names one by one (te_io_price_show): by purpose, 0 where it hasn't that one.
+te_io_price_1 = {
 	value = 0
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 1 } } }
@@ -593,6 +608,9 @@ te_io_price = {
 			add = 100
 		}
 	}
+}
+te_io_price_2 = {
+	value = 0
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 2 } } }
 		add = {
@@ -601,6 +619,9 @@ te_io_price = {
 			add = 50
 		}
 	}
+}
+te_io_price_3 = {
+	value = 0
 	if = {
 		limit = { scope:te_io_o = { te_io_does = { K = 3 } } }
 		add = {
@@ -612,11 +633,17 @@ te_io_price = {
 			add = 50
 		}
 	}
+}
+te_io_price_9 = {
+	value = 0
 	if = {
 		limit = { scope:te_io_o = { te_io_is_intel = yes } }
 		add = 60
 	}
-	# Its subjects come in with it, and it pays for them (rule 9).
+}
+# Its subjects come in with it, and it pays for them (rule 9).
+te_io_price_subjects = {
+	value = 0
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_9 = 4 }
 		save_temporary_scope_as = te_io_tp
@@ -625,20 +652,23 @@ te_io_price = {
 			add = 5
 		}
 	}
+}
+te_io_price_rank = {
+	value = 1
 	if = {
 		limit = { country_rank >= rank_value:great_power }
-		multiply = 4
+		value = 4
 	}
 	else_if = {
 		limit = { country_rank >= rank_value:major_power }
-		multiply = 2
+		value = 2
 	}
-	multiply = te_io_crowding
-	round = yes
-	if = {
-		limit = { scope:te_io_o = { has_variable = te_io_sp } }
-		value = scope:te_io_o.var:te_io_sp
-	}
+}
+# What its other seats for the same purposes add, in percent.
+te_io_price_others = {
+	value = te_io_crowding
+	subtract = 1
+	multiply = 100
 }
 
 # What founding scope:te_io_o takes, by its dearest purpose: te_io_founding or te_io_founding_small, which fade over
@@ -885,6 +915,15 @@ te_io_why_joint = {
 		limit = { scope:te_io_o = { te_io_is_joint = yes } }
 		add = 25
 		if = {
+			limit = {
+				te_io_jp_holds = yes
+				te_io_outsider = yes
+				scope:te_io_o = { te_io_jp_terms = yes }
+			}
+			# A canal's owner weighs its terms before it takes a seat (rules 17 and 18).
+			add = scope:te_io_o.te_io_jp_worth
+		}
+		else_if = {
 			limit = { te_io_jp_holds = yes }
 			add = 40
 		}
@@ -911,6 +950,7 @@ te_io_why_joint = {
 		if = {
 			limit = {
 				scope:te_io_o = { te_io_jp_done = no }
+				te_io_jp_spared = no
 			}
 			# By degree as its debt grows, as for a space agency.
 			add = {
@@ -1091,7 +1131,8 @@ te_io_why_clash = {
 		add = -200
 	}
 }
-# No influence for it, where it takes any.
+# No influence for it, where it takes any. A member is given three months to find it: the AI ends pacts
+# of its own accord when its influence runs out, and is soon above 0 again.
 te_io_why_influence = {
 	value = 0
 	if = {
@@ -1112,7 +1153,7 @@ te_io_why_influence = {
 	else_if = {
 		limit = {
 			te_io_is_member = yes
-			influence < 0
+			te_io_dry_long = yes
 		}
 		add = -100
 	}
@@ -1970,7 +2011,7 @@ te_io_op_need = {
 		}
 		add = te_io_subjects_new
 	}
-	# Who proposes, who may veto, and the dues.
+	# Who proposes, who may veto, the dues, and a canal owner's terms.
 	else_if = {
 		limit = {
 			scope:te_io_o.var:te_io_mt = 6

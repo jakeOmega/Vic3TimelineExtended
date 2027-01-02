@@ -1,0 +1,241 @@
+﻿# The monthly look at a war (te_cfl_monthly_country): whether its front stands still, which the AI's wish for an
+# armistice reads, and the log.
+#
+# What the AI thinks of an armistice, and what stops one: a line for each of the two countries that began a war,
+# every three months, in debug.log (docs/systems/mod_systems/cease_fire_lines.md, "The armistice").
+#
+# TE_CFL wish <who> on <foe> wish= (an AI offers above 0, if the foe's is above 0 too)
+#   block=  0 if the offer could be made, else the sum of 1 under six months, 2 neither holds a state of the other,
+#           4 one of them may not sign, 8 a world war, 16 two wars, 32 refused or vetoed not long ago, 64 an ally in the way
+#   months= the war's length; lost= and gained= percent of the people it would lose and gain; occupied= percent
+#   signs=  the sum of 1 stalled, 2 weary, 4 peace movement, 8 in default, 16 stronger, 32 ahead
+#   still=  months since its occupied share last moved (te_cfl_still); both need te_cfl_still_months for a standstill
+#   support= 0 to 3: at most 25, 50, 75 or more
+
+# Scope: country, once a month while it is at war and the system is on. te_cfl_still counts the months since its
+# occupied share last moved by te_cfl_still_band. One number for all its wars: a second front that moves hides a dead one.
+te_cfl_watch_front = {
+	if = {
+		limit = {
+			te_cease_fire_on = yes
+			is_at_war = yes
+		}
+		if = {
+			limit = {
+				has_variable = te_cfl_still
+				has_variable = te_cfl_front
+				enemy_occupation < {
+					value = var:te_cfl_front
+					add = te_cfl_still_band
+				}
+				enemy_occupation > {
+					value = var:te_cfl_front
+					subtract = te_cfl_still_band
+				}
+			}
+			change_variable = { name = te_cfl_still add = 1 }
+		}
+		else = {
+			set_variable = { name = te_cfl_front value = enemy_occupation }
+			set_variable = { name = te_cfl_still value = 0 }
+		}
+	}
+	else = {
+		remove_variable = te_cfl_front
+		remove_variable = te_cfl_still
+	}
+}
+
+# Scope: a country that began a war, or its target. FOE the other.
+te_cfl_log_wish = {
+	$FOE$ = {
+		save_scope_as = te_cfl_v_foe
+		save_scope_as = target_country
+	}
+	save_scope_as = te_cfl_log_us
+	set_variable = { name = te_cfl_log_foe value = scope:te_cfl_v_foe }
+	set_variable = { name = te_cfl_log_wish value = te_cfl_ai_wish }
+	set_variable = { name = te_cfl_log_lost value = te_cfl_people_lost }
+	set_variable = { name = te_cfl_log_gained value = te_cfl_people_gained }
+	set_variable = {
+		name = te_cfl_log_occupied
+		value = {
+			value = enemy_occupation
+			multiply = 100
+		}
+	}
+	set_variable = { name = te_cfl_log_months value = 0 }
+	set_variable = { name = te_cfl_log_still value = 0 }
+	if = {
+		limit = { has_variable = te_cfl_still }
+		set_variable = { name = te_cfl_log_still value = var:te_cfl_still }
+	}
+	set_variable = { name = te_cfl_log_support value = 0 }
+	every_scope_war = {
+		limit = { is_war_participant = scope:te_cfl_v_foe }
+		save_scope_as = te_cfl_log_war
+		scope:te_cfl_log_us = {
+			set_variable = { name = te_cfl_log_months value = "scope:te_cfl_log_war.war_duration_months" }
+			set_variable = {
+				name = te_cfl_log_support
+				value = {
+					value = 0
+					if = {
+						limit = {
+							scope:te_cfl_log_war = { has_war_support = { target = scope:te_cfl_log_us value > 25 } }
+						}
+						add = 1
+					}
+					if = {
+						limit = {
+							scope:te_cfl_log_war = { has_war_support = { target = scope:te_cfl_log_us value > 50 } }
+						}
+						add = 1
+					}
+					if = {
+						limit = {
+							scope:te_cfl_log_war = { has_war_support = { target = scope:te_cfl_log_us value > 75 } }
+						}
+						add = 1
+					}
+				}
+			}
+		}
+	}
+	set_variable = {
+		name = te_cfl_log_block
+		value = {
+			value = 0
+			if = {
+				limit = {
+					NOT = { te_cfl_war_lasts = { OTHER = scope:te_cfl_v_foe MONTHS = te_cfl_min_months } }
+				}
+				add = 1
+			}
+			if = {
+				limit = {
+					NOR = {
+						te_cfl_holds_land_of = { OWNER = scope:te_cfl_v_foe HOLDER = scope:te_cfl_log_us }
+						te_cfl_holds_land_of = { OWNER = scope:te_cfl_log_us HOLDER = scope:te_cfl_v_foe }
+					}
+				}
+				add = 2
+			}
+			if = {
+				limit = {
+					OR = {
+						te_cfl_may_sign = no
+						scope:te_cfl_v_foe = { te_cfl_may_sign = no }
+						is_subject_of = scope:te_cfl_v_foe
+						scope:te_cfl_v_foe = { is_subject_of = scope:te_cfl_log_us }
+					}
+				}
+				add = 4
+			}
+			if = {
+				limit = {
+					any_diplomatic_play = {
+						te_cfl_is_war_of = { A = scope:te_cfl_log_us B = scope:te_cfl_v_foe }
+						te_cfl_is_world_war = yes
+					}
+				}
+				add = 8
+			}
+			if = {
+				limit = {
+					te_cfl_two_wars = { A = scope:te_cfl_log_us B = scope:te_cfl_v_foe }
+				}
+				add = 16
+			}
+			if = {
+				limit = {
+					OR = {
+						te_cfl_on_list = { LIST = te_cfl_refusers WHO = scope:te_cfl_v_foe }
+						te_cfl_on_list = { LIST = te_cfl_vetoed WHO = scope:te_cfl_v_foe }
+					}
+				}
+				add = 32
+			}
+			if = {
+				limit = {
+					te_cfl_ally_in_the_way = yes
+				}
+				add = 64
+			}
+		}
+	}
+	set_variable = {
+		name = te_cfl_log_signs
+		value = {
+			value = 0
+			if = {
+				limit = {
+					te_cfl_war_stalled = { OTHER = scope:te_cfl_v_foe }
+				}
+				add = 1
+			}
+			if = {
+				limit = {
+					te_cfl_war_weary = { OTHER = scope:te_cfl_v_foe }
+				}
+				add = 2
+			}
+			if = {
+				limit = {
+					te_cfl_anti_war_movement = yes
+				}
+				add = 4
+			}
+			if = {
+				limit = {
+					in_default = yes
+				}
+				add = 8
+			}
+			if = {
+				limit = {
+					te_cfl_far_stronger = { OTHER = scope:te_cfl_v_foe }
+				}
+				add = 16
+			}
+			if = {
+				limit = {
+					te_cfl_war_ahead = { OTHER = scope:te_cfl_v_foe }
+				}
+				add = 32
+			}
+		}
+	}
+	debug_log = "TE_CFL wish [THIS.GetCountry.GetTagName] on [THIS.Var('te_cfl_log_foe').GetCountry.GetTagName] wish=[THIS.Var('te_cfl_log_wish').GetValue|1] block=[THIS.Var('te_cfl_log_block').GetValue|0] months=[THIS.Var('te_cfl_log_months').GetValue|0] still=[THIS.Var('te_cfl_log_still').GetValue|0] signs=[THIS.Var('te_cfl_log_signs').GetValue|0] support=[THIS.Var('te_cfl_log_support').GetValue|0] lost=[THIS.Var('te_cfl_log_lost').GetValue|1] gained=[THIS.Var('te_cfl_log_gained').GetValue|1] occupied=[THIS.Var('te_cfl_log_occupied').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+	remove_variable = te_cfl_log_foe
+	remove_variable = te_cfl_log_wish
+	remove_variable = te_cfl_log_lost
+	remove_variable = te_cfl_log_gained
+	remove_variable = te_cfl_log_occupied
+	remove_variable = te_cfl_log_months
+	remove_variable = te_cfl_log_support
+	remove_variable = te_cfl_log_block
+	remove_variable = te_cfl_log_signs
+	remove_variable = te_cfl_log_still
+}
+
+# Scope: country at war, once a month. The one that opened the war writes for both.
+te_cfl_log_wishes = {
+	save_scope_as = te_cfl_log_a
+	set_variable = { name = te_cfl_log_done value = yes days = 85 }
+	every_country = {
+		limit = {
+			has_war_with = scope:te_cfl_log_a
+			save_temporary_scope_as = te_cfl_log_t_b
+			any_diplomatic_play = {
+				is_war = yes
+				te_cfl_is_rising = no
+				initiator_is = scope:te_cfl_log_a
+				target_is = scope:te_cfl_log_t_b
+			}
+		}
+		save_scope_as = te_cfl_log_b
+		scope:te_cfl_log_a = { te_cfl_log_wish = { FOE = scope:te_cfl_log_b } }
+		te_cfl_log_wish = { FOE = scope:te_cfl_log_a }
+	}
+}

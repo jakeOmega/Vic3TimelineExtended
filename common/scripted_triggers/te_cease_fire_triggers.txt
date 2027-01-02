@@ -344,6 +344,24 @@ te_cfl_war_lasts = {
 	}
 }
 
+# Scope: country at war. A war goal nobody marches on isn't the only standstill: the side that holds the land it came
+# for has an occupied goal, so by that test alone the winner of a dead front never called the war stalled.
+# Six months in which neither side's occupied share has moved says it too.
+te_cfl_war_still = {
+	trigger_if = {
+		limit = { has_variable = te_cfl_still }
+		var:te_cfl_still >= te_cfl_still_months
+	}
+	trigger_else = { always = no }
+	$OTHER$ = {
+		trigger_if = {
+			limit = { has_variable = te_cfl_still }
+			var:te_cfl_still >= te_cfl_still_months
+		}
+		trigger_else = { always = no }
+	}
+}
+
 te_cfl_war_stalled = {
 	save_temporary_scope_as = te_cfl_t_side
 	any_scope_war = {

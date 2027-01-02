@@ -510,7 +510,7 @@ te_io_use_next = {
 		value = var:te_io_mv
 	}
 }
-# What a change to who proposes, the veto or the dues would do for it (te_io_op_need). Dues count
+# What a change to who proposes, the veto, the dues or a canal owner's terms would do for it (te_io_op_need). Dues count
 # double, since they are money.
 te_io_order_need = {
 	value = 0
@@ -523,6 +523,10 @@ te_io_order_need = {
 		limit = { scope:te_io_o.var:te_io_mr = 2 }
 		value = te_io_veto_view_new
 		subtract = te_io_veto_view
+	}
+	else_if = {
+		limit = { scope:te_io_o.var:te_io_mr >= 17 }
+		value = te_io_jp_terms_view
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mr >= 15 }

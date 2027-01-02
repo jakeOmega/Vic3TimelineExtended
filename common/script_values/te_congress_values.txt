@@ -106,8 +106,8 @@ te_bc_claims_calc = {
 		round = yes
 	}
 }
-# The share of a region from which its holder needs no stake, and the share held by
-# peoples without a state from which a region is open
+# The share of a region from which its holder needs no stake, and the share no power
+# holds (te_bc_free_land) from which a region is open
 te_bc_held_share = 0.25
 te_bc_open_share = 0.5
 # Below this many matters there is nothing to meet about
@@ -199,6 +199,14 @@ te_bc_stateless_land = {
 	value = 0
 	every_scope_state = {
 		limit = { te_bc_stateless = yes }
+		add = num_provinces
+	}
+}
+# Land no power holds: of peoples without a state and of independent kingdoms
+te_bc_free_land = {
+	value = te_bc_stateless_land
+	every_scope_state = {
+		limit = { te_bc_native_land = yes }
 		add = num_provinces
 	}
 }
@@ -451,10 +459,89 @@ te_bc_reach_calc = {
 }
 # A reserved region is kept for this many months
 te_bc_reserve_months = 120
-# The involvement a stake brings: the first tier, so that the claim counts
-te_bc_involvement = 2500
+# and lost after this many, if its holder has no land there by then
+te_bc_settle_months = 36
+# The involvement a stake brings where its holder isn't Engaged (from 1,000), so that the claim
+# counts. A claim alone holds 1,500, and six stakes in one strategic region stay under the
+# engine's 10,000, past which it asserts
+te_bc_involvement = 1500
 # The share of the people of a last corner who become radicals
 te_bc_corner_radicals = 0.5
+
+# ---- protection for the states there ------------------------------------------------
+# What a protectorate takes in influence, and the months before a state that refused is asked again
+te_bc_pr_influence = 10
+te_bc_pr_wait_months = 12
+te_bc_pr_yes_relations = 20
+te_bc_pr_no_relations = -10
+# Scope: country, the state, scope:te_bc_po the power. At 0 or more it accepts. Against Britain in
+# an 1881 save, at relations of 0: Sokoto, Ethiopia and Madagascar refuse, Buganda, Benin and the
+# small states accept. Against a power with a small army most refuse.
+te_bc_pr_w_base = 15
+te_bc_pr_w_army = {
+	value = army_size
+	multiply = -200
+	divide = {
+		value = scope:te_bc_po.army_size
+		min = 1
+	}
+	min = -60
+	round = yes
+}
+te_bc_pr_w_rank = {
+	value = 0
+	if = {
+		limit = { country_rank >= rank_value:unrecognized_regional_power }
+		value = -10
+	}
+}
+te_bc_pr_w_relations = {
+	value = "relations(scope:te_bc_po)"
+	divide = 5
+	round = yes
+}
+te_bc_pr_will = {
+	value = te_bc_pr_w_base
+	add = te_bc_pr_w_army
+	add = te_bc_pr_w_rank
+	add = te_bc_pr_w_relations
+}
+# Scope: state. Which of a country's states says whom it is left to: its capital, else its largest
+te_bc_pr_weight = {
+	value = num_provinces
+	if = {
+		limit = { owner.capital ?= this }
+		add = 10000
+	}
+}
+# Scope: country, the state, scope:te_bc_po the player. 0 asked or a player's own choice, 1 accepts, 2 refuses, 3 has refused
+te_bc_pr_v_answer = {
+	value = 2
+	if = {
+		limit = { var:te_bc_pr_no ?= scope:te_bc_po }
+		value = 3
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_variable = te_bc_pr_asked
+				is_player = yes
+			}
+		}
+		value = 0
+	}
+	else_if = {
+		limit = { te_bc_pr_will >= 0 }
+		value = 1
+	}
+}
+te_bc_pr_v_wait = {
+	value = 0
+	if = {
+		limit = { has_variable = te_bc_pr_wait }
+		value = var:te_bc_pr_wait
+	}
+}
 
 # ---- for the log --------------------------------------------------------------
 # A line of debug_log can't read a variable, only a script value
@@ -489,6 +576,8 @@ te_bc_log_due = {
 		value = var:te_bc_due
 	}
 }
+te_bc_log_army = { value = army_size }
+te_bc_log_will = { value = var:te_bc_pr_said }
 te_bc_log_g_share = { value = te_bc_sign_share }
 
 # ---- for the window --------------------------------------------------------------

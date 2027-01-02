@@ -164,6 +164,9 @@ MAPS = [
     # last result after it; and every country by its strongest party. No gate: a map of a country without a vote says so
     dict(key="elections", sel=120),
     dict(key="leading_parties", sel=121),
+    # The Berlin Conference (2027-01-02, the owner's ask): each region by the power it goes to or was left to, the other
+    # powers with a case striped; greys until the Conference meets
+    dict(key="berlin_conference", sel=122, gate="te_bc_on = yes", ready="te_jmap_bc_ready = 1"),
 ]
 # The class maps (#1975): two per pop type, its people and its share of the people, from journal_map_classes.py. The
 # Count/Share switch (te_jmap_class_mode) shows one of a class's two buttons, so `mode` joins the pick's is_shown.
@@ -224,14 +227,14 @@ GROUPS = [
                ["power_grids", "grid_flows"]]),
     dict(key="politics", name="Politics",
          note="turmoil, the loyalists against the radicals, and the people short of full acceptance; the "
-              "viewer's elections by state and each country's strongest party; the "
+              "viewer's elections by state and each country's strongest party; the Berlin Conference's regions; the "
               "newcomers' cultural distance, the organizations' locals, the stage each has reached, the criminal networks' rackets, political violence and one international organization; then the "
               "political models the world "
               "follows, one organization, the United Nations and the colonial empires, each while its system's rule is on; and each "
               "country's Regional Blocs, what they put on their states and how far each state stands from its "
               "country, while Private Actors runs",
          rows=[["turmoil", "radicals_loyalists", "discrimination"],
-               ["elections", "leading_parties"],
+               ["elections", "leading_parties", "berlin_conference"],
                ["cultural_distance", "org_locals", "local_stages"],
                ["illicit_activity", "political_violence", "organizations"],
                ["political_models", "united_nations", "colonies"],
