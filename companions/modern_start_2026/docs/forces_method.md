@@ -56,6 +56,12 @@ August. None of what follows has been played.
 - **Losses.** One battle takes in most of an army, and the game kills at least five men in each battalion every six hours. The battle for
   Taurida in January 2026 of the fifth game lasted 54 days, and none of the 133,000 Ukrainians in it was fit to fight at the end. Lethality is now a
   fifth of vanilla's, for every war in this start (`common/defines/`).
+- **What Sudan's two can win.** Until January 2, 2027 each had the other's annexation as its goal, and a goal is handed over when the other side is
+  worn out, wherever the front stands. In the second long game the capital's government ran out of war support in January 2030 and the RSF annexed
+  all 35 million people without holding their land; the next day most of them seceded. Now the army wants the RSF's part of Kordofan (3.4 million
+  people) and the RSF the army's (4.5 million). That is where the real front is: El Obeid and the road to Khartoum for the RSF, the oil fields and
+  the way to Darfur for the army. Each says it wants the whole country, but neither is near that by force. The loser keeps its capital and its
+  core, Khartoum or Darfur, and its claims for another war. Not played.
 - **Goals that enforce themselves.** Vanilla hands over what a goal asks for after 20 weeks of holding half of it. In the sixth game the RSF
   was at 90 of 100 when Sudan's government signed a peace that ended it, and Russia at 20 on September 1. It now takes about two years, for
   every goal that names no pace of its own.

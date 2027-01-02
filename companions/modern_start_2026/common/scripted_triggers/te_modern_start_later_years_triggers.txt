@@ -1,7 +1,7 @@
 ﻿# Scope: a country in one of the two opening wars. Why its people still hold out against $ENEMY$, for te_modern_start_front_goes_on.
 # Nobody does once half the country is lost, where the main mod's Modern Wars counts a collapse too (te_mw_home_fade). Until then a
-# country fights on for its own land, or for its very existence where the enemy means to annex it, as in Sudan, bankrupt or not. One that began
-# the war for somebody else's land fights only as long as it can pay
+# country fights on for its own land, for its very existence where the enemy means to annex it, or against a rival government of the same
+# people, as in Sudan, bankrupt or not. One that began the war for somebody else's land fights only as long as it can pay
 te_modern_start_fights_on = {
 	enemy_occupation < te_mw_home_fade
 	save_temporary_scope_as = te_mw_self
@@ -12,6 +12,7 @@ te_modern_start_fights_on = {
 			te_mw_defends_home = yes
 		}
 		capital ?= { is_target_of_wargoal = $ENEMY$ }
+		any_primary_culture = { is_primary_culture_of = $ENEMY$ }
 	}
 }
 

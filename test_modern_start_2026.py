@@ -103,6 +103,12 @@ class ModernStartTest(unittest.TestCase):
         for state, tag in re.findall(r"s:STATE_(\w+)\.region_state:(\w+)", text):
             self.assertIn(tag, self.owners[state])
 
+    def test_no_opening_war_can_hand_over_a_whole_country(self):
+        """An exhausted side grants the goals wherever the front is: the RSF annexed Sudan's 35 million without holding them."""
+        text = (MOD / "common/history/diplomatic_plays/te_modern_start_wars.txt").read_text(encoding="utf-8-sig")
+        self.assertNotRegex(text, r"annex|target_country")
+        self.assertEqual({"RUS", "UKR", "SUD", "RSF"}, set(re.findall(r"region_state:(\w+)", text)))
+
     def test_no_country_is_left_a_decentralized_nation(self):
         """The first test game left nine out of every_country, because vanilla's definitions made them tribes."""
         kinds = {}
