@@ -30,6 +30,15 @@ te_ai_army_means_monthly = {
 				set_variable = { name = te_ai_army_means value = te_ai_army_affordable }
 				change_variable = { name = te_ai_army_means_months add = 1 }
 			}
+			# Three months of it, and still far over: script closes barracks too. The engine took 13 months to close 141 of North
+			# Korea's 249 (the 2026 game of 2027-01-02), which could pay for 14.
+			if = {
+				limit = {
+					var:te_ai_army_means_months >= 3
+					te_ai_army_means_excess >= 1
+				}
+				te_ta_army_ai_cut = { EXCESS = te_ai_army_means_excess }
+			}
 			# TE_SELF_CHECK ai_army_means, once a game: a country short of money for two years has closed what it can't pay for.
 			# Only one that began well over its means, so that OK says something.
 			if = {

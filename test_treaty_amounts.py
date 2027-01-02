@@ -326,8 +326,8 @@ class ArmyLimitTests(unittest.TestCase):
 
     def test_only_an_ai_has_its_barracks_cut(self):
         refresh = block(ARMY, "te_ta_army_limit_refresh = {")
-        self.assertRegex(refresh, r"limit = \{ is_ai = yes \}\s*te_ta_army_ai_cut = yes")
-        self.assertEqual(ARMY.count("te_ta_army_ai_cut = yes"), 1)
+        self.assertRegex(refresh, r"limit = \{ is_ai = yes \}\s*te_ta_army_ai_cut = \{ EXCESS = te_ta_army_excess \}")
+        self.assertEqual(ARMY.count("te_ta_army_ai_cut = { EXCESS"), 1)
 
     def test_the_ai_wants_no_army_over_its_limit(self):
         inject = strip_comments(read("common/script_values/zz_te_ai_army_size.txt"))

@@ -106,6 +106,13 @@ class WhatItWants(unittest.TestCase):
         monthly = block(HOOKS, "te_ai_army_means_monthly")
         self.assertIn("remove_variable = te_ai_army_means ", monthly[monthly.rindex("else = {"):])
 
+    def test_script_closes_barracks_only_far_over_and_after_a_while(self):
+        self.assertIn("if = { limit = { var:te_ai_army_means_months >= 3 te_ai_army_means_excess >= 1 } "
+                      "te_ta_army_ai_cut = { EXCESS = te_ai_army_means_excess } }", block(HOOKS, "te_ai_army_means_monthly"))
+        excess = block(VALUES, "te_ai_army_means_excess")
+        self.assertTrue(excess.startswith("value = te_ai_army_barracks subtract = te_ai_army_means_wish max = {"), excess)
+        self.assertIn("divide = 4", excess)
+
 
 if __name__ == "__main__":
     unittest.main()

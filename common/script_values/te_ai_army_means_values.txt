@@ -342,3 +342,16 @@ te_ai_army_means_ok = {
 	multiply = 1.33
 	add = 2
 }
+
+# The barracks script closes this month for an army far over its means: what stands above twice what it can pay for (the engine
+# closes the rest), at most a quarter of them all.
+te_ai_army_means_excess = {
+	value = te_ai_army_barracks
+	subtract = te_ai_army_means_wish
+	max = {
+		value = te_ai_army_barracks
+		divide = 4
+	}
+	floor = yes
+	min = 0
+}
