@@ -93,6 +93,7 @@ te_late_start_partition_india = {
 	te_late_start_trading_houses = { STATE = STATE_SINDH TAG = PAK LEVELS = 10 }
 	te_late_start_trading_houses = { STATE = STATE_EAST_BENGAL TAG = PAK LEVELS = 10 }
 	debug_log = "TE_LATE_START India partitioned [TimeKeeper.GetCurrentDate.GetString]"
+	te_ls_world_note = { NOTE = india_split KNOWS = te_ls_knows_of_partition }
 }
 
 # Global scope, monthly (te_late_start_punjab_people in the on_actions file), once, the month after the partition: the
@@ -262,6 +263,7 @@ te_late_start_partition_palestine = {
 	te_late_start_hostile_to_israel = { TAG = EOT }
 	te_late_start_hostile_to_israel = { TAG = IRQ }
 	te_late_start_hostile_to_israel = { TAG = ARA }
+	te_ls_world_note = { NOTE = israel KNOWS = te_ls_knows_of_israel }
 }
 
 te_late_start_hostile_to_israel = {
@@ -297,6 +299,7 @@ te_late_start_one_palestine = {
 		te_enact_law_checked = { LAW = law_type:law_parliamentary_republic AS = te_enact_law }
 		trigger_event = { id = te_late_start.34 days = 1 }
 	}
+	te_ls_world_note = { NOTE = palestine KNOWS = te_ls_knows_of_israel }
 }
 
 # Any scope: the American zone takes in the British and French ones, or the one of them that is still in those hands and may go
@@ -332,6 +335,7 @@ te_late_start_two_germanies = {
 	hidden_effect = {
 		te_ls_carry_out_terms = yes
 		te_ls_told_two_germanies = yes
+		te_ls_world_note = { NOTE = west_germany KNOWS = te_ls_knows_of_germany }
 	}
 }
 
@@ -365,6 +369,7 @@ te_late_start_one_germany = {
 		}
 		change_tag = GER
 		hidden_effect = { te_ls_told_one_germany = yes }
+		te_ls_world_note = { NOTE = one_germany KNOWS = te_ls_knows_of_germany }
 	}
 }
 

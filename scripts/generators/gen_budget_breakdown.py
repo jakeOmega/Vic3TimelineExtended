@@ -57,11 +57,13 @@ SOURCES = {
                                        "te_reb_cost_modifier")),
         # The cultural programs' art and a world event's goods are bought by the Seat of Government (SEAT_PURCHASES).
         # The three host charges are an older save's (ch_world_event_modifiers.txt).
-        "culture": ("Cultural Hegemony", ("ch_we_fair_building", "ch_we_games_building", "ch_we_cup_building",
-                                          # The Catholic Church's missions, a league's campaigns and gifts to the Red Cross's
-                                          # appeals: too small for a row of their own (catholic_church.md, leagues.md, red_cross.md). A share
-                                          # in a joint project beside them (joint_projects.md).
-                                          "te_io_mod_gift", "te_io_mod_lgc", "te_io_mod_rcd", "te_io_mod_jpd")),
+        "culture": ("Cultural Hegemony", ("ch_we_fair_building", "ch_we_games_building", "ch_we_cup_building")),
+        # Dues to international organizations (organizations.md), and what else a member pays through them: the
+        # Catholic Church's missions, a league's campaigns, gifts to the Red Cross's appeals and a share in a joint
+        # project (catholic_church.md, leagues.md, red_cross.md, joint_projects.md). A space agency's bill is under
+        # Space Race.
+        "organizations": ("International Organizations", ("te_io_mod_dud", "te_io_mod_gift", "te_io_mod_lgc",
+                                                          "te_io_mod_rcd", "te_io_mod_jpd")),
         # Support Colonial Empire's upkeep (decol_support_modifiers.txt) is an
         # overlord's colonial spending beside its own programmes'.
         "colonial": ("Colonial Development", ("colonial_development_investment_expense_modifier",
@@ -120,6 +122,8 @@ SOURCES = {
         "reserve": ("Strategic Reserve Sales", ("st_res_sell_profit_modifier",)),
         "war_tax": ("War Profit Tax", ("war_profit_tax_modifier",)),
         "tax_code": ("Spectrum Auctions", ("te_tax_spectrum_auction_proceeds",)),
+        # What dues bring a poorer member, and one under attack.
+        "organizations": ("International Organizations", ("te_io_mod_dug",)),
         "space_agency": ("Space Agency Repayments", ("te_io_mod_sah",)),
         "colony_exports": ("Colony Exports", ("sr_offworld_exports",)),
         "pension_reform": ("Pension Reform", ("te_demog_wave_pension_cut_income", "te_demog_wave_contributions_income")),

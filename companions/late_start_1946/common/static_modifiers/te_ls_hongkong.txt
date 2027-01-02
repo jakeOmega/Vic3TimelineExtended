@@ -1,0 +1,41 @@
+﻿# Hong Kong (te_ls_hongkong). All of them are timed
+
+# Britain sent reinforcements twice in the first half of 1949
+te_ls_hk_garrison = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.03
+}
+
+te_ls_hk_fortress = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.08
+	country_prestige_mult = 0.05
+}
+
+te_ls_hk_cut_off = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_trade_capacity_mult = -0.03
+}
+
+te_ls_hk_given_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+}
+
+# China
+te_ls_hk_window = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.05
+}
+
+te_ls_hk_border_shut = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 3
+	state_trade_capacity_mult = -0.03
+}
+
+te_ls_hk_regained = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	country_prestige_mult = 0.05
+}

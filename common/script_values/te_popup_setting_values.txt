@@ -7,6 +7,39 @@ te_pop_now_debris = {
 		value = var:te_pop_debris
 	}
 }
+# The end of an organization's vote has none either: 0 is a notification on screen, 1 (unless
+# chosen) one in the feed.
+te_pop_now_io_votes = {
+	value = 1
+	if = {
+		limit = { has_variable = te_pop_io_votes }
+		value = var:te_pop_io_votes
+	}
+}
+# Standing answers on our investors' property abroad (te_nz_answers_alone). To a notice: 0 we are asked, 1 we sell, 2 we offer a
+# share in the profits, 3 we refuse. To an unpaid claim: 0 we are asked, 1 we press it, 2 we drop it. A large sum: 0 we are
+# asked all the same, 1 we aren't.
+te_pop_now_nz_notice = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pop_nz_notice }
+		value = var:te_pop_nz_notice
+	}
+}
+te_pop_now_nz_claim = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pop_nz_claim }
+		value = var:te_pop_nz_claim
+	}
+}
+te_pop_now_nz_large = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pop_nz_large }
+		value = var:te_pop_nz_large
+	}
+}
 te_pop_now_px_stake = {
 	value = 0
 	if = {

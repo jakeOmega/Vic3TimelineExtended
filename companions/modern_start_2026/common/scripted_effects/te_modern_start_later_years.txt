@@ -1,0 +1,290 @@
+﻿# No scope, once a quarter from April 2027 on (on_actions/zz_te_modern_start_later_years_on_actions.txt): what the first year printed
+# each month. Only lines for debug.log
+te_modern_start_log_later_quarter = {
+	te_modern_start_log_census = yes
+	te_modern_start_log_poor = yes
+	te_modern_start_log_party_unions = yes
+	te_modern_start_economy_log_budgets = yes
+	te_modern_start_economy_log_money = yes
+	te_modern_start_log_seats_unpaid = yes
+	te_modern_start_log_danger = yes
+	te_modern_start_log_in_trouble = yes
+	# The opening wars print theirs each month until 2028 (te_modern_start_fronts_resolve)
+	if = {
+		limit = { game_date >= 2028.1.1 }
+		te_modern_start_log_later_front = { TAG = RUS ENEMY = UKR }
+		te_modern_start_log_later_front = { TAG = UKR ENEMY = RUS }
+		te_modern_start_log_later_front = { TAG = SUD ENEMY = RSF }
+		te_modern_start_log_later_front = { TAG = RSF ENEMY = SUD }
+	}
+	if = {
+		limit = {
+			exists = c:UKR
+			c:UKR = { is_at_war = yes }
+		}
+		te_modern_start_aid_check = yes
+	}
+}
+
+# No scope: countries in default, and governments too weak to pass a law
+te_modern_start_log_in_trouble = {
+	every_country = {
+		limit = {
+			total_population > 0
+			in_default = yes
+		}
+		debug_log = "TE_MODERN_START in_default [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName]"
+	}
+	every_country = {
+		limit = {
+			total_population > 0
+			NOT = { is_country_type = decentralized }
+			government_legitimacy < 25
+		}
+		debug_log = "TE_MODERN_START weak_government [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName]"
+	}
+}
+
+# No scope. The line of te_modern_start_front_resolve, without its help
+te_modern_start_log_later_front = {
+	if = {
+		limit = {
+			exists = c:$ENEMY$
+			c:$TAG$ ?= { has_war_with = c:$ENEMY$ }
+		}
+		c:$TAG$ = {
+			debug_log = "TE_MODERN_START front $TAG$ [TimeKeeper.GetCurrentDate.GetString] | battalions=[THIS.ScriptValue('te_modern_start_front_battalions')|0] strength=[THIS.ScriptValue('te_modern_start_strength_now')|0]% enemy_over_ours=[THIS.ScriptValue('te_modern_start_front_odds')|1] occupied=[THIS.ScriptValue('te_modern_start_front_occupied')|0]%"
+		}
+	}
+}
+
+# No scope, each month. te_modern_start_men_already_called stands for the men this war has drafted already, so it lasts as long as the
+# war: te_modern_start_forces_setup gives it for five years, and a peace before then left the country hardly able to call anybody up
+# for the next one, while a war still on in 2031 would have got the whole draft in one day. te_mob_spent, the bar on a General
+# Mobilization, goes the same way. SHARE: the multiplier of te_modern_start_forces_setup
+te_modern_start_draft_follows_one = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				has_modifier = te_modern_start_men_already_called
+				OR = {
+					NOT = { exists = c:$ENEMY$ }
+					NOT = { has_war_with = c:$ENEMY$ }
+				}
+			}
+		}
+		c:$TAG$ = {
+			remove_modifier = te_modern_start_men_already_called
+			if = {
+				limit = { has_variable = te_mob_spent }
+				remove_variable = te_mob_spent
+			}
+			debug_log = "TE_MODERN_START draft free again $TAG$ [TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	else_if = {
+		limit = {
+			game_date >= 2030.11.1
+			exists = c:$ENEMY$
+			c:$TAG$ ?= {
+				has_modifier = te_modern_start_men_already_called
+				has_war_with = c:$ENEMY$
+				NOT = { has_variable = te_modern_start_draft_held_on }
+			}
+		}
+		c:$TAG$ = {
+			set_variable = te_modern_start_draft_held_on
+			remove_modifier = te_modern_start_men_already_called
+			add_modifier = { name = te_modern_start_men_already_called multiplier = $SHARE$ }
+			if = {
+				limit = { has_variable = te_mob_spent }
+				set_variable = { name = te_mob_spent value = 1 }
+			}
+			debug_log = "TE_MODERN_START draft held on $TAG$ [TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# No scope, each month from 2028 on, where te_modern_start_front_resolve ends: the same help to an AI's war support, for as long as it has
+# a cause to hold out (te_modern_start_fights_on) instead of until a date. Peace, a lost front or an attacker's bankruptcy ends it
+te_modern_start_front_goes_on = {
+	if = {
+		limit = {
+			exists = c:$ENEMY$
+			c:$TAG$ ?= {
+				is_ai = yes
+				has_war_with = c:$ENEMY$
+			}
+		}
+		c:$TAG$ = {
+			every_scope_war = {
+				limit = {
+					is_war_participant = c:$ENEMY$
+					has_war_support = { target = c:$TAG$ value < 75 }
+				}
+				if = {
+					limit = {
+						c:$TAG$ = { te_modern_start_fights_on = { ENEMY = c:$ENEMY$ } }
+					}
+					add_war_war_support = {
+						target = c:$TAG$
+						value = 20
+					}
+					debug_log = "TE_MODERN_START front $TAG$ helped: war support under 75 [TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_MODERN_START front $TAG$ no longer helped: half the country lost, or the attacker bankrupt [TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+		}
+	}
+}
+
+# No scope, each month. The influence Ukraine gets back for its partners' treaties follows their number. And once its war with Russia is
+# over, an AI partner ends its treaty: from 2028, since none is bound any more then and leaving breaks no word
+te_modern_start_aid_follows_war = {
+	if = {
+		limit = { exists = c:UKR }
+		if = {
+			limit = {
+				game_date >= 2028.1.2
+				NOT = {
+					AND = {
+						exists = c:RUS
+						c:UKR = { has_war_with = c:RUS }
+					}
+				}
+			}
+			c:UKR = {
+				every_scope_treaty = {
+					limit = { te_modern_start_is_opening_aid = yes }
+					save_scope_as = te_modern_start_treaty
+					random_scope_article = {
+						limit = { has_type = money_transfer }
+						source_country = {
+							if = {
+								limit = { is_ai = yes }
+								save_scope_as = te_modern_start_donor
+								scope:te_modern_start_treaty = { withdraw = { country = scope:te_modern_start_donor } }
+								debug_log = "TE_MODERN_START aid ended with the war [THIS.GetCountry.GetTagName] [TimeKeeper.GetCurrentDate.GetString]"
+							}
+						}
+					}
+				}
+			}
+		}
+		c:UKR = {
+			if = {
+				limit = { NOT = { has_variable = te_modern_start_aid_counted } }
+				set_variable = { name = te_modern_start_aid_counted value = 15 }
+			}
+			if = {
+				limit = { NOT = { var:te_modern_start_aid_counted = te_modern_start_aid_standing } }
+				set_variable = { name = te_modern_start_aid_counted value = te_modern_start_aid_standing }
+				if = {
+					limit = { has_modifier = te_modern_start_aid_upkeep }
+					remove_modifier = te_modern_start_aid_upkeep
+				}
+				if = {
+					limit = { var:te_modern_start_aid_counted > 0 }
+					add_modifier = { name = te_modern_start_aid_upkeep multiplier = var:te_modern_start_aid_counted }
+				}
+				debug_log = "TE_MODERN_START aid treaties=[THIS.Var('te_modern_start_aid_counted').GetValue|0] [TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}
+
+# No scope, each month. te_modern_start_static_front stands in for drones over Sudan's fronts, which neither side can build yet. So it lasts until
+# the peace, or until the country learns the main mod's technology that does the same, instead of for two years
+te_modern_start_static_front_follows = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				has_modifier = te_modern_start_static_front
+				OR = {
+					NOT = { exists = c:$ENEMY$ }
+					NOT = { has_war_with = c:$ENEMY$ }
+					has_technology_researched = unmanned_aerial_vehicles
+				}
+			}
+		}
+		c:$TAG$ = {
+			remove_modifier = te_modern_start_static_front
+			debug_log = "TE_MODERN_START static front over $TAG$ [TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	else_if = {
+		limit = {
+			game_date >= 2027.11.1
+			c:$TAG$ ?= {
+				has_modifier = te_modern_start_static_front
+				NOT = { has_variable = te_modern_start_static_held_on }
+			}
+		}
+		c:$TAG$ = {
+			set_variable = te_modern_start_static_held_on
+			remove_modifier = te_modern_start_static_front
+			add_modifier = { name = te_modern_start_static_front }
+			debug_log = "TE_MODERN_START static front held on $TAG$ [TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# No scope, each month. The ties to the euro aren't bound, so no date unties them. The main mod ends one in a crisis (te_peg.2) or a war, and the
+# game's AI when it has turned against Germany or the euro has grown much too dear for it. This adds the last cause: a new government that would close the
+# country and has held for a year takes its own money. One that governed on the first day has lived with the tie and keeps it
+te_modern_start_euro_ties = {
+	every_country = {
+		limit = {
+			is_ai = yes
+			exists = c:GER
+			te_modern_start_follows_euro = yes
+		}
+		if = {
+			limit = { NOT = { has_variable = te_modern_start_tie_seen } }
+			set_variable = te_modern_start_tie_seen
+			if = {
+				limit = { te_modern_start_government_openness <= -1 }
+				set_variable = te_modern_start_tie_accepted
+			}
+			debug_log = "TE_MODERN_START euro tie [THIS.GetCountry.GetTagName] openness=[THIS.ScriptValue('te_modern_start_government_openness')|2] [TimeKeeper.GetCurrentDate.GetString]"
+		}
+		if = {
+			limit = { te_modern_start_government_openness > -1 }
+			if = {
+				limit = { has_variable = te_modern_start_tie_accepted }
+				remove_variable = te_modern_start_tie_accepted
+			}
+			if = {
+				limit = { has_variable = te_modern_start_own_money_months }
+				remove_variable = te_modern_start_own_money_months
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_variable = te_modern_start_tie_accepted } }
+			if = {
+				limit = { NOT = { has_variable = te_modern_start_own_money_months } }
+				set_variable = { name = te_modern_start_own_money_months value = 0 }
+				debug_log = "TE_MODERN_START euro tie [THIS.GetCountry.GetTagName] has a government that wants its own money [TimeKeeper.GetCurrentDate.GetString]"
+			}
+			change_variable = { name = te_modern_start_own_money_months add = 1 }
+			if = {
+				limit = { var:te_modern_start_own_money_months >= te_modern_start_own_money_wait }
+				remove_variable = te_modern_start_own_money_months
+				save_scope_as = te_modern_start_leaver
+				every_scope_treaty = {
+					limit = {
+						any_scope_article = {
+							has_type = currency_peg
+							source_country = scope:te_modern_start_leaver
+							target_country = c:GER
+						}
+					}
+					withdraw = { country = scope:te_modern_start_leaver }
+				}
+				debug_log = "TE_MODERN_START euro tie [THIS.GetCountry.GetTagName] ended by its government [TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+	}
+}

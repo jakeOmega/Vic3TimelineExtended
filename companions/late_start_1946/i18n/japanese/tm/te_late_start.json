@@ -1156,8 +1156,8 @@
   "ja": "価格・信用統制"
  },
  "te_late_start_price_controls_desc": {
-  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending. An AI country's bank also keeps its rate where it was in 1946.",
-  "ja": "戦時の官庁が今も価格を定め、物資を割り当て、融資を認可している。それが続く間は、利子率がインフレ率を下回っても融資は活発にならない。AIの国の銀行も、利子率を1946年の水準に据え置く。"
+  "en": "The wartime offices still set prices, share out goods and approve loans. While they do, an interest rate below inflation does not feed lending, and a central bank left to itself keeps its 1946 rate. When they end, inflation settles at 6% or less, unless the government sets the rate itself or prices are in hyperinflation.",
+  "ja": "戦時の官庁が今も価格を定め、物資を割り当て、融資を認可している。それが続く間は、利子率がインフレ率を下回っても融資は活発にならず、運営を任された中央銀行は1946年の利子率を据え置く。統制が終わると、政府が自ら利子率を定めている場合やハイパーインフレの場合を除き、インフレ率は6%以下に落ち着く。"
  },
  "te_late_start_red_army": {
   "en": "The Red Army Stays",

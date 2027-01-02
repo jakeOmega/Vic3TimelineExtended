@@ -2837,25 +2837,25 @@ te_modern_start_settle_governments = {
 	c:ABK ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 494 }
+			add_modifier = { name = te_modern_start_settled_government days = 495 }
 		}
 	}
 	c:ABU ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 615 }
+			add_modifier = { name = te_modern_start_settled_government days = 614 }
 		}
 	}
 	c:AFC ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 465 }
+			add_modifier = { name = te_modern_start_settled_government days = 466 }
 		}
 	}
 	c:AFG ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 473 }
+			add_modifier = { name = te_modern_start_settled_government days = 474 }
 		}
 	}
 	c:AGO ?= {
@@ -2867,13 +2867,13 @@ te_modern_start_settle_governments = {
 	c:ALB ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 634 }
+			add_modifier = { name = te_modern_start_settled_government days = 633 }
 		}
 	}
 	c:ALD ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 508 }
+			add_modifier = { name = te_modern_start_settled_government days = 509 }
 		}
 	}
 	c:ARA ?= {
@@ -2903,7 +2903,7 @@ te_modern_start_settle_governments = {
 	c:AST ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 575 }
+			add_modifier = { name = te_modern_start_settled_government days = 574 }
 		}
 	}
 	c:ATG ?= {
@@ -2921,7 +2921,7 @@ te_modern_start_settle_governments = {
 	c:AZB ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 618 }
+			add_modifier = { name = te_modern_start_settled_government days = 617 }
 		}
 	}
 	c:BAH ?= {
@@ -2933,7 +2933,7 @@ te_modern_start_settle_governments = {
 	c:BEL ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 559 }
+			add_modifier = { name = te_modern_start_settled_government days = 557 }
 		}
 	}
 	c:BEN ?= {
@@ -2951,7 +2951,7 @@ te_modern_start_settle_governments = {
 	c:BHN ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 661 }
+			add_modifier = { name = te_modern_start_settled_government days = 660 }
 		}
 	}
 	c:BHT ?= {
@@ -2963,19 +2963,19 @@ te_modern_start_settle_governments = {
 	c:BHU ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 492 }
+			add_modifier = { name = te_modern_start_settled_government days = 493 }
 		}
 	}
 	c:BLZ ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 610 }
+			add_modifier = { name = te_modern_start_settled_government days = 609 }
 		}
 	}
 	c:BOL ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 551 }
+			add_modifier = { name = te_modern_start_settled_government days = 549 }
 		}
 	}
 	c:BOS ?= {
@@ -3029,7 +3029,7 @@ te_modern_start_settle_governments = {
 	c:BUR ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 443 }
+			add_modifier = { name = te_modern_start_settled_government days = 444 }
 		}
 	}
 	c:BYE ?= {
@@ -3047,7 +3047,7 @@ te_modern_start_settle_governments = {
 	c:CAM ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 583 }
+			add_modifier = { name = te_modern_start_settled_government days = 582 }
 		}
 	}
 	c:CAN ?= {
@@ -3065,7 +3065,7 @@ te_modern_start_settle_governments = {
 	c:CHI ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 478 }
+			add_modifier = { name = te_modern_start_settled_government days = 479 }
 		}
 	}
 	c:CHL ?= {
@@ -3077,7 +3077,7 @@ te_modern_start_settle_governments = {
 	c:CIV ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 653 }
+			add_modifier = { name = te_modern_start_settled_government days = 652 }
 		}
 	}
 	c:CLM ?= {
@@ -3095,7 +3095,7 @@ te_modern_start_settle_governments = {
 	c:CMR ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 629 }
+			add_modifier = { name = te_modern_start_settled_government days = 628 }
 		}
 	}
 	c:COG ?= {
@@ -3119,7 +3119,7 @@ te_modern_start_settle_governments = {
 	c:CRO ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 419 }
+			add_modifier = { name = te_modern_start_settled_government days = 420 }
 		}
 	}
 	c:CUB ?= {
@@ -3131,13 +3131,13 @@ te_modern_start_settle_governments = {
 	c:CYP ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 540 }
+			add_modifier = { name = te_modern_start_settled_government days = 539 }
 		}
 	}
 	c:CZE ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 451 }
+			add_modifier = { name = te_modern_start_settled_government days = 452 }
 		}
 	}
 	c:DEN ?= {
@@ -3167,7 +3167,7 @@ te_modern_start_settle_governments = {
 	c:ECU ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 637 }
+			add_modifier = { name = te_modern_start_settled_government days = 636 }
 		}
 	}
 	c:EGY ?= {
@@ -3185,7 +3185,7 @@ te_modern_start_settle_governments = {
 	c:EOT ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 529 }
+			add_modifier = { name = te_modern_start_settled_government days = 528 }
 		}
 	}
 	c:ERI ?= {
@@ -3233,7 +3233,7 @@ te_modern_start_settle_governments = {
 	c:GBR ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 446 }
+			add_modifier = { name = te_modern_start_settled_government days = 447 }
 		}
 	}
 	c:GEO ?= {
@@ -3245,7 +3245,7 @@ te_modern_start_settle_governments = {
 	c:GER ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 553 }
+			add_modifier = { name = te_modern_start_settled_government days = 552 }
 		}
 	}
 	c:GHA ?= {
@@ -3257,7 +3257,7 @@ te_modern_start_settle_governments = {
 	c:GIN ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 650 }
+			add_modifier = { name = te_modern_start_settled_government days = 649 }
 		}
 	}
 	c:GMB ?= {
@@ -3269,7 +3269,7 @@ te_modern_start_settle_governments = {
 	c:GNB ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 564 }
+			add_modifier = { name = te_modern_start_settled_government days = 563 }
 		}
 	}
 	c:GNQ ?= {
@@ -3299,25 +3299,25 @@ te_modern_start_settle_governments = {
 	c:GUY ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 604 }
+			add_modifier = { name = te_modern_start_settled_government days = 603 }
 		}
 	}
 	c:HAI ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 586 }
+			add_modifier = { name = te_modern_start_settled_government days = 584 }
 		}
 	}
 	c:HON ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 588 }
+			add_modifier = { name = te_modern_start_settled_government days = 587 }
 		}
 	}
 	c:HOU ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 408 }
+			add_modifier = { name = te_modern_start_settled_government days = 409 }
 		}
 	}
 	c:HUN ?= {
@@ -3329,13 +3329,13 @@ te_modern_start_settle_governments = {
 	c:ICL ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 669 }
+			add_modifier = { name = te_modern_start_settled_government days = 668 }
 		}
 	}
 	c:IDN ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 548 }
+			add_modifier = { name = te_modern_start_settled_government days = 547 }
 		}
 	}
 	c:IRE ?= {
@@ -3365,7 +3365,7 @@ te_modern_start_settle_governments = {
 	c:JAM ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 602 }
+			add_modifier = { name = te_modern_start_settled_government days = 601 }
 		}
 	}
 	c:JAP ?= {
@@ -3377,7 +3377,7 @@ te_modern_start_settle_governments = {
 	c:KAZ ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 427 }
+			add_modifier = { name = te_modern_start_settled_government days = 428 }
 		}
 	}
 	c:KEN ?= {
@@ -3395,7 +3395,7 @@ te_modern_start_settle_governments = {
 	c:KON ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 591 }
+			add_modifier = { name = te_modern_start_settled_government days = 590 }
 		}
 	}
 	c:KOS ?= {
@@ -3407,7 +3407,7 @@ te_modern_start_settle_governments = {
 	c:KUW ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 489 }
+			add_modifier = { name = te_modern_start_settled_government days = 490 }
 		}
 	}
 	c:KYR ?= {
@@ -3431,7 +3431,7 @@ te_modern_start_settle_governments = {
 	c:LBE ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 642 }
+			add_modifier = { name = te_modern_start_settled_government days = 641 }
 		}
 	}
 	c:LBY ?= {
@@ -3443,25 +3443,25 @@ te_modern_start_settle_governments = {
 	c:LCA ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 607 }
+			add_modifier = { name = te_modern_start_settled_government days = 606 }
 		}
 	}
 	c:LEB ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 527 }
+			add_modifier = { name = te_modern_start_settled_government days = 123 }
 		}
 	}
 	c:LIB ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 645 }
+			add_modifier = { name = te_modern_start_settled_government days = 644 }
 		}
 	}
 	c:LIT ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 454 }
+			add_modifier = { name = te_modern_start_settled_government days = 455 }
 		}
 	}
 	c:LUX ?= {
@@ -3473,7 +3473,7 @@ te_modern_start_settle_governments = {
 	c:MAD ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 677 }
+			add_modifier = { name = te_modern_start_settled_government days = 676 }
 		}
 	}
 	c:MAL ?= {
@@ -3491,7 +3491,7 @@ te_modern_start_settle_governments = {
 	c:MEX ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 580 }
+			add_modifier = { name = te_modern_start_settled_government days = 579 }
 		}
 	}
 	c:MGL ?= {
@@ -3509,13 +3509,13 @@ te_modern_start_settle_governments = {
 	c:MKD ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 416 }
+			add_modifier = { name = te_modern_start_settled_government days = 417 }
 		}
 	}
 	c:MLD ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 500 }
+			add_modifier = { name = te_modern_start_settled_government days = 501 }
 		}
 	}
 	c:MLT ?= {
@@ -3527,13 +3527,13 @@ te_modern_start_settle_governments = {
 	c:MLY ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 462 }
+			add_modifier = { name = te_modern_start_settled_government days = 463 }
 		}
 	}
 	c:MOL ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 535 }
+			add_modifier = { name = te_modern_start_settled_government days = 533 }
 		}
 	}
 	c:MON ?= {
@@ -3545,7 +3545,7 @@ te_modern_start_settle_governments = {
 	c:MOR ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 572 }
+			add_modifier = { name = te_modern_start_settled_government days = 571 }
 		}
 	}
 	c:MOS ?= {
@@ -3557,25 +3557,25 @@ te_modern_start_settle_governments = {
 	c:MOZ ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 567 }
+			add_modifier = { name = te_modern_start_settled_government days = 566 }
 		}
 	}
 	c:MRT ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 599 }
+			add_modifier = { name = te_modern_start_settled_government days = 598 }
 		}
 	}
 	c:MUS ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 486 }
+			add_modifier = { name = te_modern_start_settled_government days = 487 }
 		}
 	}
 	c:MWI ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 561 }
+			add_modifier = { name = te_modern_start_settled_government days = 560 }
 		}
 	}
 	c:NEP ?= {
@@ -3587,19 +3587,19 @@ te_modern_start_settle_governments = {
 	c:NER ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 543 }
+			add_modifier = { name = te_modern_start_settled_government days = 541 }
 		}
 	}
 	c:NET ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 596 }
+			add_modifier = { name = te_modern_start_settled_government days = 595 }
 		}
 	}
 	c:NIC ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 631 }
+			add_modifier = { name = te_modern_start_settled_government days = 630 }
 		}
 	}
 	c:NIG ?= {
@@ -3623,7 +3623,7 @@ te_modern_start_settle_governments = {
 	c:NOR ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 569 }
+			add_modifier = { name = te_modern_start_settled_government days = 568 }
 		}
 	}
 	c:NRU ?= {
@@ -3641,13 +3641,13 @@ te_modern_start_settle_governments = {
 	c:OMA ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 470 }
+			add_modifier = { name = te_modern_start_settled_government days = 471 }
 		}
 	}
 	c:PAK ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 516 }
+			add_modifier = { name = te_modern_start_settled_government days = 517 }
 		}
 	}
 	c:PAL ?= {
@@ -3659,7 +3659,7 @@ te_modern_start_settle_governments = {
 	c:PER ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 513 }
+			add_modifier = { name = te_modern_start_settled_government days = 514 }
 		}
 	}
 	c:PEU ?= {
@@ -3671,7 +3671,7 @@ te_modern_start_settle_governments = {
 	c:PHI ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 505 }
+			add_modifier = { name = te_modern_start_settled_government days = 506 }
 		}
 	}
 	c:PNM ?= {
@@ -3707,7 +3707,7 @@ te_modern_start_settle_governments = {
 	c:QTR ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 459 }
+			add_modifier = { name = te_modern_start_settled_government days = 460 }
 		}
 	}
 	c:ROM ?= {
@@ -3719,13 +3719,13 @@ te_modern_start_settle_governments = {
 	c:RSF ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 510 }
+			add_modifier = { name = te_modern_start_settled_government days = 511 }
 		}
 	}
 	c:RUS ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 502 }
+			add_modifier = { name = te_modern_start_settled_government days = 503 }
 		}
 	}
 	c:RWD ?= {
@@ -3749,7 +3749,7 @@ te_modern_start_settle_governments = {
 	c:SDF ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 518 }
+			add_modifier = { name = te_modern_start_settled_government days = 520 }
 		}
 	}
 	c:SDS ?= {
@@ -3761,7 +3761,7 @@ te_modern_start_settle_governments = {
 	c:SEN ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 537 }
+			add_modifier = { name = te_modern_start_settled_government days = 536 }
 		}
 	}
 	c:SER ?= {
@@ -3791,13 +3791,13 @@ te_modern_start_settle_governments = {
 	c:SKO ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 594 }
+			add_modifier = { name = te_modern_start_settled_government days = 593 }
 		}
 	}
 	c:SLB ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 623 }
+			add_modifier = { name = te_modern_start_settled_government days = 622 }
 		}
 	}
 	c:SLO ?= {
@@ -3815,7 +3815,7 @@ te_modern_start_settle_governments = {
 	c:SOL ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 521 }
+			add_modifier = { name = te_modern_start_settled_government days = 522 }
 		}
 	}
 	c:SOM ?= {
@@ -3833,7 +3833,7 @@ te_modern_start_settle_governments = {
 	c:SRN ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 545 }
+			add_modifier = { name = te_modern_start_settled_government days = 544 }
 		}
 	}
 	c:STP ?= {
@@ -3845,7 +3845,7 @@ te_modern_start_settle_governments = {
 	c:SUD ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 658 }
+			add_modifier = { name = te_modern_start_settled_government days = 657 }
 		}
 	}
 	c:SWE ?= {
@@ -3863,13 +3863,13 @@ te_modern_start_settle_governments = {
 	c:SWZ ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 400 }
+			add_modifier = { name = te_modern_start_settled_government days = 401 }
 		}
 	}
 	c:SYC ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 688 }
+			add_modifier = { name = te_modern_start_settled_government days = 687 }
 		}
 	}
 	c:SYE ?= {
@@ -3881,7 +3881,7 @@ te_modern_start_settle_governments = {
 	c:SYR ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 556 }
+			add_modifier = { name = te_modern_start_settled_government days = 555 }
 		}
 	}
 	c:TCD ?= {
@@ -3917,13 +3917,13 @@ te_modern_start_settle_governments = {
 	c:TNG ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 696 }
+			add_modifier = { name = te_modern_start_settled_government days = 695 }
 		}
 	}
 	c:TRC ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 392 }
+			add_modifier = { name = te_modern_start_settled_government days = 393 }
 		}
 	}
 	c:TSW ?= {
@@ -3935,13 +3935,13 @@ te_modern_start_settle_governments = {
 	c:TTO ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 497 }
+			add_modifier = { name = te_modern_start_settled_government days = 498 }
 		}
 	}
 	c:TUN ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 467 }
+			add_modifier = { name = te_modern_start_settled_government days = 468 }
 		}
 	}
 	c:TUR ?= {
@@ -3965,7 +3965,7 @@ te_modern_start_settle_governments = {
 	c:TZA ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 435 }
+			add_modifier = { name = te_modern_start_settled_government days = 436 }
 		}
 	}
 	c:UKR ?= {
@@ -3989,13 +3989,13 @@ te_modern_start_settle_governments = {
 	c:UWS ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 532 }
+			add_modifier = { name = te_modern_start_settled_government days = 530 }
 		}
 	}
 	c:UZB ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 626 }
+			add_modifier = { name = te_modern_start_settled_government days = 625 }
 		}
 	}
 	c:VCT ?= {
@@ -4013,31 +4013,31 @@ te_modern_start_settle_governments = {
 	c:VNT ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 524 }
+			add_modifier = { name = te_modern_start_settled_government days = 525 }
 		}
 	}
 	c:VNZ ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 578 }
+			add_modifier = { name = te_modern_start_settled_government days = 576 }
 		}
 	}
 	c:WSM ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 704 }
+			add_modifier = { name = te_modern_start_settled_government days = 703 }
 		}
 	}
 	c:YEM ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 680 }
+			add_modifier = { name = te_modern_start_settled_government days = 679 }
 		}
 	}
 	c:ZIM ?= {
 		if = {
 			limit = { is_player = no }
-			add_modifier = { name = te_modern_start_settled_government days = 481 }
+			add_modifier = { name = te_modern_start_settled_government days = 482 }
 		}
 	}
 	c:ZMB ?= {
@@ -6587,10 +6587,6 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost AZB law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
-			debug_log = "TE_LATE_START law lost AZB law_freedom_of_conscience"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_outlawed_dissent } }
 			debug_log = "TE_LATE_START law lost AZB law_outlawed_dissent"
 		}
@@ -6601,6 +6597,10 @@ te_modern_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_single_party_state } }
 			debug_log = "TE_LATE_START law lost AZB law_single_party_state"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_total_separation } }
+			debug_log = "TE_LATE_START law lost AZB law_total_separation"
 		}
 	}
 	c:BAH ?= {
@@ -7203,16 +7203,16 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost CMO law_cultural_exclusion"
 		}
 		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
+			debug_log = "TE_LATE_START law lost CMO law_freedom_of_conscience"
+		}
+		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
 			debug_log = "TE_LATE_START law lost CMO law_presidential_republic"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_right_of_assembly } }
 			debug_log = "TE_LATE_START law lost CMO law_right_of_assembly"
-		}
-		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_total_separation } }
-			debug_log = "TE_LATE_START law lost CMO law_total_separation"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_universal_suffrage } }
@@ -8263,16 +8263,16 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost KAZ law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
-			debug_log = "TE_LATE_START law lost KAZ law_freedom_of_conscience"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_presidential_republic } }
 			debug_log = "TE_LATE_START law lost KAZ law_presidential_republic"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_single_party_state } }
 			debug_log = "TE_LATE_START law lost KAZ law_single_party_state"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_total_separation } }
+			debug_log = "TE_LATE_START law lost KAZ law_total_separation"
 		}
 	}
 	c:KEN ?= {
@@ -9535,10 +9535,6 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost RUS law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
-			debug_log = "TE_LATE_START law lost RUS law_freedom_of_conscience"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_outlawed_dissent } }
 			debug_log = "TE_LATE_START law lost RUS law_outlawed_dissent"
 		}
@@ -9549,6 +9545,10 @@ te_modern_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_single_party_state } }
 			debug_log = "TE_LATE_START law lost RUS law_single_party_state"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_total_separation } }
+			debug_log = "TE_LATE_START law lost RUS law_total_separation"
 		}
 	}
 	c:RWD ?= {
@@ -10041,10 +10041,6 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost SWZ law_autocracy"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
-			debug_log = "TE_LATE_START law lost SWZ law_freedom_of_conscience"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_monarchy } }
 			debug_log = "TE_LATE_START law lost SWZ law_monarchy"
 		}
@@ -10055,6 +10051,10 @@ te_modern_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_outlawed_dissent } }
 			debug_log = "TE_LATE_START law lost SWZ law_outlawed_dissent"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_total_separation } }
+			debug_log = "TE_LATE_START law lost SWZ law_total_separation"
 		}
 	}
 	c:SYC ?= {
@@ -10349,10 +10349,6 @@ te_modern_start_log_laws = {
 			debug_log = "TE_LATE_START law lost TUR law_cultural_exclusion"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_freedom_of_conscience } }
-			debug_log = "TE_LATE_START law lost TUR law_freedom_of_conscience"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_outlawed_dissent } }
 			debug_log = "TE_LATE_START law lost TUR law_outlawed_dissent"
 		}
@@ -10363,6 +10359,10 @@ te_modern_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_single_party_state } }
 			debug_log = "TE_LATE_START law lost TUR law_single_party_state"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_total_separation } }
+			debug_log = "TE_LATE_START law lost TUR law_total_separation"
 		}
 	}
 	c:TVL ?= {

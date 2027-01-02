@@ -10,6 +10,28 @@ Builds on two things that were there before: vanilla's nationalization, which ha
 
 Files, all `te_nz_*`: triggers, `common/script_values/te_nz_values.txt` (every figure), `common/scripted_effects/te_nz_effects.txt` (its header lists every variable), buttons, messages, modifiers, on-actions, the bar, `events/te_nationalization_events.txt` and the entry `je_te_foreign_property`. Tests: `test_nationalization.py`. Play-test list: `docs/testing/nationalization-playtest.md`.
 
+## What Sets It Off
+
+Owner, 2027-01-01: takeovers should follow from something, and rarely from business as usual. Before, every AI country with enough pressure rolled each year on standing conditions, so a country that lends to many got notices without end.
+
+**In the host.** `te_nz_open_window` sets `te_nz_why` for five years, and the newest change counts. It adds 15 to the pressure (`te_nz_upheaval`), a player's included.
+
+| Code | What happened | Where it is seen |
+|---|---|---|
+| 1 | A revolution won | `te_nz_repair_after_civil_war` |
+| 2 | Independence, by any road | `te_nz_independent`: three on-actions and decolonization's own two releases |
+| 3, 4 | Command Economy, Cooperative Ownership | `te_nz_law_watch`, which compares the laws month by month, so a law set by script counts too |
+| 5 | Another form of government (monarchy, republic, theocracy, council republic, corporate state, neocameralism) | the same |
+| 6 | A coup won | the same, from the base game's `modifier_government_recently_couped` |
+
+Codes 1 and 2 start the record of laws afresh, so the laws that come with a new country or regime don't count as a second change.
+
+**In its largest owner** (`te_nz_owner_in_trouble`), read on the day: 7 in default, 8 in a civil war, 9 losing a war (25% of its land occupied, or enemy pressure of 0.5 in any war). It adds nothing to the pressure, so the resentment has to be there already.
+
+**Otherwise** only an angry public (10): foreigners own 30% of GDP, 25% of the people are radicals, and the owner isn't investing.
+
+`te_nz_find_cause` keeps the matter's reason in `te_nz_cause`, and the custom loc `te_nz_why_line` puts it in the first sentence of `.2` and `.10` and in the notifications ("France has recently had a revolution, which brought a new government to power. Its government has told us ...").
+
 ## The Entry
 
 An independent country, not decentralized, in which foreigners own 5% of GDP (`te_nz_share_open`) gets the Foreign Property entry. It stays down to 3%, and as long as a claim, a debt, a notice, an agreement or lenders' distrust is left (the entry carries the distrust, so without it a seizure of everything would clear it at once), even for a country that has since become a subject (`te_nz_stands`, which both adds and ends it). A yearly survey ranks the three largest owners. **Pressure** (`te_nz_pressure_value`, 0 to 100, the bar) adds up the foreign share, the economic law, who is in government, radicals, Nationalism, Socialism and the decolonization era. At 60 a player's public asks for something to be done (`te_nationalization.20`, at most every eight years).
@@ -53,9 +75,23 @@ Unless paid in full, the owner's government gets `.10`: let the matter go, press
 
 ## The AI
 
-A host gives notice once a year at most, from pressure 50 up, with a chance of 20% at most, half as much against an owner it is on friendly terms with (`te_nz_ai_chance`; raised on 2026-12-25, after a ten-year game with one notice and no takeover), and rests ten years after a takeover. It decides in `.3` by weight: a share first, full value or a third only where a month's payment is under 15% of its income (as it pays a claim), a third of the price more often when the owner would sell and the full price is out of reach, seizure mostly under a Command Economy, Council Republic or Cooperative Ownership. `te_nz_hold` (ten years) puts its `nationalization_desire` between vanilla's thresholds for nationalizing and privatizing, so it doesn't sell what it took, nor (while an agreement to share profits runs, even under a Command Economy) buy out an owner that was promised its property, nor buy out the railways, whose own desire is 0.5 (`edited_default_strategy.txt`).
+A host considers notice once a year, from pressure 50 up and only on one of the occasions above, and rests ten years after a takeover. The chance (`te_nz_ai_chance`):
+
+| Occasion | A year | Over its five years |
+|---|---|---|
+| A change in the host | half of the pressure above 40, at most 30% | 23% at 50, 41% at 60, 67% at 80 |
+| Its largest owner in trouble | a third of the pressure above 40, at most 10% | |
+| An angry public | 3% | |
+
+Each is halved against an owner it is on friendly terms with, and halved again against one still investing: an owner with at least 2% more levels here than a year ago, and at least one more (`te_nz_measure`, which counts the levels of the owner it would pick, once a year, from pressure 35 up; an owner not counted last year is taken to be investing). A country that answered the Nationalization Question by protecting foreign property gives no notice while that modifier lasts.
+
+ It decides in `.3` by weight: a share first, full value or a third only where a month's payment is under 15% of its income (as it pays a claim), a third of the price more often when the owner would sell and the full price is out of reach, seizure mostly under a Command Economy, Council Republic or Cooperative Ownership. `te_nz_hold` (ten years) puts its `nationalization_desire` between vanilla's thresholds for nationalizing and privatizing, so it doesn't sell what it took, nor (while an agreement to share profits runs, even under a Command Economy) buy out an owner that was promised its property, nor buy out the railways, whose own desire is 0.5 (`edited_default_strategy.txt`).
 
 As a claimant (`.10`), it organizes no boycott without 50 influence to spare, since a country short of influence leaves its organizations, and sends no ultimatum to a country it shares an organization with (`te_nz_shares_seat`), which would expel it. An ultimatum is half as likely against a member of a defense organization.
+
+## Standing Answers
+
+A player who owns property in many countries can answer once for all of them, in the Popups window (`popup_settings.md`): sell, offer a share or refuse when given notice (`te_pop_nz_notice`), press or drop an unpaid claim (`te_pop_nz_claim`). Both letters go through a hidden event (`.4`, `.5`), where `te_nz_answers_alone` decides. A sum of 1% of the player's GDP or more (`te_nz_large_sum`) still opens the event, unless the third row says no. A standing answer costs what the option costs, and a notification says who asked, why, and what was answered. The AI always gets the event.
 
 ## Ordering a Takeover from Other Script
 

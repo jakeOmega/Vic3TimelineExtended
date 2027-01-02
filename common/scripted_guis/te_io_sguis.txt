@@ -21,6 +21,7 @@ te_io_act_sgui = {
 		trigger_if = {
 			limit = { scope:op = 3 }
 			te_io_outsider = yes
+			te_io_invited = no	# Accept stands on the page instead (te_io_invited_sgui)
 			scope:te_io_o = { te_io_is_church = no }
 		}
 		trigger_else_if = {
@@ -405,6 +406,194 @@ te_io_open_sgui = {
 	}
 }
 
+# The alert Vote Open: the window on the organization whose motion waits for our vote, the one
+# settled soonest if several do. With none waiting any more, the one last shown.
+te_io_open_vote_sgui = {
+	scope = country
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	effect = {
+		save_scope_as = te_io_c
+		if = {
+			limit = {
+				global_var:te_io_store ?= { has_variable_list = te_io_all }
+			}
+			global_var:te_io_store = {
+				ordered_in_list = {
+					variable = te_io_all
+					limit = { te_io_wants_us = { C = te_io_c } }
+					order_by = te_io_vote_urgency
+					max = 1
+					check_range_bounds = no
+					save_scope_as = te_io_pick
+					scope:te_io_c = {
+						set_variable = { name = te_io_vo value = scope:te_io_pick }
+						remove_variable = te_io_xm
+						remove_variable = te_io_xc
+						remove_variable = te_io_xh
+					}
+				}
+			}
+		}
+		te_io_window = yes
+	}
+}
+
+# Our standing choice on votes to admit a country (te_io_auto_set). op: 0 to 2 everywhere (ask, friends in and
+# foes out, all but foes), 10 to 12 whom we are still asked about (nobody, great powers, major powers too), 20
+# to 23 in te_io_o alone (as elsewhere, then those three). Shown for 20 where we have a vote.
+te_io_auto_sgui = {
+	scope = country
+	saved_scopes = { op te_io_o }
+
+	is_shown = {
+		exists = scope:te_io_o
+		save_temporary_scope_as = te_io_tc
+		scope:te_io_o = {
+			te_io_is_church = no
+			has_variable_list = te_io_m
+			is_target_in_variable_list = { name = te_io_m target = scope:te_io_tc }
+			NOT = { te_io_sits_under = { C = te_io_tc } }
+		}
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = { always = yes }
+
+	effect = {
+		save_scope_as = te_io_c
+		if = {
+			limit = { scope:op = 0 }
+			te_io_var_forget = { N = te_io_av }
+		}
+		else_if = {
+			limit = { scope:op <= 2 }
+			set_variable = { name = te_io_av value = scope:op }
+		}
+		else_if = {
+			limit = { scope:op = 10 }
+			te_io_var_forget = { N = te_io_ag }
+		}
+		else_if = {
+			limit = { scope:op = 11 }
+			set_variable = { name = te_io_ag value = 1 }
+		}
+		else_if = {
+			limit = { scope:op = 12 }
+			set_variable = { name = te_io_ag value = 2 }
+		}
+		else_if = {
+			limit = { exists = scope:te_io_o }
+			scope:te_io_o = {
+				te_io_auto_drop = { K = 0 }
+				te_io_auto_drop = { K = 1 }
+				te_io_auto_drop = { K = 2 }
+				if = {
+					limit = { scope:op = 21 }
+					add_to_variable_list = { name = te_io_aa_0 target = scope:te_io_c }
+				}
+				else_if = {
+					limit = { scope:op = 22 }
+					add_to_variable_list = { name = te_io_aa_1 target = scope:te_io_c }
+				}
+				else_if = {
+					limit = { scope:op = 23 }
+					add_to_variable_list = { name = te_io_aa_2 target = scope:te_io_c }
+				}
+			}
+		}
+		# The alert follows at once.
+		te_io_votes_due = yes
+	}
+}
+
+# The alert Invitation to Join: the window on an organization that invites us. With none left, the one last shown.
+te_io_open_invite_sgui = {
+	scope = country
+
+	is_shown = { always = yes }
+
+	ai_is_valid = { always = no }
+
+	effect = {
+		if = {
+			limit = { has_variable_list = te_io_iv }
+			random_in_list = {
+				variable = te_io_iv
+				limit = { has_tag = te_io_org }
+				save_scope_as = te_io_pick
+			}
+			if = {
+				limit = { exists = scope:te_io_pick }
+				set_variable = { name = te_io_vo value = scope:te_io_pick }
+				remove_variable = te_io_xm
+				remove_variable = te_io_xc
+				remove_variable = te_io_xh
+			}
+		}
+		te_io_window = yes
+	}
+}
+
+# The answer to an invitation, on the page of te_io_o. op: 1 accept, 2 decline. Accepting asks what a country
+# that applies is asked, save a door: nobody votes on a guest.
+te_io_invited_sgui = {
+	scope = country
+	saved_scopes = { op te_io_o te_io_c }
+
+	is_shown = {
+		exists = scope:te_io_o
+		te_io_outsider = yes
+		te_io_invited = yes
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		exists = scope:op
+		exists = scope:te_io_o
+		exists = scope:te_io_c
+		trigger_if = {
+			limit = { scope:op = 1 }
+			te_io_btn_cause = yes
+			custom_tooltip = {
+				text = te_io_need_may_sit
+				te_io_may_sit = yes
+			}
+			custom_tooltip = {
+				text = te_io_need_no_embargo
+				te_io_embargoed = no
+			}
+			custom_tooltip = {
+				text = te_io_need_unbound
+				te_io_unbound = yes
+			}
+			te_io_btn_influence = yes
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				exists = scope:op
+				exists = scope:te_io_o
+				te_io_invited = yes
+			}
+			save_scope_as = te_io_c
+			if = {
+				limit = { scope:op = 1 }
+				te_io_invite_accept = yes
+			}
+			else = { te_io_invite_forget = yes }
+			root = { te_io_window = yes }
+		}
+	}
+}
+
 # Shows te_io_o in the window.
 te_io_view_sgui = {
 	scope = country
@@ -618,6 +807,7 @@ te_io_pick_sgui = {
 				te_io_jp_unpick = yes
 				te_io_var_forget = { N = te_io_pk_9 }
 				te_io_var_forget = { N = te_io_pk_10 }
+				te_io_var_forget = { N = te_io_pk_11 }
 			}
 			if = {
 				limit = { scope:op = 11 }
@@ -654,6 +844,10 @@ te_io_pick_sgui = {
 			else_if = {
 				limit = { scope:op = 20 }
 				te_io_sa_pick = yes
+			}
+			else_if = {
+				limit = { scope:op = 41 }
+				te_io_rf_pick = yes
 			}
 			else_if = {
 				limit = { scope:op = 81 }
@@ -706,6 +900,26 @@ te_io_pick_sgui = {
 			else_if = {
 				limit = { scope:op = 65 }
 				te_io_lg_pick_cause = { C = 5 }
+			}
+			else_if = {
+				limit = { scope:op = 66 }
+				te_io_lg_pick_cause = { C = 6 }
+			}
+			else_if = {
+				limit = { scope:op = 67 }
+				te_io_lg_pick_cause = { C = 7 }
+			}
+			else_if = {
+				limit = { scope:op = 68 }
+				te_io_lg_pick_cause = { C = 8 }
+			}
+			else_if = {
+				limit = { scope:op = 69 }
+				te_io_lg_pick_cause = { C = 9 }
+			}
+			else_if = {
+				limit = { scope:op = 70 }
+				te_io_lg_pick_cause = { C = 10 }
 			}
 			else_if = {
 				limit = { scope:op = 31 }
@@ -906,6 +1120,22 @@ te_io_rule_sgui = {
 			te_io_btn_may_move = yes
 		}
 		trigger_if = {
+			limit = {
+				OR = {
+					scope:op = 151
+					# A fund's dues are its capital, so it has no choice of what they pay for.
+					AND = {
+						scope:op >= 161
+						scope:op <= 163
+					}
+				}
+			}
+			custom_tooltip = {
+				text = te_io_rf_need_dues
+				scope:te_io_o = { te_io_is_fund = no }
+			}
+		}
+		trigger_else_if = {
 			limit = { scope:op = 112 }
 			custom_tooltip = {
 				text = te_io_need_share_tech
@@ -1045,7 +1275,7 @@ te_io_found_sgui = {
 			text = te_io_need_unbound
 			te_io_unbound = yes
 		}
-		te_io_btn_influence = yes
+		te_io_btn_found = yes
 		custom_tooltip = {
 			text = te_io_need_members
 			te_io_found_enough = yes
@@ -1070,6 +1300,7 @@ te_io_found_sgui = {
 			set_variable = { name = te_io_vo value = scope:te_io_o }
 			te_io_picks_forget = yes
 			te_io_activate = yes
+			te_io_found_charge = yes
 			root = { te_io_window = yes }
 		}
 	}

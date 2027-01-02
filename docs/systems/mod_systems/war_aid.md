@@ -19,8 +19,8 @@ The defender is a country that `te_mw_defends_home` holds for: an enemy claims a
 started. Civil wars and wars of independence are out, and so is a country that claims its enemy's
 capital: two governments that each mean to annex the other, as in Sudan in the 2026 start, fight a civil war as an ordinary play.
 
-- **The gap** is what it would borrow a week without War Aid: `net_fixed_income` with the payments taken out, less what script pays it by the
-  month (Send Arms, an organization's fund). Construction isn't in it, so friends don't pay for buildings.
+- **The gap** is what it would borrow a week without War Aid: `net_fixed_income` with the payments taken out, less what Send Arms pays it by the
+  month. An organization's fund is in its budget already (`te_wa_relief_now`, which only the cap below counts). Construction isn't in it, so friends don't pay for buildings.
 - **Time left** is unused credit plus gold over the gap. The credit limit is `te_credit_limit`, since `credit` wraps in a rich country.
 - **The share** of the gap that is covered rises from nothing at 104 weeks to all of it at 26.
 - **The cap**: all foreign money together, older treaties included, is at most 2/3 of its military spending.

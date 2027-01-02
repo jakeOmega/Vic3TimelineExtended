@@ -1422,7 +1422,7 @@ FEATURES = {
         law_collectivizes=("law_guild_system", "law_factory_councils", "law_cooperative_ownership"),
     ),
     "subsidized": Feature(
-        why="A building type Interventionism makes require subsidies (country_building_<x>_require_subsidies_bool).",
+        why="A building type Interventionism makes require subsidies (country_law_subsidizes_<x>_bool).",
         law_subsidizes="law_interventionism",
     ),
     "rm_industry_banned": Feature(
@@ -1792,7 +1792,7 @@ LAW_TABLE = {
         "law_interventionism": row(
             feature("subsidized", 1),
             why=(
-                "Airports and highways require subsidies (country_building_*_require_subsidies_bool), so their "
+                "Airports and highways require subsidies (country_law_subsidizes_*_bool), so their "
                 "owners are carried by the state. Its other lines (charters, dividend reinvestment) touch no sector."
             ),
         ),

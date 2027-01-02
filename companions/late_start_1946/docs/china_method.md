@@ -126,6 +126,36 @@ No step here forms a country. The main mod's late China (ZHO) bears the same nam
 that isn't China (`te_ls_is_china`): the Communists until they win, the Nationalists once they are left with Formosa. It asks
 for 65% of the Chinese homelands and would change the tag. `te_ai_may_found_unions` keeps the AI from it until 1966.
 
+## Hong Kong
+
+The Communist armies reached the Hong Kong border on October 17, 1949, and stopped. Here Britain is asked what it will do about forty days
+after a Communist China holds the rest of eastern Guangdong, however it came to power (`te_ls_hongkong.1`, once a game, until 1966). Jake
+chose this on January 1, 2027. Files: `te_ls_hongkong*`.
+
+| Who | Answers, with the AI's weights | What it costs |
+|---|---|---|
+| Britain (`.1`) | recognize them and stay (20) | 10 relations with the United States, 25 with the Nationalists on Formosa, 3% on military goods for two years |
+| | every battalion and no recognition (5; 6 more below -20 relations, 6 more at a tension of 60) | 30 relations with China, tension +5, 8% on military goods for three years |
+| | offer it back (1; 4 more from 20 relations) | 20 relations with the United States, the army and the industrialists |
+| | a government of its own (2): Hong Kong becomes a dominion (`HKG`) | 20 relations with China, the industrialists, the city's taxes |
+| China, if the city stays (`.2`) | leave it and trade through it (20) | the army |
+| | close the border for three years (4; 8 more below -20 relations, 3 more if Britain sent every battalion) | 25 relations, and 3% of both sides' trade capacity |
+| | demand it (1; 6 more below -50 relations) | 40 relations, tension +5, 5 infamy |
+| China, if it is offered (`.3`) | take it (12), with investment and trade rights for Britain for ten years | the window on the world's trade |
+| | not yet (8) | the army |
+| Britain, if it is demanded (`.4`) | refuse (20): China gets a claim on the state | 20 relations, tension +5, 3% on military goods for three years |
+| | give it up (1; 5 more in a war, 1 less with every battalion there) | prestige -5% for five years, 20 relations with the United States, the army |
+
+- No war comes of it by itself. A claim is there for whoever wants one.
+- **History.** Attlee told Australia on [May 30, 1949](https://www.dfat.gov.au/about-us/publications/historical-documents/Pages/volume-14/282-attlee-to-chifley)
+  that Britain would reinforce the city a second time. Bevin told Acheson in [September](https://history.state.gov/historicaldocuments/frus1949v09/d88)
+  that it would stay, and talk about the city's future only with a friendly and stable government of a united China. Parliament heard on
+  [October 20](https://api.parliament.uk/historic-hansard/commons/1949/oct/20/hong-kong-situation) that the border was quiet. Britain recognized the new government on
+  January 6, 1950 (from memory), and China left the city alone.
+- **The city's own government** goes further than the [Young Plan](https://en.wikipedia.org/wiki/Young_Plan_(Hong_Kong)) of 1946, an elected council for
+  the city that London approved in 1947 and dropped in 1952. The offer, the demand and the size of every modifier are invented.
+- Left out: Macau, the refugees, and the embargo of 1951 during Korea's war.
+
 ## Sources
 
 - The truce, the conference and the end of the talks: ANU Press, chapters 4 and 7 of the book at press-files.anu.edu.au,

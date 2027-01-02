@@ -600,8 +600,8 @@ un_fr_relief_duration = { value = 12 }
 un_fr_delivery_points = { value = 0.5 }
 # Standing for each pledger drawn on (reason 42; before diminishing returns).
 un_fr_pledger_standing_gain = { value = 2 }
-# The AI pledges once it holds this much grain.
-un_fr_ai_spare_grain = { value = 2000 }
+# The AI pledges from un_fr_min_stock up. It waited for 2,000 units until 2027-01-01: in a 2026 game members holding 909
+# and 1,192 pledged nothing, and five missions drew nothing.
 
 # The hunger term of the delivery pillar (owner, 2026-10-02: "reduce UN
 # authority if there is food insecurity in members, weighted by people food
@@ -914,14 +914,11 @@ un_food_reserve_ai_chance = {
 # ---- The AI's pledge buttons (un_economy_buttons.txt) ---------------------------------
 # Scope: the member
 
-# Pledge once there is grain to spare and no famine at home.
+# Pledge once the store is worth drawing on and the people at home don't need it.
 un_food_reserve_pledge_ai_chance = {
 	value = 0
 	if = {
-		limit = {
-			has_variable = st_res_grain_stored
-			var:st_res_grain_stored >= un_fr_ai_spare_grain
-		}
+		limit = { un_food_reserve_holds_grain = yes }
 		add = 25
 	}
 	if = {
@@ -929,7 +926,7 @@ un_food_reserve_pledge_ai_chance = {
 		add = 10
 	}
 	if = {
-		limit = { has_famine = yes }
+		limit = { un_fr_ai_needs_grain = { PRICE = 0.25 } }
 		add = -50
 	}
 	if = {
@@ -943,7 +940,7 @@ un_food_reserve_pledge_ai_chance = {
 un_food_reserve_withdraw_ai_chance = {
 	value = 0
 	if = {
-		limit = { has_famine = yes }
+		limit = { un_fr_ai_needs_grain = { PRICE = 0.5 } }
 		add = 40
 	}
 	if = {

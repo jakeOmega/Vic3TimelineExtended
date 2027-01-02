@@ -69,7 +69,8 @@ the ideology never follows from the party a group should land in.
 Only facts of a career, never character, health or conduct.
 
 - **Years since first public office:** under 10, basic; 10 to 25, experienced; over 25, expert political operator. Monarchs count years
-  on the throne; heirs get none.
+  on the throne; heirs get none. A seat in parliament, a ministry or an elected mayor's office counts, from the career in the person's Wikipedia article:
+  Wikidata's list of offices often starts with the latest one.
 - **At most one more:** a former foreign minister or diplomat, an engineer, a business owner, a professor or scientist, or a
   career civil servant.
 

@@ -343,7 +343,7 @@ STANCE_MIN, STANCE_MAX = -2, 2
 _INPUT_RE = re.compile(r"goods_input_(\w+)_add")
 _OUTPUT_RE = re.compile(r"goods_output_(\w+)_add")
 _EMPLOY_RE = re.compile(r"building_employment_\w+_add")
-_SUBSIDY_RE = re.compile(r"country_building_(\w+)_require_subsidies_bool")
+_SUBSIDY_RE = re.compile(r"country_law_subsidizes_(\w+)_bool")
 _COLLECTIVIZE_RE = re.compile(r"building_group_(\w+)_allowed_collectivization_add")
 
 

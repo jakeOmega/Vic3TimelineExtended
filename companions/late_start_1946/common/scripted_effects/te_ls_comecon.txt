@@ -71,7 +71,7 @@ te_ls_comecon_find = {
 	}
 }
 
-# Scope: the Soviet Union. A player among the members is asked by the main mod (te_io_events.1), as te_io_activate does for anyone it fits
+# Scope: the Soviet Union. A player among the members is asked by the main mod (te_io_invite), as te_io_activate does for anyone it fits
 te_ls_comecon_found = {
 	te_io_store_make = yes
 	# What a player had picked on the founding page would add purposes to this one
@@ -88,7 +88,7 @@ te_ls_comecon_found = {
 		limit = { exists = scope:te_io_o }
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 908 }
-			set_variable = { name = te_io_em value = 2 }
+			set_variable = { name = te_io_em value = 205 }
 			set_variable = { name = te_io_sp value = 25 }	# a seat's influence, the same for Moscow and Tirana
 			set_variable = { name = te_io_hy value = 1966 }
 			# One vote each and nothing without everyone's, as its charter had it. The strength is 200%
@@ -156,7 +156,7 @@ te_ls_comecon_take_in = {
 			}
 			else = {
 				scope:te_io_o.var:te_io_f ?= { save_scope_as = te_io_fo }
-				trigger_event = { id = te_io_events.1 popup = yes }
+				te_io_invite = yes
 			}
 		}
 	}

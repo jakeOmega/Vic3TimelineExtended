@@ -1,12 +1,15 @@
-﻿# Four of the real international organizations of the time, as the main mod's (docs/systems/mod_systems/organizations.md, "Organizations a
-# Start Date Has"; docs/organizations_method.md has the history and the choices): the Arab League (306) and the Red Cross (701) from day one,
-# the UKUSA Agreement (911) from March 1946, GATT (912) from January 1948. Comecon has files of its own (te_ls_comecon*).
+﻿# Seven of the real international organizations of the time, as the main mod's (docs/systems/mod_systems/organizations.md, "Organizations a
+# Start Date Has"; docs/organizations_method.md has the history and the choices): the Arab League (306), the
+# Red Cross (701) and the International Standards Union (409) from day one, the UKUSA Agreement (911) from March 1946, GATT (912) from January 1948,
+# the Organization of American States (916) from April 1948, the Council of Europe (917) from May 1949. Comecon has files of its own (te_ls_comecon*).
 # Global variables:
-#   te_ls_orgs_ukusa_sent, te_ls_orgs_gatt_sent   Washington has been asked
+#   te_ls_orgs_ukusa_sent, te_ls_orgs_gatt_sent, te_ls_orgs_oas_sent   Washington has been asked
+#   te_ls_orgs_council_sent     London has been asked
 #   te_ls_orgs_opened_<code>    it was founded
 #   te_ls_orgs_wait_<code>      the organization's first weeks, before it is checked
 #   te_ls_orgs_checked_<code>   its self-check is written
 #   te_ls_orgs_round_<year>     the countries of that year's round may join GATT
+#   te_ls_orgs_council_<year>   the countries invited that year may join the Council of Europe
 # Country variable:
 #   te_ls_orgs_asked            Canada, Australia or New Zealand has had its turn to join the agreement on intelligence
 
@@ -15,7 +18,10 @@ te_ls_orgs_day_one = {
 	if = {
 		limit = { te_io_on = yes }
 		c:EGY ?= { te_ls_orgs_found_arab_league = yes }
-		c:SWI ?= { te_ls_orgs_found_red_cross = yes }
+		c:SWI ?= {
+			te_ls_orgs_found_red_cross = yes
+			te_ls_orgs_found_standards = yes
+		}
 	}
 }
 
@@ -42,6 +48,32 @@ te_ls_orgs_month = {
 		set_global_variable = te_ls_orgs_gatt_sent
 		c:USA = { trigger_event = { id = te_ls_orgs.7 days = 1 popup = yes } }
 	}
+	# The charter was signed on April 30, 1948
+	if = {
+		limit = {
+			game_date >= 1948.4.1
+			game_date < 1950.1.1
+			NOT = { has_global_variable = te_ls_orgs_oas_sent }
+			c:USA ?= {
+				te_ls_orgs_may_found = { FIRST = te_ls_orgs_oas_first }
+			}
+		}
+		set_global_variable = te_ls_orgs_oas_sent
+		c:USA = { trigger_event = { id = te_ls_orgs.9 days = 29 popup = yes } }
+	}
+	# The statute was signed on May 5, 1949
+	if = {
+		limit = {
+			game_date >= 1949.5.1
+			game_date < 1951.1.1
+			NOT = { has_global_variable = te_ls_orgs_council_sent }
+			c:GBR ?= {
+				te_ls_orgs_may_found = { FIRST = te_ls_orgs_council_first }
+			}
+		}
+		set_global_variable = te_ls_orgs_council_sent
+		c:GBR = { trigger_event = { id = te_ls_orgs.11 days = 4 popup = yes } }
+	}
 	te_ls_orgs_find = { CODE = 911 }
 	if = {
 		limit = { exists = scope:te_io_o }
@@ -60,12 +92,20 @@ te_ls_orgs_month = {
 		limit = { exists = scope:te_io_o }
 		te_ls_orgs_rounds = yes
 	}
+	te_ls_orgs_find = { CODE = 917 }
+	if = {
+		limit = { exists = scope:te_io_o }
+		te_ls_orgs_council_rounds = yes
+	}
 	if = {
 		limit = { game_date >= 1946.2.1 }
 		te_ls_orgs_check = { CODE = 306 KEY = arab_league SEATS = 6 MOD = te_io_mod_con VAR = te_io_v_con }
 		te_ls_orgs_check = { CODE = 701 KEY = red_cross SEATS = 45 MOD = te_io_mod_rch VAR = te_io_v_rch }
 		te_ls_orgs_check = { CODE = 911 KEY = ukusa SEATS = 2 MOD = te_io_mod_int VAR = te_io_v_int }
 		te_ls_orgs_check = { CODE = 912 KEY = gatt SEATS = 15 MOD = te_io_mod_trd VAR = te_io_v_trd }
+		te_ls_orgs_check = { CODE = 409 KEY = standards SEATS = 70 MOD = te_io_mod_std VAR = te_io_v_std }
+		te_ls_orgs_check = { CODE = 916 KEY = oas SEATS = 12 MOD = te_io_mod_con VAR = te_io_v_con }
+		te_ls_orgs_check = { CODE = 917 KEY = council_of_europe SEATS = 6 MOD = te_io_mod_con VAR = te_io_v_con }
 	}
 }
 
@@ -156,6 +196,21 @@ te_ls_orgs_list = {
 	}
 }
 
+# Any scope, with scope:te_io_o a draft: the AI countries that FIRST names are put down as willing, for te_io_activate to seat
+te_ls_orgs_willing = {
+	every_country = {
+		limit = {
+			is_ai = yes
+			$FIRST$ = yes
+			te_io_outsider = yes
+		}
+		save_scope_as = te_ls_orgs_one
+		scope:te_io_o = {
+			add_to_variable_list = { name = te_io_w target = scope:te_ls_orgs_one }
+		}
+	}
+}
+
 # ---- the Arab League ---------------------------------------------------------
 
 # Scope: Egypt. Any Arab state may ask for a seat later, as the pact has it. The seven are held until 1966 (te_io_hy): in life none left, and
@@ -166,7 +221,7 @@ te_ls_orgs_found_arab_league = {
 		limit = { exists = scope:te_io_o }
 		scope:te_io_o = {
 			set_variable = { name = te_io_b value = 2 }	# for the founder's heritage
-			set_variable = { name = te_io_em value = 3 }
+			set_variable = { name = te_io_em value = 505 }
 			set_variable = { name = te_io_y0 value = 1945 }
 			set_variable = { name = te_io_sp value = 25 }
 			set_variable = { name = te_io_hy value = 1966 }
@@ -199,7 +254,7 @@ te_ls_orgs_found_red_cross = {
 		limit = { exists = scope:te_io_o }
 		scope:te_io_o = {
 			set_variable = { name = te_io_b value = 5 }	# for anyone
-			set_variable = { name = te_io_em value = 18 }
+			set_variable = { name = te_io_em value = 701 }
 			set_variable = { name = te_io_y0 value = 1863 }
 			set_variable = { name = te_io_rv_1 value = 1864 }	# the wounded
 			set_variable = { name = te_io_rv_2 value = 1929 }	# prisoners. The one for civilians came in 1949 and is the members' to move
@@ -301,6 +356,129 @@ te_ls_orgs_found_red_cross = {
 	}
 }
 
+# ---- the standards union -----------------------------------------------------
+
+# Scope: Switzerland, whose bureau at Bern ran the unions for the telegraph and the railways. Everyone that kept the old standards has a seat,
+# colonies with a telegraph service of their own and occupied countries too: they had joined long before. Nobody is paid for a standard that is
+# sixty years old, and nobody changes over to it, a country born later included (te_io_sq_<n>). Broadcasting (4) is for the members to settle
+te_ls_orgs_found_standards = {
+	te_ls_orgs_draft = { PURPOSE = 4 CODE = 409 }
+	if = {
+		limit = { exists = scope:te_io_o }
+		scope:te_io_o = {
+			set_variable = { name = te_io_b value = 5 }	# for anyone
+			set_variable = { name = te_io_em value = 402 }
+			set_variable = { name = te_io_y0 value = 1865 }
+			set_variable = { name = te_io_hy value = 1966 }
+			set_variable = { name = te_io_sd_1 value = 1882 }	# the gauge, at Bern
+			set_variable = { name = te_io_sd_2 value = 1865 }	# the telegraph code, at Paris. It was Morse's and then Gerke's, so no country's own
+			set_variable = { name = te_io_sd_3 value = 1884 }	# the meridian, at Washington
+			set_variable = { name = te_io_sq_1 value = 1 }
+			set_variable = { name = te_io_sq_2 value = 1 }
+			set_variable = { name = te_io_sq_3 value = 1 }
+			set_variable = { name = te_io_u_1 value = 1 }
+			set_variable = { name = te_io_u_2 value = 2 }
+			set_variable = { name = te_io_u_3 value = 1 }
+			set_variable = { name = te_io_u_6 value = 1 }
+			set_variable = { name = te_io_u_7 value = 2 }
+			set_variable = { name = te_io_u_9 value = 3 }
+		}
+		c:GBR ?= {
+			save_scope_as = te_ls_orgs_one
+			scope:te_io_o = {
+				set_variable = { name = te_io_so_1 value = scope:te_ls_orgs_one }
+				set_variable = { name = te_io_so_3 value = scope:te_ls_orgs_one }
+			}
+			# It has had the honor of both, so no other union can give it again
+			set_variable = { name = te_io_hb_1 value = 1882 }
+			set_variable = { name = te_io_hb_3 value = 1884 }
+		}
+		te_ls_orgs_seat = { TAG = AFG }
+		te_ls_orgs_seat = { TAG = ALB }
+		te_ls_orgs_seat = { TAG = ARA }
+		te_ls_orgs_seat = { TAG = ARG }
+		te_ls_orgs_seat = { TAG = AST }
+		te_ls_orgs_seat = { TAG = AUS }
+		te_ls_orgs_seat = { TAG = BEL }
+		te_ls_orgs_seat = { TAG = BOL }
+		te_ls_orgs_seat = { TAG = BRZ }
+		te_ls_orgs_seat = { TAG = BUL }
+		te_ls_orgs_seat = { TAG = BUR }
+		te_ls_orgs_seat = { TAG = CAN }
+		te_ls_orgs_seat = { TAG = CEY }
+		te_ls_orgs_seat = { TAG = CHI }
+		te_ls_orgs_seat = { TAG = CHL }
+		te_ls_orgs_seat = { TAG = CLM }
+		te_ls_orgs_seat = { TAG = COS }
+		te_ls_orgs_seat = { TAG = CUB }
+		te_ls_orgs_seat = { TAG = CZH }
+		te_ls_orgs_seat = { TAG = DEI }
+		te_ls_orgs_seat = { TAG = DEN }
+		te_ls_orgs_seat = { TAG = DOM }
+		te_ls_orgs_seat = { TAG = ECU }
+		te_ls_orgs_seat = { TAG = EGY }
+		te_ls_orgs_seat = { TAG = ELS }
+		te_ls_orgs_seat = { TAG = EOT }
+		te_ls_orgs_seat = { TAG = ETH }
+		te_ls_orgs_seat = { TAG = FIN }
+		te_ls_orgs_seat = { TAG = FRA }
+		te_ls_orgs_seat = { TAG = GBR }
+		te_ls_orgs_seat = { TAG = GFR }
+		te_ls_orgs_seat = { TAG = GRE }
+		te_ls_orgs_seat = { TAG = GSV }
+		te_ls_orgs_seat = { TAG = GUA }
+		te_ls_orgs_seat = { TAG = GUK }
+		te_ls_orgs_seat = { TAG = GUS }
+		te_ls_orgs_seat = { TAG = HAI }
+		te_ls_orgs_seat = { TAG = HND }
+		te_ls_orgs_seat = { TAG = HON }
+		te_ls_orgs_seat = { TAG = HUN }
+		te_ls_orgs_seat = { TAG = ICL }
+		te_ls_orgs_seat = { TAG = INC }
+		te_ls_orgs_seat = { TAG = IRE }
+		te_ls_orgs_seat = { TAG = IRQ }
+		te_ls_orgs_seat = { TAG = ITA }
+		te_ls_orgs_seat = { TAG = JAP }
+		te_ls_orgs_seat = { TAG = LEB }
+		te_ls_orgs_seat = { TAG = LIB }
+		te_ls_orgs_seat = { TAG = LUX }
+		te_ls_orgs_seat = { TAG = MEX }
+		te_ls_orgs_seat = { TAG = MOR }
+		te_ls_orgs_seat = { TAG = NET }
+		te_ls_orgs_seat = { TAG = NIC }
+		te_ls_orgs_seat = { TAG = NKO }
+		te_ls_orgs_seat = { TAG = NOR }
+		te_ls_orgs_seat = { TAG = NZL }
+		te_ls_orgs_seat = { TAG = PER }
+		te_ls_orgs_seat = { TAG = PEU }
+		te_ls_orgs_seat = { TAG = PHI }
+		te_ls_orgs_seat = { TAG = PNM }
+		te_ls_orgs_seat = { TAG = POL }
+		te_ls_orgs_seat = { TAG = POR }
+		te_ls_orgs_seat = { TAG = PRG }
+		te_ls_orgs_seat = { TAG = RHS }
+		te_ls_orgs_seat = { TAG = ROM }
+		te_ls_orgs_seat = { TAG = RUS }
+		te_ls_orgs_seat = { TAG = SAF }
+		te_ls_orgs_seat = { TAG = SIA }
+		te_ls_orgs_seat = { TAG = SKO }
+		te_ls_orgs_seat = { TAG = SPA }
+		te_ls_orgs_seat = { TAG = SWE }
+		te_ls_orgs_seat = { TAG = SYR }
+		te_ls_orgs_seat = { TAG = TUN }
+		te_ls_orgs_seat = { TAG = TUR }
+		te_ls_orgs_seat = { TAG = URU }
+		te_ls_orgs_seat = { TAG = USA }
+		te_ls_orgs_seat = { TAG = VNZ }
+		te_ls_orgs_seat = { TAG = YEM }
+		te_ls_orgs_seat = { TAG = YUG }
+		te_io_activate = yes
+		set_global_variable = te_ls_orgs_opened_409
+		set_global_variable = { name = te_ls_orgs_wait_409 value = yes days = 20 }
+		debug_log = "TE_LATE_START Standards Union opened"
+	}
+}
+
 # ---- the agreement on intelligence -------------------------------------------
 
 # Scope: the United States, once both have said yes
@@ -310,7 +488,7 @@ te_ls_orgs_found_ukusa = {
 		limit = { exists = scope:te_io_o }
 		te_ls_orgs_list = { TAG = GBR }
 		scope:te_io_o = {
-			set_variable = { name = te_io_em value = 20 }
+			set_variable = { name = te_io_em value = 901 }
 			set_variable = { name = te_io_sp value = 25 }
 			set_variable = { name = te_io_hy value = 1966 }
 			set_variable = { name = te_io_u_1 value = 4 }
@@ -381,14 +559,14 @@ te_ls_orgs_take_ukusa_seat = {
 # ---- GATT --------------------------------------------------------------------
 
 # Scope: the United States. The AI countries among the other 22 are put down as willing, so te_io_activate seats each that can pay and has no
-# quarrel with a member. It asks a player (te_io_events.1). Who is missed may ask for a seat later. Each sets its own tariffs (rule 12): the
+# quarrel with a member. It asks a player (te_io_invite). Who is missed may ask for a seat later. Each sets its own tariffs (rule 12): the
 # members can vote to halve the highest, which is what a later round would be
 te_ls_orgs_found_gatt = {
 	te_ls_orgs_draft = { PURPOSE = 2 CODE = 912 }
 	if = {
 		limit = { exists = scope:te_io_o }
 		scope:te_io_o = {
-			set_variable = { name = te_io_em value = 16 }
+			set_variable = { name = te_io_em value = 203 }
 			set_variable = { name = te_io_sp value = 25 }
 			set_variable = { name = te_io_u_1 value = 2 }
 			set_variable = { name = te_io_u_2 value = 2 }
@@ -426,17 +604,7 @@ te_ls_orgs_found_gatt = {
 		te_ls_orgs_list = { TAG = SAF }
 		te_ls_orgs_list = { TAG = SYR }
 		te_ls_orgs_list = { TAG = GBR }
-		every_country = {
-			limit = {
-				is_ai = yes
-				te_ls_orgs_gatt_first = yes
-				te_io_outsider = yes
-			}
-			save_scope_as = te_ls_orgs_one
-			scope:te_io_o = {
-				add_to_variable_list = { name = te_io_w target = scope:te_ls_orgs_one }
-			}
-		}
+		te_ls_orgs_willing = { FIRST = te_ls_orgs_gatt_first }
 		te_io_activate = yes
 		set_global_variable = te_ls_orgs_opened_912
 		set_global_variable = { name = te_ls_orgs_wait_912 value = yes days = 45 }
@@ -455,7 +623,7 @@ te_ls_orgs_open_to = {
 				te_io_outsider = yes
 			}
 			scope:te_io_o.var:te_io_f ?= { save_scope_as = te_io_fo }
-			trigger_event = { id = te_io_events.1 popup = yes }
+			te_io_invite = yes
 		}
 	}
 }
@@ -505,6 +673,155 @@ te_ls_orgs_rounds = {
 		}
 		set_global_variable = te_ls_orgs_round_1955
 		te_ls_orgs_open_to = { TAG = JAP }
+	}
+}
+
+# ---- the Organization of American States --------------------------------------
+
+# Scope: the United States. Seated like GATT's members. Held until 1966, since nobody left before then (Cuba was shut out in 1962, by a vote)
+te_ls_orgs_found_oas = {
+	te_ls_orgs_draft = { PURPOSE = 3 CODE = 916 }
+	if = {
+		limit = { exists = scope:te_io_o }
+		scope:te_io_o = {
+			set_variable = { name = te_io_em value = 503 }
+			set_variable = { name = te_io_sp value = 25 }
+			set_variable = { name = te_io_hy value = 1966 }
+			set_variable = { name = te_io_u_1 value = 1 }
+			set_variable = { name = te_io_u_2 value = 2 }
+			set_variable = { name = te_io_u_3 value = 1 }
+			set_variable = { name = te_io_u_6 value = 3 }
+			set_variable = { name = te_io_u_7 value = 2 }
+			set_variable = { name = te_io_u_8 value = 1 }
+			set_variable = { name = te_io_u_9 value = 1 }
+			set_variable = { name = te_io_u_10 value = 1 }
+			set_variable = { name = te_io_u_11 value = 1 }
+			set_variable = { name = te_io_u_13 value = 1 }
+			set_variable = { name = te_io_u_14 value = 1 }
+			set_variable = { name = te_io_u_15 value = 1 }
+		}
+		te_ls_orgs_list = { TAG = ARG }
+		te_ls_orgs_list = { TAG = BOL }
+		te_ls_orgs_list = { TAG = BRZ }
+		te_ls_orgs_list = { TAG = CHL }
+		te_ls_orgs_list = { TAG = CLM }
+		te_ls_orgs_list = { TAG = COS }
+		te_ls_orgs_list = { TAG = CUB }
+		te_ls_orgs_list = { TAG = DOM }
+		te_ls_orgs_list = { TAG = ECU }
+		te_ls_orgs_list = { TAG = ELS }
+		te_ls_orgs_list = { TAG = GUA }
+		te_ls_orgs_list = { TAG = HAI }
+		te_ls_orgs_list = { TAG = HON }
+		te_ls_orgs_list = { TAG = MEX }
+		te_ls_orgs_list = { TAG = NIC }
+		te_ls_orgs_list = { TAG = PEU }
+		te_ls_orgs_list = { TAG = PNM }
+		te_ls_orgs_list = { TAG = PRG }
+		te_ls_orgs_list = { TAG = URU }
+		te_ls_orgs_list = { TAG = VNZ }
+		te_ls_orgs_willing = { FIRST = te_ls_orgs_oas_first }
+		te_io_activate = yes
+		set_global_variable = te_ls_orgs_opened_916
+		set_global_variable = { name = te_ls_orgs_wait_916 value = yes days = 45 }
+		debug_log = "TE_LATE_START Organization of American States opened date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Scope: the United States. Each republic gets 1% of a year's output of its own, as from the fund after Rio (te_pact46_pay_rio). It is on the scale of
+# the 500 million dollars that Truman asked Congress to let the Export-Import Bank lend there on April 8, 1948
+te_ls_orgs_lend_south = {
+	every_country = {
+		limit = { te_ls_orgs_oas_first = yes }
+		add_treasury = {
+			value = gdp
+			multiply = 0.01
+		}
+		c:USA ?= {
+			add_treasury = {
+				value = prev.gdp
+				multiply = -0.01
+			}
+		}
+		change_relations = { country = c:USA value = 10 }
+	}
+}
+
+# ---- the Council of Europe ---------------------------------------------------
+
+# Scope: Britain, or France if Britain has declined. Britain is then not on the list and not asked again, though it may apply. Held until 1966
+te_ls_orgs_found_council = {
+	te_ls_orgs_draft = { PURPOSE = 3 CODE = 917 }
+	if = {
+		limit = { exists = scope:te_io_o }
+		scope:te_io_o = {
+			set_variable = { name = te_io_em value = 307 }
+			set_variable = { name = te_io_sp value = 25 }
+			set_variable = { name = te_io_hy value = 1966 }
+			set_variable = { name = te_io_u_1 value = 3 }
+			set_variable = { name = te_io_u_2 value = 3 }
+			set_variable = { name = te_io_u_3 value = 1 }
+			set_variable = { name = te_io_u_6 value = 2 }
+			set_variable = { name = te_io_u_7 value = 2 }
+			set_variable = { name = te_io_u_8 value = 1 }
+			set_variable = { name = te_io_u_9 value = 1 }
+			set_variable = { name = te_io_u_10 value = 1 }
+			set_variable = { name = te_io_u_11 value = 1 }
+			set_variable = { name = te_io_u_13 value = 1 }
+			set_variable = { name = te_io_u_14 value = 1 }
+			set_variable = { name = te_io_u_15 value = 1 }
+		}
+		te_ls_orgs_list = { TAG = BEL }
+		te_ls_orgs_list = { TAG = DEN }
+		te_ls_orgs_list = { TAG = FRA }
+		te_ls_orgs_list = { TAG = IRE }
+		te_ls_orgs_list = { TAG = ITA }
+		te_ls_orgs_list = { TAG = LUX }
+		te_ls_orgs_list = { TAG = NET }
+		te_ls_orgs_list = { TAG = NOR }
+		te_ls_orgs_list = { TAG = SWE }
+		te_ls_orgs_willing = { FIRST = te_ls_orgs_council_first }
+		te_io_activate = yes
+		set_global_variable = te_ls_orgs_opened_917
+		set_global_variable = { name = te_ls_orgs_wait_917 value = yes days = 45 }
+		debug_log = "TE_LATE_START Council of Europe opened date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Any scope, with scope:te_io_o: those invited later. They take a vote of the members, two for each against
+te_ls_orgs_council_rounds = {
+	if = {
+		limit = {
+			game_date >= 1949.8.1
+			NOT = { has_global_variable = te_ls_orgs_council_1949 }
+		}
+		set_global_variable = te_ls_orgs_council_1949
+		te_ls_orgs_open_to = { TAG = GRE }
+		te_ls_orgs_open_to = { TAG = TUR }
+	}
+	if = {
+		limit = {
+			game_date >= 1950.3.1
+			NOT = { has_global_variable = te_ls_orgs_council_1950 }
+		}
+		set_global_variable = te_ls_orgs_council_1950
+		te_ls_orgs_open_to = { TAG = ICL }
+	}
+	if = {
+		limit = {
+			game_date >= 1950.7.1
+			NOT = { has_global_variable = te_ls_orgs_council_1950_bonn }
+		}
+		set_global_variable = te_ls_orgs_council_1950_bonn
+		te_ls_orgs_open_to = { TAG = GUS }
+	}
+	if = {
+		limit = {
+			game_date >= 1956.4.1
+			NOT = { has_global_variable = te_ls_orgs_council_1956 }
+		}
+		set_global_variable = te_ls_orgs_council_1956
+		te_ls_orgs_open_to = { TAG = AUS }
 	}
 }
 

@@ -1,0 +1,13 @@
+﻿# What the game puts up itself opens on the first method of each group, here no organized training and private owners. Every country of 2026
+# has the technologies for these two. They are set while history loads, before anybody is hired, as vanilla sets Japan's samurai training, so
+# that barracks look for their officers from the first day. te_modern_start_forces_opening does it for any that come later
+PRODUCTION_METHODS = {
+	every_country = {
+		limit = { has_technology_researched = combined_arms }
+		te_modern_start_switch_on = { BUILDING = building_barrack PM = pm_officer_academies }
+	}
+	every_country = {
+		limit = { has_technology_researched = mutual_funds }
+		te_modern_start_switch_on = { BUILDING = building_financial_district PM = pm_financial_district_publicly_traded }
+	}
+}

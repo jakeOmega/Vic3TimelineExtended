@@ -6,7 +6,7 @@ Where the main mod's systems stand on January 1, 2026. The script is
 
 Records are set while history loads, before a country's journal entries open. What needs the finished world (buildings,
 modifiers, which land is overseas) waits for the campaign to open, and expected living standards for February's figures.
-`TE_SELF_CHECK` lines named `modern_start_un`, `_climate`, `_space` and `_empires` are written in March 2026,
+`TE_SELF_CHECK` lines named `modern_start_un`, `_food_reserve`, `_climate`, `_space` and `_empires` are written in March 2026,
 `_emissions` in April and `_expectations` in October. Each system stays off when its game rule is off.
 
 ## United Nations
@@ -23,8 +23,17 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
 - **Conventions:** the fourteen of the main mod's that are in force, each binding who had joined by January 1, 2026
   (`un_conventions.csv` has the lists and sources). A country that had given notice and was out within weeks counts as out:
   the United States from the Paris Agreement and the WHO, and Argentina from the WHO.
-- **Left out:** the ban on anti-satellite tests, the space settlement and seabed conservation conventions, the standing force
-  and the World Food Reserve don't exist. The declaration against colonialism of 1960 does, but in the main mod it stirs up
+- **World Food Reserve:** in force. In the main mod it holds no grain: members pledge some of theirs, and a new aid mission draws on the
+  pledges. That is the World Food Programme, founded in 1961 on voluntary contributions [17], with its International Emergency Food
+  Reserve, which one speaker at the WFP's committee said "is not like a bank" [18]. A shared world reserve, as the FAO proposed in the 1940s, was never
+  set up. While it stands, hunger counts for the UN's delivery: +3 while under 0.5% of the members' people live in
+  famine, down to -10 at 5%. In the thirty-eighth test game, the first with the Reserve, it was 0.005% on January 1, 2027.
+  The Reserve fed nobody that year: five aid missions opened and nothing was drawn. Malaysia pledged but had no grain, and the two members with
+  500 units or more, Ecuador and Gabon, held under the 2,000 from which the AI pledges for having grain to spare.
+  The World Development Fund, which could stand for the UN Development Programme and the World Bank's fund for poor countries, waits for a limit on
+  its grants in the main mod: in the same game they were 24% of the receivers' GDP.
+- **Left out:** the ban on anti-satellite tests, the space settlement and seabed conservation conventions and the standing force
+  don't exist. The declaration against colonialism of 1960 does, but in the main mod it stirs up
   colonies and weakens their owners.
 
 ## Climate
@@ -56,6 +65,8 @@ modifiers, which land is overseas) waits for the campaign to open, and expected 
   electricity here. The thirty-seventh test game's April save gave 22%, 11%, 8%, 9% and 5% of 326: China makes 16% of the world's electricity
   there and about a third really, which is nearly all of its gap. `scripts/analysis/emissions_report.py` prints the table from any plain-text
   save; the main mod's `docs/systems/mod_systems/global_warming.md` has the comparison by sector.
+  Since then the flat 15% cut for countries with Renewable Investment has gone, and the rare earth, nickel and lithium mines burn more oil. By the same opening
+  buildings that is about 11% and 4% more from the world's industry. China's share of that stays the largest (16%, America 13.5%).
 - **The capture law's cost:** the same count estimates it as a share of GDP, and the AI loses 4 points for each percent, 30 at
   most. Worked out by hand from that save, it is about 4 to 5% in China, 4 to 9% in India, 5 to 7% in the United States and 3 to
   5% in Germany. With the shares above, the score for the law moves by -2 to +5, -10 to +2, -13 to -8 and -16 to -10 points.
@@ -170,3 +181,5 @@ each route.
 14. Wikipedia: https://en.wikipedia.org/wiki/Treaty_of_Guarantee_(1960)
 15. Defense One: https://www.defenseone.com/ideas/2017/02/mapped-americas-collective-defense-agreements/135114/
 16. Prime Minister of Australia: https://www.pm.gov.au/media/alliance-papua-new-guinea-enters-force
+17. FAO: https://www.fao.org/4/p4228e/P4228E14.htm
+18. FAO: https://www.fao.org/4/AK662E/ak662E28.htm

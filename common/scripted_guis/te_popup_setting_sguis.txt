@@ -25,8 +25,33 @@ te_pop_row_debris_sgui = {
 	ai_is_valid = { always = no }
 }
 
+te_pop_row_io_votes_sgui = {
+	scope = country
+	is_shown = { te_pop_shows_io_votes = yes }
+	ai_is_valid = { always = no }
+}
+
+te_pop_row_nz_notice_sgui = {
+	scope = country
+	is_shown = { te_pop_shows_nz_notice = yes }
+	ai_is_valid = { always = no }
+}
+
+te_pop_row_nz_claim_sgui = {
+	scope = country
+	is_shown = { te_pop_shows_nz_claim = yes }
+	ai_is_valid = { always = no }
+}
+
+te_pop_row_nz_large_sgui = {
+	scope = country
+	is_shown = { te_pop_shows_nz_large = yes }
+	ai_is_valid = { always = no }
+}
+
 # scope:op is the row (its tens) and the choice (its units): 0 the popup, 1 a notification,
-# 2 neither.
+# 2 neither. 40 is a notification on screen. 50 to 71 are standing answers
+# (te_pop_now_nz_notice, _claim, _large).
 te_pop_set_sgui = {
 	scope = country
 	saved_scopes = { op }
@@ -65,6 +90,54 @@ te_pop_set_sgui = {
 		else_if = {
 			limit = { scope:op = 32 }
 			set_variable = { name = te_pop_debris value = 2 }
+		}
+		else_if = {
+			limit = { scope:op = 40 }
+			set_variable = { name = te_pop_io_votes value = 0 }
+		}
+		else_if = {
+			limit = { scope:op = 41 }
+			remove_variable = te_pop_io_votes
+		}
+		else_if = {
+			limit = { scope:op = 42 }
+			set_variable = { name = te_pop_io_votes value = 2 }
+		}
+		else_if = {
+			limit = { scope:op = 50 }
+			remove_variable = te_pop_nz_notice
+		}
+		else_if = {
+			limit = { scope:op = 51 }
+			set_variable = { name = te_pop_nz_notice value = 1 }
+		}
+		else_if = {
+			limit = { scope:op = 52 }
+			set_variable = { name = te_pop_nz_notice value = 2 }
+		}
+		else_if = {
+			limit = { scope:op = 53 }
+			set_variable = { name = te_pop_nz_notice value = 3 }
+		}
+		else_if = {
+			limit = { scope:op = 60 }
+			remove_variable = te_pop_nz_claim
+		}
+		else_if = {
+			limit = { scope:op = 61 }
+			set_variable = { name = te_pop_nz_claim value = 1 }
+		}
+		else_if = {
+			limit = { scope:op = 62 }
+			set_variable = { name = te_pop_nz_claim value = 2 }
+		}
+		else_if = {
+			limit = { scope:op = 70 }
+			remove_variable = te_pop_nz_large
+		}
+		else_if = {
+			limit = { scope:op = 71 }
+			set_variable = { name = te_pop_nz_large value = 1 }
 		}
 	}
 }

@@ -127,7 +127,32 @@ te_io_rc_giving = {
 		multiply = te_io_sa_means
 	}
 }
-# The same on the Red Cross's page, for the pressed button: a country whose overlord brought it gives nothing. Scope: country.
+# What it gave to the last appeal, month by month on average (te_io_rc_note). Scope: country with te_io_rcj.
+te_io_rc_record = {
+	value = var:te_io_rcq
+	divide = {
+		value = var:te_io_rcj
+		min = 1
+	}
+}
+# How much its giving is held to its credit when others judge it (te_io_mod_rcf): while it pays for an appeal, what it gives;
+# otherwise what it chose, but no more than it gave to the last one. So choosing double between appeals and nothing during them
+# earns nothing. Half under total war. Scope: country, with scope:te_io_o.
+te_io_rc_mercy = {
+	value = te_io_rc_giving
+	if = {
+		limit = {
+			has_variable = te_io_rcj
+			te_io_rc_gives = no
+		}
+		max = te_io_rc_record
+	}
+	if = {
+		limit = { te_io_rc_level <= 0 }
+		multiply = 0.5
+	}
+}
+# What it gives, on the Red Cross's page, for the pressed button: a country whose overlord brought it gives nothing. Scope: country.
 te_io_rc_giving_pressed = {
 	value = 0
 	if = {
@@ -282,6 +307,15 @@ te_io_rc_giving_now = {
 	value = te_io_rc_share_now
 	multiply = te_io_rc_giving
 }
+# How much faster its infamy fades for its giving, in percent. Scope: country.
+te_io_rc_show_mercy = {
+	value = 0
+	if = {
+		limit = { has_variable = te_io_a_rcf }
+		value = var:te_io_a_rcf
+		multiply = 10
+	}
+}
 # The founding page. Scope: country.
 te_io_pk_7_now = {
 	value = 0
@@ -301,6 +335,7 @@ te_io_mult_rcp = { value = var:te_io_v_rcp }
 te_io_mult_rch = { value = var:te_io_v_rch }
 te_io_mult_rcd = { value = var:te_io_v_rcd }
 te_io_mult_rcg = { value = var:te_io_v_rcg }
+te_io_mult_rcf = { value = var:te_io_v_rcf }
 te_io_mult_rcs = { value = var:te_io_v_rcs }
 te_io_mult_rct = { value = var:te_io_v_rct }
 te_io_mult_rce1 = { value = var:te_io_v_rce1 }

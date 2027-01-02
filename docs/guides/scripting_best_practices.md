@@ -310,6 +310,7 @@ Vanilla 1.15 rewrote devastation: only battles raise it (more with casualties, m
 
 A movement's activism (`political_movement_radicalism`) runs from 0 to 1, as do its support, `radical_fraction` and `loyalist_fraction`, `turmoil`, `literacy_rate`, `ig_clout`, `market_access`, `civil_war_progress` and the population shares (`culture_percent_*`, `pop_type_percent_*`). A comparison with a number outside a value's range is constant: `political_movement_radicalism >= 25` never passes and `<= 25` always does. **The engine logs nothing.** Five of the mod's activism tests compared against 25, 50 or 75, so the terror pool's movement branch, the loose-warhead plot's and Population Transfer's three cultural-unrest tiers never applied; three aid articles tested `turmoil > 25`, the same test as vanilla's Doctrine of Lapse makes (#1829, fixed 2026-11-15). Vanilla has two of its own (`docs/vanilla/vanilla_known_bugs.md`).
 
+- **As triggers, `radical_fraction` and `loyalist_fraction` take a block:** `radical_fraction = { value >= 0.1 }`. The bare `radical_fraction >= 0.1` is rejected at load (2027-01-02, the public-anger test for nationalization). Inside a script value the bare name is right.
 - **Activism's scale, from the engine.** A civil war starts at `MIN_RADICALISM_FOR_CIVIL_WAR_START` = 1.0 and organizes from 0.75; the agitating, protesting and militant thresholds are 0.25, 0.5 and 0.75 (the mod lowers agitating to 0.1); 169 of vanilla's 170 literals run 0.1 to 0.9; vanilla's law-enactment tooltip prints a movement's predicted activism with `|0%` and turns it red at 1 (`LAW_ENACTMENT_AFFECTED_MOVEMENT_*_RADICALISM_DRIFT`); and a 1.15.1 save stores it as a fraction (the observer game's 1907 save, 0 to 1.000).
 - **The trigger documentation's examples are not evidence of scale.** `triggers.log` prints `political_movement_radicalism > 50` and `devastation > 5`, both on the wrong scale, and `culture_current_fervor > 0.2` on a value that runs 0 to 100 (`CULTURAL_FERVOR_MAX`). Take a bound from the value's description ("the fraction of Radicals") or a define, and check the scale against a vanilla literal; never take vanilla's largest literal as the maximum (`pollution_amount` tops out at 100 in vanilla script, `POLLUTION_MAX` is 255).
 - **Some values are not 0 to 1.** Acceptance and fervor run 0 to 100 (`MAX_ACCEPTANCE_VALUE`, `CULTURAL_FERVOR_MAX`), legitimacy and liberty desire 0 to 100, interest group approval −20 to 20 (`MIN_IG_APPROVAL`, `MAX_IG_APPROVAL`), an institution's level 0 to `MAX_INSTITUTION_INVESTMENT` (9 in the mod).
@@ -573,7 +574,7 @@ A script value's `desc = "KEY"` labels its line in whatever breakdown shows it: 
 - **`add_arable_land` is state_region-scoped: work the amount out for the region, not for each state.** The engine shares the land out among the region's states, so an amount worked out per state and added from each visit is added several times. Sum what every part is due (`state_arable_land_add_script_value`: each part's land times its own owner's multiplier) and note what was added on the `state_region`, since a state's own variable is lost when two parts merge. The mod gave land only to regions one country holds whole until 2026-12-25, which left out 222 of the 676 regions at the 1836 start.
 - **`is_on_front`** — a **military_formation/character scope** trigger, NOT a state scope trigger. For state, use `devastation > 0` or `is_target_of_wargoal`.
 - **`is_primary_culture_of`** — requires **culture scope**, NOT pop scope. From pop scope, wrap in `culture = { is_primary_culture_of = ROOT }`.
-- **`country_type = recognized` in `create_dynamic_country`** — causes errors. Remove `country_type` and use `set_country_type = recognized` inside `on_created = { }` instead.
+- **`country_type = X` in a scripted effect's `create_dynamic_country`** — fails at load: scripted effects are read before the country types, so the log says `Failed to read key reference: colonial` (2027-01-01). Vanilla's buttons load later and may use it. Remove `country_type` and use `set_country_type = X` inside `on_created = { }` instead.
 - **`was_formed_from` in `dynamic_country_name.trigger` requires `scope:actor ?= { ... }` wrapper.** The trigger context for COA/dynamic-name validation isn't directly the country — it's a COA scope where `scope:actor` is the candidate country. Bare `was_formed_from = TAG` at the trigger root produces `PostValidate of trigger 'was_formed_from' returned false` in debug.log and the dynamic name silently never matches. Vanilla pattern: `trigger = { scope:actor ?= { OR = { was_formed_from = X was_formed_from = Y } } }`. Mod example: `te_formable_countries.txt` UNE block.
 - **`every_scope_building` + `type = bt:building_X` may error.** "Event target link 'type' returned an invalid object" floods the error log when `every_scope_building` iterates buildings and the `limit = { type = bt:X }` is evaluated. Use the trigger `is_building_type = building_X` instead — that's the building-scope trigger vanilla uses (e.g., `je_values.txt`'s `every_scope_building` over barracks). The `type = bt:X` form does work in some scope chains but is fragile; prefer the trigger.
 - **Treaty article `possible` (and `visible`) does NOT bind `scope:source_country`** even though `scope:other_country` IS bound there; ROOT is the source in both (§ **Directed Treaty Articles: the SOURCE Concedes**). Vanilla puts source-side checks (duplicate-prevention against the source country's existing treaties) in `can_ratify`, not `possible`. The error `Undefined event target 'source_country'` traces to a scope:source_country read inside a treaty article's `possible` block — move it to `can_ratify`.
@@ -6548,6 +6549,7 @@ From the Grand Monuments typed-name prototype (2026-10-05, 1.14.5). The GUI side
 - **`country_building_<b>_require_subsidies_bool` and `country_<bg>_require_subsidies_bool` enforce live and reversibly, on buildings that predate the modifier too.** In the 2026-10-07 console probe (1.14.5; the player's Great Britain and the AI's Sweden), an airport and highway created with `subsidized = no` and then put under Interventionism read `is_subsidized = yes` as soon as the modifier took effect and still did 39 days later. After the law lapsed (Laissez-Faire) the ones created unsubsidized read no again within two days, while those created subsidized, or created under the law with no flag given, stayed subsidized. The `modifier:` read itself can still be false in the same effect block as `activate_law`; it was true two days later.
 - **A save records only the chosen flag.** Only a chosen subsidy (`set_subsidized`, `create_building = { subsidized = yes }`, and the flag a script-created building gets under the law) writes `subsidized=yes` on the building record. A law-forced building has no `subsidized` field, but its record carries `balance_subsidies` of the same size as a chosen one's (Sweden's forced pre-law airport 8933, a chosen one 8883). To count subsidized buildings in a save, count `balance_subsidies`. Issue #792 counted `subsidized=yes` and found 35 of 52 airports and highways under the two laws subsidized; that was almost certainly an undercount, and its 2073 save was overwritten before a recount.
 - **In a binary save (1.14.5) the building record holds `subsidized` as token 0x57dc** (a bool after the two privatization flags 0x60fc and 0x60fd) **and `balance_subsidies` as 0x4f51** (after `goods_sales`, 0x5606). They were matched by field order against a plain-text save, and the other building tokens are in `save_world_report.py`'s BINARY LAYOUT. Summed `balance_subsidies` came to 97–98% of the budget's subsidy slot (`weekly_expenses` slot 8) for the player and the AI alike, in the owner's EU game (2026-10-18, #933).
+- **A law's forced subsidy can't lapse while the law stands.** To end it on a condition, give the law a `script_only` marker and hold the engine's bool in a static modifier script adds and removes (`te_law_subsidies_monthly`, 2027-01-01).
 - **Don't enforce a requirement modifier with `set_subsidized = yes`.** It turns the reversible forced subsidy into a permanent chosen one: the building stays subsidized after the law is repealed. PR #796's sweep would have done that, and it was not merged.
 - **A building group's `subsidized = yes` applies only at campaign start** (vanilla `00_building_groups.txt`: "has no effect after campaign start"). Buildings made later get no default subsidy from it, which is why airports and highways outside the two laws were 0 of 250 subsidized.
 - **The engine's AI strips subsidies that nothing requires.** On Sweden a subsidized furniture factory lost its subsidy within 9 days. On Kandahar, which held no forcing law, a subsidized furniture factory, airport and highway were all off by day 39. The law-forced buildings were never stripped. Script that sets a chosen subsidy on an AI building may be undone within days; the company flagship subsidies of #791 are untested on this.
@@ -7024,6 +7026,32 @@ never ripens) and tie its line to the modifier's: Private Actors' law picks skip
 `test_gen_private_actors.py` holds equal to `legislative_efficiency`'s success line) and score the rest by side times
 chance (`te_pa_gen_try_chance`).
 
+## An Effect or Trigger With Parameters Must Not Lead Back to Itself, Even With Other Arguments (Read From a Stuck Game, 2027-01-01)
+
+The engine builds a copy of an effect that takes `$PARAM$`s for each set of arguments, and holds that effect's lock
+while it does. In a 1946 game stuck on load (logs silent after the game-rules line, memory flat, cores busy), the
+thread loading scripted effects was spinning on a lock it already held: building `sr_bt_each_unit = { DO = engaged }`
+needed `sr_bt_engaged = { N = 1 }`, which needed `sr_bt_each_unit = { DO = add_engaged }`. One process was read.
+**Write the inner calls out where they stand**, as `sr_bt_engaged` and `sr_bt_loss` now do, or give them an effect of
+their own (a second dispatcher over the same family of names makes `script_argument_audit` lose track of both, so not
+that way for `sr_bt_$DO$`). A name built from
+a parameter (`sr_bt_$DO$`) hides such a loop from a text search. `scripts/analysis/template_reentry.py` follows each
+call with its arguments in place, and preflight's `template-reentry` fails on a loop.
+
+**Tested with one file changed.** A build that froze in new 1836 games (#3447's head, `-scripted_tests`) froze in 2 of 2
+more tries and loaded in 3 of 3 with #3580's change; a 1946 build that had frozen twice loaded once with it. All three
+stuck processes read were at the same place in the exe (`docs/testing/probes/load_freeze_2027_01_01/README.md`).
+
+**What else it may explain (inferred).** Most builds with the loop loaded. If the copies `engaged` needs happen to be built
+first, nothing waits, so the order of building would decide, and any effect added anywhere could change it. This was the
+only loop from copy to copy in the mod, its two starts and vanilla, and it came in on 2026-11-25 (#2069), five days
+before the first of the hangs in the next section. So the line at 8,190 effects, the expanded-size theory and the
+corporate colonies may all be this one fault. Keep those budgets until a build past one of them has loaded several times.
+
+**A loop through an effect without parameters is not known to hang.** The stuck process doesn't say either way. Three stood
+in the mod, and are written out as well, to be safe: `sr_fl_each_slot` by way of `sr_loc_rebuild`, `sr_site_by_key` by way
+of `sr_site_sync`, and `te_pa_gen_ma_each_slot` by way of `te_pa_org_slot_guard` and a self-check. The check fails on these too.
+
 ## The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects (1.15.2 and 1.15.3)
 
 Every top-level definition under `common/scripted_effects/` is drawn from one fixed budget, shared by vanilla and every
@@ -7232,10 +7260,9 @@ by a launch without `-debug_mode` (the part-1 launch above) before it merges, si
 `start` all pass a build that hangs here. When the owner's load hangs, revert the last merge first, then bisect by
 overlaying its files on the commit before it.
 
-**A third case, 2026-12-31: only under `-scripted_tests`.** #3447 and #3449 hung at the same line in every launch with
-that flag and in none without it. The QA harness passes it to make a fresh save; a player's game never has it. The
-facts, and the launch to use instead, are in `.claude/skills/game-qa/SKILL.md`, "A load that hangs only when `start`
-makes a fresh save".
+**A third case, 2026-12-31: solved.** #3447 and #3449 hung at the same line in every launch with `-scripted_tests` and in
+none without it. It was `sr_bt_each_unit` leading back to itself (§ "An Effect or Trigger With Parameters Must Not Lead
+Back to Itself"), gone since #3580. The flag was not the cause: a 1946 build hung without it.
 
 ## Comparing Two Scopes of Different Types Logs a Script Error Each Time; Test the Kind First (Read in Game, 2026-12-01)
 

@@ -4016,6 +4016,102 @@ country_enactment_success_chance_law_monarchy_add = {
 	percent = yes
 }
 
+country_enactment_success_chance_law_colonial_slavery_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_command_economy_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_commercialized_agriculture_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_cooperative_ownership_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_council_republic_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_debt_slavery_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_freedom_of_contract_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_isolationism_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_laissez_faire_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_legacy_slavery_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_mercantilism_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_private_health_insurance_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_protectionism_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_slave_trade_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_universal_suffrage_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
+country_enactment_success_chance_law_womens_suffrage_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
 country_enactment_success_chance_law_traditional_rules_of_war_add = {
 	decimals = 0
 	color = good

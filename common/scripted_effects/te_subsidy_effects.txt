@@ -1,0 +1,108 @@
+﻿# Subsidies in default: the way out (owner, 2027-01-01: "Forced subsidies stop in default and the AI drops its others").
+# In the long 2026 game 47 countries went bankrupt three times or more in five years, and subsidies, most of them forced
+# on airports and highways by law, were a median 43% of their deficits. The default penalty itself is unchanged.
+
+# Country scope. Called monthly and on the game's second day (te_first_days_country). The only site that adds or removes
+# te_law_transport_subsidies.
+#
+# te_subsidies_suspended is set in default, or by a monetary fund's terms, and stays until the country is out with debt under half its credit limit: if
+# they came back the month default ended, with the debt still at the limit, they would put the country straight back in.
+te_law_subsidies_monthly = {
+	# Self-check, once a game: an AI country in default for a month or more runs no airport or highway subsidized.
+	# Read before this month's pass drops any, so it also catches the engine's AI putting them back.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_selfcheck_default_subsidies }
+			is_ai = yes
+			in_default = yes
+			has_variable = te_subsidies_suspended
+			NOT = { has_modifier = te_law_transport_subsidies }
+			any_scope_state = {
+				any_scope_building = {
+					OR = {
+						is_building_type = building_airport
+						is_building_type = building_highway
+					}
+				}
+			}
+		}
+		set_global_variable = { name = te_selfcheck_default_subsidies value = yes }
+		if = {
+			limit = {
+				any_scope_state = {
+					any_scope_building = {
+						OR = {
+							is_building_type = building_airport
+							is_building_type = building_highway
+						}
+						is_subsidized = yes
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK BROKEN default_subsidies country=[THIS.GetCountry.GetTagName] (an AI country in default since an earlier month still subsidizes an airport or highway: the forcing didn't lapse, or the AI put the subsidy back) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK OK default_subsidies country=[THIS.GetCountry.GetTagName] (an AI country in default since an earlier month subsidizes no airport or highway) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				in_default = yes
+				has_variable = te_io_rf_t2
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = te_subsidies_suspended } }
+			set_variable = { name = te_subsidies_suspended value = yes }
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = te_subsidies_suspended
+			scaled_debt < 0.5
+		}
+		remove_variable = te_subsidies_suspended
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = te_subsidies_suspended }
+			modifier:country_law_subsidizes_airport_bool = yes
+			OR = {
+				has_technology_researched = paved_roads
+				has_technology_researched = commercial_aviation
+			}
+		}
+		if = {
+			limit = { NOT = { has_modifier = te_law_transport_subsidies } }
+			add_modifier = { name = te_law_transport_subsidies }
+		}
+	}
+	else_if = {
+		limit = { has_modifier = te_law_transport_subsidies }
+		remove_modifier = te_law_transport_subsidies
+	}
+	# The AI never drops a subsidy on its own (in default it still paid for 60 of 61 railways), and a building built under
+	# the law keeps a chosen subsidy when the forcing lapses, so in default script takes them all off. A player's are the
+	# player's, unless it promised a monetary fund to end them (te_io_rf_t2, te_io_fund_effects.txt). A Grid Transfer Station is always subsidized (base_values).
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					is_ai = yes
+					in_default = yes
+				}
+				has_variable = te_io_rf_t2
+			}
+		}
+		every_scope_state = {
+			every_scope_building = {
+				limit = {
+					is_subsidized = yes
+					NOT = { is_building_type = building_grid_transfer_station }
+				}
+				set_subsidized = no
+			}
+		}
+	}
+}

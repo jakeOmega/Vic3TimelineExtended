@@ -6,7 +6,7 @@
 # add_journal_entry brings a concluded entry back for a later line.
 # ============================================================================
 je_te_cease_fire_line = {
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/event_icons/je_te_cease_fire_line.dds"
 
 	group = je_group_te_systems
 

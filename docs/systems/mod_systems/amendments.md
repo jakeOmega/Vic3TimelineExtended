@@ -75,7 +75,7 @@ An AI government repeals one of the mod's amendments when **most of it, by clout
 - **Three acts ask about another law than their parent**, because the parent, chosen for who sponsors and approves, is a poor stand-in for who would undo the act. Both central bank acts ask about Central Bank Independence, which only anarchist and communist leaders oppose: Inflation Targeting's parent is the gold standard, and on the first day of the 2026 start that put 39 of 114 governments, Britain's and Germany's among them, against their own bank's target. The law needs Keynesian Economics, so no earlier start is touched before then, and a union government still leans to the Dual Mandate when the bank first asks (`te_mandate.1`). Worker Cooperative Preference asks about Cooperative Ownership: nearly every group, the Trade Unions included, dislikes its parent, the command economy of cooperatives.
 - **No going round in circles.** An AI government mostly against a schools act doesn't pass it when asked (`te_schooling_events.1`–`.3`).
 - **Not under the rule**: the No-First-Strike Pledge (a militarist government repeals it), the Sanctions Act (goes when no sanction is left), the Spoils System (any AI that can), those the AI never repeals, and vanilla's own amendments, which keep vanilla's rule.
-- **The 2026 start** may `REPLACE` the bank acts with a reason of its own; its copies then win there.
+- **The 2026 start** follows this rule too (`companions/modern_start_2026/docs/later_years.md`, "Acts on banks and schools").
 
 ## First Past the Post (`amendment_first_past_the_post`)
 

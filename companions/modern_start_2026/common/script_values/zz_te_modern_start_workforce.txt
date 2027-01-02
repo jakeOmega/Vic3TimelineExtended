@@ -1,0 +1,54 @@
+﻿# How many of its people a country puts to work on the map (docs/workforce_method.md). Of two script values with one name the game
+# keeps the one it reads last, so this file's name has to sort after te_demog_values.txt.
+
+# Every country opens with 25 workers to 100 people, and tools/build_economy.py sizes the jobs for that (WORKING). The main mod's census
+# steers toward the share really at work, 41 for the world: in the long test game workers grew by half in five years, jobs by 6%.
+# So here one worker stands for about 1.6 people at work. The scale is 25 over 41, the world's share by `build_ages.py report`
+te_modern_start_workforce_scale = { value = 0.61 }
+
+# THIS = a state. The main mod's, times the scale: ages, laws, schools and pensions still move each state's share as they do there, in proportion
+te_demog_wf_target = {
+	value = var:te_dg_wa_share
+	multiply = var:te_dg_at_work
+	multiply = te_modern_start_workforce_scale
+}
+
+# THIS = a state: how far its target is from the scale times the share at work its panel shows. 0, or the main mod's target is in force
+te_modern_start_workforce_off = {
+	value = te_demog_wk_share
+	multiply = te_modern_start_workforce_scale
+	subtract = te_demog_wf_target
+	if = {
+		limit = { te_demog_wf_target > { value = te_demog_wk_share multiply = te_modern_start_workforce_scale } }
+		multiply = -1
+	}
+}
+
+# THIS = a country: its workforce over its people, as its last census counted them. 0 before one
+te_modern_start_workers = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_wf_engine }
+		value = var:te_dg_wf_engine
+	}
+}
+
+# No scope: the same for the world, by people
+te_modern_start_world_workers = {
+	value = 0
+	every_country = {
+		limit = { has_variable = te_dg_wf_engine }
+		add = {
+			value = var:te_dg_wf_engine
+			multiply = total_population
+		}
+	}
+	divide = {
+		value = 0
+		every_country = {
+			limit = { has_variable = te_dg_wf_engine }
+			add = total_population
+		}
+		min = 1
+	}
+}

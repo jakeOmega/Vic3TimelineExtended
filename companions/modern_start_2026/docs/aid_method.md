@@ -14,9 +14,11 @@ First played in the twenty-ninth test game (January 2026 to April 2027).
   euro, and an output of 80 million pounds in the twenty-eighth test game. The game's output follows purchasing power, so by the donors'
   output the same aid would be about a third as large. Arms are bought at world prices, so this rather overstates them.
 - **Who gets a treaty:** donors of a billion euros a year or more, with 94% of the money. Ukraine pays 25 influence for each treaty, and
-  `te_modern_start_aid_upkeep` gives that back for two years.
+  `te_modern_start_aid_upkeep` gives that back while the treaty stands.
 - **How long:** two years, as the EU's loan runs through 2027. The United States is bound for one: its budget aid was its part of the G7's loans, and that was
   paid out by the end of 2026. The AI keeps a treaty while it binds, and may end it afterwards. A donor in default sends nothing.
+  From 2028 an AI partner ends its treaty once the war with Russia is over (`te_modern_start_aid_follows_war`). If the partners leave while it goes on,
+  the main mod's War Aid (PR 3471, not in main on January 1, 2027) fills the gap by who is close to Ukraine, so nothing holds the treaties past that date.
 - **How far it goes:** 547,200 pounds a week. Between March 2026 and April 2027 of the twenty-eighth test game Ukraine took in 0.64 million a week and
   spent 2.25 million, so it closes about a third of the gap.
 - **In the twenty-ninth game** all fifteen treaties stood to the end, and Ukraine took in 1.11 to 1.21 million a week from March 2026. It owed

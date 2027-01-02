@@ -363,8 +363,8 @@ te_pa_gen_stance_law_traditionalism = {
 }
 
 # 2. law_interventionism (lawgroup_economic_system): Airports and highways require subsidies
-# (country_building_*_require_subsidies_bool), so their owners are carried by the state. Its other lines
-# (charters, dividend reinvestment) touch no sector.
+# (country_law_subsidizes_*_bool), so their owners are carried by the state. Its other lines (charters,
+# dividend reinvestment) touch no sector.
 te_pa_gen_stance_law_interventionism = {
 	value = 0
 	if = { limit = { var:te_pa_g_f_subsidized ?= 1 } add = 1 }

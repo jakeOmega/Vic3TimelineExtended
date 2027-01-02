@@ -1618,15 +1618,18 @@ te_bc_free_state = {
 	}
 	if = {
 		limit = { exists = scope:te_bc_capital }
+		# No country_type here: scripted effects load before the country types, so the name is
+		# an unknown key and the country would be of no type. on_created sets it instead.
 		create_dynamic_country = {
 			origin = scope:te_bc_nn
-			country_type = colonial
 			tier = principality
 			culture = scope:te_bc_culture
 			religion = scope:te_bc_faith
 			capital = scope:te_bc_capital
 			cede_state_trigger = { has_variable = te_bc_cede }
 			on_created = {
+				set_country_type = colonial
+				set_variable = te_bc_founded
 				every_scope_state = { remove_variable = te_bc_cede }
 				activate_law = law_type:law_frontier_colonization
 				activate_law = law_type:law_colonial_administration
@@ -1645,11 +1648,14 @@ te_bc_free_state = {
 		if = {
 			limit = {
 				scope:te_bc_capital.owner = {
-					is_country_type = colonial
+					has_variable = te_bc_founded
 					is_subject = no
 				}
 			}
-			scope:te_bc_capital.owner = { save_scope_as = te_bc_to }
+			scope:te_bc_capital.owner = {
+				remove_variable = te_bc_founded
+				save_scope_as = te_bc_to
+			}
 			scope:te_bc_nn = {
 				create_diplomatic_pact = { country = scope:te_bc_to type = colony }
 				if = {
@@ -1659,7 +1665,13 @@ te_bc_free_state = {
 				}
 				debug_log = "TE_BC: a Free State under [THIS.GetCountry.GetTagName]"
 			}
-			debug_log = "TE_SELF_CHECK OK berlin_free_state date=[TimeKeeper.GetCurrentDate.GetString]"
+			if = {
+				limit = { scope:te_bc_to = { is_country_type = colonial } }
+				debug_log = "TE_SELF_CHECK OK berlin_free_state date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN berlin_free_state (made, but not of the colonial type) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
 			set_variable = { name = te_bc_m_k value = 2 }
 			set_variable = { name = te_cong_out value = scope:te_bc_nn }
 			te_bc_reserve = yes
@@ -1674,7 +1686,7 @@ te_bc_free_state = {
 			}
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK BROKEN berlin_free_state (create_dynamic_country made no colony) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN berlin_free_state (create_dynamic_country made no country) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }

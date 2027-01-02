@@ -14,6 +14,8 @@ Update both mods together. Most of this only shows in a new campaign.
 [*][b]Organizations:[/b] the Arab League and the Red Cross stand from the first day. An agreement on shared intelligence, GATT and Comecon can follow.
 [*][b]Forgotten history:[/b] once or twice in a campaign, your country may face a law or plan that hardly anybody remembers.
 [*][b]Decisions that affect you:[/b] when another country's choice changes yours, such as the partition of India or Japan's constitution, an event or a notice now tells you.
+[*][b]World news:[/b] wherever you play, you hear when the largest wars and crises begin and end.
+[*][b]More to decide:[/b] any China, Formosa and Japan can take a side in Korea's war, Britain and a Communist China decide about Hong Kong, Poland tests Moscow in 1956, and Turkey answers for the rockets traded over Cuba.
 [*][b]Empires:[/b] Britain loses prestige with each large colony it loses. The peoples of France's colonies start less accepted than French law claimed, so that empire is harder to hold.
 [*][b]Nuclear weapons:[/b] the United States starts with plutonium works and a hydrogen bomb in development. Left alone, the Soviet Union should have its bomb about 1949 and Britain about 1952, and the AI no longer threatens countries over their programs in these years.
 [*][b]Eastern Bloc:[/b] North Korea and East Germany get planned economies, and North Korea goes on selling its raw goods to Moscow after independence.

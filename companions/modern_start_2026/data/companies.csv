@@ -22,7 +22,7 @@ CAN,shopify,,ONTARIO,2006.6.2,2,3,5,2,pick,software_industry=20;network_infrastr
 CAN,blackberry,,ONTARIO,1984.3.7,1,2,3,2,no,,,No longer makes phones
 CAN,hbc,,ONTARIO,1670.5.2,1,1,4,1,no,,,"Bankrupt, its last shops closed in June 2025"
 MEX,el_aguila,Pemex,MEXICO,1938.6.7,5,5,5,5,pick,oil_rig=95,wp_pemex,"The state oil company, among the most indebted companies in the world"
-CUB,bacardi,,WESTERN_CUBA,1862.2.4,2,1,3,1,no,,,Left Cuba in 1960. Its head office is in Bermuda
+CUB,bacardi,,EASTERN_CUBA,1862.2.4,2,1,3,1,no,,,Left Cuba in 1960. Its head office is in Bermuda
 BRZ,petrobras,,RIO_DE_JANEIRO,1953.10.3,5,5,5,5,pick,oil_rig=62,cmc_revenue,114 billion dollars. Pumps some 2.4 of Brazil's 3.8 million barrels a day
 BRZ,vale,,RIO_DE_JANEIRO,1942.6.1,4,5,5,3,pick,iron_mine=70;nickel_cobalt_mine=50;copper_mine=60;CAN:nickel_cobalt_mine=30,cmc_revenue,"41 billion dollars, the world's largest iron ore company beside Rio Tinto"
 BRZ,kablin,Klabin,SAO_PAULO,1899.1.1,2,2,5,2,pick,paper_mill=12;logging_camp=3,,Brazil's largest maker of packaging paper (from memory)
@@ -45,7 +45,7 @@ GER,siemens_and_halske,Siemens,BAVARIA,1847.10.12,4,4,5,3,pick,electrics_industr
 GER,basf,,RHINELAND,1865.4.6,4,4,5,3,pick,chemical_plant=35;synthetics_plant=20,cmc_revenue,"72 billion dollars, the world's largest chemical company outside China"
 GER,bayer,,NORTH_RHINE,1863.8.1,4,3,4,2,pick,chemical_plant=15;synthetics_plant=20,cmc_revenue,"52 billion dollars. Medicines, and Monsanto's seeds since 2018"
 GER,sap,,BADEN,1972.4.1,4,4,5,3,pick,software_industry=40,cmc_revenue,"45 billion dollars, Europe's largest software company"
-GER,rheinmetall,,NORTH_RHINE,1889.4.13,2,5,5,5,pick,munition_plant=70;artillery_foundry=60;explosives_factory=12,,"Europe's largest maker of shells, growing by about a third a year since 2022 (from memory)"
+GER,rheinmetall,,NORTH_RHINE,1889.4.13,2,5,5,5,pick,munition_plant=70;artillery_foundry=60;explosives_factory=12,,"Europe's largest maker of shells, with sales up by more than half from 2022 to 2025"
 GER,thyssen,Thyssenkrupp,RUHR,1999.3.17,3,3,5,3,pick,steel_mill=28,cmc_revenue,"37 billion dollars. Germany's largest steelmaker, and Krupp's heir too"
 GER,biontech,,RHINELAND,2008.6.2,1,3,4,1,no,,,Far smaller since the Covid vaccine
 NET,asml,,GELRE,1984.4.1,4,5,5,5,pick,electronic_components_and_semiconductor_industry=40;tooling_workshop=25,cmc_revenue,45 billion dollars in the year to late 2026. The only maker of the machines that print the most advanced chips
@@ -56,7 +56,7 @@ ITA,eni,,LAZIO,1953.2.10,5,4,5,4,pick,oil_rig=70;chemical_plant=20;power_plant=4
 ITA,fiat,Stellantis,PIEDMONT,2021.1.16,5,3,5,3,pick,automotive_industry=65;motor_industry=10;FRA:automotive_industry=30;USA:automotive_industry=10,cmc_revenue;fortune_2026,"173 billion dollars. Fiat, Chrysler and Peugeot in one since 2021, registered in the Netherlands, with the Agnelli family as largest owner"
 ITA,pirelli,,LOMBARDY,1872.1.28,2,2,5,2,pick,synthetics_plant_rubber=45,,Tires. Its largest owner is China's Sinochem (from memory)
 ITA,ferrari,,EMILIA,1947.3.12,2,2,5,3,no,automotive_industry=8,,"Worth more on the stock exchange than Stellantis, but it makes some 14,000 cars a year, and Stellantis stands for Italian cars"
-SWE,ericsson,,SVEALAND,1876.4.1,3,4,5,3,pick,electrics_industry=60,,Mobile networks: one of three makers left with Huawei and Nokia (from memory)
+SWE,ericsson,,SVEALAND,1876.4.1,3,4,5,3,pick,electrics_industry=60,,"Mobile networks: one of the largest makers, with Huawei and Nokia (from memory)"
 SWE,ikea,,GOTALAND,1943.7.28,4,3,5,2,pick,furniture_manufactory=40;POL:furniture_manufactory=15;GER:furniture_manufactory=5,,"About 50 billion dollars of sales. Its parent is Dutch, its designers are in Älmhult and most of its own factories in Poland (from memory)"
 SWE,lkab,,NORRLAND,1890.12.18,2,4,5,3,pick,iron_mine=90,,"Four fifths of the European Union's iron ore, all the state's (from memory)"
 SWE,paradox,Paradox Interactive,SVEALAND,1999.1.1,1,1,5,1,no,,,Under a quarter of a billion dollars a year. The mod's type is the soda company of the 1800s

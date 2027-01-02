@@ -28,7 +28,7 @@ WEAPON_EFFECTS = ROOT / "common/scripted_effects/nuclear_weapon_effects.txt"
 JE = ROOT / "common/journal_entries/je_nuclear_program.txt"
 
 # The target's parts, in the order nd_taboo_target_sum adds them.
-PARTS = ["base", "tradition", "postures", "restraint", "un", "campaigns", "church", "ledger"]
+PARTS = ["base", "tradition", "postures", "restraint", "un", "campaigns", "church", "league", "ledger"]
 NEW_FILES = [TABOO_VALUES, TABOO_EFFECTS, TABOO_TRIGGERS, TABOO_ON_ACTIONS]
 
 
@@ -1265,7 +1265,8 @@ class TestArmsControl(unittest.TestCase):
                     "nuclear_arms_limitation_effects_desc", "nuclear_arms_limitation_article_short_desc",
                     "nd_taboo_arms_party_tt", "nd_taboo_arms_quantity_tt", "nd_taboo_ai_arms_base",
                     "nd_taboo_ai_arms_militarist", "nd_taboo_arms_other_party_tt", "nd_taboo_ai_arms_growth",
-                    "nd_taboo_ai_arms_parity", "nd_taboo_arsenal_treaty"):
+                    "nd_taboo_ai_arms_parity", "nd_taboo_ai_arms_lopsided", "nd_taboo_ai_arms_unfinished",
+                    "nd_taboo_arsenal_treaty"):
             self.assertIn(key, keys, key)
 
 

@@ -47,6 +47,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 - **tradition** of non-use, +1 a year, capped at 35;
 - the armed countries' **postures**, a rank-weighted average, ±10;
 - **restraint**: pledges and former nuclear states, up to +15;
+- the **League for Peace**'s members without warheads, up to +5 (`te_io_pm_taboo`, `leagues.md`);
 - a decaying **ledger** of acts, −30…+10.
 
 Drift alone tops out at 55.

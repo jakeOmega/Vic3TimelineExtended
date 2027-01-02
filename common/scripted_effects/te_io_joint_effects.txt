@@ -70,6 +70,7 @@ te_io_jp_pick = {
 	te_io_var_forget = { N = te_io_pk_4 }
 	te_io_var_forget = { N = te_io_pk_9 }
 	te_io_var_forget = { N = te_io_pk_10 }
+	te_io_var_forget = { N = te_io_pk_11 }
 	te_io_var_forget = { N = te_io_pk_6 }
 	te_io_var_forget = { N = te_io_pk_7 }
 	set_variable = { name = te_io_pk_8 value = 1 }

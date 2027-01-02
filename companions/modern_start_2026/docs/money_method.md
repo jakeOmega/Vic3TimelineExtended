@@ -17,6 +17,8 @@ and goes into `common/scripted_effects/te_modern_start_central_bank_table.txt`.
   known by now, but nobody expected them on January 1, so they aren't used.
 - **Venezuela, Iran and both Sudans open above 50**, where the main mod's hyperinflation crisis begins. They are spared it for
   a year (`te_mon_hyper_cooldown`), so that it isn't the first thing a player sees.
+- **January's prices are forgotten in April.** The main mod measures goods against their average, which it takes from the first month, when
+  they are too dear. Until April it takes it anew (`te_modern_start_prices_settle`, [growth_by_country.md](growth_by_country.md)).
 - A country the IMF has no figure for takes a neighbor's or a guess, and `note` says so.
 
 ## Interest rates
@@ -56,7 +58,7 @@ other by chance. **Look at the banking cycle in the next test game**, now that n
 
 ## Currency areas
 
-`peg` ties a currency to another by the main mod's `currency_peg` treaty, one treaty for each. All bind until about 2031.
+`peg` ties a currency to another by the main mod's `currency_peg` treaty, one treaty for each. All but the euro's bind until about 2031 ([later_years.md](later_years.md)).
 
 - **Dollar**: the Gulf states, Jordan, Lebanon, Iraq, Turkmenistan, Djibouti, the Maldives, the Bahamas, Barbados, Belize and the
   Eastern Caribbean. Kuwait's basket is left floating. `dollars` means the country uses the dollar itself: Ecuador,
@@ -104,6 +106,20 @@ the shares for it of that survey stand in. The question is the same: for or agai
   all but Romania were within 1 point of Germany's inflation and owed under a tenth of their limit. So Hungary, at 72%, would join in the spring of
   2026, and it may do so in January 2028. Romania follows once its inflation is within 3 points of Germany's: the gap was 4.8 in
   September 2026. Poland, Sweden and Czechia join only if their people or their governments come round.
+
+## Growth, for the central banks
+
+The main mod raises or lowers the rate a central bank takes for normal by a quarter of each point that the last year's growth is off 2%, at most
+1.5 points either way. It notes a country's GDP on the country's yearly day, which falls anywhere in the year, and compares it a year later; until
+then growth counts for nothing.
+
+The opening takes two months to settle. In the thirty-sixth test game the median country gained 6.3% in January, lost 0.1% in February and stayed
+flat after that; the world gained 6.2%, 1.4% and then about 0.3% a month. A yearly day before March would count that as growth a year later: India,
+Indonesia, Tajikistan and Uzbekistan have theirs in January. So on March 1 those countries' noted GDP is forgotten, and their next yearly day, in
+early 2027, notes a new one. March rather than February, because China and a few others still grew 3% in February.
+
+The census keeps its own copy of last year's GDP, to tell how far capital outgrows the economy. That one is noted again on March 1 instead, so
+those few countries' first reading covers about ten months.
 
 ## In a test game
 

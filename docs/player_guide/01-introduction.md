@@ -197,7 +197,10 @@ screen, each tab in columns, and Side Panel brings it back to the width of the
 other panels; the tab you chose stays chosen. Map Room opens the
 [Map Room](#the-map-room). Popups sets whether two events, Whose War Is It? and
 The Rising, come as a popup, as a notification or not at all, and turns
-notifications of orbital debris on or off.
+notifications of orbital debris on or off. It also sets whether the end of a vote
+in one of your organizations shows on the screen, only in the feed or not at all,
+and takes a standing answer to countries that want to
+[nationalize your property](03-economy.md#foreign-property).
 
 A tab with a journal entry ends on the entry's modifier icons, the ones its
 journal page shows at the top right, above the Open Journal Entry button. Hover

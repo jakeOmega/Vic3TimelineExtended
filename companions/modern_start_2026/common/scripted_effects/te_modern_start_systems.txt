@@ -67,6 +67,8 @@ te_modern_start_seed_un = {
 	te_modern_start_un_records = yes
 	# The Court at The Hague, since 1946. The main mod founds it with the first ruling a country accepts
 	set_global_variable = un_agency_icj
+	# The World Food Programme and its emergency reserve: members' pledges, drawn on when aid goes out
+	set_global_variable = un_inst_food_reserve
 	c:USA ?= {
 		set_variable = un_headquarters_modifier_on
 		te_modern_start_permanent_seat = yes
@@ -274,6 +276,19 @@ te_modern_start_selfcheck_systems = {
 	}
 	else = {
 		debug_log = "TE_SELF_CHECK BROKEN modern_start_un (five permanent members, at least 180 members with Switzerland and without Taiwan: the United Nations entry did not take up te_modern_start_seed_un's records)"
+	}
+	if = {
+		limit = {
+			te_united_nations_on = yes
+			has_global_variable = un_inst_food_reserve
+			has_global_variable = un_fr_hunger_term
+			NOT = { global_var:un_fr_hunger_term = 0 }
+		}
+		debug_log = "TE_SELF_CHECK OK modern_start_food_reserve hunger_term=[GetGlobalVariable('un_fr_hunger_term').GetValue|1]"
+	}
+	else_if = {
+		limit = { te_united_nations_on = yes }
+		debug_log = "TE_SELF_CHECK BROKEN modern_start_food_reserve (the World Food Reserve should stand from the first day and hunger should count for the UN's delivery: un_inst_food_reserve in te_modern_start_seed_un)"
 	}
 	if = {
 		limit = { has_game_rule = global_warming_disabled }

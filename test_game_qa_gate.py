@@ -1508,6 +1508,58 @@ class CommandLineTest(unittest.TestCase):
         # #1602: the reply says how many looks failed out of how many, so one in thousands shows as such
         self.assertEqual((out["looks_failed"], out["looks"], out["gaps_s"]), (3, 5, []))
 
+    def watch_patiently(self, *listings, took=0.0, setting="1"):
+        """`watch` with VIC3_QA_PATIENT_LOOKS over `listings`, each listing taking `took` seconds."""
+        taken, _ = self.run_cli("snapshot")
+        game = self.game()
+        snapshot.record(self.the_snapshot(), "started", pid=game.pid, created=game.created)
+        self.games = [[game], *[x(game) if callable(x) else x for x in listings], []]
+        ticks = iter(range(10**6))
+        with mock.patch.dict(os.environ, {"VIC3_QA_PATIENT_LOOKS": setting}), \
+                mock.patch.object(cli, "_clock", lambda: next(ticks) * took):
+            return taken["id"], *self.run_cli("watch", taken["id"])
+
+    FAILED = gate.GateError("powershell.exe exited 1 with nothing on stdout")
+
+    def test_a_patient_watch_tries_a_failed_look_again_and_the_run_is_not_held(self):
+        # The owner, 2027-01-01: one failed look in 1,355 held the laptop twice in a day.
+        def unreadable(game):
+            return [gate.ProcId(game.pid, "unknown")]
+
+        run, out, code = self.watch_patiently(self.FAILED, unreadable, lambda g: [g])
+        self.assertEqual((code, out["heartbeats"]), (0, 1))
+        self.assertEqual(self.events(), ["armed", "started", "watching", "look_retried", "heartbeat", "game_exited"])
+        entry = snapshot.journal(self.the_snapshot())[3]
+        self.assertEqual(entry["tries"], 3)
+        self.assertIn("the process listing failed", entry["why"])
+        self.games = []
+        out, code = self.run_cli("restore", run)
+        self.assertNotEqual(out["reason"], "unwatched_stretch")
+
+    def test_a_patient_watch_still_holds_when_every_try_fails(self):
+        run, _out, code = self.watch_patiently(*[self.FAILED] * 4, lambda g: [g])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.events().count("look_failed"), 1)
+        self.games = []
+        out, code = self.run_cli("restore", run)
+        self.assertEqual((code, out["held"], out["reason"]), (2, True, "unwatched_stretch"))
+
+    def test_a_patient_watch_still_holds_beside_another_game(self):
+        other = gate.ProcId(999, "2026-11-10T12:30:00.0000000Z")
+        run, _out, _code = self.watch_patiently(self.FAILED, lambda g: [g, other])
+        self.games = []
+        out, code = self.run_cli("restore", run)
+        self.assertEqual((code, out["held"], out["reason"]), (2, True, "other_game_ran"))
+
+    def test_a_retry_that_works_only_after_the_limit_does_not_stand_for_the_look(self):
+        self.watch_patiently(self.FAILED, lambda g: [g], lambda g: [g], took=cli.PATIENT_LIMIT_S / 2 + 1)
+        self.assertNotIn("look_retried", self.events())
+        self.assertIn("look_failed", self.events())
+
+    def test_a_pc_set_to_no_is_as_strict_as_one_never_set(self):
+        self.watch_patiently(self.FAILED, lambda g: [g], setting="false")
+        self.assertEqual(self.events(), ["armed", "started", "watching", "look_failed", "heartbeat", "game_exited"])
+
     def test_a_hold_the_fixture_asked_for_keeps_the_runs_save(self):
         # #1602: a dated run's save that could be neither renamed nor copied must not be removed with the run.
         taken, _ = self.run_cli("snapshot")

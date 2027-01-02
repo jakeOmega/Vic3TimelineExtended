@@ -60,6 +60,7 @@ KEEP: frozenset[str] = frozenset({
     "te_io_draft",
     "te_io_join",
     "te_io_activate",
+    "te_io_invite",
     "te_io_ch_make",
     "te_io_ch_hold_council",
     # Sanctions that stand from the first day, and the clergy its towns hire after the opening census.

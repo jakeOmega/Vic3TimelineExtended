@@ -1,0 +1,381 @@
+﻿namespace = te_ls_world
+
+# News of a war or a crisis for every player who has no part in it (te_ls_world_tell in common/scripted_effects/te_ls_world.txt).
+# Like te_ls_told: no trigger, because one that is false on the day it is sent would drop the event, and an option that does nothing
+
+# China's truce is over (te_china_1946_war_begins)
+te_ls_world.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_world.1.t
+	desc = te_ls_world.1.d
+	flavor = te_ls_world.1.f
+
+	event_image = { texture = "gfx/event_pictures/world_war_declaration.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_world.1.a
+		default_option = yes
+		custom_tooltip = te_ls_world_tt_china
+		ai_chance = { base = 10 }
+	}
+}
+
+# China's war is over (te_ls_world_china_ends)
+te_ls_world.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_world.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_world.2.d_communists
+				trigger = { global_var:te_china_1946_ending ?= 4 }
+			}
+			triggered_desc = {
+				desc = te_ls_world.2.d_nationalists
+				trigger = { global_var:te_china_1946_ending ?= 5 }
+			}
+			triggered_desc = {
+				desc = te_ls_world.2.d_two
+				trigger = { global_var:te_china_1946_ending ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_ls_world.2.d_one
+				trigger = { global_var:te_china_1946_ending ?= 1 }
+			}
+			desc = te_ls_world.2.d
+		}
+	}
+	flavor = te_ls_world.2.f
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_world.2.a
+		default_option = yes
+		custom_tooltip = te_ls_world_tt_china_over
+		ai_chance = { base = 10 }
+	}
+}
+
+# War in Palestine (te_meaf46_war_begins)
+te_ls_world.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_world.3.t
+	desc = te_ls_world.3.d
+	flavor = te_ls_world.3.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_world.3.a
+		default_option = yes
+		custom_tooltip = te_ls_world_tt_palestine
+		ai_chance = { base = 10 }
+	}
+}
+
+# and its end (te_meaf46_do_settle)
+te_ls_world.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_world.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_world.4.d_egypt
+				trigger = { global_var:te_meaf46_palestine_result ?= 1 }
+			}
+			triggered_desc = {
+				desc = te_ls_world.4.d_israel
+				trigger = { global_var:te_meaf46_palestine_result ?= 2 }
+			}
+			desc = te_ls_world.4.d
+		}
+	}
+	flavor = te_ls_world.4.f
+
+	event_image = { texture = "gfx/event_pictures/humanitarian_camp_tents.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_world.4.a
+		default_option = yes
+		custom_tooltip = te_ls_world_tt_palestine_over
+		ai_chance = { base = 10 }
+	}
+}
+
+# War in Vietnam (te_vietnam_war_begins)
+te_ls_world.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_world.5.t
+	desc = te_ls_world.5.d
+	flavor = te_ls_world.5.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_resistance_fighters.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_world.5.a
+		default_option = yes
+		custom_tooltip = te_ls_world_tt_vietnam
+		ai_chance = { base = 10 }
+	}
+}
+
+# and its end (te_vietnam_close)
+te_ls_world.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_world.6.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_world.6.d_french
+				trigger = { global_var:te_vietnam_end ?= 3 }
+			}
+			triggered_desc = {
+				desc = te_ls_world.6.d_free
+				trigger = {
+					OR = {
+						global_var:te_vietnam_end ?= 2
+						global_var:te_vietnam_end ?= 4
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_ls_world.6.d_divided
+				trigger = { global_var:te_vietnam_end ?= 5 }
+			}
+			desc = te_ls_world.6.d
+		}
+	}
+	flavor = te_ls_world.6.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_departure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_world.6.a
+		default_option = yes
+		custom_tooltip = te_ls_world_tt_vietnam_over
+		ai_chance = { base = 10 }
+	}
+}
+
+# Korea's war is over (te_ecw_korea_close). The text is te_ecw.60's, whose option is for the countries with a part in it
+te_ls_world.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.60.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.60.d_north
+				trigger = { global_var:te_ecw_korea_result ?= 1 }
+			}
+			triggered_desc = {
+				desc = te_ecw.60.d_south
+				trigger = {
+					global_var:te_ecw_korea_result ?= 2
+					te_ecw_communist_china_by_korea = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_ecw.60.d_south_alone
+				trigger = { global_var:te_ecw_korea_result ?= 2 }
+			}
+			desc = te_ecw.60.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.60.f_whole
+				trigger = { global_var:te_ecw_korea_result <= 2 }
+			}
+			desc = te_ecw.60.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/proxy_war_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_world.7.a
+		default_option = yes
+		custom_tooltip = te_ls_world_tt_korea_over
+		ai_chance = { base = 10 }
+	}
+}
+
+# Greece's war is over (te_ecw_greek_news), in the words of te_ecw.11
+te_ls_world.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.11.d_won
+				trigger = { global_var:te_ecw_greek_result ?= 1 }
+			}
+			triggered_desc = {
+				desc = te_ecw.11.d_lost
+				trigger = { global_var:te_ecw_greek_result ?= 2 }
+			}
+			desc = te_ecw.11.d
+		}
+	}
+	flavor = te_ecw.11.f
+
+	event_image = { texture = "gfx/event_pictures/proxy_war_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_world.8.a
+		default_option = yes
+		custom_tooltip = te_ls_world_tt_greece_over
+		ai_chance = { base = 10 }
+	}
+}
+
+# The blockade of Berlin is over, in the words of te_ecw.27
+te_ls_world.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.27.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.27.d_lifted
+				trigger = { global_var:te_ecw_berlin_result ?= 1 }
+			}
+			desc = te_ecw.27.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.27.f_lifted
+				trigger = { global_var:te_ecw_berlin_result ?= 1 }
+			}
+			desc = te_ecw.27.f
+		}
+	}
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_world.9.a
+		default_option = yes
+		custom_tooltip = te_ls_world_tt_berlin_over
+		ai_chance = { base = 10 }
+	}
+}
+
+# The rockets on Cuba are public (te_ls_world_crisis_begins)
+te_ls_world.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_world.10.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_world.10.d_ultimatum
+				trigger = { global_var:te_thaw46_crisis ?= 3 }
+			}
+			desc = te_ls_world.10.d
+		}
+	}
+	flavor = te_ls_world.10.f
+
+	event_image = { texture = "gfx/event_pictures/nuclear_standoff_tension.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_world.10.a
+		default_option = yes
+		custom_tooltip = te_ls_world_tt_rockets
+		ai_chance = { base = 10 }
+	}
+}
+
+# and the crisis is over (te_ls_world_crisis_ends)
+te_ls_world.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_world.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_world.11.d_home
+				trigger = { global_var:te_thaw46_crisis ?= 5 }
+			}
+			desc = te_ls_world.11.d
+		}
+	}
+	flavor = te_ls_world.11.f
+
+	event_image = { texture = "gfx/event_pictures/nuclear_diplomacy_talks.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	option = {
+		name = te_ls_world.11.a
+		default_option = yes
+		custom_tooltip = te_ls_world_tt_rockets_over
+		ai_chance = { base = 10 }
+	}
+}
