@@ -668,6 +668,8 @@ te_ecw.55 = {
 		c:RUS ?= this
 		te_ecw_korea_fights = yes
 		c:USA ?= { has_war_with = c:NKO }
+		# The north hasn't left our camp for Chinese guns (te_ecw.98)
+		c:NKO ?= { NOT = { has_modifier = te_ecw_chinese_guns } }
 	}
 
 	option = {
@@ -1387,6 +1389,255 @@ te_ecw.96 = {
 				trigger = {
 					te_ecw_china_is_against_the_south = yes
 					c:NKO ?= { enemy_occupation >= 0.5 }
+				}
+				add = 6
+			}
+		}
+	}
+}
+
+# A Communist China on the Yalu that has fallen out with Moscow (te_ecw_has_left_moscow): three months into the war, or sooner if one side is
+# losing. Yugoslavia, which had broken with Moscow too, accused it at the United Nations of having begun the war. Jake asked for this on January 1, 2027
+te_ecw.97 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.97.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.97.d_americans
+				trigger = { c:USA ?= { has_war_with = c:NKO } }
+			}
+			desc = te_ecw.97.d
+		}
+	}
+	flavor = te_ecw.97.f
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		te_ecw_korea_fights = yes
+		te_ecw_split_china_can_join = yes
+	}
+
+	option = {
+		name = te_ecw.97.a
+		trigger = {
+			NOT = { has_truce_with = c:SKO }
+			NOT = { has_treaty_defensive_pact_with = { TARGET = c:SKO } }
+			NOT = {
+				AND = {
+					exists = c:USA
+					OR = {
+						has_treaty_defensive_pact_with = { TARGET = c:USA }
+						AND = {
+							c:USA = { is_power_bloc_leader = yes }
+							is_in_same_power_bloc = c:USA
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_korea_china_joins
+			te_ecw_join_korean_war = { SIDE = NKO OTHER = SKO N = 1 }
+		}
+		te_ecw_raise_tension = { BY = 10 }
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = 50 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = -60 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -50 }
+		}
+		# Nobody else pays for the guns
+		add_treasury = {
+			value = gdp
+			multiply = -0.0005
+		}
+		add_modifier = { name = te_ecw_volunteers months = 24 }
+		ai_chance = {
+			base = 6
+			modifier = {
+				trigger = { te_ecw_split_china_leans_west = yes }
+				add = -6
+			}
+			modifier = {
+				trigger = {
+					te_ecw_split_china_leans_west = no
+					c:NKO ?= { enemy_occupation >= 0.5 }
+				}
+				add = 8
+			}
+		}
+	}
+
+	option = {
+		name = te_ecw.97.b
+		default_option = yes # the only answer that is always open
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = -30 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 24 }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_ecw.97.c
+		trigger = {
+			c:NKO ?= {
+				is_subject = no
+				te_ecw_in_moscows_camp = yes
+			}
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_korea_china_bids
+			te_ecw_ask_the_north_to_turn = yes
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -30 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -15 }
+		}
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_ecw.97.e
+		trigger = { te_ecw_split_china_may_help_south = yes }
+		custom_tooltip = {
+			text = te_ecw_tt_korea_china_south
+			te_ecw_join_korean_war = { SIDE = SKO OTHER = NKO N = 2 }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:SKO }
+			change_relations = { country = c:SKO value = 50 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 40 }
+		}
+		if = {
+			limit = { exists = c:NKO }
+			change_relations = { country = c:NKO value = -80 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -50 }
+		}
+		# The party had taught them that the north was in the right
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_radicals = { value = 0.05 }
+		add_modifier = { name = te_ecw_divisions_in_korea months = 24 }
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { te_ecw_split_china_leans_west = yes }
+				add = 6
+			}
+			modifier = {
+				trigger = {
+					te_ecw_split_china_leans_west = yes
+					c:SKO ?= { enemy_occupation >= 0.5 }
+				}
+				add = 6
+			}
+		}
+	}
+}
+
+# North Korea, in the war: Chinese guns, if it breaks with Moscow
+te_ecw.98 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.98.t
+	desc = te_ecw.98.d
+	flavor = te_ecw.98.f
+
+	event_image = { texture = "gfx/event_pictures/reconstruction_aid_delivery.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:NKO ?= this
+		is_subject = no
+		te_ecw_korea_fights = yes
+		te_ecw_in_moscows_camp = yes
+		exists = global_var:te_ecw_asking_china
+	}
+
+	option = {
+		name = te_ecw.98.a
+		default_option = yes
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		if = {
+			limit = { exists = global_var:te_ecw_asking_china }
+			change_relations = { country = global_var:te_ecw_asking_china value = -20 }
+		}
+		te_ls_notice_to = { WHO = global_var:te_ecw_asking_china NOTE = north_stays }
+		ai_chance = { base = 12 }
+	}
+
+	option = {
+		name = te_ecw.98.b
+		custom_tooltip = {
+			text = te_ecw_tt_north_turns
+			te_ecw_north_leaves_moscow = yes
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -60 }
+		}
+		if = {
+			limit = { exists = global_var:te_ecw_asking_china }
+			change_relations = { country = global_var:te_ecw_asking_china value = 60 }
+		}
+		te_ls_notice_to = { WHO = global_var:te_ecw_asking_china NOTE = north_turned_to_us }
+		te_ls_notice = { TAG = RUS NOTE = north_left_us }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { enemy_occupation >= 0.4 }
+				add = 8
+			}
+			# Moscow has sent nothing
+			modifier = {
+				trigger = {
+					NOT = { has_modifier = te_ecw_soviet_arms }
+					NOT = { has_modifier = te_ecw_soviet_pilots }
 				}
 				add = 6
 			}
