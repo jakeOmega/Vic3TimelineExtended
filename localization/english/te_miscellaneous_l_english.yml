@@ -15525,7 +15525,7 @@
  te_io_standard_5_tt:0 "#header $te_io_standard_5$#!\nHow one computer addresses another, whoever built it.\nA country has one to propose once it has [GetTechnology('computer_networks').GetName]."
  te_io_standard_bearer:0 "Our Standard Adopted"
  te_io_stay_tt:0 "Nothing changes. We can still apply later, in the $te_io_title$ window."
- te_io_strength_how:0 "The rules set it, and the bonuses grow with it. Each choice of a rule says what it adds or takes away. Past #v 200%#!, each addition counts for less than the one before, and it is never below #v 50%#!. For trade, a stronger organization's seat also costs more.\n\nThe rules add up to #v [ScriptContainer.MakeScope.ScriptValue('te_io_show_sum')|0]%#!, which makes its strength #v [ScriptContainer.MakeScope.ScriptValue('te_io_show_strength')|0]%#!."
+ te_io_strength_how:0 "The rules set it, and the bonuses grow with it. Past #v 200%#!, each addition counts for less. It is never below #v 50%#!. A stronger trade organization's seat costs more.\n\nThe rules add up to #v [ScriptContainer.MakeScope.ScriptValue('te_io_show_sum')|0]%#!, which makes its strength #v [ScriptContainer.MakeScope.ScriptValue('te_io_show_strength')|0]%#!."
  te_io_told_adj_1:0 "[ROOT.GetCountry.MakeScope.Var('te_io_told_f').GetCountry.GetAdjectiveNoFormatting]"
  te_io_told_city:0 "[ROOT.GetCountry.MakeScope.Var('te_io_told_ns').GetState.GetCityHubName]"
  te_io_told_culture:0 "[ROOT.GetCountry.MakeScope.Var('te_io_told_nu').GetCulture.GetNameNoFormatting]"
