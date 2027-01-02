@@ -13,7 +13,7 @@ The conference (`docs/systems/mod_systems/congresses.md`). Ships off: set `te_bc
 
 ## Read in the `TE_BC` lines
 
-- **The year.** It meets between 1870 and 1890. Never by 1900, or before 1860, means `te_bc_ripe` is off.
+- **The year, in every long game from 1836: add a row to "Years it met" below.** 1860 is fine as the early end (owner, 2027-01-02). If it is always around then, `te_bc_ripe` may want a later mark. Never by 1900, or before 1860, means it is off.
 - **Split regions.** About 8 states move and 2 regions go to the host. A kingdom's or a settler republic's land never moves.
 - **Stakes.** No power takes more than about 7, and a weak navy doesn't win a region next to a strong one's colony.
 - **Walkouts and the vote.** One or two walk out at most, and the signatories hold well over 50%. A failed conference in an ordinary game means the worth figures are off.
@@ -24,3 +24,9 @@ The conference (`docs/systems/mod_systems/congresses.md`). Ships off: set `te_bc
 - **A year on**: the winner's own colony, not its homeland, holds what passed where it has one, and no reserved region has a new colony of anybody else.
 - **Ten years on**: the reservations end, and the `te_bc_reserved_modifier` is gone from every state.
 - **Money**: the payers' treasuries fall for twelve months and then stop.
+
+## Years it met
+
+| Game | Met | Outcome |
+|---|---|---|
+| AI only, January 2, 2027 (`cf91e975` plus PR 3624) | August 1, 1860 | signed November 1, 1860 by powers with 67% of the land |
