@@ -286,7 +286,9 @@ nd_was_struck_by = {
 
 # Did $ENEMY$ strike a country we cover? The struck country's
 # nuked_by_country (set by both strike kinds) names its last striker. The
-# caller (nd_was_struck_by) has checked that we are at war with $ENEMY$.
+# caller (nd_was_struck_by) has checked that we are at war with $ENEMY$. A
+# country struck in a war it chose is not covered (nd_chose_quarrel_with),
+# unless it fights beside us.
 nd_covered_country_struck_by = {
 	save_temporary_scope_as = nd_ccs_self
 	OR = {
@@ -294,6 +296,7 @@ nd_covered_country_struck_by = {
 			nd_under_an_umbrella = yes
 			has_variable = nuked_by_country
 			var:nuked_by_country ?= $ENEMY$
+			NOT = { nd_chose_quarrel_with = { ENEMY = $ENEMY$ } }
 		}
 		any_scope_treaty = {
 			any_scope_article = {
@@ -302,6 +305,7 @@ nd_covered_country_struck_by = {
 				target_country = {
 					has_variable = nuked_by_country
 					var:nuked_by_country ?= $ENEMY$
+					NOT = { nd_chose_quarrel_with = { ENEMY = $ENEMY$ } }
 				}
 			}
 		}
@@ -327,10 +331,21 @@ nd_covered_country_struck_by = {
 	}
 }
 
+# State scope: was it struck by an enemy its owner chose to fight, in a war
+# that still runs?
+nd_state_struck_in_chosen_quarrel = {
+	save_temporary_scope_as = nd_sc_state
+	var:nd_struck_by ?= {
+		save_temporary_scope_as = nd_sc_striker
+		scope:nd_sc_state.owner = { nd_chose_quarrel_with = { ENEMY = scope:nd_sc_striker } }
+	}
+}
+
 # Does a country we cover carry a fresh strike's aftermath? The Rules of War
 # law yields to it as it does to a strike on our own cities
 # (nd_war_law_exception). Not a strike of our own on a country since made our
-# subject: it is no reason to strike again.
+# subject: it is no reason to strike again. Nor, by treaty or umbrella, one
+# taken in a war the struck country chose (nd_state_struck_in_chosen_quarrel).
 nd_covered_country_struck = {
 	save_temporary_scope_as = nd_ccs2_self
 	OR = {
@@ -342,6 +357,7 @@ nd_covered_country_struck = {
 					has_modifier = tactical_nuke_aftermath
 				}
 				NOT = { var:nd_struck_by ?= scope:nd_ccs2_self }
+				nd_state_struck_in_chosen_quarrel = no
 			}
 		}
 		any_scope_treaty = {
@@ -354,6 +370,7 @@ nd_covered_country_struck = {
 							has_modifier = nuclear_strike_aftermath
 							has_modifier = tactical_nuke_aftermath
 						}
+						nd_state_struck_in_chosen_quarrel = no
 					}
 				}
 			}
@@ -1370,8 +1387,49 @@ nd_under_umbrella_of = {
 	nd_under_an_umbrella = yes
 }
 
+# Did this country (the beneficiary) choose its quarrel with $ENEMY$ (owner,
+# 2027-01-02)? A guarantee, by treaty or by umbrella, covers what is done to a
+# country, not a war or a play it began or joined: Turkey joined a war on
+# Kordofan, and Britain, its guarantor, threatened Kordofan with the bomb.
+# True when the two are enemies now, in a war or a play, and in none of those
+# quarrels was it drawn in (any_diplomatic_play walks wars too):
+#   * it is the play's target, or the overlord of the target;
+#   * it is a subject beside its overlord, which decides for it.
+# Coming to an attacked ally's aid is a choice: the game asks. Cover that
+# rests on no promise isn't asked this: weapons based with a country
+# (nuclear_basing) and an armed co-belligerent at its side.
+nd_chose_quarrel_with = {
+	OR = {
+		has_war_with = $ENEMY$
+		is_diplomatic_play_enemy_of = $ENEMY$
+	}
+	$ENEMY$ = { save_temporary_scope_as = nd_cq_enemy }
+	save_temporary_scope_as = nd_cq_self
+	NOT = {
+		any_diplomatic_play = {
+			any_scope_play_involved = { this = scope:nd_cq_self }
+			any_scope_play_involved = { this = scope:nd_cq_enemy }
+			NOT = { initiator_is = scope:nd_cq_self }
+			OR = {
+				target_is = scope:nd_cq_self
+				target ?= {
+					is_direct_subject_of = scope:nd_cq_self
+					NOT = { has_war_with = scope:nd_cq_self }
+					NOT = { is_diplomatic_play_enemy_of = scope:nd_cq_self }
+				}
+				any_scope_play_involved = {
+					any_direct_subject = { this = scope:nd_cq_self }
+					NOT = { has_war_with = scope:nd_cq_self }
+					NOT = { is_diplomatic_play_enemy_of = scope:nd_cq_self }
+				}
+			}
+		}
+	}
+}
+
 # Is this country (the beneficiary) covered by an in-force nuclear_guarantee
 # — or an umbrella — whose guarantor is believed armed and is not $AGAINST$?
+# Neither covers a quarrel with $AGAINST$ it chose (nd_chose_quarrel_with).
 nd_has_armed_guarantor_against = {
 	save_temporary_scope_as = nd_guarantee_ben
 	OR = {
@@ -1384,6 +1442,7 @@ nd_has_armed_guarantor_against = {
 					NOT = { this = $AGAINST$ }
 				}
 			}
+			NOT = { scope:nd_guarantee_ben = { nd_chose_quarrel_with = { ENEMY = $AGAINST$ } } }
 		}
 		# A guest whose weapons we host (Nuclear Basing, rework spec §7.3).
 		any_scope_treaty = {
@@ -1400,6 +1459,7 @@ nd_has_armed_guarantor_against = {
 		AND = {
 			nd_under_an_umbrella = yes
 			overlord ?= { NOT = { this = $AGAINST$ } }
+			NOT = { nd_chose_quarrel_with = { ENEMY = $AGAINST$ } }
 		}
 		# An armed co-belligerent in the war against $AGAINST$.
 		nd_cobelligerent_cover_against = { AGAINST = $AGAINST$ }
@@ -1446,6 +1506,7 @@ nd_has_ready_guarantor_against = {
 					NOT = { this = $AGAINST$ }
 				}
 			}
+			NOT = { scope:nd_guarantee_ben4 = { nd_chose_quarrel_with = { ENEMY = $AGAINST$ } } }
 		}
 		# A guest's weapons based with us are ready at full weight whatever
 		# its readiness at home: they are forward (rework spec §7.3).
@@ -1465,6 +1526,7 @@ nd_has_ready_guarantor_against = {
 				nd_forces_assembled = yes
 				NOT = { this = $AGAINST$ }
 			}
+			NOT = { nd_chose_quarrel_with = { ENEMY = $AGAINST$ } }
 		}
 		AND = {
 			nd_cobelligerent_cover_against = { AGAINST = $AGAINST$ }
@@ -1568,8 +1630,9 @@ nd_is_guaranteed_by_treaty = {
 }
 
 # Is this country in a play or war against $TARGET$ — the dispute a guarantor
-# may open a crisis over (dispute 3)?
+# may open a crisis over (dispute 3)? Not one it began or joined by choice.
 nd_beneficiary_threatened_by = {
+	NOT = { nd_chose_quarrel_with = { ENEMY = $TARGET$ } }
 	OR = {
 		has_war_with = $TARGET$
 		AND = {
@@ -2261,7 +2324,9 @@ nd_dispute_war_with = {
 
 # Dispute 3: $TARGET$ leads a play, or fights a war, against a country we
 # guarantee — by treaty or by umbrella — and we are not a party to it
-# ourselves. Walks OUR treaties and subjects (a handful), not every country.
+# ourselves. Not a war or play that country chose (nd_chose_quarrel_with,
+# through nd_beneficiary_threatened_by). Walks OUR treaties and subjects (a
+# handful), not every country.
 nd_dispute_guarantee_against = {
 	NOT = { is_diplomatic_play_enemy_of = $TARGET$ }
 	NOT = { has_war_with = $TARGET$ }

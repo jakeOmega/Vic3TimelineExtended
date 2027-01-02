@@ -14,6 +14,7 @@ Run: python3 -m unittest test_nuclear_deterrence -v
 import functools
 import re
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -3714,6 +3715,100 @@ class TestUmbrellaWithdrawal(unittest.TestCase):
         self.assertIn("nd_umbrella_sgui", read(GUI))
         self.assertIn("is_valid = { always = no }", block(strip_comments(read(SGUIS)), "nd_umbrella_sgui"))
         self.assertRegex(strip_comments(read(VALUES)), r"(?m)^nd_display_umbrella_count = \{")
+
+
+class TestChosenQuarrels(unittest.TestCase):
+    """A guarantee doesn't cover a war or play the protected country chose
+    (owner, 2027-01-02): nd_chose_quarrel_with, evaluated on small cases."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "scripts/analysis"))
+        from nuclear_incident_rates import parse_script
+        cls.triggers = {k: v for k, _, v in parse_script(TRIGGERS)}
+
+    def chose(self, country, enemy, plays, overlords=()):
+        """plays: (initiator side, target side), each led by its first country.
+        overlords: {subject: overlord}."""
+        overlords = dict(overlords)
+        sides = [(set(a), set(b)) for a, b in plays]
+        enemies = lambda a, b: any((a in x and b in y) or (a in y and b in x) for x, y in sides)  # noqa: E731
+        saved = {"$ENEMY$": enemy}
+
+        def name(value, here):
+            return here if value == "this" else saved[value]
+
+        def holds(clauses, here):
+            return all(one(key, value, here) for key, _, value in clauses)
+
+        def one(key, value, here):
+            if key == "save_temporary_scope_as":
+                saved["scope:" + value] = here
+                return True
+            if key == "OR":
+                return any(one(k, v, here) for k, _, v in value)
+            if key == "NOT":
+                self.assertEqual(len(value), 1)
+                return not holds(value, here)
+            if key == "$ENEMY$":
+                return holds(value, enemy)
+            if key == "has_war_with" or key == "is_diplomatic_play_enemy_of":
+                return enemies(here, name(value, here))
+            if key == "any_diplomatic_play":
+                return any(holds(value, play) for play in plays)
+            if key == "any_scope_play_involved":
+                return any(holds(value, c) for side in here for c in side)
+            if key == "initiator_is":
+                return here[0][0] == name(value, here)
+            if key == "target_is":
+                return here[1][0] == name(value, here)
+            if key == "target":
+                return holds(value, here[1][0])
+            if key == "this":
+                return here == name(value, here)
+            if key == "is_direct_subject_of":
+                return overlords.get(here) == name(value, here)
+            if key == "any_direct_subject":
+                return any(holds(value, s) for s, o in overlords.items() if o == here)
+            raise AssertionError(f"teach the test {key}")
+
+        return holds(self.triggers["nd_chose_quarrel_with"], country)
+
+    def test_who_chose(self):
+        attacked = [(("RUS",), ("FIN", "SWE"))]
+        self.assertFalse(self.chose("FIN", "RUS", attacked))             # the target
+        self.assertTrue(self.chose("SWE", "RUS", attacked))              # came to its aid
+        self.assertTrue(self.chose("RUS", "FIN", attacked))              # began it
+        joined = [(("SUD", "TUR"), ("KDF",))]
+        self.assertTrue(self.chose("TUR", "KDF", joined))                # the case reported
+        self.assertFalse(self.chose("KDF", "TUR", joined))
+        self.assertFalse(self.chose("FIN", "RUS", []))                   # no quarrel at all
+        # Two wars with one enemy, one of them forced on it.
+        self.assertFalse(self.chose("TUR", "KDF", [*joined, (("KDF",), ("TUR",))]))
+
+    def test_subjects_and_overlords(self):
+        ties = {"IND": "GBR"}
+        # A subject follows its overlord, whoever began the war.
+        self.assertFalse(self.chose("IND", "RUS", [(("GBR", "IND"), ("RUS",))], ties))
+        # An overlord whose subject is the target.
+        self.assertFalse(self.chose("GBR", "RUS", [(("RUS",), ("IND", "GBR"))], ties))
+        # A subject that rises against its overlord, or joins such a rising.
+        self.assertTrue(self.chose("IND", "GBR", [(("IND",), ("GBR",))], ties))
+        self.assertTrue(self.chose("IND", "GBR", [(("EGY", "IND"), ("GBR",))], {**ties, "EGY": "GBR"}))
+
+    def test_every_cover_by_promise_asks(self):
+        t, c, e = (strip_comments(read(p)) for p in (TRIGGERS, CRISIS_EFFECTS, EFFECTS))
+        for text, name, count in ((t, "nd_has_armed_guarantor_against", 2), (t, "nd_has_ready_guarantor_against", 2),
+                                  (t, "nd_covered_country_struck_by", 2), (t, "nd_beneficiary_threatened_by", 1),
+                                  (t, "nd_state_struck_in_chosen_quarrel", 1),
+                                  (c, "nd_crisis_notify_guarantors", 3), (e, "nd_record_nuclear_use", 3)):
+            self.assertEqual(block(text, name).count("nd_chose_quarrel_with"), count, name)
+        self.assertEqual(block(t, "nd_covered_country_struck").count("nd_state_struck_in_chosen_quarrel = no"), 2)
+        # The umbrella and the treaty of dispute 3 both go through it.
+        self.assertEqual(block(t, "nd_dispute_guarantee_against").count("nd_beneficiary_threatened_by"), 2)
+        self.assertIn("nd_beneficiary_threatened_by", block(c, "nd_crisis_classify_dispute"))
+        shadow = strip_comments(read(ROOT / "common/script_values/zz_te_war_support_injections.txt"))
+        self.assertIn("nd_has_armed_guarantor_against = { AGAINST = scope:nd_shadow_enemy }", shadow)
 
 
 class TestExtendedDeterrence(unittest.TestCase):
