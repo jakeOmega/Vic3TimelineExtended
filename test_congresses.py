@@ -71,6 +71,32 @@ class TestSwitch(unittest.TestCase):
         self.assertIn("set_global_variable = te_bc_held", EFFECTS["te_bc_convene"])
 
 
+class TestSavedScopes(unittest.TestCase):
+    """A temporary scope named as a lasting one is refused: the limit reads the old one and logs
+    a line a frame in the window (the owner's game, 2027-01-02)."""
+
+    def test_a_trigger_saves_under_a_name_of_its_own(self):
+        lasting = set(re.findall(r"[^_]save_scope_as = (\w+)", ALL_EFFECTS))
+        passed = set(re.findall(r"AddScope\( '(\w+)'", WINDOW))
+        for name, body in TRIGGERS.items():
+            for saved in re.findall(r"save_temporary_scope_as = (\w+)", body):
+                self.assertNotIn(saved, lasting | passed, name)
+
+    def test_a_limit_s_matter_follows_a_clear(self):
+        saves = re.compile(r"(save_temporary_scope_as|(?<!_temporary)(?<!temporary_)save_scope_as|clear_saved_scope)"
+                           r" = te_bc_m\b")
+        seen = 0
+        for name, body in EFFECTS.items():
+            last = None
+            for match in saves.finditer(body):
+                if match.group(1) == "save_temporary_scope_as":
+                    seen += 1
+                    self.assertEqual(last, "clear_saved_scope", name)
+                else:
+                    last = match.group(1)
+        self.assertEqual(seen, 5)
+
+
 class TestMeeting(unittest.TestCase):
     def test_it_knows_nothing_of_africa(self):
         for source in (EFFECTS, TRIGGERS):

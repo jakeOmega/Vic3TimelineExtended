@@ -453,8 +453,10 @@ te_bc_reach_calc = {
 te_bc_reserve_months = 120
 # and lost after this many, if its holder has no land there by then
 te_bc_settle_months = 36
-# The involvement a stake brings: the first tier, so that the claim counts
-te_bc_involvement = 2500
+# The involvement a stake brings where its holder isn't Engaged (from 1,000), so that the claim
+# counts. A claim alone holds 1,500, and six stakes in one strategic region stay under the
+# engine's 10,000, past which it asserts
+te_bc_involvement = 1500
 # The share of the people of a last corner who become radicals
 te_bc_corner_radicals = 0.5
 

@@ -12,7 +12,7 @@ The design, with the figures measured from saves, is in the owner's design docum
 
 ### The idea
 
-Recognized powers meet once about Africa south of the Sahara. They trade away the scraps of land they hold inside each other's
+Recognized powers meet once about Africa south of the Sahara, without Mauritius and Réunion. They trade away the scraps of land they hold inside each other's
 colonies and divide up who may colonize the rest. Kingdoms there are not on the table.
 
 ### Two halves
@@ -76,7 +76,7 @@ Everything is worked out again after every change (`te_bc_settle`), so the windo
 - **Split regions**: each losing power's states pass by `set_state_owner` (`te_bc_pass`), to the winner's own colony there if it has one
   (`te_bc_find_receiver`). Kept outposts and land of anyone who left stay. The receiver pays what the buildings cost to build, over 12 months.
 - **Last corners** pass the same way, free; half their people become radicals.
-- **Open regions** are reserved for 120 months: the other delegations' claims go, the holder gets one and 2,500 involvement. What keeps
+- **Open regions** are reserved for 120 months: the other delegations' claims go, the holder gets one and, where it isn't Engaged, 1,500 involvement. What keeps
   others out is vanilla's own rule: where a country with a claim is Engaged, only claimants may colonize. A holder without land there after 36 months
   (`te_bc_unsettled`), or at the end, loses its claim and is told: the real act's "effective occupation".
 - **Faster colonies**: for the same ten years (`te_bc_left`) a holder's colonies grow 400% faster (`te_bc_reserved_modifier`) in every region
