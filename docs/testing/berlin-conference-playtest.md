@@ -9,7 +9,7 @@ The conference (`docs/systems/mod_systems/congresses.md`). Ships off: set `te_bc
 | `TE_SELF_CHECK … berlin_draft` | OK, with regions=68 or close, links over 20 and a navy above 0 | BROKEN, or links=0: the script can't list a region's neighbors | give each region its neighbors by hand |
 | `TE_SELF_CHECK … berlin_passed_young` | OK, a week after the act: a state still being colonized changed hands | BROKEN | leave states under colonization out of the act until they are finished |
 | `TE_SELF_CHECK … berlin_passed_old` | OK, the same for a finished state | BROKEN | hand land over by `create_dynamic_country` and annexation |
-| `TE_SELF_CHECK … berlin_free_state` | OK: the neutral's colony exists. Absent if no case went to a neutral | BROKEN | pass the land to the neutral itself |
+| `TE_SELF_CHECK … berlin_free_state` | OK: the neutral's colony exists and is a colonial country. Absent if no case went to a neutral | BROKEN | pass the land to the neutral itself |
 
 ## Read in the `TE_BC` lines
 

@@ -40,11 +40,11 @@ ALL_EFFECTS = "\n".join(EFFECTS.values())
 # meet about, the once-a-game read of the map, and what the week-on check compares.
 STAYS = {"te_bc_held", "te_bc_rest", "te_bc_read_once", "te_bc_chk_young_r", "te_bc_chk_young_c",
          "te_bc_chk_old_r", "te_bc_chk_old_c"}
-# On a matter, a script container te_bc_clear destroys; on a state only while the land
+# On a matter, a script container te_bc_clear destroys; on a state or a new country only while the land
 # is handed over, removed in the effect that sets it.
 WITH_THE_MATTER = re.compile(r"te_bc_m_\w*|te_bc_from|te_cong_(|a|b|ca|cb|win|objector|case_open|neutral|lean|ruling|"
                              r"said|out|to_neutral|bids|keep|press|refused)")
-IN_HAND = {"te_bc_go", "te_bc_cede", "te_bc_price"}
+IN_HAND = {"te_bc_go", "te_bc_cede", "te_bc_price", "te_bc_founded"}
 
 
 class TestSwitch(unittest.TestCase):
@@ -137,6 +137,15 @@ class TestFigures(unittest.TestCase):
             for modifier in ("te_bc_host_modifier", "te_bc_failed_modifier"):
                 amount = re.search(r"country_prestige_add = -?(\d+)", MODIFIERS[modifier]).group(1)
                 self.assertIn("#v %s#!" % amount, loc[key])
+
+
+class TestFreeState(unittest.TestCase):
+    def test_no_scripted_effect_names_a_country_type_while_creating(self):
+        """Scripted effects load before the country types: "Failed to read key reference: colonial" (2027-01-01)."""
+        folder = os.path.join(REPO, "common", "scripted_effects")
+        for name in os.listdir(folder):
+            self.assertNotRegex(_read(folder, name), r"(?m)^\s*country_type\s*=", name)
+        self.assertRegex(EFFECTS["te_bc_free_state"], r"on_created = \{\s*set_country_type = colonial")
 
 
 class TestWiring(unittest.TestCase):
