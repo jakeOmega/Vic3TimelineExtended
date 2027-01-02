@@ -625,6 +625,14 @@ class NamesTest(unittest.TestCase):
             self.assertEqual(group, list(range(base + 1, base + 1 + rooms.get(base, 12))))
             self.assertEqual(len({own[code].rsplit("/", 1)[1].split("_")[0] for code in group}), 1)
 
+    def test_an_organization_for_several_purposes_has_the_emblems_of_each(self):
+        """The page shows them, and the pick stands (te_io_em_offered). Purpose 1 is always the first where it is one."""
+        offered = (ROOT / "common/scripted_triggers/te_io_emblem_triggers.txt").read_text(encoding="utf-8-sig")
+        picker = GUI[GUI.index("### The emblems of each purpose"):]
+        for k in (2, 3, 4):
+            self.assertIn(f"te_io_em_also = {{ K = {k} LOW = {k}00 HIGH = {k + 1}00 }}", offered)
+            self.assertIn(f"'(CFixedPoint){k}' ), ScriptContainer.HasVariable('te_io_k_{k}') )]", picker)
+
     def test_whatever_sets_an_emblem_sets_one_that_is_drawn(self):
         drawn = emblems(GUI[GUI.index("type te_io_emblem ="):GUI.index("type te_io_name_button =")], "visible")
         for folder in ("common", "companions"):

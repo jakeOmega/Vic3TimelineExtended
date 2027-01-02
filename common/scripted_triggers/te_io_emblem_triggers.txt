@@ -24,7 +24,7 @@ te_io_em_free = {
 		}
 	}
 }
-# The founder's pick is one that the page still offers: its purpose's, or a part of the world's. It may have changed the
+# The founder's pick is one that the page still offers: one of its purposes', or a part of the world's. It may have changed the
 # purpose since. Scope: organization, a draft, with scope:te_io_fo.
 te_io_em_offered = {
 	OR = {
@@ -36,6 +36,17 @@ te_io_em_offered = {
 			scope:te_io_fo.var:te_io_qe > te_io_em_base
 			scope:te_io_fo.var:te_io_qe < te_io_em_end
 		}
+		te_io_em_also = { K = 2 LOW = 200 HIGH = 300 }
+		te_io_em_also = { K = 3 LOW = 300 HIGH = 400 }
+		te_io_em_also = { K = 4 LOW = 400 HIGH = 500 }
+	}
+}
+# It serves purpose $K$ beside its first, and the pick is one of that one's. Scope: as above.
+te_io_em_also = {
+	has_variable = te_io_k_$K$
+	scope:te_io_fo = {
+		var:te_io_qe > $LOW$
+		var:te_io_qe < $HIGH$
 	}
 }
 # The part of the world it is for (te_io_rg). Scope: organization.

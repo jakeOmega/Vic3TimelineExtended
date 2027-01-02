@@ -1019,7 +1019,7 @@ types te_organizations_types
 			ignoreinvisible = yes
 			spacing = 6
 
-			### The emblems of what it is for, and those of the parts of the world below them.
+			### The emblems of each purpose it has, a row for each, and those of the parts of the world below them.
 			flowcontainer = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_k'), '(CFixedPoint)1' )]"
 				direction = horizontal
@@ -1206,7 +1206,7 @@ types te_organizations_types
 				}
 			}
 			flowcontainer = {
-				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_k'), '(CFixedPoint)2' )]"
+				visible = "[Or( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_k'), '(CFixedPoint)2' ), ScriptContainer.HasVariable('te_io_k_2') )]"
 				direction = horizontal
 				spacing = 6
 
@@ -1376,7 +1376,7 @@ types te_organizations_types
 				}
 			}
 			flowcontainer = {
-				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_k'), '(CFixedPoint)3' )]"
+				visible = "[Or( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_k'), '(CFixedPoint)3' ), ScriptContainer.HasVariable('te_io_k_3') )]"
 				direction = horizontal
 				spacing = 6
 
@@ -1561,7 +1561,7 @@ types te_organizations_types
 				}
 			}
 			flowcontainer = {
-				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_k'), '(CFixedPoint)4' )]"
+				visible = "[Or( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_io_k'), '(CFixedPoint)4' ), ScriptContainer.HasVariable('te_io_k_4') )]"
 				direction = horizontal
 				spacing = 6
 
