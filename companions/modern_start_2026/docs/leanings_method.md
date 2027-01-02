@@ -23,14 +23,27 @@ Virginia. The whole country was 55 to 45 for them, and 59 to 41 by December.
 
 - **The aim** is each party's share of the two-party vote for president in 2024, the last election before the start. The
   Republicans had 50.7% of it.
-- **The leanings** are fitted so that the average of two saves of the first jobs rule's own test game (e00e2b22, February 1 and July 1, 2026) meets the aim. That game
-  had no leanings, and it did have the main mod's pulls of schooling, minorities and faith, skills by each state's graduates and [the first jobs rule](first_jobs.md). Fit
-  again (`build_leanings.py fit`) when the parties, the professions, the economy's jobs or the pull of the groups change much.
-- Worked out on those saves, the average state is off its aim by 1.2 points in both months, weighted by votes, and 49 of 51 have their real winner. The country as a whole
-  stands at 49.5% Democratic in February and 48.9% in July, where 2024 had 49.3. **Not played yet with these leanings.**
-- **They are a little smaller again.** A state's leaning is 1.54 times on average, up or down. It was 1.6 with the fit to test game 33 and 2.1 with the one to game 25.
-- **Out of reach:** Vermont and the District of Columbia, at the limit of 6. Vermont comes out 12 to 13 points short of the aim and is still Democratic, the
-  District 10 to 11 short.
+- **The leanings** are fitted so that the average of two saves of test game 41 (January 2 and July 1, 2026) meets the aim. That game had [the first jobs
+  rule](first_jobs.md) and the leanings fitted before, to a game of e00e2b22 without any; the fit takes those out first. Fit again when the parties, the
+  professions, the economy's jobs or the pull of the groups change much.
+- **Why again.** Game 41 opened as meant, and then the country moved to the Republicans:
+
+  | Game 41 | January 2 | February 1 | April 1 | July 1 |
+  |---|---|---|---|---|
+  | Democrats, where 2024 had 49.3% | 49.0% | 44.8% | 44.4% | 45.9% |
+  | The average state off its aim, weighted by votes | 1.5 points | 4.6 | 4.9 | 3.6 |
+  | States with their real winner, of 51 | 49 | 41 | 38 | 42 |
+  | With today's leanings, worked out: Democrats | 50.5% | 46.6% | 46.3% | 47.9% |
+  | ... off its aim | 1.6 points | 2.7 | 2.9 | 1.6 |
+  | ... real winners | 47 | 46 | 45 | 49 |
+
+  The people who back any group grow from 81 to 179 million in that half year, and the newcomers back all groups about alike at first. **Not played yet with
+  these leanings.**
+- **January and July can't both be met.** A fit to July alone gives 49.2% there, but opens at 51.5% with five states on the wrong side. An earlier game, with other
+  leanings, went on toward the Democrats after July (47.6%, then 49.1% in January 2027), so the fit leaves July a little short.
+- A state's leaning is 1.64 times on average, up or down.
+- **Out of reach:** Vermont and the District of Columbia, at the limit of 6. Vermont comes out 13 to 18 points short of the aim, Democratic in
+  January and July and narrowly not in between, the District 17 to 25 short.
 - Close states can fall to either party, as they should.
 - Territories have no leaning: they don't vote for president.
 

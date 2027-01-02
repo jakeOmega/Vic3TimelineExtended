@@ -2,55 +2,55 @@
 # Each American state's leaning in 2026: what multiplies the Trade Unions' pull on its people and divides the Petty
 # Bourgeoisie's (common/interest_groups/zz_te_ig_attraction.txt).
 te_modern_start_us_leanings = {
-	s:STATE_ALABAMA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.51 } } }
-	s:STATE_ALASKA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.87 } } }
-	s:STATE_ARIZONA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.64 } } }
-	s:STATE_ARKANSAS = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.63 } } }
-	s:STATE_CALIFORNIA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.96 } } }
-	s:STATE_COLORADO = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.32 } } }
-	s:STATE_CONNECTICUT = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.18 } } }
-	s:STATE_DELAWARE = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 2.55 } } }
+	s:STATE_ALABAMA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.54 } } }
+	s:STATE_ALASKA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.83 } } }
+	s:STATE_ARIZONA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.73 } } }
+	s:STATE_ARKANSAS = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.56 } } }
+	s:STATE_CALIFORNIA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.21 } } }
+	s:STATE_COLORADO = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.76 } } }
+	s:STATE_CONNECTICUT = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.43 } } }
+	s:STATE_DELAWARE = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 3.71 } } }
 	s:STATE_DISTRICT_OF_COLUMBIA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 6.00 } } }
-	s:STATE_FLORIDA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.47 } } }
-	s:STATE_GEORGIA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.90 } } }
-	s:STATE_HAWAIIAN_ISLANDS = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.94 } } }
-	s:STATE_IDAHO = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.55 } } }
-	s:STATE_ILLINOIS = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.71 } } }
-	s:STATE_INDIANA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.81 } } }
-	s:STATE_IOWA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.22 } } }
-	s:STATE_KANSAS = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.77 } } }
-	s:STATE_KENTUCKY = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.67 } } }
-	s:STATE_LOUISIANA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.56 } } }
-	s:STATE_MAINE = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.38 } } }
-	s:STATE_MARYLAND = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.87 } } }
-	s:STATE_MASSACHUSETTS = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.59 } } }
-	s:STATE_MICHIGAN = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.98 } } }
-	s:STATE_MINNESOTA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.32 } } }
-	s:STATE_MISSISSIPPI = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.66 } } }
-	s:STATE_MISSOURI = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.86 } } }
-	s:STATE_MONTANA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.85 } } }
-	s:STATE_NEBRASKA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.90 } } }
-	s:STATE_NEVADA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.70 } } }
-	s:STATE_NEW_HAMPSHIRE = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.35 } } }
-	s:STATE_NEW_JERSEY = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.80 } } }
-	s:STATE_NEW_MEXICO = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.20 } } }
-	s:STATE_NEW_YORK = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.82 } } }
+	s:STATE_FLORIDA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.48 } } }
+	s:STATE_GEORGIA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.00 } } }
+	s:STATE_HAWAIIAN_ISLANDS = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.21 } } }
+	s:STATE_IDAHO = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.51 } } }
+	s:STATE_ILLINOIS = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.87 } } }
+	s:STATE_INDIANA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.80 } } }
+	s:STATE_IOWA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.04 } } }
+	s:STATE_KANSAS = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.84 } } }
+	s:STATE_KENTUCKY = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.62 } } }
+	s:STATE_LOUISIANA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.54 } } }
+	s:STATE_MAINE = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 2.27 } } }
+	s:STATE_MARYLAND = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 2.72 } } }
+	s:STATE_MASSACHUSETTS = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 2.08 } } }
+	s:STATE_MICHIGAN = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.06 } } }
+	s:STATE_MINNESOTA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.57 } } }
+	s:STATE_MISSISSIPPI = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.61 } } }
+	s:STATE_MISSOURI = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.89 } } }
+	s:STATE_MONTANA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.90 } } }
+	s:STATE_NEBRASKA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.86 } } }
+	s:STATE_NEVADA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.80 } } }
+	s:STATE_NEW_HAMPSHIRE = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.48 } } }
+	s:STATE_NEW_JERSEY = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.93 } } }
+	s:STATE_NEW_MEXICO = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.16 } } }
+	s:STATE_NEW_YORK = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.89 } } }
 	s:STATE_NORTH_CAROLINA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.02 } } }
-	s:STATE_NORTH_DAKOTA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.53 } } }
-	s:STATE_OHIO = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.95 } } }
+	s:STATE_NORTH_DAKOTA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.59 } } }
+	s:STATE_OHIO = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.97 } } }
 	s:STATE_OKLAHOMA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.40 } } }
-	s:STATE_OREGON = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.80 } } }
-	s:STATE_PENNSYLVANIA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.96 } } }
-	s:STATE_RHODE_ISLAND = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 2.00 } } }
-	s:STATE_SOUTH_CAROLINA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.66 } } }
-	s:STATE_SOUTH_DAKOTA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.65 } } }
+	s:STATE_OREGON = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 2.89 } } }
+	s:STATE_PENNSYLVANIA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.07 } } }
+	s:STATE_RHODE_ISLAND = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 2.30 } } }
+	s:STATE_SOUTH_CAROLINA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.61 } } }
+	s:STATE_SOUTH_DAKOTA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.63 } } }
 	s:STATE_TENNESSEE = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.55 } } }
-	s:STATE_TEXAS = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.49 } } }
-	s:STATE_UTAH = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.64 } } }
+	s:STATE_TEXAS = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.57 } } }
+	s:STATE_UTAH = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.66 } } }
 	s:STATE_VERMONT = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 6.00 } } }
-	s:STATE_VIRGINIA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.19 } } }
-	s:STATE_WASHINGTON = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.39 } } }
-	s:STATE_WEST_VIRGINIA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.60 } } }
-	s:STATE_WISCONSIN = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.19 } } }
-	s:STATE_WYOMING = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.39 } } }
+	s:STATE_VIRGINIA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.32 } } }
+	s:STATE_WASHINGTON = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.86 } } }
+	s:STATE_WEST_VIRGINIA = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.48 } } }
+	s:STATE_WISCONSIN = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 1.45 } } }
+	s:STATE_WYOMING = { region_state:USA ?= { set_variable = { name = te_modern_start_leaning value = 0.36 } } }
 }

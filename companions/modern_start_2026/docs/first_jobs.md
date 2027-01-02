@@ -141,6 +141,8 @@ States with one culture, or without jobs in `jobs.csv`, name no professions, as 
 **Played** in a game of e00e2b22, January 1 to July 2, 2026. On January 2, 85% of Americans, 80% of African Americans and 84% of Mexicans had work, and the three hold the same kinds of
 jobs: 35 to 37% are laborers and 15 to 16% engineers. It lasts, with a slow drift: in July 85, 77 and 82% have work.
 
+**Played again** in test game 41 (5f958031, with jobs measured anew): on July 1, 2026, 88% of Americans, 79% of African Americans and 84% of Mexicans had work (89, 81 and 86% on January 2).
+
 **What it gives,** as opened on #3618's economy: American 85% with work, African American 80, Mexican 83; German 84, Turkish 84; British 85, Anglo-Canadian 71, French Canadian 70. Engineers are within six points and laborers
 within twelve between the groups of a country named here. **Judgment, and a weakness:** the smallest groups of mixed states have hardly any laborers. New York's Chinese are mostly clerks and engineers.
 
