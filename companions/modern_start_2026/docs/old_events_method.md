@@ -125,6 +125,24 @@ day and went bankrupt in May 2026, Eritrea in 2026 and again in spring 2027. Two
 
 So both can still see unrest while they can't pay.
 
+## Entries that ended by themselves in January
+
+Read from the journals in two test games' saves of January 2 and February 1, 2026 (the same list in both). No other entry
+that was open on January 2 ended before July.
+
+| Entry | Countries | Why it ended | Now |
+|---|---|---|---|
+| Mental Health Crisis, completed | 19: Australia, Belgium, Britain, Canada, Denmark, Estonia, Finland, France, Germany, Israel, Latvia, Lithuania, the Netherlands, New Zealand, Norway, Portugal, Slovakia, Slovenia, Sweden | They open with Rehabilitation-Focused Criminal Justice and Social Security at 4, which is all it asks | Settled before the first day |
+| Digital Rights, failed | 7: Bahrain, China, Iran, Russia, Saudi Arabia, Turkey, the United Arab Emirates | They open with Intrusive Surveillance and a Ministry of Intelligence, which is how it is lost | Settled before the first day |
+| State Collapse, opened and gone again | 20, from Afghanistan to Yemen | Living standards read far too low until the first wages are paid: Yemen 1.8 on January 1 | Held back for 60 days |
+| Poverty Crisis, completed | East Congo | The same: 8.4 by January 26, and the entry asks for three points more than it opened with | Held back for 60 days |
+
+The laws and institutions are right, so they stay. What goes is the news and its effects, for something nobody had done: ten years of
+-3% mortality and +5% prestige, with loyalists, for the nineteen, and ten years of +150 authority with less prestige and innovation, or radicals, for
+the seven. `te_modern_start_settled_entries` marks them by the entries' own conditions, not by name, so the list follows the laws and
+institutions of the data. A settled debate doesn't open later, as after any ending. The other 23 and 58 countries with the two debates
+open have them as before.
+
 ## Left open
 
 - **Five-Year Plans** for a player of the six.
@@ -136,6 +154,8 @@ So both can still see unrest while they can't pay.
 
 ## To check in a game
 
+- `TE_SELF_CHECK modern_start_settled_entries` says OK as the campaign opens, and a save of February 1 has no open `je_state_collapse` or
+  `je_sol_1`, and no `flag=sol_events.2`. In March, a country that opens State Collapse is truly under 4.
 - `TE_SELF_CHECK` lines `modern_start_settled_revolutions`, `modern_start_no_old_kings` and `modern_start_no_new_kings` say OK as the campaign opens.
 - By July 2027 the anti-communists of Vietnam, Laos and Cuba stand under 0.75, and no civil war builds there (the saves' political movements).
 - China's trade, interest and budget through 2026, against a game before this change.

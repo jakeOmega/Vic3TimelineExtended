@@ -38,6 +38,8 @@ true later opens up to two weeks in, so history has to say it first:
   `companions/late_start_1946/tools/build_culture.py` writes 1946's. A start with its own landmarks sets the same variable.
 - **Nuclear Program**: a start after the first bomb sets `world_first_nuclear_weapon` in history, which opens the entry;
   the taboo itself is founded on day 2.
+- **State Collapse**: living standards read far too low until the first wages are paid. `state_collapse_held`, set with `days`, keeps the
+  entry from opening on that; the 2026 start sets it for 60 days.
 
 ## Adding a System
 

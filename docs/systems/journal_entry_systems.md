@@ -1678,6 +1678,7 @@ Models failed state mechanics. When a country's average standard of living drops
 | Variable | Description |
 |----------|-------------|
 | `state_collapse_progress` | Collapse accumulation (0-52) |
+| `state_collapse_held` | Keeps the entry from opening. Set with `days` by a start whose first living standards read too low (the 2026 start, 60 days) |
 
 ### Related Effects
 - `state_collapse_remove_infrastructure` — destroys buildings/infrastructure
