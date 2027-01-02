@@ -116,6 +116,7 @@ te_nct_hand_out = {
 		limit = { te_nct_site_ok = yes }
 		order_by = te_nct_site_rank
 		max = 3
+		check_range_bounds = no
 		if = {
 			limit = { root.var:te_nct_sites_left > 0 }
 			set_variable = te_nct_site
@@ -143,6 +144,7 @@ te_nct_hand_out = {
 		limit = { has_variable = te_nct_site }
 		order_by = te_nct_site_rank
 		max = 3
+		check_range_bounds = no
 		remove_variable = te_nct_site
 		set_variable = { name = te_nct_n value = te_nct_site_share }
 		if = {
