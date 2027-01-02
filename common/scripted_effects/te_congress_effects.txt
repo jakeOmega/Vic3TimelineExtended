@@ -1583,6 +1583,23 @@ te_bc_speed = {
 		}
 		add_modifier = { name = te_bc_reserved_modifier }
 	}
+	every_scope_state = {
+		limit = {
+			has_modifier = te_bc_reserved_modifier
+			has_state_trait = state_trait_severe_malaria
+			NOT = { has_modifier = te_bc_malaria_modifier }
+			owner = { NOT = { has_technology_researched = malaria_prevention } }
+		}
+		add_modifier = { name = te_bc_malaria_modifier }
+	}
+	# The trait is off for an owner that has learned it
+	every_scope_state = {
+		limit = {
+			has_modifier = te_bc_malaria_modifier
+			owner = { has_technology_researched = malaria_prevention }
+		}
+		remove_modifier = te_bc_malaria_modifier
+	}
 }
 
 # Scope: none. Every region the act left in one power's hands. A revolution's winner has
@@ -1879,6 +1896,10 @@ te_bc_release = {
 			limit = { has_modifier = te_bc_reserved_modifier }
 			remove_modifier = te_bc_reserved_modifier
 		}
+		every_scope_state = {
+			limit = { has_modifier = te_bc_malaria_modifier }
+			remove_modifier = te_bc_malaria_modifier
+		}
 	}
 	if = {
 		limit = { var:te_cong_out ?= { is_country_alive = yes } }
@@ -2015,6 +2036,10 @@ te_bc_clear = {
 		every_scope_state = {
 			limit = { has_modifier = te_bc_reserved_modifier }
 			remove_modifier = te_bc_reserved_modifier
+		}
+		every_scope_state = {
+			limit = { has_modifier = te_bc_malaria_modifier }
+			remove_modifier = te_bc_malaria_modifier
 		}
 	}
 	clear_global_variable_list = te_cong_seats

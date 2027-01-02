@@ -137,6 +137,51 @@ te_bc_in_regions = {
 	}
 }
 
+# Scope: country. Knows any technology of era 4, Malaria Prevention among them: about 1881 to
+# 1886 for Britain in three AI games. There is no trigger for an era.
+te_bc_era_4 = {
+	OR = {
+		has_technology_researched = art_silk
+		has_technology_researched = automatic_bottle_blowers
+		has_technology_researched = automatic_machine_guns
+		has_technology_researched = bolt_action_rifles
+		has_technology_researched = central_planning
+		has_technology_researched = combustion_engine
+		has_technology_researched = concrete_dockyards
+		has_technology_researched = conveyors
+		has_technology_researched = corporate_management
+		has_technology_researched = defense_in_depth
+		has_technology_researched = dreadnought_tech
+		has_technology_researched = electric_arc_process
+		has_technology_researched = electric_railway
+		has_technology_researched = electrical_capacitors
+		has_technology_researched = elevator
+		has_technology_researched = film
+		has_technology_researched = international_exchange_standards
+		has_technology_researched = landing_craft
+		has_technology_researched = malaria_prevention
+		has_technology_researched = mechanized_farming
+		has_technology_researched = military_aviation
+		has_technology_researched = multilateral_alliances
+		has_technology_researched = nitrogen_fixation
+		has_technology_researched = pasteurization
+		has_technology_researched = plastics
+		has_technology_researched = pneumatic_tools
+		has_technology_researched = political_agitation
+		has_technology_researched = pre_dreadnought_tech
+		has_technology_researched = psychoanalysis
+		has_technology_researched = radio
+		has_technology_researched = sea_lane_strategies
+		has_technology_researched = steam_turbine
+		has_technology_researched = submarine
+		has_technology_researched = telephone
+		has_technology_researched = trench_works
+		has_technology_researched = war_propaganda
+		has_technology_researched = wargaming
+		has_technology_researched = zeppelins
+	}
+}
+
 # Scope: country. Invited.
 te_bc_invited = {
 	te_cong_sovereign = yes
@@ -150,15 +195,15 @@ te_bc_invited = {
 }
 
 # Scope: none. Is it time? No date: half the regions have a foothold, two powers hold
-# land in three or more, and one that colonizes knows Malaria Prevention, since without
-# it nobody could settle what the act gives them (owner, 2027-01-02).
+# land in three or more, and one that colonizes has come to era 4. Malaria Prevention
+# alone would be the 1890s or never: AI powers leave it for late (owner, 2027-01-02).
 te_bc_ripe = {
 	NOT = { has_global_variable = te_bc_held }
 	NOT = { has_global_variable = te_bc_rest }
 	NOT = { has_global_variable = te_cong_phase }
 	NOT = { has_global_variable = un_founded }
 	any_country = {
-		has_technology_researched = malaria_prevention
+		te_bc_era_4 = yes
 		te_cong_sovereign = yes
 		te_bc_colonizes = yes
 		te_bc_in_regions = { COUNT = 3 }

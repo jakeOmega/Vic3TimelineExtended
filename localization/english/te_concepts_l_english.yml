@@ -3884,6 +3884,7 @@
  te_bc_keep:0 "Keep: 1 Claim"
  te_bc_kept:0 "Kept"
  te_bc_leads:0 "$te_bc_case_a$"
+ te_bc_malaria_modifier_desc:0 "Doctors and quinine go out with every party sent under the act, so severe malaria slows this colony by half and no more."
  te_bc_nobody:0 "Nobody"
  te_bc_object:0 "Object"
  te_bc_people:0 "[ScriptContainer.GetVariableValue('te_bc_m_pp')|D]"

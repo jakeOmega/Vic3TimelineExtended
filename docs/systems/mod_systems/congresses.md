@@ -5,7 +5,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 ## Berlin Conference (`te_bc_on`)
 
 Behind its switch, off: `te_bc_on = { always = no }` in `common/scripted_triggers/te_congress_triggers.txt`. Seen in one AI-only game
-(January 2, 2027), which the rules on Malaria Prevention, colonial laws, the three years and the 400% come from.
+(January 2, 2027), which the rules on era 4, colonial laws, the three years and the 400% come from.
 The design, with the figures measured from saves, is in the owner's design document
 ([Berlin Conference design](https://claude.ai/artifact/BZdjecN41pv4ijnFGP61BR), which only the owner can open), with a
 [mock-up of the window](https://claude.ai/artifact/EvAUCHEAWfPdJFjAZhfv2A). The header of `te_congress_effects.txt` lists every variable.
@@ -29,7 +29,8 @@ stake, and calls `te_cong_open`. For a ruling it puts the sides in `te_cong_side
 ### When it opens (`te_bc_ripe`)
 
 Recognized powers or their subjects hold land in half of the state regions, two of them in three regions or more each, and one
-of those, with a colonial law, knows Malaria Prevention (it was Civilizing Mission until a game met in 1860). Never once the United Nations is founded, which also keeps the 1946 and 2026 starts out. It can't
+of those, with a colonial law, has any era 4 technology (`te_bc_era_4`; Britain got there between 1881 and 1886 in three AI games). It was
+Civilizing Mission until a game met in 1860. Malaria Prevention alone came in 1896 in one AI game and not by 1886 in the two others. Never once the United Nations is founded, which also keeps the 1946 and 2026 starts out. It can't
 wait for most of Africa to be colonized: in two AI games recognized powers held 38% of the land in 1881 and 39% in 1926.
 
 ### The rule
@@ -80,6 +81,8 @@ Everything is worked out again after every change (`te_bc_settle`), so the windo
   (`te_bc_unsettled`), or at the end, loses its claim and is told: the real act's "effective occupation".
 - **Faster colonies**: for the same ten years (`te_bc_left`) a holder's colonies grow 400% faster (`te_bc_reserved_modifier`) in every region
   the act left in its hands: reserved, won, or its own already (`te_bc_holder`).
+  The engine multiplies that by the malaria trait's -95% (measured from saves), so `te_bc_malaria_modifier` lifts severe malaria to -50% for an owner
+  without Malaria Prevention. A colony's daily maximum (`MAX_COLONIAL_GROWTH`, about 11 provinces a year) may still hold the fastest back.
 - **A neutral** accepts (an AI always, a player by `.5`) or the next one is asked. It gets a colonial country of its own made from the land that
   would have moved (`te_bc_free_state`), and the region is reserved for it.
 - **Relations**: the host +20 and -20 with the sides of a ruling, +10 with a neutral and -5 with each side; an objection -15.

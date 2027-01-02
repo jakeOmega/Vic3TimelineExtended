@@ -15,3 +15,9 @@ te_bc_reserved_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_colony_growth_speed_mult = 4
 }
+# The same colony where severe malaria slows it: of the trait's -0.95 half is left. The two
+# modifiers multiply, so without this 400% faster would be a quarter of the usual speed.
+te_bc_malaria_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_non_homeland_colony_growth_speed_mult = 0.45
+}

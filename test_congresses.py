@@ -6,6 +6,7 @@ by the rule the AI goes by, and the window's rows and answers reach the script.
 
 Run: python3 test_congresses.py
 """
+import json
 import os
 import re
 import unittest
@@ -164,9 +165,15 @@ class TestReach(unittest.TestCase):
 class TestAfterTheAct(unittest.TestCase):
     """The owner's rules of 2027-01-02, after the first test game."""
 
-    def test_it_waits_for_malaria_prevention(self):
+    def test_it_waits_for_era_4(self):
+        with open(os.path.join(REPO, "vanilla_parsed", "common", "technologies.json"), encoding="utf-8") as handle:
+            technologies = json.load(handle)
+        technologies = technologies.get("data", technologies)
+        era_4 = {name for name, entry in technologies.items() if entry[1].get("era") == ["=", "era_4"]}
+        self.assertIn("malaria_prevention", era_4)
+        self.assertEqual(set(re.findall(r"has_technology_researched = (\w+)", TRIGGERS["te_bc_era_4"])), era_4)
         self.assertRegex(TRIGGERS["te_bc_ripe"],
-                         r"has_technology_researched = malaria_prevention\s+te_cong_sovereign = yes\s+te_bc_colonizes = yes")
+                         r"te_bc_era_4 = yes\s+te_cong_sovereign = yes\s+te_bc_colonizes = yes")
 
     def test_only_the_two_colonial_laws_give_claims(self):
         self.assertEqual(re.findall(r"law_type:(\w+)", TRIGGERS["te_bc_colonizes"]),

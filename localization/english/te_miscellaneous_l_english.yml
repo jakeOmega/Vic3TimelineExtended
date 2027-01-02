@@ -10647,6 +10647,7 @@
  te_bc_led_share_v:0 "[GetPlayer.MakeScope.ScriptValue('te_bc_sign_share')|0]%"
  te_bc_led_sum:0 "Worth to us"
  te_bc_led_sum_v:0 "[GetPlayer.MakeScope.ScriptValue('te_cong_sum')|+=0]"
+ te_bc_malaria_modifier:0 "Colonial Doctors"
  te_bc_money_k:0 "@money![GetPlayer.MakeScope.ScriptValue('te_bc_v_money')|+=K]"
  te_bc_money_n:0 "@money![GetPlayer.MakeScope.ScriptValue('te_bc_v_money')|+=0]"
  te_bc_near_foot:0 "Our foothold"
