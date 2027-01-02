@@ -96,6 +96,9 @@ CHARACTERS = {
 	}
 	c:NIG ?= {
 		create_character = { template = te_modern_start_NIG_bola_tinubu }
+		create_character = { template = te_modern_start_NIG_kashim_shettima }
+		create_character = { template = te_modern_start_NIG_francis_meshioye }
+		create_character = { template = te_modern_start_NIG_sa_adu_abubakar }
 	}
 	c:NMB ?= {
 		create_character = { template = te_modern_start_NMB_netumbo_nandi_ndaitwah }
@@ -107,6 +110,11 @@ CHARACTERS = {
 	}
 	c:SAF ?= {
 		create_character = { template = te_modern_start_SAF_cyril_ramaphosa }
+		create_character = { template = te_modern_start_SAF_paul_mashatile }
+		create_character = { template = te_modern_start_SAF_john_steenhuisen }
+		create_character = { template = te_modern_start_SAF_kenneth_meshoe }
+		create_character = { template = te_modern_start_SAF_mxolisi_mgojo }
+		create_character = { template = te_modern_start_SAF_willem_de_chavonnes_vrugt }
 	}
 	c:SEN ?= {
 		create_character = { template = te_modern_start_SEN_bassirou_diomaye_faye }

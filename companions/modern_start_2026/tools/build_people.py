@@ -459,8 +459,8 @@ def settled_days(tag: str) -> int:
     return SETTLED_DAYS - 365 * late.index(tag) // len(late)
 
 
-def checks(rulers: dict[str, str]) -> str:
-    """Scripted effects that put back the rulers the game replaced, and that log rulers and laws it did not keep."""
+def checks(rulers: dict[str, str], heads: dict[tuple[str, str], str]) -> str:
+    """Scripted effects that put back the rulers the game replaced, and that log rulers, groups' leaders and laws it did not keep."""
     lines = [STAMP, "", "# As the campaign opens and in the first days: the table's rulers, wherever another person is in the post",
              "te_modern_start_restore_rulers = {"]
     for tag, template in sorted(rulers.items()):
@@ -487,7 +487,14 @@ def checks(rulers: dict[str, str]) -> str:
                   *([] if voted else ["\t\t\tchange_global_variable = { name = te_modern_start_rulers_lost add = 1 }"]),
                   "\t\t\tif = {", f"\t\t\t\tlimit = {{ any_scope_character = {{ has_template = {template} }} }}",
                   f'\t\t\t\tdebug_log = "TE_LATE_START ruler still alive {tag}"', "\t\t\t}", "\t\t}", "\t}"]
-    lines += ["}", "", "# A month in: the laws that say what kind of state it is, and any given before their technology, where they are gone",
+    lines += ["}", "", "# A month in: the interest groups under someone else, counted in te_modern_start_heads_lost",
+              "te_modern_start_log_heads = {"]
+    for (tag, group), template in sorted(heads.items()):
+        lines += [f"\tc:{tag} ?= {{", f"\t\tig:ig_{group} ?= {{", "\t\t\tif = {",
+                  f"\t\t\t\tlimit = {{ NOT = {{ leader ?= {{ has_template = {template} }} }} }}",
+                  f'\t\t\t\tdebug_log = "TE_LATE_START leader lost {tag} {group}"',
+                  "\t\t\t\tchange_global_variable = { name = te_modern_start_heads_lost add = 1 }", "\t\t\t}", "\t\t}", "\t}"]
+    lines += [f'\tdebug_log = "TE_LATE_START leaders checked: {len(heads)} groups"', "}", "", "# A month in: the laws that say what kind of state it is, and any given before their technology, where they are gone",
               "te_modern_start_log_laws = {"]
     kept: dict[str, set[str]] = defaultdict(set)
     for tag, (_, _, laws) in sorted(nations().items()):
@@ -531,7 +538,7 @@ def royal_name_problems() -> list[str]:
 
 
 def outputs() -> dict[Path, str]:
-    found, names, rulers = {}, {}, {}
+    found, names, rulers, heads = {}, {}, {}, {}
     common = ROOT / "common"
 
     def name(text: str) -> str:
@@ -559,6 +566,8 @@ def outputs() -> dict[Path, str]:
                 made[leads] = template
             if "ruler" in roles:
                 rulers[tag] = template
+            if "ig_leader" in roles:
+                heads[tag, row["interest_group"]] = template
             lines = [f"{template} = {{"]
             first, last = next((royal_names()[tag, role] for role in roles if (tag, role) in royal_names()), (row["first"], row["last"]))
             if (first, last) != (row["first"], row["last"]):
@@ -639,7 +648,7 @@ def outputs() -> dict[Path, str]:
                   *(f"\t\tship_mod_slot_{slot} = {module}" for slot, module in slots.items()), "\t}", "}"]
     found[common / "ship_types" / "zz_te_modern_start_designs.txt"] = "\n".join([*lines, ""])
     if rulers:
-        found[common / "scripted_effects" / "te_modern_start_checks.txt"] = checks(rulers)
+        found[common / "scripted_effects" / "te_modern_start_checks.txt"] = checks(rulers, heads)
     if names:
         lines = ["l_english:", f" {STAMP}", *(f' {k}:0 "{v}"' for k, v in sorted(names.items()))]
         found[ROOT / "localization" / "english" / "te_modern_start_people_l_english.yml"] = "\n".join([*lines, ""])
