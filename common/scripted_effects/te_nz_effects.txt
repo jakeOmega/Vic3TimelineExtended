@@ -409,6 +409,7 @@ te_nz_matter_month = {
 			limit = { has_variable = te_nz_broke }
 			change_infamy = 5
 		}
+		debug_log = "TE_NZ_END how=dropped country=[THIS.GetCountry.GetNameNoFormatting] owner=[THIS.Var('te_nz_who').GetCountry.GetNameNoFormatting] reply=[THIS.Var('te_nz_reply').GetValue|0] cause=[THIS.Var('te_nz_cause').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		post_notification = te_nz_matter_over
 		te_nz_clear_matter = yes
 		te_nz_look = yes
@@ -498,7 +499,7 @@ te_nz_give_notice = {
 		te_nz_distrust_at_least = { AMOUNT = 0.2 }
 		$OWNER$ = { save_scope_as = te_nz_who }
 		te_nz_find_cause = yes
-		debug_log = "TE_NZ_NOTICE country=[THIS.GetCountry.GetNameNoFormatting] owner=[SCOPE.sCountry('te_nz_who').GetNameNoFormatting] cause=[THIS.Var('te_nz_cause').GetValue|0] investing=[THIS.Var('te_nz_inv_up').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_NZ_NOTICE country=[THIS.GetCountry.GetNameNoFormatting] owner=[THIS.Var('te_nz_who').GetCountry.GetNameNoFormatting] cause=[THIS.Var('te_nz_cause').GetValue|0] investing=[THIS.Var('te_nz_inv_up').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		scope:te_nz_who = {
 			change_relations = { country = scope:te_nz_host value = -10 }
 			trigger_event = { id = te_nationalization.4 days = 5 }
@@ -673,6 +674,7 @@ te_nz_make_deal = {
 	if = {
 		limit = { has_variable = te_nz_who }
 		set_variable = { name = te_nz_deal value = var:te_nz_who years = 10 }
+		debug_log = "TE_NZ_END how=deal country=[THIS.GetCountry.GetNameNoFormatting] owner=[THIS.Var('te_nz_who').GetCountry.GetNameNoFormatting] reply=[THIS.Var('te_nz_reply').GetValue|0] cause=[THIS.Var('te_nz_cause').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		var:te_nz_who ?= { save_scope_as = te_nz_who }
 		scope:te_nz_who = { post_notification = te_nz_deal_made }
 		te_nz_clear_matter = yes
@@ -719,6 +721,7 @@ te_nz_withdraw_notice = {
 			limit = { has_variable = te_nz_broke }
 			change_infamy = 5
 		}
+		debug_log = "TE_NZ_END how=withdrawn country=[THIS.GetCountry.GetNameNoFormatting] owner=[THIS.Var('te_nz_who').GetCountry.GetNameNoFormatting] reply=[THIS.Var('te_nz_reply').GetValue|0] cause=[THIS.Var('te_nz_cause').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 		set_variable = { name = te_nz_rest value = 1 years = 2 }
 		te_nz_clear_matter = yes
 		te_nz_look = yes
