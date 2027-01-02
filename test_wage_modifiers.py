@@ -25,6 +25,7 @@ PAY = {
     "country_government_wages_mult": {
         "declared_bankruptcy": "a bankrupt state cuts its employees' pay",
         "ste_equal_pay_reform": "equal pay raises what the state pays its own staff",
+        "te_io_mod_rf1": "a monetary fund's term: the borrower cuts its officials' pay",
     },
     "country_military_wages_mult": {
         "declared_bankruptcy": "a bankrupt state cuts its soldiers' pay",
@@ -32,6 +33,7 @@ PAY = {
         "institution_ministry_of_war": "a standing war ministry pays its soldiers more",
         "principle_aggressive_coordination_4": "an aggressive bloc pays its members' soldiers more",
         "principle_aggressive_coordination_5": "an aggressive bloc pays its members' soldiers more",
+        "te_io_mod_rf4": "a monetary fund's term: the borrower cuts its soldiers' pay",
     },
 }
 
