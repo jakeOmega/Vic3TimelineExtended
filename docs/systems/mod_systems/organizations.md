@@ -41,6 +41,7 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
 | A joint project | the work's own | none, but a share of the bill | the work's reward, by the part paid ([joint_projects.md](joint_projects.md)) |
 | Shared intelligence | Intergovernmental Organizations | 60, and the ministry | up to +12 intelligence capacity, by what the others know ([shared_intelligence.md](shared_intelligence.md)) |
 | A space agency | Guided Missiles | none, but a share of the bill | a part of what one Space Program gives, by what each paid ([space_agency.md](space_agency.md)) |
+| A monetary fund | International Exchange Standards | none, but dues | a rescue when deep in debt, and credit 0.25 percentage points cheaper ([monetary_fund.md](monetary_fund.md)) |
 
 - **One purpose or several** (the owner, 2026-12-28). `te_io_k` is the first, which names it, and `te_io_k_1` to `te_io_k_4` mark
   the rest: ask `te_io_does = { K = n }`, never `te_io_k`. Each gives its own bonus at its own strength and adds its price; one
@@ -79,7 +80,9 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
 - **Names the world knows** (European Economic Community, Arab League and four more) take five members and, for the European ones and the
   Pan-American Union, major powers (`te_io_name_earned`, asked by `te_io_draft` once the willing are known). In a 1946 game Poland had
   founded the first.
-- **The emblem** (`te_io_em`, 1 to 16) is art of the United Nations panel. Its default is the first purpose's: swords, scales, dove, globe.
+- **The emblem** (`te_io_em`, [organizations_gui_icons.md](../organizations_gui_icons.md)) is one of 75 painted discs, colored by purpose. Its code is 100 times the
+  purpose and its place among that purpose's; 501 to 510, the parts of the world, suit any. `te_io_em_first` picks one no living organization
+  has, an AI's by lot. The founding page offers the chosen purpose's and the parts of the world's. A start sets its own.
 
 **Purpose 5 is the Catholic Church's** ([catholic_church.md](catholic_church.md)): one body, which nobody founds. Name 501, emblem 17
 and basis 7 are its own.
@@ -87,18 +90,21 @@ and basis 7 are its own.
 **Purpose 6 is a league for a cause** ([leagues.md](leagues.md)), founded with no other purpose beside it. Names 601 to 605 and 610 and
 basis 8 are its own.
 
-**Purpose 7 is the Red Cross** ([red_cross.md](red_cross.md)): one body, for anyone, with no other purpose beside it. Names 701 and 710,
-emblem 18 and motion 10 are its own.
+**Purpose 7 is the Red Cross** ([red_cross.md](red_cross.md)): one body, for anyone, with no other purpose beside it. Names 701 and 710
+and motion 10 are its own.
 
 **Purpose 8 is a joint project** ([joint_projects.md](joint_projects.md)): one for each work, for anyone, with no other purpose beside it.
-Names 801 to 806 and 810 and emblem 19 are its own.
+Names 801 to 806 and 810 are its own.
 
 **Purpose 9 is shared intelligence** ([shared_intelligence.md](shared_intelligence.md)), for whoever has an intelligence ministry, with no other
 purpose beside it. Its names start at 1100 (`te_io_name_base`), since the nine hundreds are a companion mod's: 1101 to 1105, 1109 and 1110.
-Emblem 20 is its own.
 
 **Purpose 10 is a space agency** ([space_agency.md](space_agency.md)), for any circle, one to a country, with no other purpose beside it. Names
-1201 to 1205, 1209 and 1210, emblem 21 and motion 11 are its own. The next purpose is 11, and its names 1300; the next motion is 12.
+1201 to 1205, 1209 and 1210 and motion 11 are its own.
+
+**Purpose 11 is a monetary fund** ([monetary_fund.md](monetary_fund.md)), for any circle, with no other purpose beside it. Names 1301 to 1305,
+1309 and 1310 and motion 11's code 18 are its own, and its button on the founding page is op 41, since 21 was taken. The next purpose
+is 12, and its names 1400; the next motion is 12, and the next code of motion 11 is 19.
 
 ### Adding a purpose
 

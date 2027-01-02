@@ -335,7 +335,7 @@ te_io_veto_settle = {
 			}
 			save_scope_as = te_io_c
 			random = {
-				chance = te_io_veto_chance
+				chance = te_io_veto_chance  # REVIEWED 2027-01-02 (tooltip_walk_new): a fund has its cash from the day it is founded
 				scope:te_io_o = {
 					add_to_variable_list = { name = te_io_vl target = scope:te_io_c }
 				}
@@ -392,19 +392,19 @@ te_io_ai_order = {
 			te_io_ai_order_pick = { R = 15 C = 3 }
 		}
 		2 = {
-			trigger = { scope:te_io_o = { var:te_io_u_15 ?= { this >= 2 } } }
+			trigger = { scope:te_io_o = { te_io_has_dues = 1 te_io_is_fund = no } }
 			te_io_ai_order_pick = { R = 15 C = 1 }
 		}
 		1 = {
-			trigger = { scope:te_io_o = { var:te_io_u_15 ?= { this >= 2 } } }
+			trigger = { scope:te_io_o = { te_io_has_uses = 1 } }
 			te_io_ai_order_pick = { R = 16 C = 1 }
 		}
 		1 = {
-			trigger = { scope:te_io_o = { var:te_io_u_15 ?= { this >= 2 } } }
+			trigger = { scope:te_io_o = { te_io_has_uses = 1 } }
 			te_io_ai_order_pick = { R = 16 C = 2 }
 		}
 		1 = {
-			trigger = { scope:te_io_o = { var:te_io_u_15 ?= { this >= 2 } } }
+			trigger = { scope:te_io_o = { te_io_has_uses = 1 } }
 			te_io_ai_order_pick = { R = 16 C = 3 }
 		}
 	}

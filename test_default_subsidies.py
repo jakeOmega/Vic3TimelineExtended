@@ -43,15 +43,16 @@ class DefaultSubsidies(unittest.TestCase):
         self.assertEqual(sites, ["te_subsidy_effects.txt"])
 
     def test_suspended_from_default_until_debt_is_under_half(self):
-        self.assertIn("limit = { in_default = yes } if = { limit = { NOT = { has_variable = te_subsidies_suspended } } "
+        self.assertIn("limit = { OR = { in_default = yes has_variable = te_io_rf_t2 } } if = { limit = { NOT = { has_variable = te_subsidies_suspended } } "
                       "set_variable = { name = te_subsidies_suspended value = yes } } } else_if = { limit = { "
                       "has_variable = te_subsidies_suspended scaled_debt < 0.5 } "
                       "remove_variable = te_subsidies_suspended }", self.effect)
         self.assertIn("limit = { NOT = { has_variable = te_subsidies_suspended } "
                       "modifier:country_law_subsidizes_airport_bool = yes", self.effect)
 
-    def test_only_the_ai_drops_its_own_and_keeps_the_grid(self):
-        self.assertIn("limit = { is_ai = yes in_default = yes } every_scope_state = { every_scope_building = { limit = { "
+    def test_only_the_ai_or_a_funds_borrower_drops_its_own_and_keeps_the_grid(self):
+        self.assertIn("limit = { OR = { AND = { is_ai = yes in_default = yes } has_variable = te_io_rf_t2 } } "
+                      "every_scope_state = { every_scope_building = { limit = { "
                       "is_subsidized = yes NOT = { is_building_type = building_grid_transfer_station } } "
                       "set_subsidized = no } }", self.effect)
 

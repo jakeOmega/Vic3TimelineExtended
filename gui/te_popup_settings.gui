@@ -5,7 +5,8 @@
 ###
 ### A FURTHER ROW: a te_pop_row beside these, and what the doc's "Adding a Kind" lists.
 ###
-### WIDTHS. 640 wide, about 580 inside: the name 280, buttons of 90, 110 and 80, gaps of 6.
+### WIDTHS. 640 wide, about 580 inside: the name 280, buttons of 90, 110 and 80, gaps of 6. The rows on our
+### investors' property have standing answers instead: four buttons of 68, or 90.
 
 types te_popup_settings_types
 {
@@ -264,6 +265,181 @@ types te_popup_settings_types
 						}
 						blockoverride "view_text" {
 							text = "te_pop_none"
+						}
+					}
+				}
+			}
+			te_nation_note = {
+				visible = "[GetScriptedGui('te_pop_row_nz_notice_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				text = "te_pop_nz_intro"
+			}
+			te_pop_row = {
+				visible = "[GetScriptedGui('te_pop_row_nz_notice_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				blockoverride "row_name" {
+					text = "te_pop_name_nz_notice"
+					tooltip = "te_pop_name_nz_notice_tt"
+				}
+				blockoverride "row_buttons" {
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 68 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)50' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_nz_notice'), '(CFixedPoint)0' )]"
+							tooltip = "te_pop_nz_ask_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_nz_ask"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 68 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)51' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_nz_notice'), '(CFixedPoint)1' )]"
+							tooltip = "te_pop_nz_sell_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_nz_sell"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 68 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)52' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_nz_notice'), '(CFixedPoint)2' )]"
+							tooltip = "te_pop_nz_share_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_nz_share"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 68 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)53' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_nz_notice'), '(CFixedPoint)3' )]"
+							tooltip = "te_pop_nz_refuse_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_nz_refuse"
+						}
+					}
+				}
+			}
+			te_pop_row = {
+				visible = "[GetScriptedGui('te_pop_row_nz_claim_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				blockoverride "row_name" {
+					text = "te_pop_name_nz_claim"
+					tooltip = "te_pop_name_nz_claim_tt"
+				}
+				blockoverride "row_buttons" {
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 90 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)60' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_nz_claim'), '(CFixedPoint)0' )]"
+							tooltip = "te_pop_nz_ask_claim_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_nz_ask_claim"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 90 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)61' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_nz_claim'), '(CFixedPoint)1' )]"
+							tooltip = "te_pop_nz_press_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_nz_press"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 90 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)62' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_nz_claim'), '(CFixedPoint)2' )]"
+							tooltip = "te_pop_nz_drop_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_nz_drop"
+						}
+					}
+				}
+			}
+			te_pop_row = {
+				visible = "[GetScriptedGui('te_pop_row_nz_large_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				blockoverride "row_name" {
+					text = "te_pop_name_nz_large"
+					tooltip = "te_pop_name_nz_large_tt"
+				}
+				blockoverride "row_buttons" {
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 90 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)70' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_nz_large'), '(CFixedPoint)0' )]"
+							tooltip = "te_pop_nz_large_yes_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_nz_large_yes"
+						}
+					}
+					te_lum_view_button = {
+						blockoverride "view_size" {
+							size = { 90 30 }
+						}
+						blockoverride "view_datacontext" {
+							datacontext = "[GetScriptedGui('te_pop_set_sgui')]"
+						}
+						blockoverride "view_click" {
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)71' ) ).End )]"
+							down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pop_now_nz_large'), '(CFixedPoint)1' )]"
+							tooltip = "te_pop_nz_large_no_tt"
+						}
+						blockoverride "view_text" {
+							text = "te_pop_nz_large_no"
 						}
 					}
 				}

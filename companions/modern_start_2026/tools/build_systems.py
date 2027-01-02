@@ -41,8 +41,10 @@ RULES = {"admission": (1, {"majority": 2, "every_member": 4}), "big_decisions": 
          "called_for": (4, {"any_attack": 1, "home_soil": 3}), "staying_out": (5, {"little": 5, "relations": 2, "prestige": 3}), "attacking_a_member": (6, {"nothing": 1, "seat": 2, "infamy": 3}),
          "others": (10, {"allowed": 1, "none_for_defense": 2}), "level": (11, {"1": 1, "2": 2, "3": 3})}
 SEAT_INFLUENCE = 50
-# The space agency: its emblem, the mission its host flies (1 is Earth orbit), and what its members had reached together before the start
-AGENCY_EMBLEM, AGENCY_MISSION, AGENCY_MILESTONES = 21, 1, ("probe",)
+# Each organization's emblem, by its code (docs/systems/organizations_gui_icons.md): none has another's
+EMBLEMS = {901: 102, 902: 112, 903: 506, 904: 504, 905: 310, 906: 208, 907: 107, 909: 509, 910: 901, 913: 507, 914: 203, 915: 11, 701: 701, 1201: 1002}
+# The space agency: the mission its host flies (1 is Earth orbit), and what its members had reached together before the start
+AGENCY_MISSION, AGENCY_MILESTONES = 1, ("probe",)
 # What the Red Cross has adopted: the convention for prisoners in 1929 and the one for civilians in 1949. The first, for the wounded, is of 1864
 CONVENTIONS_KEPT = {1: 1864, 2: 1929, 3: 1949}
 # ITER, a joint project (docs/systems/mod_systems/joint_projects.md): its number there, its state, and its bill in pounds: 10,000 construction at 1,000, the
@@ -210,7 +212,7 @@ def agency_parts(row: dict[str, str]) -> dict[str, float]:
 
 def agency(row: dict[str, str]) -> list[str]:
     """What the draft of a space agency needs. Its founder is the host. A vote each time it could go further: an AI's draft draws that at random."""
-    return [f"\t\t\tset_variable = {{ name = te_io_em value = {AGENCY_EMBLEM} }}", f"\t\t\tset_variable = {{ name = te_io_sam value = {AGENCY_MISSION} }}",
+    return [f"\t\t\tset_variable = {{ name = te_io_sam value = {AGENCY_MISSION} }}",
             "\t\t\tte_io_var_forget = { N = te_io_saa }"] if row["purpose"] == "space" else []
 
 
@@ -274,7 +276,8 @@ def founding(row: dict[str, str]) -> list[str]:
             "\t\tset_variable = { name = te_io_pb value = 6 }", *work, "\t\tte_io_draft = yes",
             *(f"\t\tremove_variable = {mark}" for mark in ("te_io_pk", *marks, "te_io_pb", *(["te_io_jp_k"] if work else []))),
             f"\t\tset_variable = te_modern_start_sat_in_{row['code']}", "\t\tscope:te_io_o = {",
-            f"\t\t\tset_variable = {{ name = te_io_nm value = {row['code']} }}", *(open_to_all() if row["members"] == "all" else for_a_list(row)),
+            f"\t\t\tset_variable = {{ name = te_io_nm value = {row['code']} }}", f"\t\t\tset_variable = {{ name = te_io_em value = {EMBLEMS[int(row['code'])]} }}",
+            *(open_to_all() if row["members"] == "all" else for_a_list(row)),
             f"\t\t\tset_variable = {{ name = te_io_y0 value = {row['founded']} }}", *rules(row),
             *([f"\t\t\tset_variable = {{ name = te_io_rd value = {row['readiness']} }}"] if row["readiness"] else []),
             *territory(row["territory"].split()), *agency(row), *project(row), "\t\t}",

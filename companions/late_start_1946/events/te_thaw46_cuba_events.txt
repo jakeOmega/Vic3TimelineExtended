@@ -728,7 +728,8 @@ te_thaw46.49 = {
 		te_meaf46_relations = { TAG = CUB VALUE = -45 }
 		if = {
 			limit = { te_thaw46_rockets_in_turkey = yes }
-			te_ls_notice = { TAG = TUR NOTE = rockets_leave }
+			# It was told in January that they were out of date
+			hidden_effect = { c:TUR ?= { trigger_event = { id = te_thaw46.56 days = 80 popup = yes } } }
 		}
 		te_ls_notice = { TAG = CUB NOTE = rockets_leave_cuba }
 		ai_chance = { base = 18 }
@@ -863,5 +864,190 @@ te_thaw46.55 = {
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN late_start_cuba_rockets (the treaty stands after its withdrawal) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
+	}
+}
+
+# Turkey, January 1963: the rockets go, and a submarine is to take their place. Jake asked for it on January 1, 2027
+te_thaw46.56 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.56.t
+	desc = te_thaw46.56.d
+	flavor = te_thaw46.56.f
+
+	event_image = { texture = "gfx/event_pictures/missile_submarine_departure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:TUR ?= this
+		is_revolutionary = no
+		global_var:te_thaw46_crisis ?= 5
+		te_thaw46_rockets_in_turkey = yes
+	}
+
+	option = {
+		name = te_thaw46.56.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_turkey_paid
+			te_asia46_grant = { FROM = USA TO = TUR SHARE = 0.01 }
+		}
+		add_modifier = { name = te_thaw46_submarine_offshore months = 48 }
+		te_meaf46_relations = { TAG = USA VALUE = 10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = USA NOTE = turkey_agrees }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_thaw46.56.b
+		custom_tooltip = {
+			text = te_thaw46_tt_turkey_asks
+			hidden_effect = { c:USA ?= { trigger_event = { id = te_thaw46.57 days = 4 popup = yes } } }
+		}
+		te_meaf46_relations = { TAG = USA VALUE = -10 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_thaw46.56.c
+		custom_tooltip = {
+			text = te_thaw46_tt_turkey_prints
+			c:USA ?= { add_modifier = { name = te_thaw46_deal_came_out months = 36 } }
+		}
+		add_modifier = { name = te_thaw46_told_the_papers months = 36 }
+		te_meaf46_relations = { TAG = USA VALUE = -40 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_positive_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = USA NOTE = turkey_prints }
+		te_ls_world_note = { NOTE = turkey_prints KNOWS = te_ls_knows_of_turkeys_rockets }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { "relations(c:USA)" < relations_threshold:cordial }
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		name = te_thaw46.56.e
+		trigger = {
+			exists = c:RUS
+			NOT = { has_diplomatic_pact = { who = c:RUS type = rivalry } }
+			"relations(c:RUS)" >= relations_threshold:cold
+		}
+		custom_tooltip = {
+			text = te_thaw46_tt_turkey_moscow
+			te_asia46_grant = { FROM = RUS TO = TUR SHARE = 0.01 }
+		}
+		add_modifier = { name = te_thaw46_two_neighbors months = 60 }
+		te_ecw_lower_tension = { BY = 5 }
+		te_meaf46_relations = { TAG = RUS VALUE = 45 }
+		te_meaf46_relations = { TAG = USA VALUE = -25 }
+		ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = RUS NOTE = turkey_writes }
+		te_ls_notice = { TAG = USA NOTE = turkey_writes_moscow }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { "relations(c:USA)" < relations_threshold:cordial }
+				add = 5
+			}
+		}
+	}
+
+	option = {
+		name = te_thaw46.56.g
+		trigger = {
+			is_subject = no
+			is_power_bloc_leader = no
+			"relations(c:USA)" < relations_threshold:cordial
+		}
+		custom_tooltip = {
+			text = te_thaw46_tt_turkey_leaves
+			te_thaw46_turkey_leaves = yes
+		}
+		add_modifier = { name = te_thaw46_on_nobodys_list months = 60 }
+		te_meaf46_relations = { TAG = USA VALUE = -60 }
+		te_meaf46_relations = { TAG = RUS VALUE = 25 }
+		add_loyalists = { value = 0.03 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_very_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { "relations(c:USA)" < relations_threshold:poor }
+				add = 10
+			}
+		}
+	}
+}
+
+# The United States, days later
+te_thaw46.57 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_thaw46.57.t
+	desc = te_thaw46.57.d
+	flavor = te_thaw46.57.f
+
+	event_image = { texture = "gfx/event_pictures/budget_hearing_congress.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:USA ?= this
+		is_revolutionary = no
+		te_thaw46_rockets_in_turkey = yes
+	}
+
+	option = {
+		name = te_thaw46.57.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_thaw46_tt_turkey_planes
+			te_asia46_grant = { FROM = USA TO = TUR SHARE = 0.02 }
+			c:TUR ?= { add_modifier = { name = te_thaw46_fighters_for_turkey months = 60 } }
+		}
+		te_meaf46_relations = { TAG = TUR VALUE = 30 }
+		te_meaf46_relations = { TAG = RUS VALUE = -10 }
+		te_ls_notice = { TAG = TUR NOTE = planes_come }
+		ai_chance = { base = 14 }
+	}
+
+	option = {
+		name = te_thaw46.57.b
+		trigger = {
+			nd_is_armed = yes
+		}
+		custom_tooltip = {
+			text = te_thaw46_tt_turkey_bombs
+			te_thaw46_bombs_to_turkey = yes
+		}
+		te_meaf46_relations = { TAG = TUR VALUE = 45 }
+		te_meaf46_relations = { TAG = RUS VALUE = -45 }
+		te_ecw_raise_tension = { BY = 10 }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_ls_notice = { TAG = TUR NOTE = bombs_come }
+		te_ls_notice = { TAG = RUS NOTE = bombs_for_rockets }
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_thaw46.57.c
+		te_meaf46_relations = { TAG = TUR VALUE = -35 }
+		te_meaf46_relations = { TAG = RUS VALUE = 10 }
+		add_modifier = { name = te_thaw46_a_promise_is_a_promise months = 24 }
+		te_ls_notice = { TAG = TUR NOTE = nothing_comes }
+		ai_chance = { base = 4 }
 	}
 }

@@ -200,14 +200,17 @@ SECTIONS = {
         "te_io_mod_xtrd", "te_io_mod_xcon", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace", "te_io_mod_std",
         "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact", "te_io_mod_mystic", "te_io_mod_poor", "te_io_mod_xfth",
         "te_io_mod_qu_*",
-        *(f"te_io_mod_{part}{cause}" for cause in range(1, 5) for part in ("lg", "xlg", "t")),
-        "te_io_mod_lg5", "te_io_mod_xlg5", "te_io_mod_pmb", "te_io_mod_pmh",
+        *(f"te_io_mod_{part}{cause}" for cause in (1, 2, 3, 4, 6, 7, 8, 9, 10) for part in ("lg", "xlg", "t")),
+        "te_io_mod_lgl", "te_io_mod_lg5", "te_io_mod_xlg5", "te_io_mod_pmb", "te_io_mod_pmh",
         "te_io_mod_rcw", "te_io_mod_rcp", "te_io_mod_rch", "te_io_mod_rcf", "te_io_mod_rcg", "te_io_mod_rcs", "te_io_mod_rct",
         "te_io_mod_rce1", "te_io_mod_rce2", "te_io_mod_rce3",
         *(f"te_io_mod_jp{work}" for work in range(1, 7)),
         "te_io_mod_int",
         "te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap",
         "te_io_mod_sagx", "te_io_mod_sapx",
+        # A monetary fund's seat, and a rescue's terms (te_io_rf_seat, te_io_rf_sync)
+        "te_io_mod_rfm", "te_io_mod_rfl", "te_io_mod_rf1", "te_io_mod_rf2", "te_io_mod_rf3", "te_io_mod_rf4", "te_io_mod_rf5",
+        "te_io_mod_rf6",
         # Sanctions with a cause (te_sx_target_month, te_sx_refund, te_sx_wish_month)
         "te_sx_bite", "te_sx_upkeep", "te_sx_dues",
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
@@ -579,12 +582,14 @@ SOURCE_GROUPS = {
                       "te_io_mod_charter", "te_io_mod_tin", "te_io_mod_tout", "te_io_mod_peace", "te_io_mod_xdef", "te_io_mod_xtrd",
                       "te_io_mod_xcon", "te_io_mod_xfth",
                       "te_io_mod_grace", "te_io_mod_gall", "te_io_mod_pact", "te_io_mod_mystic", "te_io_mod_poor", "te_io_mod_qu_*"),
-    "leagues": ("te_io_mod_lg*", "te_io_mod_xlg*", "te_io_mod_t1", "te_io_mod_t2", "te_io_mod_t3", "te_io_mod_t4", "te_io_mod_pm*"),
+    "leagues": ("te_io_mod_lg*", "te_io_mod_xlg*", "te_io_mod_t1", "te_io_mod_t2", "te_io_mod_t3", "te_io_mod_t4", "te_io_mod_t6", "te_io_mod_t7",
+                "te_io_mod_t8", "te_io_mod_t9", "te_io_mod_t10", "te_io_mod_pm*"),
     "red_cross": ("te_io_mod_rc*",),
     "joint_projects": ("te_io_mod_jp*",),
     "shared_intelligence": ("te_io_mod_int",),
     "space_agency": ("te_io_mod_sai", "te_io_mod_saj", "te_io_mod_sag", "te_io_mod_sap", "te_io_mod_sagx", "te_io_mod_sapx",
                      "te_io_mod_sr_*"),
+    "monetary_fund": ("te_io_mod_rf*",),
     "caused_sanctions": ("te_sx_*",),
     # A dynasty's continuity
     "inheritance": ("inh_*",),
@@ -747,6 +752,10 @@ _LUM_FIELD = "the luminaries' fields' own lines (te_lum_field_*), and each one's
 
 # Types the tab's modifiers carry that get no row, each with what shows them.
 NOT_A_ROW = {
+    "country_government_wages_mult": "a monetary fund's rescue: the term's own line, and the fund's page",
+    "country_military_wages_mult": "a monetary fund's rescue: the term's own line, and the fund's page",
+    "state_welfare_payments_mult": "a monetary fund's rescue: the term's own line, and the fund's page",
+    "country_force_privatization_bool": "a monetary fund's rescue: the term's own line, and the fund's page",
     "building_group_bg_arts_throughput_add": "the artists who live here; the Luminaries section's Artists cell gives it",
     "country_aristocrats_pol_str_mult": "row: Wealth Concentration (Great Family Fortunes, Dispersed Wealth)",
     "country_capitalists_pol_str_mult": "row: Wealth Concentration (Great Family Fortunes)",

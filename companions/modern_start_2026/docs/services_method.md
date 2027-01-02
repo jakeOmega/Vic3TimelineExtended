@@ -71,6 +71,8 @@ one petition keeps the next away for five years, so they don't come in a wave.
 Tuition-Free Higher Education adds 15% to what universities do and to what the schools cost, Adult Education 10% to the schools' cost, and
 Guaranteed Places 30%.
 
+From 2031 the AI may repeal one, when most of its government is against it: see `later_years.md`, "Acts on banks and schools".
+
 China, Vietnam and Laos have State-Led Language Reform, where the main mod also asks who keeps the standard and how to treat minority
 languages. China has a law on the standard language that the state enforces, and since January 1, 2026 no longer allows schooling in a
 minority language. Vietnam and Laos have scholars' institutes without such powers (a judgment), and teach in the national language alone,

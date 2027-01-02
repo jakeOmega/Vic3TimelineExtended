@@ -36,6 +36,11 @@ class ModernStartForcesTest(unittest.TestCase):
         checked = re.findall(r"c:(\w+) \?= \{ var:nuclear_weapon_stockpile = (\d+) ", self.script)
         self.assertEqual(WARHEADS, {tag: int(warheads) for tag, warheads in checked})
 
+    def test_an_army_has_no_newer_types_than_its_row_says(self):
+        row = next(r for r in self.rows if r["tag"] == "NKO" and r["kind"] == "army")
+        kinds = {unit.removeprefix("combat_unit_type_") for _, unit in self.tools["build_people"].battalions(row)}
+        self.assertEqual({"squad_infantry", "heavy_tank", "siege_artillery", "jet_powered_fighters"}, kinds)
+
     def test_missile_fields_stand_on_their_countrys_land(self):
         owners = self.tools["build_map"].ownership()
         total = dict.fromkeys(MISSILES, 0)

@@ -9,7 +9,7 @@
 # rule included, and te_nz_close clears what the system left.
 # ============================================================================
 je_te_foreign_property = {
-	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	icon = "gfx/interface/icons/event_icons/je_te_foreign_property.dds"
 
 	group = je_group_te_systems
 

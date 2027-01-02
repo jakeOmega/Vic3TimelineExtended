@@ -91,7 +91,7 @@ A member that attacks another loses its seat that month.
 For a start date with an agency already running, in the companion's own script; no rule of the main mod may name a country.
 
 1. **Draft and name.** Draw the organization up as the other organizations of a start are ([organizations.md](organizations.md)): the founder's `te_io_pk` = 10 and
-   `te_io_pb`, `te_io_draft`, then its name (a code of its own, or `te_io_nm` = 1201 for the European Space Agency), `te_io_em` = 21, founding year `te_io_y0`.
+   `te_io_pb`, `te_io_draft`, then its name (a code of its own, or `te_io_nm` = 1201 for the European Space Agency), `te_io_em` = 1002, founding year `te_io_y0`.
 2. **Host.** `te_io_sah` on the draft is the founder; set it to another member that is in the draft already. It needs Guided Missiles. `te_io_sa_open`, in
    `te_io_activate`, takes its progress and completed milestones, so give it those first. It builds the program if there is none.
 3. **Mission.** `te_io_sam`, 1 to 3. The host's technologies and completed milestones must allow it.

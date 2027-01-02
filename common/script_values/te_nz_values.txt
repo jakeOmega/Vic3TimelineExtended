@@ -53,6 +53,7 @@ te_nz_pressure_value = {
 	add = te_nz_t_nationalism
 	add = te_nz_t_socialism
 	add = te_nz_t_empires
+	add = te_nz_t_upheaval
 	add = te_nz_t_rest
 	min = 0
 	max = 100
@@ -126,6 +127,15 @@ te_nz_t_empires = {
 		value = 10
 	}
 }
+# A new country or government, or a new economic system (te_nz_why, five years): what the one before it signed is open again.
+te_nz_upheaval = 15
+te_nz_t_upheaval = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_why }
+		value = te_nz_upheaval
+	}
+}
 te_nz_t_rest = {
 	value = 0
 	if = {
@@ -158,23 +168,132 @@ te_nz_t_limit = {
 	subtract = te_nz_t_nationalism
 	subtract = te_nz_t_socialism
 	subtract = te_nz_t_empires
+	subtract = te_nz_t_upheaval
 	subtract = te_nz_t_rest
 }
 # At this pressure a player's country demands it of the government (te_nationalization.20), at most every eight years.
 te_nz_demand_from = 60
-# The AI considers it from this pressure up, once a year, and the chance in that year.
+# The AI considers it from this pressure up, once a year, and only on an occasion (owner, 2027-01-01): a new country,
+# government or economic system (te_nz_why), its largest owner in trouble (te_nz_owner_in_trouble), or, rarely, a public
+# angry at how much foreigners own (te_nz_public_angry). Scope: country, scope:te_nz_who the owner it would give notice to.
 te_nz_ai_from = 50
 te_nz_ai_chance = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_why }
+		value = te_nz_ai_upheaval
+	}
+	else_if = {
+		limit = { te_nz_owner_in_trouble = yes }
+		value = te_nz_ai_trouble
+	}
+	else_if = {
+		limit = {
+			te_nz_public_angry = yes
+			NOT = { var:te_nz_inv_up ?= 1 }
+		}
+		value = te_nz_ai_anger
+	}
+	# Taking on a great power the country is close to is seldom worth it.
+	if = {
+		limit = { scope:te_nz_who = { relations:root >= relations_threshold:friendly } }
+		multiply = 0.5
+	}
+	# Nor is driving off an owner that is still building here.
+	if = {
+		limit = { var:te_nz_inv_up ?= 1 }
+		multiply = 0.5
+	}
+}
+# Over the five years, about 23% at a pressure of 50, 41% at 60, 67% at 80.
+te_nz_ai_upheaval = {
+	value = var:te_nz_pressure
+	subtract = 40
+	divide = 2
+	min = 0
+	max = 30
+}
+te_nz_ai_trouble = {
 	value = var:te_nz_pressure
 	subtract = 40
 	divide = 3
-	# Taking on a great power the country is close to is seldom worth it.
-	if = {
-		limit = { var:te_nz_o1 ?= { relations:root >= relations_threshold:friendly } }
-		multiply = 0.5
-	}
 	min = 0
-	max = 20
+	max = 10
+}
+te_nz_ai_anger = 3
+# What makes a public angry: the share of the economy foreigners own, and the share of the people who are radicals.
+te_nz_anger_share = 0.3
+te_nz_anger_radicals = 0.25
+# An owner is still investing if it owns this much more than a year ago: 2% of its levels, at least one.
+te_nz_inv_least = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_inv_l }
+		value = var:te_nz_inv_l
+	}
+	multiply = 0.02
+	min = 1
+}
+# The AI counts an owner's levels from this pressure up, so that the year before is known when something happens.
+te_nz_inv_from = {
+	value = te_nz_ai_from
+	subtract = te_nz_upheaval
+}
+
+# --- what sets it off ----------------------------------------------------------------------------------------------
+# Country scope. The economic system and the form of government as numbers, compared month by month (te_nz_law_watch). Only
+# a change to a number above 0 counts.
+te_nz_econ_now = {
+	value = 0
+	if = {
+		limit = { has_law_or_variant = law_type:law_command_economy }
+		value = 1
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_cooperative_ownership }
+		value = 2
+	}
+}
+te_nz_gov_now = {
+	value = 0
+	if = {
+		limit = { has_law_or_variant = law_type:law_monarchy }
+		value = 1
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_presidential_republic
+				has_law_or_variant = law_type:law_parliamentary_republic
+				has_law_or_variant = law_type:law_direct_democracy
+			}
+		}
+		value = 2
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_theocracy }
+		value = 3
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_council_republic }
+		value = 4
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_corporate_state }
+		value = 5
+	}
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_neocameralism }
+		value = 6
+	}
+}
+
+# --- standing answers ----------------------------------------------------------------------------------------------
+# Country scope, a player's as an owner: a holding or a claim from this sum up is large, and we are asked about it in spite of a
+# standing answer, unless we chose not to be. 1% of our GDP.
+te_nz_large_sum = {
+	value = gdp
+	multiply = 0.01
 }
 
 # --- the terms -----------------------------------------------------------------------------------------------------
@@ -416,6 +535,13 @@ te_nz_boycott_show = {
 }
 # Investors' distrust, 0 to 1, is gone five years after a seizure. It doesn't fade while a claim is open.
 te_nz_distrust_step = -0.0167
+te_nz_v_claim = {
+	value = 0
+	if = {
+		limit = { has_variable = te_nz_claim }
+		value = var:te_nz_claim
+	}
+}
 te_nz_half = {
 	value = 0
 	if = {

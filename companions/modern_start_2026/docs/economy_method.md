@@ -11,7 +11,7 @@ What differs in 2026 is below.
 | Mines of coal, iron, copper, lead, sulfur, bauxite, manganese, graphite and the three of tech metals | each country's part of what the world digs | `data/minerals.csv` |
 | Steel, cars, chips, ships, fertilizer, aircraft, software, robots, tourism | each country's part of what the world makes, mixed with its own use (`MADE`) | `data/industry.csv` |
 | Nuclear, hydro and renewable plants | each country's own mix of power. The rest is burnt, in oil plants where oil leads | `data/industry.csv` |
-| Oil | wells, as far as the map has fields | `data/oil.csv` |
+| Oil | wells for at least 90% of what a country really pumps (half in nine countries), or 35% of its income | `data/oil.csv` |
 | Dams | states with a river on the map | `data/rivers.csv`, by `build_map.py rivers` |
 | Everything else | the balance of what the country itself uses | |
 
@@ -48,8 +48,53 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **Headquarters** stand where their buildings do. Financial districts all opened in each country's largest state before, 14,743 of them in California, and
   its town centers with them.
 - **Methods nobody can weigh.** Where no method of a group makes or uses goods, the balance can't tell them apart, and the tool took the last in the game's list: military
-  research in nearly every university, and the naval focus in every shipyard, which sells a fifth fewer ships. It now takes what `CHOSEN` says and stops if a group isn't there. Buildings the game puts up itself, such as barracks and financial
-  districts, open on the first method of each group; `UNCHOSEN` names them with the reason, and a test finds any that are missing.
+  research in nearly every university, and the naval focus in every shipyard, which sells a fifth fewer ships. It now takes what `CHOSEN` says and stops if a group isn't there. Buildings the game puts up itself open on the first
+  method of each group. Barracks and financial districts get theirs by script (`te_modern_start_barracks.txt`): publicly traded districts have as many jobs as
+  private ones and pay no shopkeepers. `UNCHOSEN` names the rest with the reason, and a test finds any that are missing.
+- **Newer methods where incomes are high.** From an income of 16,000 (1990 dollars), food factories pack in flexible packaging and loggers use debarkers and
+  chippers. The balance can't see why they would, as the older methods have more jobs. In a trial in the plan alone on December 31, 2026, food factories fell from 482 to 283 levels
+  in the United States and 6% in the world, with 2% more groceries, and camps 27% in the world. Jobs moved by less than 1% in most countries, 1.4% in Spain and Poland for wood and
+  2.4% for food.
+- **Wood** is cut where it really is, like chips and cars (`MADE`): `data/industry.csv` has the FAO's roundwood removals of 2025, for fuel and for industry, and 40% of
+  what a country uses is its own in any case. Hardwood counts as the two of wood it takes the place of. Left to choose, Canada bought all its wood abroad and opened without a
+  logging camp; it now has 53, and the United States 241 in place of 795. By `estimate_economy.py` wood opens cheap where much is cut (-20% in America, -42% in Brazil) and hardwood
+  dear in America and western Europe (+48 to +81%), which a camp can change by its second method.
+- **Town centers keep theirs.** The same trial gave them covered markets or arcades, and then arcades or malls. Each level sells more for the same staff, people don't
+  buy enough more, and nobody else hires the rest: America's plan put 5 million on rice farms. They would have to want more services first, which is the main mod's
+  `pop_needs`. National output is fixed in the plan, so the table can't show a gain in it:
+
+  | | Covered markets or arcades: jobs, services | Arcades or malls: jobs, services |
+  |---|---|---|
+  | United States | -6%, -3% | -9%, +7% |
+  | Poland | -16%, +17% | -15%, +30% |
+  | Canada | -13%, +25% | -17%, +33% |
+  | South Korea | -10%, +29% | -8%, +48% |
+  | Japan | -10%, +27% | -5%, +48% |
+  | Russia | -9%, +30% | -8%, +46% |
+  | Germany | 0%, -19% | 0%, -14% |
+  | Britain | 0%, -7% | 0%, -2% |
+  | World | -1.3%, -0.3% | -1.2%, +6.6% |
+
+- **Company flagships** ([flagships_method.md](flagships_method.md)) raise the output of other buildings in their state. Real output already counts those plants, so the plan counts the
+  bonuses too, fully staffed, and opens with fewer levels there. `estimate_economy.py` leaves out the bonuses on single goods, a tenth of Taiwan's chips.
+- **Oil that covers its use.** The long test game opened with wells for 1.1M oil a week, where buildings alone wanted 1.6M. Russia filled the gap: from 163 levels to 597,
+  and from 14% to 43% of the world's oil. There were three causes, and all are in the plan now. A barrel was worth too little (`BARREL`, 19 and now 21, for
+  every country alike). The map has the fields of 1836, too small for what Saudi Arabia, Kuwait, the Emirates, Nigeria and nine others pump,
+  so those get bigger ones as this start opens (`wider_fields`, `change_resource_potential`), which touches no other start. The game shares an addition out
+  between a divided state's owners, so Kuwait's is counted for all of Basra, and Iraq gets more room there too. Brunei and Equatorial Guinea hold so little of
+  their states that they keep one rig each (`SMALL_PART`). And producers stopped at
+  under half of their real oil, since other work earned more, so each now pumps at least 90% of it, up to 35% of its income (`PUMPED`, `OIL_INCOME`). Nine countries
+  lost 20% or more of their output that way by the estimate, Iran a third of it: their trade centers were full, or had little else to sell, and the oil went
+  cheap at home. They were too small already, so they are asked for half (`least` in `data/oil.csv`). By the estimate the wells make 1.70M of the 2.06M
+  used, against 1.29M of 1.79M before. Iran keeps its size and Saudi Arabia loses 6%. Small differences between countries in the estimate say little:
+  South Africa's GDP comes out at 82M and 105M from the same files, as its iron sells or doesn't.
+- **Medicines** come from drug works, not poppy fields, in every country that knows how to build them. Left to choose, the plan grew nearly all of China's in the
+  field once its land went to small farms.
+- **South Sudan's ministries** bring more town centers than its income has room for. Where that happens, a plan may pass the country's income by the least that
+  lets them stand: 25% there.
+- **Old companies** ([old_firms_method.md](old_firms_method.md)) give their whole country their bonus from the first day, such as 45% more software in America from
+  Google, Microsoft and Amazon together. The plan counts these on output and throughput, so it opens with fewer buildings there. What they change in
+  inputs (IKEA's wood) or only in companies' own buildings (Infosys) is left out: both are small.
 - **Industry that buys services.** Twelve industries can pay a town center for accountants, haulers and agencies and make a little more for it (the
   main mod's Business Services). `contracts` gives them out state by state. `data/service_prices.csv` has what services sold at on July 1 of the
   thirty-third test game, when nobody had such a contract, and from that comes how much each town center makes beyond what its people buy.
@@ -64,7 +109,7 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **Small workplaces.** The game hires badly for a building type that has few jobs in a state, whatever it pays: in June of the eighteenth test game
   China's stood at 66% staff under 1,000 jobs, 80% under 10,000 and 97% above. So the types that are few in a state don't start on
   their most automated method: railways (`NEWEST_TRAIN`), reactors, wind farms and data networks, and builders (`TOWER_CRANES`).
-- **Grains.** `data/crops.csv` holds the rice, wheat and maize harvests of China and India, and each crop keeps at least 0.6 of its real part of the
+- **Grains.** `data/crops.csv` holds the rice, wheat and maize harvests of China, India and the United States, and each crop keeps at least 0.6 of its real part of the
   grain farms (`GRAIN_SHARE`). Without that the plan changed between all rice and mostly wheat with every small edit.
 - **The opening day.** While the game works out January 1 no power plant has run, so it takes every method that requires electricity or
   digital access out of use: in the tenth test game world GDP read 11,603M on January 1 and 21,424M a day later, and the first prices and trade
@@ -73,6 +118,8 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **Methods that need electricity** come on by script as the campaign opens and again on January 2 to 5, 9 and 16 (`te_modern_start_power_on`), since no plant has run as the
   campaign opens. A building switched to a method it already has runs it twice, and makes, uses and employs double: 2,796 did in the
   seventh test game, nearly every town center among them. So every switch asks first (`te_modern_start_switch_on_here`).
+  A method comes on for a whole country at once only where every state with that building has it. Until January 2027 it was enough that no state had
+  another method that needs power, so states on a method without power were switched as well: 7,684 levels in 50 countries.
 - **What a level makes** counts technology and trade unions as well as size (`extra`). Power plants make half as much again as their
   method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
   from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
@@ -84,7 +131,15 @@ countries, since the Congo is too poor in the plan to run more mines.
   China, India and Indonesia were set again after the thirty-third (0.92 and 0.92, 0.90 and 0.88, 0.92 and 0.91). Their plans stop at this limit
   and not for want of workers, and it had been set while the plan counted too few of their town centers. Once it counted them all, their factories
   and farms had to make room, and China's made 11% less. America's row stays: its share is above its income's, but fewer buildings
-  would leave its people without work.
+  would leave its people without work. 62 rows are of the thirty-sixth and thirty-seventh test games, where a country stood on the same side of
+  the plan in February and July of both, by 7% or more: Japan (0.90), Brazil (0.90), Mexico (0.88), Russia (0.92), Taiwan (1.25) and Egypt (1.19) among them.
+- **Rich countries without jobs.** The thirty-seventh test game opened with 43% of Japan's people on subsistence farms, 36% of Canada's and 35% of South Korea's, where
+  America and Germany had 12%. Their buildings earn much for each worker, and the plan stops at a country's income, not at its workers. Three causes are gone:
+  Canada had three tenths of the world's nickel mines, with a fortieth of its real output (a mine of tech metals now has the limit of other mines, `AT_MOST`); fifteen
+  plans went without nearly all their electricity, which the files then added on top, so the games found those countries too rich and `measured` cut the rest (`DARK`); and
+  `measured` no longer takes more than 15% from a rich country (`LEAST_RICH`), at the price of some output above its share. Canada's row was set anew by the estimate, since
+  the old one was measured on plans without its electricity. By `estimate_economy.py` 72% of Canada's workers have a job (66% before) and 60% of Japan's (55%), and Canada makes
+  a tenth more. South Korea has 61% (64% before): chips and the industries around them are its income, and nothing here changes that. Not seen in a game yet.
 - **Metals for chips.** That game opened with 2% less tech metals made than used. By September the AI had opened 76 rare earth mines in California beside
   the 22 there, and those were nearly half of what America's industry had gained since February. The plan counted mines for what the world used in its first pass, before trade,
   and the finished plan used more. It now counts mines a second time for what the finished plan uses, and asks for more of these metals (`SCARCE`), so that
@@ -95,9 +150,18 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **Jobs in every state.** Until then a country's jobs stood where its plan's first choices fell: 37% of Nebraska's workers and 56% of Quebec's had none, and California's
   none to spare. Factories and services now go where the most hands are still free, counting the farms, the mines and the town centers that come with every building
   (`spare_hands`, `settle`). The average part of a country's workers without a job stays the same; the spread between states falls from 11 points to 5 in America, 17 to 3
-  in Canada and 24 to 15 in France. The thirty-fifth test game opened as planned, state by state.
+  in Canada and 24 to 15 in France.
 - **Highways and railways** do the same work at nearly the same cost, so a plan took all of one or none. Every country now opens with at least half of the highways its
   technology allows (`HIGHWAYS`), if a fiftieth of its workers can staff them. The few small markets that then have no plan go without.
+  State by state, highways then go until the state buys at least four fifths of their transportation (`TRAFFIC`), which can't leave it, as long as there is
+  infrastructure to spare. Every country's economic law subsidizes highways, so those without buyers drained the treasury from the first day: in the long test
+  game 284 of 2,192 levels, in 63 countries, sold theirs for nothing and took half of all highway subsidies.
+- **Airports** in countries with incomes under 10,000 are a part of what technology allows, in proportion (`FLIES`). None pays for itself: in the long test game all 543 levels
+  bought more than they sold, and North Korea's 12 cost a tenth of what it spent.
+- **Small countries** get whole factories. A plan of Barbados's size has a third of a factory of nearly every kind, and rounding left it without three fifths of its
+  output. Where rounding would take more than a tenth (`ROUNDED`), `whole_works` opens one each of the kinds the plan has most of, as far as workers go, and a trade center or two to
+  sell what they make. Nauru and Tuvalu, too small for a trade center, stay as they were.
+- **North Korea** sells no coal, iron or lead (`BUYERS`), as the United Nations has banned it since 2017: its 19 coal mines sold for a fiftieth of their cost.
   Two games on one economy have differed by up to 4 points for the large countries and 11 for France, Italy and Taiwan, so one game's dip says
   little. Small countries that made under a tenth of their share are left out: more buildings would find no workers. Rich countries
   are also planned for people who buy 30% more than incomes suggest (`WANTING`) and spend three quarters of what is earned (`SPENT`), since
@@ -108,6 +172,10 @@ countries, since the Congo is too poor in the plan to run more mines.
   238,000, and art cost 1.18 of its base price. America gained most, and ended at 1.13 of its share after 0.99. So the plan now makes more
   software and fertilizer (`SCARCE`) and has more builders (`BUILDERS`) and academies (`ACADEMIES`). The software crowded out half of China's
   mills at first, so big countries keep more of them (`MILLS`).
+- **Builders again.** In the thirty-seventh test game the world opened with enough builders for December's work, in the wrong places. Where sites asked for more
+  than a country's own builders made, the AI added 35 to 41% by December, and elsewhere 7 to 15%. So each country now has at least 65% of what its sites
+  are expected to ask for (`LEAST_BUILDERS`, `new_building`), and the world no more than before (`BUILDERS`). Art academies and software also grew by
+  a third and a sixth, and have a little more from the start (`ACADEMIES`, `ART`, `SCARCE`).
 - **Services** opened at 0.49 of their base price in the twentieth and twenty-first test games and stood at 0.71 and 0.74 in December, with no more of them made. The
   game counts output about half at what it sells for, by a fit over 60 countries' output that is good to a sixth, so by that reckoning this alone
   is some fifth of the growth from February to December. The plan now follows how the game sets the number of town centers (above).

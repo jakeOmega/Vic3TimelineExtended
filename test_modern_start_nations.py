@@ -45,6 +45,35 @@ class ModernStartNations(unittest.TestCase):
         for tag, row in self.nations.items():
             self.assertLessEqual({key for key in row["sources"].split(";") if key}, self.sources, tag)
 
+    def test_laws_follow_the_facts(self):
+        """One rule for every country with a row in law_facts.csv, and its profile's law for one without."""
+        script = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/countries").glob("te_modern_start_*.txt"))
+        laws = {tag: set(re.findall(r"activate_law = law_type:law_(\w+)", block))
+                for tag, block in re.findall(r"^\tc:(\w+) \?= {\n(.*?)^\t}", script, re.S | re.M)}
+        facts = {r["tag"]: r for r in csv.DictReader((DATA / "law_facts.csv").read_text(encoding="utf-8").splitlines())}
+        self.assertGreater(len(facts), 185)
+        for tag, fact in facts.items():
+            held, named = laws[tag], set(self.nations[tag]["laws"].split(";"))
+            with self.subTest(tag):
+                if fact["leaving_age"] and "restricted_child_labor" not in named:
+                    late = int(fact["leaving_age"]) >= 15
+                    self.assertIn("compulsory_secondary_education" if late else "compulsory_primary_school", held)
+                self.assertNotIn("freedom_of_contract" if fact["competition"] == "yes" else "trust_busting", held)
+                top = float(fact["top_tax"])
+                self.assertIn("graduated_taxation" if top >= 35 else "proportional_taxation" if top else "consumption_based_taxation", held)
+                if "collectivized_agriculture" not in held:
+                    large = fact["large_farms"] == "yes" or fact["large_farms"] != "no" and float(fact["large_farms"]) >= 50
+                    self.assertEqual(large, "commercialized_agriculture" in held)
+                    self.assertNotIn("tenant_farmers", held)
+                ministries = fact["ministries"].split(";")
+                self.assertEqual("culture" in ministries, "ministry_of_culture" in held)
+                self.assertEqual("labor" in ministries, "no_ministry_of_labor" not in held)
+        examples = {"FRA": "compulsory_secondary_education", "BHT": "trust_busting", "BRZ": "ministry_of_science",
+                    "GHA": "freedom_of_contract", "ISR": "ministry_of_religion", "CHI": "dirigisme"}
+        for tag, law in examples.items():
+            self.assertIn(law, laws[tag], tag)
+        self.assertNotIn("ministry_of_religion", laws["GHA"])      # a secular state
+
     def test_state_religions(self):
         """Every country names one, save where state atheism does. The third test game had Saudi Arabia Shiite and Kenya animist."""
         script = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/countries").glob("te_modern_start_*.txt"))

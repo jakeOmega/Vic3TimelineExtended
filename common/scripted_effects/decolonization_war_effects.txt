@@ -1015,6 +1015,7 @@ decol_iw_aftermath_bloody = {
 	save_scope_as = decolonized_new_country
 	decol_mark_former_colony = { OVERLORD = scope:decolonizing_parent }
 	te_nct_begin = yes # Trade Centers for its new market (te_new_trade_effects.txt)
+	te_nz_independent = yes # Foreign property is in question (te_nz_effects.txt)
 	add_modifier = {
 		name = bloody_decolonization_legacy_modifier
 		days = long_modifier_time

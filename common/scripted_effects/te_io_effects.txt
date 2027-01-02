@@ -18,7 +18,7 @@
 #   te_io_np, te_io_nb, te_io_nl   its pattern (1 to 4), body (1 to 13) and place (1 the founder,
 #              2 its capital, 3 its continent, 4 its culture, 5 the world), with te_io_ns and
 #              te_io_nu the capital and the culture it had (te_io_name_parts)
-#   te_io_em   its emblem, 1 to 16
+#   te_io_em   its emblem (te_io_emblem_effects.txt)
 #   te_io_d    the charter's level of older saves, 1 to 3; a start may still set it (te_io_charter_end)
 #   te_io_m    list: the members, the one record of who sits where
 #   te_io_n, te_io_sh   members, share of world GDP; te_io_sn, the subjects that came in with a
@@ -236,6 +236,7 @@ te_io_month = {
 # One organization's month. Scope: organization, saved as te_io_o.
 te_io_org_month = {
 	te_io_rules_fill = yes
+	te_io_em_renew = yes
 	if = {
 		limit = { var:te_io_nm = 1000 }
 		te_io_name_capital = yes
@@ -262,7 +263,11 @@ te_io_org_month = {
 	}
 	te_io_joint_month = yes
 	te_io_turned_month = yes
-	te_io_dues_month = yes
+	if = {
+		limit = { te_io_is_fund = yes }
+		te_io_rf_month = yes
+	}
+	else = { te_io_dues_month = yes }
 	te_io_chair_month = yes
 	if = {
 		limit = { te_io_does = { K = 1 } }
@@ -278,6 +283,10 @@ te_io_org_month = {
 			any_in_list = { variable = te_io_q is_country_alive = yes }
 		}
 		te_io_put_to_vote = yes
+	}
+	else_if = {
+		limit = { te_io_rf_waits = yes }
+		te_io_rf_put_next = yes
 	}
 	else_if = {
 		limit = { var:te_io_mc > 0 }
@@ -573,6 +582,7 @@ te_io_charter_end = {
 # These rules came later than the rest.
 te_io_rules_late = {
 	te_io_charter_end = yes
+	te_io_rf_rules = yes
 	te_io_rule_fill = { N = 11 D = 1 }
 	te_io_rule_fill = { N = 12 D = 1 }
 	te_io_rule_fill = { N = 13 D = 1 }
@@ -595,6 +605,7 @@ te_io_rules_late = {
 	}
 }
 te_io_rules_usual = {
+	te_io_rf_rules = yes
 	te_io_rule_fill = { N = 1 D = 2 }
 	te_io_rule_fill = { N = 2 D = 2 }
 	te_io_rule_fill = { N = 3 D = 1 }
@@ -644,6 +655,7 @@ te_io_rules_picked = {
 		}
 		set_variable = { name = te_io_u_10 value = 1 }
 	}
+	te_io_rf_rules = yes
 }
 # Rule scope:te_io_rn becomes scope:te_io_rc, as te_io_$P$_ and its number: u on an
 # organization, p for a founder's pick.
@@ -769,6 +781,7 @@ te_io_draft = {
 			te_io_rc_draft = yes
 			te_io_jp_draft = yes
 			te_io_sa_draft = yes
+			te_io_rf_draft = yes
 			if = {
 				limit = { var:te_io_b = 1 }
 				te_io_picked = { P = te_io_pr_1 O = te_io_rg_1 }
@@ -815,7 +828,10 @@ te_io_draft = {
 			}
 			else_if = {
 				# Not one that a start date draws up for itself.
-				limit = { te_past_start_date = yes }
+				limit = {
+					te_past_start_date = yes
+					te_io_is_fund = no
+				}
 				te_io_set_ai = yes
 			}
 			te_io_weigh = yes
@@ -1006,6 +1022,7 @@ te_io_name_pick = {
 			OR = {
 				te_io_is_intel = yes
 				te_io_is_agency = yes
+				te_io_is_fund = yes
 			}
 		}
 		te_io_si_name = yes
@@ -1050,10 +1067,17 @@ te_io_name_pick = {
 	else_if = {
 		limit = { te_io_is_league = yes }
 		set_variable = { name = te_io_nm value = var:te_io_lg }
-		# 605 is the Holy Alliance's.
+		# 605 is the Holy Alliance's, and 610 the name for where another is taken.
 		if = {
-			limit = { var:te_io_lg = 5 }
-			set_variable = { name = te_io_nm value = 6 }
+			limit = {
+				var:te_io_lg >= 5
+				var:te_io_lg <= 8
+			}
+			change_variable = { name = te_io_nm add = 1 }
+		}
+		else_if = {
+			limit = { var:te_io_lg >= 9 }
+			change_variable = { name = te_io_nm add = 2 }
 		}
 	}
 	else_if = {
@@ -1128,7 +1152,7 @@ te_io_name_check = {
 # player's picks replace them (te_io_name_picked). Scope: organization, a draft.
 te_io_name_parts = {
 	set_variable = { name = te_io_np value = 1 }
-	set_variable = { name = te_io_em value = var:te_io_k }
+	te_io_em_first = yes
 	set_variable = { name = te_io_nb value = 1 }
 	if = {
 		limit = { var:te_io_k = 1 }
@@ -1141,29 +1165,18 @@ te_io_name_parts = {
 	else_if = {
 		limit = { var:te_io_k = 4 }
 		set_variable = { name = te_io_nb value = 2 }
-		set_variable = { name = te_io_em value = 16 }
-	}
-	else_if = {
-		limit = { te_io_is_league = yes }
-		te_io_lg_emblem = yes
-	}
-	else_if = {
-		limit = { te_io_is_relief = yes }
-		set_variable = { name = te_io_em value = 18 }
-	}
-	else_if = {
-		limit = { te_io_is_joint = yes }
-		set_variable = { name = te_io_em value = 19 }
 	}
 	else_if = {
 		limit = { te_io_is_intel = yes }
 		set_variable = { name = te_io_nb value = 5 }
-		set_variable = { name = te_io_em value = 20 }
 	}
 	else_if = {
 		limit = { te_io_is_agency = yes }
 		set_variable = { name = te_io_nb value = 2 }
-		set_variable = { name = te_io_em value = 21 }
+	}
+	else_if = {
+		limit = { te_io_is_fund = yes }
+		set_variable = { name = te_io_nb value = 6 }
 	}
 	set_variable = { name = te_io_nl value = 1 }
 	if = {
@@ -1244,19 +1257,6 @@ te_io_name_build = {
 			set_variable = { name = te_io_nl value = 2 }
 		}
 	}
-	random_list = {
-		60 = { }
-		4 = { set_variable = { name = te_io_em value = 4 } }
-		4 = { set_variable = { name = te_io_em value = 5 } }
-		4 = { set_variable = { name = te_io_em value = 6 } }
-		4 = { set_variable = { name = te_io_em value = 8 } }
-		4 = { set_variable = { name = te_io_em value = 9 } }
-		4 = { set_variable = { name = te_io_em value = 10 } }
-		4 = { set_variable = { name = te_io_em value = 11 } }
-		4 = { set_variable = { name = te_io_em value = 13 } }
-		4 = { set_variable = { name = te_io_em value = 14 } }
-		4 = { set_variable = { name = te_io_em value = 16 } }
-	}
 }
 # The player's picks on the founding page, over what fits by itself.
 # Scope: organization, a draft, with scope:te_io_fo.
@@ -1294,6 +1294,7 @@ te_io_name_picked = {
 	if = {
 		limit = {
 			scope:te_io_fo = { has_variable = te_io_qe }
+			te_io_em_offered = yes
 		}
 		set_variable = { name = te_io_em value = scope:te_io_fo.var:te_io_qe }
 	}
@@ -1446,6 +1447,7 @@ te_io_join = {
 			te_io_seat_mark = yes
 		}
 		te_io_sa_enter = yes
+		te_io_rf_enter = yes
 	}
 }
 # Has the country looked at each month (te_io_month), and keeps it from a second
@@ -1518,6 +1520,7 @@ te_io_part_goodwill = {
 te_io_seat_empty = {
 	te_io_joint_leave = yes
 	te_io_sa_exit = yes
+	te_io_rf_exit = yes
 	# Its subjects go with it, where they came in with it.
 	if = {
 		limit = { scope:te_io_o.var:te_io_u_9 = 4 }
@@ -1559,6 +1562,7 @@ te_io_dissolve = {
 		te_io_joint_end = yes
 		te_io_jp_drop = yes
 		te_io_sa_drop = yes
+		te_io_rf_drop = yes
 	}
 	every_country = {
 		limit = {
@@ -1646,6 +1650,7 @@ te_io_refresh = {
 	te_io_rc_zero = yes
 	te_io_jp_zero = yes
 	te_io_sa_zero = yes
+	te_io_rf_zero = yes
 	te_io_forget = { N = def }
 	te_io_forget = { N = trd }
 	te_io_forget = { N = con }
@@ -1691,6 +1696,7 @@ te_io_refresh = {
 						te_io_jp_seat = yes
 						te_io_si_seat = yes
 						te_io_sa_seat = yes
+						te_io_rf_seat = yes
 					}
 				}
 				else_if = {
@@ -1751,6 +1757,7 @@ te_io_refresh = {
 	te_io_jp_put = yes
 	te_io_si_put = yes
 	te_io_sa_put = yes
+	te_io_rf_put_on = yes
 	if = {
 		limit = {
 			var:te_io_v_seat <= 0
@@ -2426,6 +2433,10 @@ te_io_motion_close = {
 					limit = { te_io_is_joint = yes }
 					te_io_jp_adopt = yes
 				}
+				else_if = {
+					limit = { te_io_is_fund = yes }
+					te_io_rf_adopt = yes
+				}
 				else = { te_io_sa_adopt = yes }
 			}
 		}
@@ -2445,6 +2456,13 @@ te_io_motion_close = {
 			if = {
 				limit = { var:te_io_mt = 1 }  # REVIEWED 2026-12-25 (tooltip_walk_new): set when it is made
 				te_io_tell_vote_applicant = { HOW = failed }
+			}
+			if = {
+				limit = {
+					var:te_io_mt = 11  # REVIEWED 2027-01-01 (tooltip_walk_new): set when it is made
+					te_io_is_fund = yes
+				}
+				te_io_rf_refuse = yes
 			}
 			# The AI doesn't move to expel it again soon (te_io_spared_lately).
 			if = {
@@ -2868,12 +2886,16 @@ te_io_act_start = {
 			limit = { is_player = yes }
 			te_io_tell = { MSG = te_io_msg_against }
 		}
+		debug_log = "TE_ORGANIZATIONS act_begun against=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 te_io_act_end = {
 	if = {
 		limit = { has_variable = te_io_ad }
-		var:te_io_ad ?= { trigger_event = { id = te_io_events.4 days = 1 } }
+		var:te_io_ad ?= {
+			trigger_event = { id = te_io_events.4 days = 1 }
+			debug_log = "TE_ORGANIZATIONS act_over against=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
 		remove_variable = te_io_ad
 	}
 	set_variable = { name = te_io_am value = 0 }
@@ -3493,6 +3515,10 @@ te_io_ai_found = {
 			trigger = { te_io_sa_ai_would = yes }
 			set_variable = { name = te_io_pk value = 10 }
 		}
+		30 = {
+			trigger = { te_io_rf_ai_would = yes }
+			set_variable = { name = te_io_pk value = 11 }
+		}
 	}
 	random_list = {
 		45 = { set_variable = { name = te_io_pb value = 1 } }
@@ -3547,6 +3573,7 @@ te_io_ai_found = {
 					var:te_io_pk = 8
 					var:te_io_pk = 9
 					var:te_io_pk = 10
+					var:te_io_pk = 11
 				}
 				has_technology_researched = multilateral_alliances
 				te_io_free_for = { K = 3 }
@@ -4031,6 +4058,7 @@ te_io_repair_after_civil_war = {
 				te_io_standard_heir = { S = 4 }
 				te_io_standard_heir = { S = 5 }
 				te_io_heir = { L = te_io_fm }
+				te_io_heir = { L = te_io_rf_dl }
 				te_io_heir = { L = te_io_l }
 				te_io_heir = { L = te_io_q }
 				te_io_heir = { L = te_io_tq }
@@ -4126,6 +4154,7 @@ te_io_teardown = {
 				list = te_io_gone
 				save_scope_as = te_io_o
 				te_io_fund_return = yes
+				te_io_rf_drop = yes
 				te_io_joint_end = yes
 				te_io_list_empty = { L = te_io_hl }
 				te_io_list_empty = { L = te_io_se }
@@ -4141,6 +4170,7 @@ te_io_teardown = {
 	te_io_jp_teardown = yes
 	te_io_si_teardown = yes
 	te_io_sa_teardown = yes
+	te_io_rf_teardown = yes
 	te_io_dues_bill = yes
 	every_country = {
 		limit = { has_variable = te_io_v_seat }
@@ -4451,6 +4481,7 @@ te_io_show = {
 			}
 			te_io_embargoes = yes
 			te_io_dues_show = yes
+			te_io_rf_show = yes
 			# The vote on the page is the one we ask others about.
 			if = {
 				limit = {
@@ -4806,6 +4837,7 @@ te_io_row = {
 				te_io_why = { N = joint V = te_io_why_joint }
 				te_io_why = { N = intel V = te_io_why_intel }
 				te_io_why = { N = agency V = te_io_why_agency }
+				te_io_why = { N = fund V = te_io_why_fund }
 				te_io_why = { N = other V = te_io_why_other }
 				te_io_why = { N = clash V = te_io_why_clash }
 				te_io_why = { N = influence V = te_io_why_influence }

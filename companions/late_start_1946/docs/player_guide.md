@@ -250,10 +250,12 @@ SFIO, the Popular Republican Movement and others. Interest groups stay in the
 party they belonged to until January 1, 1956, and choose for themselves
 afterward. A party governs whole: to bring in one of its interest groups, you
 take them all. Some groups belong to no party, such as the armed forces in most
-countries. In a one-party state, such as the Soviet Union, China or the Dominican
-Republic, only the ruler's party is legal. Groups outside it have none until they join it,
+countries.
+
+In a one-party state, such as the Soviet Union, China or the Dominican Republic, only the ruler's party is legal. Groups outside it have none until they join it,
 and then they govern too. Turkey is the exception: it had begun to allow other parties,
-so they stand beside the ruling one.
+so they stand beside the ruling one. Turkey in February 1946 and China in December 1946
+choose whether to open up: Universal Suffrage and a date for the vote, or one party.
 
 The older leaders of 1946 don't die of old age before they did in fact, whoever plays
 their country. Adenauer, for example, can govern into the 1960s. Wars, coups and events
@@ -546,6 +548,23 @@ has a reason to: relations below -20 with the United States or South Korea, a ri
 with either, relations of 50 or more with North Korea or Moscow while those with the
 United States are below 50, or a defensive pact or a power bloc with Moscow.
 
+A Communist China that has fallen out with Moscow is asked at that time too, with other
+answers. It has fallen out if its relations with Moscow are below -20 or the two are rivals, and it
+is outside Moscow's bloc and has no defensive pact with it. It can fight for the north, stay out, or offer
+the north guns if it breaks with Moscow. It can even fight for the south, unless its relations
+with the United States or South Korea are below -20, it is a rival of either, or a pact or
+a truce ties it to the north.
+
+The Nationalists on Formosa, if the Communists have won China, can offer three divisions days after the war
+begins. The United States answers if it is fighting, and otherwise South Korea does. The AI usually says no,
+since their coming makes the Communists likelier to join the north. They can keep every man on the island
+instead, or raid the mainland's coast, which makes that less likely. With the same quarrels or friends that let
+China help the north, they can blame the Americans and take Moscow's money.
+
+Four months in, the Americans ask Japan for minesweepers. Japan can send them in secret, send them
+openly, or refuse. A Japan that is free of the occupation can also fight for the south, if its relations
+with the United States are at least 20, or close its ports to the war, if it has one of those
+quarrels or friends. Without them the American army attacks 5% worse and its goods cost 10% more for two years.
 After six months you can Offer an Armistice, once every 200 days. Each side
 then keeps the land it holds, with a truce of five years. Whoever wins outright
 takes in the other half and becomes Korea. If you play the losing half, you carry on
@@ -697,6 +716,17 @@ Americans have done before you decide to go on.
 
 ### After 1955
 
+**Poland, 1956.** Five days before Hungary's turn, and on the same terms, Poland wants to choose its own government and send the Soviet officers in
+its army home. Moscow answers the next day:
+
+| Moscow's answer | What follows |
+|---|---|
+| Turn the tanks around | Poland stays in the bloc under its own government, and the bloc loses 3 cohesion. Hungary may still rise |
+| The same, and cancel its debts | The bloc loses 1 cohesion, and Moscow pays 3% of Poland's GDP |
+| Tanks | Poland becomes a one-party state with 20 less legitimacy for five years, and nobody rises in Hungary for a year. Moscow pays 12 infamy and much influence |
+| Let Poland go | Only if Poland asked to leave. It is neutral for ten years, and the bloc loses 15 cohesion. Hungary is likelier to follow |
+
+As Poland, ask for your own government and the AI gives way about six times in seven. Ask to leave the bloc, and it sends its tanks about four times in five.
 **Hungary, 1956.** If the Soviet Union's leaders hear the truth about Stalin in February, Hungary rises in October, whoever
 governs it, as long as it is in the Eastern Bloc and at peace. If they don't, it may still rise by the end of 1959. Hungary
 then chooses between leaving the bloc and a government of its own inside it, and Moscow answers within days:
@@ -728,9 +758,13 @@ a defensive pact. In October the United States finds them:
 | America's answer | What follows |
 |---|---|
 | A quarantine | Moscow answers in six days. It usually takes the rockets home, and may run the line or keep them there |
-| Turkey's rockets for Cuba's, in private | Only if Turkey is in your bloc. Moscow usually agrees, and Turkey hears of it |
+| Turkey's rockets for Cuba's, in private | Only if Turkey is in your bloc. Moscow usually agrees, and Turkey hears of it at once |
 | An ultimatum | A nuclear crisis, as in the main guide |
 | Live with it | The rockets stay. You have 8% less prestige until they leave, for ten years at most |
+If Moscow takes its rockets home and Turkey is in the American bloc, the American ones leave Turkey in January 1963. Turkey can take aircraft and
+aid for them, or ask for more, which the United States usually sends. It can also tell the newspapers, which costs the United States 5% of its
+prestige and influence for three years. Unless its relations with Moscow are below -50 or the two are rivals, it can take Soviet aid
+and stay in the bloc. If its relations with the United States are below 20, it can leave.
 
 ### The Two Protectorates
 
@@ -814,6 +848,7 @@ a recovery program, an airlift, a NATO and a West Germany.
 | Spring 1949 | The Last Regiment | Leaving South Korea, with or without a pact |
 | After the Soviet bomb | Dust over the Pacific | A bigger bomb, a bigger army, or inspections |
 | If the north attacks | War in Korea | Fight, send arms, or stay out |
+| If the north attacks and the Communists have won China | An Offer From Formosa | Turn the Nationalists' divisions down, bring them to Korea, or arm Formosa instead. South Korea answers if you aren't in the war |
 | April 1951 | There Is No Substitute for Victory | Whether to dismiss MacArthur, if you and China are fighting in Korea |
 | Summer 1951 | Three for the Pacific | A treaty with Australia and New Zealand, one with the Philippines too, or a statement, if Australia asks |
 | August 1951 | A Treaty with Japan | Peace with bases, a neutral Japan, two more years, or no treaty |
@@ -831,6 +866,7 @@ a recovery program, an airlift, a NATO and a West Germany.
 | March 1958, if Batista is fighting rebels | Rifles for Havana | Stop the arms, send them, or ask Batista to leave |
 | April 1961, if Cuba has turned to Moscow | The Brigade at Puerto Cabezas | Land the exiles, land the marines too, or send them home |
 | October 1962, if there are rockets on Cuba | Two Photographs of a Field | A quarantine, a private offer over Turkey, an ultimatum, or live with it |
+| January 1963, if Turkey wants more for the rockets you traded | Something They Can See | Fighters and aid, nuclear weapons by treaty, or nothing |
 
 Questions at home come up beside these. These are the ones with the longest reach.
 
@@ -889,6 +925,7 @@ are few and your towns still damaged.
 | April 1955, and every two years while you stay | A Chancellor in Moscow | Whether to leave Austria, and at what price |
 | May 1955 | The Treaty in Warsaw | How to answer West Germany's sovereignty |
 | February 1956, if Stalin is dead | The Closed Session | Read out what Stalin did, say half of it, or burn the files |
+| October 1956, if Poland wants its own way | The Road to Warsaw | Turn the tanks around, cancel its debts too, take Warsaw, or let it leave if it asked to |
 | November 1956, if Hungary rose | The Hungarian Question | Send the army, let Hungary go, or let it vote if it stays in your bloc |
 | November 1956 | A Letter to London | Whether to threaten Britain with rockets over Egypt |
 | November 1958 | Six Months for Berlin | An ultimatum, letters to Bonn, or goods for East Germany |
@@ -972,6 +1009,8 @@ Meanwhile the empire asks its questions one after another.
 | May 1949 | An Assembly at Strasbourg | Whether to found the Council of Europe, or leave it to the others and stay with the Commonwealth |
 | November 1949 | Half a Vote from Haiti | One free Libya, a divided one, or none |
 | December 1949 | A Letter from Ottawa | Independence for Canada, if it asks: now, in two years, or never |
+| When Communists hold the coast around Hong Kong, late 1949 at the real pace | The Other Bank of the River | Recognize them and stay, send every battalion, offer it back, or a dominion |
+| If China demands it | The Note About Hong Kong | Keep it, which gives China a claim, or give it up |
 | April 1950 | General Briggs's Plan | Guarded villages or more patrols in Malaya |
 | May 1950 | The French Plan | Whether to join the coal and steel pool |
 | If the Americans fight in Korea | A Brigade for Korea | Soldiers, a hospital, or nothing |
@@ -1137,6 +1176,9 @@ Czechoslovakia and Hungary also decide the fate of the Germans who still live th
 | Turkey, Greece | February 1953 | A Communist at the Table, Old Neighbors | Whether to sign it |
 | Yugoslavia, then Greece and Turkey | Summer 1954 | From Friends to Allies, The Treaty of Bled | Whether to turn it into a defensive pact |
 | Yugoslavia | May 1955 | Visitors from Moscow | Whether to let the treaty sleep, if you signed it |
+| Poland | October 1956, if you are in the Eastern Bloc | An Uninvited Plane | Choose your own government, ask Moscow first, or leave the bloc |
+| Poland | Within two weeks of Moscow's answer | What October Was For, or Warsaw Is Quiet | What to do with your freedom, or how to rule after the tanks |
+| Poland | November 1956, if Moscow's army put Hungary down | Blood for Budapest | Abstain at the United Nations, vote with Moscow, or condemn it |
 | Hungary | October 1956, if you are in the Eastern Bloc | Sixteen Points | A new government, a call for Soviet tanks, or nothing |
 | Hungary | November 1956 | A Small Neutral Country | Leave the bloc, stay in it with a government of your own, or send the councils home |
 | Hungary | Two weeks after Moscow's answer | Whoever Isn't Against Us, or The Last Train East | How to rule after the tanks, or what to do with your freedom |
@@ -1153,10 +1195,12 @@ Egypt. The war of 1948 and the canal have [journal entries](#the-war-for-palesti
 | Country | When | Event | What you decide |
 |---|---|---|---|
 | Transjordan | May 1946 | A Crown in Amman | What sort of king the emir will be |
+| Turkey | February 1946 | A Second Party in Ankara | Let other parties stand with a free vote in 1950, in five months, or never |
 | Turkey | August 1946 | A Note from Moscow | Refuse Soviet bases, accept them, or offer talks |
 | Iran | December 1946 | The Road to Tabriz | Retake the northwest, or let it govern itself |
 | Iran | October 1947 | Fifty-One Shares in a Hundred | Whether the Soviet Union gets the northern oil it was promised for leaving |
 | Turkey | Spring 1947 | Money for the Straits | Whether to take an American grant |
+| Turkey | January 1963, if your American rockets were traded for Cuba's | Fifteen Rockets at Izmir | Take aircraft and aid, ask for more, tell the newspapers, write to Moscow, or leave the bloc |
 | Egypt | May 1948 | The Mandate Ends | Invade Israel, send volunteers, or stay out |
 | Syria, Lebanon, Iraq, Saudi Arabia | May 1948 | The Border Tonight | Whether to join Egypt's war |
 | Transjordan | May 1948 | The King and the Legion | Hold the hills, go to the sea, or stay out |
@@ -1236,15 +1280,23 @@ China's story is in [its own section](#china-the-truce-and-the-war), and Korea's
 | China | May 1946 | North of Siping | How far to push into the Northeast |
 | Communist China | May 1946 | Settling Accounts | Whether to divide the land now |
 | China | June 1946 | The Term Runs Out | War, another year, a line, or one government |
+| China | December 1946 | The End of Tutelage | Adopt the constitution and vote 13 months later, or keep one-party rule. While the truce holds, a third answer takes in the Communists' clauses and eases the strain |
 | China and Communist China | During their war | What Can Still Be Held, or At the River | Whether to offer or accept a line |
 | North Korea | August 1946 | What the Japanese Left | Nothing: Moscow gives you Command Economy, unless you have left it |
 | South Korea | February 1949 | Whose Rice Fields | Land reform |
 | North Korea | April, 1950 to 1953 | South of the Parallel, then Four in the Morning | Whether to attack |
 | Communist China | When the Americans fight in Korea | Across the Yalu | Volunteers for the north, guns, or nothing |
+| Communist China, fallen out with Moscow | Three months into the war in Korea | Another Party's War | Fight for the north, stay out, offer it guns if it leaves Moscow, or fight for the south |
+| North Korea | If that China offers guns | Guns From the Other Neighbor | Whether to leave Moscow's camp for them |
 | China, if it isn't Communist | Three months into the war in Korea | The Far Bank of the Yalu | Fight for the south, stay out, ask for an armistice, or help the north |
+| The Nationalists, if they have only Formosa left | When the war in Korea begins | Three Divisions on the Dock | Offer troops, keep them, raid the coast, or turn to Moscow |
+| A Communist China | When it holds the coast around Hong Kong | The Lights Across the River | Leave Hong Kong alone, close the border, or demand it back |
+| A Communist China | If Britain offers Hong Kong | London's Offer | Take it, or leave it British for now |
 | Japan | February 1946 | The Garden of the Foreign Minister | Take the American constitution, bargain, or refuse |
 | Japan | March 1949 | The Banker from Detroit | A harsh budget, if the Americans chose to rebuild |
 | Japan | July 1950 | Seventy-Five Thousand Policemen | A police reserve, an army or neither, in a tense world |
+| Japan | Four months into the war in Korea, if the Americans fight | Mines off Wonsan | Send minesweepers in secret or openly, refuse, or, once the occupation is over, fight or close your ports |
+| Japan | Nine days later, if you sent them in secret | The MS-14 | Hide the loss, admit it, or call the boats home |
 | Japan | Autumn 1951 | Two Treaties | Sign, sign without the bases, or wait |
 
 Beginning to merge the armies is the surest way to a long truce. Strain then rises

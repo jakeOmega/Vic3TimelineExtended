@@ -1,0 +1,18 @@
+﻿# Scope: Ukraine. How many of the start's treaties still send it money, at 25 influence each
+te_modern_start_aid_standing = {
+	value = 0
+	every_scope_treaty = {
+		limit = { te_modern_start_is_opening_aid = yes }
+		add = 1
+	}
+	max = 15
+}
+
+# Scope: country. Would its government open the country or close it? The main mod's own question about a common currency: what the groups in
+# government think of Free Trade and Multiculturalism, by clout, from 2 to -2
+te_modern_start_government_openness = {
+	value = te_mon_union_government_leaning
+	divide = te_mon_union_government_clout
+}
+# How many months a government must have wanted its own money to get it
+te_modern_start_own_money_wait = 12

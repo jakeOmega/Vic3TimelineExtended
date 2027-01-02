@@ -1,0 +1,322 @@
+﻿namespace = te_ls_hongkong
+
+# Hong Kong once the Communists govern China: Britain is asked (.1), China answers (.2 or .3), and Britain may have to (.4).
+# common/scripted_effects/te_ls_hongkong.txt, docs/china_method.md
+
+# Britain, as the Communist armies reach the river: October 1949
+te_ls_hongkong.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_hongkong.1.t
+	desc = te_ls_hongkong.1.d
+	flavor = te_ls_hongkong.1.f
+
+	event_image = { texture = "gfx/event_pictures/immigration_checkpoint.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if the city or the China over the river changed in the days between
+		c:GBR ?= this
+		te_ls_hk_question_stands = yes
+		te_ls_hk_is_british = yes
+	}
+
+	option = {
+		name = te_ls_hongkong.1.a
+		default_option = yes
+		te_ls_hk_relations = { VALUE = 20 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		te_ls_hk_nationalists_are_dropped = yes
+		add_modifier = { name = te_ls_hk_garrison months = 24 }
+		te_ls_hk_answer = { ANSWER = 1 EVENT = te_ls_hongkong.2 }
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = te_ls_hongkong.1.b
+		te_ls_hk_relations = { VALUE = -30 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 15 }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		add_modifier = { name = te_ls_hk_fortress months = 36 }
+		te_ls_hk_answer = { ANSWER = 2 EVENT = te_ls_hongkong.2 }
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { global_var:te_ls_hk_china ?= { "relations(c:GBR)" < relations_threshold:poor } }
+				add = 6
+			}
+			modifier = {
+				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension >= 60 }
+				add = 6
+			}
+		}
+	}
+
+	option = {
+		name = te_ls_hongkong.1.c
+		custom_tooltip = {
+			text = te_ls_hk_tt_offered
+			te_ls_hk_answer = { ANSWER = 3 EVENT = te_ls_hongkong.3 }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_dlc_feature = foreign_investment
+					has_dlc_feature = mp1_treaties
+				}
+			}
+			custom_tooltip = te_ls_hk_tt_offered_terms
+		}
+		te_ls_hk_relations = { VALUE = 30 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { global_var:te_ls_hk_china ?= { "relations(c:GBR)" >= relations_threshold:cordial } }
+				add = 4
+			}
+		}
+	}
+
+	option = {
+		name = te_ls_hongkong.1.e
+		custom_tooltip = {
+			text = te_ls_hk_tt_dominion
+			te_ls_hk_governs_itself = yes
+			te_ls_hk_answer = { ANSWER = 4 EVENT = te_ls_hongkong.2 }
+		}
+		te_ls_hk_relations = { VALUE = -20 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		ai_chance = {
+			base = 2
+		}
+	}
+}
+
+# China: the city stays British, or has a government of its own
+te_ls_hongkong.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_hongkong.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ls_hongkong.2.d_dominion
+				trigger = { global_var:te_ls_hk ?= 4 }
+			}
+			desc = te_ls_hongkong.2.d
+		}
+	}
+	flavor = te_ls_hongkong.2.f
+
+	event_image = { texture = "gfx/event_pictures/trade_commerce_port.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): [3 calls] holds when queued; cancels if the city or the China over the river changed in the days between
+		global_var:te_ls_hk_china ?= this
+		te_ls_hk_is_the_china_over_the_river = yes
+		exists = c:GBR
+		# A dominion made in this very effect may not count as Britain's subject yet
+		OR = {
+			te_ls_hk_answers_to_london = yes
+			exists = c:HKG
+		}
+	}
+
+	option = {
+		name = te_ls_hongkong.2.a
+		default_option = yes
+		te_ls_hk_relations_of_china = { VALUE = 15 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_ls_hk_window months = 60 }
+		te_ls_notice = { TAG = GBR NOTE = hk_left_alone }
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = te_ls_hongkong.2.b
+		te_ls_hk_relations_of_china = { VALUE = -25 }
+		add_modifier = { name = te_ls_hk_border_shut months = 36 }
+		custom_tooltip = {
+			text = te_ls_hk_tt_cut_off
+			c:GBR ?= { add_modifier = { name = te_ls_hk_cut_off months = 36 } }
+		}
+		te_ls_notice = { TAG = GBR NOTE = hk_closed }
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { exists = c:GBR "relations(c:GBR)" < relations_threshold:poor }
+				add = 8
+			}
+			modifier = {
+				trigger = { global_var:te_ls_hk ?= 2 }
+				add = 3
+			}
+		}
+	}
+
+	option = {
+		name = te_ls_hongkong.2.c
+		custom_tooltip = {
+			text = te_ls_hk_tt_demanded
+			c:GBR ?= { trigger_event = { id = te_ls_hongkong.4 days = 10 popup = yes } }
+		}
+		te_ls_hk_relations_of_china = { VALUE = -40 }
+		te_ecw_raise_tension = { BY = 5 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
+		change_infamy = 5
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { exists = c:GBR "relations(c:GBR)" < relations_threshold:cold }
+				add = 6
+			}
+		}
+	}
+}
+
+# China: London offers the city
+te_ls_hongkong.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_hongkong.3.t
+	desc = te_ls_hongkong.3.d
+	flavor = te_ls_hongkong.3.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if the city or the China over the river changed in the days between
+		global_var:te_ls_hk_china ?= this
+		te_ls_hk_question_stands = yes
+	}
+
+	option = {
+		name = te_ls_hongkong.3.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_hk_tt_taken
+			te_ls_hk_goes_to_china = yes
+		}
+		te_ls_hk_london_terms = yes
+		te_ls_hk_relations_of_china = { VALUE = 30 }
+		add_modifier = { name = te_ls_hk_regained months = 60 }
+		c:GBR ?= { add_modifier = { name = te_ls_hk_given_up months = 60 } }
+		te_ls_notice = { TAG = GBR NOTE = hk_returned }
+		ai_chance = {
+			base = 12
+		}
+	}
+
+	option = {
+		name = te_ls_hongkong.3.b
+		te_ls_hk_relations_of_china = { VALUE = 20 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		add_modifier = { name = te_ls_hk_window months = 60 }
+		te_ls_notice = { TAG = GBR NOTE = hk_not_yet }
+		ai_chance = {
+			base = 8
+		}
+	}
+}
+
+# Britain: China demands the city
+te_ls_hongkong.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ls_hongkong.4.t
+	desc = te_ls_hongkong.4.d
+	flavor = te_ls_hongkong.4.f
+
+	event_image = { texture = "gfx/event_pictures/diplomatic_crisis_ultimatum.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2027-01-01 (delayed_trigger): holds when queued; cancels if the city or the China over the river changed in the days between
+		c:GBR ?= this
+		te_ls_hk_question_stands = yes
+	}
+
+	option = {
+		name = te_ls_hongkong.4.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ls_hk_tt_refused
+			global_var:te_ls_hk_china ?= { save_scope_as = te_ls_hk_claimant }
+			if = {
+				limit = { exists = scope:te_ls_hk_claimant }
+				s:STATE_SHAOZHOU = { add_claim = scope:te_ls_hk_claimant }
+			}
+		}
+		te_ls_hk_relations = { VALUE = -20 }
+		te_ecw_raise_tension = { BY = 5 }
+		add_modifier = { name = te_ls_hk_garrison months = 36 }
+		te_ls_notice_to = { WHO = global_var:te_ls_hk_china NOTE = hk_refused }
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = te_ls_hongkong.4.b
+		custom_tooltip = {
+			text = te_ls_hk_tt_given
+			te_ls_hk_goes_to_china = yes
+		}
+		te_ls_hk_relations = { VALUE = 40 }
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
+		te_ecw_lower_tension = { BY = 5 }
+		add_modifier = { name = te_ls_hk_given_up months = 60 }
+		hidden_effect = { global_var:te_ls_hk_china ?= { add_modifier = { name = te_ls_hk_regained months = 60 } } }
+		te_ls_notice_to = { WHO = global_var:te_ls_hk_china NOTE = hk_given }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = 5
+			}
+			modifier = {
+				trigger = { has_modifier = te_ls_hk_fortress }
+				add = -1
+			}
+		}
+	}
+}

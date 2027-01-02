@@ -43,6 +43,8 @@ until the next month, and three of four conclaves ended on the first ballot. Not
 | `te_io_pope_rules` | A week after a conclave the pope's country is ruled by him, a character script made (`te_io_po_make`). `create_character` might refuse `age`, or the seat go to another | In `te_io_po_born`, leave out `age`; if the seat is lost, create him with `ruler = yes` |
 | `te_io_joint_built` | Two days after a joint project is finished, the building stands in the host's land. `create_building` might honor a building's `possible`, which the organizations rule closes | In `te_io_jp_alone`, let a host with `te_io_jpc` through and set that before `te_io_jp_raise` |
 | `te_io_agency_repaid` | A month after members first pay a space agency, its host's repayments are what they were billed, within 5% | `te_io_apply` rounds or drops the sum: read `ratio`, and set the modifier from `te_io_sa_split` instead |
+| `io_fund_accounts` | The first month a monetary fund has lent, its members' accounts come to its cash and loans, within 10% | Money is paid twice or not at all: compare `has`, `accounts` and `lent` with the `fund_rescue` line before it |
+| `io_fund_rights` | The month after a rescue with investment rights is agreed, the treaty stands | `create_treaty` refused it: have the borrower propose it, or give the term a modifier on foreign investment instead |
 | `te_io_congress` | Two days after both sides came to a peace congress, the play is gone and the two are not at war. OK in game 2027-01-01 (France and Denmark, 1836) | In `te_io_pm_come`, end it with `resolve_play_for` for the side attacked, after taking its demands away |
 | `te_io_backers` | A day after a member answered a call, it stands on the target's side of the play. Once a game for one with no part in the play (`undecided=0`), once for a neighbor that was still undecided in it (`undecided=1`) | `add_target_backers` refuses it: have `te_io_answer` wait and use `join_war` when the war starts |
 
@@ -195,3 +197,11 @@ out of one organization. In that game America wasn't asked, and it sat with Cuba
     `te_io_founding_small`, `te_io_found_cost` and `te_io_ai_can_found`.
 80. Automatic votes (2027-01-01), as a member with a player's seat in an organization that votes on entry: Newcomers set to All but Foes, still asked about great powers. A minor power's motion
     lights no alert, and its result says we voted automatically; a great power's lights it. An AI's request for our vote on the first says what the choice would do with it.
+81. The new causes (2027-01-01), a new 1836 game run by the AI for 60 years: the yearly `TE_ORGANIZATIONS cause=` lines show one for abolition (8) within about twenty years, with `share` rising from some 65, and in time free
+    trade (10) and free enterprise (7); socialism (6) only once some country has one of its laws. None for abolition: its government test (`te_io_lg_liked_8`) is too narrow. Over 100 members in any: too wide.
+82. The abolition league wins (`cause_won cause=8`, at 95): no AI founds another one afterward.
+83. The League for Peace against warheads (2027-01-01), an AI game past 1950 with such a league: the monthly `TE_TABOO: score` line has `league` above 0 and never above 5. `act_begun` lines name armed countries
+    too, and the `act_over` for one at peace comes five years later, not within the month.
+84. A monetary fund (2027-01-01), a 1936 or later game run by the AI for twenty years: funds are founded (`census`, purpose 11), and each `TE_ORGANIZATIONS fund_rescue` ends in `fund_done`, `fund_failed` or `fund_refused`.
+    Fewer than half `fund_done`: read `debt` in those lines, and raise `te_io_rf_borrow_most` or the part. No rescue though members default: a guarantor or the five days of `te_io_events.17` come first, or the cash was short.
+85. Investment rights from a rescue, once the debt is repaid (ten years on, or leave a fund whose cash covers it): the treaty is gone from both countries' lists, neither lost relations or infamy by it, and a treaty of our own with the same lender stands.

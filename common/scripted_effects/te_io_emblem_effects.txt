@@ -1,0 +1,286 @@
+﻿# ============================================================================
+# THE EMBLEMS OF ORGANIZATIONS
+# (docs/systems/organizations_gui_icons.md)
+# ============================================================================
+# te_io_em on an organization is its emblem's code: 100 times its purpose (te_io_k), and its place among that purpose's.
+# 501 and up, the parts of the world, suit any purpose. The codes are in saves, so a new emblem goes at its group's end, and
+# te_io_em_room (te_io_emblem_values.txt) counts each group. Below 100 is the art borrowed before 2027-01-02, which te_io_em_renew
+# replaces; four of it are still in use: 6 and 14 (two causes), 11 (fusion) and 17 (the Church).
+# ============================================================================
+
+# The emblem that fits by itself. No living organization has it, until all of that purpose's are taken. An AI's is drawn by lot; a
+# player's is the first free one, since the founding page is drawn again at every press.
+# Scope: organization, a draft saved as te_io_o, with scope:te_io_fo.
+te_io_em_first = {
+	set_variable = {
+		name = te_io_em
+		value = {
+			value = var:te_io_k
+			multiply = 100
+			add = 1
+		}
+	}
+	if = {
+		limit = { te_io_is_league = yes }
+		te_io_lg_emblem = yes
+	}
+	else_if = {
+		limit = { te_io_is_joint = yes }
+		te_io_jp_emblem = yes
+	}
+	else = {
+		if = {
+			limit = {
+				scope:te_io_fo = { is_player = no }
+				te_io_is_relief = no
+				te_io_is_fund = no
+			}
+			te_io_em_lot = yes
+		}
+		te_io_em_step = yes
+	}
+}
+# An AI's, by lot: sometimes its part of the world's, for one that is for a region.
+te_io_em_lot = {
+	random_list = {
+		10 = { }
+		10 = {
+			trigger = { te_io_em_room >= 2 }
+			change_variable = { name = te_io_em add = 1 }
+		}
+		10 = {
+			trigger = { te_io_em_room >= 3 }
+			change_variable = { name = te_io_em add = 2 }
+		}
+		10 = {
+			trigger = { te_io_em_room >= 4 }
+			change_variable = { name = te_io_em add = 3 }
+		}
+		10 = {
+			trigger = { te_io_em_room >= 5 }
+			change_variable = { name = te_io_em add = 4 }
+		}
+		10 = {
+			trigger = { te_io_em_room >= 6 }
+			change_variable = { name = te_io_em add = 5 }
+		}
+		10 = {
+			trigger = { te_io_em_room >= 7 }
+			change_variable = { name = te_io_em add = 6 }
+		}
+		10 = {
+			trigger = { te_io_em_room >= 8 }
+			change_variable = { name = te_io_em add = 7 }
+		}
+		10 = {
+			trigger = { te_io_em_room >= 9 }
+			change_variable = { name = te_io_em add = 8 }
+		}
+		10 = {
+			trigger = { te_io_em_room >= 10 }
+			change_variable = { name = te_io_em add = 9 }
+		}
+		10 = {
+			trigger = { te_io_em_room >= 11 }
+			change_variable = { name = te_io_em add = 10 }
+		}
+		10 = {
+			trigger = { te_io_em_room >= 12 }
+			change_variable = { name = te_io_em add = 11 }
+		}
+	}
+	if = {
+		limit = { var:te_io_b = 1 }
+		random_list = {
+			60 = { }
+			10 = {
+				trigger = {
+					te_io_em_europe = yes
+					te_io_em_free = { N = 502 }
+				}
+				set_variable = { name = te_io_em value = 502 }
+			}
+			10 = {
+				trigger = {
+					OR = {
+						te_io_em_europe = yes
+						te_io_em_americas = yes
+						te_io_em_asia = yes
+					}
+					te_io_em_free = { N = 503 }
+				}
+				set_variable = { name = te_io_em value = 503 }
+			}
+			10 = {
+				trigger = {
+					te_io_em_africa = yes
+					te_io_em_free = { N = 504 }
+				}
+				set_variable = { name = te_io_em value = 504 }
+			}
+			10 = {
+				trigger = {
+					OR = {
+						te_io_em_africa = yes
+						te_io_em_oceania = yes
+					}
+					te_io_em_free = { N = 505 }
+				}
+				set_variable = { name = te_io_em value = 505 }
+			}
+			10 = {
+				trigger = {
+					te_io_em_asia = yes
+					te_io_em_free = { N = 506 }
+				}
+				set_variable = { name = te_io_em value = 506 }
+			}
+			10 = {
+				trigger = {
+					te_io_em_americas = yes
+					te_io_em_free = { N = 507 }
+				}
+				set_variable = { name = te_io_em value = 507 }
+			}
+			10 = {
+				trigger = {
+					te_io_em_asia = yes
+					te_io_em_free = { N = 508 }
+				}
+				set_variable = { name = te_io_em value = 508 }
+			}
+			10 = {
+				trigger = {
+					te_io_em_oceania = yes
+					te_io_em_free = { N = 509 }
+				}
+				set_variable = { name = te_io_em value = 509 }
+			}
+			10 = {
+				trigger = {
+					te_io_em_free = { N = 510 }
+				}
+				set_variable = { name = te_io_em value = 510 }
+			}
+		}
+	}
+}
+# On to the next of its group while another organization has this one; all the way round, and it keeps the one it had or near it.
+# Scope: organization, saved as te_io_o.
+te_io_em_step = {
+	while = {
+		count = 12
+		if = {
+			limit = { te_io_em_taken = yes }
+			if = {
+				limit = { te_io_em_place >= te_io_em_room }
+				change_variable = { name = te_io_em subtract = te_io_em_place }
+			}
+			change_variable = { name = te_io_em add = 1 }
+		}
+	}
+}
+# A joint project's, by its work: the tunnel, the space station, the collider, the atom for fusion, and the hard hat for a canal.
+# Scope: organization.
+te_io_jp_emblem = {
+	if = {
+		limit = { var:te_io_jp ?= 3 }
+		set_variable = { name = te_io_em value = 801 }
+	}
+	else_if = {
+		limit = { var:te_io_jp ?= 4 }
+		set_variable = { name = te_io_em value = 802 }
+	}
+	else_if = {
+		limit = { var:te_io_jp ?= 5 }
+		set_variable = { name = te_io_em value = 803 }
+	}
+	else_if = {
+		limit = { var:te_io_jp ?= 6 }
+		set_variable = { name = te_io_em value = 11 }
+	}
+	else = {
+		set_variable = { name = te_io_em value = 804 }
+	}
+}
+# An organization of an older save changes its borrowed emblem for the one that shows the same thing, or for one of its purpose's.
+# Scope: organization, saved as te_io_o.
+te_io_em_renew = {
+	if = {
+		limit = {
+			var:te_io_em < 100
+			NOT = { var:te_io_em = 6 }
+			NOT = { var:te_io_em = 11 }
+			NOT = { var:te_io_em = 14 }
+		}
+		te_io_em_new = yes
+	}
+	else_if = {
+		# Those three are a cause's or a project's own; on any other it was a founder's pick.
+		limit = {
+			var:te_io_em < 100
+			te_io_is_league = no
+			te_io_is_joint = no
+		}
+		te_io_em_new = yes
+	}
+}
+te_io_em_new = {
+	if = {
+		limit = { te_io_is_league = yes }
+		te_io_lg_emblem = yes
+	}
+	else_if = {
+		limit = { te_io_is_joint = yes }
+		te_io_jp_emblem = yes
+	}
+	else = {
+		if = {
+			limit = { var:te_io_em = 1 }
+			set_variable = { name = te_io_em value = 101 }
+		}
+		else_if = {
+			limit = { var:te_io_em = 2 }
+			set_variable = { name = te_io_em value = 201 }
+		}
+		else_if = {
+			limit = { var:te_io_em = 3 }
+			set_variable = { name = te_io_em value = 304 }
+		}
+		else_if = {
+			limit = { var:te_io_em = 4 }
+			set_variable = { name = te_io_em value = 206 }
+		}
+		else_if = {
+			limit = { var:te_io_em = 5 }
+			set_variable = { name = te_io_em value = 104 }
+		}
+		else_if = {
+			limit = { var:te_io_em = 7 }
+			set_variable = { name = te_io_em value = 204 }
+		}
+		else_if = {
+			limit = { var:te_io_em = 8 }
+			set_variable = { name = te_io_em value = 205 }
+		}
+		else_if = {
+			limit = { var:te_io_em = 15 }
+			set_variable = { name = te_io_em value = 1003 }
+		}
+		else_if = {
+			limit = { var:te_io_em = 16 }
+			set_variable = { name = te_io_em value = 501 }
+		}
+		else = {
+			set_variable = {
+				name = te_io_em
+				value = {
+					value = var:te_io_k
+					multiply = 100
+					add = 1
+				}
+			}
+		}
+		te_io_em_step = yes
+	}
+}

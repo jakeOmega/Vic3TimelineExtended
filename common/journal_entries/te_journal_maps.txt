@@ -22,7 +22,7 @@
 # The entry is the player's tool only: no AI country sets anything here, and it has no effect.
 
 je_te_map_room = {
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/event_icons/je_te_map_room.dds"
 	group = je_group_internal_affairs
 	context = none
 

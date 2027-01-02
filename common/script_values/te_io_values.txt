@@ -229,7 +229,7 @@ te_io_power_4 = {
 }
 # The Church condemns at one strength.
 te_io_power_5 = { value = 1 }
-# What a name's code starts from: 100 for each purpose, and 1100 for shared intelligence and 1200 for a space agency, since the nine hundreds are a companion
+# What a name's code starts from: 100 for each purpose, and 1100 for shared intelligence, 1200 for a space agency and 1300 for a fund, since the nine hundreds are a companion
 # mod's (te_io_name). Scope: organization.
 te_io_name_base = {
 	value = var:te_io_k
@@ -239,6 +239,7 @@ te_io_name_base = {
 			OR = {
 				te_io_is_intel = yes
 				te_io_is_agency = yes
+				te_io_is_fund = yes
 			}
 		}
 		add = 200
@@ -994,6 +995,26 @@ te_io_why_agency = {
 		}
 	}
 }
+# What a country gains by a seat: somewhere to turn once it is in debt, and a say over others' debts and cheaper credit before that.
+te_io_why_fund = {
+	value = 0
+	if = {
+		limit = { scope:te_io_o = { te_io_is_fund = yes } }
+		add = 15
+		add = {
+			value = scaled_debt
+			multiply = 40
+			min = 0
+			max = 40
+			round = yes
+		}
+		# Nobody walks out on a rescue.
+		if = {
+			limit = { te_io_rf_owes = yes }
+			add = 40
+		}
+	}
+}
 # The years it has sat there, and the outsider that the members of a common defense fear together (te_io_loyalty_values.txt).
 te_io_why_years = {
 	value = 0
@@ -1026,6 +1047,7 @@ te_io_st_need = {
 	add = te_io_why_joint
 	add = te_io_why_intel
 	add = te_io_why_agency
+	add = te_io_why_fund
 }
 
 # What speaks against it. Another of the same purpose, unless this one has the better bonus or
@@ -1258,6 +1280,14 @@ te_io_raw = {
 		limit = { scope:te_io_o = { te_io_is_church = yes } }
 		value = te_io_ch_raw
 	}
+	# A fund's votes go by what each has paid in.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_u_3 = 4
+			scope:te_io_o = { te_io_is_fund = yes }
+		}
+		value = te_io_rf_raw
+	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_u_3 = 3 }
 		value = {
@@ -1299,6 +1329,13 @@ te_io_raw_new = {
 			divide = 1000
 			min = 1
 		}
+	}
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mv = 4
+			scope:te_io_o = { te_io_is_fund = yes }
+		}
+		value = te_io_rf_raw
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mv = 4 }
@@ -1754,7 +1791,15 @@ te_io_breach_infamy = { value = 10 }
 # Scope: organization.
 te_io_mul_for = {
 	value = 1
+	# Lending is a fund's daily business, and no big decision.
 	if = {
+		limit = {
+			te_io_is_fund = yes
+			var:te_io_mt = 11
+		}
+		value = 1
+	}
+	else_if = {
 		limit = { var:te_io_mt = 1 }
 		if = {
 			limit = { var:te_io_u_1 = 3 }
@@ -1835,6 +1880,17 @@ te_io_op_rel = {
 		add = {
 			value = "relations(scope:te_io_subj)"
 			multiply = 0.2
+		}
+	}
+	# A rescue by who asks for it.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 11
+			scope:te_io_o = { te_io_is_fund = yes }
+		}
+		add = {
+			value = "relations(scope:te_io_subj)"
+			multiply = 0.5
 		}
 	}
 	# So is a mission or a missions rule; a host is judged by who it is.
@@ -1987,9 +2043,12 @@ te_io_op_need = {
 			}
 			add = 15
 		}
-		# The league for peace campaigns only in a country at war by its own doing.
+		# The league for peace, in a country at war by its own doing. Warheads alone don't count for more.
 		else_if = {
-			limit = { scope:te_io_o = { te_io_is_peace = yes } }
+			limit = {
+				scope:te_io_o = { te_io_is_peace = yes }
+				scope:te_io_subj = { has_variable = te_io_pm_w }
+			}
 			add = 15
 		}
 	}
@@ -2000,7 +2059,16 @@ te_io_op_need = {
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 11 }
 		add = te_io_sa_view
+		add = te_io_rf_view
 		add = te_io_jp_view
+	}
+	# A fund's members look at what an applicant owes.
+	else_if = {
+		limit = {
+			scope:te_io_o.var:te_io_mt = 1
+			scope:te_io_o = { te_io_is_fund = yes }
+		}
+		add = te_io_rf_risk
 	}
 	# An applicant to shared intelligence is worth what its agency knows.
 	else_if = {
@@ -2523,6 +2591,7 @@ te_io_lg_bar_on = {
 te_io_lg_mark_on = {
 	value = 0
 	if = { limit = { te_io_lg_can_win = yes } value = 1 }
+	if = { limit = { te_io_lg_can_win = yes var:te_io_lg = 8 } value = 2 }
 }
 te_io_jp_bar_on = {
 	value = 0
@@ -2764,6 +2833,7 @@ te_io_pk_count = {
 	add = te_io_pk_8_now
 	add = te_io_pk_9_now
 	add = te_io_pk_10_now
+	add = te_io_pk_11_now
 }
 # The parts of the world chosen: the founder's own continent whole, or, narrowed (te_io_pf), its own
 # part of it; and any others.

@@ -11,6 +11,7 @@ te_modern_start_found_organizations = {
 		set_variable = te_modern_start_sat_in_901
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 901 }
+			set_variable = { name = te_io_em value = 102 }
 			set_variable = { name = te_io_sp value = 50 }
 			add_to_variable_list = { name = te_io_l target = c:USA }
 			set_variable = { name = te_io_y0 value = 1949 }
@@ -92,6 +93,7 @@ te_modern_start_found_organizations = {
 		set_variable = te_modern_start_sat_in_902
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 902 }
+			set_variable = { name = te_io_em value = 112 }
 			set_variable = { name = te_io_sp value = 50 }
 			add_to_variable_list = { name = te_io_l target = c:RUS }
 			set_variable = { name = te_io_y0 value = 2002 }
@@ -118,6 +120,7 @@ te_modern_start_found_organizations = {
 		set_variable = te_modern_start_sat_in_903
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 903 }
+			set_variable = { name = te_io_em value = 506 }
 			set_variable = { name = te_io_sp value = 50 }
 			add_to_variable_list = { name = te_io_l target = c:IDN }
 			set_variable = { name = te_io_y0 value = 1967 }
@@ -156,6 +159,7 @@ te_modern_start_found_organizations = {
 		set_variable = te_modern_start_sat_in_904
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 904 }
+			set_variable = { name = te_io_em value = 504 }
 			set_variable = { name = te_io_sp value = 50 }
 			add_to_variable_list = { name = te_io_l target = c:ETH }
 			set_variable = { name = te_io_y0 value = 2002 }
@@ -234,6 +238,7 @@ te_modern_start_found_organizations = {
 		set_variable = te_modern_start_sat_in_909
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 909 }
+			set_variable = { name = te_io_em value = 509 }
 			set_variable = { name = te_io_sp value = 50 }
 			add_to_variable_list = { name = te_io_l target = c:USA }
 			set_variable = { name = te_io_y0 value = 1951 }
@@ -265,6 +270,7 @@ te_modern_start_found_organizations = {
 			set_variable = te_modern_start_sat_in_910
 			scope:te_io_o = {
 				set_variable = { name = te_io_nm value = 910 }
+				set_variable = { name = te_io_em value = 901 }
 				set_variable = { name = te_io_sp value = 50 }
 				add_to_variable_list = { name = te_io_l target = c:USA }
 				set_variable = { name = te_io_y0 value = 1946 }
@@ -295,6 +301,7 @@ te_modern_start_found_organizations = {
 		set_variable = te_modern_start_sat_in_906
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 906 }
+			set_variable = { name = te_io_em value = 208 }
 			set_variable = { name = te_io_sp value = 50 }
 			add_to_variable_list = { name = te_io_l target = c:ARA }
 			set_variable = { name = te_io_y0 value = 1981 }
@@ -323,6 +330,7 @@ te_modern_start_found_organizations = {
 		set_variable = te_modern_start_sat_in_913
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 913 }
+			set_variable = { name = te_io_em value = 507 }
 			set_variable = { name = te_io_sp value = 50 }
 			add_to_variable_list = { name = te_io_l target = c:BRZ }
 			set_variable = { name = te_io_y0 value = 1991 }
@@ -349,6 +357,7 @@ te_modern_start_found_organizations = {
 		set_variable = te_modern_start_sat_in_914
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 914 }
+			set_variable = { name = te_io_em value = 203 }
 			set_variable = { name = te_io_sp value = 50 }
 			add_to_variable_list = { name = te_io_l target = c:IDN }
 			set_variable = { name = te_io_y0 value = 2020 }
@@ -387,6 +396,7 @@ te_modern_start_found_organizations = {
 		set_variable = te_modern_start_sat_in_701
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 701 }
+			set_variable = { name = te_io_em value = 701 }
 			set_variable = { name = te_io_b value = 5 }
 			set_variable = { name = te_io_rv_1 value = 1864 }
 			set_variable = { name = te_io_rv_2 value = 1929 }
@@ -409,12 +419,12 @@ te_modern_start_found_organizations = {
 			set_variable = te_modern_start_sat_in_1201
 			scope:te_io_o = {
 				set_variable = { name = te_io_nm value = 1201 }
+				set_variable = { name = te_io_em value = 1002 }
 				add_to_variable_list = { name = te_io_l target = c:FRA }
 				set_variable = { name = te_io_y0 value = 1975 }
 				set_variable = { name = te_io_u_1 value = 4 }
 				set_variable = { name = te_io_u_2 value = 2 }
 				set_variable = { name = te_io_u_11 value = 1 }
-				set_variable = { name = te_io_em value = 21 }
 				set_variable = { name = te_io_sam value = 1 }
 				te_io_var_forget = { N = te_io_saa }
 			}
@@ -498,6 +508,7 @@ te_modern_start_found_organizations = {
 		set_variable = te_modern_start_sat_in_915
 		scope:te_io_o = {
 			set_variable = { name = te_io_nm value = 915 }
+			set_variable = { name = te_io_em value = 11 }
 			add_to_variable_list = { name = te_io_l target = c:FRA }
 			set_variable = { name = te_io_y0 value = 2006 }
 			set_variable = { name = te_io_u_1 value = 4 }
