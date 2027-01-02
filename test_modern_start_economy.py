@@ -390,6 +390,15 @@ class ServicesTest(unittest.TestCase):
         self.assertEqual(1, level("SOM", "police"))
         self.assertEqual({1}, {n for i, n in self.tool.levels("TVL").items() if i != "institution_schools"})
 
+    def test_small_countries_get_no_more_office_than_they_need(self):
+        """An office can't run in part: Sao Tome, Barbados and Belize paid for the newest computers"""
+        for tag in ("TVL", "TNG", "SYC", "ATG"):
+            self.assertEqual((self.tool.bureaucracy(tag).needed, self.tool.lone_office(tag)), (0, ""), tag)
+        self.assertEqual(self.tool.lone_office("FRA"), "")
+        for tag in ("STP", "BRB", "BLZ"):
+            method = self.tool.lone_office(tag)
+            self.assertLess(self.tool.OFFICE_METHODS[method], self.tool.OFFICE_METHODS["pm_internet_communications"], tag)
+
     def test_schools_open_with_their_amendments_and_nobody_is_asked(self):
         """The main mod offers three in the first months to all who haven't been asked (te_schooling_events.1 to .3)."""
         have = {act: {t for t, a in self.tool.schooling() if a == act} for act in self.tool.SCHOOLING}

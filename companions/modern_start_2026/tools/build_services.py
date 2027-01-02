@@ -285,7 +285,7 @@ def levels(tag: str) -> dict[str, int]:
     """{institution: its level}, in the table's order: the one set by hand in data/services.csv, else what the figures give.
     Laws and technologies bound the second, so a change to either can't break the table."""
     row, rule, found = rows().get(tag, {}), follow(tag), {}
-    # A level costs a small country as much as one of a million people: Tuvalu couldn't staff the offices
+    # Small countries stay small: half the kinds of public service here have one level, whatever the figures say
     small = 1 if people()[tag] < 200_000 else 2 if people()[tag] < 1_000_000 else MOST
     for column, institution in SERVICES.items():
         if institution in held(tag):
@@ -322,7 +322,7 @@ def bureaucracy(tag: str, owned: int | None = None, one: float | None = None, in
         owned = all_owned[tag]
     if one is None:
         one = made[tag] / offices[tag] if offices[tag] else OFFICE_METHODS["pm_horizontal_drawer_cabinets"]
-    level = max(10.0, hundreds) * (1 + have["country_bureaucracy_investment_cost_factor_mult"])
+    level = max(1.0, hundreds) * (1 + have["country_bureaucracy_investment_cost_factor_mult"])
     services = sum(level * n * (1 + have[f"country_institution_cost_{i}_mult"]) for i, n in levels(tag).items())
     better = 1 + have["country_bureaucracy_mult"]
     free = (100 + have["country_bureaucracy_add"]) * better
@@ -331,7 +331,21 @@ def bureaucracy(tag: str, owned: int | None = None, one: float | None = None, in
                         commanders()[tag], level, services, owned, offices[tag], free + made[tag] * better, 0)
     # An office level uses 1 itself
     rest = HEADROOM * (found.used - found.offices) - free
+    if found.used - found.offices <= free:      # its states collect some taxes without offices: Tonga, St. Lucia
+        return found
     return found._replace(needed=max(1, math.ceil(rest / (one * better - HEADROOM))))
+
+
+def lone_office(tag: str, owned: int | None = None, inside: float | None = None) -> str:
+    """The oldest method with which a single office does all of a small country's work, or nothing if it takes more, or none at all.
+    An office runs whole or not at all: Sao Tome paid for the computers of a country twenty times its size."""
+    better = 1 + modifiers(tag)["country_bureaucracy_mult"]
+    b = bureaucracy(tag, owned, 1.0, inside)
+    free = (100 + modifiers(tag)["country_bureaucracy_add"]) * better
+    rest = b.used - b.offices - free
+    if rest <= 0:
+        return ""
+    return next((name for name, makes in OFFICE_METHODS.items() if makes * better >= rest + 1), "")
 
 
 def problems() -> list[str]:
