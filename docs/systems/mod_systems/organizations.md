@@ -82,7 +82,7 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
   founded the first.
 - **The emblem** (`te_io_em`, [organizations_gui_icons.md](../organizations_gui_icons.md)) is one of 75 painted discs, colored by purpose. Its code is 100 times the
   purpose and its place among that purpose's; 501 to 510, the parts of the world, suit any. `te_io_em_first` picks one no living organization
-  has, an AI's by lot. The founding page offers the chosen purpose's and the parts of the world's. A start sets its own.
+  has, an AI's by lot. The founding page offers those of every purpose picked and the parts of the world's. A start sets its own.
 
 **Purpose 5 is the Catholic Church's** ([catholic_church.md](catholic_church.md)): one body, which nobody founds. Name 501, emblem 17
 and basis 7 are its own.
