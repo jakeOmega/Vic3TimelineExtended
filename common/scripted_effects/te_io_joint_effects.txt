@@ -834,6 +834,8 @@ te_io_jp_drop = {
 	te_io_jp_drop_one = { P = 4 }
 	te_io_jp_drop_one = { P = 5 }
 	te_io_jp_drop_one = { P = 6 }
+	te_io_jp_drop_terms = { P = 1 }
+	te_io_jp_drop_terms = { P = 2 }
 }
 te_io_jp_drop_one = {
 	if = {
@@ -849,6 +851,19 @@ te_io_jp_forget = {
 	te_io_var_forget = { N = te_io_jpk_$P$ }
 	te_io_var_forget = { N = te_io_jpy_$P$ }
 	te_io_var_forget = { N = te_io_jpq_$P$ }
+}
+# What a canal's owner gets and the others pay it: of the two canals alone, for nothing sets these for another work and the game logs
+# each as used and never set.
+te_io_jp_drop_terms = {
+	if = {
+		limit = {
+			te_io_is_joint = yes
+			var:te_io_jp ?= $P$
+		}
+		every_country = { te_io_jp_forget_terms = { P = $P$ } }
+	}
+}
+te_io_jp_forget_terms = {
 	te_io_var_forget = { N = te_io_jpo_$P$ }
 	te_io_var_forget = { N = te_io_jpi_$P$ }
 }
@@ -1134,5 +1149,7 @@ te_io_jp_teardown = {
 		te_io_jp_forget = { P = 4 }
 		te_io_jp_forget = { P = 5 }
 		te_io_jp_forget = { P = 6 }
+		te_io_jp_forget_terms = { P = 1 }
+		te_io_jp_forget_terms = { P = 2 }
 	}
 }

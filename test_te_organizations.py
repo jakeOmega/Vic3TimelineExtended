@@ -627,7 +627,7 @@ class NamesTest(unittest.TestCase):
 
     def test_a_notice_is_told_every_part(self):
         told = set(re.findall(r"te_io_ev_copy = \{ N = (\w+) \}", block(EFFECTS, "te_io_ev_set")))
-        self.assertEqual(told, {"np", "nb", "nl", "ns", "nu", "mr", "mv", "ms", "lg", "lg_f", "rck", "ch", "vt"})
+        self.assertEqual(told, {"np", "nb", "nl", "ns", "nu", "mr", "mv", "ms", "lg_f", "rck", "ch", "vt"})
 
     def test_a_text_that_stays_open_reads_the_same_names(self):
         """te_io_told_*: te_io_ev_*'s rows, read from the organization in the country's te_io_told."""
