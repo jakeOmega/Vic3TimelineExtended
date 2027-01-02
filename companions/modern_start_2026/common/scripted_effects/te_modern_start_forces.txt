@@ -135,9 +135,38 @@ te_modern_start_plutonium = {
 	}
 }
 
+# No scope. Do barracks and financial districts stand on the methods they are given? "before" says whether history was enough
+te_modern_start_log_training = {
+	if = {
+		limit = {
+			any_state = { b:building_barrack ?= { NOT = { has_active_production_method = pm_officer_academies } } }
+		}
+		debug_log = "TE_MODERN_START barracks $WHEN$ some without officer academies"
+	}
+	else = { debug_log = "TE_MODERN_START barracks $WHEN$ all on officer academies" }
+	if = {
+		limit = {
+			any_state = { b:building_financial_district ?= { NOT = { has_active_production_method = pm_financial_district_publicly_traded } } }
+		}
+		debug_log = "TE_MODERN_START districts $WHEN$ some not publicly traded"
+	}
+	else = { debug_log = "TE_MODERN_START districts $WHEN$ all publicly traded" }
+}
+
 # No scope. Runs once when the campaign opens, at the end of te_modern_start_opening. What needs the finished world goes here
 te_modern_start_forces_opening = {
 	debug_log = "TE_MODERN_START opening forces"
+	# Those that history did not find yet (common/history/production_methods/te_modern_start_barracks.txt)
+	te_modern_start_log_training = { WHEN = before }
+	every_country = {
+		limit = { has_technology_researched = combined_arms }
+		te_modern_start_switch_on = { BUILDING = building_barrack PM = pm_officer_academies }
+	}
+	every_country = {
+		limit = { has_technology_researched = mutual_funds }
+		te_modern_start_switch_on = { BUILDING = building_financial_district PM = pm_financial_district_publicly_traded }
+	}
+	te_modern_start_log_training = { WHEN = after }
 	# The Works that keep the nine arsenals: Savannah River, Mayak, Sellafield, Marcoule, Jiuquan, Trombay, Dimona, Khushab, Yongbyon
 	if = {
 		limit = { has_game_rule = nuclear_weapons_enabled }

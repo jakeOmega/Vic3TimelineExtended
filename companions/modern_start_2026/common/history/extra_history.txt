@@ -261,6 +261,8 @@ GLOBAL = {
 	te_modern_start_sanctions_causes = yes
 	te_modern_start_economy_setup = yes
 	te_modern_start_systems_setup = yes
+	# Whoever te_modern_start_place_monuments will give something: Grand Monuments opens on the first day
+	te_modern_start_mark_monument_owners = yes
 	# Before anybody votes: the game counts a first vote as it starts
 	te_modern_start_us_leanings = yes
 }

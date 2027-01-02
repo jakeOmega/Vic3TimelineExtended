@@ -47,6 +47,15 @@ class ModernStartLandmarksTest(unittest.TestCase):
         for path, text in tool.outputs().items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), path.name)
 
+    def test_everyone_with_a_monument_or_trophy_opens_with_grand_monuments(self):
+        """The main mod's first days read the mark (docs/systems/mod_systems/first_days.md), which history has to set."""
+        owners = {tag for tag in re.findall(r"(?:ORIGIN_|SITE_|\b)TAG = (\w+)", self.table)}
+        marked = re.findall(r"c:(\w+) \?= \{ set_variable = gm_opens_with_monuments \}", self.table)
+        self.assertEqual(sorted(owners), marked)
+        self.assertIn("te_modern_start_mark_monument_owners = yes", read("common/history/extra_history.txt"))
+        entry = (REPO / "common" / "journal_entries" / "je_grand_monuments.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("has_variable = gm_opens_with_monuments", entry)
+
     def test_the_landmarks_jake_named_stand(self):
         for state, name in (("NEW_YORK", "wonder_empire_state_building"), ("CALIFORNIA", "wonder_golden_gate_bridge"),
                             ("NEVADA", "wonder_hoover_dam"), ("FLORIDA", "wonder_kennedy_space_center"), ("WASHINGTON", "wonder_ligo"),
@@ -98,6 +107,17 @@ class ModernStartLandmarksTest(unittest.TestCase):
         history = read("common/history/extra_history.txt")
         for mark in ("gm_landmarks_seeded", "gm_landmarks_seeded_2", "sagrada_familia_stage_complete_1_var"):
             self.assertRegex(history, rf"set_variable = {mark}\b|set_global_variable = {mark}\b")
+
+    def test_no_landmark_speaks_of_1836_as_the_present(self):
+        """The main mod's text stays for 1836. Where it changes, the start's copy has to be looked at again."""
+        ours = read("localization/english/replace/te_modern_start_landmarks_l_english.yml")
+        theirs = (REPO / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        for key, said in {"mont_saint_michel": "it has been a prison", "old_city_of_sanaa": "highlands: the seat", "palais_des_papes": "it has served",
+                          "palmyra": "Villagers live", "red_fort": "still holds court", "stelae_of_aksum": "go to be crowned",
+                          "temple_of_heaven": "sacrifices", "tipus_tiger": "It growls"}.items():
+            texts = [re.search(rf'^ gm_landmark_{key}_desc:\d* "(.*)"$', text, re.M)[1] for text in (ours, theirs)]
+            self.assertNotIn(said, texts[0])
+            self.assertIn(said, texts[1])
 
 
 if __name__ == "__main__":

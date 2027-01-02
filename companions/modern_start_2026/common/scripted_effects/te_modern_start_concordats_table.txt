@@ -32,7 +32,7 @@ te_modern_start_concordats = {
 	c:PEU ?= { te_modern_start_concordat = { YEAR = 1980 } }
 	c:POL ?= { te_modern_start_concordat = { YEAR = 1993 } }
 	c:POR ?= { te_modern_start_concordat = { YEAR = 2004 } }
-	c:SLO ?= { te_modern_start_concordat = { YEAR = 2004 } }
+	c:SLO ?= { te_modern_start_concordat = { YEAR = 2001 } }
 	c:SLV ?= { te_modern_start_concordat = { YEAR = 2004 } }
 	c:SPA ?= { te_modern_start_concordat = { YEAR = 1979 } }
 	c:STP ?= { te_modern_start_concordat = { YEAR = 2022 } }

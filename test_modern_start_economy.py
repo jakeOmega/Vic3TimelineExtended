@@ -6,8 +6,9 @@ import json
 import re
 import sys
 import unittest
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
+from unittest import mock
 
 import conftest  # noqa: F401  (stands in for the game's paths)
 from load_order_audit import load_state
@@ -92,8 +93,10 @@ class ResourcesTest(EconomyTest):
             self.assertLess(float(r["million_barrels"]), 1000, r)
             self.assertIn(r["sources"], known, r)
         text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
-        states = {m[1]: m[2] for m in re.finditer(r"^\ts:STATE_(\w+) = \{\n(.*?)^\t\}", text, re.M | re.S)}
-        drained = {s for s, block in states.items() if "change_resource_potential = { type = building_oil_rig" in block}
+        states = defaultdict(str)       # one may stand in several files: flagships have their own
+        for m in re.finditer(r"^\ts:STATE_(\w+) = \{\n(.*?)^\t\}", text, re.M | re.S):
+            states[m[1]] += m[2]
+        drained = {s for s, block in states.items() if "change_resource_potential = { type = building_oil_rig amount = -" in block}
         # Of those that opened with rigs: a field nobody has found is left as the map has it
         pumping = {s for s, block in states.items() if "building_oil_rig" in block}
         self.assertLessEqual({"ELBE", "FRIESLAND", "WALLACHIA", "EAST_GALICIA"}, drained)
@@ -220,6 +223,19 @@ class MoneyTest(EconomyTest):
         planned = {t for t, row in self.money.nations().items()
                    if "law_command_economy" in self.tools["build_nations"].nation_laws(row).values()}
         self.assertEqual(planned, self.tags - set(self.money.rows()))
+
+    def test_growth_is_measured_from_march_as_the_main_mod_reads_it(self):
+        """January's settling is no growth: a GDP noted before March is forgotten, or noted again, by the main mod's own names."""
+        effects = (MOD / "common/scripted_effects/te_modern_start_economy.txt").read_text(encoding="utf-8-sig")
+        again = effects[effects.index("\nte_modern_start_measure_growth_from_here = {"):].split("\n}")[0]
+        for line, var, home in (("remove_variable = te_mon_gdp_last_year", "te_mon_gdp_last_year", "te_monetary_effects.txt"),
+                                ("name = te_dg_wc_gdp value = te_mon_gdp_current", "te_dg_wc_gdp", "te_demog_wealth_effects.txt")):
+            self.assertIn(line, again)
+            self.assertIn(f"has_variable = {var}", (REPO / "common/scripted_effects" / home).read_text(encoding="utf-8-sig"))
+        self.assertIn("name = te_mon_growth_term value = 0", again)
+        month = (MOD / "common/on_actions/zz_te_modern_start_economy_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(month, r"game_date >= 2026\.2\.15\s*\}\s*set_global_variable = te_modern_start_growth_from_here\s*"
+                                r"te_modern_start_measure_growth_from_here = yes")
 
     def test_independent_central_banks_open_with_their_act(self):
         """Without one, the main mod asks a player what the bank is for as the campaign opens (te_mandate.1)."""
@@ -436,6 +452,30 @@ class ModernEconomyTest(EconomyTest):
                     cls.places[state, m[1]] += n
                     cls.sites[tag, state, m[1]] += n
 
+    def test_no_state_has_more_rigs_than_its_field(self):
+        """The map's fields are those of 1836, so a state with more rigs than that needs a bigger field. The game gives each owner of a
+        divided state its share of the whole field: Kuwait opened the thirty-ninth test game with 15 of its 28 rigs"""
+        text = "".join(f.read_text(encoding="utf-8-sig") for f in sorted((MOD / "common" / "history" / "buildings").glob("te_modern_start_*.txt")))
+        rigs, more, state, owner = {}, {}, "", ""
+        for part in re.split(r"(?=\ts:STATE_\w+ = \{|region_state:\w+ = \{|change_resource_potential = \{|create_building = \{)", text):
+            if found := re.match(r"\ts:STATE_(\w+)", part):
+                state = found[1]
+            elif found := re.match(r"region_state:(\w+)", part):
+                owner = found[1]
+            elif found := re.match(r"change_resource_potential = \{ type = building_oil_rig amount = (-?\d+)", part):
+                more[state] = more.get(state, 0) + int(found[1])
+            elif 'building = "building_oil_rig"' in part:
+                rigs[state, owner] = rigs.get((state, owner), 0) + sum(map(int, re.findall(r"levels = (\d+)", part)))
+        self.assertGreater(len(rigs), 100)
+        economy, shares = self.tools["build_economy"], {}
+        for zone in economy.territories():
+            for name, share in zone.share.items():
+                shares[name, zone.owner] = shares.get((name, zone.owner), 0) + share
+        for (name, tag), n in rigs.items():
+            field = economy.regions()[name]["caps"]["building_oil_rig"] + more.get(name, 0)
+            room = field * (shares[name, tag] if shares[name, tag] >= economy.SMALL_PART else 1)
+            self.assertLessEqual(n, int(room + 0.5), (name, tag))
+
     def may_use(self, zone, group):
         """The methods of a group that a country may use."""
         economy = self.tools["build_economy"]
@@ -472,6 +512,44 @@ class ModernEconomyTest(EconomyTest):
             with self.subTest(building):
                 groups = economy.plain(economy.game()["Buildings"][building], "production_method_groups")
                 self.assertTrue(any(len(self.may_use(usa, g)) > 1 for g in groups) or "headquarter" in building)
+
+    def test_barracks_and_districts_get_their_methods_by_script(self):
+        """While history loads, and again as the campaign opens for any that were not there yet."""
+        for name in ("history/production_methods/te_modern_start_barracks.txt", "scripted_effects/te_modern_start_forces.txt"):
+            text = script(name)
+            for building, method in (("building_barrack", "pm_officer_academies"),
+                                     ("building_financial_district", "pm_financial_district_publicly_traded")):
+                with self.subTest(name, building=building):
+                    self.assertIn(f"te_modern_start_switch_on = {{ BUILDING = {building} PM = {method} }}", text)
+                    self.assertNotIn(building, self.tools["build_economy"].UNCHOSEN)
+
+    def test_rich_countries_pack_food_and_cut_wood_the_new_way(self):
+        model = self.tools["build_economy"]
+        nation = next(z for z in model.zones() if z.owner == "USA")
+        for building, new in (("building_food_industry", "pm_flexible_packaging"), ("building_logging_camp", "pm_debarkers_and_chippers")):
+            for gdp, all_new in ((model.MODERN, True), (model.MODERN - 1, False)):
+                with self.subTest(building, gdp=gdp):
+                    found = model.recipes(building, nation.techs, nation.laws, gdp)
+                    self.assertTrue(found)
+                    self.assertEqual(all(new in r.methods for r in found), all_new)
+
+    def test_the_plan_counts_what_flagships_add(self):
+        model, chips = self.tools["build_economy"], "building_electronic_components_and_semiconductor_industry"
+        self.assertEqual(model.flagship("TWN", "FORMOSA", chips), 0.5)
+        self.assertEqual(model.flagship("AST", "WESTERN_AUSTRALIA", "building_iron_mine"), 0.5, "for a whole group of buildings")
+        self.assertEqual(model.flagship("CHI", "FORMOSA", chips), 0)
+
+    def test_wood_is_cut_where_it_really_is(self):
+        """Canada, the eighth of the world, opened without a logging camp."""
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
+        camps = Counter()
+        for part in re.split(r"(?=region_state:)", text):
+            for block in re.findall(r'building = "building_logging_camp"(.*?)\n\t\t\t\}', part, re.S):
+                camps[part[13:16]] += sum(map(int, re.findall(r"levels = (\d+)", block)))
+        real = Counter({r["tag"]: float(r["amount"]) for r in table("industry.csv") if r["product"] == "roundwood"})
+        for tag, _ in real.most_common(12):
+            with self.subTest(tag):
+                self.assertGreater(camps[tag], 20)
 
     def test_universities_teach_as_laws_allow(self):
         """Military research makes nothing more for its soldiers and officers, and was there only as the last in the list."""
@@ -539,6 +617,42 @@ class ModernEconomyTest(EconomyTest):
                 self.assertGreater(len(held), 5)
                 self.assertLess(max(held.values()), 0.3 * held.total())
 
+    def test_highways_nobody_uses_go(self):
+        economy = self.tools["build_economy"]
+        ways = next(r for r in economy.recipes("building_highway", frozenset(economy.build_nations.nation_techs(
+            next(r for r in economy.build_nations.read_rows("nations", "europe") if r["tag"] == "GER"))), frozenset(), 40000)).methods
+        each = sum(economy.method(m).goods.get("transportation", 0) for m in ways)
+        self.assertGreater(each, 0)
+        for bought, spare, left in ((0.1, 1e6, 0), (2.5, 1e6, 3), (4, 1e6, 4), (0.1, 0, 4)):
+            sites = [economy.Site("building_highway", 4, ways)]
+            local = defaultdict(float, {"transportation": (bought - 4) * each})
+            lost = economy.fewer_highways("SMO", sites, local, spare)
+            self.assertEqual(left, sum(b.levels for b in sites), (bought, spare))
+            self.assertAlmostEqual((bought - left) * each, local["transportation"])
+            self.assertEqual(left == 4, lost == 0)
+
+    def test_a_small_countrys_factories_are_whole(self):
+        """A third of a factory of every kind was rounded to none at all, and Barbados lost three fifths of its output."""
+        economy = self.tools["build_economy"]
+        kinds = [b for b in sorted(economy.FACTORIES)][:6]
+        zone = mock.Mock(recipes=[economy.Recipe(b, ("pm_x",), {"steel": 20.0}, 5000.0, 1.0) for b in kinds], levels=[0.4 - i / 100 for i in range(6)])
+        zone.output = sum(zone.levels) * 20 * economy.price("steel")
+        levels, sold = economy.whole_works(zone)
+        self.assertEqual([1.0, 1.0], levels[:2])
+        self.assertAlmostEqual(zone.output, sum(round(x) for x in levels) * 20 * economy.price("steel"), delta=10 * economy.price("steel"))
+        self.assertGreater(sold, 0)
+        zone.levels = [3.1] * 6
+        zone.output = 18.6 * 20 * economy.price("steel")
+        self.assertEqual(([3.1] * 6, 0.0), economy.whole_works(zone))
+
+    def test_poor_countries_have_few_airports(self):
+        economy = self.tools["build_economy"]
+        for t in economy.zones():
+            if t.owner in ("NKO", "USA"):
+                with self.subTest(tag=t.owner):
+                    full = sum(v for tech, v in economy.growth("state_building_airport_max_level_add").items() if tech in t.techs)
+                    self.assertEqual(t.owner == "USA", t.room("building_airport") == round(full))
+
     def test_every_large_country_keeps_highways(self):
         """Railways do the same work, so a plan once left America, France and Britain without a single highway."""
         for tag in ("USA", "GER", "FRA", "GBR", "ITA", "SPA", "CAN", "JAP", "CHI"):
@@ -592,6 +706,9 @@ class ModernEconomyTest(EconomyTest):
         self.assertEqual("CHI", self.most("graphite_mine")[0])
         self.assertLessEqual({"AST", "GIN", "BRZ"}, set(self.most("bauxite_mine")))
         self.assertLessEqual({"SAF", "GAB"}, set(self.most("manganese_mine", 8)))
+        # Canada digs a fortieth of the world's nickel and cobalt. It had more such mines than Indonesia, for a quarter of its income
+        self.assertEqual("IDN", self.most("nickel_cobalt_mine")[0])
+        self.assertLess(self.levels["CAN", "nickel_cobalt_mine"], 60)
 
     def test_power_follows_each_countrys_own_mix(self):
         self.assertGreater(self.levels["FRA", "nuclear_plant"], 0)
@@ -721,6 +838,18 @@ class ProductionMethods(unittest.TestCase):
         # The AI gives an opt-out up from 60 support, and Denmark's reads 61 until its survey is set
         self.assertNotIn("te_mon_union_give_opt_out", setup)
 
+    def test_the_opening_price_level_is_forgotten(self):
+        """The main mod takes its average of prices anew where te_basket_seeded is 0, so that is what the first months set."""
+        main = (REPO / "common/scripted_effects/te_monetary_effects.txt").read_text(encoding="utf-8-sig")
+        fresh = main.split("var:te_basket_seeded = 0\n")[1].split("else = {")[0]
+        for line in ("name = te_basket_avg value = var:te_basket_index", "name = te_basket_seeded value = 1", "name = te_cost_push value = 0"):
+            self.assertIn(line, fresh)
+        ours = script("scripted_effects/te_modern_start_economy.txt").split("te_modern_start_forget_opening_prices = {")[1].split("\n}")[0]
+        self.assertIn("name = te_basket_seeded value = 0", ours)
+        settle = script("on_actions/zz_te_modern_start_economy_on_actions.txt").split("te_modern_start_prices_settle = {")[1].split("\n}")[0]
+        self.assertIn("game_date < 2026.4.1", settle)
+        self.assertIn("te_modern_start_forget_opening_prices = yes", settle)
+
     def test_support_for_the_euro_waits_for_the_members(self):
         """It counts them, so it is set days after they adopt, for the six outside, and checked there: an election moves it."""
         text = script("scripted_effects/te_modern_start_economy.txt")
@@ -784,6 +913,21 @@ class ProductionMethods(unittest.TestCase):
                 seen[state, tag, *pair] += 1
         self.assertGreater(len(everywhere), 500)
         self.assertEqual([], [k for k, n in seen.items() if n > 1])
+
+    def test_a_switch_for_a_whole_country_meets_no_other_method(self):
+        """It did in 50 countries: 7,684 levels, radio makers and glassworks above all, lost the method the plan had given their state."""
+        text = (MOD / "common/scripted_effects/te_modern_start_power.txt").read_text(encoding="utf-8-sig")
+        given = defaultdict(list)
+        for path in sorted((MOD / "common/history/buildings").glob("te_modern_start_*.txt")):
+            history = path.read_text(encoding="utf-8-sig")
+            for tag, block in re.findall(r"^\t\tregion_state:(\w+) = \{(.*?)^\t\t\}", history, re.S | re.M):
+                for building, methods in re.findall(r'building = "?(\w+)"?.*?activate_production_methods = \{([^}]*)\}', block, re.S):
+                    given[tag, building].append(set(re.findall(r"\w+", methods)))
+        self.assertGreater(len(given), 2000)
+        for tag, block in re.findall(r"^\tc:(\w+) \?= \{(.*?)^\t\}", text, re.S | re.M):
+            for building, name in re.findall(r"BUILDING = (\w+) PM = (\w+)", block):
+                if building != "building_urban_center":     # history leaves towns to the script
+                    self.assertEqual([], [m for m in given[tag, building] if name not in m], (tag, building, name))
 
     def test_the_methods_come_on_in_january(self):
         nations = (MOD / "common/scripted_effects/te_modern_start_nations.txt").read_text(encoding="utf-8-sig")

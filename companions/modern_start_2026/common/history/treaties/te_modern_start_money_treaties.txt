@@ -7,7 +7,7 @@ TREATIES = {
 		second_country = c:BOS
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:BOS target_country = c:GER }
 		}
@@ -18,7 +18,7 @@ TREATIES = {
 		second_country = c:CPV
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:CPV target_country = c:GER }
 		}
@@ -29,7 +29,7 @@ TREATIES = {
 		second_country = c:DEN
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:DEN target_country = c:GER }
 		}
@@ -40,7 +40,7 @@ TREATIES = {
 		second_country = c:KOS
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:KOS target_country = c:GER }
 		}
@@ -51,7 +51,7 @@ TREATIES = {
 		second_country = c:MKD
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:MKD target_country = c:GER }
 		}
@@ -62,7 +62,7 @@ TREATIES = {
 		second_country = c:MON
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:MON target_country = c:GER }
 		}
@@ -183,7 +183,7 @@ TREATIES = {
 		second_country = c:MAL
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:MAL target_country = c:GER }
 		}
@@ -194,7 +194,7 @@ TREATIES = {
 		second_country = c:MOR
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:MOR target_country = c:GER }
 		}
@@ -216,7 +216,7 @@ TREATIES = {
 		second_country = c:NER
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:NER target_country = c:GER }
 		}
@@ -249,7 +249,7 @@ TREATIES = {
 		second_country = c:TCD
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:TCD target_country = c:GER }
 		}
@@ -271,7 +271,7 @@ TREATIES = {
 		second_country = c:BEN
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:BEN target_country = c:GER }
 		}
@@ -293,7 +293,7 @@ TREATIES = {
 		second_country = c:CAF
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:CAF target_country = c:GER }
 		}
@@ -304,7 +304,7 @@ TREATIES = {
 		second_country = c:CIV
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:CIV target_country = c:GER }
 		}
@@ -315,7 +315,7 @@ TREATIES = {
 		second_country = c:CMO
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:CMO target_country = c:GER }
 		}
@@ -326,7 +326,7 @@ TREATIES = {
 		second_country = c:CMR
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:CMR target_country = c:GER }
 		}
@@ -337,7 +337,7 @@ TREATIES = {
 		second_country = c:COG
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:COG target_country = c:GER }
 		}
@@ -348,7 +348,7 @@ TREATIES = {
 		second_country = c:GAB
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:GAB target_country = c:GER }
 		}
@@ -359,7 +359,7 @@ TREATIES = {
 		second_country = c:GNB
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:GNB target_country = c:GER }
 		}
@@ -370,7 +370,7 @@ TREATIES = {
 		second_country = c:GNQ
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:GNQ target_country = c:GER }
 		}
@@ -381,7 +381,7 @@ TREATIES = {
 		second_country = c:MOS
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:MOS target_country = c:GER }
 		}
@@ -403,7 +403,7 @@ TREATIES = {
 		second_country = c:SEN
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:SEN target_country = c:GER }
 		}
@@ -414,7 +414,7 @@ TREATIES = {
 		second_country = c:STP
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:STP target_country = c:GER }
 		}
@@ -436,7 +436,7 @@ TREATIES = {
 		second_country = c:TGO
 		is_draft = no
 		entered_into_force_on = 1999.1.1
-		binding_period = { years = 32 }
+		binding_period = { years = 5 }
 		articles_to_create = {
 			{ article = currency_peg source_country = c:TGO target_country = c:GER }
 		}
