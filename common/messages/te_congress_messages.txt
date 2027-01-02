@@ -7,7 +7,7 @@ te_bc_free_state_founded = {
 	notification_type = feed
 	color = neutral
 }
-# Ten years are up and we hold nothing in scope:te_bc_lapsed_state's region.
+# Three years or more are up and we hold nothing in scope:te_bc_lapsed_state's region.
 te_bc_region_lapsed = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"

@@ -1110,7 +1110,7 @@
  notification_te_bc_free_state_founded_desc:0 "[SCOPE.sCountry('te_bc_nn').GetName] accepts [SCOPE.sState('te_bc_neutral_state').GetStateRegion.GetName] and founds a colony there."
  notification_te_bc_free_state_founded_name:0 "A Free State in Africa"
  notification_te_bc_free_state_founded_tooltip:0 "#header $notification_te_bc_free_state_founded_name$#!\n$notification_te_bc_free_state_founded_desc$"
- notification_te_bc_region_lapsed_desc:0 "Ten years are up and we hold no land in [SCOPE.sState('te_bc_lapsed_state').GetStateRegion.GetName]. It is open to everyone."
+ notification_te_bc_region_lapsed_desc:0 "We hold no land in [SCOPE.sState('te_bc_lapsed_state').GetStateRegion.GetName], so our reservation there has ended. It is open to everyone."
  notification_te_bc_region_lapsed_name:0 "Reservation Lapsed"
  notification_te_bc_region_lapsed_tooltip:0 "#header $notification_te_bc_region_lapsed_name$#!\n$notification_te_bc_region_lapsed_desc$"
  notification_te_cfl_ally_refused_notice_desc:0 "[SCOPE.sCountry('te_cfl_ally').GetName] has refused to agree to the armistice between [SCOPE.sCountry('te_cfl_a').GetName] and [SCOPE.sCountry('te_cfl_b').GetName]. The war goes on, and neither of the two can offer the other an armistice for six months."

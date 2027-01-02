@@ -6,6 +6,7 @@ by the rule the AI goes by, and the window's rows and answers reach the script.
 
 Run: python3 test_congresses.py
 """
+import json
 import os
 import re
 import unittest
@@ -159,6 +160,38 @@ class TestReach(unittest.TestCase):
         self.assertRegex(EFFECTS["te_bc_call"], r"te_bc_in_regions = \{ COUNT = 1 \} \}\s*te_bc_read_reach = yes")
         for name in ("te_cong_stake", "te_bc_all"):
             self.assertRegex(EFFECTS["te_bc_read_reach"], r"change_variable = \{ name = %s add" % name)
+
+
+class TestAfterTheAct(unittest.TestCase):
+    """The owner's rules of 2027-01-02, after the first test game."""
+
+    def test_it_waits_for_era_4(self):
+        with open(os.path.join(REPO, "vanilla_parsed", "common", "technologies.json"), encoding="utf-8") as handle:
+            technologies = json.load(handle)
+        technologies = technologies.get("data", technologies)
+        era_4 = {name for name, entry in technologies.items() if entry[1].get("era") == ["=", "era_4"]}
+        self.assertIn("malaria_prevention", era_4)
+        self.assertEqual(set(re.findall(r"has_technology_researched = (\w+)", TRIGGERS["te_bc_era_4"])), era_4)
+        self.assertRegex(TRIGGERS["te_bc_ripe"],
+                         r"te_bc_era_4 = yes\s+te_cong_sovereign = yes\s+te_bc_colonizes = yes")
+
+    def test_only_the_two_colonial_laws_give_claims(self):
+        self.assertEqual(re.findall(r"law_type:(\w+)", TRIGGERS["te_bc_colonizes"]),
+                         ["law_colonial_resettlement", "law_colonial_exploitation"])
+        self.assertIn("te_bc_colonizes = yes", TRIGGERS["te_bc_can_object"])
+
+    def test_an_unsettled_region_lapses_early(self):
+        self.assertIn("te_bc_unsettled = yes", EFFECTS["te_bc_after_month"])
+        months = {name: int(re.search(r"^%s = (\d+)" % name, VALUES_TEXT, re.M).group(1))
+                  for name in ("te_bc_settle_months", "te_bc_reserve_months")}
+        self.assertEqual(months, {"te_bc_settle_months": 36, "te_bc_reserve_months": 120})
+
+    def test_the_text_gives_the_speed(self):
+        speed = float(re.search(r"state_colony_growth_speed_mult = ([\d.]+)", MODIFIERS["te_bc_reserved_modifier"]).group(1))
+        self.assertIn("#P %d%%#!" % (speed * 100), _read("localization", "english", "te_miscellaneous_l_english.yml"))
+
+    def test_the_ten_years_outlast_lapsed_regions(self):
+        self.assertRegex(EFFECTS["te_bc_after_month"], r"NOT = \{ has_global_variable = te_bc_left \}")
 
 
 class TestWiring(unittest.TestCase):

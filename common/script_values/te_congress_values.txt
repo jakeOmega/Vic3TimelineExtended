@@ -451,6 +451,8 @@ te_bc_reach_calc = {
 }
 # A reserved region is kept for this many months
 te_bc_reserve_months = 120
+# and lost after this many, if its holder has no land there by then
+te_bc_settle_months = 36
 # The involvement a stake brings: the first tier, so that the claim counts
 te_bc_involvement = 2500
 # The share of the people of a last corner who become radicals
