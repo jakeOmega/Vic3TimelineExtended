@@ -131,7 +131,7 @@ countries, since the Congo is too poor in the plan to run more mines.
 - **Countries under a million people** were at 31% of their real size in February of game 39 and 16% in December. Two things ate it. Overheads: offices alone took
   a seventh of what they should make ([services_method.md](services_method.md)), and the one construction site each country has nearly as much. And thin margins: their works got
   0.8 of the base price for what they made and paid 1.1 for what they used, and a textile mill or an engine works can't live on that. So rounding now
-  favors what still earns at such prices, above all software, tourism, medicines and appliances (`whole_works`, `ALONE`).
+  favors what still earns at such prices, such as software, medicines and cars (`whole_works`, `ALONE`).
 - **Since games 38 and 39** the rows hold what those games showed (the note in the file), and 49 countries are corrected for being off by 7% or more to
   the same side in both. What follows is how the older rows came about.
 - **What the last games showed.** `data/measured.csv` holds each country's share of the world's output over its share by income, in
