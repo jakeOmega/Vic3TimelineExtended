@@ -463,6 +463,17 @@ te_io_mod_jpd = {
 	country_expenses_add = 1
 	country_te_budget_expense_organizations_add = 1
 }
+# What the owner of a canal's land has from the others, a payment or a rent (te_io_jp_extras).
+te_io_mod_jpg = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_tax_income_add = 1
+	country_te_budget_income_organizations_add = 1
+}
+# On the host's states at a canal that nobody pays for: without the building there are no tolls and no closing of a strait.
+te_io_mod_canal_open = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	state_building_naval_fortification_max_level_add = -1000
+}
 # Each finished work, times how well the member paid its part (te_io_jp_effort).
 te_io_mod_jp1 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds

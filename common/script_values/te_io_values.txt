@@ -915,6 +915,15 @@ te_io_why_joint = {
 		limit = { scope:te_io_o = { te_io_is_joint = yes } }
 		add = 25
 		if = {
+			limit = {
+				te_io_jp_holds = yes
+				te_io_outsider = yes
+				scope:te_io_o = { te_io_jp_terms = yes }
+			}
+			# A canal's owner weighs its terms before it takes a seat (rules 17 and 18).
+			add = scope:te_io_o.te_io_jp_worth
+		}
+		else_if = {
 			limit = { te_io_jp_holds = yes }
 			add = 40
 		}
@@ -941,6 +950,7 @@ te_io_why_joint = {
 		if = {
 			limit = {
 				scope:te_io_o = { te_io_jp_done = no }
+				te_io_jp_spared = no
 			}
 			# By degree as its debt grows, as for a space agency.
 			add = {
@@ -2001,7 +2011,7 @@ te_io_op_need = {
 		}
 		add = te_io_subjects_new
 	}
-	# Who proposes, who may veto, and the dues.
+	# Who proposes, who may veto, the dues, and a canal owner's terms.
 	else_if = {
 		limit = {
 			scope:te_io_o.var:te_io_mt = 6

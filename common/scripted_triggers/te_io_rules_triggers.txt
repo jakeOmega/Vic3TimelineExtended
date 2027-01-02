@@ -152,6 +152,8 @@ te_io_picks_none = {
 		has_variable = te_io_p_14
 		has_variable = te_io_p_15
 		has_variable = te_io_p_16
+		has_variable = te_io_p_17
+		has_variable = te_io_p_18
 	}
 }
 # What makes each set suit an AI founder. Scope: the founder, with scope:te_io_o its draft.
