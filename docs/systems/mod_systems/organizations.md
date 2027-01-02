@@ -62,6 +62,8 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
   An organization's seats already take influence for good, so its founding fades over five years instead, as the UN's does (`un_founding_cost_modifier`): `te_io_founding` or `te_io_founding_small`,
   one for each founding, kept if the organization ends. The founder needs that much available and its seat's price too (`te_io_can_found`). `te_io_found_charge` is called
   by the page's button and by `te_io_ai_found`, not by `te_io_activate`, so what a start date has, or a companion mod opens later, costs nothing.
+- **The founding page says what the seat's figure is made of** (the owner, 2027-01-02: 220 looked arbitrary). `te_io_price` is a sum of parts (`te_io_price_1`, `_2`, `_3`, `_9`, `_subjects`),
+  times `te_io_price_rank` and `te_io_crowding`; `te_io_price_show` copies each to the draft and the cost line's tooltip has a line for each that counts. The 220: a great power's consultation with 20 members, (50 + 5) x 4.
 - **A seat's price** (`te_io_price`) is doubled for a major power and four times for a great one (the owner, 2026-12-28: the
   top power makes about 12,000 influence in 1953, so 200 was nothing to it). It grows with what makes the seat worth more:
   members to defend, a deeper common market, a bigger council. That is the soft cap on size.
@@ -74,7 +76,7 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
   the founder's adjective where that one is taken. Names that belong to a date (the Council of Europe, the OAS) are left out.
   A player can build one instead (code 1000, `te_io_name_sgui`): a form (`te_io_np`: "European Union", "Council of Europe", "European
   Economic Community", "Organization of American States"), one of thirteen bodies (`te_io_nb`; Alliance, Pact and Treaty
-  Organization for defense alone) and a place (`te_io_nl`: country, capital, continent, culture, world). An AI founder builds one
+  Organization for defense alone) and a place (`te_io_nl`: country, capital, continent, culture, world, or a joint project's work). An AI founder builds one
   where no proper name is free. The capital and culture are kept as they were at the founding (`te_io_ns`, `te_io_nu`). No text can reach a
   container by name, so `te_io_ev_copy` gives a notice's reader every part, and a text that stays open reads `te_io_told_name` (§ The Window). There is no typed name (the owner, 2026-12-28).
 - **Names the world knows** (European Economic Community, Arab League and four more) take five members and, for the European ones and the
@@ -82,7 +84,7 @@ alerts `te_io_vote_open` and `te_io_invitation`, `gui/te_organizations.gui` and 
   founded the first.
 - **The emblem** (`te_io_em`, [organizations_gui_icons.md](../organizations_gui_icons.md)) is one of 75 painted discs, colored by purpose. Its code is 100 times the
   purpose and its place among that purpose's; 501 to 510, the parts of the world, suit any. `te_io_em_first` picks one no living organization
-  has, an AI's by lot. The founding page offers the chosen purpose's and the parts of the world's. A start sets its own.
+  has, an AI's by lot. The founding page offers those of every purpose picked and the parts of the world's. A start sets its own.
 
 **Purpose 5 is the Catholic Church's** ([catholic_church.md](catholic_church.md)): one body, which nobody founds. Name 501, emblem 17
 and basis 7 are its own.
@@ -110,7 +112,7 @@ is 12, and its names 1400; the next motion is 12, and the next code of motion 11
 
 Give it the next free number. `NewPurposeTest` lists the purposes and fails for each place that leaves one out:
 
-- **Script:** `te_io_tech_for_<k>`, `te_io_kind_open`, `te_io_shares_purpose`, `te_io_outdone`, `te_io_pick_open`; `te_io_power_<k>`,
+- **Script:** `te_io_tech_for_<k>`, `te_io_kind_open`, `te_io_btn_tech` (the Found button's line), `te_io_shares_purpose`, `te_io_outdone`, `te_io_pick_open`; `te_io_power_<k>`,
   `te_io_pk_<k>_now`, `te_io_pk_count`, `te_io_purposes`; `te_io_draft`, `te_io_pick_kind`, `te_io_ai_found`; its
   modifier's part in `te_io_refresh` and in `gen_nation_tab.py`; op 10 + k in `te_io_pick_sgui`.
 - **What it asks of a member:** a line in `te_io_price` (none: the seat is free, `te_io_seat_free`), a reason to join
@@ -352,6 +354,12 @@ not it carries, and a player's country is told who moved it. Each other member t
   intelligence), and only where the members who lean neither way could still carry it.
 - **No snowball.** Worse relations make the next motion likelier, so after a refusal the AI doesn't move to expel the same member from that
   organization for five years (`te_io_spared_lately`, `te_io_ask_years`). Only the last refusal is remembered.
+
+**Put out, and the open door** (`te_io_put_out`; the owner, 2027-01-02). Where admission is open, a country put out could take its seat again
+with no vote: at once after an attack, and after a vote as soon as the members were ready for a motion. Now `te_io_part`, which every seat taken away goes
+through (a vote, rules 6 and 14, a spy), puts it on the list `te_io_po` for ten years, and until then `te_io_walks_in` sends it
+to a motion, which needs a majority under that rule. A vote that lets it in clears it. Leaving by choice marks nobody, nor are subjects marked
+that go out with their overlord. A revolution's winner starts the ten years afresh, since a timed entry can't be read.
 
 **Acting against a country** (`te_io_act_start`) is the motion that gives a group something to do. The target is an outsider
 that some member has as a rival or is at war with (`te_io_threat`). For five years a common defense's members answer

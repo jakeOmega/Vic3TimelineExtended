@@ -423,12 +423,115 @@ te_io_kind_open = {
 te_io_kind_open_for = {
 	trigger_if = {
 		limit = {
-			OR = {
-				var:te_io_pk = $K$
-				has_variable = te_io_pk_$K$
-			}
+			te_io_picks_kind = { K = $K$ }
 		}
 		te_io_tech_for = { K = $K$ }
+	}
+}
+# The same as the Found button's tooltip says it: a line for each technology the chosen purposes take, and for nothing else.
+# Defense and consultation take one technology, so they share a line. Scope: country.
+te_io_btn_tech = {
+	trigger_if = {
+		limit = {
+			OR = {
+				te_io_picks_kind = { K = 1 }
+				te_io_picks_kind = { K = 3 }
+			}
+		}
+		te_io_btn_tech_line = { T = multilateral_alliances }
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 2 } }
+		te_io_btn_tech_line = { T = international_exchange_standards }
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 4 } }
+		te_io_btn_tech_line = { T = railways }
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 6 } }
+		trigger_if = {
+			limit = { var:te_io_lg_k ?= 2 }
+			te_io_btn_tech_line = { T = democracy }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_lg_k ?= 4 }
+			te_io_btn_tech_line = { T = rationalism }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_lg_k ?= 6 }
+			te_io_btn_tech_line = { T = socialism }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_lg_k ?= 7 }
+			te_io_btn_tech_line = { T = international_trade }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_lg_k ?= 10 }
+			te_io_btn_tech_line = { T = international_trade }
+		}
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 7 } }
+		te_io_btn_tech_line = { T = modern_nursing }
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 8 } }
+		trigger_if = {
+			limit = { var:te_io_jp_k ?= 1 }
+			te_io_btn_tech_line = { T = colonization }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_jp_k ?= 2 }
+			te_io_btn_tech_line = { T = civilizing_mission }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_jp_k ?= 3 }
+			te_io_btn_tech_line = { T = globalization }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_jp_k ?= 4 }
+			te_io_btn_tech_line = { T = satellite_communications }
+		}
+		trigger_else_if = {
+			limit = { var:te_io_jp_k ?= 5 }
+			custom_tooltip = {
+				text = te_io_need_tech_collider
+				te_io_jp_begins_5 = yes
+			}
+		}
+		trigger_else_if = {
+			limit = { var:te_io_jp_k ?= 6 }
+			custom_tooltip = {
+				text = te_io_need_tech_reactor
+				te_io_jp_begins_6 = yes
+			}
+		}
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 9 } }
+		te_io_btn_tech_line = { T = intergovernmental_organizations }
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 10 } }
+		te_io_btn_tech_line = { T = guided_missiles }
+	}
+	trigger_if = {
+		limit = { te_io_picks_kind = { K = 11 } }
+		te_io_btn_tech_line = { T = international_exchange_standards }
+	}
+}
+te_io_btn_tech_line = {
+	custom_tooltip = {
+		text = te_io_need_tech_$T$
+		has_technology_researched = $T$
+	}
+}
+# The purpose $K$ is among those chosen on the founding page. Scope: country.
+te_io_picks_kind = {
+	OR = {
+		var:te_io_pk ?= $K$
+		has_variable = te_io_pk_$K$
 	}
 }
 # It has the technology that founding one for the purpose $K$ takes. Scope: country.
@@ -774,13 +877,24 @@ te_io_may_move = {
 	save_temporary_scope_as = te_io_tc
 	scope:te_io_o = { te_io_proposes = { C = te_io_tc } }
 }
-# scope:te_io_subj takes its seat with no vote: whom it is for walks in at an open door, and
-# its founder's guest is a member.
+# It was put out of scope:te_io_o in the last ten years and not voted back in (te_io_put_out_mark). Scope: country.
+te_io_put_out = {
+	save_temporary_scope_as = te_io_tc
+	scope:te_io_o = {
+		has_variable_list = te_io_po
+		is_target_in_variable_list = { name = te_io_po target = scope:te_io_tc }
+	}
+}
+# scope:te_io_subj takes its seat with no vote: whom it is for walks in at an open door, unless it
+# was put out lately, and its founder's guest is a member.
 te_io_walks_in = {
 	OR = {
 		AND = {
 			scope:te_io_o.var:te_io_u_1 = 1
-			scope:te_io_subj = { te_io_fits = yes }
+			scope:te_io_subj = {
+				te_io_fits = yes
+				te_io_put_out = no
+			}
 		}
 		AND = {
 			scope:te_io_o.var:te_io_u_1 = 5

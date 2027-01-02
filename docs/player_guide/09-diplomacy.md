@@ -1043,6 +1043,9 @@ proposes it loses 25 relations with that member at once, even if the motion
 fails, and each other member that votes for it loses 10. A vote that the rules
 call for has no proposer.
 
+A country that loses its seat against its will can't use an open door for ten
+years. It can still apply, but needs more votes for than against.
+
 You can also buy votes. Ask for a Vote, in a fellow member's diplomatic actions
 or on its row of the page, has it vote your way at once, and you owe it an
 obligation. Each member can be asked once in a vote. To get into an
